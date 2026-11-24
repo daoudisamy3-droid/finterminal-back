@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 14:35 UTC — pilote local (Sonnet) : la file est complétée, R18 redevient PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:30 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat** : les deux seules lignes `PRÊT` (R34-2, R35-2) sont des lignes front qui attendent un jeu écrit en production (29 et 30/11) : rien de faisable. L'onglet « Reste à faire » n'est pas vide, mais chacune de ses feuilles a déjà sa ligne R (relevé du 2026-11-20 tenu).
+- **Fait** : R18 était `BLOQUÉ` « après 13-1 » alors que 13-1 est `LIVRÉ` depuis le 2026-11-22 : elle passe `PRÊT`, avec la Phase 0 R18-0 comme prochaine étape. Cette PR porte aussi la note « R52-2 livré » restée sans PR.
+- **Suite** : R18-0 est une mesure délicate (parsing heuristique) : escalade Opus demandée au pilote.
+
 ## 2026-11-24 13:10 UTC — pilote local (Sonnet) : R52-2 noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:04 UTC (premier essai refusé : il fallait le commit parent de `verrou-agent`). Aucune PR back ouverte, aucun ticket `arbitrage` ouvert.

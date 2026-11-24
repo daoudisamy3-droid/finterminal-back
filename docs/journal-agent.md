@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 16:35 UTC — pilote local (Opus) : R10-1a, le zéro cité de la rubrique 5 ne tient pas
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 16:07 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R30-1b (back) → front, aucune ligne F `PRÊT` et R34-2 / R35-2 attendent un jeu de production → back : **R10-1**, découpée en R10-1a / R10-1b. Sa mesure (1), le trou de RS, était déjà tranchée par D14 / D14-b.
+- **Fait** : `#554` — protocole poussé avant lecture (`f64a9e9`, amendement `3157e55`), panel tiré de l'archive companyfacts, gel des rubriques 5 et lecture à l'œil poussés avant la règle (`6a719aa`), `scripts/measure_dividende_jamais_declare.py`, 12 tests.
+- **Mesuré** : Z1 tient (aucun faux zéro sur 35), Z2 tient ; **Z3 tombe 4/16** (le graphique de performance « $100 … reinvestment of dividends » lu comme un versement ; phrases coupées par edgartools) ; **Z4 tombe 30/35** (rubrique 5 vide pour TTAN, AMD, Beam, Picard, Webster).
+- **Conséquence écrite d'avance** : C1 de R10-0 reste à 5/10, R10-1b non servable sur mesure. Rien dans `app/`.
+- **Suite** : back : plus aucune ligne `PRÊT` faisable, la file est à compléter ; front R40-2 après le 25/11.
+
 ## 2026-11-24 16:30 UTC — pilote local (Opus) : R30-1b, la place SEC dans la recherche
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 15:45 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#552` fusionnée.

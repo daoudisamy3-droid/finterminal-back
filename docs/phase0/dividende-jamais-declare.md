@@ -114,8 +114,65 @@ Ce lot n'écrit rien dans `app/`, aucune route, aucun outil.
 
 ## 5. Lecture à l'œil
 
-(remplie après le gel, poussée avant d'appliquer la règle)
+Panel construit le 2026-11-24 depuis l'archive (`--panel`, 11 min) : 20 609
+émetteurs lus, aucun illisible ; **2 772** éligibles sans aucun point
+`dividends_paid` (B), **1 762** avec un dividende 2025 servi (C). Rubriques 5
+lues le même jour vers 16:15 UTC (`--fetch`, 35 titres, aucune erreur réseau).
+
+La vérité est dans `dividende-jamais-declare-verite.json`, écrite sur les
+seules phrases figées et **poussée avec le gel (`6a719aa`) avant d'appliquer la
+règle**. Quatre phrases sont des fragments : edgartools coupe certaines
+rubriques au saut de ligne du document, au milieu d'une phrase (Oruka, Actelis,
+Jupiter, IMA Tech) ; la négation est alors hors du fragment, et la vérité dit ce
+que le fragment dit en substance (`not_now`, ou `never` quand « since our
+inception » y est).
 
 ## 6. Résultats
 
-(remplie après)
+Rejouer : `python -m scripts.measure_dividende_jamais_declare` →
+`dividende-jamais-declare.json`.
+
+| groupe | lus | vérité `never` / `not_now` | règle dans le zéro | vérité `paid` | `unclear` |
+|---|---|---|---|---|---|
+| A | 4 | 3 | 2 (TMDX `never`, KEX `not_now`) | 0 | 1 (TTAN) |
+| B | 20 | 16 | **4** | 0 | 4 |
+| C | 10 | 0 | 0 | 8 | 2 |
+| RS | 1 | 0 | 0 | 1 | 0 |
+
+- **Z1 — tient** : aucun faux zéro sur 35 titres.
+- **Z2 — tient** : les 10 témoins et RS sortent `paid` ou `silent` (RS :
+  « paid quarterly cash dividends … for 66 consecutive years »).
+- **Z3 — TOMBE : 4 sur 16 (25 %)**, il fallait 80 %. Deux causes, mesurées :
+  - **8 des 12 manqués sortent `paid` à tort** à cause du graphique de
+    performance que la rubrique 5 porte presque toujours : « The graph assumes
+    an investment of **$100** (with reinvestment of all **dividends**) ». Le
+    quatrième motif (un montant en dollars dans une phrase avec `dividend`,
+    sans négation) le prend pour un versement. Même cause sur ARDX dans A.
+  - **les 4 autres sortent `silent`** sur un fragment coupé (Oruka, Actelis,
+    Jupiter, IMA Tech) : la coupe d'edgartools retire la négation de la phrase.
+- **Z4 — TOMBE : 30 sur 35 (85,7 %)**, il fallait 90 %. Rubrique 5 non rendue
+  pour TTAN (dernier 10-K déposé le 2026-09-08), AMD, Beam Global, Picard
+  Medical, Webster Financial.
+
+**La direction des erreurs est la bonne** — la règle ne fabrique aucun zéro,
+elle en perd — mais deux critères écrits d'avance tombent.
+
+### 6.1 Décision, appliquée telle qu'écrite au §4
+
+C1 de R10-0 reste à **5 sur 10**, sa décision tient : **R10-1b (le bloc dans
+`/quality`) et l'affichage passent « non servables sur mesure »**. Corriger le
+quatrième motif (exclure « $100 … reinvestment ») après lecture serait ajuster
+la règle au résultat ; la doctrine (R18-0c) veut qu'une règle réécrite se
+remesure sur un **panel neuf**, et Z4 tomberait de toute façon tant
+qu'edgartools ne rend pas la rubrique 5 d'un titre sur sept.
+
+**Rouvrir seulement si** : une règle réécrite (graphique de performance exclu,
+phrase reconstituée sur la rubrique entière et non par ligne) est mesurée sur
+un panel neuf tiré de la même archive par la même règle (rangs décalés), ET la
+rubrique 5 est lisible sur au moins 90 % des titres (autre lecteur que
+`TenK["Item 5"]`, à mesurer d'abord).
+
+Ce que la mesure apprend en plus : **un émetteur sans aucun tag de dividende
+n'est pas forcément un non-distributeur**, mais sur ce panel aucun des 20 de B
+n'en verse (aucune vérité `paid`) ; le cas RS (tag maison) reste l'exception
+connue.

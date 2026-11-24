@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 00:55 UTC — pilote local (Opus) : R42-1a, la circulaire servie
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 00:05 UTC. Aucune PR ouverte ; `#519` sans réponse.
+- **Étape** : dernière livrée = R42-0 (back) ; aucune `F…` `PRÊT`, R34-2 vérifiée au MCP (`ticker_presented_statements('EOG')` : `not_in_dataset`, jeu vide jusqu'au 2026-11-29) → back : **R42-1a**.
+- **Fait** : `#525` — trois blocs dans `/governance` lus dans la même instance que `pay_vs_performance` : politique de trading, trois drapeaux 402(x) (`null` si non balisés, jamais « faux »), tableau 402(x) tel que balisé (sans date d'attribution), composition des pairs. 22 tests sur le gel R42-0. Cache `v3`.
+- **Mesuré** : rejoué sur la vraie SEC (TMDX, JNJ 5 lignes ; EOG, MPWR, DIS « aucune déclarée »), aucun champ dégradé. Bloc 2 023 o au pire, 18 120 en borne → `ticker_governance` à 7 titres par lot.
+- **Trouvé** : `market_price_change` vaut 3.47 chez TMDX, 0.0057 chez JNJ — unité indécidable, servie telle que balisée et nommée `…_as_tagged`.
+- **Local** : deux tests de `test_governance.py` échouent aussi sur `main` sur le poste (résolution XOM par le vrai réseau) ; la CI fait foi.
+- **Suite** : front R42-2 dès `#525` déployée ; back R42-1b ; R35 selon `#519`.
+
 ## 2026-11-23 23:55 UTC — pilote local (Opus) : R42-0, la circulaire mesurée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 23:25 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

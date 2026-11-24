@@ -165,3 +165,70 @@ semaine, pas une lecture dans la route.
   `/health`, surveillant) puis la route ; **R45-2** l'affichage dans
   Résultats & Calendrier. Rien n'est classé : ni « résultats », ni
   « gouvernance ».
+
+## 6. R45-0b — la règle d'extraction du sujet, écrite avant la relecture
+
+Écrite et poussée le 2026-11-24 (pilote local, réveil de 03:57 UTC) **avant**
+la lecture du nouveau gel. Seuls les 300 premiers caractères du gel de R45-0
+ont servi à l'écrire (ceux cités au §5).
+
+**Ce qui est lu** (`python -m scripts.measure_communiques_6k_sujet --fetch`) :
+pour chaque 6-K **lu** à R45-0 (page d'index figée), le document du sujet
+désigné par le §2 (première pièce `EX-99*`, sinon le document principal),
+retrouvé par son nom dans le tableau des documents figé. Tous les 6-K lus des
+quatre suivis ; les **20 plus récents** de chaque témoin. Par document : sa
+taille, sa **durée de lecture chronométrée seule** (sans la page d'index), et
+ses **150 premières lignes de texte** (texte découpé aux blocs HTML, espaces
+réduits, lignes vides retirées, chaque ligne coupée à 300 caractères), figées
+dans `docs/phase0/communiques-6k-sujet-brut.json`. L'analyse se rejoue sans
+réseau.
+
+**La règle**, appliquée ligne à ligne, dans cet ordre :
+
+1. **L'enveloppe.** Retirer en tête les lignes égales au type du document
+   (`EX-99.1`, `6-K`…), à un nombre seul, au nom du fichier, ou à la
+   description de ce document dans l'index.
+2. **La page de garde**, seulement quand le document du sujet est le document
+   principal (pas de pièce 99) : couper après la **dernière** ligne qui
+   contient « Form 40-F » parmi les 80 premières ; puis passer les lignes qui
+   commencent par « Indicate by check mark », qui contiennent « Rule
+   101(b) » ou « Form 20-F », ou qui valent « Yes » / « No » suivis ou non
+   d'une case. Sans ligne « Form 40-F », rien n'est coupé.
+3. **Les mentions.** Passer les lignes qui ne sont qu'une mention de pièce
+   (`Exhibit 99.1`, `EX-99.1`, `EXHIBIT 99`), un « Notice to … » de moins de
+   30 caractères, « [Reference Translation] » ; et retirer une mention de pièce
+   placée en tête d'une ligne qui continue.
+4. **La première ligne parlante** au sens du §3 (deux mots d'au moins trois
+   lettres hors liste et hors nom de la société) est le sujet. Coupé à la
+   première fin de phrase (`. ` suivi d'une majuscule), puis à
+   **200 caractères** au plus sur une fin de mot ; une coupe à 200 est
+   comptée (`truncated`).
+5. Aucune ligne parlante dans les 150 lignes : sujet `null`, jamais un défaut.
+
+Rien n'est classé, rien n'est traduit, rien n'est réécrit : le sujet est une
+ligne de l'émetteur, raccourcie.
+
+**Critères, fixés avant la lecture :**
+
+- **D1 — la règle rend un sujet.** Part des documents lus où le sujet n'est
+  pas `null` : **≥ 80 % chez 3 suivis sur 4**, rendue par émetteur ; un
+  suivi sous 80 % est nommé.
+- **D2 — le sujet rendu est le bon.** Contrôle à la main, sur le gel, des
+  **3 plus récents** 6-K de **chaque** émetteur du panel (30 au plus) : la
+  phrase rendue est-elle le titre ou la première phrase que l'émetteur a
+  donnée à son communiqué (et non une date, une adresse, un avertissement, une
+  formule de la page de garde ou une ligne de tableau) ? **Passe à 90 %**
+  (27 sur 30). Chaque cas jugé est écrit avec la phrase rendue et la ligne
+  attendue. Un `null` compte faux.
+- **D3 — le coût du document**, sans seuil : médiane de lecture d'un
+  document, et coût par semaine du plus gros déposant suivi (6-K de la
+  fenêtre × (médiane d'index de R45-0 + médiane de document)). Rendu pour
+  dimensionner le job de R45-1, qui est déjà hebdomadaire (R45-0 C3).
+- **D4 — la coupe**, sans seuil : nombre de sujets coupés à 200 caractères.
+
+**Ce que décide le résultat.** D1 et D2 passent : R45-1 sert le sujet par
+cette règle, telle quelle. D2 échoue : la règle ne se sert pas ; les cas faux
+disent si une étape de plus (écrite d'avance dans une R45-0c) les reprend, ou
+si le sujet reste `null` et R45-1 ne sert que la date, la forme et le lien.
+D1 échoue chez NVO seul : R45-1 sert le sujet quand il est trouvé et `null`
+chez NVO, dit par une raison.

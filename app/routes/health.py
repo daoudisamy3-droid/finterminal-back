@@ -161,6 +161,7 @@ from app.db.models import (
     ExclusionSourceState,
     FailsToDeliverFile,
     FinancialMetrics,
+    ForeignReportCheck,
     FundPosition,
     FundValuation,
     MacroRegimeStress,
@@ -265,6 +266,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # suivi sans course n'écrit aucun dépôt, et ne doit pas paraître périmé.
     # Entré EN MÊME TEMPS que les tables et leur job.
     "proxy_contests": ProxyContestCheck.checked_on,
+    # Communiqués 6-K (R45-1a) : le jour de la VÉRIFICATION — un titre
+    # américain n'écrit aucun 6-K et ne doit pas paraître périmé. Entré EN MÊME
+    # TEMPS que les tables et leur job.
+    "foreign_reports": ForeignReportCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

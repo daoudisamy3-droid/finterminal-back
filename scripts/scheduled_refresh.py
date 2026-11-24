@@ -95,6 +95,7 @@ from app.db.models import (
     ExclusionSourceState,
     FailsToDeliverFile,
     FinancialMetrics,
+    ForeignReportCheck,
     FundValuation,
     MacroRegimeStress,
     PresentedStatements,
@@ -137,6 +138,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "presented_statements": PresentedStatements.checked_on,
     "fails_to_deliver": FailsToDeliverFile.checked_on,
     "proxy_contests": ProxyContestCheck.checked_on,
+    "foreign_reports": ForeignReportCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

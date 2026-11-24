@@ -450,3 +450,23 @@ R45-1 sert, pour chaque 6-K, la date, la forme, le lien et les descriptions
 de pièces telles que l'index les publie, et le **sujet `null`** avec la
 raison `subject_not_extracted`. Le jeu reste hebdomadaire (R45-0 C3) ; la
 lecture du document (D3 : 36 s par passage chez NVO) n'est plus nécessaire.
+
+## 10. R45-1a — deux faits relevés en construisant le jeu
+
+Mesurés le 2026-11-24 depuis le pilote, sur la vraie SEC, avant d'écrire le job.
+
+- **Un 404 de page d'index n'est pas une absence publiée.** Les 7 pages en
+  404 du gel (VOXR 4, SHEL 3, lues à 03:22 UTC) rendaient toutes **200** à
+  vers 04:40 UTC le même jour. Le job relit donc une fois toute erreur, puis
+  laisse le titre en échec (ses lignes d'avant restent, son âge monte) ; il
+  n'écrit jamais un 6-K « sans document ». Rejoué quelques minutes après :
+  VOXR 27 sur 27.
+- **Les images noient le tableau des documents.** RIO : 2 006 lignes
+  `GRAPHIC` sur 2 206 (165 sur 179 dans le seul 6-K du 2026-11-02), toutes
+  décrites « GRAPHIC ». Listées, l'année de RIO pèse **193 828 o**, au-delà du
+  seuil C4 (30 000 o) ; comptées et non listées, **17 888 o**. Le jeu garde
+  chaque autre ligne telle que publiée et le seul nombre d'images.
+
+Le job rejoué sur la vraie SEC dans une base jetable : RIO 25, NVO 74, TTAM
+14, VOXR 27 6-K (identique à C1), 0 échec ; premier passage 27 s, passage
+suivant 0,8 s (aucune page relue) ; NVO 5 897 o, VOXR 6 347 o, TTAM 2 633 o.

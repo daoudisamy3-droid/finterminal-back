@@ -955,6 +955,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # (`proxy_contest_checks.checked_on`) : un titre sans course n'écrit
         # aucun dépôt. Colonne qu'aucun autre jeu ne partage.
         "proxy_contests",
+        # Communiqués 6-K (R45-1a) : le QUINZIÈME, entré EN MÊME TEMPS que ses
+        # tables et son job. Daté par le jour de la VÉRIFICATION
+        # (`foreign_report_checks.checked_on`) : un titre américain n'écrit
+        # aucun 6-K. Colonne qu'aucun autre jeu ne partage.
+        "foreign_reports",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

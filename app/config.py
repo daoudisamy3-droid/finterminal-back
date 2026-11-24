@@ -1011,6 +1011,10 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # (`proxy_contest_checks.checked_on`), jamais sur un dépôt : aucun titre
     # suivi n'en a reçu en trois ans (R42-0, C4). Même invariant : 5 < 7 < 10.
     "proxy_contests": 10,
+    # Communiqués 6-K (R45-1a) : job HEBDOMADAIRE (`0 5 * * 2`). Le seuil porte
+    # sur le jour de la VÉRIFICATION (`foreign_report_checks.checked_on`) : un
+    # titre américain ne dépose aucun 6-K. Même invariant : 5 < 7 < 10.
+    "foreign_reports": 10,
 }
 
 if FMP_API_KEY is None:

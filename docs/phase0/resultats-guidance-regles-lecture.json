@@ -1,0 +1,507 @@
+{
+ "protocol": "docs/phase0/resultats-guidance-regles.md §3",
+ "read_on": "2026-11-24",
+ "windows": {
+  "CRWD|2026-11-23|crwd-20261123xex991.htm": {
+   "start_ok": true,
+   "end": 47
+  },
+  "CRWD|2026-08-26|crwd-20260826xex991.htm": {
+   "start_ok": true,
+   "end": 45
+  },
+  "CRWD|2026-06-03|crwd-20260603xex991.htm": {
+   "start_ok": true,
+   "end": 55
+  },
+  "CRWD|2026-03-03|crwd-20260303xex991.htm": {
+   "start_ok": true,
+   "end": 56
+  },
+  "NAVN|2026-09-09|exhibit991-earningspressre.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (« Raises Fiscal Year 2027 Outlook », rang 3) ; la vraie section est au rang 32, « Financial Outlook: »"
+  },
+  "NAVN|2026-06-10|exhibit991-earningspressre.htm": {
+   "start_ok": true,
+   "end": 38
+  },
+  "NAVN|2026-03-25|navnq4fy26earningspressrel.htm": {
+   "start_ok": true,
+   "end": 58
+  },
+  "NAVN|2025-12-15|earningspressreleaseq3fy26.htm": {
+   "start_ok": true,
+   "end": 42
+  },
+  "RGLD|2026-11-04|rgld-20261104xexx991.htm": {
+   "start_ok": true,
+   "end": 49,
+   "note": "les deux renvois (* et **) sous le tableau de prévision en font partie"
+  },
+  "RGLD|2026-08-05|rgld-20260805xexx991.htm": {
+   "start_ok": true,
+   "end": 51
+  },
+  "ADI|2026-11-24|adiq426exhibit991.htm": {
+   "start_ok": true,
+   "end": 44,
+   "note": "le dividende déclaré suit sous son propre titre « Dividend Payment »"
+  },
+  "ADI|2026-08-19|adi3q26exhibit991earnings.htm": {
+   "start_ok": true,
+   "end": 43
+  },
+  "ADI|2026-05-20|adi2q26exhibit991earnings.htm": {
+   "start_ok": true,
+   "end": 43
+  },
+  "ADI|2026-02-18|adi1q26exhibit991earnings.htm": {
+   "start_ok": true,
+   "end": 44
+  },
+  "MATX|2026-11-04|matx-ex99d1.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (titre en capitales du communiqué, rang 7) ; la prévision est sous « Third Quarter 2026 Discussion and Outlook for 2026 » (rang 17), mêlée au commentaire des résultats"
+  },
+  "MATX|2026-11-04|matx-ex99d2.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "diaporama : titre d'une page, suivi de graduations de graphiques ; aucune prévision lisible dans la fenêtre"
+  },
+  "MATX|2026-08-03|matx-20260803xex99d1.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (titre en capitales, rang 7) ; prévision sous « Second Quarter 2026 Discussion and Outlook for 2026 » (rang 18)"
+  },
+  "MATX|2026-08-03|matx-20260803xex99d2.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "diaporama : titre d'une page, suivi de graduations de graphiques"
+  },
+  "MATX|2026-05-04|matx-20260504xex99d1.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (« Raises full year outlook », rang 13) ; prévision sous « First Quarter 2026 Discussion and Outlook for 2026 » (rang 17)"
+  },
+  "MATX|2026-05-04|matx-20260504xex99d2.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "diaporama : titre d'une page, suivi de graduations de graphiques"
+  },
+  "ACIW|2026-11-05|aciw-20261105_exx991.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (2e ligne du titre, rang 2) ; la vraie section est au rang 32, « RAISING 2026 ADJUSTED EBITDA GUIDANCE »"
+  },
+  "ACIW|2026-08-06|aciw-20260806_exx991.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (rang 2) ; vraie section au rang 31, « RAISING 2026 GUIDANCE »"
+  },
+  "ACIW|2026-05-07|aciw-20260507_exx991.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "titre du communiqué ou puce du chapeau, pas le titre de la section qui donne la prévision (rang 2) ; vraie section au rang 26, « RAISING 2026 GUIDANCE »"
+  },
+  "ACIW|2026-02-26|aciw-20260226_ex991.htm": {
+   "start_ok": true,
+   "end": 21,
+   "note": "la phrase « ACI expects to allocate 50% to 60% of cash flow … toward share repurchases » (rang 20) est une prévision d'allocation énoncée sous le titre : elle appartient à la section"
+  },
+  "IRTC|2026-11-05|irtcq32026ex991pressrelease.htm": {
+   "start_ok": true,
+   "end": 26
+  },
+  "IRTC|2026-08-06|irtcq22026ex991pressrelease.htm": {
+   "start_ok": true,
+   "end": 26
+  },
+  "IRTC|2026-04-30|irtcq12026ex991pressrelease.htm": {
+   "start_ok": true,
+   "end": 23
+  },
+  "IRTC|2026-02-19|irtcq42025ex991pressrelease.htm": {
+   "start_ok": true,
+   "end": 34
+  }
+ },
+ "signatures": {
+  "c5196ff1ef": {
+   "recon": false,
+   "note": "table de prévision (CRWD), aucun pont"
+  },
+  "31ae590061": {
+   "recon": false,
+   "note": "répartition d'un ajustement par ligne de charges, pas un pont"
+  },
+  "20f17b3108": {
+   "recon": true
+  },
+  "1b41bf2ed3": {
+   "recon": true
+  },
+  "a844ca37da": {
+   "recon": true
+  },
+  "3e48b4793f": {
+   "recon": true
+  },
+  "5eb9b22bf9": {
+   "recon": false,
+   "note": "idem"
+  },
+  "e5e929b41b": {
+   "recon": true
+  },
+  "f61d8f31b2": {
+   "recon": true
+  },
+  "4db38cf9a4": {
+   "recon": true
+  },
+  "48634f0529": {
+   "recon": true
+  },
+  "34369052df": {
+   "recon": false,
+   "note": "idem"
+  },
+  "92d446ef19": {
+   "recon": true
+  },
+  "f75f4fa7b3": {
+   "recon": true
+  },
+  "5e60f50ac3": {
+   "recon": true
+  },
+  "eb25d06497": {
+   "recon": true
+  },
+  "08c98a1971": {
+   "recon": false,
+   "note": "idem"
+  },
+  "4209c71808": {
+   "recon": true
+  },
+  "6fe97c76c9": {
+   "recon": true
+  },
+  "63f714a1a7": {
+   "recon": true
+  },
+  "fd389811d0": {
+   "recon": true
+  },
+  "237e7e9184": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "be3f9d1f03": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "7ed8443823": {
+   "recon": true
+  },
+  "e67ca65408": {
+   "recon": true
+  },
+  "3b7e4b9131": {
+   "recon": true
+  },
+  "3c10984d42": {
+   "recon": true
+  },
+  "9386a5d73f": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "b20098e338": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "2eeba6d10c": {
+   "recon": true
+  },
+  "f9902b4927": {
+   "recon": true
+  },
+  "213a6083a2": {
+   "recon": true
+  },
+  "57b316a796": {
+   "recon": true
+  },
+  "77cb6bdf27": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "7435044425": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "ba6646786d": {
+   "recon": true
+  },
+  "f717b75e6d": {
+   "recon": true
+  },
+  "c0c634074a": {
+   "recon": true
+  },
+  "f4d8468104": {
+   "recon": true
+  },
+  "2802409866": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "0cb66979de": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "48a021b059": {
+   "recon": true
+  },
+  "2b27f6c63f": {
+   "recon": true
+  },
+  "e715cfedfb": {
+   "recon": true
+  },
+  "c44247b60e": {
+   "recon": true
+  },
+  "3723944d16": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "5295ebaeb4": {
+   "recon": true
+  },
+  "3c564dedef": {
+   "recon": true
+  },
+  "f62f68963e": {
+   "recon": true
+  },
+  "f66ba69755": {
+   "recon": true
+  },
+  "beb81029fe": {
+   "recon": false,
+   "note": "compte de résultat"
+  },
+  "99b1074b20": {
+   "recon": true
+  },
+  "8fa3232a91": {
+   "recon": true
+  },
+  "dbea7a6373": {
+   "recon": true
+  },
+  "32e1261307": {
+   "recon": false,
+   "note": "faits saillants, publié et ajusté côte à côte"
+  },
+  "78add1d54e": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "edde1913c7": {
+   "recon": true
+  },
+  "bc896c1d4a": {
+   "recon": true
+  },
+  "9b3913c6e1": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "f18c24d971": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "cdde4b5379": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "2c8c6730b5": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "e55835eecc": {
+   "recon": true
+  },
+  "a5c2e3119c": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "5cf545b76c": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "fda60d5273": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "7dab16ebe4": {
+   "recon": true
+  },
+  "d2f4ea2f20": {
+   "recon": true
+  },
+  "5248952448": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "a6f2a1ebe9": {
+   "recon": true
+  },
+  "ede4a9a4cc": {
+   "recon": false,
+   "note": "tableau des flux"
+  },
+  "bc9b382581": {
+   "recon": true
+  },
+  "9ea9ddf9dd": {
+   "recon": true
+  },
+  "c4a55fdd3b": {
+   "recon": true
+  },
+  "d7843426af": {
+   "recon": true
+  },
+  "278f2ee86d": {
+   "recon": true
+  },
+  "0e181a3794": {
+   "recon": true
+  },
+  "85c0fada45": {
+   "recon": true
+  },
+  "ea85452d06": {
+   "recon": true
+  },
+  "a4cbb684e9": {
+   "recon": true
+  },
+  "a942378b18": {
+   "recon": true
+  },
+  "2a9d480fda": {
+   "recon": true
+  },
+  "b1b0b36db3": {
+   "recon": false,
+   "note": "données choisies (résultat, flux, mesures non-GAAP en liste)"
+  },
+  "d73cea241c": {
+   "recon": true
+  },
+  "6c4a52a0af": {
+   "recon": true
+  },
+  "d96f8e1c57": {
+   "recon": true
+  },
+  "4d2728e3c8": {
+   "recon": true,
+   "note": "réconciliation lue à l'envers (marge non-GAAP → résultat d'exploitation GAAP) : c'est un pont, donc recon"
+  },
+  "d5f8b60f97": {
+   "recon": false,
+   "note": "données choisies"
+  },
+  "8a4d96f367": {
+   "recon": true
+  },
+  "20c2ee4766": {
+   "recon": true
+  },
+  "db46fdb94c": {
+   "recon": true
+  },
+  "789c67b9e0": {
+   "recon": true,
+   "note": "réconciliation lue à l'envers (marge non-GAAP → résultat d'exploitation GAAP) : c'est un pont, donc recon"
+  },
+  "49cc43c0e0": {
+   "recon": false,
+   "note": "données choisies"
+  },
+  "a9b6dde675": {
+   "recon": true
+  },
+  "311a25e06a": {
+   "recon": true
+  },
+  "089d80a8fb": {
+   "recon": true
+  },
+  "fcdac4bf9f": {
+   "recon": true,
+   "note": "réconciliation lue à l'envers (marge non-GAAP → résultat d'exploitation GAAP) : c'est un pont, donc recon"
+  },
+  "9d1c07ebf8": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "ca0a9fc190": {
+   "recon": false,
+   "note": "données choisies"
+  },
+  "a4edd3391b": {
+   "recon": true
+  },
+  "7801cbff67": {
+   "recon": true
+  },
+  "ced60deda7": {
+   "recon": true
+  },
+  "d72ed66445": {
+   "recon": true
+  },
+  "82627c6e41": {
+   "recon": true,
+   "note": "réconciliation lue à l'envers (marge non-GAAP → résultat d'exploitation GAAP) : c'est un pont, donc recon"
+  },
+  "faa4c4bdc5": {
+   "recon": true
+  },
+  "276acf4864": {
+   "recon": true
+  },
+  "b3201a4f41": {
+   "recon": true
+  },
+  "1b6fece15d": {
+   "recon": true
+  },
+  "0d26d018b7": {
+   "recon": true
+  },
+  "ef8e27ffa1": {
+   "recon": true
+  },
+  "6b1ae62f1b": {
+   "recon": true
+  },
+  "2f9285f61c": {
+   "recon": true
+  },
+  "4378d3ac12": {
+   "recon": true
+  }
+ }
+}

@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 23:45 UTC — pilote local (Sonnet) : 12-1 débloqué et livré, F17 passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:29 UTC), posé à 23:33 UTC. `#563` ouverte et verte (non fusionnée), aucun ticket `arbitrage` ouvert ; `front#164` (F17) fusionnée à 23:29 UTC.
+- **Trouvé** : 12-1 restait `BLOQUÉ` sur un formulaire que Daoudi devait déposer (`#249`), alors que le contact SEC posé le 22/11 permet au pilote de le lire. Téléchargé : HTTP 200.
+- **Fait** (dans `#563`) : formulaire 8-K déposé avec empreinte, 33 rubriques transcrites, 24 événements, test qui relit le PDF ; F17 `LIVRÉ` ; ligne 12-2 ajoutée.
+- **Relevé** (`/health`) : `fails_to_deliver`, `presented_statements`, `revenue_segments` toujours sans ligne ; `exclusions` : dernier passage (21/11) en `failed`, liste servie du 21/11, non périmée.
+- **Suite** : 12-2 en Opus ; R40-2 après le passage du 25/11 05:00 UTC, si le service existe.
+
+## 2026-11-24 23:25 UTC — pilote local (Sonnet) : F4 livrée, F17 ouverte en front#164
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:42 UTC), posé à 23:05 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` fusionnée à 22:43 UTC.
+- **Étape** : aucune ligne back `PRÊT` faisable → front F17. Défaut reproduit dans Chromium (réponse figée, 1 280 à 1 440 px : « 15,82 % », « $ 131,87 » sur deux lignes) ; la légende de la matrice était déjà corrigée par `front#161`.
+- **Fait** : `front#164` ouverte (option `compact` du tableau ; après : aucune valeur coupée, aucune colonne rognée de 1 280 à 1 920 px ; build, 92 `check:*`, smoke 96/96 à 0). Cette PR : F4 et F4-f `LIVRÉ`.
+- **Suite** : F17 `LIVRÉ` après la fusion de `front#164` (ne pas la recoder : la ligne dit encore `PRÊT`) ; R40-2 après le 25/11 si le service existe.
+
 ## 2026-11-24 22:40 UTC — pilote local (Sonnet) : la file complétée, F17 repasse PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:30 UTC), posé à 22:31 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` (F4-f) ouverte à 22:30 UTC, `verifier` en cours.

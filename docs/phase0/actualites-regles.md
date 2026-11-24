@@ -157,4 +157,6 @@ SeekingAlpha 19, ChartMill 7, Fintel 1.
   déjà pour les alertes de dépôts (`docs/filing-alerts.md` §2) sans avoir
   déposé le texte officiel. `www.sec.gov` refuse en 403 un client qui ne
   déclare pas de contact, et on ne déguise pas le client : le formulaire se
-  dépose depuis un navigateur.
+  dépose depuis un navigateur. **Fait le 2026-11-24 (12-1)**, le contact
+  déclaré de `#339` ayant levé le refus : `docs/sources/sec-form-8-k.md`,
+  24 rubriques retenues comme événements.

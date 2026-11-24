@@ -88,7 +88,7 @@ volume seul, avec `basis: "volume_only"` (B.5).
 
 ## 5. Résultats
 
-Lu le 2026-11-24 à 09:18 UTC depuis le pilote
+Lu le 2026-11-24 à 08:18 UTC depuis le pilote
 (`.venv/Scripts/python -m scripts.measure_sections_10k --fetch`, code 0,
 15/15, edgartools 5.49.0). Gel : `sections-10k-brut.json` (1,87 Mo, les
 débuts de paragraphes 1A en sont l'essentiel) ; analyse : `sections-10k.json`.

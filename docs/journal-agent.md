@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 09:40 UTC — pilote local (Opus) : R47-0, les sections du 10-K mesurées
+## 2026-11-24 08:25 UTC — pilote local (Opus) : R47-0, les sections du 10-K mesurées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 08:10 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
 - **Étape** : dernière livrée = R35-1b (back) → front, aucune `F…` faisable (R42-3 après le 26/11) → back : **R47** (option B de `#414`), découpée en R47-0 / R47-0b / R47-1a / R47-1b / R47-2.

@@ -2398,3 +2398,55 @@ class ProxyContestFiling(Base):
     filers = Column(Text, nullable=False, default="[]")
     # L'émetteur est le seul déposant (sa propre circulaire de contestation).
     by_issuer = Column(Boolean, nullable=False)
+
+
+class ForeignReportCheck(Base):
+    """Un titre suivi dont l'index SEC des 6-K a été relu (R45-1a).
+
+    Écrit par `scripts/refresh_foreign_reports.py`, avec les 6-K du titre dans
+    `foreign_reports`, en une transaction. Une ligne ici et aucun 6-K = « aucun
+    6-K déposé depuis `window_start` » (un émetteur américain n'en dépose
+    pas) ; un titre absent de cette table n'a pas été lu.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "foreign_report_checks"
+
+    symbol = Column(String, primary_key=True)
+    cik = Column(Integer, nullable=False)
+    # LE JOUR DE LA VÉRIFICATION, colonne lue par `/health` : un titre sans 6-K
+    # n'écrit aucune ligne de dépôt et ne doit pas paraître périmé.
+    checked_on = Column(Date, nullable=False, index=True)
+    read_on = Column(Date, nullable=False)  # le dernier jour où une page d'index a été lue
+    # 365 jours, la fenêtre de R45-0 (C1, C4). Plus tard si `filings.recent`
+    # ne remonte pas jusque-là et que les pages d'archive manquent : la fenêtre
+    # servie est celle qui a été LUE, jamais celle qu'on aurait voulue.
+    window_start = Column(Date, nullable=False)
+
+
+class ForeignReport(Base):
+    """Un 6-K (ou 6-K/A) d'un titre suivi, tel que l'index SEC le publie (R45-1a).
+
+    **Aucun sujet** : la Phase 0 (R45-0c, D2c 17 justes sur 30) a montré
+    qu'aucune règle de forme ne retrouve le titre d'un communiqué ; le document
+    n'est pas lu. Aucun classement (ni « résultats », ni « gouvernance »).
+    """
+
+    __tablename__ = "foreign_reports"
+
+    symbol = Column(String, primary_key=True)
+    accession_no = Column(String, primary_key=True)
+    form = Column(String, nullable=False)  # `6-K` ou `6-K/A`
+    filing_date = Column(Date, nullable=False)
+    primary_document = Column(String, nullable=True)
+    # Telle que publiée ; ne nomme jamais le sujet (R45-0 C2a : 0 sur 324, elle
+    # vaut « 6-K », « FORM 6-K » ou « REPORT OF FOREIGN PRIVATE ISSUER »).
+    primary_doc_description = Column(String, nullable=True)
+    # JSON : `[{"seq": "2", "description": "EX-99.1", "document": "…", "type": "EX-99.1"}]`,
+    # le tableau des documents de la page d'index, dans son ordre, SANS la
+    # ligne « Complete submission text file » qu'EDGAR ajoute sans `Seq`, et
+    # sans les images : 2 006 lignes `GRAPHIC` sur 2 206 chez RIO (gel R45-0),
+    # toutes décrites « GRAPHIC », 194 Ko sur un an avec elles, 18 Ko sans.
+    documents = Column(Text, nullable=False, default="[]")
+    graphics = Column(Integer, nullable=False)  # leur nombre, compté et non listé

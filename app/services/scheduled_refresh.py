@@ -821,6 +821,41 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, les communiqués des émetteurs étrangers -----------------
+    "foreign_reports": Job(
+        name="foreign_reports",
+        dataset="foreign_reports",
+        steps=(("scripts.refresh_foreign_reports",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 2",
+        declared_on=date(2026, 11, 24),
+        lock_key=_LOCK_BASE + 15,
+        purpose=(
+            "Les 6-K de chaque titre suivi sur 365 jours, avec le tableau des "
+            "documents de leur page d'index tel que publié (R45-1a). Hors "
+            "route : 0,298 s par page d'index × 74 6-K chez NVO = 22 s (R45-0 C3)."
+        ),
+        notes=(
+            "**Hebdomadaire** : un 6-K est un communiqué déjà publié ailleurs "
+            "(bourse d'origine) ; une semaine de retard au plus. Seul un numéro "
+            "d'accès jamais lu coûte une page d'index ; un titre dont l'index "
+            "n'a pas changé n'en relit aucune, seul `checked_on` avance.",
+            "Mardi 05:00 UTC : aucun autre job de la grille ne déclenche à "
+            "cette minute sur deux ans (vérifié par un test), et "
+            "`cron-watchdog` (06:00) passe après.",
+            "**Un titre se remplace entier ou pas du tout** : une page "
+            "illisible après une relecture laisse ses lignes d'avant, son âge "
+            "monte et le job sort en 1. Les 7 pages en 404 du gel R45-0 "
+            "rendaient 200 le jour même vers 04:40 UTC : un 404 n'est pas une "
+            "absence publiée.",
+            "Aucun sujet, aucun classement : la règle d'extraction a échoué "
+            "deux fois (R45-0b 13/30, R45-0c 17/30), le document n'est pas lu.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

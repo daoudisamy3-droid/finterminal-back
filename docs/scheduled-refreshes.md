@@ -119,6 +119,7 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
 | `fails_to_deliver` | `fails_to_deliver` | `0 5 * * 3` | deux fichiers SEC par mois, sans date garantie : une semaine de retard au plus ; rien de neuf = une page lue | Railway |
 | `proxy_contests` | `proxy_contests` | `0 5 * * 4` | une course dure des semaines entre le premier dépôt et l'assemblée : une semaine de retard au plus ; seul un dépôt jamais vu coûte un en-tête | Railway |
+| `foreign_reports` | `foreign_reports` | `0 5 * * 2` | un 6-K reprend un communiqué déjà publié sur la place d'origine : une semaine de retard au plus ; seul un 6-K jamais vu coûte une page d'index | Railway |
 
 **`universe` REFUSE d'écrire tant que `universe.isin` n'existe pas en base**,
 depuis le lot 2 bis de la liste d'exclusion (2026-11-01). Le job sort en code 2
@@ -570,6 +571,32 @@ jours sur `checked_on`.
 **Tant que le service n'existe pas, le surveillant le dira** : au premier
 jeudi 05:00 UTC passé sans exécution (le 2026-11-26), `/health` sert
 `expected_run_observed: false` sur `proxy_contests` et `cron-watchdog` sort
+en 1.
+
+### c decies. Le service HEBDOMADAIRE des communiqués 6-K — `cron-foreign-reports`
+
+Ajouté par `feat/r45-1a-communiques-6k-jeu` (R45-1a ; décision :
+`docs/phase0/communiques-6k.md` §5 C3 et §9). **À créer après la fusion**,
+même procédure que **c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-foreign-reports` | `python -m scripts.scheduled_refresh --job foreign_reports` | `0 5 * * 2` |
+
+**Variables du service** : `DATABASE_URL` comme les autres crons, **et
+`EDGAR_IDENTITY`** (référence à la variable de `finterminal-back`) — sans
+contact déclaré la SEC refuse, et le job sort en 2 sans rien lire. Aucun
+`ALTER TABLE` : `foreign_report_checks` et `foreign_reports` sont neuves.
+
+**Mardi 05:00 UTC** : aucun autre job de la grille à cette minute sur deux
+ans (vérifié par un test). Mesuré depuis le poste le 2026-11-24 sur la vraie
+SEC : premier passage **27 s** pour RIO, NVO, TTAM et VOXR (140 pages
+d'index), passage suivant sans 6-K neuf **0,8 s**. Seuil d'âge : 10 jours sur
+`checked_on`.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+mardi 05:00 UTC passé sans exécution (le 2026-12-01), `/health` sert
+`expected_run_observed: false` sur `foreign_reports` et `cron-watchdog` sort
 en 1.
 
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre

@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 00:55 UTC — pilote local (Opus) : R42-1a, la circulaire servie
+## 2026-11-24 00:20 UTC — pilote local (Opus) : R42-1a, la circulaire servie
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 00:05 UTC. Aucune PR ouverte ; `#519` sans réponse.
 - **Étape** : dernière livrée = R42-0 (back) ; aucune `F…` `PRÊT`, R34-2 vérifiée au MCP (`ticker_presented_statements('EOG')` : `not_in_dataset`, jeu vide jusqu'au 2026-11-29) → back : **R42-1a**.

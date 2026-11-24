@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 21:20 UTC — pilote local (Sonnet) : F4-e passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:10 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `front#161` (F4-e) fusionnée à 20:43 UTC.
+- **Fait** : cette PR — F4-e `LIVRÉ` `front#161` (ECharts 6.1.0, légende corrigée, morceau de 510,78 Ko à la demande ; build 0, 91 `check:*` à 0, smoke 96/96 d'après la PR front).
+- **Suite** : front F4-d (listes virtualisées), puis F4-f ; aucune ligne back `PRÊT` faisable (R34-2 après le 29/11, R35-2 après le 30/11).
+
 ## 2026-11-24 20:50 UTC — pilote local (Opus) : F4-c passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide, retiré à 20:40 UTC), posé à 20:41 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#160` (F4-c) fusionnée à 20:37 UTC ; `front#161` (F4-e) ouverte à 20:36 UTC, `verifier` en cours.

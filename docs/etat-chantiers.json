@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-24 03:10 UTC",
-      "reveil_precedent": "2026-11-24 03:10 UTC (pilote local, Opus) — R43-0, les votes en assemblée mesurés (#529) ; #527 fermée en doublon de #528",
+      "mis_a_jour": "2026-11-24 02:00 UTC",
+      "reveil_precedent": "2026-11-24 02:00 UTC (pilote local, Opus) — R43-0, les votes en assemblée mesurés (#529) ; #527 fermée en doublon de #528",
       "reveil_prochain": "Front (alternance) : R42-3 après le jeudi 2026-11-26 ; R34-2 après le 2026-11-29 ; sinon back : R43-1, R45, R47, R52 ; R35 selon #519",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -340,6 +340,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-24 02:00 UTC", "etape": "Pilote local (Opus) : R43-0, les votes en assemblée mesurés (#529)", "resultat": "Vérifié sur les vrais dépôts de la SEC : les votes des actionnaires (pour, contre, abstentions) se lisent chiffre par chiffre pour 10 sociétés américaines sur 11, et aux trois quarts pour Reliance (RS), qui écrit trois votes en phrases. Chez EOG, 96,58 % pour la rémunération des dirigeants le 20 mai 2026. Rien à l'écran encore : R43-1 (servi) puis R43-2 (affiché). #527 fermée en doublon de #528.", "suite": "Back R43-1 ; front R42-3 après le 26/11, R34-2 après le 29/11 ; R35 selon #519." },
     { "date": "2026-11-24 02:30 UTC", "etape": "Pilote local (Sonnet) : R42-1c, courses aux procurations servies (#528)", "resultat": "La fiche d'une action américaine saura dire si quelqu'un a déposé à la SEC un formulaire de bataille de procurations contre la société sur trois ans, et qui : 122 dépôts chez Disney, 51 chez Phillips 66, aucun chez EOG, avec la date de la dernière vérification. Rien n'est encore écrit en production : premier relevé le jeudi 26/11 à 05h UTC.", "suite": "Front R42-3 après le 26/11 ; R34-2 après le 29/11 ; sinon back R43, R45, R47, R52 ; R35 selon #519." },
     { "date": "2026-11-24 02:00 UTC", "etape": "Pilote local (Sonnet) : R42-2 noté livré (front#155)", "resultat": "La fiche d'une action américaine montre maintenant ce que la société déclare sur la politique de trading de ses dirigeants et sur les options données près d'une annonce importante : chez TransMedics (TMDX), cinq dirigeants en ont reçu les 24 et 25/02/2025. Page : /actions/TMDX/detention/gouvernance.", "suite": "Back (alternance) : R42-1c (les courses aux procurations dans la gouvernance servie) ; R34-2 après le 2026-11-29 ; R35 selon #519." },
     { "date": "2026-11-24 01:40 UTC", "etape": "Pilote local (Opus) : R42-1b, courses aux procurations — le jeu", "resultat": "Chaque jeudi, FinTerminal relit à la SEC les formulaires de bataille de procurations qui visent tes titres suivis (trois ans), avec qui les a déposés. Rejoué sur la vraie SEC : aucun de tes titres n'est visé ; Disney 122 dépôts, Phillips 66 51. Rien à l'écran : servi au chantier R42-1c, affiché au R42-3. À faire par Daoudi : créer le service cron-proxy-contests.", "suite": "Front : R42-2 (front#155) ; back : R42-1c ; R35 selon #519" },

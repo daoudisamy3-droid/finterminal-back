@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 03:10 UTC — pilote local (Opus) : R43-0, les votes en assemblée mesurés
+## 2026-11-24 02:00 UTC — pilote local (Opus) : R43-0, les votes en assemblée mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:48 UTC. `#527` (R42-2 noté livré) `dirty` et en doublon : `#528`, tirée de sa branche, l'a emportée dans son squash → fermée avec un commentaire. `#519` sans réponse.
 - **Étape** : dernière livrée = R42-1c (back) → front, mais aucune `F…` `PRÊT`, R34-2 et R42-3 attendent leur jeu → back : **R43**, découpée en R43-0 / R43-1 / R43-2.

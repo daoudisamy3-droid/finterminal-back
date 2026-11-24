@@ -92,7 +92,7 @@ pas de seuil d'alerte. Un pourcentage n'est servi que s'il est publié.
 ## 5. Ce qui sort de la mesure
 
 Écrit sous ce protocole, après la lecture, sans le retoucher. Lu le 2026-11-24
-entre 02:30 et 02:55 UTC depuis le pilote (`--fetch`, code 0, 15/15 titres
+entre 01:50 et 01:55 UTC depuis le pilote (gel final : `read_at` 01:55:01) (`--fetch`, code 0, 15/15 titres
 lus), `python -m scripts.measure_votes_assemblee` pour rejouer l'analyse.
 
 **Sous l'analyseur poussé avec le protocole (`fcfb840`), C3 échouait : 89/98.**

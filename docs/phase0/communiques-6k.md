@@ -301,3 +301,79 @@ description), **écrite et poussée avant**, et jugée sur un **autre
 échantillon** — les rangs 4 à 6 de chaque émetteur — pour ne pas juger la règle
 sur les cas qui l'ont dictée. Même seuil, 27 sur 30. Si R45-0c échoue encore,
 R45-1 sert date, forme et lien, et le sujet `null` avec sa raison.
+
+## 8. R45-0c — la règle amendée, écrite avant d'être jugée
+
+Écrite et poussée le 2026-11-24 (pilote local, réveil de 04:19 UTC) **avant**
+d'appliquer la règle et avant de lire les rangs 4 à 6 du gel. Seuls les cas du
+§7 (rangs 1 à 3) ont servi à l'écrire. **Aucune lecture réseau** : la règle se
+rejoue sur `communiques-6k-sujet-brut.json` tel que figé à R45-0b
+(`python -m scripts.measure_communiques_6k_sujet --rule c`).
+
+**La règle amendée**, appliquée dans cet ordre (ce qui n'est pas dit reste
+comme au §6) :
+
+1. **L'enveloppe, une seule fois (défaut d).** En tête, consommer **au plus
+   une** ligne de chaque sorte, **dans cet ordre** et chacune facultative : le
+   type du document (`EX-99.1`, `6-K`…), un nombre seul (le rang), le nom du
+   fichier, puis la description de l'index — **celle-ci seulement si l'une des
+   trois précédentes a été consommée** (sinon c'est un titre qui ressemble à la
+   description, pas une enveloppe). L'étape s'arrête à la première ligne qui
+   n'est pas la sorte attendue.
+2. **La page de garde** : comme au §6 (coupe après la dernière « Form 40-F »
+   des 80 premières lignes, sans pièce 99 seulement).
+3. **Les formules qu'on passe partout (défaut c)**, en plus de celles du §6 :
+   une ligne qui commence par `If "Yes" is marked` (guillemets droits ou
+   typographiques) ou qui contient `12g3-2(b)`. Et **un arrêt** : une ligne qui
+   vaut `SIGNATURE` ou `SIGNATURES`, ou qui commence par `Pursuant to the
+   requirements of the Securities Exchange Act`, arrête la recherche — sujet
+   `null`, raison `signature_reached` (le communiqué est dans une autre pièce,
+   que ce gel ne porte pas).
+4. **Les mentions** : comme au §6, plus le préfixe `Notice to <SIGLE>` en tête
+   d'une ligne qui continue (sigle de 2 à 5 majuscules, éventuellement
+   `ASX/LSE`), retiré comme une mention de pièce (défaut b).
+5. **La première ligne parlante** (§3, inchangé) est le début du sujet.
+6. **Les lignes de titre jointes (défaut a).** Vers l'arrière : si la ligne
+   retenue immédiatement avant, non passée aux étapes 1 à 4, n'est faite que
+   de mots du nom de la société (« Novo »), elle est jointe devant. Vers
+   l'avant, au plus deux fois : tant que la ligne retenue ne finit pas par
+   `.`, `!`, `?` ou `:`, la ligne suivante est jointe si elle commence par une
+   minuscule, par `&`, ou par l'un des mots `and`, `or`, `of`, `for`, `to`,
+   `in`, `on`, `with`, `at`, `by`, `from` (casse indifférente). Jointure par
+   une espace.
+7. **La coupe avant la première date (défaut b).** Une date au format
+   « 14 October 2026 » ou « October 14, 2026 » (mois en toutes lettres, en
+   anglais) **suivie d'autre texte** : le sujet est coupé juste avant, et la
+   ponctuation pendante (` ,;:-–—`) retirée. Une date en fin de sujet reste
+   (« … Meeting on 5 May 2026 ») ; une date en chiffres n'est jamais coupée.
+   Si la coupe laisse moins de deux mots parlants, elle est annulée.
+8. Puis, comme au §6 : première fin de phrase, 200 caractères au plus sur une
+   fin de mot (`truncated`).
+9. Aucune ligne parlante dans les 150 lignes : `null`, raison
+   `no_telling_line`.
+
+Le défaut e (en-têtes de formulaire belges de TTAM, nom de gabarit de TSM)
+**n'est pas repris** : aucune règle de forme ne le sépare d'un titre sans
+liste d'émetteurs, et une liste par émetteur ne se généralise pas. Il comptera
+faux s'il retombe dans l'échantillon.
+
+**Critères, fixés avant :**
+
+- **D2c — le sujet rendu est le bon, sur un autre échantillon.** Contrôle à la
+  main, sur le gel, des **rangs 4, 5 et 6** (dans l'ordre du gel, le plus
+  récent en tête) de chaque émetteur du panel : 30 cas, tous les émetteurs ont
+  au moins 7 documents lus. Même jugement qu'au §6 (titre ou première phrase
+  donnés par l'émetteur ; ni date, ni adresse, ni formule, ni ligne de
+  tableau). **Un partiel compte faux, un `null` compte faux. Passe à 27 sur
+  30.** Chaque cas est écrit avec la phrase rendue et la ligne attendue.
+- **D2r — les rangs 1 à 3 rejoués**, sans seuil : rendus pour voir ce que les
+  amendements reprennent, mais ce n'est **pas** une preuve (ils les ont
+  dictés).
+- **D1c, D4c** : part des sujets non `null` par émetteur, et nombre de coupes à
+  200, rendus sans seuil ; les `null` sont comptés par raison.
+
+**Ce que décide le résultat.** D2c passe : R45-1 sert le sujet par cette
+règle, telle quelle, sans retouche entre la mesure et le code. D2c échoue :
+**on n'amende plus** (une troisième règle se jugerait sur un échantillon déjà
+vu) — R45-1 sert la date, la forme et le lien du 6-K, et le sujet reste `null`
+avec la raison `subject_not_extracted`.

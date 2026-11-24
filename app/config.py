@@ -414,6 +414,10 @@ CACHE_TTL: dict[str, int] = {
     # N-PORT ne change qu'au trimestre : sept rapports au 2026-08-31, déposés
     # du 21 au 26/10 (`docs/phase0/fonds-islamiques.md` §4) ; un jour suffit.
     "islamic_funds": 86400,
+    # Frais et rendements des fonds halal US réduits par classe (R52-1). Le
+    # N-CSR ne change qu'à l'exercice (rapports à 177 et 359 jours le
+    # 2026-11-24, `docs/phase0/etf-halal-frais.md` §4) ; un jour suffit.
+    "halal_etf_costs": 86400,
     "analyst_grades": 43200,
     # Familles analystes servies par yfinance (chantier analysts-yfinance,
     # 2026-09-16). Aucune sous `fundamentals` : ses 7 jours sont précisément ce

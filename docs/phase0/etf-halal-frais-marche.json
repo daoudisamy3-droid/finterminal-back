@@ -1,0 +1,17 @@
+{
+ "read_at": "2026-11-24",
+ "how": "MCP FinTerminal ticker_ohlcv(symbol, period, timeframe='1month'), source yfinance, adjustment_rule source_adj_close ; cloture de la bougie mensuelle qui PRECEDE le debut de la periode publiee (dernier jour de bourse avant `start`) et de celle qui contient sa fin. Champs recopies des reponses, rien d'arrondi.",
+ "classes": {
+  "SPUS": {"call": "period=3y", "start": "2024-12-01", "end": "2025-11-30", "bar_start": "2024-11-01", "close_start": 42.43040466308594, "bar_end": "2025-11-01", "close_end": 51.03805923461914},
+  "HLAL": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 50.73191452026367, "bar_end": "2026-05-01", "close_end": 73.02632141113281},
+  "UMMA": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 25.10547637939453, "bar_end": "2026-05-01", "close_end": 38.16512680053711},
+  "AMAGX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 79.0, "bar_end": "2026-05-01", "close_end": 107.73999786376953},
+  "AMIGX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 79.48579406738281, "bar_end": "2026-05-01", "close_end": 108.66000366210938},
+  "AMANX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 63.09455871582031, "bar_end": "2026-05-01", "close_end": 77.62999725341797},
+  "AMINX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 62.010189056396484, "bar_end": "2026-05-01", "close_end": 76.4800033569336},
+  "AMDWX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 12.685404777526855, "bar_end": "2026-05-01", "close_end": 19.399999618530273},
+  "AMIDX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 12.712441444396973, "bar_end": "2026-05-01", "close_end": 19.489999771118164},
+  "AMAPX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 9.251039505004883, "bar_end": "2026-05-01", "close_end": 9.636268615722656},
+  "AMIPX": {"call": "period=2y", "start": "2025-06-01", "end": "2026-05-31", "bar_start": "2025-05-01", "close_start": 9.258607864379883, "bar_end": "2026-05-01", "close_end": 9.666186332702637}
+ }
+}

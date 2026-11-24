@@ -31,6 +31,7 @@ from app.routes.fails_to_deliver import router as fails_to_deliver_router
 from app.routes.fund import router as fund_router
 from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
+from app.routes.halal_etf_costs import router as halal_etf_costs_router
 from app.routes.islamic_funds import router as islamic_funds_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
@@ -444,6 +445,10 @@ app.include_router(fails_to_deliver_router)
 # `/api/v1/portfolio/{something}`, il ne mangera pas la watchlist en
 # silence. Starlette résout dans l'ordre d'enregistrement.
 app.include_router(watchlist_router)
+# Même préfixe, chemin littéral (`/halal-etf-costs`) : les frais publiés des
+# fonds halal US (R52-1), qui ne lisent rien du portefeuille réel. Monté avant
+# `portfolio_router` pour la même raison que la watchlist.
+app.include_router(halal_etf_costs_router)
 app.include_router(portfolio_router)
 # Portefeuille FICTIF de l'équipe du fonds. Préfixe propre (`/api/v1/fund`)
 # et non un sous-chemin de `/api/v1/portfolio` : ce livre n'a jamais porté

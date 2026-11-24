@@ -591,7 +591,10 @@ def test_no_halal_write_route_exists_anywhere():
         if "halal" in getattr(r, "path", "")
     ]
 
-    assert halal_routes == [("/api/v1/ticker/{symbol}/halal", ["GET"])]
+    # `/portfolio/halal-etf-costs` (R52-1) : décidé, pas glissé — frais PUBLIÉS des fonds
+    # halal US lus sur la SEC, en GET seul ; il ne lit ni n'écrit le statut de l'utilisateur.
+    assert sorted(halal_routes) == [("/api/v1/portfolio/halal-etf-costs", ["GET"]),
+                                    ("/api/v1/ticker/{symbol}/halal", ["GET"])]
 
 
 def test_the_never_verified_payload_has_no_stray_field():

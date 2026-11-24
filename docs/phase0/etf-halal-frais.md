@@ -216,3 +216,29 @@ l'ordre du document seulement si ses périodes égalent celles de la classe,
 sinon `null` + `index_not_attributable` ; libellé de l'indice par la base
 d'étiquettes ; date du rapport et âge servis ; aucun classement ni « meilleur
 fonds ».
+
+## 5. R52-1 — le service livré, rejoué contre la SEC
+
+`.venv/Scripts/python -m scripts.measure_etf_halal_frais_service --fetch`
+(pilote local, 2026-11-24 vers 11:30 UTC, code 0) lance le vrai
+`read_snapshot` avec le vrai client EDGAR, sans cache, et recoupe chaque classe
+au tableau du §4 : **0 écart sur 11 classes** (frais, frais pour 10 000 $,
+1 an publié, 1 an de l'indice large). Gel : `etf-halal-frais-service.json`.
+
+- **La liste par série n'est pas lue** : `browse-edgar` a encore mis 23,3 s
+  une fois sur 21 lectures ce jour-là (HLAL), au-dessus des 15 s du client — la
+  panne de D26 en production. Le service part de l'index du trust
+  (`data.sec.gov/submissions`), puis lit les **en-têtes** de ses N-CSR du plus
+  récent au plus ancien (~10 Ko chacun) : l'en-tête dit les séries du dépôt et
+  nomme l'instance et la base d'étiquettes. SPUS est au **rang 19** chez Tidal
+  Trust I (24 N-CSR par an pour d'autres séries) : plafond à 40 en-têtes.
+- **Un par un et non par vagues** : le limiteur SEC du client sert ~6 requêtes
+  par seconde quoi qu'on lance ; des vagues de huit lisaient 40 en-têtes pour
+  24 utiles (7,3 s), un par un 24 (**4,6 s à froid**, 34 requêtes). Le résultat
+  réduit pèse **13,8 Ko** et se cache un jour.
+- **Libellés** : le libellé court (`terseLabel`) passe avant le standard, qui
+  chez Wahed porte « Broad Based Index:23C000213140-S&P 500 TR_ » ; servi
+  « S&P 500 TR ». Amana ne dépose **aucune** base d'étiquettes : `label: null`
+  avec `no_label_in_filing`, le membre XBRL servi tel quel. SPUS déclare
+  **deux** indices larges (S&P 500 Shariah Industry Exclusions et S&P 500 Total
+  Return) : les deux sont servis, aucun n'est choisi.

@@ -249,6 +249,36 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/benchmark")
 
     @server.tool()
+    async def portfolio_halal_etf_costs() -> dict[str, Any]:
+        """Frais et rendements PUBLIÉS des fonds halal US — JAMAIS UN CLASSEMENT.
+
+        Lus sur le dernier rapport annuel N-CSR de chaque classe (SEC, XBRL) :
+        SPUS (SP Funds), HLAL et UMMA (Wahed), et les huit classes Amana
+        (parts investisseur et institutionnelles, à frais différents). Ne lit
+        rien du portefeuille de l'utilisateur. Aucun paramètre.
+
+        Par classe (`funds`) : `expense_ratio_pct` EN POUR CENT (0,65 =
+        0,65 % de l'actif) — le frais CONSTATÉ sur l'exercice clos, PAS le
+        ratio du prospectus (non balisé, non servi) ; `expenses_paid_per_10k_usd`
+        (dollars payés sur 10 000 $ placés) ; `returns` par horizon (`1y`,
+        `5y`, `10y`, `other` = depuis le lancement, avec `start` et `end`) en
+        pour cent ; `broad_indexes`, l'indice LARGE que la règle impose à
+        côté, avec son `label` lu dans le dépôt (`null` chez Amana, qui n'en
+        dépose pas : `index_label_unavailable_reason`). L'indice n'est servi
+        que si ses périodes égalent celles de la classe, sinon vide avec
+        `index_not_attributable`. SPUS en déclare deux.
+
+        `period_end` = fin de l'exercice du rapport ; `age_days` le compte
+        jusqu'à aujourd'hui, `stale` au-delà de 495. Les rendements sont
+        PASSÉS. Deux fonds n'ont ni le même univers ni le même filtre charia :
+        aucun « meilleur » ne se déduit de ce bloc.
+
+        Enveloppe `{source, family, data}` ; `source: "sec_ncsr"`. ~14 Ko.
+        SEC muette : 503, jamais « frais absents ».
+        """
+        return await relay_get("/api/v1/portfolio/halal-etf-costs")
+
+    @server.tool()
     async def portfolio_performance() -> dict[str, Any]:
         """Performance HORS FLUX (TWR) et risque du portefeuille, contre ISDW.L.
 

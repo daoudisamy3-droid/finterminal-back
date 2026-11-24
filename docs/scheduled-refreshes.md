@@ -118,6 +118,7 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `fund_valuation` | `fund_valuation` | `30 23 * * 1-5` | la seule donnée du dépôt qu'on ne peut PAS reconstruire : la clôture servie demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir | Railway |
 | `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
 | `fails_to_deliver` | `fails_to_deliver` | `0 5 * * 3` | deux fichiers SEC par mois, sans date garantie : une semaine de retard au plus ; rien de neuf = une page lue | Railway |
+| `proxy_contests` | `proxy_contests` | `0 5 * * 4` | une course dure des semaines entre le premier dépôt et l'assemblée : une semaine de retard au plus ; seul un dépôt jamais vu coûte un en-tête | Railway |
 
 **`universe` REFUSE d'écrire tant que `universe.isin` n'existe pas en base**,
 depuis le lot 2 bis de la liste d'exclusion (2026-11-01). Le job sort en code 2
@@ -543,6 +544,32 @@ jours sur `checked_on`.
 **Tant que le service n'existe pas, le surveillant le dira** : au premier
 mercredi 05:00 UTC passé sans exécution (le 2026-11-25), `/health` sert
 `expected_run_observed: false` sur `fails_to_deliver` et `cron-watchdog` sort
+en 1.
+
+### c nonies. Le service HEBDOMADAIRE des courses aux procurations — `cron-proxy-contests`
+
+Ajouté par `feat/r42-1b-courses-procurations-jeu` (R42-1b ; décision :
+`docs/phase0/circulaire-gouvernance.md` §5.2, C4). **À créer après la
+fusion**, même procédure que **c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-proxy-contests` | `python -m scripts.scheduled_refresh --job proxy_contests` | `0 5 * * 4` |
+
+**Variables du service** : `DATABASE_URL` comme les autres crons, **et
+`EDGAR_IDENTITY`** (référence à la variable de `finterminal-back`) — sans
+contact déclaré la SEC refuse, et le job sort en 2 sans rien lire. Aucun
+`ALTER TABLE` : `proxy_contest_checks` et `proxy_contest_filings` sont neuves.
+
+**Jeudi 05:00 UTC** : aucun autre job de la grille à cette minute sur deux
+ans (vérifié par un test). Chaque passage lit l'index de chaque titre suivi
+(environ une seconde) ; il ne lit l'en-tête que des numéros d'accès jamais
+vus (84 s pour les 122 de DIS au premier passage, R42-0). Seuil d'âge : 10
+jours sur `checked_on`.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+jeudi 05:00 UTC passé sans exécution (le 2026-11-26), `/health` sert
+`expected_run_observed: false` sur `proxy_contests` et `cron-watchdog` sort
 en 1.
 
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre

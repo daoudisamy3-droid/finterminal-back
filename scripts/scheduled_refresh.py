@@ -98,6 +98,7 @@ from app.db.models import (
     FundValuation,
     MacroRegimeStress,
     PresentedStatements,
+    ProxyContestCheck,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -135,6 +136,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "macro_regime_stress": MacroRegimeStress.computed_on,
     "presented_statements": PresentedStatements.checked_on,
     "fails_to_deliver": FailsToDeliverFile.checked_on,
+    "proxy_contests": ProxyContestCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

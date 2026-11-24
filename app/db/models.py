@@ -2342,3 +2342,59 @@ class FailsToDeliver(Base):
     price = Column(Float, nullable=True)
     description = Column(String, nullable=True)
     period = Column(String, nullable=False, index=True)
+
+
+class ProxyContestCheck(Base):
+    """Un titre suivi dont l'index SEC a été relu pour les courses aux procurations (R42-1b).
+
+    Écrit par `scripts/refresh_proxy_contests.py`, avec les lignes du titre
+    dans `proxy_contest_filings`, en une transaction. C'est ce qui permet de
+    servir un ZÉRO CITÉ : une ligne ici et aucun dépôt = « aucun formulaire de
+    contestation visant l'émetteur depuis `window_start` ». Un titre absent de
+    cette table (non suivi, ou qui ne dépose pas à la SEC) n'a PAS zéro course :
+    il n'a pas été lu.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "proxy_contest_checks"
+
+    symbol = Column(String, primary_key=True)
+    cik = Column(Integer, nullable=False)
+    # LE JOUR DE LA VÉRIFICATION, et c'est la colonne que lit `/health` : une
+    # course est un événement rare (aucun titre suivi touché sur trois ans,
+    # R42-0 C4), une date de dépôt mesurerait les dissidents, pas notre cron.
+    checked_on = Column(Date, nullable=False, index=True)
+    read_on = Column(Date, nullable=False)  # le jour où les en-têtes ont été lus
+    window_start = Column(Date, nullable=False)  # trois ans glissants, comme R42-0
+    # JSON sérialisé en texte (même table sous Postgres et sous SQLite) : les
+    # numéros d'accès de TOUS les formulaires de contestation de l'index, y
+    # compris ceux qui visent une autre société. Le même ensemble au passage
+    # suivant = aucun en-tête relu (84 s pour les 122 de DIS, R42-0).
+    listed = Column(Text, nullable=False, default="[]")
+    # Ceux de l'index qui visent une AUTRE société (JNJ : 9 `DFAN14A` sur
+    # trois autres sociétés, R42-0 §5.1-2) : comptés, jamais servis.
+    about_other_company = Column(Integer, nullable=False)
+
+
+class ProxyContestFiling(Base):
+    """Un formulaire de contestation qui VISE un titre suivi (R42-1b).
+
+    La société visée se lit dans l'en-tête du dépôt ; sans société visée, le
+    dépôt ne compte que si l'émetteur est son seul déposant (R42-0 §5.1-2).
+    Aucune issue, aucun jugement : le formulaire, sa date et ses déposants tels
+    que l'en-tête les écrit.
+    """
+
+    __tablename__ = "proxy_contest_filings"
+
+    symbol = Column(String, primary_key=True)
+    accession_no = Column(String, primary_key=True)
+    form = Column(String, nullable=False)  # `DEFC14A`, `DFAN14A`… amendements compris
+    filing_date = Column(Date, nullable=False)
+    # JSON : `[{"cik": 1345471, "name": "…"}]`, l'ordre de l'en-tête. CIK en
+    # ENTIER : comparé en chaîne, `0001534701` et `1534701` étaient deux
+    # sociétés et PSX passait pour son propre opposant (R42-0 §5.1-1).
+    filers = Column(Text, nullable=False, default="[]")
+    # L'émetteur est le seul déposant (sa propre circulaire de contestation).
+    by_issuer = Column(Boolean, nullable=False)

@@ -1,0 +1,1173 @@
+{
+ "edgartools": "5.49.0",
+ "sections": {
+  "windows": 40,
+  "start_ok": 39,
+  "KD_share": 0.975,
+  "KD": true,
+  "start_failures": [
+   "ARDX|2026-08-06|ardx-20260630xexhibit991.htm"
+  ],
+  "rules": {
+   "FB": {
+    "exact": 24,
+    "courte": 0,
+    "longue": 15,
+    "exact_share": 0.6154,
+    "passes": false,
+    "failures": [
+     {
+      "key": "MPWR|2026-10-29|mpwr-20260930xexx991.htm",
+      "cut": 110,
+      "end": 104,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-07-30|mpwr-20260630xexx991.htm",
+      "cut": 104,
+      "end": 98,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-04-30|ex_929254.htm",
+      "cut": 107,
+      "end": 101,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-02-05|ex_886151.htm",
+      "cut": 62,
+      "end": 58,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-02-05|ex_886152.htm",
+      "cut": 156,
+      "end": 149,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-10-30|ex_854756.htm",
+      "cut": 61,
+      "end": 57,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-10-30|ex_854757.htm",
+      "cut": 110,
+      "end": 103,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-07-31|ex_815328.htm",
+      "cut": 61,
+      "end": 57,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-07-31|ex_815329.htm",
+      "cut": 112,
+      "end": 105,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-05-01|ex_786125.htm",
+      "cut": 47,
+      "end": 43,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-05-01|ex_786126.htm",
+      "cut": 115,
+      "end": 108,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-02-06|ex_746686.htm",
+      "cut": 62,
+      "end": 58,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-02-06|ex_746687.htm",
+      "cut": 156,
+      "end": 147,
+      "verdict": "longue"
+     },
+     {
+      "key": "ARDX|2026-11-03|ardx-20260930xexhibit991.htm",
+      "cut": 29,
+      "end": 17,
+      "verdict": "longue"
+     },
+     {
+      "key": "ARDX|2026-04-30|ardx-20260331xexhibit991.htm",
+      "cut": 30,
+      "end": 15,
+      "verdict": "longue"
+     }
+    ]
+   },
+   "FC": {
+    "exact": 31,
+    "courte": 0,
+    "longue": 8,
+    "exact_share": 0.7949,
+    "passes": false,
+    "failures": [
+     {
+      "key": "MPWR|2026-10-29|mpwr-20260930xexx991.htm",
+      "cut": 106,
+      "end": 104,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-07-30|mpwr-20260630xexx991.htm",
+      "cut": 100,
+      "end": 98,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-04-30|ex_929254.htm",
+      "cut": 102,
+      "end": 101,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-02-05|ex_886152.htm",
+      "cut": 151,
+      "end": 149,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-10-30|ex_854757.htm",
+      "cut": 105,
+      "end": 103,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-07-31|ex_815329.htm",
+      "cut": 107,
+      "end": 105,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-05-01|ex_786126.htm",
+      "cut": 110,
+      "end": 108,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-02-06|ex_746687.htm",
+      "cut": 151,
+      "end": 147,
+      "verdict": "longue"
+     }
+    ]
+   },
+   "FA": {
+    "exact": 23,
+    "courte": 0,
+    "longue": 16,
+    "exact_share": 0.5897,
+    "passes": false,
+    "failures": [
+     {
+      "key": "TTAN|2026-09-08|ttan-ex99_1.htm",
+      "cut": 37,
+      "end": 34,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2026-06-04|ttan-ex99_1.htm",
+      "cut": 37,
+      "end": 34,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2026-03-12|ttan-ex99_1.htm",
+      "cut": 38,
+      "end": 35,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2025-12-04|ttan-ex99_1.htm",
+      "cut": 35,
+      "end": 32,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2025-09-04|ttan-ex99_1.htm",
+      "cut": 35,
+      "end": 32,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2025-06-05|ttan-ex99_1.htm",
+      "cut": 35,
+      "end": 32,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2025-03-13|ttan-ex99_1.htm",
+      "cut": 47,
+      "end": 44,
+      "verdict": "longue"
+     },
+     {
+      "key": "TTAN|2025-01-13|ttan-ex99_1.htm",
+      "cut": 38,
+      "end": 35,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-10-29|mpwr-20260930xexx991.htm",
+      "cut": 106,
+      "end": 104,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-07-30|mpwr-20260630xexx991.htm",
+      "cut": 100,
+      "end": 98,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-04-30|ex_929254.htm",
+      "cut": 102,
+      "end": 101,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2026-02-05|ex_886152.htm",
+      "cut": 151,
+      "end": 149,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-10-30|ex_854757.htm",
+      "cut": 105,
+      "end": 103,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-07-31|ex_815329.htm",
+      "cut": 107,
+      "end": 105,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-05-01|ex_786126.htm",
+      "cut": 110,
+      "end": 108,
+      "verdict": "longue"
+     },
+     {
+      "key": "MPWR|2025-02-06|ex_746687.htm",
+      "cut": 151,
+      "end": 147,
+      "verdict": "longue"
+     }
+    ]
+   }
+  },
+  "KF_retained": null,
+  "by_symbol": {
+   "EOG": {
+    "windows": 0,
+    "start_ok": 0
+   },
+   "TMDX": {
+    "windows": 8,
+    "start_ok": 8
+   },
+   "TTAN": {
+    "windows": 8,
+    "start_ok": 8
+   },
+   "RS": {
+    "windows": 0,
+    "start_ok": 0
+   },
+   "MPWR": {
+    "windows": 13,
+    "start_ok": 13
+   },
+   "KEX": {
+    "windows": 8,
+    "start_ok": 8
+   },
+   "ARDX": {
+    "windows": 3,
+    "start_ok": 2
+   }
+  },
+  "rows": [
+   {
+    "key": "TMDX|2026-11-05|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 49,
+    "FB": {
+     "cut": 49,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 49,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 49,
+     "verdict": "exact"
+    },
+    "bytes": 788
+   },
+   {
+    "key": "TMDX|2026-08-04|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 37,
+    "FB": {
+     "cut": 37,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 37,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 37,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2026-05-05|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 38,
+    "FB": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2026-02-24|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 31,
+    "FB": {
+     "cut": 31,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 31,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 31,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2025-10-29|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 19,
+    "FB": {
+     "cut": 19,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 19,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 19,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2025-07-30|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 25,
+    "FB": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2025-05-08|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 25,
+    "FB": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 25,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TMDX|2025-02-27|tmdx-ex99_1.htm",
+    "symbol": "TMDX",
+    "start_ok": true,
+    "end": 29,
+    "FB": {
+     "cut": 29,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 29,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 29,
+     "verdict": "exact"
+    },
+    "bytes": 189
+   },
+   {
+    "key": "TTAN|2026-09-08|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 34,
+    "FB": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 37,
+     "verdict": "longue"
+    },
+    "bytes": 889
+   },
+   {
+    "key": "TTAN|2026-06-04|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 34,
+    "FB": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 37,
+     "verdict": "longue"
+    },
+    "bytes": 897
+   },
+   {
+    "key": "TTAN|2026-03-12|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 35,
+    "FB": {
+     "cut": 35,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 35,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 38,
+     "verdict": "longue"
+    },
+    "bytes": 889
+   },
+   {
+    "key": "TTAN|2025-12-04|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 32,
+    "FB": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 35,
+     "verdict": "longue"
+    },
+    "bytes": 891
+   },
+   {
+    "key": "TTAN|2025-09-04|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 32,
+    "FB": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 35,
+     "verdict": "longue"
+    },
+    "bytes": 883
+   },
+   {
+    "key": "TTAN|2025-06-05|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 32,
+    "FB": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 35,
+     "verdict": "longue"
+    },
+    "bytes": 898
+   },
+   {
+    "key": "TTAN|2025-03-13|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 44,
+    "FB": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 47,
+     "verdict": "longue"
+    },
+    "bytes": 499
+   },
+   {
+    "key": "TTAN|2025-01-13|ttan-ex99_1.htm",
+    "symbol": "TTAN",
+    "start_ok": true,
+    "end": 35,
+    "FB": {
+     "cut": 35,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 35,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 38,
+     "verdict": "longue"
+    },
+    "bytes": 517
+   },
+   {
+    "key": "MPWR|2026-10-29|mpwr-20260930xexx991.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 104,
+    "FB": {
+     "cut": 110,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 106,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 106,
+     "verdict": "longue"
+    },
+    "bytes": 1034
+   },
+   {
+    "key": "MPWR|2026-07-30|mpwr-20260630xexx991.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 98,
+    "FB": {
+     "cut": 104,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 100,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 100,
+     "verdict": "longue"
+    },
+    "bytes": 1034
+   },
+   {
+    "key": "MPWR|2026-04-30|ex_929254.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 101,
+    "FB": {
+     "cut": 107,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 102,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 102,
+     "verdict": "longue"
+    },
+    "bytes": 996
+   },
+   {
+    "key": "MPWR|2026-02-05|ex_886151.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 58,
+    "FB": {
+     "cut": 62,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 58,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 58,
+     "verdict": "exact"
+    },
+    "bytes": 1050
+   },
+   {
+    "key": "MPWR|2026-02-05|ex_886152.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 149,
+    "FB": {
+     "cut": 156,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 151,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 151,
+     "verdict": "longue"
+    },
+    "bytes": 995
+   },
+   {
+    "key": "MPWR|2025-10-30|ex_854756.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 57,
+    "FB": {
+     "cut": 61,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 57,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 57,
+     "verdict": "exact"
+    },
+    "bytes": 1052
+   },
+   {
+    "key": "MPWR|2025-10-30|ex_854757.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 103,
+    "FB": {
+     "cut": 110,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 105,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 105,
+     "verdict": "longue"
+    },
+    "bytes": 999
+   },
+   {
+    "key": "MPWR|2025-07-31|ex_815328.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 57,
+    "FB": {
+     "cut": 61,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 57,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 57,
+     "verdict": "exact"
+    },
+    "bytes": 1052
+   },
+   {
+    "key": "MPWR|2025-07-31|ex_815329.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 105,
+    "FB": {
+     "cut": 112,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 107,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 107,
+     "verdict": "longue"
+    },
+    "bytes": 1000
+   },
+   {
+    "key": "MPWR|2025-05-01|ex_786125.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 43,
+    "FB": {
+     "cut": 47,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "bytes": 1048
+   },
+   {
+    "key": "MPWR|2025-05-01|ex_786126.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 108,
+    "FB": {
+     "cut": 115,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 110,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 110,
+     "verdict": "longue"
+    },
+    "bytes": 992
+   },
+   {
+    "key": "MPWR|2025-02-06|ex_746686.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 58,
+    "FB": {
+     "cut": 62,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 58,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 58,
+     "verdict": "exact"
+    },
+    "bytes": 1050
+   },
+   {
+    "key": "MPWR|2025-02-06|ex_746687.htm",
+    "symbol": "MPWR",
+    "start_ok": true,
+    "end": 147,
+    "FB": {
+     "cut": 156,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 151,
+     "verdict": "longue"
+    },
+    "FA": {
+     "cut": 151,
+     "verdict": "longue"
+    },
+    "bytes": 996
+   },
+   {
+    "key": "KEX|2026-10-28|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 36,
+    "FB": {
+     "cut": 36,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 36,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 36,
+     "verdict": "exact"
+    },
+    "bytes": 833
+   },
+   {
+    "key": "KEX|2026-07-29|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 34,
+    "FB": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "bytes": 832
+   },
+   {
+    "key": "KEX|2026-04-30|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 32,
+    "FB": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 32,
+     "verdict": "exact"
+    },
+    "bytes": 833
+   },
+   {
+    "key": "KEX|2026-01-29|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 34,
+    "FB": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "bytes": 833
+   },
+   {
+    "key": "KEX|2025-10-29|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 33,
+    "FB": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "bytes": 833
+   },
+   {
+    "key": "KEX|2025-07-31|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 33,
+    "FB": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "bytes": 996
+   },
+   {
+    "key": "KEX|2025-05-01|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 33,
+    "FB": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 33,
+     "verdict": "exact"
+    },
+    "bytes": 835
+   },
+   {
+    "key": "KEX|2025-01-30|kex-ex99_1.htm",
+    "symbol": "KEX",
+    "start_ok": true,
+    "end": 38,
+    "FB": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 38,
+     "verdict": "exact"
+    },
+    "bytes": 996
+   },
+   {
+    "key": "ARDX|2026-11-03|ardx-20260930xexhibit991.htm",
+    "symbol": "ARDX",
+    "start_ok": true,
+    "end": 17,
+    "FB": {
+     "cut": 29,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 17,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 17,
+     "verdict": "exact"
+    },
+    "bytes": 404
+   },
+   {
+    "key": "ARDX|2026-08-06|ardx-20260630xexhibit991.htm",
+    "symbol": "ARDX",
+    "start_ok": false,
+    "end": null,
+    "FB": {
+     "cut": 7,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 7,
+     "verdict": null
+    },
+    "FA": {
+     "cut": 7,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "ARDX|2026-04-30|ardx-20260331xexhibit991.htm",
+    "symbol": "ARDX",
+    "start_ok": true,
+    "end": 15,
+    "FB": {
+     "cut": 30,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 15,
+     "verdict": "exact"
+    },
+    "FA": {
+     "cut": 15,
+     "verdict": "exact"
+    },
+    "bytes": 195
+   }
+  ]
+ },
+ "tables": {
+  "tables_read": 422,
+  "tables_total": 665,
+  "recon_tables": 318,
+  "releases_with_recon": 44,
+  "rules": {
+   "RT1": {
+    "flagged": 248,
+    "true": 196,
+    "false": 52,
+    "precision": 0.7903,
+    "table_recall": 0.6164,
+    "release_coverage": 0.8182,
+    "passes": false
+   },
+   "RT2": {
+    "flagged": 375,
+    "true": 306,
+    "false": 69,
+    "precision": 0.816,
+    "table_recall": 0.9623,
+    "release_coverage": 0.8182,
+    "passes": false
+   },
+   "RT3": {
+    "flagged": 308,
+    "true": 249,
+    "false": 59,
+    "precision": 0.8084,
+    "table_recall": 0.783,
+    "release_coverage": 0.7955,
+    "passes": false
+   }
+  },
+  "KR_retained": null,
+  "KN": {
+   "EOG": "null_not_located",
+   "TMDX": "null_not_located",
+   "TTAN": "null_not_located",
+   "RS": "null_not_located",
+   "MPWR": "null_not_located",
+   "KEX": "null_not_located",
+   "ARDX": "null_not_located"
+  },
+  "by_symbol": {
+   "EOG": {
+    "releases": 8,
+    "with_recon": 8
+   },
+   "TMDX": {
+    "releases": 9,
+    "with_recon": 4
+   },
+   "TTAN": {
+    "releases": 8,
+    "with_recon": 8
+   },
+   "RS": {
+    "releases": 8,
+    "with_recon": 8
+   },
+   "MPWR": {
+    "releases": 8,
+    "with_recon": 8
+   },
+   "KEX": {
+    "releases": 8,
+    "with_recon": 8
+   },
+   "ARDX": {
+    "releases": 8,
+    "with_recon": 0
+   }
+  },
+  "recon_bytes": {
+   "n": 0,
+   "median": null,
+   "max": null
+  }
+ },
+ "KT": {
+  "releases": 34,
+  "under_limit": 34,
+  "median": 834.0,
+  "heaviest": {
+   "symbol": "MPWR",
+   "filingDate": "2025-07-31",
+   "bytes": 2052
+  },
+  "whole": true
+ },
+ "verdict": {
+  "KD": true,
+  "KF": null,
+  "KR": null,
+  "KN": {
+   "EOG": "null_not_located",
+   "TMDX": "null_not_located",
+   "TTAN": "null_not_located",
+   "RS": "null_not_located",
+   "MPWR": "null_not_located",
+   "KEX": "null_not_located",
+   "ARDX": "null_not_located"
+  }
+ }
+}

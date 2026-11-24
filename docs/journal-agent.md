@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 14:40 UTC — pilote local (Opus) : R18-0b, la coupe de la guidance et la règle des tables tombent
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:38 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#548` fusionnée.
+- **Étape** : dernière livrée = R18-0 (back) → front, aucune ligne faisable (R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11) → back : **R18-0b**.
+- **Fait** : `#549` — protocole poussé avant le script (`6b123ca`), figé SEC et lecture à l'œil poussés **avant** d'appliquer les règles (`8db717d`), `scripts/measure_resultats_guidance_coupe.py`, 6 tests.
+- **Mesuré** : le début de la section guidance se trouve 39 fois sur 40 ; aucune règle de fin n'atteint 90 % (FC : 31/39, jamais courte, 8 débordements tous chez MPWR — page, contact, rachat d'actions, dividende) ; aucune règle de libellés n'atteint 95 % de précision pour les tables de réconciliation (RT2 : 81,6 %, faits saillants et passages du BPA confondus).
+- **Trouvé en lisant** : TTAN publie sa prévision en table (6 faux positifs) ; MPWR réconcilie sa prévision à ses 8 trimestres.
+- **Suite** : R18-1 n'aurait que `null` à servir → **R18-0c** (Opus) : règles réécrites d'après les échecs, mesurées sur un panel neuf.
+
 ## 2026-11-24 13:35 UTC — pilote local (Sonnet) : `#548` remise d'équerre sur main
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:24 UTC (premier essai refusé : il fallait le commit parent de `verrou-agent`). Aucun ticket `arbitrage` ouvert.

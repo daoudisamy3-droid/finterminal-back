@@ -1,0 +1,953 @@
+{
+ "lu_le": "2026-11-24",
+ "par": "agent (Opus), sur les copies de --show, sans coupe ni regle affichee",
+ "windows": {
+  "TMDX|2026-11-05|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 49,
+   "note": "la ligne [48] est le filet de fin du tableau"
+  },
+  "TMDX|2026-08-04|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 37
+  },
+  "TMDX|2026-05-05|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 38
+  },
+  "TMDX|2026-02-24|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 31
+  },
+  "TMDX|2025-10-29|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 19
+  },
+  "TMDX|2025-07-30|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 25
+  },
+  "TMDX|2025-05-08|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 25
+  },
+  "TMDX|2025-02-27|tmdx-ex99_1.htm": {
+   "start_ok": true,
+   "end": 29
+  },
+  "TTAN|2026-09-08|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 34,
+   "note": "la note (3) sous le tableau fait partie de la section"
+  },
+  "TTAN|2026-06-04|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 34
+  },
+  "TTAN|2026-03-12|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 35
+  },
+  "TTAN|2025-12-04|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 32
+  },
+  "TTAN|2025-09-04|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 32
+  },
+  "TTAN|2025-06-05|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 32
+  },
+  "TTAN|2025-03-13|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 44,
+   "note": "le renvoi 2 est imprime plus bas, apres les mentions legales, separe de la section"
+  },
+  "TTAN|2025-01-13|ttan-ex99_1.htm": {
+   "start_ok": true,
+   "end": 35,
+   "note": "[31] est l'exposant du renvoi 2 coupe en ligne ; le renvoi lui-meme est plus bas"
+  },
+  "MPWR|2026-10-29|mpwr-20260930xexx991.htm": {
+   "start_ok": true,
+   "end": 104,
+   "note": "[104] annonce un rachat d'actions : autre sujet, sans titre"
+  },
+  "MPWR|2026-07-30|mpwr-20260630xexx991.htm": {
+   "start_ok": true,
+   "end": 98,
+   "note": "[98] rachat d'actions : autre sujet, sans titre"
+  },
+  "MPWR|2026-04-30|ex_929254.htm": {
+   "start_ok": true,
+   "end": 101
+  },
+  "MPWR|2026-02-05|ex_886151.htm": {
+   "start_ok": true,
+   "end": 58,
+   "note": "le renvoi (1) [57] fait partie de la section"
+  },
+  "MPWR|2026-02-05|ex_886152.htm": {
+   "start_ok": true,
+   "end": 149,
+   "note": "[149] hausse du dividende : autre sujet, sans titre"
+  },
+  "MPWR|2025-10-30|ex_854756.htm": {
+   "start_ok": true,
+   "end": 57
+  },
+  "MPWR|2025-10-30|ex_854757.htm": {
+   "start_ok": true,
+   "end": 103,
+   "note": "[103] est un numero de page"
+  },
+  "MPWR|2025-07-31|ex_815328.htm": {
+   "start_ok": true,
+   "end": 57
+  },
+  "MPWR|2025-07-31|ex_815329.htm": {
+   "start_ok": true,
+   "end": 105,
+   "note": "[105] est un numero de page"
+  },
+  "MPWR|2025-05-01|ex_786125.htm": {
+   "start_ok": true,
+   "end": 43
+  },
+  "MPWR|2025-05-01|ex_786126.htm": {
+   "start_ok": true,
+   "end": 108,
+   "note": "[108] est un numero de page"
+  },
+  "MPWR|2025-02-06|ex_746686.htm": {
+   "start_ok": true,
+   "end": 58
+  },
+  "MPWR|2025-02-06|ex_746687.htm": {
+   "start_ok": true,
+   "end": 147,
+   "note": "[147] hausse du dividende : autre sujet, sans titre"
+  },
+  "KEX|2026-10-28|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 36
+  },
+  "KEX|2026-07-29|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 34
+  },
+  "KEX|2026-04-30|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 32
+  },
+  "KEX|2026-01-29|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 34
+  },
+  "KEX|2025-10-29|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 33
+  },
+  "KEX|2025-07-31|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 33
+  },
+  "KEX|2025-05-01|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 33
+  },
+  "KEX|2025-01-30|kex-ex99_1.htm": {
+   "start_ok": true,
+   "end": 38
+  },
+  "ARDX|2026-11-03|ardx-20260930xexhibit991.htm": {
+   "start_ok": true,
+   "end": 17
+  },
+  "ARDX|2026-08-06|ardx-20260630xexhibit991.htm": {
+   "start_ok": false,
+   "end": null,
+   "note": "[6] est une puce du chapeau ; la section est sous [13] Updated Financial Guidance and Outlook"
+  },
+  "ARDX|2026-04-30|ardx-20260331xexhibit991.htm": {
+   "start_ok": true,
+   "end": 15
+  }
+ },
+ "signatures": {
+  "121386bdd7": {
+   "recon": false,
+   "note": "sommaire"
+  },
+  "5a31fcc612": {
+   "recon": true
+  },
+  "30dbd80429": {
+   "recon": true
+  },
+  "c0ca477c51": {
+   "recon": true
+  },
+  "561cb23cbe": {
+   "recon": true
+  },
+  "79c8e22c8e": {
+   "recon": true
+  },
+  "7870d39d02": {
+   "recon": true
+  },
+  "1976f60c62": {
+   "recon": false,
+   "note": "passage du BPA GAAP d'un trimestre au suivant, pas du GAAP a l'ajuste"
+  },
+  "32d9a437c8": {
+   "recon": false,
+   "note": "passage du BPA ajuste d'un trimestre au suivant"
+  },
+  "0c3df3ecc5": {
+   "recon": true
+  },
+  "60f7d35202": {
+   "recon": true
+  },
+  "506868267d": {
+   "recon": true
+  },
+  "f9152fce80": {
+   "recon": true,
+   "note": "frais generaux GAAP moins elements, frais generaux non-GAAP"
+  },
+  "9f398190ca": {
+   "recon": false,
+   "note": "ratios par baril"
+  },
+  "b0921b516c": {
+   "recon": true
+  },
+  "cb9b335bc7": {
+   "recon": false
+  },
+  "6d74097fcc": {
+   "recon": false,
+   "note": "valeurs GAAP et non-GAAP cote a cote, sans ajustement"
+  },
+  "6f808170aa": {
+   "recon": true
+  },
+  "3349727b0a": {
+   "recon": false
+  },
+  "b49d8fd7e4": {
+   "recon": false
+  },
+  "68d4e82721": {
+   "recon": true
+  },
+  "2a4c364a31": {
+   "recon": true
+  },
+  "2651a520c9": {
+   "recon": false
+  },
+  "e6a2f5d777": {
+   "recon": false,
+   "note": "sommaire"
+  },
+  "c656b322cd": {
+   "recon": true
+  },
+  "6ec9eb0198": {
+   "recon": true
+  },
+  "306c5cdc0b": {
+   "recon": true
+  },
+  "d18c0a4cad": {
+   "recon": true
+  },
+  "6731ca8050": {
+   "recon": true
+  },
+  "694c8d949d": {
+   "recon": false
+  },
+  "35f09f4c85": {
+   "recon": false
+  },
+  "abe95e2117": {
+   "recon": true
+  },
+  "c2f339808c": {
+   "recon": true
+  },
+  "eda6c7e384": {
+   "recon": false,
+   "note": "reserves prouvees ; les totaux GAAP et non-GAAP en fin de table sans ajustement"
+  },
+  "737a39f6e2": {
+   "recon": true
+  },
+  "3f280ae11c": {
+   "recon": true
+  },
+  "d4c834c41e": {
+   "recon": true
+  },
+  "cea7a50867": {
+   "recon": true
+  },
+  "a4e5143b80": {
+   "recon": false
+  },
+  "b5ac696100": {
+   "recon": true
+  },
+  "487bb372cd": {
+   "recon": true
+  },
+  "884f741319": {
+   "recon": true
+  },
+  "c4ba912bb2": {
+   "recon": true
+  },
+  "59f50df5b6": {
+   "recon": false
+  },
+  "0e21c3363c": {
+   "recon": false
+  },
+  "155e01010e": {
+   "recon": false
+  },
+  "c6222853e5": {
+   "recon": false
+  },
+  "2ee78accb2": {
+   "recon": true
+  },
+  "73a2abee73": {
+   "recon": true
+  },
+  "b9a957ed89": {
+   "recon": false
+  },
+  "1ff8ef5aa8": {
+   "recon": true
+  },
+  "05dd315647": {
+   "recon": false
+  },
+  "f38d7e23f3": {
+   "recon": false
+  },
+  "81002b79db": {
+   "recon": false
+  },
+  "99aa44b023": {
+   "recon": true
+  },
+  "109ac0600b": {
+   "recon": true
+  },
+  "c41ce7f9eb": {
+   "recon": false,
+   "note": "sommaire"
+  },
+  "36265cf135": {
+   "recon": true
+  },
+  "03a62311ba": {
+   "recon": true
+  },
+  "2fb47003fa": {
+   "recon": true
+  },
+  "4ab8d8594d": {
+   "recon": true
+  },
+  "b19dfde6a4": {
+   "recon": false,
+   "note": "sommaire"
+  },
+  "03a76a9169": {
+   "recon": true
+  },
+  "8ebeeef3aa": {
+   "recon": false
+  },
+  "e5d039bc8d": {
+   "recon": false
+  },
+  "807c6ac982": {
+   "recon": false
+  },
+  "fad4c2a0a9": {
+   "recon": false
+  },
+  "328d4c3a21": {
+   "recon": false
+  },
+  "e2ceac64e1": {
+   "recon": false
+  },
+  "b49a55e233": {
+   "recon": true
+  },
+  "af397bdbbc": {
+   "recon": false,
+   "note": "reserves"
+  },
+  "5a89486bd2": {
+   "recon": true
+  },
+  "127ae2f1de": {
+   "recon": true
+  },
+  "4b87f31553": {
+   "recon": true
+  },
+  "30b385666e": {
+   "recon": true
+  },
+  "d615c0fb33": {
+   "recon": true
+  },
+  "d7155d4d78": {
+   "recon": false
+  },
+  "ce1eae5f59": {
+   "recon": true
+  },
+  "268fc20e0b": {
+   "recon": false
+  },
+  "a53f207bf2": {
+   "recon": false,
+   "note": "tableau de faits saillants : publie et ajuste cote a cote, sans ajustement"
+  },
+  "18ea6e44ab": {
+   "recon": true
+  },
+  "7e89432a94": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "d051db07b6": {
+   "recon": true
+  },
+  "c91230ca12": {
+   "recon": true,
+   "note": "publie puis ajuste, aucun ajustement ce trimestre-la"
+  },
+  "abe2190fd0": {
+   "recon": true
+  },
+  "8fd9aa0ba3": {
+   "recon": true
+  },
+  "cee6217f32": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "3543c86ed1": {
+   "recon": true
+  },
+  "a957cbffd9": {
+   "recon": true
+  },
+  "ec67d16744": {
+   "recon": true
+  },
+  "27997eeb65": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "810f605188": {
+   "recon": false,
+   "note": "table de prevision, pas une reconciliation"
+  },
+  "56691509ee": {
+   "recon": true
+  },
+  "fe2421d627": {
+   "recon": true
+  },
+  "1c43e3728a": {
+   "recon": true
+  },
+  "dd92870479": {
+   "recon": true
+  },
+  "7c15524b9c": {
+   "recon": true
+  },
+  "aaf1c03f2d": {
+   "recon": true
+  },
+  "f0fc526feb": {
+   "recon": true
+  },
+  "8231e4982c": {
+   "recon": true,
+   "note": "ligne GAAP absente des libelles (passee en en-tete), ajustements puis non-GAAP"
+  },
+  "33542604b6": {
+   "recon": true
+  },
+  "ca54b05a87": {
+   "recon": true
+  },
+  "62494c27c2": {
+   "recon": false,
+   "note": "calcul du BPA non-GAAP, sans ajustement"
+  },
+  "8009aa995e": {
+   "recon": true
+  },
+  "08ad74617a": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "2f4325e77f": {
+   "recon": false,
+   "note": "prevision"
+  },
+  "f4a163b852": {
+   "recon": true
+  },
+  "4b4a9d277d": {
+   "recon": true
+  },
+  "ede994b0a1": {
+   "recon": true
+  },
+  "48c9b96cf1": {
+   "recon": true
+  },
+  "8afeb51538": {
+   "recon": true
+  },
+  "4b561d81bb": {
+   "recon": true
+  },
+  "7c1310c69c": {
+   "recon": false,
+   "note": "calcul du BPA non-GAAP"
+  },
+  "136d02e5e2": {
+   "recon": true
+  },
+  "a9281ac2dd": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "7764fcae7f": {
+   "recon": false,
+   "note": "prevision"
+  },
+  "cbd71b9b48": {
+   "recon": false
+  },
+  "46881734e9": {
+   "recon": true
+  },
+  "477570bcb7": {
+   "recon": true
+  },
+  "4c0924993e": {
+   "recon": true
+  },
+  "caa19f407e": {
+   "recon": true
+  },
+  "8a6d5e0667": {
+   "recon": true
+  },
+  "67cb747026": {
+   "recon": true
+  },
+  "62c906c594": {
+   "recon": true
+  },
+  "08b15dd6e6": {
+   "recon": true
+  },
+  "ca20112688": {
+   "recon": true
+  },
+  "03d0eb15fc": {
+   "recon": false,
+   "note": "calcul du BPA non-GAAP"
+  },
+  "be786a4fe3": {
+   "recon": true
+  },
+  "953b34dde3": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "94d26c7b3f": {
+   "recon": false,
+   "note": "prevision"
+  },
+  "711c9f46d1": {
+   "recon": true
+  },
+  "5921cb7e53": {
+   "recon": true
+  },
+  "772642beef": {
+   "recon": true
+  },
+  "971d535a83": {
+   "recon": true
+  },
+  "9d99ad9a5f": {
+   "recon": true
+  },
+  "d4dcac3cbb": {
+   "recon": true
+  },
+  "930f936bd8": {
+   "recon": true
+  },
+  "5f22486571": {
+   "recon": false,
+   "note": "calcul du BPA non-GAAP"
+  },
+  "eca945b997": {
+   "recon": true
+  },
+  "e7b37e65d3": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "b077f74f6b": {
+   "recon": true
+  },
+  "81abb350a5": {
+   "recon": true
+  },
+  "42d62a61b8": {
+   "recon": true
+  },
+  "d31f740361": {
+   "recon": true
+  },
+  "0f011ce777": {
+   "recon": true
+  },
+  "8b7c082e10": {
+   "recon": true
+  },
+  "890cbd9753": {
+   "recon": true
+  },
+  "f23eca14d3": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "f65b681991": {
+   "recon": false
+  },
+  "7bd8b9b6f3": {
+   "recon": true
+  },
+  "dc7f071ba9": {
+   "recon": true
+  },
+  "c4ca78b44a": {
+   "recon": true
+  },
+  "091b13993e": {
+   "recon": true
+  },
+  "99eb0100fe": {
+   "recon": true
+  },
+  "82e12f1f56": {
+   "recon": true
+  },
+  "c5ad365a99": {
+   "recon": true
+  },
+  "8e3fea954f": {
+   "recon": false
+  },
+  "87c8553be3": {
+   "recon": true
+  },
+  "85a0031a60": {
+   "recon": true
+  },
+  "00ba8bb300": {
+   "recon": true
+  },
+  "f9e791fc49": {
+   "recon": true
+  },
+  "3f4cc1bff0": {
+   "recon": true
+  },
+  "c9d5b56c52": {
+   "recon": true
+  },
+  "9fb6f1134b": {
+   "recon": true
+  },
+  "18c7485dd9": {
+   "recon": true
+  },
+  "2fe6a5d57a": {
+   "recon": true
+  },
+  "af2b40c01c": {
+   "recon": false,
+   "note": "faits saillants (marges publiee et non-GAAP cote a cote)"
+  },
+  "85be8fcffe": {
+   "recon": true
+  },
+  "a80a685982": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "ec64bd4717": {
+   "recon": true
+  },
+  "93607655fc": {
+   "recon": false,
+   "note": "faits saillants, une ligne d'ajustements totale sans pont"
+  },
+  "14f2773fdf": {
+   "recon": true
+  },
+  "0b0b88e582": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "fe71d05974": {
+   "recon": true
+  },
+  "edf7224cf7": {
+   "recon": true,
+   "note": "dette nette et flux de tresorerie disponible"
+  },
+  "d76a5a8374": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "552cc4ec3b": {
+   "recon": true
+  },
+  "54f0cfaee3": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "5d31473935": {
+   "recon": true
+  },
+  "ae7eb4edd5": {
+   "recon": true
+  },
+  "dda1a53e3a": {
+   "recon": false,
+   "note": "faits saillants"
+  },
+  "1bec51ece3": {
+   "recon": true
+  },
+  "6d1271a507": {
+   "recon": true
+  },
+  "f04b303b6c": {
+   "recon": true
+  },
+  "3416123878": {
+   "recon": true
+  },
+  "b79544635c": {
+   "recon": true
+  },
+  "d9dfb1a931": {
+   "recon": true
+  },
+  "a077e5e3dd": {
+   "recon": true
+  },
+  "a68334ba69": {
+   "recon": true,
+   "note": "reconciliation de la marge prevue, sous la guidance"
+  },
+  "f0a7e3bd6f": {
+   "recon": true,
+   "note": "reconciliation des charges prevues, sous la guidance"
+  },
+  "c83f9bc136": {
+   "recon": true
+  },
+  "d4b6fe6adf": {
+   "recon": true
+  },
+  "bfebc58354": {
+   "recon": true
+  },
+  "c42958da72": {
+   "recon": true
+  },
+  "b63b819651": {
+   "recon": true
+  },
+  "9fac0af184": {
+   "recon": true
+  },
+  "fd47479f65": {
+   "recon": true
+  },
+  "c136eb1c4b": {
+   "recon": true
+  },
+  "cd178f131c": {
+   "recon": true
+  },
+  "41ab56f042": {
+   "recon": true
+  },
+  "c70760ca50": {
+   "recon": true
+  },
+  "8cb997cd84": {
+   "recon": true
+  },
+  "76dff1d6f5": {
+   "recon": false,
+   "note": "puces de mise en page"
+  },
+  "85bd20f176": {
+   "recon": true
+  },
+  "8e5af25c1b": {
+   "recon": true
+  },
+  "b3a22715a2": {
+   "recon": true
+  },
+  "867dd6968a": {
+   "recon": true
+  },
+  "d36a058afe": {
+   "recon": true
+  },
+  "235324303d": {
+   "recon": true
+  },
+  "b12b1f9283": {
+   "recon": true
+  },
+  "ed825ed52d": {
+   "recon": true
+  },
+  "cebade27b6": {
+   "recon": true
+  },
+  "1983d8f2d2": {
+   "recon": true
+  },
+  "4aa5b19acc": {
+   "recon": true
+  },
+  "24bd79c6cd": {
+   "recon": true
+  },
+  "c065036211": {
+   "recon": true
+  },
+  "6ae3a701a7": {
+   "recon": true
+  },
+  "deefdfb115": {
+   "recon": true
+  },
+  "c39c3be2c3": {
+   "recon": true
+  },
+  "33d10bdc83": {
+   "recon": true
+  },
+  "7313a1efb4": {
+   "recon": true
+  },
+  "b3d9c559ab": {
+   "recon": true
+  },
+  "34d20caa6d": {
+   "recon": true
+  },
+  "9d8f039799": {
+   "recon": true,
+   "note": "reconciliation de la marge prevue"
+  },
+  "f67b1f4224": {
+   "recon": true,
+   "note": "reconciliation des charges prevues"
+  },
+  "a3c3c909f6": {
+   "recon": false,
+   "note": "puces de mise en page"
+  },
+  "8cba1e32d4": {
+   "recon": true
+  },
+  "9d378df56f": {
+   "recon": true
+  },
+  "ee06d06a04": {
+   "recon": true
+  },
+  "f34ad4da7b": {
+   "recon": true
+  },
+  "752efdbb69": {
+   "recon": true
+  },
+  "d086af895c": {
+   "recon": true
+  },
+  "d2276806eb": {
+   "recon": true
+  },
+  "71417b50be": {
+   "recon": true
+  },
+  "0d5655c750": {
+   "recon": true
+  },
+  "910f385e94": {
+   "recon": true
+  },
+  "7e32900ce1": {
+   "recon": true,
+   "note": "flux d'exploitation moins investissements, flux de tresorerie disponible"
+  },
+  "0323ed828e": {
+   "recon": true
+  },
+  "f007146aa4": {
+   "recon": true
+  },
+  "27820ab291": {
+   "recon": true,
+   "note": "resultat GAAP, elements exceptionnels, resultat hors elements exceptionnels"
+  },
+  "585b20308b": {
+   "recon": true
+  },
+  "24264087a2": {
+   "recon": true
+  }
+ }
+}

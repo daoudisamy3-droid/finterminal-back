@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 02:00 UTC — pilote local (Sonnet) : R42-2 noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:26 UTC. Aucune PR back ouverte ; `#519` sans réponse.
+- **Étape** : dernière livrée = R42-1b (back) → alternance vers le front. R34-2 attend le jeu (premier passage le 2026-11-29) ; R42-2 : `front#155` était déjà codée et fusionnée à 01:20 UTC, il ne restait que sa ligne.
+- **Vérifié** : `ticker_governance('TMDX')` en production rend `awards_close_to_mnpi_status: published`, 5 lignes, `insider_trading_policy.adopted: true`.
+- **Fait** : ligne R42-2 → `LIVRÉ` `front#155`, état et journal.
+- **À contrôler par le pilote** : la page `/actions/TMDX/detention/gouvernance` en production après le déploiement.
+- **Suite** : back R42-1c ; R34-2 après le 2026-11-29 ; R35 selon `#519`.
+
 ## 2026-11-24 01:40 UTC — pilote local (Opus) : R42-1b, le jeu des courses aux procurations
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 00:46 UTC. `front#155` (R42-2) ouverte à 00:44 par le réveil précédent, CI en cours : au pilote de la fusionner. `#519` sans réponse.

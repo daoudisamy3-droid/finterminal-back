@@ -103,4 +103,65 @@ Le sujet est servi tel qu'écrit, ou il ne l'est pas.
 
 ## 5. Ce qui sort de la mesure
 
-*Écrit après la lecture, sous ce protocole, sans le retoucher.*
+*Écrit après la lecture, sous ce protocole, sans le retoucher.* Lu le
+2026-11-24 à 03:22 UTC depuis le pilote (`--fetch`, code 0, 10/10 émetteurs,
+fenêtre depuis le 2025-11-24), `python -m scripts.measure_communiques_6k`
+pour rejouer l'analyse.
+
+**Deux défauts de comptage trouvés avant de conclure**, et tous deux
+gonflaient le résultat :
+
+| défaut | ce qu'il rendait | traitement |
+|---|---|---|
+| chaque page d'index finit par une ligne sans `Seq`, « Complete submission text file », **écrite par EDGAR**, pas par l'émetteur | C2 à **303/303** à elle seule | écartée par l'analyse (le §3 ne compte que les mots de l'émetteur), le gel la garde ; épinglé par un test |
+| le « début du document » commence par l'**enveloppe** de la SEC (type, rang, nom de fichier, description : « EX-99.1 2 ex1prodresults.htm EX-99.1 Document ») puis, sans pièce 99, par la **page de garde** (« UNITED STATES … Washington, D.C. 20549 ») | C2b à **303/303**, NVO compris, dont le sujet n'est pas dans le gel | **C2b tel qu'écrit ne conclut pas** ; il est refait à la main ci-dessous |
+
+| critère | mesuré | verdict |
+|---|---|---|
+| C1 — les suivis déposent | **4/4** : RIO 25, NVO 74, TTAM 14, VOXR 27 | passe |
+| C2 — sujet lu dans l'index | **33/303** (10,9 %) : TM 26/27, VOXR 7/23, **les huit autres 0** | **échoue** ; sous 50 % : tous sauf TM |
+| C2a — `primaryDocDescription` seule | **0/324** : elle vaut toujours « 6-K », « FORM 6-K » ou « REPORT OF FOREIGN PRIVATE ISSUER » | une lecture ne suffit pas |
+| C2b — index ou document | 303/303 au compteur, **faux** (défaut 2) ; refait à la main sur les suivis : RIO 25/25, TTAM 14/14, VOXR 23/23 (7 par l'index, 16 par la pièce 99.1), **NVO 0/60** | non conclu par la règle ; voir plus bas |
+| C3 — coût | page d'index **0,298 s** en médiane × 74 6-K de NVO = **22,05 s** (la lecture du document n'est pas chronométrée à part et s'y ajoute) | **au-delà de 10 s : jeu reconstruit par semaine** |
+| C4 — taille sur 365 jours | **14 801 o** (NVO, sujet `null` partout) ; même NVO en tête du panel, SHEL 10 855 o | passe |
+
+Lectures en erreur, figées : sept pages d'index en **404** (VOXR 4, SHEL 3),
+hors des dénominateurs « lus ». La balise `<title>` ne porte le sujet que chez
+TM (26/27) et TSM (4/55) : ailleurs elle vaut « Document », le nom du fichier
+ou rien.
+
+**Ce que dit la relecture à la main (C5).** Le sujet existe, écrit par
+l'émetteur, mais **dans le texte de la pièce et pas dans l'index** :
+
+- RIO : première ligne de la pièce 99.1 après « Notice to LSE » ou « Notice
+  to ASX/LSE » — « Rio Tinto releases third quarter 2026 production
+  results », « Total Voting Rights » (un 6-K par mois sur 25) ;
+- TTAM : première ligne après « Exhibit 99.1 » — « Titan America Announces
+  … », « Titan America Declares Fourth-Quarter … » ;
+- VOXR : titres d'index quand il n'y a pas de communiqué (« UNAUDITED
+  CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS », « NOTICE OF ANNUAL
+  GENERAL MEETING »), première ligne de la pièce 99.1 sinon ;
+- **NVO : aucune pièce 99** (0 sur 60). Le 6-K est un seul document dont les
+  300 premiers caractères sont la page de garde ; le sujet est plus loin et
+  **n'est pas dans le gel**. BHP (0 pièce 99 sur 34) et SHEL (11 sur 51) ont
+  la même forme.
+
+**Conclusion pour la suite.** La feuille ne se sert pas sur l'index : sur
+trois émetteurs suivis sur quatre, le sujet se lit dans la première ligne de
+la pièce 99.1, une fois retirées l'enveloppe et la mention « Exhibit 99.1 » ;
+chez NVO, le plus gros déposant suivi et une position du portefeuille, il
+n'est pas encore localisé. Et la lecture coûte une page d'index et un
+document par 6-K (plus de 22 s chez NVO) : ce sera un jeu reconstruit par
+semaine, pas une lecture dans la route.
+
+- **R45-0b (mesure)** : une règle d'extraction écrite d'avance — retirer
+  l'enveloppe, la mention de la pièce, les « Notice to … », prendre la
+  première phrase de 200 caractères au plus ; pour un 6-K sans pièce 99,
+  lire **après** la page de garde (après « Form 20-F … Form 40-F » et la case
+  à cocher) — rejouée sur les quatre suivis et les témoins, avec un seuil
+  fixé avant, un contrôle à la main de la phrase rendue contre le document,
+  et la durée de lecture du document chronométrée à part.
+- **R45-1** (après R45-0b) : le jeu (tables, job hebdomadaire, seuil
+  `/health`, surveillant) puis la route ; **R45-2** l'affichage dans
+  Résultats & Calendrier. Rien n'est classé : ni « résultats », ni
+  « gouvernance ».

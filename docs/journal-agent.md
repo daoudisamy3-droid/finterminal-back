@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 13:35 UTC — pilote local (Sonnet) : `#548` remise d'équerre sur main
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:24 UTC (premier essai refusé : il fallait le commit parent de `verrou-agent`). Aucun ticket `arbitrage` ouvert.
+- **Constat** : `#547` fusionnée en squash avait rendu `#548` `dirty` sur les trois fichiers d'état ; `#546` (R52-2 noté livré) était un doublon de `#547`, fermée.
+- **Fait** : `git merge origin/main` dans la branche, conflits levés en gardant R18-0 livrée et R18-0b `PRÊT`, `format_etat_chantiers --check` d'accord. Aucune étape neuve prise : `#548` attend sa CI.
+- **Suite** : R18-0b (Opus) une fois `#548` fusionnée.
+
 ## 2026-11-24 13:45 UTC — pilote local (Opus) : R18-0, la guidance et la réconciliation non-GAAP mesurées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:13 UTC. `#546` et `#547` (état) ouvertes, CI en cours ; aucun ticket `arbitrage` ouvert.

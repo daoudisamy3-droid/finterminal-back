@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 16:00 UTC — pilote local (Sonnet) : R30-1a, le poids du fichier de places de la SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:27 UTC. `#551` (file complétée) ouverte, CI en cours : la PR de ce réveil part de sa branche et se fusionne après elle.
+- **Mesuré** (`scripts/measure_poids_company_tickers_exchange.py`, SEC en 200) : `company_tickers_exchange.json` pèse **522 Ko**, 10 400 lignes, aucun ticker dupliqué, 6 libellés de place dont 157 `null`, `CBOE` (44) et `TXSE` (14) hors de la correspondance du §2.
+- **Fait** : R30-1 scindée en R30-1a (cette mesure, livrée, `docs/phase0/place-cotation-sec.md` §5) et R30-1b (la route, `PRÊT`).
+- **Suite** : R30-1b (la place SEC dans `/search`), puis R10-1.
+
+## 2026-11-24 15:50 UTC — pilote local (Sonnet) : la file complétée, R30-1 et R10-1 repassent PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche vide), posé à 15:23 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat** : aucune ligne `PRÊT` faisable. R34-2 et R35-2 attendent un jeu de production (`ticker_presented_statements('EOG')` rend `not_in_dataset`, mesuré à 15:30 UTC) ; le reste est `BLOQUÉ`. Toutes les feuilles de « Reste à faire » ont déjà une ligne dans la file : aucune feuille neuve à ajouter, l'onglet n'est pas vide.
+- **Fait** : deux lignes dont le blocage a sauté repassent `PRÊT`. R30-1 : D18 et D19 sont livrées (2026-11-21) et le contact SEC existe au poste depuis `#339` ; reste la mesure du poids de `company_tickers_exchange.json`. R10-1 : ses deux mesures dépendaient de `www.sec.gov`, joignable depuis `#339`.
+- **Suite** : back R30-1 (mesure du fichier, puis route) ; front R40-2 après le 25/11.
+
 ## 2026-11-24 15:35 UTC — pilote local (Opus) : R18-0c, aucune règle ne tient sur un panel neuf
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 14:02 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.

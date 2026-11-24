@@ -148,3 +148,27 @@ existe). **Préalable** : le poids du fichier, que le poste ne peut pas lire
 (pas de contact SEC). Et R30-1 vient **après D18 et D19** : ajouter une place
 SEC à `BRK-B` sans réparer la règle qui l'exclut, ou à un jeton crypto marqué
 US, servirait deux `null` faux.
+
+## 5. Le poids du fichier — lu le 2026-11-24 (R30-1a)
+
+`.venv/Scripts/python -m scripts.measure_poids_company_tickers_exchange`, lu sur
+`https://www.sec.gov/files/company_tickers_exchange.json` avec le contact du
+poste (`#339`), HTTP 200. Le fichier est déposé dans `mesures/` (gitignoré).
+
+| mesure | valeur |
+|---|---|
+| champs | `cik`, `name`, `ticker`, `exchange` |
+| octets (bruts = compacts) | **521 932** (522 Ko) |
+| octets gzip | 178 133 |
+| lignes | **10 400** |
+| tickers dupliqués | 0 (un ticker = une ligne : la table se range par ticker) |
+| `exchange` distincts | 6 : `Nasdaq` 4 353, `NYSE` 3 258, `OTC` 2 574, `null` 157, `CBOE` 44, `TXSE` 14 |
+
+Lecture : **un seul fichier de 522 Ko pour toutes les recherches**, contre jusqu'à
+4 appels `submissions` par recherche (C4). Il tient en mémoire (10 400 lignes) et
+se relit à un rythme de cache de jour. Deux conséquences pour R30-1b :
+
+- 157 lignes portent `exchange: null` : la place est absente, elle se sert `null`
+  avec une raison (`exchange_not_reported`), jamais un défaut ;
+- `CBOE` et `TXSE` ne figurent pas dans la correspondance du §2 : à lire dans le
+  code de R30-1b avant d'y mettre un libellé, sinon `null` + raison.

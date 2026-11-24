@@ -67,6 +67,10 @@ Sur les phrases figées, en minuscules :
   `(declared|paid) (a |an )?(quarterly|regular|special|annual|cash) (cash )?dividend`,
   `dividends? (paid|declared) (per share|of \$)`, ou un montant `\$\s?\d` dans
   une phrase avec `dividend` et sans négation (`not`, `no`, `never`).
+  **Amendement, poussé avant toute lecture** (relu sur le seul texte de la
+  règle) : dans les trois premiers motifs, le verbe ne compte pas s'il suit
+  immédiatement `never `, `not ` ou `or ` — sans quoi « have never declared
+  or paid cash dividends » sortirait `paid` par le deuxième motif.
 - **`never`** — une phrase avec `never` puis `(declared|paid)` puis `dividend`
   dans la même phrase, OU `(have|has) not (declared|paid)` … `dividends?`
   … `(since|in our|in its) (inception|history)`.

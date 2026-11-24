@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 10:55 UTC — pilote local (Opus) : R47-1b, les sections du 10-K servies
+## 2026-11-24 10:35 UTC — pilote local (Opus) : R47-1b, les sections du 10-K servies
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à l'escalade Opus du réveil de 10:15), posé à 10:16 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#542` fusionnée.
 - **Étape** : dernière livrée = R47-1a (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11) → back : **R47-1b**.

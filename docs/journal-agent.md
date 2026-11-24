@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 18:15 UTC — pilote local (Sonnet) : la file complétée, F4 découpée en six lignes PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 18:00 UTC. Aucune PR ouverte (back), aucun ticket `arbitrage` ouvert.
+- **Constat** : aucune ligne `PRÊT` faisable (R34-2 et R35-2 attendent un jeu de production, les autres sont `BLOQUÉ`). Les 148 feuilles de « Reste à faire » ont toutes une ligne dans la file : rien de neuf à y prendre. Les lignes parentes R43, R52, R58 à R64 restent `BLOQUÉ` alors que toutes leurs sous-lignes sont `LIVRÉ` (à nettoyer, sans effet sur la file).
+- **Fait** : F4 (porter la vague 2 du labo) n'avait plus de frein réel (F3 livrée, bloc équipe levé). Découpée d'après le plan du labo en F4-a (fiche en quatre blocs), F4-b (lightweight-charts v5), F4-c (tableau TanStack, tri), F4-d (listes virtualisées), F4-e (matrice ECharts), F4-f (catalogue Ladle), toutes `PRÊT`. Le logo (tâche 6) n'est pas repris : F19 le dit en place ; les captures (tâche 8) ne se portent pas.
+- **Suite** : front F4-a, à coder dans `../depot-front` en Opus (plusieurs modules, test navigateur) ; R40-2 après le 25/11.
+
 ## 2026-11-24 16:35 UTC — pilote local (Opus) : R10-1a, le zéro cité de la rubrique 5 ne tient pas
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 16:07 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.

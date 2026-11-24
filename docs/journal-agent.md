@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 10:35 UTC — pilote local (Opus) : R47-1b, les sections du 10-K servies
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à l'escalade Opus du réveil de 10:15), posé à 10:16 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#542` fusionnée.
+- **Étape** : dernière livrée = R47-1a (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11) → back : **R47-1b**.
+- **Fait** : `#543` — `GET /ticker/{s}/tenk-sections`, outil `ticker_tenk_sections` (123), 17 tests sur le jeu écrit par le vrai job depuis les gels, quatorze compteurs dans onze fichiers.
+- **Mesuré** (`scripts/measure_sections_10k_payload.py`, 30 titres des gels) : 1 813 à 2 293 octets (JPM) ; écarts du §5 de R47-0 retrouvés au dixième ; 7A refusé chez 8 titres sur 30.
+- **Trouvé en mesurant** : un écart sous 0,05 % sortait `-0.0` (KO 1C, AAPL 7A) → `0.0`, testé.
+- **Hors étape** : `test_governance_cache_key_carries_a_shape_version` échoue au poste, sur `main` aussi (clé `CIK_RESOLUTION` avant celle de la gouvernance) ; vert en CI.
+- **À faire par Daoudi** : créer `cron-tenk-sections` (§c duodecies) ; sans lui, la route rend « non lu » partout.
+- **Suite** : back **R52** ; front R42-3 après le 26/11, R34-2 après le 29/11, R47-2 après le premier passage du job.
+
 ## 2026-11-24 09:35 UTC — pilote local (Opus) : R47-1a, le jeu des sections du 10-K
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 09:21 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#541` fusionnée.

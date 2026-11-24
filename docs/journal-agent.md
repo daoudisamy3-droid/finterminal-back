@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 15:35 UTC — pilote local (Opus) : R18-0c, aucune règle ne tient sur un panel neuf
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 14:02 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R18-0b (back) → front, aucune ligne F `PRÊT` et R34-2 / R35-2 attendent un jeu de production → back : **R18-0c**.
+- **Fait** : `#550` — protocole poussé avant lecture (`cd693ed`), figé et lecture à l'œil poussés avant les règles (`502b925`), `scripts/measure_resultats_guidance_regles.py`, 6 tests. Panel par règle : CRWD, NAVN et le premier pair `ticker_peers` des sept anciens titres.
+- **Mesuré** : début 18/28 (contre 39/40 sur l'ancien panel : le titre du communiqué contient « outlook ») ; fin FD 13/18, 4 courtes ; table RF précision 90,9 %, couverture 29/29.
+- **Conséquence écrite d'avance** : R18-1 et R18-2 « non servables sur mesure ». Rien dans `app/`.
+- **Suite** : front R40-2 après le 25/11 ; back : plus aucune ligne `PRÊT` faisable.
+
 ## 2026-11-24 14:40 UTC — pilote local (Opus) : R18-0b, la coupe de la guidance et la règle des tables tombent
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:38 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#548` fusionnée.

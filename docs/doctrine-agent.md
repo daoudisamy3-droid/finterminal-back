@@ -297,6 +297,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   annotations ; si la facturation est en cause, ne rien coder de plus, nommer
   l'obstacle à Daoudi (Settings › Billing & plans) et rendre la main. Les journaux
   du job rendent alors 404 (`BlobNotFound`).
+- **Une règle « acquise » sur le panel qui l'a vue naître ne l'est pas** —
+  mesuré le 2026-11-24 à R18-0c : la règle du début de la guidance, 39/40 sur
+  les sept titres de R18-0, est tombée à 18/28 sur neuf titres neufs (le titre
+  du communiqué contient « outlook »). Toute règle heuristique sur du texte se
+  remesure sur un panel choisi par une règle (portefeuille, watchlist, premier
+  pair de `ticker_peers`), y compris celles qu'on ne réécrit pas.
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

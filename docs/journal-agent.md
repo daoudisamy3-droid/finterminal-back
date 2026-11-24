@@ -1,5 +1,21 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 13:35 UTC — pilote local (Sonnet) : `#548` remise d'équerre sur main
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:24 UTC (premier essai refusé : il fallait le commit parent de `verrou-agent`). Aucun ticket `arbitrage` ouvert.
+- **Constat** : `#547` fusionnée en squash avait rendu `#548` `dirty` sur les trois fichiers d'état ; `#546` (R52-2 noté livré) était un doublon de `#547`, fermée.
+- **Fait** : `git merge origin/main` dans la branche, conflits levés en gardant R18-0 livrée et R18-0b `PRÊT`, `format_etat_chantiers --check` d'accord. Aucune étape neuve prise : `#548` attend sa CI.
+- **Suite** : R18-0b (Opus) une fois `#548` fusionnée.
+
+## 2026-11-24 13:45 UTC — pilote local (Opus) : R18-0, la guidance et la réconciliation non-GAAP mesurées
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:13 UTC. `#546` et `#547` (état) ouvertes, CI en cours ; aucun ticket `arbitrage` ouvert.
+- **Étape** : R18 seule ligne faisable (R34-2, R35-2 attendent un jeu de production), escaladée en Opus au réveil précédent : **R18-0**, découpée en R18-0 / R18-0b / R18-1 / R18-2.
+- **Fait** : `#548` — protocole poussé avant lecture (`be013d9`), amendement poussé avant relecture (`640225e`), `scripts/measure_resultats_guidance.py`, 57 communiqués figés (0 erreur), 9 tests.
+- **Mesuré** : `edgartools` ne classe **aucune des 665 tables** en guidance ni réconciliation, et `EarningsRelease.from_filing` rate la pièce **20 fois sur 57** → source écartée. Guidance en section de texte sous titre : TMDX, TTAN, MPWR, KEX ; EOG n'en publie pas dans le communiqué ; RS et ARDX `null`.
+- **Trouvé en lisant** : le chercheur de pièces d'`edgartools` ignore le type `EX-99.1` (« PRESS RELEASE », « EXHIBIT 99.1 », `exh_991.htm`) — la première lecture comptait RS, EOG et MPWR « sans guidance » à tort ; jetée, écrite au §2 bis.
+- **Suite** : front rien avant le 26/11 → back **R18-0b** (Opus) : où finit la section, et les tables de réconciliation par leurs libellés.
+
 ## 2026-11-24 14:35 UTC — pilote local (Sonnet) : la file est complétée, R18 redevient PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:30 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

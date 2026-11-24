@@ -352,3 +352,26 @@ servis sur demande et comptés.
 Le vrai job, rejoué au poste le 2026-11-24 sans écrire (`--dry-run`) : NVO
 654 faits (41,2 s), EOG 28 (0,9 s), RIO 45 (22,4 s), VOXR dépôt lu et non
 découpé, AIXA.DE passé — les comptes des gels.
+
+### 6.7 Fixé en R35-1b, avant la route : ce qui se liste par défaut
+
+Relu le 2026-11-24 sur les deux gels (dernier exercice de chacun des 25 titres
+découpés, `assemble` puis la forme servie, JSON compact, sans les libellés
+complets que les gels n'ont pas) :
+
+| borne (dimensions ≤) | pire titre | octets | titres sans AUCUN fait listé |
+|---|---|---|---|
+| 1 | SHEL | 2 639 | **PG, NUE, PLD, VZ, TTAM** (et XOM : 0 sur 43) |
+| **2** | NVO | **15 287** (16 679 avec libellés, §6.6) | aucun |
+| 3 | NVO | 84 511 | aucun |
+| tout | NVO | 84 511 (93 397 avec libellés) | aucun |
+
+Une borne à une dimension rendrait vide le découpage des titres que l'option B
+a fait entrer (K2) : elle est écartée. **Deux dimensions par défaut** : chaque
+titre découpé liste au moins un fait, tous sous 17 000 octets. Le reste est
+**compté** (`not_listed`, `by_dimensions`) et servi sur demande
+(`max_dimensions`, 1 à 10) : tout compris, le pire exercice reste sous
+100 000 octets, la demande n'a donc pas de plafond à elle. La classe d'axe est
+servie **une fois par axe** (`axes`), pas par dimension : par dimension, NVO
+(596 dimensions sur 2025) passerait 100 000. Testé par
+`tests/test_revenue_segments_route.py`.

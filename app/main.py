@@ -41,6 +41,7 @@ from app.routes.presented_statements import router as presented_statements_route
 from app.routes.revenue_segments import router as revenue_segments_router
 from app.routes.screener import router as screener_router
 from app.routes.screener_global import router as screener_global_router
+from app.routes.tenk_sections import router as tenk_sections_router
 # `SOURCES_UNAVAILABLE_DETAIL` est PARTAGÉ avec `_route`, pas recopié : deux
 # définitions du même message finiraient par diverger, et deux routes qui
 # répondent différemment à la même panne est précisément le défaut que les
@@ -430,6 +431,9 @@ app.include_router(presented_statements_router)
 # Même préfixe, chemin distinct (`/{symbol}/revenue-segments`) : lecture seule
 # du jeu reconstruit chaque lundi (R35-1b), jamais la SEC à la requête.
 app.include_router(revenue_segments_router)
+# Même préfixe, chemin distinct (`/{symbol}/tenk-sections`) : lecture seule du
+# jeu reconstruit chaque samedi (R47-1b), jamais la SEC à la requête.
+app.include_router(tenk_sections_router)
 # Même préfixe, chemin distinct (`/{symbol}/fails-to-deliver`) : lecture seule
 # du jeu reconstruit chaque mercredi (R40-1b), jamais la SEC à la requête.
 app.include_router(fails_to_deliver_router)

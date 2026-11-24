@@ -288,3 +288,20 @@ ce que les gels gardaient : la règle jugée, pas une voisine.
   un renvoi), RIO zéro 10-K lu (20-F), AIXA.DE passé.
 - **Coût** : 2,5 à 3,9 s par 10-K, sans `filing.text()` que la Phase 0 lisait
   en plus pour S3. Le jeu reste hebdomadaire.
+
+## 9. R47-1b — la route, ce qu'elle sert et ce qu'elle pèse
+
+`GET /api/v1/ticker/{symbol}/tenk-sections` et l'outil `ticker_tenk_sections`
+ne lisent que les deux tables du jeu. Rejoué hors réseau sur les 30 titres des
+deux gels (`python -m scripts.measure_sections_10k_payload`) :
+
+- **Poids** : 1 813 octets (NAVN, un seul 10-K) à **2 293 au pire (JPM)**, la
+  réponse entière avec les deux liens, les dates et les causes ; C2 (869 o)
+  ne comptait que les volumes.
+- **Écarts servis** : EOG 1A −4,1 %, ARDX 1A +10,5 %, MSFT 1A +17,8 %, RTX 1A
+  −9,9 %, AAPL 1A +27,2 % — les chiffres du §5, au dixième.
+- **Refus vus au format servi** : l'Item 7A est un renvoi sous 1 000
+  caractères chez 8 titres sur 30 (EOG, JNJ, XOM, PG, CAT, NEE, KEX, JPM),
+  le 1C de JPM aussi (172) ; NAVN refuse 1 et 1A et n'a pas de N−1.
+- **Trouvé en mesurant** : un écart sous 0,05 % s'arrondissait en `-0.0`
+  (KO 1C, AAPL 7A) ; servi `0.0`, testé sur les 30 titres.

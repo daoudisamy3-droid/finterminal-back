@@ -709,6 +709,35 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/revenue-segments", params or None)
 
     @server.tool()
+    async def ticker_tenk_sections(symbol: str) -> dict[str, Any]:
+        """VOLUME des sections des deux derniers 10-K d'un titre, N contre N−1 :
+        Item 1 (activité), 1A (facteurs de risque), 1C (cybersécurité), 7
+        (rapport de gestion), 7A (risques de marché). Longueur en caractères,
+        écart en caractères et en %, lien `document_url` vers chaque 10-K.
+
+        VOLUME SEUL (`basis: "volume_only"`, `titles_available: false`) :
+        aucun texte, aucun intitulé de risque. Un volume qui monte ne dit PAS
+        quels risques sont nouveaux — mesuré à R47-0, 1 « nouveau » paragraphe
+        sur 9 en était un vrai, les autres des retouches. Lire le document.
+
+        Une section refusée sert `null` ET sa cause, jamais une longueur :
+        `not_found` (un 1C avant 2023), `under_1000_chars` (un renvoi « voir
+        ailleurs », l'Item 7A d'EOG), `summary_only` (NAVN : le résumé des
+        risques servi comme Item 1A, la vraie section dans l'Item 1 — les deux
+        refusés). Un écart non calculé a sa raison dans `change_reason`.
+
+        Un seul 10-K déposé → `previous: null`, `previous_reason:
+        "single_10k_filed"`. Un 10-K illisible → `status: "unreadable"`,
+        `items: null` (« non lu », relu au passage suivant). Émetteur à 20-F
+        (RIO, NVO) → `tenk_count: 0`, `latest_reason: "no_10k_filed"` : un zéro
+        lu. Titre suivi absent → `data: null`, `not_in_dataset` ; base
+        injoignable → `store_unreachable` ; titre sans dépôt SEC (`AIXA.DE`)
+        → 404 `out_of_coverage`. LU DANS UN JEU RECONSTRUIT CHAQUE SAMEDI,
+        jamais à la SEC ; `stale: true` au-delà de `stale_after_days`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/tenk-sections")
+
+    @server.tool()
     async def ticker_quality(symbol: str, years: int | None = None) -> dict[str, Any]:
         """Scores de qualité fondamentale par exercice, calculés depuis les
         séries de `ticker_fundamentals_long` : DuPont 3 et 5 facteurs, ROIC,

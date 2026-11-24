@@ -100,6 +100,7 @@ from app.db.models import (
     MacroRegimeStress,
     PresentedStatements,
     ProxyContestCheck,
+    RevenueSegments,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -139,6 +140,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "fails_to_deliver": FailsToDeliverFile.checked_on,
     "proxy_contests": ProxyContestCheck.checked_on,
     "foreign_reports": ForeignReportCheck.checked_on,
+    "revenue_segments": RevenueSegments.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

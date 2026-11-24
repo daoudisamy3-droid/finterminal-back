@@ -960,6 +960,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # (`foreign_report_checks.checked_on`) : un titre américain n'écrit
         # aucun 6-K. Colonne qu'aucun autre jeu ne partage.
         "foreign_reports",
+        # Chiffre d'affaires par segment et par zone (R35-1a) : le SEIZIÈME,
+        # entré EN MÊME TEMPS que sa table et son job. Daté par le jour de la
+        # VÉRIFICATION (`revenue_segments.checked_on`), pas par le dépôt annuel.
+        # Colonne qu'aucun autre jeu ne partage.
+        "revenue_segments",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

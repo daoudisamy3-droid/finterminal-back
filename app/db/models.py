@@ -2450,3 +2450,46 @@ class ForeignReport(Base):
     # toutes décrites « GRAPHIC », 194 Ko sur un an avec elles, 18 Ko sans.
     documents = Column(Text, nullable=False, default="[]")
     graphics = Column(Integer, nullable=False)  # leur nombre, compté et non listé
+
+
+class RevenueSegments(Base):
+    """Le chiffre d'affaires d'un titre découpé par segment et par zone, tel que
+    publié dans son dernier dépôt annuel (R35-1a).
+
+    Rangé par `app/services/revenue_segments.py`, écrit par le job hebdomadaire
+    `revenue_segments`. Jamais lu à la demande : un 20-F se lit en 16 à 40 s
+    (RIO, R34-0 C6).
+
+    Une ligne par titre, réécrite en place quand un dépôt annuel neuf arrive.
+    Un titre dont le dernier dépôt n'a pas changé n'est pas relu : seul
+    `checked_on` avance. Un titre que la SEC n'a pas servi garde sa ligne
+    d'avant, `checked_on` compris. Un dépôt lu SANS découpage (VOXR, NEE) a sa
+    ligne, `covered` faux et aucun exercice : un zéro lu, pas une absence.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "revenue_segments"
+
+    symbol = Column(String, primary_key=True)
+    # LE JOUR DE LA VÉRIFICATION, lu par le bloc `freshness` de `/health` : le
+    # dépôt a jusqu'à douze mois quand tout va bien (même décision que
+    # `presented_statements.checked_on`).
+    checked_on = Column(Date, nullable=False, index=True)
+    computed_on = Column(Date, nullable=False)
+    computed_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    form = Column(String, nullable=False)
+    accession_no = Column(String, nullable=False)
+    filing_date = Column(Date, nullable=False)
+    # L'exercice que le dépôt clôt ; `null` si l'instance ne le dit pas.
+    period_of_report = Column(Date, nullable=True)
+    # Règle du §6.1 de `docs/phase0/segments-revenus.md` : deux membres d'un
+    # même axe segment ou zone sur l'exercice clos, seuls ou croisés.
+    covered = Column(Boolean, nullable=False)
+    # Secondes de lecture de l'instance XBRL (mesure, pas décor).
+    read_seconds = Column(Float, nullable=True)
+    # JSON sérialisé en texte (même table sous Postgres et SQLite) : la sortie
+    # de `assemble` — `axes` et `fiscal_years`. Tous les faits, quel que soit
+    # leur nombre de dimensions : NVO pèse ~64 Ko par exercice avec ses faits
+    # à trois dimensions (§6.6) ; ce que la route liste se décide en R35-1b.
+    segments = Column(Text, nullable=False, default="{}")

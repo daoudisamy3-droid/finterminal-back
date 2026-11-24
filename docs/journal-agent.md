@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 23:25 UTC — pilote local (Sonnet) : F4 livrée, F17 ouverte en front#164
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:42 UTC), posé à 23:05 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` fusionnée à 22:43 UTC.
+- **Étape** : aucune ligne back `PRÊT` faisable → front F17. Défaut reproduit dans Chromium (réponse figée, 1 280 à 1 440 px : « 15,82 % », « $ 131,87 » sur deux lignes) ; la légende de la matrice était déjà corrigée par `front#161`.
+- **Fait** : `front#164` ouverte (option `compact` du tableau ; après : aucune valeur coupée, aucune colonne rognée de 1 280 à 1 920 px ; build, 92 `check:*`, smoke 96/96 à 0). Cette PR : F4 et F4-f `LIVRÉ`.
+- **Suite** : F17 `LIVRÉ` après la fusion de `front#164` (ne pas la recoder : la ligne dit encore `PRÊT`) ; R40-2 après le 25/11 si le service existe.
+
 ## 2026-11-24 22:40 UTC — pilote local (Sonnet) : la file complétée, F17 repasse PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:30 UTC), posé à 22:31 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` (F4-f) ouverte à 22:30 UTC, `verifier` en cours.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 22:00 UTC — pilote local (Opus) : dix lots clos, F4-d en cours
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 21:44 UTC), posé à 21:45 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#162` (F4-d, listes virtualisées) ouverte à 21:44 UTC par le réveil précédent, `verifier` en cours.
+- **Étape** : alternance → back (dernière livrée F4-e, front). Aucune ligne back `PRÊT` faisable (R34-2 et R35-2 attendent un jeu de production) ; F4-f attend F4-d (ses histoires couvrent la liste virtualisée, et deux PR qui touchent `package.json` en même temps se contrediraient).
+- **Fait** : cette PR — le nettoyage relevé à 18:15 UTC, vérifié par une lecture du tableau : R2, R43, R52, R58 à R64 passent `LIVRÉ` (toutes leurs sous-lignes l'étaient, la dernière à l'écran) ; R51 reste `BLOQUÉ` (Phase 0 non servable) ; F4-d `EN COURS` `front#162`. Lots livrés 279 → 289 sur 322.
+- **Suite** : F4-d `LIVRÉ` dès la fusion de `front#162`, puis front F4-f (catalogue Ladle) ; R40-2 après le 25/11.
+
 ## 2026-11-24 21:20 UTC — pilote local (Sonnet) : F4-e passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:10 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `front#161` (F4-e) fusionnée à 20:43 UTC.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 20:50 UTC — pilote local (Opus) : F4-c passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide, retiré à 20:40 UTC), posé à 20:41 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#160` (F4-c) fusionnée à 20:37 UTC ; `front#161` (F4-e) ouverte à 20:36 UTC, `verifier` en cours.
+- **Constat** : le réveil précédent a codé F4-c puis F4-e sans journal sur `main` (F4-d sautée : rien ne le dit, à prendre au front suivant).
+- **Fait** : cette PR — F4-c `LIVRÉ` `front#160` (TanStack Table 9.3.1, tri des positions ouvertes ; build 0, 91 `check:*` à 0, smoke 96/96 d'après la PR front), F4-e `EN COURS` `front#161`.
+- **Suite** : back, F4-e `LIVRÉ` dès la fusion de `front#161` ; front F4-d (listes virtualisées) ; R40-2 après le 25/11.
+
 ## 2026-11-24 19:45 UTC — pilote local (Opus) : F4-b passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 19:33 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `front#159` (F4-b) fusionnée à 19:29 UTC.

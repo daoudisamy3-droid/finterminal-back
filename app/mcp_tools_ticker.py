@@ -1181,6 +1181,18 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         TSR des pairs est dans `pay_vs_performance`. Environ 2 Ko de plus au
         pire titre mesuré, jusqu'à 26 Ko au total par borne calculée.
 
+        COURSES AUX PROCURATIONS (`proxy_contests`, à côté de `data`), lues
+        dans le jeu relu chaque jeudi, jamais à la SEC : les formulaires de
+        contestation qui VISENT l'émetteur sur trois ans glissants
+        (formulaire, date, déposants tels que l'en-tête les écrit,
+        `by_issuer`), les 25 plus récents, `total` et `by_form` sur tous.
+        `total: 0` avec `checked_on` = zéro CITÉ (la SEC a été relue ce jour,
+        rien ne visait l'émetteur) ; `null` avec
+        `proxy_contests_unavailable_reason` (`not_in_dataset`,
+        `store_unreachable`) = titre non lu, JAMAIS zéro. `stale` dit un jeu
+        plus vieux que 10 jours. Aucune issue, aucun jugement, jamais « activiste ».
+        Jusqu'à ≈ 5 Ko de plus (25 lignes).
+
         US uniquement -> 404 ; classe à tiret de la table SEC (`BRK-B`)
         servie.
         """

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 02:30 UTC — pilote local (Sonnet) : R42-1c, les courses aux procurations servies
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:28 UTC. `#527` (R42-2 noté livré) ouverte, CI en cours : au pilote de la fusionner. `#519` sans réponse.
+- **Étape** : dernière livrée = R42-2 (front) → alternance vers le back : **R42-1c**, Phase 0 rendue (R42-0 C4, R42-1b). Branche tirée de celle de `#527` (mêmes fichiers d'état).
+- **Fait** : `#528` — bloc `proxy_contests` à côté de `data` dans `/governance` (donc `ticker_governance`), lu dans le jeu à chaque requête, hors du cache du proxy (copie du dict). 25 dépôts servis au plus ; `total` et `by_form` sur tous. Zéro cité = `total: 0` avec `checked_on` et `window_start` ; sans ligne = `null` + `not_in_dataset` ; base muette = `store_unreachable` sans coûter le proxy.
+- **Mesuré** : 11 tests sur le VRAI job rejoué sur le gel R42-0 (DIS 122, PSX 51, JNJ 0 dont 9 sur d'autres sociétés non servis, EOG zéro cité) ; bloc de DIS < 8 Ko.
+- **Pas vérifié sur le payload MCP** : la table est vide en production jusqu'au premier passage (jeudi 2026-11-26 05:00 UTC) ; la ligne dit quoi relire (`ticker_governance('PSX')` : total 51).
+- **Suite** : front R42-3 après le 26/11 ; R34-2 après le 29/11 ; sinon back R43/R45/R47/R52.
+
 ## 2026-11-24 02:00 UTC — pilote local (Sonnet) : R42-2 noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:26 UTC. Aucune PR back ouverte ; `#519` sans réponse.

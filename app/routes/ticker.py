@@ -66,6 +66,7 @@ from app.services import (
     normalize,
     off_exchange,
     peer_selection,
+    proxy_contests,
     quality,
     relative_value,
     sec_entity,
@@ -1296,6 +1297,14 @@ async def get_governance(
     balisées** (aucune date d'attribution déduite) et la composition des
     pairs en texte. Non balisé = `null`, jamais « non ».
 
+    Les courses aux procurations (R42-1c) sont servies à côté de `data`, dans
+    `proxy_contests`, lues dans le jeu du jeudi — jamais à la SEC : les
+    formulaires de contestation qui visent l'émetteur (formulaire, date,
+    déposants, `by_issuer`) sur trois ans glissants. Un titre relu sans dépôt
+    sort `total: 0` AVEC son jour de vérification (zéro cité) ; un titre absent
+    du jeu sort `null` et `proxy_contests_unavailable_reason: "not_in_dataset"`,
+    jamais zéro. Aucune issue, aucun jugement.
+
     Un émetteur sans proxy — une holding fraîchement créée, une IPO récente —
     répond **200** avec des blocs vides et `unavailable_reason`, pas une
     erreur : ne pas avoir déposé est un fait, pas une panne.
@@ -1307,7 +1316,7 @@ async def get_governance(
     plan = await _require_sec_cik_coverage(
         symbol, "Gouvernance (proxy annuel DEF 14A)", "governance", edgar
     )
-    return await _route(
+    payload = await _route(
         symbol,
         "governance",
         fmp_func=None,
@@ -1315,6 +1324,17 @@ async def get_governance(
         yf_func=None,
         plan=plan,
     )
+    # R42-1c : les courses aux procurations sont lues dans NOTRE jeu, à CÔTÉ de
+    # `data` (même arbitrage que `sec_entity` du profil) et jamais dans le
+    # payload caché 7 jours : un jeu relu le jeudi ne doit pas attendre
+    # l'expiration d'un cache de proxy. Copie : le dict rendu peut venir du cache.
+    payload = dict(payload)
+    block, reason = await proxy_contests.read_block(symbol.upper())
+    payload["proxy_contests"] = block
+    payload["proxy_contests_unavailable_reason"] = reason
+    if reason == "not_in_dataset":
+        payload["proxy_contests_detail"] = proxy_contests.NOT_IN_DATASET_DETAIL
+    return payload
 
 
 

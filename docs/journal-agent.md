@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 03:10 UTC — pilote local (Opus) : R43-0, les votes en assemblée mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:48 UTC. `#527` (R42-2 noté livré) `dirty` et en doublon : `#528`, tirée de sa branche, l'a emportée dans son squash → fermée avec un commentaire. `#519` sans réponse.
+- **Étape** : dernière livrée = R42-1c (back) → front, mais aucune `F…` `PRÊT`, R34-2 et R42-3 attendent leur jeu → back : **R43**, découpée en R43-0 / R43-1 / R43-2.
+- **Fait** : `#529` — protocole poussé avant la lecture (`fcfb840`), sonde `scripts/measure_votes_assemblee.py`, gel des 15 titres, 11 tests.
+- **Mesuré** : dernier 8-K 5.07 trouvé 11/11, voix en tableaux 11/11, 102/102 résultats complets ; contrôle à la main identique (EOG, PSX nombre pour nombre). Bloc 3 Ko, lecture 0,25 s.
+- **Trouvé** : C3 échouait à 89/98 sous l'analyseur d'origine (défaut d'en-tête chez RS, corrigé et dit) ; trois formes de tableau de plus (couché chez KEX, « One Year » chez ARDX) ; **RS écrit 3 résolutions sur 4 en phrases**, non servies ; au scrutin disputé de PSX (2025), la ligne qui sépare les deux listes tombe.
+- **Obstacle** : `Filing.html()` d'edgartools lève sur ces 8-K (aucun document principal dans la page d'index) ; la pièce `8-K` se lit par `Attachment.download()`.
+- **Suite** : back R43-1 ; front R42-3 après le 26/11, R34-2 après le 29/11 ; R35 selon `#519`.
+
 ## 2026-11-24 02:30 UTC — pilote local (Sonnet) : R42-1c, les courses aux procurations servies
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:28 UTC. `#527` (R42-2 noté livré) ouverte, CI en cours : au pilote de la fusionner. `#519` sans réponse.

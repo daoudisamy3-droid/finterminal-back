@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 12:25 UTC — pilote local (Opus) : R52-1, les frais et rendements des fonds halal US servis
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 11:26 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#544` fusionnée.
+- **Étape** : dernière livrée = R52-0 (back) → front, aucune ligne faisable (R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11) → back : **R52-1**.
+- **Fait** : `#545` — `GET /api/v1/portfolio/halal-etf-costs`, outil `portfolio_halal_etf_costs` (124), 14 tests, `scripts/measure_etf_halal_frais_service.py`.
+- **Mesuré** (le vrai service contre la SEC) : **0 écart sur 11 classes** contre R52-0 ; 4,6 s à froid, 34 requêtes, 13,8 Ko cachés un jour.
+- **Trouvé en mesurant** : `browse-edgar` encore à 23,3 s une fois sur 21 → index du trust puis en-têtes un par un (SPUS au rang 19) ; le limiteur SEC rend les vagues parallèles inutiles ; libellé Wahed propre seulement en `terseLabel` ; Amana sans base d'étiquettes.
+- **Décision** : la garde « aucune route halal en écriture » liste la nouvelle route, GET seul.
+- **Hors étape** : deux tests de gouvernance échouent au poste, sur `main` aussi (vérifié en remisant le diff).
+- **Suite** : front **R52-2** dès `#545` déployée (lecture à la requête, aucun jeu à attendre).
+
 ## 2026-11-24 11:25 UTC — pilote local (Opus) : R52-0, les frais et rendements des fonds halal US mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 10:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#543` fusionnée.

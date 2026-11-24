@@ -1,0 +1,1822 @@
+{
+ "read_at": "2026-11-24T09:07:15+00:00",
+ "edgartools": "5.49.0",
+ "symbols": {
+  "JNJ": {
+   "tenk_count": 27,
+   "filings": [
+    {
+     "cik": 200406,
+     "accession_no": "0000200406-26-000016",
+     "filing_date": "2026-02-11",
+     "period": "2025-12-28",
+     "primary_document": "jnj-20251228.htm",
+     "html_chars": 3701703,
+     "text_chars": 511507,
+     "download_seconds": 4.291,
+     "parse_seconds": 2.941,
+     "items": {
+      "1": {
+       "chars": 34642,
+       "chars_reread": 34642,
+       "error": null,
+       "paragraph_count": 45,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 43439,
+       "chars_reread": 43439,
+       "error": null,
+       "paragraph_count": 78,
+       "heads": [
+        "An investment in the Company’s common stock or debt securities involves risks and uncertainties. The Company seeks to identify, manage and mitigate risks to our",
+        "Risks related to our business, industry and operations",
+        "The Company’s businesses operate in highly competitive product markets and competitive pressures could adversely affect the Company’s earnings.",
+        "The Company faces substantial competition in its two operating segments and in all geographic markets. The Company’s businesses compete with companies of all si",
+        "For the Company’s Innovative Medicine businesses, loss of patent exclusivity for a product often is followed by a substantial reduction in sales as competitors ",
+        "Interruptions and delays in manufacturing operations could adversely affect the Company’s business, sales and reputation.",
+        "The Company’s manufacturing of products requires the timely delivery of sufficient amounts of complex, high-quality components and materials. The Company’s subs",
+        "The Company relies on third parties to manufacture and supply certain of our products. Any failure by or loss of a third-party manufacturer or supplier could re",
+        "The Company relies on third parties to manufacture and supply certain of our raw materials, component parts and products. We depend on these third-party manufac",
+        "Other risks associated with our reliance on third parties to manufacture these products include reliance on the third party for regulatory compliance and qualit"
+       ]
+      },
+      "1C": {
+       "chars": 3964,
+       "chars_reread": 3964,
+       "error": null
+      },
+      "7": {
+       "chars": 65912,
+       "chars_reread": 65912,
+       "error": null
+      },
+      "7A": {
+       "chars": 502,
+       "chars_reread": 502,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 200406,
+     "accession_no": "0000200406-25-000038",
+     "filing_date": "2025-02-13",
+     "period": "2024-12-29",
+     "primary_document": "jnj-20241229.htm",
+     "html_chars": 3662437,
+     "text_chars": 511540,
+     "download_seconds": 4.188,
+     "parse_seconds": 3.322,
+     "items": {
+      "1": {
+       "chars": 32187,
+       "chars_reread": 32187,
+       "error": null,
+       "paragraph_count": 46,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 41354,
+       "chars_reread": 41354,
+       "error": null,
+       "paragraph_count": 72,
+       "heads": [
+        "An investment in the Company’s common stock or debt securities involves risks and uncertainties. The Company seeks to identify, manage and mitigate risks to our",
+        "Risks related to our business, industry and operations",
+        "The Company’s businesses operate in highly competitive product markets and competitive pressures could adversely affect the Company’s earnings.",
+        "The Company faces substantial competition in its two operating segments and in all geographic markets. The Company’s businesses compete with companies of all si",
+        "For the Company’s Innovative Medicine businesses, loss of patent exclusivity for a product often is followed by a substantial reduction in sales as competitors ",
+        "Interruptions and delays in manufacturing operations could adversely affect the Company’s business, sales and reputation.",
+        "The Company’s manufacturing of products requires the timely delivery of sufficient amounts of complex, high-quality components and materials. The Company’s subs",
+        "The Company relies on third parties to manufacture and supply certain of our products. Any failure by or loss of a third-party manufacturer or supplier could re",
+        "The Company relies on third parties to manufacture and supply certain of our raw materials, component parts and products. We depend on these third-party manufac",
+        "Other risks associated with our reliance on third parties to manufacture these products include reliance on the third party for regulatory compliance and qualit"
+       ]
+      },
+      "1C": {
+       "chars": 3964,
+       "chars_reread": 3964,
+       "error": null
+      },
+      "7": {
+       "chars": 67501,
+       "chars_reread": 67501,
+       "error": null
+      },
+      "7A": {
+       "chars": 482,
+       "chars_reread": 482,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "XOM": {
+   "tenk_count": 31,
+   "filings": [
+    {
+     "cik": 34088,
+     "accession_no": "0000034088-26-000045",
+     "filing_date": "2026-02-18",
+     "period": "2025-12-31",
+     "primary_document": "xom-20251231.htm",
+     "html_chars": 5591184,
+     "text_chars": 723655,
+     "download_seconds": 6.528,
+     "parse_seconds": 5.02,
+     "items": {
+      "1": {
+       "chars": 6640,
+       "chars_reread": 6640,
+       "error": null,
+       "paragraph_count": 13,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 35671,
+       "chars_reread": 35671,
+       "error": null,
+       "paragraph_count": 40,
+       "heads": [
+        "ExxonMobil’s financial and operating results are subject to a variety of risks inherent in the global oil, gas, and petrochemical businesses and the pursuit of ",
+        "The oil, gas, and petrochemical businesses are fundamentally commodity businesses. This means ExxonMobil’s operations and earnings may be significantly affected",
+        "Economic conditions. The demand for energy and petrochemicals is generally linked closely with broad-based economic activities and levels of prosperity. The occ",
+        "Other demand-related factors. Other factors that may affect the demand for oil, gas, petrochemicals or our other products, and therefore our results, include te",
+        "Other supply-related factors. Commodity prices and margins also vary depending on a number of factors affecting supply. For example, increased supply from the d",
+        "Other market factors. ExxonMobil’s business results are also exposed to potential negative impacts due to changes in interest rates, inflation, currency exchang",
+        "ExxonMobil’s results can be adversely affected by political or regulatory developments affecting our businesses or operations.",
+        "Access limitations. A number of countries limit access to their oil and gas resources, including by restricting leasing, licensing, or permitting activities dir",
+        "Restrictions on doing business. ExxonMobil is subject to laws and sanctions imposed by the United States and by other jurisdictions where we do business that ma",
+        "Lack of legal certainty. Some countries in which we do, or seek to do, business lack well-developed legal systems, lack political or governmental stability, may"
+       ]
+      },
+      "1C": {
+       "chars": 3888,
+       "chars_reread": 3888,
+       "error": null
+      },
+      "7": {
+       "chars": 130464,
+       "chars_reread": 130464,
+       "error": null
+      },
+      "7A": {
+       "chars": 407,
+       "chars_reread": 407,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 34088,
+     "accession_no": "0000034088-25-000010",
+     "filing_date": "2025-02-19",
+     "period": "2024-12-31",
+     "primary_document": "xom-20241231.htm",
+     "html_chars": 5981016,
+     "text_chars": 751380,
+     "download_seconds": 6.973,
+     "parse_seconds": 5.615,
+     "items": {
+      "1": {
+       "chars": 7208,
+       "chars_reread": 7208,
+       "error": null,
+       "paragraph_count": 15,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 32356,
+       "chars_reread": 32356,
+       "error": null,
+       "paragraph_count": 43,
+       "heads": [
+        "ExxonMobil’s financial and operating results are subject to a variety of risks inherent in the global oil, gas, and petrochemical businesses and the pursuit of ",
+        "The oil, gas, and petrochemical businesses are fundamentally commodity businesses. This means ExxonMobil’s operations and earnings may be significantly affected",
+        "Economic conditions. The demand for energy and petrochemicals is generally linked closely with broad-based economic activities and levels of prosperity. The occ",
+        "Other demand-related factors. Other factors that may affect the demand for oil, gas, petrochemicals or our other products, and therefore impact our results, inc",
+        "Other supply-related factors. Commodity prices and margins also vary depending on a number of factors affecting supply. For example, increased supply from the d",
+        "Other market factors. ExxonMobil’s business results are also exposed to potential negative impacts due to changes in interest rates, inflation, currency exchang",
+        "ExxonMobil’s results can be adversely affected by political or regulatory developments affecting our businesses or operations.",
+        "Access limitations. A number of countries limit access to their oil and gas resources, including by restricting leasing or permitting activities, or may place r",
+        "Restrictions on doing business. ExxonMobil is subject to laws and sanctions imposed by the United States and by other jurisdictions where we do business that ma",
+        "Lack of legal certainty. Some countries in which we do business lack well-developed legal systems, lack political or governmental stability, have not yet adopte"
+       ]
+      },
+      "1C": {
+       "chars": 3887,
+       "chars_reread": 3887,
+       "error": null
+      },
+      "7": {
+       "chars": 159049,
+       "chars_reread": 159049,
+       "error": null
+      },
+      "7A": {
+       "chars": 407,
+       "chars_reread": 407,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "PG": {
+   "tenk_count": 33,
+   "filings": [
+    {
+     "cik": 80424,
+     "accession_no": "0000080424-26-000103",
+     "filing_date": "2026-08-04",
+     "period": "2026-06-30",
+     "primary_document": "pg-20260630.htm",
+     "html_chars": 2599601,
+     "text_chars": 378081,
+     "download_seconds": 3.44,
+     "parse_seconds": 2.299,
+     "items": {
+      "1": {
+       "chars": 14336,
+       "chars_reread": 14336,
+       "error": null,
+       "paragraph_count": 24,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 37981,
+       "chars_reread": 37981,
+       "error": null,
+       "paragraph_count": 55,
+       "heads": [
+        "We discuss our expectations regarding future performance, events and outcomes, such as our business outlook and objectives in this Form 10-K, as well as in our ",
+        "The following discussion of “risk factors” identifies significant factors that may adversely affect our business, operations, financial position or future finan",
+        "MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS",
+        "Our business is subject to numerous risks as a result of having significant operations and sales in international markets, including foreign currency fluctuatio",
+        "We are a global company, with operations in approximately 65 countries and products sold in about 180 countries and territories around the world. We hold assets",
+        "We have a significant amount of debt, including floating rate and foreign currency debt and derivatives, as part of our capital markets activities. As we refina",
+        "We also have businesses and maintain local currency cash balances in a number of countries with currency exchange, import authorization, pricing or other contro",
+        "Uncertain economic or social conditions may adversely impact demand for our products or cause our customers and other business partners to suffer financial hard",
+        "Our business could be negatively impacted by reduced demand for our products related to one or more significant local, regional or global economic or social dis",
+        "Changing political and geopolitical conditions could adversely impact our business and financial results."
+       ]
+      },
+      "1C": {
+       "chars": 6628,
+       "chars_reread": 6628,
+       "error": null
+      },
+      "7": {
+       "chars": 92087,
+       "chars_reread": 92087,
+       "error": null
+      },
+      "7A": {
+       "chars": 243,
+       "chars_reread": 243,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 80424,
+     "accession_no": "0000080424-25-000076",
+     "filing_date": "2025-08-04",
+     "period": "2025-06-30",
+     "primary_document": "pg-20250630.htm",
+     "html_chars": 2491403,
+     "text_chars": 373816,
+     "download_seconds": 3.383,
+     "parse_seconds": 2.067,
+     "items": {
+      "1": {
+       "chars": 14190,
+       "chars_reread": 14190,
+       "error": null,
+       "paragraph_count": 24,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 38212,
+       "chars_reread": 38212,
+       "error": null,
+       "paragraph_count": 58,
+       "heads": [
+        "We discuss our expectations regarding future performance, events and outcomes, such as our business outlook and objectives in this Form 10-K, as well as in our ",
+        "The following discussion of “risk factors” identifies significant factors that may adversely affect our business, operations, financial position or future finan",
+        "MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS",
+        "Our business is subject to numerous risks as a result of having significant operations and sales in international markets, including foreign currency fluctuatio",
+        "We are a global company, with operations in about 70 countries and products sold in about 180 countries and territories around the world. We hold assets, incur ",
+        "Further, we have a significant amount of debt including floating rate and foreign currency debt and derivatives as part of our capital markets activities. As we",
+        "We also have businesses and maintain local currency cash balances in a number of countries with currency exchange, import authorization, pricing or other contro",
+        "Uncertain economic or social conditions may adversely impact demand for our products or cause our customers and other business partners to suffer financial hard",
+        "Our business could be negatively impacted by reduced demand for our products related to one or more significant local, regional or global economic or social dis",
+        "Changing political and geopolitical conditions could adversely impact our business and financial results."
+       ]
+      },
+      "1C": {
+       "chars": 6358,
+       "chars_reread": 6358,
+       "error": null
+      },
+      "7": {
+       "chars": 92515,
+       "chars_reread": 92515,
+       "error": null
+      },
+      "7A": {
+       "chars": 243,
+       "chars_reread": 243,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "HD": {
+   "tenk_count": 31,
+   "filings": [
+    {
+     "cik": 354950,
+     "accession_no": "0001628280-26-019436",
+     "filing_date": "2026-03-18",
+     "period": "2026-02-01",
+     "primary_document": "hd-20260201.htm",
+     "html_chars": 2314844,
+     "text_chars": 396981,
+     "download_seconds": 3.642,
+     "parse_seconds": 1.893,
+     "items": {
+      "1": {
+       "chars": 42770,
+       "chars_reread": 42770,
+       "error": null,
+       "paragraph_count": 66,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 75208,
+       "chars_reread": 75208,
+       "error": null,
+       "paragraph_count": 82,
+       "heads": [
+        "Our business, results of operations, cash flows, financial condition and prospects are subject to numerous risks and uncertainties. In connection with any inves",
+        "A positive brand and reputation are critical to our business success, and, if our brand and reputation are damaged, it could negatively impact our relationships",
+        "Our brand and reputation are critical to attracting customers, associates and jobseekers, suppliers, service providers, and vendors to do business with us. We m",
+        "Negative incidents can erode trust and confidence quickly, and adverse publicity about us, regardless of its accuracy, the reputability of its source and whethe",
+        "Strong competition could adversely affect prices and demand for our products and services and could decrease our market share.",
+        "Our industry is highly competitive, highly fragmented, and evolving. As a result, we face competition for customers for our products and services from a variety",
+        "These competitors range from traditional brick-and-mortar, to multichannel, to exclusively online, and they include a number of other home improvement retailers",
+        "We compete primarily based on customer experience; price; quality; product availability, assortment, and innovation; and delivery options and capabilities, both",
+        "We use our marketing, advertising and promotional programs to drive customer traffic and compete more effectively, and we must regularly assess and adjust our e",
+        "We may not timely identify or effectively respond to customer needs, expectations or trends, which could adversely affect our relationship with our customers, t"
+       ]
+      },
+      "1C": {
+       "chars": 8371,
+       "chars_reread": 8371,
+       "error": null
+      },
+      "7": {
+       "chars": 31267,
+       "chars_reread": 31267,
+       "error": null
+      },
+      "7A": {
+       "chars": 2106,
+       "chars_reread": 2106,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 354950,
+     "accession_no": "0000354950-25-000085",
+     "filing_date": "2025-03-21",
+     "period": "2025-02-02",
+     "primary_document": "hd-20250202.htm",
+     "html_chars": 2199396,
+     "text_chars": 391001,
+     "download_seconds": 3.825,
+     "parse_seconds": 2.079,
+     "items": {
+      "1": {
+       "chars": 39929,
+       "chars_reread": 39929,
+       "error": null,
+       "paragraph_count": 63,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 72475,
+       "chars_reread": 72475,
+       "error": null,
+       "paragraph_count": 84,
+       "heads": [
+        "Our business, results of operations, cash flows, financial condition and prospects are subject to numerous risks and uncertainties. In connection with any inves",
+        "Strong competition could adversely affect prices and demand for our products and services and could decrease our market share.",
+        "Our industry is highly competitive, highly fragmented, and evolving. As a result, we face competition for customers for our products and services from a variety",
+        "These competitors range from traditional brick-and-mortar, to multichannel, to exclusively online, and they include a number of other home improvement retailers",
+        "with specialty design stores, showrooms, discount stores, paint stores, specialty and mass digital retailers, warehouse clubs, MRO distributors, national and lo",
+        "We compete primarily based on customer experience; price; quality; product availability, assortment, and innovation; and delivery options and capabilities, both",
+        "We use our marketing, advertising and promotional programs to drive customer traffic and compete more effectively, and we must regularly assess and adjust our e",
+        "We may not timely identify or effectively respond to customer needs, expectations or trends, which could adversely affect our relationship with our customers, t",
+        "The success of our business depends in part on our ability to identify and respond promptly to evolving trends in demographics; shifts in customer preferences, ",
+        "Customer expectations about the methods by which they purchase and receive products or services are also becoming more demanding. Customers routinely and increa"
+       ]
+      },
+      "1C": {
+       "chars": 8406,
+       "chars_reread": 8406,
+       "error": null
+      },
+      "7": {
+       "chars": 31214,
+       "chars_reread": 31214,
+       "error": null
+      },
+      "7A": {
+       "chars": 2106,
+       "chars_reread": 2106,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "CAT": {
+   "tenk_count": 28,
+   "filings": [
+    {
+     "cik": 18230,
+     "accession_no": "0000018230-26-000008",
+     "filing_date": "2026-02-13",
+     "period": "2025-12-31",
+     "primary_document": "cat-20251231.htm",
+     "html_chars": 6100585,
+     "text_chars": 582245,
+     "download_seconds": 5.891,
+     "parse_seconds": 4.443,
+     "items": {
+      "1": {
+       "chars": 39333,
+       "chars_reread": 39333,
+       "error": null,
+       "paragraph_count": 91,
+       "risk_heads": [
+        [
+         50,
+         "Cat Financial has a match-funding policy that addresses interest rate risk by aligning the interest rate profile (fixed or floating rate and duration) of its de"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 53467,
+       "chars_reread": 53467,
+       "error": null,
+       "paragraph_count": 105,
+       "heads": [
+        "The statements in this section describe the most significant risks to our business and should be considered carefully in conjunction with Part II, Item 7 “Manag",
+        "Forward-looking statements are based on assumptions and on known risks and uncertainties. Although we believe we have been prudent in our assumptions, any or al",
+        "We undertake no obligation to publicly update forward-looking statements, whether as a result of new information, future events or otherwise. You should, howeve",
+        "The following is a cautionary discussion of risks, uncertainties and assumptions that we believe are material to our business. In addition to the factors discus",
+        "Our business and the industries we serve are highly sensitive to global and regional economic conditions.",
+        "Our results of operations are materially affected by economic conditions globally and regionally and in the particular industries we serve. The demand for our p",
+        "The energy, transportation, and mining industries are significant adopters of Caterpillar products. In these industries customers are likely to base their purch",
+        "The rates of infrastructure spending, commercial construction and housing starts also play a significant role in our results. Our products are an integral compo",
+        "Catastrophic events could materially adversely affect our business, results of operations and/or financial condition.",
+        "The occurrence of a major earthquake, fire, flood, tsunami or other weather event, power loss, telecommunications failure, software or hardware malfunctions, pa"
+       ]
+      },
+      "1C": {
+       "chars": 7749,
+       "chars_reread": 7749,
+       "error": null
+      },
+      "7": {
+       "chars": 103090,
+       "chars_reread": 103090,
+       "error": null
+      },
+      "7A": {
+       "chars": 675,
+       "chars_reread": 675,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 18230,
+     "accession_no": "0000018230-25-000008",
+     "filing_date": "2025-02-14",
+     "period": "2024-12-31",
+     "primary_document": "cat-20241231.htm",
+     "html_chars": 6101411,
+     "text_chars": 580207,
+     "download_seconds": 6.955,
+     "parse_seconds": 4.975,
+     "items": {
+      "1": {
+       "chars": 39602,
+       "chars_reread": 39602,
+       "error": null,
+       "paragraph_count": 88,
+       "risk_heads": [
+        [
+         44,
+         "Cat Financial has a match-funding policy that addresses interest rate risk by aligning the interest rate profile (fixed or floating rate and duration) of its de"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 53487,
+       "chars_reread": 53487,
+       "error": null,
+       "paragraph_count": 108,
+       "heads": [
+        "The statements in this section describe the most significant risks to our business and should be considered carefully in conjunction with Part II, Item 7 “Manag",
+        "Forward-looking statements are based on assumptions and on known risks and uncertainties. Although we believe we have been prudent in our assumptions, any or al",
+        "We undertake no obligation to publicly update forward-looking statements, whether as a result of new information, future events or otherwise. You should, howeve",
+        "The following is a cautionary discussion of risks, uncertainties and assumptions that we believe are material to our business. In addition to the factors discus",
+        "statements. It is impossible to predict or identify all such factors and, as a result, you should not consider the following factors to be a complete discussion",
+        "Our business and the industries we serve are highly sensitive to global and regional economic conditions.",
+        "Our results of operations are materially affected by economic conditions globally and regionally and in the particular industries we serve. The demand for our p",
+        "The energy, transportation, and mining industries are significant adopters of Caterpillar products. In these industries customers are likely to base their purch",
+        "The rates of infrastructure spending, commercial construction and housing starts also play a significant role in our results. Our products are an integral compo",
+        "Catastrophic events could materially adversely affect our business, results of operations and/or financial condition."
+       ]
+      },
+      "1C": {
+       "chars": 7710,
+       "chars_reread": 7710,
+       "error": null
+      },
+      "7": {
+       "chars": 102423,
+       "chars_reread": 102423,
+       "error": null
+      },
+      "7A": {
+       "chars": 675,
+       "chars_reread": 675,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "NUE": {
+   "tenk_count": 30,
+   "filings": [
+    {
+     "cik": 73309,
+     "accession_no": "0001193125-26-071575",
+     "filing_date": "2026-02-25",
+     "period": "2025-12-31",
+     "primary_document": "nue-20251231.htm",
+     "html_chars": 5474036,
+     "text_chars": 332269,
+     "download_seconds": 3.236,
+     "parse_seconds": 2.972,
+     "items": {
+      "1": {
+       "chars": 67586,
+       "chars_reread": 67586,
+       "error": null,
+       "paragraph_count": 173,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 23973,
+       "chars_reread": 23973,
+       "error": null,
+       "paragraph_count": 48,
+       "heads": [
+        "Many of the factors that affect our business and operations involve risk and uncertainty. The factors described below are some of the risks that could materiall",
+        "Overcapacity in the global steel industry could increase the level of steel imports into the United States, which may negatively affect our business, results of",
+        "Global steel production overcapacity continues to be an ongoing risk to Nucor and the entire steel industry. The Organisation for Economic Co-operation and Deve",
+        "During periods of global economic weakness, the effects of this overcapacity are amplified because of weaker global demand for steel and steel products. Steel m",
+        "After recent years of weakened effectiveness due to country exemptions and product exclusions, steel tariffs first imposed in 2018 under Section 232 of the Trad",
+        "Our industry is cyclical and both recessions and prolonged periods of slow economic growth may negatively affect our business, results of operations, financial ",
+        "Demand for most of our products is cyclical in nature and sensitive to general economic conditions. Our business supports cyclical industries, such as the const",
+        "We are unable to predict the duration of current economic conditions or the magnitude or timing of changes in economic activity. Future economic downturns, prol",
+        "Competition from other steel producers, imports or alternative materials may negatively affect our business, results of operations, financial condition and cash",
+        "We face ongoing competition from other steel producers and imports that compete with our products on price, quality and service. The markets for our products ar"
+       ]
+      },
+      "1C": {
+       "chars": 7513,
+       "chars_reread": 7513,
+       "error": null
+      },
+      "7": {
+       "chars": 53709,
+       "chars_reread": 53709,
+       "error": null
+      },
+      "7A": {
+       "chars": 4173,
+       "chars_reread": 4173,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 73309,
+     "accession_no": "0000950170-25-028427",
+     "filing_date": "2025-02-27",
+     "period": "2024-12-31",
+     "primary_document": "nue-20241231.htm",
+     "html_chars": 5461746,
+     "text_chars": 344057,
+     "download_seconds": 3.965,
+     "parse_seconds": 3.165,
+     "items": {
+      "1": {
+       "chars": 71306,
+       "chars_reread": 71306,
+       "error": null,
+       "paragraph_count": 164,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 24279,
+       "chars_reread": 24279,
+       "error": null,
+       "paragraph_count": 47,
+       "heads": [
+        "Many of the factors that affect our business and operations involve risk and uncertainty. The factors described below are some of the risks that could materiall",
+        "Overcapacity in the global steel industry could increase the level of steel imports into the United States, which may negatively affect our business, results of",
+        "Global steel production overcapacity continues to be an ongoing risk to Nucor and the entire steel industry. The OECD has estimated that global steel production",
+        "During periods of global economic weakness, the effects of this overcapacity are amplified because of weaker global demand for steel and steel products. Steel m",
+        "In 2018, a 25% tariff or quota limits were imposed under the first Trump Administration under Section 232 of the Trade Expansion Act on all imported steel produ",
+        "Most recently, on February 10, 2025, President Trump issued an executive order reimposing Section 232 25% tariffs on steel imports from all sources, ending coun",
+        "Our industry is cyclical and both recessions and prolonged periods of slow economic growth may negatively affect our business, results of operations, financial ",
+        "Demand for most of our products is cyclical in nature and sensitive to general economic conditions. Our business supports cyclical industries, such as the const",
+        "appliance and automotive industries. As a result, downturns in the U.S. economy or any of these industries could materially adversely affect our results of oper",
+        "We are unable to predict the duration of current economic conditions or the magnitude or timing of changes in economic activity. Future economic downturns, prol"
+       ]
+      },
+      "1C": {
+       "chars": 7570,
+       "chars_reread": 7570,
+       "error": null
+      },
+      "7": {
+       "chars": 56733,
+       "chars_reread": 56733,
+       "error": null
+      },
+      "7A": {
+       "chars": 4173,
+       "chars_reread": 4173,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "NEE": {
+   "tenk_count": 32,
+   "filings": [
+    {
+     "cik": 753308,
+     "accession_no": "0000753308-26-000015",
+     "filing_date": "2026-02-13",
+     "period": "2025-12-31",
+     "primary_document": "nee-20251231.htm",
+     "html_chars": 4642298,
+     "text_chars": 694313,
+     "download_seconds": 5.649,
+     "parse_seconds": 4.217,
+     "items": {
+      "1": {
+       "chars": 67395,
+       "chars_reread": 67395,
+       "error": null,
+       "paragraph_count": 175,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 81596,
+       "chars_reread": 81596,
+       "error": null,
+       "paragraph_count": 155,
+       "heads": [
+        "Risks Relating to NEE's and FPL's Business",
+        "The business, financial condition, results of operations and prospects of NEE and FPL are subject to a variety of risks, many of which are beyond the control of",
+        "NEE's and FPL's business, financial condition, results of operations and prospects may be materially adversely affected by the extensive regulation of their bus",
+        "The operations of NEE and FPL are subject to complex and comprehensive federal, state and other regulation. This extensive regulatory framework, portions of whi",
+        "NEE's and FPL's business, financial condition, results of operations and prospects could be materially adversely affected if they are unable to recover in a tim",
+        "FPL operates as an electric utility and is subject to the jurisdiction of the FPSC over a wide range of business activities, including, among other items, the r",
+        "Regulatory decisions that are important to NEE and FPL may be materially adversely affected by political, regulatory, operational and economic factors.",
+        "The local and national political, regulatory and economic environment has had, and may in the future have, an adverse effect on regulatory decisions with negati",
+        "Any reductions or modifications to, or the elimination of, governmental incentives or policies that support clean energy, including, but not limited to, tax law",
+        "loss of investments in clean energy projects and reduced project returns, any of which could have a material adverse effect on NEE's and FPL's business, financi"
+       ]
+      },
+      "1C": {
+       "chars": 7040,
+       "chars_reread": 7040,
+       "error": null
+      },
+      "7": {
+       "chars": 85440,
+       "chars_reread": 85440,
+       "error": null
+      },
+      "7A": {
+       "chars": 157,
+       "chars_reread": 157,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 753308,
+     "accession_no": "0000753308-25-000011",
+     "filing_date": "2025-02-14",
+     "period": "2024-12-31",
+     "primary_document": "nee-20241231.htm",
+     "html_chars": 4559607,
+     "text_chars": 687056,
+     "download_seconds": 6.006,
+     "parse_seconds": 3.581,
+     "items": {
+      "1": {
+       "chars": 60771,
+       "chars_reread": 60771,
+       "error": null,
+       "paragraph_count": 149,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 79319,
+       "chars_reread": 79319,
+       "error": null,
+       "paragraph_count": 153,
+       "heads": [
+        "Risks Relating to NEE's and FPL's Business",
+        "The business, financial condition, results of operations and prospects of NEE and FPL are subject to a variety of risks, many of which are beyond the control of",
+        "NEE's and FPL's business, financial condition, results of operations and prospects may be materially adversely affected by the extensive regulation of their bus",
+        "The operations of NEE and FPL are subject to complex and comprehensive federal, state and other regulation. This extensive regulatory framework, portions of whi",
+        "NEE's and FPL's business, financial condition, results of operations and prospects could be materially adversely affected if they are unable to recover in a tim",
+        "FPL operates as an electric utility and is subject to the jurisdiction of the FPSC over a wide range of business activities, including, among other items, the r",
+        "Regulatory decisions that are important to NEE and FPL may be materially adversely affected by political, regulatory, operational and economic factors.",
+        "The local and national political, regulatory and economic environment has had, and may in the future have, an adverse effect on regulatory decisions with negati",
+        "Any reductions or modifications to, or the elimination of, governmental incentives or policies that support clean energy, including, but not limited to, tax law",
+        "in clean energy projects and reduced project returns, any of which could have a material adverse effect on NEE's and FPL's business, financial condition, result"
+       ]
+      },
+      "1C": {
+       "chars": 6901,
+       "chars_reread": 6901,
+       "error": null
+      },
+      "7": {
+       "chars": 82853,
+       "chars_reread": 82853,
+       "error": null
+      },
+      "7A": {
+       "chars": 157,
+       "chars_reread": 157,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "PLD": {
+   "tenk_count": 29,
+   "filings": [
+    {
+     "cik": 1045609,
+     "accession_no": "0001193125-26-051453",
+     "filing_date": "2026-02-13",
+     "period": "2025-12-31",
+     "primary_document": "pld-20251231.htm",
+     "html_chars": 11507394,
+     "text_chars": 516773,
+     "download_seconds": 10.864,
+     "parse_seconds": 7.49,
+     "items": {
+      "1": {
+       "chars": 41901,
+       "chars_reread": 41901,
+       "error": null,
+       "paragraph_count": 81,
+       "risk_heads": [
+        [
+         78,
+         "By the nature of our industry, we are exposed to various environmental risks that may result in unanticipated losses and affect our operating results and financ"
+        ],
+        [
+         79,
+         "Given the global nature of our business, we are subject to various regulatory requirements, tax and other laws as well as exposed to economic and geopolitical m"
+        ],
+        [
+         80,
+         "We carry insurance coverage for our properties. We determine the type of coverage and the policy specifications and limits based on what we deem to be the risks"
+        ]
+       ],
+       "risk_heads_total": 3
+      },
+      "1A": {
+       "chars": 52847,
+       "chars_reread": 52847,
+       "error": null,
+       "paragraph_count": 129,
+       "heads": [
+        "Our operations and structure involve various risks that could adversely affect our business and financial condition, including but not limited to, our financial",
+        "As a global company, we are subject to social, geopolitical and economic risks associated with conducting business in many countries and our results of operatio",
+        "We conduct a significant portion of our business and employ a substantial number of people outside of the U.S. During 2025, we generated approximately $788 mill",
+        "•difficulties and costs of staffing and managing international operations in certain geographies, including differing employment practices and labor issues;",
+        "•local businesses and cultural factors that differ from our domestic standards and practices;",
+        "•volatility in currencies and currency restrictions, which may prevent the availability of capital or the transfer of profits to the U.S.;",
+        "•challenges in establishing effective controls and procedures to regulate operations in different geographies and to monitor compliance with applicable regulati",
+        "•changes in regulatory and environmental requirements, taxes, tariffs, trade wars and laws within the countries in which we operate;",
+        "•the responsibility of complying with multiple and potentially conflicting laws, such as those regarding corrupt practices, human rights, employment and licensi",
+        "•changes in general economic conditions due to inflation, elevated interest rates, regional or country-specific business cycles, supply chain disruptions, econo"
+       ]
+      },
+      "1C": {
+       "chars": 5018,
+       "chars_reread": 5018,
+       "error": null
+      },
+      "7": {
+       "chars": 67507,
+       "chars_reread": 67507,
+       "error": null
+      },
+      "7A": {
+       "chars": 6020,
+       "chars_reread": 6020,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 1045609,
+     "accession_no": "0000950170-25-021272",
+     "filing_date": "2025-02-14",
+     "period": "2024-12-31",
+     "primary_document": "pld-20241231.htm",
+     "html_chars": 11157146,
+     "text_chars": 522797,
+     "download_seconds": 8.407,
+     "parse_seconds": 7.388,
+     "items": {
+      "1": {
+       "chars": 40442,
+       "chars_reread": 40442,
+       "error": null,
+       "paragraph_count": 78,
+       "risk_heads": [
+        [
+         75,
+         "By the nature of our industry, we are exposed to various environmental risks that may result in unanticipated losses and affect our operating results and financ"
+        ],
+        [
+         76,
+         "Given the global nature of our business, we are subject to various regulatory requirements, tax and other laws as well as exposed to economic and geopolitical m"
+        ],
+        [
+         77,
+         "We carry insurance coverage for our properties. We determine the type of coverage and the policy specifications and limits based on what we deem to be the risks"
+        ]
+       ],
+       "risk_heads_total": 3
+      },
+      "1A": {
+       "chars": 52339,
+       "chars_reread": 52339,
+       "error": null,
+       "paragraph_count": 125,
+       "heads": [
+        "Our operations and structure involve various risks that could adversely affect our business and financial condition, including but not limited to, our financial",
+        "As a global company, we are subject to social, geopolitical and economic risks associated with conducting business in many countries and our results of operatio",
+        "We conduct a significant portion of our business and employ a substantial number of people outside of the U.S. During 2024, we generated approximately $688 mill",
+        "•difficulties and costs of staffing and managing international operations in certain geographies, including differing employment practices and labor issues;",
+        "•local businesses and cultural factors that differ from our domestic standards and practices;",
+        "•volatility in currencies and currency restrictions, which may prevent the availability of capital or the transfer of profits to the U.S.;",
+        "•challenges in establishing effective controls and procedures to regulate operations in different geographies and to monitor compliance with applicable regulati",
+        "•changes in regulatory and environmental requirements, taxes, tariffs, trade wars and laws within the countries in which we operate;",
+        "•the responsibility of complying with multiple and potentially conflicting laws, such as those regarding corrupt practices, human rights, employment and licensi",
+        "•changes in general economic conditions due to inflation, elevated interest rates, regional or country-specific business cycles, supply chain disruptions, econo"
+       ]
+      },
+      "1C": {
+       "chars": 4829,
+       "chars_reread": 4829,
+       "error": null
+      },
+      "7": {
+       "chars": 70371,
+       "chars_reread": 70371,
+       "error": null
+      },
+      "7A": {
+       "chars": 6133,
+       "chars_reread": 6133,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "VZ": {
+   "tenk_count": 30,
+   "filings": [
+    {
+     "cik": 732712,
+     "accession_no": "0000732712-26-000007",
+     "filing_date": "2026-02-17",
+     "period": "2025-12-31",
+     "primary_document": "vz-20251231.htm",
+     "html_chars": 3989702,
+     "text_chars": 560556,
+     "download_seconds": 4.719,
+     "parse_seconds": 3.443,
+     "items": {
+      "1": {
+       "chars": 39319,
+       "chars_reread": 39319,
+       "error": null,
+       "paragraph_count": 91,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 36421,
+       "chars_reread": 36421,
+       "error": null,
+       "paragraph_count": 72,
+       "heads": [
+        "The following discussion of \"Risk Factors\" identifies factors that may adversely affect our business, operations, financial condition or future performance. Thi",
+        "We face significant competition that may negatively affect our operating results.",
+        "We face significant competition in our industries. The rapid development of new technologies, services and products has eliminated many of the traditional disti",
+        "Our competitors commonly offer aggressive pricing, promotions, premium content options and other incentives – in some cases specifically targeting our customers",
+        "reliability, speed, capacity and coverage, our ability to market our products and services effectively, our development of new and enhanced products and service",
+        "If we are not able to take advantage of developments in technology and address changing consumer demand on a timely basis, we may experience a decline in the de",
+        "Our industries are rapidly changing as new technologies are developed that offer consumers an array of choices for their communications needs and allow new entr",
+        "As we introduce new offerings and technologies, we expect to phase out outdated and unprofitable technologies and services. If we are unable to do so on a cost-",
+        "Finally, we are using and intend to further expand the use of AI in our operations, including in the areas of network deployment and maintenance, customer and e",
+        "Adverse conditions in the U.S. and international economies, changes to international trade and tariff policies and related economic and geopolitical factors cou"
+       ]
+      },
+      "1C": {
+       "chars": 8453,
+       "chars_reread": 8453,
+       "error": null
+      },
+      "7": {
+       "chars": 112401,
+       "chars_reread": 112401,
+       "error": null
+      },
+      "7A": {
+       "chars": 6993,
+       "chars_reread": 6993,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 732712,
+     "accession_no": "0000732712-25-000006",
+     "filing_date": "2025-02-12",
+     "period": "2024-12-31",
+     "primary_document": "vz-20241231.htm",
+     "html_chars": 3941415,
+     "text_chars": 574375,
+     "download_seconds": 4.58,
+     "parse_seconds": 3.539,
+     "items": {
+      "1": {
+       "chars": 48413,
+       "chars_reread": 48413,
+       "error": null,
+       "paragraph_count": 110,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 35614,
+       "chars_reread": 35614,
+       "error": null,
+       "paragraph_count": 65,
+       "heads": [
+        "The following discussion of \"Risk Factors\" identifies factors that may adversely affect our business, operations, financial condition or future performance. Thi",
+        "We face significant competition that may negatively affect our operating results.",
+        "We face significant competition in our industries. The rapid development of new technologies, services and products has eliminated many of the traditional disti",
+        "Our competitors commonly offer aggressive pricing, promotions, premium content options and other incentives – in some cases specifically targeting our customers",
+        "If we are not able to take advantage of developments in technology and address changing consumer demand on a timely basis, or if the ongoing deployment of our 5",
+        "Our industries are rapidly changing as new technologies are developed that offer consumers an array of choices for their communications needs and allow new entr",
+        "with the implementation and introduction of these services materially increase, our ability to retain and attract customers could be adversely affected.",
+        "The deployment of our 5G network is subject to a variety of risks, including those related to equipment availability, unexpected costs, and regulatory matters t",
+        "As we introduce new offerings and technologies, we expect to phase out outdated and unprofitable technologies and services. If we are unable to do so on a cost-",
+        "Finally, we are using AI in our network deployment and maintenance as well as our customer and employee support services. There are technological, regulatory, e"
+       ]
+      },
+      "1C": {
+       "chars": 8606,
+       "chars_reread": 8606,
+       "error": null
+      },
+      "7": {
+       "chars": 115478,
+       "chars_reread": 115478,
+       "error": null
+      },
+      "7A": {
+       "chars": 6895,
+       "chars_reread": 6895,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "JPM": {
+   "tenk_count": 27,
+   "filings": [
+    {
+     "cik": 19617,
+     "accession_no": "0001628280-26-008131",
+     "filing_date": "2026-02-13",
+     "period": "2025-12-31",
+     "primary_document": "jpm-20251231.htm",
+     "html_chars": 12927441,
+     "text_chars": 1561592,
+     "download_seconds": 13.174,
+     "parse_seconds": 12.739,
+     "items": {
+      "1": {
+       "chars": 39220,
+       "chars_reread": 39220,
+       "error": null,
+       "paragraph_count": 76,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 112862,
+       "chars_reread": 112862,
+       "error": null,
+       "paragraph_count": 543,
+       "heads": [
+        "The following discussion sets forth the material risk factors that could affect JPMorganChase’s financial condition and operations. Readers should not consider ",
+        "•Legal and Regulatory risks, including the impact of extensive supervision and regulation, as well as changes to or in the application, interpretation or enforc",
+        "•Political risks, including the potential negative effects on JPMorganChase’s businesses due to economic uncertainty resulting from political developments.",
+        "•Market risks, including the effects that unfavorable economic and market events and conditions, political developments, changes in interest rates and credit sp",
+        "•Credit risks, including the effects from adverse changes in the financial condition of clients, customers, counterparties, central counterparties and other mar",
+        "credit risk with respect to clients, customers, counterparties and other market participants.",
+        "•Liquidity risks, including the risk that JPMorganChase’s ability to operate could be impaired by constrained liquidity; the dependence of JPMorgan Chase & Co. ",
+        "•Capital risks, including the risk that JPMorganChase’s ability to distribute capital to shareholders or to support its business activities could be limited if ",
+        "•Operational risks, including risks associated with JPMorganChase’s dependence on its operational systems and its employees, as well as the systems and employee",
+        "•Strategic risks, including the damage to JPMorganChase’s competitive standing that could result from ineffective business strategies; risks associated with the"
+       ]
+      },
+      "1C": {
+       "chars": 172,
+       "chars_reread": 172,
+       "error": null
+      },
+      "7": {
+       "chars": 414433,
+       "chars_reread": 414433,
+       "error": null
+      },
+      "7A": {
+       "chars": 250,
+       "chars_reread": 250,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 19617,
+     "accession_no": "0000019617-25-000270",
+     "filing_date": "2025-02-14",
+     "period": "2024-12-31",
+     "primary_document": "jpm-20241231.htm",
+     "html_chars": 12849296,
+     "text_chars": 1582104,
+     "download_seconds": 15.822,
+     "parse_seconds": 12.506,
+     "items": {
+      "1": {
+       "chars": 40553,
+       "chars_reread": 40553,
+       "error": null,
+       "paragraph_count": 82,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 136529,
+       "chars_reread": 136529,
+       "error": null,
+       "paragraph_count": 590,
+       "heads": [
+        "The following discussion sets forth the material risk factors that could affect JPMorganChase’s financial condition and operations. Readers should not consider ",
+        "The principal risk factors that could adversely affect JPMorganChase’s business, results of operations, financial condition, capital position, liquidity, compet",
+        "•Regulatory risks, including the impact that applicable laws, rules and regulations in the highly-regulated and supervised financial services industry, as well ",
+        "•Political risks, including the potential negative effects on JPMorganChase’s businesses due to economic uncertainty or instability caused by political developm",
+        "•Market risks, including the effects that economic and market events and conditions, political developments, changes in interest rates and credit spreads, and m",
+        "positions and on JPMorganChase’s earnings and its liquidity and capital levels.",
+        "•Credit risks, including potential negative effects from adverse changes in the financial condition of clients, customers, counterparties, custodians and centra",
+        "•Liquidity risks, including the risk that JPMorganChase’s liquidity could be impaired by market-wide illiquidity or disruption, unforeseen liquidity or capital ",
+        "•Capital risks, including the risk that any failure by or inability of JPMorganChase to maintain the required level and composition of capital, or unfavorable c",
+        "•Operational risks, including risks associated with JPMorganChase’s dependence on its operational systems and its employees, as well as the systems and employee"
+       ]
+      },
+      "1C": {
+       "chars": 172,
+       "chars_reread": 172,
+       "error": null
+      },
+      "7": {
+       "chars": 431755,
+       "chars_reread": 431755,
+       "error": null
+      },
+      "7A": {
+       "chars": 250,
+       "chars_reread": 250,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "NVDA": {
+   "tenk_count": 25,
+   "filings": [
+    {
+     "cik": 1045810,
+     "accession_no": "0001045810-26-000021",
+     "filing_date": "2026-02-25",
+     "period": "2026-01-25",
+     "primary_document": "nvda-20260125.htm",
+     "html_chars": 1967932,
+     "text_chars": 404032,
+     "download_seconds": 2.38,
+     "parse_seconds": 1.908,
+     "items": {
+      "1": {
+       "chars": 48222,
+       "chars_reread": 48222,
+       "error": null,
+       "paragraph_count": 99,
+       "risk_heads": [
+        [
+         78,
+         "While we work to enhance the resiliency and redundancy of our supply chain, which is currently concentrated in Asia, new and existing export controls or changes"
+        ],
+        [
+         79,
+         "Compliance with laws, rules, and regulations has not otherwise had a material effect upon our capital expenditures, results of operations, or competitive positi"
+        ]
+       ],
+       "risk_heads_total": 2
+      },
+      "1A": {
+       "chars": 114773,
+       "chars_reread": 114773,
+       "error": null,
+       "paragraph_count": 228,
+       "heads": [
+        "The following risk factors should be considered in addition to the other information in this Annual Report on Form 10-K. The following risks could harm our busi",
+        "Risks Related to Our Industry and Markets",
+        "•Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.",
+        "•Competition could adversely impact our market share and financial results.",
+        "Risks Related to Demand, Supply, and Manufacturing",
+        "•Long manufacturing lead times and uncertain supply and capacity availability, combined with a failure to estimate customer demand accurately has led and could ",
+        "•Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and ",
+        "•Defects in our products have caused and could cause us to incur significant expenses to remediate and could damage our business.",
+        "Risks Related to Our Global Operating Business",
+        "•Adverse economic conditions may harm our business."
+       ]
+      },
+      "1C": {
+       "chars": 3957,
+       "chars_reread": 3957,
+       "error": null
+      },
+      "7": {
+       "chars": 34156,
+       "chars_reread": 34156,
+       "error": null
+      },
+      "7A": {
+       "chars": 4247,
+       "chars_reread": 4247,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 1045810,
+     "accession_no": "0001045810-25-000023",
+     "filing_date": "2025-02-26",
+     "period": "2025-01-26",
+     "primary_document": "nvda-20250126.htm",
+     "html_chars": 2067636,
+     "text_chars": 415320,
+     "download_seconds": 2.365,
+     "parse_seconds": 1.756,
+     "items": {
+      "1": {
+       "chars": 54776,
+       "chars_reread": 54776,
+       "error": null,
+       "paragraph_count": 114,
+       "risk_heads": [
+        [
+         72,
+         "While we work to enhance the resiliency and redundancy of our supply chain, which is currently concentrated in the Asia-Pacific region, new and existing export "
+        ],
+        [
+         73,
+         "Compliance with laws, rules, and regulations has not otherwise had a material effect upon our capital expenditures, results of operations, or competitive positi"
+        ],
+        [
+         75,
+         "The following section and the Human Capital Management Section below provide an overview of our principles and practices. More information can be found on our w"
+        ]
+       ],
+       "risk_heads_total": 3
+      },
+      "1A": {
+       "chars": 110750,
+       "chars_reread": 110750,
+       "error": null,
+       "paragraph_count": 215,
+       "heads": [
+        "The following risk factors should be considered in addition to the other information in this Annual Report on Form 10-K. The following risks could harm our busi",
+        "price to decline. Additional risks, trends and uncertainties not presently known to us or that we currently believe are immaterial may also harm our business, f",
+        "Risks Related to Our Industry and Markets",
+        "•Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.",
+        "•Competition could adversely impact our market share and financial results.",
+        "Risks Related to Demand, Supply, and Manufacturing",
+        "•Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately has led and could",
+        "•Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and ",
+        "•Defects in our products have caused and could cause us to incur significant expenses to remediate and could damage our business.",
+        "Risks Related to Our Global Operating Business"
+       ]
+      },
+      "1C": {
+       "chars": 3920,
+       "chars_reread": 3920,
+       "error": null
+      },
+      "7": {
+       "chars": 37767,
+       "chars_reread": 37767,
+       "error": null
+      },
+      "7A": {
+       "chars": 3295,
+       "chars_reread": 3295,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "WMT": {
+   "tenk_count": 32,
+   "filings": [
+    {
+     "cik": 104169,
+     "accession_no": "0000104169-26-000055",
+     "filing_date": "2026-03-13",
+     "period": "2026-01-31",
+     "primary_document": "wmt-20260131.htm",
+     "html_chars": 2324097,
+     "text_chars": 436571,
+     "download_seconds": 2.425,
+     "parse_seconds": 1.897,
+     "items": {
+      "1": {
+       "chars": 37555,
+       "chars_reread": 37555,
+       "error": null,
+       "paragraph_count": 85,
+       "risk_heads": [
+        [
+         49,
+         "Government Regulation. As a company with global operations, we are subject to the laws of the United States and multiple foreign jurisdictions in which we opera"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 93314,
+       "chars_reread": 93314,
+       "error": null,
+       "paragraph_count": 112,
+       "heads": [
+        "The risks described below could, in ways we may or may not be able to accurately predict, materially and adversely affect our business, results of operations, f",
+        "Failure to successfully execute our omnichannel strategy and the cost of our investments in eCommerce and technology may materially adversely affect our market ",
+        "The retail business continues to rapidly evolve with consumers embracing the digital shopping experience and expecting a robust online marketplace of goods avai",
+        "Our strategy, which includes investments in eCommerce, technology, AI, talent, supply chain automation and enhancements, advertising, acquisitions, joint ventur",
+        "The success of this strategy is further subject to the related risks discussed in this Item 1A. With the interconnected components of this enterprise strategy a",
+        "Furthermore, the cost of certain investments in eCommerce, technology, talent and automation, including any operating losses incurred for those initiatives, wil",
+        "If we do not timely identify or effectively respond to consumer trends or preferences, it could negatively affect our reputation, relationship with our customer",
+        "It is difficult to predict consistently and successfully the products and services our customers will demand and changes in their shopping patterns, tastes and ",
+        "AI search and discovery results, or a data breach as a result of a cyberattack could quickly erode trust and confidence in our business and could result in cust",
+        "We face strong competition from other retailers, wholesale club operators, omnichannel retailers and other businesses which could materially adversely affect ou"
+       ]
+      },
+      "1C": {
+       "chars": 7669,
+       "chars_reread": 7669,
+       "error": null
+      },
+      "7": {
+       "chars": 58168,
+       "chars_reread": 58168,
+       "error": null
+      },
+      "7A": {
+       "chars": 5036,
+       "chars_reread": 5036,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 104169,
+     "accession_no": "0000104169-25-000021",
+     "filing_date": "2025-03-14",
+     "period": "2025-01-31",
+     "primary_document": "wmt-20250131.htm",
+     "html_chars": 2335194,
+     "text_chars": 447030,
+     "download_seconds": 2.463,
+     "parse_seconds": 2.054,
+     "items": {
+      "1": {
+       "chars": 40152,
+       "chars_reread": 40152,
+       "error": null,
+       "paragraph_count": 89,
+       "risk_heads": [
+        [
+         55,
+         "Government Regulation. As a company with global operations, we are subject to the laws of the United States and multiple foreign jurisdictions in which we opera"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 97642,
+       "chars_reread": 97642,
+       "error": null,
+       "paragraph_count": 118,
+       "heads": [
+        "The risks described below could, in ways we may or may not be able to accurately predict, materially and adversely affect our business, results of operations, f",
+        "Failure to successfully execute our omni-channel strategy and the cost of our investments in eCommerce and technology may materially adversely affect our market",
+        "The retail business continues to rapidly evolve with consumers embracing the digital shopping experience and expecting a robust online marketplace of goods avai",
+        "Our strategy, which includes investments in eCommerce, technology, including the use of artificial intelligence (\"AI\") and generative AI technologies (which con",
+        "The success of this strategy is further subject to the related risks discussed in this Item 1A. With the interconnected components of this enterprise strategy a",
+        "Furthermore, the cost of certain investments in eCommerce, technology, talent and automation, including any operating losses incurred for those initiatives, wil",
+        "If we do not timely identify or effectively respond to consumer trends or preferences, it could negatively affect our reputation, relationship with our customer",
+        "It is difficult to predict consistently and successfully the products and services our customers will demand and changes in their shopping patterns, tastes and ",
+        "and against diversity, equity and inclusion and ESG initiatives and positions taken by many corporations, including Walmart, are tracked, monitored and subject ",
+        "We face strong competition from other retailers, wholesale club operators, omni-channel retailers and other businesses which could materially adversely affect o"
+       ]
+      },
+      "1C": {
+       "chars": 7679,
+       "chars_reread": 7679,
+       "error": null
+      },
+      "7": {
+       "chars": 59126,
+       "chars_reread": 59126,
+       "error": null
+      },
+      "7A": {
+       "chars": 5381,
+       "chars_reread": 5381,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "CRM": {
+   "tenk_count": 22,
+   "filings": [
+    {
+     "cik": 1108524,
+     "accession_no": "0001108524-26-000060",
+     "filing_date": "2026-03-02",
+     "period": "2026-01-31",
+     "primary_document": "crm-20260131.htm",
+     "html_chars": 2570394,
+     "text_chars": 484853,
+     "download_seconds": 3.596,
+     "parse_seconds": 1.866,
+     "items": {
+      "1": {
+       "chars": 43660,
+       "chars_reread": 43660,
+       "error": null,
+       "paragraph_count": 82,
+       "risk_heads": [
+        [
+         79,
+         "We operate globally and are subject to numerous U.S. federal, state and foreign laws and regulations covering a wide variety of subject matters. Additional info"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 113279,
+       "chars_reread": 113279,
+       "error": null,
+       "paragraph_count": 231,
+       "heads": [
+        "In evaluating our business, you should carefully consider the following discussion of material risks, events and uncertainties that make an investment in us spe",
+        "•Any breaches in our security measures or those of our third-party data center providers, cloud computing platform providers, customers, partners, or other thir",
+        "•Any defects or disruptions in our services that diminish demand for our services.",
+        "•Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and",
+        "•An inability to realize the expected business or financial benefits of company and technology acquisitions.",
+        "•Strain on our personnel resources and infrastructure from supporting our existing and growing customer base or an inability to scale our operations and increas",
+        "•Customer attrition, or our inability to accurately predict subscription renewals and upgrade rates.",
+        "•Disruptions caused by periodic changes to our sales organization.",
+        "•Exposure to risks inherent in international operations from sales to customers outside the United States.",
+        "•A more time-consuming and expensive sales cycle, pricing pressure and implementation and configuration challenges for sales efforts to larger enterprise custom"
+       ]
+      },
+      "1C": {
+       "chars": 11180,
+       "chars_reread": 11180,
+       "error": null
+      },
+      "7": {
+       "chars": 54350,
+       "chars_reread": 54350,
+       "error": null
+      },
+      "7A": {
+       "chars": 11679,
+       "chars_reread": 11679,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 1108524,
+     "accession_no": "0001108524-25-000006",
+     "filing_date": "2025-03-05",
+     "period": "2025-01-31",
+     "primary_document": "crm-20250131.htm",
+     "html_chars": 2454317,
+     "text_chars": 467183,
+     "download_seconds": 3.001,
+     "parse_seconds": 1.829,
+     "items": {
+      "1": {
+       "chars": 40173,
+       "chars_reread": 40173,
+       "error": null,
+       "paragraph_count": 81,
+       "risk_heads": [
+        [
+         77,
+         "We operate globally and are subject to numerous U.S. federal, state and foreign laws and regulations covering a wide variety of subject matters. Additional info"
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 119175,
+       "chars_reread": 119175,
+       "error": null,
+       "paragraph_count": 277,
+       "heads": [
+        "In evaluating our business, you should carefully consider the following discussion of material risks, events and uncertainties that make an investment in us spe",
+        "•Any breaches in our security measures or those of our third-party data center hosting facilities, cloud computing platform providers or third-party service par",
+        "•Any defects or disruptions in our services that diminish demand for our services.",
+        "•Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and",
+        "•An inability to realize the expected business or financial benefits of company and technology acquisitions.",
+        "•Strain on our personnel resources and infrastructure from supporting our existing and growing customer base or an inability to scale our operations and increas",
+        "•Customer attrition, or our inability to accurately predict subscription renewals and upgrade rates.",
+        "•Disruptions caused by periodic changes to our sales organization.",
+        "•Exposure to risks inherent in international operations from sales to customers outside the United States.",
+        "•A more time-consuming and expensive sales cycle, pricing pressure and implementation and configuration challenges as we target more of our sales efforts at lar"
+       ]
+      },
+      "1C": {
+       "chars": 11111,
+       "chars_reread": 11111,
+       "error": null
+      },
+      "7": {
+       "chars": 51402,
+       "chars_reread": 51402,
+       "error": null
+      },
+      "7A": {
+       "chars": 10872,
+       "chars_reread": 10872,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "AVGO": {
+   "tenk_count": 8,
+   "filings": [
+    {
+     "cik": 1730168,
+     "accession_no": "0001730168-25-000121",
+     "filing_date": "2025-12-18",
+     "period": "2025-11-02",
+     "primary_document": "avgo-20251102.htm",
+     "html_chars": 2700144,
+     "text_chars": 461295,
+     "download_seconds": 3.218,
+     "parse_seconds": 2.405,
+     "items": {
+      "1": {
+       "chars": 45230,
+       "chars_reread": 45230,
+       "error": null,
+       "paragraph_count": 91,
+       "risk_heads": [
+        [
+         79,
+         "For additional information about governmental regulations applicable to our business, see Item 1A. Risk Factors in this Annual Report on Form 10-K."
+        ]
+       ],
+       "risk_heads_total": 1
+      },
+      "1A": {
+       "chars": 90395,
+       "chars_reread": 90395,
+       "error": null,
+       "paragraph_count": 229,
+       "heads": [
+        "Our business, operations and financial results are subject to various risks and uncertainties, including those described below, that could adversely affect our ",
+        "The following is a summary of the material risks that could adversely affect our business, operations and financial results.",
+        "•Adverse global economic conditions could have a negative effect on us.",
+        "•Our business is subject to various governmental regulations and trade restrictions.",
+        "•Global political and economic conditions and other factors related to our international operations could adversely affect us.",
+        "•We operate in a highly cyclical semiconductor industry that is undergoing profound change due to AI.",
+        "•A significant reduction in demand or loss of one or more of our significant customers may adversely affect us.",
+        "•A slow or the unsuccessful return on our investments in research and development, expansion of our business strategy or adoption of new business models could a",
+        "•Winning business in the semiconductor solutions industry is an unpredictable process that often requires us to incur significant expenses, evolve our business ",
+        "•Dependence on a limited number of contract manufacturers and suppliers of critical materials and components within our supply chain, and potential failure to a"
+       ]
+      },
+      "1C": {
+       "chars": 4969,
+       "chars_reread": 4969,
+       "error": null
+      },
+      "7": {
+       "chars": 49441,
+       "chars_reread": 49441,
+       "error": null
+      },
+      "7A": {
+       "chars": 1441,
+       "chars_reread": 1441,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 1730168,
+     "accession_no": "0001730168-24-000139",
+     "filing_date": "2024-12-20",
+     "period": "2024-11-03",
+     "primary_document": "avgo-20241103.htm",
+     "html_chars": 2751452,
+     "text_chars": 495526,
+     "download_seconds": 3.257,
+     "parse_seconds": 2.263,
+     "items": {
+      "1": {
+       "chars": 60396,
+       "chars_reread": 60396,
+       "error": null,
+       "paragraph_count": 135,
+       "risk_heads": [],
+       "risk_heads_total": 0
+      },
+      "1A": {
+       "chars": 85753,
+       "chars_reread": 85753,
+       "error": null,
+       "paragraph_count": 223,
+       "heads": [
+        "Our business, operations and financial results are subject to various risks and uncertainties, including those described below, that could adversely affect our ",
+        "The following is a summary of the material risks that could adversely affect our business, operations and financial results.",
+        "•Adverse global economic conditions could have a negative effect on us.",
+        "•Our business is subject to various governmental regulations and trade restrictions.",
+        "•Global political and economic conditions and other factors related to our international operations could adversely affect us.",
+        "•Failure to realize the benefits expected from the VMware Merger could adversely affect our business and the value of our common stock.",
+        "•We have pursued, and may in the future pursue mergers, acquisitions, investments, joint ventures and dispositions, which could adversely affect our results of ",
+        "•We are subject to risks associated with our distributors and other channel partners.",
+        "•We are dependent on senior management and if we are unable to attract and retain qualified personnel, we may not be able to execute our business strategy effec",
+        "•Cyber security threats or other security breaches, or any other impairment of the confidentiality, integrity or availability of our IT systems, or those of one"
+       ]
+      },
+      "1C": {
+       "chars": 4619,
+       "chars_reread": 4619,
+       "error": null
+      },
+      "7": {
+       "chars": 48156,
+       "chars_reread": 48156,
+       "error": null
+      },
+      "7A": {
+       "chars": 1990,
+       "chars_reread": 1990,
+       "error": null
+      }
+     }
+    }
+   ]
+  },
+  "ORCL": {
+   "tenk_count": 21,
+   "filings": [
+    {
+     "cik": 1341439,
+     "accession_no": "0001193125-26-277521",
+     "filing_date": "2026-06-22",
+     "period": "2026-05-31",
+     "primary_document": "orcl-20260531.htm",
+     "html_chars": 6874053,
+     "text_chars": 468357,
+     "download_seconds": 4.445,
+     "parse_seconds": 4.109,
+     "items": {
+      "1": {
+       "chars": 56382,
+       "chars_reread": 56382,
+       "error": null,
+       "paragraph_count": 113,
+       "risk_heads": [
+        [
+         64,
+         "hardware products requires that we purchase materials, supplies, product subassemblies and full assemblies from a number of suppliers. For most of our hardware "
+        ],
+        [
+         66,
+         "In the United States (U.S.), our sales and services employees are based throughout the country. Outside the U.S., our international subsidiaries sell, support a"
+        ],
+        [
+         68,
+         "We develop the substantial majority of our products and services offerings internally utilizing the skills and diversity of a global workforce. In addition, we "
+        ],
+        [
+         93,
+         "For more information about the competitive risks we face, refer to Item 1A Risk Factors included elsewhere in this Annual Report."
+        ],
+        [
+         94,
+         "We operate globally and are subject to numerous U.S. federal, state and foreign laws and regulations covering a wide variety of subject matters. For information"
+        ]
+       ],
+       "risk_heads_total": 5
+      },
+      "1A": {
+       "chars": 101696,
+       "chars_reread": 101696,
+       "error": null,
+       "paragraph_count": 192,
+       "heads": [
+        "We operate in rapidly changing economic and technological environments that present numerous risks, many of which are driven by factors that we cannot control o",
+        "•We may be unsuccessful in developing and selling new products and services, integrating acquired products and services and enhancing our existing products and ",
+        "•Our AI products may not operate as anticipated, which could adversely affect our reputation, revenues and profitability.",
+        "•If we do not successfully execute our Oracle Cloud strategy, including our offerings of Oracle Cloud, our revenues and profitability may decline.",
+        "•If we are unable to secure data center capacity at affordable rates or do not accurately plan for and manage our infrastructure capacity requirements, our prof",
+        "•Our cloud offerings and hardware offerings are complex, and if we cannot successfully manage this complexity, including the sourcing of technologies and compon",
+        "•We may not receive significant revenues from our current research and development efforts for several years, if at all.",
+        "•Our products and services may not function properly if we experience significant coding, manufacturing or configuration errors in our cloud, software and hardw",
+        "•If we are unable to compete effectively, the results of operations and prospects for our business could be harmed.",
+        "•Any failure to offer high-quality technical support services may adversely affect our relationships with our customers and our financial results."
+       ]
+      },
+      "1C": {
+       "chars": 8698,
+       "chars_reread": 8698,
+       "error": null
+      },
+      "7": {
+       "chars": 69204,
+       "chars_reread": 69204,
+       "error": null
+      },
+      "7A": {
+       "chars": 4043,
+       "chars_reread": 4043,
+       "error": null
+      }
+     }
+    },
+    {
+     "cik": 1341439,
+     "accession_no": "0000950170-25-087926",
+     "filing_date": "2025-06-18",
+     "period": "2025-05-31",
+     "primary_document": "orcl-20250531.htm",
+     "html_chars": 6549803,
+     "text_chars": 461068,
+     "download_seconds": 4.254,
+     "parse_seconds": 3.855,
+     "items": {
+      "1": {
+       "chars": 58393,
+       "chars_reread": 58393,
+       "error": null,
+       "paragraph_count": 119,
+       "risk_heads": [
+        [
+         73,
+         "We rely on third-party manufacturing partners to produce most of our hardware products that we market and sell to customers and utilize internally to deliver Or"
+        ],
+        [
+         75,
+         "In the United States (U.S.), our sales and services employees are based throughout the country. Outside the U.S., our international subsidiaries sell, support a"
+        ],
+        [
+         104,
+         "For more information about the competitive risks we face, refer to Item 1A Risk Factors included elsewhere in this Annual Report."
+        ],
+        [
+         105,
+         "We operate globally and are subject to numerous U.S. federal, state and foreign laws and regulations covering a wide variety of subject matters. For information"
+        ]
+       ],
+       "risk_heads_total": 4
+      },
+      "1A": {
+       "chars": 78307,
+       "chars_reread": 78307,
+       "error": null,
+       "paragraph_count": 138,
+       "heads": [
+        "We operate in rapidly changing economic and technological environments that present numerous risks, many of which are driven by factors that we cannot control o",
+        "We may be unsuccessful in developing and selling new products and services, integrating acquired products and services and enhancing our existing products and s",
+        "In addition, our business may be adversely affected if:",
+        "•we do not continue to develop and release new or enhanced products and services within the anticipated time frames;",
+        "•infrastructure costs to deliver new or enhanced products and services take longer or result in greater costs than anticipated;",
+        "•supply chain costs, energy costs or other costs to develop, produce or distribute our products and services result in greater costs than anticipated;",
+        "•we are unable to accurately anticipate, plan for and manage future data center capacity needs in a timely manner to meet current or expected customer demand;",
+        "•we fail to meet our contractual service level commitments;",
+        "•there is a delay in market acceptance of and difficulty in transitioning new and existing customers to new, enhanced or acquired product lines or services;",
+        "•sanctions, tariffs, export controls, geopolitical instability and related market disruptions or other regulatory, legislative or other trade and non-tariff bar"
+       ]
+      },
+      "1C": {
+       "chars": 9063,
+       "chars_reread": 9063,
+       "error": null
+      },
+      "7": {
+       "chars": 77968,
+       "chars_reread": 77968,
+       "error": null
+      },
+      "7A": {
+       "chars": 5291,
+       "chars_reread": 5291,
+       "error": null
+      }
+     }
+    }
+   ]
+  }
+ }
+}

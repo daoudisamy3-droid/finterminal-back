@@ -219,3 +219,52 @@ range la cause du refus par item). B1 ou B2 tombe → la règle est refusée,
 R47-1a reste `BLOQUÉ` et la cause s'écrit. B3 tombe → la règle est
 insuffisante : le cas manqué s'écrit, et une seconde règle se juge sur un
 troisième panel avant R47-1a.
+
+### 7.4 Résultats
+
+Panel neuf lu le 2026-11-24 à 09:07 UTC depuis le pilote
+(`.venv/Scripts/python -m scripts.measure_sections_10k_bornes --fetch`,
+code 0, 15/15 titres, 30/30 10-K, edgartools 5.49.0). Gel :
+`sections-10k-bornes-brut.json` (84 Ko) ; analyse : `sections-10k-bornes.json`.
+Rejouer sans réseau : `python -m scripts.measure_sections_10k_bornes`.
+
+| | résultat | seuil | issue |
+|---|---|---|---|
+| **B1** | NAVN 2026-04-02 refusé (1A et 1, `summary_only`) ; 0 autre refus sur 29 | NAVN seul | **passe** |
+| **B2** | 0 refus sur 30 dépôts, donc 0 faux refus | 0 | **passe** |
+| **B3** | 2 dépôts relus (NUE 2026 et 2025, 1A à 23 973 et 24 279) ; 0 manqué | 0 | **passe** |
+| **B4** | 150 / 150 longueurs identiques à la relecture | 100 % | **passe** |
+| **B5** | 7,37 s par 10-K en médiane, 28,3 s au pire | relevé | jeu hebdomadaire (C1 confirmé) |
+
+**La règle entre dans R47-1a telle quelle.**
+
+Ce que le panel a vraiment éprouvé, et ce qu'il n'a pas pu éprouver :
+
+- **Le plancher épargne les vraies sections qui s'ouvrent sur un résumé** :
+  MPWR (111 987 et 110 529, gel de R47-0) et AVGO (90 395 et 85 753, panel
+  neuf) portent le mot `summary` dans leurs premiers paragraphes et ne sont
+  pas refusés. Sans plancher, quatre faux refus sur quatre.
+- **La détection n'a qu'un cas, NAVN** : aucun dépôt du panel neuf n'est mal
+  borné, donc B2 n'a jugé que les faux refus. Les grandes capitalisations
+  bornent bien ; une société récemment cotée (le cas de NAVN) est le terrain
+  à surveiller. R47-1a range la cause par item, de sorte qu'un cas nouveau
+  se voie dans le jeu, sans attendre une Phase 0.
+- **NUE, relu à la main** : la section s'ouvre sur « Many of the factors that
+  affect our business… », puis un risque par intitulé (surcapacité, cycle,
+  concurrence…), 47 et 48 paragraphes, aucun résumé — normal sous 15 pages.
+  L'Item 1 ne contient aucun paragraphe « risk factors ». Section courte et
+  complète, pas un manqué. Plus petit 1A lu ailleurs : XOM 32 356.
+- Aucun Item 1 au-dessus de 150 000 caractères sur le panel neuf (le plus
+  gros : NUE 71 306) ; aucun débordement S3 (JPM : Item 7 à 414 433 pour un
+  dépôt de 1 561 592).
+
+**Trouvé en lisant, sans rapport avec la règle : un 10-K peut être
+passagèrement illisible.** Au premier passage (vers 08:50 UTC), 7 titres sur
+15 sont sortis en `AttributeError: 'NoneType' object has no attribute
+'download'` : edgartools rend `None` pour le document principal quand la page
+d'index ne vient pas, et l'erreur ne ressemble pas à une panne réseau. PG
+s'est relu une minute après. Le 10-K 2025 de NUE est resté illisible quatre
+fois de suite (08:55 à 09:00), puis s'est lu à 09:05. Conséquences pour
+R47-1a : **un 10-K illisible est une ligne nommée** (accession, cause), qui se
+relit au passage suivant ; il ne fait ni tomber le titre ni le job, et il ne
+s'écrit jamais comme une section absente.

@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 03:45 UTC — pilote local (Opus) : R43-1, les votes en assemblée servis
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 02:12 UTC. Aucune PR ouverte ; `#519` sans réponse.
+- **Étape** : dernière livrée = R43-0 (back) → front, mais aucune `F…` faisable (R34-2 attend le 29/11, R42-3 le 26/11) → back : **R43-1**.
+- **Fait** : `#530` — module `meeting_votes` (sélection dans l'index déjà lu, lecture du HTML), bloc dans `/governance`, caché à part par accession ; douze documents R43-0 figés en HTML (`--freeze-html`), 27 tests.
+- **Tranché dans les tests** : le texte avant un tableau sans libellé porte l'issue (« was ratified ») → sujet coupé avant le verbe, 99 libellés sur 102, 3 `null` (TMDX) ; liste d'un scrutin disputé → `group` ; « Three Year » lu.
+- **Vérifié sur la vraie SEC par le service** : 102 résultats sur 11 titres US, `no_8k_filed` pour les 4 étrangers, 0,48 s et 4 Ko au pire. Pas encore au MCP (non déployé) : `ticker_governance('EOG')` → 11.
+- **Prix** : `ticker_governance` déclaré à 55 Ko (borne 24 Ko + les 5 Ko de R42-1c jamais comptés), 3 titres par lot au lieu de 7.
+- **Obstacle** : la suite locale s'est figée au 58ᵉ test (réseau du poste) ; deux tests de `test_governance.py` sortent sur la vraie SEC et échouent déjà sur `main` en local. La CI fait foi.
+- **Suite** : front R43-2 dès `#530` déployée ; R42-3 après le 26/11 ; R34-2 après le 29/11 ; R35 selon `#519`.
+
 ## 2026-11-24 02:00 UTC — pilote local (Opus) : R43-0, les votes en assemblée mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:48 UTC. `#527` (R42-2 noté livré) `dirty` et en doublon : `#528`, tirée de sa branche, l'a emportée dans son squash → fermée avec un commentaire. `#519` sans réponse.

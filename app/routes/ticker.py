@@ -1297,6 +1297,12 @@ async def get_governance(
     balisées** (aucune date d'attribution déduite) et la composition des
     pairs en texte. Non balisé = `null`, jamais « non ».
 
+    Les résultats de vote en assemblée (R43-1) sortent dans `meeting_votes`,
+    lus dans le dernier 8-K item 5.07, chiffres tels que publiés, tableaux
+    seulement (`tables_only`) : une résolution écrite en phrases n'est pas
+    servie, aucune issue n'est déduite ni recopiée. Cachés par numéro d'accès,
+    à part de la circulaire ; une panne SEC coûte le bloc, pas la réponse.
+
     Les courses aux procurations (R42-1c) sont servies à côté de `data`, dans
     `proxy_contests`, lues dans le jeu du jeudi — jamais à la SEC : les
     formulaires de contestation qui visent l'émetteur (formulaire, date,

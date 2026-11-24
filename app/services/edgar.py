@@ -41,6 +41,7 @@ from app.services import (
     earnings_documents,
     filing_alerts,
     governance,
+    meeting_votes,
     ownership,
     xbrl_facts,
     xbrl_quarters,
@@ -78,6 +79,13 @@ EARNINGS_NETWORK_ERRORS = (httpx.HTTPError, OSError)
 # rapports ; 10 s est le seuil de médiane de C5. Au-delà : bloc `null`, rien
 # de caché, les scores restent servis.
 AUDITOR_HARD_TIMEOUT_SECONDS = 10.0
+
+# Plafond de la lecture des votes en assemblée (R43-1), servie DANS
+# `/governance` et lue EN MÊME TEMPS que la circulaire, donc sous ses 18 s.
+# Mesuré en R43-0 : lecture d'un 8-K 5.07 en 0,25 s au pire sur 11 dépôts ;
+# 10 s est le seuil de médiane de C5. Au-delà : bloc `null`, rien de caché,
+# la gouvernance reste servie.
+MEETING_VOTES_HARD_TIMEOUT_SECONDS = 10.0
 
 
 class EDGARService:
@@ -1088,13 +1096,34 @@ class EDGARService:
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:
-            return cached
+            # Copie : le dict rendu par le cache ne se modifie pas.
+            return {**cached, **await self._meeting_votes_fields(symbol, None)}
 
         # L'index RÉSOLU, pas celui du seul CIK de la table. C'est ce qui
         # supprime le `no_proxy_filed` faux : mesuré, les trois tickers
         # substitués n'ont aucun DEF 14A sous le CIK de la table et en ont 6, 4
         # et 16 sous le CIK déclarant. `select_proxy` lit le CIK de la LIGNE.
         submissions, cik_source = await self.get_submissions_resolved(symbol)
+        # R43-1 : les votes se lisent PENDANT le parse de la circulaire, pas
+        # après — 0,25 s au pire, mais rien ne doit s'ajouter aux 18 s du parse.
+        votes = asyncio.ensure_future(self._meeting_votes_fields(symbol, submissions))
+        try:
+            result = await self._governance_from_index(
+                symbol, submissions, cik_source, cache_key
+            )
+        except BaseException:
+            votes.cancel()
+            raise
+        return {**result, **await votes}
+
+    async def _governance_from_index(
+        self,
+        symbol: str,
+        submissions: Any,
+        cik_source: Any,
+        cache_key: str,
+    ) -> dict[str, Any]:
+        """La circulaire, de l'index résolu au payload caché 7 jours."""
         selection = governance.select_proxy(submissions)
 
         if selection is None and not governance.has_extra_pages(submissions):
@@ -1142,6 +1171,83 @@ class EDGARService:
         result["cik_source"] = cik_source
         await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
+
+    # Version de FORME du bloc de votes caché. v1 = R43-1.
+    _MEETING_VOTES_CACHE_VERSION = "v1"
+
+    async def _meeting_votes_fields(
+        self, symbol: str, submissions: Any
+    ) -> dict[str, Any]:
+        """`meeting_votes` et sa raison d'absence ; ne lève jamais (R43-1).
+
+        Les votes ne vivent PAS dans le payload de la circulaire caché 7 jours :
+        un 8-K 5.07 paraît quelques jours APRÈS l'assemblée, donc après la
+        circulaire, et le cacher avec elle le ferait attendre une semaine. Ils
+        se cachent à part, par numéro d'accès, 30 jours — un dépôt publié ne
+        change plus. Une panne de la SEC coûte le bloc (`source_unavailable`),
+        jamais la gouvernance, et ne se cache pas.
+        """
+        try:
+            block, reason = await asyncio.wait_for(
+                self._read_meeting_votes(symbol, submissions),
+                timeout=MEETING_VOTES_HARD_TIMEOUT_SECONDS,
+            )
+        except asyncio.CancelledError:
+            raise
+        except (
+            asyncio.TimeoutError,
+            SourceUnavailableError,
+            RateLimitError,
+            TickerNotFoundError,
+            DataIncompleteError,
+            httpx.HTTPError,
+            OSError,
+        ) as e:
+            logger.warning(
+                "edgar meeting_votes %s : SEC indisponible : %s: %s",
+                symbol, type(e).__name__, e,
+            )
+            block, reason = None, meeting_votes.REASON_SOURCE
+        except Exception as e:  # noqa: BLE001 - nommée, jamais avalée
+            logger.warning(
+                "edgar meeting_votes %s : document illisible : %s: %s",
+                symbol, type(e).__name__, e, exc_info=True,
+            )
+            block, reason = None, meeting_votes.REASON_UNREADABLE
+        return {"meeting_votes": block, "meeting_votes_unavailable_reason": reason}
+
+    async def _read_meeting_votes(
+        self, symbol: str, submissions: Any
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        if submissions is None:
+            submissions, _ = await self.get_submissions_resolved(symbol)
+        selection, reason = meeting_votes.select_filing(submissions)
+        if selection is None:
+            return None, reason
+        cache_key = Cache.build_key(
+            "edgar",
+            "meeting_votes",
+            selection["accession_number"],
+            self._MEETING_VOTES_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached["block"], cached["reason"]
+
+        self._ensure_enabled()
+        assert self.client is not None
+        await self.limiter.acquire()
+        resp = await self.client.get(selection["document_url"])
+        if resp.status_code != 200:
+            raise SourceUnavailableError("edgar", f"HTTP {resp.status_code}")
+        parsed = await asyncio.to_thread(meeting_votes.parse_document, resp.text)
+        block, reason = meeting_votes.build_block(selection, parsed)
+        if reason in meeting_votes.CACHEABLE_REASONS:
+            await self.cache.set(
+                cache_key, {"block": block, "reason": reason},
+                CACHE_TTL["earnings_document"],
+            )
+        return block, reason
 
     # Version de FORME du document de résultats caché. v1 = le payload servi
     # (13-2b). v2 = la LECTURE (texte entier et source), d'où chaque partie

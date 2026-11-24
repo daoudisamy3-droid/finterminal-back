@@ -1179,7 +1179,25 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (rien à citer, liste `null`). `peer_group_composition` : le texte
         des pairs, nettoyé, tronqué à 2 000 caractères et dit tronqué. Le
         TSR des pairs est dans `pay_vs_performance`. Environ 2 Ko de plus au
-        pire titre mesuré, jusqu'à 26 Ko au total par borne calculée.
+        pire titre mesuré.
+
+        VOTES EN ASSEMBLÉE (`meeting_votes`), lus dans le dernier 8-K
+        item 5.07 : date, lien, et chaque résultat tel que publié — `for`,
+        `against` ou `withheld`, `abstain`, `broker_non_votes` (`null` si la
+        colonne n'existe pas, 0 publié reste 0), `pct_published` seulement
+        s'il est publié. `label_source` : `table`, ou `text_before_table`
+        (le sujet de la phrase, coupé AVANT « was ratified » : l'issue n'est
+        jamais recopiée) ; `label: null` quand le texte ne nomme la
+        résolution qu'en jugeant (« The shareholders approved … »). `group` :
+        la liste d'un scrutin disputé (« Elliott's Nominees »). `frequency` :
+        le vote de fréquence, à part. `tables_only: true` : une résolution
+        dont les voix sont écrites en phrases N'EST PAS servie (RS : 9
+        résultats servis sur 12 publiés). Aucune issue, aucun seuil. Absence
+        nommée par `meeting_votes_unavailable_reason` : `no_8k_filed`
+        (émetteur étranger), `no_item_507_8k_filed`,
+        `no_item_507_8k_in_recent_index` (on ne sait pas),
+        `source_unavailable`. ≈ 3 Ko au pire titre mesuré (DIS), jusqu'à
+        55 Ko au total par borne calculée.
 
         COURSES AUX PROCURATIONS (`proxy_contests`, à côté de `data`), lues
         dans le jeu relu chaque jeudi, jamais à la SEC : les formulaires de

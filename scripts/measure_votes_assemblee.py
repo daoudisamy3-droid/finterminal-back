@@ -398,10 +398,73 @@ SUMMARY = ("C1_fresh", "C1_pass", "C1_missing", "C2_tabled", "C2_pass", "C2_unta
            "C5_max_seconds", "C5_synchronous", "contested_witness", "C6_foreign", "C6_pass")
 
 
+HTML_FIXTURE = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "meeting_votes" / "documents.json.gz"
+
+
+def freeze_html(raw: dict) -> dict:
+    """R43-1 : les documents du gel, en HTML, pour les tests de la route.
+
+    Relit chaque document par l'adresse que la ROUTE construira (CIK, accession,
+    `primaryDocument` de l'index `submissions`), pas par la piece d'edgartools :
+    le test porte ainsi aussi sur le choix du document.
+    """
+    import urllib.request
+
+    headers = {"User-Agent": _identity() or "", "Accept-Encoding": "identity"}
+
+    def get(url: str) -> bytes:
+        time.sleep(0.2)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+            return r.read()
+
+    docs: dict[str, dict] = {}
+    for sym, row in raw["symbols"].items():
+        for key in ("latest", "contested"):
+            doc = row.get(key)
+            if not doc or doc.get("error"):
+                continue
+            subs = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(row['cik']):010d}.json"))
+            recent = subs["filings"]["recent"]
+            i = recent["accessionNumber"].index(doc["accession_no"]) if doc["accession_no"] in recent["accessionNumber"] else None
+            primary = recent["primaryDocument"][i] if i is not None else None
+            name = primary or doc["document"]
+            url = (f"https://www.sec.gov/Archives/edgar/data/{int(row['cik'])}/"
+                   f"{doc['accession_no'].replace('-', '')}/{name}")
+            docs[f"{sym}:{key}"] = {
+                "symbol": sym, "cik": int(row["cik"]), "form": doc["form"],
+                "filing_date": doc["filing_date"], "accession_no": doc["accession_no"],
+                "items": recent["items"][i] if i is not None else None,
+                "primary_document": primary, "attachment_document": doc["document"],
+                "url": url, "html": get(url).decode("utf-8", "replace"),
+            }
+            sys.stdout.write(f"{sym} {key} {name} {'=' if primary == doc['document'] else '!='}\n")
+    return {"read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "documents": docs}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--fetch", action="store_true")
+    p.add_argument("--freeze-html", action="store_true",
+                   help="R43-1 : fige les documents du gel en HTML pour les tests")
     args = p.parse_args(argv)
+    if args.freeze_html:
+        if not _identity():
+            sys.stdout.write("ni EDGAR_IDENTITY ni SEC_EDGAR_USER_AGENT : la SEC refuse, rien d'ecrit\n")
+            return 3
+        if not RAW.exists():
+            sys.stdout.write("gel absent : " + str(RAW) + "\n")
+            return 3
+        import gzip
+
+        try:
+            frozen = freeze_html(json.loads(RAW.read_text(encoding="utf-8")))
+        except OSError as exc:
+            sys.stdout.write(f"SEC injoignable ({type(exc).__name__}) : rien d'ecrit\n")
+            return 3
+        HTML_FIXTURE.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(HTML_FIXTURE, "wt", encoding="utf-8") as fh:
+            json.dump(frozen, fh, ensure_ascii=False)
+        return 0
     if args.fetch:
         if not _identity():
             sys.stdout.write("ni EDGAR_IDENTITY ni SEC_EDGAR_USER_AGENT : la SEC refuse, rien d'ecrit\n")

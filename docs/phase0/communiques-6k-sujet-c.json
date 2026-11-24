@@ -1,0 +1,2723 @@
+{
+ "rule": "c",
+ "read_at": "2026-11-24T04:01:24+00:00",
+ "rows": {
+  "RIO": {
+   "read": 25,
+   "with_subject": 25,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-02",
+     "accession_no": "0000863064-26-000043",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-14",
+     "accession_no": "0000863064-26-000041",
+     "exhibit": true,
+     "subject": "Rio Tinto releases third quarter 2026 production results",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-01",
+     "accession_no": "0000863064-26-000039",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-01",
+     "accession_no": "0001628280-26-059733",
+     "exhibit": true,
+     "subject": "Issue of Shares",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-03",
+     "accession_no": "0000863064-26-000037",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-29",
+     "accession_no": "0001628280-26-050377",
+     "exhibit": true,
+     "subject": "Unaudited Condensed Consolidated Interim Financial Report for the six months ended 30 June 2026",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-15",
+     "accession_no": "0000863064-26-000035",
+     "exhibit": true,
+     "subject": "Rio Tinto releases second quarter 2026 production results",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-01",
+     "accession_no": "0000863064-26-000033",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-01",
+     "accession_no": "0000863064-26-000031",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-14",
+     "accession_no": "0000863064-26-000029",
+     "exhibit": true,
+     "subject": "Rio Tinto appoints new Chief Legal Officer",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-06",
+     "accession_no": "0000863064-26-000026",
+     "exhibit": true,
+     "subject": "Rio Tinto plc and Rio Tinto Limited 2026 Annual General Meetings: address by the Chair Dominic Barton, Chair, Rio Tinto",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-01",
+     "accession_no": "0000863064-26-000024",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-21",
+     "accession_no": "0000863064-26-000022",
+     "exhibit": true,
+     "subject": "Rio Tinto releases first quarter 2026 production results",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-01",
+     "accession_no": "0000863064-26-000019",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-20",
+     "accession_no": "0000863064-26-000017",
+     "exhibit": true,
+     "subject": "Notices of 2026 annual general meetings",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-02",
+     "accession_no": "0000863064-26-000015",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-19",
+     "accession_no": "0001628280-26-009503",
+     "exhibit": true,
+     "subject": "19 February 2026 Solid results underpinned by +8% CuEq1 production and sharper cost discipline Rio Tinto Chief Executive Simon Trott said: \"Safety remains our highest priority.",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-12",
+     "accession_no": "0000863064-26-000012",
+     "exhibit": true,
+     "subject": "Rio Tinto executive team change",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-05",
+     "accession_no": "0000863064-26-000010",
+     "exhibit": true,
+     "subject": "NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, IN, INTO OR FROM ANY JURISDICTION WHERE TO DO SO WOULD CONSTITUTE A VIOLATION OF THE RELEVANT LAWS OR",
+     "line_no": 7,
+     "truncated": true,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-02",
+     "accession_no": "0000863064-26-000008",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-01-21",
+     "accession_no": "0000863064-26-000006",
+     "exhibit": true,
+     "subject": "Rio Tinto releases fourth quarter 2025 production results",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-01-08",
+     "accession_no": "0000863064-26-000004",
+     "exhibit": true,
+     "subject": "NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, IN, INTO OR FROM ANY JURISDICTION WHERE TO DO SO WOULD CONSTITUTE A VIOLATION OF THE RELEVANT LAWS OR",
+     "line_no": 5,
+     "truncated": true,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-01-05",
+     "accession_no": "0000863064-26-000002",
+     "exhibit": true,
+     "subject": "Total Voting Rights and Issued Capital",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2025-12-04",
+     "accession_no": "0000863064-25-000026",
+     "exhibit": true,
+     "subject": "Stronger, sharper and simpler Rio Tinto to deliver leading returns",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2025-12-01",
+     "accession_no": "0000863064-25-000023",
+     "exhibit": true,
+     "subject": "Rio Tinto and Canada Growth Fund announce transaction to advance Canadian production of scandium",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "NVO": {
+   "read": 60,
+   "with_subject": 60,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-23",
+     "accession_no": "0001171843-26-007637",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-16",
+     "accession_no": "0001171843-26-007470",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-09",
+     "accession_no": "0001171843-26-007260",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-05",
+     "accession_no": "0001171843-26-007156",
+     "exhibit": false,
+     "subject": "in Novo Nordisk shares by board members, executives and associated persons",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-04",
+     "accession_no": "0001628280-26-069805",
+     "exhibit": false,
+     "subject": "Investor Relations",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-03",
+     "accession_no": "0001171843-26-007060",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-26",
+     "accession_no": "0001171843-26-006813",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-19",
+     "accession_no": "0001171843-26-006685",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-13",
+     "accession_no": "0001171843-26-006585",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-06",
+     "accession_no": "0001171843-26-006440",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-05",
+     "accession_no": "0001171843-26-006374",
+     "exhibit": false,
+     "subject": "Novo provides update on the denecimig Biologics License Application (BLA) in the US",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-28",
+     "accession_no": "0001171843-26-006248",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-21",
+     "accession_no": "0001171843-26-006128",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-17",
+     "accession_no": "0001171843-26-006088",
+     "exhibit": false,
+     "subject": "CHMP recommends EU approval of FREHEMGO® (denecimig), the first factor",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-15",
+     "accession_no": "0001171843-26-006038",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-09",
+     "accession_no": "0001171843-26-005925",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-31",
+     "accession_no": "0001171843-26-005795",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-24",
+     "accession_no": "0001171843-26-005715",
+     "exhibit": false,
+     "subject": "repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-18",
+     "accession_no": "0001171843-26-005599",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-10",
+     "accession_no": "0001171843-26-005376",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 23,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-10",
+     "accession_no": "0001171843-26-005375",
+     "exhibit": false,
+     "subject": "Trading in Novo Nordisk shares by board members, executives and associated persons",
+     "line_no": 23,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-04",
+     "accession_no": "0001171843-26-005184",
+     "exhibit": false,
+     "subject": "Novo Nordisk raises adjusted sales and adjusted operating profit outlook for 2026",
+     "line_no": 23,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-04",
+     "accession_no": "0001171843-26-005172",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 23,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-04",
+     "accession_no": "0000353278-26-000023",
+     "exhibit": false,
+     "subject": "Financial report for the period",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-31",
+     "accession_no": "0001171843-26-005109",
+     "exhibit": false,
+     "subject": "Novo Nordisk provides update on the ZEUS phase",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-27",
+     "accession_no": "0001171843-26-004880",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-21",
+     "accession_no": "0001171843-26-004788",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-13",
+     "accession_no": "0001171843-26-004596",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-06",
+     "accession_no": "0001171843-26-004469",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-29",
+     "accession_no": "0001171843-26-004353",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-24",
+     "accession_no": "0001171843-26-004275",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-15",
+     "accession_no": "0001171843-26-004116",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-08",
+     "accession_no": "0001171843-26-003963",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-01",
+     "accession_no": "0001171843-26-003822",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-27",
+     "accession_no": "0001171843-26-003710",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-22",
+     "accession_no": "0001171843-26-003645",
+     "exhibit": false,
+     "subject": "CHMP recommends EU approval of Wegovy®",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-22",
+     "accession_no": "0001171843-26-003634",
+     "exhibit": false,
+     "subject": "Wegovy® pill (oral semaglutide) recommended by CHMP for approval in the EU as the first oral GLP-1 representing the most efficacious oral obesity treatment in its class",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-18",
+     "accession_no": "0001171843-26-003506",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-13",
+     "accession_no": "0001171843-26-003349",
+     "exhibit": false,
+     "subject": "Trading in Novo Nordisk shares by board members, executives and associated persons",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-06",
+     "accession_no": "0000353278-26-000018",
+     "exhibit": false,
+     "subject": "Financial report for the period",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-05",
+     "accession_no": "0001171843-26-003010",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-27",
+     "accession_no": "0001171843-26-002719",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-20",
+     "accession_no": "0001171843-26-002554",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-20",
+     "accession_no": "0001171843-26-002549",
+     "exhibit": false,
+     "subject": "Etavopivat is the first in a new class of drugs to successfully meet both co-primary endpoints in the phase 3 HIBISCUS trial, substantially reducing vaso-occlusive crisis events and improving",
+     "line_no": 27,
+     "truncated": true,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-13",
+     "accession_no": "0001171843-26-002394",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-07",
+     "accession_no": "0001171843-26-002279",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-30",
+     "accession_no": "0001171843-26-002013",
+     "exhibit": false,
+     "subject": "repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-27",
+     "accession_no": "0001171843-26-001967",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Novo Alle 1, 2880 Bagsværd, Denmark – CVR no. 24256790 Articles of Association of Novo Nordisk A/S",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-27",
+     "accession_no": "0001171843-26-001959",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S: Awiqli® approved in the US, the first and only once-weekly basal insulin treatment for adults with type 2 diabetes",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-26",
+     "accession_no": "0001171843-26-001932",
+     "exhibit": false,
+     "subject": "from for the Annual General Meeting of Novo Nordisk A/S",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-23",
+     "accession_no": "0001171843-26-001842",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-20",
+     "accession_no": "0001171843-26-001813",
+     "exhibit": false,
+     "subject": "Wegovy® HD (semaglutide 7.2 mg) approved in the US, providing 20.7% mean weight loss1",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-17",
+     "accession_no": "0001171843-26-001613",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-09",
+     "accession_no": "0001171843-26-001400",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-02",
+     "accession_no": "0001171843-26-001236",
+     "exhibit": false,
+     "subject": "Election of employee representatives to the",
+     "line_no": 27,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-02",
+     "accession_no": "0001171843-26-001224",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-23",
+     "accession_no": "0001171843-26-001001",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-23",
+     "accession_no": "0001171843-26-000996",
+     "exhibit": false,
+     "subject": "demonstrated 23% weight loss in an open-label head-to-head REDEFINE 4 trial in people with obesity, the primary endpoint was not achieved",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-20",
+     "accession_no": "0001171843-26-000959",
+     "exhibit": false,
+     "subject": "Notice for the Annual General Meeting of Novo Nordisk A/S",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-17",
+     "accession_no": "0001171843-26-000834",
+     "exhibit": false,
+     "subject": "Novo Nordisk A/S – Share repurchase programme",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "TTAM": {
+   "read": 14,
+   "with_subject": 14,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-04",
+     "accession_no": "0002035304-26-000125",
+     "exhibit": true,
+     "subject": "Titan America Announces Third Quarter 2026 Results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-29",
+     "accession_no": "0002035304-26-000123",
+     "exhibit": true,
+     "subject": "Titan America Declares Fourth-Quarter 2026 Distribution of Issue Premium Payment",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-12",
+     "accession_no": "0002035304-26-000121",
+     "exhibit": true,
+     "subject": "Section B — Copy to be published in the Annexes to the Belgian Official Gazette after filing of the deed with the registry",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-28",
+     "accession_no": "0002035304-26-000117",
+     "exhibit": true,
+     "subject": "Titan America Announces Second Quarter 2026 Results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-28",
+     "accession_no": "0002035304-26-000116",
+     "exhibit": true,
+     "subject": "Titan America Declares Third-Quarter 2026 Distribution of Issue Premium Payment",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-05",
+     "accession_no": "0002035304-26-000083",
+     "exhibit": true,
+     "subject": "Titan America Announces First Quarter 2026 Results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-05",
+     "accession_no": "0002035304-26-000082",
+     "exhibit": true,
+     "subject": "Titan America Declares Second-Quarter 2026 Distribution of Issue Premium Payment",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-01",
+     "accession_no": "0002035304-26-000078",
+     "exhibit": true,
+     "subject": "Titan America Closes Acquisition of Keystone Cement Company",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-17",
+     "accession_no": "0002035304-26-000076",
+     "exhibit": true,
+     "subject": "F-cap 1 ANNUAL ACCOUNTS AND/OR OTHER DOCUMENTS TO BE FILED IN ACCORDANCE WITH THE BELGIAN COMPANIES AND ASSOCIATIONS CODE IDENTIFICATION DETAILS (at the filing date) Name: Titan America Legal form",
+     "line_no": 5,
+     "truncated": true,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-25",
+     "accession_no": "0002035304-26-000052",
+     "exhibit": true,
+     "subject": "LETTER TO OUR SHAREHOLDERS",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-24",
+     "accession_no": "0002035304-26-000049",
+     "exhibit": true,
+     "subject": "Titan America Announces Availability of Annual Report on Form 20-F for the Year Ended December 31, 2025",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-17",
+     "accession_no": "0002035304-26-000014",
+     "exhibit": true,
+     "subject": "Titan America Announces Fourth Quarter and Full Year 2025 Results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-17",
+     "accession_no": "0002035304-26-000012",
+     "exhibit": true,
+     "subject": "Titan America Declares First-Quarter 2026 Distribution of Issue Premium Payment",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-01-08",
+     "accession_no": "0002035304-26-000004",
+     "exhibit": true,
+     "subject": "Titan America Announces Acquisition of Keystone Cement Company",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "VOXR": {
+   "read": 23,
+   "with_subject": 22,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-12",
+     "accession_no": "0001654954-26-009697",
+     "exhibit": true,
+     "subject": "CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS FOR THE THREE AND NINE MONTHS ENDED SEPTEMBER 30, 2026 AND 2025",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-04",
+     "accession_no": "0001654954-26-009495",
+     "exhibit": true,
+     "subject": "Vox Royalty Provides Update & Timeline for Assets Entering Production",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-01",
+     "accession_no": "0001654954-26-008753",
+     "exhibit": true,
+     "subject": "Vox Royalty Expands Revolving Credit Facility Up to $150 Million and Strengthens Leadership Team",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-28",
+     "accession_no": "0001654954-26-008589",
+     "exhibit": true,
+     "subject": "Vox to Acquire Silver Royalty over the",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-14",
+     "accession_no": "0001654954-26-008331",
+     "exhibit": true,
+     "subject": "Vox Royalty Completes Acquisitions of White Dam,",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-02",
+     "accession_no": "0001654954-26-008080",
+     "exhibit": true,
+     "subject": "Vox Royalty Enters into Binding Agreement to",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-20",
+     "accession_no": "0001654954-26-007768",
+     "exhibit": true,
+     "subject": "Vox Royalty Enters into Binding Agreement to Acquire",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-12",
+     "accession_no": "0001654954-26-007526",
+     "exhibit": true,
+     "subject": "CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS FOR THE THREE AND SIX MONTHS ENDED JUNE 30, 2026 AND 2025",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-29",
+     "accession_no": "0001654954-26-006263",
+     "exhibit": true,
+     "subject": "Vox Royalty Highlights Significant Gold Offtake-Stream Exposure to Los Filos Following Key Milestone Announcement",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-26",
+     "accession_no": "0001654954-26-006221",
+     "exhibit": true,
+     "subject": "i-80 GOLD OFFTAKE STREAM",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-23",
+     "accession_no": "0001654954-26-006123",
+     "exhibit": true,
+     "subject": "FEDERATION GOLD ROYALTY",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-11",
+     "accession_no": "0001654954-26-005872",
+     "exhibit": true,
+     "subject": "Vox Royalty Notes Material Mine Life Extension and Expansion Studies at Bonikro Mine, Supporting +120,000oz Annual Production",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-27",
+     "accession_no": "0001654954-26-005432",
+     "exhibit": true,
+     "subject": "Vox Royalty Announces Annual and Special Meeting Results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-13",
+     "accession_no": "0001654954-26-004825",
+     "exhibit": true,
+     "subject": "CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS FOR THE THREE MONTHS ENDED MARCH 31, 2026 AND 2025",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-06",
+     "accession_no": "0001654954-26-004391",
+     "exhibit": true,
+     "subject": "Vox Royalty Announces Virtual Investor Day and Q1 2026 Earnings Release Date",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-27",
+     "accession_no": "0001654954-26-003960",
+     "exhibit": true,
+     "subject": "Annual and Special Meeting to be held on May 27, 2026",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-30",
+     "accession_no": "0001654954-26-002977",
+     "exhibit": true,
+     "subject": "VOX ROYALTY REPORTS RECORD 2025 RESULTS",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-17",
+     "accession_no": "0001654954-26-002307",
+     "exhibit": true,
+     "subject": null,
+     "line_no": null,
+     "truncated": false,
+     "reason": "no_telling_line"
+    },
+    {
+     "filing_date": "2026-03-16",
+     "accession_no": "0001654954-26-002278",
+     "exhibit": true,
+     "subject": "Vox Royalty Announces Inclusion in MVIS® Global Junior Gold Miners",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-10",
+     "accession_no": "0001654954-26-002079",
+     "exhibit": true,
+     "subject": "VOX ROYALTY TO PARTICIPATE IN THE 38TH ANNUAL ROTH CONFERENCE",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-05",
+     "accession_no": "0001654954-26-001899",
+     "exhibit": true,
+     "subject": "VOX ROYALTY PROVIDES 2026 GUIDANCE AND",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-26",
+     "accession_no": "0001654954-26-001595",
+     "exhibit": true,
+     "subject": "VOX ROYALTY ACQUIRES PRODUCING GOLD ROYALTY IN NEW SOUTH WALES, AUSTRALIA",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-10",
+     "accession_no": "0001654954-26-001060",
+     "exhibit": true,
+     "subject": "VOX ROYALTY RELEASES ANNUAL INVESTOR LETTER",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 0.957
+  },
+  "BHP": {
+   "read": 20,
+   "with_subject": 20,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-23",
+     "accession_no": "0001193125-26-470868",
+     "exhibit": false,
+     "subject": "2026 Copper South Australia",
+     "line_no": 33,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-12",
+     "accession_no": "0001193125-26-456631",
+     "exhibit": false,
+     "subject": "Change of Director’s Interest Notice",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-12",
+     "accession_no": "0001193125-26-456620",
+     "exhibit": false,
+     "subject": "BHP Chief Financial Officer",
+     "line_no": 33,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-22",
+     "accession_no": "0001193125-26-428335",
+     "exhibit": false,
+     "subject": "BHP Annual General Meeting 2026 results",
+     "line_no": 31,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-22",
+     "accession_no": "0001193125-26-428328",
+     "exhibit": false,
+     "subject": "BHP Annual General Meeting 2026 addresses",
+     "line_no": 35,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-21",
+     "accession_no": "0001193125-26-426886",
+     "exhibit": false,
+     "subject": "Operational review for the quarter ended 30 September 2026",
+     "line_no": 29,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-16",
+     "accession_no": "0001193125-26-392490",
+     "exhibit": false,
+     "subject": "ESG Roundtable",
+     "line_no": 33,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-15",
+     "accession_no": "0001193125-26-391223",
+     "exhibit": false,
+     "subject": "Bringing people and resources together to build a better world Notice of Meeting 2026 BHP",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-14",
+     "accession_no": "0001193125-26-389942",
+     "exhibit": false,
+     "subject": "Change of Director’s Interest Notice",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-08",
+     "accession_no": "0001193125-26-383926",
+     "exhibit": false,
+     "subject": "Response to media speculation regarding Western Australia Iron Ore",
+     "line_no": 31,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-28",
+     "accession_no": "0001193125-26-371991",
+     "exhibit": false,
+     "subject": "Notice of Dividend Currency Exchange Rate (South African Rand) – Final Dividend On",
+     "line_no": 32,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-26",
+     "accession_no": "0001193125-26-365512",
+     "exhibit": false,
+     "subject": "Notification and public disclosure of transactions by",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-19",
+     "accession_no": "0001193125-26-355840",
+     "exhibit": false,
+     "subject": "Annual Report 2026 Bringing people and resources together to build a better world",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-17",
+     "accession_no": "0001193125-26-306705",
+     "exhibit": false,
+     "subject": "Operational review for the year ended 30 June 2026",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-01",
+     "accession_no": "0001193125-26-291598",
+     "exhibit": false,
+     "subject": "Appointment of Brandon Craig",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-01",
+     "accession_no": "0001193125-26-291596",
+     "exhibit": false,
+     "subject": "Retirement of Mike Henry as Executive Director",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-30",
+     "accession_no": "0001193125-26-290837",
+     "exhibit": false,
+     "subject": "Change of Director’s Interest Notice",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-26",
+     "accession_no": "0001193125-26-283778",
+     "exhibit": false,
+     "subject": "BHP Executive leadership team update",
+     "line_no": 31,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-18",
+     "accession_no": "0001193125-26-275167",
+     "exhibit": false,
+     "subject": "BHP Exchange release 18 June 2026 Update - Jansen Stage 2 Potash Project [GRAPHIC APPEARS HERE] BHP has completed a detailed review of cost and schedule estimates for Stage 2 of the Jansen potash",
+     "line_no": 29,
+     "truncated": true,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-02",
+     "accession_no": "0001193125-26-252381",
+     "exhibit": false,
+     "subject": "Appointment of Mark Vassella",
+     "line_no": 30,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "TM": {
+   "read": 20,
+   "with_subject": 20,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-05",
+     "accession_no": "0001193125-26-448368",
+     "exhibit": true,
+     "subject": "Changes to Organizational Structure, Executive and Senior Professionals",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-04",
+     "accession_no": "0001193125-26-446018",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-05",
+     "accession_no": "0001193125-26-413029",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-03",
+     "accession_no": "0001193125-26-380869",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-07",
+     "accession_no": "0001193125-26-339003",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING DETERMINATION OF DISPOSAL PRICE",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-07",
+     "accession_no": "0001193125-26-339000",
+     "exhibit": false,
+     "subject": "This Amendment to Form 6-K (the",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-04",
+     "accession_no": "0001193125-26-331392",
+     "exhibit": true,
+     "subject": "FY2027 FIRST QUARTER FINANCIAL SUMMARY",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-04",
+     "accession_no": "0001193125-26-331382",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING THE CONTINUATION OF SHARE-BASED COMPENSATION PLAN",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-18",
+     "accession_no": "0001193125-26-274879",
+     "exhibit": true,
+     "subject": "NOTICE OF PARTIAL AMENDMENT TO THE SHARE-BASED COMPENSATION PLAN FOR EMPLOYEES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-18",
+     "accession_no": "0001193125-26-274877",
+     "exhibit": true,
+     "subject": "NOTICE OF RESOLUTIONS ADOPTED AT 122ND ORDINARY GENERAL SHAREHOLDERS' MEETING",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-17",
+     "accession_no": "0001193125-26-273360",
+     "exhibit": true,
+     "subject": "NOTIFICATION OF CHANGES TO BOARD MEMBERS AND EXECUTIVE STRUCTURE",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-17",
+     "accession_no": "0001193125-26-273320",
+     "exhibit": true,
+     "subject": "REPORT ON CORPORATE GOVERNANCE",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-15",
+     "accession_no": "0001193125-26-270230",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING RECORDING OF GAINS ON SALE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-06-10",
+     "accession_no": "0001193125-26-264802",
+     "exhibit": true,
+     "subject": "EXECUTIVE SUMMARY OF THE SECURITIES REPORT",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-28",
+     "accession_no": "0001193125-26-243215",
+     "exhibit": true,
+     "subject": "NOTICE OF PARTIAL CHANGES AND CORRECTIONS TO \"NOTICE CONCERNING COMPANY SPLIT\"",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-20",
+     "accession_no": "0001193125-26-232785",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING COMPANY SPLIT (SIMPLIFIED ABSORPTION-TYPE COMPANY SPLIT)",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-13",
+     "accession_no": "0001193125-26-220511",
+     "exhibit": true,
+     "subject": "NOTICE OF CONVOCATION OF FY2026",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-08",
+     "accession_no": "0001193125-26-213363",
+     "exhibit": true,
+     "subject": "FY2026 FINANCIAL SUMMARY",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-28",
+     "accession_no": "0001193125-26-183369",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING TENDER OFFER FOR OWN SHARES AND REPURCHASE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-30",
+     "accession_no": "0001193125-26-130284",
+     "exhibit": true,
+     "subject": "NOTICE CONCERNING TENDER OFFER FOR OWN SHARES AND REPURCHASE OF SHARES",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "ASML": {
+   "read": 7,
+   "with_subject": 7,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-10-14",
+     "accession_no": "0001628280-26-065813",
+     "exhibit": true,
+     "subject": "ASML reports €11.7 billion total net sales and €5.0 billion net income in Q3 2026",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-15",
+     "accession_no": "0001628280-26-048235",
+     "exhibit": true,
+     "subject": "ASML reports €9.3 billion total net sales and €2.9 billion net income in Q2 2026",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-23",
+     "accession_no": "0001628280-26-026703",
+     "exhibit": true,
+     "subject": "ASML discloses 2026 AGM results",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-15",
+     "accession_no": "0001628280-26-025147",
+     "exhibit": true,
+     "subject": "ASML reports €8.8 billion total net sales and €2.8 billion net income in Q1 2026",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-11",
+     "accession_no": "0001628280-26-016671",
+     "exhibit": true,
+     "subject": "pressrelease_asmlpublish",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-25",
+     "accession_no": "0001628280-26-011377",
+     "exhibit": true,
+     "subject": "ASML is a leading innovator in the global semiconductor ecosystem.",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-01-28",
+     "accession_no": "0001628280-26-003701",
+     "exhibit": true,
+     "subject": "ASML reports €32.7 billion total net sales and €9.6 billion net income in 2025",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "SHEL": {
+   "read": 20,
+   "with_subject": 20,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-16",
+     "accession_no": "0001171843-26-007461",
+     "exhibit": false,
+     "subject": "SHELL PLC DIRECTOR DECLARATION",
+     "line_no": 25,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-02",
+     "accession_no": "0001171843-26-007022",
+     "exhibit": false,
+     "subject": "Transaction in Own Shares",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-02",
+     "accession_no": "0001171843-26-007013",
+     "exhibit": false,
+     "subject": "Director/PDMR Shareholding",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-29",
+     "accession_no": "0001628280-26-068044",
+     "exhibit": true,
+     "subject": "Three and nine month periods ended September 30, 2026",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-29",
+     "accession_no": "0001171843-26-006962",
+     "exhibit": true,
+     "subject": "Shell plc Third Quarter 2026 Interim Dividend",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-13",
+     "accession_no": "0001171843-26-006591",
+     "exhibit": false,
+     "subject": "Director/PDMR Shareholding",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-07",
+     "accession_no": "0001171843-26-006483",
+     "exhibit": false,
+     "subject": "Shell third quarter 2026 update note",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-02",
+     "accession_no": "0001171843-26-006351",
+     "exhibit": false,
+     "subject": "Transaction in Own Shares",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-28",
+     "accession_no": "0001171843-26-006246",
+     "exhibit": false,
+     "subject": "Director/PDMR Shareholding",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-03",
+     "accession_no": "0001171843-26-005865",
+     "exhibit": false,
+     "subject": "Shell completes acquisition of ARC Resources",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-01",
+     "accession_no": "0001171843-26-005834",
+     "exhibit": false,
+     "subject": "Transaction in Own Shares",
+     "line_no": 28,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-01",
+     "accession_no": "0001171843-26-005830",
+     "exhibit": false,
+     "subject": "Admission to Trading",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-09-01",
+     "accession_no": "0001171843-26-005822",
+     "exhibit": false,
+     "subject": "Director/PDMR",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-05",
+     "accession_no": "0001171843-26-005221",
+     "exhibit": false,
+     "subject": "Director/PDMR",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-03",
+     "accession_no": "0001171843-26-005152",
+     "exhibit": false,
+     "subject": "Transaction in Own Shares",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-31",
+     "accession_no": "0001171843-26-005112",
+     "exhibit": false,
+     "subject": "Director/PDMR",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-30",
+     "accession_no": "0001628280-26-050763",
+     "exhibit": true,
+     "subject": "Three and six month periods ended June 30, 2026",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-30",
+     "accession_no": "0001171843-26-005062",
+     "exhibit": false,
+     "subject": "Directorate change",
+     "line_no": 24,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-30",
+     "accession_no": "0001171843-26-005059",
+     "exhibit": true,
+     "subject": "Shell plc Second Quarter 2026 Interim Dividend",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-09",
+     "accession_no": "0001193125-26-299287",
+     "exhibit": true,
+     "subject": "Shell plc Announces Final Results of Exchange",
+     "line_no": 8,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  },
+  "TSM": {
+   "read": 20,
+   "with_subject": 4,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-11-13",
+     "accession_no": "0001046179-26-000801",
+     "exhibit": true,
+     "subject": "2026 Q3Consolidated Report- Document Template(ENG) - PRD (For SEC)",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-11-12",
+     "accession_no": "0001046179-26-000800",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-11-10",
+     "accession_no": "0001046179-26-000797",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-11-10",
+     "accession_no": "0001046179-26-000796",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-10-22",
+     "accession_no": "0001046179-26-000728",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-10-15",
+     "accession_no": "0001046179-26-000726",
+     "exhibit": true,
+     "subject": "TSMC Reports Third Quarter EPS of NT$29.43",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-10-08",
+     "accession_no": "0001046179-26-000680",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-09-24",
+     "accession_no": "0001046179-26-000660",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-09-10",
+     "accession_no": "0001046179-26-000658",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-09-01",
+     "accession_no": "0001046179-26-000552",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-08-25",
+     "accession_no": "0001046179-26-000545",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-08-14",
+     "accession_no": "0001046179-26-000541",
+     "exhibit": true,
+     "subject": "2026Q2 Consolidated Report- Document Template(ENG) for SEC",
+     "line_no": 4,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-08-11",
+     "accession_no": "0001046179-26-000539",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-08-11",
+     "accession_no": "0001046179-26-000536",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-08-10",
+     "accession_no": "0001046179-26-000471",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-07-24",
+     "accession_no": "0001046179-26-000459",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-07-16",
+     "accession_no": "0001046179-26-000451",
+     "exhibit": true,
+     "subject": "TSMC Reports Second Quarter EPS of NT$27.25",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-13",
+     "accession_no": "0001046179-26-000447",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-07-02",
+     "accession_no": "0001046179-26-000381",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    },
+    {
+     "filing_date": "2026-06-25",
+     "accession_no": "0001046179-26-000377",
+     "exhibit": false,
+     "subject": null,
+     "line_no": 31,
+     "truncated": false,
+     "reason": "signature_reached"
+    }
+   ],
+   "D1_share": 0.2
+  },
+  "SAP": {
+   "read": 7,
+   "with_subject": 7,
+   "errors": 0,
+   "subjects": [
+    {
+     "filing_date": "2026-10-26",
+     "accession_no": "0001104659-26-118617",
+     "exhibit": true,
+     "subject": "Current cloud backlog of €24.1 billion, up 28% and up 26% at constant currencies",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-07-28",
+     "accession_no": "0001104659-26-087251",
+     "exhibit": true,
+     "subject": "Quarterly Statement Q2 2026",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-05-08",
+     "accession_no": "0001104659-26-057442",
+     "exhibit": true,
+     "subject": "Annual General",
+     "line_no": 6,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-28",
+     "accession_no": "0001104659-26-049650",
+     "exhibit": true,
+     "subject": "Quarterly Statement Q1 2026",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-04-21",
+     "accession_no": "0001104659-26-045882",
+     "exhibit": true,
+     "subject": "to the Annual General Meeting of Shareholders 2026",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-03-06",
+     "accession_no": "0001104659-26-024381",
+     "exhibit": true,
+     "subject": "About This Report",
+     "line_no": 7,
+     "truncated": false,
+     "reason": null
+    },
+    {
+     "filing_date": "2026-02-03",
+     "accession_no": "0001104659-26-009465",
+     "exhibit": true,
+     "subject": "Quarterly Statement Q4 2025",
+     "line_no": 5,
+     "truncated": false,
+     "reason": null
+    }
+   ],
+   "D1_share": 1.0
+  }
+ },
+ "null_reasons": {
+  "no_telling_line": 1,
+  "signature_reached": 16
+ },
+ "D2_replay_ranks_1_3": [
+  {
+   "symbol": "RIO",
+   "rank": 1,
+   "filing_date": "2026-11-02",
+   "accession_no": "0000863064-26-000043",
+   "exhibit": true,
+   "subject": "Total Voting Rights and Issued Capital",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "RIO",
+   "rank": 2,
+   "filing_date": "2026-10-14",
+   "accession_no": "0000863064-26-000041",
+   "exhibit": true,
+   "subject": "Rio Tinto releases third quarter 2026 production results",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "RIO",
+   "rank": 3,
+   "filing_date": "2026-10-01",
+   "accession_no": "0000863064-26-000039",
+   "exhibit": true,
+   "subject": "Total Voting Rights and Issued Capital",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 1,
+   "filing_date": "2026-11-23",
+   "accession_no": "0001171843-26-007637",
+   "exhibit": false,
+   "subject": "Novo Nordisk A/S – Share repurchase programme",
+   "line_no": 27,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 2,
+   "filing_date": "2026-11-16",
+   "accession_no": "0001171843-26-007470",
+   "exhibit": false,
+   "subject": "Novo Nordisk A/S – Share repurchase programme",
+   "line_no": 27,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 3,
+   "filing_date": "2026-11-09",
+   "accession_no": "0001171843-26-007260",
+   "exhibit": false,
+   "subject": "Novo Nordisk A/S – Share repurchase programme",
+   "line_no": 27,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 1,
+   "filing_date": "2026-11-04",
+   "accession_no": "0002035304-26-000125",
+   "exhibit": true,
+   "subject": "Titan America Announces Third Quarter 2026 Results",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 2,
+   "filing_date": "2026-10-29",
+   "accession_no": "0002035304-26-000123",
+   "exhibit": true,
+   "subject": "Titan America Declares Fourth-Quarter 2026 Distribution of Issue Premium Payment",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 3,
+   "filing_date": "2026-08-12",
+   "accession_no": "0002035304-26-000121",
+   "exhibit": true,
+   "subject": "Section B — Copy to be published in the Annexes to the Belgian Official Gazette after filing of the deed with the registry",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 1,
+   "filing_date": "2026-11-12",
+   "accession_no": "0001654954-26-009697",
+   "exhibit": true,
+   "subject": "CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS FOR THE THREE AND NINE MONTHS ENDED SEPTEMBER 30, 2026 AND 2025",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 2,
+   "filing_date": "2026-11-04",
+   "accession_no": "0001654954-26-009495",
+   "exhibit": true,
+   "subject": "Vox Royalty Provides Update & Timeline for Assets Entering Production",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 3,
+   "filing_date": "2026-10-01",
+   "accession_no": "0001654954-26-008753",
+   "exhibit": true,
+   "subject": "Vox Royalty Expands Revolving Credit Facility Up to $150 Million and Strengthens Leadership Team",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 1,
+   "filing_date": "2026-11-23",
+   "accession_no": "0001193125-26-470868",
+   "exhibit": false,
+   "subject": "2026 Copper South Australia",
+   "line_no": 33,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 2,
+   "filing_date": "2026-11-12",
+   "accession_no": "0001193125-26-456631",
+   "exhibit": false,
+   "subject": "Change of Director’s Interest Notice",
+   "line_no": 30,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 3,
+   "filing_date": "2026-11-12",
+   "accession_no": "0001193125-26-456620",
+   "exhibit": false,
+   "subject": "BHP Chief Financial Officer",
+   "line_no": 33,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 1,
+   "filing_date": "2026-11-05",
+   "accession_no": "0001193125-26-448368",
+   "exhibit": true,
+   "subject": "Changes to Organizational Structure, Executive and Senior Professionals",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 2,
+   "filing_date": "2026-11-04",
+   "accession_no": "0001193125-26-446018",
+   "exhibit": true,
+   "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 3,
+   "filing_date": "2026-10-05",
+   "accession_no": "0001193125-26-413029",
+   "exhibit": true,
+   "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 1,
+   "filing_date": "2026-10-14",
+   "accession_no": "0001628280-26-065813",
+   "exhibit": true,
+   "subject": "ASML reports €11.7 billion total net sales and €5.0 billion net income in Q3 2026",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 2,
+   "filing_date": "2026-07-15",
+   "accession_no": "0001628280-26-048235",
+   "exhibit": true,
+   "subject": "ASML reports €9.3 billion total net sales and €2.9 billion net income in Q2 2026",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 3,
+   "filing_date": "2026-04-23",
+   "accession_no": "0001628280-26-026703",
+   "exhibit": true,
+   "subject": "ASML discloses 2026 AGM results",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 1,
+   "filing_date": "2026-11-16",
+   "accession_no": "0001171843-26-007461",
+   "exhibit": false,
+   "subject": "SHELL PLC DIRECTOR DECLARATION",
+   "line_no": 25,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 2,
+   "filing_date": "2026-11-02",
+   "accession_no": "0001171843-26-007022",
+   "exhibit": false,
+   "subject": "Transaction in Own Shares",
+   "line_no": 24,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 3,
+   "filing_date": "2026-11-02",
+   "accession_no": "0001171843-26-007013",
+   "exhibit": false,
+   "subject": "Director/PDMR Shareholding",
+   "line_no": 28,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TSM",
+   "rank": 1,
+   "filing_date": "2026-11-13",
+   "accession_no": "0001046179-26-000801",
+   "exhibit": true,
+   "subject": "2026 Q3Consolidated Report- Document Template(ENG) - PRD (For SEC)",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TSM",
+   "rank": 2,
+   "filing_date": "2026-11-12",
+   "accession_no": "0001046179-26-000800",
+   "exhibit": false,
+   "subject": null,
+   "line_no": 31,
+   "truncated": false,
+   "reason": "signature_reached"
+  },
+  {
+   "symbol": "TSM",
+   "rank": 3,
+   "filing_date": "2026-11-10",
+   "accession_no": "0001046179-26-000797",
+   "exhibit": false,
+   "subject": null,
+   "line_no": 31,
+   "truncated": false,
+   "reason": "signature_reached"
+  },
+  {
+   "symbol": "SAP",
+   "rank": 1,
+   "filing_date": "2026-10-26",
+   "accession_no": "0001104659-26-118617",
+   "exhibit": true,
+   "subject": "Current cloud backlog of €24.1 billion, up 28% and up 26% at constant currencies",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SAP",
+   "rank": 2,
+   "filing_date": "2026-07-28",
+   "accession_no": "0001104659-26-087251",
+   "exhibit": true,
+   "subject": "Quarterly Statement Q2 2026",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SAP",
+   "rank": 3,
+   "filing_date": "2026-05-08",
+   "accession_no": "0001104659-26-057442",
+   "exhibit": true,
+   "subject": "Annual General",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  }
+ ],
+ "D1_by_issuer": {
+  "RIO": "25/25",
+  "NVO": "60/60",
+  "TTAM": "14/14",
+  "VOXR": "22/23",
+  "BHP": "20/20",
+  "TM": "20/20",
+  "ASML": "7/7",
+  "SHEL": "20/20",
+  "TSM": "4/20",
+  "SAP": "7/7"
+ },
+ "D1_followed_passing": "4/4",
+ "D1_below": [],
+ "D1_pass": true,
+ "D2_sample": [
+  {
+   "symbol": "RIO",
+   "rank": 4,
+   "filing_date": "2026-09-01",
+   "accession_no": "0001628280-26-059733",
+   "exhibit": true,
+   "subject": "Issue of Shares",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "RIO",
+   "rank": 5,
+   "filing_date": "2026-08-03",
+   "accession_no": "0000863064-26-000037",
+   "exhibit": true,
+   "subject": "Total Voting Rights and Issued Capital",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "RIO",
+   "rank": 6,
+   "filing_date": "2026-07-29",
+   "accession_no": "0001628280-26-050377",
+   "exhibit": true,
+   "subject": "Unaudited Condensed Consolidated Interim Financial Report for the six months ended 30 June 2026",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 4,
+   "filing_date": "2026-11-05",
+   "accession_no": "0001171843-26-007156",
+   "exhibit": false,
+   "subject": "in Novo Nordisk shares by board members, executives and associated persons",
+   "line_no": 28,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 5,
+   "filing_date": "2026-11-04",
+   "accession_no": "0001628280-26-069805",
+   "exhibit": false,
+   "subject": "Investor Relations",
+   "line_no": 30,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "NVO",
+   "rank": 6,
+   "filing_date": "2026-11-03",
+   "accession_no": "0001171843-26-007060",
+   "exhibit": false,
+   "subject": "Novo Nordisk A/S – Share repurchase programme",
+   "line_no": 27,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 4,
+   "filing_date": "2026-07-28",
+   "accession_no": "0002035304-26-000117",
+   "exhibit": true,
+   "subject": "Titan America Announces Second Quarter 2026 Results",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 5,
+   "filing_date": "2026-07-28",
+   "accession_no": "0002035304-26-000116",
+   "exhibit": true,
+   "subject": "Titan America Declares Third-Quarter 2026 Distribution of Issue Premium Payment",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TTAM",
+   "rank": 6,
+   "filing_date": "2026-05-05",
+   "accession_no": "0002035304-26-000083",
+   "exhibit": true,
+   "subject": "Titan America Announces First Quarter 2026 Results",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 4,
+   "filing_date": "2026-09-28",
+   "accession_no": "0001654954-26-008589",
+   "exhibit": true,
+   "subject": "Vox to Acquire Silver Royalty over the",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 5,
+   "filing_date": "2026-09-14",
+   "accession_no": "0001654954-26-008331",
+   "exhibit": true,
+   "subject": "Vox Royalty Completes Acquisitions of White Dam,",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "VOXR",
+   "rank": 6,
+   "filing_date": "2026-09-02",
+   "accession_no": "0001654954-26-008080",
+   "exhibit": true,
+   "subject": "Vox Royalty Enters into Binding Agreement to",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 4,
+   "filing_date": "2026-10-22",
+   "accession_no": "0001193125-26-428335",
+   "exhibit": false,
+   "subject": "BHP Annual General Meeting 2026 results",
+   "line_no": 31,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 5,
+   "filing_date": "2026-10-22",
+   "accession_no": "0001193125-26-428328",
+   "exhibit": false,
+   "subject": "BHP Annual General Meeting 2026 addresses",
+   "line_no": 35,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "BHP",
+   "rank": 6,
+   "filing_date": "2026-10-21",
+   "accession_no": "0001193125-26-426886",
+   "exhibit": false,
+   "subject": "Operational review for the quarter ended 30 September 2026",
+   "line_no": 29,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 4,
+   "filing_date": "2026-09-03",
+   "accession_no": "0001193125-26-380869",
+   "exhibit": true,
+   "subject": "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 5,
+   "filing_date": "2026-08-07",
+   "accession_no": "0001193125-26-339003",
+   "exhibit": true,
+   "subject": "NOTICE CONCERNING DETERMINATION OF DISPOSAL PRICE",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TM",
+   "rank": 6,
+   "filing_date": "2026-08-07",
+   "accession_no": "0001193125-26-339000",
+   "exhibit": false,
+   "subject": "This Amendment to Form 6-K (the",
+   "line_no": 25,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 4,
+   "filing_date": "2026-04-15",
+   "accession_no": "0001628280-26-025147",
+   "exhibit": true,
+   "subject": "ASML reports €8.8 billion total net sales and €2.8 billion net income in Q1 2026",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 5,
+   "filing_date": "2026-03-11",
+   "accession_no": "0001628280-26-016671",
+   "exhibit": true,
+   "subject": "pressrelease_asmlpublish",
+   "line_no": 4,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "ASML",
+   "rank": 6,
+   "filing_date": "2026-02-25",
+   "accession_no": "0001628280-26-011377",
+   "exhibit": true,
+   "subject": "ASML is a leading innovator in the global semiconductor ecosystem.",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 4,
+   "filing_date": "2026-10-29",
+   "accession_no": "0001628280-26-068044",
+   "exhibit": true,
+   "subject": "Three and nine month periods ended September 30, 2026",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 5,
+   "filing_date": "2026-10-29",
+   "accession_no": "0001171843-26-006962",
+   "exhibit": true,
+   "subject": "Shell plc Third Quarter 2026 Interim Dividend",
+   "line_no": 6,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SHEL",
+   "rank": 6,
+   "filing_date": "2026-10-13",
+   "accession_no": "0001171843-26-006591",
+   "exhibit": false,
+   "subject": "Director/PDMR Shareholding",
+   "line_no": 24,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "TSM",
+   "rank": 4,
+   "filing_date": "2026-11-10",
+   "accession_no": "0001046179-26-000796",
+   "exhibit": false,
+   "subject": null,
+   "line_no": 31,
+   "truncated": false,
+   "reason": "signature_reached"
+  },
+  {
+   "symbol": "TSM",
+   "rank": 5,
+   "filing_date": "2026-10-22",
+   "accession_no": "0001046179-26-000728",
+   "exhibit": false,
+   "subject": null,
+   "line_no": 31,
+   "truncated": false,
+   "reason": "signature_reached"
+  },
+  {
+   "symbol": "TSM",
+   "rank": 6,
+   "filing_date": "2026-10-15",
+   "accession_no": "0001046179-26-000726",
+   "exhibit": true,
+   "subject": "TSMC Reports Third Quarter EPS of NT$29.43",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SAP",
+   "rank": 4,
+   "filing_date": "2026-04-28",
+   "accession_no": "0001104659-26-049650",
+   "exhibit": true,
+   "subject": "Quarterly Statement Q1 2026",
+   "line_no": 5,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SAP",
+   "rank": 5,
+   "filing_date": "2026-04-21",
+   "accession_no": "0001104659-26-045882",
+   "exhibit": true,
+   "subject": "to the Annual General Meeting of Shareholders 2026",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  },
+  {
+   "symbol": "SAP",
+   "rank": 6,
+   "filing_date": "2026-03-06",
+   "accession_no": "0001104659-26-024381",
+   "exhibit": true,
+   "subject": "About This Report",
+   "line_no": 7,
+   "truncated": false,
+   "reason": null
+  }
+ ],
+ "D3_median_document_seconds": 0.189,
+ "D3_max_document_seconds": 1.277,
+ "D3_median_index_seconds": 0.298,
+ "D3_biggest_followed": {
+  "symbol": "NVO",
+  "in_window": 74
+ },
+ "D3_weekly_cost_seconds": 36.04,
+ "D4_truncated": 5,
+ "document_errors": 0
+}

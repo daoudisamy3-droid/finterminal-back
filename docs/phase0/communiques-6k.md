@@ -377,3 +377,76 @@ règle, telle quelle, sans retouche entre la mesure et le code. D2c échoue :
 **on n'amende plus** (une troisième règle se jugerait sur un échantillon déjà
 vu) — R45-1 sert la date, la forme et le lien du 6-K, et le sujet reste `null`
 avec la raison `subject_not_extracted`.
+
+## 9. Ce qui sort de R45-0c
+
+*Écrit après la relecture, sous le §8, sans le retoucher.* Rejoué le
+2026-11-24 vers 04:40 UTC sur le gel de R45-0b, sans réseau
+(`python -m scripts.measure_communiques_6k_sujet --rule c`, code 0),
+résultat dans `docs/phase0/communiques-6k-sujet-c.json`. Une lecture du §8
+précisée en codant : `SIGNATURE(S)` est reconnu sans égard à la casse.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| D2c — le bon sujet, rangs 4 à 6 | **17/30** justes ; 6 partiels comptés faux ; 7 faux (dont 2 `null`) | **échoue** (27 exigés) ; même partiels comptés justes : 23/30, échoue |
+| D2r — rangs 1 à 3 rejoués (pas une preuve) | les quatre suivis à 11/12 (TTAM du 08-12, en-tête de formulaire belge, reste faux) ; TSM 2 `null` | sans seuil |
+| D1c — sujet non `null` | 9 émetteurs sur 10 à 95 % ou plus ; **TSM 4/20** (16 `signature_reached`) ; VOXR 22/23 (`no_telling_line`) | sans seuil |
+| D4c — coupes à 200 | **5** (13 à R45-0b, dont 11 chez RIO) | la coupe avant la date a joué |
+
+**D2c, cas par cas** (rendu → attendu ; ✓ juste, ≈ partiel compté faux, ✗ faux) :
+
+| titre | rang | date | rendu | attendu | |
+|---|---|---|---|---|---|
+| RIO | 4 | 09-01 | Issue of Shares | idem | ✓ |
+| RIO | 5 | 08-03 | Total Voting Rights and Issued Capital | idem (préfixe « Notice to LSE » et date coupés) | ✓ |
+| RIO | 6 | 07-29 | Unaudited Condensed Consolidated Interim Financial Report for the six months ended 30 June 2026 | idem (ligne jointe par « for ») | ✓ |
+| NVO | 4 | 11-05 | in Novo Nordisk shares by board members, executives and associated persons | « Trading in Novo Nordisk shares… » : « Trading », seul sur sa ligne, n'est ni parlant ni du nom de la société | ≈ |
+| NVO | 5 | 11-04 | Investor Relations | l'adresse de l'émetteur, pas le titre du communiqué du 3ᵉ trimestre | ✗ |
+| NVO | 6 | 11-03 | Novo Nordisk A/S – Share repurchase programme | idem | ✓ |
+| TTAM | 4, 5, 6 | 07-28, 07-28, 05-05 | Titan America Announces Second Quarter 2026 Results / Declares Third-Quarter 2026 Distribution… / Announces First Quarter 2026 Results | idem | ✓ ✓ ✓ |
+| VOXR | 4 | 09-28 | Vox to Acquire Silver Royalty over the | + « Sorby Hills Project in Australia » | ≈ |
+| VOXR | 5 | 09-14 | Vox Royalty Completes Acquisitions of White Dam, | + « Kalman and Sylvania Australian Gold & Copper Royalties » | ≈ |
+| VOXR | 6 | 09-02 | Vox Royalty Enters into Binding Agreement to | + « Acquire the White Dam Gold Royalty in Australia » | ≈ |
+| BHP | 4 | 10-22 | BHP Annual General Meeting 2026 results | idem | ✓ |
+| BHP | 5 | 10-22 | BHP Annual General Meeting 2026 addresses | idem | ✓ |
+| BHP | 6 | 10-21 | Operational review for the quarter ended 30 September 2026 | idem | ✓ |
+| TM | 4, 5 | 09-03, 08-07 | NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES / … DETERMINATION OF DISPOSAL PRICE | idem (l'enveloppe ne mange plus le titre) | ✓ ✓ |
+| TM | 6 | 08-07 | This Amendment to Form 6-K (the | la première phrase d'un 6-K/A, coupée à la parenthèse sur une ligne | ✗ |
+| ASML | 4 | 04-15 | ASML reports €8.8 billion total net sales and €2.8 billion net income in Q1 2026 | idem | ✓ |
+| ASML | 5 | 03-11 | pressrelease_asmlpublish | « ASML publishes agenda Annual General Meeting 2026 » : un nom de fichier sans extension, hors de l'enveloppe | ✗ |
+| ASML | 6 | 02-25 | ASML is a leading innovator in the global semiconductor ecosystem. | le rapport annuel 2025 : la phrase rendue n'en dit pas le sujet | ✗ |
+| SHEL | 4 | 10-29 | Three and nine month periods ended September 30, 2026 | « Unaudited Condensed Interim Financial Report » (la ligne suivante) | ≈ |
+| SHEL | 5 | 10-29 | Shell plc Third Quarter 2026 Interim Dividend | idem | ✓ |
+| SHEL | 6 | 10-13 | Director/PDMR Shareholding | idem | ✓ |
+| TSM | 4, 5 | 11-10, 10-22 | `null` (`signature_reached`) | le communiqué est dans une autre pièce | ✗ ✗ |
+| TSM | 6 | 10-15 | TSMC Reports Third Quarter EPS of NT$29.43 | idem | ✓ |
+| SAP | 4 | 04-28 | Quarterly Statement Q1 2026 | idem | ✓ |
+| SAP | 5 | 04-21 | to the Annual General Meeting of Shareholders 2026 | « Invitation to the Annual General Meeting… » : « Invitation » seul sur sa ligne | ≈ |
+| SAP | 6 | 03-06 | About This Report | « Integrated Report 2025 » (deux lignes d'un mot chacune avant) | ✗ |
+
+Sur les **quatre suivis** : 7/12 justes, 11/12 en comptant les partiels.
+
+**Ce que l'autre échantillon a montré, que les rangs 1 à 3 cachaient :**
+
+- **Un titre coupé se lit à la fin de la ligne d'avant, pas au début de la
+  suivante** : VOXR 3 fois (« over the », « White Dam, », « Agreement to »),
+  et la suite commence par une majuscule. La règle du §8 regardait le début de
+  la ligne suivante — juste sur les rangs 1 à 3, faux ici.
+- **Le premier mot d'un titre, seul sur sa ligne** (« Trading », « Invitation »,
+  « Integrated / Report 2025 ») : ni parlant au sens du §3, ni du nom de la
+  société, donc perdu.
+- **Le titre est la deuxième ligne parlante** (SHEL, NVO : la période ou
+  l'adresse vient avant le titre).
+- **TSM dépose son communiqué dans une pièce d'un autre type** : 16 de ses 20
+  documents lus s'arrêtent à la signature. L'arrêt rend un `null` honnête au
+  lieu d'une formule, mais pas le sujet.
+
+**Conclusion.** D2c échoue, à 17 sur 30 contre 13 sur 30 au §7 : les
+amendements reprennent les défauts qu'ils visaient (RIO, BHP, TM, la coupe
+avant la date) et l'autre échantillon en montre d'autres, de même nature —
+**une règle de forme sur le texte brut ne retrouve pas un titre qu'aucune
+balise ne désigne**. Comme décidé d'avance au §8, **on n'amende plus** :
+R45-1 sert, pour chaque 6-K, la date, la forme, le lien et les descriptions
+de pièces telles que l'index les publie, et le **sujet `null`** avec la
+raison `subject_not_extracted`. Le jeu reste hebdomadaire (R45-0 C3) ; la
+lecture du document (D3 : 36 s par passage chez NVO) n'est plus nécessaire.

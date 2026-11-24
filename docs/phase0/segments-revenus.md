@@ -256,3 +256,67 @@ Commande, sur le poste (contact SEC posé) :
 
 puis, sans réseau, `python -m scripts.measure_segments_croises` relit les deux
 gels et rend K0 à K7 dans `docs/phase0/segments-croises.json`.
+
+### 6.4 Résultats
+
+Lu le **2026-11-24 à 07:16 UTC** depuis le pilote local, code 0, 15 titres sur
+15 ont répondu, aucune erreur. Gel : `docs/phase0/segments-croises-brut.json`
+(803 Ko, 0 « @ » : le contact déclaré n'y est pas).
+
+| titre | formulaire | couvert (§6.1) | couvert (§3) | faits servis | dont croisés | octets |
+|---|---|---|---|---|---|---|
+| NAVN | 10-K | oui | oui | 9 | 0 | 2 321 |
+| MSFT | 10-K | oui | oui | 15 | 0 | 4 401 |
+| JNJ | 10-K | oui | oui | 486 | 474 | **221 993** |
+| PG | 10-K | oui | **non** | 21 | 21 | 6 904 |
+| HD | 10-K | oui | oui | 72 | 60 | 24 821 |
+| CAT | 10-K | oui | oui | 174 | 150 | 67 993 |
+| NUE | 10-K | oui | **non** | 18 | 18 | 6 753 |
+| NEE | 10-K | **non** | non | 0 | 0 | — |
+| PLD | 10-K | oui | **non** | 42 | 42 | 16 954 |
+| VZ | 10-K | oui | **non** | 66 | 66 | 28 138 |
+| JPM | 10-K | oui | oui | 24 | 9 | 6 607 |
+| TTAN | 10-K | **non** | non | 0 | 0 | — |
+| SAP | 20-F | oui | oui | 127 | 100 | 60 944 |
+| TM | 20-F | oui | oui | 42 | 30 | 12 931 |
+| SHEL | 20-F | oui | oui | 51 | 18 | 14 227 |
+
+- **K0 — passe** : 12/13 sur le gel de R35-0, VOXR seul non couvert.
+- **K1 — 13/15 : passe** (seuil 11). Non couverts : NEE (seul axe
+  `dei:LegalEntityAxis`, ses filiales), TTAN (axe produit seulement). **R35-1
+  se code.** Sous la règle du §3, le panel neuf aurait donné 9/15 (60 %).
+- **K2** — PG, NUE, PLD, VZ ne sont couverts que par leurs faits croisés :
+  4 titres sur 15, comme RS, TMDX, TTAM et XOM au §5.
+- **K3 — échoue.** Au pire titre, JNJ : 221 993 octets tous exercices, **74 028
+  pour un seul exercice**, au-dessus des 50 000 même paginé. La cause est
+  unique : 237 faits à **quatre** dimensions (produit × zone × segment ×
+  sous-segment, chaque médicament aux États-Unis et hors États-Unis). Relevé
+  **après** lecture, donc informatif : JNJ, un exercice, faits à trois
+  dimensions au plus = **33 656 octets** ; tout autre titre des deux gels tient
+  sous 25 000 par exercice (CAT 22 668, SAP 23 972).
+- **K4 — passe** : 1 132 faits servis sur 1 147 ont un libellé complet lisible
+  (98,7 %).
+- **K5 — passe au chiffre** (4 couples instables sur 186, 2,2 %), **mais la
+  relecture trouve deux libellés faux que le critère ne voit pas** : chez PLD,
+  l'axe géographique est nommé « Europe [Member] » dans chaque fait (les
+  quatre couples instables le portent, plus « , Investment » : un segment
+  sans nom d'axe) ; chez XOM (§6), `country:US` est libellé « Pension Benefits
+  - U.S. ». Un libellé d'edgartools peut être stable et faux.
+- **K6** — 10 titres sur 15 ont des lignes de rapprochement (axe
+  `ConsolidationItemsAxis` ou élimination) : CAT, HD, JNJ, JPM, NUE, PG, PLD,
+  SHEL, TM, VZ. Elles se servent telles quelles, aucun total recalculé.
+- **K7** — aucun titre à plusieurs devises.
+
+### 6.5 Ce que R35-1 en reçoit
+
+1. La règle du §6.1 sert la route : un titre est découpé s'il a deux membres
+   d'un même axe segment ou zone sur l'exercice courant, seuls ou croisés.
+2. **Par exercice** (K3), dernier exercice par défaut. Les faits à **quatre
+   dimensions ou plus** sont **comptés, pas listés** par défaut (comme les
+   images des 6-K en R45-1a) : borne posée après lecture sur un titre sur 28,
+   à revérifier au code sur le payload servi.
+3. **Chaque dimension sert son axe et son membre techniques** à côté du
+   libellé ; le nom de l'axe affiché vient de notre classe (segment, zone,
+   produit, propre), jamais du libellé d'edgartools (K5 : PLD, XOM).
+4. Jamais de somme ni de part ; les lignes de rapprochement (K6) gardent leur
+   axe.

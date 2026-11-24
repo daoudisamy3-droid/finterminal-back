@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-24 22:00 UTC",
-      "reveil_precedent": "2026-11-24 22:00 UTC (pilote local, Opus) — dix lots dont toutes les étapes étaient livrées passent LIVRÉ (R2, R43, R52, R58 à R64) ; F4-d EN COURS (front#162)",
-      "reveil_prochain": "F4-d LIVRÉ dès la fusion de front#162, puis front F4-f (catalogue Ladle) ; R40-2 après le 25/11, R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11",
+      "mis_a_jour": "2026-11-24 22:20 UTC",
+      "reveil_precedent": "2026-11-24 22:20 UTC (pilote local, Sonnet) — F4-d passe LIVRÉ (front#162, listes longues fenêtrées)",
+      "reveil_prochain": "Back : aucune ligne PRÊT faisable (R34-2 après le 29/11, R35-2 après le 30/11) ; front : F4-f (catalogue Ladle) ; R40-2 après le 25/11, R42-3 après le 26/11",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 289 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 290 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 322 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -108,7 +108,7 @@
     { "ref": "F4-a", "type": "lot", "titre": "Front — vague 2 du labo : la fiche en quatre blocs sous le graphique", "etat": "LIVRÉ", "pr": "front#158", "note": "Fusionnée le 2026-11-24 à 19:09 UTC : Valorisation, Rentabilité, Dates clés et Statut halal dans un BlockGroup sous le cours ; la carte halal n'est plus montée qu'une fois ; mêmes sources et formats qu'avant. Build 0, 91 check:* à 0, smoke 96/96." },
     { "ref": "F4-b", "type": "lot", "titre": "Front — vague 2 du labo : les graphiques de prix en lightweight-charts v5", "etat": "LIVRÉ", "pr": "front#159", "note": "Fusionnée le 2026-11-24 à 19:29 UTC : lightweight-charts 5.2.1 exact, mention TradingView écrite et testée ; passer de 1J à 1H ne fait plus tomber la page (défaut trouvé au navigateur, invisible aux tests). Build 0, 91 check:* à 0, smoke 96/96." },
     { "ref": "F4-c", "type": "lot", "titre": "Front — vague 2 du labo : le tableau commun sur TanStack Table v9, tri des colonnes", "etat": "LIVRÉ", "pr": "front#160", "note": "Fusionnée le 2026-11-24 à 20:37 UTC : @tanstack/react-table 9.3.1 exact ; positions ouvertes triables (aria-sort, troisième clic = ordre servi), une absence toujours en fin, un 0 servi est une valeur ; pas de tri sur PRU, prix ni dividendes (devises mêlées). Groupement par secteur non repris. Build 0, 91 check:* à 0, smoke 96/96." },
-    { "ref": "F4-d", "type": "lot", "titre": "Front — vague 2 du labo : transactions et actualités virtualisées au-delà de 50 lignes", "etat": "EN COURS", "pr": "front#162", "note": "F3 livrée. VirtualList ; l'ordre servi reste l'ordre affiché, un lien d'article reste un vrai lien." },
+    { "ref": "F4-d", "type": "lot", "titre": "Front — vague 2 du labo : transactions et actualités virtualisées au-delà de 50 lignes", "etat": "LIVRÉ", "pr": "front#162", "note": "Fusionnée le 2026-11-24 à 22:02 UTC : VirtualList sur @tanstack/react-virtual 3.14.26 exact ; au-delà de 50 lignes seules les lignes visibles sont montées (11 cartes sur 100 articles servis), jusqu'à 50 rien ne change. Actualités › Marché et Portefeuille › Transactions. Build 0, 91 check:* à 0, smoke 96/96." },
     { "ref": "F4-e", "type": "lot", "titre": "Front — vague 2 du labo : la matrice de corrélation sur ECharts", "etat": "LIVRÉ", "pr": "front#161", "note": "Fusionnée le 2026-11-24 à 20:43 UTC : ECharts 6.1.0 exact, matrice de Risque en carte de chaleur, légende en HTML (celle du labo débordait), morceau de 510,78 Ko chargé à la demande. ρ tel que servi, une corrélation absente est une case vide dite, jamais 0 ; poids du chunk noté avant et après." },
     { "ref": "F4-f", "type": "lot", "titre": "Front — vague 2 du labo : le catalogue Ladle des composants", "etat": "PRÊT", "pr": "—", "note": "F3 livrée ; de préférence après F4-a à F4-e. Dépendance de développement seulement, deux thèmes, aucune histoire ne lit le réseau." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
@@ -370,6 +370,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-24 22:20 UTC", "etape": "Pilote local (Sonnet) : F4-d, les listes longues fenêtrées, passe LIVRÉ", "resultat": "La PR front#162 a été fusionnée à 22:02 UTC : le fil d'actualités du marché (100 articles) et le registre des transactions ne dessinent plus que les lignes visibles au-delà de 50 lignes.", "suite": "Front : F4-f (catalogue Ladle) ; aucune ligne back PRÊT faisable avant le 29/11." },
     { "date": "2026-11-24 22:00 UTC", "etape": "Pilote local (Opus) : dix lots dont toutes les étapes étaient livrées passent LIVRÉ", "resultat": "R2, R43, R52 et R58 à R64 restaient BLOQUÉ alors que chacune de leurs sous-lignes était livrée, la dernière à l'écran (front#106 à front#157). Ils passent LIVRÉ ; R51 reste BLOQUÉ (sa Phase 0 a conclu non servable). F4-d (listes virtualisées) est ouverte en front#162, CI en cours.", "suite": "F4-d LIVRÉ dès la fusion de front#162, puis front F4-f (catalogue Ladle) ; R40-2 après le 25/11." },
     { "date": "2026-11-24 21:20 UTC", "etape": "Pilote local (Sonnet) : F4-e, la matrice de corrélation sur ECharts, passe LIVRÉ", "resultat": "La PR front#161 a été fusionnée à 20:43 UTC : la matrice de corrélation de Portefeuille › Risque est une carte de chaleur que l'on peut agrandir ; une corrélation absente reste une case vide dite, jamais 0. La légende du labo débordait du cadre, corrigée.", "suite": "Front : F4-d (listes virtualisées), puis F4-f ; aucune ligne back PRÊT faisable avant le 29/11." },
     { "date": "2026-11-24 20:50 UTC", "etape": "Pilote local (Opus) : F4-c, le tableau des positions triable, passe LIVRÉ", "resultat": "La PR front#160 a été fusionnée à 20:37 UTC : les positions ouvertes se trient d'un clic sur le titre d'une colonne, un troisième clic remet l'ordre d'origine, une valeur absente reste toujours en bas. La matrice de corrélation sur ECharts (F4-e, front#161) est ouverte, CI en cours.", "suite": "Back : F4-e passe LIVRÉ dès la fusion de front#161 ; front : F4-d (listes virtualisées)." },

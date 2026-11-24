@@ -1,0 +1,1563 @@
+{
+ "measured_on": "2026-11-24",
+ "families": {
+  "SP Funds": {
+   "series": [
+    {
+     "series": "S000067283",
+     "classes": {
+      "C000216395": {
+       "class_name": "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+       "fund_name": "SP         Funds S&P 500 Sharia Industry Exclusions ETF",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0045"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "50"
+       ],
+       "returns": [
+        {
+         "horizon": "1y",
+         "start": "2024-12-01",
+         "end": "2025-11-30",
+         "value": 0.2037,
+         "sales_load": null
+        },
+        {
+         "horizon": "5y",
+         "start": "2020-12-01",
+         "end": "2025-11-30",
+         "value": 0.1733,
+         "sales_load": null
+        },
+        {
+         "horizon": "other",
+         "start": "2019-12-17",
+         "end": "2025-11-30",
+         "value": 0.1833,
+         "sales_load": null
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500ShariahIndustryExclusionsIndexMember",
+         "horizon": "1y",
+         "start": "2024-12-01",
+         "end": "2025-11-30",
+         "value": 0.1886
+        },
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500ShariahIndustryExclusionsIndexMember",
+         "horizon": "5y",
+         "start": "2020-12-01",
+         "end": "2025-11-30",
+         "value": 0.1673
+        },
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500ShariahIndustryExclusionsIndexMember",
+         "horizon": "other",
+         "start": "2019-12-17",
+         "end": "2025-11-30",
+         "value": 0.1788
+        },
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500TotalReturnIndexMember",
+         "horizon": "1y",
+         "start": "2024-12-01",
+         "end": "2025-11-30",
+         "value": 0.15
+        },
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500TotalReturnIndexMember",
+         "horizon": "5y",
+         "start": "2020-12-01",
+         "end": "2025-11-30",
+         "value": 0.1528
+        },
+        {
+         "kind": "broad",
+         "index": "spetf:SAndP500TotalReturnIndexMember",
+         "horizon": "other",
+         "start": "2019-12-17",
+         "end": "2025-11-30",
+         "value": 0.1543
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2024-12-01",
+        "end": "2025-11-30",
+        "value": 0.2037,
+        "sales_load": null
+       },
+       "one_year_count": 1,
+       "symbol": "SPUS",
+       "class_id": "C000216395",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0045"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 20.37,
+        "market_pt": 20.287,
+        "gap_pt": -0.083
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-02-09",
+     "accession": "0001999371-26-002885",
+     "period_end": "2025-11-30",
+     "age_days": 359,
+     "stale": false,
+     "bytes": 799220,
+     "seconds": 0.028,
+     "facts_kept": 38,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-08-06",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-03-30",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Wahed HLAL": {
+   "series": [
+    {
+     "series": "S000065986",
+     "classes": {
+      "C000213140": {
+       "class_name": "Wahed FTSE USA Shariah ETF",
+       "fund_name": "Wahed FTSE USA Shariah ETF",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0050"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "61"
+       ],
+       "returns": [
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.4384,
+         "sales_load": null
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1579,
+         "sales_load": null
+        },
+        {
+         "horizon": "other",
+         "start": "2019-07-15",
+         "end": "2026-05-31",
+         "value": 0.1791,
+         "sales_load": null
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "broad",
+         "index": "tsr:bench20260715115487_7915Member",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2978
+        },
+        {
+         "kind": "broad",
+         "index": "tsr:bench20260715115487_7915Member",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1415
+        },
+        {
+         "kind": "broad",
+         "index": "tsr:bench20260715115487_7915Member",
+         "horizon": "other",
+         "start": "2019-07-15",
+         "end": "2026-05-31",
+         "value": 0.1612
+        },
+        {
+         "kind": "additional",
+         "index": "tsr:benchmark55265456_7915Member",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.4448
+        },
+        {
+         "kind": "additional",
+         "index": "tsr:benchmark55265456_7915Member",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1636
+        },
+        {
+         "kind": "additional",
+         "index": "tsr:benchmark55265456_7915Member",
+         "horizon": "other",
+         "start": "2019-07-15",
+         "end": "2026-05-31",
+         "value": 0.1853
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.4384,
+        "sales_load": null
+       },
+       "one_year_count": 1,
+       "symbol": "HLAL",
+       "class_id": "C000213140",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0050"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 43.84,
+        "market_pt": 43.946,
+        "gap_pt": 0.106
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-05",
+     "accession": "0001133228-26-011200",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 190773,
+     "seconds": 0.051,
+     "facts_kept": 23,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-03",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-30",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Wahed UMMA": {
+   "series": [
+    {
+     "series": "S000074340",
+     "classes": {
+      "C000232076": {
+       "class_name": "Wahed Dow Jones Islamic World ETF",
+       "fund_name": "Wahed Dow Jones Islamic World ETF",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0065"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "82"
+       ],
+       "returns": [
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.514,
+         "sales_load": null
+        },
+        {
+         "horizon": "other",
+         "start": "2022-01-06",
+         "end": "2026-05-31",
+         "value": 0.1144,
+         "sales_load": null
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "broad",
+         "index": "tsr:bench20260715115486_7914Member",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.3277
+        },
+        {
+         "kind": "broad",
+         "index": "tsr:bench20260715115486_7914Member",
+         "horizon": "other",
+         "start": "2022-01-06",
+         "end": "2026-05-31",
+         "value": 0.1071
+        },
+        {
+         "kind": "additional",
+         "index": "tsr:benchmark150197677_7914Member",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.4718
+        },
+        {
+         "kind": "additional",
+         "index": "tsr:benchmark150197677_7914Member",
+         "horizon": "other",
+         "start": "2022-01-06",
+         "end": "2026-05-31",
+         "value": 0.1098
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.514,
+        "sales_load": null
+       },
+       "one_year_count": 1,
+       "symbol": "UMMA",
+       "class_id": "C000232076",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0065"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 51.4,
+        "market_pt": 52.019,
+        "gap_pt": 0.619
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-05",
+     "accession": "0001133228-26-011200",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 190773,
+     "seconds": 0.051,
+     "facts_kept": 23,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-03",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-30",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Amana": {
+   "series": [
+    {
+     "series": "S000022508",
+     "classes": {
+      "C000065109": {
+       "class_name": "INVESTOR SHARES",
+       "fund_name": "Amana Growth Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0085"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "100"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1756,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.3638,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1392,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2989
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1424
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1757
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2961
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1389
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1578
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index37AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2978
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index37AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1415
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index37AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1565
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.3638,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMAGX",
+       "class_id": "C000065109",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0085"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 36.38,
+        "market_pt": 36.38,
+        "gap_pt": 0.0
+       }
+      },
+      "C000131514": {
+       "class_name": "INSTITUTIONAL SHARES",
+       "fund_name": "Amana Growth Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0060"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "71"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1784,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.367,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.142,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2989
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1424
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1757
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2961
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1389
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1578
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index36AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2978
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index36AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1415
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index36AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1565
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.367,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMIGX",
+       "class_id": "C000131514",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0061"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 36.7,
+        "market_pt": 36.704,
+        "gap_pt": 0.004
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-10",
+     "accession": "0000766285-26-000015",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 1530695,
+     "seconds": 0.044,
+     "facts_kept": 122,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-09",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-28",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    },
+    {
+     "series": "S000004772",
+     "classes": {
+      "C000012979": {
+       "class_name": "INVESTOR SHARES",
+       "fund_name": "Amana Income Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0098"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "109"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1211,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2299,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1088,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2813
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1097
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1181
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2961
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1389
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1578
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index39AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2978
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index39AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1415
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index39AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1565
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.2299,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMANX",
+       "class_id": "C000012979",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0099"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 22.99,
+        "market_pt": 23.038,
+        "gap_pt": 0.048
+       }
+      },
+      "C000131513": {
+       "class_name": "INSTITUTIONAL SHARES",
+       "fund_name": "Amana Income Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0074"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "83"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1237,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2328,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1114,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2813
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1097
+        },
+        {
+         "kind": "additional",
+         "index": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1181
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2961
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1389
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1578
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index38AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.2978
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index38AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.1415
+        },
+        {
+         "kind": "additional",
+         "index": "amana:SP500Index38AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1565
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.2328,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMINX",
+       "class_id": "C000131513",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0075"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 23.28,
+        "market_pt": 23.335,
+        "gap_pt": 0.055
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-10",
+     "accession": "0000766285-26-000015",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 1530695,
+     "seconds": 0.044,
+     "facts_kept": 122,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-09",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-28",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    },
+    {
+     "series": "S000026568",
+     "classes": {
+      "C000079787": {
+       "class_name": "INVESTOR SHARES",
+       "fund_name": "Amana Developing World Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0112"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "142"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0839,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.5289,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0861,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.4591
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0679
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1076
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.5515
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0803
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1112
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.5289,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMDWX",
+       "class_id": "C000079787",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0114"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 52.89,
+        "market_pt": 52.932,
+        "gap_pt": 0.042
+       }
+      },
+      "C000131515": {
+       "class_name": "INSTITUTIONAL SHARES",
+       "fund_name": "Amana Developing World Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0090"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "114"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0859,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.5327,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0884,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.4591
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0679
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1076
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.5515
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0803
+        },
+        {
+         "kind": "additional",
+         "index": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.1112
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.5327,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMIDX",
+       "class_id": "C000131515",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0091"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 53.27,
+        "market_pt": 53.314,
+        "gap_pt": 0.044
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-10",
+     "accession": "0000766285-26-000015",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 1530695,
+     "seconds": 0.044,
+     "facts_kept": 122,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-09",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-28",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    },
+    {
+     "series": "S000050991",
+     "classes": {
+      "C000160666": {
+       "class_name": "INVESTOR SHARES",
+       "fund_name": "Amana Participation Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0079"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "81"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0225,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0412,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0144,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk41AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0514
+        },
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk41AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0
+        },
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk41AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0326
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": -0.0158
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0074
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0505
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0184
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0339
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.0412,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMAPX",
+       "class_id": "C000160666",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0079"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 4.12,
+        "market_pt": 4.164,
+        "gap_pt": 0.044
+       }
+      },
+      "C000160667": {
+       "class_name": "INSTITUTIONAL SHARES",
+       "fund_name": "Amana Participation Fund",
+       "expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0055"
+        ]
+       },
+       "expenses_paid_per_10k": [
+        "56"
+       ],
+       "returns": [
+        {
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0249,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0437,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        },
+        {
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0171,
+         "sales_load": "oef:WithoutSalesLoadMember"
+        }
+       ],
+       "index_returns_by_order": [
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk40AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0514
+        },
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk40AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0
+        },
+        {
+         "kind": "additional",
+         "index": "amana:BloombergCustomSukuk40AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0326
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": -0.0158
+        },
+        {
+         "kind": "broad",
+         "index": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0074
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember",
+         "horizon": "1y",
+         "start": "2025-06-01",
+         "end": "2026-05-31",
+         "value": 0.0505
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember",
+         "horizon": "5y",
+         "start": "2021-06-01",
+         "end": "2026-05-31",
+         "value": 0.0184
+        },
+        {
+         "kind": "additional",
+         "index": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember",
+         "horizon": "10y",
+         "start": "2016-06-01",
+         "end": "2026-05-31",
+         "value": 0.0339
+        }
+       ],
+       "order_rule": "holds",
+       "one_year_with_broad_index": true,
+       "one_year": {
+        "horizon": "1y",
+        "start": "2025-06-01",
+        "end": "2026-05-31",
+        "value": 0.0437,
+        "sales_load": "oef:WithoutSalesLoadMember"
+       },
+       "one_year_count": 1,
+       "symbol": "AMIPX",
+       "class_id": "C000160667",
+       "semiannual_expense_ratio": {
+        "status": "ok",
+        "values": [
+         "0.0055"
+        ]
+       },
+       "market_check": {
+        "verdict": "passe",
+        "published_pt": 4.37,
+        "market_pt": 4.402,
+        "gap_pt": 0.032
+       }
+      }
+     },
+     "read": true,
+     "form": "N-CSR",
+     "filing_date": "2026-08-10",
+     "accession": "0000766285-26-000015",
+     "period_end": "2026-05-31",
+     "age_days": 177,
+     "stale": false,
+     "bytes": 1530695,
+     "seconds": 0.044,
+     "facts_kept": 122,
+     "semiannual": {
+      "form": "N-CSRS",
+      "filing_date": "2026-02-09",
+      "read": true
+     },
+     "prospectus": {
+      "form": "497K",
+      "filing_date": "2026-09-28",
+      "xbrl": false,
+      "rr_expense_facts": 0,
+      "reason": "no_xbrl_instance"
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  }
+ },
+ "C1": "passe",
+ "C2": "passe",
+ "C2_classes_out": [],
+ "C3": "passe",
+ "C3_classes_out": [],
+ "C4": "passe",
+ "C5": {
+  "bytes": 2520688,
+  "seconds": 0.123,
+  "decision": "request_time"
+ },
+ "C6": "passe",
+ "C6_not_judged": [],
+ "order_rule_broken": []
+}

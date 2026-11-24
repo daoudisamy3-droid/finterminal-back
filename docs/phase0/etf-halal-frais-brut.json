@@ -1,0 +1,3235 @@
+{
+ "read_at": "2026-11-24",
+ "families": {
+  "SP Funds": {
+   "series": {
+    "S000067283": {
+     "cik": 1742912,
+     "classes": {
+      "C000216395": "SPUS"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0001999371-26-002885",
+      "filing_date": "2026-02-09",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126002885/0001999371-26-002885-index.htm",
+      "listed_by": "series_atom",
+      "instance": "spfunds-ncsr_113025_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0001999371-26-017240",
+      "filing_date": "2026-08-06",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126017240/0001999371-26-017240-index.htm",
+      "listed_by": "series_atom",
+      "instance": "sp-ncsrs_053126_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0001999371-26-007133",
+      "filing_date": "2026-03-30",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126007133/0001999371-26-007133-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    }
+   },
+   "unresolved": []
+  },
+  "Wahed HLAL": {
+   "series": {
+    "S000065986": {
+     "cik": 1683471,
+     "classes": {
+      "C000213140": "HLAL"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0001133228-26-011200",
+      "filing_date": "2026-08-05",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826011200/0001133228-26-011200-index.htm",
+      "listed_by": "series_atom",
+      "instance": "we-efp26371_ncsr_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0001133228-26-001301",
+      "filing_date": "2026-02-03",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826001301/0001133228-26-001301-index.htm",
+      "listed_by": "series_atom",
+      "instance": "wil-efp22183_ncsrs_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0000894189-26-029110",
+      "filing_date": "2026-09-30",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926029110/0000894189-26-029110-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    }
+   },
+   "unresolved": []
+  },
+  "Wahed UMMA": {
+   "series": {
+    "S000074340": {
+     "cik": 1683471,
+     "classes": {
+      "C000232076": "UMMA"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0001133228-26-011200",
+      "filing_date": "2026-08-05",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826011200/0001133228-26-011200-index.htm",
+      "listed_by": "series_atom",
+      "instance": "we-efp26371_ncsr_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0001133228-26-001301",
+      "filing_date": "2026-02-03",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826001301/0001133228-26-001301-index.htm",
+      "listed_by": "series_atom",
+      "instance": "wil-efp22183_ncsrs_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0000894189-26-029111",
+      "filing_date": "2026-09-30",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926029111/0000894189-26-029111-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    }
+   },
+   "unresolved": []
+  },
+  "Amana": {
+   "series": {
+    "S000022508": {
+     "cik": 766285,
+     "classes": {
+      "C000065109": "AMAGX",
+      "C000131514": "AMIGX"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0000766285-26-000015",
+      "filing_date": "2026-08-10",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/0000766285-26-000015-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0000766285-26-000007",
+      "filing_date": "2026-02-09",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000007/0000766285-26-000007-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0001213900-26-103989",
+      "filing_date": "2026-09-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103989/0001213900-26-103989-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    },
+    "S000004772": {
+     "cik": 766285,
+     "classes": {
+      "C000012979": "AMANX",
+      "C000131513": "AMINX"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0000766285-26-000015",
+      "filing_date": "2026-08-10",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/0000766285-26-000015-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0000766285-26-000007",
+      "filing_date": "2026-02-09",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000007/0000766285-26-000007-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0001213900-26-103982",
+      "filing_date": "2026-09-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103982/0001213900-26-103982-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    },
+    "S000026568": {
+     "cik": 766285,
+     "classes": {
+      "C000079787": "AMDWX",
+      "C000131515": "AMIDX"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0000766285-26-000015",
+      "filing_date": "2026-08-10",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/0000766285-26-000015-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0000766285-26-000007",
+      "filing_date": "2026-02-09",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000007/0000766285-26-000007-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0001213900-26-103992",
+      "filing_date": "2026-09-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103992/0001213900-26-103992-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    },
+    "S000050991": {
+     "cik": 766285,
+     "classes": {
+      "C000160666": "AMAPX",
+      "C000160667": "AMIPX"
+     },
+     "annual": {
+      "form": "N-CSR",
+      "accession": "0000766285-26-000015",
+      "filing_date": "2026-08-10",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/0000766285-26-000015-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "semiannual": {
+      "form": "N-CSRS",
+      "accession": "0000766285-26-000007",
+      "filing_date": "2026-02-09",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000007/0000766285-26-000007-index.htm",
+      "listed_by": "series_atom",
+      "instance": "primary-document_htm.xml"
+     },
+     "prospectus": {
+      "form": "497K",
+      "accession": "0001213900-26-103996",
+      "filing_date": "2026-09-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103996/0001213900-26-103996-index.htm",
+      "listed_by": "series_atom",
+      "reason": "no_xbrl_instance"
+     }
+    }
+   },
+   "unresolved": []
+  }
+ },
+ "instances": {
+  "0001999371-26-002885": {
+   "bytes": 799220,
+   "seconds": 0.028,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds Dow Jones Global Sukuk ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP         Funds Dow Jones Global Sukuk ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "52",
+     "unit": "USD",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:PerfInceptionDate",
+     "value": "2019-12-27",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0602",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0079",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0125",
+     "unit": "Ratio",
+     "start": "2019-12-27",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0676",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:DowJonesSukukTotalReturnIndexExReinvestmentMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0190",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:DowJonesSukukTotalReturnIndexExReinvestmentMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0278",
+     "unit": "Ratio",
+     "start": "2019-12-27",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:DowJonesSukukTotalReturnIndexExReinvestmentMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0557",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:BloombergGlobalAggregateMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0194",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:BloombergGlobalAggregateMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0036",
+     "unit": "Ratio",
+     "start": "2019-12-27",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:BloombergGlobalAggregateMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP         Funds S&P 500 Sharia Industry Exclusions ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "50",
+     "unit": "USD",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0045",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:PerfInceptionDate",
+     "value": "2019-12-17",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2037",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1733",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1833",
+     "unit": "Ratio",
+     "start": "2019-12-17",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1886",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500ShariahIndustryExclusionsIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1673",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500ShariahIndustryExclusionsIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1788",
+     "unit": "Ratio",
+     "start": "2019-12-17",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500ShariahIndustryExclusionsIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1500",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500TotalReturnIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1528",
+     "unit": "Ratio",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500TotalReturnIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1543",
+     "unit": "Ratio",
+     "start": "2019-12-17",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500TotalReturnIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds S&P Global REIT Sharia ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP         Funds S&P Global REIT Sharia ETF",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "49",
+     "unit": "USD",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:PerfInceptionDate",
+     "value": "2020-12-29",
+     "unit": null,
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0432",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0368",
+     "unit": "Ratio",
+     "start": "2020-12-29",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0455",
+     "unit": "Ratio",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndPGlobalAllEquityREITShariahCappedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0417",
+     "unit": "Ratio",
+     "start": "2020-12-29",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndPGlobalAllEquityREITShariahCappedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1485",
+     "unit": "Ratio",
+     "start": "2020-12-29",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "spetf:SAndP500TotalReturnIndexMember"
+     }
+    }
+   ]
+  },
+  "0001999371-26-017240": {
+   "bytes": 172471,
+   "seconds": 0.025,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds Dow Jones Global Sukuk ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP Funds Dow Jones Global Sukuk ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "25",
+     "unit": "USD",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "Ratio",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216394Member"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "24",
+     "unit": "USD",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0045",
+     "unit": "Ratio",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000216395Member"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "SP Funds S&P Global REIT Sharia ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "SP Funds S&P Global REIT Sharia ETF",
+     "unit": null,
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "26",
+     "unit": "USD",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "Ratio",
+     "start": "2025-12-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "spetf:C000223966Member"
+     }
+    }
+   ]
+  },
+  "0001133228-26-011200": {
+   "bytes": 190773,
+   "seconds": 0.051,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "Wahed Dow Jones Islamic World ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Wahed Dow Jones Islamic World ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "82",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0065",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.5140",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1144",
+     "unit": "RATIO",
+     "start": "2022-01-06",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.3277",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "tsr:bench20260715115486_7914Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1071",
+     "unit": "RATIO",
+     "start": "2022-01-06",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "tsr:bench20260715115486_7914Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.4718",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "tsr:benchmark150197677_7914Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1098",
+     "unit": "RATIO",
+     "start": "2022-01-06",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "tsr:benchmark150197677_7914Member"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "Wahed FTSE USA Shariah ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Wahed FTSE USA Shariah ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "61",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.4384",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1579",
+     "unit": "RATIO",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1791",
+     "unit": "RATIO",
+     "start": "2019-07-15",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2978",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "tsr:bench20260715115487_7915Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1415",
+     "unit": "RATIO",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "tsr:bench20260715115487_7915Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1612",
+     "unit": "RATIO",
+     "start": "2019-07-15",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "tsr:bench20260715115487_7915Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.4448",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "tsr:benchmark55265456_7915Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1636",
+     "unit": "RATIO",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "tsr:benchmark55265456_7915Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1853",
+     "unit": "RATIO",
+     "start": "2019-07-15",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "tsr:benchmark55265456_7915Member"
+     }
+    }
+   ]
+  },
+  "0001133228-26-001301": {
+   "bytes": 125234,
+   "seconds": 0.025,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "Wahed Dow Jones Islamic World ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Wahed Dow Jones Islamic World ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "35",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0065",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000232076Member"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "Wahed FTSE USA Shariah ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Wahed FTSE USA Shariah ETF",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "28",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0050",
+     "unit": "RATIO",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "tsr:C000213140Member"
+     }
+    }
+   ]
+  },
+  "0000766285-26-000015": {
+   "bytes": 1530695,
+   "seconds": 0.044,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Developing World Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "114",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0090",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.5327",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0884",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0859",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.4591",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0679",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1076",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.5515",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0803",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1112",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex34AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Developing World Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "142",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0112",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.5289",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0861",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0839",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.4591",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0679",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1076",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.5515",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0803",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1112",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:MSCIEmergingMarketsIndex35AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Growth Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "71",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0060",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.3670",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1420",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1784",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2989",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1424",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1757",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2961",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1389",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1578",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2978",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1415",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1565",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index36AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Growth Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "100",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0085",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.3638",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1392",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1756",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2989",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1424",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1757",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000GrowthTotalReturnIndex37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2961",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1389",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1578",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2978",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1415",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1565",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index37AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Income Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "83",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0074",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2328",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1114",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1237",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2813",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1097",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1181",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2961",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1389",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1578",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2978",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1415",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1565",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index38AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Income Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "109",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0098",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2299",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1088",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1211",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2813",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1097",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1181",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:Bloomberg1000ValueTotalReturnIndex39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2961",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1389",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1578",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2978",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1415",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1565",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:SP500Index39AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Participation Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "56",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0055",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0437",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0171",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0249",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0514",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0326",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0158",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0074",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0505",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0184",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0339",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Participation Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "81",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0079",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0412",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0144",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0225",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0514",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0326",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0158",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0074",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0505",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0184",
+     "unit": "Pure",
+     "start": "2021-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0339",
+     "unit": "Pure",
+     "start": "2016-06-01",
+     "end": "2026-05-31",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    }
+   ]
+  },
+  "0000766285-26-000007": {
+   "bytes": 904937,
+   "seconds": 0.034,
+   "facts": [
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Developing World Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "50",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0091",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1481",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0617",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0630",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131515Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2532",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0540",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0840",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Developing World Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "62",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0114",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1457",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0595",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0609",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000079787Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.2532",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0540",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0840",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Growth Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "34",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0061",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1808",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1457",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1668",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131514Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1517",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1489",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1475",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Growth Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "47",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0085",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1779",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1429",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1640",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000065109Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1517",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1489",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1475",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Income Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "40",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0075",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1449",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1190",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1182",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000131513Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1517",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1489",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1475",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Income Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "53",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0099",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1422",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1164",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1156",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000012979Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1517",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1489",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.1475",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INSTITUTIONAL SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Participation Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "28",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0055",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0553",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0173",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0258",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160667Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0557",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0194",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0129",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0678",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0684",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0186",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0361",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex40AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:ClassName",
+     "value": "INVESTOR SHARES",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:FundName",
+     "value": "Amana Participation Fund",
+     "unit": null,
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:ExpensesPaidAmt",
+     "value": "40",
+     "unit": "USD",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:ExpenseRatioPct",
+     "value": "0.0079",
+     "unit": "Pure",
+     "start": "2025-06-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0519",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0148",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0234",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:ClassAxis": "amana:C000160666Member",
+      "oef:SalesLoadAxis": "oef:WithoutSalesLoadMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0557",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "-0.0194",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0129",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:BroadBasedIndexAxis": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0678",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:BloombergCustomSukuk41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0684",
+     "unit": "Pure",
+     "start": "2024-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0186",
+     "unit": "Pure",
+     "start": "2020-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    },
+    {
+     "concept": "oef:AvgAnnlRtrPct",
+     "value": "0.0361",
+     "unit": "Pure",
+     "start": "2015-12-01",
+     "end": "2025-11-30",
+     "members": {
+      "oef:AdditionalIndexAxis": "amana:FTSEIdealRatingsSukukIndex41AdditionalIndexMember"
+     }
+    }
+   ]
+  }
+ }
+}

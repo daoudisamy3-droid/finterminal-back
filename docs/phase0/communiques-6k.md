@@ -301,3 +301,152 @@ description), **écrite et poussée avant**, et jugée sur un **autre
 échantillon** — les rangs 4 à 6 de chaque émetteur — pour ne pas juger la règle
 sur les cas qui l'ont dictée. Même seuil, 27 sur 30. Si R45-0c échoue encore,
 R45-1 sert date, forme et lien, et le sujet `null` avec sa raison.
+
+## 8. R45-0c — la règle amendée, écrite avant d'être jugée
+
+Écrite et poussée le 2026-11-24 (pilote local, réveil de 04:19 UTC) **avant**
+d'appliquer la règle et avant de lire les rangs 4 à 6 du gel. Seuls les cas du
+§7 (rangs 1 à 3) ont servi à l'écrire. **Aucune lecture réseau** : la règle se
+rejoue sur `communiques-6k-sujet-brut.json` tel que figé à R45-0b
+(`python -m scripts.measure_communiques_6k_sujet --rule c`).
+
+**La règle amendée**, appliquée dans cet ordre (ce qui n'est pas dit reste
+comme au §6) :
+
+1. **L'enveloppe, une seule fois (défaut d).** En tête, consommer **au plus
+   une** ligne de chaque sorte, **dans cet ordre** et chacune facultative : le
+   type du document (`EX-99.1`, `6-K`…), un nombre seul (le rang), le nom du
+   fichier, puis la description de l'index — **celle-ci seulement si l'une des
+   trois précédentes a été consommée** (sinon c'est un titre qui ressemble à la
+   description, pas une enveloppe). L'étape s'arrête à la première ligne qui
+   n'est pas la sorte attendue.
+2. **La page de garde** : comme au §6 (coupe après la dernière « Form 40-F »
+   des 80 premières lignes, sans pièce 99 seulement).
+3. **Les formules qu'on passe partout (défaut c)**, en plus de celles du §6 :
+   une ligne qui commence par `If "Yes" is marked` (guillemets droits ou
+   typographiques) ou qui contient `12g3-2(b)`. Et **un arrêt** : une ligne qui
+   vaut `SIGNATURE` ou `SIGNATURES`, ou qui commence par `Pursuant to the
+   requirements of the Securities Exchange Act`, arrête la recherche — sujet
+   `null`, raison `signature_reached` (le communiqué est dans une autre pièce,
+   que ce gel ne porte pas).
+4. **Les mentions** : comme au §6, plus le préfixe `Notice to <SIGLE>` en tête
+   d'une ligne qui continue (sigle de 2 à 5 majuscules, éventuellement
+   `ASX/LSE`), retiré comme une mention de pièce (défaut b).
+5. **La première ligne parlante** (§3, inchangé) est le début du sujet.
+6. **Les lignes de titre jointes (défaut a).** Vers l'arrière : si la ligne
+   retenue immédiatement avant, non passée aux étapes 1 à 4, n'est faite que
+   de mots du nom de la société (« Novo »), elle est jointe devant. Vers
+   l'avant, au plus deux fois : tant que la ligne retenue ne finit pas par
+   `.`, `!`, `?` ou `:`, la ligne suivante est jointe si elle commence par une
+   minuscule, par `&`, ou par l'un des mots `and`, `or`, `of`, `for`, `to`,
+   `in`, `on`, `with`, `at`, `by`, `from` (casse indifférente). Jointure par
+   une espace.
+7. **La coupe avant la première date (défaut b).** Une date au format
+   « 14 October 2026 » ou « October 14, 2026 » (mois en toutes lettres, en
+   anglais) **suivie d'autre texte** : le sujet est coupé juste avant, et la
+   ponctuation pendante (` ,;:-–—`) retirée. Une date en fin de sujet reste
+   (« … Meeting on 5 May 2026 ») ; une date en chiffres n'est jamais coupée.
+   Si la coupe laisse moins de deux mots parlants, elle est annulée.
+8. Puis, comme au §6 : première fin de phrase, 200 caractères au plus sur une
+   fin de mot (`truncated`).
+9. Aucune ligne parlante dans les 150 lignes : `null`, raison
+   `no_telling_line`.
+
+Le défaut e (en-têtes de formulaire belges de TTAM, nom de gabarit de TSM)
+**n'est pas repris** : aucune règle de forme ne le sépare d'un titre sans
+liste d'émetteurs, et une liste par émetteur ne se généralise pas. Il comptera
+faux s'il retombe dans l'échantillon.
+
+**Critères, fixés avant :**
+
+- **D2c — le sujet rendu est le bon, sur un autre échantillon.** Contrôle à la
+  main, sur le gel, des **rangs 4, 5 et 6** (dans l'ordre du gel, le plus
+  récent en tête) de chaque émetteur du panel : 30 cas, tous les émetteurs ont
+  au moins 7 documents lus. Même jugement qu'au §6 (titre ou première phrase
+  donnés par l'émetteur ; ni date, ni adresse, ni formule, ni ligne de
+  tableau). **Un partiel compte faux, un `null` compte faux. Passe à 27 sur
+  30.** Chaque cas est écrit avec la phrase rendue et la ligne attendue.
+- **D2r — les rangs 1 à 3 rejoués**, sans seuil : rendus pour voir ce que les
+  amendements reprennent, mais ce n'est **pas** une preuve (ils les ont
+  dictés).
+- **D1c, D4c** : part des sujets non `null` par émetteur, et nombre de coupes à
+  200, rendus sans seuil ; les `null` sont comptés par raison.
+
+**Ce que décide le résultat.** D2c passe : R45-1 sert le sujet par cette
+règle, telle quelle, sans retouche entre la mesure et le code. D2c échoue :
+**on n'amende plus** (une troisième règle se jugerait sur un échantillon déjà
+vu) — R45-1 sert la date, la forme et le lien du 6-K, et le sujet reste `null`
+avec la raison `subject_not_extracted`.
+
+## 9. Ce qui sort de R45-0c
+
+*Écrit après la relecture, sous le §8, sans le retoucher.* Rejoué le
+2026-11-24 vers 04:40 UTC sur le gel de R45-0b, sans réseau
+(`python -m scripts.measure_communiques_6k_sujet --rule c`, code 0),
+résultat dans `docs/phase0/communiques-6k-sujet-c.json`. Une lecture du §8
+précisée en codant : `SIGNATURE(S)` est reconnu sans égard à la casse.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| D2c — le bon sujet, rangs 4 à 6 | **17/30** justes ; 6 partiels comptés faux ; 7 faux (dont 2 `null`) | **échoue** (27 exigés) ; même partiels comptés justes : 23/30, échoue |
+| D2r — rangs 1 à 3 rejoués (pas une preuve) | les quatre suivis à 11/12 (TTAM du 08-12, en-tête de formulaire belge, reste faux) ; TSM 2 `null` | sans seuil |
+| D1c — sujet non `null` | 9 émetteurs sur 10 à 95 % ou plus ; **TSM 4/20** (16 `signature_reached`) ; VOXR 22/23 (`no_telling_line`) | sans seuil |
+| D4c — coupes à 200 | **5** (13 à R45-0b, dont 11 chez RIO) | la coupe avant la date a joué |
+
+**D2c, cas par cas** (rendu → attendu ; ✓ juste, ≈ partiel compté faux, ✗ faux) :
+
+| titre | rang | date | rendu | attendu | |
+|---|---|---|---|---|---|
+| RIO | 4 | 09-01 | Issue of Shares | idem | ✓ |
+| RIO | 5 | 08-03 | Total Voting Rights and Issued Capital | idem (préfixe « Notice to LSE » et date coupés) | ✓ |
+| RIO | 6 | 07-29 | Unaudited Condensed Consolidated Interim Financial Report for the six months ended 30 June 2026 | idem (ligne jointe par « for ») | ✓ |
+| NVO | 4 | 11-05 | in Novo Nordisk shares by board members, executives and associated persons | « Trading in Novo Nordisk shares… » : « Trading », seul sur sa ligne, n'est ni parlant ni du nom de la société | ≈ |
+| NVO | 5 | 11-04 | Investor Relations | l'adresse de l'émetteur, pas le titre du communiqué du 3ᵉ trimestre | ✗ |
+| NVO | 6 | 11-03 | Novo Nordisk A/S – Share repurchase programme | idem | ✓ |
+| TTAM | 4, 5, 6 | 07-28, 07-28, 05-05 | Titan America Announces Second Quarter 2026 Results / Declares Third-Quarter 2026 Distribution… / Announces First Quarter 2026 Results | idem | ✓ ✓ ✓ |
+| VOXR | 4 | 09-28 | Vox to Acquire Silver Royalty over the | + « Sorby Hills Project in Australia » | ≈ |
+| VOXR | 5 | 09-14 | Vox Royalty Completes Acquisitions of White Dam, | + « Kalman and Sylvania Australian Gold & Copper Royalties » | ≈ |
+| VOXR | 6 | 09-02 | Vox Royalty Enters into Binding Agreement to | + « Acquire the White Dam Gold Royalty in Australia » | ≈ |
+| BHP | 4 | 10-22 | BHP Annual General Meeting 2026 results | idem | ✓ |
+| BHP | 5 | 10-22 | BHP Annual General Meeting 2026 addresses | idem | ✓ |
+| BHP | 6 | 10-21 | Operational review for the quarter ended 30 September 2026 | idem | ✓ |
+| TM | 4, 5 | 09-03, 08-07 | NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES / … DETERMINATION OF DISPOSAL PRICE | idem (l'enveloppe ne mange plus le titre) | ✓ ✓ |
+| TM | 6 | 08-07 | This Amendment to Form 6-K (the | la première phrase d'un 6-K/A, coupée à la parenthèse sur une ligne | ✗ |
+| ASML | 4 | 04-15 | ASML reports €8.8 billion total net sales and €2.8 billion net income in Q1 2026 | idem | ✓ |
+| ASML | 5 | 03-11 | pressrelease_asmlpublish | « ASML publishes agenda Annual General Meeting 2026 » : un nom de fichier sans extension, hors de l'enveloppe | ✗ |
+| ASML | 6 | 02-25 | ASML is a leading innovator in the global semiconductor ecosystem. | le rapport annuel 2025 : la phrase rendue n'en dit pas le sujet | ✗ |
+| SHEL | 4 | 10-29 | Three and nine month periods ended September 30, 2026 | « Unaudited Condensed Interim Financial Report » (la ligne suivante) | ≈ |
+| SHEL | 5 | 10-29 | Shell plc Third Quarter 2026 Interim Dividend | idem | ✓ |
+| SHEL | 6 | 10-13 | Director/PDMR Shareholding | idem | ✓ |
+| TSM | 4, 5 | 11-10, 10-22 | `null` (`signature_reached`) | le communiqué est dans une autre pièce | ✗ ✗ |
+| TSM | 6 | 10-15 | TSMC Reports Third Quarter EPS of NT$29.43 | idem | ✓ |
+| SAP | 4 | 04-28 | Quarterly Statement Q1 2026 | idem | ✓ |
+| SAP | 5 | 04-21 | to the Annual General Meeting of Shareholders 2026 | « Invitation to the Annual General Meeting… » : « Invitation » seul sur sa ligne | ≈ |
+| SAP | 6 | 03-06 | About This Report | « Integrated Report 2025 » (deux lignes d'un mot chacune avant) | ✗ |
+
+Sur les **quatre suivis** : 7/12 justes, 11/12 en comptant les partiels.
+
+**Ce que l'autre échantillon a montré, que les rangs 1 à 3 cachaient :**
+
+- **Un titre coupé se lit à la fin de la ligne d'avant, pas au début de la
+  suivante** : VOXR 3 fois (« over the », « White Dam, », « Agreement to »),
+  et la suite commence par une majuscule. La règle du §8 regardait le début de
+  la ligne suivante — juste sur les rangs 1 à 3, faux ici.
+- **Le premier mot d'un titre, seul sur sa ligne** (« Trading », « Invitation »,
+  « Integrated / Report 2025 ») : ni parlant au sens du §3, ni du nom de la
+  société, donc perdu.
+- **Le titre est la deuxième ligne parlante** (SHEL, NVO : la période ou
+  l'adresse vient avant le titre).
+- **TSM dépose son communiqué dans une pièce d'un autre type** : 16 de ses 20
+  documents lus s'arrêtent à la signature. L'arrêt rend un `null` honnête au
+  lieu d'une formule, mais pas le sujet.
+
+**Conclusion.** D2c échoue, à 17 sur 30 contre 13 sur 30 au §7 : les
+amendements reprennent les défauts qu'ils visaient (RIO, BHP, TM, la coupe
+avant la date) et l'autre échantillon en montre d'autres, de même nature —
+**une règle de forme sur le texte brut ne retrouve pas un titre qu'aucune
+balise ne désigne**. Comme décidé d'avance au §8, **on n'amende plus** :
+R45-1 sert, pour chaque 6-K, la date, la forme, le lien et les descriptions
+de pièces telles que l'index les publie, et le **sujet `null`** avec la
+raison `subject_not_extracted`. Le jeu reste hebdomadaire (R45-0 C3) ; la
+lecture du document (D3 : 36 s par passage chez NVO) n'est plus nécessaire.

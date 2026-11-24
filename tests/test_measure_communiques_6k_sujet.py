@@ -88,6 +88,69 @@ def test_d2_sample_is_the_three_most_recent_per_issuer():
     assert res["D1_pass"] and res["document_errors"] == 0
 
 
+# ----------------------------------------------------- R45-0c, la regle du §8
+
+
+def test_c_envelope_is_consumed_once_so_a_title_equal_to_the_description_stays():
+    title = "NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES"
+    rec = _rec(["EX-99.1", "2", "ex991.htm", title, title, "September 3, 2026"],
+               index_description=title)
+    assert m.extract_subject_c(rec, frozenset())["subject"] == title
+    # Sans enveloppe consommée avant, la description n'est pas une enveloppe.
+    assert m.extract_subject_c(_rec([title], index_description=title), frozenset())["subject"] == title
+
+
+def test_c_if_yes_is_skipped_and_signature_stops_with_a_reason():
+    rec = _rec(['If "Yes" is marked, indicate below the file number', "Exchange release",
+                "SIGNATURES", "Pursuant to the requirements of the Securities Exchange Act"],
+               is_exhibit=False)
+    got = m.extract_subject_c(rec, frozenset())
+    assert got["subject"] is None and got["reason"] == "signature_reached" and got["line_no"] == 2
+
+
+def test_c_notice_prefix_and_cut_before_a_date_followed_by_text():
+    rec = _rec(["Notice to LSE Total Voting Rights and Issued Capital 1 July 2026 In accordance with"])
+    assert m.extract_subject_c(rec, frozenset())["subject"] == "Total Voting Rights and Issued Capital"
+    # Une date en fin de sujet reste.
+    rec = _rec(["Interim Financial Report", "for the six months ended 30 June 2026"])
+    assert m.extract_subject_c(rec, frozenset())["subject"] == \
+        "Interim Financial Report for the six months ended 30 June 2026"
+
+
+def test_c_title_lines_joined_backward_on_company_words_and_forward_on_continuations():
+    rec = _rec(["Novo", "Nordisk A/S – Share repurchase programme", "Bagsværd, Denmark"])
+    assert m.extract_subject_c(rec, r450.company_words("NOVO NORDISK A S"))["subject"] == \
+        "Novo Nordisk A/S – Share repurchase programme"
+    rec = _rec(["Vox Royalty Provides Update", "& Timeline for Assets", "and Production", "and more"])
+    assert m.extract_subject_c(rec, frozenset())["subject"] == \
+        "Vox Royalty Provides Update & Timeline for Assets and Production"
+    # §9 : un titre coupé dont la suite commence par une majuscule n'est pas joint.
+    rec = _rec(["Vox to Acquire Silver Royalty over the", "Sorby Hills Project in Australia"])
+    assert m.extract_subject_c(rec, frozenset())["subject"] == "Vox to Acquire Silver Royalty over the"
+
+
+def test_c_frozen_d2c_sample_is_ranks_4_to_6_and_fails_as_judged():
+    res = m.analyse(json.loads(m.RAW.read_text(encoding="utf-8")),
+                    json.loads(r450.RAW.read_text(encoding="utf-8")), "c")
+    ranks = {}
+    for s in res["D2_sample"]:
+        ranks.setdefault(s["symbol"], []).append(s["rank"])
+    assert set(ranks) == set(r450.PANEL) and all(v == [4, 5, 6] for v in ranks.values())
+    assert all(s["rank"] <= 3 for s in res["D2_replay_ranks_1_3"])
+    assert res["null_reasons"] == {"no_telling_line": 1, "signature_reached": 16}
+    assert res["D4_truncated"] == 5
+    got = {(s["symbol"], s["rank"]): s["subject"] for s in res["D2_sample"]}
+    assert got[("RIO", 5)] == "Total Voting Rights and Issued Capital"
+    assert got[("ASML", 5)] == "pressrelease_asmlpublish"  # §9, compté faux
+    assert got[("TSM", 4)] is None
+
+
+def test_c_refuses_the_network(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "RAW", tmp_path / "brut.json")
+    assert m.main(["--fetch", "--rule", "c"]) == 2
+    assert not (tmp_path / "brut.json").exists()
+
+
 def test_missing_gel_exits_3_without_writing(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "RAW", tmp_path / "absent.json")
     monkeypatch.setattr(m, "OUT", tmp_path / "out.json")

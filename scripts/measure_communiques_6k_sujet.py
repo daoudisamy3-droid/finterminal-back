@@ -1,10 +1,11 @@
 """Phase 0 de R45-0b - la regle d'extraction du sujet d'un 6-K.
 
 Protocole : `docs/phase0/communiques-6k.md` §6 (ecrit et pousse avant la
-relecture, `979adc9`).
+relecture, `979adc9`) ; la regle amendee de R45-0c au §8 (`c5ea7a8`).
 
     python -m scripts.measure_communiques_6k_sujet --fetch   # lit les documents, fige
     python -m scripts.measure_communiques_6k_sujet           # rejoue la regle, rend D1-D4
+    python -m scripts.measure_communiques_6k_sujet --rule c  # R45-0c, sans reseau
 
 Le gel part de celui de R45-0 (`communiques-6k-brut.json`) : pour chaque 6-K
 dont la page d'index est figee, le document du sujet (§2) est relu, chronometre
@@ -30,6 +31,7 @@ from scripts import measure_communiques_6k as r450
 ROOT = r450.ROOT
 RAW = ROOT / "communiques-6k-sujet-brut.json"
 OUT = ROOT / "communiques-6k-sujet.json"
+OUT_C = ROOT / "communiques-6k-sujet-c.json"
 
 WITNESS_CAP = 20
 MAX_LINES = 150
@@ -41,6 +43,7 @@ D1_SHARE = 0.80
 D1_MIN_ISSUERS = 3
 D2_SAMPLE = 3
 D2_SHARE = 0.90
+D2C_RANKS = (3, 4, 5)  # §8 : rangs 4 a 6, pas ceux qui ont dicte les amendements
 
 BLOCKS = ["p", "div", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "table", "title",
           "center", "document", "type", "sequence", "filename", "description", "text"]
@@ -51,6 +54,18 @@ EXHIBIT_PREFIX = re.compile(rf"^{_EXHIBIT}[.:]?\s+", re.I)
 NOTICE_TO = re.compile(r"^Notice to\b", re.I)
 YES_NO = re.compile(r"^(Yes|No)\b\W*$", re.I)
 SENTENCE_END = re.compile(r"\. (?=[A-Z])")
+
+# §8 (R45-0c)
+NOTICE_PREFIX = re.compile(r"^(?i:Notice to) [A-Z]{2,5}(?:/[A-Z]{2,5})?\s+")
+IF_YES = re.compile(r"^If [\"“]Yes[\"”] is marked", re.I)
+SIGNATURE_STOP = re.compile(
+    r"^(?:SIGNATURES?$|Pursuant to the requirements of the Securities Exchange Act)", re.I)
+CONTINUATION = {"and", "or", "of", "for", "to", "in", "on", "with", "at", "by", "from"}
+TITLE_END = (".", "!", "?", ":")
+_MONTHS = ("January|February|March|April|May|June|July|August|September|October|"
+           "November|December")
+DATE_TEXT = re.compile(rf"\b(?:\d{{1,2}} (?:{_MONTHS}) \d{{4}}|(?:{_MONTHS}) \d{{1,2}}, \d{{4}})\b")
+DANGLING = " ,;:-–—"
 
 
 # ------------------------------------------------------------------- lecture
@@ -178,16 +193,97 @@ def extract_subject(rec: dict, company: frozenset[str]) -> dict:
     return {"subject": None, "line_no": None, "truncated": False}  # 5.
 
 
+def _envelope_once(lines: list[str], rec: dict) -> int:
+    """§8 etape 1 : au plus une ligne de chaque sorte, dans l'ordre type, rang, fichier,
+    description ; la description seulement si une des trois a ete consommee."""
+    sorts = [lambda l: l.lower() in {rec["type"].lower(), rec["form"].lower()},
+             str.isdigit,
+             lambda l: l.lower() == rec["document"].lower()]
+    i, consumed = 0, False
+    for is_sort in sorts:
+        if i < len(lines) and is_sort(lines[i]):
+            i, consumed = i + 1, True
+    desc = (rec.get("index_description") or "").lower()
+    if consumed and desc and i < len(lines) and lines[i].lower() == desc:
+        i += 1
+    return i
+
+
+def _only_company(line: str | None, company: frozenset[str]) -> bool:
+    words = re.findall(r"[A-Za-z]+", line or "")
+    return bool(words) and all(w.upper() in company for w in words)
+
+
+def _continues(line: str) -> bool:
+    first = line.split(" ", 1)[0].lower()
+    return line[:1].islower() or line.startswith("&") or first in CONTINUATION
+
+
+def _cut_before_date(subject: str, company: frozenset[str]) -> str:
+    m = DATE_TEXT.search(subject)
+    if not m or not subject[m.end():].strip(DANGLING + "."):
+        return subject
+    cut = subject[:m.start()].rstrip(DANGLING)
+    return cut if r450.is_telling(cut, company) else subject
+
+
+def extract_subject_c(rec: dict, company: frozenset[str]) -> dict:
+    """§8, etapes 1 a 9. Rend le sujet, sa ligne d'origine, la coupe, et la raison d'un null."""
+    lines = list(rec.get("lines") or [])
+    i = _envelope_once(lines, rec)  # 1.
+    after_cover = False
+    if not rec["is_exhibit"]:  # 2.
+        last = max((k for k in range(min(COVER_ZONE, len(lines))) if "Form 40-F" in lines[k]),
+                   default=None)
+        if last is not None:
+            i, after_cover = max(i, last + 1), True
+    previous = None
+    for k in range(i, len(lines)):
+        line = lines[k]
+        if SIGNATURE_STOP.match(line):  # 3. l'arret
+            return {"subject": None, "line_no": k, "truncated": False, "reason": "signature_reached"}
+        if after_cover and _cover_skip(line):
+            continue
+        if IF_YES.match(line) or "12g3-2(b)" in line:  # 3.
+            continue
+        if EXHIBIT_LINE.match(line) or line == "[Reference Translation]":  # 4.
+            continue
+        if NOTICE_TO.match(line) and len(line) < 30:
+            continue
+        line = NOTICE_PREFIX.sub("", EXHIBIT_PREFIX.sub("", line))
+        if not r450.is_telling(line, company):
+            previous = line
+            continue
+        parts = [line]  # 5.
+        if _only_company(previous, company):  # 6. vers l'arriere
+            parts.insert(0, previous)
+        j = k
+        for _ in range(2):  # 6. vers l'avant
+            if parts[-1].endswith(TITLE_END) or j + 1 >= len(lines) or not _continues(lines[j + 1]):
+                break
+            j += 1
+            parts.append(lines[j])
+        subject = _cut_before_date(" ".join(parts), company)  # 7.
+        subject, truncated = _shorten(subject)  # 8.
+        return {"subject": subject, "line_no": k, "truncated": truncated, "reason": None}
+    return {"subject": None, "line_no": None, "truncated": False, "reason": "no_telling_line"}  # 9.
+
+
 # ------------------------------------------------------------------- analyse
 
 
-def analyse(raw: dict, raw450: dict) -> dict:
+def analyse(raw: dict, raw450: dict, rule: str = "b") -> dict:
+    """Regle b (§6) ou c (§8). Le D2 de la regle c porte sur les rangs 4 a 6."""
+    extract = extract_subject_c if rule == "c" else extract_subject
+    ranks = D2C_RANKS if rule == "c" else tuple(range(D2_SAMPLE))
     names = {s: (r.get("name") if not r.get("_error") else None)
              for s, r in raw450["symbols"].items()}
     per: dict[str, dict] = {}
     sample: list[dict] = []
+    replay: list[dict] = []
     doc_secs: list[float] = []
     truncated = 0
+    reasons: dict[str, int] = {}
     for rec in raw["documents"]:
         sym = rec["symbol"]
         row = per.setdefault(sym, {"read": 0, "with_subject": 0, "errors": 0, "subjects": []})
@@ -195,15 +291,20 @@ def analyse(raw: dict, raw450: dict) -> dict:
             row["errors"] += 1
             continue
         doc_secs.append(rec["seconds"])
-        got = extract_subject(rec, r450.company_words(names.get(sym)))
+        got = extract(rec, r450.company_words(names.get(sym)))
+        rank = row["read"]
         row["read"] += 1
         row["with_subject"] += got["subject"] is not None
         truncated += got["truncated"]
+        if got.get("reason"):
+            reasons[got["reason"]] = reasons.get(got["reason"], 0) + 1
         entry = {"filing_date": rec["filing_date"], "accession_no": rec["accession_no"],
                  "exhibit": rec["is_exhibit"], **got}
         row["subjects"].append(entry)
-        if len([s for s in sample if s["symbol"] == sym]) < D2_SAMPLE:
-            sample.append({"symbol": sym, **entry})
+        if rank in ranks:
+            sample.append({"symbol": sym, "rank": rank + 1, **entry})
+        elif rule == "c" and rank < D2_SAMPLE:
+            replay.append({"symbol": sym, "rank": rank + 1, **entry})
     for row in per.values():
         row["D1_share"] = round(row["with_subject"] / row["read"], 3) if row["read"] else None
     followed = {s: per[s] for s in r450.FOLLOWED if s in per}
@@ -218,7 +319,9 @@ def analyse(raw: dict, raw450: dict) -> dict:
     cost = (round(in_window[biggest] * (med_idx + med_doc), 2)
             if biggest and med_doc is not None and med_idx is not None else None)
     return {
-        "read_at": raw["read_at"], "rows": per,
+        "rule": rule, "read_at": raw["read_at"], "rows": per,
+        "null_reasons": reasons,
+        "D2_replay_ranks_1_3": replay,
         "D1_by_issuer": {s: f"{r['with_subject']}/{r['read']}" for s, r in per.items()},
         "D1_followed_passing": f"{len(passing)}/{len(r450.FOLLOWED)}",
         "D1_below": sorted(s for s, r in followed.items() if s not in passing),
@@ -236,13 +339,18 @@ def analyse(raw: dict, raw450: dict) -> dict:
 
 SUMMARY = ("D1_by_issuer", "D1_followed_passing", "D1_below", "D1_pass",
            "D3_median_document_seconds", "D3_max_document_seconds", "D3_median_index_seconds",
-           "D3_biggest_followed", "D3_weekly_cost_seconds", "D4_truncated", "document_errors")
+           "D3_biggest_followed", "D3_weekly_cost_seconds", "D4_truncated", "document_errors",
+           "null_reasons")
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--fetch", action="store_true")
+    p.add_argument("--rule", choices=["b", "c"], default="b")
     args = p.parse_args(argv)
+    if args.fetch and args.rule == "c":
+        sys.stdout.write("R45-0c se rejoue sans reseau (§8) : --rule c refuse --fetch\n")
+        return 2
     if not r450.RAW.exists():
         sys.stdout.write("gel de R45-0 absent : " + str(r450.RAW) + "\n")
         return 3
@@ -260,8 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     if not RAW.exists():
         sys.stdout.write("gel absent : " + str(RAW) + "\n")
         return 3
-    res = analyse(json.loads(RAW.read_text(encoding="utf-8")), raw450)
-    OUT.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    res = analyse(json.loads(RAW.read_text(encoding="utf-8")), raw450, args.rule)
+    (OUT_C if args.rule == "c" else OUT).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k in SUMMARY:
         sys.stdout.write(f"{k}: {json.dumps(res[k], ensure_ascii=True)}\n")
     return 0

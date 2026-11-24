@@ -1,0 +1,2693 @@
+{
+ "read_at": "2026-11-24T01:55:01+00:00",
+ "symbols": {
+  "EOG": {
+   "cik": "821189",
+   "eight_k_count": 359,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-05-21",
+     "accession_no": "0000821189-26-000107",
+     "items": "5.07,8.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-27",
+     "accession_no": "0000821189-25-000027",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-05-21",
+    "accession_no": "0000821189-26-000107",
+    "document": "eog-20260521.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000107/eog-20260521.htm",
+    "seconds": 0.09,
+    "document_chars": 51457,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. 2026 Annual Meeting of Stockholders The 2026 annual meeting of stockholders (2026 Annual Meeting) of EOG Resources, Inc. (EOG) was held on May 20, 2026, via live webcast, for the following purposes: (i) to elect nine directors to hold office until EOG’s 2027 annual meeting of stockholders and until their respective successors are duly elected and qualified; (ii) to ratify the appointment by the Audit Committee of the Board of Directors (Board) of Deloitte & Touche LLP, independent registered public accounting firm, as EOG’s auditors for the year ending December 31, 2026; and (iii) to hold a non-binding advisory vote on the compensation of EOG’s named executive officers. At the close of business on March 23, 2026, the record date for the 2026 Annual Meeting, there were 535,715,814 shares of EOG common stock issued, outstanding and entitled to vote at the 2026 Annual Meeting. Proxies for the 2026 Annual Meeting were solicited by EOG's Board pursuant to Regulation 14A under the Securities Exchange Act of 1934 (as amended). Vote Results - Election of Directors Each of the nine nominees for director was duly elected by EOG’s stockholders, with votes as follows: Nominee Shares For % of Shares Voted Shares Against Shares Abstaining Broker Non-Votes John D. Chandler 463,782,715 99.42% 2,696,345 202,456 23,613,040 Janet F. Clark 456,655,323 97.89% 9,835,512 190,681 23,613,040 Charles R. Crisp 455,613,891 97.66% 10,872,161 195,464 23,613,040 Robert P. Daniels 461,668,051 98.96% 4,810,337 203,128 23,613,040 Lynn A. Dugle 449,696,709 96.39% 16,798,920 185,887 23,613,040 C. Christopher Gaut 461,477,198 98.92% 5,011,792 192,526 23,613,040 Michael T. Kerr 457,518,663 98.07% 8,972,299 190,554 23,613,040 Julie J. Robertson 460,296,228 98.72% 5,939,821 445,467 23,613,040 Ezra Y. Yacob 454,254,750 97.37% 12,234,001 192,765 23,613,040 Vote Results - Ratification of Auditors The appointment of Deloitte & Touche LLP, independent registered public accounting firm, as EOG’s auditors for the year ending December 31, 2026, was ratified by EOG’s stockholders, with votes as follows: Shares For % of Shares Voted Shares Against Shares Abstaining Broker Non-Votes 471,937,317 96.28% 18,187,649 169,590 — Vote Results - “Say-on-Pay” Vote With respect to the non-binding advisory vote on the compensation of EOG’s named executive officers, as disclosed in EOG’s definitive proxy statement for the 2026 Annual Meeting, the compensation of EOG’s named executive officers was approved by EOG’s stockholders by the following vote: Shares For % of Shares Voted Shares Against Shares Abstaining Broker Non-Votes 450,409,046 96.58% 15,902,955 369,515 23,613,040 2 ",
+    "item_text_chars": 2720,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "1-9743",
+       "47-0684736"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(I.R.S. Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, par value $0.01 per share",
+       "EOG",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "Nominee",
+       "Shares For",
+       "% of Shares Voted",
+       "Shares Against",
+       "Shares Abstaining",
+       "Broker Non-Votes"
+      ],
+      [
+       "John D. Chandler",
+       "463,782,715",
+       "99.42%",
+       "2,696,345",
+       "202,456",
+       "23,613,040"
+      ],
+      [
+       "Janet F. Clark",
+       "456,655,323",
+       "97.89%",
+       "9,835,512",
+       "190,681",
+       "23,613,040"
+      ],
+      [
+       "Charles R. Crisp",
+       "455,613,891",
+       "97.66%",
+       "10,872,161",
+       "195,464",
+       "23,613,040"
+      ],
+      [
+       "Robert P. Daniels",
+       "461,668,051",
+       "98.96%",
+       "4,810,337",
+       "203,128",
+       "23,613,040"
+      ],
+      [
+       "Lynn A. Dugle",
+       "449,696,709",
+       "96.39%",
+       "16,798,920",
+       "185,887",
+       "23,613,040"
+      ],
+      [
+       "C. Christopher Gaut",
+       "461,477,198",
+       "98.92%",
+       "5,011,792",
+       "192,526",
+       "23,613,040"
+      ],
+      [
+       "Michael T. Kerr",
+       "457,518,663",
+       "98.07%",
+       "8,972,299",
+       "190,554",
+       "23,613,040"
+      ],
+      [
+       "Julie J. Robertson",
+       "460,296,228",
+       "98.72%",
+       "5,939,821",
+       "445,467",
+       "23,613,040"
+      ],
+      [
+       "Ezra Y. Yacob",
+       "454,254,750",
+       "97.37%",
+       "12,234,001",
+       "192,765",
+       "23,613,040"
+      ]
+     ],
+     [
+      [
+       "Shares For",
+       "% of Shares Voted",
+       "Shares Against",
+       "Shares Abstaining",
+       "Broker Non-Votes"
+      ],
+      [
+       "471,937,317",
+       "96.28%",
+       "18,187,649",
+       "169,590",
+       "—"
+      ]
+     ],
+     [
+      [
+       "Shares For",
+       "% of Shares Voted",
+       "Shares Against",
+       "Shares Abstaining",
+       "Broker Non-Votes"
+      ],
+      [
+       "450,409,046",
+       "96.58%",
+       "15,902,955",
+       "369,515",
+       "23,613,040"
+      ]
+     ],
+     [
+      [
+       "EOG RESOURCES, INC. (Registrant)"
+      ],
+      [
+       "Date: May 21, 2026",
+       "By:",
+       "/s/ ANN D. JANSSEN Ann D. Janssen Executive Vice President and Chief Financial Officer (Principal Financial Officer and Duly Authorized Officer)"
+      ]
+     ]
+    ]
+   }
+  },
+  "CRWD": {
+   "cik": "1535527",
+   "eight_k_count": 66,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-06-22",
+     "accession_no": "0001104659-26-076376",
+     "items": "5.03,5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-06-20",
+     "accession_no": "0001104659-25-061216",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-06-22",
+    "accession_no": "0001104659-26-076376",
+    "document": "tm2618192d1_8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926076376/tm2618192d1_8k.htm",
+    "seconds": 0.05,
+    "document_chars": 42944,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. The Company held the Annual Meeting on June 17, 2026. Proxies for the Annual Meeting were solicited pursuant to Regulation 14A of the Securities Exchange Act of 1934, as amended. At the close of business on April 24, 2026, the record date for the Annual Meeting, there were 254,536,521 shares of Class A common stock outstanding and entitled to vote. Holders of Class A common stock were entitled to one vote per share on each proposal. At the Annual Meeting, the Company’s stockholders voted on the following four proposals, each of which is described in more detail in the Proxy Statement. The number of votes cast with respect to each proposal was as indicated below: 1. Election of Class I Directors. The following nominees were elected to serve as Class I directors until the Company’s 2029 annual meeting of stockholders and until their respective successors are duly elected and qualified, or, if sooner, until the director’s death, resignation or removal, based on the following results of voting: Nominee Votes For Votes Withheld Broker Non- Votes Johanna Flower 131,014,818 39,026,380 39,947,114 Denis J. OLeary 104,319,861 65,721,337 39,947,114 2. Ratification of Selection of Independent Registered Public Accounting Firm. The selection of PricewaterhouseCoopers LLP as the independent registered public accounting firm for the Company for the fiscal year ending January 31, 2027 was ratified based on the following results of voting: Votes For Votes Against Abstentions Broker Non-Votes 207,551,102 1,434,320 1,002,890 N/A 3. Approval of an Amendment and Restatement of Our Amended and Restated Certificate of Incorporation to Limit Officer Liability as Permitted by Delaware Law. The Amendment and Restatement was approved based on the following results of voting: Votes For Votes Against Abstentions Broker Non-Votes 144,387,962 24,713,003 940,233 39,947,114 4. Ratification, on an Advisory Basis, of Supermajority Voting Provisions in Our Amended and Restated Certificate of Incorporation and Amended and Restated Bylaws. The supermajority voting provisions were not ratified, on an advisory basis, based on the following results of voting: Votes For Votes Against Abstentions Broker Non-Votes 24,034,816 144,942,474 1,063,908 39,947,114 ",
+    "item_text_chars": 2313,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-38933",
+       "45-3788918"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(IRS Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Class A common stock, $0.0005 par value",
+       "CRWD",
+       "The Nasdaq Stock Market LLC"
+      ]
+     ],
+     [
+      [
+       "1.",
+       "Election of Class I Directors. The following nominees were elected to serve as Class I directors until the Company’s 2029 annual meeting of stockholders and until their respective successors are duly elected and qualified, or, if sooner, until the director’s death, resignation or removal, based on the following results of voting:"
+      ]
+     ],
+     [
+      [
+       "Nominee",
+       "Votes For",
+       "Votes Withheld",
+       "Broker Non- Votes"
+      ],
+      [
+       "Johanna Flower",
+       "131,014,818",
+       "39,026,380",
+       "39,947,114"
+      ],
+      [
+       "Denis J. OLeary",
+       "104,319,861",
+       "65,721,337",
+       "39,947,114"
+      ]
+     ],
+     [
+      [
+       "2.",
+       "Ratification of Selection of Independent Registered Public Accounting Firm. The selection of PricewaterhouseCoopers LLP as the independent registered public accounting firm for the Company for the fiscal year ending January 31, 2027 was ratified based on the following results of voting:"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "207,551,102",
+       "1,434,320",
+       "1,002,890",
+       "N/A"
+      ]
+     ],
+     [
+      [
+       "3.",
+       "Approval of an Amendment and Restatement of Our Amended and Restated Certificate of Incorporation to Limit Officer Liability as Permitted by Delaware Law. The Amendment and Restatement was approved based on the following results of voting:"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "144,387,962",
+       "24,713,003",
+       "940,233",
+       "39,947,114"
+      ]
+     ],
+     [
+      [
+       "4.",
+       "Ratification, on an Advisory Basis, of Supermajority Voting Provisions in Our Amended and Restated Certificate of Incorporation and Amended and Restated Bylaws. The supermajority voting provisions were not ratified, on an advisory basis, based on the following results of voting:"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "24,034,816",
+       "144,942,474",
+       "1,063,908",
+       "39,947,114"
+      ]
+     ],
+     [
+      [
+       "Item 9.01",
+       "Financial Statements and Exhibits."
+      ]
+     ],
+     [
+      [
+       "Exhibit Number",
+       "Description of Exhibit"
+      ],
+      [
+       "3.1",
+       "Amended and Restated Certificate of Incorporation of CrowdStrike Holdings, Inc., dated June 22, 2026"
+      ],
+      [
+       "104",
+       "Cover Page Interactive Data File - the cover page XBRL tags are embedded within the Inline XBRL document"
+      ]
+     ],
+     [
+      [
+       "CrowdStrike Holdings, Inc."
+      ],
+      [
+       "Date: June 22, 2026",
+       "/s/ Burt W. Podbere"
+      ],
+      [
+       "Burt W. Podbere"
+      ],
+      [
+       "Chief Financial Officer"
+      ]
+     ]
+    ]
+   }
+  },
+  "TMDX": {
+   "cik": "1756262",
+   "eight_k_count": 86,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-05-21",
+     "accession_no": "0001193125-26-234440",
+     "items": "5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-23",
+     "accession_no": "0001193125-25-125855",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-05-21",
+    "accession_no": "0001193125-26-234440",
+    "document": "d79022d8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526234440/d79022d8k.htm",
+    "seconds": 0.05,
+    "document_chars": 45826,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. On May 20, 2026, TransMedics Group, Inc. (the “Company”) held its 2026 Annual Meeting of Shareholders (the “Annual Meeting”). At the Annual Meeting, the shareholders of the Company voted on the following proposals: Proposal One : The shareholders elected Waleed Hassanein, M.D., James R. Tobin, Edward M. Basile, Thomas J. Gunderson, Edwin M. Kania, Jr., Stephanie Lovell, Merilee Raines, and David Weill, M.D. as directors, each to serve on the Board of Directors of the Company until the 2027 Annual Meeting of Shareholders or until his or her successor is duly elected and qualified in accordance with our Restated Articles of Organization and Amended and Restated Bylaws, or his or her earlier death, resignation or removal, based on the following votes: Director Nominee For Against Abstain Broker Non-Votes Waleed Hassanein, M.D 23,925,335 122,999 15,389 4,632,985 James R. Tobin 23,594,322 453,100 16,301 4,632,985 Edward M. Basile 22,395,787 1,651,466 16,470 4,632,985 Thomas J. Gunderson 23,667,347 380,233 16,143 4,632,985 Edwin M. Kania, Jr. 23,603,708 443,438 16,577 4,632,985 Stephanie Lovell 23,932,921 111,757 19,045 4,632,985 Merilee Raines 23,908,647 140,715 14,361 4,632,985 David Weill, M.D. 23,842,978 204,717 16,028 4,632,985 Proposal Two : The shareholders approved, on a non-binding advisory basis, the compensation paid to the Company’s named executive officers, based on the following votes: For Against Abstain Broker Non-Votes 22,871,647 1,161,181 30,895 4,632,985 Proposal Three : The shareholders approved the amendment to the Amended and Restated TransMedics Group, Inc. 2019 Stock Incentive Plan, based on the following votes: For Against Abstain Broker Non-Votes 17,265,369 6,758,882 39,472 4,632,985 Proposal Four : The shareholders ratified the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered public accounting firm for its fiscal year ending December 31, 2026, based on the following votes: For Against Abstain 28,030,696 648,359 17,653 ",
+    "item_text_chars": 2064,
+    "tables": [
+     [
+      [
+       "Massachusetts",
+       "001-38891",
+       "83-2181531"
+      ],
+      [
+       "(State or Other Jurisdiction of Incorporation)",
+       "(Commission File Number)",
+       "(IRS Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "200 Minuteman Road Andover , Massachusetts",
+       "01810"
+      ],
+      [
+       "(Address of Principal Executive Offices)",
+       "(Zip Code)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, no par value per share",
+       "TMDX",
+       "The Nasdaq Global Market"
+      ]
+     ],
+     [
+      [
+       "Item 5.07",
+       "Submission of Matters to a Vote of Security Holders."
+      ]
+     ],
+     [
+      [
+       "Director Nominee",
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "Waleed Hassanein, M.D",
+       "23,925,335",
+       "122,999",
+       "15,389",
+       "4,632,985"
+      ],
+      [
+       "James R. Tobin",
+       "23,594,322",
+       "453,100",
+       "16,301",
+       "4,632,985"
+      ],
+      [
+       "Edward M. Basile",
+       "22,395,787",
+       "1,651,466",
+       "16,470",
+       "4,632,985"
+      ],
+      [
+       "Thomas J. Gunderson",
+       "23,667,347",
+       "380,233",
+       "16,143",
+       "4,632,985"
+      ],
+      [
+       "Edwin M. Kania, Jr.",
+       "23,603,708",
+       "443,438",
+       "16,577",
+       "4,632,985"
+      ],
+      [
+       "Stephanie Lovell",
+       "23,932,921",
+       "111,757",
+       "19,045",
+       "4,632,985"
+      ],
+      [
+       "Merilee Raines",
+       "23,908,647",
+       "140,715",
+       "14,361",
+       "4,632,985"
+      ],
+      [
+       "David Weill, M.D.",
+       "23,842,978",
+       "204,717",
+       "16,028",
+       "4,632,985"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "22,871,647",
+       "1,161,181",
+       "30,895",
+       "4,632,985"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "17,265,369",
+       "6,758,882",
+       "39,472",
+       "4,632,985"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain"
+      ],
+      [
+       "28,030,696",
+       "648,359",
+       "17,653"
+      ]
+     ],
+     [
+      [
+       "Item 9.01",
+       "Financial Statements and Exhibits."
+      ]
+     ],
+     [
+      [
+       "Exhibit Number",
+       "Description"
+      ],
+      [
+       "10.1",
+       "Amendment No. 1 to Amended and Restated TransMedics Group, Inc. 2019 Stock Incentive Plan"
+      ],
+      [
+       "104",
+       "The cover page from this Current Report on Form 8-K, formatted in Inline XBRL"
+      ]
+     ],
+     [
+      [
+       "TRANSMEDICS GROUP, INC."
+      ],
+      [
+       "Date: May 21, 2026",
+       "By:",
+       "/s/ Matthew S. Forsyth"
+      ],
+      [
+       "Name:",
+       "Matthew S. Forsyth"
+      ],
+      [
+       "Title:",
+       "Senior Vice President, General Counsel & Corporate Secretary"
+      ]
+     ]
+    ]
+   }
+  },
+  "RS": {
+   "cik": "861884",
+   "eight_k_count": 207,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-05-21",
+     "accession_no": "0001104659-26-065031",
+     "items": "5.07"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-27",
+     "accession_no": "0001104659-25-053019",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-05-21",
+    "accession_no": "0001104659-26-065031",
+    "document": "tm2615275d1_8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926065031/tm2615275d1_8k.htm",
+    "seconds": 0.08,
+    "document_chars": 40127,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. (a) The Reliance, Inc. (the “Company”) Annual Meeting of Stockholders was held on May 20, 2026. (b) Stockholders voted on the matters set forth below: (1) Each of the nominees for election to the Company's Board of Directors was elected to hold office until the Company's next Annual Meeting of Stockholders, and until his or her successor is elected and qualified, based upon the following votes: Nominee for director Votes For Votes Against Votes Abstained Broker Non-Votes Lisa L. Baldwin 39,106,189 1,744,012 29,134 5,114,413 Karen W. Colonias 39,941,196 911,875 26,264 5,114,413 Frank J. Dellaquila 40,479,352 380,988 18,995 5,114,413 James K. Kamsickas 40,607,237 249,619 22,479 5,114,413 Karla R. Lewis 40,646,836 209,155 23,344 5,114,413 Robert A. McEvoy 39,057,348 1,800,465 21,522 5,114,413 David W. Seeger 34,111,575 6,745,019 22,741 5,114,413 Douglas W. Stotlar 39,004,228 1,853,053 22,054 5,114,413 John G. Sznewajs 40,646,812 209,251 23,272 5,114,413 (2) The proposal to approve, on an advisory basis, the compensation of the Company’s named executive officers was approved based upon the following votes: The vote was 39,282,052 for; 1,528,970 against; and 68,313 abstentions. There were 5,114,413 broker non-votes. (3) The proposal to ratify the selection of KPMG LLP as the Company’s independent registered public accounting firm for the 2026 fiscal year was approved based upon the following votes: The vote was 45,646,752 for; 328,448 against; and 18,548 abstentions. There were no broker non-votes. (4) The stockholder proposal requiring directors to depart the Board within nine months of failing to receive a majority vote was not approved based upon the following votes: The vote was 6,419,815 for; 34,315,008 against; and 144,512 abstentions. There were 5,114,413 broker non-votes. 2 ",
+    "item_text_chars": 1866,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-13122",
+       "95-1142616"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(I.R.S. Employer Identification Number)"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common stock, $0.001 par value",
+       "RS",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "¨",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "¨",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "¨",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "¨",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Item 5.07",
+       "Submission of Matters to a Vote of Security Holders."
+      ]
+     ],
+     [
+      [
+       "(a)",
+       "The Reliance, Inc. (the “Company”) Annual Meeting of Stockholders was held on May 20, 2026."
+      ]
+     ],
+     [
+      [
+       "(b)",
+       "Stockholders voted on the matters set forth below:"
+      ]
+     ],
+     [
+      [
+       "(1)",
+       "Each of the nominees for election to the Company's Board of Directors was elected to hold office until the Company's next Annual Meeting of Stockholders, and until his or her successor is elected and qualified, based upon the following votes:"
+      ]
+     ],
+     [
+      [
+       "Nominee for director",
+       "Votes For",
+       "Votes Against",
+       "Votes Abstained",
+       "Broker Non-Votes"
+      ],
+      [
+       "Lisa L. Baldwin",
+       "39,106,189",
+       "1,744,012",
+       "29,134",
+       "5,114,413"
+      ],
+      [
+       "Karen W. Colonias",
+       "39,941,196",
+       "911,875",
+       "26,264",
+       "5,114,413"
+      ],
+      [
+       "Frank J. Dellaquila",
+       "40,479,352",
+       "380,988",
+       "18,995",
+       "5,114,413"
+      ],
+      [
+       "James K. Kamsickas",
+       "40,607,237",
+       "249,619",
+       "22,479",
+       "5,114,413"
+      ],
+      [
+       "Karla R. Lewis",
+       "40,646,836",
+       "209,155",
+       "23,344",
+       "5,114,413"
+      ],
+      [
+       "Robert A. McEvoy",
+       "39,057,348",
+       "1,800,465",
+       "21,522",
+       "5,114,413"
+      ],
+      [
+       "David W. Seeger",
+       "34,111,575",
+       "6,745,019",
+       "22,741",
+       "5,114,413"
+      ],
+      [
+       "Douglas W. Stotlar",
+       "39,004,228",
+       "1,853,053",
+       "22,054",
+       "5,114,413"
+      ],
+      [
+       "John G. Sznewajs",
+       "40,646,812",
+       "209,251",
+       "23,272",
+       "5,114,413"
+      ]
+     ],
+     [
+      [
+       "(2)",
+       "The proposal to approve, on an advisory basis, the compensation of the Company’s named executive officers was approved based upon the following votes:"
+      ]
+     ],
+     [
+      [
+       "(3)",
+       "The proposal to ratify the selection of KPMG LLP as the Company’s independent registered public accounting firm for the 2026 fiscal year was approved based upon the following votes:"
+      ]
+     ],
+     [
+      [
+       "(4)",
+       "The stockholder proposal requiring directors to depart the Board within nine months of failing to receive a majority vote was not approved based upon the following votes:"
+      ]
+     ],
+     [
+      [
+       "2"
+      ]
+     ],
+     [
+      [
+       "RELIANCE, INC."
+      ],
+      [
+       "Dated: May 21, 2026",
+       "By:",
+       "/s/ William A. Smith II"
+      ],
+      [
+       "William A. Smith II"
+      ],
+      [
+       "Senior Vice President, General Counsel and Corporate Secretary"
+      ]
+     ],
+     [
+      [
+       "3"
+      ]
+     ]
+    ]
+   }
+  },
+  "MPWR": {
+   "cik": "1280452",
+   "eight_k_count": 204,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-06-12",
+     "accession_no": "0001628280-26-042820",
+     "items": "5.07,8.01,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-06-16",
+     "accession_no": "0001437749-25-020473",
+     "items": "5.03,5.07,8.01,9.01"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-06-12",
+    "accession_no": "0001628280-26-042820",
+    "document": "mpwr-20260611.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026042820/mpwr-20260611.htm",
+    "seconds": 0.06,
+    "document_chars": 44086,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. On June 11, 2026, Monolithic Power Systems, Inc. (the “Company”) held its 2026 annual meeting of stockholders (the “Annual Meeting”). At the Annual Meeting, the Company’s stockholders: 1. Elected two Class I directors to serve for three-year terms until the Company’s annual meeting of stockholders in 2029, or until their respective successors are duly elected and qualified. 2. Ratified the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm for the year ending December 31, 2026. 3. Approved, on an advisory basis, the 2025 compensation of the Company’s named executive officers. The number of votes cast for, against or withheld, as well as the number of abstentions and broker non-votes as to each such matter, is set forth below. 1. Election of two Class I directors: Nominee For Withheld Broker Non-Votes Victor K. Lee 39,298,042 4,440,848 1,699,761 Jeff Zhou 41,135,949 2,602,941 1,699,761 2. Ratification of the appointment of the Company's independent registered public accounting firm for the year ending December 31, 2026: For Against Abstain Broker Non-Votes 45,354,955 72,479 11,217 - 3. Approval, on an advisory basis, of the 2025 compensation of the Company's named executive officers: For Against Abstain Broker Non-Votes 42,164,328 1,411,084 163,478 1,699,761 ",
+    "item_text_chars": 1381,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "000-51026",
+       "77-0466789"
+      ],
+      [
+       "(State or other jurisdiction of",
+       "(Commission",
+       "(I.R.S. Employer"
+      ],
+      [
+       "incorporation or organization)",
+       "File Number)",
+       "Identification Number)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, par value $0.001 per share",
+       "MPWR",
+       "The NASDAQ Global Select Market"
+      ]
+     ],
+     [
+      [
+       "Nominee",
+       "For",
+       "Withheld",
+       "Broker Non-Votes"
+      ],
+      [
+       "Victor K. Lee",
+       "39,298,042",
+       "4,440,848",
+       "1,699,761"
+      ],
+      [
+       "Jeff Zhou",
+       "41,135,949",
+       "2,602,941",
+       "1,699,761"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "45,354,955",
+       "72,479",
+       "11,217",
+       "-"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "42,164,328",
+       "1,411,084",
+       "163,478",
+       "1,699,761"
+      ]
+     ],
+     [
+      [
+       "Exhibit",
+       "Description"
+      ],
+      [
+       "99.1",
+       "Press release issued on June 12, 2026."
+      ],
+      [
+       "104",
+       "Cover Page Interactive Data File (embedded within the Inline XBRL Document)."
+      ]
+     ],
+     [
+      [
+       "Date: June 12, 2026",
+       "By:",
+       "/s/ Saria Tseng"
+      ],
+      [
+       "Saria Tseng"
+      ],
+      [
+       "Executive Vice President, General Counsel"
+      ]
+     ]
+    ]
+   }
+  },
+  "KEX": {
+   "cik": "56047",
+   "eight_k_count": 202,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-04-30",
+     "accession_no": "0001193125-26-196337",
+     "items": "2.02,5.02,5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-01",
+     "accession_no": "0000950170-25-061643",
+     "items": "2.02,5.07,9.01"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-04-30",
+    "accession_no": "0001193125-26-196337",
+    "document": "kex-20260427.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526196337/kex-20260427.htm",
+    "seconds": 0.09,
+    "document_chars": 140997,
+    "item_text": "5.07. Submission of Matters to a Vote of Security Holders. Kirby held its Annual Meeting of Stockholders on April 27, 2026, at which the stockholders voted on the following matters: 1. Richard J. Alario, Tracy A. Embree, and David W. Grzebinski were elected Class I directors of Kirby to serve until the 2029 Annual Meeting of Stockholders by the following vote: For Against Abstain Broker Non-Votes Richard J. Alario 44,358,667 4,024,746 21,178 1,754,185 Tracy A. Embree 48,331,106 56,248 17,237 1,754,185 David W. Grzebinski 48,103,141 280,892 20,558 1,754,185 2. The Audit Committee’s selection of KPMG LLP as Kirby’s independent registered public accounting firm for 2026 was ratified by the following vote: For 49,138,056 Against 951,626 Abstain 69,094 Broker non-votes 0 3. The compensation of Kirby’s named executive officers was approved on a non-binding advisory basis by the following vote: For 47,102,552 Against 1,105,796 Abstain 196,243 Broker non-votes 1,754,185 4. Amendment of the 2005 Stock and Incentive Plan as described above in ",
+    "item_text_chars": 1049,
+    "tables": [
+     [
+      [
+       "Date of Report (Date of earliest event reported): April 27, 2026"
+      ]
+     ],
+     [
+      [
+       "Nevada",
+       "1-7615",
+       "74-1884980"
+      ],
+      [
+       "(State or Other Jurisdiction of Incorporation)",
+       "(Commission File Number)",
+       "(IRS Employer Identification No.)"
+      ],
+      [
+       "55 Waugh Drive , Suite 1000"
+      ],
+      [
+       "Houston , Texas",
+       "77007"
+      ],
+      [
+       "(Address of Principal Executive Offices)",
+       "(Zip Code)"
+      ]
+     ],
+     [
+      [
+       "Registrant’s telephone number, including area code: 713 - 435-1000"
+      ]
+     ],
+     [
+      [
+       "Not Applicable"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock",
+       "KEX",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstain",
+       "Broker Non-Votes"
+      ],
+      [
+       "Richard J. Alario",
+       "44,358,667",
+       "4,024,746",
+       "21,178",
+       "1,754,185"
+      ],
+      [
+       "Tracy A. Embree",
+       "48,331,106",
+       "56,248",
+       "17,237",
+       "1,754,185"
+      ],
+      [
+       "David W. Grzebinski",
+       "48,103,141",
+       "280,892",
+       "20,558",
+       "1,754,185"
+      ]
+     ],
+     [
+      [
+       "For",
+       "49,138,056"
+      ],
+      [
+       "Against",
+       "951,626"
+      ],
+      [
+       "Abstain",
+       "69,094"
+      ],
+      [
+       "Broker non-votes",
+       "0"
+      ]
+     ],
+     [
+      [
+       "For",
+       "47,102,552"
+      ],
+      [
+       "Against",
+       "1,105,796"
+      ],
+      [
+       "Abstain",
+       "196,243"
+      ],
+      [
+       "Broker non-votes",
+       "1,754,185"
+      ]
+     ],
+     [
+      [
+       "For",
+       "46,508,624"
+      ],
+      [
+       "Against",
+       "1,694,432"
+      ],
+      [
+       "Abstain",
+       "201,535"
+      ],
+      [
+       "Broker non-votes",
+       "1,754,185"
+      ]
+     ],
+     [
+      [
+       "For",
+       "47,857,497"
+      ],
+      [
+       "Against",
+       "361,839"
+      ],
+      [
+       "Abstain",
+       "185,255"
+      ],
+      [
+       "Broker non-votes",
+       "1,754,185"
+      ]
+     ],
+     [
+      [
+       "Exhibit Number",
+       "Description of Exhibit"
+      ],
+      [
+       "10.1",
+       "2005 Stock and Incentive Plan"
+      ],
+      [
+       "10.2",
+       "2000 Nonemployee Director Stock Plan"
+      ],
+      [
+       "99.1",
+       "Press release dated April 30, 2026"
+      ],
+      [
+       "104",
+       "Cover Page Interactive Data File (embedded within the Inline XBRL document)"
+      ]
+     ],
+     [
+      [
+       "KIRBY CORPORATION"
+      ],
+      [
+       "Date:",
+       "April 30, 2026",
+       "By:",
+       "/s/ Raj Kumar"
+      ],
+      [
+       "Raj Kumar Executive Vice President and Chief Financial Officer"
+      ]
+     ]
+    ]
+   }
+  },
+  "ARDX": {
+   "cik": "1437402",
+   "eight_k_count": 155,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-06-17",
+     "accession_no": "0001437402-26-000029",
+     "items": "5.02,5.07"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-06-18",
+     "accession_no": "0001628280-25-032172",
+     "items": "5.02,5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-06-17",
+    "accession_no": "0001437402-26-000029",
+    "document": "ardx-20260616.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000029/ardx-20260616.htm",
+    "seconds": 0.04,
+    "document_chars": 45256,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. On June 16, 2026, the Company held its 2026 Annual Meeting virtually. Only stockholders of record at the close of business on April 22, 2026, the record date for the 2026 Annual Meeting, were entitled to vote. As of the record date, 247,029,387 shares of the Company’s common stock were outstanding and entitled to vote at the 2026 Annual Meeting. At the 2026 Annual Meeting, 189,207,950 shares of the Company’s common stock were voted in person or by proxy for the five proposals set forth below, each of which is described in the Proxy Statement. Proposal No. 1 - Election of Directors The Company’s stockholders elected the Class III director nominees below to the Company’s Board to hold office until the 2029 Annual Meeting of Stockholders or until their successors are elected. Class II Director Nominees Votes For Votes Withheld Broker Non-Votes Robert Bazemore 143,174,322 4,616,480 41,417,148 Muna Bhanji, R.Ph 121,228,081 26,562,721 41,417,148 Richard Rodgers 141,495,737 6,295,065 41,417,148 Proposal No. 2 - Approval, on a non-binding, advisory basis, of the Say-On-Pay proposal The Company’s stockholders approved, on a non-binding, advisory basis, the Say-On-Pay proposal. Votes For Votes Against Abstentions Broker Non-Votes 137,617,786 9,413,395 759,621 41,417,148 Proposal No. 3 - Approval, on a non-binding, advisory basis, of the Say-On-Frequency proposal The Company’s stockholders approved, on a non-binding, advisory basis, the frequency of a Say-On-Pay vote occurring every one (1) year. One Year Two Years Three Years Abstentions Broker Non-Votes 141,539,889 671,451 3,426,669 2,152,793 41,417,148 After taking into consideration the foregoing voting results and the Board’s prior recommendation in favor of an annual advisory stockholder vote on the compensation of the Company’s named executive officers, the Board intends to hold future advisory votes on the compensation of the Company’s named executive officers every year. Proposal No. 4 - Ratification of Appointment of Independent Registered Accounting Firm The Company’s stockholders ratified the appointment, by the Audit Committee of the Board, of Ernst & Young LLP as the independent registered public accounting firm of the Company for the fiscal year ending December 31, 2026. Votes For Votes Against Abstentions Broker Non-Votes 186,182,340 2,012,970 1,012,640 — Proposal No. 5 - Approval of the Equity Plan Amendment The Company’s stockholders approved the Equity Plan Amendment. Votes For Votes Against Abstentions Broker Non-Votes 77,395,305 69,720,789 674,708 41,417,148 ",
+    "item_text_chars": 2622,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-36485",
+       "26-1303944"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(IRS Employer Identification Number)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ],
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ],
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ],
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, par value $0.0001 per share",
+       "ARDX",
+       "The Nasdaq Global Market"
+      ]
+     ],
+     [
+      [
+       "Class II Director Nominees",
+       "Votes For",
+       "Votes Withheld",
+       "Broker Non-Votes"
+      ],
+      [
+       "Robert Bazemore",
+       "143,174,322",
+       "4,616,480",
+       "41,417,148"
+      ],
+      [
+       "Muna Bhanji, R.Ph",
+       "121,228,081",
+       "26,562,721",
+       "41,417,148"
+      ],
+      [
+       "Richard Rodgers",
+       "141,495,737",
+       "6,295,065",
+       "41,417,148"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "137,617,786",
+       "9,413,395",
+       "759,621",
+       "41,417,148"
+      ]
+     ],
+     [
+      [
+       "One Year",
+       "Two Years",
+       "Three Years",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "141,539,889",
+       "671,451",
+       "3,426,669",
+       "2,152,793",
+       "41,417,148"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "186,182,340",
+       "2,012,970",
+       "1,012,640",
+       "—"
+      ]
+     ],
+     [
+      [
+       "Votes For",
+       "Votes Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "77,395,305",
+       "69,720,789",
+       "674,708",
+       "41,417,148"
+      ]
+     ],
+     [
+      [
+       "Exhibit No.",
+       "Description"
+      ],
+      [
+       "10.1",
+       "Second Amendment to the Ardelyx, Inc. Amended and Restated 2014 Equity Incentive Award Plan."
+      ],
+      [
+       "104",
+       "Cover Page Interactive Data File (embedded within the Inline XBRL document)."
+      ]
+     ],
+     [
+      [
+       "Date: June 17, 2026",
+       "ARDELYX, INC."
+      ],
+      [
+       "By:",
+       "/s/ Felecia Ettenberg"
+      ],
+      [
+       "Felecia Ettenberg"
+      ],
+      [
+       "Chief Legal Officer"
+      ]
+     ]
+    ]
+   }
+  },
+  "TTAM": {
+   "cik": "2035304",
+   "eight_k_count": 0,
+   "item_507": [],
+   "latest": null
+  },
+  "RIO": {
+   "cik": "863064",
+   "eight_k_count": 5,
+   "item_507": [],
+   "latest": null
+  },
+  "NVO": {
+   "cik": "353278",
+   "eight_k_count": 0,
+   "item_507": [],
+   "latest": null
+  },
+  "VOXR": {
+   "cik": "1907909",
+   "eight_k_count": 0,
+   "item_507": [],
+   "latest": null
+  },
+  "AAPL": {
+   "cik": "320193",
+   "eight_k_count": 238,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-02-24",
+     "accession_no": "0001140361-26-006577",
+     "items": "5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-02-25",
+     "accession_no": "0001140361-25-005876",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-02-24",
+    "accession_no": "0001140361-26-006577",
+    "document": "ef20060722_8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126006577/ef20060722_8k.htm",
+    "seconds": 0.07,
+    "document_chars": 73011,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. The 2026 Annual Meeting of Shareholders (the “Annual Meeting”) of Apple Inc. (“Apple”) was held on February 24, 2026. At the Annual Meeting, Apple’s shareholders voted on the following five proposals and cast their votes as described below. 1. The individuals listed below were elected at the Annual Meeting to serve as directors of Apple until the next annual meeting of shareholders and until their successors are duly elected and qualified: For Against Abstained Broker Non-Vote Wanda Austin 9,077,916,399 40,654,561 17,836,844 2,889,260,668 Tim Cook 9,022,191,821 101,386,531 12,829,452 2,889,260,668 Alex Gorsky 9,001,470,972 117,520,533 17,416,299 2,889,260,668 Andrea Jung 8,607,730,931 512,347,459 16,329,414 2,889,260,668 Art Levinson 8,297,337,255 822,322,806 16,747,743 2,889,260,668 Monica Lozano 9,077,081,775 41,951,291 17,374,738 2,889,260,668 Ron Sugar 8,717,147,160 401,351,569 17,909,075 2,889,260,668 Sue Wagner 8,596,360,759 522,576,019 17,471,026 2,889,260,668 2. A management proposal to ratify the appointment of Ernst & Young LLP as Apple’s independent registered public accounting firm for fiscal year 2026 was approved . For Against Abstained 11,794,611,709 202,435,745 28,621,018 3. An advisory resolution to approve executive compensation was approved. For Against Abstained Broker Non-Vote 8,304,055,118 781,645,634 50,707,052 2,889,260,668 4. A management proposal to approve the Apple Inc. Non-Employee Director Stock Plan, as Amended and Restated was approved . The Apple Inc. Non-Employee Director Stock Plan, as Amended and Restated, is filed as Exhibit 10.1 hereto. For Against Abstained Broker Non-Vote 8,927,137,986 178,910,631 30,359,187 2,889,260,668 5. A shareholder proposal entitled “China Entanglement Audit” was not approved . For Against Abstained Broker Non-Vote 129,158,181 8,939,194,258 68,055,365 2,889,260,668 ",
+    "item_text_chars": 1918,
+    "tables": [
+     [
+      [
+       "California (State or other jurisdiction of incorporation)",
+       "001-36743 (Commission File Number)",
+       "94-2404110 (I.R.S. Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, $0.00001 par value per share",
+       "AAPL",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "1.625% Notes due 2026",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "2.000% Notes due 2027",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "1.375% Notes due 2029",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "3.050% Notes due 2029",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "0.500% Notes due 2031",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ],
+      [
+       "3.600% Notes due 2042",
+       "—",
+       "The Nasdaq Stock Market LLC"
+      ]
+     ],
+     [
+      [
+       "Item 5.07",
+       "Submission of Matters to a Vote of Security Holders."
+      ]
+     ],
+     [
+      [
+       "1.",
+       "The individuals listed below were elected at the Annual Meeting to serve as directors of Apple until the next annual meeting of shareholders and until their successors are duly elected and qualified:"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Broker Non-Vote"
+      ],
+      [
+       "Wanda Austin",
+       "9,077,916,399",
+       "40,654,561",
+       "17,836,844",
+       "2,889,260,668"
+      ],
+      [
+       "Tim Cook",
+       "9,022,191,821",
+       "101,386,531",
+       "12,829,452",
+       "2,889,260,668"
+      ],
+      [
+       "Alex Gorsky",
+       "9,001,470,972",
+       "117,520,533",
+       "17,416,299",
+       "2,889,260,668"
+      ],
+      [
+       "Andrea Jung",
+       "8,607,730,931",
+       "512,347,459",
+       "16,329,414",
+       "2,889,260,668"
+      ],
+      [
+       "Art Levinson",
+       "8,297,337,255",
+       "822,322,806",
+       "16,747,743",
+       "2,889,260,668"
+      ],
+      [
+       "Monica Lozano",
+       "9,077,081,775",
+       "41,951,291",
+       "17,374,738",
+       "2,889,260,668"
+      ],
+      [
+       "Ron Sugar",
+       "8,717,147,160",
+       "401,351,569",
+       "17,909,075",
+       "2,889,260,668"
+      ],
+      [
+       "Sue Wagner",
+       "8,596,360,759",
+       "522,576,019",
+       "17,471,026",
+       "2,889,260,668"
+      ]
+     ],
+     [
+      [
+       "2.",
+       "A management proposal to ratify the appointment of Ernst & Young LLP as Apple’s independent registered public accounting firm for fiscal year 2026 was approved ."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained"
+      ],
+      [
+       "11,794,611,709",
+       "202,435,745",
+       "28,621,018"
+      ]
+     ],
+     [
+      [
+       "3.",
+       "An advisory resolution to approve executive compensation was approved."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Broker Non-Vote"
+      ],
+      [
+       "8,304,055,118",
+       "781,645,634",
+       "50,707,052",
+       "2,889,260,668"
+      ]
+     ],
+     [
+      [
+       "4.",
+       "A management proposal to approve the Apple Inc. Non-Employee Director Stock Plan, as Amended and Restated was approved . The Apple Inc. Non-Employee Director Stock Plan, as Amended and Restated, is filed as Exhibit 10.1 hereto."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Broker Non-Vote"
+      ],
+      [
+       "8,927,137,986",
+       "178,910,631",
+       "30,359,187",
+       "2,889,260,668"
+      ]
+     ],
+     [
+      [
+       "5.",
+       "A shareholder proposal entitled “China Entanglement Audit” was not approved ."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Broker Non-Vote"
+      ],
+      [
+       "129,158,181",
+       "8,939,194,258",
+       "68,055,365",
+       "2,889,260,668"
+      ]
+     ],
+     [
+      [
+       "Item 9.01",
+       "Financial Statements and Exhibits."
+      ]
+     ],
+     [
+      [
+       "Exhibit Number",
+       "Exhibit Description"
+      ],
+      [
+       "10.1",
+       "Apple Inc. Non-Employee Director Stock Plan, as Amended and Restated, effective as of February 24, 2026"
+      ],
+      [
+       "10.2",
+       "Form of Restricted Stock Unit Award Agreement under Non-Employee Director Stock Plan, effective as of February 24, 2026"
+      ],
+      [
+       "104",
+       "Inline XBRL for the cover page of this Current Report on Form 8-K."
+      ]
+     ],
+     [
+      [
+       "Date: February 24, 2026",
+       "Apple Inc."
+      ],
+      [
+       "By:",
+       "/s/ Katherine Adams"
+      ],
+      [
+       "Katherine Adams"
+      ],
+      [
+       "Senior Vice President,"
+      ],
+      [
+       "General Counsel and Secretary"
+      ]
+     ]
+    ]
+   }
+  },
+  "JNJ": {
+   "cik": "200406",
+   "eight_k_count": 325,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-04-28",
+     "accession_no": "0000200406-26-000089",
+     "items": "5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-04-30",
+     "accession_no": "0000200406-25-000141",
+     "items": "5.02,5.07,9.01"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-04-28",
+    "accession_no": "0000200406-26-000089",
+    "document": "jnj-20260423.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000089/jnj-20260423.htm",
+    "seconds": 0.05,
+    "document_chars": 81638,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. (a) T he 2026 Annual Meeting of Shareholders of the Company was held on April 23, 2026. (b) At the 2026 Annual Meeting of Shareholders, the shareholders: • elected all 12 Director nominees named in the 2026 Proxy Statement to the Company ’ s Board of Directors; • approved, on an advisory basis, the executive compensation philosophy, policies and procedures described in the “Compensation Discussion and Analysis” section of the 2026 Proxy Statement and the compensation of the Company’s executive officers named in the 2026 Proxy Statement, as disclosed therein; • ratified the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered public accounting firm for the fiscal year 2026; and • did not approve the shareholder proposal to adopt a policy requiring an independent board chair. The following are the final voting results for each of the four items voted on at the meeting. 1. Election of Directors: Shares For Shares Against Shares Abstain Non-Votes M. C. Beckerle 1,717,960,024 21,523,602 3,071,503 314,406,723 J. A. Doudna 1,722,365,064 17,232,471 2,957,594 314,406,723 J. Duato 1,654,870,358 84,725,734 2,959,037 314,406,723 M. A. Hewson 1,694,721,822 43,362,781 4,470,526 314,406,723 P. A. Johnson 1,724,394,799 15,093,883 3,066,447 314,406,723 H. Joly 1,664,230,485 75,001,172 3,323,472 314,406,723 M. B. McClellan 1,716,126,914 23,153,464 3,274,751 314,406,723 J. G. Morikis 1,722,975,295 16,204,254 3,375,580 314,406,723 D. E. Pinto 1,729,298,557 10,014,607 3,241,965 314,406,723 M. A. Weinberger 1,676,844,107 61,834,491 3,876,531 314,406,723 N. Y. West 1,716,608,777 22,801,606 3,144,746 314,406,723 E. A. Woods 1,682,880,891 56,411,905 3,262,333 314,406,723 2. Advisory vote to approve named executive officer compensation (Say on Pay): For Against Abstained Non-Votes 1,641,173,032 91,774,923 9,607,174 314,406,723 3. Ratification of appointment of PricewaterhouseCoopers LLP as the Company’s independent registered public accounting firm for 2026 : For Against Abstained Non-Votes 1,914,846,474 138,633,899 3,481,479 0 4. Shareholder Proposal - independent board chair: For Against Abstained Non-Votes 406,353,048 1,326,857,173 9,344,908 314,406,723 ",
+    "item_text_chars": 2256,
+    "tables": [
+     [
+      [
+       "New Jersey",
+       "1-3215",
+       "22-1024240"
+      ],
+      [
+       "(State or Other Jurisdiction of Incorporation)",
+       "(Commission File Number)",
+       "(IRS Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ],
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ],
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ],
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Emerging growth company",
+       "☐"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, Par Value $1.00",
+       "JNJ",
+       "New York Stock Exchange"
+      ],
+      [
+       "1.150% Notes Due November 2028",
+       "JNJ28",
+       "New York Stock Exchange"
+      ],
+      [
+       "2.700% Notes Due February 2029",
+       "JNJ29B",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.200% Notes Due June 2032",
+       "JNJ32",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.050% Notes Due February 2033",
+       "JNJ33B",
+       "New York Stock Exchange"
+      ],
+      [
+       "1.650% Notes Due May 2035",
+       "JNJ35",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.350% Notes Due June 2036",
+       "JNJ36A",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.350% Notes Due February 2037",
+       "JNJ37B",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.550% Notes Due June 2044",
+       "JNJ44",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.600% Notes Due February 2045",
+       "JNJ45",
+       "New York Stock Exchange"
+      ],
+      [
+       "3.700% Notes Due February 2055",
+       "JNJ55",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "Shares For",
+       "Shares Against",
+       "Shares Abstain",
+       "Non-Votes"
+      ],
+      [
+       "M. C. Beckerle",
+       "1,717,960,024",
+       "21,523,602",
+       "3,071,503",
+       "314,406,723"
+      ],
+      [
+       "J. A. Doudna",
+       "1,722,365,064",
+       "17,232,471",
+       "2,957,594",
+       "314,406,723"
+      ],
+      [
+       "J. Duato",
+       "1,654,870,358",
+       "84,725,734",
+       "2,959,037",
+       "314,406,723"
+      ],
+      [
+       "M. A. Hewson",
+       "1,694,721,822",
+       "43,362,781",
+       "4,470,526",
+       "314,406,723"
+      ],
+      [
+       "P. A. Johnson",
+       "1,724,394,799",
+       "15,093,883",
+       "3,066,447",
+       "314,406,723"
+      ],
+      [
+       "H. Joly",
+       "1,664,230,485",
+       "75,001,172",
+       "3,323,472",
+       "314,406,723"
+      ],
+      [
+       "M. B. McClellan",
+       "1,716,126,914",
+       "23,153,464",
+       "3,274,751",
+       "314,406,723"
+      ],
+      [
+       "J. G. Morikis",
+       "1,722,975,295",
+       "16,204,254",
+       "3,375,580",
+       "314,406,723"
+      ],
+      [
+       "D. E. Pinto",
+       "1,729,298,557",
+       "10,014,607",
+       "3,241,965",
+       "314,406,723"
+      ],
+      [
+       "M. A. Weinberger",
+       "1,676,844,107",
+       "61,834,491",
+       "3,876,531",
+       "314,406,723"
+      ],
+      [
+       "N. Y. West",
+       "1,716,608,777",
+       "22,801,606",
+       "3,144,746",
+       "314,406,723"
+      ],
+      [
+       "E. A. Woods",
+       "1,682,880,891",
+       "56,411,905",
+       "3,262,333",
+       "314,406,723"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Non-Votes"
+      ],
+      [
+       "1,641,173,032",
+       "91,774,923",
+       "9,607,174",
+       "314,406,723"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Non-Votes"
+      ],
+      [
+       "1,914,846,474",
+       "138,633,899",
+       "3,481,479",
+       "0"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstained",
+       "Non-Votes"
+      ],
+      [
+       "406,353,048",
+       "1,326,857,173",
+       "9,344,908",
+       "314,406,723"
+      ]
+     ],
+     [
+      [
+       "Exhibit No.",
+       "Description of Exhibit"
+      ],
+      [
+       "104",
+       "The cover page from this Current Report on Form 8-K, formatted in Inline XBRL."
+      ]
+     ],
+     [
+      [
+       "JOHNSON & JOHNSON"
+      ],
+      [
+       "(Registrant)"
+      ],
+      [
+       "By:",
+       "/s/ Marc Larkins"
+      ],
+      [
+       "Marc Larkins Corporate Secretary"
+      ]
+     ]
+    ]
+   }
+  },
+  "PSX": {
+   "cik": "1534701",
+   "eight_k_count": 154,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-05-14",
+     "accession_no": "0001193125-26-224232",
+     "items": "5.07"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-28",
+     "accession_no": "0001193125-25-129526",
+     "items": "5.07"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-05-14",
+    "accession_no": "0001193125-26-224232",
+    "document": "d80109d8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1534701/000119312526224232/d80109d8k.htm",
+    "seconds": 0.05,
+    "document_chars": 36796,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. Phillips 66 (the “Company”) held its Annual Meeting of Shareholders on May 13, 2026 (the “Annual Meeting”). There were 400,982,591 shares of common stock outstanding and entitled to vote as of March 20, 2026, the record date for the Annual Meeting. The results of the matters submitted to a vote of the shareholders at the Annual Meeting are set forth below. 1. Election of four Class I director nominees. The shareholders voted to elect four Class II directors, each to serve for a three-year term that expires at the annual meeting of shareholders held in 2029 or until such director’s successor has been duly elected or appointed and qualified, or until their earlier resignation or removal, by the following votes: Voted For Voted Against Abstentions Broker Non-Votes Gregory J. Hayes 271,041,189 26,115,802 634,511 54,069,082 Charles M. Holley 283,625,254 13,511,900 654,347 54,069,082 Denise R. Singleton 281,817,272 15,326,168 648,061 54,069,082 Howard I. Ungerleider 282,277,844 14,852,458 661,199 54,069,082 2. Proposal to approve, on an advisory basis, named executive officer compensation. The shareholders approved, on an advisory basis, the compensation of the Company’s named executive officers, by the following votes: Voted For Voted Against Abstentions Broker Non-Votes 285,329,903 10,789,646 1,671,953 54,069,082 3. Proposal to ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm. The shareholders approved the ratification of the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm for 2026, by the following votes: Voted For Voted Against Abstentions 347,828,980 3,118,895 912,709 -2- ",
+    "item_text_chars": 1762,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-35349",
+       "45-3779385"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(I.R.S. Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common stock, $0.01 par value",
+       "PSX",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "Item 5.07",
+       "Submission of Matters to a Vote of Security Holders."
+      ]
+     ],
+     [
+      [
+       "1.",
+       "Election of four Class I director nominees."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "Gregory J. Hayes",
+       "271,041,189",
+       "26,115,802",
+       "634,511",
+       "54,069,082"
+      ],
+      [
+       "Charles M. Holley",
+       "283,625,254",
+       "13,511,900",
+       "654,347",
+       "54,069,082"
+      ],
+      [
+       "Denise R. Singleton",
+       "281,817,272",
+       "15,326,168",
+       "648,061",
+       "54,069,082"
+      ],
+      [
+       "Howard I. Ungerleider",
+       "282,277,844",
+       "14,852,458",
+       "661,199",
+       "54,069,082"
+      ]
+     ],
+     [
+      [
+       "2.",
+       "Proposal to approve, on an advisory basis, named executive officer compensation."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "285,329,903",
+       "10,789,646",
+       "1,671,953",
+       "54,069,082"
+      ]
+     ],
+     [
+      [
+       "3.",
+       "Proposal to ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions"
+      ],
+      [
+       "347,828,980",
+       "3,118,895",
+       "912,709"
+      ]
+     ],
+     [
+      [
+       "Phillips 66"
+      ],
+      [
+       "Dated: May 14, 2026",
+       "By:",
+       "/s/ Vanessa A. Sutherland"
+      ],
+      [
+       "Vanessa A. Sutherland Executive Vice President"
+      ]
+     ]
+    ]
+   },
+   "contested": {
+    "form": "8-K",
+    "filing_date": "2025-05-28",
+    "accession_no": "0001193125-25-129526",
+    "document": "d71836d8k.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1534701/000119312525129526/d71836d8k.htm",
+    "seconds": 0.86,
+    "document_chars": 49319,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. Phillips 66 (the “Company”) held its Annual Meeting of Shareholders on May 21, 2025 (the “Annual Meeting”). There were 407,437,242 shares of common stock outstanding and entitled to vote as of April 4, 2025, the record date for the Annual Meeting. There were 311,045,132 shares of common stock represented at the Annual Meeting by valid proxies or voted at the meeting, which was approximately 76.34% of the shares of common stock outstanding and entitled to vote at the Annual Meeting and which constituted a quorum. Set forth below are the matters voted upon at the Annual Meeting, which are more fully described in the in the Company’s definitive proxy statement on Schedule 14A filed with the U.S. Securities and Exchange Commission on April 8, 2025 in connection with the Annual Meeting, and the final voting results tabulated by the Company’s independent Inspector of Election, First Coast Results, Inc. 1. Election of four Class I director nominees. The shareholders voted to elect four Class I directors, each to serve for a three-year term that expires at the annual meeting of shareholders held in 2028 or until such director’s successor has been duly elected or appointed and qualified, or until their earlier resignation or removal. As a result of the vote, A. Nigel Hearne, Robert W. Pease, Sigmund L. Cornelius and Michael A. Heim were elected to the Board of Directors, by the following votes: For Withhold Company’s Nominees A. Nigel Hearne 167,949,641 135,742,964 John E. Lowe 128,390,451 175,342,537 Robert W. Pease 168,482,157 135,204,208 Howard I. Ungerleider 142,036,918 161,648,211 Elliott’s Nominees Brian S. Coffman 157,195,388 145,664,633 Sigmund L. Cornelius 168,627,166 134,193,219 Michael A. Heim 160,048,008 142,812,624 Stacy D. Nieuwoudt 108,504,870 194,352,817 2. Management proposal to approve the declassification of the Board of Directors. The shareholders did not approve an amendment to the Company’s Certificate of Incorporation and By-Laws to declassify the Board of Directors over a three-year period, by the following votes: Voted For Voted Against Abstentions Broker Non-Votes 295,250,873 7,087,290 2,156,174 6,550,795 3. Proposal to approve, on an advisory basis, named executive officer compensation. The shareholders approved, on an advisory basis, the compensation of the Company’s named executive officers, by the following votes: Voted For Voted Against Abstentions Broker Non-Votes 254,968,960 42,326,860 7,198,517 6,550,795 -2- 4. Proposal to approve, on an advisory basis, the frequency of future advisory proposals on named executive compensation. The shareholders approved, on an advisory basis, a one year frequency for future advisory proposals on the compensation of the Company’s named executive officers, by the following votes: Voted One Year Voted Two Year Voted Three Year Abstentions 290,926,976 1,950,577 5,148,366 6,468,418 5. Proposal to ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm. The shareholders approved the ratification of the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm for 2025, by the following votes: Voted For Voted Against Abstentions 300,825,734 4,553,490 5,665,908 6. Non-binding Shareholder proposal requiring annual director resignations. The shareholders did not approve the non-binding shareholder proposal requesting the Board adopt a policy requiring directors to deliver a letter of resignation effective at the next annual meeting of shareholders each year prior to the nomination of director candidates, by the following votes: Voted For Voted Against Abstentions Broker Non-Votes 99,489,243 202,748,330 2,256,764 6,550,795 -3- ",
+    "item_text_chars": 3788,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-35349",
+       "45-3779385"
+      ],
+      [
+       "(State or other jurisdiction of incorporation)",
+       "(Commission File Number)",
+       "(I.R.S. Employer Identification No.)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common stock, $0.01 par value",
+       "PSX",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "Item 5.07",
+       "Submission of Matters to a Vote of Security Holders."
+      ]
+     ],
+     [
+      [
+       "1.",
+       "Election of four Class I director nominees."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Withhold"
+      ],
+      [
+       "Company’s Nominees"
+      ],
+      [
+       "A. Nigel Hearne",
+       "167,949,641",
+       "135,742,964"
+      ],
+      [
+       "John E. Lowe",
+       "128,390,451",
+       "175,342,537"
+      ],
+      [
+       "Robert W. Pease",
+       "168,482,157",
+       "135,204,208"
+      ],
+      [
+       "Howard I. Ungerleider",
+       "142,036,918",
+       "161,648,211"
+      ],
+      [
+       "Elliott’s Nominees"
+      ],
+      [
+       "Brian S. Coffman",
+       "157,195,388",
+       "145,664,633"
+      ],
+      [
+       "Sigmund L. Cornelius",
+       "168,627,166",
+       "134,193,219"
+      ],
+      [
+       "Michael A. Heim",
+       "160,048,008",
+       "142,812,624"
+      ],
+      [
+       "Stacy D. Nieuwoudt",
+       "108,504,870",
+       "194,352,817"
+      ]
+     ],
+     [
+      [
+       "2.",
+       "Management proposal to approve the declassification of the Board of Directors."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "295,250,873",
+       "7,087,290",
+       "2,156,174",
+       "6,550,795"
+      ]
+     ],
+     [
+      [
+       "3.",
+       "Proposal to approve, on an advisory basis, named executive officer compensation."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "254,968,960",
+       "42,326,860",
+       "7,198,517",
+       "6,550,795"
+      ]
+     ],
+     [
+      [
+       "4.",
+       "Proposal to approve, on an advisory basis, the frequency of future advisory proposals on named executive compensation."
+      ]
+     ],
+     [
+      [
+       "Voted One Year",
+       "Voted Two Year",
+       "Voted Three Year",
+       "Abstentions"
+      ],
+      [
+       "290,926,976",
+       "1,950,577",
+       "5,148,366",
+       "6,468,418"
+      ]
+     ],
+     [
+      [
+       "5.",
+       "Proposal to ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions"
+      ],
+      [
+       "300,825,734",
+       "4,553,490",
+       "5,665,908"
+      ]
+     ],
+     [
+      [
+       "6.",
+       "Non-binding Shareholder proposal requiring annual director resignations."
+      ]
+     ],
+     [
+      [
+       "Voted For",
+       "Voted Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "99,489,243",
+       "202,748,330",
+       "2,256,764",
+       "6,550,795"
+      ]
+     ],
+     [
+      [
+       "Phillips 66"
+      ],
+      [
+       "Dated: May 28, 2025",
+       "By:",
+       "/s/ Vanessa A. Sutherland"
+      ],
+      [
+       "Vanessa A. Sutherland Executive Vice President"
+      ]
+     ]
+    ]
+   }
+  },
+  "DIS": {
+   "cik": "1744489",
+   "eight_k_count": 109,
+   "item_507": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-03-20",
+     "accession_no": "0001628280-26-020172",
+     "items": "5.02,5.07,9.01"
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-03-24",
+     "accession_no": "0001744489-25-000079",
+     "items": "5.07,9.01"
+    }
+   ],
+   "latest": {
+    "form": "8-K",
+    "filing_date": "2026-03-20",
+    "accession_no": "0001628280-26-020172",
+    "document": "dis-20260318.htm",
+    "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026020172/dis-20260318.htm",
+    "seconds": 0.05,
+    "document_chars": 75916,
+    "item_text": "5.07 Submission of Matters to a Vote of Security Holders. (a-b) The final results of voting on each of the matters submitted to a vote of security holders during the Registrant’s annual meeting of shareholders on March 18, 2026 (the “Annual Meeting”) are as follows. 1. Election of Directors: For Against Abstentions Broker Non-Votes Mary T. Barra 1,246,729,714 28,245,945 1,559,327 214,127,170 Amy L. Chang 1,252,580,182 21,404,721 2,550,083 214,127,170 D. Jeremy Darroch 1,266,787,445 7,595,041 2,152,500 214,127,170 Carolyn N. Everson 1,261,902,344 12,886,740 1,745,902 214,127,170 Michael B.G. Froman 1,251,584,336 23,194,528 1,756,122 214,127,170 James P. Gorman 1,265,491,120 9,295,336 1,748,530 214,127,170 Robert A. Iger 1,257,489,959 17,508,644 1,536,383 214,127,170 Maria Elena Lagomasino 1,186,186,368 87,361,080 2,987,538 214,127,170 Calvin R. McDonald 1,263,939,169 10,718,151 1,877,666 214,127,170 Derica W. Rice 1,238,036,115 35,306,163 3,192,708 214,127,170 Jeffrey E. Williams 1,269,005,785 5,671,848 1,857,353 214,127,170 For Against Abstentions 2. Ratification of the appointment of PricewaterhouseCoopers LLP as independent registered public accountants for fiscal 2026 1,389,388,245 99,386,474 1,887,437 For Against Abstentions Broker Non-Votes 3. Advisory vote to approve executive compensation 1,091,655,024 181,755,217 3,124,745 214,127,170 For Against Abstentions Broker Non-Votes 4. Shareholder proposal requesting a report on how the employee gift-matching program may impact risks related to religious discrimination against employees 10,054,574 1,251,055,568 15,424,844 214,127,170 5. As previously announced by the Company in its Supplement to the Proxy Statement filed with the U.S. Securities and Exchange Commission on March 5, 2026, the shareholder proposal requesting a report on the expected and potential return on investment from climate commitments was withdrawn by the proponent. Therefore, the proposal was not presented at or voted on at the Annual Meeting, nor were any votes cast in regard to the proposal tabulated. For Against Abstentions Broker Non-Votes 6. Shareholder proposal requesting adoption of cumulative voting for Board elections 36,841,191 1,231,354,256 8,339,539 214,127,170 For Against Abstentions Broker Non-Votes 7. Shareholder proposal requesting an independent review and report on accessibility and disability inclusion practices 62,887,788 1,196,395,686 17,251,512 214,127,170 ",
+    "item_text_chars": 2443,
+    "tables": [
+     [
+      [
+       "Delaware",
+       "001-38842",
+       "83-0940635"
+      ],
+      [
+       "(State or other jurisdiction",
+       "(Commission File Number)",
+       "(IRS Employer"
+      ],
+      [
+       "of incorporation)",
+       "Identification No.)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))"
+      ]
+     ],
+     [
+      [
+       "☐",
+       "Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))"
+      ]
+     ],
+     [
+      [
+       "Title of each class",
+       "Trading Symbol(s)",
+       "Name of each exchange on which registered"
+      ],
+      [
+       "Common Stock, $0.01 par value",
+       "DIS",
+       "New York Stock Exchange"
+      ]
+     ],
+     [
+      [
+       "Emerging growth company",
+       "☐"
+      ]
+     ],
+     [
+      [
+       "1.",
+       "Election of Directors:",
+       "For",
+       "Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "Mary T. Barra",
+       "1,246,729,714",
+       "28,245,945",
+       "1,559,327",
+       "214,127,170"
+      ],
+      [
+       "Amy L. Chang",
+       "1,252,580,182",
+       "21,404,721",
+       "2,550,083",
+       "214,127,170"
+      ],
+      [
+       "D. Jeremy Darroch",
+       "1,266,787,445",
+       "7,595,041",
+       "2,152,500",
+       "214,127,170"
+      ],
+      [
+       "Carolyn N. Everson",
+       "1,261,902,344",
+       "12,886,740",
+       "1,745,902",
+       "214,127,170"
+      ],
+      [
+       "Michael B.G. Froman",
+       "1,251,584,336",
+       "23,194,528",
+       "1,756,122",
+       "214,127,170"
+      ],
+      [
+       "James P. Gorman",
+       "1,265,491,120",
+       "9,295,336",
+       "1,748,530",
+       "214,127,170"
+      ],
+      [
+       "Robert A. Iger",
+       "1,257,489,959",
+       "17,508,644",
+       "1,536,383",
+       "214,127,170"
+      ],
+      [
+       "Maria Elena Lagomasino",
+       "1,186,186,368",
+       "87,361,080",
+       "2,987,538",
+       "214,127,170"
+      ],
+      [
+       "Calvin R. McDonald",
+       "1,263,939,169",
+       "10,718,151",
+       "1,877,666",
+       "214,127,170"
+      ],
+      [
+       "Derica W. Rice",
+       "1,238,036,115",
+       "35,306,163",
+       "3,192,708",
+       "214,127,170"
+      ],
+      [
+       "Jeffrey E. Williams",
+       "1,269,005,785",
+       "5,671,848",
+       "1,857,353",
+       "214,127,170"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstentions"
+      ],
+      [
+       "2.",
+       "Ratification of the appointment of PricewaterhouseCoopers LLP as independent registered public accountants for fiscal 2026",
+       "1,389,388,245",
+       "99,386,474",
+       "1,887,437"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "3.",
+       "Advisory vote to approve executive compensation",
+       "1,091,655,024",
+       "181,755,217",
+       "3,124,745",
+       "214,127,170"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "4.",
+       "Shareholder proposal requesting a report on how the employee gift-matching program may impact risks related to religious discrimination against employees",
+       "10,054,574",
+       "1,251,055,568",
+       "15,424,844",
+       "214,127,170"
+      ]
+     ],
+     [
+      [
+       "5.",
+       "As previously announced by the Company in its Supplement to the Proxy Statement filed with the U.S. Securities and Exchange Commission on March 5, 2026, the shareholder proposal requesting a report on the expected and potential return on investment from climate commitments was withdrawn by the proponent. Therefore, the proposal was not presented at or voted on at the Annual Meeting, nor were any votes cast in regard to the proposal tabulated."
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "6.",
+       "Shareholder proposal requesting adoption of cumulative voting for Board elections",
+       "36,841,191",
+       "1,231,354,256",
+       "8,339,539",
+       "214,127,170"
+      ]
+     ],
+     [
+      [
+       "For",
+       "Against",
+       "Abstentions",
+       "Broker Non-Votes"
+      ],
+      [
+       "7.",
+       "Shareholder proposal requesting an independent review and report on accessibility and disability inclusion practices",
+       "62,887,788",
+       "1,196,395,686",
+       "17,251,512",
+       "214,127,170"
+      ]
+     ],
+     [
+      [
+       "Exhibit Number",
+       "Description"
+      ],
+      [
+       "104",
+       "Cover Page Interactive Data File (embedded within the Inline XBRL document)"
+      ]
+     ],
+     [
+      [
+       "The Walt Disney Company"
+      ],
+      [
+       "By:",
+       "/s/ Jolene E. Negre"
+      ],
+      [
+       "Jolene E. Negre"
+      ],
+      [
+       "Deputy General Counsel - Securities Regulation, Governance & Secretary"
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,384 @@
+{
+ "read_at": "2026-11-24T01:55:01+00:00",
+ "rows": {
+  "EOG": {
+   "eight_k_count": 359,
+   "item_507_filings": 2,
+   "latest": "2026-05-21",
+   "age_days": 187,
+   "vote_tables": 3,
+   "frequency_tables": 0,
+   "results": 11,
+   "complete": 11,
+   "labelled": 9,
+   "unaligned": 0,
+   "seconds": 0.09,
+   "block_bytes": 1760,
+   "counts_outside_vote_tables": [
+    "535,715,814"
+   ],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for",
+    "pct_published"
+   ],
+   "item_text_chars": 2720
+  },
+  "CRWD": {
+   "eight_k_count": 66,
+   "item_507_filings": 2,
+   "latest": "2026-06-22",
+   "age_days": 155,
+   "vote_tables": 4,
+   "frequency_tables": 0,
+   "results": 5,
+   "complete": 5,
+   "labelled": 2,
+   "unaligned": 0,
+   "seconds": 0.05,
+   "block_bytes": 867,
+   "counts_outside_vote_tables": [
+    "254,536,521"
+   ],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for",
+    "withheld"
+   ],
+   "item_text_chars": 2313
+  },
+  "TMDX": {
+   "eight_k_count": 86,
+   "item_507_filings": 2,
+   "latest": "2026-05-21",
+   "age_days": 187,
+   "vote_tables": 4,
+   "frequency_tables": 0,
+   "results": 11,
+   "complete": 11,
+   "labelled": 8,
+   "unaligned": 0,
+   "seconds": 0.05,
+   "block_bytes": 1699,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 2064
+  },
+  "RS": {
+   "eight_k_count": 207,
+   "item_507_filings": 2,
+   "latest": "2026-05-21",
+   "age_days": 187,
+   "vote_tables": 1,
+   "frequency_tables": 0,
+   "results": 9,
+   "complete": 9,
+   "labelled": 9,
+   "unaligned": 0,
+   "seconds": 0.08,
+   "block_bytes": 1463,
+   "counts_outside_vote_tables": [
+    "39,282,052",
+    "1,528,970",
+    "68,313",
+    "45,646,752",
+    "328,448",
+    "18,548",
+    "6,419,815",
+    "34,315,008",
+    "144,512"
+   ],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 1866
+  },
+  "MPWR": {
+   "eight_k_count": 204,
+   "item_507_filings": 2,
+   "latest": "2026-06-12",
+   "age_days": 165,
+   "vote_tables": 3,
+   "frequency_tables": 0,
+   "results": 4,
+   "complete": 4,
+   "labelled": 2,
+   "unaligned": 0,
+   "seconds": 0.06,
+   "block_bytes": 710,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for",
+    "withheld"
+   ],
+   "item_text_chars": 1381
+  },
+  "KEX": {
+   "eight_k_count": 202,
+   "item_507_filings": 2,
+   "latest": "2026-04-30",
+   "age_days": 208,
+   "vote_tables": 5,
+   "frequency_tables": 0,
+   "results": 7,
+   "complete": 7,
+   "labelled": 3,
+   "unaligned": 0,
+   "seconds": 0.09,
+   "block_bytes": 1116,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for",
+    "transposed"
+   ],
+   "item_text_chars": 1049
+  },
+  "ARDX": {
+   "eight_k_count": 155,
+   "item_507_filings": 2,
+   "latest": "2026-06-17",
+   "age_days": 160,
+   "vote_tables": 4,
+   "frequency_tables": 1,
+   "results": 6,
+   "complete": 6,
+   "labelled": 3,
+   "unaligned": 0,
+   "seconds": 0.04,
+   "block_bytes": 1069,
+   "counts_outside_vote_tables": [
+    "247,029,387",
+    "189,207,950"
+   ],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for",
+    "withheld"
+   ],
+   "item_text_chars": 2622
+  },
+  "TTAM": {
+   "eight_k_count": 0,
+   "item_507_filings": 0,
+   "latest": null,
+   "age_days": null,
+   "vote_tables": 0,
+   "frequency_tables": 0,
+   "results": 0,
+   "complete": 0,
+   "labelled": 0,
+   "unaligned": 0,
+   "seconds": null,
+   "block_bytes": 0
+  },
+  "RIO": {
+   "eight_k_count": 5,
+   "item_507_filings": 0,
+   "latest": null,
+   "age_days": null,
+   "vote_tables": 0,
+   "frequency_tables": 0,
+   "results": 0,
+   "complete": 0,
+   "labelled": 0,
+   "unaligned": 0,
+   "seconds": null,
+   "block_bytes": 0
+  },
+  "NVO": {
+   "eight_k_count": 0,
+   "item_507_filings": 0,
+   "latest": null,
+   "age_days": null,
+   "vote_tables": 0,
+   "frequency_tables": 0,
+   "results": 0,
+   "complete": 0,
+   "labelled": 0,
+   "unaligned": 0,
+   "seconds": null,
+   "block_bytes": 0
+  },
+  "VOXR": {
+   "eight_k_count": 0,
+   "item_507_filings": 0,
+   "latest": null,
+   "age_days": null,
+   "vote_tables": 0,
+   "frequency_tables": 0,
+   "results": 0,
+   "complete": 0,
+   "labelled": 0,
+   "unaligned": 0,
+   "seconds": null,
+   "block_bytes": 0
+  },
+  "AAPL": {
+   "eight_k_count": 238,
+   "item_507_filings": 2,
+   "latest": "2026-02-24",
+   "age_days": 273,
+   "vote_tables": 5,
+   "frequency_tables": 0,
+   "results": 12,
+   "complete": 12,
+   "labelled": 8,
+   "unaligned": 0,
+   "seconds": 0.07,
+   "block_bytes": 1904,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 1918
+  },
+  "JNJ": {
+   "eight_k_count": 325,
+   "item_507_filings": 2,
+   "latest": "2026-04-28",
+   "age_days": 210,
+   "vote_tables": 4,
+   "frequency_tables": 0,
+   "results": 15,
+   "complete": 15,
+   "labelled": 12,
+   "unaligned": 0,
+   "seconds": 0.05,
+   "block_bytes": 2321,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 2256
+  },
+  "PSX": {
+   "eight_k_count": 154,
+   "item_507_filings": 2,
+   "latest": "2026-05-14",
+   "age_days": 194,
+   "vote_tables": 3,
+   "frequency_tables": 0,
+   "results": 6,
+   "complete": 6,
+   "labelled": 4,
+   "unaligned": 0,
+   "seconds": 0.05,
+   "block_bytes": 1035,
+   "counts_outside_vote_tables": [
+    "400,982,591"
+   ],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 1762
+  },
+  "DIS": {
+   "eight_k_count": 109,
+   "item_507_filings": 2,
+   "latest": "2026-03-20",
+   "age_days": 249,
+   "vote_tables": 6,
+   "frequency_tables": 0,
+   "results": 16,
+   "complete": 16,
+   "labelled": 16,
+   "unaligned": 0,
+   "seconds": 0.05,
+   "block_bytes": 3023,
+   "counts_outside_vote_tables": [],
+   "columns_seen": [
+    "abstain",
+    "against",
+    "broker_non_votes",
+    "for"
+   ],
+   "item_text_chars": 2443
+  }
+ },
+ "C1_fresh": "11/11",
+ "C1_pass": true,
+ "C1_missing": [],
+ "C2_tabled": "11/11",
+ "C2_pass": true,
+ "C2_untabled": [],
+ "C3_complete": "102/102",
+ "C3_pass": true,
+ "C3_incomplete_by_symbol": {},
+ "C3c_counts_outside_vote_tables": {
+  "EOG": 1,
+  "CRWD": 1,
+  "TMDX": 0,
+  "RS": 9,
+  "MPWR": 0,
+  "KEX": 0,
+  "ARDX": 2,
+  "AAPL": 0,
+  "JNJ": 0,
+  "PSX": 1,
+  "DIS": 0
+ },
+ "C3b_labelled": "76/102",
+ "C3b_label_from_text_needed": true,
+ "C4_worst": {
+  "symbol": "DIS",
+  "bytes": 3023
+ },
+ "C4_pass": true,
+ "C5_median_seconds": 0.05,
+ "C5_max_seconds": 0.09,
+ "C5_synchronous": true,
+ "contested_witness": {
+  "PSX": {
+   "filing_date": "2025-05-28",
+   "results": 12,
+   "complete": 12,
+   "labelled": [
+    "A. Nigel Hearne",
+    "John E. Lowe",
+    "Robert W. Pease",
+    "Howard I. Ungerleider",
+    "Brian S. Coffman",
+    "Sigmund L. Cornelius",
+    "Michael A. Heim",
+    "Stacy D. Nieuwoudt"
+   ],
+   "unaligned": 0
+  }
+ },
+ "C6_foreign": {
+  "TTAM": 0,
+  "RIO": 0,
+  "NVO": 0,
+  "VOXR": 0
+ },
+ "C6_pass": true
+}

@@ -158,3 +158,64 @@ un panel neuf, comme R35-0b.
 Autres relevés, sans défaut : EOG regroupe « Items 1 and 2 » (Item 1 =
 activité + propriétés, à dire) ; TTAN et CRWD clôturent fin janvier, la
 période se lit dans `period` et non dans l'année de dépôt.
+
+## 7. R47-0b — la règle de bornes (protocole, poussé avant la lecture)
+
+Écrit le 2026-11-24 vers 08:50 UTC (pilote local), **avant** de relire le gel
+de R47-0 sous la règle et avant d'ouvrir un seul 10-K du panel neuf. Seul le
+§6 (NAVN) est connu.
+
+### 7.1 La règle, tirée d'un texte publié
+
+17 CFR 229.105(b) (`docs/sources/ecfr-17-cfr-229-105-2026-11-24.md`) : un
+résumé des risques n'est exigé que si la discussion dépasse **15 pages**, et
+il tient en **deux pages au plus**. D'où :
+
+- **Marqueur de résumé** : l'un des **5 premiers paragraphes** (§3) de
+  l'Item 1A contient le mot `summary` (mot entier, casse ignorée).
+- **Plancher** : une page de 10-K porte au moins **2 000 caractères** (borne
+  basse prudente : une page de texte courant en porte deux fois plus). Une
+  discussion de plus de 15 pages fait donc **au moins 30 000 caractères**.
+- **Refus `summary_only`** : marqueur présent ET Item 1A lu (≥ 1 000) mais
+  **sous 30 000 caractères**. C'est le résumé seul (≤ 2 pages), la discussion
+  est ailleurs.
+- **Portée du refus** : l'Item 1A **et l'Item 1** du même dépôt — c'est la
+  frontière entre les deux qui a cédé (NAVN : la discussion est partie dans
+  l'Item 1). L'Item 7 n'est pas touché. Un couple N / N−1 dont un côté est
+  refusé ne se compare pas (volume `null`, cause nommée).
+
+Ce que la règle ne prétend pas voir : un Item 1A tronqué sans le mot
+`summary`, ou une discussion avalée par un autre item sans résumé. B3
+cherche précisément ces cas, à la main.
+
+### 7.2 Panel neuf (15 émetteurs), tiré par règle
+
+Le panel de `scripts/measure_trimestriels_10q_apparies.py` sans les deux
+titres déjà lus en R47-0 (NAVN, MSFT) : `JNJ`, `XOM`, `PG`, `HD`, `CAT`,
+`NUE`, `NEE`, `PLD`, `VZ`, `JPM` ; plus le panel B de
+`scripts/measure_cotation_watchlist.py` sans HD (déjà pris) : `NVDA`, `WMT`,
+`CRM`, `AVGO`, `ORCL`. Aucun n'est au panel de R47-0. Même lecture qu'au §1
+(deux derniers 10-K, sans 10-K/A, edgartools 5.49.0).
+
+Gel (`docs/phase0/sections-10k-bornes-brut.json`) : par 10-K, les longueurs
+des items 1, 1A, 1C, 7, 7A et leur relecture (S4), le nombre de paragraphes
+de 1A, les **160 premiers caractères de ses 10 premiers paragraphes**, et
+pour l'Item 1 les débuts (160 car.) des paragraphes qui contiennent
+`risk factors` (10 au plus, avec leur rang) — de quoi juger à la main une
+discussion avalée.
+
+### 7.3 Critères, fixés avant lecture
+
+| | critère | seuil |
+|---|---|---|
+| **B1** gel de R47-0 | le dernier 10-K de NAVN refusé (1A et 1) ; les 29 autres dépôts | NAVN refusé **et** 0 autre refus |
+| **B2** faux refus | chaque refus du panel neuf relu sur ses débuts de 1A : est-ce bien le résumé seul ? | 0 faux refus |
+| **B3** manqués | à la main, chaque dépôt du panel neuf dont l'Item 1A lu fait moins de 30 000 caractères, ou dont l'Item 1 dépasse 150 000 : est-ce un 1A mal borné que la règle laisse passer ? | 0 manqué |
+| **B4** stabilité | S4 du §4 sur le panel neuf | 100 % |
+| **B5** coût | C1 du §4 rejoué | relevé |
+
+Lecture : B1 à B4 tiennent → la règle entre dans R47-1a telle quelle (le jeu
+range la cause du refus par item). B1 ou B2 tombe → la règle est refusée,
+R47-1a reste `BLOQUÉ` et la cause s'écrit. B3 tombe → la règle est
+insuffisante : le cas manqué s'écrit, et une seconde règle se juge sur un
+troisième panel avant R47-1a.

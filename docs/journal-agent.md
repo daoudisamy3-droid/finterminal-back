@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 10:05 UTC — pilote local (Opus) : R47-1a, le jeu des sections du 10-K
+## 2026-11-24 09:35 UTC — pilote local (Opus) : R47-1a, le jeu des sections du 10-K
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 09:21 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#541` fusionnée.
 - **Étape** : dernière livrée = R47-0b (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R47-1a**.

@@ -280,7 +280,7 @@ ce que les gels gardaient : la règle jugée, pas une voisine.
 - **La règle rejouée sur les 59 dépôts des deux gels** (29 de R47-0, 30 du
   panel neuf) : mêmes refus que `measure_sections_10k_bornes.refusal`, NAVN
   seul (test `test_the_rule_is_the_one_R47_0b_judged_on_all_59_filings`).
-- **Le vrai job contre la vraie SEC**, au poste le 2026-11-24 vers 09:55 UTC
+- **Le vrai job contre la vraie SEC**, au poste le 2026-11-24 vers 09:28 UTC
   (`python -m scripts.measure_sections_10k_job`, lecture seule) : EOG, NAVN, TTAN, ARDX, MPWR,
   NUE, AVGO, **13 dépôts sur 13 aux longueurs du gel, item par item, au
   caractère**. Le `--dry-run` sur EOG, NAVN, RIO, AIXA.DE, TTAN, ARDX sort en

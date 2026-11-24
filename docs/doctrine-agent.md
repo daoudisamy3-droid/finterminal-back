@@ -277,6 +277,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   segment passait pour deux membres et C1 sortait « passe » à 9/13 au lieu de
   8/13. Dédoublonner sur (concept, période, dimensions, valeur) avant de
   compter ou de sommer ; deux membres distincts de même valeur restent deux.
+- **edgartools masque une page SEC absente en `None`** — mesuré le 2026-11-24
+  à R47-0b : 7 titres sur 15 sortis en `AttributeError: 'NoneType' object has
+  no attribute 'download'` (`filing.html()`), une erreur que `NETWORK_ERRORS`
+  ne reconnaît pas ; PG relu une minute après, le 10-K 2025 de NUE illisible
+  quatre fois en cinq minutes puis lu. Relire chaque titre en erreur (deux
+  reprises espacées), et garder un dépôt toujours illisible comme une ligne
+  nommée plutôt que d'abandonner le panel (`scripts/measure_sections_10k_bornes.py`).
 - **Un ticket fermé par l'agent porte souvent la décision dans son DERNIER
   commentaire** — mesuré le 2026-11-22 : le réveil de 20:25 a écrit « `#339`
   sans réponse nouvelle » en lisant l'avant-dernier, alors que le dernier

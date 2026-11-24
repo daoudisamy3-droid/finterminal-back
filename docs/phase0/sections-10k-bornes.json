@@ -1,0 +1,271 @@
+{
+ "read_at": "2026-11-24T09:07:15+00:00",
+ "edgartools": "5.49.0",
+ "B1": {
+  "filings": 29,
+  "refused": {
+   "NAVN 2026-04-02": {
+    "1A": "summary_only",
+    "1": "summary_only"
+   }
+  },
+  "navn_latest_refused": true,
+  "others_refused": {},
+  "pass": true
+ },
+ "B2_refused": {},
+ "B3_to_review": {
+  "NUE 2026-02-25": {
+   "why": [
+    "1A_under_floor"
+   ],
+   "chars_1": 67586,
+   "chars_1A": 23973,
+   "refused": null,
+   "heads_1A": [
+    "Many of the factors that affect our business and operations involve risk and uncertainty. The factors described below are some of the risks that could materiall",
+    "Overcapacity in the global steel industry could increase the level of steel imports into the United States, which may negatively affect our business, results of",
+    "Global steel production overcapacity continues to be an ongoing risk to Nucor and the entire steel industry. The Organisation for Economic Co-operation and Deve",
+    "During periods of global economic weakness, the effects of this overcapacity are amplified because of weaker global demand for steel and steel products. Steel m",
+    "After recent years of weakened effectiveness due to country exemptions and product exclusions, steel tariffs first imposed in 2018 under Section 232 of the Trad"
+   ],
+   "risk_heads_1": [],
+   "risk_heads_1_total": 0
+  },
+  "NUE 2025-02-27": {
+   "why": [
+    "1A_under_floor"
+   ],
+   "chars_1": 71306,
+   "chars_1A": 24279,
+   "refused": null,
+   "heads_1A": [
+    "Many of the factors that affect our business and operations involve risk and uncertainty. The factors described below are some of the risks that could materiall",
+    "Overcapacity in the global steel industry could increase the level of steel imports into the United States, which may negatively affect our business, results of",
+    "Global steel production overcapacity continues to be an ongoing risk to Nucor and the entire steel industry. The OECD has estimated that global steel production",
+    "During periods of global economic weakness, the effects of this overcapacity are amplified because of weaker global demand for steel and steel products. Steel m",
+    "In 2018, a 25% tariff or quota limits were imposed under the first Trump Administration under Section 232 of the Trade Expansion Act on all imported steel produ"
+   ],
+   "risk_heads_1": [],
+   "risk_heads_1_total": 0
+  }
+ },
+ "B4_stable": "150/150",
+ "B4_pass": true,
+ "B5_median_seconds": 7.37,
+ "B5_worst_seconds": 28.328,
+ "filings": 30,
+ "errors": {},
+ "chars": {
+  "JNJ 2026-02-11": {
+   "1": 34642,
+   "1A": 43439,
+   "1C": 3964,
+   "7": 65912,
+   "7A": 502
+  },
+  "JNJ 2025-02-13": {
+   "1": 32187,
+   "1A": 41354,
+   "1C": 3964,
+   "7": 67501,
+   "7A": 482
+  },
+  "XOM 2026-02-18": {
+   "1": 6640,
+   "1A": 35671,
+   "1C": 3888,
+   "7": 130464,
+   "7A": 407
+  },
+  "XOM 2025-02-19": {
+   "1": 7208,
+   "1A": 32356,
+   "1C": 3887,
+   "7": 159049,
+   "7A": 407
+  },
+  "PG 2026-08-04": {
+   "1": 14336,
+   "1A": 37981,
+   "1C": 6628,
+   "7": 92087,
+   "7A": 243
+  },
+  "PG 2025-08-04": {
+   "1": 14190,
+   "1A": 38212,
+   "1C": 6358,
+   "7": 92515,
+   "7A": 243
+  },
+  "HD 2026-03-18": {
+   "1": 42770,
+   "1A": 75208,
+   "1C": 8371,
+   "7": 31267,
+   "7A": 2106
+  },
+  "HD 2025-03-21": {
+   "1": 39929,
+   "1A": 72475,
+   "1C": 8406,
+   "7": 31214,
+   "7A": 2106
+  },
+  "CAT 2026-02-13": {
+   "1": 39333,
+   "1A": 53467,
+   "1C": 7749,
+   "7": 103090,
+   "7A": 675
+  },
+  "CAT 2025-02-14": {
+   "1": 39602,
+   "1A": 53487,
+   "1C": 7710,
+   "7": 102423,
+   "7A": 675
+  },
+  "NUE 2026-02-25": {
+   "1": 67586,
+   "1A": 23973,
+   "1C": 7513,
+   "7": 53709,
+   "7A": 4173
+  },
+  "NUE 2025-02-27": {
+   "1": 71306,
+   "1A": 24279,
+   "1C": 7570,
+   "7": 56733,
+   "7A": 4173
+  },
+  "NEE 2026-02-13": {
+   "1": 67395,
+   "1A": 81596,
+   "1C": 7040,
+   "7": 85440,
+   "7A": 157
+  },
+  "NEE 2025-02-14": {
+   "1": 60771,
+   "1A": 79319,
+   "1C": 6901,
+   "7": 82853,
+   "7A": 157
+  },
+  "PLD 2026-02-13": {
+   "1": 41901,
+   "1A": 52847,
+   "1C": 5018,
+   "7": 67507,
+   "7A": 6020
+  },
+  "PLD 2025-02-14": {
+   "1": 40442,
+   "1A": 52339,
+   "1C": 4829,
+   "7": 70371,
+   "7A": 6133
+  },
+  "VZ 2026-02-17": {
+   "1": 39319,
+   "1A": 36421,
+   "1C": 8453,
+   "7": 112401,
+   "7A": 6993
+  },
+  "VZ 2025-02-12": {
+   "1": 48413,
+   "1A": 35614,
+   "1C": 8606,
+   "7": 115478,
+   "7A": 6895
+  },
+  "JPM 2026-02-13": {
+   "1": 39220,
+   "1A": 112862,
+   "1C": 172,
+   "7": 414433,
+   "7A": 250
+  },
+  "JPM 2025-02-14": {
+   "1": 40553,
+   "1A": 136529,
+   "1C": 172,
+   "7": 431755,
+   "7A": 250
+  },
+  "NVDA 2026-02-25": {
+   "1": 48222,
+   "1A": 114773,
+   "1C": 3957,
+   "7": 34156,
+   "7A": 4247
+  },
+  "NVDA 2025-02-26": {
+   "1": 54776,
+   "1A": 110750,
+   "1C": 3920,
+   "7": 37767,
+   "7A": 3295
+  },
+  "WMT 2026-03-13": {
+   "1": 37555,
+   "1A": 93314,
+   "1C": 7669,
+   "7": 58168,
+   "7A": 5036
+  },
+  "WMT 2025-03-14": {
+   "1": 40152,
+   "1A": 97642,
+   "1C": 7679,
+   "7": 59126,
+   "7A": 5381
+  },
+  "CRM 2026-03-02": {
+   "1": 43660,
+   "1A": 113279,
+   "1C": 11180,
+   "7": 54350,
+   "7A": 11679
+  },
+  "CRM 2025-03-05": {
+   "1": 40173,
+   "1A": 119175,
+   "1C": 11111,
+   "7": 51402,
+   "7A": 10872
+  },
+  "AVGO 2025-12-18": {
+   "1": 45230,
+   "1A": 90395,
+   "1C": 4969,
+   "7": 49441,
+   "7A": 1441
+  },
+  "AVGO 2024-12-20": {
+   "1": 60396,
+   "1A": 85753,
+   "1C": 4619,
+   "7": 48156,
+   "7A": 1990
+  },
+  "ORCL 2026-06-22": {
+   "1": 56382,
+   "1A": 101696,
+   "1C": 8698,
+   "7": 69204,
+   "7A": 4043
+  },
+  "ORCL 2025-06-18": {
+   "1": 58393,
+   "1A": 78307,
+   "1C": 9063,
+   "7": 77968,
+   "7A": 5291
+  }
+ }
+}

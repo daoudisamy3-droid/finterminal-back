@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 09:20 UTC — pilote local (Opus) : R47-0b, la règle de bornes des sections du 10-K
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 08:35 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#540` fusionnée.
+- **Étape** : dernière livrée = R47-0 (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R47-0b**.
+- **Règle** tirée de 17 CFR 229.105(b) (déposé dans `docs/sources/`) : 1A ouvert sur `summary` et sous 30 000 caractères = résumé seul → 1A et 1 refusés. Protocole poussé avant (`d31eb6a`).
+- **Fait** : `#541` — `scripts/measure_sections_10k_bornes.py`, gel du panel neuf (15/15, 30 10-K, code 0), 12 tests.
+- **Mesuré** : B1 NAVN refusé, 0 autre sur 29 ; B2 0 refus sur 30 ; B3 NUE ×2 relus (vraie section courte) ; B4 150/150 ; 7,37 s par 10-K. Le plancher épargne MPWR et AVGO. La détection n'a qu'un cas.
+- **Trouvé en lisant** : edgartools rend `None` quand la page d'index ne vient pas (7/15 au premier passage, NUE 2025 quatre fois de suite) → relecture, et un 10-K illisible devient une ligne nommée (à reprendre dans R47-1a).
+- **Suite** : back **R47-1a** ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 08:25 UTC — pilote local (Opus) : R47-0, les sections du 10-K mesurées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 08:10 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.

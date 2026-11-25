@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-25 02:45 UTC — pilote local (Opus) : D29-0, la découverte relue sous les deux CIK
+## 2026-11-25 02:35 UTC — pilote local (Opus) : D29-0, la découverte relue sous les deux CIK
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D29.
 - **Mesuré** (protocole `86083d0` avant lecture, 87 s) : chaque étape de `refresh_discovery_metrics` rejouée sous la holding et sous l'entité qui dépose, pour XOM, DMRC, XPRO. Quatrième colonne trouvée : la capitalisation de XOM est `null` aussi.

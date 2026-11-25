@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 02:20 UTC — pilote local (Opus) : D28, l'ingestion des ratios relit le cas C
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:17 UTC (rafraîchi à 02:06). Aucune PR ouverte, aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D28.
+- **Mesuré** (protocole `97cb50a` avant lecture, archive du 23/11) : 946 tickers au cas C (534 en septembre), 913 sans autre CIK, 30 refusés, 3 substitués (XOM, DMRC, XPRO). CLBK sort : nouvelle holding, 50 contredits.
+- **Fait** (`#568`) : `refresh_bulk_facts.py` applique la règle de `/fundamentals/long`, ligne au CIK de la table, index relu en seconde passe (SPME raté trois fois au premier passage). Rien dans `app/`.
+- **À Daoudi** : `python -m scripts.scheduled_refresh --job quarterly_bulk` depuis le poste, puis relire XOM au MCP `screener`.
+- **Ajouté** : D29 (Piotroski, Altman, SIC de XOM lus sous la holding).
+- **Suite** : D29 en Opus ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 01:15 UTC — pilote local (Opus) : la file complétée, D28 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:02 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; les feuilles P1 à P3 ont toutes leur ligne (recoupé feuille par feuille).

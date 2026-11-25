@@ -472,11 +472,13 @@ JOBS: dict[str, Job] = {
                 "scripts.refresh_discovery_metrics",
                 "--stage",
                 "bulk",
+                "--stage",
+                "classification",
+                "--stage",
+                "insiders",
                 "--archive",
                 "companyfacts.zip",
             ),
-            ("scripts.refresh_discovery_metrics", "--stage", "classification"),
-            ("scripts.refresh_discovery_metrics", "--stage", "insiders"),
         ),
         min_interval_days=60,
         where="workstation",
@@ -494,9 +496,12 @@ JOBS: dict[str, Job] = {
             "le dépôt. Tant que la place n'est pas constatée sur le service "
             "cron, ce job reste manuel — un job qui remplit le disque d'un "
             "conteneur échoue à mi-parcours, sur une table peuplée.",
-            "`--keep-zip` à la première étape : les trois suivantes relisent "
-            "la même archive. Sans lui, ce seraient 5,6 Go pour le même "
-            "résultat.",
+            "`--keep-zip` à la première étape : la seconde relit la même "
+            "archive. Sans lui, ce seraient 2,8 Go pour le même résultat.",
+            "Les trois étapes de découverte dans UN process (D29-1) : chacune "
+            "a besoin de l'entité qui dépose pour XOM, DMRC et XPRO, et la "
+            "retrouver coûte un parse du périmètre plus un appel à l'index "
+            "SEC par ticker du cas C (946 au 2026-11-23). Une fois, pas trois.",
             "À relancer ~65 jours après chaque clôture trimestrielle, quand "
             "la saison de dépôt des 10-K et 10-Q est passée.",
         ),

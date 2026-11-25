@@ -261,7 +261,7 @@ def build_rows(
                 counters["devise_non_usd"] += 1
             if (fundamentals.get("coverage") or {}).get("concepts_with_data") == 0:
                 counters["sans_fait_exploitable"] += 1
-                if fundamentals.get("taxonomy") is not None:
+                if is_case_c(fundamentals):
                     empties.append((symbol, cik))
 
             if financial_metrics.has_any_metric(metrics):
@@ -331,15 +331,51 @@ async def _fetch_annual_filers_once(
     return out
 
 
-def resolve_predecessors(
+def is_case_c(fundamentals: dict[str, Any]) -> bool:
+    """Une taxonomie, aucune série annuelle : le cas où chercher qui dépose."""
+    return (fundamentals.get("coverage") or {}).get(
+        "concepts_with_data"
+    ) == 0 and fundamentals.get("taxonomy") is not None
+
+
+def find_case_c(archive: Path, scope: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    """Le cas C du périmètre, pour un script qui ne passe pas par `build_rows`.
+
+    Même critère que `build_rows` (`is_case_c`), même parse : un émetteur
+    illisible ou absent de l'archive n'est pas un cas C.
+    """
+    out: list[tuple[str, int]] = []
+    with zipfile.ZipFile(archive) as zf:
+        available = set(zf.namelist())
+        for symbol, cik in scope:
+            name = f"CIK{cik:010d}.json"
+            if name not in available:
+                continue
+            try:
+                fundamentals = xbrl_facts.extract_fundamentals(json.loads(zf.read(name)))
+            except Exception:  # noqa: BLE001 — compté illisible par `build_rows`
+                continue
+            if is_case_c(fundamentals):
+                out.append((symbol, cik))
+    return out
+
+
+# Les compteurs que `find_reporting_entities` incrémente.
+PREDECESSOR_COUNTERS = (
+    "predecesseur_substitue",
+    "predecesseur_refuse",
+    "predecesseur_aucun_candidat",
+    "index_injoignable",
+)
+
+
+def find_reporting_entities(
     archive: Path,
     empties: list[tuple[str, int]],
     filers: dict[str, list[dict[str, Any]] | None],
-    source_snapshot: date | None,
-    today: date,
     counters: dict[str, int],
-) -> dict[str, dict[str, Any]]:
-    """Lignes recalculées sur l'entité qui dépose les comptes annuels (D28).
+) -> dict[str, tuple[str, dict[str, Any]]]:
+    """`{symbole: (CIK qui dépose, fondamentaux)}` pour le cas C (D28).
 
     La règle n'est pas neuve : c'est celle de `/fundamentals/long`
     (`docs/cik-entite-vide.md`, `EDGARService._resolve_reporting_cik_uncached`)
@@ -348,11 +384,10 @@ def resolve_predecessors(
     SEUL candidat retenu. Les faits viennent ici de l'archive, pas du réseau.
     Mesuré sur l'archive du 2026-11-23 : `docs/phase0/bulk-predecesseur.md`.
 
-    La ligne garde le CIK de la TABLE : `refresh_discovery_metrics` joint ses
-    quatre étapes sur cette colonne, et deux d'entre elles (actions de la page
-    de garde, achats d'initiés) lisent à raison ce que dépose la holding.
+    Partagée avec `refresh_discovery_metrics` (D29-1) : deux copies de la
+    règle divergeraient au premier réglage.
     """
-    resolved: dict[str, dict[str, Any]] = {}
+    found: dict[str, tuple[str, dict[str, Any]]] = {}
     with zipfile.ZipFile(archive) as zf:
         available = set(zf.namelist())
         for symbol, cik in empties:
@@ -388,15 +423,42 @@ def resolve_predecessors(
             if len(accepted) != 1:
                 counters["predecesseur_refuse"] += 1
                 continue
-            reporting_cik, fundamentals = accepted[0]
-            metrics = financial_metrics.compute_metrics(fundamentals)
             counters["predecesseur_substitue"] += 1
             logger.info(
                 "%s : comptes annuels lus sous CIK %s (CIK de la table %d)",
-                symbol, reporting_cik, cik,
+                symbol, accepted[0][0], cik,
             )
-            resolved[symbol] = _row(symbol, cik, metrics, source_snapshot, today)
-    return resolved
+            found[symbol] = accepted[0]
+    return found
+
+
+def resolve_predecessors(
+    archive: Path,
+    empties: list[tuple[str, int]],
+    filers: dict[str, list[dict[str, Any]] | None],
+    source_snapshot: date | None,
+    today: date,
+    counters: dict[str, int],
+) -> dict[str, dict[str, Any]]:
+    """Lignes recalculées sur l'entité qui dépose les comptes annuels (D28).
+
+    La ligne garde le CIK de la TABLE : `refresh_discovery_metrics` joint ses
+    quatre étapes sur cette colonne, et deux d'entre elles (actions de la page
+    de garde, achats d'initiés) lisent à raison ce que dépose la holding.
+    """
+    table_cik = dict(empties)
+    return {
+        symbol: _row(
+            symbol,
+            table_cik[symbol],
+            financial_metrics.compute_metrics(fundamentals),
+            source_snapshot,
+            today,
+        )
+        for symbol, (_cik, fundamentals) in find_reporting_entities(
+            archive, empties, filers, counters
+        ).items()
+    }
 
 
 def apply_resolved(

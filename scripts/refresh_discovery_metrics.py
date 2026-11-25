@@ -8,6 +8,7 @@ MANUEL, jamais au boot — même contrat que `refresh_13f.py` et
     python -m scripts.refresh_discovery_metrics --stage classification
     python -m scripts.refresh_discovery_metrics --stage insiders
     python -m scripts.refresh_discovery_metrics --stage all --archive companyfacts.zip
+    python -m scripts.refresh_discovery_metrics --stage bulk --stage classification --stage insiders --archive companyfacts.zip
 
 QUATRE ÉTAPES INDÉPENDANTES, ET C'EST LA DÉCISION STRUCTURANTE
 --------------------------------------------------------------
@@ -28,6 +29,16 @@ conserve ce que l'étape n'écrit pas.
 `financial_metrics` n'est PAS modifiée, et `scripts/refresh_bulk_facts.py` non
 plus. C'est ce qui permet d'ajouter la capitalisation en montant sans un seul
 `ALTER TABLE` sur une table peuplée.
+
+L'ENTITÉ QUI DÉPOSE (D29-1)
+---------------------------
+Le périmètre porte le CIK de `company_tickers.json`. Pour XOM, DMRC et XPRO,
+c'est une holding sans aucun rapport annuel, et `refresh_bulk_facts` lit
+leurs comptes sous l'entité qui dépose (D28) sans garder son CIK — une
+colonne de plus exigerait un `ALTER TABLE`. Avec `--archive`, la résolution
+est donc REJOUÉE ici, une fois par passage, par la fonction de
+`refresh_bulk_facts`, et chaque étape applique la décision mesurée dans
+`docs/phase0/decouverte-predecesseur.md`. La ligne garde le CIK de la table.
 """
 
 from __future__ import annotations
@@ -58,6 +69,8 @@ from app.db.models import DiscoveryMetrics, FinancialMetrics  # noqa: E402
 from app.services import discovery_metrics as dm  # noqa: E402
 from app.services import financial_metrics, quality_scores, xbrl_facts  # noqa: E402
 from app.services.rate_limiter import RateLimiter  # noqa: E402
+from app.services.yf_fundamentals import SHARES_END_BAND  # noqa: E402
+from scripts import refresh_bulk_facts  # noqa: E402
 
 logger = logging.getLogger("refresh_discovery_metrics")
 
@@ -137,6 +150,29 @@ async def load_scope() -> list[tuple[str, int]]:
     scope = sorted((str(r[0]), int(r[1])) for r in rows if r[0] and r[1] is not None)
     logger.info("périmètre : %d émetteurs (financial_metrics)", len(scope))
     return scope
+
+
+async def load_predecessors(archive: Path, scope: list[tuple[str, int]]) -> dict[str, int]:
+    """`{symbole: CIK qui dépose}` pour le cas C du périmètre (D28 rejouée).
+
+    Coût : un parse du périmètre dans l'archive, plus un appel à l'index de
+    la SEC par ticker du cas C (946 sur l'archive du 2026-11-23, 3 substitués).
+    Un index injoignable laisse le ticker sous la holding : rien n'est
+    substitué sans la preuve, comme dans `refresh_bulk_facts`.
+    """
+    started = time.monotonic()
+    empties = refresh_bulk_facts.find_case_c(archive, scope)
+    if not empties:
+        return {}
+    filers = await refresh_bulk_facts.fetch_annual_filers([s for s, _ in empties])
+    counters = dict.fromkeys(refresh_bulk_facts.PREDECESSOR_COUNTERS, 0)
+    found = refresh_bulk_facts.find_reporting_entities(archive, empties, filers, counters)
+    logger.info(
+        "COMPTEURS predecesseurs %s",
+        json.dumps({"cas_c": len(empties), **counters}, ensure_ascii=False),
+    )
+    logger.info("prédécesseurs résolus en %.0f s", time.monotonic() - started)
+    return {symbol: int(cik) for symbol, (cik, _fundamentals) in found.items()}
 
 
 # ---------------------------------------------------------------------------
@@ -271,6 +307,31 @@ def fetch_prices(symbols: list[str]) -> dict[str, dict[str, Any]]:
     return out
 
 
+def borrowed_share_form(
+    cover_page: dict[str, Any] | None, filer: dict[str, Any] | None
+) -> str | None:
+    """La forme du dépôt de l'entité qui dépose, si sa base d'actions est la même.
+
+    Garde fixée avant la lecture (`docs/phase0/decouverte-predecesseur.md`) :
+    actions de la page de garde de la holding / dernier encours de fin
+    d'exercice de l'entité qui dépose, dans la bande de `withhold_shares_end`.
+    Mesuré le 2026-11-25 : XOM 0,976 et XPRO 0,961 dedans ; DMRC 1,264
+    dehors — 26 % d'actions de plus que le dernier bilan de Digimarc, ce
+    n'est pas la même base, la capitalisation reste `null`.
+    """
+    cover = dm._dec((cover_page or {}).get("val"))
+    ends = [
+        c for c in dm.shares_candidates(filer or {})
+        if c["basis"] == dm.SHARES_BASIS_PERIOD_END
+    ]
+    if cover is None or not ends:
+        return None
+    low, high = SHARES_END_BAND
+    if not low <= float(cover / ends[0]["value"]) <= high:
+        return None
+    return dm.latest_share_form(filer)
+
+
 def build_market_rows(
     scope: list[tuple[str, int]],
     cover_page: dict[int, dict[str, Any]],
@@ -278,8 +339,15 @@ def build_market_rows(
     archive_shares: dict[int, dict[str, Any]],
     known_forms: dict[str, str],
     today: date,
+    predecessors: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Une ligne de capitalisation par émetteur, et les compteurs de l'étape."""
+    """Une ligne de capitalisation par émetteur, et les compteurs de l'étape.
+
+    Les ACTIONS restent celles de la holding (sa page de garde est la plus
+    fraîche) ; seule la FORME du dépôt, qui dit 10-K ou 20-F, s'emprunte à
+    l'entité qui dépose, sous la garde de `borrowed_share_form`.
+    """
+    predecessors = predecessors or {}
     counters: dict[str, int] = {
         "scope": len(scope),
         "avec_cours": 0,
@@ -291,6 +359,8 @@ def build_market_rows(
         "splits_appliques": 0,
         "avec_dividende": 0,
         "dividendes_recales_par_split": 0,
+        "forme_empruntee_au_predecesseur": 0,
+        "forme_non_empruntee": 0,
     }
     primary = dm.primary_tickers(scope)
     rows: list[dict[str, Any]] = []
@@ -326,6 +396,12 @@ def build_market_rows(
             if fundamentals is not None
             else known_forms.get(symbol)
         )
+        filer_cik = predecessors.get(symbol)
+        if form is None and fundamentals is not None and filer_cik is not None:
+            form = borrowed_share_form(cover_page.get(cik), archive_shares.get(filer_cik))
+            counters[
+                "forme_empruntee_au_predecesseur" if form else "forme_non_empruntee"
+            ] += 1
         status = dm.qualify_market_cap(
             symbol,
             has_price=close is not None,
@@ -380,16 +456,22 @@ def build_market_rows(
     return rows, counters
 
 
-def read_archive_shares(archive: Path, scope: list[tuple[str, int]]) -> dict[int, dict[str, Any]]:
+def read_archive_shares(
+    archive: Path,
+    scope: list[tuple[str, int]],
+    predecessors: dict[str, int] | None = None,
+) -> dict[int, dict[str, Any]]:
     """Les séries d'actions du bulk, pour les émetteurs que les cadres ratent.
 
     Optionnel : sans archive, la capitalisation repose sur les seuls cadres
     `dei`. Le gain est mesuré dans `docs/phase0/screener-discovery.md` §2.
+    L'entité qui dépose est lue aussi : sa forme de dépôt peut s'emprunter.
     """
+    ciks = [cik for _symbol, cik in scope] + list((predecessors or {}).values())
     out: dict[int, dict[str, Any]] = {}
     with zipfile.ZipFile(archive) as zf:
         available = set(zf.namelist())
-        for _symbol, cik in scope:
+        for cik in ciks:
             name = f"CIK{cik:010d}.json"
             if name not in available:
                 continue
@@ -435,13 +517,18 @@ async def read_known_forms() -> dict[str, str]:
     }
 
 
-async def stage_market(scope: list[tuple[str, int]], archive: Path | None, today: date) -> int:
+async def stage_market(
+    scope: list[tuple[str, int]],
+    archive: Path | None,
+    today: date,
+    predecessors: dict[str, int],
+) -> int:
     started = time.monotonic()
     cover_page = await fetch_cover_page_shares(quarters_before(today, 3))
     archive_shares: dict[int, dict[str, Any]] = {}
     if archive is not None and archive.exists():
         t = time.monotonic()
-        archive_shares = read_archive_shares(archive, scope)
+        archive_shares = read_archive_shares(archive, scope, predecessors)
         logger.info(
             "actions du bulk : %d émetteurs lus en %.0f s",
             len(archive_shares), time.monotonic() - t,
@@ -457,7 +544,7 @@ async def stage_market(scope: list[tuple[str, int]], archive: Path | None, today
     logger.info("cours : %d symboles en %.0f s", len(prices), time.monotonic() - t)
 
     rows, counters = build_market_rows(
-        scope, cover_page, prices, archive_shares, known_forms, today
+        scope, cover_page, prices, archive_shares, known_forms, today, predecessors
     )
     written = await upsert(rows)
     logger.info("COMPTEURS market %s", json.dumps(counters, ensure_ascii=False))
@@ -471,9 +558,16 @@ async def stage_market(scope: list[tuple[str, int]], archive: Path | None, today
 
 
 def build_bulk_rows(
-    archive: Path, scope: list[tuple[str, int]], today: date
+    archive: Path,
+    scope: list[tuple[str, int]],
+    today: date,
+    predecessors: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Scores de qualité et dette totale, depuis l'archive companyfacts.
+
+    Un ticker de `predecessors` est lu sous l'entité qui dépose (sa holding
+    n'a aucun rapport annuel) ; la ligne garde le CIK de la table. Mesuré le
+    2026-11-25 : Piotroski XOM 4, DMRC 2, XPRO 5, rien sous la holding.
 
     Le coût marginal est celui de `compute_quality` : **0,54 ms par émetteur**
     mesuré sur 500 émetteurs réels, soit +4 s sur les 236 s de parse du
@@ -495,12 +589,17 @@ def build_bulk_rows(
         "avec_beneish": 0,
         "avec_dette": 0,
         "dette_non_usd": 0,
+        "lus_sous_le_predecesseur": 0,
     }
+    predecessors = predecessors or {}
     rows: list[dict[str, Any]] = []
     with zipfile.ZipFile(archive) as zf:
         available = set(zf.namelist())
         for symbol, cik in scope:
-            name = f"CIK{cik:010d}.json"
+            filer_cik = predecessors.get(symbol, cik)
+            name = f"CIK{filer_cik:010d}.json"
+            if filer_cik != cik and name in available:
+                counters["lus_sous_le_predecesseur"] += 1
             if name not in available:
                 counters["absent_du_bulk"] += 1
                 continue
@@ -555,9 +654,11 @@ def build_bulk_rows(
     return rows, counters
 
 
-async def stage_bulk(scope: list[tuple[str, int]], archive: Path, today: date) -> int:
+async def stage_bulk(
+    scope: list[tuple[str, int]], archive: Path, today: date, predecessors: dict[str, int]
+) -> int:
     started = time.monotonic()
-    rows, counters = build_bulk_rows(archive, scope, today)
+    rows, counters = build_bulk_rows(archive, scope, today, predecessors)
     written = await upsert(rows)
     logger.info("COMPTEURS bulk %s", json.dumps(counters, ensure_ascii=False))
     logger.info("étape bulk : %d lignes en %.0f s", written, time.monotonic() - started)
@@ -618,8 +719,40 @@ def read_sub_txt(payload: bytes) -> dict[int, dict[str, Any]]:
     return out
 
 
+def build_classification_rows(
+    scope: list[tuple[str, int]],
+    known: dict[int, dict[str, Any]],
+    predecessors: dict[str, int],
+    today: date,
+) -> list[dict[str, Any]]:
+    """Une ligne par ticker dont le CIK a un code SIC dans les jeux lus.
+
+    Le code de l'entité qui dépose ne sert que si la holding n'en a AUCUN :
+    mesuré le 2026-11-25, la holding de XOM n'est dans aucun des trois jeux
+    publiés (son premier dépôt tombe en `2026q4`), Exxon Mobil Corp y porte
+    2911 ; partout où les deux existent le code est le même, et le pays de
+    constitution diffère (XPRO : `KY` contre `NL`) — la holding l'emporte.
+    """
+    rows = []
+    for symbol, cik in scope:
+        record = known.get(cik)
+        if record is None and symbol in predecessors:
+            record = known.get(predecessors[symbol])
+        if record is None:
+            continue
+        rows.append(
+            {
+                "symbol": symbol,
+                "cik": cik,
+                **record,
+                "classification_snapshot_date": today,
+            }
+        )
+    return rows
+
+
 async def stage_classification(
-    scope: list[tuple[str, int]], quarters: int, today: date
+    scope: list[tuple[str, int]], quarters: int, today: date, predecessors: dict[str, int]
 ) -> int:
     started = time.monotonic()
     known: dict[int, dict[str, Any]] = {}
@@ -646,19 +779,7 @@ async def stage_classification(
             quarter, len(response.content) / 1e6, len(parsed), added,
         )
 
-    rows = []
-    for symbol, cik in scope:
-        record = known.get(cik)
-        if record is None:
-            continue
-        rows.append(
-            {
-                "symbol": symbol,
-                "cik": cik,
-                **record,
-                "classification_snapshot_date": today,
-            }
-        )
+    rows = build_classification_rows(scope, known, predecessors, today)
     written = await upsert(rows)
     logger.info(
         "COMPTEURS classification %s",
@@ -717,7 +838,44 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
     return aggregates, window
 
 
-async def stage_insiders(scope: list[tuple[str, int]], today: date) -> int:
+def merge_predecessor_insiders(
+    aggregates: dict[int, dict[str, Any]],
+    scope: list[tuple[str, int]],
+    predecessors: dict[str, int],
+) -> dict[int, dict[str, Any]]:
+    """Les achats déposés sous l'entité qui dépose, unis à ceux de la holding.
+
+    Un jeu trimestriel peut chevaucher la réorganisation : `2026q1` précède
+    les trois holdings (0 dépôt sous elles, 19, 11 et 14 sous l'entité qui
+    dépose, mesuré le 2026-11-25). Un initié présent des deux côtés reste UN
+    initié (`buyers` est un ensemble de CIK de déclarants). L'agrégat rendu
+    est clé par le CIK de la table ; celui reçu n'est pas modifié.
+    """
+    merged = dict(aggregates)
+    for symbol, cik in scope:
+        filer = aggregates.get(predecessors[symbol]) if symbol in predecessors else None
+        if filer is None:
+            continue
+        own = aggregates.get(cik)
+        if own is None:
+            merged[cik] = {**filer, "cik": cik, "buyers": set(filer["buyers"])}
+            continue
+        firsts = [d for d in (own["first_trade"], filer["first_trade"]) if d is not None]
+        lasts = [d for d in (own["last_trade"], filer["last_trade"]) if d is not None]
+        merged[cik] = {
+            **own,
+            "buyers": own["buyers"] | filer["buyers"],
+            "transactions": own["transactions"] + filer["transactions"],
+            "value": own["value"] + filer["value"],
+            "first_trade": min(firsts) if firsts else None,
+            "last_trade": max(lasts) if lasts else None,
+        }
+    return merged
+
+
+async def stage_insiders(
+    scope: list[tuple[str, int]], today: date, predecessors: dict[str, int]
+) -> int:
     started = time.monotonic()
     cik_to_symbol = {cik: symbol for symbol, cik in scope}
     for quarter in calendar_quarters(today, 4):
@@ -732,7 +890,8 @@ async def stage_insiders(scope: list[tuple[str, int]], today: date) -> int:
             )
             continue
         aggregates, window = read_form345(response.content)
-        rows = dm.insider_rows(aggregates, cik_to_symbol, window, quarter, today)
+        merged = merge_predecessor_insiders(aggregates, scope, predecessors)
+        rows = dm.insider_rows(merged, cik_to_symbol, window, quarter, today)
         written = await upsert(rows)
         logger.info(
             "COMPTEURS insiders %s",
@@ -835,32 +994,52 @@ async def refresh(args: argparse.Namespace) -> int:
     if not scope:
         raise IngestionError("périmètre vide : `refresh_bulk_facts` a-t-il tourné ?")
 
-    stages = STAGES if args.stage == "all" else (args.stage,)
-    if "bulk" in stages:
-        if args.archive is None or not args.archive.exists():
-            raise IngestionError(
-                "l'étape `bulk` exige --archive (companyfacts.zip). Elle ne "
-                "télécharge pas les 1,41 Go elle-même : `refresh_bulk_facts` "
-                "le fait déjà, et deux téléchargements du même jour seraient "
-                "2,8 Go pour la même archive."
-            )
+    stages = parse_stages(args.stage)
+    has_archive = args.archive is not None and args.archive.exists()
+    if "bulk" in stages and not has_archive:
+        raise IngestionError(
+            "l'étape `bulk` exige --archive (companyfacts.zip). Elle ne "
+            "télécharge pas les 1,41 Go elle-même : `refresh_bulk_facts` "
+            "le fait déjà, et deux téléchargements du même jour seraient "
+            "2,8 Go pour la même archive."
+        )
+    # Une résolution par PASSAGE, pas par étape : c'est pourquoi le job
+    # trimestriel lance ses trois étapes dans un seul process (D29-1).
+    predecessors: dict[str, int] = {}
+    if has_archive:
+        predecessors = await load_predecessors(args.archive, scope)
+    else:
+        logger.info("aucune archive : chaque ticker est lu sous le CIK de la table")
     for stage in stages:
         if stage == "market":
-            await stage_market(scope, args.archive, today)
+            await stage_market(scope, args.archive, today, predecessors)
         elif stage == "bulk":
-            await stage_bulk(scope, args.archive, today)
+            await stage_bulk(scope, args.archive, today, predecessors)
         elif stage == "classification":
-            await stage_classification(scope, args.quarters, today)
+            await stage_classification(scope, args.quarters, today, predecessors)
         elif stage == "insiders":
-            await stage_insiders(scope, today)
+            await stage_insiders(scope, today, predecessors)
     return 0
+
+
+def parse_stages(chosen: list[str] | None) -> tuple[str, ...]:
+    """Les étapes demandées, dans l'ordre de `STAGES` ; aucune ou `all` = toutes."""
+    if not chosen or "all" in chosen:
+        return STAGES
+    return tuple(stage for stage in STAGES if stage in chosen)
 
 
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Ingestion des colonnes de découverte du screener"
     )
-    parser.add_argument("--stage", choices=(*STAGES, "all"), default="all")
+    parser.add_argument(
+        "--stage",
+        choices=(*STAGES, "all"),
+        action="append",
+        default=None,
+        help="répétable : plusieurs étapes partagent une seule résolution des CIK",
+    )
     parser.add_argument(
         "--archive",
         type=Path,

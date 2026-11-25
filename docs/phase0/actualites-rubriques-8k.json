@@ -1,0 +1,868 @@
+{
+ "read_at": "2026-11-24T23:54:01+00:00",
+ "lookback_start": "2025-11-24",
+ "own": [
+  "RIO",
+  "AIXA",
+  "AIXA.DE",
+  "EOG",
+  "TMDX",
+  "TTAN",
+  "6525.T",
+  "NAVN",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX"
+ ],
+ "peers": [
+  "BGL",
+  "ELG.DE",
+  "EPD",
+  "IRTC",
+  "ACIW",
+  "285A.T",
+  "RGLD",
+  "ADI",
+  "MATX",
+  "LXRX"
+ ],
+ "symbols": {
+  "RIO": {
+   "cik": 863064,
+   "name": "RIO TINTO PLC",
+   "recent_oldest": "2008-02-06",
+   "recent_covers_lookback": true,
+   "eight_k": [],
+   "_excluded": "aucun_8k_sur_365_jours"
+  },
+  "AIXA": {
+   "_excluded": "absent_de_company_tickers"
+  },
+  "AIXA.DE": {
+   "_excluded": "suffixe_de_place"
+  },
+  "EOG": {
+   "cik": 821189,
+   "name": "EOG RESOURCES INC",
+   "recent_oldest": "2020-04-16",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-05",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000821189-26-000226"
+    },
+    {
+     "filing_date": "2026-10-08",
+     "items": "2.02",
+     "accession_no": "0000821189-26-000202"
+    },
+    {
+     "filing_date": "2026-09-24",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-26-400333"
+    },
+    {
+     "filing_date": "2026-08-04",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000821189-26-000147"
+    },
+    {
+     "filing_date": "2026-07-09",
+     "items": "2.02",
+     "accession_no": "0000821189-26-000140"
+    },
+    {
+     "filing_date": "2026-05-21",
+     "items": "5.07,8.01",
+     "accession_no": "0000821189-26-000107"
+    },
+    {
+     "filing_date": "2026-05-05",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000821189-26-000102"
+    },
+    {
+     "filing_date": "2026-04-09",
+     "items": "2.02",
+     "accession_no": "0000821189-26-000078"
+    },
+    {
+     "filing_date": "2026-02-24",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000821189-26-000052"
+    },
+    {
+     "filing_date": "2026-01-12",
+     "items": "2.02",
+     "accession_no": "0000821189-26-000012"
+    },
+    {
+     "filing_date": "2025-12-11",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-25-315185"
+    },
+    {
+     "filing_date": "2025-12-08",
+     "items": "1.01,1.02,2.03,9.01",
+     "accession_no": "0001193125-25-311346"
+    },
+    {
+     "filing_date": "2025-11-24",
+     "items": "1.01,8.01,9.01",
+     "accession_no": "0001193125-25-293868"
+    }
+   ]
+  },
+  "TMDX": {
+   "cik": 1756262,
+   "name": "TransMedics Group, Inc.",
+   "recent_oldest": "2018-10-19",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-05",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-449729"
+    },
+    {
+     "filing_date": "2026-09-10",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0001193125-26-387960"
+    },
+    {
+     "filing_date": "2026-08-04",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-332767"
+    },
+    {
+     "filing_date": "2026-05-21",
+     "items": "5.07,9.01",
+     "accession_no": "0001193125-26-234440"
+    },
+    {
+     "filing_date": "2026-05-05",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-206347"
+    },
+    {
+     "filing_date": "2026-02-27",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-079392"
+    },
+    {
+     "filing_date": "2026-02-24",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-066953"
+    },
+    {
+     "filing_date": "2026-02-04",
+     "items": "5.02",
+     "accession_no": "0001193125-26-037615"
+    },
+    {
+     "filing_date": "2026-01-12",
+     "items": "1.01,8.01,9.01",
+     "accession_no": "0001193125-26-009816"
+    }
+   ]
+  },
+  "TTAN": {
+   "cik": 1638826,
+   "name": "ServiceTitan, Inc.",
+   "recent_oldest": "2015-06-16",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-09-08",
+     "items": "2.02,9.01",
+     "accession_no": "0001638826-26-000093"
+    },
+    {
+     "filing_date": "2026-06-18",
+     "items": "5.07",
+     "accession_no": "0001638826-26-000067"
+    },
+    {
+     "filing_date": "2026-06-04",
+     "items": "2.02,9.01",
+     "accession_no": "0001638826-26-000044"
+    },
+    {
+     "filing_date": "2026-03-12",
+     "items": "2.02,9.01",
+     "accession_no": "0001638826-26-000009"
+    },
+    {
+     "filing_date": "2026-02-03",
+     "items": "1.01,2.03",
+     "accession_no": "0001193125-26-035548"
+    },
+    {
+     "filing_date": "2025-12-04",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-25-308075"
+    }
+   ]
+  },
+  "6525.T": {
+   "_excluded": "suffixe_de_place"
+  },
+  "NAVN": {
+   "cik": 1639723,
+   "name": "Navan, Inc.",
+   "recent_oldest": "2015-05-08",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-10-09",
+     "items": "1.01,2.03",
+     "accession_no": "0001628280-26-065496"
+    },
+    {
+     "filing_date": "2026-09-09",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001628280-26-061136"
+    },
+    {
+     "filing_date": "2026-06-26",
+     "items": "5.07",
+     "accession_no": "0001628280-26-045797"
+    },
+    {
+     "filing_date": "2026-06-10",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001628280-26-042206"
+    },
+    {
+     "filing_date": "2026-04-17",
+     "items": "5.02",
+     "accession_no": "0001628280-26-025732"
+    },
+    {
+     "filing_date": "2026-03-25",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001628280-26-021033"
+    },
+    {
+     "filing_date": "2026-02-11",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0001628280-26-007327"
+    },
+    {
+     "filing_date": "2026-01-28",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0001628280-26-003867"
+    },
+    {
+     "filing_date": "2025-12-15",
+     "items": "2.02,5.02,9.01",
+     "accession_no": "0001628280-25-057010"
+    }
+   ]
+  },
+  "RS": {
+   "cik": 861884,
+   "name": "RELIANCE, INC.",
+   "recent_oldest": "2011-08-04",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-10-21",
+     "items": "2.02,9.01",
+     "accession_no": "0001171843-26-006744"
+    },
+    {
+     "filing_date": "2026-07-22",
+     "items": "2.02,9.01",
+     "accession_no": "0001171843-26-004833"
+    },
+    {
+     "filing_date": "2026-05-21",
+     "items": "5.07",
+     "accession_no": "0001104659-26-065031"
+    },
+    {
+     "filing_date": "2026-04-22",
+     "items": "2.02,9.01",
+     "accession_no": "0001171843-26-002647"
+    },
+    {
+     "filing_date": "2026-02-18",
+     "items": "2.02,9.01",
+     "accession_no": "0001171843-26-000886"
+    }
+   ]
+  },
+  "MPWR": {
+   "cik": 1280452,
+   "name": "MONOLITHIC POWER SYSTEMS, INC.",
+   "recent_oldest": "2020-01-15",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-10-29",
+     "items": "2.02,5.02,9.01",
+     "accession_no": "0001628280-26-068202"
+    },
+    {
+     "filing_date": "2026-09-10",
+     "items": "8.01,9.01",
+     "accession_no": "0001628280-26-061318"
+    },
+    {
+     "filing_date": "2026-07-30",
+     "items": "2.02,9.01",
+     "accession_no": "0001628280-26-051029"
+    },
+    {
+     "filing_date": "2026-06-12",
+     "items": "5.07,8.01,9.01",
+     "accession_no": "0001628280-26-042820"
+    },
+    {
+     "filing_date": "2026-04-30",
+     "items": "2.02,9.01",
+     "accession_no": "0001437749-26-014182"
+    },
+    {
+     "filing_date": "2026-02-27",
+     "items": "4.02",
+     "accession_no": "0001437749-26-006112"
+    },
+    {
+     "filing_date": "2026-02-05",
+     "items": "2.02,5.02,8.01,9.01",
+     "accession_no": "0001437749-26-003191"
+    },
+    {
+     "filing_date": "2025-12-12",
+     "items": "8.01,9.01",
+     "accession_no": "0001437749-25-037726"
+    }
+   ]
+  },
+  "KEX": {
+   "cik": 56047,
+   "name": "KIRBY CORP",
+   "recent_oldest": "2015-05-06",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-10-28",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-436155"
+    },
+    {
+     "filing_date": "2026-10-08",
+     "items": "5.02",
+     "accession_no": "0001193125-26-417702"
+    },
+    {
+     "filing_date": "2026-07-29",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-323594"
+    },
+    {
+     "filing_date": "2026-04-30",
+     "items": "2.02,5.02,5.07,9.01",
+     "accession_no": "0001193125-26-196337"
+    },
+    {
+     "filing_date": "2026-03-30",
+     "items": "1.01,2.03,9.01",
+     "accession_no": "0001193125-26-131714"
+    },
+    {
+     "filing_date": "2026-02-20",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-26-060772"
+    },
+    {
+     "filing_date": "2026-01-29",
+     "items": "2.02,9.01",
+     "accession_no": "0001193125-26-028839"
+    }
+   ]
+  },
+  "ARDX": {
+   "cik": 1437402,
+   "name": "ARDELYX, INC.",
+   "recent_oldest": "2016-01-14",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-03",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001437402-26-000058"
+    },
+    {
+     "filing_date": "2026-08-17",
+     "items": "8.01",
+     "accession_no": "0001193125-26-354026"
+    },
+    {
+     "filing_date": "2026-08-06",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001437402-26-000043"
+    },
+    {
+     "filing_date": "2026-07-02",
+     "items": "2.03,9.01",
+     "accession_no": "0001437402-26-000033"
+    },
+    {
+     "filing_date": "2026-06-17",
+     "items": "5.02,5.07",
+     "accession_no": "0001437402-26-000029"
+    },
+    {
+     "filing_date": "2026-04-30",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001437402-26-000021"
+    },
+    {
+     "filing_date": "2026-02-19",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0001437402-26-000012"
+    },
+    {
+     "filing_date": "2026-01-08",
+     "items": "2.02,8.01,9.01",
+     "accession_no": "0001437402-26-000003"
+    },
+    {
+     "filing_date": "2025-12-17",
+     "items": "5.02,8.01,9.01",
+     "accession_no": "0001437402-25-000021"
+    }
+   ]
+  },
+  "BGL": {
+   "cik": 2019435,
+   "name": "Blue Gold Ltd",
+   "recent_oldest": "2024-06-14",
+   "recent_covers_lookback": true,
+   "eight_k": [],
+   "_excluded": "aucun_8k_sur_365_jours"
+  },
+  "ELG.DE": {
+   "_excluded": "suffixe_de_place"
+  },
+  "EPD": {
+   "cik": 1061219,
+   "name": "ENTERPRISE PRODUCTS PARTNERS L.P.",
+   "recent_oldest": "2013-05-08",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-12",
+     "items": "1.01,8.01,9.01",
+     "accession_no": "0001193125-26-457876"
+    },
+    {
+     "filing_date": "2026-10-29",
+     "items": "2.02,9.01",
+     "accession_no": "0001061219-26-000028"
+    },
+    {
+     "filing_date": "2026-07-30",
+     "items": "1.01,2.02,2.03,9.01",
+     "accession_no": "0001061219-26-000017"
+    },
+    {
+     "filing_date": "2026-07-01",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-26-291582"
+    },
+    {
+     "filing_date": "2026-04-28",
+     "items": "2.02,9.01",
+     "accession_no": "0001061219-26-000010"
+    },
+    {
+     "filing_date": "2026-03-27",
+     "items": "1.01,2.03,9.01",
+     "accession_no": "0001193125-26-129053"
+    },
+    {
+     "filing_date": "2026-02-03",
+     "items": "2.02,9.01",
+     "accession_no": "0001061219-26-000002"
+    },
+    {
+     "filing_date": "2025-12-15",
+     "items": "7.01",
+     "accession_no": "0001193125-25-318675"
+    }
+   ]
+  },
+  "IRTC": {
+   "cik": 1388658,
+   "name": "iRhythm Holdings, Inc.",
+   "recent_oldest": "2007-01-26",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-17",
+     "items": "7.01,8.01,9.01",
+     "accession_no": "0001388658-26-000101"
+    },
+    {
+     "filing_date": "2026-11-13",
+     "items": "5.02,9.01",
+     "accession_no": "0001388658-26-000096"
+    },
+    {
+     "filing_date": "2026-11-12",
+     "items": "7.01,8.01,9.01",
+     "accession_no": "0001104659-26-125580"
+    },
+    {
+     "filing_date": "2026-11-05",
+     "items": "2.02,9.01",
+     "accession_no": "0001388658-26-000093"
+    },
+    {
+     "filing_date": "2026-10-05",
+     "items": "7.01,9.01",
+     "accession_no": "0001388658-26-000083"
+    },
+    {
+     "filing_date": "2026-09-22",
+     "items": "7.01",
+     "accession_no": "0001388658-26-000080"
+    },
+    {
+     "filing_date": "2026-08-13",
+     "items": "5.02",
+     "accession_no": "0001388658-26-000076"
+    },
+    {
+     "filing_date": "2026-08-06",
+     "items": "1.01,3.02,9.01",
+     "accession_no": "0001388658-26-000071"
+    },
+    {
+     "filing_date": "2026-08-06",
+     "items": "1.01,2.02,7.01,9.01",
+     "accession_no": "0001388658-26-000070"
+    },
+    {
+     "filing_date": "2026-06-15",
+     "items": "1.05",
+     "accession_no": "0001388658-26-000055"
+    },
+    {
+     "filing_date": "2026-06-05",
+     "items": "7.01,9.01",
+     "accession_no": "0001388658-26-000052"
+    },
+    {
+     "filing_date": "2026-05-28",
+     "items": "5.02,5.07,9.01",
+     "accession_no": "0001388658-26-000049"
+    },
+    {
+     "filing_date": "2026-04-30",
+     "items": "2.02,9.01",
+     "accession_no": "0001388658-26-000038"
+    },
+    {
+     "filing_date": "2026-04-01",
+     "items": "4.01,9.01",
+     "accession_no": "0001388658-26-000022"
+    },
+    {
+     "filing_date": "2026-03-12",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0001388658-26-000017"
+    },
+    {
+     "filing_date": "2026-02-19",
+     "items": "2.02,9.01",
+     "accession_no": "0001388658-26-000009"
+    }
+   ]
+  },
+  "ACIW": {
+   "cik": 935036,
+   "name": "ACI WORLDWIDE, INC.",
+   "recent_oldest": "2012-03-06",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-18",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-26-466273"
+    },
+    {
+     "filing_date": "2026-11-05",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000935036-26-000033"
+    },
+    {
+     "filing_date": "2026-08-06",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000935036-26-000026"
+    },
+    {
+     "filing_date": "2026-06-02",
+     "items": "5.07,9.01",
+     "accession_no": "0001193125-26-253825"
+    },
+    {
+     "filing_date": "2026-05-07",
+     "items": "2.02,7.01,9.01",
+     "accession_no": "0000935036-26-000019"
+    },
+    {
+     "filing_date": "2026-02-26",
+     "items": "2.02,5.02,7.01,9.01",
+     "accession_no": "0000935036-26-000009"
+    },
+    {
+     "filing_date": "2026-01-14",
+     "items": "5.02,9.01",
+     "accession_no": "0001193125-26-012321"
+    }
+   ]
+  },
+  "285A.T": {
+   "_excluded": "suffixe_de_place"
+  },
+  "RGLD": {
+   "cik": 85535,
+   "name": "ROYAL GOLD INC",
+   "recent_oldest": "2012-06-15",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-18",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0000085535-26-000055"
+    },
+    {
+     "filing_date": "2026-11-04",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000049"
+    },
+    {
+     "filing_date": "2026-10-20",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000044"
+    },
+    {
+     "filing_date": "2026-08-05",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000038"
+    },
+    {
+     "filing_date": "2026-07-21",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000032"
+    },
+    {
+     "filing_date": "2026-05-26",
+     "items": "5.07",
+     "accession_no": "0000085535-26-000030"
+    },
+    {
+     "filing_date": "2026-05-06",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000026"
+    },
+    {
+     "filing_date": "2026-03-31",
+     "items": "7.01,9.01",
+     "accession_no": "0000085535-26-000013"
+    },
+    {
+     "filing_date": "2026-02-18",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000005"
+    },
+    {
+     "filing_date": "2026-01-13",
+     "items": "2.02,9.01",
+     "accession_no": "0000085535-26-000002"
+    }
+   ]
+  },
+  "ADI": {
+   "cik": 6281,
+   "name": "ANALOG DEVICES INC",
+   "recent_oldest": "2019-02-25",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-24",
+     "items": "2.02,9.01",
+     "accession_no": "0000006281-26-000087"
+    },
+    {
+     "filing_date": "2026-09-17",
+     "items": "1.01,9.01",
+     "accession_no": "0001193125-26-394361"
+    },
+    {
+     "filing_date": "2026-09-09",
+     "items": "7.01,9.01",
+     "accession_no": "0001193125-26-385938"
+    },
+    {
+     "filing_date": "2026-08-19",
+     "items": "2.02,9.01",
+     "accession_no": "0000006281-26-000072"
+    },
+    {
+     "filing_date": "2026-07-29",
+     "items": "8.01",
+     "accession_no": "0001193125-26-324223"
+    },
+    {
+     "filing_date": "2026-07-02",
+     "items": "1.01,2.03,9.01",
+     "accession_no": "0001193125-26-294488"
+    },
+    {
+     "filing_date": "2026-05-20",
+     "items": "2.02,9.01",
+     "accession_no": "0000006281-26-000050"
+    },
+    {
+     "filing_date": "2026-05-19",
+     "items": "7.01,9.01",
+     "accession_no": "0000006281-26-000048"
+    },
+    {
+     "filing_date": "2026-03-12",
+     "items": "5.02,5.07,9.01",
+     "accession_no": "0000006281-26-000022"
+    },
+    {
+     "filing_date": "2026-02-18",
+     "items": "2.02,8.01,9.01",
+     "accession_no": "0000006281-26-000015"
+    },
+    {
+     "filing_date": "2026-01-23",
+     "items": "5.02,7.01,9.01",
+     "accession_no": "0000006281-26-000008"
+    },
+    {
+     "filing_date": "2025-11-25",
+     "items": "2.02,9.01",
+     "accession_no": "0000006281-25-000151"
+    }
+   ]
+  },
+  "MATX": {
+   "cik": 3453,
+   "name": "Matson, Inc.",
+   "recent_oldest": "2017-08-01",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-17",
+     "items": "7.01,9.01",
+     "accession_no": "0001104659-26-128804"
+    },
+    {
+     "filing_date": "2026-11-04",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-122673"
+    },
+    {
+     "filing_date": "2026-08-03",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-089794"
+    },
+    {
+     "filing_date": "2026-07-15",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-083946"
+    },
+    {
+     "filing_date": "2026-05-04",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-054889"
+    },
+    {
+     "filing_date": "2026-04-27",
+     "items": "5.07",
+     "accession_no": "0001104659-26-049459"
+    },
+    {
+     "filing_date": "2026-04-24",
+     "items": "7.01,9.01",
+     "accession_no": "0001104659-26-048053"
+    },
+    {
+     "filing_date": "2026-03-12",
+     "items": "5.02,9.01",
+     "accession_no": "0001104659-26-027171"
+    },
+    {
+     "filing_date": "2026-02-24",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-019116"
+    },
+    {
+     "filing_date": "2026-01-15",
+     "items": "2.02,9.01",
+     "accession_no": "0001104659-26-003829"
+    }
+   ]
+  },
+  "LXRX": {
+   "cik": 1062822,
+   "name": "LEXICON PHARMACEUTICALS, INC.",
+   "recent_oldest": "2010-02-11",
+   "recent_covers_lookback": true,
+   "eight_k": [
+    {
+     "filing_date": "2026-11-05",
+     "items": "2.02,9.01",
+     "accession_no": "0001062822-26-000124"
+    },
+    {
+     "filing_date": "2026-08-06",
+     "items": "2.02,9.01",
+     "accession_no": "0001062822-26-000112"
+    },
+    {
+     "filing_date": "2026-05-07",
+     "items": "2.02,9.01",
+     "accession_no": "0001062822-26-000098"
+    },
+    {
+     "filing_date": "2026-05-06",
+     "items": "1.01,2.03,3.02,7.01,9.01",
+     "accession_no": "0001062822-26-000094"
+    },
+    {
+     "filing_date": "2026-04-30",
+     "items": "1.01,3.02,5.03,5.07,9.01",
+     "accession_no": "0001062822-26-000065"
+    },
+    {
+     "filing_date": "2026-03-05",
+     "items": "2.02,9.01",
+     "accession_no": "0001062822-26-000047"
+    },
+    {
+     "filing_date": "2026-02-02",
+     "items": "1.01,3.02,3.03,5.03,7.01,9.01",
+     "accession_no": "0001193125-26-033793"
+    },
+    {
+     "filing_date": "2026-01-29",
+     "items": "2.02,7.01,8.01,9.01",
+     "accession_no": "0001193125-26-029514"
+    }
+   ]
+  }
+ }
+}

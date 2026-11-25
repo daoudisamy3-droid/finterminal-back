@@ -248,6 +248,9 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `alfred.stlouisfed.org/series/downloaddata?seid=S`. **Plafond de 12
   colonnes par requête, rendu en 200 sans erreur** : 40 demandées, 12 rendues ;
   vérifier que chaque réponse porte toutes les colonnes demandées.
+- **Le pilote refuse un `python -c` multi-lignes qui contient un `#`** (« Newline
+  followed by # », mesuré le 2026-11-25 à 12-2) et un `env -u …` enchaîné : le
+  script d'analyse s'écrit dans `mesures/` puis se lance seul.
 - **Le pilote local n'écrit que dans le dépôt, et `www.sec.gov` y refuse un
   client anonyme** — mesuré le 2026-11-15 au lot 12-0 : écrire ou créer un
   dossier hors du dépôt, et éditer `.git/info/exclude`, demandent une

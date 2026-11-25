@@ -162,20 +162,32 @@ def main(argv: list[str] | None = None) -> int:
                 case_c.append((symbol, cik, facts))
         parse_s = time.monotonic() - started
 
-        errors: list[str] = []
-        for symbol, cik, facts in case_c:
-            try:
-                data = _get(client, SEC_EDGAR_SEARCH_URL, {
-                    "entityName": symbol,
-                    "forms": ",".join(cik_resolution.ANNUAL_SEARCH_FORMS)})
-            except RuntimeError:
-                errors.append(symbol)
-                continue
-            buckets = (((data or {}).get("aggregations") or {})
-                       .get("entity_filter") or {}).get("buckets") or []
-            rows.append({"symbol": symbol, "mapped_cik": cik,
-                         "mapped_entity_name": facts.get("entityName"),
-                         **judge(zf, available, symbol, cik, facts, buckets)})
+        sys.stderr.write(f"parse {round(parse_s)} s, cas C {len(case_c)}\n")
+        pending = list(case_c)
+        # Deux passes : un ticker en erreur est relu à la fin (mesuré au
+        # premier passage : SPME en échec trois fois de suite, 200 une minute
+        # après). Il ne reste en erreur que s'il échoue aux deux passes.
+        for passe in (1, 2):
+            failed = []
+            for symbol, cik, facts in pending:
+                try:
+                    data = _get(client, SEC_EDGAR_SEARCH_URL, {
+                        "entityName": symbol,
+                        "forms": ",".join(cik_resolution.ANNUAL_SEARCH_FORMS)})
+                except RuntimeError:
+                    failed.append((symbol, cik, facts))
+                    continue
+                buckets = (((data or {}).get("aggregations") or {})
+                           .get("entity_filter") or {}).get("buckets") or []
+                rows.append({"symbol": symbol, "mapped_cik": cik,
+                             "mapped_entity_name": facts.get("entityName"),
+                             **judge(zf, available, symbol, cik, facts, buckets)})
+            sys.stderr.write(f"passe {passe} : {len(failed)} en erreur\n")
+            pending = failed
+            if not pending:
+                break
+            time.sleep(30)
+        errors = [symbol for symbol, _, _ in pending]
     if errors:
         sys.stderr.write(f"index full-text illisible pour {len(errors)} tickers : {errors[:20]}\n")
         return 3

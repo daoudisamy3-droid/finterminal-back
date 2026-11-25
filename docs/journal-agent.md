@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 01:15 UTC — pilote local (Opus) : la file complétée, D28 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:02 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; les feuilles P1 à P3 ont toutes leur ligne (recoupé feuille par feuille).
+- **Étape** : compléter la file depuis la rubrique « Constaté pendant les livraisons » de « À faire », chaque note revérifiée avant d'entrer. Le 404 nu des 1 265 tickers est une décision écrite (`app/main.py`, handler `TickerNotFoundError`) : pas de ligne.
+- **Mesuré** (MCP `screener`) : XOM sert neuf ratios `null`, `sic` `null`, `share_basis_unverified` ; CVX complet. La note « bulk `financial_metrics` non résolu » reste vraie → **D28** `PRÊT`. CLBK et DMRC non relus.
+- **Relevé** (`health`) : `fails_to_deliver` toujours sans ligne avant le passage de 05:00 UTC ; `financial_metrics` à 68 j (manuel, intervalle 60 j, seuil 120).
+- **Suite** : D28 en Opus (Phase 0 sur `mesures/companyfacts.zip`) ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 00:45 UTC — pilote local (Sonnet) : R34-2 et R35-2 repassent BLOQUÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 00:36 UTC), posé à 00:37 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

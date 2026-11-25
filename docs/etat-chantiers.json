@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-25 00:45 UTC",
-      "reveil_precedent": "file remise au vrai : deux affichages attendent leurs données",
-      "reveil_prochain": "Après le 25/11 05:00 UTC : R40-2 si ticker_fails_to_deliver sert un jeu ; puis R42-3 (26/11), R47-2 (28/11), R34-2 (29/11), R35-2 (30/11), R45-2 (01/12), D27 (01/12).",
+      "mis_a_jour": "2026-11-25 01:15 UTC",
+      "reveil_precedent": "file complétée : D28, Exxon sans aucun ratio dans le filtre d'actions",
+      "reveil_prochain": "D28 (Phase 0 sur l'archive bulk, en Opus) ; R40-2 dès que ticker_fails_to_deliver sert un jeu (passage du 25/11 05:00 UTC).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -370,9 +370,11 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." },
     { "ref": "D25", "type": "dette", "titre": "un trimestre 10-Q saisi en milliers passe quand son neuf-mois est déposé sous un autre tag", "etat": "BLOQUÉ", "pr": "#499", "note": "Deux règles refusées sur mesure : aucune ne sait lequel des deux chiffres est saisi en milliers. Rouvrir seulement sous un protocole neuf au juge indépendant (le même trimestre redéposé en comparatif par le 10-Q suivant). D25-1 LIVRÉE #499 — règle du pont refusée : 25 refus sur 17 émetteurs, 8 confirmés seulement (K3 32 %, seuil 95 %) ; dans 14 cas sur 25 c'est l'autre tag qui est en milliers, quatorze chiffres justes auraient été retirés. BKTI T1 2024 reste servi à 18 231 $, marqué sans recoupement. D25-0 LIVRÉE #498 — règle du triplet coalescé refusée sur 15 896 émetteurs : BKTI attrapé (K1), mais 84,3 % de concordants entre tags (K2, seuil 90 %) et 14 refus confirmés sur 15 (K3, seuil 95 %) — CIK 787253 aurait perdu un trimestre juste. Rien dans app/." },
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." },
-    { "ref": "D27", "type": "dette", "titre": "la liste brésilienne se revérifie à chaque passage mensuel", "etat": "LIVRÉ", "pr": "#565", "note": "Périmée à 53 j le 2026-11-25 malgré un cron en ok. À vérifier au MCP health après le passage du 2026-12-01 02:00 UTC." }
+    { "ref": "D27", "type": "dette", "titre": "la liste brésilienne se revérifie à chaque passage mensuel", "etat": "LIVRÉ", "pr": "#565", "note": "Périmée à 53 j le 2026-11-25 malgré un cron en ok. À vérifier au MCP health après le passage du 2026-12-01 02:00 UTC." },
+    { "ref": "D28", "type": "dette", "titre": "XOM n'a aucun ratio dans le filtre d'actions", "etat": "PRÊT", "pr": "—", "note": "Mesuré au MCP le 2026-11-25 : neuf ratios null, sic null, capitalisation non vérifiée ; la liste SEC désigne la holding qui n'a que des 10-Q. Phase 0 sur l'archive bulk d'abord ; écrire le jeu en production reste à Daoudi." }
   ],
   "journal": [
+    { "date": "2026-11-25 01:15 UTC", "etape": "Pilote local (Opus) : la file complétée — Exxon n'a aucun ratio dans le filtre d'actions", "resultat": "Plus aucune ligne prête ; un défaut noté pendant les livraisons a été revérifié et reste vrai : dans le filtre d'actions, Exxon sort sans aucun ratio ni secteur SEC, alors que Chevron a tout. Il devient la dette D28, prête.", "suite": "D28 : mesurer d'abord combien de sociétés sont dans le même cas, puis corriger l'ingestion." },
     { "date": "2026-11-25 00:45 UTC", "etape": "Pilote local (Sonnet) : la file remise au vrai, plus rien n'attend que du code", "resultat": "Les affichages restants attendent des données que les relectures hebdomadaires n'ont pas encore écrites. Rien de neuf à l'écran.", "suite": "Après le 25/11 05:00 UTC : R40-2 si ticker_fails_to_deliver sert un jeu ; puis R42-3 (26/11), R47-2 (28/11), R34-2 (29/11), R35-2 (30/11), R45-2 (01/12), D27 (01/12)." },
     { "date": "2026-11-25 00:35 UTC", "etape": "Pilote local (Sonnet) : la liste des actions brésiliennes restait figée", "resultat": "Sa mise à jour mensuelle disait « tout va bien » sans rien revérifier. Elle relit désormais chaque valeur à la bourse.", "suite": "Vérifier après le 1er décembre. R40-2 attend toujours ses données." },
     { "date": "2026-11-25 00:10 UTC", "etape": "Pilote local (Opus) : deviner le type d'événement dans un titre d'actualité — mesuré, refusé", "resultat": "Sur 15 sociétés et 216 articles, les mots officiels du formulaire américain posent 72 étiquettes dont 20 justes, à peine mieux que le hasard. Rien n'est affiché : une fausse alerte coûterait plus qu'une absence.", "suite": "R40-2 si le passage du 25/11 a écrit les défauts de livraison ; sinon la file se complète depuis « Reste à faire »." },

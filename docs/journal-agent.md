@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 00:35 UTC — pilote local (Sonnet) : D27, la tranche brésilienne se redate
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 00:10 UTC), posé à 00:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` faisable (R34-2, R35-2 : jeux vides) et toutes les feuilles de « Reste à faire » ont leur ligne : étape = une dette datée, lue dans `/health`.
+- **Fait** (`#565`) : `universe_b3_listed` périmée à 53 j avec un cron en `ok` en 2 s ; chaque passage relit les lignes B3 et redate celles que B3 déclare encore. Lecture réelle : 173 confirmés sur 180.
+- **Relevé** : `cron-exclusions` en échec le 21/11 (OHCHR muette depuis plus de 10 jours, rouge annoncé et voulu par D10) ; `fails_to_deliver` sans ligne, passage attendu le 25/11 05:00 UTC.
+- **Suite** : après le 01/12, vérifier D27 au MCP ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 00:10 UTC — pilote local (Opus) : 12-2 mesurée, non servable
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:49 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, mais aucune ligne `F…` `PRÊT` : back 12-2.

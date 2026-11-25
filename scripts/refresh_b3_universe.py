@@ -18,14 +18,17 @@ coûter une mesure, pas une écriture.
 CE QUE CE SCRIPT ÉCRIT, ET CE QU'IL NE TOUCHE JAMAIS
 ----------------------------------------------------
 Il insère une ligne par orphelin corroboré — un symbole de
-`cvm_financial_metrics` qui n'a AUCUNE ligne dans `universe`. Il n'en met
-**aucune** à jour : `ON CONFLICT (symbol) DO NOTHING`. Une ligne
+`cvm_financial_metrics` qui n'a AUCUNE ligne dans `universe`. L'insertion n'en
+met **aucune** à jour : `ON CONFLICT (symbol) DO NOTHING`. Une ligne
 `provenance='financedatabase'` est **intouchable**, et c'est le test le plus
 important du lot (`tests/test_b3_universe.py`). Un `DO UPDATE` — la forme
 qu'a `refresh_universe`, et qu'on recopie d'instinct — effacerait le `sector`
 GICS, l'`industry` et la catégorie de capitalisation de toute ligne que
 FinanceDatabase rattraperait un jour, pour les remplacer par les `null` que les
 arbitrages A3 et A6 imposent aux lignes B3.
+
+La seule mise à jour (D27) : la colonne `snapshot_date`, sur les lignes
+`b3_listed` que B3 déclare encore. Leur date est celle de la dernière lecture.
 
 LE LEVIER, MESURÉ : PAS L'ANNUAIRE PAGINÉ
 ------------------------------------------
@@ -63,7 +66,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 from sqlalchemy import inspect as sa_inspect
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -163,6 +166,28 @@ async def load_orphans() -> list[dict[str, Any]]:
         sum(1 for o in orphans if o["roe"] is not None),
     )
     return orphans
+
+
+async def load_known() -> list[dict[str, Any]]:
+    """Les lignes B3 déjà écrites, avec leur code CVM : celles à RELIRE.
+
+    Sans elles la tranche n'a plus aucune date neuve dès que les orphelins sont
+    écrits : mesuré le 2026-11-25, passage du 2026-11-01 en `ok` en 2 s,
+    tranche restée au 2026-10-03, `stale: true` sans retour possible.
+    """
+    if engine is None:
+        raise IngestionError("DATABASE_URL absente : ingestion impossible")
+
+    async with engine.connect() as conn:
+        rows = (
+            await conn.execute(
+                select(CvmFinancialMetrics.symbol, CvmFinancialMetrics.cvm_code)
+                .join(Universe, Universe.symbol == CvmFinancialMetrics.symbol)
+                .where(Universe.provenance == PROVENANCE_B3_LISTED)
+                .order_by(CvmFinancialMetrics.symbol)
+            )
+        ).all()
+    return [{"symbol": symbol, "cvm_code": cvm_code} for symbol, cvm_code in rows]
 
 
 # ---------------------------------------------------------------------------
@@ -360,6 +385,22 @@ async def write(rows: list[dict[str, Any]]) -> int:
     return len(rows)
 
 
+async def redate(symbols: list[str], today: date) -> None:
+    """La date de lecture des lignes que B3 déclare encore. **Rien d'autre**,
+    et jamais une ligne d'une autre provenance : la garde de `build_upsert`
+    reste entière."""
+    async with engine.begin() as conn:  # type: ignore[union-attr]
+        for start in range(0, len(symbols), UPSERT_BATCH):
+            await conn.execute(
+                update(Universe)
+                .where(
+                    Universe.symbol.in_(symbols[start : start + UPSERT_BATCH]),
+                    Universe.provenance == PROVENANCE_B3_LISTED,
+                )
+                .values(snapshot_date=today)
+            )
+
+
 async def count_by_provenance() -> dict[str, int]:
     """Le compte de lignes par provenance. Le contrôle AVANT/APRÈS d'une
     ingestion réelle se vérifie par un `count`, jamais sur parole."""
@@ -396,19 +437,37 @@ async def refresh(args: argparse.Namespace) -> int:
         )
 
     orphans = await load_orphans()
-    if not orphans:
-        logger.info(
-            "aucun orphelin : tous les symboles de `cvm_financial_metrics` "
-            "ont déjà une ligne dans `universe`. Rien à faire."
-        )
+    # Colonne `provenance` absente : aucune ligne B3 ne peut exister à relire.
+    missing = await check_columns()
+    known = [] if missing else await load_known()
+    if not orphans and not known:
+        logger.info("aucun orphelin et aucune ligne B3 à relire. Rien à faire.")
         return 0
     if args.limit:
-        orphans = orphans[: args.limit]
-        logger.info("périmètre tronqué à %d orphelins (--limit)", len(orphans))
+        orphans, known = orphans[: args.limit], known[: args.limit]
+        logger.info(
+            "périmètre tronqué à %d orphelins et %d lignes connues (--limit)",
+            len(orphans),
+            len(known),
+        )
 
-    codes = sorted({str(o["cvm_code"]) for o in orphans})
+    codes = sorted({str(o["cvm_code"]) for o in orphans + known})
     details, compteurs_b3 = fetch_details(codes)
     rows, rapport = build_rows(orphans, details, today)
+    confirmes: list[str] = []
+    non_confirmes: list[str] = []
+    for ligne in known:
+        refus = bu.refusal(details.get(str(ligne["cvm_code"])), ligne["symbol"])
+        (confirmes if refus is None else non_confirmes).append(ligne["symbol"])
+    rapport["connues"] = len(known)
+    rapport["connues_confirmees"] = len(confirmes)
+    rapport["connues_non_confirmees"] = non_confirmes
+    if non_confirmes:
+        logger.warning(
+            "%d ligne(s) B3 non relue(s), date inchangée : %s",
+            len(non_confirmes),
+            ", ".join(non_confirmes),
+        )
     rapport["b3"] = compteurs_b3
     rapport["snapshot_date"] = today.isoformat()
     rapport["provenance_ecrite"] = PROVENANCE_B3_LISTED
@@ -419,7 +478,6 @@ async def refresh(args: argparse.Namespace) -> int:
         "universe_b3_listed"
     ]
 
-    missing = await check_columns()
     rapport["colonnes_manquantes"] = missing
     rapport["provenance_avant"] = await count_by_provenance()
 
@@ -457,6 +515,7 @@ async def refresh(args: argparse.Namespace) -> int:
                 + REQUIRED_DDL
             )
         ecrites = await write(rows)
+        await redate(confirmes, today)
         rapport["lignes_inserees_tentees"] = ecrites
         rapport["provenance_apres"] = await count_by_provenance()
         logger.info("%d lignes présentées à l'insertion", ecrites)

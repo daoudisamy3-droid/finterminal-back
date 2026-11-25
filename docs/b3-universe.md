@@ -339,3 +339,26 @@ Le transport borne chaque appel à 30 s, donc 134 appels ne peuvent pas dépasse
 ~4 050 s ; et la latence remesurée à part sur 10 appels donne **0,473 s de
 moyenne, soit 63,4 s extrapolées**. Un chiffre impossible est signalé, pas
 publié.
+
+---
+
+## D27 — la tranche se relit à chaque passage (2026-11-25)
+
+**Mesuré sur la production** (`health`, 2026-11-25 00:11 UTC) :
+`universe_b3_listed` sert `snapshot_date` 2026-10-03, 53 j, `stale: true`
+(seuil 45), alors que le passage du 2026-11-01 est sorti en `ok` en 2 s. Une
+fois les orphelins écrits, le script n'avait plus aucune date neuve à poser :
+`cron-watchdog` restait rouge sans retour possible.
+
+**Correction.** Chaque passage `--apply` relit aussi les lignes `b3_listed` à
+B3 et pose la date du jour sur celles que B3 déclare encore. Cette colonne
+seule, ces lignes seules ; l'insertion reste en `DO NOTHING`. Une ligne non
+relue garde son ancienne date et est nommée dans le journal. B3 muette : aucune
+date ne bouge, la tranche vieillit et l'alarme redevient juste.
+
+**Limite.** `/health` date cette tranche par sa ligne la plus récente : une
+ligne que B3 ne déclare plus reste servie sans que l'alarme la voie.
+
+**Lecture réelle du 2026-11-25** (`GetDetail`, depuis le poste, sans base) sur
+les 180 symboles de `docs/phase0/b3-universe-orphelins.json` : 134 appels en
+71,9 s, 0 fiche vide, 173 confirmés, 7 non déclarés (3 le 2026-10-03).

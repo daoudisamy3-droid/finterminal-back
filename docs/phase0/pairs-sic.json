@@ -1,0 +1,200 @@
+{
+ "lu_le": "2026-11-25T03:20:00Z",
+ "n_sujets_avec_taille": 6,
+ "sujets_sans_taille": [
+  "TTAN",
+  "RIO",
+  "NVO",
+  "VOXR",
+  "NAVN",
+  "MPWR"
+ ],
+ "sujets": [
+  {
+   "symbol": "EOG",
+   "sic": 1311,
+   "ff48": "Oil",
+   "industry": "Oil, Gas & Fuels",
+   "peers_I": 26,
+   "peers_I_S4": 10,
+   "peers_S4": 10,
+   "peers_S3": 10,
+   "peers_F48": 17,
+   "dedup_check_I": {
+    "screener": 26,
+    "ticker_peers": 26
+   },
+   "share_I_sharing_S4": 0.38461538461538464,
+   "s3_le_I": true,
+   "f48_le_I": true,
+   "cascade_level": "sic4"
+  },
+  {
+   "symbol": "TMDX",
+   "sic": 3845,
+   "ff48": "MedEq",
+   "industry": "Medical Devices & Supplies",
+   "peers_I": 49,
+   "peers_I_S4": 5,
+   "peers_S4": 5,
+   "peers_S3": 54,
+   "peers_F48": 57,
+   "dedup_check_I": {
+    "screener": 49,
+    "ticker_peers": 49
+   },
+   "share_I_sharing_S4": 0.10204081632653061,
+   "s3_le_I": false,
+   "f48_le_I": false,
+   "cascade_level": "sic4"
+  },
+  {
+   "symbol": "CRWD",
+   "sic": 7372,
+   "ff48": "BusSv",
+   "industry": "Software",
+   "peers_I": 17,
+   "peers_I_S4": 11,
+   "peers_S4": 12,
+   "peers_S3": 17,
+   "peers_F48": 32,
+   "dedup_check_I": {
+    "screener": 17,
+    "ticker_peers": 17
+   },
+   "share_I_sharing_S4": 0.6470588235294118,
+   "s3_le_I": true,
+   "f48_le_I": false,
+   "cascade_level": "sic4"
+  },
+  {
+   "symbol": "RS",
+   "sic": 5051,
+   "ff48": "Whlsl",
+   "industry": "Mining & Metals",
+   "peers_I": 18,
+   "peers_I_S4": 0,
+   "peers_S4": 0,
+   "peers_S3": 0,
+   "peers_F48": 29,
+   "dedup_check_I": {
+    "screener": 18,
+    "ticker_peers": 18
+   },
+   "share_I_sharing_S4": 0.0,
+   "s3_le_I": true,
+   "f48_le_I": false,
+   "cascade_level": "industry"
+  },
+  {
+   "symbol": "KEX",
+   "sic": 4400,
+   "ff48": "Trans",
+   "industry": "Shipping",
+   "peers_I": 3,
+   "peers_I_S4": 2,
+   "peers_S4": 5,
+   "peers_S3": 5,
+   "peers_F48": 37,
+   "dedup_check_I": {
+    "screener": 3,
+    "ticker_peers": 3
+   },
+   "share_I_sharing_S4": 0.6666666666666666,
+   "s3_le_I": false,
+   "f48_le_I": false,
+   "cascade_level": "sic4"
+  },
+  {
+   "symbol": "ARDX",
+   "sic": 2834,
+   "ff48": "Drugs",
+   "industry": "Biotechnology",
+   "peers_I": 254,
+   "peers_I_S4": 156,
+   "peers_S4": 173,
+   "peers_S3": [
+    245,
+    248
+   ],
+   "peers_F48": 248,
+   "dedup_check_I": {
+    "screener": 254,
+    "ticker_peers": 254
+   },
+   "share_I_sharing_S4": 0.6141732283464567,
+   "s3_le_I": true,
+   "f48_le_I": true,
+   "cascade_level": "sic4"
+  }
+ ],
+ "K1": {
+  "mediane_part_I_partageant_S4": 0.49939430648092065,
+  "seuil": "< 0.5",
+  "passe": true,
+  "parts": {
+   "EOG": 0.38461538461538464,
+   "TMDX": 0.10204081632653061,
+   "CRWD": 0.6470588235294118,
+   "RS": 0.0,
+   "KEX": 0.6666666666666666,
+   "ARDX": 0.6141732283464567
+  }
+ },
+ "K2": {
+  "sujets_S4_au_moins_3": 5,
+  "sur": 6,
+  "passe": true
+ },
+ "K3": {
+  "S3_le_I": 4,
+  "F48_le_I": 2,
+  "sur": 6,
+  "garde_S3": true,
+  "garde_F48": false
+ },
+ "K4": {
+  "sujets_avec_sic_lu": 6,
+  "sur": 12,
+  "seuil": 10,
+  "passe": false,
+  "note": "le SIC des six sujets sans capitalisation n'a pas ete lu : la cascade ne s'y applique pas (ordre historique)"
+ },
+ "cascade": [
+  "sic4",
+  "sic3",
+  "industry"
+ ],
+ "fin_de_cascade": {
+  "sic4": 5,
+  "sic3": 0,
+  "ff48": 0,
+  "industry": 1
+ },
+ "releve_eog_primes": {
+  "pe": {
+   "prime_servie_pct": -29.0,
+   "prime_s4_pct": 3.0,
+   "mediane_s4": 15.609980243567927,
+   "pairs_s4_utilises": 10
+  },
+  "pfcf": {
+   "prime_servie_pct": -14.8,
+   "prime_s4_pct": 90.2,
+   "mediane_s4": 10.712831149216656,
+   "pairs_s4_utilises": 9
+  },
+  "pb": {
+   "prime_servie_pct": -28.9,
+   "prime_s4_pct": 88.1,
+   "mediane_s4": 1.4264647584749093,
+   "pairs_s4_utilises": 10
+  },
+  "ev_ebitda": {
+   "prime_servie_pct": -48.3,
+   "prime_s4_pct": 23.0,
+   "mediane_s4": 6.338123817412092,
+   "pairs_s4_utilises": 6
+  }
+ }
+}

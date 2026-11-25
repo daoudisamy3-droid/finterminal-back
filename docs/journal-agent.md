@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 03:45 UTC — pilote local (Opus) : D30-0, les pairs d'EOG relus par code SIC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:18 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D30 (aucune `F…`).
+- **Mesuré** (protocole `a4fb0d5` avant lecture, `#572`) : 12 titres suivis cotés aux US, **6 sans capitalisation** (pairs déjà alphabétiques). Sur les 6 autres : K1 49,9 % (passe de 0,1 pt), K2 5/6, FF48 plus large que l'industrie chez 4/6 (sort), K4 6/12 (non lu).
+- **Relevé EOG** contre ses 10 producteurs SIC 1311 : EV/EBITDA −48,3 % → **+23,0 %** ; les quatre primes changent de signe.
+- **Décidé** : D30-1 `PRÊT`, cascade SIC 4 → SIC 3 → industrie, niveau servi dans `selection`. RS non corrigé (aucun pair de son SIC dans sa bande). Piège pour D30-1 : SIC 4400 seul fait entrer Carnival chez KEX.
+- **Constaté** : `screener_options` n'énumère pas les codes SIC à 4 chiffres ; chaque appel `screener` coûte ~4 Ko de note fixe même à `limit=1`.
+- **Suite** : D30-1 en Opus ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 03:10 UTC — pilote local (Sonnet) : la file complétée, D30 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:03 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`. `fails_to_deliver` attend son passage de 05:00 UTC.

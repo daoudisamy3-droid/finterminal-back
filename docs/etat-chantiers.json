@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-25 03:20 UTC",
-      "reveil_precedent": "D29-1 : Exxon, Digimarc et Expro lus sous l'entité qui dépose dans l'ingestion de découverte (#570)",
-      "reveil_prochain": "R40-2 dès que ticker_fails_to_deliver sert un jeu (passage du 25/11 05:00 UTC) ; sinon compléter la file depuis « Reste à faire ».",
+      "mis_a_jour": "2026-11-25 03:10 UTC",
+      "reveil_precedent": "file complétée : D30, les concurrents comparés à EOG ne font pas le même métier",
+      "reveil_prochain": "D30-0 (mesure des pairs, en Opus) ; R40-2 dès que ticker_fails_to_deliver sert un jeu (passage du 25/11 05:00 UTC).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -372,9 +372,11 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." },
     { "ref": "D27", "type": "dette", "titre": "la liste brésilienne se revérifie à chaque passage mensuel", "etat": "LIVRÉ", "pr": "#565", "note": "Périmée à 53 j le 2026-11-25 malgré un cron en ok. À vérifier au MCP health après le passage du 2026-12-01 02:00 UTC." },
     { "ref": "D28", "type": "dette", "titre": "XOM n'a aucun ratio dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#568", "note": "Phase 0 sur l'archive du 23/11 : 946 sociétés sans comptes annuels sous leur numéro SEC, 3 retrouvent les leurs par la règle déjà servie dans la fiche (Exxon, Digimarc, Expro). L'ingestion la suit ; à lancer en production par Daoudi : python -m scripts.scheduled_refresh --job quarterly_bulk." },
-    { "ref": "D29", "type": "dette", "titre": "Piotroski, Altman et SIC de XOM restent vides dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#570", "note": "Code livré (D29-1) : Exxon gagne dans le filtre d'actions un Piotroski de 4, sa dette (43,5 Md$), son secteur SEC (2911) et une capitalisation (~645 Md$) ; Digimarc et Expro gagnent leurs scores, la capitalisation de Digimarc reste vide (26 % d'actions de plus que son dernier bilan). Visible après la mise à jour trimestrielle lancée par Daoudi depuis son poste, puis l'étape cours avec l'archive." }
+    { "ref": "D29", "type": "dette", "titre": "Piotroski, Altman et SIC de XOM restent vides dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#570", "note": "Code livré (D29-1) : Exxon gagne dans le filtre d'actions un Piotroski de 4, sa dette (43,5 Md$), son secteur SEC (2911) et une capitalisation (~645 Md$) ; Digimarc et Expro gagnent leurs scores, la capitalisation de Digimarc reste vide (26 % d'actions de plus que son dernier bilan). Visible après la mise à jour trimestrielle lancée par Daoudi depuis son poste, puis l'étape cours avec l'archive." },
+    { "ref": "D30", "type": "dette", "titre": "les « concurrents » d'EOG sont surtout des pipelines et des raffineurs", "etat": "PRÊT", "pr": "—", "note": "Mesuré au MCP le 2026-11-25 : un seul producteur de pétrole parmi les dix pairs d'EOG, alors que le filtre en compte dix de taille comparable ; décote EV/EBITDA affichée -48,3 %. RS est comparé à des mineurs d'or. Phase 0 d'abord." }
   ],
   "journal": [
+    { "date": "2026-11-25 03:10 UTC", "etape": "Pilote local (Sonnet) : la file complétée — les comparaisons avec les concurrents mélangent des métiers", "resultat": "Plus aucune ligne prête ; une limite notée pendant les livraisons a été revérifiée et reste vraie : sur dix sociétés comparées à EOG, une seule produit du pétrole comme EOG. Elle devient la dette D30, prête.", "suite": "D30 : mesurer d'abord ce qu'un tri par métier plus fin retirerait, puis corriger." },
     { "date": "2026-11-25 03:20 UTC", "etape": "Pilote local (Opus) : Exxon retrouve ses scores, son secteur et sa taille dans le filtre d'actions", "resultat": "L'ingestion des colonnes de découverte lit désormais les comptes sous l'ancien numéro SEC d'Exxon, Digimarc et Expro ; rejouée sur les vraies données, elle rend exactement les valeurs mesurées au réveil précédent. PR #570 ouverte.", "suite": "Daoudi lance la mise à jour trimestrielle puis l'étape cours depuis son poste ; R40-2 dès que les défauts de livraison sont servis." },
     { "date": "2026-11-25 02:35 UTC", "etape": "Pilote local (Opus) : les colonnes de découverte d'Exxon mesurées sous ses deux numéros SEC", "resultat": "Sous l'ancien numéro, Exxon retrouve un Piotroski (4), sa dette, son secteur SEC et une capitalisation calculable ; la nouvelle holding n'a aucun compte annuel. Digimarc et Expro gagnent leurs scores ; la capitalisation de Digimarc reste vide, sa base d'actions a bougé de 26 %. PR #569 ouverte.", "suite": "D29-1 : appliquer ces décisions dans l'ingestion de découverte." },
     { "date": "2026-11-25 02:20 UTC", "etape": "Pilote local (Opus) : Exxon retrouve ses ratios dans le filtre d'actions", "resultat": "Exxon a changé de structure juridique : son nouveau numéro à la SEC n'a aucun compte annuel. Sur 946 sociétés dans ce cas, 3 retrouvent leurs comptes sous l'ancien numéro, avec une preuve stricte (230 chiffres identiques, aucun contradictoire pour Exxon). PR #568 ouverte.", "suite": "Daoudi lance la mise à jour trimestrielle des ratios depuis son poste ; D29 ensuite (scores et secteur d'Exxon)." },

@@ -102,4 +102,81 @@ Décision :
 
 ## 5. Résultats
 
-(à remplir après la lecture)
+Lecture au MCP le 2026-11-25 entre 03:15 et 03:25 UTC, transcrite dans
+`pairs-sic-gel.json` ; `python -m scripts.measure_pairs_sic` (code de sortie
+0) écrit `pairs-sic.json`.
+
+**Six sujets sur douze n'ont pas de capitalisation** (`TTAN`, `NAVN`, `RIO`,
+`NVO`, `VOXR` en `share_count_unavailable`, `MPWR` en
+`share_basis_unverified`) : leurs pairs sont déjà servis à l'ordre
+alphabétique, la cascade ne les touche pas. Les critères portent donc sur
+**six sujets** : `EOG, TMDX, CRWD, RS, KEX, ARDX`.
+
+Pairs dans la bande ×10 (sujet retiré) :
+
+| sujet | SIC | FF48 | I | I∩S4 | S4 | S3 | F48 | part de I au même S4 | fin de cascade |
+|---|---|---|---|---|---|---|---|---|---|
+| EOG | 1311 | Oil | 26 | 10 | 10 | 10 | 17 | 38,5 % | S4 |
+| TMDX | 3845 | MedEq | 49 | 5 | 5 | 54 | 57 | 10,2 % | S4 |
+| CRWD | 7372 | BusSv | 17 | 11 | 12 | 17 | 32 | 64,7 % | S4 |
+| RS | 5051 | Whlsl | 18 | 0 | 0 | 0 | 29 | 0 % | I |
+| KEX | 4400 | Trans | 3 | 2 | 5 | 5 | 37 | 66,7 % | S4 |
+| ARDX | 2834 | Drugs | 254 | 156 | 173 | 245 à 248 | 248 | 61,4 % | S4 |
+
+Contrôle de la déduplication : l'effectif I du screener (sujet retiré) est
+**égal** à `candidates_within_band` de `ticker_peers` sur les six sujets — aucune
+double classe d'actions dans ces bandes.
+
+| | mesuré | seuil | |
+|---|---|---|---|
+| K1 | médiane **49,9 %** (0 ; 10,2 ; 38,5 ; 61,4 ; 64,7 ; 66,7) | < 50 % | passe, **de 0,1 point** |
+| K2 | **5 sur 6** gardent au moins trois pairs au S4 (RS n'en a aucun) | ≥ 3 | passe |
+| K3 | S3 ≤ I : **4 sur 6** (TMDX et KEX plus larges) ; F48 ≤ I : **2 sur 6** | ≥ 3 par niveau | S3 garde, **F48 sort** |
+| K4 | SIC lu pour **6 sujets sur 12** | ≥ 10 | **échoue** |
+
+**Décision (§4, appliquée)** : K1 et K2 passent → **D30-1 `PRÊT`**. K3 retire
+F48 → la cascade est **S4 → S3 → I**. K4 échoue → tout sujet sans `sic`
+reste sur I, et `selection` le dit. Sur les six sujets : cinq finissent au S4,
+RS reste sur I (aucun négociant en métaux de sa taille, ses pairs restent des
+mineurs d'or et d'argent : **le défaut de RS n'est pas corrigé par cette
+règle**, il se dit).
+
+**K1 passe de 0,1 point, et il faut le lire tel quel** : un sujet de plus
+dans le panel pouvait le faire tomber. Ce qui le rend net malgré tout est le
+relevé d'EOG ci-dessous, où l'écart n'est pas de 0,1 point.
+
+**Écarts au protocole, dits ici et non réécrits en §2** :
+
+- `screener_options` n'énumère pas les codes à 4 chiffres (il donne les
+  divisions et les industries FF48). S3 a été lu en interrogeant chaque code
+  du groupe un à un : les codes du manuel SIC 1987 plus le code en `0` que la
+  SEC emploie (`1310`, `3840`, `7370`, `5050`). Deux codes du groupe 283 n'ont
+  pas été lus (`2830`, `2833`) ; S3 d'ARDX est alors borné par F48 (`Drugs`
+  contient tout le groupe 283), d'où « 245 à 248 ». Le verdict de K3 n'en
+  dépend pas : 248 ≤ 254.
+- K4 n'a pas lu le SIC des six sujets sans capitalisation : rien ne le rend
+  à bas prix au MCP. Il échoue donc sur ce qui n'a pas été lu, pas sur un SIC
+  absent ; la conséquence prévue (I pour un sujet sans `sic`) s'applique de
+  toute façon.
+
+**Relevé EOG — les quatre primes contre les dix pairs du S4** (`OXY, FANG,
+DVN, EQT, EXE, PR, OVV, APA, RRC, AR`, multiples servis par
+`ticker_relative_valuation` sur chacun, médiane par `peer_comparison` du
+dépôt) :
+
+| multiple | servi aujourd'hui | contre le S4 | pairs utilisés |
+|---|---|---|---|
+| EV/EBITDA | **−48,3 %** | **+23,0 %** | 6 |
+| P/E | −29,0 % | +3,0 % | 10 |
+| P/B | −28,9 % | +88,1 % | 10 |
+| P/FCF | −14,8 % | +90,2 % | 9 |
+
+Les quatre changent de signe. Ce que le terminal sert aujourd'hui sur EOG —
+« décote de près de moitié » — vient des multiples de transporteurs et de
+raffineurs, pas d'une valeur relative à ses semblables.
+
+**Relevé pour D30-1, sans critère** : S4 seul (sans l'industrie) fait entrer
+chez KEX **Carnival** (`CCL`, SIC 4400 « transport par eau », croisières) à
+côté des armateurs ; chez CRWD, S4 ajoute un pair hors « Software ». Le SIC
+n'est pas plus pur partout, il l'est là où l'industrie mêle des métiers.
+

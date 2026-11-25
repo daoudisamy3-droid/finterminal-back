@@ -35,11 +35,15 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.config import SEC_EDGAR_USER_AGENT, SEC_RATE_LIMIT_PER_SEC  # noqa: E402
+from app.config import (  # noqa: E402
+    SEC_EDGAR_SEARCH_URL,
+    SEC_EDGAR_USER_AGENT,
+    SEC_RATE_LIMIT_PER_SEC,
+)
 from app.db.database import Base, engine  # noqa: E402
 from app.db.models import FinancialMetrics, Universe  # noqa: E402
 from app.models.universe import WHITELIST_MIC_US  # noqa: E402
-from app.services import financial_metrics, xbrl_facts  # noqa: E402
+from app.services import cik_resolution, financial_metrics, xbrl_facts  # noqa: E402
 from app.services.rate_limiter import RateLimiter  # noqa: E402
 
 logger = logging.getLogger("refresh_bulk_facts")
@@ -160,17 +164,38 @@ async def load_scope(ticker_to_cik: dict[str, int]) -> list[tuple[str, int]]:
     return sorted(scope)
 
 
+def _row(
+    symbol: str,
+    cik: int,
+    metrics: dict[str, Any],
+    source_snapshot: date | None,
+    today: date,
+) -> dict[str, Any]:
+    period_end = metrics.pop("fiscal_period_end", None)
+    return {
+        "symbol": symbol,
+        "cik": cik,
+        **metrics,
+        "fiscal_period_end": _as_date(period_end),
+        "source_snapshot": source_snapshot,
+        "snapshot_date": today,
+    }
+
+
 def build_rows(
     archive: Path,
     scope: list[tuple[str, int]],
     source_snapshot: date | None,
     today: date,
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
+) -> tuple[list[dict[str, Any]], dict[str, int], list[tuple[str, int]]]:
     """Parcourt l'archive et calcule une ligne par émetteur du périmètre.
 
     Robustesse hors échantillon : un émetteur illisible est **compté et loggé**,
     jamais bloquant. Sur les milliers d'émetteurs qu'on ne peut pas tester un à
     un, c'est la seule garantie tenable — le script doit finir.
+
+    Rend aussi les émetteurs du cas C (une taxonomie, aucune série annuelle) :
+    ceux dont `resolve_predecessors` peut chercher l'entité qui dépose.
     """
     counters = {
         "scope": len(scope),
@@ -193,8 +218,16 @@ def build_rows(
         "sans_ratio": 0,
         "equity_non_positive": 0,
         "illisibles": 0,
+        # D28 : le cas C relu sur l'entité qui dépose (`resolve_predecessors`).
+        # `sans_fait_exploitable` reste le compte AVANT résolution ;
+        # `avec_ratio` / `sans_ratio` sont recomptés après.
+        "predecesseur_substitue": 0,
+        "predecesseur_refuse": 0,
+        "predecesseur_aucun_candidat": 0,
+        "index_injoignable": 0,
     }
     rows: list[dict[str, Any]] = []
+    empties: list[tuple[str, int]] = []
 
     with zipfile.ZipFile(archive) as zf:
         available = set(zf.namelist())
@@ -228,6 +261,8 @@ def build_rows(
                 counters["devise_non_usd"] += 1
             if (fundamentals.get("coverage") or {}).get("concepts_with_data") == 0:
                 counters["sans_fait_exploitable"] += 1
+                if fundamentals.get("taxonomy") is not None:
+                    empties.append((symbol, cik))
 
             if financial_metrics.has_any_metric(metrics):
                 counters["avec_ratio"] += 1
@@ -238,18 +273,151 @@ def build_rows(
             if equity is not None and equity <= 0:
                 counters["equity_non_positive"] += 1
 
-            period_end = metrics.pop("fiscal_period_end", None)
-            rows.append(
-                {
-                    "symbol": symbol,
-                    "cik": cik,
-                    **metrics,
-                    "fiscal_period_end": _as_date(period_end),
-                    "source_snapshot": source_snapshot,
-                    "snapshot_date": today,
-                }
+            rows.append(_row(symbol, cik, metrics, source_snapshot, today))
+    return rows, counters, empties
+
+
+async def fetch_annual_filers(
+    symbols: list[str],
+) -> dict[str, list[dict[str, Any]] | None]:
+    """Agrégat `entity_filter` de l'index full-text, un appel par ticker du cas C.
+
+    Même requête que `EDGARService._annual_filers_named_by_sec`. `None` dit
+    « index injoignable » et n'est PAS une liste vide : l'un se compte en
+    `index_injoignable`, l'autre en `predecesseur_aucun_candidat`.
+    """
+    if not symbols:
+        return {}
+    out = await _fetch_annual_filers_once(symbols)
+    # Seconde passe sur les seuls ratés : mesuré en Phase 0, SPME a échoué
+    # trois fois de suite puis répondu 200 une minute plus tard.
+    failed = [symbol for symbol, buckets in out.items() if buckets is None]
+    if failed:
+        await asyncio.sleep(RETRY_PAUSE_S)
+        out.update(await _fetch_annual_filers_once(failed))
+    return out
+
+
+RETRY_PAUSE_S = 30.0
+
+
+async def _fetch_annual_filers_once(
+    symbols: list[str],
+) -> dict[str, list[dict[str, Any]] | None]:
+    agent = _user_agent()
+    out: dict[str, list[dict[str, Any]] | None] = {}
+    async with httpx.AsyncClient(
+        headers={"User-Agent": agent}, timeout=60.0
+    ) as client:
+        for symbol in symbols:
+            await LIMITER.acquire()
+            try:
+                response = await client.get(
+                    SEC_EDGAR_SEARCH_URL,
+                    params={
+                        "entityName": symbol.upper(),
+                        "forms": ",".join(cik_resolution.ANNUAL_SEARCH_FORMS),
+                    },
+                )
+                data = response.json() if response.status_code == 200 else None
+            except (httpx.HTTPError, ValueError) as exc:
+                logger.warning("index full-text %s injoignable : %s", symbol, exc)
+                data = None
+            if not isinstance(data, dict):
+                out[symbol] = None
+                continue
+            entity_filter = (data.get("aggregations") or {}).get("entity_filter") or {}
+            out[symbol] = list(entity_filter.get("buckets") or [])
+    return out
+
+
+def resolve_predecessors(
+    archive: Path,
+    empties: list[tuple[str, int]],
+    filers: dict[str, list[dict[str, Any]] | None],
+    source_snapshot: date | None,
+    today: date,
+    counters: dict[str, int],
+) -> dict[str, dict[str, Any]]:
+    """Lignes recalculées sur l'entité qui dépose les comptes annuels (D28).
+
+    La règle n'est pas neuve : c'est celle de `/fundamentals/long`
+    (`docs/cik-entite-vide.md`, `EDGARService._resolve_reporting_cik_uncached`)
+    — ticker EXACT attaché par l'index de la SEC, zéro contradiction sur les
+    faits communs, dix montants > 1 M$ concordants, une série annuelle, un
+    SEUL candidat retenu. Les faits viennent ici de l'archive, pas du réseau.
+    Mesuré sur l'archive du 2026-11-23 : `docs/phase0/bulk-predecesseur.md`.
+
+    La ligne garde le CIK de la TABLE : `refresh_discovery_metrics` joint ses
+    quatre étapes sur cette colonne, et deux d'entre elles (actions de la page
+    de garde, achats d'initiés) lisent à raison ce que dépose la holding.
+    """
+    resolved: dict[str, dict[str, Any]] = {}
+    with zipfile.ZipFile(archive) as zf:
+        available = set(zf.namelist())
+        for symbol, cik in empties:
+            buckets = filers.get(symbol)
+            if buckets is None:
+                counters["index_injoignable"] += 1
+                continue
+            candidates = cik_resolution.candidates_from_entity_filter(
+                buckets, symbol, f"{cik:010d}"
             )
-    return rows, counters
+            if not candidates:
+                counters["predecesseur_aucun_candidat"] += 1
+                continue
+            mapped_index = cik_resolution.latest_fact_index(
+                json.loads(zf.read(f"CIK{cik:010d}.json"))
+            )
+            accepted: list[tuple[str, dict[str, Any]]] = []
+            for candidate in candidates[: cik_resolution.MAX_CANDIDATES]:
+                name = f"CIK{candidate['cik']}.json"
+                if name not in available:
+                    continue
+                facts = json.loads(zf.read(name))
+                evidence = cik_resolution.crosscheck(
+                    mapped_index, cik_resolution.latest_fact_index(facts)
+                )
+                if not evidence["passes"]:
+                    continue
+                fundamentals = xbrl_facts.extract_fundamentals(facts)
+                if fundamentals["coverage"]["concepts_with_data"] == 0:
+                    continue
+                accepted.append((candidate["cik"], fundamentals))
+            # Deux candidats défendables : une ambiguïté, pas un choix.
+            if len(accepted) != 1:
+                counters["predecesseur_refuse"] += 1
+                continue
+            reporting_cik, fundamentals = accepted[0]
+            metrics = financial_metrics.compute_metrics(fundamentals)
+            counters["predecesseur_substitue"] += 1
+            logger.info(
+                "%s : comptes annuels lus sous CIK %s (CIK de la table %d)",
+                symbol, reporting_cik, cik,
+            )
+            resolved[symbol] = _row(symbol, cik, metrics, source_snapshot, today)
+    return resolved
+
+
+def apply_resolved(
+    rows: list[dict[str, Any]],
+    resolved: dict[str, dict[str, Any]],
+    counters: dict[str, int],
+) -> list[dict[str, Any]]:
+    """Remplace les lignes résolues et recompte `avec_ratio` / `sans_ratio`."""
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        new = resolved.get(row["symbol"])
+        if new is None:
+            out.append(row)
+            continue
+        before = financial_metrics.has_any_metric(row)
+        after = financial_metrics.has_any_metric(new)
+        if after and not before:
+            counters["avec_ratio"] += 1
+            counters["sans_ratio"] -= 1
+        out.append(new)
+    return out
 
 
 def _as_date(value: Any) -> date | None:
@@ -311,8 +479,14 @@ async def refresh(archive_path: Path | None, limit: int | None, keep_zip: bool) 
         downloaded = True
 
     t_parse = time.monotonic()
-    rows, counters = build_rows(archive, scope, source_snapshot, today)
+    rows, counters, empties = build_rows(archive, scope, source_snapshot, today)
     logger.info("parse : %d lignes en %.0f s", len(rows), time.monotonic() - t_parse)
+
+    filers = await fetch_annual_filers([symbol for symbol, _ in empties])
+    resolved = resolve_predecessors(
+        archive, empties, filers, source_snapshot, today, counters
+    )
+    rows = apply_resolved(rows, resolved, counters)
 
     if not rows:
         raise IngestionError("aucune ligne calculée")

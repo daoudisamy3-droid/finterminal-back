@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 03:10 UTC — pilote local (Sonnet) : la file complétée, D30 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:03 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`. `fails_to_deliver` attend son passage de 05:00 UTC.
+- **Étape** : compléter la file depuis « Constaté pendant les livraisons ». **D30** : au MCP, un seul producteur parmi les dix pairs d'EOG (dix E&P de taille comparable existent en SIC 1311) ; `RS` comparé à des mineurs d'or.
+- **Non retenus** : unité de capitalisation (le screener monde sert `market_cap_unit`) ; `AIXA`/`AIXA.DE` (déjà regroupées par ISIN au risque) ; réveil à froid et taux d'échec (non mesurables d'ici).
+- **Suite** : D30-0 en Opus ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 03:20 UTC — pilote local (Opus) : D29-1, la découverte lit l'entité qui dépose
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:44 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D29-1.

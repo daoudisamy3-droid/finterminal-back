@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 03:20 UTC — pilote local (Opus) : D29-1, la découverte lit l'entité qui dépose
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:44 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D29-1.
+- **Fait** (`#570`) : les quatre décisions de D29-0 dans `refresh_discovery_metrics` ; l'entité qui dépose est retrouvée une fois par passage par la fonction de `refresh_bulk_facts` (extraite, pas copiée). `quarterly_bulk` passe à 2 étapes (`--stage` répétable) pour ne pas refaire trois fois le parse et les 946 appels à l'index.
+- **Vérifié** : rejeu sur l'archive du 23/11, index SEC lu en direct : prédécesseurs, scores, statuts de capitalisation et SIC identiques aux gels de D29-0.
+- **À Daoudi** : `python -m scripts.scheduled_refresh --job quarterly_bulk` puis `python -m scripts.refresh_discovery_metrics --stage market --archive companyfacts.zip` depuis le poste ; relire `screener(sic=2911)`.
+- **Suite** : R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu ; sinon compléter la file.
+
 ## 2026-11-25 02:35 UTC — pilote local (Opus) : D29-0, la découverte relue sous les deux CIK
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D29.

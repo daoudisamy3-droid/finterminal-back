@@ -313,11 +313,21 @@ def test_what_is_NOT_scheduled_is_NAMED_and_not_merely_absent():
     assert "non reconstructible" in NOT_SCHEDULED["transactions_backup"]
 
 
-def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_four_steps():
-    """1,4 Go par étape feraient 5,6 Go pour le même résultat."""
+def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_four_stages():
+    """1,4 Go par étape feraient 5,6 Go pour le même résultat.
+
+    D29-1 : les trois étapes de découverte passent dans UN process avec
+    l'archive, pour ne retrouver qu'une fois l'entité qui dépose de XOM,
+    DMRC et XPRO (un parse du périmètre et 946 appels à l'index SEC).
+    """
     job = JOBS["quarterly_bulk"]
     assert job.steps[0] == ("scripts.refresh_bulk_facts", "--keep-zip")
-    assert len(job.steps) == 4
+    assert len(job.steps) == 2
+    discovery = job.steps[1]
+    assert discovery[0] == "scripts.refresh_discovery_metrics"
+    assert [discovery[i + 1] for i, a in enumerate(discovery) if a == "--stage"] == [
+        "bulk", "classification", "insiders"]
+    assert discovery[-2:] == ("--archive", "companyfacts.zip")
     assert job.where == "workstation"
     assert job.cron is None
 

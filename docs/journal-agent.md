@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 02:45 UTC — pilote local (Opus) : D29-0, la découverte relue sous les deux CIK
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D29.
+- **Mesuré** (protocole `86083d0` avant lecture, 87 s) : chaque étape de `refresh_discovery_metrics` rejouée sous la holding et sous l'entité qui dépose, pour XOM, DMRC, XPRO. Quatrième colonne trouvée : la capitalisation de XOM est `null` aussi.
+- **Décidé** : scores lus sous D (les trois) ; forme du dépôt empruntée à D dans la bande [0,9 ; 1,1] (XOM, XPRO ; DMRC 1,264 reste `null`) ; SIC de D si la holding n'en a pas (XOM seul) ; initiés unis, sans effet aujourd'hui.
+- **Relevé** : Form 345 `2026q2` et `2026q3` non publiés au 2026-11-25.
+- **Suite** : D29-1 (le code) en Opus ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu.
+
 ## 2026-11-25 02:20 UTC — pilote local (Opus) : D28, l'ingestion des ratios relit le cas C
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:17 UTC (rafraîchi à 02:06). Aucune PR ouverte, aucun ticket `arbitrage`. Alternance → front, aucune ligne `F…` `PRÊT` : D28.

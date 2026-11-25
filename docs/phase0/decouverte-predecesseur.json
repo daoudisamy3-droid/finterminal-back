@@ -1,0 +1,337 @@
+{
+ "measured_at": "2026-11-25T02:29:58Z",
+ "archive": "companyfacts.zip",
+ "archive_bytes": 1428910853,
+ "frames_ciks": 5106,
+ "fsds_quarters_read": [
+  "2026q1",
+  "2026q2",
+  "2026q3"
+ ],
+ "fsds_quarters_unpublished": [
+  "2026q4"
+ ],
+ "insider_quarter": "2026q1",
+ "insider_quarters_unpublished": [
+  "2026q4",
+  "2026q3",
+  "2026q2"
+ ],
+ "insider_window": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "tickers": [
+  {
+   "symbol": "DMRC",
+   "T": {
+    "bulk": {
+     "piotroski": null,
+     "piotroski_criteria_evaluated": null,
+     "altman_z2": null,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": null
+    },
+    "market": {
+     "cover_page": {
+      "val": 27688181,
+      "end": "2026-11-06",
+      "frame": "CY2026Q3I"
+     },
+     "archive_share_form": null,
+     "latest_shares_end": null,
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 27688181.0,
+     "market_cap_status": "share_basis_unverified",
+     "market_cap": null
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": 7373,
+      "2026q2": null,
+      "2026q1": null
+     },
+     "union": {
+      "sic": 7373,
+      "sic_division": "I",
+      "sic_description": "Services",
+      "country_incorporation": "US"
+     }
+    },
+    "insiders": {
+     "filings_as_issuer": 0,
+     "buyers": 0
+    }
+   },
+   "D": {
+    "bulk": {
+     "piotroski": 2.0,
+     "piotroski_criteria_evaluated": 7,
+     "altman_z2": -22.862889858947273,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": null
+    },
+    "market": {
+     "cover_page": {
+      "val": 22093287,
+      "end": "2026-03-06",
+      "frame": "CY2026Q1I"
+     },
+     "archive_share_form": "10-K",
+     "latest_shares_end": {
+      "value": 21901000.0,
+      "end": "2025-12-31",
+      "form": "10-K"
+     },
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 22093287.0,
+     "market_cap_status": "computed",
+     "market_cap": 113338564.83837605
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": null,
+      "2026q2": 7373,
+      "2026q1": 7373
+     },
+     "union": {
+      "sic": 7373,
+      "sic_division": "I",
+      "sic_description": "Services",
+      "country_incorporation": "US"
+     }
+    },
+    "insiders": {
+     "filings_as_issuer": 11,
+     "buyers": 0
+    }
+   },
+   "decisions": {
+    "bulk": {
+     "piotroski": "lire_D",
+     "altman_z2": "lire_D",
+     "roic": "rien_a_changer",
+     "beneish_m": "rien_a_changer",
+     "total_debt": "rien_a_changer"
+    },
+    "classification": "T_a_raison",
+    "insiders": "lire_D",
+    "market": {
+     "T_status": "share_basis_unverified",
+     "D_form": "10-K",
+     "ratio_cover_T_over_end_D": 1.2642427743025433,
+     "in_band": false,
+     "decision": "rien_a_changer"
+    }
+   }
+  },
+  {
+   "symbol": "XOM",
+   "T": {
+    "bulk": {
+     "piotroski": null,
+     "piotroski_criteria_evaluated": null,
+     "altman_z2": null,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": null
+    },
+    "market": {
+     "cover_page": {
+      "val": 4079222444,
+      "end": "2026-09-30",
+      "frame": "CY2026Q3I"
+     },
+     "archive_share_form": null,
+     "latest_shares_end": null,
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 4079222444.0,
+     "market_cap_status": "share_basis_unverified",
+     "market_cap": null
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": null,
+      "2026q2": null,
+      "2026q1": null
+     },
+     "union": null
+    },
+    "insiders": {
+     "filings_as_issuer": 0,
+     "buyers": 0
+    }
+   },
+   "D": {
+    "bulk": {
+     "piotroski": 4.0,
+     "piotroski_criteria_evaluated": 7,
+     "altman_z2": null,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": 43537000000.0
+    },
+    "market": {
+     "cover_page": {
+      "val": 4144947162,
+      "end": "2026-03-31",
+      "frame": "CY2026Q1I"
+     },
+     "archive_share_form": "10-K",
+     "latest_shares_end": {
+      "value": 4179000000.0,
+      "end": "2025-12-31",
+      "form": "10-K"
+     },
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 4144947162.0,
+     "market_cap_status": "computed",
+     "market_cap": 655854971734.1351
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": 2911,
+      "2026q2": 2911,
+      "2026q1": 2911
+     },
+     "union": {
+      "sic": 2911,
+      "sic_division": "D",
+      "sic_description": "Industrie manufacturière",
+      "country_incorporation": "US"
+     }
+    },
+    "insiders": {
+     "filings_as_issuer": 19,
+     "buyers": 0
+    }
+   },
+   "decisions": {
+    "bulk": {
+     "piotroski": "lire_D",
+     "altman_z2": "rien_a_changer",
+     "roic": "rien_a_changer",
+     "beneish_m": "rien_a_changer",
+     "total_debt": "lire_D"
+    },
+    "classification": "lire_D",
+    "insiders": "lire_D",
+    "market": {
+     "T_status": "share_basis_unverified",
+     "D_form": "10-K",
+     "ratio_cover_T_over_end_D": 0.9761240593443408,
+     "in_band": true,
+     "decision": "lire_forme_D"
+    }
+   }
+  },
+  {
+   "symbol": "XPRO",
+   "T": {
+    "bulk": {
+     "piotroski": null,
+     "piotroski_criteria_evaluated": null,
+     "altman_z2": null,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": null
+    },
+    "market": {
+     "cover_page": {
+      "val": 111793099,
+      "end": "2026-10-27",
+      "frame": "CY2026Q3I"
+     },
+     "archive_share_form": null,
+     "latest_shares_end": null,
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 111793099.0,
+     "market_cap_status": "share_basis_unverified",
+     "market_cap": null
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": 1389,
+      "2026q2": null,
+      "2026q1": null
+     },
+     "union": {
+      "sic": 1389,
+      "sic_division": "B",
+      "sic_description": "Industries extractives",
+      "country_incorporation": "KY"
+     }
+    },
+    "insiders": {
+     "filings_as_issuer": 0,
+     "buyers": 0
+    }
+   },
+   "D": {
+    "bulk": {
+     "piotroski": 5.0,
+     "piotroski_criteria_evaluated": 7,
+     "altman_z2": 3.276184624023802,
+     "roic": null,
+     "beneish_m": null,
+     "total_debt": 79065000.0
+    },
+    "market": {
+     "cover_page": {
+      "val": 113395283,
+      "end": "2026-04-28",
+      "frame": "CY2026Q1I"
+     },
+     "archive_share_form": "10-K",
+     "latest_shares_end": {
+      "value": 116295090.0,
+      "end": "2024-12-31",
+      "form": "10-K"
+     },
+     "shares_basis": "dei_cover_page",
+     "shares_outstanding": 113395283.0,
+     "market_cap_status": "computed",
+     "market_cap": 1348269953.8011808
+    },
+    "classification": {
+     "per_quarter": {
+      "2026q3": null,
+      "2026q2": 1389,
+      "2026q1": 1389
+     },
+     "union": {
+      "sic": 1389,
+      "sic_division": "B",
+      "sic_description": "Industries extractives",
+      "country_incorporation": "NL"
+     }
+    },
+    "insiders": {
+     "filings_as_issuer": 14,
+     "buyers": 0
+    }
+   },
+   "decisions": {
+    "bulk": {
+     "piotroski": "lire_D",
+     "altman_z2": "lire_D",
+     "roic": "rien_a_changer",
+     "beneish_m": "rien_a_changer",
+     "total_debt": "lire_D"
+    },
+    "classification": "T_a_raison",
+    "insiders": "lire_D",
+    "market": {
+     "T_status": "share_basis_unverified",
+     "D_form": "10-K",
+     "ratio_cover_T_over_end_D": 0.9612882108780345,
+     "in_band": true,
+     "decision": "lire_forme_D"
+    }
+   }
+  }
+ ],
+ "seconds": 87
+}

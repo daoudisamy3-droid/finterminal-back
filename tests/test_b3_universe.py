@@ -711,3 +711,103 @@ def test_the_b3_age_ignores_the_financedatabase_lines_ON_A_REAL_ENGINE():
     sans_filtre, avec_filtre = asyncio.run(scenario())
     assert sans_filtre == date(2026, 10, 3)  # l'amont masque la tranche B3
     assert avec_filtre == date(2026, 8, 1)  # le filtre la rend visible
+
+
+# ---------------------------------------------------------------------------
+# D27 — une ligne B3 déjà écrite se RELIT, sinon la tranche vieillit toujours
+# ---------------------------------------------------------------------------
+
+
+def _run_refresh_on_a_real_engine(monkeypatch, argv, details):
+    """`main()` sur un moteur réel : deux lignes B3 et une FinanceDatabase du
+    2026-10-03, toutes dans `cvm_financial_metrics` — donc AUCUN orphelin,
+    l'état de la production depuis la première ingestion."""
+    import asyncio
+
+    from sqlalchemy import select
+    from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import StaticPool
+
+    from app.db.models import CvmFinancialMetrics
+    from scripts import refresh_b3_universe as script
+
+    engine = create_async_engine("sqlite+aiosqlite://", poolclass=StaticPool)
+    cvm = {"AESO3.SA": 26174, "AZUL99.SA": 24112, "BIOM3.SA": 19305}
+
+    async def setup() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Universe.__table__.create)
+            await conn.run_sync(CvmFinancialMetrics.__table__.create)
+            await conn.execute(
+                CvmFinancialMetrics.__table__.insert(),
+                [
+                    dict(
+                        symbol=symbol,
+                        cnpj=symbol,
+                        cvm_code=code,
+                        source="cvm_dfp",
+                        currency="BRL",
+                        snapshot_date=TODAY,
+                    )
+                    for symbol, code in cvm.items()
+                ],
+            )
+            await conn.execute(
+                Universe.__table__.insert(),
+                [
+                    _row("AESO3.SA", AESO),
+                    _row("BIOM3.SA", BIOM),
+                    dict(
+                        _row("AZUL99.SA", AZUL),
+                        provenance=PROVENANCE_FINANCEDATABASE,
+                        snapshot_date_source="github_commit",
+                    ),
+                ],
+            )
+
+    async def dates() -> dict:
+        async with engine.connect() as conn:
+            rows = await conn.execute(
+                select(Universe.symbol, Universe.snapshot_date)
+            )
+            return dict(rows.all())
+
+    demandes: list[str] = []
+
+    def fake_fetch(codes):
+        demandes.extend(codes)
+        return {code: details.get(code) for code in codes}, dict(appels=len(codes))
+
+    asyncio.run(setup())
+    monkeypatch.setattr(script, "engine", engine)
+    monkeypatch.setattr(script, "fetch_details", fake_fetch)
+    code = script.main(argv)
+    return code, asyncio.run(dates()), demandes
+
+
+def test_a_known_B3_line_confirmed_again_takes_the_date_of_the_RUN(monkeypatch):
+    """Mesuré sur la production le 2026-11-25 : passage du 2026-11-01 en `ok`
+    en 2 s, tranche restée au 2026-10-03, `stale: true` à 53 j pour un seuil de
+    45. Sans orphelin le script n'écrivait rien, à jamais."""
+    from datetime import datetime, timezone
+
+    code, dates, demandes = _run_refresh_on_a_real_engine(
+        monkeypatch, ["--apply"], {"26174": AESO, "19305": VIDE}
+    )
+
+    assert code == 0
+    assert dates["AESO3.SA"] == datetime.now(timezone.utc).date()
+    # Fiche vide : rien n'a été relu, la date ne bouge pas.
+    assert dates["BIOM3.SA"] == TODAY
+    # La ligne FinanceDatabase n'est ni redatée ni même demandée à B3.
+    assert dates["AZUL99.SA"] == TODAY
+    assert sorted(demandes) == ["19305", "26174"]
+
+
+def test_the_SIMULATION_redates_nothing(monkeypatch):
+    code, dates, _ = _run_refresh_on_a_real_engine(
+        monkeypatch, [], {"26174": AESO}
+    )
+
+    assert code == 0
+    assert set(dates.values()) == {TODAY}

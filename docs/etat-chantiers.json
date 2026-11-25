@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-24 23:45 UTC",
-      "reveil_precedent": "2026-11-24 23:45 UTC (pilote local, Sonnet) — liste des 24 événements d'actualité déposée (12-1) ; F17 noté livré",
-      "reveil_prochain": "12-2 (Opus) : reconnaître un événement dans un titre ; R40-2 après le passage du 25/11 si le service existe",
+      "mis_a_jour": "2026-11-25 00:10 UTC",
+      "reveil_precedent": "2026-11-25 00:10 UTC (pilote local, Opus) — 12-2 mesurée : reconnaître un événement dans un titre n'est pas servable (#564), 12-3 bloquée",
+      "reveil_prochain": "alternance → front, mais aucune ligne F… PRÊT : R40-2 si le passage du 25/11 05:00 UTC a écrit des lignes, sinon compléter la file",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 294 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 323 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -70,7 +70,8 @@
     { "ref": "11d-2", "type": "lot", "titre": "Comité noté — la règle du baissier", "etat": "LIVRÉ", "pr": "#247", "note": "record_claim --new-risk exigé du baissier d'un tirage, refusé du haussier et sans tirage, refusé si la clé est au dossier STRICTEMENT avant le drawn_at ; liaison committee_claim_risk (étiquette et clé, sans unicité sur la clé) ; le risque entre aussi au dossier, sinon il resservirait au tirage suivant ; une transaction ; aucun ALTER, aucun outil" },
     { "ref": "12-0", "type": "lot", "titre": "Actualités — Phase 0 : ce que le fil sert, à qui il parle", "etat": "LIVRÉ", "pr": "#248", "note": "Protocole poussé avant la lecture (ec387a4). 8 titres alimentés sur 11 (seuil écrit : 6) : le lot continue sur ce fil. 216 articles, 115 rattachés à l'émetteur (53,2 %) par nom court ou symbole. Hors US (AIXA, AIXA.DE, 6525.T) : aucun article. TTAN au seuil ; RS : « Reliance » seul rattacherait deux autres émetteurs" },
     { "ref": "12-1", "type": "lot", "titre": "Actualités — la liste fermée d'événements", "etat": "LIVRÉ", "pr": "#563", "note": "Le formulaire 8-K de la SEC est déposé (option A de #249, téléchargé grâce au contact déclaré de #339). 33 rubriques transcrites page par page, 24 retenues comme événements, 9 écartées sur le texte même du formulaire. Aucun code dans app/ : rien n'est encore classé ni servi" },
-    { "ref": "12-2", "type": "lot", "titre": "Actualités — Phase 0 : reconnaître un événement dans un titre", "etat": "PRÊT", "pr": "—", "note": "Le formulaire nomme les 24 événements mais aucun mot qui les reconnaisse dans un titre. Protocole avant lecture, panel neuf, justesse jugée sans lecture humaine ou de modèle. Étape de conception (Opus)." },
+    { "ref": "12-2", "type": "lot", "titre": "Actualités — Phase 0 : reconnaître un événement dans un titre", "etat": "LIVRÉ", "pr": "#564", "note": "Non servable sur mesure. Mots tirés des titres officiels des 24 événements, jugés contre les déclarations des sociétés elles-mêmes : 20 étiquettes justes sur 72, à peine mieux que le hasard (24 %). Les résultats trimestriels sont reconnus, mais n'importe quel article de la période l'aurait été ; les autres événements, jamais (0 sur 50)." },
+    { "ref": "12-3", "type": "lot", "titre": "Actualités — le module de classement", "etat": "BLOQUÉ", "pr": "—", "note": "Non servable sur mesure (12-2). Les événements déclarés par les sociétés restent lisibles dans leurs dépôts ; le fil d'actualités reste servi sans étiquette. Rouvrir seulement avec un lexique de presse publié par un tiers, mesuré sur un panel neuf." },
     { "ref": "13-0", "type": "lot", "titre": "Documents de résultats — Phase 0 : quel dépôt porte les résultats, et quand", "etat": "LIVRÉ", "pr": "#250", "note": "Protocole poussé avant la lecture (94876f5), index de ticker_filings figé par le MCP. 56 rapports périodiques sur 56 précédés d'un 8-K 2.02 (7 titres domestiques) : le 2.02 est la clé du communiqué. Écart médian 4 jours (0 à 25) : communiqué et MD&A, deux documents datés, le même jour chez EOG, TMDX, ARDX. RIO : 52 6-K sans rubrique, null nommé. Un 2.02 n'est pas toujours un communiqué (EOG)" },
     { "ref": "13-1", "type": "lot", "titre": "Documents de résultats — Phase 0 : le texte du communiqué et du MD&A", "etat": "LIVRÉ", "pr": "#478", "note": "Lecture SEC le 2026-11-22 (22:13-22:26 UTC) depuis le pilote. K1 tenu : 56 rapports sur 56 ont un communiqué EX-99.1 apparié. K2 : la règle de 13-0 reste (le cas TMDX était une erreur de lecture). K3 : communiqué 48/56 sous 204 800 octets, les 8 d'EOG au-dessus (210 à 370 Ko) ; MD&A 45/45. K4 tombe sur EOG, TTAN, MPWR (edgartools ne trouve pas la Partie I rubrique 2). La sonde ne fige plus une panne DNS du poste" },
     { "ref": "13-2a", "type": "lot", "titre": "Documents de résultats — apparier chaque rapport à son communiqué (module pur)", "etat": "LIVRÉ", "pr": "#485", "note": "Les 8 derniers 10-Q/10-K appariés au 8-K 2.02 le plus tardif de [reportDate, filingDate] ; rejoué sur l'index de 13-0 : 56 appariements sur 56 à la date près ; 2.02 non appariés servis à part avec has_item_901 ; RIO null nommé. Rien encore servi" },
@@ -371,6 +372,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-25 00:10 UTC", "etape": "Pilote local (Opus) : deviner le type d'événement dans un titre d'actualité — mesuré, refusé", "resultat": "Sur 15 sociétés et 216 articles, les mots officiels du formulaire américain posent 72 étiquettes dont 20 justes, à peine mieux que le hasard. Rien n'est affiché : une fausse alerte coûterait plus qu'une absence.", "suite": "R40-2 si le passage du 25/11 a écrit les défauts de livraison ; sinon la file se complète depuis « Reste à faire »." },
     { "date": "2026-11-24 23:45 UTC", "etape": "Pilote local (Sonnet) : la liste officielle des événements d'actualité est posée, le tableau des positions est corrigé", "resultat": "Le document officiel américain qui nomme les événements d'une société, attendu depuis le 15/11, a été téléchargé par le poste : 24 types d'événements retenus. front#164 fusionnée à 23:29 UTC.", "suite": "12-2 : apprendre à reconnaître ces événements dans un titre de presse, en mesurant d'abord." },
     { "date": "2026-11-24 23:25 UTC", "etape": "Pilote local (Sonnet) : le catalogue des composants est livré, la correction du tableau des positions est ouverte", "resultat": "front#163 fusionnée à 22:43 UTC : la vague 2 du labo est entièrement portée. Sur un écran d'ordinateur, des chiffres du tableau des positions se coupaient sur deux lignes ; corrigé dans front#164, vérifications à zéro échec.", "suite": "F17 à noter livré après la fusion de front#164." },
     { "date": "2026-11-24 22:40 UTC", "etape": "Pilote local (Sonnet) : la file complétée, F17 repasse PRÊT", "resultat": "Toutes les feuilles de « Reste à faire » ont déjà leur ligne. La correction d'affichage des positions (F17) n'a plus de frein. Quatre jeux relus au MCP sont encore vides en production.", "suite": "F4-f à noter livré après la fusion de front#163, puis F17." },

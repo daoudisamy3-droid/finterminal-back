@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 00:10 UTC — pilote local (Opus) : 12-2 mesurée, non servable
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:49 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, mais aucune ligne `F…` `PRÊT` : back 12-2.
+- **Fait** (`#564`) : protocole poussé avant lecture (`6fc4ea9`), 8-K de 15 déposants figés à la SEC, fil figé au MCP. Mots tirés des seuls titres officiels des 24 rubriques, juge = les rubriques cochées par l'émetteur.
+- **Mesuré** : V1 72 couples, justesse 0,278, hasard 0,242 ; V2 2 couples. 2.02 reconnu 18/20 mais le hasard en fait 0,83 ; les autres rubriques 0/50. 12-2 `LIVRÉ`, 12-3 `BLOQUÉ` (rouvrir avec un lexique de presse publié).
+- **Trouvé** : le nom SEC de RS (« RELIANCE, INC. ») rattache trois homonymes ; écrit, pas corrigé.
+- **Suite** : R40-2 si le passage du 25/11 05:00 UTC a écrit des lignes (`ticker_fails_to_deliver('NVO')`), sinon compléter la file.
+
 ## 2026-11-24 23:45 UTC — pilote local (Sonnet) : 12-1 débloqué et livré, F17 passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:29 UTC), posé à 23:33 UTC. `#563` ouverte et verte (non fusionnée), aucun ticket `arbitrage` ouvert ; `front#164` (F17) fusionnée à 23:29 UTC.

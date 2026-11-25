@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-25 00:45 UTC — pilote local (Sonnet) : R34-2 et R35-2 repassent BLOQUÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 00:36 UTC), posé à 00:37 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Constat** (MCP `health`, 00:37 UTC) : les six jeux qu'attendent les affichages (`presented_statements`, `revenue_segments`, `fails_to_deliver`, `proxy_contests`, `foreign_reports`, `tenk_sections`) sont en `no_rows`.
+- **Relevé** : `universe` `stale: true` = les lignes retirées par l'amont, état assumé (`docs/universe-withdrawn-upstream.md` §9 bis), pas une panne.
+- **Fait** : R34-2 et R35-2 étaient `PRÊT` alors que rien ne permet de les commencer ; `BLOQUÉ` avec la cause. Rien dans `app/`.
+- **Suite** : Après le 25/11 05:00 UTC : R40-2 si ticker_fails_to_deliver sert un jeu ; puis R42-3 (26/11), R47-2 (28/11), R34-2 (29/11), R35-2 (30/11), R45-2 (01/12), D27 (01/12). D25 reste rouvrable sous un protocole neuf (Opus).
+
 ## 2026-11-25 00:35 UTC — pilote local (Sonnet) : D27, la tranche brésilienne se redate
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 00:10 UTC), posé à 00:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` faisable (R34-2, R35-2 : jeux vides) et toutes les feuilles de « Reste à faire » ont leur ligne : étape = une dette datée, lue dans `/health`.

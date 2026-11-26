@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-26 23:50 UTC — pilote local (Sonnet) : D30-1 vérifié en ligne, D31 ajoutée à la file
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:30 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Vérifié** (D30-1, MCP après déploiement) : EOG `peer_axis: sic4`, dix producteurs, EV/EBITDA +21,6 %, P/E −0,1 % ; RS reste sur `industry`.
+- **Ajouté** : **D31** `PRÊT` — `TTAN` sans capitalisation (`share_count_unavailable`) : pairs alphabétiques `ACIW`…`BILL`, 153 candidats sur 322 sans taille ; `MPWR` même repli (`share_basis_unverified`).
+- **Relevé** : `ticker_fails_to_deliver('NVO')` rend `not_in_dataset` ; `health` sert `fails_to_deliver` en `no_rows` (passage du 25/11 non constaté, prochain le 02/12).
+- **Suite** : D31-0 (mesure, en Opus) ; les fronts R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.
+
 ## 2026-11-26 23:45 UTC — pilote local (Opus) : D30-1, les pairs choisis par code SIC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D30-1 (aucune `F…`).

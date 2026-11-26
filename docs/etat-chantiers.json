@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-26 23:45 UTC",
-      "reveil_precedent": "D30-1 (#573) : les comparables sont choisis par métier (code SIC), et la réponse dit quel niveau a servi",
-      "reveil_prochain": "Relire ticker_peers('EOG') au MCP après déploiement ; R40-2 dès que ticker_fails_to_deliver sert un jeu ; sinon compléter la file.",
+      "mis_a_jour": "2026-11-26 23:50 UTC",
+      "reveil_precedent": "File complétée : D31 (capitalisation absente de ServiceTitan, concurrents pris par ordre alphabétique)",
+      "reveil_prochain": "D31-0 : mesurer pourquoi la capitalisation manque ; R40-2 dès que ticker_fails_to_deliver sert un jeu.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -373,9 +373,11 @@
     { "ref": "D27", "type": "dette", "titre": "la liste brésilienne se revérifie à chaque passage mensuel", "etat": "LIVRÉ", "pr": "#565", "note": "Périmée à 53 j le 2026-11-25 malgré un cron en ok. À vérifier au MCP health après le passage du 2026-12-01 02:00 UTC." },
     { "ref": "D28", "type": "dette", "titre": "XOM n'a aucun ratio dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#568", "note": "Phase 0 sur l'archive du 23/11 : 946 sociétés sans comptes annuels sous leur numéro SEC, 3 retrouvent les leurs par la règle déjà servie dans la fiche (Exxon, Digimarc, Expro). L'ingestion la suit ; à lancer en production par Daoudi : python -m scripts.scheduled_refresh --job quarterly_bulk." },
     { "ref": "D29", "type": "dette", "titre": "Piotroski, Altman et SIC de XOM restent vides dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#570", "note": "Code livré (D29-1) : Exxon gagne dans le filtre d'actions un Piotroski de 4, sa dette (43,5 Md$), son secteur SEC (2911) et une capitalisation (~645 Md$) ; Digimarc et Expro gagnent leurs scores, la capitalisation de Digimarc reste vide (26 % d'actions de plus que son dernier bilan). Visible après la mise à jour trimestrielle lancée par Daoudi depuis son poste, puis l'étape cours avec l'archive." },
-    { "ref": "D30", "type": "dette", "titre": "les « concurrents » d'EOG sont surtout des pipelines et des raffineurs", "etat": "LIVRÉ", "pr": "#573", "note": "Les comparables sont maintenant choisis par métier (code SIC de la SEC à 4 chiffres, puis à 3, puis l'industrie) et la réponse dit quel niveau a servi. Mesure (D30-0, #572) : contre ses dix producteurs, la décote EV/EBITDA d'EOG (-48,3 %) devient une prime de +23,0 %. RS reste sur l'industrie (aucun pair de son code dans sa taille)." }
+    { "ref": "D30", "type": "dette", "titre": "les « concurrents » d'EOG sont surtout des pipelines et des raffineurs", "etat": "LIVRÉ", "pr": "#573", "note": "Les comparables sont maintenant choisis par métier (code SIC de la SEC à 4 chiffres, puis à 3, puis l'industrie) et la réponse dit quel niveau a servi. Mesure (D30-0, #572) : contre ses dix producteurs, la décote EV/EBITDA d'EOG (-48,3 %) devient une prime de +23,0 %. RS reste sur l'industrie (aucun pair de son code dans sa taille)." },
+    { "ref": "D31", "type": "dette", "titre": "ServiceTitan n'a pas de capitalisation : ses concurrents sont pris par ordre alphabétique", "etat": "PRÊT", "pr": "—", "note": "Mesuré en ligne le 26/11 : faute de capitalisation, ServiceTitan est comparée à dix éditeurs pris par ordre alphabétique (153 candidats sur 322 sans capitalisation). Même repli sur Monolithic Power. D31-0 mesure d'abord la cause." }
   ],
   "journal": [
+    { "date": "2026-11-26 23:50 UTC", "etape": "Pilote local (Sonnet) : la file complétée, ServiceTitan comparée au hasard de l'alphabet", "resultat": "Plus aucune ligne prête. Mesuré en ligne : la taille en bourse de ServiceTitan manque dans le filtre d'actions, donc ses concurrents sont les dix premiers de l'alphabet. Ajouté comme dette D31, prête.", "suite": "D31-0 : trouver pourquoi la capitalisation manque avant de toucher au code." },
     { "date": "2026-11-26 23:45 UTC", "etape": "Pilote local (Opus) : D30-1, choisir les comparables par métier", "resultat": "Les comparables d'une action se cherchent d'abord parmi les sociétés de même code d'activité SEC, puis du même groupe, puis de la même industrie ; la réponse dit quel niveau a servi. EOG doit être comparé à ses producteurs (OXY, FANG, DVN…) et non plus à des pipelines. PR #573.", "suite": "Relire les comparables d'EOG en ligne après déploiement." },
     { "date": "2026-11-25 03:45 UTC", "etape": "Pilote local (Opus) : D30-0, mesurer les comparables d'EOG par métier", "resultat": "Sur six titres suivis, la moitié des comparables actuels ne fait pas le même métier. Contre dix producteurs de sa taille, EOG passe d'une décote de 48 % à une prime de 23 % (EV/EBITDA). Règle choisie d'avance : code SIC fin, puis plus large, puis l'industrie. PR #572.", "suite": "D30-1 : appliquer cette règle aux comparables servis." },
     { "date": "2026-11-25 03:10 UTC", "etape": "Pilote local (Sonnet) : la file complétée — les comparaisons avec les concurrents mélangent des métiers", "resultat": "Plus aucune ligne prête ; une limite notée pendant les livraisons a été revérifiée et reste vraie : sur dix sociétés comparées à EOG, une seule produit du pétrole comme EOG. Elle devient la dette D30, prête.", "suite": "D30 : mesurer d'abord ce qu'un tri par métier plus fin retirerait, puis corriger." },

@@ -2416,8 +2416,12 @@ async def get_peers(
     Découverte uniquement : la classification GICS du dataset est approximée par
     la communauté et n'alimente aucun signal. Zéro appel réseau externe.
 
-    Pool : même industrie, même pays, non délisté, symbole cible exclu.
-    Deux durcissements imposés par les données réelles :
+    Pool : même pays, non délisté, symbole cible exclu, et un AXE de
+    classement en cascade (D30-1, `docs/phase0/pairs-sic.md`) : même SIC à 4
+    chiffres, sinon même groupe SIC à 3 chiffres, sinon même industrie — le
+    premier niveau qui garde trois pairs dans la bande, servi dans
+    `selection.peer_axis`. L'industrie seule servait à EOG neuf pipelines et
+    raffineurs sur dix pairs. Deux durcissements imposés par les données réelles :
 
     - **périmètre de cotation.** Le pool est restreint aux places US quand la
       cible y cote, à la place de la cible sinon. Sans ça, `peers/EOG` remonte
@@ -2482,6 +2486,67 @@ async def get_peers(
             ),
         )
 
+    subject_cap, subject_cap_status, subject_sic = (
+        await session.execute(
+            select(
+                DiscoveryMetrics.market_cap,
+                DiscoveryMetrics.market_cap_status,
+                DiscoveryMetrics.sic,
+            ).where(DiscoveryMetrics.symbol == symbol_u)
+        )
+    ).first() or (None, None, None)
+
+    # D30-1 : cascade SIC 4 → SIC 3 → industrie, un pool lu par niveau et
+    # seulement tant que le précédent ne suffit pas (`peer_selection`).
+    axes, axis_reason = peer_selection.axis_order(subject_cap, subject_sic)
+    tried: list[dict[str, Any]] = []
+    for axis in axes:
+        if axis == peer_selection.AXIS_SIC4:
+            classification = DiscoveryMetrics.sic == subject_sic
+        elif axis == peer_selection.AXIS_SIC3:
+            classification = DiscoveryMetrics.sic.between(
+                *peer_selection.sic_group_bounds(subject_sic)
+            )
+        else:
+            classification = Universe.industry == target.industry
+        candidates = await _peer_candidates(session, target, classification)
+        served, selection = peer_selection.select_peers(
+            subject_cap, subject_cap_status, candidates, PEERS_MAX
+        )
+        tried.append(
+            {
+                "axis": axis,
+                "candidates": selection["candidates"],
+                "candidates_within_band": selection["candidates_within_band"],
+            }
+        )
+        if peer_selection.axis_is_enough(selection):
+            break
+
+    selection.update(
+        peer_axis=axis,
+        subject_sic=subject_sic,
+        axes_tried=tried,
+        peer_axis_reason=axis_reason,
+    )
+    return PeersResponse(
+        symbol=symbol_u,
+        source=UNIVERSE_SOURCE,
+        data=served,
+        snapshot_date=snapshot_date,
+        snapshot_date_source=snapshot_source,
+        selection=selection,
+    )
+
+
+async def _peer_candidates(
+    session: AsyncSession, target: Universe, classification: Any
+) -> list[dict[str, Any]]:
+    """Le pool de `/peers` sur UN axe de classement, dans l'ordre historique.
+
+    Seul `classification` change d'un niveau de la cascade à l'autre : pays,
+    périmètre de places, déduplication et jointure du montant sont communs.
+    """
     scope = (
         sorted(WHITELIST_MIC_US)
         if target.mic in WHITELIST_MIC_US
@@ -2490,7 +2555,7 @@ async def get_peers(
     filters = [
         Universe.delisted.is_(False),
         Universe.symbol != target.symbol,
-        Universe.industry == target.industry,
+        classification,
         Universe.country == target.country,
         Universe.mic.in_(scope) if target.mic is not None else Universe.mic.is_(None),
     ]
@@ -2548,28 +2613,7 @@ async def get_peers(
         .mappings()
         .all()
     )
-    candidates = [{k: v for k, v in row.items() if k != "rn"} for row in rows]
-
-    subject_cap, subject_cap_status = (
-        await session.execute(
-            select(DiscoveryMetrics.market_cap, DiscoveryMetrics.market_cap_status).where(
-                DiscoveryMetrics.symbol == symbol_u
-            )
-        )
-    ).first() or (None, None)
-
-    served, selection = peer_selection.select_peers(
-        subject_cap, subject_cap_status, candidates, PEERS_MAX
-    )
-
-    return PeersResponse(
-        symbol=symbol_u,
-        source=UNIVERSE_SOURCE,
-        data=served,
-        snapshot_date=snapshot_date,
-        snapshot_date_source=snapshot_source,
-        selection=selection,
-    )
+    return [{k: v for k, v in row.items() if k != "rn"} for row in rows]
 
 
 @router.get(

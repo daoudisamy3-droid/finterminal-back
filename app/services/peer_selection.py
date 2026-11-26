@@ -69,17 +69,75 @@ CRITERION_ALPHABETICAL = "alphabetical_subject_market_cap_unknown"
 REASON_SUBJECT_CAP_UNKNOWN = "subject_market_cap_unknown"
 REASON_NO_CANDIDATE_IN_BAND = "no_candidate_within_market_cap_band"
 
+# --- L'AXE du pool : cascade SIC 4 → SIC 3 → industrie (D30-1) -------------
+#
+# L'industrie FinanceDatabase range dans « Oil, Gas & Fuels » producteurs,
+# pipelines et raffineurs : mesuré le 2026-11-25 (`docs/phase0/pairs-sic.md`),
+# un seul producteur parmi les dix pairs d'EOG, et une décote EV/EBITDA de
+# −48,3 % qui devient +23,0 % contre ses dix producteurs SIC 1311. Sur six
+# sujets, la part médiane du pool d'industrie au même SIC 4 est de 49,9 % (K1)
+# et cinq gardent au moins trois pairs au SIC 4 (K2). FF48 est HORS cascade :
+# plus large que l'industrie chez 4 sujets sur 6 (K3). Le premier niveau qui
+# garde `MIN_PEERS_PER_AXIS` pairs dans la bande est servi ; l'industrie, le
+# statu quo, reste le dernier niveau, donc la couverture ne baisse jamais.
+AXIS_SIC4 = "sic4"
+AXIS_SIC3 = "sic3"
+AXIS_INDUSTRY = "industry"
+MIN_PEERS_PER_AXIS = 3
+
+# Pourquoi la cascade n'a pas été tentée. Une capitalisation inconnue garde la
+# raison du critère (`REASON_SUBJECT_CAP_UNKNOWN`) : sans taille, aucun niveau
+# ne peut être jugé « suffisant ».
+REASON_SUBJECT_SIC_UNKNOWN = "subject_sic_unknown"
+
 # Ce que le payload affirme sur sa propre construction. SERVI, pas écrit en
 # commentaire : un comparable dont on ne sait pas d'où il vient est
 # inutilisable, et un lecteur de l'API n'a pas à ouvrir le dépôt.
 SELECTION_NOTICE = (
-    "Pairs de même industrie et même pays, une ligne par société, classés par "
-    "proximité de capitalisation (rapport des montants) et bornés à un ordre de "
-    "grandeur. Les candidats dont la capitalisation en montant est inconnue "
-    "sont écartés et comptés ; quand celle du sujet est inconnue, aucun "
-    "classement par taille n'est possible et l'ordre historique (catégorie "
-    "textuelle puis symbole) est servi tel quel, ce que `criterion` dit."
+    "Pairs de même pays, une ligne par société, classés par proximité de "
+    "capitalisation (rapport des montants) et bornés à un ordre de grandeur. "
+    "Le pool suit une cascade : même code SIC à 4 chiffres de la SEC, sinon même "
+    "groupe SIC à 3 chiffres, sinon même industrie FinanceDatabase ; le premier "
+    "niveau qui garde au moins trois pairs dans la bande est servi, et "
+    "`peer_axis` le nomme (`axes_tried` donne l'effectif de chaque niveau "
+    "essayé). Un sujet sans code SIC ou sans capitalisation reste sur "
+    "l'industrie, ce que `peer_axis_reason` dit. Les candidats dont la "
+    "capitalisation en montant est inconnue sont écartés et comptés ; quand "
+    "celle du sujet est inconnue, aucun classement par taille n'est possible et "
+    "l'ordre historique (catégorie textuelle puis symbole) est servi tel quel, "
+    "ce que `criterion` dit."
 )
+
+
+def axis_order(subject_cap: Any, subject_sic: Any) -> tuple[list[str], str | None]:
+    """Les niveaux à essayer, dans l'ordre, et pourquoi la cascade est sautée.
+
+    La cascade ne s'applique qu'au classement par taille (§4 de la Phase 0) :
+    sans capitalisation du sujet, aucun niveau n'a de « pairs dans la bande »
+    à compter.
+    """
+    if not is_size(subject_cap):
+        return [AXIS_INDUSTRY], REASON_SUBJECT_CAP_UNKNOWN
+    if not isinstance(subject_sic, int) or isinstance(subject_sic, bool) or subject_sic <= 0:
+        return [AXIS_INDUSTRY], REASON_SUBJECT_SIC_UNKNOWN
+    return [AXIS_SIC4, AXIS_SIC3, AXIS_INDUSTRY], None
+
+
+def axis_is_enough(meta: dict[str, Any]) -> bool:
+    """`True` si un niveau garde assez de pairs dans la bande pour être servi."""
+    within = meta.get("candidates_within_band")
+    return within is not None and within >= MIN_PEERS_PER_AXIS
+
+
+def sic_group_bounds(sic: int) -> tuple[int, int]:
+    """Bornes du groupe à 3 chiffres : 1311 → (1310, 1319).
+
+    Un INTERVALLE et non une liste de codes : `screener_options` n'énumère pas
+    les codes à 4 chiffres, et la SEC emploie des codes en `0` (`1310`, `3840`)
+    absents du manuel de 1987 (relevé de la Phase 0).
+    """
+    low = (sic // 10) * 10
+    return low, low + 9
 
 
 def is_size(value: Any) -> bool:

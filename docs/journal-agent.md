@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-26 23:45 UTC — pilote local (Opus) : D30-1, les pairs choisis par code SIC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D30-1 (aucune `F…`).
+- **Fait** (`#573`) : `/peers` lit son pool par la cascade SIC 4 → SIC 3 → industrie tranchée par D30-0 (FF48 retiré par K3), un pool par niveau tant que le précédent garde moins de trois pairs dans la bande. `selection` sert `peer_axis`, `subject_sic`, `axes_tried`, `peer_axis_reason`. Sujet sans SIC ou sans taille : industrie, et c'est dit.
+- **Vérifié** : 88 tests des pairs et de la valorisation relative verts ; capitalisations des producteurs SIC 1311 relues au `screener` le 26/11 (11 dans la bande d'EOG, EOG compris).
+- **Non vérifié** : le payload servi — à relire au MCP après déploiement (`ticker_peers("EOG")` → `peer_axis: sic4`).
+- **Suite** : cette relecture ; R40-2 dès que `ticker_fails_to_deliver('NVO')` sert un jeu ; sinon compléter la file.
+
 ## 2026-11-25 03:45 UTC — pilote local (Opus) : D30-0, les pairs d'EOG relus par code SIC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:18 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D30 (aucune `F…`).

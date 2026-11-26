@@ -313,3 +313,61 @@ def test_both_criteria_are_named_constants_and_never_the_same_string():
     assert sel.CRITERION_SIZE_BAND != sel.CRITERION_ALPHABETICAL
     assert "market_cap" in sel.CRITERION_SIZE_BAND
     assert "unknown" in sel.CRITERION_ALPHABETICAL
+
+
+# ---------------------------------------------------------------------------
+# D30-1 : l'AXE du pool — cascade SIC 4 → SIC 3 → industrie
+# ---------------------------------------------------------------------------
+#
+# Mesuré le 2026-11-25 (`docs/phase0/pairs-sic.md`) : le pool d'industrie
+# d'EOG (« Oil, Gas & Fuels ») ne partage son SIC 1311 qu'à 38,5 %, et la
+# décote EV/EBITDA servie passe de −48,3 % à +23,0 % contre ses dix
+# producteurs. K3 a retiré FF48 de la cascade ; K4 garde l'industrie pour un
+# sujet sans `sic`.
+
+EOG_CAP = 75_652_840_813.4
+
+
+def test_a_subject_with_size_and_sic_tries_sic4_then_sic3_then_industry():
+    axes, reason = sel.axis_order(EOG_CAP, 1311)
+    assert axes == [sel.AXIS_SIC4, sel.AXIS_SIC3, sel.AXIS_INDUSTRY]
+    assert reason is None
+
+
+def test_ff48_is_not_an_axis_because_k3_removed_it():
+    """F48 ≤ I sur 2 sujets sur 6 seulement : plus large que l'industrie."""
+    axes, _ = sel.axis_order(EOG_CAP, 1311)
+    assert all("ff48" not in a for a in axes)
+
+
+def test_a_subject_without_sic_stays_on_the_industry_and_says_why():
+    axes, reason = sel.axis_order(EOG_CAP, None)
+    assert axes == [sel.AXIS_INDUSTRY]
+    assert reason == sel.REASON_SUBJECT_SIC_UNKNOWN
+
+
+def test_a_subject_without_size_stays_on_the_industry_even_with_a_sic():
+    """La cascade ne s'applique qu'au classement par taille (§4)."""
+    axes, reason = sel.axis_order(None, 1311)
+    assert axes == [sel.AXIS_INDUSTRY]
+    assert reason == sel.REASON_SUBJECT_CAP_UNKNOWN
+
+
+def test_a_level_is_kept_from_three_peers_in_the_band():
+    assert sel.axis_is_enough({"candidates_within_band": 3}) is True
+    assert sel.axis_is_enough({"candidates_within_band": 2}) is False
+    # Repli alphabétique : aucune bande, donc aucun niveau n'est « assez ».
+    assert sel.axis_is_enough({"candidates_within_band": None}) is False
+
+
+def test_sic3_is_the_group_of_the_three_first_digits():
+    assert sel.sic_group_bounds(1311) == (1310, 1319)
+    assert sel.sic_group_bounds(4400) == (4400, 4409)
+    assert sel.sic_group_bounds(2834) == (2830, 2839)
+
+
+def test_the_notice_names_the_cascade():
+    _, meta = select(AAPL_POOL)
+    notice = meta["notice"].lower()
+    assert "sic" in notice and "industrie" in notice
+    assert "peer_axis" in notice

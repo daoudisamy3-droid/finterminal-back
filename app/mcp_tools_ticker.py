@@ -1896,7 +1896,16 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
     @server.tool()
     async def ticker_peers(symbol: str) -> dict[str, Any]:
-        """Comparables de même industrie, classés par PROXIMITÉ DE TAILLE.
+        """Comparables de même métier, classés par PROXIMITÉ DE TAILLE.
+
+        LE POOL SUIT UNE CASCADE, et `selection.peer_axis` dit le niveau
+        servi : `sic4` (même code SIC de la SEC), sinon `sic3` (même groupe à
+        trois chiffres), sinon `industry` (industrie FinanceDatabase) — le
+        premier qui garde au moins trois pairs dans la bande ; `axes_tried`
+        donne l'effectif de chaque niveau essayé. Mesuré le 2026-11-25 :
+        l'industrie seule servait à EOG un producteur sur dix pairs (le reste :
+        pipelines et raffineurs). Un sujet sans SIC ou sans capitalisation reste
+        sur l'industrie, et `peer_axis_reason` le dit.
 
         `data` est une LISTE de pairs, chacun avec sa capitalisation en montant
         (`market_cap_usd`) et son rapport à celle de la cible

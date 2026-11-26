@@ -586,6 +586,14 @@ class PeerItem(UniverseItem):
     market_cap_ratio: float | None = None
 
 
+class PeerAxisTry(BaseModel):
+    """Un niveau de la cascade des pairs, et ce qu'il gardait."""
+
+    axis: str
+    candidates: int
+    candidates_within_band: int | None = None
+
+
 class PeerSelection(BaseModel):
     """COMMENT la liste de pairs a été bâtie — critère, effectifs, écartés.
 
@@ -618,6 +626,14 @@ class PeerSelection(BaseModel):
     nearest_candidate_symbol: str | None = None
     nearest_candidate_ratio: float | None = None
     reason: str | None = None
+    # D30-1 : l'axe du pool servi (`sic4`, `sic3`, `industry`), le SIC du sujet,
+    # chaque niveau essayé avec ses effectifs, et pourquoi la cascade a été
+    # sautée (sujet sans SIC ou sans taille). Les effectifs ci-dessus sont ceux
+    # du niveau SERVI. `docs/phase0/pairs-sic.md`.
+    peer_axis: str = "industry"
+    subject_sic: int | None = None
+    axes_tried: list[PeerAxisTry] = []
+    peer_axis_reason: str | None = None
     notice: str
 
 

@@ -156,7 +156,7 @@ sans fabriquer — une dette courante réellement nulle se distingue-t-elle
 d'une dette courante non étiquetée ? — et l'élargissement de la chaîne du
 long terme (D35) sont des mesures à part, pas des raisons de garder le zéro.
 
-**Constaté après la lecture, sans effet sur la décision** : 19 lignes de Z2
+**Constaté après la lecture, sans effet sur la décision** : 16 lignes de Z2
 portent `LongTermDebt` ou `LongTermDebtNoncurrent` en témoin alors que la
 série servie n'a pas de `long_term_debt` à cet exercice. La chaîne de
 `xbrl_facts` ne retient donc pas tous les faits que le témoin lit (forme du

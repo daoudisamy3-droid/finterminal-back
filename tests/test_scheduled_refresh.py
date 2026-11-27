@@ -848,9 +848,10 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (R47-1a). Premier passage attendu
     # le samedi 2026-11-28 à 05:00 UTC.
     "tenk_sections": date(2026, 11, 24),
-    # Le jour où le commit qui ajoute le `Job` arrive sur `main` (D57). Premier
-    # passage attendu le dimanche 2026-11-29 à 05:00 UTC.
-    "discovery_insiders": date(2026, 11, 28),
+    # Le jour UTC du commit qui ajoute le `Job` (D57, 2026-11-27 vers 23:15
+    # UTC ; le 28 en heure de Paris, refusé par la CI comme une date future).
+    # Premier passage attendu le dimanche 2026-11-29 à 05:00 UTC.
+    "discovery_insiders": date(2026, 11, 27),
 }
 
 

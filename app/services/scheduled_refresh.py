@@ -695,7 +695,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=5,
         where="railway",
         cron="0 5 * * 0",
-        declared_on=date(2026, 11, 28),
+        declared_on=date(2026, 11, 27),
         lock_key=_LOCK_BASE + 18,
         purpose=(
             "Les achats groupés d'initiés du screener, depuis le dernier jeu "

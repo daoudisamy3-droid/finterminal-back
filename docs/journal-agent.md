@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 07:40 UTC — pilote local (Sonnet) : D41 codée, CI toujours arrêtée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:24 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` (essai 6) : job non démarré, même annotation de facturation.
+- **D41 codée** (PR ouverte, non fusionnée) : « somme INCOMPLÈTE » avec le poids non couvert, sans sens d'écart ; forme `v2`. Branche partie de `#594`, qu'elle contient.
+- **Mesuré** au MCP (`v1`, avant fusion) : `tightening_2022` +38,36 % annoncé « SOUS-ESTIMÉE », 26,4 % non couverts.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer les CI ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `shape_version` `v2` au MCP.
+
 ## 2026-11-27 07:14 UTC — pilote local (Sonnet) : cinquième essai, même blocage
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:13 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.

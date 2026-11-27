@@ -630,11 +630,45 @@ def test_the_two_quantities_are_ALWAYS_served_TOGETHER_and_LABELLED(block: str):
         assert whole["basis"] == ps.BASIS_WHOLE
         assert covered["basis"] == ps.BASIS_COVERED
         assert whole["value"] is not None and covered["value"] is not None
-        # Et la première DIT qu'elle est sous-estimée. La seconde dit qu'elle
-        # ne l'est pas : un drapeau toujours vrai ne dirait rien.
+        # La première dit qu'elle est incomplète quand une ligne manque, la
+        # seconde ne le dit jamais : un drapeau toujours vrai ne dirait rien.
         assert whole["is_understated_by_construction"] is True
         assert covered["is_understated_by_construction"] is False
-        assert "SOUS-ESTIM" in whole["understatement"].upper()
+        assert "INCOMPLÈTE" in whole["understatement"]
+
+
+@pytest.mark.parametrize(
+    "block,weight_key", [("portfolio", "weight"), ("portfolio_eur", "weight_eur")]
+)
+def test_the_incomplete_sum_names_the_UNCOVERED_WEIGHT_and_no_DIRECTION(
+    block: str, weight_key: str
+):
+    """D41 : « SOUS-ESTIMÉE » était annoncé sur une HAUSSE de +38,36 %.
+
+    Le rendement d'une ligne non couverte est inconnu, donc le sens de l'écart
+    aussi : la phrase dit « incomplète » et le poids qui manque, rien de plus.
+    Ce poids est celui du bloc de devise, qui diffère de l'un à l'autre.
+    """
+    for ep in payload()["episodes"]:
+        missing = sum(r[weight_key] for r in ep["lines"] if not r["covered"])
+        sentence = ep[block]["impact_pct"]["understatement"]
+        assert f"{missing * 100:.1f}".replace(".", ",") + " % du poids" in sentence
+        assert "SOUS-ESTIM" not in sentence.upper()
+        assert "SURESTIM" not in sentence.upper()
+
+
+def test_a_FULLY_covered_sum_is_not_called_incomplete():
+    row = {
+        "ticker": "RIO",
+        "covered": True,
+        "weight": 1.0,
+        "return_pct": {"usd": 5.0},
+    }
+    whole = ps._aggregate([row], currency="USD", view="usd", weight_key="weight")[
+        "impact_pct"
+    ]
+    assert whole["is_understated_by_construction"] is False
+    assert whole["understatement"] is None
 
 
 @pytest.mark.parametrize(

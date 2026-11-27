@@ -424,11 +424,13 @@ def register(server: FastMCP) -> None:
         (`coverage.weights_renormalized: false`).
 
         DEUX GRANDEURS ÉTIQUETÉES PAR BLOC, JAMAIS L'UNE SANS L'AUTRE.
-        `impact_pct` porte le portefeuille entier et est MÉCANIQUEMENT
-        SOUS-ESTIMÉE — `is_understated_by_construction: true` — parce que la
-        part non couverte n'apporte aucun rendement à la somme, et cette
-        absence n'est pas un zéro mesuré. `impact_on_covered_part_pct` est la
-        même grandeur ramenée à la part couverte, et son étiquette le dit.
+        `impact_pct` porte le portefeuille entier ; quand une ligne n'est pas
+        couverte elle est INCOMPLÈTE — `is_understated_by_construction: true`
+        (nom historique : il ne dit PAS que le vrai chiffre serait plus fort,
+        le sens de l'écart est inconnu) — et `understatement` nomme le poids
+        manquant. Couverture entière : `false` et `null`.
+        `impact_on_covered_part_pct` est la même grandeur ramenée à la part
+        couverte, et son étiquette le dit.
 
         DEUX BLOCS DE DEVISE SYMÉTRIQUES, `portfolio` en USD et
         `portfolio_eur` en devise de compte, convertis au fixing ECB

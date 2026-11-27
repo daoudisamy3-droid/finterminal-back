@@ -419,7 +419,7 @@ def test_an_empty_book_has_nothing_to_compare():
 def test_the_payload_names_the_three_asymmetries_that_favour_the_benchmark():
     """Elles vont TOUTES dans le même sens, et ça change la lecture.
 
-    Le benchmark ne paie aucun frais (le portefeuille en a payé 11,99 €), ses
+    Le benchmark ne paie aucun frais (le portefeuille, si), ses
     distributions sont réinvesties brutes quand celles du portefeuille sont
     encaissées nettes, et la simulation suppose des flux identiques. Un
     portefeuille qui bat ce benchmark le bat donc MALGRÉ elles.
@@ -440,6 +440,42 @@ def test_the_payload_names_the_three_asymmetries_that_favour_the_benchmark():
     assert "hypothèse" in caveats
     assert "ANNUALISÉ" in caveats
     assert payload["method"] == "same_cash_flows_same_dates"
+
+
+def _pure_caveats(**kwargs: Any) -> list[str]:
+    return compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+        **kwargs,
+    )["caveats"]
+
+
+def test_the_fee_caveat_quotes_the_totals_it_was_given():
+    """D38 : la phrase servait encore les frais d'août trois mois après."""
+    first = _pure_caveats(
+        fees_eur=13.99, gross_invested_eur=1419.38, fees_pct_of_gross=13.99 / 1419.38
+    )[0]
+    assert "13,99 € sur 1 419,38 € achetés bruts (0,99 %)" in first
+    assert "AUCUN frais" in first
+
+
+def test_unknown_totals_keep_the_caveat_without_any_figure():
+    """Un total inconnu (change manquant) : la réserve reste, sans chiffre."""
+    for kwargs in (
+        {},
+        {"fees_eur": None, "gross_invested_eur": 419.38, "fees_pct_of_gross": None},
+        {"fees_eur": 13.99, "gross_invested_eur": None, "fees_pct_of_gross": None},
+    ):
+        caveats = _pure_caveats(**kwargs)
+        assert len(caveats) == 4
+        assert "AUCUN frais" in caveats[0]
+        assert not any(ch.isdigit() for ch in caveats[0])
 
 
 def test_the_benchmark_lives_in_config_and_not_in_a_table():
@@ -581,6 +617,26 @@ def test_the_service_takes_the_terminal_value_from_the_summary():
     assert round(payload["delta_annualized_pt"], 2) == 11.29
     assert payload["benchmark_symbol"] == "ISDW.L"
     assert payload["benchmark_currency"] == "USD"
+
+
+def test_the_service_quotes_the_fees_of_the_summary():
+    """Les mêmes totaux que `/summary`, jamais un second calcul ni un gel.
+
+    Un ordre à frais de plus que le relevé d'août : une chaîne figée ne peut
+    pas passer.
+    """
+    txs = [*TRANSACTIONS, {**TRANSACTIONS[0], "id": 9999, "fees": 7.0}]
+    payload, _ = _run_service(txs=txs)
+    service = PortfolioService(cache=None, fx=_FakeFX(), yfinance=_FakeYFinance())
+    totals = run(
+        service.get_portfolio_summary(_FakeDB(txs), valuation_date=UNTIL)
+    )["totals"]
+    first = payload["caveats"][0]
+    for key in ("fees_eur", "gross_invested_eur"):
+        assert f"{totals[key]:.2f}".replace(".", ",") + " €" in first
+    pct = f"{totals['fees_pct_of_gross_invested'] * 100:.2f}".replace(".", ",")
+    assert f"({pct} %)" in first
+    assert "11,99" not in first
 
 
 def test_the_service_asks_the_benchmark_in_total_return():

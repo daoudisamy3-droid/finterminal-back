@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 14:35 UTC",
-      "reveil_precedent": "Les prix par action impossibles n'entrent plus dans la valeur des achats groupés (D46-1) : règle vérifiée sur deux trimestres non lus, 6 lignes écartées, 6 erreurs de saisie",
-      "reveil_prochain": "Les actions de préférence et les obligations mêlées à l'action ordinaire (D47), mesure d'abord.",
+      "mis_a_jour": "2026-11-27 15:10 UTC",
+      "reveil_precedent": "Les actions de préférence et les obligations comptées comme des achats de l'action (D47-0) : première règle mesurée sur un trimestre non lu et refusée, elle rate 10 achats sur 70",
+      "reveil_prochain": "La règle réécrite (D47-1), jugée sur un trimestre jamais lu.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -398,9 +398,12 @@
     { "ref": "D46", "type": "dette", "titre": "Achats groupés : un montant total écrit à la place du prix par action", "etat": "LIVRÉ", "pr": "#607", "note": "Découpée le 2026-11-27 en D46-0 (mesure) et D46-1 (la règle), livrées toutes deux." },
     { "ref": "D46-0", "type": "dette", "titre": "Prix par action aberrants : la mesure", "etat": "LIVRÉ", "pr": "#606", "note": "La première règle essayée est refusée : elle corrige Mainz Biomed (258,8 milliards de dollars servis → 1 million), mais rate REEMF et prendrait pour aberrants deux vrais prix d'actions de préférence." },
     { "ref": "D46-1", "type": "dette", "titre": "Prix par action aberrants : la règle, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#607", "note": "Un prix plus de 100 fois au-dessus des autres prix du même titre, ou un montant au-delà de 100 milliards de dollars, ne compte plus dans la valeur. Deux trimestres non lus : 6 lignes écartées, 6 erreurs de saisie, aucun vrai prix. REEMF et Mainz Biomed corrigés. Visible après la relance de l'étape des achats groupés en production." },
-    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence mêlées à l'action ordinaire", "etat": "PRÊT", "pr": "—", "note": "PRHI : 8 des 17,1 millions de dollars d'achats servis sont des actions de préférence rachetées à 5 000 $." }
+    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence et les obligations mêlées à l'action ordinaire", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-27 en D47-0 (mesure) et D47-1 (la règle réécrite)." },
+    { "ref": "D47-0", "type": "dette", "titre": "Autre papier que l'action : la mesure", "etat": "LIVRÉ", "pr": "#608", "note": "La première règle est refusée : sur un trimestre non lu elle écarte 60 achats (500,8 millions de dollars), tous des actions de préférence, mais en rate 10 sur 70, des certificats de dépôt d'actions de préférence dont le libellé ne le dit pas (85,7 % pour 90 % exigés). Rien ne change en production." },
+    { "ref": "D47-1", "type": "dette", "titre": "Autre papier que l'action : la règle réécrite, jugée sur un trimestre non lu", "etat": "PRÊT", "pr": "—", "note": "Les certificats de dépôt qui ne se disent ni « American » ni d'actions ordinaires, ou dont une note nomme une action de préférence, rejoignent la liste. Jugée sur 2025q1, jamais lu." }
   ],
   "journal": [
+    { "date": "2026-11-27 15:10 UTC", "etape": "Pilote local (Opus) : D47-0, les achats d'un autre papier que l'action mesurés", "resultat": "Sur un trimestre jamais lu, 60 achats d'initiés (500,8 millions de dollars, 10,5 % de la valeur) portaient sur des actions de préférence et non sur l'action. La règle testée les trouve tous sans erreur, mais en rate 10 : des certificats de dépôt d'actions de préférence dont le nom ne le dit pas. Refusée, rien ne change en production.", "suite": "D47-1, la règle réécrite, jugée sur un trimestre jamais lu." },
     { "date": "2026-11-27 14:35 UTC", "etape": "Pilote local (Opus) : D46-1, les prix par action impossibles écartés", "resultat": "Un prix par action plus de 100 fois au-dessus des autres prix du même titre, ou un montant de plus de 100 milliards de dollars, n'entre plus dans la valeur des achats groupés. Vérifié sur deux trimestres non lus : 6 lignes écartées, 6 erreurs de saisie relues une à une. Mainz Biomed passe de 258,8 milliards à 1 million de dollars.", "suite": "D47, les actions de préférence et les obligations mêlées à l'action ordinaire." },
     { "date": "2026-11-27 14:05 UTC", "etape": "Pilote local (Opus) : D46-0, les prix par action aberrants mesurés", "resultat": "Mainz Biomed est servi avec 258,8 milliards de dollars d'achats d'initiés pour 51 millions de capitalisation : un montant écrit dans la case du prix. La première règle essayée le corrige mais rate REEMF et écarterait deux vrais prix d'actions de préférence : refusée, rien changé à l'écran.", "suite": "D46-1, la règle corrigée, jugée d'abord sur le trimestre précédent ; puis D47 (actions de préférence)." },
     { "date": "2026-11-27 13:55 UTC", "etape": "Pilote local (Opus) : D45, un achat sans prix déclaré deux fois compte une fois", "resultat": "Les parts de SPAC achetées sans prix, déclarées par le sponsor puis par son dirigeant, comptent une fois. Dernier trimestre : 14 doublons écartés, 416 → 407 sociétés à plusieurs acheteurs ; les 14 relus un à un, tous la même détention.", "suite": "D46, le montant total écrit à la place du prix (REEMF)." },

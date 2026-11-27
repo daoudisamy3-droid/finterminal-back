@@ -1,0 +1,122 @@
+# D47 — un achat d'un autre papier que l'action compté comme un achat de l'action
+
+## 1. Le symptôme
+
+- **`PRHI`** (D46-0, jeu `2026q1`) : 1 600 actions de **Series C Preferred
+  Stock** à 5 000 $, soit 8,0 M$, comptées dans les 17,1 M$ d'« achats
+  d'initiés » servis pour l'action ordinaire. **`GPUS`** : 33 titres de
+  **13 % Series D Preferred**.
+- **`KYN`** (D46-1, jeu `2025q4`) : des achats d'**obligations** (4,43 % Series
+  AAA Notes, 4,60 % Series BBB Notes) déclarés dans le tableau non dérivé du
+  Form 4. D46-1 les a écartés parce que le prix était le montant total ; au
+  bon prix, ils entreraient dans la valeur.
+- `aggregate_insider_buys` ne lit pas `SECURITY_TITLE` pour décider ce qu'est
+  un achat : tout code `P` du tableau non dérivé compte. Le tableau non dérivé
+  du Form 4 porte pourtant tout titre qui n'est pas un dérivé — actions
+  ordinaires, de préférence, obligations.
+
+## 2. La règle candidate, écrite AVANT toute lecture des libellés
+
+Le libellé du papier (`SECURITY_TITLE`) est découpé en mots (lettres et
+chiffres, sans casse). Un achat porte sur **un autre papier que l'action** si
+l'un de ses mots est dans cette liste fermée, tirée des catégories de titres
+qu'un Form 4 peut déclarer, non de ce que le jeu contient :
+
+`preferred`, `preference`, `pref`, `note`, `notes`, `debenture`,
+`debentures`, `bond`, `bonds`, `warrant`, `warrants`.
+
+Tout autre libellé, vide compris, reste l'action : « Common Units » d'une
+société en commandite, « American Depositary Shares », « Class B », « Units »
+ne sont pas écartés — un libellé sans mot de la liste n'est pas une preuve.
+
+**Effet** : un tel achat n'est **pas un achat de l'action** — ni achat, ni
+acheteur, ni valeur. Il est compté à part (`other_paper_excluded`). C'est
+plus large que D46, qui gardait l'achat et l'acheteur : une obligation ou une
+action de préférence n'est pas le titre dont la famille mesure les achats
+groupés. Un acheteur qui n'achète que des obligations n'est pas un acheteur
+de l'action.
+
+Ce que la règle ne fait pas : elle ne regroupe pas les classes d'actions
+(Class A et Class B restent l'action), et ne touche pas la référence de D46-1
+(elle est déjà par papier).
+
+## 3. Critères, poussés AVANT la lecture
+
+**Jeu jugé : `2025q2`**, qu'aucune mesure du dépôt n'a lu (téléchargé après
+ce commit). Lu par `read_form345`, le code servi.
+
+- **P1 — précision, 100 % exigé** : chaque libellé distinct écarté est relu
+  (libellé, et notes du dépôt s'il est ambigu). **Aucun** ne doit désigner
+  l'action ordinaire ou une part ordinaire (un libellé comme « Common Stock
+  (see Note 1) » serait un faux écart). Un seul suffit à refuser la règle.
+- **P2 — rappel, 90 % exigé en lignes ET en valeur** : parmi les achats
+  gardés, chaque libellé distinct qui ne contient ni `common` ni `ordinary`
+  est relu ; ceux qui désignent un autre papier que l'action sont des
+  **manqués**, nommés avec leur valeur. Rappel = écartés ÷ (écartés +
+  manqués), en lignes et en valeur.
+- **P3 — innocuité** : aucun émetteur sans ligne écartée ne change de valeur,
+  d'acheteurs ni d'achats.
+- **P4 — la règle a été mise à l'épreuve** : au moins **3 lignes écartées**.
+  En dessous, elle n'est ni acceptée ni refusée, et rien n'entre dans `app/`.
+
+**Puis en contrôle**, sur les jeux déjà lus par D46 :
+
+- **P5** : `2026q1` — les lignes de préférence de `PRHI` et `GPUS` écartées ;
+  `2025q4` — les obligations de `KYN` écartées ; P1 et P3 tiennent sur ces
+  deux jeux aussi.
+
+Servi aussi, sans seuil : la part de la valeur totale des achats que les
+lignes écartées portaient, et les émetteurs qui perdent tous leurs achats.
+
+P1 à P5 tiennent, ou rien n'entre dans `app/`.
+
+Rejouer : `python -m scripts.measure_papier_ordinaire --quarter 2025q2`
+(lecture seule, `SEC_EDGAR_USER_AGENT` requise et jamais imprimée ; sortie 3,
+rien d'écrit, si le jeu ne se lit pas), puis
+`--zip mesures/form345-2026q1.zip` et `--zip mesures/form345-2025q4.zip`.
+
+## 4. Mesure (2026-11-27) — la règle est REFUSÉE (P2 en lignes)
+
+Critères poussés à 14:43 UTC (`2a97207`), `2025q2` téléchargé à 14:44 UTC. Gels :
+`papier-ordinaire-2025q2.json`, `-2026q1.json`, `-2025q4.json`.
+
+**`2025q2`** (dépôts d'avril à juin 2025) : 6 443 achats `P` ; **60 lignes
+écartées** sous 23 libellés, **500,8 M$**, soit **10,5 %** de la valeur
+totale servie (4,77 Md$ → 4,27 Md$). 20 émetteurs changent, 14 perdent tous
+leurs achats (`MSTR`, `DPG`, `TAKAX`, `PMNT`, `GAM`, `AMH`…). Les plus gros :
+`PTN` 454 M$ de Series D Preferred, `DPG` 25 M$ et `TAKAX` 15 M$ d'actions de
+préférence remboursables.
+
+- **P1 tient** : les 23 libellés écartés sont tous des actions de préférence
+  (ou leurs certificats de dépôt, ou des « Preferred Units ») ; aucun ne
+  désigne l'action.
+- **P2 tombe en lignes** : 38 libellés gardés sans `common` ni `ordinary` relus
+  (parts de fonds de classe I, parts de société en commandite, « Registered
+  Shares », « Subordinate Voting Shares », « CommonStock », « commmon »…
+  l'action, chaque fois). **Quatre sont des certificats de dépôt d'actions de
+  préférence dont le libellé ne le dit pas** — la note du dépôt le dit :
+
+  | émetteur | libellé | lignes | montant | note du dépôt |
+  |---|---|---|---|---|
+  | `XOMA` | Depositary Shares - 8.375% Series B Cumulative Stock (et « … B Cumulative Stock ») | 4 | 579 364 $ | (la série B de préférence, écartée sous son autre libellé) |
+  | `TFIN` | Depository Shares | 4 | 50 238 $ | « 1/40th interest in a share of the Issuer's 7.125% Series C … Preferred Stock » |
+  | `CFR` | Depositary Share | 1 | 31 659 $ | « 1/40th interest in a share of our 4.450% … Preferred Stock Series B » |
+  | `BWB` | Depositary Shares | 1 | 3 562 $ | « 1/100th interest in a share of the Issuer's 5.875% … Preferred Stock, Series A » |
+
+  Rappel : **60 sur 70 lignes, 85,7 %** (90 % exigés) ; en valeur 99,87 %.
+  Le critère exige les deux : **refusée**.
+- **P3 tient** : aucun émetteur sans ligne écartée ne bouge.
+- **P4 tient** : 60 lignes ≥ 3.
+- **P5 tient** (contrôle) : `2026q1`, 66 lignes, 31,4 M$ (dont `PRHI` 8,0 M$
+  → 17,07 M$ servis passent à 9,07 M$ ; `GPUS` 1 ligne) ; `2025q4`, 68 lignes,
+  dont les deux obligations de `KYN` (3 acheteurs → 2) ; P1 et P3 tiennent sur
+  les deux. **Le même manque y revient** : `XOMA` 2,5 M$ et `FCNCA` 0,3 M$
+  (« Depositary Shares », 1/100 d'une Series D Preferred) en `2025q4`.
+
+**Rien n'entre dans `app/`.** Ajouter « depositary » à la liste serait
+l'ajuster au jeu qui l'a refusée, et attraperait les « American Depositary
+Shares », qui sont l'action (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` en
+`2026q1`). La règle réécrite (un certificat de dépôt qui ne se dit pas
+« American » ni d'actions ordinaires, ou dont la note du dépôt nomme une
+action de préférence) se juge d'abord sur un jeu **non lu** (`2025q1`),
+critères poussés avant : D47-1.

@@ -410,7 +410,7 @@
     { "ref": "D53", "type": "dette", "titre": "Page Marchés, Volatilité : le VIX et les six autres indices ne s'affichent plus", "etat": "LIVRÉ", "pr": "#624", "note": "Les sept indices se lisent sur les clôtures quotidiennes publiées par Cboe, datées du jour de bourse. Vérifié en ligne le 27/11." },
     { "ref": "F27", "type": "lot", "titre": "Front : dire que les indices de volatilité sont des clôtures", "etat": "LIVRÉ", "pr": "front#168", "note": "La page écrit « Clôture » et la date de chaque indice." },
     { "ref": "D54", "type": "dette", "titre": "La courbe de valeur du portefeuille s'arrête deux jours trop tôt", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 27/11 en D54-0 (trouver la cause) et D54-1 (corriger)." },
-    { "ref": "D54-0", "type": "dette", "titre": "Courbe de valeur arrêtée au 25/11 : trouver la cause", "etat": "LIVRÉ", "pr": "#PR", "note": "Un relevé de prix pris juste après 22h le 26/11 a été gardé 24 h sans la clôture d'AIXA ; à la relève suivante (27/11, 22h), la courbe a retrouvé le 26 et le 27." },
+    { "ref": "D54-0", "type": "dette", "titre": "Courbe de valeur arrêtée au 25/11 : trouver la cause", "etat": "LIVRÉ", "pr": "#626", "note": "Un relevé de prix pris juste après 22h le 26/11 a été gardé 24 h sans la clôture d'AIXA ; à la relève suivante (27/11, 22h), la courbe a retrouvé le 26 et le 27." },
     { "ref": "D54-1", "type": "dette", "titre": "La courbe de valeur ne garde plus 24 h un relevé incomplet", "etat": "BLOQUÉ", "pr": "—", "note": "À mesurer pendant une séance de Francfort (jour ouvré, 9h-17h30) avant de corriger, pour ne pas figer un cours de milieu de séance." }
   ],
   "journal": [

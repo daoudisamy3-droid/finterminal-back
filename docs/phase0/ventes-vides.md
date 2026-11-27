@@ -84,3 +84,16 @@ après). Aucun des quatre ne déclare de symbole. La même règle s'applique don
 
 **Non mesuré** : les dépôts hors des 50 plus récents de chaque titre, et les
 Form 4 amendés.
+
+## 5. D42-1, ce qui a été codé (`#598`)
+
+Rejoué le 2026-11-27 avec le code livré sur les dépôts réels de `TTAN`
+(`_fetch_smart_money_sync`, 180 j) : 94 lignes servies, **16** écartées, 0 à
+zéro, 0 sans quantité ; cessions discrétionnaires **45** ; 681 588 titres et
+52 037 168 $ vendus, 7 vendeurs : inchangés.
+
+- Une quantité absente rend `shares` et `value` à `null` ; les sommes de titres
+  de son côté sont `null`. Le verdict lit toujours les quantités connues : limite
+  nommée, aucun cas sur le panel.
+- Une fraction sous 1 titre était tronquée à 0 : elle est gardée en fraction,
+  sinon la nouvelle règle l'aurait écartée comme un zéro.

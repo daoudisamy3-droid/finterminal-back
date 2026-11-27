@@ -1,5 +1,112 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 09:26 UTC — pilote local (Sonnet) : la CI repart, `#595` et `front#165` vertes
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:13 UTC. Aucun ticket `arbitrage`.
+- **Relancée** la CI à 09:13 UTC : les jobs démarrent, la facturation ne bloque plus. `front#165` verte (09:20), `#595` verte (09:24, suite complète).
+- **D41 à `LIVRÉ`** (`#595`). F24 reste `EN COURS` jusqu'à la fusion de `front#165`.
+- **Les 2 échecs** de `tests/test_governance.py` vus sur le poste n'apparaissent pas en CI.
+- **`#594`** est contenue dans `#595` : à fermer sans fusion après celle de `#595`.
+- **Suite** : F24 à `LIVRÉ` après fusion ; vérifier `shape_version` `v2` au MCP ; compléter la file (aucune ligne `PRÊT`).
+
+## 2026-11-27 09:03 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:02 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 09:02 UTC : échec en 2 s, annotation de facturation relue.
+- **Rien codé, rien à fusionner.** Jeux de production non remesurés à ce réveil.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
+## 2026-11-27 08:52 UTC — pilote local (Sonnet) : CI toujours arrêtée, six jeux absents
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:50 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:50 UTC : échec en 3 s, même annotation de facturation.
+- **Rien codé, rien à fusionner.** Aucune ligne `PRÊT` ; file non complétée tant que rien ne peut être fusionné.
+- **Mesuré** au MCP : toujours `not_in_dataset` pour défauts de livraison (NVO), procurations (EOG), 10-K (EOG), 6-K (NVO), segments et états présentés (VOXR) ; R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 restent bloqués.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans (pilote en pause d'ici là) ; puis les services de `docs/scheduled-refreshes.md`.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` ; vérifier `v2` au MCP ; compléter la file.
+
+## 2026-11-27 08:40 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:38 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:39 UTC : job passé en file puis en échec en 3 s, même annotation de facturation.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
+## 2026-11-27 08:28 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:27 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:27 UTC : job en échec en 3 s, même annotation de facturation.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
+## 2026-11-27 08:17 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:15 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancées** les CI de `#595` et `front#165` à 08:16 UTC : jobs terminés en échec en 2 à 3 s ; annotation de facturation relue sur `front#165`.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
+## 2026-11-27 08:08 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:04 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:04 UTC : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.** Aucune ligne `PRÊT` ; la file n'est pas complétée tant que rien ne peut être fusionné.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
+## 2026-11-27 07:40 UTC — pilote local (Sonnet) : D41 codée, CI toujours arrêtée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:24 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` (essai 6) : job non démarré, même annotation de facturation.
+- **D41 codée** (PR ouverte, non fusionnée) : « somme INCOMPLÈTE » avec le poids non couvert, sans sens d'écart ; forme `v2`. Branche partie de `#594`, qu'elle contient.
+- **Mesuré** au MCP (`v1`, avant fusion) : `tightening_2022` +38,36 % annoncé « SOUS-ESTIMÉE », 26,4 % non couverts.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer les CI ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `shape_version` `v2` au MCP.
+
+## 2026-11-27 07:14 UTC — pilote local (Sonnet) : cinquième essai, même blocage
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:13 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 07:13 UTC (essai 5) : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
+## 2026-11-27 07:03 UTC — pilote local (Sonnet) : quatrième essai, même blocage
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:01 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`, aucune réponse sur les deux PR.
+- **Relancée** la CI de `front#165` à 07:02 UTC (essai 4) : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; d'ici là, mettre le pilote en pause évite des réveils à vide.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
+## 2026-11-27 06:52 UTC — pilote local (Sonnet) : troisième essai, même blocage
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:51 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 06:50 UTC : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.** Seul Daoudi peut lever le blocage : GitHub → Settings → Billing & plans.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
+## 2026-11-27 06:40 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:39 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 06:39 UTC (essai 2) : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner** : D41 attend que la CI redémarre.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
+## 2026-11-27 06:35 UTC — pilote local (Sonnet) : F24 prête, CI GitHub arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:14 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **D40 vérifiée au MCP** : `ticker_tear_sheet('TTAN')` en `shape_version` 2, `tools_unavailable` vide.
+- **F24 codée** (`front#165`, non fusionnée) : « Historique de cours trop court pour ce calcul. » puis le motif servi. Build, 92 `check:*` et smoke 96/96 verts sur le poste.
+- **Bloqué** : GitHub ne démarre plus les jobs (« recent account payments have failed or your spending limit needs to be increased »), front et back. Premier échec : `main` back à 06:13 UTC ; la PR `#593` avait été vérifiée avant.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer la CI (`gh api -X POST repos/daoudisamy3-droid/finterminal-front/actions/runs/45951985219/rerun`) ; après fusion de `front#165`, passer F24 à `LIVRÉ` ; puis D41.
+
 ## 2026-11-27 06:05 UTC — pilote local (Sonnet) : D40, un refus nommé n'est plus une panne
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:57 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

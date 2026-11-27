@@ -119,12 +119,17 @@ Par épisode et **par bloc de devise** :
 | `impact_pct` | `Σ wᵢ · rᵢ` sur les lignes COUVERTES, poids réels | `somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes` |
 | `impact_on_covered_part_pct` | la même, divisée par `weight_covered` | `impact_pct_divise_par_weight_covered` |
 
-**La première est mécaniquement SOUS-ESTIMÉE, et le payload le dit** :
+**La première est INCOMPLÈTE dès qu'une ligne manque, et le payload le dit** :
 `is_understated_by_construction: true`, plus un champ `understatement` qui
-explique pourquoi — la part non couverte n'apporte aucun rendement à cette
-somme, et cette absence n'est pas un zéro mesuré. La seconde porte
-`is_understated_by_construction: false` : un drapeau toujours vrai ne dirait
+nomme le poids non couvert — cette part n'apporte aucun rendement à la somme,
+et cette absence n'est pas un zéro mesuré. Couverture entière : `false` et
+`null`. La seconde porte toujours `false` : un drapeau toujours vrai ne dirait
 rien.
+
+D41 (2026-11-27, forme `v2`) : la phrase disait « SOUS-ESTIMÉE » sur une
+hausse de +38,36 % (`tightening_2022`). Le rendement d'une ligne non couverte
+est inconnu, donc le sens de l'écart aussi. Le nom du champ est conservé parce
+que le front le lit (`utils/portfolioStress.js`).
 
 **L'asymétrie est ÉTIQUETÉE, pas corrigée.** C'est la forme exacte des deux
 bases de l'écart ROIC − WACC (`bases.asymmetry_handling:

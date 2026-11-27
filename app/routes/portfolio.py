@@ -1460,9 +1460,9 @@ async def get_historical_stress(
     les lignes couvertes** — ils somment à `weight_covered`.
 
     **Deux grandeurs étiquetées par bloc de devise, jamais l'une sans
-    l'autre** : `impact_pct` (sur le portefeuille entier, mécaniquement
-    SOUS-ESTIMÉE, et le payload le dit) et `impact_on_covered_part_pct` (sur la
-    part couverte seulement). Deux blocs symétriques, `portfolio` en USD et
+    l'autre** : `impact_pct` (sur le portefeuille entier, INCOMPLÈTE quand une
+    ligne manque, sens de l'écart inconnu, et le payload le dit) et
+    `impact_on_covered_part_pct` (sur la part couverte seulement). Deux blocs symétriques, `portfolio` en USD et
     `portfolio_eur` en devise de compte, convertis au fixing ECB sur les PRIX
     avant le rendement — jamais d'interpolation, une séance sans fixing sort en
     refus nommé.

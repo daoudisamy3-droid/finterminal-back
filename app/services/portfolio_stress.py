@@ -46,9 +46,10 @@ DEUX GRANDEURS ÉTIQUETÉES, JAMAIS L'UNE SANS L'AUTRE
 -----------------------------------------------------
 
 1. `impact_pct` — `Σ w_i · r_i` sur les lignes COUVERTES, poids réels. Elle
-   est mécaniquement **sous-estimée** : la part non couverte n'apporte aucun
-   rendement à cette somme, et ce n'est pas un zéro mesuré. Le payload le dit
-   (`is_understated_by_construction`).
+   est **incomplète** dès qu'une ligne manque : la part non couverte n'apporte
+   aucun rendement à cette somme, et ce n'est pas un zéro mesuré. Son rendement
+   est inconnu, donc le sens de l'écart aussi (D41). Le payload le dit
+   (`is_understated_by_construction`, nom conservé).
 2. `impact_on_covered_part_pct` — la même, divisée par `weight_covered`.
    Étiquetée « sur la part couverte seulement ».
 
@@ -127,7 +128,7 @@ logger = logging.getLogger(__name__)
 #: v1 : première forme. Elle entre dans la clé de cache, donc tout changement
 #: de forme OU de contenu servi la bumpe — règle du dépôt, et ici le payload
 #: est caché 7 jours comme celui de `/portfolio/risk`.
-STRESS_SHAPE_VERSION = "v1"
+STRESS_SHAPE_VERSION = "v2"
 
 #: Le document de MESURE, servi dans le payload et cité par chaque texte qui
 #: porte un chiffre. Un chiffre servi sans sa mesure commitée est exactement ce
@@ -157,11 +158,13 @@ LABEL_COVERED_ONLY = "sur la part couverte seulement"
 BASIS_WHOLE = "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes"
 BASIS_COVERED = "impact_pct_divise_par_weight_covered"
 
+#: D41 (mesuré le 2026-11-27) : « SOUS-ESTIMÉE » était servi sur une HAUSSE de
+#: +38,36 %. Le rendement d'une ligne non couverte est inconnu, donc le sens de
+#: l'écart aussi : la phrase ne dit que le poids qui manque.
 UNDERSTATEMENT_NOTE = (
-    "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun "
-    "rendement à cette somme, et son absence n'est pas un zéro mesuré. Les "
-    "poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS "
-    "renormalisés."
+    "somme INCOMPLÈTE : {uncovered} % du poids n'a pas de rendement sur cet "
+    "épisode et n'y ajoute rien. Ce rendement est inconnu, donc le sens de "
+    "l'écart aussi. Les poids ne sont jamais ramenés à 100 %."
 )
 
 #: La NOTE servie dans chaque payload, et le seul endroit du module où des
@@ -507,6 +510,7 @@ def _aggregate(
     covered = [r for r in rows if r["covered"]]
     weight_covered = sum(float(r[weight_key]) for r in covered)
     missing = [r["ticker"] for r in covered if r["return_pct"][view] is None]
+    uncovered = [float(r[weight_key]) for r in rows if not r["covered"]]
 
     value: float | None = None
     if covered and not missing:
@@ -531,8 +535,15 @@ def _aggregate(
             "basis": BASIS_WHOLE,
             "weights_sum": weight_covered,
             "weights_renormalized": False,
-            "is_understated_by_construction": True,
-            "understatement": UNDERSTATEMENT_NOTE,
+            # Le nom date d'avant D41 et le front le lit : il dit « incomplète ».
+            "is_understated_by_construction": bool(uncovered),
+            "understatement": (
+                UNDERSTATEMENT_NOTE.format(
+                    uncovered=f"{sum(uncovered) * 100:.1f}".replace(".", ",")
+                )
+                if uncovered
+                else None
+            ),
             "reason": reason,
         },
         "impact_on_covered_part_pct": {

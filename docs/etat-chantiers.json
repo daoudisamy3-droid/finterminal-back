@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 06:05 UTC",
-      "reveil_precedent": "D40 : la fiche synthèse ne présente plus un manque d'historique comme une panne",
-      "reveil_prochain": "F24 : la phrase claire à l'écran.",
+      "mis_a_jour": "2026-11-27 09:26 UTC",
+      "reveil_precedent": "GitHub relance les vérifications : D41 et F24 sont prêtes à partir en ligne",
+      "reveil_prochain": "Contrôler la mise en ligne, puis compléter la file de chantiers.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 325 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -384,10 +384,12 @@
     { "ref": "D38", "type": "dette", "titre": "Comparaison à l'ETF halal : des frais écrits en dur et périmés", "etat": "LIVRÉ", "pr": "#590", "note": "La réserve affichée dit 11,99 € de frais sur 327,94 € achetés (3,66 %) ; le portefeuille en est à 13,99 € sur 419,38 € (3,33 %). Corrigé : les trois nombres viennent maintenant de ton compte et suivent chaque ordre." },
     { "ref": "D39", "type": "dette", "titre": "Trois lignes détenues sur six sans indice de comparaison", "etat": "LIVRÉ", "pr": "#591", "note": "TransMedics et ServiceTitan sont maintenant comparées au S&P 500, la ligne AIXTRON de Francfort au DAX, par la même règle que la fiche de l'action." },
     { "ref": "D40", "type": "dette", "titre": "La fiche dit « pas de réponse » au lieu de « historique trop court »", "etat": "LIVRÉ", "pr": "#593", "note": "La fiche ne présente plus un manque d'historique comme une panne." },
-    { "ref": "F24", "type": "lot", "titre": "Front : la fiche synthèse dit « historique trop court »", "etat": "PRÊT", "pr": "—", "note": "À faire : la phrase claire à l'écran à la place du code anglais." },
-    { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "PRÊT", "pr": "—", "note": "ServiceTitan n'était pas coté en 2022 : on ne sait pas dans quel sens son absence fausse le total." }
+    { "ref": "F24", "type": "lot", "titre": "Front : la fiche synthèse dit « historique trop court »", "etat": "EN COURS", "pr": "front#165", "note": "Vérifications vertes, en attente de mise en ligne." },
+    { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "LIVRÉ", "pr": "#595", "note": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens." }
   ],
   "journal": [
+    { "date": "2026-11-27 09:26 UTC", "etape": "Pilote local (Sonnet) : les vérifications de GitHub repartent", "resultat": "Le test de crise (D41) et la phrase de la fiche (F24) ont passé toutes les vérifications.", "suite": "Compléter la file de chantiers." },
+    { "date": "2026-11-27 07:40 UTC", "etape": "Pilote local (Sonnet) : D41, le test de résistance", "resultat": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens. Pas encore en ligne : GitHub ne lance plus les vérifications (paiement à régler).", "suite": "Relancer les vérifications." },
     { "date": "2026-11-27 06:05 UTC", "etape": "Pilote local (Sonnet) : D40, la fiche synthèse et les refus nommés", "resultat": "Un chiffre absent faute d'historique n'est plus présenté comme une panne (ServiceTitan, Navan, Kokusai). La phrase claire à l'écran vient avec F24.", "suite": "" },
     { "date": "2026-11-27 05:45 UTC", "etape": "Pilote local (Sonnet) : la file complétée (D40, F24, D41)", "resultat": "Deux défauts trouvés sur tes lignes : la fiche de ServiceTitan présente un manque d'historique comme une panne, et le test de résistance 2022 dit « sous-estimée » d'une hausse dont on ne connaît pas le sens de l'erreur. La comparaison aux indices (D39) est vérifiée en ligne sur tes six lignes.", "suite": "D40." },
     { "date": "2026-11-27 05:30 UTC", "etape": "Pilote local (Sonnet) : D39, l'indice de comparaison des trois lignes qui n'en avaient pas", "resultat": "TransMedics et ServiceTitan passent face au S&P 500, la ligne AIXTRON de Francfort face au DAX (#591). Les trois autres lignes ne changent pas.", "suite": "Compléter la file de chantiers." },

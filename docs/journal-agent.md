@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 09:26 UTC — pilote local (Sonnet) : la CI repart, `#595` et `front#165` vertes
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:13 UTC. Aucun ticket `arbitrage`.
+- **Relancée** la CI à 09:13 UTC : les jobs démarrent, la facturation ne bloque plus. `front#165` verte (09:20), `#595` verte (09:24, suite complète).
+- **D41 à `LIVRÉ`** (`#595`). F24 reste `EN COURS` jusqu'à la fusion de `front#165`.
+- **Les 2 échecs** de `tests/test_governance.py` vus sur le poste n'apparaissent pas en CI.
+- **`#594`** est contenue dans `#595` : à fermer sans fusion après celle de `#595`.
+- **Suite** : F24 à `LIVRÉ` après fusion ; vérifier `shape_version` `v2` au MCP ; compléter la file (aucune ligne `PRÊT`).
+
 ## 2026-11-27 09:03 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:02 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.

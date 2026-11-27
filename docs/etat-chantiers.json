@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 00:10 UTC",
-      "reveil_precedent": "D31-0 : la capitalisation manquante de ServiceTitan mesurée ; la correction évidente fausserait plus de lignes qu'elle n'en répare, D31 bloquée",
-      "reveil_prochain": "Plus aucune ligne prête : compléter la file (dont la base d'actions de Navan dans la valorisation relative) ; R40-2 dès que ticker_fails_to_deliver sert un jeu.",
+      "mis_a_jour": "2026-11-27 00:20 UTC",
+      "reveil_precedent": "File complétée : D32, la comparaison de Navan à ses concurrents",
+      "reveil_prochain": "D32-0 (mesure) ; les affichages R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 4 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -374,9 +374,11 @@
     { "ref": "D28", "type": "dette", "titre": "XOM n'a aucun ratio dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#568", "note": "Phase 0 sur l'archive du 23/11 : 946 sociétés sans comptes annuels sous leur numéro SEC, 3 retrouvent les leurs par la règle déjà servie dans la fiche (Exxon, Digimarc, Expro). L'ingestion la suit ; à lancer en production par Daoudi : python -m scripts.scheduled_refresh --job quarterly_bulk." },
     { "ref": "D29", "type": "dette", "titre": "Piotroski, Altman et SIC de XOM restent vides dans le filtre d'actions", "etat": "LIVRÉ", "pr": "#570", "note": "Code livré (D29-1) : Exxon gagne dans le filtre d'actions un Piotroski de 4, sa dette (43,5 Md$), son secteur SEC (2911) et une capitalisation (~645 Md$) ; Digimarc et Expro gagnent leurs scores, la capitalisation de Digimarc reste vide (26 % d'actions de plus que son dernier bilan). Visible après la mise à jour trimestrielle lancée par Daoudi depuis son poste, puis l'étape cours avec l'archive." },
     { "ref": "D30", "type": "dette", "titre": "les « concurrents » d'EOG sont surtout des pipelines et des raffineurs", "etat": "LIVRÉ", "pr": "#573", "note": "Les comparables sont maintenant choisis par métier (code SIC de la SEC à 4 chiffres, puis à 3, puis l'industrie) et la réponse dit quel niveau a servi. Mesure (D30-0, #572) : contre ses dix producteurs, la décote EV/EBITDA d'EOG (-48,3 %) devient une prime de +23,0 %. RS reste sur l'industrie (aucun pair de son code dans sa taille)." },
-    { "ref": "D31", "type": "dette", "titre": "ServiceTitan n'a pas de capitalisation : ses concurrents sont pris par ordre alphabétique", "etat": "BLOQUÉ", "pr": "#575", "note": "Cause trouvée : le calcul quotidien ne lit le nombre d'actions que sur la page de garde des dépôts, où ServiceTitan et Navan ne déclarent rien de global. Le relire dans les comptes rattraperait 593 sociétés, mais moins d'une sur deux tomberait juste (Shopify serait comptée sur ses actions de 2014). Bloquée tant qu'une règle plus fine ne passe pas la même épreuve sur d'autres sociétés." }
+    { "ref": "D31", "type": "dette", "titre": "ServiceTitan n'a pas de capitalisation : ses concurrents sont pris par ordre alphabétique", "etat": "BLOQUÉ", "pr": "#575", "note": "Cause trouvée : le calcul quotidien ne lit le nombre d'actions que sur la page de garde des dépôts, où ServiceTitan et Navan ne déclarent rien de global. Le relire dans les comptes rattraperait 593 sociétés, mais moins d'une sur deux tomberait juste (Shopify serait comptée sur ses actions de 2014). Bloquée tant qu'une règle plus fine ne passe pas la même épreuve sur d'autres sociétés." },
+    { "ref": "D32", "type": "dette", "titre": "Navan : la comparaison aux concurrents part d'un nombre d'actions 2,7 fois trop petit", "etat": "PRÊT", "pr": "—", "note": "Relu en ligne le 27/11 : Navan paraît 62 % moins chère que ses concurrents sur la valeur comptable, mais le calcul ne compte que 38 % de ses actions (année d'entrée en bourse). Mesurer d'abord comment repérer ces cas, puis ne plus afficher le chiffre." }
   ],
   "journal": [
+    { "date": "2026-11-27 00:20 UTC", "etape": "Pilote local (Sonnet) : la file complétée, les comparaisons de Navan sont fausses", "resultat": "Plus aucune ligne prête et toutes les feuilles de l'arborescence ont la leur. Ajoutée : Navan, dont la comparaison aux concurrents ne compte que 38 % des actions.", "suite": "D32-0, la mesure, en Opus. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 00:10 UTC", "etape": "Pilote local (Opus) : D31-0, pourquoi ServiceTitan n'a pas de taille en bourse", "resultat": "Le calcul quotidien ne lit les actions que sur la page de garde des dépôts ; ServiceTitan et Navan n'y déclarent pas de total. Lire les comptes à la place rattraperait 593 sociétés, mais seulement 18 sur 39 vérifiées tombent à moins de 10 % de la capitalisation Yahoo (Shopify comptée sur 2014). On garde donc le vide plutôt qu'un chiffre faux. PR #575.", "suite": "Compléter la file ; la valorisation relative de Navan compte 2,7 fois trop peu d'actions, à traiter comme une dette." },
     { "date": "2026-11-26 23:50 UTC", "etape": "Pilote local (Sonnet) : la file complétée, ServiceTitan comparée au hasard de l'alphabet", "resultat": "Plus aucune ligne prête. Mesuré en ligne : la taille en bourse de ServiceTitan manque dans le filtre d'actions, donc ses concurrents sont les dix premiers de l'alphabet. Ajouté comme dette D31, prête.", "suite": "D31-0 : trouver pourquoi la capitalisation manque avant de toucher au code." },
     { "date": "2026-11-26 23:45 UTC", "etape": "Pilote local (Opus) : D30-1, choisir les comparables par métier", "resultat": "Les comparables d'une action se cherchent d'abord parmi les sociétés de même code d'activité SEC, puis du même groupe, puis de la même industrie ; la réponse dit quel niveau a servi. EOG doit être comparé à ses producteurs (OXY, FANG, DVN…) et non plus à des pipelines. PR #573.", "suite": "Relire les comparables d'EOG en ligne après déploiement." },

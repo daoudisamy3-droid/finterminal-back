@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 00:20 UTC — pilote local (Sonnet) : la file complétée, D32 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Constaté** : chaque feuille « À faire » de `arborescence-sources.md` a déjà sa ligne, livrée ou bloquée.
+- **Ajouté** : **D32** — `NAVN` : `/relative-valuation` calculé sur 0,376 des actions (P/B 2,19, −62,3 % ; relu au MCP à 00:13).
+- **Relevé** (`health`) : six jeux toujours en `no_rows` ; `fails_to_deliver` (25/11) et `proxy_contests` (26/11) : passage attendu non constaté, `last_run: null` — services cron vraisemblablement pas créés.
+- **Suite** : D32-0 en Opus ; les fronts R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.
+
 ## 2026-11-27 00:10 UTC — pilote local (Opus) : D31-0, la capitalisation manquante de TTAN
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:46 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune `F…` `PRÊT` : D31.

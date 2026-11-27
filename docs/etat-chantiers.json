@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 21:15 UTC",
-      "reveil_precedent": "D54-0 : la cause de la courbe arrêtée au 25/11 est trouvée (un relevé de prix gardé 24 h) ; la courbe s'est rattrapée à 22h",
-      "reveil_prochain": "D54-1 se mesure pendant une séance de la Bourse de Francfort (lundi) ; d'ici là, compléter la file.",
+      "mis_a_jour": "2026-11-27 21:45 UTC",
+      "reveil_precedent": "File complétée avec D55 : la croissance de la zone euro affichée est en retard de deux trimestres.",
+      "reveil_prochain": "D55 (croissance zone euro) ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 299 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 328 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -411,9 +411,11 @@
     { "ref": "F27", "type": "lot", "titre": "Front : dire que les indices de volatilité sont des clôtures", "etat": "LIVRÉ", "pr": "front#168", "note": "La page écrit « Clôture » et la date de chaque indice." },
     { "ref": "D54", "type": "dette", "titre": "La courbe de valeur du portefeuille s'arrête deux jours trop tôt", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 27/11 en D54-0 (trouver la cause) et D54-1 (corriger)." },
     { "ref": "D54-0", "type": "dette", "titre": "Courbe de valeur arrêtée au 25/11 : trouver la cause", "etat": "LIVRÉ", "pr": "#626", "note": "Un relevé de prix pris juste après 22h le 26/11 a été gardé 24 h sans la clôture d'AIXA ; à la relève suivante (27/11, 22h), la courbe a retrouvé le 26 et le 27." },
-    { "ref": "D54-1", "type": "dette", "titre": "La courbe de valeur ne garde plus 24 h un relevé incomplet", "etat": "BLOQUÉ", "pr": "—", "note": "À mesurer pendant une séance de Francfort (jour ouvré, 9h-17h30) avant de corriger, pour ne pas figer un cours de milieu de séance." }
+    { "ref": "D54-1", "type": "dette", "titre": "La courbe de valeur ne garde plus 24 h un relevé incomplet", "etat": "BLOQUÉ", "pr": "—", "note": "À mesurer pendant une séance de Francfort (jour ouvré, 9h-17h30) avant de corriger, pour ne pas figer un cours de milieu de séance." },
+    { "ref": "D55", "type": "dette", "titre": "La croissance de la zone euro est arrêtée au 1er trimestre 2026", "etat": "PRÊT", "pr": "—", "note": "La page Macro affiche 0,49 % (1er trimestre) alors que la BCE publie 1,30 % pour le 3e trimestre : on lit encore la zone euro à 20 pays, elle en compte 21 depuis le 1er janvier 2026." }
   ],
   "journal": [
+    { "date": "2026-11-27 21:45 UTC", "etape": "Pilote local (Sonnet) : file complétée avec D55", "resultat": "Trouvé : la croissance de la zone euro affichée date du 1er trimestre 2026, alors que le 3e est publié.", "suite": "D55 : mesurer, puis corriger." },
     { "date": "2026-11-27 21:15 UTC", "etape": "Pilote local (Opus) : D54-0, pourquoi la courbe de valeur s'arrêtait au 25/11", "resultat": "Cause trouvée : le relevé des cours pris juste après 22h le 26/11 a été gardé 24 h sans la clôture d'AIXA. À 22h le 27/11 la courbe s'est rattrapée seule (26 et 27/11 affichés). Rien de corrigé dans l'application pour l'instant.", "suite": "D54-1 : mesurer pendant une séance de Francfort, puis corriger." },
     { "date": "2026-11-27 19:30 UTC", "etape": "Pilote local (Sonnet) : F27 notée livrée, file complétée avec D54", "resultat": "La page Volatilité dit « clôture » et la date. Ta réponse « option A » sur la liste ONU est consignée. Trouvé : la courbe de valeur du portefeuille s'arrête au 25/11.", "suite": "D54 : mesurer la cause, puis corriger." },
     { "date": "2026-11-27 19:05 UTC", "etape": "Pilote local (Sonnet) : D53, les indices de volatilité", "resultat": "Le VIX et les six autres indices se réaffichent, en valeur de fin de journée avec leur date.", "suite": "Vérifier en ligne, puis F27 : corriger les libellés de la page Marchés." },

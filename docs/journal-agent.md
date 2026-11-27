@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 07:14 UTC — pilote local (Sonnet) : cinquième essai, même blocage
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:13 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 07:13 UTC (essai 5) : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.**
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
 ## 2026-11-27 07:03 UTC — pilote local (Sonnet) : quatrième essai, même blocage
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:01 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`, aucune réponse sur les deux PR.

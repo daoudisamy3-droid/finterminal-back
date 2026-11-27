@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 16:10 UTC — pilote local (Sonnet) : D49, l'inflation zone euro en points
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:06 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front). Aucune ligne `F…` `PRÊT` : D49.
+- **Revérifié au MCP** avant correction : `hicp` 4,0 contre 2,1, `change_1y_pct` 90,48, `change_3mo_pct` 37,93.
+- **PR `#614`** : `HICP` rejoint les séries en taux, cache `v3` -> `v4`, test vu rouge puis vert ; 215 tests macro/BCE passés, la suite complète à la CI.
+- **Suite** : après déploiement, `macro_eu_dashboard.hicp.change_1y_pct` doit être `null`. Puis plus aucune ligne `PRÊT` : compléter la file.
+
 ## 2026-11-27 16:10 UTC — pilote local (Sonnet) : file complétée, D49 (inflation zone euro) PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:53 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

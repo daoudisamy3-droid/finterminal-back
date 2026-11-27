@@ -4,8 +4,8 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-27 16:10 UTC",
-      "reveil_precedent": "File complétée : correction de l'inflation zone euro ajoutée (D49)",
-      "reveil_prochain": "Corriger la hausse sur un an de l'inflation zone euro.",
+      "reveil_precedent": "Inflation zone euro : la hausse sur un an se lit en points (D49)",
+      "reveil_prochain": "Vérifier en ligne, puis compléter la file des chantiers.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -403,9 +403,10 @@
     { "ref": "D47-1", "type": "dette", "titre": "Autre papier que l'action : la règle réécrite, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#609", "note": "Refusée : les certificats de dépôt d'actions de préférence sont désormais tous trouvés (70 sur 70 au trimestre qui avait refusé D47-0), mais sur un trimestre jamais lu la règle écarte à tort les parts d'un fonds qui s'appelle « PGIM High Yield Bond Fund » (le mot « bond » de son nom). Rien ne change en production." },
     { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "LIVRÉ", "pr": "#611", "note": "Acceptée : sur un trimestre jamais lu (fin 2024), 66 achats écartés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, et aucun oublié. Le fonds « PGIM High Yield Bond Fund » retrouve ses parts. Codée ; rien ne change à l'écran avant le recalcul des achats d'initiés en production." },
     { "ref": "D48", "type": "dette", "titre": "Fonds islamiques : SPUS, HLAL et UMMA ne sont plus lus", "etat": "LIVRÉ", "pr": "#612", "note": "La SEC range les dépôts de plusieurs dizaines de fonds ensemble : ceux de SPUS, HLAL et UMMA étaient passés trop loin dans la liste. Chaque fonds est maintenant cherché par son propre numéro." },
-    { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "PRÊT", "pr": "", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." }
+    { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "LIVRÉ", "pr": "#614", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." }
   ],
   "journal": [
+    { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : D49, inflation zone euro", "resultat": "La hausse de l'inflation sur un an se lit en points (+1,90) et non plus +90 %.", "suite": "Vérifier en ligne après la mise en production." },
     { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : file complétée, D49 (inflation zone euro)", "resultat": "Les six fonds islamiques répondent en ligne. Trouvé : la page Macro annonce l'inflation zone euro en hausse de 90 % sur un an, pour 1,9 point réel.", "suite": "Corriger l'affichage de l'inflation zone euro." },
     { "date": "2026-11-27 16:00 UTC", "etape": "Pilote local (Sonnet) : D48, fonds islamiques", "resultat": "SPUS, HLAL et UMMA sont de nouveau lus : six fonds sur sept répondent au lieu de trois.", "suite": "Vérifier en ligne après la mise en production." },
     { "date": "2026-11-27 15:40 UTC", "etape": "Pilote local (Sonnet) : file complétée", "resultat": "Toutes les cases de « Reste à faire » ont déjà leur ligne et aucune ligne bloquée ne se débloque : les données qu'elles attendent ne sont pas encore écrites en ligne. Un défaut neuf : trois fonds islamiques ne sont plus lus.", "suite": "D48 : mesurer puis corriger la lecture de SPUS, HLAL et UMMA." },

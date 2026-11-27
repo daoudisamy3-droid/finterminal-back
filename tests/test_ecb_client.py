@@ -4,6 +4,7 @@ import asyncio
 from datetime import date
 
 import httpx
+import pytest
 
 from app.services import ecb as ecb_module
 from app.services.ecb import EcbClient
@@ -161,7 +162,29 @@ def test_series_cache_keys_carry_a_version_and_the_sdmx_id():
     assert len(cache.keys) == 3
     for key in cache.keys:
         assert ":V2:ECB_MAIN_RATE:FM.D.U2.EUR.4F.KR.DFR.LEV" in key
-    assert ecb_module.DASHBOARD_CACHE_VERSION == "v3"
+    assert ecb_module.DASHBOARD_CACHE_VERSION == "v4"
+
+
+def test_hicp_is_a_rate_so_its_change_is_served_in_points_only():
+    """Servi le 2026-11-27 : 2,1 -> 4,0 % annoncé `change_1y_pct` 90,47.
+
+    La série est un glissement annuel : son écart est en points, un
+    pourcentage de ce taux n'est pas une inflation.
+    """
+    payload = _sdmx_response(
+        [("2025-10", 2.1), ("2026-07", 2.9), ("2026-10", 4.0)]
+    )
+
+    def handler(request):
+        if "/HICP/" in request.url.path:
+            return httpx.Response(200, json=payload)
+        return httpx.Response(500, json={})
+
+    hicp = _run(_client(handler).get_macro_dashboard_eu())["hicp"]
+    assert hicp["value_1y_ago"] == 2.1
+    assert hicp["change_1y_abs"] == pytest.approx(1.9)
+    assert hicp["change_1y_pct"] is None
+    assert hicp["change_3mo_pct"] is None
 
 
 # --- Historique long : startPeriod -------------------------------------------

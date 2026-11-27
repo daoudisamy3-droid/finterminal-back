@@ -35,8 +35,8 @@ Le cache, et pourquoi sa clé est particulière
 ---------------------------------------------
 **Le payload dépend du COURS.** Deux conséquences, et aucune n'est optionnelle :
 
-- **la clé porte la date de séance** (`last_closed_session_date` sur l'horloge
-  de la place du titre), donc une réponse ne peut pas traverser une séance ;
+- **la clé porte la date de séance** (`current_session`, dernière séance XNYS
+  close), donc une réponse ne peut pas traverser une séance ;
 - **le TTL est court** (`valuation`, 15 minutes). La date de séance seule ne
   suffirait pas : elle ne bouge pas de la journée, et une valorisation calculée
   à l'ouverture serait resservie à la clôture sur le cours de l'ouverture.
@@ -53,6 +53,9 @@ from __future__ import annotations
 import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
+
+import exchange_calendars as xcals
+import pandas as pd
 
 from app.cache import Cache
 from app.config import CACHE_TTL
@@ -258,17 +261,32 @@ def build_cache_key(
     )
 
 
-def current_session() -> date:
-    """Dernière séance close, **horloge de New York**, sans aucun appel.
+def current_session(now: datetime | None = None) -> date:
+    """Dernière séance **XNYS close**, sans aucun appel.
 
-    C'est la gate `_require_us_coverage` qui autorise le raccourci : les deux
+    C'est la gate `_require_us_coverage` qui autorise le raccourci : les trois
     routes n'acceptent que des symboles `^[A-Z]{1,5}$`, donc des lignes cotées
     aux États-Unis, y compris les ADR de déposants étrangers (RIO). Demander
     son fuseau à la source pour retrouver New York coûterait un appel avant
     même de regarder le cache — et c'est le cache qui doit trancher en premier,
     sinon il ne fait plus économiser que le calcul pur, qui ne coûte rien.
+
+    Le calendrier et non l'horloge (D50) : cette date est SERVIE
+    (`as_of_session`) et affichée « séance de référence », et
+    `last_closed_session_date` rendait Thanksgiving ou un samedi
+    (`docs/phase0/seance-reference.md`). Hors des bornes du calendrier,
+    l'horloge répond, et le journal le dit.
     """
-    return last_closed_session_date()
+    calendar = xcals.get_calendar("XNYS")
+    instant = pd.Timestamp(now or datetime.now(tz=timezone.utc))
+    day = pd.Timestamp(instant.tz_convert(calendar.tz).date())
+    if not calendar.first_session < day <= calendar.last_session:
+        logger.warning("valuation : %s hors du calendrier XNYS, séance lue à l'horloge",
+                       day.date())
+        return last_closed_session_date(now)
+    if calendar.is_session(day) and instant >= calendar.session_close(day):
+        return day.date()
+    return calendar.date_to_session(day - pd.Timedelta(days=1), direction="previous").date()
 
 
 async def _inputs(

@@ -278,10 +278,11 @@ def price_cutoff(now: datetime | None = None) -> date:
     devise de présentation pour qu'un multiple soit servi. New York est dans
     `_MARKET_CLOSE_LOCAL`, donc la bordure n'y approxime rien.
 
-    C'est exactement le raccourci — et la justification — de
-    `valuation.current_session`, qui sert `/cost-of-capital` et `/dcf` sous la
-    même gate. On ne crée pas une quatrième règle de bordure : on réemploie la
-    troisième, qui existait déjà pour la même population de symboles.
+    C'est le raccourci — et la justification — que
+    `valuation.current_session` prend sous la même gate pour New York. On ne
+    crée pas une quatrième règle de bordure : on réemploie la troisième. Depuis
+    D50, `current_session` lit le calendrier XNYS parce qu'elle SERT sa date ;
+    ici la borne ne fait que couper une série, qui n'a pas de barre un férié.
 
     Appliquée ici la règle calendaire coûterait **4 h de retard de plus** en
     heure d'été (3 h en hiver) sur chaque séance US, entre 16:00 et 20:00 ET.

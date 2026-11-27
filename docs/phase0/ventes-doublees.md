@@ -153,6 +153,25 @@ lues dans `FOOTNOTES.tsv`. 14 émetteurs passent sous le seuil.
 **D44 (dépôt conjoint)** : décider avant tout code si les déclarants d'un même
 dépôt sont un seul acheteur (56 émetteurs touchés sur 503).
 
+## 5. D43-1, rejoué avec le code servi (2026-11-27)
+
+`_fetch_smart_money_sync` sur le panel du §3, mêmes bornes : `TTAN` **88 lignes**,
+6 vendeurs, 586 973 titres, 46,04 M$ (6 lignes écartées) ; `NAVN` **22 lignes**,
+5 vendeurs, 3 136 228 titres, 67,03 M$ (18 écartées). Aucune ligne écartée sur
+les autres titres lus. La double vente Kuzoyan / Mahdessian reste.
+
+Deux précisions que le code ajoute à la règle de C3, les deux dans le sens
+« garder » ou « nommer le porteur » :
+
+- une nature « See … » (renvoi à une note) n'est pas un porteur commun : la
+  condition 3 ne la lit pas ;
+- sur `TTAN`, cinq paires sur six sont indirectes **des deux côtés** (le tableau
+  du §3 disait le fonds « en direct » : vrai pour la seule ligne de 85 titres).
+  La ligne gardée est alors celle du dépôt qui compte parmi ses déclarants
+  l'entité que sa nature nomme : le fonds, pas l'administrateur.
+
+Un dépôt aux lignes non appariées à son XML, ou au XML illisible, n'écarte rien.
+
 **Non mesuré** : un doublon dont le prix ou la quantité diffère d'un dépôt à
 l'autre (arrondi, prix moyen recalculé) échappe à la clé ; les dépôts au-delà
 des 50 plus récents ; les Form 4 amendés.

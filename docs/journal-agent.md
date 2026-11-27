@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 17:10 UTC — pilote local (Sonnet) : D50 vérifiée, file complétée avec D51 (fiche AIXA)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:03 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **D50 vérifiée** (17:06 UTC) : `ticker_equity_valuation("EOG")` et `ticker_cost_of_capital("KEX")` servent `as_of_session` 2026-11-25.
+- **Trouvé** : **D51**, `ticker_profile`, `ticker_ohlcv`, `ticker_volatility`, `ticker_tear_sheet` sur `AIXA` (détenu) rendent 404 ; le rail « POSITIONS » mène à cette fiche. Rien dans `app/`.
+- **Suite** : D51 (relever les routes indexées sur la forme détenue avant de coder). Les affichages en attente se débloquent à partir du 28/11.
+
 ## 2026-11-27 17:00 UTC — pilote local (Sonnet) : D50, la séance de référence est une séance
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:46 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

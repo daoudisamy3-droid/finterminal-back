@@ -1,0 +1,14 @@
+{
+  "read_at": "2026-11-27 05:59 UTC",
+  "tool": "ticker_tear_sheet (MCP de production), bloc `tools`",
+  "tools_per_sheet": 8,
+  "sheets": ["RIO", "AIXA.DE", "EOG", "TMDX", "TTAN", "NAVN", "6525.T", "RS", "MPWR", "KEX", "ARDX"],
+  "no_sheet": [
+    {"symbol": "AIXA", "http_status": 404, "detail": "Ticker AIXA introuvable", "note": "ligne détenue sans fiche : 404 nu du profil, hors de D40"}
+  ],
+  "non_200": [
+    {"symbol": "TTAN", "tool": "ticker_volatility", "http_status": 404, "error": "out_of_coverage", "detail": "489 séances exploitables, 1000 requises pour un GARCH(1,1) dont la persistance soit estimée et non bruitée"},
+    {"symbol": "6525.T", "tool": "ticker_volatility", "http_status": 404, "error": "out_of_coverage", "detail": "751 séances exploitables, 1000 requises pour un GARCH(1,1) dont la persistance soit estimée et non bruitée"},
+    {"symbol": "NAVN", "tool": "ticker_volatility", "http_status": 404, "error": "out_of_coverage", "detail": "269 séances exploitables, 1000 requises pour un GARCH(1,1) dont la persistance soit estimée et non bruitée"}
+  ]
+}

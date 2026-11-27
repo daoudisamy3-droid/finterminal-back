@@ -218,3 +218,24 @@ quelles réponses autres que 200 les huit routes rendent-elles réellement ?
 - **Critère** : chaque 404 étiqueté du panel dit un manque durable (historique
   ou couverture) dans son `detail`, et aucune étiquette n'accompagne un 5xx.
   Un seul 404 étiqueté passager, et la règle tombe.
+
+### 9.1 Résultat et décision
+
+Lu le **2026-11-27 à 05:59 UTC**, après le commit du protocole. Figé dans
+`fiche-synthese-refus.json`, rejoué par
+`python -m scripts.measure_fiche_synthese_refus`.
+
+- 6 lignes détenues et 7 titres suivis, soit 12 symboles distincts : **11
+  fiches, 88 réponses d'outils**. `AIXA` (détenue sous cette forme) n'a pas de
+  fiche du tout : 404 nu du profil, hors de D40.
+- **3 non-200**, tous `ticker_volatility` en 404 `out_of_coverage` : TTAN (489
+  séances pour 1 000), 6525.T (751), NAVN (269). Aucun 5xx étiqueté, aucun 404
+  étiqueté passager. **Critère tenu.**
+- **La décision du §6-§8 change.** `tool_unavailable` couvrait ce refus parce
+  que la fiche ne connaissait que « 200 ou pas ». Le front le lit « l'outil qui
+  sert ce chiffre n'a pas répondu » : un manque qui durera des années se lisait
+  comme une panne passagère, et invitait à recharger. La règle candidate est
+  appliquée telle qu'écrite ; `shape_version` passe à 2.
+- **Non mesuré** : `entity_without_xbrl_facts`, l'autre 404 étiqueté du dépôt,
+  n'est pas sorti sur ce panel. Il suit la même règle : le manque est durable
+  par construction (`app/main.py`).

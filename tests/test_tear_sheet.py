@@ -188,19 +188,40 @@ def test_nvo_ratios_withheld_by_the_currency_guard_say_why():
         assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
 
 
-def test_a_failing_tool_only_drops_its_own_concepts_and_is_named():
+def test_a_named_404_is_an_answer_not_a_silent_tool():
+    """D40 : les trois refus du panel (§9) sont des 404 étiquetés et durables."""
+    frozen = json.loads(
+        (Path(__file__).resolve().parents[1] / "docs/phase0/fiche-synthese-refus.json")
+        .read_text(encoding="utf-8")
+    )["non_200"]
+    for row in frozen:
+        relayed = eog()
+        relayed[row["tool"]] = {k: row[k] for k in ("http_status", "error", "detail")}
+        sheet = compose(row["symbol"], relayed)
+        vol = concept(sheet, "volatility")
+        assert vol["value"] is None
+        assert vol["unavailable_reason"] == "out_of_coverage"
+        assert sheet["tools_unavailable"] == []
+        assert sheet["tools"]["ticker_volatility"]["detail"] == row["detail"]
+        assert concept(sheet, "beta")["value"] is not None
+        assert sheet["coverage"]["served"] == 23
+
+
+@pytest.mark.parametrize("failure", [
+    {"http_status": 503, "detail": "sources indisponibles"},
+    {"http_status": 503, "error": "data_unavailable", "detail": "x"},
+    {"http_status": 404, "detail": "Ticker ZZZZ introuvable"},
+    {"http_status": 401, "error": "unauthorized"},
+    {},
+])
+def test_a_failing_tool_only_drops_its_own_concepts_and_is_named(failure):
     relayed = eog()
-    relayed["ticker_volatility"] = {
-        "http_status": 404, "error": "out_of_coverage",
-        "detail": "482 séances exploitables, 1000 requises", "symbol": "TTAN",
-    }
+    relayed["ticker_volatility"] = failure
     sheet = compose("TTAN", relayed)
     vol = concept(sheet, "volatility")
     assert vol["value"] is None
     assert vol["unavailable_reason"] == "tool_unavailable"
     assert sheet["tools_unavailable"] == ["ticker_volatility"]
-    assert sheet["tools"]["ticker_volatility"]["error"] == "out_of_coverage"
-    assert sheet["tools"]["ticker_volatility"]["http_status"] == 404
     assert concept(sheet, "beta")["value"] is not None
     assert sheet["coverage"]["served"] == 23
 

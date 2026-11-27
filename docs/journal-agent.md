@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 08:52 UTC — pilote local (Sonnet) : CI toujours arrêtée, six jeux absents
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:50 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:50 UTC : échec en 3 s, même annotation de facturation.
+- **Rien codé, rien à fusionner.** Aucune ligne `PRÊT` ; file non complétée tant que rien ne peut être fusionné.
+- **Mesuré** au MCP : toujours `not_in_dataset` pour défauts de livraison (NVO), procurations (EOG), 10-K (EOG), 6-K (NVO), segments et états présentés (VOXR) ; R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 restent bloqués.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans (pilote en pause d'ici là) ; puis les services de `docs/scheduled-refreshes.md`.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` ; vérifier `v2` au MCP ; compléter la file.
+
 ## 2026-11-27 08:40 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:38 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.

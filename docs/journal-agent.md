@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 02:10 UTC — pilote local (Opus) : D34-0, la dette inconnue dans le WACC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:45 UTC. `#580` fusionnée (elle portait `#579`, fermée sans fusion : D33 bien `BLOQUÉ` sur `main`). Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT`.
+- **Relu au MCP** (01:47 UTC) : `TMDX` WACC 10,20 % `computed`, `weight_debt: 0`, intérêts 13,8 M$.
+- **Mesuré** (protocole `c9ba735` avant lecture, archive SEC par le code servi, 762 s) : 3 979 émetteurs sur 5 906 (67,4 %) à dette totale `null` donc poids nul ; 2 022 avec une dette brute > 0.
+- **C1 passe** (TMDX `null` sous R2), **C2 tombe** : R2 garde 1 867 « sans dette », dont 381 (20,4 %, 5 % tolérés) en ont une (billets, convertibles, lignes de crédit). **R1 retenue** : dette inconnue → WACC `null`.
+- **Prix** : le WACC disparaîtra pour deux tiers de la population ; 3 350 cas viennent d'une dette courante non étiquetée, mesure à part.
+- **Suite** : D34-1 (le code, en Opus), puis D35.
+
 ## 2026-11-27 01:40 UTC — pilote local (Sonnet) : la file complétée, D34 et D35 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:30 UTC. `#579` ouverte (CI en cours), aucune PR front, aucun ticket `arbitrage`, aucune ligne `PRÊT`.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 16:10 UTC — pilote local (Sonnet) : file complétée, D49 (inflation zone euro) PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:53 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **D48 vérifiée en production** à 15:55 : `ticker_islamic_funds("EOG")` rend `funds_answered` 6, `funds_holding` 2.
+- **Trouvé** : **D49**, `macro_eu_dashboard.hicp` sert `change_1y_pct` 90,47 pour 2,1 % -> 4,0 % ; la page Macro l'affiche. Rien dans `app/`.
+- **Relevé** : les services cron des jeux en attente existent sur Railway (statuts de déploiement de `bc3156a`) ; premiers passages à partir du samedi 28/11 (`tenk_sections`), puis 29/11, 30/11, 01/12, 02/12, 03/12.
+- **Suite** : D49, test d'abord.
+
 ## 2026-11-27 16:00 UTC — pilote local (Sonnet) : D48, SPUS, HLAL et UMMA de nouveau lus
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:36 UTC. Aucun ticket `arbitrage`. `#610` fermée en doublon : `#611`, partie de sa branche, a porté tout D47-2 sur `main`.

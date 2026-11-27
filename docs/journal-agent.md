@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 15:20 UTC — pilote local (Opus) : D47-1, la règle réécrite pour les certificats de dépôt, refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:59 UTC. Aucun ticket `arbitrage`. `#608` (D47-0) verte et `clean`, laissée au pilote ; cette branche part d'elle. Aucune ligne `F…` `PRÊT` : D47-1.
+- **PR `#609`**, règle et critères poussés avant le téléchargement de `2025q1` (`526d883`) : un certificat de dépôt qui ne se dit ni « American » ni d'actions ordinaires (b), ou dont une note du dépôt dit « preferred » (c).
+- **`2025q1` (jamais lu)** : 59 lignes écartées. **P1 tombe** sur `ISD` (« PGIM High Yield Bond Fund, Inc. », le nom de l'émetteur : sa part cotée), écartée par `bond`, **clause (a) de D47-0 inchangée**. P2 (98,3 % au pire), P3, P4 tiennent. Rien dans `app/`.
+- **Contrôles tenus** : `2025q2` rappel 70/70 (les dix manquées), `2025q4` `XOMA`/`FCNCA`/`KYN`, `2026q1` aucun ADS écarté. La clause (c) n'a rien écarté nulle part.
+- **Suite** : D47-2, un libellé qui n'est que le nom de l'émetteur reste l'action, jugée sur `2024q4` non lu.
+
 ## 2026-11-27 15:10 UTC — pilote local (Opus) : D47-0, un achat d'un autre papier que l'action, première règle refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:41 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D47, seule ligne `PRÊT`.

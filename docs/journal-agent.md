@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-27 15:45 UTC — pilote local (Opus) : D47-2, un achat d'un autre papier que l'action sort des achats groupés
+## 2026-11-27 15:25 UTC — pilote local (Opus) : D47-2, un achat d'un autre papier que l'action sort des achats groupés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:08 UTC. Aucun ticket `arbitrage`. `#609` (D47-1) était `dirty` après la fusion de `#608` : `main` fusionnée dans sa branche (conflits levés par le cherry-pick des deux commits propres, `git diff` vide), CI verte, `clean`, laissée au pilote. Aucune ligne `F…` `PRÊT` : D47-2, seule ligne `PRÊT`.
 - **PR `#610`**, empilée sur `#609`. Règle et critères poussés avant le téléchargement de `2024q4` (`800c989`).

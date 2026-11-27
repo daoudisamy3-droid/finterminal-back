@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 23:30 UTC — pilote local (Opus) : D57, les achats groupés planifiés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:02 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **Mesuré** (`docs/phase0/inities-planifies.md`) : `2026q3` pèse 8,7 Mo, lu en 6,6 s ; 738 émetteurs acheteurs de `2026q1` n'ont aucun achat dans `2026q3` ; XOM, DMRC, XPRO à 0 acheteur avec ou sans l'archive.
+- **PR** : job hebdomadaire `discovery_insiders` (dimanche 05:00 UTC), âge dans `/health` (10 j), le jeu se remplace entier dans la transaction ; `quarterly_bulk` n'écrit plus les initiés.
+- **Production (Daoudi)** : créer `cron-insiders` (`docs/scheduled-refreshes.md` § c terdecies), puis `python -m scripts.refresh_discovery_metrics --stage insiders`. Sans le service, le surveillant criera dimanche : voulu.
+- **Suite** : compléter la file (aucune ligne `PRÊT`) ; D54-1 lundi, pendant la séance de Francfort.
+
 ## 2026-11-27 22:49 UTC — pilote local (Sonnet) : D56, les jeux SEC déplacés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:33 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

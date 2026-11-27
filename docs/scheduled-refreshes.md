@@ -654,6 +654,36 @@ samedi 05:00 UTC passé sans exécution (le 2026-11-28), `/health` sert
 `expected_run_observed: false` sur `tenk_sections` et `cron-watchdog` sort
 en 1.
 
+### c terdecies. Le service HEBDOMADAIRE des achats groupés d'initiés — `cron-insiders`
+
+Ajouté par `fix/d57-inities-planifies` (D57 ; mesure :
+`docs/phase0/inities-planifies.md`). L'étape `insiders` sort de
+`quarterly_bulk` : elle ne lit qu'un jeu de 8,7 Mo (6,6 s au poste), sans
+l'archive de 1,41 Go. **À créer après la fusion**, même procédure que
+**c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-insiders` | `python -m scripts.scheduled_refresh --job discovery_insiders` | `0 5 * * 0` |
+
+**Variables du service** : `DATABASE_URL=${{Postgres.DATABASE_URL}}` et
+`EDGAR_IDENTITY=${{finterminal-back.EDGAR_IDENTITY}}` — sans contact déclaré la
+SEC refuse, et le job sort en 2. Aucun `ALTER TABLE` : les colonnes existent.
+
+**Dimanche 05:00 UTC** : les autres matins à 05:00 portent déjà un job ;
+aucun autre ne déclenche à cette minute sur deux ans (vérifié par un test), et
+`cron-watchdog` (06:00) passe après.
+
+**Le premier passage remplace `2026q1` par `2026q3`** : les lignes d'initiés
+qui ne portent pas le jeu écrit sont effacées dans la même transaction (738
+émetteurs acheteurs de `2026q1` sans achat dans `2026q3`). Pour ne pas
+attendre dimanche : `python -m scripts.refresh_discovery_metrics --stage insiders`.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+dimanche 05:00 UTC passé sans exécution (le 2026-11-29), `/health` sert
+`expected_run_observed: false` sur `discovery_metrics_insiders` et
+`cron-watchdog` sort en 1.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

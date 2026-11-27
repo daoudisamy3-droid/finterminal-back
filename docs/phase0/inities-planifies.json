@@ -1,0 +1,59 @@
+{
+ "measured_at": "2026-11-27T23:05:51Z",
+ "latest_dataset": "2026q3",
+ "unpublished": [
+  "2026q4"
+ ],
+ "latest_window": [
+  "2026-07-01",
+  "2026-09-30"
+ ],
+ "latest_megabytes": 8.7,
+ "seconds_fetch": 3.4,
+ "seconds_read_form345": 3.2,
+ "served_dataset": "2026q1",
+ "served_window": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "served_issuers_buyers_ge1": 1123,
+ "latest_issuers_buyers_ge1": 1084,
+ "left_over_ge1": 738,
+ "left_over_ge2": 238,
+ "substituted": [
+  {
+   "symbol": "DMRC",
+   "cik_table": 2119322,
+   "cik_filer": 1438231,
+   "filings_T": 14,
+   "filings_D": 0,
+   "buyers_T": 0,
+   "buyers_D": 0,
+   "buyers_sans_archive": 0,
+   "buyers_avec_archive": 0
+  },
+  {
+   "symbol": "XOM",
+   "cik_table": 2115436,
+   "cik_filer": 34088,
+   "filings_T": 0,
+   "filings_D": 3,
+   "buyers_T": 0,
+   "buyers_D": 0,
+   "buyers_sans_archive": 0,
+   "buyers_avec_archive": 0
+  },
+  {
+   "symbol": "XPRO",
+   "cik_table": 2126198,
+   "cik_filer": 1575828,
+   "filings_T": 0,
+   "filings_D": 2,
+   "buyers_T": 0,
+   "buyers_D": 0,
+   "buyers_sans_archive": 0,
+   "buyers_avec_archive": 0
+  }
+ ],
+ "seconds": 13.8
+}

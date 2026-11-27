@@ -124,6 +124,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
+    "discovery_metrics_insiders": DiscoveryMetrics.insider_snapshot_date,
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
     "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
     "universe_b3_listed": Universe.snapshot_date,

@@ -970,6 +970,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # (`tenk_section_checks.checked_on`) : un émetteur à 20-F n'écrit aucune
         # ligne de 10-K. Colonne qu'aucun autre jeu ne partage.
         "tenk_sections",
+        # Achats groupés d'initiés (D57) : le DIX-HUITIÈME, entré avec son job
+        # hebdomadaire, sorti du trimestriel manuel. Mesuré le 2026-11-27 :
+        # servis du 2026-09-18 sans que ce bloc le dise. Daté par
+        # `insider_snapshot_date`, colonne qu'aucun autre jeu ne partage.
+        "discovery_metrics_insiders",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

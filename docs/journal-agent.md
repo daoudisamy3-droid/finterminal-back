@@ -3,7 +3,7 @@
 ## 2026-11-27 13:30 UTC — pilote local (Opus) : D43-2, un achat groupé déclaré deux fois compte une fois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:33 UTC. Aucun ticket `arbitrage`. `#602` (F26 livrée) verte, laissée au pilote ; cette branche part d'elle.
-- **PR `#PRNUM`** : la règle de `ticker_insiders` appliquée au jeu trimestriel, notes lues dans `FOOTNOTES.tsv`, doublons comptés.
+- **PR `#603`** : la règle de `ticker_insiders` appliquée au jeu trimestriel, notes lues dans `FOOTNOTES.tsv`, doublons comptés.
 - **Rejoué sur `2026q1`** : 175 achats écartés sur 5 919 ; **6** émetteurs passent sous deux acheteurs, pas 14. Les 8 autres : parts de SPAC sans prix, que D43-1 refuse de rapprocher → D45.
 - **Trouvé au rejeu** : à égalité, le dépôt gardé suivait l'ordre du jeu (`TPVG` restait à deux acheteurs). Tri par dépôt.
 - **Un test épinglé changé, et pourquoi** : `test_insiders_are_counted_as_people_not_as_transactions` mettait trois achats aux mêmes jour et chiffres, dont deux du même déclarant — un dépôt refait, selon la règle. Jours distincts, même intention.

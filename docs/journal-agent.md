@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 04:15 UTC — pilote local (Sonnet) : D36 vérifiée en ligne, la file complétée (D37)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:11 UTC. `#586` fusionnée à 04:10 ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Vérifié au MCP** (04:12 UTC) : `portfolio_risk` en `v10`, `garch.AIXA` et `AIXA.DE` à `degenerate_fit`. Quatre appels en 502 à 04:12:07-09, pendant le redéploiement ; repris, 200.
+- **Ajouté** : **D37** — ROIC `null` sur `current_debt_not_reported` pour 5 des 11 sociétés suivies (`AIXA.DE`, `NAVN`, `MPWR`, `KEX`, `ARDX`).
+- **Écarté après lecture** : GARCH de `MPWR` à 108,76 % — quatre séances de plus de 10 % en novembre, persistance 0,93, rien d'anormal.
+- **Relevé** (`health`) : les jeux à services non créés restent en `no_rows` ; six affichages front restent `BLOQUÉ`.
+- **Suite** : D37-0 en Opus.
+
 ## 2026-11-27 04:00 UTC — pilote local (Sonnet) : D36-1, la garde de demi-vie codée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:47 UTC. `#585` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

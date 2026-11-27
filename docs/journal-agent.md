@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 14:25 UTC — pilote local (Opus) : D46-0, les prix par action aberrants mesurés, première règle refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:55 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D46, seule ligne `PRÊT`.
+- **Relu au MCP avant la lecture** : `REEMF` hors du périmètre servi ; mais `QUCY` (Mainz Biomed) servi en tête à 258,8 Md$ d'achats pour 51,0 M$ de capitalisation.
+- **PR `#606`**, critères poussés avant la sonde (`35f79d2`). `2026q1` : 4 lignes écartées. `MYNZ` (= `QUCY`) 258,8 Md$ → 1,03 M$, CIK 1950803 corrigé aussi.
+- **Règle refusée** : K1 échoue (`REEMF` manqué, ses deux lignes aberrantes se servent de référence), K2 échoue (`PRHI`, `GPUS` : vrais prix d'actions de préférence). Rien dans `app/`.
+- **Suite** : D46-1 (même papier, plafond absolu, jugée d'abord sur `2025q4` non lu), puis D47 (préférence mêlée à l'ordinaire, vu hors critère).
+
 ## 2026-11-27 13:55 UTC — pilote local (Opus) : D45, un achat sans prix déclaré deux fois compte une fois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:36 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D45, première dette.

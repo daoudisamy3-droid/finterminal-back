@@ -53,3 +53,47 @@ Jeu `2026q1` (le dernier publié, celui de D43-2 à D45), lu par `read_form345`.
   nommées.
 
 K1 à K3 tiennent, ou rien n'entre dans `app/`.
+
+Rejouer : `python -m scripts.measure_prix_aberrants` (lecture seule,
+`SEC_EDGAR_USER_AGENT` requise et jamais imprimée ; sortie 3, rien d'écrit, si
+le jeu ne se lit pas).
+
+## 4. Mesure (2026-11-27, gel `prix-aberrants-mesure.json`) — la règle est REFUSÉE
+
+Critères poussés à 14:10 UTC (`35f79d2`), sonde lancée ensuite. Jeu `2026q1`
+(dépôts du 2026-01-02 au 2026-03-31). **4 achats** écartés par la règle
+(1 `total_dans_le_prix`, 3 `prix_lointain`, 0 `sans_reference`), 4 émetteurs
+dont la valeur change.
+
+| émetteur | ligne écartée | titre du papier | lecture |
+|---|---|---|---|
+| `MYNZ` (CIK 1874252) | 643 850 titres à 402 000 $ | Common Stock | **aberrant** : un autre dépôt du même jour déclare 685 000 titres à 1,51 $ ; 402 000 $ est un montant. Valeur 258,8 Md$ → **1,03 M$** |
+| CIK 1950803 (sans symbole) | 3 841 titres à 100 000 $ | Common Shares | **aberrant** : un second dépôt déclare la même souscription à 26,03 $ (3 841 × 26,03 = 100 000) ; 384,2 M$ → 0,1 M$ |
+| `PRHI` | 1 600 titres à 5 000 $ | **Series C Preferred Stock** | **prix vrai** : la note du dépôt cite 5 000 $ par action de préférence ; la référence (1,00 $) est celle de l'action ordinaire |
+| `GPUS` | 33 titres à 22,83 $ | **13 % Series D Preferred** | **prix vrai** sur un autre papier ; la référence (0,185 $) est l'ordinaire |
+
+- **K1 échoue.** `QUCY` est bien attrapé — c'est `MYNZ` dans le jeu (même
+  émetteur, Mainz Biomed, CIK 1874252 ; valeur servie 258 828 734 350 $
+  identique au dollar près) : le critère, écrit par symbole, l'a manqué sous
+  ce nom, et passe sous sa capitalisation (1,03 M$ < 51,0 M$). Mais **`REEMF`
+  n'est pas attrapé** : ses deux seules lignes au prix du marché sont les deux
+  lignes aberrantes (deux dépôts, 100 149 060 titres à 24 035 774,4 $), donc
+  chacune sert de référence à l'autre. 4,8 × 10¹⁵ $ restent.
+- **K2 échoue, 2 sur 4** : `PRHI` et `GPUS` sont des prix vrais d'**actions de
+  préférence**, comparés à la médiane de l'ordinaire. La référence ne regarde
+  pas le titre du papier.
+- **K3 tient** : aucune valeur ne bouge hors des 4 émetteurs ; acheteurs et
+  achats inchangés partout.
+- **K4** : après la règle, les premières valeurs sont `REEMF` (4,8 × 10¹⁵ $),
+  `SVRE` (919 M$, servi sous `SVREW`), `WRB` (601 M$), puis des montants de 100
+  à 170 M$.
+
+**Rien n'entre dans `app/`.** Réécrire la règle sur ce que ce jeu vient de
+montrer (référence au même titre du papier, plafond absolu qui attrape
+`REEMF`) serait l'ajuster au résultat : la règle réécrite se juge d'abord
+sur un jeu **non lu** (`2025q4`), critères poussés avant (D46-1).
+
+**Vu hors critère** : les achats d'actions de préférence entrent dans la
+valeur des « achats d'initiés » de l'action ordinaire (`PRHI` : 8 M$ sur
+17,1 M$ servis ; `GPUS`), et `aggregate_insider_buys` ne lit pas
+`SECURITY_TITLE`. Ce n'est pas un prix aberrant : dette à part (D47).

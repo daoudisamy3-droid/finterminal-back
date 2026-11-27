@@ -44,6 +44,10 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping, Sequence
 
 from app.services import quality_scores
+from app.services.edgar_smart_money import (
+    form345_declaration,
+    split_duplicate_transactions,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -603,6 +607,8 @@ def aggregate_insider_buys(
     submissions: Mapping[str, Mapping[str, Any]],
     owners: Mapping[str, Iterable[str]],
     transactions: Iterable[Mapping[str, Any]],
+    owner_names: Mapping[str, Iterable[str]] | None = None,
+    footnotes: Mapping[tuple[str, str], str] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """`{cik émetteur: agrégat}` des achats de marché d'un jeu trimestriel.
 
@@ -624,8 +630,20 @@ def aggregate_insider_buys(
     Une ligne de ZÉRO titre déclaré n'est ni un achat ni un acheteur (16 sur
     5 935, et 4 émetteurs n'avaient « des acheteurs » que par elles,
     `docs/phase0/ventes-vides.md`). Une quantité vide reste un achat.
+
+    **Un achat déclaré par deux dépôts compte une fois** (D43-2), par la règle
+    de `ticker_insiders` (`split_duplicate_transactions`) : mesuré sur
+    `2026q1`, 267 paires d'achats étaient la même détention déclarée deux fois
+    (un fonds et l'administrateur qui le représente, un dépôt refait), et 14
+    émetteurs n'atteignaient deux acheteurs que par elles. Les mêmes chiffres
+    ne suffisent pas : 136 paires de mêmes chiffres étaient deux acheteurs
+    (`docs/phase0/ventes-doublees.md` §3). Le doublon écarté est compté dans
+    `duplicates_excluded`. Sans `owner_names` ni `footnotes`, seule la
+    condition du déclarant commun peut relier deux dépôts.
     """
-    aggregates: dict[int, dict[str, Any]] = {}
+    names = owner_names or {}
+    notes = footnotes or {}
+    candidates: dict[int, list[dict[str, Any]]] = {}
     for row in transactions:
         if (row.get("TRANS_CODE") or "").strip() != INSIDER_BUY_CODE:
             continue
@@ -640,42 +658,83 @@ def aggregate_insider_buys(
             cik = int(str(submission.get("ISSUERCIK")).strip())
         except (TypeError, ValueError):
             continue
+        note_ids = sorted(
+            {
+                i.strip()
+                for column, value in row.items()
+                if column.endswith("_FN") and value
+                for i in str(value).split(",")
+                if i.strip()
+            }
+        )
+        candidates.setdefault(cik, []).append(
+            {
+                # La clé de `split_duplicate_transactions` : date, sens,
+                # quantité, prix ; un chiffre absent ne relie rien.
+                "date": (row.get("TRANS_DATE") or "").strip() or None,
+                "type": "purchase",
+                "shares": shares,
+                "price": _dec(row.get("TRANS_PRICEPERSHARE")),
+                "_row": row,
+                "_submission": submission,
+                "_form4": form345_declaration(
+                    accession,
+                    owners.get(accession, ()),
+                    names.get(accession, ()),
+                    row.get("DIRECT_INDIRECT_OWNERSHIP"),
+                    row.get("NATURE_OF_OWNERSHIP"),
+                    [notes.get((accession, i)) or "" for i in note_ids],
+                ),
+            }
+        )
 
+    aggregates: dict[int, dict[str, Any]] = {}
+    for cik, purchases in candidates.items():
+        # À égalité, `split_duplicate_transactions` garde la PREMIÈRE ligne :
+        # triées par dépôt, deux dirigeants qui déclarent la même détention
+        # (`TPVG`, « By TriplePoint Capital LLC ») sont crédités au même dépôt
+        # à chaque achat. Dans l'ordre du jeu, l'un puis l'autre : deux acheteurs.
+        purchases.sort(key=lambda p: str(p["_row"].get("ACCESSION_NUMBER") or ""))
+        kept, excluded = split_duplicate_transactions(purchases)
         bucket = aggregates.setdefault(
             cik,
             {
                 "cik": cik,
-                "symbol": clean_issuer_symbol(submission.get("ISSUERTRADINGSYMBOL")),
+                "symbol": None,
                 "buyers": set(),
                 "transactions": 0,
                 "value": Decimal(0),
                 "first_trade": None,
                 "last_trade": None,
+                "duplicates_excluded": excluded,
             },
         )
-        if bucket["symbol"] is None:
-            bucket["symbol"] = clean_issuer_symbol(
-                submission.get("ISSUERTRADINGSYMBOL")
-            )
-        bucket["transactions"] += 1
-        for owner in owners.get(accession, ()):  # type: ignore[arg-type]
-            owner_id = str(owner or "").strip()
-            if owner_id:
-                bucket["buyers"].add(owner_id)
+        for purchase in kept:
+            row, submission = purchase["_row"], purchase["_submission"]
+            accession = row.get("ACCESSION_NUMBER")
+            if bucket["symbol"] is None:
+                bucket["symbol"] = clean_issuer_symbol(
+                    submission.get("ISSUERTRADINGSYMBOL")
+                )
+            bucket["transactions"] += 1
+            for owner in owners.get(accession, ()):  # type: ignore[arg-type]
+                owner_id = str(owner or "").strip()
+                if owner_id:
+                    bucket["buyers"].add(owner_id)
 
-        price = _dec(row.get("TRANS_PRICEPERSHARE"))
-        # **Un achat à prix nul n'est pas compté en valeur, et la transaction
-        # l'est quand même.** Un prix absent (exercice conditionnel, plan)
-        # n'annule pas l'achat ; l'écrire à zéro écraserait la valeur du titre.
-        if shares is not None and price is not None and shares > 0 and price > 0:
-            bucket["value"] += shares * price
+            shares, price = purchase["shares"], purchase["price"]
+            # **Un achat à prix nul n'est pas compté en valeur, et la transaction
+            # l'est quand même.** Un prix absent (exercice conditionnel, plan)
+            # n'annule pas l'achat ; l'écrire à zéro écraserait la valeur du titre.
+            if shares is not None and price is not None and shares > 0 and price > 0:
+                bucket["value"] += shares * price
 
-        traded = parse_dataset_date(row.get("TRANS_DATE"))
-        if traded is not None:
-            if bucket["first_trade"] is None or traded < bucket["first_trade"]:
-                bucket["first_trade"] = traded
-            if bucket["last_trade"] is None or traded > bucket["last_trade"]:
-                bucket["last_trade"] = traded
+            traded = parse_dataset_date(row.get("TRANS_DATE"))
+            if traded is not None:
+                if bucket["first_trade"] is None or traded < bucket["first_trade"]:
+                    bucket["first_trade"] = traded
+                if bucket["last_trade"] is None or traded > bucket["last_trade"]:
+                    bucket["last_trade"] = traded
 
     return aggregates
 

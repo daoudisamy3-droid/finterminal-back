@@ -494,10 +494,13 @@ def test_insiders_are_counted_as_people_not_as_transactions():
         "a3": {"ISSUERCIK": "320193", "ISSUERTRADINGSYMBOL": "AAPL"},
     }
     owners = {"a1": {"111"}, "a2": {"111"}, "a3": {"222"}}
+    # Trois jours différents : le même déclarant, le même jour et les mêmes
+    # chiffres dans deux dépôts, c'est UN achat déclaré deux fois (D43-2, un
+    # dépôt refait) — ce test-là porte sur trois achats réels.
     transactions = [
         {"ACCESSION_NUMBER": acc, "TRANS_CODE": "P", "TRANS_SHARES": "10",
-         "TRANS_PRICEPERSHARE": "5", "TRANS_DATE": "05-JAN-2026"}
-        for acc in ("a1", "a2", "a3")
+         "TRANS_PRICEPERSHARE": "5", "TRANS_DATE": f"0{day}-JAN-2026"}
+        for acc, day in (("a1", 5), ("a2", 6), ("a3", 7))
     ]
     result = dm.aggregate_insider_buys(submissions, owners, transactions)
     assert len(result[320193]["buyers"]) == 2

@@ -820,6 +820,7 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
                     filed.append(when)
 
         owners: dict[str, set[str]] = {}
+        names: dict[str, list[str]] = {}
         with zf.open("REPORTINGOWNER.tsv") as handle:
             for row in csv.DictReader(
                 io.TextIOWrapper(handle, "utf-8", errors="replace"), delimiter="\t"
@@ -827,12 +828,35 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
                 owners.setdefault(row["ACCESSION_NUMBER"], set()).add(
                     str(row.get("RPTOWNERCIK") or "").strip()
                 )
+                names.setdefault(row["ACCESSION_NUMBER"], []).append(
+                    str(row.get("RPTOWNERNAME") or "").strip()
+                )
 
+        # Les achats seuls, puis les notes de leurs seuls dépôts : la règle des
+        # doublons (D43-2) lit les notes, et le jeu entier n'a pas à tenir en
+        # mémoire (5 935 achats sur `2026q1`, parmi toutes les transactions).
         with zf.open("NONDERIV_TRANS.tsv") as handle:
-            reader = csv.DictReader(
-                io.TextIOWrapper(handle, "utf-8", errors="replace"), delimiter="\t"
-            )
-            aggregates = dm.aggregate_insider_buys(submissions, owners, reader)
+            purchases = [
+                row
+                for row in csv.DictReader(
+                    io.TextIOWrapper(handle, "utf-8", errors="replace"), delimiter="\t"
+                )
+                if (row.get("TRANS_CODE") or "").strip() == dm.INSIDER_BUY_CODE
+            ]
+        wanted = {row.get("ACCESSION_NUMBER") for row in purchases}
+        footnotes: dict[tuple[str, str], str] = {}
+        if "FOOTNOTES.tsv" in zf.namelist():
+            with zf.open("FOOTNOTES.tsv") as handle:
+                for row in csv.DictReader(
+                    io.TextIOWrapper(handle, "utf-8", errors="replace"), delimiter="\t"
+                ):
+                    if row.get("ACCESSION_NUMBER") in wanted:
+                        footnotes[
+                            (row["ACCESSION_NUMBER"], (row.get("FOOTNOTE_ID") or "").strip())
+                        ] = row.get("FOOTNOTE_TXT") or ""
+        aggregates = dm.aggregate_insider_buys(
+            submissions, owners, purchases, owner_names=names, footnotes=footnotes
+        )
 
     window = (min(filed) if filed else None, max(filed) if filed else None)
     return aggregates, window
@@ -869,6 +893,8 @@ def merge_predecessor_insiders(
             "value": own["value"] + filer["value"],
             "first_trade": min(firsts) if firsts else None,
             "last_trade": max(lasts) if lasts else None,
+            "duplicates_excluded": own.get("duplicates_excluded", 0)
+            + filer.get("duplicates_excluded", 0),
         }
     return merged
 
@@ -907,6 +933,9 @@ async def stage_insiders(
                     ),
                     "au_moins_3_inities": sum(
                         1 for a in aggregates.values() if len(a["buyers"]) >= 3
+                    ),
+                    "doublons_ecartes": sum(
+                        a.get("duplicates_excluded", 0) for a in aggregates.values()
                     ),
                 },
                 ensure_ascii=False,

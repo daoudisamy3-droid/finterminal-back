@@ -175,3 +175,51 @@ Un dépôt aux lignes non appariées à son XML, ou au XML illisible, n'écarte 
 **Non mesuré** : un doublon dont le prix ou la quantité diffère d'un dépôt à
 l'autre (arrondi, prix moyen recalculé) échappe à la clé ; les dépôts au-delà
 des 50 plus récents ; les Form 4 amendés.
+
+## 6. D43-2, rejoué sur le jeu trimestriel avec le code servi (2026-11-27)
+
+`python -m scripts.measure_achats_groupes_doublons` (gel
+`achats-groupes-doublons-mesure.json`) : le jeu `2026q1` lu par `read_form345`,
+la règle de `ticker_insiders` (`split_duplicate_transactions`) appliquée émetteur
+par émetteur, notes lues dans `FOOTNOTES.tsv`.
+
+| `2026q1` | avant | après |
+|---|---|---|
+| achats `P` non nuls | 5 919 | 5 744 (175 écartés) |
+| émetteurs à deux acheteurs ou plus | 503 | 497 |
+
+**6 émetteurs passent sous deux acheteurs, et non 14** comme le §3 l'annonçait :
+`FLNT`, `TPVG`, `SABR`, `ABX`, `EMPD`, `CAQ`, tous dans la liste du §3. Les huit
+autres sont, tous, des parts privées de SPAC achetées **sans prix déclaré**
+(`BWIV`, `IRAB`, `ARCI`, `PONO`, `PAAC`, `AACOU`, `KTWO`, `ZKP` : le sponsor
+déclare en direct, son dirigeant « See Footnote », la note nomme le sponsor). La
+sonde du §3 rapprochait deux prix vides ; le code ne le fait pas, par la
+décision de D43-1 (`test_a_missing_price_is_not_proof_of_equality`), gardée
+ici et ouverte en D45.
+
+Un écart trouvé au rejeu et corrigé : **à égalité, le dépôt gardé suivait
+l'ordre des lignes du jeu.** Sur `TPVG`, deux dirigeants déclarent chacun
+« By TriplePoint Capital LLC » les mêmes neuf achats ; l'un était gardé pour
+certains jours, l'autre pour les autres, et la même détention restait deux
+acheteurs. Les achats d'un émetteur sont triés par numéro de dépôt avant la
+règle (le §3 triait déjà ainsi). Avant ce tri, `RMCF` passait de 8 acheteurs à 1
+et `LOGC` de 11 à 1 : un dépôt conjoint et un dépôt seul d'un même déclarant,
+le gardé décidant du compte — c'est la question de D44, que ce lot ne tranche
+pas (sur `RMCF`, le tri garde le dépôt conjoint, comme le §3 ; `RMCF` et
+`LOGC` restent au-dessus de deux).
+
+Servi au MCP le 2026-11-27 (`screener_insider_cluster_buys`, jeu `2026q1`,
+instantané du 2026-09-18) : `SABR` à **3 acheteurs, 2 achats, 24,67 M$** ; le
+code rend **1 acheteur, 1 achat, 12,34 M$** (la même vente de Constellation
+Software, déposée puis refaite en dépôt conjoint). À relire au MCP après que
+l'étape `insiders` aura été relancée en production (instantané servi du
+2026-09-18, aucune planification écrite).
+
+Relus du §3 : `AHCO` 12 → 7 achats (5 écartés), `SABR` 2 → 1, `GAM` 11 → 9,
+`HTGC` 24 → 23 (11 acheteurs gardés) ; `NBRG` et `XSLLU` ne bougent pas (leurs
+achats n'ont pas de prix, même cause que D45) ; `GSM`, `REEMF`, `OSUR`, `FMBM`
+inchangés.
+
+**Vu en lisant, hors critère : `REEMF`** sert 4,8 × 10¹⁵ $ d'achats. Deux
+lignes de 100 149 060 titres déclarent 24 035 774,4 « par action » : le montant
+total est dans la case du prix (0,24 $). Ouvert en D46.

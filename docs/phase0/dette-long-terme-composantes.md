@@ -95,6 +95,55 @@ connue une fois R appliquée, la jambe courante passant par
 `dcf.total_debt` inchangé) ; les composantes les plus fréquentes dans les
 dépassements de K1.
 
-## Résultats
+## Résultats — lus le 2026-11-27 à 03:04 UTC, après le protocole (`c33430c`)
 
-*(lus après la poussée de ce protocole)*
+20 609 fichiers lus, aucun illisible, aucune erreur du code servi, 752 s. Un
+premier passage a planté APRÈS la lecture, au seul rangement des
+dépassements de K1 (division par une dette publiée à `0`) : tri corrigé, aucun
+critère touché, second passage complet.
+
+| | émetteurs |
+|---|---:|
+| population N (`us-gaap`, bilan classé, exercice ≥ 2024) | 5 366 |
+| dette long terme servie | 2 545 |
+| **T** — rien servi, mais des composantes de L > 0 | **307** |
+| rien servi, aucune composante de L | 2 514 |
+| **C** — servie sous `LongTermDebtNoncurrent`, composantes de L > 0 | 151 |
+
+T par composante : `LongTermNotesPayable` 117, `ConvertibleDebtNoncurrent`
+71, `LongTermLineOfCredit` 55, `LongTermLoansPayable` 48,
+`SecuredLongTermDebt` 27, `OtherLongTermDebtNoncurrent` 22,
+`SeniorLongTermNotes` 17, `UnsecuredLongTermDebt` 4,
+`SubordinatedLongTermDebt` 1. **255 lignes sur 307 n'ont qu'une
+composante.** Sous R, 37 lignes de T sortiraient de N0 de D34 (dette totale
+connue) ; 268 restent `null` faute de jambe courante
+(`current_debt_not_reported`).
+
+- **K1 tombe** : 25 des 151 lignes de C ont `S > 1,01 ×` le total publié,
+  **16,6 %** pour 2 % tolérés. Deux familles : des composantes qui se
+  recouvrent ou que l'émetteur ne compte pas dans son total (`TERAWULF`
+  4 635 M$ contre 3 052 M$, `OtherLongTermDebtNoncurrent` = le total lui-même ;
+  `Mirion` 754,5 M$ de convertibles contre 443,1 M$ ; `BIOREGENX`, la même
+  valeur sous deux tags) ; et 6 lignes où le total servi vaut moins de 1 % de
+  `S` (`Neptune Insurance` 0 contre 240 M$ de ligne de crédit, `THUNDER
+  MOUNTAIN GOLD` 167 900 contre 167,9 M$ — un facteur 1 000).
+- **K2 tombe** : 37 lignes jugées sur 40 lues (3 sans témoin Yahoo à la date),
+  **29 dans ±2 % (78,4 %)** pour 90 % exigés. Les 29 sont au dollar près
+  (`ORCL` 122 342 M$, `PANW` 1 774 M$…). Les ratés : `VRDN` +68,6 %, `SMXT`
+  +93,6 %, `ADMQ` +100 % (deux composantes qui se recouvrent), `TBLA` +16,5 %,
+  `BW` −88,9 % (une composante sur plusieurs), `LIQT` −18,7 %, `NEXM`
+  −11,2 %, `GLXY` −2,3 %.
+- `TMDX` (hors panel, lu avant) : `S` = 502 391 000 $, égal à Yahoo.
+
+**Décision : D35 `BLOQUÉ`.** R compte deux fois dans un cas sur six là où le
+total est publié, et rate un cas sur cinq sur la cible. Rien dans `app/`.
+
+**Constaté après la lecture, sans effet sur la décision** : sur K2, une seule
+composante tient **27 fois sur 31 (87,1 %)**, plusieurs **2 fois sur 6** ;
+dans K1, 16 des 25 dépassements n'ont pourtant qu'une composante. Même la
+règle restreinte n'atteint pas 90 % sur ce panel, et ce chiffre a été lu après
+coup : **rouvrir seulement si** une règle écrite d'avance (une composante
+seule, ou des composantes jamais égales entre elles, ET la garde d'un
+total servi < 1 % de `S`) passe K1 et K2 sur un panel NEUF. Les 6 totaux
+servis à moins de 1 % des composantes (facteur 1 000, total à 0) sont un
+défaut à part de la chaîne actuelle, non creusé ici.

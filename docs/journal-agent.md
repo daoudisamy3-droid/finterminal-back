@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 03:15 UTC — pilote local (Opus) : D35-0, la dette long terme en composantes
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:34 UTC. `#582` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D35 en tête.
+- **D34-1 vérifiée au MCP** (02:36 UTC) : `ticker_cost_of_capital("TMDX")` sert `wacc.value` `null`, `missing_inputs: ["book_value_of_debt"]`, `shape_version` `v6`.
+- **Mesuré** (protocole `c33430c` avant lecture, archive SEC + Yahoo, 752 s) : 307 émetteurs n'ont leur dette long terme que sous dix composantes ; la somme jugée sur un contrôle et sur la cible.
+- **K1 tombe** : 25 sur 151 (16,6 %, 2 % tolérés) dépassent le total publié. **K2 tombe** : 29 sur 37 (78,4 %, 90 % exigés) à ±2 % de Yahoo. `TMDX` exact (502 391 000 $), lu avant le protocole.
+- D35 `BLOQUÉ`, rien dans `app/`, aucun ticket. Premier passage planté après lecture (tri sur un total à 0) : tri corrigé, critères inchangés.
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file.
+
 ## 2026-11-27 02:40 UTC — pilote local (Opus) : D34-1, la dette inconnue ne vaut plus zéro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:14 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D34 en tête.

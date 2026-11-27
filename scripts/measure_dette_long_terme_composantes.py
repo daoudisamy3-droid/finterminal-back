@@ -238,7 +238,7 @@ def main() -> int:
         "C_close_share": len(close) / len(c) if c else None,
         "K1": {"over": len(over), "share": k1_share, "threshold": K1_MAX_SHARE, "passes": k1,
                "over_by_component": dict(Counter(k for r in over for k in r["components"]).most_common()),
-               "over_lines": sorted(over, key=lambda r: -(r["S"] / r["long_term_debt"]))[:40]},
+               "over_lines": sorted(over, key=lambda r: -(r["S"] / max(r["long_term_debt"], 1.0)))[:40]},
         "K2": {"mapped": len(mapped), "step": step, "panel": len(panel), "judged": len(judged),
                "unwitnessed": len(unwitnessed),
                "unwitnessed_by_reason": dict(Counter(u["why"] for u in unwitnessed)),

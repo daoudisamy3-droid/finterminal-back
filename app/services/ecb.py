@@ -48,8 +48,9 @@ _SERIES_CACHE_VERSION = "v2"
 # `series_id` et `label`. `v3` : `hicp` change de série (flux `ICP` figé à
 # 2025-12 -> flux `HICP`, vivant) ; sans bump, un tableau de bord caché
 # servirait encore l'inflation de décembre 2025. `v4` : les `change_*_pct` de
-# `hicp` passent à `null`.
-DASHBOARD_CACHE_VERSION = "v4"
+# `hicp` passent à `null`. `v5` : `gdp_eur` et `unemployment_eur` changent de
+# zone (`I9` -> `I10`).
+DASHBOARD_CACHE_VERSION = "v5"
 
 _ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
 
@@ -87,10 +88,16 @@ class EcbClient:
         # (3,2 %), depuis 1991-01. Sur les 348 mois communs, 25 diffèrent
         # d'un dixième de point (révisions du rebasage), aucun de plus.
         "HICP": "HICP.M.U2.N.000000.4D0.ANR",
+        # PIB et chômage : zone euro à composition FIXE, 21 pays (`I10`).
+        # Mesuré le 2026-11-27 : l'ancienne zone à 20 (`I9`) arrête le PIB à
+        # 2026-Q1, `I10` va à 2026-Q3, même profondeur (1996, 2000).
+        # `U2` (composition changeante) répond 404 sur le PIB. Au prochain
+        # élargissement, le code change à nouveau.
+        # `docs/phase0/zone-euro-composition.json`.
         # PIB zone euro (Quarterly GDP, growth rate)
-        "GDP_EUR": "MNA.Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
+        "GDP_EUR": "MNA.Q.Y.I10.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
         # Chômage zone euro
-        "UNEMPLOYMENT_EUR": "LFSI.M.I9.S.UNEHRT.TOTAL0.15_74.T",
+        "UNEMPLOYMENT_EUR": "LFSI.M.I10.S.UNEHRT.TOTAL0.15_74.T",
         # Euribor 3 mois
         "EURIBOR_3M": "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
         # €STR (Euro Short-Term Rate)
@@ -103,8 +110,8 @@ class EcbClient:
         "ECB_MAIN_RATE": "Taux directeur BCE : facilité de dépôt (DFR)",
         "ECB_MRR": "Taux des opérations principales de refinancement BCE (MRR)",
         "HICP": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)",
-        "GDP_EUR": "Croissance du PIB réel zone euro, glissement annuel",
-        "UNEMPLOYMENT_EUR": "Taux de chômage zone euro",
+        "GDP_EUR": "Croissance du PIB réel zone euro à 21 pays, glissement annuel",
+        "UNEMPLOYMENT_EUR": "Taux de chômage zone euro à 21 pays",
         "EURIBOR_3M": "Euribor 3 mois (moyenne mensuelle)",
         "ESTR": "€STR (taux au jour le jour)",
     }

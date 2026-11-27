@@ -425,9 +425,11 @@ def test_eu_dashboard_cache_key_carries_its_version_and_both_rates():
     h = Harness(ecb_handler=handler)
     body = h.client.get("/api/v1/macro/eu/dashboard").json()
     # `v4` : les `change_*_pct` du HICP passent à `null` (D49) ; sans bump, le
-    # tableau de bord caché continuerait de servir le +90,47 %.
-    assert h.cache.read == ["ecb:DASHBOARD:V4"]
-    assert h.cache.written == ["ecb:DASHBOARD:V4"]
+    # tableau de bord caché continuerait de servir le +90,47 %. `v5` : PIB et
+    # chômage lisent `I10` (D55) ; un tableau caché servirait encore le 1er
+    # trimestre 2026.
+    assert h.cache.read == ["ecb:DASHBOARD:V5"]
+    assert h.cache.written == ["ecb:DASHBOARD:V5"]
     # La clé lue par le front (`ecb_main_rate`) sert la DFR.
     assert body["data"]["ecb_main_rate"]["value"] == 2.5
     assert "DFR" in body["data"]["ecb_main_rate"]["label"]

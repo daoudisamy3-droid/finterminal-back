@@ -1,0 +1,139 @@
+{
+  "measured_at": "2026-11-27T21:50:08+00:00",
+  "series": {
+    "GDP_EUR": "MNA/Q.Y.{zone}.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
+    "UNEMPLOYMENT_EUR": "LFSI/M.{zone}.S.UNEHRT.TOTAL0.15_74.T"
+  },
+  "zones": {
+    "GDP_EUR": {
+      "I8": {
+        "http_status": 200,
+        "title": "GDP volume growth (economic growth)",
+        "count": 113,
+        "first": "1996-Q1",
+        "last": "2024-Q1",
+        "last_values": {
+          "2023-Q2": 0.5054494955477828,
+          "2023-Q3": 0.10149402656542961,
+          "2023-Q4": 0.1659423309956498,
+          "2024-Q1": 0.4434996128581892
+        },
+        "common_with_i9": 113,
+        "max_gap_with_i9": 0.4683916750439332,
+        "mean_gap_with_i9": 0.078016952580821,
+        "i9_periods_missing": 8
+      },
+      "I9": {
+        "http_status": 200,
+        "title": "Real GDP (volume), annual growth",
+        "count": 121,
+        "first": "1996-Q1",
+        "last": "2026-Q1",
+        "last_values": {
+          "2025-Q2": 1.3594417251692414,
+          "2025-Q3": 1.1686332885105788,
+          "2025-Q4": 1.0658844596842298,
+          "2026-Q1": 0.4889328315877739
+        },
+        "common_with_i9": 121,
+        "max_gap_with_i9": 0.0,
+        "mean_gap_with_i9": 0.0,
+        "i9_periods_missing": 0
+      },
+      "I10": {
+        "http_status": 200,
+        "title": "Real GDP (volume), annual growth",
+        "count": 123,
+        "first": "1996-Q1",
+        "last": "2026-Q3",
+        "last_values": {
+          "2025-Q4": 1.07066580079751,
+          "2026-Q1": 0.5798809181013276,
+          "2026-Q2": 1.2020302747679734,
+          "2026-Q3": 1.2972975609196302
+        },
+        "common_with_i9": 121,
+        "max_gap_with_i9": 0.28875811144999375,
+        "mean_gap_with_i9": 0.036917168595842466,
+        "i9_periods_missing": 0
+      },
+      "U2": {
+        "http_status": 404,
+        "title": null,
+        "count": 0,
+        "first": null,
+        "last": null,
+        "last_values": {},
+        "common_with_i9": 0,
+        "max_gap_with_i9": null,
+        "mean_gap_with_i9": null,
+        "i9_periods_missing": 121
+      }
+    },
+    "UNEMPLOYMENT_EUR": {
+      "I8": {
+        "http_status": 404,
+        "title": null,
+        "count": 0,
+        "first": null,
+        "last": null,
+        "last_values": {},
+        "common_with_i9": 0,
+        "max_gap_with_i9": null,
+        "mean_gap_with_i9": null,
+        "i9_periods_missing": 321
+      },
+      "I9": {
+        "http_status": 200,
+        "title": "Euro area 20 (fixed composition) as of 1 January 2023; European Labour Force Survey; Unemployment rate; Total; Age 15 to 74; Total; Seasonally adjusted, not working day adjusted",
+        "count": 321,
+        "first": "2000-01",
+        "last": "2026-09",
+        "last_values": {
+          "2026-06": 6.5,
+          "2026-07": 6.5,
+          "2026-08": 6.5,
+          "2026-09": 6.6
+        },
+        "common_with_i9": 321,
+        "max_gap_with_i9": 0.0,
+        "mean_gap_with_i9": 0.0,
+        "i9_periods_missing": 0
+      },
+      "I10": {
+        "http_status": 200,
+        "title": "Euro area 21 (fixed composition) as of 1 January 2026; European Labour Force Survey; Unemployment rate; Total; Age 15 to 74; Total; Seasonally adjusted, not working day adjusted",
+        "count": 321,
+        "first": "2000-01",
+        "last": "2026-09",
+        "last_values": {
+          "2026-06": 6.4,
+          "2026-07": 6.5,
+          "2026-08": 6.5,
+          "2026-09": 6.5
+        },
+        "common_with_i9": 321,
+        "max_gap_with_i9": 0.3000000000000007,
+        "mean_gap_with_i9": 0.05887850467289726,
+        "i9_periods_missing": 0
+      },
+      "U2": {
+        "http_status": 200,
+        "title": "Euro area (changing composition); European Labour Force Survey; Unemployment rate; Total; Age 15 to 74; Total; Seasonally adjusted, not working day adjusted",
+        "count": 381,
+        "first": "1995-01",
+        "last": "2026-09",
+        "last_values": {
+          "2026-06": 6.4,
+          "2026-07": 6.5,
+          "2026-08": 6.5,
+          "2026-09": 6.5
+        },
+        "common_with_i9": 321,
+        "max_gap_with_i9": 0.6000000000000014,
+        "mean_gap_with_i9": 0.10311526479750784,
+        "i9_periods_missing": 0
+      }
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 17:55 UTC — pilote local (Sonnet) : D51, la fiche d'AIXA suit sa cotation
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:18 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **PR `#619`** : les lectures de marché de `/ticker/AIXA/…` lisent `AIXA.DE` ; `halal`, jeux en base et documents SEC gardent `AIXA`. Test vu rouge puis vert (60), suite complète à la CI.
+- **Vu en passant** : le portefeuille porte deux lignes de la même société, `AIXA` et `AIXA.DE` (même ISIN). `transactions` pas touchée.
+- **Suite** : après déploiement, `ticker_profile("AIXA")` et `ticker_ohlcv("AIXA","1mo")` répondent, `ZZZZ` reste 404, page `/actions/AIXA/synthese`.
+
 ## 2026-11-27 17:10 UTC — pilote local (Sonnet) : D50 vérifiée, file complétée avec D51 (fiche AIXA)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:03 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

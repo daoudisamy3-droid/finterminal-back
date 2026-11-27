@@ -24,7 +24,7 @@ from datetime import date, datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Query
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 
 from app.db import database as db_module
 from app.db.models import ExclusionEntry, ExclusionMatch, ExclusionSourceState
@@ -63,6 +63,21 @@ async def _latest_snapshots(session: Any) -> dict[str, date]:
         )
     )
     return {row[0]: row[1] for row in rows.all()}
+
+
+def _current_clause(snapshots: dict[str, date]) -> Any:
+    """Les couples (source, SON dernier instantané), jamais les dates mises en commun.
+
+    D52 : `/sources` filtrait sur l'ensemble des dates, et comptait en plus un
+    ancien relevé d'une source daté du relevé courant d'une autre (`un_sc` 548
+    pour 274, `uk_fcdo` 3 350 pour 1 684, mesuré le 2026-11-27).
+    """
+    return or_(
+        *(
+            and_(ExclusionEntry.source == src, ExclusionEntry.snapshot_date == day)
+            for src, day in snapshots.items()
+        )
+    )
 
 
 @router.get("/check")
@@ -175,7 +190,7 @@ async def exclusion_sources_state() -> dict[str, Any]:
             counts_rows = await session.execute(
                 select(ExclusionEntry.source, func.count())
                 .where(
-                    ExclusionEntry.snapshot_date.in_(set(snapshots.values()))
+                    _current_clause(snapshots)
                     if snapshots
                     else ExclusionEntry.source.is_(None)
                 )
@@ -210,23 +225,16 @@ async def list_exclusions(
                     "data": {"unavailable_reason": "no_rows"},
                     "family": FAMILY,
                 }
-            conditions = []
-            for src, day in snapshots.items():
-                if source and src != source:
-                    continue
-                conditions.append(
-                    (ExclusionEntry.source == src) & (ExclusionEntry.snapshot_date == day)
-                )
-            if not conditions:
+            demandees = {
+                src: day for src, day in snapshots.items() if not source or src == source
+            }
+            if not demandees:
                 return {
                     "source": "none",
                     "data": {"unavailable_reason": "unknown_source"},
                     "family": FAMILY,
                 }
-            clause = conditions[0]
-            for extra in conditions[1:]:
-                clause = clause | extra
-            query = select(ExclusionEntry).where(clause)
+            query = select(ExclusionEntry).where(_current_clause(demandees))
             if q:
                 query = query.where(ExclusionEntry.company_name.ilike(f"%{q}%"))
             total = await session.execute(

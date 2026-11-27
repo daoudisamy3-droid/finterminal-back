@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 19:05 UTC",
-      "reveil_precedent": "D53 : le VIX et les six autres indices de volatilité se réaffichent (#624)",
-      "reveil_prochain": "Vérifier D53 en ligne, puis F27 : l'écran dit « clôtures » et la date.",
+      "mis_a_jour": "2026-11-27 19:30 UTC",
+      "reveil_precedent": "F27 en ligne notée livrée, D53 vérifiée, file complétée avec D54 (courbe de valeur)",
+      "reveil_prochain": "D54 : comprendre pourquoi la courbe de valeur s'arrête au 25/11, puis corriger.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 299 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 328 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -407,10 +407,12 @@
     { "ref": "D50", "type": "dette", "titre": "Valorisation : la « séance de référence » affichée peut être un jour sans bourse", "etat": "LIVRÉ", "pr": "#617", "note": "La page Valorisation date son calcul d'un vrai jour de bourse. Avant, 114 jours par an tombaient sur un jour férié ou un week-end. Vérifiée en ligne le 27/11." },
     { "ref": "D51", "type": "dette", "titre": "La fiche de ta ligne AIXA est vide (« introuvable »)", "etat": "LIVRÉ", "pr": "#619", "note": "La fiche d'AIXA lit la cotation de Francfort : cours, graphique, comptes et risque. Vérifiée en ligne le 27/11." },
     { "ref": "D52", "type": "dette", "titre": "Page Exclusions : le nombre de noms par liste est gonflé pour deux listes", "etat": "LIVRÉ", "pr": "#621", "note": "L'ONU est annoncée à 548 noms au lieu de 274, le Royaume-Uni à 3 350 au lieu de 1 684 : d'anciens relevés sont comptés en plus. Vérifiée en ligne le 27/11." },
-    { "ref": "D53", "type": "dette", "titre": "Page Marchés, Volatilité : le VIX et les six autres indices ne s'affichent plus", "etat": "LIVRÉ", "pr": "#624", "note": "Les sept indices se lisent sur les clôtures quotidiennes publiées par Cboe, datées du jour de bourse. À vérifier en ligne." },
-    { "ref": "F27", "type": "lot", "titre": "Front : dire que les indices de volatilité sont des clôtures", "etat": "PRÊT", "pr": "—", "note": "L'écran dit encore « cotation différée » : écrire « clôture » et la date de chaque indice." }
+    { "ref": "D53", "type": "dette", "titre": "Page Marchés, Volatilité : le VIX et les six autres indices ne s'affichent plus", "etat": "LIVRÉ", "pr": "#624", "note": "Les sept indices se lisent sur les clôtures quotidiennes publiées par Cboe, datées du jour de bourse. Vérifié en ligne le 27/11." },
+    { "ref": "F27", "type": "lot", "titre": "Front : dire que les indices de volatilité sont des clôtures", "etat": "LIVRÉ", "pr": "front#168", "note": "La page écrit « Clôture » et la date de chaque indice." },
+    { "ref": "D54", "type": "dette", "titre": "La courbe de valeur du portefeuille s'arrête deux jours trop tôt", "etat": "PRÊT", "pr": "—", "note": "Le 27/11 au soir, la courbe s'arrête au 25/11 alors qu'AIXA a coté le 26 et le 27. La cause reste à mesurer." }
   ],
   "journal": [
+    { "date": "2026-11-27 19:30 UTC", "etape": "Pilote local (Sonnet) : F27 notée livrée, file complétée avec D54", "resultat": "La page Volatilité dit « clôture » et la date. Ta réponse « option A » sur la liste ONU est consignée. Trouvé : la courbe de valeur du portefeuille s'arrête au 25/11.", "suite": "D54 : mesurer la cause, puis corriger." },
     { "date": "2026-11-27 19:05 UTC", "etape": "Pilote local (Sonnet) : D53, les indices de volatilité", "resultat": "Le VIX et les six autres indices se réaffichent, en valeur de fin de journée avec leur date.", "suite": "Vérifier en ligne, puis F27 : corriger les libellés de la page Marchés." },
     { "date": "2026-11-27 18:15 UTC", "etape": "Pilote local (Sonnet) : D52 vérifiée, file complétée avec D53 (indices de volatilité)", "resultat": "En ligne, les comptes par liste d'exclusion sont justes. Trouvé : le VIX et les six autres indices de volatilité ne s'affichent plus. Question posée sur la liste ONU des colonies (#622).", "suite": "D53 : lire les indices dans les clôtures quotidiennes publiées par Cboe." },
     { "date": "2026-11-27 17:57 UTC", "etape": "Pilote local (Sonnet) : D52, comptes des listes d'exclusion", "resultat": "Chaque liste ne compte plus que son relevé en cours : plus de noms comptés deux fois.", "suite": "Vérifier en ligne, puis compléter la file (aucune ligne PRÊT)." },

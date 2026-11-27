@@ -1,0 +1,595 @@
+{
+ "jeu": "2026q1",
+ "fenetre_depots": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "emetteurs_acheteurs": 1125,
+ "deux_acheteurs_ou_plus_avant": 416,
+ "deux_acheteurs_ou_plus_apres": 407,
+ "doublons_ecartes_en_plus": 14,
+ "K1_nommes_trouves": 8,
+ "K1_restent_a_deux_ou_plus": [],
+ "K1_tient": true,
+ "K2_achats_au_prix_declare_changes": [],
+ "K2_valeurs_changees": [],
+ "K2_tient": true,
+ "K3_paires_a_relire": [
+  {
+   "symbol": "BWIV",
+   "ecartee": {
+    "depot": "0001493152-26-012371",
+    "date": "23-MAR-2026",
+    "titres": "275000.0",
+    "prix": null,
+    "declarants": [
+     "hernandez joseph"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 275 000 private units owned by blue water acquisition iv llc the issuer s sponsor the sponsor each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 750 000 joseph hernandez is the managing member of the sponsor and has voting and dispositive power over the securities held of record by the sponsor mr hernandez disclaims any beneficial ownership of the securities held by the sponsor except to the extent of his pecuniary interest therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001493152-26-012369",
+     "date": "23-MAR-2026",
+     "titres": "275000.0",
+     "prix": null,
+     "declarants": [
+      "blue water acquisition iv llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 275 000 private units owned by blue water acquisition iv llc the issuer s sponsor each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 750 000"
+    }
+   ]
+  },
+  {
+   "symbol": "PONO",
+   "ecartee": {
+    "depot": "0001213900-26-031141",
+    "date": "16-MAR-2026",
+    "titres": "160000.0",
+    "prix": null,
+    "declarants": [
+     "shindo dustin m"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 160 000 private units owned by mehana ventures llc the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 600 000 dustin shindo is the manager of mehana management llc the managing member of the sponsor and has voting and dispositive power over the shares owned by the sponsor mr shindo disclaims any beneficial ownership of the reported shares other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-031142",
+     "date": "16-MAR-2026",
+     "titres": "160000.0",
+     "prix": null,
+     "declarants": [
+      "mehana ventures llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 160 000 private units owned by mehana ventures llc the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 600 000"
+    }
+   ]
+  },
+  {
+   "symbol": "PAAC",
+   "ecartee": {
+    "depot": "0001213900-26-023767",
+    "date": "13-FEB-2026",
+    "titres": "292500.0",
+    "prix": null,
+    "declarants": [
+     "khan imran"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote proem spac partners i llc the issuer s sponsor the sponsor purchased 4 983 333 ordinary shares for 25 000 among which 650 000 ordinary shares are subject to forfeited depending on the extent to which the underwriters over allotment option is exercised imran khan is the managing member of the sponsor and has voting and dispositive power over the shares owned by the sponsor mr khan disclaims any beneficial ownership of the reported shares other than to the extent of any pecuniary interest he may have therein directly or indirectly reflects the 292 500 private units owned by the sponsor each private unit consists of one ordinary share and one half of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private placement units purchase agreement dated february 11 2026 by and between the sponsor and the issuer at 1000 per unit for an aggregate purchase price of 2 925 000"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-023768",
+     "date": "13-FEB-2026",
+     "titres": "292500.0",
+     "prix": null,
+     "declarants": [
+      "proem spac partners i llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "proem spac partners i llc the issuer s sponsor the sponsor purchased 4 983 333 ordinary shares for 25 000 among which 650 000 ordinary shares are subject to forfeited depending on the extent to which the underwriters over allotment option is exercised reflects the 292 500 private units owned by the sponsor each private unit consists of one ordinary share and one half of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private placement units purchase agreement dated february 11 2026 by and between the sponsor and the issuer at 1000 per unit for an aggregate purchase price of 2 925 000"
+    }
+   ]
+  },
+  {
+   "symbol": "XSLLU",
+   "ecartee": {
+    "depot": "0001213900-26-018250",
+    "date": "30-JAN-2026",
+    "titres": "400000.0",
+    "prix": null,
+    "declarants": [
+     "agapitov aleksandr"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 400 000 private units owned by xsolla spac i llc the issuer s sponsor the sponsor each private unit consists of one ordinary share and one half of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units subscription agreement the purchase agreement dated january 28 2026 by and between the sponsor and the issuer the purchase agreement at 1000 per unit for an aggregate purchase price of 4 000 000 aleksandr agapitov is the managing member of the sponsor and has voting and dispositive power over the shares owned by the sponsor mr agapitov disclaims any beneficial ownership of the reported shares other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-023311",
+     "date": "30-JAN-2026",
+     "titres": "400000.0",
+     "prix": null,
+     "declarants": [
+      "xsolla spac i llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 400 000 private units owned by xsolla spac i llc the issuer s sponsor the sponsor each private unit consists of one ordinary share and one half of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units subscription agreement the purchase agreement dated january 28 2026 by and between the sponsor and the issuer at 1000 per unit for an aggregate purchase price of 4 000 000"
+    }
+   ]
+  },
+  {
+   "symbol": "PALOU",
+   "ecartee": {
+    "depot": "0001104659-26-019194",
+    "date": "20-FEB-2026",
+    "titres": "350000.0",
+    "prix": null,
+    "declarants": [
+     "staples anna maria"
+    ],
+    "detention": "D",
+    "nature_et_notes": "simultaneously with the consummation of the issuer s initial public offering paloma capital group llc the sponsor acquired at a price of 1000 per unit 350 000 units the private placement units in a private placement for an aggregate purchase price of 3 500 000 each private placement unit consists of one class a ordinary share and one half of one redeemable warrant the reported shares are the 350 000 class a ordinary shares included in such private placement units anna maria staples is the manager of the sponsor and holds voting and investment discretion with respect to the securities held of record by the sponsor ms staples disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest she may have therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001104659-26-019190",
+     "date": "20-FEB-2026",
+     "titres": "350000.0",
+     "prix": null,
+     "declarants": [
+      "paloma capital group llc",
+      "staples anna maria"
+     ],
+     "detention": "D",
+     "nature_et_notes": "simultaneously with the consummation of the issuer s initial public offering paloma capital group llc the sponsor acquired at a price of 1000 per unit 350 000 units the private placement units in a private placement for an aggregate purchase price of 3 500 000 each private placement unit consists of one class a ordinary share and one half of one redeemable warrant the reported shares are the 350 000 class a ordinary shares included in such private placement units anna maria staples is the manager of the sponsor and holds voting and investment discretion with respect to the securities held of record by the sponsor ms staples disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest she may have therein"
+    }
+   ]
+  },
+  {
+   "symbol": "PALOU",
+   "ecartee": {
+    "depot": "0001104659-26-021668",
+    "date": "25-FEB-2026",
+    "titres": "14500.0",
+    "prix": null,
+    "declarants": [
+     "paloma capital group llc",
+     "staples anna maria"
+    ],
+    "detention": "D",
+    "nature_et_notes": "simultaneously with the consummation of paloma acquisition corp i s the issuer initial public offering paloma capital group llc the sponsor acquired at a price of 1000 per unit 350 000 units the private placement units in a private placement for an aggregate purchase price of 3 500 000 on february 23 2026 jefferies llc the underwriters of the issuer s initial public offering notified the issuer of the partial exercise of the over allotment option and the over allotment option closed on february 25 2026 simultaneously with the closing of the over allotment option the sponsor acquired at a price of 1000 per unit 14 500 private placement units in a private placement for an aggregate purchase price of 145 000 the reported shares are the 14 500 ordinary shares included in such private placement units anna maria staples is the manager of the sponsor and holds voting and investment discretion with respect to the securities held of record by the sponsor ms staples disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest she may have therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001104659-26-021665",
+     "date": "25-FEB-2026",
+     "titres": "14500.0",
+     "prix": null,
+     "declarants": [
+      "staples anna maria"
+     ],
+     "detention": "D",
+     "nature_et_notes": "simultaneously with the consummation of paloma acquisition corp i s the issuer initial public offering paloma capital group llc the sponsor acquired at a price of 1000 per unit 350 000 units the private placement units in a private placement for an aggregate purchase price of 3 500 000 on february 23 2026 jefferies llc the underwriters of the issuer s initial public offering notified the issuer of the partial exercise of the over allotment option and the over allotment option closed on february 25 2026 simultaneously with the closing of the over allotment option the sponsor acquired at a price of 1000 per unit 14 500 private placement units in a private placement for an aggregate purchase price of 145 000 the reported shares are the 14 500 ordinary shares included in such private placement units ms staples is the manager of the sponsor and holds voting and investment discretion with respect to the securities held of record by the sponsor ms staples disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest she may have therein"
+    }
+   ]
+  },
+  {
+   "symbol": "AACOU",
+   "ecartee": {
+    "depot": "0001213900-26-019967",
+    "date": "20-FEB-2026",
+    "titres": "465000.0",
+    "prix": null,
+    "declarants": [
+     "abony lorne"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote simultaneously with the consummation of abony acquisition corp i s the issuer initial public offering abony sponsor i llc the sponsor purchased 465 000 private placement units private placement units each consisting of i one class a ordinary share and ii one third of one redeemable warrant at a price of 1000 per unit or 4 650 000 in the aggregate reflects the 465 000 class a ordinary shares comprising part of the private placement units the sponsor is the record holder of such shares lorne abony is the managing member of the sponsor and has voting and investment discretion with respect to the securities held of record by the sponsor mr abony disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-019968",
+     "date": "20-FEB-2026",
+     "titres": "465000.0",
+     "prix": null,
+     "declarants": [
+      "abony sponsor i llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "simultaneously with the consummation of abony acquisition corp i s the issuer initial public offering abony sponsor i llc the sponsor purchased 465 000 private placement units private placement units each consisting of i one class a ordinary share and ii one third of one redeemable warrant at a price of 1000 per unit or 4 650 000 in the aggregate reflects the 465 000 class a ordinary shares underlying the private placement units the sponsor is the record holder of such shares lorne abony is the managing member of the sponsor and has voting and investment discretion with respect to the securities held of record by the sponsor mr abony disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+    }
+   ]
+  },
+  {
+   "symbol": "KTWO",
+   "ecartee": {
+    "depot": "0001213900-26-016727",
+    "date": "30-JAN-2026",
+    "titres": "326875.0",
+    "prix": null,
+    "declarants": [
+     "thakur karan"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 326 875 private units purchased by k2 capital sponsor llc the issuer s sponsor sponsor pursuant to the private placement units purchase agreement dated january 28 2026 entered into with the issuer each private unit consists of one class a ordinary share and one right to receive one fifth 1 5 of an ordinary share upon the consummation of an initial business combination the private units were purchased at 800 per unit for an aggregate purchase price of 2 615 000 consists of 326 875 class a ordinary shares owned by k2 capital sponsor llc the sponsor karan thakur controls k2 capital sponsor llc as such he may be deemed to have or share beneficial ownership of the class a ordinary shares held directly by k2 capital sponsor llc karan thakur disclaims any beneficial ownership of the reported shares other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-016726",
+     "date": "30-JAN-2026",
+     "titres": "326875.0",
+     "prix": null,
+     "declarants": [
+      "k2 capital sponsor llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 326 875 private units purchased by k2 capital sponsor llc the issuer s sponsor sponsor pursuant to the private placement units purchase agreement dated january 28 2026 entered into with the issuer each private unit consists of one class a ordinary share and one right to receive one fifth 1 5 of an ordinary share upon the consummation of an initial business combination the private units were purchased at 800 per unit for an aggregate purchase price of 2 615 000"
+    }
+   ]
+  },
+  {
+   "symbol": "IRAB",
+   "ecartee": {
+    "depot": "0001185185-26-000422",
+    "date": "04-FEB-2026",
+    "titres": "251000.0",
+    "prix": null,
+    "declarants": [
+     "mehta sumit"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 251 000 private units purchased by iris acquisition holdings ii llc the issuer s sponsor the sponsor pursuant to the private placement units purchase agreement dated february 4 2026 entered into between the sponsor and the issuer each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 510 000 sumit mehta has voting and dispositive power over the securities held of record by the sponsor by virtue of his control of the sponsor s managing member mr mehta disclaims any beneficial ownership of the securities held by the sponsor except to the extent of his pecuniary interest therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001185185-26-000421",
+     "date": "04-FEB-2026",
+     "titres": "251000.0",
+     "prix": null,
+     "declarants": [
+      "iris acquisition holdings ii llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 251 000 private units purchased by iris acquisition holdings ii llc the issuer s sponsor sponsor pursuant to the private placement units purchase agreement dated february 4 2026 entered into with the issuer each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 510 000"
+    }
+   ]
+  },
+  {
+   "symbol": "IRAB",
+   "ecartee": {
+    "depot": "0001185185-26-000423",
+    "date": "04-FEB-2026",
+    "titres": "251000.0",
+    "prix": null,
+    "declarants": [
+     "nanani rohit"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 251 000 private units purchased by iris acquisition holdings ii llc the issuer s sponsor the sponsor pursuant to the private placement units purchase agreement dated february 4 2026 entered into between the sponsor and the issuer each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 510 000 rohit nanani has voting and dispositive power over the securities held of record by the sponsor by virtue of his control of the sponsor s managing member mr nanani disclaims any beneficial ownership of the securities held by the sponsor except to the extent of his pecuniary interest therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001185185-26-000421",
+     "date": "04-FEB-2026",
+     "titres": "251000.0",
+     "prix": null,
+     "declarants": [
+      "iris acquisition holdings ii llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 251 000 private units purchased by iris acquisition holdings ii llc the issuer s sponsor sponsor pursuant to the private placement units purchase agreement dated february 4 2026 entered into with the issuer each private unit consists of one class a ordinary share and one half of one warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased at 1000 per unit for an aggregate purchase price of 2 510 000"
+    }
+   ]
+  },
+  {
+   "symbol": "NBRG",
+   "ecartee": {
+    "depot": "0001213900-26-012483",
+    "date": "02-FEB-2026",
+    "titres": "186250.0",
+    "prix": null,
+    "declarants": [
+     "li jining"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 186 250 private units owned by wealth path holdings ltd the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 862 500 messrs jining li and yongsheng liu jointly have voting and investment discretion with respect to the securities held of record by the sponsor as such messrs jining li and yongsheng liu may be deemed to have beneficial ownership of the securities held of record by the sponsor mr li disclaims any beneficial ownership of the securities held by wealth path holdings ltd except to the extent of his pecuniary interest therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-012484",
+     "date": "02-FEB-2026",
+     "titres": "186250.0",
+     "prix": null,
+     "declarants": [
+      "wealth path holdings ltd"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 186 250 private units owned by wealth path holdings ltd the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 862 500 messrs yongsheng liu and jining li jointly have voting and investment discretion with respect to the securities held of record by the sponsor messrs yongsheng liu and jining li disclaim any beneficial ownership of the securities held by wealth path holdings ltd except to the extent of their pecuniary interest therein"
+    }
+   ]
+  },
+  {
+   "symbol": "NBRG",
+   "ecartee": {
+    "depot": "0001213900-26-012485",
+    "date": "02-FEB-2026",
+    "titres": "186250.0",
+    "prix": null,
+    "declarants": [
+     "liu yongsheng"
+    ],
+    "detention": "I",
+    "nature_et_notes": "seefootnote reflects the 186 250 private units owned by wealth path holdings ltd the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 862 500 messrs yongsheng liu and jining li jointly have voting and investment discretion with respect to the securities held of record by the sponsor as such messrs jining li and yongsheng liu may be deemed to have beneficial ownership of the securities held of record by the sponsor mr liu disclaims any beneficial ownership of the securities held by wealth path holdings ltd except to the extent of his pecuniary interest therein"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-012484",
+     "date": "02-FEB-2026",
+     "titres": "186250.0",
+     "prix": null,
+     "declarants": [
+      "wealth path holdings ltd"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 186 250 private units owned by wealth path holdings ltd the issuer s sponsor each private unit consists of one class a ordinary share and one right the private units were purchased at 10 per unit for an aggregate purchase price of 1 862 500 messrs yongsheng liu and jining li jointly have voting and investment discretion with respect to the securities held of record by the sponsor messrs yongsheng liu and jining li disclaim any beneficial ownership of the securities held by wealth path holdings ltd except to the extent of their pecuniary interest therein"
+    }
+   ]
+  },
+  {
+   "symbol": "ARCI",
+   "ecartee": {
+    "depot": "0001437749-26-002115",
+    "date": "26-JAN-2026",
+    "titres": "390000.0",
+    "prix": null,
+    "declarants": [
+     "long long"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see footnote reflects the 390 000 private units owned by archimedes tech spac sponsors iii llc the issuer s sponsor the sponsor each private unit consists of one ordinary share and one fourth of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units purchase agreement dated january 22 2026 by and between the issuer and the sponsor at 1000 per unit for an aggregate purchase price of 3 900 000 long long is the managing member of the sponsor and has voting and dispositive power over the shares owned by the sponsor mr long disclaims any beneficial ownership of the reported shares other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001437749-26-002116",
+     "date": "26-JAN-2026",
+     "titres": "390000.0",
+     "prix": null,
+     "declarants": [
+      "archimedes tech spac sponsors iii llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 390 000 private units owned by archimedes tech spac sponsors iii llc the issuer s sponsor the sponsor each private unit consists of one ordinary share and one fourth of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units purchase agreement dated january 22 2026 by and between the issuer and the sponsor at 1000 per unit for an aggregate purchase price of 3 900 000"
+    }
+   ]
+  },
+  {
+   "symbol": "ZKP",
+   "ecartee": {
+    "depot": "0001213900-26-003637",
+    "date": "12-JAN-2026",
+    "titres": "435000.0",
+    "prix": null,
+    "declarants": [
+     "jernigan samuel a iv"
+    ],
+    "detention": "I",
+    "nature_et_notes": "see foot note reflects the 435 000 private units owned by lafayette digital sponsor i llc the issuer s sponsor the sponsor each private unit consists of one class a ordinary share and one fourth of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units purchase agreement dated january 8 2026 by and between the sponsor and the issuer at 1000 per unit for an aggregate purchase price of 4 350 000 samuel a jernigan iv is the managing member of lafayette management i llc the managing member of the sponsor and holds voting and investment discretion with respect to the securities held of record by the sponsor mr jernigan disclaims any beneficial ownership of the securities held by the sponsor other than to the extent of any pecuniary interest he may have therein directly or indirectly"
+   },
+   "gardee_meme_date_et_quantite": [
+    {
+     "depot": "0001213900-26-003638",
+     "date": "12-JAN-2026",
+     "titres": "435000.0",
+     "prix": null,
+     "declarants": [
+      "lafayette digital sponsor i llc"
+     ],
+     "detention": "D",
+     "nature_et_notes": "reflects the 435 000 private units owned by lafayette digital sponsor i llc the issuer s sponsor each private unit consists of one class a ordinary share and one fourth of one redeemable warrant with each whole warrant entitling the holder thereof to purchase one class a ordinary share for 1150 per share subject to adjustment the private units were purchased pursuant to a private units purchase agreement dated january 8 2026 by and between the issuer s sponsor and the issuer at 1000 per unit for an aggregate purchase price of 4 350 000"
+    }
+   ]
+  }
+ ],
+ "K4_hausses": [],
+ "K4_tient": true,
+ "passent_sous_deux": [
+  {
+   "issuer_cik": 1918414,
+   "symbol": "NBRG",
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 1,
+   "achats_avant": 3,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2077785,
+   "symbol": "IRAB",
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 1,
+   "achats_avant": 3,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2082847,
+   "symbol": "BWIV",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2083910,
+   "symbol": "ARCI",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2086524,
+   "symbol": "KTWO",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2087446,
+   "symbol": "PAAC",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2087447,
+   "symbol": "ZKP",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2099906,
+   "symbol": "AACOU",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2108164,
+   "symbol": "PONO",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  }
+ ],
+ "relus": [
+  {
+   "issuer_cik": 1918414,
+   "symbol": "NBRG",
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 1,
+   "achats_avant": 3,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2077785,
+   "symbol": "IRAB",
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 1,
+   "achats_avant": 3,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2082847,
+   "symbol": "BWIV",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2083910,
+   "symbol": "ARCI",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2086524,
+   "symbol": "KTWO",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2087446,
+   "symbol": "PAAC",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2087447,
+   "symbol": "ZKP",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2088807,
+   "symbol": "XSLLU",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 2,
+   "achats_avant": 4,
+   "achats_apres": 3,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2099906,
+   "symbol": "AACOU",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  },
+  {
+   "issuer_cik": 2108164,
+   "symbol": "PONO",
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "valeur_avant": "0",
+   "valeur_apres": "0"
+  }
+ ]
+}

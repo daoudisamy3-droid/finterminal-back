@@ -128,13 +128,31 @@ def test_a_tie_keeps_the_same_filing_whatever_the_row_order():
     assert result[42]["duplicates_excluded"] == 2
 
 
-def test_a_missing_price_still_links_nothing():
-    """Décision de D43-1, gardée : un prix absent n'est pas une égalité (les
-    parts privées de SPAC, `BWIV`, `IRAB`, `ARCI`, restent comptées deux fois)."""
+def test_private_units_without_price_declared_twice_are_one_purchase():
+    """D45, le cas `BWIV` : le sponsor déclare en direct les parts privées de la
+    SPAC, sans prix ; son dirigeant les déclare « See footnote », la note nomme
+    le sponsor. Mesuré sur `2026q1` : 8 émetteurs n'avaient deux acheteurs que
+    par elles (`docs/phase0/achats-sans-prix.md`). Remplace la décision de D43-1
+    (« un prix absent ne relie rien ») : la preuve reste la déclaration."""
+    result = dm.aggregate_insider_buys(
+        _submissions("s", "d"),
+        {"s": {"900"}, "d": {"111"}},
+        [_buy("d", "I", "See footnote", fn="F1", price=""), _buy("s", "D", price="")],
+        owner_names={"s": ["Blue Water Acquisition IV LLC"], "d": ["Hernandez Joseph"]},
+        footnotes={("d", "F1"): "Reflects the private units owned by Blue Water Acquisition IV LLC."},
+    )
+
+    assert result[42]["buyers"] == {"900"}
+    assert result[42]["transactions"] == 1
+    assert result[42]["value"] == Decimal(0)
+    assert result[42]["duplicates_excluded"] == 1
+
+
+def test_a_missing_price_never_equals_a_declared_one():
     result = dm.aggregate_insider_buys(
         _submissions("a1", "a2"),
         {"a1": {"111"}, "a2": {"111"}},
-        [_buy("a1", "D", price=""), _buy("a2", "D", price="")],
+        [_buy("a1", "D", price=""), _buy("a2", "D", price="10")],
     )
 
     assert result[42]["transactions"] == 2

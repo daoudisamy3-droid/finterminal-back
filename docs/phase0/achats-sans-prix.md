@@ -55,3 +55,44 @@ plus, et `NBRG`, `XSLLU`.
 Rejouer : `python -m scripts.measure_achats_sans_prix` (lecture seule,
 `SEC_EDGAR_USER_AGENT` requise et jamais imprimée ; sortie 3, rien d'écrit, si
 le jeu ne se lit pas).
+
+## 4. Mesure (2026-11-27, `scripts/measure_achats_sans_prix.py`, gel `achats-sans-prix-mesure.json`)
+
+Critères poussés à 13:38 UTC (`cb25f23`), sonde lancée ensuite. Jeu `2026q1`
+(dépôts du 2026-01-02 au 2026-03-31), 1 125 émetteurs acheteurs.
+
+| `2026q1` | avant (D44) | après (D45) |
+|---|---|---|
+| émetteurs à deux acheteurs ou plus | 416 | **407** |
+| achats écartés comme doublons, en plus | — | **14** |
+
+- **K1 tient** : les 8 émetteurs nommés passent à **1** acheteur (`IRAB` 3 → 1,
+  les sept autres 2 → 1).
+- **K2 tient** : aucun achat au prix déclaré ne change de sort, aucune valeur
+  servie ne bouge (les 14 lignes écartées n'avaient pas de prix, donc pas de
+  valeur).
+- **K3 tient — 14 paires relues, 14 `memes_titres`, 0 `titres_distincts`** :
+  - **12 paires** : un dirigeant déclare « See footnote », et la note dit
+    « reflects the N private units owned by <sponsor> », le sponsor déclarant les
+    mêmes N parts en direct (`BWIV`, `PONO`, `PAAC`, `XSLLU`, `AACOU`, `KTWO`,
+    `ARCI`, `ZKP`, deux fois `IRAB` et deux fois `NBRG` : deux dirigeants pour
+    un sponsor) ;
+  - **2 paires `PALOU`** : Anna Maria Staples déclare seule puis signe le dépôt
+    conjoint de Paloma Capital Group (déclarant commun), même note « the sponsor
+    acquired … 350 000 units ». `PALOU` reste au-dessus de deux.
+- **K4 tient** : aucun compte d'acheteurs ni d'achats ne monte.
+
+**9 émetteurs passent sous deux acheteurs** : les 8 de K1, plus `NBRG` (3 → 1,
+la cause annoncée en D43-2). **`XSLLU` reste à 2** : un doublon écarté (4 → 3
+achats), mais l'acheteur restant n'est pas décomposé ici.
+
+**`ticker_insiders`** partage la règle (`split_duplicate_transactions`) : le
+panel de D43-0 n'avait aucune paire d'achats ; il n'est pas rejoué, donc ce
+que la règle change aux ventes sans prix de la fiche n'est **pas mesuré**
+(les tests fixent le sens : rien sans déclaration qui relie, jamais un prix
+vide contre un prix déclaré). Saut de `_SMART_MONEY_CACHE_VERSION`
+(v6 → v7) pour que le cache de 6 h ne serve pas l'ancienne règle.
+
+**En production** : rien ne change pour les achats groupés avant que l'étape
+`insiders` soit relancée (instantané servi du 2026-09-18) :
+`python -m scripts.refresh_discovery_metrics --stage insiders`.

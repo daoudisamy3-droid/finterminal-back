@@ -156,13 +156,21 @@ def test_three_declarations_of_one_sale_count_once():
     assert len(kept) == 1
 
 
-def test_a_missing_price_is_not_proof_of_equality():
+def test_two_missing_prices_link_only_by_what_is_declared():
+    """D45 remplace la décision de D43-1 (« un prix absent n'est pas une
+    égalité ») : les chiffres ne font que désigner les candidates, la preuve
+    reste la déclaration. Mesuré sur `2026q1` : 14 paires reliées en plus, toutes
+    la même détention (`docs/phase0/achats-sans-prix.md`)."""
     a = _rows("a1", "Fonds", _xml(FUND, [("S", "D", "", [])]), price=None)
     b = _rows("a2", "Groupe", _xml(FUND, [("S", "D", "", [])]), price=None)
+    other = _rows("a5", "Autre", _xml([("3", "Autre")], [("S", "D", "", [])]), price=None)
+    priced = _rows("a6", "Fonds", _xml(FUND, [("S", "D", "", [])]))
 
-    _, excluded = split_duplicate_transactions(a + b)
-
-    assert excluded == 0
+    assert split_duplicate_transactions(a + b)[1] == 1
+    # Sans rien de déclaré qui les relie, deux prix vides restent deux ventes.
+    assert split_duplicate_transactions(a + other)[1] == 0
+    # Un prix vide n'égale jamais un prix déclaré.
+    assert split_duplicate_transactions(a + priced)[1] == 0
 
 
 def test_an_unreadable_or_misaligned_filing_drops_nothing():

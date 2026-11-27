@@ -676,7 +676,8 @@ def aggregate_insider_buys(
         candidates.setdefault(cik, []).append(
             {
                 # La clé de `split_duplicate_transactions` : date, sens,
-                # quantité, prix ; un chiffre absent ne relie rien.
+                # quantité, prix ; une date ou une quantité absente ne relie
+                # rien, un prix vide n'égale qu'un prix vide (D45).
                 "date": (row.get("TRANS_DATE") or "").strip() or None,
                 "type": "purchase",
                 "shares": shares,

@@ -22,3 +22,34 @@ de celui du SKEW déjà servi, peuvent-ils porter les sept indices en **clôture
 Rejouable : `python -m scripts.measure_vix_clotures --fetch` fige les dernières
 lignes dans `vix-clotures-brut.json` (sortie 3 sans rien écrire si le fichier VIX
 ne se lit pas) ; sans `--fetch`, le script relit ce gel et rend C1-C4 et C6.
+
+## 2. Mesuré le 2026-11-27 à 18:25 UTC (poste, `curl_cffi` Chrome 124)
+
+| fichier | en-tête | lignes | octets | dernière ligne | `Last-Modified` |
+|---|---|---|---|---|---|
+| VIX | `DATE,OPEN,HIGH,LOW,CLOSE` | 9 325 | 475 318 | 26/11 (hors séance) | 27/11 11:30 UTC |
+| VIX9D | idem | 3 998 | 203 090 | 25/11 | 25/11 22:31 UTC |
+| VIX3M | idem | 4 324 | 220 549 | 25/11 | 25/11 22:31 UTC |
+| VIX6M | idem | 4 756 | 242 581 | 25/11 | 25/11 22:31 UTC |
+| VVIX | `DATE,VVIX` | 5 155 | 109 715 | 25/11 | 25/11 22:31 UTC |
+| SKEW | `DATE,SKEW` | 9 278 | 204 126 | 25/11 | 26/11 02:11 UTC |
+| VIX1D | `DATE,OPEN,HIGH,LOW,CLOSE` | 1 139 | 56 796 | 25/11 | 25/11 22:31 UTC |
+
+- **C1** tenu 7/7. **C2** tenu 7/7 (260 lignes : 0 illisible, 0 doublon, ordre croissant).
+- **C3** tenu : à la lecture, la dernière séance close est le 27/11 (séance écourtée,
+  close dix minutes plus tôt), la précédente le 25/11 — c'est ce que portent les
+  sept fichiers. Publication observée pour le 25/11 : 1 h 16 après la clôture
+  (six fichiers), 5 h pour le SKEW. **Une seule lecture** : ce délai n'est pas une règle.
+- **C4** : le VIX porte une ligne au **26/11** (Thanksgiving, pas de séance `XCBF`),
+  les six autres non. Règle écrite : elle n'est pas servie comme clôture. Le VIX
+  sert donc le 25/11 (28,29) et non 26,80.
+- **C5** tenu : écart 0,00 sur les 5 dates communes (le témoin porte lui aussi le 26/11).
+- **C6** tenu : 1,29 s pour les sept à froid. Les fichiers pèsent jusqu'à 475 Ko :
+  seules les 300 dernières lignes lues entrent en cache.
+
+## 3. Ce qui en découle
+
+Chaque indice sert sa **clôture** datée (`session_date`), la variation contre la
+ligne de séance précédente (`prev_session_date`), `value_kind: "daily_close"`, et
+**aucune heure** : les fichiers n'en portent pas. Forme `v2`. Un seul fichier SKEW
+nourrit l'indice et l'historique annuel : 9 requêtes à froid au lieu de 10.

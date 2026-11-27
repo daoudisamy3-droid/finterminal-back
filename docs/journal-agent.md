@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 17:50 UTC — pilote local (Sonnet) : D51 vérifiée, file complétée avec D52 (comptes d'exclusion)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:42 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **D51 vérifiée** (17:43 UTC) : la fiche, le cours, le graphique, la synthèse et les actualités répondent sur `AIXA` ; `ZZZZ` reste 404.
+- **Trouvé** : **D52**, `exclusions_sources` annonce 548 noms pour `un_sc` (274) et 3 350 pour `uk_fcdo` (1 684). Rien dans `app/`.
+- **Relevé, sans ligne** : le profil d'`AIXA.DE` porte un cours en cache du 24/11, que l'écran n'affiche pas ; l'arbitrage §9 bis sur l'OHCHR (liste lue le 08/11) n'a jamais eu de ticket.
+- **Suite** : D52, test d'abord.
+
 ## 2026-11-27 17:55 UTC — pilote local (Sonnet) : D51, la fiche d'AIXA suit sa cotation
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:18 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 17:57 UTC",
-      "reveil_precedent": "D52 : les listes d'exclusion ne comptent plus de noms en double.",
-      "reveil_prochain": "D52 : le nombre de noms par liste sur la page Exclusions.",
+      "mis_a_jour": "2026-11-27 18:15 UTC",
+      "reveil_precedent": "D52 vérifiée en ligne ; D53 (indices de volatilité) ajoutée à la file",
+      "reveil_prochain": "D53 : réafficher le VIX et les autres indices de volatilité.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 328 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -406,9 +406,12 @@
     { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "LIVRÉ", "pr": "#614", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." },
     { "ref": "D50", "type": "dette", "titre": "Valorisation : la « séance de référence » affichée peut être un jour sans bourse", "etat": "LIVRÉ", "pr": "#617", "note": "La page Valorisation date son calcul d'un vrai jour de bourse. Avant, 114 jours par an tombaient sur un jour férié ou un week-end. Vérifiée en ligne le 27/11." },
     { "ref": "D51", "type": "dette", "titre": "La fiche de ta ligne AIXA est vide (« introuvable »)", "etat": "LIVRÉ", "pr": "#619", "note": "La fiche d'AIXA lit la cotation de Francfort : cours, graphique, comptes et risque. Vérifiée en ligne le 27/11." },
-    { "ref": "D52", "type": "dette", "titre": "Page Exclusions : le nombre de noms par liste est gonflé pour deux listes", "etat": "LIVRÉ", "pr": "#621", "note": "L'ONU est annoncée à 548 noms au lieu de 274, le Royaume-Uni à 3 350 au lieu de 1 684 : d'anciens relevés sont comptés en plus." }
+    { "ref": "D52", "type": "dette", "titre": "Page Exclusions : le nombre de noms par liste est gonflé pour deux listes", "etat": "LIVRÉ", "pr": "#621", "note": "L'ONU est annoncée à 548 noms au lieu de 274, le Royaume-Uni à 3 350 au lieu de 1 684 : d'anciens relevés sont comptés en plus. Vérifiée en ligne le 27/11." },
+    { "ref": "D53", "type": "dette", "titre": "Page Marchés, Volatilité : le VIX et les six autres indices ne s'affichent plus", "etat": "PRÊT", "pr": "—", "note": "L'adresse que nous lisions chez l'opérateur Cboe nous refuse. Il publie les mêmes indices en clôtures quotidiennes, dans des fichiers qui répondent." },
+    { "ref": "F27", "type": "lot", "titre": "Front : dire que les indices de volatilité sont des clôtures", "etat": "BLOQUÉ", "pr": "—", "note": "Attend D53." }
   ],
   "journal": [
+    { "date": "2026-11-27 18:15 UTC", "etape": "Pilote local (Sonnet) : D52 vérifiée, file complétée avec D53 (indices de volatilité)", "resultat": "En ligne, les comptes par liste d'exclusion sont justes. Trouvé : le VIX et les six autres indices de volatilité ne s'affichent plus. Question posée sur la liste ONU des colonies (#622).", "suite": "D53 : lire les indices dans les clôtures quotidiennes publiées par Cboe." },
     { "date": "2026-11-27 17:57 UTC", "etape": "Pilote local (Sonnet) : D52, comptes des listes d'exclusion", "resultat": "Chaque liste ne compte plus que son relevé en cours : plus de noms comptés deux fois.", "suite": "Vérifier en ligne, puis compléter la file (aucune ligne PRÊT)." },
     { "date": "2026-11-27 17:50 UTC", "etape": "Pilote local (Sonnet) : D51 vérifiée, file complétée avec D52", "resultat": "En ligne, la fiche d'AIXA répond. Trouvé : la page Exclusions compte certains noms deux fois dans le total de deux listes.", "suite": "D52 : ne compter que le relevé en cours de chaque liste." },
     { "date": "2026-11-27 17:55 UTC", "etape": "Pilote local (Sonnet) : D51, fiche AIXA", "resultat": "La fiche de ta ligne AIXA lit la cotation de Francfort au lieu d'afficher « introuvable ».", "suite": "Vérifier en ligne après la mise en production." },

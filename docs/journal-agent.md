@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 18:15 UTC — pilote local (Sonnet) : D52 vérifiée, file complétée avec D53 (indices Cboe)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:09 UTC. Aucun ticket `arbitrage` ouvert, aucune PR ouverte (back et front).
+- **D52 vérifiée** (18:10 UTC) : `un_sc.rows` 274, `uk_fcdo.rows` 1 684, total des sept 5 057.
+- **Trouvé** : **D53**, les sept indices de `markets_volatility` sont `source_unavailable` : l'adresse des cotations différées de Cboe refuse (403). Les fichiers de clôtures quotidiennes du même éditeur répondent. Rien dans `app/`.
+- **Ticket `#622`** ouvert : la liste OHCHR (403, §9 bis), arbitrage jamais posé ; défaut A (ne rien faire).
+- **Toujours en attente de Daoudi** : `health` sert en `no_rows` `fails_to_deliver`, `proxy_contests`, `foreign_reports`, `revenue_segments`, `tenk_sections` ; `fails_to_deliver` (attendu le 25/11) et `proxy_contests` (le 26/11) n'ont aucun passage constaté. Leurs écrans (R35-2, R40-2, R42-3, R45-2, R47-2) restent bloqués.
+- **Suite** : D53, Phase 0 puis code ; ensuite F27.
+
 ## 2026-11-27 17:57 UTC — pilote local (Sonnet) : D52, les comptes d'exclusion
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:56 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

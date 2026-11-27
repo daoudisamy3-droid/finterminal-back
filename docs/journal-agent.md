@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 19:05 UTC — pilote local (Sonnet) : D53, les indices de volatilité en clôtures
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:24 UTC. Aucune PR ouverte ; `#622` sans réponse.
+- **Mesuré** : les sept `<S>_History.csv` de Cboe répondent (1,3 s) ; témoin `^VIX` à 0,00 d'écart sur 5 séances ; le fichier VIX porte une ligne au 26/11, jour sans séance, écartée.
+- **PR `#624`** : indices en clôtures datées, forme `v2`, sans heure. Cotations différées (403) abandonnées, pas contournées.
+- **Suite** : après déploiement, `markets_volatility` doit servir sept indices `ok` ; puis **F27** (libellés « cotation différée » du front, passée `PRÊT`).
+
 ## 2026-11-27 18:15 UTC — pilote local (Sonnet) : D52 vérifiée, file complétée avec D53 (indices Cboe)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:09 UTC. Aucun ticket `arbitrage` ouvert, aucune PR ouverte (back et front).

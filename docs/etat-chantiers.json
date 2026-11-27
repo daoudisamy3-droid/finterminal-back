@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 22:49 UTC",
-      "reveil_precedent": "D56 : les fichiers récents de la SEC sont de nouveau lisibles.",
-      "reveil_prochain": "D57 (achats groupés d'initiés mis à jour seuls) ; D54-1 pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-27 23:30 UTC",
+      "reveil_precedent": "D57 : les achats groupés d'initiés se mettront à jour seuls chaque semaine.",
+      "reveil_prochain": "Compléter la file (aucune ligne PRÊT) ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 299 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 328 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -414,9 +414,10 @@
     { "ref": "D54-1", "type": "dette", "titre": "La courbe de valeur ne garde plus 24 h un relevé incomplet", "etat": "BLOQUÉ", "pr": "—", "note": "À mesurer pendant une séance de Francfort (jour ouvré, 9h-17h30) avant de corriger, pour ne pas figer un cours de milieu de séance." },
     { "ref": "D55", "type": "dette", "titre": "La croissance de la zone euro est arrêtée au 1er trimestre 2026", "etat": "LIVRÉ", "pr": "#628", "note": "La page Macro affiche 0,49 % (1er trimestre) alors que la BCE publie 1,30 % pour le 3e trimestre : on lit encore la zone euro à 20 pays, elle en compte 21 depuis le 1er janvier 2026." },
     { "ref": "D56", "type": "dette", "titre": "Achats d'initiés et grands investisseurs restent au 1er trimestre 2026", "etat": "LIVRÉ", "pr": "#630", "note": "Les fichiers récents de la SEC sont de nouveau lus. Rien ne change encore à l'écran : les grands fonds au passage du 12/12, les achats groupés après D57." },
-    { "ref": "D57", "type": "dette", "titre": "La liste des achats groupés d'initiés ne se met jamais à jour seule", "etat": "PRÊT", "pr": "—", "note": "Elle date du 18 septembre, sans mise à jour programmée ni alerte d'âge, et les corrections récentes ne sont pas visibles." }
+    { "ref": "D57", "type": "dette", "titre": "La liste des achats groupés d'initiés ne se met jamais à jour seule", "etat": "LIVRÉ", "pr": "#631", "note": "Mise à jour chaque dimanche matin une fois la tâche créée par Daoudi ; les chiffres d'un ancien trimestre disparaissent (738 sociétés les auraient gardés)." }
   ],
   "journal": [
+    { "date": "2026-11-27 23:30 UTC", "etape": "Pilote local (Opus) : D57, les achats groupés d'initiés planifiés", "resultat": "La liste se mettra à jour seule chaque dimanche, avec une alerte si elle vieillit ; un nouveau trimestre remplace entièrement l'ancien. Il reste à créer la tâche planifiée sur Railway.", "suite": "Compléter la file ; D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 22:49 UTC", "etape": "Pilote local (Sonnet) : D56, les fichiers déplacés de la SEC", "resultat": "Les achats d'initiés et les positions des grands fonds du trimestre récent sont de nouveau lisibles ; EOG passerait de 1 599 à 1 632 grands fonds.", "suite": "D57 : planifier les achats groupés, puis les relancer." },
     { "date": "2026-11-27", "etape": "File complétée avec D56 et D57", "resultat": "La SEC a déplacé ses fichiers récents : les achats d'initiés et le suivi des grands investisseurs restent au 1er trimestre 2026. La liste des achats groupés date du 18 septembre et rien ne la met à jour.", "suite": "D56, puis D57" },
     { "date": "2026-11-27 22:10 UTC", "etape": "Pilote local (Sonnet) : D55, la zone euro à jour", "resultat": "La croissance affichée passe au 3e trimestre 2026 (1,30 % au lieu de 0,49 %), sur les 21 pays de la zone euro.", "suite": "Vérifier en ligne, puis compléter la file." },

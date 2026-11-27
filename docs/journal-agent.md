@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 15:40 UTC — pilote local (Sonnet) : file complétée, D48 (fonds islamiques) PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:23 UTC. Aucun ticket `arbitrage`. `#610` passée `dirty` après la fusion de `#609` : `main` fusionnée dans sa branche, contenu identique au cherry-pick des quatre commits propres (`git diff` vide), laissée au pilote.
+- **File** : aucune ligne `PRÊT` ; chaque feuille de « Reste à faire » a déjà sa ligne. Aucune ligne bloquée sur un jeu de production ne se débloque : `health` sert les six jeux (états présentés, segments, fails-to-deliver, courses aux procurations, 6-K, sections du 10-K) en `no_rows`, dont `fails_to_deliver` (25/11), `proxy_contests` (26/11) et `foreign_reports` (24/11) à passage attendu dépassé.
+- **Trouvé** : **D48**, SPUS, HLAL et UMMA en `no_public_nport` sur `EOG` et `TMDX` (lus le 23/11). Cause supposée, non mesurée.
+- **Suite** : D48, mesure d'abord. Côté Daoudi : les services cron des jeux ci-dessus (`docs/scheduled-refreshes.md`).
+
 ## 2026-11-27 15:25 UTC — pilote local (Opus) : D47-2, un achat d'un autre papier que l'action sort des achats groupés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:08 UTC. Aucun ticket `arbitrage`. `#609` (D47-1) était `dirty` après la fusion de `#608` : `main` fusionnée dans sa branche (conflits levés par le cherry-pick des deux commits propres, `git diff` vide), CI verte, `clean`, laissée au pilote. Aucune ligne `F…` `PRÊT` : D47-2, seule ligne `PRÊT`.

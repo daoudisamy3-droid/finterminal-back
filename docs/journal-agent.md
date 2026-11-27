@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 01:40 UTC — pilote local (Sonnet) : la file complétée, D34 et D35 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:30 UTC. `#579` ouverte (CI en cours), aucune PR front, aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Ajouté** : **D34** — `TMDX` : WACC 10,20 % servi `computed` avec `weight_debt: 0`, malgré 13,8 M$ d'intérêts publiés (`dette or 0.0`).
+- **Ajouté** : **D35** — `TMDX` : 452,8 M$ d'obligations convertibles et 49,6 M$ d'autre dette long terme hors de la chaîne `long_term_debt` depuis 2023.
+- **Relevé** (`health`) : six jeux toujours en `no_rows` ; `fails_to_deliver` et `proxy_contests` : passage attendu non observé.
+- **Ordre de fusion** : `#579` d'abord, cette PR est empilée dessus (`git merge origin/main` si elle sort `dirty`).
+- **Suite** : D34-0 en Opus.
+
 ## 2026-11-27 01:30 UTC — pilote local (Opus) : D33-0, le total du passif reconstruit
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:04 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D33 (aucune `F…`).

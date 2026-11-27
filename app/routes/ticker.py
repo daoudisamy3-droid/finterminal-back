@@ -2377,7 +2377,9 @@ async def get_tear_sheet(request: Request, symbol: str) -> dict[str, Any]:
     gardes de devise et leurs caches — `/all` montre ce que coûte une copie.
 
     Les huit lectures partent en parallèle. Un outil muet ne fait tomber que
-    ses concepts, nommés dans `tools_unavailable` avec le statut relayé.
+    ses concepts, nommés dans `tools_unavailable` avec le statut relayé. Un
+    404 étiqueté (`out_of_coverage`) est une réponse : l'étiquette devient la
+    raison des concepts, hors de `tools_unavailable`.
     Symbole introuvable (404 nu du profil) → 404.
     """
     symbol = symbol.upper()

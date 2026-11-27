@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-TEAR_SHEET_SHAPE_VERSION = 1
+TEAR_SHEET_SHAPE_VERSION = 2
 
 #: Les huit outils lus, dans l'ordre du §5.5, avec la route qu'ils relaient.
 #: `ticker_quality` borné à UN exercice : la fiche n'en lit qu'un.
@@ -320,6 +320,12 @@ def compose(symbol: str, relayed: dict[str, dict[str, Any]]) -> dict[str, Any]:
     Un outil muet — erreur HTTP, refus de plafond, aucune source — ne fait
     tomber QUE ses concepts, chacun avec la raison de sa chute, et son nom
     entre dans `tools_unavailable` avec le statut et l'étiquette relayés.
+
+    Un **404 étiqueté** n'est pas un outil muet : il a répondu qu'il ne couvre
+    pas ce titre (`out_of_coverage`, « 489 séances exploitables, 1000
+    requises » sur TTAN). L'étiquette devient la raison de ses concepts, et le
+    nom reste hors de `tools_unavailable` — D40, trois refus sur 88 réponses,
+    tous de cette forme (`docs/phase0/fiche-synthese.md` §9).
     """
     tools: dict[str, dict[str, Any]] = {}
     concepts: dict[str, dict[str, Any]] = {}
@@ -336,9 +342,12 @@ def compose(symbol: str, relayed: dict[str, dict[str, Any]]) -> dict[str, Any]:
         }
         mine = [c for c, t in CONCEPT_TOOL.items() if t == tool]
         if not isinstance(body, dict):
-            unavailable.append(tool)
+            refusal = res.get("error") if res.get("http_status") == 404 else None
+            if not refusal:
+                unavailable.append(tool)
             for c in mine:
-                concepts[c] = _concept(tool, None, None, None, REASON_TOOL_UNAVAILABLE)
+                concepts[c] = _concept(
+                    tool, None, None, None, refusal or REASON_TOOL_UNAVAILABLE)
             continue
         if not _has_data(body.get("data")):
             # 200 à `data` vide : aucune source n'a répondu, ce n'est pas un zéro.

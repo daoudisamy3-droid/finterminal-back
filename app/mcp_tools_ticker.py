@@ -153,7 +153,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         raison est celle de l'outil d'origine, relayée (`quote_and_financial_
         currency_differ` sur NVO, `non_positive_ebitda`...), ou celle de la
         fiche : `tool_unavailable` (l'outil a échoué, statut dans `tools` et
-        nom dans `tools_unavailable`), `no_source_answered`,
+        nom dans `tools_unavailable`). Un refus que l'outil NOMME (404
+        `out_of_coverage` : historique trop court, titre non couvert) garde
+        son étiquette comme raison et n'entre pas dans `tools_unavailable` —
+        ne pas retenter ; le motif chiffré est dans `tools.<outil>.detail`.
+        Les autres raisons de la fiche : `no_source_answered`,
         `not_served_by_source`, `source_shape_not_mapped`. Un outil muet ne
         fait tomber que ses concepts. Unités telles que servies : `unit` les
         dit là où elles ne vont pas de soi (`insiders_pct` en fraction,

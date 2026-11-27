@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 06:05 UTC — pilote local (Sonnet) : D40, un refus nommé n'est plus une panne
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:57 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Mesuré** (protocole `ef9888a` avant lecture) : 11 fiches, 88 réponses, 3 non-200, tous `ticker_volatility` en 404 `out_of_coverage` (`TTAN` 489 séances, `NAVN` 269, `6525.T` 751).
+- **Livré** (`#593`) : l'étiquette devient la raison, hors de `tools_unavailable` ; `shape_version` 2. 114 tests de la fiche et des modules MCP passés, la CI fait foi.
+- **Relevé, sans ligne** : `ticker_tear_sheet('AIXA')` rend 404 « introuvable » alors que la ligne est détenue sous ce symbole.
+- **À vérifier après déploiement** : `ticker_tear_sheet('TTAN')`, `tools_unavailable` vide.
+- **Suite** : F24 (l'écran affiche le code `out_of_coverage` d'ici là).
+
 ## 2026-11-27 05:45 UTC — pilote local (Sonnet) : la file complétée (D40, F24, D41)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:34 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

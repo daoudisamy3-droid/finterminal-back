@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 06:35 UTC — pilote local (Sonnet) : F24 prête, CI GitHub arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:14 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **D40 vérifiée au MCP** : `ticker_tear_sheet('TTAN')` en `shape_version` 2, `tools_unavailable` vide.
+- **F24 codée** (`front#165`, non fusionnée) : « Historique de cours trop court pour ce calcul. » puis le motif servi. Build, 92 `check:*` et smoke 96/96 verts sur le poste.
+- **Bloqué** : GitHub ne démarre plus les jobs (« recent account payments have failed or your spending limit needs to be increased »), front et back. Premier échec : `main` back à 06:13 UTC ; la PR `#593` avait été vérifiée avant.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer la CI (`gh api -X POST repos/daoudisamy3-droid/finterminal-front/actions/runs/45951985219/rerun`) ; après fusion de `front#165`, passer F24 à `LIVRÉ` ; puis D41.
+
 ## 2026-11-27 06:05 UTC — pilote local (Sonnet) : D40, un refus nommé n'est plus une panne
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:57 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

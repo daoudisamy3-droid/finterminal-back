@@ -799,13 +799,21 @@ async def stage_classification(
 # ---------------------------------------------------------------------------
 
 
-def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date | None, date | None]]:
+def read_form345(
+    payload: bytes,
+    exclude_other_paper: bool = True,
+    counters: dict[str, int] | None = None,
+) -> tuple[dict[int, dict[str, Any]], tuple[date | None, date | None]]:
     """Agrégats d'achats par CIK émetteur, et la fenêtre de DÉPÔT du jeu.
 
     La fenêtre est celle des dates de dépôt du jeu, pas une promesse de
     fraîcheur. Elle est rendue pour être stockée par ligne : servir
     « plusieurs initiés ont acheté récemment » sans dater la fenêtre serait la
     seule vraie façon de mentir dans cette famille.
+
+    `counters`, s'il est passé, reçoit `other_paper_excluded` : toutes les
+    lignes d'un autre papier (D47-2), y compris celles des émetteurs qui en
+    sortent. `exclude_other_paper=False` rend le calcul d'avant, pour la sonde.
     """
     with zipfile.ZipFile(io.BytesIO(payload)) as zf:
         submissions: dict[str, dict[str, Any]] = {}
@@ -860,9 +868,18 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
                         footnotes[
                             (row["ACCESSION_NUMBER"], (row.get("FOOTNOTE_ID") or "").strip())
                         ] = row.get("FOOTNOTE_TXT") or ""
+        other_paper: dict[int, int] = {}
         aggregates = dm.aggregate_insider_buys(
-            submissions, owners, market, owner_names=names, footnotes=footnotes
+            submissions,
+            owners,
+            market,
+            owner_names=names,
+            footnotes=footnotes,
+            exclude_other_paper=exclude_other_paper,
+            other_paper_counts=other_paper,
         )
+        if counters is not None:
+            counters["other_paper_excluded"] = sum(other_paper.values())
 
     window = (min(filed) if filed else None, max(filed) if filed else None)
     return aggregates, window
@@ -910,6 +927,8 @@ def merge_predecessor_insiders(
             + filer.get("duplicates_excluded", 0),
             "aberrant_prices_excluded": own.get("aberrant_prices_excluded", 0)
             + filer.get("aberrant_prices_excluded", 0),
+            "other_paper_excluded": own.get("other_paper_excluded", 0)
+            + filer.get("other_paper_excluded", 0),
         }
     return merged
 
@@ -930,7 +949,8 @@ async def stage_insiders(
                 "jeu initiés %s : HTTP %d (non publié ?)", quarter, response.status_code
             )
             continue
-        aggregates, window = read_form345(response.content)
+        counters: dict[str, int] = {}
+        aggregates, window = read_form345(response.content, counters=counters)
         merged = merge_predecessor_insiders(aggregates, scope, predecessors)
         rows = dm.insider_rows(merged, cik_to_symbol, window, quarter, today)
         written = await upsert(rows)
@@ -955,6 +975,7 @@ async def stage_insiders(
                     "prix_aberrants_ecartes": sum(
                         a.get("aberrant_prices_excluded", 0) for a in aggregates.values()
                     ),
+                    "autre_papier_ecarte": counters.get("other_paper_excluded", 0),
                 },
                 ensure_ascii=False,
             ),

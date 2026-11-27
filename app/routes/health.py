@@ -207,6 +207,11 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
+    # Achats groupés d'initiés (D57) : sortis du trimestriel manuel, ils ont
+    # leur job hebdomadaire, donc leur ligne. Mesuré le 2026-11-27 : servis du
+    # 2026-09-18 (70 jours) sans qu'aucune ligne de ce bloc ne le dise. La
+    # colonne n'est écrite que par ce job : pas de filtre à tenir en phase.
+    "discovery_metrics_insiders": DiscoveryMetrics.insider_snapshot_date,
     # `cvm_financial_metrics` entre en même temps que la table, et pas après :
     # c'est la doctrine appliquée à l'écriture même. Un jeu peuplé dont l'âge
     # n'est lisible nulle part est une panne qui attend son heure, et le cas

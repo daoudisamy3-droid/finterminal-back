@@ -313,12 +313,14 @@ def test_what_is_NOT_scheduled_is_NAMED_and_not_merely_absent():
     assert "non reconstructible" in NOT_SCHEDULED["transactions_backup"]
 
 
-def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_four_stages():
-    """1,4 Go par étape feraient 5,6 Go pour le même résultat.
+def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_three_stages():
+    """1,4 Go par étape feraient 4,2 Go pour le même résultat.
 
-    D29-1 : les trois étapes de découverte passent dans UN process avec
-    l'archive, pour ne retrouver qu'une fois l'entité qui dépose de XOM,
-    DMRC et XPRO (un parse du périmètre et 946 appels à l'index SEC).
+    D29-1 : les étapes de découverte passent dans UN process avec l'archive,
+    pour ne retrouver qu'une fois l'entité qui dépose de XOM, DMRC et XPRO
+    (un parse du périmètre et 946 appels à l'index SEC). D57 : `insiders` en
+    est sorti, il a son job hebdomadaire sans archive — mesuré sur `2026q3`,
+    0 acheteur des deux côtés pour les trois (`docs/phase0/inities-planifies.md`).
     """
     job = JOBS["quarterly_bulk"]
     assert job.steps[0] == ("scripts.refresh_bulk_facts", "--keep-zip")
@@ -326,7 +328,7 @@ def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_four_stages():
     discovery = job.steps[1]
     assert discovery[0] == "scripts.refresh_discovery_metrics"
     assert [discovery[i + 1] for i, a in enumerate(discovery) if a == "--stage"] == [
-        "bulk", "classification", "insiders"]
+        "bulk", "classification"]
     assert discovery[-2:] == ("--archive", "companyfacts.zip")
     assert job.where == "workstation"
     assert job.cron is None
@@ -846,6 +848,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (R47-1a). Premier passage attendu
     # le samedi 2026-11-28 à 05:00 UTC.
     "tenk_sections": date(2026, 11, 24),
+    # Le jour où le commit qui ajoute le `Job` arrive sur `main` (D57). Premier
+    # passage attendu le dimanche 2026-11-29 à 05:00 UTC.
+    "discovery_insiders": date(2026, 11, 28),
 }
 
 

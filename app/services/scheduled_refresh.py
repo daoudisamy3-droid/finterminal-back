@@ -474,8 +474,6 @@ JOBS: dict[str, Job] = {
                 "bulk",
                 "--stage",
                 "classification",
-                "--stage",
-                "insiders",
                 "--archive",
                 "companyfacts.zip",
             ),
@@ -486,7 +484,8 @@ JOBS: dict[str, Job] = {
         lock_key=_LOCK_BASE + 5,
         purpose=(
             "Ratios financiers et scores de qualité du screener, plus la "
-            "classification SIC et les achats groupés d'initiés."
+            "classification SIC. Les achats groupés d'initiés n'y sont plus "
+            "(D57) : `discovery_insiders` les écrit seul, chaque semaine."
         ),
         notes=(
             "**1,409 Go téléchargés et écrits sur le disque du conteneur**, "
@@ -498,10 +497,10 @@ JOBS: dict[str, Job] = {
             "conteneur échoue à mi-parcours, sur une table peuplée.",
             "`--keep-zip` à la première étape : la seconde relit la même "
             "archive. Sans lui, ce seraient 2,8 Go pour le même résultat.",
-            "Les trois étapes de découverte dans UN process (D29-1) : chacune "
+            "Les deux étapes de découverte dans UN process (D29-1) : chacune "
             "a besoin de l'entité qui dépose pour XOM, DMRC et XPRO, et la "
             "retrouver coûte un parse du périmètre plus un appel à l'index "
-            "SEC par ticker du cas C (946 au 2026-11-23). Une fois, pas trois.",
+            "SEC par ticker du cas C (946 au 2026-11-23). Une fois, pas deux.",
             "À relancer ~65 jours après chaque clôture trimestrielle, quand "
             "la saison de dépôt des 10-K et 10-Q est passée.",
         ),
@@ -686,6 +685,44 @@ JOBS: dict[str, Job] = {
             "arbitrage humain, donc il se propose par "
             "`python -m scripts.propose_exclusion_matches` et n'entre en base "
             "que validé. Le job n'écrit que les rapprochements déterministes.",
+        ),
+    ),
+    # --- Hebdomadaire, les achats groupés d'initiés -------------------------
+    "discovery_insiders": Job(
+        name="discovery_insiders",
+        dataset="discovery_metrics_insiders",
+        steps=(("scripts.refresh_discovery_metrics", "--stage", "insiders"),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 0",
+        declared_on=date(2026, 11, 28),
+        lock_key=_LOCK_BASE + 18,
+        purpose=(
+            "Les achats groupés d'initiés du screener, depuis le dernier jeu "
+            "trimestriel Insider Transactions Data Sets de la SEC (D57). Sorti "
+            "de `quarterly_bulk`, qui téléchargeait 1,41 Go pour un jeu de "
+            "8,7 Mo lu en 6,6 s (`docs/phase0/inities-planifies.md`)."
+        ),
+        notes=(
+            "**Hebdomadaire** : la SEC publie le jeu quelques jours après la "
+            "clôture du trimestre, sans date garantie (`2026q3` daté du "
+            "07/10). Un passage dont le jeu n'a pas changé le réécrit à "
+            "l'identique ; seul `insider_snapshot_date` avance, et c'est ce "
+            "que `/health` date.",
+            "Dimanche 05:00 UTC : les autres matins à 05:00 portent déjà un "
+            "job, aucun autre ne déclenche à cette minute sur deux ans "
+            "(vérifié par un test), et `cron-watchdog` (06:00) passe après.",
+            "**SANS `--archive`**, donc sans l'entité qui dépose de D29 : "
+            "mesuré sur `2026q3`, XOM et XPRO y ont encore 3 et 2 dépôts sous "
+            "l'ancienne entité, et 0 acheteur des deux côtés — aucune valeur "
+            "servie ne change. Les jeux suivants les portent sous la holding.",
+            "**Le jeu se remplace entier** : toute ligne qui ne porte pas le "
+            "jeu écrit perd ses colonnes d'initiés (`null`, pas 0). Mesuré : "
+            "738 émetteurs acheteurs de `2026q1` sans achat dans `2026q3` "
+            "auraient gardé leur ancien compte.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
         ),
     ),
     # --- Hebdomadaire, le régime macro -------------------------------------

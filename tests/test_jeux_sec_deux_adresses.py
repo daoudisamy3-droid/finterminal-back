@@ -97,7 +97,7 @@ def _sec(monkeypatch, answers: dict[tuple[str, str], int | Exception]) -> list[s
                 return httpx.Response(answer, content=_empty_form345())
         return httpx.Response(404)
 
-    async def fake_upsert(rows) -> int:
+    async def fake_upsert(rows, after=None) -> int:
         return len(rows)
 
     monkeypatch.setattr(rdm, "_sec_get", fake_get)

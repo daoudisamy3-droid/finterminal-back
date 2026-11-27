@@ -58,7 +58,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -976,7 +976,10 @@ async def stage_insiders(
         aggregates, window = read_form345(response.content, counters=counters)
         merged = merge_predecessor_insiders(aggregates, scope, predecessors)
         rows = dm.insider_rows(merged, cik_to_symbol, window, quarter, today)
-        written = await upsert(rows)
+        # Le jeu se remplace entier, dans la transaction de l'écriture (D57) :
+        # sans cela, 738 émetteurs acheteurs de `2026q1` sans achat dans
+        # `2026q3` gardaient leur ancien compte (`docs/phase0/inities-planifies.md`).
+        written = await upsert(rows, after=build_clear_insiders(quarter, today))
         logger.info(
             "COMPTEURS insiders %s",
             json.dumps(
@@ -1035,6 +1038,39 @@ def build_upsert(rows: list[dict[str, Any]]) -> Any:
     return statement.on_conflict_do_update(index_elements=["symbol"], set_=updatable)
 
 
+# Les colonnes que l'étape `insiders` écrit, donc celles qu'elle efface.
+INSIDER_COLUMNS = (
+    "insider_buyers",
+    "insider_buy_transactions",
+    "insider_buy_value",
+    "insider_window_start",
+    "insider_window_end",
+    "insider_dataset",
+    "insider_snapshot_date",
+)
+
+
+def build_clear_insiders(dataset: str, today: date) -> Any:
+    """Efface les colonnes d'initiés de toute ligne que ce passage n'a pas écrite.
+
+    Un émetteur sans achat dans le jeu lu n'a pas « 0 acheteur » : il n'a pas
+    de mesure, donc `null`, comme celui qui n'a jamais acheté. Les autres
+    colonnes de la ligne (cours, scores, SIC) ne sont pas touchées.
+    """
+    table = DiscoveryMetrics.__table__.c
+    return (
+        update(DiscoveryMetrics)
+        .where(or_(*(table[name].is_not(None) for name in INSIDER_COLUMNS)))
+        .where(
+            or_(
+                DiscoveryMetrics.insider_dataset.is_distinct_from(dataset),
+                DiscoveryMetrics.insider_snapshot_date.is_distinct_from(today),
+            )
+        )
+        .values(dict.fromkeys(INSIDER_COLUMNS))
+    )
+
+
 # `--dry-run` : tout calculer, n'écrire NULLE PART. Le drapeau n'est pas un
 # confort de développement, c'est ce qui rend l'étape mesurable sur la base de
 # production sans y toucher — et c'est ainsi que les couvertures de
@@ -1047,7 +1083,12 @@ DRY_RUN = False
 DUMP_DIR: Path | None = None
 
 
-async def upsert(rows: list[dict[str, Any]]) -> int:
+async def upsert(rows: list[dict[str, Any]], after: Any = None) -> int:
+    """Écrit les lignes, puis `after` dans la MÊME transaction.
+
+    Aucune ligne : rien n'est écrit et `after` ne s'exécute pas — un jeu qui
+    ne touche aucun émetteur du périmètre n'efface pas celui d'avant.
+    """
     if not rows:
         return 0
     if DUMP_DIR is not None:
@@ -1068,6 +1109,9 @@ async def upsert(rows: list[dict[str, Any]]) -> int:
     async with engine.begin() as conn:
         for start in range(0, len(rows), UPSERT_BATCH):
             await conn.execute(build_upsert(rows[start : start + UPSERT_BATCH]))
+        if after is not None:
+            cleared = await conn.execute(after)
+            logger.info("lignes d'un autre passage effacées : %d", cleared.rowcount)
     return len(rows)
 
 

@@ -938,6 +938,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     "financial_metrics": 120,
     "analyst_estimates_capture": 3,
     "discovery_metrics_market": 4,
+    # Achats groupés d'initiés (D57) : job hebdomadaire (`0 5 * * 0`), daté par
+    # `insider_snapshot_date`, qui avance à chaque passage même quand la SEC
+    # n'a rien publié. Même invariant que les autres hebdomadaires :
+    # `min_interval_days` 5 < cadence 7 < `max_age_days` 10.
+    "discovery_metrics_insiders": 10,
     # Capitalisation BVMF : job à chaque séance B3 (`30 21 * * 1-5`), donc au
     # plus 3 jours entre deux passages (vendredi → lundi). 4 laisse exactement
     # un jour de marge, comme son homologue américaine — assez pour qu'un

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 14:35 UTC — pilote local (Opus) : D46-1, les prix par action impossibles écartés de la valeur
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:12 UTC. Aucun ticket `arbitrage`. `#606` (D46-0) verte et `clean`, laissée au pilote ; cette branche part d'elle. Aucune ligne `F…` `PRÊT` : D46-1.
+- **PR `#607`**, critères poussés avant toute lecture (`12d35aa`) : même papier pour la référence, plafond de 100 Md$ pour toute ligne ; facteur et plafond de D46-0 non retouchés.
+- **Jeux non lus `2025q4` et `2025q3`** : 6 lignes écartées, **6 prix faux** relus un à un (`KYN`, `HYEX` : total dans la case ; `BRBR` : dépôt refait ; `MKZR` : quantité recopiée ; `DLPN` : 1 377 $ pour 1,377 $). Aucune autre valeur ne bouge.
+- **`2026q1`** : `REEMF`, `MYNZ` (258,8 Md$ → 1,03 M$) et CIK 1950803 écartés ; `PRHI`, `GPUS` gardés. Le code servi rend les mêmes valeurs que la sonde sur les trois jeux.
+- **Production** : visible après `--stage insiders` (instantané du 2026-09-18).
+- **Vu hors critère** : `KYN` déclare des obligations en papier non dérivé → ajouté à D47.
+- **Suite** : D47 (préférence et obligations mêlées à l'ordinaire), mesure d'abord.
+
 ## 2026-11-27 14:05 UTC — pilote local (Opus) : D46-0, les prix par action aberrants mesurés, première règle refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:55 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D46, seule ligne `PRÊT`.

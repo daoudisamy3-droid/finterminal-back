@@ -146,3 +146,42 @@ alors lire les lignes `S` et `F` en plus des achats.
 
 Rejouer : `python -m scripts.measure_prix_aberrants --quarter 2025q4 --rule d46-1`
 (puis `2025q3`, puis `--zip mesures/form345-2026q1.zip`).
+
+## 6. Mesure D46-1 (2026-11-27) — la règle réécrite est ACCEPTÉE
+
+Critères poussés à 14:14 UTC (`12d35aa`), sonde lancée à 14:15 UTC. Gels :
+`prix-aberrants-d46-1-2025q4.json`, `-2025q3.json`, `-2026q1.json`.
+
+| jeu | ligne écartée | classe | lecture |
+|---|---|---|---|
+| `2025q4` | `DLPN`, 3 600 titres à 1 377 $ (référence 1,57 $, 12 lignes) | prix lointain | **faux** : la note du dépôt dit « prix moyen pondéré, de 1,33 $ à 1,43 $ » — 1,377 $ écrit sans la virgule |
+| `2025q4` | `KYN`, 10 000 000 à 10 000 000 $ (4,43 % Series AAA Notes) | plafond | **faux** : note F1, « ce prix est le montant principal total des obligations achetées » |
+| `2025q4` | `KYN`, 15 000 000 à 15 000 000 $ (4,60 % Series BBB Notes) | plafond | **faux** : note F4, même phrase |
+| `2025q3` | `HYEX`, 13 075 920 titres à 23 536 656 $ | plafond | **faux** : 23 536 656 ÷ 13 075 920 = 1,80 $ — le total dans la case du prix |
+| `2025q3` | `MKZR`, 9 000 titres à 9 000 $ (référence 4,84 $, 75 lignes) | prix lointain | **faux** : deux autres dépôts du même jour déclarent 9 000 titres à 5,10 $ — la quantité recopiée dans le prix |
+| `2025q3` | `BRBR`, 1 316,48 titres à 49 999,99 $ (référence 54,18 $) | total dans le prix | **faux** : un second dépôt déclare le même achat à 37,98 $ (1 316,48 × 37,98 = 50 000) |
+
+- **L1 tient** : 6 lignes écartées, 6 prix faux, aucun prix vrai.
+- **L2 tient** sur les deux jeux : seules les valeurs des émetteurs écartés
+  bougent (`DLPN` 5,02 M$ → 59 677 $, `KYN` 3,25 × 10¹⁴ $ → 711 150 $, `HYEX`
+  3,08 × 10¹⁴ $ → 0, `MKZR` 81,5 M$ → 0,48 M$, `BRBR` 66,2 M$ → 0,35 M$) ;
+  acheteurs et achats inchangés partout.
+- **L3 tient** : 6 lignes ≥ 3.
+- **L4 tient** (`2026q1`) : `REEMF` (2 lignes, plafond) 4,8 × 10¹⁵ $ → 0,
+  `MYNZ` (plafond) 258,8 Md$ → 1,03 M$, CIK 1950803 (total dans le prix)
+  384,2 M$ → 0,1 M$ ; `PRHI` et `GPUS` gardés (aucune autre ligne de leur
+  papier de préférence, montants sous le plafond).
+- **L5 tient** : ces 4 lignes sont celles relues en §4 ou au symptôme ;
+  aucune autre valeur ne bouge.
+
+**Vu hors critère** : `KYN` achète des **obligations** déclarées comme
+papier non dérivé — elles entreraient dans la valeur de l'action à un prix
+juste. C'est le défaut de D47 (le papier n'est pas l'ordinaire), pas un prix
+aberrant.
+
+**Code** (`aggregate_insider_buys`) : la ligne écartée est un prix absent,
+comptée dans `aberrant_prices_excluded` (journal du passage,
+`prix_aberrants_ecartes`) ; `read_form345` passe désormais ventes et retenues
+à l'agrégat, pour la référence. Rejoué sur les trois jeux par le code servi :
+3, 3 et 4 lignes écartées, valeurs identiques à la sonde pour chaque émetteur
+changé et pour les quinze premiers.

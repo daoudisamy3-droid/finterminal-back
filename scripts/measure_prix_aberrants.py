@@ -1,6 +1,7 @@
 """D46 — les prix par action aberrants des achats groupés (un total dans la case du prix).
 
     python -m scripts.measure_prix_aberrants [--json <f>] [--zip <f>]
+        [--quarter 2025q4] [--rule d46-0|d46-1]
 
 LECTURE SEULE du jeu trimestriel SEC (`SEC_EDGAR_USER_AGENT` requise, jamais
 imprimée ; `--zip` relit un jeu déjà téléchargé). Référence d'un achat : la
@@ -10,6 +11,11 @@ Classes, règle candidate et critères K1 à K4 : `docs/phase0/prix-aberrants.md
 le code servi ; « après » retire de la valeur les achats GARDÉS que la règle
 écarte (les acheteurs et les achats ne bougent pas par construction : K3 le
 vérifie quand même). Sortie 3, rien d'écrit, si le jeu ne se lit pas.
+
+`--rule d46-1` (§5, poussé avant la lecture de `2025q4`, `12d35aa`) : la
+référence ne prend que les lignes du MÊME titre du papier, et le plafond de
+100 Md$ vaut pour toute ligne, avec ou sans référence. `--quarter` lit un jeu
+nommé et le garde dans `mesures/` pour la relecture.
 """
 
 from __future__ import annotations
@@ -21,6 +27,7 @@ import json
 import os
 import statistics
 import sys
+import urllib.request
 import zipfile
 from decimal import Decimal
 
@@ -43,7 +50,24 @@ def _rows(zf: zipfile.ZipFile, name: str):
         )
 
 
-def classify(price: Decimal, shares: Decimal, reference: Decimal | None) -> str | None:
+def title(row: dict) -> str:
+    return " ".join((row.get("SECURITY_TITLE") or "").split()).casefold()
+
+
+def download_quarter(quarter: str) -> bytes:
+    request = urllib.request.Request(
+        rdm.FORM345_URL.format(quarter=quarter),
+        headers={"User-Agent": os.environ["SEC_EDGAR_USER_AGENT"]},
+    )
+    with urllib.request.urlopen(request, timeout=300) as response:
+        return response.read()
+
+
+def classify(
+    price: Decimal, shares: Decimal, reference: Decimal | None, rule: str = "d46-0"
+) -> str | None:
+    if rule == "d46-1" and price * shares > CEILING:
+        return "au_dela_du_plafond"
     if reference is None:
         return "sans_reference" if price * shares > CEILING else None
     if price <= FACTOR * reference:
@@ -58,10 +82,26 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", default=OUT)
     parser.add_argument("--zip", default=None)
+    parser.add_argument("--quarter", default=None)
+    parser.add_argument("--rule", choices=("d46-0", "d46-1"), default="d46-0")
     args = parser.parse_args()
+    if args.json == OUT and args.rule == "d46-1":
+        args.json = "docs/phase0/prix-aberrants-d46-1-%s.json"
     if args.zip:
         with open(args.zip, "rb") as handle:
             quarter, payload = os.path.basename(args.zip).split(".")[0], handle.read()
+        quarter = quarter.removeprefix("form345-")
+    elif args.quarter:
+        if not os.environ.get("SEC_EDGAR_USER_AGENT"):
+            sys.stdout.write("SEC_EDGAR_USER_AGENT absente, rien de mesure.\n")
+            return 3
+        try:
+            quarter, payload = args.quarter, download_quarter(args.quarter)
+        except Exception as e:  # noqa: BLE001
+            sys.stdout.write(f"jeu illisible ({type(e).__name__}), rien d'ecrit.\n")
+            return 3
+        with open(f"mesures/form345-{quarter}.zip", "wb") as handle:
+            handle.write(payload)
     else:
         if not os.environ.get("SEC_EDGAR_USER_AGENT"):
             sys.stdout.write("SEC_EDGAR_USER_AGENT absente, rien de mesure.\n")
@@ -113,10 +153,13 @@ def main() -> int:
             shares = dm._dec(r.get("TRANS_SHARES"))
             if shares is None or shares <= 0:
                 continue
-            others = [dm._dec(o.get("TRANS_PRICEPERSHARE")) for o in rows if o is not r]
+            peers = [
+                o for o in rows if o is not r and (args.rule == "d46-0" or title(o) == title(r))
+            ]
+            others = [dm._dec(o.get("TRANS_PRICEPERSHARE")) for o in peers]
             reference = Decimal(str(statistics.median(others))) if others else None
             references += reference is not None
-            kind = classify(price, shares, reference)
+            kind = classify(price, shares, reference, args.rule)
             if kind is None:
                 continue
             accession = r.get("ACCESSION_NUMBER")
@@ -136,8 +179,7 @@ def main() -> int:
                 "lignes_de_reference_relues": [
                     f"{o.get('ACCESSION_NUMBER')} {o.get('TRANS_CODE')} {o.get('TRANS_DATE')} "
                     f"{o.get('TRANS_SHARES')} @ {o.get('TRANS_PRICEPERSHARE')} | {o.get('SECURITY_TITLE')}"
-                    for o in rows
-                    if o is not r
+                    for o in peers
                 ],
                 "notes_du_depot": notes.get(accession, []),
             }
@@ -210,8 +252,11 @@ def main() -> int:
         "lignes_ecartees": len(lines),
         "par_classe": {
             c: sum(1 for x in lines if x["classe"] == c)
-            for c in ("total_dans_le_prix", "prix_lointain", "sans_reference")
+            for c in ("total_dans_le_prix", "prix_lointain", "sans_reference", "au_dela_du_plafond")
         },
+        "regle": args.rule,
+        # L4 (§5) : les émetteurs dont une ligne est écartée, par CIK et symbole.
+        "emetteurs_ecartes": sorted({(x["issuer_cik"], x["symbol"] or "") for x in lines}),
         "K1": k1,
         "K1_tient": all(v["sous_la_capitalisation"] for v in k1.values()),
         "K2_lignes_a_relire": lines,
@@ -228,6 +273,8 @@ def main() -> int:
         ],
         "K4_quinze_premieres_apres": top,
     }
+    if "%s" in args.json:
+        args.json = args.json % quarter
     with open(args.json, "w", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=1)
         handle.write("\n")

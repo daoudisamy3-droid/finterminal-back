@@ -80,6 +80,14 @@ SEC_FILES = "https://www.sec.gov/files"
 FRAMES_COVER_PAGE = ("dei", "EntityCommonStockSharesOutstanding", "shares")
 FSDS_URL = SEC_FILES + "/dera/data/financial-statement-data-sets/{quarter}.zip"
 FORM345_URL = SEC_FILES + "/structureddata/data/insider-transactions-data-sets/{quarter}_form345.zip"
+# Depuis `2026q2`, la SEC range les jeux à une autre adresse (mesuré le
+# 2026-11-27, D56 : 200 à l'une, 404 à l'autre, colonnes identiques).
+# `FORM345_URL` reste l'adresse des jeux jusqu'à `2026q1`, que les sondes
+# datées relisent ; l'étape essaie les deux, la plus récente d'abord.
+FORM345_URLS = (
+    SEC_FILES + "/datastandardsinnovation/data/insider-transactions-data-sets/{quarter}_form345.zip",
+    FORM345_URL,
+)
 
 # Taille de lot yfinance. Mesuré le 2026-09-18 sur 600 symboles du périmètre :
 # 100 par lot → 36,1 s ; 200 → 17,8 s ; 300 → 14,4 s, pour la même couverture
@@ -933,21 +941,36 @@ def merge_predecessor_insiders(
     return merged
 
 
+async def fetch_form345(quarter: str) -> httpx.Response | None:
+    """Le jeu du trimestre, ou `None` s'il est en 404 aux deux adresses.
+
+    Tout autre échec est une panne et arrête l'étape : lire un trimestre plus
+    ancien à sa place écraserait la table avec du périmé, sans erreur.
+    """
+    for template in FORM345_URLS:
+        try:
+            response = await _sec_get(template.format(quarter=quarter))
+        except httpx.HTTPError as exc:
+            raise IngestionError(f"jeu initiés {quarter} illisible : {exc!r}") from exc
+        if response.status_code == 404:
+            continue
+        if response.status_code != 200:
+            raise IngestionError(
+                f"jeu initiés {quarter} illisible : HTTP {response.status_code}"
+            )
+        return response
+    return None
+
+
 async def stage_insiders(
     scope: list[tuple[str, int]], today: date, predecessors: dict[str, int]
 ) -> int:
     started = time.monotonic()
     cik_to_symbol = {cik: symbol for symbol, cik in scope}
     for quarter in calendar_quarters(today, 4):
-        try:
-            response = await _sec_get(FORM345_URL.format(quarter=quarter))
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("jeu initiés %s indisponible : %s", quarter, exc)
-            continue
-        if response.status_code != 200:
-            logger.info(
-                "jeu initiés %s : HTTP %d (non publié ?)", quarter, response.status_code
-            )
+        response = await fetch_form345(quarter)
+        if response is None:
+            logger.info("jeu initiés %s : 404 aux deux adresses (non publié)", quarter)
             continue
         counters: dict[str, int] = {}
         aggregates, window = read_form345(response.content, counters=counters)

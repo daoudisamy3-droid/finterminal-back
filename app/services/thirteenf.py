@@ -54,8 +54,12 @@ SOURCE_SEC_BULK = "sec_bulk"
 # Jeux de données structurés 13F de la SEC
 # ---------------------------------------------------------------------------
 
-DATASET_BASE_URL = (
-    "https://www.sec.gov/files/structureddata/data/form-13f-data-sets"
+# Chaque jeu vit à UNE de ces deux adresses (mesuré le 2026-11-27, D56 :
+# jusqu'à `01mar2026-31may2026` sous `structureddata`, ensuite sous
+# `datastandardsinnovation`, 404 à l'autre). La plus récente d'abord.
+DATASET_BASE_URLS = (
+    "https://www.sec.gov/files/datastandardsinnovation/data/form-13f-data-sets",
+    "https://www.sec.gov/files/structureddata/data/form-13f-data-sets",
 )
 
 # Délai mesuré entre la fin d'un trimestre et la publication du jeu qui le
@@ -118,9 +122,10 @@ def dataset_name(year: int, quarter: int) -> str:
     )
 
 
-def dataset_url(year: int, quarter: int) -> str:
-    """URL du ZIP du jeu structuré 13F pour ce trimestre de rapport."""
-    return f"{DATASET_BASE_URL}/{dataset_name(year, quarter)}.zip"
+def dataset_urls(year: int, quarter: int) -> tuple[str, ...]:
+    """URL possibles du ZIP du jeu 13F de ce trimestre, dans l'ordre d'essai."""
+    name = dataset_name(year, quarter)
+    return tuple(f"{base}/{name}.zip" for base in DATASET_BASE_URLS)
 
 
 def latest_available_quarter(today: date) -> tuple[int, int]:

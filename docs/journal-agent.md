@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 17:00 UTC — pilote local (Sonnet) : D50, la séance de référence est une séance
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:46 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **PR `#617`** : `current_session` lit le calendrier XNYS, demi-séances comprises. Mesuré sur 2026 : 114 jours sur 365 datés sans séance (`docs/phase0/seance-reference.md`). Tests vus rouges puis verts.
+- **Suite** : après déploiement, `ticker_equity_valuation("EOG").as_of_session` doit être une séance (jamais le 26/11). Puis les affichages en attente de leurs jeux, à partir du 28/11.
+
 ## 2026-11-27 16:40 UTC — pilote local (Sonnet) : file complétée, D50 (séance de référence) PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:33 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

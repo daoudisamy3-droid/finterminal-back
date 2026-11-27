@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 13:45 UTC — pilote local (Opus) : D44, une déclaration commune compte pour un acheteur
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:09 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D44, première dette.
+- **PR `#604`**. **Décision sans ticket** : 17 CFR 240.16a-3(j) (texte déposé dans `docs/sources/`) ne permet le dépôt conjoint qu'aux détenteurs des mêmes titres ; critères poussés avant la lecture (`1d73674`).
+- **Mesuré sur `2026q1`** : K1 (`MLYS` 5 → 1), K2 (1 012 émetteurs sans conjoint, aucun ne bouge), K3 (aucune hausse) tiennent. 497 → 416 émetteurs à deux acheteurs ou plus ; les 81 sortis relus nom par nom, tous une seule chaîne de détention.
+- **Production** : visible après `--stage insiders` (instantané du 2026-09-18).
+- **Vu hors critère** : la mention front « dépôt groupé » ne s'allumera plus.
+- **Suite** : D45 (achat sans prix déclaré deux fois), puis D46.
+
 ## 2026-11-27 13:30 UTC — pilote local (Opus) : D43-2, un achat groupé déclaré deux fois compte une fois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:33 UTC. Aucun ticket `arbitrage`. `#602` (F26 livrée) verte, laissée au pilote ; cette branche part d'elle.

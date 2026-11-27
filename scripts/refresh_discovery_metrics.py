@@ -882,13 +882,20 @@ def merge_predecessor_insiders(
             continue
         own = aggregates.get(cik)
         if own is None:
-            merged[cik] = {**filer, "cik": cik, "buyers": set(filer["buyers"])}
+            merged[cik] = {
+                **filer,
+                "cik": cik,
+                "buyers": set(filer["buyers"]),
+                "owner_groups": set(filer.get("owner_groups") or ()),
+            }
             continue
         firsts = [d for d in (own["first_trade"], filer["first_trade"]) if d is not None]
         lasts = [d for d in (own["last_trade"], filer["last_trade"]) if d is not None]
         merged[cik] = {
             **own,
             "buyers": own["buyers"] | filer["buyers"],
+            "owner_groups": set(own.get("owner_groups") or ())
+            | set(filer.get("owner_groups") or ()),
             "transactions": own["transactions"] + filer["transactions"],
             "value": own["value"] + filer["value"],
             "first_trade": min(firsts) if firsts else None,
@@ -929,10 +936,10 @@ async def stage_insiders(
                     "dans_le_perimetre": written,
                     "fenetre": [str(window[0]), str(window[1])],
                     "au_moins_2_inities": sum(
-                        1 for a in aggregates.values() if len(a["buyers"]) >= 2
+                        1 for a in aggregates.values() if dm.count_buyers(a) >= 2
                     ),
                     "au_moins_3_inities": sum(
-                        1 for a in aggregates.values() if len(a["buyers"]) >= 3
+                        1 for a in aggregates.values() if dm.count_buyers(a) >= 3
                     ),
                     "doublons_ecartes": sum(
                         a.get("duplicates_excluded", 0) for a in aggregates.values()

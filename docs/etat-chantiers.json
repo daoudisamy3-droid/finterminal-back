@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 10:40 UTC",
-      "reveil_precedent": "Les ventes de 0 action ne sont plus comptées chez les dirigeants (D42-1)",
-      "reveil_prochain": "Dire à l'écran combien de lignes vides ont été écartées (F25).",
+      "mis_a_jour": "2026-11-27 11:05 UTC",
+      "reveil_precedent": "L'écran dit combien de lignes vides ont été écartées (F25)",
+      "reveil_prochain": "Vérifier les ventes comptées sous deux noms (D43), en Opus.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 296 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 297 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 326 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -388,10 +388,11 @@
     { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "LIVRÉ", "pr": "#595", "note": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens." },
     { "ref": "D42-0", "type": "dette", "titre": "Initiés : d'où viennent les ventes de 0 action", "etat": "LIVRÉ", "pr": "#597", "note": "Les 16 ventes vides sont déclarées ainsi à la source." },
     { "ref": "D42-1", "type": "dette", "titre": "Initiés : retirer les ventes de 0 action et les compter à part", "etat": "LIVRÉ", "pr": "#598", "note": "Les lignes à zéro sont retirées et comptées." },
-    { "ref": "F25", "type": "lot", "titre": "Front : dire combien de lignes d'initiés vides ont été écartées", "etat": "PRÊT", "pr": "—", "note": "Rien ne doit être retiré sans le dire à l'écran." },
+    { "ref": "F25", "type": "lot", "titre": "Front : dire combien de lignes d'initiés vides ont été écartées", "etat": "LIVRÉ", "pr": "front#166", "note": "Le nombre de lignes vides mises de côté est écrit sous la liste." },
     { "ref": "D43", "type": "dette", "titre": "Initiés : les mêmes ventes comptées sous deux noms", "etat": "PRÊT", "pr": "—", "note": "Sur TTAN, 6 millions de dollars semblent comptés deux fois. À vérifier à la source." }
   ],
   "journal": [
+    { "date": "2026-11-27 11:05 UTC", "etape": "Pilote local (Sonnet) : F25, les lignes vides dites à l'écran", "resultat": "Sous la liste des achats et ventes des dirigeants, le nombre de lignes à 0 action écartées est maintenant écrit.", "suite": "D43, en Opus." },
     { "date": "2026-11-27 10:40 UTC", "etape": "Pilote local (Sonnet) : D42-1, les ventes vides de dirigeants", "resultat": "Sur TTAN, 16 lignes à 0 action sortent : 45 ventes non programmées au lieu de 61, mêmes montants.", "suite": "F25, puis D43." },
     { "date": "2026-11-27 10:15 UTC", "etape": "Pilote local (Sonnet) : D42-0, les ventes vides de dirigeants", "resultat": "Les 16 ventes de 0 action sont déclarées ainsi à la source : à retirer de la liste et à compter à part.", "suite": "D42-1, puis D43." },
     { "date": "2026-11-27 09:50 UTC", "etape": "Pilote local (Sonnet) : la file est complétée", "resultat": "D41 et F24 en ligne. Deux défauts trouvés sur les ventes de dirigeants de TTAN.", "suite": "D42, puis D43." },

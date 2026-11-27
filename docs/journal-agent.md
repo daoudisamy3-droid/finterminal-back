@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 11:05 UTC — pilote local (Sonnet) : F25 en ligne, D43-0 passée à Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:57 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.
+- **Réveil précédent** (resté sans entrée) : `front#166` codée, CI verte à 10:52 UTC, fusionnée à 10:53 UTC.
+- **F25** : mesuré sur la vraie route, `TTAN` 16 écartées (94 transactions servies), `EOG` 0.
+- **D42-1 relu au MCP** après déploiement : `n_zero_share_excluded` 16, 45 cessions discrétionnaires ; les 6 doublons de D43 sont toujours servis.
+- **Suite** : D43-0 est une mesure délicate (règle de doublon à tirer des Form 4) : escalade Opus demandée.
+
 ## 2026-11-27 10:40 UTC — pilote local (Sonnet) : D42-1, les ventes de zéro titre sortent
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:15 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.

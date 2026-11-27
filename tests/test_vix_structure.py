@@ -1,4 +1,4 @@
-"""R23-1 — courbe des futures VIX, indices Cboe et SKEW, rejoués sur le gel de Phase 0.
+"""R23-1 — courbe des futures VIX, indices Cboe et SKEW, rejoués sur les gels de Phase 0.
 
 Le gel `docs/phase0/vix-structure-brut.json` est la lecture du 2026-11-16 à
 22:56 UTC (`python -m scripts.measure_vix_structure --fetch`). Ces tests
@@ -27,6 +27,13 @@ RAW = json.loads(
     (Path(__file__).resolve().parents[1] / "docs" / "phase0" / "vix-structure-brut.json")
     .read_text(encoding="utf-8")
 )
+# D53 : les clôtures quotidiennes lues le 2026-11-27 à 18:25 UTC, quand les
+# cotations différées se sont mises à refuser (403).
+CLOSES = json.loads(
+    (Path(__file__).resolve().parents[1] / "docs" / "phase0" / "vix-clotures-brut.json")
+    .read_text(encoding="utf-8")
+)
+CLOSES_READ_AT = datetime(2026, 11, 27, 18, 25, 31, tzinfo=timezone.utc)
 HEADER = vx.SETTLEMENT_HEADER
 # 22:56 UTC le 2026-11-16 : la séance du jour est close (21:15 UTC) et réglée.
 READ_AT = datetime(2026, 11, 16, 22, 56, 47, tzinfo=timezone.utc)
@@ -45,15 +52,25 @@ def skew_text() -> str:
     return "\r\n".join(["DATE,SKEW", *RAW["history"]["SKEW"]["tail"]]) + "\r\n"
 
 
+def closes_text(symbol: str) -> str:
+    f = CLOSES["files"][symbol]
+    return "\r\n".join([f["header"], *f["tail"]]) + "\r\n"
+
+
 class Replay:
     """Rejoue les fichiers du gel ; `down` : adresses qui ne répondent pas."""
 
-    def __init__(self, by_date: dict[str, str] | None = None, down: tuple[str, ...] = ()):
+    def __init__(self, by_date: dict[str, str] | None = None, down: tuple[str, ...] = (),
+                 files: dict[str, str] | None = None):
         self.urls: list[str] = []
         self.down = down
         self.by_date = by_date or {
             RAW["settlement"][k]["date"]: settlement_text(k) for k in RAW["settlement"]
         }
+        # SKEW : le gel de R23 porte l'année entière que l'historique demande.
+        self.files = {s: closes_text(s) for s in CLOSES["files"]}
+        self.files["SKEW"] = skew_text()
+        self.files.update(files or {})
 
     async def __call__(self, url: str):
         self.urls.append(url)
@@ -62,13 +79,10 @@ class Replay:
         if "settlement/csv" in url:
             day = url.rsplit("=", 1)[-1]
             return (200, self.by_date.get(day, HEADER + "\r\n"))
-        if "SKEW_History" in url:
-            return (200, skew_text())
-        symbol = "_" + url.rsplit("/_", 1)[-1].removesuffix(".json")
-        quote = RAW["quotes"].get(symbol)
-        if quote is None:
-            return (403, "<Error><Code>AccessDenied</Code></Error>")
-        return (200, json.dumps(quote["body"]))
+        if "daily_prices/" in url:
+            symbol = url.rsplit("/", 1)[-1].removesuffix("_History.csv")
+            return (200, self.files[symbol])
+        return (403, "Sorry, you have been blocked")
 
 
 class MemoryCache(FakeCache):
@@ -201,51 +215,81 @@ def test_the_settlement_url_asks_the_xcbf_session_never_today():
     )
 
 
-# --- Les indices --------------------------------------------------------------
+# --- Les indices : des clôtures quotidiennes (D53) ----------------------------
 
 
-def test_the_seven_indices_match_phase0():
-    """§5.6 : VIX 22,91, témoin MCP `^VIX` à 0,00."""
-    indices = {i["symbol"]: i for i in volatility(Replay())["indices"]}
+def by_symbol(body: dict) -> dict:
+    return {i["symbol"]: i for i in body["indices"]}
+
+
+def test_the_seven_indices_are_dated_daily_closes():
+    """Au 16/11, VIX 22,91 : le témoin MCP `^VIX` de la Phase 0 de R23."""
+    indices = by_symbol(volatility(Replay()))
 
     assert list(indices) == ["VIX", "VIX9D", "VIX3M", "VIX6M", "VVIX", "SKEW", "VIX1D"]
     assert all(i["status"] == "ok" for i in indices.values())
-    assert indices["VIX"]["value"] == RAW["temoin"]["value"] == 22.91
-    assert indices["VIX"]["prev_close"] == 19.3
-    assert indices["SKEW"]["value"] == 146.33
+    assert all(i["value_kind"] == "daily_close" for i in indices.values())
+    vix = indices["VIX"]
+    assert vix["value"] == RAW["temoin"]["value"] == 22.91
+    assert (vix["session_date"], vix["prev_session_date"]) == ("2026-11-16", "2026-11-13")
+    assert (vix["prev_close"], vix["change"], vix["change_pct"]) == (19.3, 3.61, 18.7)
+    assert (indices["SKEW"]["value"], indices["SKEW"]["session_date"]) == (147.14, "2026-11-13")
 
 
-def test_last_trade_time_is_converted_from_new_york():
-    """§5.5 : 16:15:01 à New York, sans fuseau = 21:15:01 UTC en novembre."""
-    vix = volatility(Replay())["indices"][0]
-    assert vix["last_trade_time_new_york"] == "2026-11-16T16:15:01"
-    assert vix["last_trade_time_utc"] == "2026-11-16T21:15:01+00:00"
-    # Heure d'été : New York = UTC-4.
-    assert vx.new_york_to_utc("2026-07-01T16:15:00") == "2026-07-01T20:15:00+00:00"
-    assert vx.new_york_to_utc("") is None and vx.new_york_to_utc(None) is None
+def test_a_row_dated_on_a_day_without_session_is_never_served():
+    """Le fichier VIX porte une ligne au 26/11 (Thanksgiving) : C4 l'écarte."""
+    assert any(ln.startswith("11/26/2026") for ln in CLOSES["files"]["VIX"]["tail"])
+    vix = by_symbol(volatility(Replay(), now=CLOSES_READ_AT))["VIX"]
+
+    assert (vix["session_date"], vix["value"]) == ("2026-11-25", 28.29)
+    assert (vix["prev_session_date"], vix["prev_close"]) == ("2026-11-24", 26.36)
 
 
-def test_the_response_timestamp_is_never_served_as_the_data_time():
-    vix = volatility(Replay())["indices"][0]
-    assert "2026-11-16 22:56:43" not in json.dumps(vix)
+def test_a_session_not_yet_closed_is_not_a_close():
+    """21:00 UTC le 16/11 : la clôture XCBF est à 21:15."""
+    vix = by_symbol(volatility(Replay(), now=datetime(2026, 11, 16, 21, 0, tzinfo=timezone.utc)))["VIX"]
+    assert vix["session_date"] == "2026-11-13"
 
 
-def test_a_403_quote_is_unavailable_and_others_stay():
-    replay = Replay(down=("_VVIX",))
-    indices = {i["symbol"]: i for i in volatility(replay)["indices"]}
+def test_no_quote_time_is_ever_invented():
+    text = json.dumps(volatility(Replay())["indices"])
+    assert "last_trade_time" not in text and "T16:15" not in text
+
+
+def test_a_silent_file_is_unavailable_and_others_stay():
+    indices = by_symbol(volatility(Replay(down=("VVIX_History",))))
 
     assert indices["VVIX"]["status"] == "unavailable"
     assert indices["VVIX"]["unavailable_reason"] == "source_unavailable"
-    assert indices["VVIX"]["value"] is None
+    assert indices["VVIX"]["value"] is None and indices["VVIX"]["session_date"] is None
     assert indices["VIX"]["status"] == "ok"
 
 
-def test_a_non_numeric_price_is_null_never_zero():
-    body = {"data": {"current_price": True, "price_change": "n/a", "prev_day_close": 0}}
-    index = vx.build_index("VIX", "x", body)
-    assert index["value"] is None and index["status"] == "unavailable"
-    assert index["change"] is None
-    assert index["prev_close"] == 0.0  # 0 est une mesure, pas une absence
+def test_a_refusal_page_is_not_a_file():
+    replay = Replay(files={"VIX9D": "<html>Sorry, you have been blocked</html>"})
+    assert by_symbol(volatility(replay))["VIX9D"]["unavailable_reason"] == "source_unavailable"
+
+
+def test_a_non_numeric_close_is_never_zero():
+    replay = Replay(files={"VVIX": "DATE,VVIX\r\n11/13/2026,n/a\r\n"})
+    vvix = by_symbol(volatility(replay))["VVIX"]
+
+    assert vvix["status"] == "unavailable" and vvix["unavailable_reason"] == "no_rows"
+    assert vvix["value"] is None and vvix["change"] is None
+
+
+def test_a_single_close_has_no_change():
+    replay = Replay(files={"VVIX": "DATE,VVIX\r\n11/13/2026,100.5\r\n"})
+    vvix = by_symbol(volatility(replay))["VVIX"]
+
+    assert vvix["value"] == 100.5
+    assert (vvix["prev_close"], vvix["prev_session_date"], vvix["change"], vvix["change_pct"]) == (
+        None, None, None, None)
+
+
+def test_the_indices_block_stays_small():
+    block = json.dumps(volatility(Replay())["indices"], separators=(",", ":"), ensure_ascii=False)
+    assert len(block.encode()) < 5 * 1024
 
 
 # --- Le SKEW ------------------------------------------------------------------
@@ -284,17 +328,15 @@ def test_a_second_read_is_served_from_the_cache():
     first = len(replay.urls)
     volatility(replay, cache=cache)
 
-    assert first == 10  # 2 règlements, 7 cotations, 1 historique
+    assert first == 9  # 2 règlements, 7 fichiers (celui du SKEW sert deux blocs)
     assert len(replay.urls) == first
-    assert set(cache.ttls.values()) == {
-        CACHE_TTL["cboe_settlement"], CACHE_TTL["cboe_quotes"], CACHE_TTL["cboe_skew_history"],
-    }
+    assert set(cache.ttls.values()) == {CACHE_TTL["cboe_settlement"], CACHE_TTL["cboe_closes"]}
 
 
 def test_a_failure_is_never_cached():
     cache = MemoryCache()
-    volatility(Replay(down=("SKEW_History", "_VIX.json")), cache=cache)
-    assert not any("SKEW_HISTORY" in k for k in cache.store)
+    volatility(Replay(down=("SKEW_History",)), cache=cache)
+    assert not any("SKEW" in k for k in cache.store)
 
 
 def test_the_cboe_budget_is_its_own():
@@ -324,7 +366,7 @@ def test_the_route_serves_cboe_with_its_three_blocks(monkeypatch):
     body = _app(client).get("/api/v1/markets/volatility").json()
 
     assert body["source"] == "cboe"
-    assert body["data"]["shape_version"] == "v1"
+    assert body["data"]["shape_version"] == "v2"
     assert set(body["data"]) == {"shape_version", "as_of", "curve", "indices", "skew_history"}
 
 

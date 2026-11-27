@@ -227,20 +227,20 @@ MULTPL_RATE_BURST: int = 2
 # Cboe — courbe des futures VIX, SKEW et indices de volatilité (R23-1).
 #
 # AUCUNE clé, aucune API documentée : l'adresse `term_structure` que la feuille
-# annonçait n'existe plus (403 S3, `docs/phase0/vix-structure.md` §0). Trois
-# fichiers publics, lus en Phase 0 par une session `curl_cffi` (Chrome 124) :
-# le règlement du jour sur `www.cboe.com`, les cotations différées et
-# l'historique du SKEW sur `cdn.cboe.com`. Une réponse complète coûte 10
-# requêtes à froid (2 règlements, 7 cotations, 1 historique).
+# annonçait n'existe plus (403 S3, `docs/phase0/vix-structure.md` §0). Des
+# fichiers publics, lus par une session `curl_cffi` (Chrome 124) : le règlement
+# du jour sur `www.cboe.com` et les clôtures quotidiennes des sept indices sur
+# `cdn.cboe.com`. Les cotations différées refusent en 403 depuis le 2026-11-27
+# et ne sont plus lues (`docs/phase0/vix-clotures.md`). Une réponse complète
+# coûte 9 requêtes à froid (2 règlements, 7 fichiers).
 #
 # Budget PROPRE, `CBOE_LIMITER` (dans `app/services/cboe.py`), aucun plafond
 # publié : même raisonnement que `MULTPL_LIMITER`.
 CBOE_SETTLEMENT_URL: str = (
     "https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt={d}"
 )
-CBOE_QUOTE_URL: str = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_{s}.json"
-CBOE_SKEW_HISTORY_URL: str = (
-    "https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv"
+CBOE_HISTORY_URL: str = (
+    "https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv"
 )
 CBOE_RATE_LIMIT_PER_SEC: float = 2.0
 CBOE_RATE_BURST: int = 10
@@ -536,14 +536,10 @@ CACHE_TTL: dict[str, int] = {
     # cette table, et deux payloads de formes différentes ne partagent pas un
     # TTL par commodité.
     "eia_seasonal": 21600,
-    # Cboe (R23-1). Cotations différées de 15 min par Cboe : 300 s, comme
-    # `markets`. Un règlement de séance ne bouge plus une fois publié, mais
-    # le fichier du jour rend la VEILLE tant qu'il n'est pas réglé (§5.4) :
-    # 30 min, pour qu'une courbe `settlement_pending` se corrige dans la
-    # soirée. L'historique du SKEW gagne une ligne par nuit : 6 h.
-    "cboe_quotes": 300,
+    # Cboe (R23-1, D53). Clôtures et règlement écrits une à deux fois par jour :
+    # 30 min bornent le retard sans relire 1,5 Mo à chaque page.
+    "cboe_closes": 1800,
     "cboe_settlement": 1800,
-    "cboe_skew_history": 21600,
     # GDPNow (R24-1b). L'Atlanta Fed publie 6 à 8 estimations par mois, le
     # jour même des statistiques qui les nourrissent (Phase 0 §5.4 : 6
     # estimations du 29/10 au 09/11) : la valeur FRED à 1 h. Le classeur (11 Mo,

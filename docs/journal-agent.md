@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 04:55 UTC — pilote local (Sonnet) : la file complétée (D38, D39)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:54 UTC. `#588` (D37-0) ouverte et verte, laissée au pilote ; aucun ticket `arbitrage`, aucune PR front, aucune ligne `PRÊT`. Branche partie de celle de `#588`.
+- **D38** : `portfolio_benchmark` sert « 11,99 € sur 327,94 € (3,66 %) », chaîne figée depuis `#70` ; `portfolio_summary` dit 13,99 € sur 419,38 € (3,33 %).
+- **D39** : `portfolio_macro_context` rend `TMDX`, `TTAN` et `AIXA.DE` sans indice (liste tenue à la main), alors qu'une règle écrite existe pour `risk-metrics`.
+- **Relevé, sans ligne** : `exclusions` sort en 1 depuis que l'OHCHR (403) a dépassé son seuil, comme D10 le prévoit.
+- **Suite** : D38.
+
 ## 2026-11-27 04:50 UTC — pilote local (Opus) : D37-0, la dette courante introuvable reste introuvable
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D37 en tête.

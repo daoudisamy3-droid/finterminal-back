@@ -1,8 +1,8 @@
-"""Client Cboe — règlement des futures VIX, cotations différées, historique du SKEW (R23-1).
+"""Client Cboe — règlement des futures VIX et clôtures quotidiennes des indices (R23-1, D53).
 
 Accès
 -----
-Trois fichiers publics, sans clé, qu'aucune documentation Cboe ne décrit
+Des fichiers publics, sans clé, qu'aucune documentation Cboe ne décrit
 (`docs/phase0/vix-structure.md` §0) : c'est le « non officiel » de la feuille.
 Lus en Phase 0 par une session `curl_cffi` (Chrome 124), la seule forme de
 lecture mesurée ; ce client garde la même, construite paresseusement comme
@@ -19,7 +19,6 @@ panne d'un bloc ne retire pas les deux autres.
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 from datetime import date, datetime, timezone
 from typing import Any
@@ -27,11 +26,10 @@ from typing import Any
 from app.cache import Cache
 from app.config import (
     CACHE_TTL,
-    CBOE_QUOTE_URL,
+    CBOE_HISTORY_URL,
     CBOE_RATE_BURST,
     CBOE_RATE_LIMIT_PER_SEC,
     CBOE_SETTLEMENT_URL,
-    CBOE_SKEW_HISTORY_URL,
 )
 from app.services import vix_structure as vx
 from app.services.rate_limiter import RateLimiter
@@ -41,11 +39,15 @@ logger = logging.getLogger(__name__)
 CBOE_LIMITER = RateLimiter(CBOE_RATE_LIMIT_PER_SEC, capacity=CBOE_RATE_BURST)
 
 # Version des objets cachés. Entre dans la clé.
-CBOE_CACHE_VERSION = "v1"
+CBOE_CACHE_VERSION = "v2"
+
+# Les fichiers pèsent jusqu'à 475 Ko (VIX, 9 325 lignes) : seule la queue entre
+# en cache. 300 lignes couvrent l'année de SKEW (252 séances mesurées).
+CBOE_CLOSES_KEPT = 300
 
 
 class CboeClient:
-    """Lecture des trois fichiers Cboe. `limiter` injectable pour les tests."""
+    """Lecture des fichiers Cboe. `limiter` injectable pour les tests."""
 
     def __init__(self, cache: Cache, limiter: RateLimiter | None = None) -> None:
         self.cache = cache
@@ -106,39 +108,24 @@ class CboeClient:
         key = Cache.build_key("cboe", "settlement", CBOE_CACHE_VERSION, day.isoformat())
         return await self._cached(key, CACHE_TTL["cboe_settlement"], read)
 
-    async def quote(self, symbol: str) -> dict[str, Any] | None:
+    async def daily_closes(self, symbol: str) -> list[tuple[date, float]] | None:
+        """Les dernières clôtures de `<symbol>_History.csv` ; `None` sur panne."""
+
         async def read():
-            res = await self._get(CBOE_QUOTE_URL.format(s=symbol))
+            res = await self._get(CBOE_HISTORY_URL.format(s=symbol))
             if res is None or res[0] != 200:
                 if res is not None:
-                    logger.warning("cboe cotation %s HTTP %s", symbol, res[0])
+                    logger.warning("cboe clôtures %s HTTP %s", symbol, res[0])
                 return None
-            try:
-                body = json.loads(res[1])
-            except ValueError:
-                logger.warning("cboe cotation %s réponse non JSON", symbol)
-                return None
-            return body if isinstance(body, dict) else None
-
-        key = Cache.build_key("cboe", "quote", CBOE_CACHE_VERSION, symbol)
-        return await self._cached(key, CACHE_TTL["cboe_quotes"], read)
-
-    async def skew_history(self) -> dict[str, Any]:
-        async def read():
-            res = await self._get(CBOE_SKEW_HISTORY_URL)
-            if res is None or res[0] != 200:
-                if res is not None:
-                    logger.warning("cboe historique SKEW HTTP %s", res[0])
-                return None
-            points = vx.parse_skew_history(res[1])
+            points = vx.parse_daily_closes(res[1], symbol)
             if points is None:
-                logger.warning("cboe historique SKEW forme inattendue")
+                logger.warning("cboe clôtures %s forme inattendue", symbol)
                 return None
-            return vx.build_skew_history(points)
+            return [[d.isoformat(), v] for d, v in points[-CBOE_CLOSES_KEPT:]]
 
-        key = Cache.build_key("cboe", "skew_history", CBOE_CACHE_VERSION)
-        block = await self._cached(key, CACHE_TTL["cboe_skew_history"], read)
-        return block if block is not None else vx.build_skew_history(None)
+        key = Cache.build_key("cboe", "closes", CBOE_CACHE_VERSION, symbol)
+        rows = await self._cached(key, CACHE_TTL["cboe_closes"], read)
+        return None if rows is None else [(date.fromisoformat(d), v) for d, v in rows]
 
     async def curve(self, now: datetime) -> dict[str, Any]:
         sessions = vx.last_closed_session(now)
@@ -153,17 +140,20 @@ class CboeClient:
         return vx.build_curve(session, rows, previous_rows, previous)
 
     async def get_volatility(self, now: datetime | None = None) -> dict[str, Any]:
-        """Courbe, sept cotations et un an de SKEW ; chaque bloc avec son statut."""
+        """Courbe, sept clôtures et un an de SKEW ; chaque bloc avec son statut."""
         now = now or datetime.now(timezone.utc)
-        curve, skew, *bodies = await asyncio.gather(
+        curve, *series = await asyncio.gather(
             self.curve(now),
-            self.skew_history(),
-            *(self.quote(symbol) for symbol, _ in vx.INDICES),
+            *(self.daily_closes(symbol) for symbol, _ in vx.INDICES),
         )
         indices = [
-            vx.build_index(symbol, label, body)
-            for (symbol, label), body in zip(vx.INDICES, bodies)
+            vx.build_index(symbol, label, points, now)
+            for (symbol, label), points in zip(vx.INDICES, series)
         ]
+        # Le même fichier sert l'indice SKEW et son année : lu une fois.
+        skew = vx.build_skew_history(
+            next(p for (symbol, _), p in zip(vx.INDICES, series) if symbol == "SKEW")
+        )
         return {
             "shape_version": vx.SHAPE_VERSION,
             "as_of": now.isoformat(),

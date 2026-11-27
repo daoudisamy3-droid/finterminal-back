@@ -19,10 +19,12 @@ rendre la veille, il est comparé au fichier de la séance précédente : deux
 contenus identiques veulent dire « pas encore réglé », et c'est la séance
 précédente qui est servie, avec `settlement_pending`.
 
-**3. `last_trade_time` est l'heure de New York sans fuseau.** 16:15:01 pour le
-VIX, clôture `XCBF` à 21:15 UTC (§5.5) ; `timestamp` est l'heure de la
-RÉPONSE, pas de la donnée, et n'est pas servi comme telle. La conversion en UTC
-est faite ici et nommée.
+**3. Les indices sont des CLÔTURES quotidiennes (D53).** Les cotations différées
+refusent depuis le 2026-11-27 (403) et un refus ne se contourne pas ; les
+fichiers `<S>_History.csv` publics répondent. Ils ne portent aucune heure : seule
+la séance est servie. Une ligne datée d'un jour sans séance `XCBF` close (le VIX
+en portait une au 26/11, Thanksgiving) n'est pas une clôture
+(`docs/phase0/vix-clotures.md`).
 
 **4. Aucune pente qualifiée.** Contango et backwardation ne sont pas écrits :
 la courbe se sert, elle ne se juge pas (§4).
@@ -33,14 +35,12 @@ from __future__ import annotations
 import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import exchange_calendars as xcals
 import pandas as pd
 
-SHAPE_VERSION = "v1"
+SHAPE_VERSION = "v2"
 CALENDAR = "XCBF"
-NEW_YORK = ZoneInfo("America/New_York")
 
 # `VX/X6` : mensuelle. `VX47/X6` : hebdomadaire (numéro de semaine avant le `/`).
 MONTHLY_SYMBOL = re.compile(r"^VX/[FGHJKMNQUVXZ]\d$")
@@ -48,7 +48,7 @@ SETTLEMENT_HEADER = "Product,Symbol,Expiration Date,Price"
 
 WEEKLY_EXCLUDED_REASON = "weekly_contracts_copy_a_monthly_price"
 
-# Les sept cotations différées lues en Phase 0 (§5.6), dans cet ordre.
+# Les sept indices servis, dans cet ordre (§5.6).
 INDICES: tuple[tuple[str, str], ...] = (
     ("VIX", "Cboe Volatility Index (30 jours)"),
     ("VIX9D", "Cboe S&P 500 9-Day Volatility Index"),
@@ -189,76 +189,85 @@ def unavailable_curve(session: date | None, reason: str) -> dict[str, Any]:
     }
 
 
-# --- Cotations ----------------------------------------------------------------
+# --- Clôtures des indices -----------------------------------------------------
 
 
-def new_york_to_utc(raw: Any) -> str | None:
-    """`2026-11-16T16:15:01` (New York, sans fuseau) -> ISO UTC, ou `None`."""
-    if not isinstance(raw, str) or not raw.strip():
-        return None
-    try:
-        naive = datetime.fromisoformat(raw.strip())
-    except ValueError:
-        return None
-    if naive.tzinfo is not None:
-        return naive.astimezone(timezone.utc).isoformat()
-    return naive.replace(tzinfo=NEW_YORK).astimezone(timezone.utc).isoformat()
+def parse_daily_closes(text: str | None, symbol: str) -> list[tuple[date, float]] | None:
+    """`DATE,…,CLOSE` ou `DATE,<symbole>` ; `None` si ce n'est pas le fichier.
 
-
-def build_index(symbol: str, label: str, body: Any) -> dict[str, Any]:
-    """Une cotation différée ; `body` est le JSON rendu, ou `None` si muet."""
-    base = {"symbol": symbol, "label": label}
-    data = body.get("data") if isinstance(body, dict) else None
-    if not isinstance(data, dict):
-        return {**base, "status": "unavailable", "unavailable_reason": "source_unavailable",
-                "value": None, "change": None, "change_pct": None, "prev_close": None,
-                "last_trade_time_utc": None, "last_trade_time_new_york": None}
-    value = _number(data.get("current_price"))
-    raw_time = data.get("last_trade_time")
-    return {
-        **base,
-        "status": "ok" if value is not None else "unavailable",
-        "unavailable_reason": None if value is not None else "no_price",
-        "value": value,
-        "change": _number(data.get("price_change")),
-        "change_pct": _number(data.get("price_change_percent")),
-        "prev_close": _number(data.get("prev_day_close")),
-        "last_trade_time_utc": new_york_to_utc(raw_time),
-        "last_trade_time_new_york": raw_time if isinstance(raw_time, str) else None,
-    }
-
-
-# --- Historique du SKEW -------------------------------------------------------
-
-
-def parse_skew_history(text: str | None) -> list[tuple[date, float]] | None:
-    """`DATE,SKEW` puis `MM/JJ/AAAA,valeur` ; `None` si ce n'est pas le fichier."""
+    Une ligne sans clôture numérique est sautée, jamais lue comme zéro.
+    """
     if text is None:
         return None
     lines = [ln.strip() for ln in text.strip().splitlines() if ln.strip()]
-    if not lines or not lines[0].upper().startswith("DATE,SKEW"):
+    if not lines:
+        return None
+    header = lines[0].upper().split(",")
+    column = next((header.index(c) for c in ("CLOSE", symbol) if c in header), None)
+    if header[0] != "DATE" or column is None:
         return None
     points = []
     for ln in lines[1:]:
         parts = ln.split(",")
-        if len(parts) < 2:
+        if len(parts) <= column:
             continue
         try:
             d = datetime.strptime(parts[0], "%m/%d/%Y").date()
         except ValueError:
             continue
-        value = _number(parts[1])
+        value = _number(parts[column])
         if value is not None:
             points.append((d, value))
     points.sort()
     return points
 
 
+def _is_closed_session(cal: Any, day: date, now: pd.Timestamp) -> bool:
+    stamp = pd.Timestamp(day)
+    if not cal.first_session <= stamp <= cal.last_session:
+        return False
+    return cal.is_session(stamp) and cal.session_close(stamp) <= now
+
+
+def build_index(
+    symbol: str, label: str, points: list[tuple[date, float]] | None, now: datetime
+) -> dict[str, Any]:
+    """La dernière clôture de séance à `now`, et la variation contre la précédente."""
+    cal = xcals.get_calendar(CALENDAR)
+    minute = pd.Timestamp(now).tz_convert("UTC")
+    last: list[tuple[date, float]] = []
+    for d, v in reversed(points or []):
+        if _is_closed_session(cal, d, minute):
+            last.append((d, v))
+            if len(last) == 2:
+                break
+    reason = "source_unavailable" if points is None else (None if last else "no_rows")
+    session, value = last[0] if last else (None, None)
+    prev_session, prev = last[1] if len(last) > 1 else (None, None)
+    change = None if prev is None else round(value - prev, 2)
+    return {
+        "symbol": symbol,
+        "label": label,
+        "status": "ok" if last else "unavailable",
+        "unavailable_reason": reason,
+        "value_kind": "daily_close",
+        "value": None if value is None else round(value, 2),
+        "session_date": session.isoformat() if session else None,
+        "change": change,
+        "change_pct": round(change / prev * 100, 2) if change is not None and prev else None,
+        "prev_close": None if prev is None else round(prev, 2),
+        "prev_session_date": prev_session.isoformat() if prev_session else None,
+    }
+
+
+# --- Historique du SKEW -------------------------------------------------------
+
+
 def build_skew_history(points: list[tuple[date, float]] | None) -> dict[str, Any]:
     """Un an de SKEW finissant à la dernière ligne du fichier.
 
     Le fichier n'a pas la séance du jour avant la nuit (§5.6) : sa dernière
-    date est servie (`history_last_date`), jamais supposée égale à la cotation.
+    date est servie (`history_last_date`), jamais supposée égale au jour lu.
     """
     if not points:
         return {"status": "unavailable",

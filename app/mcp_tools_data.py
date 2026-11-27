@@ -1793,14 +1793,16 @@ def register(server: FastMCP) -> None:
           séance demandée est identique à la précédente, elle n'est pas encore
           réglée : `settlement_pending: true` et c'est la précédente qui est
           servie (`requested_session_date` dit laquelle était visée).
-        - `indices` : VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VIX1D en cotation
-          différée Cboe — `value`, `change`, `change_pct`, `prev_close`.
-          `last_trade_time_new_york` est l'heure telle que Cboe l'écrit, SANS
-          fuseau ; `last_trade_time_utc` est sa conversion depuis
-          `America/New_York`.
+        - `indices` : VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VIX1D en CLÔTURE
+          quotidienne (`value_kind: "daily_close"`), pas en cotation en direct
+          ni différée. `value` est la clôture de la séance `session_date` ;
+          `change` et `change_pct` la comparent à `prev_close`, clôture de
+          `prev_session_date`. Aucune heure n'est publiée ni servie. Lire
+          `session_date` : le fichier d'un indice peut avoir une séance de
+          retard.
         - `skew_history` : un an de SKEW quotidien (environ 250 points),
           finissant à `history_last_date`. Le fichier n'a pas la séance du
-          jour avant la nuit : cette date peut précéder la cotation.
+          jour avant la nuit.
 
         AUCUN SIGNAL. Aucune pente n'est qualifiée (contango, backwardation) :
         la courbe se sert, elle ne se juge pas. Source non documentée par

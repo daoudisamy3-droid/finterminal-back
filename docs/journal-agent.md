@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 05:45 UTC — pilote local (Sonnet) : la file complétée (D40, F24, D41)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:34 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **D39 vérifiée au MCP** (05:37 UTC, après déploiement) : six `index_ref` non nuls, `index_selection` servi.
+- **D40** : `ticker_tear_sheet` rend `tool_unavailable` pour un refus `out_of_coverage` (`TTAN` 489 séances, `6525.T` 751, 1 000 requises). F24 (phrase du front) attend D40.
+- **D41** : stress 2022 à +38,36 % étiqueté « mécaniquement SOUS-ESTIMÉE » avec 26,4 % du poids non couvert.
+- **Relevé, sans ligne** : `fails_to_deliver` (25/11) et `proxy_contests` (26/11) attendus et non constatés, jeux en `no_rows` ; leurs services apparaissent dans les déploiements, la date de leur création n'est pas connue d'ici. Prochains passages les 02 et 03/12.
+- **Suite** : D40.
+
 ## 2026-11-27 05:30 UTC — pilote local (Sonnet) : D39, un indice pour chaque ligne détenue
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:21 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D39 en tête.

@@ -39,6 +39,7 @@ ROE inconnu — la doctrine `null ≠ 0` appliquée au filtrage.
 from __future__ import annotations
 
 import logging
+import statistics
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping, Sequence
@@ -82,6 +83,17 @@ SHARES_BASIS_ORDER: tuple[str, ...] = (
 # conviction ; c'est exactement l'erreur que le vocabulaire de `/insiders`
 # interdit.
 INSIDER_BUY_CODE = "P"
+
+# Prix par action aberrants (D46-1, `docs/phase0/prix-aberrants.md` §5) : la
+# référence d'un achat est la médiane des AUTRES lignes au prix du marché
+# (achat, vente, retenue fiscale) du même émetteur et du même titre du papier.
+# Facteur et plafond fixés à D46-0, non retouchés ; jugés sur `2025q4` et
+# `2025q3` non lus : 6 lignes écartées, 6 prix faux (un total dans la case du
+# prix, une quantité recopiée, 1 377 $ pour 1,377 $). Sans le même papier,
+# 5 000 $ par action de préférence (`PRHI`) passait pour aberrant.
+MARKET_PRICE_CODES = frozenset({"P", "S", "F"})
+ABERRANT_PRICE_FACTOR = Decimal(100)
+ABERRANT_AMOUNT_CEILING = Decimal(100_000_000_000)
 
 # Symboles SENTINELLES du jeu SEC, à écarter. Mesuré : `ISSUERTRADINGSYMBOL`
 # vaut littéralement « NONE » sur 141 dépôts du jeu `2026q1` et « N/A » sur 34.
@@ -646,15 +658,23 @@ def aggregate_insider_buys(
     `buyers` reste l'ensemble des CIK déclarants ; `owner_groups` porte les
     déclarants de chaque dépôt gardé, et `count_buyers` compte les groupes.
     Mesuré sur `2026q1` : `docs/phase0/achats-conjoints.md`.
+
+    **Un prix par action aberrant est un prix absent** (D46-1) : plus de 100
+    fois la référence du même papier (`MARKET_PRICE_CODES`, lignes de
+    `transactions` autres que la sienne), ou un montant au-delà de 100 Md$.
+    L'achat et l'acheteur restent comptés, le montant n'entre pas dans
+    `value`, la ligne est comptée dans `aberrant_prices_excluded` ; le prix
+    n'est jamais corrigé. Sur `2026q1`, `REEMF` servait 4,8 × 10¹⁵ $ et `MYNZ`
+    258,8 Md$. Sans ventes ni retenues dans `transactions`, la référence ne
+    se forme que des autres achats.
     """
     names = owner_names or {}
     notes = footnotes or {}
     candidates: dict[int, list[dict[str, Any]]] = {}
+    market_prices: dict[tuple[int, str], list[tuple[int, Decimal]]] = {}
     for row in transactions:
-        if (row.get("TRANS_CODE") or "").strip() != INSIDER_BUY_CODE:
-            continue
-        shares = _dec(row.get("TRANS_SHARES"))
-        if shares == 0:
+        code = (row.get("TRANS_CODE") or "").strip()
+        if code not in MARKET_PRICE_CODES:
             continue
         accession = row.get("ACCESSION_NUMBER")
         submission = submissions.get(accession) if accession else None
@@ -663,6 +683,16 @@ def aggregate_insider_buys(
         try:
             cik = int(str(submission.get("ISSUERCIK")).strip())
         except (TypeError, ValueError):
+            continue
+        market_price = _dec(row.get("TRANS_PRICEPERSHARE"))
+        if market_price is not None and market_price > 0:
+            market_prices.setdefault((cik, _security_title(row)), []).append(
+                (id(row), market_price)
+            )
+        if code != INSIDER_BUY_CODE:
+            continue
+        shares = _dec(row.get("TRANS_SHARES"))
+        if shares == 0:
             continue
         note_ids = sorted(
             {
@@ -715,6 +745,7 @@ def aggregate_insider_buys(
                 "first_trade": None,
                 "last_trade": None,
                 "duplicates_excluded": excluded,
+                "aberrant_prices_excluded": 0,
             },
         )
         for purchase in kept:
@@ -739,7 +770,12 @@ def aggregate_insider_buys(
             # l'est quand même.** Un prix absent (exercice conditionnel, plan)
             # n'annule pas l'achat ; l'écrire à zéro écraserait la valeur du titre.
             if shares is not None and price is not None and shares > 0 and price > 0:
-                bucket["value"] += shares * price
+                if _is_aberrant_price(
+                    shares, price, row, market_prices.get((cik, _security_title(row)), ())
+                ):
+                    bucket["aberrant_prices_excluded"] += 1
+                else:
+                    bucket["value"] += shares * price
 
             traded = parse_dataset_date(row.get("TRANS_DATE"))
             if traded is not None:
@@ -749,6 +785,26 @@ def aggregate_insider_buys(
                     bucket["last_trade"] = traded
 
     return aggregates
+
+
+def _security_title(row: Mapping[str, Any]) -> str:
+    return " ".join(str(row.get("SECURITY_TITLE") or "").split()).casefold()
+
+
+def _is_aberrant_price(
+    shares: Decimal,
+    price: Decimal,
+    row: Mapping[str, Any],
+    same_paper: Iterable[tuple[int, Decimal]],
+) -> bool:
+    """Règle D46-1 (cf. `aggregate_insider_buys`) ; la ligne elle-même n'est
+    jamais sa propre référence."""
+    if shares * price > ABERRANT_AMOUNT_CEILING:
+        return True
+    others = [p for row_id, p in same_paper if row_id != id(row)]
+    if not others:
+        return False
+    return price > ABERRANT_PRICE_FACTOR * Decimal(str(statistics.median(others)))
 
 
 def count_buyers(bucket: Mapping[str, Any]) -> int:

@@ -832,18 +832,24 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
                     str(row.get("RPTOWNERNAME") or "").strip()
                 )
 
-        # Les achats seuls, puis les notes de leurs seuls dépôts : la règle des
-        # doublons (D43-2) lit les notes, et le jeu entier n'a pas à tenir en
-        # mémoire (5 935 achats sur `2026q1`, parmi toutes les transactions).
+        # Les lignes au prix du marché seules (achats, plus les ventes et
+        # retenues qui servent de référence aux prix aberrants, D46-1), puis
+        # les notes des seuls dépôts d'achats : la règle des doublons (D43-2)
+        # lit les notes, et le jeu entier n'a pas à tenir en mémoire (5 935
+        # achats, 22 822 ventes, 27 019 retenues sur 103 733 lignes, `2026q1`).
         with zf.open("NONDERIV_TRANS.tsv") as handle:
-            purchases = [
+            market = [
                 row
                 for row in csv.DictReader(
                     io.TextIOWrapper(handle, "utf-8", errors="replace"), delimiter="\t"
                 )
-                if (row.get("TRANS_CODE") or "").strip() == dm.INSIDER_BUY_CODE
+                if (row.get("TRANS_CODE") or "").strip() in dm.MARKET_PRICE_CODES
             ]
-        wanted = {row.get("ACCESSION_NUMBER") for row in purchases}
+        wanted = {
+            row.get("ACCESSION_NUMBER")
+            for row in market
+            if (row.get("TRANS_CODE") or "").strip() == dm.INSIDER_BUY_CODE
+        }
         footnotes: dict[tuple[str, str], str] = {}
         if "FOOTNOTES.tsv" in zf.namelist():
             with zf.open("FOOTNOTES.tsv") as handle:
@@ -855,7 +861,7 @@ def read_form345(payload: bytes) -> tuple[dict[int, dict[str, Any]], tuple[date 
                             (row["ACCESSION_NUMBER"], (row.get("FOOTNOTE_ID") or "").strip())
                         ] = row.get("FOOTNOTE_TXT") or ""
         aggregates = dm.aggregate_insider_buys(
-            submissions, owners, purchases, owner_names=names, footnotes=footnotes
+            submissions, owners, market, owner_names=names, footnotes=footnotes
         )
 
     window = (min(filed) if filed else None, max(filed) if filed else None)
@@ -902,6 +908,8 @@ def merge_predecessor_insiders(
             "last_trade": max(lasts) if lasts else None,
             "duplicates_excluded": own.get("duplicates_excluded", 0)
             + filer.get("duplicates_excluded", 0),
+            "aberrant_prices_excluded": own.get("aberrant_prices_excluded", 0)
+            + filer.get("aberrant_prices_excluded", 0),
         }
     return merged
 
@@ -943,6 +951,9 @@ async def stage_insiders(
                     ),
                     "doublons_ecartes": sum(
                         a.get("duplicates_excluded", 0) for a in aggregates.values()
+                    ),
+                    "prix_aberrants_ecartes": sum(
+                        a.get("aberrant_prices_excluded", 0) for a in aggregates.values()
                     ),
                 },
                 ensure_ascii=False,

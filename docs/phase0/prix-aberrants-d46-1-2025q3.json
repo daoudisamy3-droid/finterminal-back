@@ -1,0 +1,339 @@
+{
+ "jeu": "2025q3",
+ "fenetre_depots": [
+  "2025-07-01",
+  "2025-09-30"
+ ],
+ "achats_avec_reference": 4596,
+ "lignes_ecartees": 3,
+ "par_classe": {
+  "total_dans_le_prix": 1,
+  "prix_lointain": 1,
+  "sans_reference": 0,
+  "au_dela_du_plafond": 1
+ },
+ "regle": "d46-1",
+ "emetteurs_ecartes": [
+  [
+   1550913,
+   "MKZR"
+  ],
+  [
+   1630176,
+   "HYEX"
+  ],
+  [
+   1772016,
+   "BRBR"
+  ]
+ ],
+ "K1": {
+  "QUCY": {
+   "valeur_apres": null,
+   "capitalisation": "51036413",
+   "sous_la_capitalisation": false
+  },
+  "REEMF": {
+   "valeur_apres": null,
+   "capitalisation": "542109440",
+   "sous_la_capitalisation": false
+  }
+ },
+ "K1_tient": false,
+ "K2_lignes_a_relire": [
+  {
+   "classe": "au_dela_du_plafond",
+   "symbol": "HYEX",
+   "issuer_cik": 1630176,
+   "depot": "0001096906-25-001408",
+   "date": "19-JUL-2025",
+   "titre_du_papier": "Common Stock",
+   "titres": "13075920.0",
+   "prix": "23536656.0",
+   "reference": null,
+   "lignes_de_reference": 0,
+   "montant": "307763430923520.00",
+   "prix_sur_titres": "1.8",
+   "lignes_de_reference_relues": [],
+   "notes_du_depot": [],
+   "comptait_dans_la_valeur": true
+  },
+  {
+   "classe": "prix_lointain",
+   "symbol": "MKZR",
+   "issuer_cik": 1550913,
+   "depot": "0001550913-25-000139",
+   "date": "18-AUG-2025",
+   "titre_du_papier": "MacKenzie Realty Capital Inc. Common Stock",
+   "titres": "9000.0",
+   "prix": "9000.0",
+   "reference": "4.84",
+   "lignes_de_reference": 75,
+   "montant": "81000000.00",
+   "prix_sur_titres": "1",
+   "lignes_de_reference_relues": [
+    "0001550913-25-000152 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000151 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000150 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000149 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000148 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000147 P 14-AUG-2025 21012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000146 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000145 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000144 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000143 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000142 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000141 P 21-AUG-2025 15146.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000140 P 18-AUG-2025 9000.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000138 P 18-AUG-2025 9000.0 @ 5.1 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000137 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000136 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000135 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000134 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000133 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000132 P 14-AUG-2025 20012.0 @ 4.84 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000131 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000131 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000131 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000131 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000130 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000130 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000130 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000130 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000129 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000129 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000129 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000129 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000128 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000128 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000128 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000128 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000127 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000127 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000127 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000127 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000126 P 12-AUG-2025 1000.0 @ 4.9 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000126 P 13-AUG-2025 1000.0 @ 4.92 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000126 P 13-AUG-2025 1000.0 @ 4.91 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000126 P 12-AUG-2025 198.0 @ 4.94 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000125 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000124 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000123 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000122 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000121 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000120 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000120 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000119 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000119 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000118 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000118 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000117 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000117 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000116 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000116 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000115 P 08-AUG-2025 2000.0 @ 4.44 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000114 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000114 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000113 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000113 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000112 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000112 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000111 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000111 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000110 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000110 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000109 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000109 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000108 P 07-AUG-2025 7949.0 @ 4.64 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001550913-25-000108 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock",
+    "0001103016-25-000004 P 06-AUG-2025 22559.0 @ 4.31 | MacKenzie Realty Capital Inc. Common Stock"
+   ],
+   "notes_du_depot": [
+    "F3: MPF Successors, LP (\"MPF\") acquired shares of MacKenzie Realty Capital, Inc. (\"MRC\"). The filer owns an interest in MPF and therefore could be deemed to beneficially own the MRC shares acquired by MPF, but disclaims beneficial ownership of the securities referred to herein except to the extent of the filer's pecuniary interest in such securities.",
+    "F1: Amended to reflect correct number of shares.",
+    "F2: MacKenzie Real Estate Advisers, LP (\"MREA\") acquired shares of MacKenzie Realty Capital, Inc. (\"MRC\"). The filer owns an interest in MREA and therefore could be deemed to beneficially own the MRC shares acquired by MREA, but disclaims beneficial ownership of the securities referred to herein except to the extent of the filer's pecuniary interest in such securities."
+   ],
+   "comptait_dans_la_valeur": true
+  },
+  {
+   "classe": "total_dans_le_prix",
+   "symbol": "BRBR",
+   "issuer_cik": 1772016,
+   "depot": "0001772016-25-000137",
+   "date": "14-AUG-2025",
+   "titre_du_papier": "Common Stock",
+   "titres": "1316.48",
+   "prix": "49999.99",
+   "reference": "54.18",
+   "lignes_de_reference": 11,
+   "montant": "65823986.8352",
+   "prix_sur_titres": "37.98006046426835196888672825",
+   "lignes_de_reference_relues": [
+    "0001772016-25-000148 S 03-SEP-2025 3970.0 @ 42.03 | Common Stock",
+    "0001772016-25-000142 P 14-AUG-2025 1316.48 @ 37.98 | Common Stock",
+    "0001772016-25-000133 P 06-AUG-2025 2663.0 @ 37.49 | Common Stock",
+    "0001772016-25-000132 P 06-AUG-2025 2700.0 @ 36.41 | Common Stock",
+    "0001772016-25-000131 P 06-AUG-2025 2600.0 @ 37.29 | Common Stock",
+    "0001772016-25-000124 S 01-AUG-2025 1600.0 @ 54.18 | Common Stock",
+    "0001772016-25-000116 S 25-JUL-2025 1600.0 @ 54.43 | Common Stock",
+    "0001772016-25-000114 S 18-JUL-2025 1115.0 @ 57.53 | Common Stock",
+    "0001772016-25-000114 S 18-JUL-2025 485.0 @ 58.1 | Common Stock",
+    "0001772016-25-000112 S 11-JUL-2025 1600.0 @ 57.66 | Common Stock",
+    "0001772016-25-000110 S 03-JUL-2025 1600.0 @ 57.45 | Common Stock"
+   ],
+   "notes_du_depot": [],
+   "comptait_dans_la_valeur": true
+  }
+ ],
+ "K3_valeurs_changees_sans_ligne_ecartee": [],
+ "K3_tient": true,
+ "emetteurs_changes": [
+  {
+   "issuer_cik": 1550913,
+   "symbol": "MKZR",
+   "acheteurs": 2,
+   "achats": 12,
+   "valeur_avant": "81480401.530",
+   "valeur_apres": "480401.530"
+  },
+  {
+   "issuer_cik": 1772016,
+   "symbol": "BRBR",
+   "acheteurs": 3,
+   "achats": 5,
+   "valeur_avant": "66169083.6156",
+   "valeur_apres": "345096.7804"
+  },
+  {
+   "issuer_cik": 1630176,
+   "symbol": "HYEX",
+   "acheteurs": 1,
+   "achats": 1,
+   "valeur_avant": "307763430923520.00",
+   "valeur_apres": "0.00"
+  }
+ ],
+ "REEMF_lignes_au_prix_du_marche": [],
+ "K4_quinze_premieres_apres": [
+  {
+   "issuer_cik": 1318605,
+   "symbol": "TSLA",
+   "acheteurs": 1,
+   "achats": 25,
+   "valeur_avant": "999956968.780",
+   "valeur_apres": "999956968.780"
+  },
+  {
+   "issuer_cik": 885590,
+   "symbol": "BHC",
+   "acheteurs": 1,
+   "achats": 4,
+   "valeur_avant": "333757792.740",
+   "valeur_apres": "333757792.740"
+  },
+  {
+   "issuer_cik": 1740332,
+   "symbol": "REZI",
+   "acheteurs": 2,
+   "achats": 18,
+   "valeur_avant": "194097250.450",
+   "valeur_apres": "194097250.450"
+  },
+  {
+   "issuer_cik": 2049733,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 5,
+   "valeur_avant": "175000000.1191",
+   "valeur_apres": "175000000.1191"
+  },
+  {
+   "issuer_cik": 1821769,
+   "symbol": "NVTS",
+   "acheteurs": 1,
+   "achats": 1,
+   "valeur_avant": "163894850.370",
+   "valeur_apres": "163894850.370"
+  },
+  {
+   "issuer_cik": 2052250,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 8,
+   "valeur_avant": "149899999.9594",
+   "valeur_apres": "149899999.9594"
+  },
+  {
+   "issuer_cik": 2011498,
+   "symbol": null,
+   "acheteurs": 3,
+   "achats": 3,
+   "valeur_avant": "112470169.9882",
+   "valeur_apres": "112470169.9882"
+  },
+  {
+   "issuer_cik": 908937,
+   "symbol": "SIRI",
+   "acheteurs": 1,
+   "achats": 4,
+   "valeur_avant": "106446791.120",
+   "valeur_apres": "106446791.120"
+  },
+  {
+   "issuer_cik": 1965934,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 1,
+   "valeur_avant": "103135249.5228",
+   "valeur_apres": "103135249.5228"
+  },
+  {
+   "issuer_cik": 1477720,
+   "symbol": "ASAN",
+   "acheteurs": 1,
+   "achats": 29,
+   "valeur_avant": "91178688.760",
+   "valeur_apres": "91178688.760"
+  },
+  {
+   "issuer_cik": 1691082,
+   "symbol": "LBRX",
+   "acheteurs": 4,
+   "achats": 6,
+   "valeur_avant": "74999985.00",
+   "valeur_apres": "74999985.00"
+  },
+  {
+   "issuer_cik": 2006758,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 2,
+   "valeur_avant": "61945057.080",
+   "valeur_apres": "61945057.080"
+  },
+  {
+   "issuer_cik": 1157601,
+   "symbol": "MDGL",
+   "acheteurs": 1,
+   "achats": 54,
+   "valeur_avant": "61921074.340",
+   "valeur_apres": "61921074.340"
+  },
+  {
+   "issuer_cik": 2041175,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 5,
+   "valeur_avant": "55760000.0725",
+   "valeur_apres": "55760000.0725"
+  },
+  {
+   "issuer_cik": 2052153,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 2,
+   "valeur_avant": "55000000.1388",
+   "valeur_apres": "55000000.1388"
+  }
+ ]
+}

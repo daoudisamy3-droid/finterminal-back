@@ -1,0 +1,279 @@
+{
+ "jeu": "2026q1",
+ "fenetre_depots": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "achats_avec_reference": 5609,
+ "lignes_ecartees": 4,
+ "par_classe": {
+  "total_dans_le_prix": 1,
+  "prix_lointain": 0,
+  "sans_reference": 0,
+  "au_dela_du_plafond": 3
+ },
+ "regle": "d46-1",
+ "emetteurs_ecartes": [
+  [
+   1419806,
+   "REEMF"
+  ],
+  [
+   1874252,
+   "MYNZ"
+  ],
+  [
+   1950803,
+   ""
+  ]
+ ],
+ "K1": {
+  "QUCY": {
+   "valeur_apres": null,
+   "capitalisation": "51036413",
+   "sous_la_capitalisation": false
+  },
+  "REEMF": {
+   "valeur_apres": "0.00",
+   "capitalisation": "542109440",
+   "sous_la_capitalisation": true
+  }
+ },
+ "K1_tient": false,
+ "K2_lignes_a_relire": [
+  {
+   "classe": "au_dela_du_plafond",
+   "symbol": "REEMF",
+   "issuer_cik": 1419806,
+   "depot": "0001140361-26-010773",
+   "date": "10-MAR-2026",
+   "titre_du_papier": "Common Shares",
+   "titres": "100149060.0",
+   "prix": "24035774.4",
+   "reference": "24035774.4",
+   "lignes_de_reference": 1,
+   "montant": "2407160212532064.00",
+   "prix_sur_titres": "0.24",
+   "lignes_de_reference_relues": [
+    "0001140361-26-009309 P 10-MAR-2026 100149060.0 @ 24035774.4 | Common Shares"
+   ],
+   "notes_du_depot": [
+    "F1: The Common Shares are held of record by Synchron, a wholly-owned subsidiary of General Atomic Technologies Corporation (\"GATC\"), which is a wholly-owned subsidiary of Tenaya Corporation (\"Tenaya\")."
+   ],
+   "comptait_dans_la_valeur": true
+  },
+  {
+   "classe": "au_dela_du_plafond",
+   "symbol": "REEMF",
+   "issuer_cik": 1419806,
+   "depot": "0001140361-26-009309",
+   "date": "10-MAR-2026",
+   "titre_du_papier": "Common Shares",
+   "titres": "100149060.0",
+   "prix": "24035774.4",
+   "reference": "24035774.4",
+   "lignes_de_reference": 1,
+   "montant": "2407160212532064.00",
+   "prix_sur_titres": "0.24",
+   "lignes_de_reference_relues": [
+    "0001140361-26-010773 P 10-MAR-2026 100149060.0 @ 24035774.4 | Common Shares"
+   ],
+   "notes_du_depot": [],
+   "comptait_dans_la_valeur": true
+  },
+  {
+   "classe": "total_dans_le_prix",
+   "symbol": null,
+   "issuer_cik": 1950803,
+   "depot": "0001193125-26-031422",
+   "date": "30-JAN-2026",
+   "titre_du_papier": "Common Shares",
+   "titres": "3841.0",
+   "prix": "100000.0",
+   "reference": "26.03",
+   "lignes_de_reference": 1,
+   "montant": "384100000.00",
+   "prix_sur_titres": "26.03488674824264514449362145",
+   "lignes_de_reference_relues": [
+    "0001193125-26-032581 P 30-JAN-2026 3841.0 @ 26.03 | Common Shares"
+   ],
+   "notes_du_depot": [
+    "F1: On January 30, 2026, the Reporting Person's subscription to purchase common shares was accepted.  On January 30, 2026, the Issuer determined the purchase price per share and fixed the number of common shares acquired in respect of such subscription."
+   ],
+   "comptait_dans_la_valeur": true
+  },
+  {
+   "classe": "au_dela_du_plafond",
+   "symbol": "MYNZ",
+   "issuer_cik": 1874252,
+   "depot": "0002105585-26-000003",
+   "date": "17-OCT-2025",
+   "titre_du_papier": "Common Stock",
+   "titres": "643850.0",
+   "prix": "402000.0",
+   "reference": "1.51",
+   "lignes_de_reference": 1,
+   "montant": "258827700000.00",
+   "prix_sur_titres": "0.6243690300535839092956433952",
+   "lignes_de_reference_relues": [
+    "0002105585-26-000005 P 17-OCT-2025 685000.0 @ 1.51 | Common Stock"
+   ],
+   "notes_du_depot": [],
+   "comptait_dans_la_valeur": true
+  }
+ ],
+ "K3_valeurs_changees_sans_ligne_ecartee": [],
+ "K3_tient": true,
+ "emetteurs_changes": [
+  {
+   "issuer_cik": 1419806,
+   "symbol": "REEMF",
+   "acheteurs": 2,
+   "achats": 2,
+   "valeur_avant": "4814320425064128.00",
+   "valeur_apres": "0.00"
+  },
+  {
+   "issuer_cik": 1950803,
+   "symbol": null,
+   "acheteurs": 1,
+   "achats": 2,
+   "valeur_avant": "384199981.230",
+   "valeur_apres": "99981.230"
+  },
+  {
+   "issuer_cik": 1874252,
+   "symbol": "MYNZ",
+   "acheteurs": 1,
+   "achats": 2,
+   "valeur_avant": "258828734350.000",
+   "valeur_apres": "1034350.000"
+  }
+ ],
+ "REEMF_lignes_au_prix_du_marche": [
+  "0001140361-26-010773 P 10-MAR-2026 100149060.0 @ 24035774.4 | Common Shares",
+  "0001140361-26-009309 P 10-MAR-2026 100149060.0 @ 24035774.4 | Common Shares"
+ ],
+ "K4_quinze_premieres_apres": [
+  {
+   "issuer_cik": 1894693,
+   "symbol": "SVRE",
+   "acheteurs": 1,
+   "achats": 2,
+   "valeur_avant": "918955152.000",
+   "valeur_apres": "918955152.000"
+  },
+  {
+   "issuer_cik": 11544,
+   "symbol": "WRB",
+   "acheteurs": 1,
+   "achats": 85,
+   "valeur_avant": "600871606.420",
+   "valeur_apres": "600871606.420"
+  },
+  {
+   "issuer_cik": 1742951,
+   "symbol": null,
+   "acheteurs": 3,
+   "achats": 17,
+   "valeur_avant": "169006295.8079",
+   "valeur_apres": "169006295.8079"
+  },
+  {
+   "issuer_cik": 2054992,
+   "symbol": "LNBIX",
+   "acheteurs": 1,
+   "achats": 3,
+   "valeur_avant": "150000006.080",
+   "valeur_apres": "150000006.080"
+  },
+  {
+   "issuer_cik": 1671933,
+   "symbol": "TTD",
+   "acheteurs": 1,
+   "achats": 4,
+   "valeur_avant": "148101266.360",
+   "valeur_apres": "148101266.360"
+  },
+  {
+   "issuer_cik": 1336917,
+   "symbol": "UA",
+   "acheteurs": 1,
+   "achats": 13,
+   "valeur_avant": "148000899.770",
+   "valeur_apres": "148000899.770"
+  },
+  {
+   "issuer_cik": 1834584,
+   "symbol": "CPNG",
+   "acheteurs": 1,
+   "achats": 3,
+   "valeur_avant": "136566051.440",
+   "valeur_apres": "136566051.440"
+  },
+  {
+   "issuer_cik": 1742952,
+   "symbol": null,
+   "acheteurs": 4,
+   "achats": 12,
+   "valeur_avant": "124944141.7039",
+   "valeur_apres": "124944141.7039"
+  },
+  {
+   "issuer_cik": 2049733,
+   "symbol": null,
+   "acheteurs": 2,
+   "achats": 4,
+   "valeur_avant": "105000000.1444",
+   "valeur_apres": "105000000.1444"
+  },
+  {
+   "issuer_cik": 1043000,
+   "symbol": "SNDA",
+   "acheteurs": 1,
+   "achats": 4,
+   "valeur_avant": "100000005.840",
+   "valeur_apres": "100000005.840"
+  },
+  {
+   "issuer_cik": 1846510,
+   "symbol": "SHCO",
+   "acheteurs": 1,
+   "achats": 1,
+   "valeur_avant": "99999999.00",
+   "valeur_apres": "99999999.00"
+  },
+  {
+   "issuer_cik": 2035832,
+   "symbol": "AKTS",
+   "acheteurs": 5,
+   "achats": 7,
+   "valeur_avant": "99281628.00",
+   "valeur_apres": "99281628.00"
+  },
+  {
+   "issuer_cik": 1969674,
+   "symbol": "NFRX",
+   "acheteurs": 4,
+   "achats": 12,
+   "valeur_avant": "90284292.830",
+   "valeur_apres": "90284292.830"
+  },
+  {
+   "issuer_cik": 1778922,
+   "symbol": "SGP",
+   "acheteurs": 5,
+   "achats": 7,
+   "valeur_avant": "83840000.00",
+   "valeur_apres": "83840000.00"
+  },
+  {
+   "issuer_cik": 1892492,
+   "symbol": "ORBS",
+   "acheteurs": 1,
+   "achats": 1,
+   "valeur_avant": "77391296.570",
+   "valeur_apres": "77391296.570"
+  }
+ ]
+}

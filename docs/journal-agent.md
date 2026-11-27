@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 15:10 UTC — pilote local (Opus) : D47-0, un achat d'un autre papier que l'action, première règle refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:41 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D47, seule ligne `PRÊT`.
+- **PR `#608`**, règle et critères poussés avant le téléchargement de `2025q2` (`2a97207`) : liste fermée de mots du libellé (`preferred`, `notes`, `warrants`…), l'achat n'est plus un achat de l'action.
+- **`2025q2` (jamais lu)** : 60 lignes écartées, 500,8 M$ (10,5 % de la valeur), toutes des actions de préférence (P1 tient). **P2 tombe** : `XOMA`, `TFIN`, `CFR`, `BWB` déclarent des certificats de dépôt d'actions de préférence sans le mot « preferred » — 60 sur 70 lignes, 85,7 % pour 90 %. Rien dans `app/`.
+- **Contrôles** `2026q1` (`PRHI` 17,07 → 9,07 M$, `GPUS`) et `2025q4` (`KYN`, obligations) : tiennent ; le même manque revient (`XOMA` 2,5 M$, `FCNCA`).
+- **Suite** : D47-1, la règle réécrite (certificats de dépôt hors ADS), jugée sur `2025q1` non lu.
+
 ## 2026-11-27 14:35 UTC — pilote local (Opus) : D46-1, les prix par action impossibles écartés de la valeur
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:12 UTC. Aucun ticket `arbitrage`. `#606` (D46-0) verte et `clean`, laissée au pilote ; cette branche part d'elle. Aucune ligne `F…` `PRÊT` : D46-1.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 22:30 UTC — pilote local (Sonnet) : file complétée avec D56 et D57 (jeux SEC)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:14 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.
+- **Trouvé** : **D56**, la SEC range `2026q2`, `2026q3` (Form 345) et le 13F de juin-août sous `/files/datastandardsinnovation/` : 404 à l'adresse du code, 200 à la nouvelle. **D57**, achats groupés servis du 18/09, sans planification ni âge dans `/health`.
+- **D55 non vérifiée** : à 22:14 UTC le back se déployait encore et servait l'ancien tableau de bord (`I9`, en cache). À relire au MCP.
+- **Relevé** (`health`) : `b3_market_cap` sans passage constaté le 27 à 21:30 (cause non mesurée, âge 1 j pour 4) ; `universe_b3_listed` : D27, après le 01/12. `tenk_sections` attendu le 28 à 05:00 UTC.
+- **Suite** : D56, Phase 0 puis code ; ensuite D57. D54-1 lundi, pendant la séance de Francfort.
+
 ## 2026-11-27 22:10 UTC — pilote local (Sonnet) : D55, la zone euro à 21 pays
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:50 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

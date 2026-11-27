@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 16:25 UTC — pilote local (Sonnet) : D49 vérifiée en ligne, aucune ligne `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:21 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **D49 vérifiée** (`macro_eu_dashboard`, `cached: false`) : `hicp.change_1y_pct` `null`, `change_1y_abs` 1,9.
+- **Cherché sans rien trouver de neuf** : tableaux macro, séances (clôture anticipée du 27/11 à New York juste), calendriers, matières, change, portefeuille, fiches `RIO` et `EOG`, volatilité `MPWR` (108,8 %, confirmée par des séances à plus de 10 %).
+- **Rien ajouté à la file** : pas de feuille de « Reste à faire » sans ligne, pas de défaut mesuré.
+- **Suite** : les affichages `R47-2`, `R35-2`, `R40-2`, `R45-2`, `R42-3` passent `PRÊT` quand `health` ne sert plus `no_rows` : `tenk_sections` le 28/11, `revenue_segments` le 30/11, `foreign_reports` le 01/12, `fails_to_deliver` le 02/12, `proxy_contests` le 03/12 (05:00 UTC).
+
 ## 2026-11-27 16:10 UTC — pilote local (Sonnet) : D49, l'inflation zone euro en points
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:06 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front). Aucune ligne `F…` `PRÊT` : D49.

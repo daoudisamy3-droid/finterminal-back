@@ -30,6 +30,19 @@ ATOM_URL = ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={ser
             "&type=NPORT-P&dateb=&owner=include&count=40&output=atom")
 EFTS_URL = "https://efts.sec.gov/LATEST/search-index?q=%22{series}%22&forms=NPORT-P"
 _ATOM = "{http://www.w3.org/2005/Atom}"
+#: La voie de D26, que le service ne lit plus depuis D48 : elle reste la référence.
+SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+
+
+def nport_filings(submissions: Any) -> list[dict[str, str]]:
+    """Les `NPORT-P` / `NPORT-P/A` de l'index d'un trust, le plus récent d'abord."""
+    from app.services.islamic_funds import FORMS
+
+    recent = submissions["filings"]["recent"]
+    rows = [{"form": f, "accession_number": a, "filing_date": d}
+            for f, a, d in zip(recent["form"], recent["accessionNumber"], recent["filingDate"])
+            if f in FORMS and a and d]
+    return sorted(rows, key=lambda r: (r["filing_date"], r["accession_number"]), reverse=True)
 
 
 def latest_from_atom(raw: bytes) -> str | None:
@@ -69,7 +82,7 @@ async def reference(edgar: Any, series: dict[str, dict[str, Any]]) -> list[dict[
     out = []
     for cik, wanted in trusts.items():
         t0 = time.perf_counter()
-        filings = m.nport_filings(json.loads(await edgar.get_raw(m.SUBMISSIONS_URL.format(cik=cik))))
+        filings = nport_filings(json.loads(await edgar.get_raw(SUBMISSIONS_URL.format(cik=cik))))
         missing = set(wanted)
         found: dict[str, dict[str, Any]] = {}
         read = size = unreadable = 0

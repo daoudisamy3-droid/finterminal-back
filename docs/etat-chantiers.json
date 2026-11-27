@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 15:40 UTC",
-      "reveil_precedent": "File complétée : une ligne prête (D48, fonds islamiques SPUS, HLAL et UMMA non lus)",
-      "reveil_prochain": "D48 : mesurer pourquoi trois fonds islamiques ne sont plus lus, puis corriger.",
+      "mis_a_jour": "2026-11-27 16:00 UTC",
+      "reveil_precedent": "D48 livrée : les trois fonds islamiques SPUS, HLAL et UMMA sont de nouveau lus",
+      "reveil_prochain": "Vérifier en ligne que les six fonds répondent, puis compléter la file.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -398,13 +398,14 @@
     { "ref": "D46", "type": "dette", "titre": "Achats groupés : un montant total écrit à la place du prix par action", "etat": "LIVRÉ", "pr": "#607", "note": "Découpée le 2026-11-27 en D46-0 (mesure) et D46-1 (la règle), livrées toutes deux." },
     { "ref": "D46-0", "type": "dette", "titre": "Prix par action aberrants : la mesure", "etat": "LIVRÉ", "pr": "#606", "note": "La première règle essayée est refusée : elle corrige Mainz Biomed (258,8 milliards de dollars servis → 1 million), mais rate REEMF et prendrait pour aberrants deux vrais prix d'actions de préférence." },
     { "ref": "D46-1", "type": "dette", "titre": "Prix par action aberrants : la règle, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#607", "note": "Un prix plus de 100 fois au-dessus des autres prix du même titre, ou un montant au-delà de 100 milliards de dollars, ne compte plus dans la valeur. Deux trimestres non lus : 6 lignes écartées, 6 erreurs de saisie, aucun vrai prix. REEMF et Mainz Biomed corrigés. Visible après la relance de l'étape des achats groupés en production." },
-    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence et les obligations mêlées à l'action ordinaire", "etat": "LIVRÉ", "pr": "#610", "note": "Livrée par D47-2 : un achat d'actions de préférence, d'obligations ou de bons ne compte plus comme un achat de l'action. Visible après le recalcul des achats d'initiés en production." },
+    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence et les obligations mêlées à l'action ordinaire", "etat": "LIVRÉ", "pr": "#611", "note": "Livrée par D47-2 : un achat d'actions de préférence, d'obligations ou de bons ne compte plus comme un achat de l'action. Visible après le recalcul des achats d'initiés en production." },
     { "ref": "D47-0", "type": "dette", "titre": "Autre papier que l'action : la mesure", "etat": "LIVRÉ", "pr": "#608", "note": "La première règle est refusée : sur un trimestre non lu elle écarte 60 achats (500,8 millions de dollars), tous des actions de préférence, mais en rate 10 sur 70, des certificats de dépôt d'actions de préférence dont le libellé ne le dit pas (85,7 % pour 90 % exigés). Rien ne change en production." },
     { "ref": "D47-1", "type": "dette", "titre": "Autre papier que l'action : la règle réécrite, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#609", "note": "Refusée : les certificats de dépôt d'actions de préférence sont désormais tous trouvés (70 sur 70 au trimestre qui avait refusé D47-0), mais sur un trimestre jamais lu la règle écarte à tort les parts d'un fonds qui s'appelle « PGIM High Yield Bond Fund » (le mot « bond » de son nom). Rien ne change en production." },
-    { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "LIVRÉ", "pr": "#610", "note": "Acceptée : sur un trimestre jamais lu (fin 2024), 66 achats écartés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, et aucun oublié. Le fonds « PGIM High Yield Bond Fund » retrouve ses parts. Codée ; rien ne change à l'écran avant le recalcul des achats d'initiés en production." },
-    { "ref": "D48", "type": "dette", "titre": "Fonds islamiques : SPUS, HLAL et UMMA ne sont plus lus", "etat": "PRÊT", "pr": "", "note": "Constaté le 27/11 sur EOG et TransMedics : seuls les fonds Amana répondent. Le 23/11, EOG était bien trouvé dans SPUS et HLAL. Cause à mesurer avant de corriger." }
+    { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "LIVRÉ", "pr": "#611", "note": "Acceptée : sur un trimestre jamais lu (fin 2024), 66 achats écartés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, et aucun oublié. Le fonds « PGIM High Yield Bond Fund » retrouve ses parts. Codée ; rien ne change à l'écran avant le recalcul des achats d'initiés en production." },
+    { "ref": "D48", "type": "dette", "titre": "Fonds islamiques : SPUS, HLAL et UMMA ne sont plus lus", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "La SEC range les dépôts de plusieurs dizaines de fonds ensemble : ceux de SPUS, HLAL et UMMA étaient passés trop loin dans la liste. Chaque fonds est maintenant cherché par son propre numéro." }
   ],
   "journal": [
+    { "date": "2026-11-27 16:00 UTC", "etape": "Pilote local (Sonnet) : D48, fonds islamiques", "resultat": "SPUS, HLAL et UMMA sont de nouveau lus : six fonds sur sept répondent au lieu de trois.", "suite": "Vérifier en ligne après la mise en production." },
     { "date": "2026-11-27 15:40 UTC", "etape": "Pilote local (Sonnet) : file complétée", "resultat": "Toutes les cases de « Reste à faire » ont déjà leur ligne et aucune ligne bloquée ne se débloque : les données qu'elles attendent ne sont pas encore écrites en ligne. Un défaut neuf : trois fonds islamiques ne sont plus lus.", "suite": "D48 : mesurer puis corriger la lecture de SPUS, HLAL et UMMA." },
     { "date": "2026-11-27 15:25 UTC", "etape": "Pilote local (Opus) : D47-2, les achats d'un autre papier que l'action écartés", "resultat": "Sur un trimestre jamais lu, la règle écarte 66 achats d'initiés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, sans en oublier un ; les parts d'un fonds qui porte « Bond » dans son nom restent l'action. Codée : PRHI passe de 17,1 à 9,1 millions de dollars d'achats au 1er trimestre 2026.", "suite": "Plus aucune ligne prête : compléter la file depuis « Reste à faire »." },
     { "date": "2026-11-27 15:20 UTC", "etape": "Pilote local (Opus) : D47-1, la règle réécrite pour les actions de préférence", "resultat": "La règle trouve maintenant les 70 achats d'actions de préférence du trimestre qui l'avait refusée, et n'écarte aucune action étrangère cotée aux États-Unis. Mais sur un trimestre jamais lu, elle prend pour une obligation les parts du fonds « PGIM High Yield Bond Fund », à cause du mot « Bond » de son nom : refusée, rien ne change en production.", "suite": "D47-2 : un libellé qui n'est que le nom de la société reste l'action, jugée sur un trimestre jamais lu." },

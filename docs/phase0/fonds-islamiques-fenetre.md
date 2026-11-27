@@ -36,3 +36,43 @@ Décision écrite d'avance : A passe C3 → la borne est relevée (le changement
 plus petit). Sinon, parmi B et C, celle qui passe C1, C2 et C3 (la moins de
 requêtes si les deux). Si aucune ne passe : rien dans `app/`, et la suite est
 une lecture planifiée hors de la requête, à écrire comme un lot à part.
+
+## 3. Résultat (2026-11-27, 15:39 UTC) — gel `fonds-islamiques-fenetre.json`
+
+La cause supposée est **confirmée**. Rang du dernier N-PORT de chaque série dans
+l'index de son trust, pour une borne de 12 :
+
+| série | rang | trust | N-PORT dans l'index |
+|---|---|---|---|
+| SPUS | **17** | 1742912 (Tidal) | 352 |
+| UMMA | **34** | 1683471 (Listed Funds) | 299 |
+| HLAL | **37** | 1683471 (Listed Funds) | 299 |
+| Amana (4) | 4 à 7 | 766285 | 125 |
+
+| voie | C1 (même dépôt) | C2 | C3 (tour le plus long) | requêtes |
+|---|---|---|---|---|
+| A `fenetre` | référence | — | **19,4 s : refusée** | 3 index + 61 documents |
+| B `atom` | aucun écart | **3 sur 6** | **34,6 s** : refusée | 14 |
+| C `efts` | aucun écart | **6 sur 6** | **4,9 s** | 14 |
+
+**Décision (§2) : la voie C.** `read_snapshot` cherche chaque `seriesId` dans la
+recherche plein texte de la SEC, prend le `NPORT-P` / `NPORT-P/A` le plus récent
+du trust, et vérifie que le document porte bien la série.
+
+Forme de la réponse, relue après la décision : 19 à 32 résultats par série,
+rectificatifs `NPORT-P/A` compris, tous du bon déclarant ; une page en montre
+100. Au-delà (une quinzaine d'années de dépôts trimestriels) la série sort en
+`document_unreadable` au lieu de choisir au hasard.
+
+## 4. Vérifié après le correctif
+
+`read_snapshot` avec le vrai `EDGARService`, sans Redis, 3,8 s : les sept séries
+au rapport du 2026-08-31. EOG dans SPUS (0,199 %) et HLAL (0,197 %), CRWD dans
+SPUS (0,605 %) — les valeurs relevées le 2026-11-23 ; TMDX dans aucune.
+
+## 5. Prix nommé
+
+- La route dépend d'`efts.sec.gov`, la recherche de la SEC, au lieu de l'index
+  du trust. Déjà utilisée par d'autres familles du back.
+- Le délai entre un dépôt et son apparition dans la recherche n'est **pas
+  mesuré**. Pendant ce délai le rapport précédent serait servi, avec sa date.

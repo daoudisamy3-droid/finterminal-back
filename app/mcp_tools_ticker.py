@@ -2051,7 +2051,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `no_equities` : fonds de sukuk (Amana Participation), rien à
         rapprocher. Aucune gate US : RIO est dans Amana Developing World.
 
-        Environ 3,7 Ko. Première lecture du jour 2 s (16 documents SEC),
+        Environ 3,7 Ko. Première lecture du jour 4 à 5 s (15 requêtes SEC),
         ensuite en cache. SEC injoignable -> 503 : une panne ne se lit
         jamais « non détenu ».
         """

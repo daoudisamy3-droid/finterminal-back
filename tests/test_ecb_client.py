@@ -162,7 +162,17 @@ def test_series_cache_keys_carry_a_version_and_the_sdmx_id():
     assert len(cache.keys) == 3
     for key in cache.keys:
         assert ":V2:ECB_MAIN_RATE:FM.D.U2.EUR.4F.KR.DFR.LEV" in key
-    assert ecb_module.DASHBOARD_CACHE_VERSION == "v4"
+    assert ecb_module.DASHBOARD_CACHE_VERSION == "v5"
+
+
+@pytest.mark.parametrize("key", ["GDP_EUR", "UNEMPLOYMENT_EUR"])
+def test_activity_series_read_the_euro_area_of_21(key):
+    """Mesuré le 2026-11-27 (D55) : `I9` arrête le PIB à 2026-Q1, `I10` va à Q3.
+
+    Les deux indicateurs lisent la même zone, et le libellé servi la dit.
+    """
+    assert ".I10." in EcbClient.SERIES[key]
+    assert "21 pays" in EcbClient.LABELS[key]
 
 
 def test_hicp_is_a_rate_so_its_change_is_served_in_points_only():

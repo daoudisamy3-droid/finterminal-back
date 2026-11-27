@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 22:10 UTC — pilote local (Sonnet) : D55, la zone euro à 21 pays
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:50 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **Mesuré** à la BCE : `I9` arrête le PIB à 2026-Q1, `I10` va à Q3 (1,30), même profondeur ; `U2` répond 404 sur le PIB.
+- **PR `#628`** : PIB et chômage en `I10`, tableau de bord en `v5`.
+- **Suite** : après déploiement, `macro_eu_dashboard` doit servir `gdp_eur` daté 2026-07-01. Aucune ligne `PRÊT` : compléter la file (D54-1 attend une séance XETRA).
+
 ## 2026-11-27 21:45 UTC — pilote local (Sonnet) : file complétée avec D55 (PIB zone euro)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:39 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Plus aucune ligne `PRÊT`.

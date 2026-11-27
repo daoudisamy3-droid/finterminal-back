@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 16:00 UTC — pilote local (Sonnet) : D48, SPUS, HLAL et UMMA de nouveau lus
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:36 UTC. Aucun ticket `arbitrage`. `#610` fermée en doublon : `#611`, partie de sa branche, a porté tout D47-2 sur `main`.
+- **PR `#612`**, critères poussés avant la lecture (`f7b62f1`). Cause confirmée : derniers N-PORT aux rangs 17 (SPUS), 34 (UMMA), 37 (HLAL) pour 12 lus.
+- **Voies** : borne relevée 19,4 s (refusée), `browse-edgar` 3 tours sur 6 (refusée), recherche plein texte du `seriesId` 6 sur 6, 4,9 s (codée).
+- **Vérifié** : vraie lecture SEC, EOG dans SPUS et HLAL, CRWD dans SPUS, comme le 23/11.
+- **Suite** : après déploiement, `ticker_islamic_funds("EOG")` doit rendre `funds_answered` 6. Puis plus aucune ligne `PRÊT`.
+
 ## 2026-11-27 15:40 UTC — pilote local (Sonnet) : file complétée, D48 (fonds islamiques) PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:23 UTC. Aucun ticket `arbitrage`. `#610` passée `dirty` après la fusion de `#609` : `main` fusionnée dans sa branche, contenu identique au cherry-pick des quatre commits propres (`git diff` vide), laissée au pilote.

@@ -13,15 +13,16 @@ Tranché par la Phase 0 (`docs/phase0/fonds-islamiques.md`, R14-0, lu le
 - symbole -> série par `company_tickers_mf.json` (la table symbole -> CIK du
   back ne porte pas les fonds) ; les classes d'une série (Amana : parts
   investisseur et institutionnelles) se lisent une fois ;
-- le dernier `NPORT-P` / `NPORT-P/A` de la série, son `primary_doc.xml` ;
+- le dernier `NPORT-P` / `NPORT-P/A` de la série, son `primary_doc.xml`,
+  trouvé par la recherche plein texte de la SEC sur son `seriesId` (D48) ;
   C2 : la série se reconnaît à son `genInfo/seriesId` — un trust dépose pour
-  plusieurs séries. Depuis D26, les dépôts se listent par l'index
-  `submissions` du trust et chaque document dit sa série ;
+  plusieurs séries ;
 - **rapprochement par ISIN seul** (C3 : ≥ 99,5 % des actions en portent un),
   jamais par le nom ni par le symbole ;
 - la date du rapport est `repPdDate` : `repPdEnd` est la FIN D'EXERCICE du
   fonds (2027-05-31 chez Wahed et Amana pour un rapport au 2026-08-31) ;
-- C5 : sept documents, 734 Ko, 1,77 s -> **lecture à la requête**, et c'est le
+- C5 : sept documents, 734 Ko -> **lecture à la requête** (quatorze requêtes,
+  4,9 s au plus, `docs/phase0/fonds-islamiques-fenetre.md`), et c'est le
   résultat RÉDUIT (les ISIN des actions détenues) qui se cache un jour ;
 - une série sans action (Amana Participation, sukuk seuls) sert `held: null`
   (`no_equities`), jamais `false`.
@@ -36,7 +37,7 @@ from datetime import date
 from typing import Any
 
 from app.cache import Cache
-from app.config import CACHE_TTL
+from app.config import CACHE_TTL, SEC_EDGAR_SEARCH_URL
 
 FAMILY = "islamic_funds"
 SOURCE = "sec_nport"
@@ -50,21 +51,19 @@ FAMILIES: dict[str, tuple[str, ...]] = {
     "Amana": ("AMAGX", "AMIGX", "AMANX", "AMINX", "AMDWX", "AMIDX", "AMAPX", "AMIPX"),
 }
 MF_URL = "https://www.sec.gov/files/company_tickers_mf.json"
-#: D26 : l'index JSON du TRUST, et non la liste Atom `cgi-bin/browse-edgar` de
-#: la série, qui répondait en 0,3 à 13,8 s et dépassait les 15 s du client :
-#: 8 tours sur 24 en échec, les 9 timeouts tous sur cette page. La route livrée
-#: par `#507` sortait en 503 en production.
-SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
-#: N-PORT lus au plus par trust pour trouver ses séries (mesuré : 16 requêtes
-#: en tout pour les sept séries, dont 6 N-PORT d'autres séries de SP Funds).
-MAX_DOCS_PER_TRUST = 12
+#: D48 : la recherche de la SÉRIE. L'index `submissions` du trust (D26) ne dit
+#: pas la série d'un dépôt : le dernier N-PORT de HLAL était au rang 37, celui
+#: de SPUS au rang 17, et les douze lus au plus ne les atteignaient plus ; lire
+#: jusqu'à eux coûtait 19,4 s. La liste `browse-edgar` échouait 3 tours sur 6.
+#: Cette recherche : 6 tours sur 6, même dépôt que le parcours complet.
+SEARCH_URL = SEC_EDGAR_SEARCH_URL + "?q=%22{series}%22&forms=NPORT-P"
 DOC_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{adsh}/primary_doc.xml"
 FILING_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{adsh}/"
 FORMS = ("NPORT-P", "NPORT-P/A")
 #: C4 : un trimestre plus les 60 jours de dépôt que la règle accorde.
 MAX_AGE_DAYS = 150
 #: Version de la FORME du résultat réduit mis en cache.
-CACHE_VERSION = "v1"
+CACHE_VERSION = "v2"
 
 REASON_NO_PUBLIC_NPORT = "no_public_nport"
 REASON_DOCUMENT_UNREADABLE = "document_unreadable"
@@ -105,16 +104,23 @@ def resolve_series(mf: Any) -> tuple[dict[str, dict[str, Any]], list[str]]:
     return series, unresolved
 
 
-def nport_filings(submissions: Any) -> list[dict[str, str]]:
-    """Les `NPORT-P` / `NPORT-P/A` de l'index `submissions` d'un trust, le plus récent d'abord."""
-    recent = submissions.get("filings", {}).get("recent") if isinstance(submissions, dict) else None
-    cols = [recent.get(k) if isinstance(recent, dict) else None
-            for k in ("form", "accessionNumber", "filingDate")]
-    if not all(isinstance(c, list) for c in cols) or len({len(c) for c in cols}) != 1:
-        raise ShapeError("index submissions sans colonnes form / accessionNumber / filingDate")
-    rows = [{"form": f, "accession_number": a, "filing_date": d}
-            for f, a, d in zip(*cols) if f in FORMS and a and d]
-    return sorted(rows, key=lambda r: (r["filing_date"], r["accession_number"]), reverse=True)
+def latest_filing(search: Any, cik: int) -> dict[str, str] | None:
+    """Le `NPORT-P` / `NPORT-P/A` le plus récent du trust dans la recherche d'une série.
+
+    La page est triée par pertinence, pas par date : si elle ne montre pas tous
+    les résultats (mesuré : 19 à 32 par série, 100 par page), le plus récent
+    n'est pas sûr et rien n'est choisi.
+    """
+    try:
+        total = search["hits"]["total"]["value"]
+        rows = [hit["_source"] for hit in search["hits"]["hits"]]
+        if total > len(rows):
+            raise ShapeError(f"recherche tronquée : {len(rows)} résultats sur {total}")
+        own = [{"form": r["form"], "accession_number": r["adsh"], "filing_date": r["file_date"]}
+               for r in rows if r["form"] in FORMS and cik in {int(c) for c in r["ciks"]}]
+    except (KeyError, TypeError) as exc:
+        raise ShapeError(f"réponse de recherche sans {exc}") from exc
+    return max(own, key=lambda r: (r["filing_date"], r["accession_number"]), default=None)
 
 
 def _local(tag: str) -> str:
@@ -259,43 +265,30 @@ def _empty_row(series_id: str, rec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-async def _read_trust(edgar: Any, cik: int, recs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Les séries voulues d'un trust : son index, puis ses N-PORT du plus récent au plus ancien.
+async def _read_series(edgar: Any, series_id: str, rec: dict[str, Any]) -> dict[str, Any]:
+    """Le dernier N-PORT d'une série : sa recherche, puis son document.
 
-    Le premier N-PORT qui porte une série (`genInfo/seriesId`) est son dernier
-    dépôt : la série se reconnaît dans le document, jamais à la position dans
-    la liste — un trust dépose pour plusieurs séries.
+    Le document doit dire la série cherchée (`genInfo/seriesId`) ; sinon il ne
+    se lit pas, et un dépôt plus ancien ne le remplace pas.
     """
-    rows = {s: _empty_row(s, rec) for s, rec in recs.items()}
+    row = _empty_row(series_id, rec)
     try:
-        filings = nport_filings(json.loads(await edgar.get_raw(SUBMISSIONS_URL.format(cik=cik))))
-    except (ShapeError, ValueError):
-        for row in rows.values():
-            row["unavailable_reason"] = REASON_DOCUMENT_UNREADABLE
-        return list(rows.values())
-    missing = set(rows)
-    for filing in filings[:MAX_DOCS_PER_TRUST]:
-        if not missing:
-            break
+        search = json.loads(await edgar.get_raw(SEARCH_URL.format(series=series_id)))
+        filing = latest_filing(search, rec["cik"])
+        if filing is None:
+            row["unavailable_reason"] = REASON_NO_PUBLIC_NPORT
+            return row
         adsh = filing["accession_number"].replace("-", "")
-        try:
-            reduced = reduce_nport(await edgar.get_raw(DOC_URL.format(cik=cik, adsh=adsh)))
-        except ShapeError:
-            # De quelle série était-il ? Inconnu : les séries encore cherchées tombent,
-            # un dépôt plus ancien ne les remplace pas.
-            for s in missing:
-                rows[s]["unavailable_reason"] = REASON_DOCUMENT_UNREADABLE
-            return list(rows.values())
-        ser = reduced["series_id"]
-        if ser not in missing:
-            continue  # une autre série du trust, ou un dépôt plus ancien d'une série trouvée
-        missing.discard(ser)
-        rows[ser].update(filing, url=FILING_URL.format(cik=cik, adsh=adsh))
-        rows[ser].update({k: reduced[k] for k in (
-            "report_date", "fiscal_year_end", "net_assets_usd", "equities", "holdings")})
-    for s in missing:
-        rows[s]["unavailable_reason"] = REASON_NO_PUBLIC_NPORT
-    return list(rows.values())
+        reduced = reduce_nport(await edgar.get_raw(DOC_URL.format(cik=rec["cik"], adsh=adsh)))
+        if reduced["series_id"] != series_id:
+            raise ShapeError(f"le document porte la série {reduced['series_id']}")
+    except (ShapeError, ValueError):
+        row["unavailable_reason"] = REASON_DOCUMENT_UNREADABLE
+        return row
+    row.update(filing, url=FILING_URL.format(cik=rec["cik"], adsh=adsh))
+    row.update({k: reduced[k] for k in (
+        "report_date", "fiscal_year_end", "net_assets_usd", "equities", "holdings")})
+    return row
 
 
 async def read_snapshot(edgar: Any) -> dict[str, Any]:
@@ -304,8 +297,7 @@ async def read_snapshot(edgar: Any) -> dict[str, Any]:
     Lève `SourceUnavailableError` / `RateLimitError` (de `edgar`) ou
     `ShapeError` : une SEC muette ne se sert jamais en « non détenu ».
 
-    Les trusts se lisent l'un après l'autre, comme la voie mesurée par D26
-    (6 tours sur 6, 1,90 s au plus, `docs/phase0/fonds-islamiques-lecture.md`).
+    Les séries se lisent l'une après l'autre, comme la voie mesurée par D48.
     """
     key = Cache.build_key("edgar", FAMILY, CACHE_VERSION)
     cached = await edgar.cache.get(key)
@@ -313,13 +305,7 @@ async def read_snapshot(edgar: Any) -> dict[str, Any]:
         return cached
     mf = json.loads(await edgar.get_raw(MF_URL))
     series, unresolved = resolve_series(mf)
-    trusts: dict[int, dict[str, dict[str, Any]]] = {}
-    for s, rec in series.items():
-        trusts.setdefault(rec["cik"], {})[s] = rec
-    by_series: dict[str, dict[str, Any]] = {}
-    for cik, recs in trusts.items():
-        for row in await _read_trust(edgar, cik, recs):
-            by_series[row["series_id"]] = row
-    snapshot = {"series": [by_series[s] for s in series], "unresolved_symbols": unresolved}
+    snapshot = {"series": [await _read_series(edgar, s, rec) for s, rec in series.items()],
+                "unresolved_symbols": unresolved}
     await edgar.cache.set(key, snapshot, CACHE_TTL[FAMILY])
     return snapshot

@@ -1,5 +1,23 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 11:25 UTC — pilote local (Opus) : D43-0, les mêmes ventes sous deux noms
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:08 UTC. Aucun ticket `arbitrage`. `#599` verte, laissée au pilote.
+- **PR `#600`** (Phase 0, base `docs/f25-livree`) : critères poussés à 11:09 UTC avant toute lecture (`d7e88c8`).
+- **Mesuré** : 33 paires sur le panel, 32 doublons lus dans les dépôts (`TTAN` 6, `NAVN` 26), 1 vraie double vente.
+- **NAVN** : la vente de Lightspeed servie trois fois, 167,4 M$ pour 67,0 M$ ; verdicts inchangés sur les deux titres.
+- **Jeu `2026q1`** : la clé « chiffres égaux » se tromperait 136 fois sur 414 ; la règle lue dans le Form 4 fait passer 14 émetteurs sous deux acheteurs.
+- **Vu, hors critère** : un dépôt conjoint compte chaque déclarant comme un acheteur, 56 émetteurs touchés : D44.
+- **Suite** : D43-1 (aucune ligne `F…` prête), puis D43-2, D44.
+
+## 2026-11-27 11:05 UTC — pilote local (Sonnet) : F25 en ligne, D43-0 passée à Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:57 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.
+- **Réveil précédent** (resté sans entrée) : `front#166` codée, CI verte à 10:52 UTC, fusionnée à 10:53 UTC.
+- **F25** : mesuré sur la vraie route, `TTAN` 16 écartées (94 transactions servies), `EOG` 0.
+- **D42-1 relu au MCP** après déploiement : `n_zero_share_excluded` 16, 45 cessions discrétionnaires ; les 6 doublons de D43 sont toujours servis.
+- **Suite** : D43-0 est une mesure délicate (règle de doublon à tirer des Form 4) : escalade Opus demandée.
+
 ## 2026-11-27 10:40 UTC — pilote local (Sonnet) : D42-1, les ventes de zéro titre sortent
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:15 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.

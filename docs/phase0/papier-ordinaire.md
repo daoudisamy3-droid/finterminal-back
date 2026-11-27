@@ -74,3 +74,49 @@ Rejouer : `python -m scripts.measure_papier_ordinaire --quarter 2025q2`
 (lecture seule, `SEC_EDGAR_USER_AGENT` requise et jamais imprimée ; sortie 3,
 rien d'écrit, si le jeu ne se lit pas), puis
 `--zip mesures/form345-2026q1.zip` et `--zip mesures/form345-2025q4.zip`.
+
+## 4. Mesure (2026-11-27) — la règle est REFUSÉE (P2 en lignes)
+
+Critères poussés à 14:43 UTC (`2a97207`), `2025q2` téléchargé à 14:44 UTC. Gels :
+`papier-ordinaire-2025q2.json`, `-2026q1.json`, `-2025q4.json`.
+
+**`2025q2`** (dépôts d'avril à juin 2025) : 6 443 achats `P` ; **60 lignes
+écartées** sous 23 libellés, **500,8 M$**, soit **10,5 %** de la valeur
+totale servie (4,77 Md$ → 4,27 Md$). 20 émetteurs changent, 14 perdent tous
+leurs achats (`MSTR`, `DPG`, `TAKAX`, `PMNT`, `GAM`, `AMH`…). Les plus gros :
+`PTN` 454 M$ de Series D Preferred, `DPG` 25 M$ et `TAKAX` 15 M$ d'actions de
+préférence remboursables.
+
+- **P1 tient** : les 23 libellés écartés sont tous des actions de préférence
+  (ou leurs certificats de dépôt, ou des « Preferred Units ») ; aucun ne
+  désigne l'action.
+- **P2 tombe en lignes** : 38 libellés gardés sans `common` ni `ordinary` relus
+  (parts de fonds de classe I, parts de société en commandite, « Registered
+  Shares », « Subordinate Voting Shares », « CommonStock », « commmon »…
+  l'action, chaque fois). **Quatre sont des certificats de dépôt d'actions de
+  préférence dont le libellé ne le dit pas** — la note du dépôt le dit :
+
+  | émetteur | libellé | lignes | montant | note du dépôt |
+  |---|---|---|---|---|
+  | `XOMA` | Depositary Shares - 8.375% Series B Cumulative Stock (et « … B Cumulative Stock ») | 4 | 579 364 $ | (la série B de préférence, écartée sous son autre libellé) |
+  | `TFIN` | Depository Shares | 4 | 50 238 $ | « 1/40th interest in a share of the Issuer's 7.125% Series C … Preferred Stock » |
+  | `CFR` | Depositary Share | 1 | 31 659 $ | « 1/40th interest in a share of our 4.450% … Preferred Stock Series B » |
+  | `BWB` | Depositary Shares | 1 | 3 562 $ | « 1/100th interest in a share of the Issuer's 5.875% … Preferred Stock, Series A » |
+
+  Rappel : **60 sur 70 lignes, 85,7 %** (90 % exigés) ; en valeur 99,87 %.
+  Le critère exige les deux : **refusée**.
+- **P3 tient** : aucun émetteur sans ligne écartée ne bouge.
+- **P4 tient** : 60 lignes ≥ 3.
+- **P5 tient** (contrôle) : `2026q1`, 66 lignes, 31,4 M$ (dont `PRHI` 8,0 M$
+  → 17,07 M$ servis passent à 9,07 M$ ; `GPUS` 1 ligne) ; `2025q4`, 68 lignes,
+  dont les deux obligations de `KYN` (3 acheteurs → 2) ; P1 et P3 tiennent sur
+  les deux. **Le même manque y revient** : `XOMA` 2,5 M$ et `FCNCA` 0,3 M$
+  (« Depositary Shares », 1/100 d'une Series D Preferred) en `2025q4`.
+
+**Rien n'entre dans `app/`.** Ajouter « depositary » à la liste serait
+l'ajuster au jeu qui l'a refusée, et attraperait les « American Depositary
+Shares », qui sont l'action (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` en
+`2026q1`). La règle réécrite (un certificat de dépôt qui ne se dit pas
+« American » ni d'actions ordinaires, ou dont la note du dépôt nomme une
+action de préférence) se juge d'abord sur un jeu **non lu** (`2025q1`),
+critères poussés avant : D47-1.

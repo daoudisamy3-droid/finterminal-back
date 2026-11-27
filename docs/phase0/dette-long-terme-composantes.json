@@ -1,0 +1,1036 @@
+{
+ "read_at": "2026-11-27T03:04:09+00:00",
+ "archive": "mesures\\companyfacts.zip",
+ "counts": {
+  "files": 20609,
+  "group:other_known": 2394,
+  "group:no_ltd_no_component": 2514,
+  "outside_population": 15243,
+  "group:C": 151,
+  "group:T": 307
+ },
+ "T": 307,
+ "T_by_combination": {
+  "LongTermNotesPayable": 98,
+  "ConvertibleDebtNoncurrent": 47,
+  "LongTermLoansPayable": 36,
+  "LongTermLineOfCredit": 33,
+  "SecuredLongTermDebt": 16,
+  "SeniorLongTermNotes": 12,
+  "OtherLongTermDebtNoncurrent": 9,
+  "ConvertibleDebtNoncurrent+LongTermNotesPayable": 6,
+  "LongTermLineOfCredit+OtherLongTermDebtNoncurrent": 5,
+  "ConvertibleDebtNoncurrent+LongTermLineOfCredit": 5,
+  "LongTermLineOfCredit+LongTermNotesPayable": 5,
+  "UnsecuredLongTermDebt": 4,
+  "ConvertibleDebtNoncurrent+SecuredLongTermDebt": 4,
+  "LongTermLoansPayable+LongTermNotesPayable": 3,
+  "LongTermLineOfCredit+LongTermLoansPayable": 3,
+  "ConvertibleDebtNoncurrent+LongTermLoansPayable": 3,
+  "OtherLongTermDebtNoncurrent+SecuredLongTermDebt": 3,
+  "LongTermNotesPayable+OtherLongTermDebtNoncurrent": 2,
+  "LongTermLineOfCredit+SecuredLongTermDebt": 2,
+  "ConvertibleDebtNoncurrent+OtherLongTermDebtNoncurrent": 2,
+  "LongTermLineOfCredit+SeniorLongTermNotes": 1,
+  "LongTermLoansPayable+SecuredLongTermDebt": 1,
+  "LongTermLoansPayable+SeniorLongTermNotes": 1,
+  "LongTermLineOfCredit+SubordinatedLongTermDebt": 1,
+  "ConvertibleDebtNoncurrent+SeniorLongTermNotes": 1
+ },
+ "T_by_component": {
+  "LongTermNotesPayable": 117,
+  "ConvertibleDebtNoncurrent": 71,
+  "LongTermLineOfCredit": 55,
+  "LongTermLoansPayable": 48,
+  "SecuredLongTermDebt": 27,
+  "OtherLongTermDebtNoncurrent": 22,
+  "SeniorLongTermNotes": 17,
+  "UnsecuredLongTermDebt": 4,
+  "SubordinatedLongTermDebt": 1
+ },
+ "T_rescued_from_D34_N0": 37,
+ "T_still_null_reason": {
+  "current_debt_not_reported": 268,
+  "current_debt_components_without_total": 2
+ },
+ "named_TMDX": {
+  "cik": 1756262,
+  "entity": "TransMedics Group, Inc.",
+  "year": 2025,
+  "end": "2025-12-31",
+  "currency": "USD",
+  "components": {
+   "ConvertibleDebtNoncurrent": 452804000.0,
+   "OtherLongTermDebtNoncurrent": 49587000.0
+  },
+  "S": 502391000.0,
+  "long_term_debt": null,
+  "tag_used": null,
+  "group": "T",
+  "total_debt_before": null,
+  "total_debt_after_R": 512391000.0,
+  "current_debt_reason_after_R": null
+ },
+ "C": 151,
+ "C_close_1pct": 87,
+ "C_close_share": 0.5761589403973509,
+ "K1": {
+  "over": 25,
+  "share": 0.16556291390728478,
+  "threshold": 0.02,
+  "passes": false,
+  "over_by_component": {
+   "LongTermLineOfCredit": 10,
+   "LongTermLoansPayable": 6,
+   "OtherLongTermDebtNoncurrent": 4,
+   "LongTermNotesPayable": 4,
+   "SecuredLongTermDebt": 3,
+   "ConvertibleDebtNoncurrent": 3,
+   "SeniorLongTermNotes": 2,
+   "UnsecuredLongTermDebt": 2
+  },
+  "over_lines": [
+   {
+    "cik": 2067129,
+    "entity": "Neptune Insurance Holdings Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 240000000.0
+    },
+    "S": 240000000.0,
+    "long_term_debt": 0.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1341235,
+    "entity": "ALDEYRA THERAPEUTICS, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLoansPayable": 15000000.0
+    },
+    "S": 15000000.0,
+    "long_term_debt": 0.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 352991,
+    "entity": "ADVANCED OXYGEN TECHNOLOGIES, INC.",
+    "year": 2026,
+    "end": "2026-06-30",
+    "currency": "USD",
+    "components": {
+     "LongTermNotesPayable": 127029.0
+    },
+    "S": 127029.0,
+    "long_term_debt": 0.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1137091,
+    "entity": "POWER SOLUTIONS INTERNATIONAL, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 95000000.0
+    },
+    "S": 95000000.0,
+    "long_term_debt": 10000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 711034,
+    "entity": "THUNDER MOUNTAIN GOLD, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermNotesPayable": 167900000.0
+    },
+    "S": 167900000.0,
+    "long_term_debt": 167900.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 944809,
+    "entity": "OPKO Health, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "OtherLongTermDebtNoncurrent": 2262000.0,
+     "SeniorLongTermNotes": 246433000.0
+    },
+    "S": 248695000.0,
+    "long_term_debt": 2262000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 928465,
+    "entity": "AMCON DISTRIBUTING CO",
+    "year": 2026,
+    "end": "2026-09-30",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 148254738.0
+    },
+    "S": 148254738.0,
+    "long_term_debt": 6724946.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1342958,
+    "entity": "KUSTOM ENTERTAINMENT, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermNotesPayable": 400110.0,
+     "UnsecuredLongTermDebt": 525000.0
+    },
+    "S": 925110.0,
+    "long_term_debt": 137541.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1056285,
+    "entity": "The Brand House Collective, Inc.",
+    "year": 2025,
+    "end": "2025-02-01",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 43000000.0
+    },
+    "S": 43000000.0,
+    "long_term_debt": 10003000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1437925,
+    "entity": "MERIDIAN HOLDINGS INC./NV",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLoansPayable": 17171942.0
+    },
+    "S": 17171942.0,
+    "long_term_debt": 6590907.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1680132,
+    "entity": "CANNABIS SUISSE CORP.",
+    "year": 2026,
+    "end": "2026-05-31",
+    "currency": "USD",
+    "components": {
+     "ConvertibleDebtNoncurrent": 1521313.0
+    },
+    "S": 1521313.0,
+    "long_term_debt": 695701.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1593184,
+    "entity": "BIOREGENX, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermNotesPayable": 181825.0,
+     "LongTermLoansPayable": 181825.0
+    },
+    "S": 363650.0,
+    "long_term_debt": 181825.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 351834,
+    "entity": "SUNOPTA INC.",
+    "year": 2026,
+    "end": "2026-01-03",
+    "currency": "USD",
+    "components": {
+     "OtherLongTermDebtNoncurrent": 217521000.0,
+     "LongTermLineOfCredit": 206243000.0
+    },
+    "S": 423764000.0,
+    "long_term_debt": 217521000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1809987,
+    "entity": "Mirion Technologies, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "ConvertibleDebtNoncurrent": 754500000.0
+    },
+    "S": 754500000.0,
+    "long_term_debt": 443100000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1083301,
+    "entity": "TERAWULF INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "ConvertibleDebtNoncurrent": 1582788000.0,
+     "OtherLongTermDebtNoncurrent": 3052240000.0
+    },
+    "S": 4635028000.0,
+    "long_term_debt": 3052240000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1759824,
+    "entity": "ALTA EQUIPMENT GROUP INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 211300000.0,
+     "SecuredLongTermDebt": 500000000.0
+    },
+    "S": 711300000.0,
+    "long_term_debt": 484500000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 944148,
+    "entity": "CBIZ, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "UnsecuredLongTermDebt": 2000000000.0
+    },
+    "S": 2000000000.0,
+    "long_term_debt": 1389552000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 2001184,
+    "entity": "PACS Group, Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "OtherLongTermDebtNoncurrent": 244803000.0,
+     "LongTermLineOfCredit": 100000000.0
+    },
+    "S": 344803000.0,
+    "long_term_debt": 244803000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 867840,
+    "entity": "PRECISION OPTICS CORPORATION, INC.",
+    "year": 2026,
+    "end": "2026-06-30",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 987597.0
+    },
+    "S": 987597.0,
+    "long_term_debt": 711305.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1453593,
+    "entity": "XTANT MEDICAL HOLDINGS, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLoansPayable": 817000.0,
+     "LongTermLineOfCredit": 14000000.0
+    },
+    "S": 14817000.0,
+    "long_term_debt": 11026000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1514056,
+    "entity": "Titan Environmental Solutions Inc.",
+    "year": 2024,
+    "end": "2024-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLoansPayable": 4139082.0
+    },
+    "S": 4139082.0,
+    "long_term_debt": 3281212.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1362468,
+    "entity": "Allegiant Travel Co",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "SecuredLongTermDebt": 1799616000.0
+    },
+    "S": 1799616000.0,
+    "long_term_debt": 1681541000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 788816,
+    "entity": "OGLETHORPE POWER CORP",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "SecuredLongTermDebt": 12566059000.0
+    },
+    "S": 12566059000.0,
+    "long_term_debt": 12065863000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 1830043,
+    "entity": "Bumble Inc.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLoansPayable": 590563000.0
+    },
+    "S": 590563000.0,
+    "long_term_debt": 582715000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   },
+   {
+    "cik": 79282,
+    "entity": "BROWN & BROWN, INC.",
+    "year": 2025,
+    "end": "2025-12-31",
+    "currency": "USD",
+    "components": {
+     "LongTermLineOfCredit": 313000000.0,
+     "SeniorLongTermNotes": 6650000000.0
+    },
+    "S": 6963000000.0,
+    "long_term_debt": 6894000000.0,
+    "tag_used": "LongTermDebtNoncurrent",
+    "group": "C"
+   }
+  ]
+ },
+ "K2": {
+  "mapped": 262,
+  "step": 6,
+  "panel": 40,
+  "judged": 37,
+  "unwitnessed": 3,
+  "unwitnessed_by_reason": {
+   "no_column_at_end": 1,
+   "no_long_term_debt_row": 2
+  },
+  "within": 29,
+  "share": 0.7837837837837838,
+  "threshold": 0.9,
+  "decidable": true,
+  "passes": false,
+  "judged_lines": [
+   {
+    "symbol": "ORCL",
+    "cik": 1341439,
+    "entity": "ORACLE CORP",
+    "end": "2026-05-31",
+    "S": 122342000000.0,
+    "components": {
+     "LongTermNotesPayable": 122342000000.0
+    },
+    "yahoo": 122342000000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "GLXY",
+    "cik": 1859392,
+    "entity": "Galaxy Digital Inc.",
+    "end": "2025-12-31",
+    "S": 2432510000.0,
+    "components": {
+     "LongTermNotesPayable": 2432510000.0
+    },
+    "yahoo": 2488617000.0,
+    "why": "ok",
+    "gap": -0.022545453960975112,
+    "within": false
+   },
+   {
+    "symbol": "PANW",
+    "cik": 1327567,
+    "entity": "PALO ALTO NETWORKS, INC",
+    "end": "2026-07-31",
+    "S": 1774000000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 1774000000.0
+    },
+    "yahoo": 1774000000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "CORZ",
+    "cik": 1839341,
+    "entity": "Core Scientific, Inc./tx",
+    "end": "2025-12-31",
+    "S": 1060325000.0,
+    "components": {
+     "LongTermNotesPayable": 1060325000.0
+    },
+    "yahoo": 1060325000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "RPD",
+    "cik": 1560327,
+    "entity": "RAPID7, INC.",
+    "end": "2025-12-31",
+    "S": 892284000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 892284000.0
+    },
+    "yahoo": 892284000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "WK",
+    "cik": 1445305,
+    "entity": "WORKIVA INC",
+    "end": "2025-12-31",
+    "S": 696263000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 696263000.0
+    },
+    "yahoo": 696263000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "EVR",
+    "cik": 1360901,
+    "entity": "EVERCORE INC.",
+    "end": "2025-12-31",
+    "S": 540243000.0,
+    "components": {
+     "LongTermNotesPayable": 540243000.0
+    },
+    "yahoo": 540243000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "REAL",
+    "cik": 1573221,
+    "entity": "TheRealReal, Inc.",
+    "end": "2025-12-31",
+    "S": 371813000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 230833000.0,
+     "LongTermNotesPayable": 140980000.0
+    },
+    "yahoo": 371813000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "XMTR",
+    "cik": 1657573,
+    "entity": "XOMETRY, INC.",
+    "end": "2025-12-31",
+    "S": 327514000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 327514000.0
+    },
+    "yahoo": 327514000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "ARMP",
+    "cik": 921114,
+    "entity": "ARMATA PHARMACEUTICALS, INC.",
+    "end": "2025-12-31",
+    "S": 256921000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 153860000.0,
+     "SecuredLongTermDebt": 103061000.0
+    },
+    "yahoo": 256921000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "NCNO",
+    "cik": 1902733,
+    "entity": "nCino, Inc.",
+    "end": "2026-01-31",
+    "S": 213500000.0,
+    "components": {
+     "LongTermLineOfCredit": 213500000.0
+    },
+    "yahoo": 213500000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "NG",
+    "cik": 1173420,
+    "entity": "NOVAGOLD RESOURCES INC.",
+    "end": "2025-11-30",
+    "S": 166296000.0,
+    "components": {
+     "LongTermNotesPayable": 166296000.0
+    },
+    "yahoo": 166296000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "TBLA",
+    "cik": 1840502,
+    "entity": "TABOOLA.COM LTD.",
+    "end": "2025-12-31",
+    "S": 119167000.0,
+    "components": {
+     "OtherLongTermDebtNoncurrent": 16867000.0,
+     "LongTermLineOfCredit": 102300000.0
+    },
+    "yahoo": 102300000.0,
+    "why": "ok",
+    "gap": 0.16487781036168134,
+    "within": false
+   },
+   {
+    "symbol": "VRDN",
+    "cik": 1590750,
+    "entity": "Viridian Therapeutics, Inc./DE",
+    "end": "2025-12-31",
+    "S": 84184000.0,
+    "components": {
+     "OtherLongTermDebtNoncurrent": 34244000.0,
+     "SecuredLongTermDebt": 49940000.0
+    },
+    "yahoo": 49940000.0,
+    "why": "ok",
+    "gap": 0.6857028434120945,
+    "within": false
+   },
+   {
+    "symbol": "GDOT",
+    "cik": 1386278,
+    "entity": "GREEN DOT CORP",
+    "end": "2025-12-31",
+    "S": 63541000.0,
+    "components": {
+     "LongTermNotesPayable": 63541000.0
+    },
+    "yahoo": 63541000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "CWBHF",
+    "cik": 1750155,
+    "entity": "Charlotte's Web Holdings, Inc.",
+    "end": "2025-12-31",
+    "S": 50849000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 50849000.0
+    },
+    "yahoo": 50849000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "CERS",
+    "cik": 1020214,
+    "entity": "CERUS CORP",
+    "end": "2025-12-31",
+    "S": 40545000.0,
+    "components": {
+     "SecuredLongTermDebt": 40545000.0
+    },
+    "yahoo": 40545000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "PTHS",
+    "cik": 1919246,
+    "entity": "Pelthos Therapeutics Inc.",
+    "end": "2025-12-31",
+    "S": 31441000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 31441000.0
+    },
+    "yahoo": 31441000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "KYTX",
+    "cik": 1994702,
+    "entity": "Kyverna Therapeutics, Inc.",
+    "end": "2025-12-31",
+    "S": 24743000.0,
+    "components": {
+     "LongTermLineOfCredit": 24743000.0
+    },
+    "yahoo": 24743000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "BW",
+    "cik": 1630805,
+    "entity": "BABCOCK & WILCOX ENTERPRISES, INC",
+    "end": "2025-12-31",
+    "S": 18865000.0,
+    "components": {
+     "LongTermLoansPayable": 18865000.0
+    },
+    "yahoo": 169835000.0,
+    "why": "ok",
+    "gap": -0.8889216003768363,
+    "within": false
+   },
+   {
+    "symbol": "ADMQ",
+    "cik": 1588014,
+    "entity": "ADM ENDEAVORS, INC.",
+    "end": "2025-12-31",
+    "S": 11830696.0,
+    "components": {
+     "LongTermNotesPayable": 5915148.0,
+     "SeniorLongTermNotes": 5915548.0
+    },
+    "yahoo": 5915548.0,
+    "why": "ok",
+    "gap": 0.9999323815815543,
+    "within": false
+   },
+   {
+    "symbol": "SMXT",
+    "cik": 1519472,
+    "entity": "SolarMax Technology, Inc.",
+    "end": "2025-12-31",
+    "S": 10339882.0,
+    "components": {
+     "OtherLongTermDebtNoncurrent": 5339882.0,
+     "SecuredLongTermDebt": 5000000.0
+    },
+    "yahoo": 5339882.0,
+    "why": "ok",
+    "gap": 0.9363502789012941,
+    "within": false
+   },
+   {
+    "symbol": "PFSA",
+    "cik": 1859807,
+    "entity": "PROFUSA, INC.",
+    "end": "2025-12-31",
+    "S": 7877000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 7877000.0
+    },
+    "yahoo": 7877000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "LIQT",
+    "cik": 1307579,
+    "entity": "LIQTECH INTERNATIONAL INC",
+    "end": "2025-12-31",
+    "S": 5510545.0,
+    "components": {
+     "SeniorLongTermNotes": 5510545.0
+    },
+    "yahoo": 6775602.0,
+    "why": "ok",
+    "gap": -0.18670769032773768,
+    "within": false
+   },
+   {
+    "symbol": "SRXH",
+    "cik": 1471727,
+    "entity": "SRX Global Inc.",
+    "end": "2025-09-30",
+    "S": 4452000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 4452000.0
+    },
+    "yahoo": 4452000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "OMEX",
+    "cik": 798528,
+    "entity": "ODYSSEY MARINE EXPLORATION, INC.",
+    "end": "2025-12-31",
+    "S": 3933042.0,
+    "components": {
+     "LongTermLoansPayable": 3933042.0
+    },
+    "yahoo": 3933042.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "SER",
+    "cik": 1708599,
+    "entity": "Serina Therapeutics, Inc.",
+    "end": "2025-12-31",
+    "S": 2946000.0,
+    "components": {
+     "ConvertibleDebtNoncurrent": 2946000.0
+    },
+    "yahoo": 2946000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "GURE",
+    "cik": 885462,
+    "entity": "GULF RESOURCES, INC.",
+    "end": "2025-12-31",
+    "S": 2344610.0,
+    "components": {
+     "LongTermLoansPayable": 2344610.0
+    },
+    "yahoo": 2344610.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "ATDS",
+    "cik": 1068689,
+    "entity": "DATA443 RISK MITIGATION, INC.",
+    "end": "2025-12-31",
+    "S": 1553452.0,
+    "components": {
+     "LongTermNotesPayable": 1553452.0
+    },
+    "yahoo": 1553452.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "NEXM",
+    "cik": 795800,
+    "entity": "NEXMETALS MINING CORP.",
+    "end": "2025-12-31",
+    "S": 1089094.0,
+    "components": {
+     "SecuredLongTermDebt": 1089094.0
+    },
+    "yahoo": 1226455.0,
+    "why": "ok",
+    "gap": -0.11199840189815362,
+    "within": false
+   },
+   {
+    "symbol": "ATVK",
+    "cik": 1530185,
+    "entity": "GlobalTek Ventures, Inc.",
+    "end": "2025-12-31",
+    "S": 935065.0,
+    "components": {
+     "LongTermNotesPayable": 935065.0
+    },
+    "yahoo": 935065.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "AUSI",
+    "cik": 826253,
+    "entity": "AURA SYSTEMS, INC.",
+    "end": "2026-02-28",
+    "S": 734000.0,
+    "components": {
+     "LongTermNotesPayable": 734000.0
+    },
+    "yahoo": 734000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "ASFT",
+    "cik": 1651992,
+    "entity": "APPSOFT TECHNOLOGIES, INC.",
+    "end": "2025-12-31",
+    "S": 526543.0,
+    "components": {
+     "LongTermNotesPayable": 526543.0
+    },
+    "yahoo": 526543.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "YHGJ",
+    "cik": 1042187,
+    "entity": "YUNHONG GREEN CTI LTD.",
+    "end": "2025-12-31",
+    "S": 348000.0,
+    "components": {
+     "LongTermNotesPayable": 348000.0
+    },
+    "yahoo": 348000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "IEHC",
+    "cik": 50292,
+    "entity": "IEH Corporation",
+    "end": "2026-03-31",
+    "S": 159667.0,
+    "components": {
+     "LongTermLineOfCredit": 159667.0
+    },
+    "yahoo": 159667.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "VPRB",
+    "cik": 1376231,
+    "entity": "VPR Brands, LP.",
+    "end": "2025-12-31",
+    "S": 147237.0,
+    "components": {
+     "LongTermNotesPayable": 147237.0
+    },
+    "yahoo": 147237.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   },
+   {
+    "symbol": "BEEM",
+    "cik": 1398805,
+    "entity": "Beam Global",
+    "end": "2025-12-31",
+    "S": 131000.0,
+    "components": {
+     "LongTermNotesPayable": 131000.0
+    },
+    "yahoo": 131000.0,
+    "why": "ok",
+    "gap": 0.0,
+    "within": true
+   }
+  ],
+  "unwitnessed_lines": [
+   {
+    "symbol": "MRCY",
+    "cik": 1049521,
+    "entity": "MERCURY SYSTEMS INC",
+    "end": "2026-07-03",
+    "S": 441500000.0,
+    "components": {
+     "SecuredLongTermDebt": 441500000.0
+    },
+    "yahoo": null,
+    "why": "no_column_at_end"
+   },
+   {
+    "symbol": "QGAI",
+    "cik": 1663038,
+    "entity": "Quantum Genesis AI Corp.",
+    "end": "2025-07-31",
+    "S": 242438.0,
+    "components": {
+     "LongTermNotesPayable": 242438.0
+    },
+    "yahoo": null,
+    "why": "no_long_term_debt_row"
+   },
+   {
+    "symbol": "SPRO",
+    "cik": 1701108,
+    "entity": "SPERO THERAPEUTICS, INC.",
+    "end": "2025-12-31",
+    "S": 91000.0,
+    "components": {
+     "OtherLongTermDebtNoncurrent": 91000.0
+    },
+    "yahoo": null,
+    "why": "no_long_term_debt_row"
+   }
+  ]
+ },
+ "decision": "blocked",
+ "seconds": 752
+}

@@ -29,11 +29,11 @@ def _line(accession, shares, price, code="P", when="05-JAN-2026", title="Common 
     }
 
 
-def _run(lines, owners=None):
+def _run(lines, owners=None, **kwargs):
     accessions = {line["ACCESSION_NUMBER"] for line in lines}
     owners = owners or {a: {f"o{a}"} for a in accessions}
     submissions = {a: {"ISSUERCIK": "42", "ISSUERTRADINGSYMBOL": "XYZ"} for a in accessions}
-    return dm.aggregate_insider_buys(submissions, owners, lines)[42]
+    return dm.aggregate_insider_buys(submissions, owners, lines, **kwargs)[42]
 
 
 def test_a_total_written_in_the_price_box_is_kept_out_of_the_value():
@@ -62,12 +62,17 @@ def test_a_price_far_above_the_same_paper_is_kept_out():
 
 
 def test_a_preferred_share_is_not_judged_against_the_common():
-    """`PRHI` : 5 000 $ par action de préférence est un prix vrai."""
+    """`PRHI` : 5 000 $ par action de préférence est un prix vrai.
+
+    Depuis D47-2, l'action de préférence sort tout entière des achats
+    (`test_insiders_papier_autre.py`) ; la règle D46-1 se juge donc ici sans
+    elle, sur le même cas, parce que la référence par papier reste sa garde.
+    """
     bucket = _run([
         _line("a", "1600", "5000", title="Series C Preferred Stock"),
         _line("b", "1000", "1.00"),
         _line("c", "2000", "1.00", code="S"),
-    ])
+    ], exclude_other_paper=False)
 
     assert bucket["value"] == Decimal(1600 * 5000 + 1000)
     assert bucket["aberrant_prices_excluded"] == 0

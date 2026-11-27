@@ -39,6 +39,7 @@ ROE inconnu — la doctrine `null ≠ 0` appliquée au filtrage.
 from __future__ import annotations
 
 import logging
+import re
 import statistics
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -94,6 +95,22 @@ INSIDER_BUY_CODE = "P"
 MARKET_PRICE_CODES = frozenset({"P", "S", "F"})
 ABERRANT_PRICE_FACTOR = Decimal(100)
 ABERRANT_AMOUNT_CEILING = Decimal(100_000_000_000)
+
+# Un autre papier que l'action (D47-2, `docs/phase0/papier-ordinaire.md` §5 et
+# §8) : le tableau non dérivé du Form 4 porte aussi actions de préférence,
+# obligations et bons. Liste tirée des catégories de titres, non du jeu ; jugée
+# sur `2024q4` non lu : 66 lignes écartées, toutes un autre papier, aucun
+# manqué. Les certificats de dépôt « American » sont l'action (ADS de `QFIN`,
+# `SBSW`, `ZLAB`, `IPX`, `TOUR`) ; un libellé fait du seul nom de l'émetteur
+# aussi (`ISD`, « PGIM High Yield Bond Fund, Inc. », écartée à tort par D47-1).
+OTHER_PAPER_WORDS = frozenset(
+    {
+        "preferred", "preference", "pref", "note", "notes", "debenture",
+        "debentures", "bond", "bonds", "warrant", "warrants",
+    }
+)
+DEPOSITARY_WORDS = frozenset({"depositary", "depository"})
+SHARE_DEPOSITARY_WORDS = frozenset({"american", "common", "ordinary"})
 
 # Symboles SENTINELLES du jeu SEC, à écarter. Mesuré : `ISSUERTRADINGSYMBOL`
 # vaut littéralement « NONE » sur 141 dépôts du jeu `2026q1` et « N/A » sur 34.
@@ -621,6 +638,8 @@ def aggregate_insider_buys(
     transactions: Iterable[Mapping[str, Any]],
     owner_names: Mapping[str, Iterable[str]] | None = None,
     footnotes: Mapping[tuple[str, str], str] | None = None,
+    exclude_other_paper: bool = True,
+    other_paper_counts: dict[int, int] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """`{cik émetteur: agrégat}` des achats de marché d'un jeu trimestriel.
 
@@ -667,9 +686,21 @@ def aggregate_insider_buys(
     n'est jamais corrigé. Sur `2026q1`, `REEMF` servait 4,8 × 10¹⁵ $ et `MYNZ`
     258,8 Md$. Sans ventes ni retenues dans `transactions`, la référence ne
     se forme que des autres achats.
+
+    **Un achat d'un autre papier que l'action n'est ni un achat, ni un
+    acheteur, ni une valeur** (D47-2, cf. `is_other_paper`) : il est compté
+    dans `other_paper_excluded`, et dans `other_paper_counts` (par CIK) si
+    l'appelant en passe un — un émetteur qui n'a acheté que cela sort des
+    agrégats (14 en `2025q2`). `exclude_other_paper=False` rend le calcul
+    d'avant, pour la sonde. Sans `footnotes`, la clause (c) ne peut rien
+    écarter.
     """
     names = owner_names or {}
     notes = footnotes or {}
+    filing_notes: dict[str, list[str]] = {}
+    for (note_accession, _note_id), text in notes.items():
+        filing_notes.setdefault(note_accession, []).append(text or "")
+    other_paper: dict[int, int] = {} if other_paper_counts is None else other_paper_counts
     candidates: dict[int, list[dict[str, Any]]] = {}
     market_prices: dict[tuple[int, str], list[tuple[int, Decimal]]] = {}
     for row in transactions:
@@ -690,6 +721,13 @@ def aggregate_insider_buys(
                 (id(row), market_price)
             )
         if code != INSIDER_BUY_CODE:
+            continue
+        if exclude_other_paper and is_other_paper(
+            row.get("SECURITY_TITLE"),
+            str(submission.get("ISSUERNAME") or ""),
+            " ".join(filing_notes.get(accession, ())),
+        ):
+            other_paper[cik] = other_paper.get(cik, 0) + 1
             continue
         shares = _dec(row.get("TRANS_SHARES"))
         if shares == 0:
@@ -746,6 +784,7 @@ def aggregate_insider_buys(
                 "last_trade": None,
                 "duplicates_excluded": excluded,
                 "aberrant_prices_excluded": 0,
+                "other_paper_excluded": other_paper.get(cik, 0),
             },
         )
         for purchase in kept:
@@ -785,6 +824,28 @@ def aggregate_insider_buys(
                     bucket["last_trade"] = traded
 
     return aggregates
+
+
+def _words(text: str | None) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", (text or "").casefold()))
+
+
+def is_other_paper(title: str | None, issuer_name: str = "", filing_notes: str = "") -> bool:
+    """Règle D47-2 (cf. `aggregate_insider_buys`), dans l'ordre de §8 :
+
+    (n) un libellé d'au moins un mot, tous mots du nom de l'émetteur, est
+    l'action ; sinon (a) un mot de `OTHER_PAPER_WORDS`, (b) un certificat de
+    dépôt sans `american`, `common` ni `ordinary`, ou (c) un certificat de
+    dépôt dont une note du même dépôt dit `preferred`, est un autre papier.
+    """
+    words = _words(title)
+    if words and words <= _words(issuer_name):
+        return False
+    if words & OTHER_PAPER_WORDS:
+        return True
+    if not words & DEPOSITARY_WORDS:
+        return False
+    return not words & SHARE_DEPOSITARY_WORDS or "preferred" in _words(filing_notes)
 
 
 def _security_title(row: Mapping[str, Any]) -> str:

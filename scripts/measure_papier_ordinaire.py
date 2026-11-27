@@ -45,13 +45,17 @@ def words(title: str | None) -> set[str]:
 
 
 def other_paper_clause(
-    title: str | None, filing_notes: str = "", rule: str = "d47-0"
+    title: str | None, filing_notes: str = "", rule: str = "d47-0", issuer_name: str = ""
 ) -> str | None:
     """La clause qui écarte la ligne (`a`, `b`, `c`), ou `None` si elle reste l'action."""
     w = words(title)
+    # D47-2 (n) (§8, poussé avant la lecture de `2024q4`, `800c989`) : `ISD`
+    # déclare ses parts sous son nom, « PGIM High Yield Bond Fund, Inc. ».
+    if rule == "d47-2" and w and w <= words(issuer_name):
+        return None
     if w & OTHER_PAPER_WORDS:
         return "a"
-    if rule != "d47-1" or not w & DEPOSITARY_WORDS:
+    if rule not in ("d47-1", "d47-2") or not w & DEPOSITARY_WORDS:
         return None
     if not w & NOT_PREFERRED_DEPOSITARY_WORDS:
         return "b"
@@ -60,8 +64,10 @@ def other_paper_clause(
     return None
 
 
-def is_other_paper(title: str | None, filing_notes: str = "", rule: str = "d47-0") -> bool:
-    return other_paper_clause(title, filing_notes, rule) is not None
+def is_other_paper(
+    title: str | None, filing_notes: str = "", rule: str = "d47-0", issuer_name: str = ""
+) -> bool:
+    return other_paper_clause(title, filing_notes, rule, issuer_name) is not None
 
 
 def filing_notes(zf: zipfile.ZipFile) -> dict[str, str]:
@@ -84,6 +90,7 @@ def without_other_paper(payload: bytes, rule: str = "d47-0") -> bytes:
     réécrit est `NONDERIV_TRANS.tsv`)."""
     source = zipfile.ZipFile(io.BytesIO(payload))
     notes = filing_notes(source)
+    names = {r["ACCESSION_NUMBER"]: r.get("ISSUERNAME") or "" for r in _rows(source, "SUBMISSION.tsv")}
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as target:
         for name in source.namelist():
@@ -99,7 +106,8 @@ def without_other_paper(payload: bytes, rule: str = "d47-0") -> bytes:
             writer.writeheader()
             for row in reader:
                 if (row.get("TRANS_CODE") or "").strip() == "P" and is_other_paper(
-                    row.get("SECURITY_TITLE"), notes.get(row.get("ACCESSION_NUMBER"), ""), rule
+                    row.get("SECURITY_TITLE"), notes.get(row.get("ACCESSION_NUMBER"), ""), rule,
+                    names.get(row.get("ACCESSION_NUMBER"), ""),
                 ):
                     continue
                 writer.writerow(row)
@@ -111,7 +119,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", default=None)
     parser.add_argument("--quarter", default=None)
-    parser.add_argument("--rule", default="d47-0", choices=("d47-0", "d47-1"))
+    parser.add_argument("--rule", default="d47-0", choices=("d47-0", "d47-1", "d47-2"))
     args = parser.parse_args()
     rule = args.rule
     if args.zip:
@@ -148,7 +156,13 @@ def main() -> int:
 
     def clause(r: dict) -> str | None:
         return other_paper_clause(
-            r.get("SECURITY_TITLE"), joined.get(r.get("ACCESSION_NUMBER"), ""), rule
+            r.get("SECURITY_TITLE"), joined.get(r.get("ACCESSION_NUMBER"), ""), rule,
+            (submissions.get(r.get("ACCESSION_NUMBER")) or {}).get("ISSUERNAME") or "",
+        )
+
+    def clause_d47_1(r: dict) -> str | None:
+        return other_paper_clause(
+            r.get("SECURITY_TITLE"), joined.get(r.get("ACCESSION_NUMBER"), ""), "d47-1"
         )
 
     def symbol(r: dict) -> str | None:
@@ -187,8 +201,24 @@ def main() -> int:
                 "notes_du_depot": notes.get(r.get("ACCESSION_NUMBER"), [])[:6],
             }
 
-    before, window = rdm.read_form345(payload)
-    after, _ = rdm.read_form345(without_other_paper(payload, rule))
+    # D47-2 : chaque ligne que (n) rend à l'action alors que D47-1 l'écartait.
+    restored = [
+        {
+            "symbole": symbol(r),
+            "emetteur": (submissions.get(r.get("ACCESSION_NUMBER")) or {}).get("ISSUERNAME"),
+            "libelle": " ".join((r.get("SECURITY_TITLE") or "").split()),
+            "clause_d47_1": clause_d47_1(r),
+            "depot": r.get("ACCESSION_NUMBER"),
+            "titres": r.get("TRANS_SHARES"),
+            "prix": r.get("TRANS_PRICEPERSHARE"),
+        }
+        for r in buys
+        if rule == "d47-2" and clause(r) is None and clause_d47_1(r) is not None
+    ]
+
+    # « Avant » est le code servi SANS la règle (D47-2 l'a mise dans `app/`).
+    before, window = rdm.read_form345(payload, exclude_other_paper=False)
+    after, _ = rdm.read_form345(without_other_paper(payload, rule), exclude_other_paper=False)
 
     def view(b: dict | None) -> dict | None:
         if b is None:
@@ -238,6 +268,7 @@ def main() -> int:
         "emetteurs_disparus": [c for c in changed if c["apres"] is None],
         "P1_libelles_ecartes": dump(excluded),
         "P2_libelles_gardes_a_relire": dump(to_read),
+        "rendues_a_l_action_par_n": restored,
         "P3_changes_sans_ligne_ecartee": [c for c in changed if not c["ligne_ecartee"]],
         "P3_tient": all(c["ligne_ecartee"] for c in changed),
         "emetteurs_changes": changed,
@@ -249,7 +280,7 @@ def main() -> int:
     sys.stdout.write(
         f"{quarter} achats {len(buys)} ecartees {result['lignes_ecartees']} "
         f"libelles_ecartes {len(excluded)} a_relire {len(to_read)} "
-        f"changes {len(changed)} P3 {result['P3_tient']}\n"
+        f"changes {len(changed)} P3 {result['P3_tient']} rendues_n {len(restored)}\n"
     )
     return 0
 

@@ -69,8 +69,8 @@ transactions de vente sont programmées, pour 50,4 % de la valeur**.
 
 from __future__ import annotations
 
-import itertools
 import logging
+import re
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -110,25 +110,26 @@ ABNORMAL_SELLING_BPS = 10.0
 ABNORMAL_SELLING_MIN_SELLERS = 9
 
 
-def _coerce_shares(raw: Any) -> int:
-    """Convertit le champ Shares (string ou int) en int positif. 0 si illisible."""
-    if raw is None:
-        return 0
-    if isinstance(raw, (int,)) and not isinstance(raw, bool):
-        return int(raw)
-    if isinstance(raw, float):
-        try:
-            return int(raw)
-        except (ValueError, OverflowError):
-            return 0
+def _coerce_shares(raw: Any) -> int | float | None:
+    """Champ Shares (nombre ou chaîne) en quantité. None si absent ou illisible.
+
+    `0` n'est rendu que pour un zéro DÉCLARÉ (`docs/phase0/ventes-vides.md`) :
+    la ligne qui le porte est ensuite écartée, ce qu'une quantité absente ne doit
+    pas subir. Une fraction sous 1 titre reste une fraction, pas un zéro.
+    """
     if isinstance(raw, str):
-        # edgartools fait : int("0" + "".join(itertools.takewhile(str.isdigit, s)))
-        digits = "".join(itertools.takewhile(str.isdigit, raw.strip()))
-        return int("0" + digits)
+        # Même tête qu'edgartools : le nombre de début, renvois de note ignorés.
+        match = re.match(r"\d*\.?\d+", raw.strip())
+        if match is None:
+            return None
+        raw = match.group()
     try:
-        return int(raw)
-    except (ValueError, TypeError):
-        return 0
+        number = float(raw)
+        if 0 < number < 1:
+            return number
+        return int(number)
+    except (ValueError, TypeError, OverflowError):  # None, pd.NA, NaN, inf
+        return None
 
 
 def _coerce_price(raw: Any) -> float | None:
@@ -175,7 +176,7 @@ def extract_market_transactions(form4: Any, insider: str | None) -> list[dict]:
         ttype = "purchase" if ad == "A" else "sale"
         shares = _coerce_shares(row.get("Shares") if hasattr(row, "get") else getattr(row, "Shares", None))
         price = _coerce_price(row.get("Price") if hasattr(row, "get") else getattr(row, "Price", None))
-        value = shares * price if price is not None else None
+        value = shares * price if shares is not None and price is not None else None
 
         raw_date = row.get("Date") if hasattr(row, "get") else getattr(row, "Date", None)
         date_str: str | None
@@ -205,6 +206,24 @@ def extract_market_transactions(form4: Any, insider: str | None) -> list[dict]:
             }
         )
     return out
+
+
+def split_zero_share_transactions(transactions: list[dict]) -> tuple[list[dict], int]:
+    """Écarte les lignes de zéro titre déclaré, et les compte.
+
+    Zéro titre n'est pas un échange : sur `TTAN`, 16 « ventes » à 0 action et 0 $
+    gonflaient le nombre de cessions (61 au lieu de 45). `shares: None` reste.
+    """
+    kept = [t for t in transactions if t.get("shares") != 0]
+    return kept, len(transactions) - len(kept)
+
+
+def _sum_shares(side_transactions: list[dict]) -> int | None:
+    """Même règle que `_aggregate_value` : une quantité absente annule la somme."""
+    shares = [t.get("shares") for t in side_transactions]
+    if any(n is None for n in shares):
+        return None
+    return sum(int(n) for n in shares)
 
 
 def _aggregate_value(side_transactions: list[dict]) -> float | None:
@@ -246,13 +265,10 @@ def _disposal_plan_split(sales: list[dict]) -> dict:
     discretionary = [t for t in sales if t.get("filing_10b5_1_plan") is False]
     unknown = [t for t in sales if t.get("filing_10b5_1_plan") is None]
 
-    def _shares(side: list[dict]) -> int:
-        return sum(int(t.get("shares") or 0) for t in side)
-
     return {
-        "shares_disposed_planned": _shares(planned),
-        "shares_disposed_discretionary": _shares(discretionary),
-        "shares_disposed_plan_unknown": _shares(unknown),
+        "shares_disposed_planned": _sum_shares(planned),
+        "shares_disposed_discretionary": _sum_shares(discretionary),
+        "shares_disposed_plan_unknown": _sum_shares(unknown),
         "value_disposed_planned": _aggregate_value(planned),
         "value_disposed_discretionary": _aggregate_value(discretionary),
         "value_disposed_plan_unknown": _aggregate_value(unknown),
@@ -283,6 +299,7 @@ def compute_smart_money_signal(
     window_days_requested: int | None = None,
     window_days_effective: int | None = None,
     market_cap: float | None = None,
+    zero_share_excluded: int = 0,
 ) -> dict:
     """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
@@ -317,8 +334,12 @@ def compute_smart_money_signal(
     purchases = [t for t in open_market if t.get("type") == "purchase"]
     sales = [t for t in open_market if t.get("type") == "sale"]
 
-    shares_acquired = sum(int(t.get("shares") or 0) for t in purchases)
-    shares_disposed = sum(int(t.get("shares") or 0) for t in sales)
+    shares_acquired = _sum_shares(purchases)
+    shares_disposed = _sum_shares(sales)
+    # Le verdict, lui, lit les quantités connues : une ligne illisible ne le
+    # déplace pas, elle annule seulement les sommes SERVIES.
+    known_acquired = sum(int(t.get("shares") or 0) for t in purchases)
+    known_disposed = sum(int(t.get("shares") or 0) for t in sales)
 
     value_acquired = _aggregate_value(purchases)
     value_disposed = _aggregate_value(sales)
@@ -330,7 +351,9 @@ def compute_smart_money_signal(
     }
     distinct_insiders = len(distinct_insiders_set)
 
-    net_shares = shares_acquired - shares_disposed
+    known_net = known_acquired - known_disposed
+    complete = shares_acquired is not None and shares_disposed is not None
+    net_shares = known_net if complete else None
     if value_acquired is not None and value_disposed is not None:
         net_value: float | None = value_acquired - value_disposed
     else:
@@ -343,7 +366,7 @@ def compute_smart_money_signal(
     if len(sellers) >= ABNORMAL_SELLING_MIN_SELLERS:
         abnormal_reasons.append("seller_cluster")
 
-    material_buying = shares_acquired > 0 and len(buyers) >= MIN_DISTINCT_INSIDERS
+    material_buying = known_acquired > 0 and len(buyers) >= MIN_DISTINCT_INSIDERS
 
     if not open_market:
         verdict = "NEUTRE"
@@ -351,16 +374,16 @@ def compute_smart_money_signal(
     elif material_buying:
         verdict = "ACCUMULATION"
         verdict_reason = "material_buying"
-    elif net_shares < 0 and abnormal_reasons:
+    elif known_net < 0 and abnormal_reasons:
         verdict = "DISTRIBUTION"
         verdict_reason = "abnormal_selling"
-    elif net_shares < 0:
+    elif known_net < 0:
         # Le cas de très loin le plus fréquent. Les ventes d'initiés ordinaires
         # sont du bruit de rémunération : les afficher en DISTRIBUTION rendait
         # le verdict constant sur tout l'univers.
         verdict = "NEUTRE"
         verdict_reason = "routine_selling"
-    elif net_shares > 0:
+    elif known_net > 0:
         # Achats nets, mais portés par un seul initié : sous le seuil de
         # matérialité, on ne conclut pas.
         verdict = "NEUTRE"
@@ -386,6 +409,8 @@ def compute_smart_money_signal(
         "n_sellers": len(sellers),
         "distinct_insiders": distinct_insiders,
         "zero_sells_flag": shares_disposed == 0,
+        # Lignes de zéro titre déclaré, écartées de `transactions` et des comptes.
+        "n_zero_share_excluded": zero_share_excluded,
         # Champs additifs : rendent le seuil auditable côté front plutôt que
         # magique. `selling_intensity_bps` est None si la capitalisation manque.
         "selling_intensity_bps": intensity_bps,

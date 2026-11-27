@@ -620,10 +620,17 @@ def aggregate_insider_buys(
 
     Seul le code `P` est retenu (achat sur le marché). Mesuré sur `2026q1` :
     5 935 achats contre 24 690 attributions et 27 019 retenues fiscales.
+
+    Une ligne de ZÉRO titre déclaré n'est ni un achat ni un acheteur (16 sur
+    5 935, et 4 émetteurs n'avaient « des acheteurs » que par elles,
+    `docs/phase0/ventes-vides.md`). Une quantité vide reste un achat.
     """
     aggregates: dict[int, dict[str, Any]] = {}
     for row in transactions:
         if (row.get("TRANS_CODE") or "").strip() != INSIDER_BUY_CODE:
+            continue
+        shares = _dec(row.get("TRANS_SHARES"))
+        if shares == 0:
             continue
         accession = row.get("ACCESSION_NUMBER")
         submission = submissions.get(accession) if accession else None
@@ -656,7 +663,6 @@ def aggregate_insider_buys(
             if owner_id:
                 bucket["buyers"].add(owner_id)
 
-        shares = _dec(row.get("TRANS_SHARES"))
         price = _dec(row.get("TRANS_PRICEPERSHARE"))
         # **Un achat à prix nul n'est pas compté en valeur, et la transaction
         # l'est quand même.** Un prix absent (exercice conditionnel, plan)

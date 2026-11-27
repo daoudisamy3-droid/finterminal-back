@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 10:40 UTC — pilote local (Sonnet) : D42-1, les ventes de zéro titre sortent
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:15 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.
+- **PR `#598`** : lignes de zéro titre écartées et comptées, quantité absente à `null`, même règle aux achats groupés.
+- **Mesuré** sur les dépôts de `TTAN` avec le code : 16 écartées, 61 → 45 cessions discrétionnaires, montants inchangés.
+- **À relire au MCP** après fusion : `ticker_insiders('TTAN')` → `signal.n_zero_share_excluded`.
+- **Suite** : F25 (dire le compte à l'écran), puis D43-0.
+
 ## 2026-11-27 10:15 UTC — pilote local (Sonnet) : D42-0, le zéro vient du Form 4 lui-même
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:57 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.

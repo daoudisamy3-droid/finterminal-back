@@ -1115,6 +1115,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         exclus. `null` n'est pas `0` — `0` est une variation réelle nulle,
         `null` une donnée manquante.
 
+        LIGNES DE ZÉRO TITRE : un Form 4 peut déclarer une transaction de 0
+        action (sur `TTAN`, la vente est celle d'un fonds, pas du déclarant).
+        Elle est écartée de `transactions` et des comptes, et
+        `signal.n_zero_share_excluded` dit combien. `shares: null` = quantité
+        non lue : la ligne reste, et les sommes de titres de son côté sont `null`.
+
         PLANS DE CESSION 10b5-1 : chaque transaction porte
         `filing_10b5_1_plan`, et `signal.rule_10b5_1` répartit les cessions
         entre programmées, discrétionnaires et inconnues. Le drapeau vient de

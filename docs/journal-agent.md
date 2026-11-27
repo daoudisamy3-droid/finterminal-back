@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 10:15 UTC — pilote local (Sonnet) : D42-0, le zéro vient du Form 4 lui-même
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:57 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.
+- **PR `#597`** (Phase 0) : 16 lignes à zéro sur 16 sont déclarées `transactionShares` = 0 ; rien de perdu à la lecture.
+- **Panel** : 455 lignes de marché, 16 à zéro, toutes sur `TTAN` ; vendeurs (7) et montants inchangés sans elles.
+- **Jeu `2026q1`** : 16 achats à zéro sur 5 935, 4 émetteurs n'ont des acheteurs que par eux.
+- **Vu, hors file** : dividende `RIO` détaché le 2026-08-14 toujours sans saisie.
+- **Suite** : D42-1 (écarter et compter, `app/`), puis D43-0.
+
 ## 2026-11-27 09:50 UTC — pilote local (Sonnet) : D41 et F24 en ligne, file complétée (D42, D43)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:42 UTC. Aucun ticket `arbitrage`.

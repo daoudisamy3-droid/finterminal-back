@@ -1,0 +1,794 @@
+{
+ "measured_on": "2026-11-27",
+ "window_days": 180,
+ "tickers": [
+  {
+   "symbol": "RIO",
+   "status": "sans_form4",
+   "filings": 0,
+   "failed": [],
+   "market_lines": 0,
+   "zero_lines": 0,
+   "n_sellers": 0,
+   "n_sellers_sans_zeros": 0,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "AIXA",
+   "status": "societe_inconnue"
+  },
+  {
+   "symbol": "EOG",
+   "status": "lu",
+   "filings": 34,
+   "failed": [],
+   "market_lines": 3,
+   "zero_lines": 0,
+   "n_sellers": 3,
+   "n_sellers_sans_zeros": 3,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "TMDX",
+   "status": "lu",
+   "filings": 8,
+   "failed": [],
+   "market_lines": 4,
+   "zero_lines": 0,
+   "n_sellers": 2,
+   "n_sellers_sans_zeros": 2,
+   "n_buyers": 1,
+   "n_buyers_sans_zeros": 1,
+   "zeros": []
+  },
+  {
+   "symbol": "TTAN",
+   "status": "lu",
+   "filings": 38,
+   "failed": [],
+   "market_lines": 110,
+   "zero_lines": 16,
+   "n_sellers": 7,
+   "n_sellers_sans_zeros": 7,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": [
+    {
+     "accession": "0001193125-26-308912",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-16",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-16",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On July 16, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 35,592 shares, 42,805 shares and 1,912 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $78.46. These shares were sold in multiple transactions at prices ranging from $78.00 to $79.00. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff o",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the July 14 and July 15 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,677,947 shares, 2,017,965 shares, and 90,045 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-308912",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-17",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-17",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 17, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 35,320 shares, 42,475 shares and 1,896 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $76.06. These shares were sold in multiple transactions at prices ranging from $75.69 to $76.53. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the July 14 and July 15 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,677,947 shares, 2,017,965 shares, and 90,045 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-306213",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-14",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-14",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On July 14, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 44,319 shares, 53,300 shares and 2,381 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $80.50. These shares were sold in multiple transactions at prices ranging from $80.16 to $80.72. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff o",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the July 14 and July 15 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,748,859 shares, 2,103,245 shares, and 93,853 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-306213",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-15",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-15",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 15, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 44,319 shares, 53,300 shares and 2,381 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $79.49. These shares were sold in multiple transactions at prices ranging from $79.29 to $79.63. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the July 14 and July 15 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,748,859 shares, 2,103,245 shares, and 93,853 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-303367",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-10",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-10",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On July 10, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 10,807 shares, 12,997 shares and 581 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $78.18. These shares were sold in multiple transactions at prices ranging from $77.64 to $78.53. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of ",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the July 10 and July 13 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,837,497 shares, 2,209,845 shares, and 98,615 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-303367",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-13",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-13",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 13, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 43,675 shares, 52,526 shares and 2,346 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $80.17. These shares were sold in multiple transactions at prices ranging from $79.87 to $80.38. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the July 10 and July 13 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,837,497 shares, 2,209,845 shares, and 98,615 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-300873",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-08",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-08",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On July 8, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 20,302 shares, 24,416 shares and 1,091 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $78.24. These shares were sold in multiple transactions at prices ranging from $78.00 to $79.00. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the July 8 and July 9 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,891,979 shares, 2,275,368 shares, and 101,542 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-300873",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-09",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-09",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 9, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 41,739 shares, 50,198 shares and 2,243 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $79.17. These shares were sold in multiple transactions at prices ranging from $78.72 to $79.58. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the July 8 and July 9 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,891,979 shares, 2,275,368 shares, and 101,542 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-297780",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-02",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-02",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F8"
+      ],
+      "notes": {
+       "F1": "On July 2, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 58,983 shares, 70,937 shares and 3,168 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $77.38. These shares were sold in multiple transactions at prices ranging from $76.53 to $77.49. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F8": "After the above reported Bessemer Funds trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,954,020 shares, 2,349,982 shares, and 104,876 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-297780",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-06",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-06",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F8"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 6, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 31,500 shares, 37,883 shares and 1,692 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $78.49. These shares were sold in multiple transactions at prices ranging from $77.69 to $78.60. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F8": "After the above reported Bessemer Funds trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,954,020 shares, 2,349,982 shares, and 104,876 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-297780",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-07",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-07",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F4",
+       "F8"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F4": "On July 7, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 73,572 shares, 88,481 shares and 3,951 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $80.45. These shares were sold in multiple transactions at prices ranging from $79.83 to $80.79. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F8": "After the above reported Bessemer Funds trades, BVP VIII, BVP VIII Inst and 15 Angels, own 1,954,020 shares, 2,349,982 shares, and 104,876 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-294473",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-06-30",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-06-30",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On June 30, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 41,539 shares, 49,957 shares and 2,232 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $69.97. These shares were sold in multiple transactions at prices ranging from $69.70 to $70.62. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff o",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the June 26 and June 29 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 2,118,075 shares, 2,547,283 shares, and 113,687 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-294473",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-07-01",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-07-01",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On July 1, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 29,655 shares, 35,664 shares and 1,593 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $74.63. These shares were sold in multiple transactions at prices ranging from $74.45 to $75.39. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the June 26 and June 29 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 2,118,075 shares, 2,547,283 shares, and 113,687 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-291026",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-06-26",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-06-26",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F7"
+      ],
+      "notes": {
+       "F1": "On June 26, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 125,513 shares, 150,948 shares and 6,742 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $68.58. These shares were sold in multiple transactions at prices ranging from $68.38 to $69.20. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F7": "After the June 26 and June 29 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 2,189,269 shares, 2,632,904 shares, and 117,512 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-291026",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-06-29",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-06-29",
+      "shares": "0",
+      "price": "0.00",
+      "footnotes": [
+       "F2",
+       "F3",
+       "F7"
+      ],
+      "notes": {
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "On June 29, 2026, BVP VIII, BVP VIII Inst and 15 Angels sold 49,014 shares, 58,946 shares and 2,632 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $69.85. These shares were sold in multiple transactions at prices ranging from $69.85 to $69.95. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each separate price within the ranges set forth in this footnote.",
+       "F7": "After the June 26 and June 29 trades, BVP VIII, BVP VIII Inst and 15 Angels, own 2,189,269 shares, 2,632,904 shares, and 117,512 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    },
+    {
+     "accession": "0001193125-26-271341",
+     "insider": "Byron B Deeter",
+     "served": {
+      "date": "2026-06-11",
+      "insider": "Byron B Deeter",
+      "type": "sale",
+      "shares": 0,
+      "price": 0.0,
+      "value": 0.0,
+      "security_title": "Class A Common Stock",
+      "filing_10b5_1_plan": false
+     },
+     "xml": {
+      "code": "S",
+      "date": "2026-06-11",
+      "shares": "0",
+      "price": "0",
+      "footnotes": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "notes": {
+       "F1": "On June 15, 2026, Bessemer Venture Partners VIII L.P. (\"BVP VIII\"), Bessemer Venture Partners VIII Institutional L.P. (\"BVP VIII Inst\") and 15 Angels II LLC (\"15 Angels\" and together with BVP VIII and BVP VIII Inst, the \"Bessemer Funds\") sold 5,490 shares, 6,613 shares and 374 shares of Class A Common Stock of the Issuer, respectively. These shares were sold at a weighted average price of $70.54. These shares were sold in multiple transactions at prices ranging from $70.50 to $71.03. The reporting person undertakes to provide to the Issuer, any security holder of the Issuer, or the staff of th",
+       "F2": "The Reporting Person is a partner at Bessemer Venture Partners and has an indirect, passive economic interest in the shares held by the Bessemer Funds by virtue of his interest in (1) Deer VIII & Co. L.P., the general partner of the Bessemer Funds and (2) certain other indirect limited partnership interests in certain of the Bessemer Funds. The Reporting Person disclaims beneficial ownership of the securities held by the Bessemer Funds, except to the extent of his pecuniary interest, if any, in such securities by virtue of his indirect interest in the Bessemer Funds. This report shall not be d",
+       "F3": "After the sales, BVP VIII, BVP VIII Inst, and 15 Angels, own 2,369,286 shares, 2,849,411 shares, and 127,260 shares of Class A Common Stock, respectively."
+      }
+     },
+     "aligned": true,
+     "xml_all": null,
+     "cause": "zero_declare"
+    }
+   ]
+  },
+  {
+   "symbol": "NAVN",
+   "status": "lu",
+   "filings": 38,
+   "failed": [],
+   "market_lines": 40,
+   "zero_lines": 0,
+   "n_sellers": 7,
+   "n_sellers_sans_zeros": 7,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "RS",
+   "status": "lu",
+   "filings": 4,
+   "failed": [],
+   "market_lines": 7,
+   "zero_lines": 0,
+   "n_sellers": 4,
+   "n_sellers_sans_zeros": 4,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "MPWR",
+   "status": "lu",
+   "filings": 22,
+   "failed": [],
+   "market_lines": 45,
+   "zero_lines": 0,
+   "n_sellers": 6,
+   "n_sellers_sans_zeros": 6,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "KEX",
+   "status": "lu",
+   "filings": 2,
+   "failed": [],
+   "market_lines": 1,
+   "zero_lines": 0,
+   "n_sellers": 1,
+   "n_sellers_sans_zeros": 1,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "ARDX",
+   "status": "lu",
+   "filings": 24,
+   "failed": [],
+   "market_lines": 24,
+   "zero_lines": 0,
+   "n_sellers": 8,
+   "n_sellers_sans_zeros": 8,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "BGL",
+   "status": "sans_form4",
+   "filings": 0,
+   "failed": [],
+   "market_lines": 0,
+   "zero_lines": 0,
+   "n_sellers": 0,
+   "n_sellers_sans_zeros": 0,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "OXY",
+   "status": "lu",
+   "filings": 6,
+   "failed": [],
+   "market_lines": 1,
+   "zero_lines": 0,
+   "n_sellers": 0,
+   "n_sellers_sans_zeros": 0,
+   "n_buyers": 1,
+   "n_buyers_sans_zeros": 1,
+   "zeros": []
+  },
+  {
+   "symbol": "AXGN",
+   "status": "lu",
+   "filings": 18,
+   "failed": [],
+   "market_lines": 4,
+   "zero_lines": 0,
+   "n_sellers": 4,
+   "n_sellers_sans_zeros": 4,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "ACIW",
+   "status": "lu",
+   "filings": 17,
+   "failed": [],
+   "market_lines": 0,
+   "zero_lines": 0,
+   "n_sellers": 0,
+   "n_sellers_sans_zeros": 0,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "RGLD",
+   "status": "lu",
+   "filings": 6,
+   "failed": [],
+   "market_lines": 13,
+   "zero_lines": 0,
+   "n_sellers": 2,
+   "n_sellers_sans_zeros": 2,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "ADI",
+   "status": "lu",
+   "filings": 34,
+   "failed": [],
+   "market_lines": 163,
+   "zero_lines": 0,
+   "n_sellers": 7,
+   "n_sellers_sans_zeros": 7,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "MATX",
+   "status": "lu",
+   "filings": 22,
+   "failed": [],
+   "market_lines": 40,
+   "zero_lines": 0,
+   "n_sellers": 10,
+   "n_sellers_sans_zeros": 10,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  },
+  {
+   "symbol": "COLL",
+   "status": "lu",
+   "filings": 2,
+   "failed": [],
+   "market_lines": 0,
+   "zero_lines": 0,
+   "n_sellers": 0,
+   "n_sellers_sans_zeros": 0,
+   "n_buyers": 0,
+   "n_buyers_sans_zeros": 0,
+   "zeros": []
+  }
+ ],
+ "form345": {
+  "quarter": "2026q1",
+  "purchase_lines": 5935,
+  "zero_lines": 16,
+  "empty_lines": 0,
+  "issuers_with_purchases": 1129,
+  "issuers_buyer_count_changed": 4,
+  "changed": [
+   {
+    "cik": 1876255,
+    "symbol": null,
+    "buyers": 3,
+    "buyers_without": 0
+   },
+   {
+    "cik": 1169583,
+    "symbol": null,
+    "buyers": 1,
+    "buyers_without": 0
+   },
+   {
+    "cik": 1169578,
+    "symbol": null,
+    "buyers": 1,
+    "buyers_without": 0
+   },
+   {
+    "cik": 1169580,
+    "symbol": null,
+    "buyers": 1,
+    "buyers_without": 0
+   }
+  ]
+ }
+}

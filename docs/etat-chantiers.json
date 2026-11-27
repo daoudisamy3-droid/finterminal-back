@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 09:50 UTC",
-      "reveil_precedent": "D41 et F24 sont en ligne ; deux défauts sur les ventes de dirigeants ajoutés à la file",
-      "reveil_prochain": "Lire les déclarations d'origine des ventes vides de TTAN (D42).",
+      "mis_a_jour": "2026-11-27 10:15 UTC",
+      "reveil_precedent": "Les ventes vides de TTAN sont expliquées : déclarées ainsi à la source (D42-0)",
+      "reveil_prochain": "Retirer ces ventes vides et les compter à part (D42-1).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -386,10 +386,12 @@
     { "ref": "D40", "type": "dette", "titre": "La fiche dit « pas de réponse » au lieu de « historique trop court »", "etat": "LIVRÉ", "pr": "#593", "note": "La fiche ne présente plus un manque d'historique comme une panne." },
     { "ref": "F24", "type": "lot", "titre": "Front : la fiche synthèse dit « historique trop court »", "etat": "LIVRÉ", "pr": "front#165", "note": "La fiche dit « historique de cours trop court » au lieu d'un code." },
     { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "LIVRÉ", "pr": "#595", "note": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens." },
-    { "ref": "D42", "type": "dette", "titre": "Initiés : des ventes de 0 action affichées", "etat": "PRÊT", "pr": "—", "note": "Sur TTAN, 16 ventes vides sont comptées. D'abord lire les déclarations d'origine." },
+    { "ref": "D42-0", "type": "dette", "titre": "Initiés : d'où viennent les ventes de 0 action", "etat": "LIVRÉ", "pr": "#597", "note": "Les 16 ventes vides sont déclarées ainsi à la source." },
+    { "ref": "D42-1", "type": "dette", "titre": "Initiés : retirer les ventes de 0 action et les compter à part", "etat": "PRÊT", "pr": "—", "note": "Elles gonflent le nombre de ventes, pas les montants." },
     { "ref": "D43", "type": "dette", "titre": "Initiés : les mêmes ventes comptées sous deux noms", "etat": "PRÊT", "pr": "—", "note": "Sur TTAN, 6 millions de dollars semblent comptés deux fois. À vérifier à la source." }
   ],
   "journal": [
+    { "date": "2026-11-27 10:15 UTC", "etape": "Pilote local (Sonnet) : D42-0, les ventes vides de dirigeants", "resultat": "Les 16 ventes de 0 action sont déclarées ainsi à la source : à retirer de la liste et à compter à part.", "suite": "D42-1, puis D43." },
     { "date": "2026-11-27 09:50 UTC", "etape": "Pilote local (Sonnet) : la file est complétée", "resultat": "D41 et F24 en ligne. Deux défauts trouvés sur les ventes de dirigeants de TTAN.", "suite": "D42, puis D43." },
     { "date": "2026-11-27 09:26 UTC", "etape": "Pilote local (Sonnet) : les vérifications de GitHub repartent", "resultat": "Le test de crise (D41) et la phrase de la fiche (F24) ont passé toutes les vérifications.", "suite": "Compléter la file de chantiers." },
     { "date": "2026-11-27 07:40 UTC", "etape": "Pilote local (Sonnet) : D41, le test de résistance", "resultat": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens. Pas encore en ligne : GitHub ne lance plus les vérifications (paiement à régler).", "suite": "Relancer les vérifications." },

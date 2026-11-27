@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 22:49 UTC — pilote local (Sonnet) : D56, les jeux SEC déplacés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:33 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **Mesuré** : chaque jeu vit à une seule des deux racines ; colonnes identiques ; EOG 1 632 institutions au 2ᵉ trimestre contre 1 599 (servi).
+- **PR `#630`** : les deux adresses essayées ; seul un 404 aux deux fait reculer, tout autre échec arrête le passage.
+- **Production** : rien avant D57 pour les achats groupés ; le 13F suit au passage du 12/12.
+- **Suite** : D57.
+
 ## 2026-11-27 22:18 UTC — pilote local (Sonnet) : file complétée avec D56 et D57 (jeux SEC)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:14 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.

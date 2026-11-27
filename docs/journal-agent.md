@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 17:57 UTC — pilote local (Sonnet) : D52, les comptes d'exclusion
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:56 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **PR `#621`** : `/exclusions/sources` compte chaque liste sur SON dernier relevé. Test vu rouge (2 pour 1) puis vert ; 84 tests d'exclusion, suite complète à la CI.
+- **Suite** : après déploiement, `exclusions_sources` doit servir `un_sc.rows` 274 et `uk_fcdo.rows` égal au `rows_available` de la liste. Puis compléter la file : plus aucune ligne `PRÊT`.
+
 ## 2026-11-27 17:50 UTC — pilote local (Sonnet) : D51 vérifiée, file complétée avec D52 (comptes d'exclusion)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:42 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

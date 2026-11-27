@@ -746,6 +746,33 @@ def test_la_route_sources_sert_les_deux_dates_et_les_sources_ecartees(monkeypatc
     asyncio.run(engine.dispose())
 
 
+def test_la_route_sources_ne_compte_pas_un_ancien_releve_date_comme_une_autre_source(monkeypatch):
+    """D52 : `un_sc` annonçait 548 noms pour 274 servis, `uk_fcdo` 3 350 pour 1 684.
+
+    Un ancien relevé d'une source, daté du relevé COURANT d'une autre, était
+    compté en plus. Ici l'ancien relevé ONU porte la date du relevé KLP courant.
+    """
+    from fastapi.testclient import TestClient
+
+    engine, factory = _seeded(monkeypatch)
+    asyncio.run(
+        _ingest(
+            factory,
+            {S.BY_KEY["un_sc"].url: FakeResponse(_un_sc_xml("AL AKHTAR TRUST", "2026-11-07"))},
+            today=date(2026, 11, 8),
+        )
+    )
+    app = _app_on(factory, monkeypatch)
+    with TestClient(app) as client:
+        data = client.get("/api/v1/exclusions/sources").json()["data"]
+        liste = client.get("/api/v1/exclusions", params={"source": "un_sc"}).json()["data"]
+    par_source = {s["source"]: s for s in data["sources"]}
+    assert par_source["un_sc"]["snapshot_date"] == "2026-11-08"
+    assert par_source["un_sc"]["rows"] == liste["window"]["rows_available"] == 1
+    assert par_source["klp"]["rows"] == 2
+    asyncio.run(engine.dispose())
+
+
 def test_la_route_liste_fenetre_et_filtre_sur_l_instantane_courant(monkeypatch):
     from fastapi.testclient import TestClient
 

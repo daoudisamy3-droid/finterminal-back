@@ -661,6 +661,20 @@ def test_a_debt_free_issuer_gets_a_wacc_equal_to_its_cost_of_equity():
     assert out["weight_debt"] == 0.0
 
 
+def test_an_UNKNOWN_debt_is_not_a_zero_debt():
+    """D34 : une dette totale `null` (une jambe non étiquetée) n'est PAS une
+    dette nulle. Avant D34-1, `debt_value or 0.0` servait `ke` en WACC
+    `computed` avec `weight_debt: 0` — TMDX à 10,20 % malgré 13,8 M$
+    d'intérêts. Mesuré par D34-0 (`docs/phase0/wacc-dette-inconnue.md`) : la
+    moitié de ces émetteurs publient une dette sous un autre tag, et la règle
+    « zéro sans indice » en cachait encore 20,4 %. Règle R1 : `null`."""
+    out = dcf.wacc(0.09, 0.05, 0.21, equity_value=1000.0, debt_value=None)
+    assert out["value"] is None
+    assert out["missing_inputs"] == ["book_value_of_debt"]
+    assert out["weight_debt"] is None
+    assert out["weight_equity"] is None
+
+
 def test_a_missing_cost_of_debt_kills_the_wacc_only_when_there_IS_debt():
     """Et il le dit dans `missing_inputs` plutôt que de compter la dette à
     coût nul, ce qui abaisserait le WACC sans que rien ne le signale."""
@@ -2595,10 +2609,15 @@ def test_the_shape_version_is_BUMPED_because_the_payload_shape_CHANGED():
     une réponse SANS le bloc, indistinguable d'un émetteur sans écart. Et le
     numéro n'est pas un compteur local à une branche : `v4` était la valeur de
     `main` ET des quatre autres branches ouvertes le 2026-10-04.
+
+    `v6` (D34-1) : la forme ne change pas, le CONTENU si — un WACC servi
+    `computed` à poids de dette nul sur une dette inconnue devient `null`.
+    Sans bump, l'ancien chiffre resterait servi 15 minutes après le
+    déploiement, indistinguable du nouveau.
     """
-    assert dcf.DCF_SHAPE_VERSION == "v5"
-    assert cost_block("AAPL")["shape_version"] == "v5"
-    assert dcf_block("AAPL")["shape_version"] == "v5"
+    assert dcf.DCF_SHAPE_VERSION == "v6"
+    assert cost_block("AAPL")["shape_version"] == "v6"
+    assert dcf_block("AAPL")["shape_version"] == "v6"
 
 
 def test_every_roic_wacc_spread_figure_SERVED_has_its_MEASUREMENT():

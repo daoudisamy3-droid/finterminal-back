@@ -166,7 +166,14 @@ logger = logging.getLogger(__name__)
 # silencieuse de deux formes sous un seul nom. Git auto-fusionne la ligne de
 # valeur quand les deux côtés écrivent la même chaîne — c'est arrivé sur
 # `v2`, et seul le désaccord des commentaires l'a signalé.
-DCF_SHAPE_VERSION = "v5"
+#
+# `v6` (D34-1) : une dette totale INCONNUE ne vaut plus zéro dans le WACC. La
+# forme ne change pas ; le contenu, si : un WACC `computed` à poids de dette
+# nul devient `null` avec `book_value_of_debt` dans `missing_inputs` (D34-0 :
+# 3 979 émetteurs sur 5 906). Même raisonnement que `v4` : sans bump, un
+# payload chaud servirait l'ancien WACC pendant les 15 minutes du TTL.
+# Relu sur `main` le 2026-11-27 avant de le prendre : `v5`, aucune PR ouverte.
+DCF_SHAPE_VERSION = "v6"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -1107,16 +1114,21 @@ def wacc(
     supposer égale au nominal, ce qu'on ferait implicitement, est justement ce
     que fait la valeur comptable, en le disant.
 
-    Une société **sans dette publiée** n'est pas un cas d'échec : `D = 0`,
-    poids de la dette nul, `WACC = ke`. C'est ce que dit le bilan.
+    Une dette **publiée nulle** (`0.0`) n'est pas un cas d'échec : poids de la
+    dette nul, `WACC = ke`. Une dette **inconnue** (`None`) n'est pas une dette
+    nulle : `null` et `book_value_of_debt` dans `missing_inputs`. D34-0 a mesuré
+    3 979 émetteurs sur 5 906 servis à poids nul par l'ancien `or 0.0`, dont
+    2 022 publiant une dette sous un autre tag ; la règle « zéro sans indice »
+    en gardait 20,4 % à tort (docs/phase0/wacc-dette-inconnue.md).
     """
     formula = "E/(D+E)*ke + D/(D+E)*kd*(1-t)"
-    missing = [n for n, v in (("cost_of_equity", ke), ("market_value_of_equity", equity_value))
+    missing = [n for n, v in (("cost_of_equity", ke), ("market_value_of_equity", equity_value),
+                              ("book_value_of_debt", debt_value))
                if v is None]
     if missing:
         return term(None, reason=None, missing_inputs=missing, formula=formula,
                      weight_equity=None, weight_debt=None)
-    debt = debt_value or 0.0
+    debt = debt_value
     if debt > 0 and (kd is None or tax_rate is None):
         return term(
             None, reason=None, formula=formula, weight_equity=None, weight_debt=None,

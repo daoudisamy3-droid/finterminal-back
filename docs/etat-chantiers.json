@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 04:15 UTC",
-      "reveil_precedent": "AIXTRON vérifié en ligne ; file complétée avec D37",
-      "reveil_prochain": "D37-0 : mesurer la dette à moins d'un an manquante.",
+      "mis_a_jour": "2026-11-27 04:55 UTC",
+      "reveil_precedent": "File complétée : D38 (frais périmés à l'écran) et D39 (lignes sans indice)",
+      "reveil_prochain": "D38 : calculer les frais affichés dans la comparaison à l'ETF halal.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,8 +14,8 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -380,9 +380,12 @@
     { "ref": "D34", "type": "dette", "titre": "TransMedics : le coût du capital compte sa dette pour zéro", "etat": "LIVRÉ", "pr": "#582", "note": "Mesuré (D34-0, #581) sur 5 906 sociétés cotées : 3 979 avaient un coût du capital qui comptait pour zéro une dette qu'on n'a pas su lire, et la moitié publient pourtant une dette. Corrigé (D34-1) : le coût du capital affiche « — » avec la raison « dette non lue », au lieu d'un chiffre trop bas. À vérifier sur TransMedics après la mise en ligne." },
     { "ref": "D35", "type": "dette", "titre": "TransMedics : la dette à long terme n'est plus lue depuis 2023", "etat": "BLOQUÉ", "pr": "#583", "note": "Mesuré sur 307 sociétés qui publient leur dette à long terme en plusieurs morceaux sans le total : additionner les morceaux retrouve le chiffre de Yahoo 29 fois sur 37 (90 exigés), et compte deux fois la dette 25 fois sur 151 là où le total existe. Pour TransMedics la somme serait juste (502 M$), mais la règle ne tient pas en général : rien de changé, les ratios restent « — » plutôt que faux." },
     { "ref": "D36", "type": "dette", "titre": "AIXTRON : une volatilité de long terme absurde (160 412 %) au portefeuille", "etat": "LIVRÉ", "pr": "#586", "note": "Mesuré (D36-0, #585) sur 21 titres puis corrigé (D36-1) : quand un choc mettrait plus longtemps à s'estomper que toute l'histoire regardée, la ligne affiche « — » avec la raison. AIXTRON n'affiche plus 160 412 %. Vérifié en ligne le 27/11 à 04:12 UTC." },
-    { "ref": "D37", "type": "dette", "titre": "La rentabilité du capital investi manque sur 5 sociétés suivies", "etat": "PRÊT", "pr": "", "note": "Sur 11 sociétés (portefeuille et liste suivie), AIXTRON, Navan, Monolithic Power, Kirby et Ardelyx n'affichent pas ce chiffre : la dette à moins d'un an n'est pas trouvée. D37-0 mesure d'abord s'il existe une preuve publiée de son montant, sans jamais la supposer nulle." }
+    { "ref": "D37", "type": "dette", "titre": "La rentabilité du capital investi manque sur 5 sociétés suivies", "etat": "BLOQUÉ", "pr": "#588", "note": "Mesuré (D37-0) sur 3 143 sociétés qui ne publient pas leur dette à moins d'un an : quatre façons de la retrouver ailleurs dans leurs comptes ont été testées, aucune ne tombe juste assez souvent (au mieux 3 fois sur 4, 9 sur 10 exigés). Un zéro publié ne prouve rien : chez Qualcomm, il cache 1,99 milliard de dollars. Le chiffre reste « — » plutôt que faux." },
+    { "ref": "D38", "type": "dette", "titre": "Comparaison à l'ETF halal : des frais écrits en dur et périmés", "etat": "PRÊT", "pr": null, "note": "La réserve affichée dit 11,99 € de frais sur 327,94 € achetés (3,66 %) ; le portefeuille en est à 13,99 € sur 419,38 € (3,33 %). Ces trois nombres doivent être calculés, ou retirés." },
+    { "ref": "D39", "type": "dette", "titre": "Trois lignes détenues sur six sans indice de comparaison", "etat": "PRÊT", "pr": null, "note": "TransMedics, ServiceTitan et la ligne AIXTRON de Francfort n'ont aucun indice dans « Mes titres face aux indices et matières », alors que la fiche de TransMedics les compare déjà au S&P 500." }
   ],
   "journal": [
+    { "date": "2026-11-27 04:55 UTC", "etape": "Pilote local (Sonnet) : la file complétée, des frais périmés à l'écran", "resultat": "Plus aucune ligne prête. Ajoutés : la comparaison à l'ETF halal affiche des frais figés depuis août, et trois de tes six lignes n'ont aucun indice de comparaison.", "suite": "D38, corriger les frais affichés." },
     { "date": "2026-11-27 04:15 UTC", "etape": "Pilote local (Sonnet) : la file complétée, la rentabilité du capital manquante", "resultat": "Correction AIXTRON vérifiée en ligne. Plus aucune ligne prête : ajouté la rentabilité du capital investi, absente sur 5 des 11 sociétés suivies.", "suite": "D37-0, la mesure, en Opus. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 04:00 UTC", "etape": "Pilote local (Sonnet) : D36-1, le chiffre absurde d'AIXTRON", "resultat": "Corrigé : quand le calcul de risque n'est pas fiable, la ligne AIXTRON affiche « — » au lieu de 160 412 %.", "suite": "Vérifier en ligne, puis compléter la file : plus aucune ligne prête." },
     { "date": "2026-11-27 03:45 UTC", "etape": "Pilote local (Opus) : D36-0, quand la volatilité d'AIXTRON cesse d'être fiable", "resultat": "Règle trouvée et vérifiée sur 90 calculs : elle écarte AIXTRON (160 412 %) et garde les 85 autres, tous cohérents avec la volatilité observée. La prévision à un jour d'AIXTRON (75 %) n'est pas fiable non plus : elle partira avec.", "suite": "D36-1, le code." },

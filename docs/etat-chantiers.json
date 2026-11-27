@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 16:25 UTC",
-      "reveil_precedent": "Inflation zone euro vérifiée en ligne (D49) ; aucun nouveau défaut trouvé",
-      "reveil_prochain": "Après samedi 28/11 05:00 UTC : si les sections des rapports annuels sont arrivées, coder leur affichage.",
+      "mis_a_jour": "2026-11-27 16:40 UTC",
+      "reveil_precedent": "File complétée : D50, la séance de référence affichée en valorisation peut être un jour sans bourse",
+      "reveil_prochain": "D50 : dater la valorisation de la vraie dernière séance de bourse.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -403,9 +403,11 @@
     { "ref": "D47-1", "type": "dette", "titre": "Autre papier que l'action : la règle réécrite, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#609", "note": "Refusée : les certificats de dépôt d'actions de préférence sont désormais tous trouvés (70 sur 70 au trimestre qui avait refusé D47-0), mais sur un trimestre jamais lu la règle écarte à tort les parts d'un fonds qui s'appelle « PGIM High Yield Bond Fund » (le mot « bond » de son nom). Rien ne change en production." },
     { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "LIVRÉ", "pr": "#611", "note": "Acceptée : sur un trimestre jamais lu (fin 2024), 66 achats écartés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, et aucun oublié. Le fonds « PGIM High Yield Bond Fund » retrouve ses parts. Codée ; rien ne change à l'écran avant le recalcul des achats d'initiés en production." },
     { "ref": "D48", "type": "dette", "titre": "Fonds islamiques : SPUS, HLAL et UMMA ne sont plus lus", "etat": "LIVRÉ", "pr": "#612", "note": "La SEC range les dépôts de plusieurs dizaines de fonds ensemble : ceux de SPUS, HLAL et UMMA étaient passés trop loin dans la liste. Chaque fonds est maintenant cherché par son propre numéro." },
-    { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "LIVRÉ", "pr": "#614", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." }
+    { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "LIVRÉ", "pr": "#614", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." },
+    { "ref": "D50", "type": "dette", "titre": "Valorisation : la « séance de référence » affichée peut être un jour sans bourse", "etat": "PRÊT", "pr": "—", "note": "Le 27/11, la page Valorisation annonce une séance de référence au 26/11, jour férié à New York." }
   ],
   "journal": [
+    { "date": "2026-11-27 16:40 UTC", "etape": "Pilote local (Sonnet) : file complétée, D50 (séance de référence)", "resultat": "Trouvé : la valorisation annonce comme séance de référence le 26/11, jour férié à New York.", "suite": "D50 : dater la valorisation de la vraie dernière séance de bourse." },
     { "date": "2026-11-27 16:25 UTC", "etape": "Pilote local (Sonnet) : D49 vérifiée, file en attente des données", "resultat": "En ligne, l'inflation zone euro affiche +1,9 point et plus de +90 %. Aucune ligne n'est prête à coder.", "suite": "Les affichages en attente se débloquent à mesure que leurs données arrivent, à partir du samedi 28/11." },
     { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : D49, inflation zone euro", "resultat": "La hausse de l'inflation sur un an se lit en points (+1,90) et non plus +90 %.", "suite": "Vérifier en ligne après la mise en production." },
     { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : file complétée, D49 (inflation zone euro)", "resultat": "Les six fonds islamiques répondent en ligne. Trouvé : la page Macro annonce l'inflation zone euro en hausse de 90 % sur un an, pour 1,9 point réel.", "suite": "Corriger l'affichage de l'inflation zone euro." },

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 16:40 UTC — pilote local (Sonnet) : file complétée, D50 (séance de référence) PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:33 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).
+- **Trouvé** : **D50**, `ticker_equity_valuation("EOG")` et `ticker_cost_of_capital("TMDX")` servent `as_of_session` 2026-11-26 (Thanksgiving) ; l'écran l'affiche « séance de référence ». Rien dans `app/`.
+- **Regardé sans défaut** : watchlist et métriques, secteurs, baisses du jour, dividendes, ratios `NVO`, short et risque `CRWD`, portefeuille et risque. `universe_b3_listed` périmée : D27, à revoir après le 01/12.
+- **Suite** : D50, test d'abord.
+
 ## 2026-11-27 16:25 UTC — pilote local (Sonnet) : D49 vérifiée en ligne, aucune ligne `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:21 UTC. Aucun ticket `arbitrage`, aucune PR ouverte (back et front).

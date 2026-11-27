@@ -954,7 +954,8 @@ def test_the_cone_key_and_the_garch_key_can_never_COLLIDE():
     from app.services.risk import TICKER_VOLATILITY_SHAPE_VERSION
 
     assert cones.CONE_SHAPE_VERSION == "v1"
-    assert TICKER_VOLATILITY_SHAPE_VERSION == "v2"
+    # v3 : D36-1 (garde du GARCH) ; les cônes, sans GARCH, restent en v1.
+    assert TICKER_VOLATILITY_SHAPE_VERSION == "v3"
 
 
 def test_the_cone_key_rotates_on_the_symbol_and_on_the_session():

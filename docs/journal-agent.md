@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 04:00 UTC — pilote local (Sonnet) : D36-1, la garde de demi-vie codée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:47 UTC. `#585` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Codé** : `passes_parameter_guards(omega, alpha, beta, n)` refuse `alpha + beta > 0,5^(1/n)` ; tout le bloc part en `degenerate_fit`. Clés de cache `v10` / `v3`. Tests rouges d'abord, dont le gel de D36-0.
+- **Relu au MCP avant fusion** : `portfolio_risk` (`v9`) sert encore 160 412 % sur `AIXA` et `AIXA.DE`.
+- **Obstacle** : la suite complète s'est figée à 34 % après 10 min sur ce poste (arrêtée) ; 234 tests des zones touchées passent, la CI fait foi.
+- **À vérifier après déploiement** : `portfolio_risk` → `v10`, `garch.AIXA.degraded_reason: degenerate_fit`.
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file.
+
 ## 2026-11-27 03:45 UTC — pilote local (Opus) : D36-0, la garde de persistance GARCH
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:28 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D36 en tête.

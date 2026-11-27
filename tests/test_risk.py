@@ -42,6 +42,10 @@ from app.services.risk import (
 from tests.conftest import FakeCache
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "risk"
+D36_FROZEN = (
+    Path(__file__).resolve().parent.parent
+    / "docs" / "phase0" / "garch-persistance-brut.json"
+)
 _NY = ZoneInfo("America/New_York")
 
 
@@ -339,12 +343,45 @@ def test_garch_is_null_below_min_sessions():
 
 def test_parameter_guards_reject_the_measured_degenerate_fit():
     """Les valeurs sont celles mesurées en Phase 0 §4.5, flag de convergence à 0."""
-    assert passes_parameter_guards(0.00752, 7.674253987032144e-10, 1.0) is False
-    assert passes_parameter_guards(0.02843, 0.0, 1.0) is False  # α nul
-    assert passes_parameter_guards(0.0, 0.05, 0.90) is False  # ω nul
-    assert passes_parameter_guards(0.04, 0.05, 0.96) is False  # α+β = 1,01
-    assert passes_parameter_guards(0.05, 0.05, 0.94) is True  # α+β = 0,99 < 1
-    assert passes_parameter_guards(0.039235, 0.042077, 0.948446) is True
+    n = 1254
+    assert passes_parameter_guards(0.00752, 7.674253987032144e-10, 1.0, n) is False
+    assert passes_parameter_guards(0.02843, 0.0, 1.0, n) is False  # α nul
+    assert passes_parameter_guards(0.0, 0.05, 0.90, n) is False  # ω nul
+    assert passes_parameter_guards(0.04, 0.05, 0.96, n) is False  # α+β = 1,01
+    assert passes_parameter_guards(0.05, 0.05, 0.94, n) is True  # α+β = 0,99 < 1
+    assert passes_parameter_guards(0.039235, 0.042077, 0.948446, n) is True
+
+
+def test_parameter_guards_reject_a_half_life_longer_than_the_sample():
+    """D36-0 : `α+β > 0,5^(1/n)`, soit 0,999447 à n = 1 254."""
+    # AIXA en USD, servi en production : α+β = 0,999999999904, « long terme » 160 412 %.
+    assert passes_parameter_guards(0.001, 0.006739, 0.993261 - 1e-10, 1273) is False
+    assert passes_parameter_guards(0.01, 0.05, 0.9494, 1254) is True  # 0,9994
+    assert passes_parameter_guards(0.01, 0.05, 0.9495, 1254) is False  # 0,9995
+    # La borne dépend de la fenêtre : la même persistance passe sur une plus longue.
+    assert passes_parameter_guards(0.01, 0.05, 0.9495, 2000) is True
+
+
+@pytest.mark.parametrize(
+    "symbol, currency, reason",
+    [("AIXA.DE", "EUR", "degenerate_fit"), ("EOG", "USD", None)],
+)
+def test_garch_on_the_frozen_d36_series(symbol, currency, reason):
+    """Gel D36-0 : AIXA en USD collé à sa borne, EOG (0,9892) gardée."""
+    frozen = json.loads(D36_FROZEN.read_text(encoding="utf-8"))
+    closes = {
+        date.fromisoformat(d): c
+        for d, c in frozen["series"][symbol]["closes"].items()
+    }
+    usd, _ = convert_to_usd(closes, currency, frozen["eurusd_ecb"])
+    returns = simple_returns(usd)
+
+    fitted = fit_garch([returns[d] for d in sorted(returns)])
+
+    assert fitted["degraded_reason"] == reason
+    if reason:
+        # Le bloc entier : ni long terme, ni prévision à un jour (C4 de D36-0).
+        assert fitted == {"degraded_reason": reason}
 
 
 def test_unconditional_volatility_stays_finite_under_the_persistence_guard():

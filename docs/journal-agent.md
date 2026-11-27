@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 01:00 UTC — pilote local (Opus) : D32-0, les bases « moyenne diluée »
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D32 (aucune `F…`).
+- **Mesuré** (protocole `b9230b4` avant lecture, `#577`) : 869 émetteurs capitalisés sur la moyenne diluée ; panel de 122 : **36 bases fausses (29,5 %)** à ±10 % de Yahoo, 19 au-delà de 20 %.
+- **Gardes** : G1 (trimestre suivant) 66,7 % des fausses refusées pour 80 % exigés (8,1 % de justes, 87 % de refus fondés) ; G2 refuse `TTAN`, juste ; G3 10,5 % de justes. `NAVN` refusé par les trois. Aucune retenue : D32 `BLOQUÉ`, rien dans `app/`.
+- **Manques nommés** : plusieurs classes (même base partielle au trimestre : `BHM`, `EE`, `HIT`, `MRVI`) ; dérive depuis la clôture (`AMP`, `MTB`, `VLO`) ; 8 refus à tort sur 20 par un fractionnement entre 10-K et 10-Q (`CRWD`, `DD`).
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file ; les six fronts dès que leur jeu est écrit.
+
 ## 2026-11-27 00:20 UTC — pilote local (Sonnet) : la file complétée, D32 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

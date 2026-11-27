@@ -96,3 +96,77 @@ Réseau : SEC (`company_tickers.json`) sous le User-Agent du poste, lu dans
 l'environnement et jamais imprimé ; Yahoo pour les cours, les
 fractionnements et les `marketCap`. Erreur réseau persistante sur la SEC
 après deux reprises : sortie 3, rien d'écrit.
+
+## Résultats (lus le 2026-11-27 vers 00:50 UTC, 521 s)
+
+Protocole et sonde poussés avant la lecture (`b9230b4`). Périmètre approché :
+6 965 symboles, 0 illisible. **Population : 869 émetteurs** dont la
+capitalisation repose sur la moyenne diluée. 52 n'ont aucun trimestre après
+l'exercice servi (G1 muette), 17 aucun exercice précédent (G2 muette).
+Refusés sur la population : G1 217, G2 110, G3 249.
+
+Panel P : 122 lignes (une sur 7, plus `NAVN` et `TTAN`), **122 lisibles,
+36 bases fausses (29,5 %)**, dont 19 hors de [0,8 ; 1,2]. Panel R : 150
+lignes refusées hors de P (une sur 1 parmi 214 candidates ; 6 illisibles :
+quatre fonds de devises `FX*`, `HGIT` et `FGRS` sans cours).
+
+**K0 passe** (36 fausses ≥ 5).
+
+| garde | fausses refusées (P) | justes refusées (P) | `NAVN` | `TTAN` | refus fondés (P ∪ R) | K1 | K2 | K3 |
+|---|---|---|---|---|---|---|---|---|
+| G1 trimestre suivant | 24/36 = **66,7 %** | 7/86 = 8,1 % | refusé | épargné | 138/158 = 87,3 % | **non** | oui | oui |
+| G2 saut > 1,25 | 14/36 = 38,9 % | 2/86 = 2,3 % | refusé | **refusé** | 58/76 = 76,3 % | non | **non** | oui |
+| G3 l'une ou l'autre | 26/36 = 72,2 % | 9/86 = **10,5 %** | refusé | **refusé** | 143/179 = 79,9 % | non | non | oui |
+
+**Aucune garde ne tient K1, K2 et K3 : aucune n'est retenue, rien dans
+`app/`.** `TTAN` montre pourquoi G2 ne peut pas servir seule : sa moyenne
+a doublé en un an (2,19) et elle est pourtant juste, parce que l'introduction
+date du début de l'exercice.
+
+### Ce que G1 manque, ligne par ligne (P)
+
+Observation, pas une règle :
+
+- **la dérive depuis la clôture** (rachats après le dernier trimestre) :
+  `AMP` 1,131, `MAX` 1,150, `MTB` 1,107, `TFX` 1,128, `VLO` 1,108 — le
+  trimestre est encore dans la bande, le cours d'aujourd'hui non ;
+- **une seule classe comptée, au trimestre comme à l'année** : `BHM` 0,289,
+  `EE` 0,271, `HIT` 0,725, `MRVI` 0,555, et `TCRX` 1,915 dans l'autre sens.
+  Les deux moyennes des comptes portent la même base partielle : aucune
+  grandeur de cette famille ne peut les départager, il faudrait le nombre
+  d'actions par classe de la page de garde, que l'archive ne porte pas ;
+- **aucun trimestre postérieur** : `ENDI` (dernier exercice 2023, 0,850),
+  `RTON` (2023, 103,96).
+
+### Ce que G1 refuse à tort (P ∪ R : 20 lignes justes)
+
+- **un fractionnement entre le 10-K et le 10-Q** : 8 sur 20 (`DD`, `HBIA`,
+  `BKNG`, `CRWD`, `CVNA`, `MYPS`, `NRDY`, `ATRO`). La garde compare deux
+  nombres déposés dans deux bases différentes ; la base servie, elle, est
+  corrigée du fractionnement et tombe juste (`CRWD` 0,973 après son
+  fractionnement par 4) ;
+- **une erreur d'échelle du trimestre** : `KFFB` (rapport 0,001) ;
+- **un trimestre juste au bord** : `EVC` 0,871, `LEU` 0,889, `SSP` 0,897,
+  `DBI` 0,878 ; et des écarts plus larges sans cause lue (`TKO` 2,616,
+  `DSP` 3,156, `GLXY` 1,433, `BAND`, `ECHO`, `PGY`, `PRLD`).
+
+Corriger G1 des fractionnements après lecture serait régler la règle sur le
+résultat : non fait. Même corrigée, elle ne verrait ni la famille « une
+seule classe » ni la dérive depuis la clôture, qui font 10 des 12 manques.
+
+### Constat hors du critère
+
+**Trois bases sur dix** de cette population sont à plus de 10 % du nombre
+d'actions du jour, **une sur six à plus de 20 %**. Le défaut de `NAVN` n'est
+pas un cas isolé de l'introduction en bourse : il touche toute base
+« moyenne diluée » d'un émetteur à plusieurs classes, ou dont le capital a
+beaucoup bougé depuis la clôture. Le nombre de clôture n'a pas été mesuré
+ici ; il ne l'a pas été non plus par D31-0.
+
+### Décision
+
+D32 passe **`BLOQUÉ` — non servable sur mesure**. **Rouvrir seulement si**
+une garde écrite d'avance — G1 comparée dans la même base de fractionnement,
+plus une grandeur qui voit les classes d'actions (le nombre par classe de la
+page de garde, lu dans le dépôt lui-même et non dans l'archive) — passe K1 à
+K3 sur un panel NEUF (même tirage, décalé d'un rang).

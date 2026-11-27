@@ -53,8 +53,9 @@ de dire lequel il sert.
 
 ## Trois asymétries, toutes en faveur du benchmark, toutes dites
 
-1. **Le benchmark ne paie aucun frais.** Le portefeuille en a payé 11,99 € sur
-   327,94 € achetés bruts (3,66 %). Un DCA réel sur ETF paierait les siens.
+1. **Le benchmark ne paie aucun frais.** Le portefeuille paie les siens, et la
+   phrase servie les chiffre avec les totaux de `/summary`. Un DCA réel sur ETF
+   paierait aussi les siens.
 2. **Ses distributions sont réinvesties BRUTES**, quand celles du portefeuille
    sont encaissées NETTES de retenue à la source (AIXA à 73,2 % du brut).
 3. **La simulation suppose que les flux auraient été identiques.** C'est une
@@ -125,9 +126,6 @@ REASON_MISSING_QUOTE = "missing_quote_on_cash_flow_date"
 REASON_NO_FX = "no_fx_on_cash_flow_date"
 
 CAVEATS: tuple[str, ...] = (
-    "Le benchmark ne paie AUCUN frais de courtage ; le portefeuille en a payé "
-    "11,99 € sur 327,94 € achetés bruts (3,66 %). Un DCA réel sur ETF paierait "
-    "les siens.",
     "Les distributions du benchmark sont réinvesties BRUTES ; celles du "
     "portefeuille sont encaissées NETTES de retenue à la source.",
     "La simulation suppose que les mêmes montants auraient été versés aux mêmes "
@@ -135,6 +133,34 @@ CAVEATS: tuple[str, ...] = (
     "Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie "
     "des deux côtés. À lire avec `xirr_window_days`.",
 )
+
+
+def _fr(value: float) -> str:
+    return f"{value:,.2f}".replace(",", " ").replace(".", ",")
+
+
+def fee_caveat(
+    fees_eur: float | None,
+    gross_invested_eur: float | None,
+    fees_pct_of_gross: float | None,
+) -> str:
+    """La réserve sur les frais, chiffrée par les totaux de `/summary`.
+
+    Écrite en dur, elle annonçait encore 11,99 € sur 327,94 € (3,66 %) quand le
+    compte était à 13,99 € sur 419,38 € (3,33 %), mesuré le 2026-11-27. Un total
+    inconnu retire les chiffres, jamais la réserve.
+    """
+    paid = "le portefeuille, lui, paie les siens"
+    if None not in (fees_eur, gross_invested_eur, fees_pct_of_gross):
+        paid = (
+            f"le portefeuille en a payé {_fr(fees_eur)} € sur "
+            f"{_fr(gross_invested_eur)} € achetés bruts "
+            f"({_fr(fees_pct_of_gross * 100)} %)"
+        )
+    return (
+        f"Le benchmark ne paie AUCUN frais de courtage ; {paid}. Un DCA réel "
+        "sur ETF paierait aussi les siens."
+    )
 
 
 def _close_at(
@@ -251,6 +277,9 @@ def compare(
     valuation_date: date,
     amounts_without_net_cash_flow: int | None = None,
     calendar: Sequence[date] | None = None,
+    fees_eur: float | None = None,
+    gross_invested_eur: float | None = None,
+    fees_pct_of_gross: float | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
 
@@ -366,7 +395,10 @@ def compare(
             and simulated["final_value_eur"] is not None
             else None
         ),
-        "caveats": list(CAVEATS),
+        "caveats": [
+            fee_caveat(fees_eur, gross_invested_eur, fees_pct_of_gross),
+            *CAVEATS,
+        ],
     }
 
 

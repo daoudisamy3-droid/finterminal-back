@@ -917,6 +917,10 @@ class PortfolioService:
             name=PORTFOLIO_BENCHMARK["name"],
             valuation_date=priced_day,
             calendar=calendar,
+            # Les totaux de `/summary`, jamais un second calcul des frais.
+            fees_eur=summary["totals"]["fees_eur"],
+            gross_invested_eur=summary["totals"]["gross_invested_eur"],
+            fees_pct_of_gross=summary["totals"]["fees_pct_of_gross_invested"],
         )
         # Même nom de champ que `/summary`, `/risk` et `/history` : la source
         # du change se nomme partout pareil, sinon la comparer d'un endpoint à

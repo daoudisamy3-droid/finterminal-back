@@ -1,0 +1,10 @@
+{
+  "lu_au_mcp": "2026-11-27T05:12Z",
+  "portfolio_summary.totals": {
+    "fees_eur": 13.98582291481804,
+    "gross_invested_eur": 419.3795518470323,
+    "fees_pct_of_gross_invested": 0.03334884319757997,
+    "orders": 19
+  },
+  "portfolio_benchmark.caveats[0]": "Le benchmark ne paie AUCUN frais de courtage ; le portefeuille en a payé 11,99 € sur 327,94 € achetés bruts (3,66 %). Un DCA réel sur ETF paierait les siens."
+}

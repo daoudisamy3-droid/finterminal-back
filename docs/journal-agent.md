@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 05:20 UTC — pilote local (Sonnet) : D38, les frais face à l'ETF halal
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:06 UTC. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `F…` `PRÊT` : D38 en tête.
+- **`#588` fermée** : doublon, tout son contenu est sur `main` par `#589` (`dirty`).
+- **Mesuré** au MCP : phrase à 11,99 € / 327,94 € / 3,66 %, comptes à 13,99 € / 419,38 € / 3,33 %.
+- **Livré** (`#590`) : les trois nombres viennent de `summary["totals"]` ; inconnus, la réserve reste sans chiffres. 465 tests du portefeuille passés, la CI fait foi.
+- **À vérifier après déploiement** : `portfolio_benchmark.caveats[0]`.
+- **Suite** : D39.
+
 ## 2026-11-27 04:55 UTC — pilote local (Sonnet) : la file complétée (D38, D39)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:54 UTC. `#588` (D37-0) ouverte et verte, laissée au pilote ; aucun ticket `arbitrage`, aucune PR front, aucune ligne `PRÊT`. Branche partie de celle de `#588`.

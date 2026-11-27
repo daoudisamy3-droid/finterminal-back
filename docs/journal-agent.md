@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 21:45 UTC — pilote local (Sonnet) : file complétée avec D55 (PIB zone euro)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:39 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Plus aucune ligne `PRÊT`.
+- **Trouvé** : **D55**, `macro_eu_dashboard` sert `gdp_eur` au 1ᵉʳ trimestre 2026 (0,49 %) ; la BCE publie le 3ᵉ (1,30 %) sous la zone `I10` (21 pays), on lit `I9`. Le chômage lit la même ancienne zone.
+- **Relevé** (`health`) : `fails_to_deliver`, `proxy_contests` : passages des 25 et 26/11 non observés, aucune ligne (services à créer) ; `exclusions` en échec le 21/11 (déjà connu, D10), prochain passage le 28/11 04:00 UTC.
+- **Suite** : D55, mesure puis code. D54-1 lundi, pendant la séance de Francfort.
+
 ## 2026-11-27 21:15 UTC — pilote local (Opus) : D54-0, la cause de la courbe arrêtée au 25/11
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:36 UTC, rafraîchi à 20:54. Aucune PR ouverte (back et front), aucun ticket ouvert.

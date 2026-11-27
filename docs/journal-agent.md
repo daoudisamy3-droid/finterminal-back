@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 00:52 UTC — pilote local (Sonnet) : la file complétée, D33 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:51 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Ajouté** : **D33** — `EOG` et `KEX` : Altman `null` sur `liabilities[2025]` (relu au MCP). Mesure d'abord, puis question à Daoudi : le refus de reconstruire le total est écrit.
+- **Relevé** (`health`) : six jeux en `no_rows` (`presented_statements`, `fails_to_deliver`, `proxy_contests`, `foreign_reports`, `revenue_segments`, `tenk_sections`), aucun `last_run` : six affichages attendent leurs services cron.
+- **Relevé** (`portfolio_summary`) : dividende `RIO` détaché le 14/08 (1,14 USD brut) sans transaction saisie.
+- **Suite** : D33-0 ; les fronts R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.
+
 ## 2026-11-27 01:00 UTC — pilote local (Opus) : D32-0, les bases « moyenne diluée »
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:25 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D32 (aucune `F…`).

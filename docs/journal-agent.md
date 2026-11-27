@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 02:40 UTC — pilote local (Opus) : D34-1, la dette inconnue ne vaut plus zéro
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:14 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D34 en tête.
+- **Codé** (règle R1 de D34-0) : `wacc()` ajoute `book_value_of_debt` à `missing_inputs` quand la dette totale est `null` ; une dette publiée nulle (`0.0`) garde `WACC = ke`. Test rouge d'abord, puis vert.
+- **Le test épinglé `weight_debt == 0.0` n'a pas eu à changer** : il porte une dette nulle PUBLIÉE, que R1 garde. Écart ROIC − WACC et DCF : déjà `null` sans dette totale (ROIC et valeur d'entreprise exigent les deux jambes), rien à coder.
+- **`DCF_SHAPE_VERSION` `v6`** : forme inchangée, contenu changé (précédent `v4`), sinon 15 min d'ancien WACC servi.
+- **À vérifier après déploiement** : `ticker_cost_of_capital("TMDX")` → `wacc.value` `null`, `missing_inputs: ["book_value_of_debt"]`.
+- **Suite** : D35-0 (la dette long terme de `TMDX` sous `ConvertibleDebtNoncurrent` / `OtherLongTermDebtNoncurrent`).
+
 ## 2026-11-27 02:10 UTC — pilote local (Opus) : D34-0, la dette inconnue dans le WACC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:45 UTC. `#580` fusionnée (elle portait `#579`, fermée sans fusion : D33 bien `BLOQUÉ` sur `main`). Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT`.

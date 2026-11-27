@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 16:10 UTC",
-      "reveil_precedent": "Inflation zone euro : la hausse sur un an se lit en points (D49)",
-      "reveil_prochain": "Vérifier en ligne, puis compléter la file des chantiers.",
+      "mis_a_jour": "2026-11-27 16:25 UTC",
+      "reveil_precedent": "Inflation zone euro vérifiée en ligne (D49) ; aucun nouveau défaut trouvé",
+      "reveil_prochain": "Après samedi 28/11 05:00 UTC : si les sections des rapports annuels sont arrivées, coder leur affichage.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -406,6 +406,7 @@
     { "ref": "D49", "type": "dette", "titre": "Inflation zone euro : la hausse sur un an est affichée à +90 % au lieu de +1,9 point", "etat": "LIVRÉ", "pr": "#614", "note": "L'inflation est déjà un pourcentage ; son évolution doit se lire en points, pas en pourcentage du pourcentage." }
   ],
   "journal": [
+    { "date": "2026-11-27 16:25 UTC", "etape": "Pilote local (Sonnet) : D49 vérifiée, file en attente des données", "resultat": "En ligne, l'inflation zone euro affiche +1,9 point et plus de +90 %. Aucune ligne n'est prête à coder.", "suite": "Les affichages en attente se débloquent à mesure que leurs données arrivent, à partir du samedi 28/11." },
     { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : D49, inflation zone euro", "resultat": "La hausse de l'inflation sur un an se lit en points (+1,90) et non plus +90 %.", "suite": "Vérifier en ligne après la mise en production." },
     { "date": "2026-11-27 16:10 UTC", "etape": "Pilote local (Sonnet) : file complétée, D49 (inflation zone euro)", "resultat": "Les six fonds islamiques répondent en ligne. Trouvé : la page Macro annonce l'inflation zone euro en hausse de 90 % sur un an, pour 1,9 point réel.", "suite": "Corriger l'affichage de l'inflation zone euro." },
     { "date": "2026-11-27 16:00 UTC", "etape": "Pilote local (Sonnet) : D48, fonds islamiques", "resultat": "SPUS, HLAL et UMMA sont de nouveau lus : six fonds sur sept répondent au lieu de trois.", "suite": "Vérifier en ligne après la mise en production." },

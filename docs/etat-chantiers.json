@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 15:20 UTC",
-      "reveil_precedent": "Les actions de préférence comptées comme des achats de l'action (D47-1) : la règle réécrite les trouve toutes, mais prend les parts d'un fonds nommé « … Bond Fund » pour une obligation ; refusée",
-      "reveil_prochain": "D47-2 : un libellé qui n'est que le nom de la société reste l'action, jugée sur un trimestre jamais lu.",
+      "mis_a_jour": "2026-11-27 15:45 UTC",
+      "reveil_precedent": "Les actions de préférence et obligations comptées comme des achats de l'action (D47-2) : la règle tient sur un trimestre jamais lu, 66 achats écartés, aucun à tort ; codée",
+      "reveil_prochain": "Plus aucune ligne prête : compléter la file depuis « Reste à faire ».",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -398,12 +398,13 @@
     { "ref": "D46", "type": "dette", "titre": "Achats groupés : un montant total écrit à la place du prix par action", "etat": "LIVRÉ", "pr": "#607", "note": "Découpée le 2026-11-27 en D46-0 (mesure) et D46-1 (la règle), livrées toutes deux." },
     { "ref": "D46-0", "type": "dette", "titre": "Prix par action aberrants : la mesure", "etat": "LIVRÉ", "pr": "#606", "note": "La première règle essayée est refusée : elle corrige Mainz Biomed (258,8 milliards de dollars servis → 1 million), mais rate REEMF et prendrait pour aberrants deux vrais prix d'actions de préférence." },
     { "ref": "D46-1", "type": "dette", "titre": "Prix par action aberrants : la règle, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#607", "note": "Un prix plus de 100 fois au-dessus des autres prix du même titre, ou un montant au-delà de 100 milliards de dollars, ne compte plus dans la valeur. Deux trimestres non lus : 6 lignes écartées, 6 erreurs de saisie, aucun vrai prix. REEMF et Mainz Biomed corrigés. Visible après la relance de l'étape des achats groupés en production." },
-    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence et les obligations mêlées à l'action ordinaire", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-27 en D47-0 (mesure) et D47-1 (la règle réécrite)." },
+    { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence et les obligations mêlées à l'action ordinaire", "etat": "LIVRÉ", "pr": "#610", "note": "Livrée par D47-2 : un achat d'actions de préférence, d'obligations ou de bons ne compte plus comme un achat de l'action. Visible après le recalcul des achats d'initiés en production." },
     { "ref": "D47-0", "type": "dette", "titre": "Autre papier que l'action : la mesure", "etat": "LIVRÉ", "pr": "#608", "note": "La première règle est refusée : sur un trimestre non lu elle écarte 60 achats (500,8 millions de dollars), tous des actions de préférence, mais en rate 10 sur 70, des certificats de dépôt d'actions de préférence dont le libellé ne le dit pas (85,7 % pour 90 % exigés). Rien ne change en production." },
     { "ref": "D47-1", "type": "dette", "titre": "Autre papier que l'action : la règle réécrite, jugée sur un trimestre non lu", "etat": "LIVRÉ", "pr": "#609", "note": "Refusée : les certificats de dépôt d'actions de préférence sont désormais tous trouvés (70 sur 70 au trimestre qui avait refusé D47-0), mais sur un trimestre jamais lu la règle écarte à tort les parts d'un fonds qui s'appelle « PGIM High Yield Bond Fund » (le mot « bond » de son nom). Rien ne change en production." },
-    { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "PRÊT", "pr": "—", "note": "La règle de D47-1, plus : un libellé dont tous les mots sont dans le nom de la société désigne ses propres parts. Jugée sur 2024q4, jamais lu." }
+    { "ref": "D47-2", "type": "dette", "titre": "Autre papier que l'action : un libellé qui n'est que le nom de la société reste l'action", "etat": "LIVRÉ", "pr": "#610", "note": "Acceptée : sur un trimestre jamais lu (fin 2024), 66 achats écartés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, et aucun oublié. Le fonds « PGIM High Yield Bond Fund » retrouve ses parts. Codée ; rien ne change à l'écran avant le recalcul des achats d'initiés en production." }
   ],
   "journal": [
+    { "date": "2026-11-27 15:45 UTC", "etape": "Pilote local (Opus) : D47-2, les achats d'un autre papier que l'action écartés", "resultat": "Sur un trimestre jamais lu, la règle écarte 66 achats d'initiés, tous des actions de préférence, des obligations ou des certificats de dépôt d'actions de préférence, sans en oublier un ; les parts d'un fonds qui porte « Bond » dans son nom restent l'action. Codée : PRHI passe de 17,1 à 9,1 millions de dollars d'achats au 1er trimestre 2026.", "suite": "Plus aucune ligne prête : compléter la file depuis « Reste à faire »." },
     { "date": "2026-11-27 15:20 UTC", "etape": "Pilote local (Opus) : D47-1, la règle réécrite pour les actions de préférence", "resultat": "La règle trouve maintenant les 70 achats d'actions de préférence du trimestre qui l'avait refusée, et n'écarte aucune action étrangère cotée aux États-Unis. Mais sur un trimestre jamais lu, elle prend pour une obligation les parts du fonds « PGIM High Yield Bond Fund », à cause du mot « Bond » de son nom : refusée, rien ne change en production.", "suite": "D47-2 : un libellé qui n'est que le nom de la société reste l'action, jugée sur un trimestre jamais lu." },
     { "date": "2026-11-27 15:10 UTC", "etape": "Pilote local (Opus) : D47-0, les achats d'un autre papier que l'action mesurés", "resultat": "Sur un trimestre jamais lu, 60 achats d'initiés (500,8 millions de dollars, 10,5 % de la valeur) portaient sur des actions de préférence et non sur l'action. La règle testée les trouve tous sans erreur, mais en rate 10 : des certificats de dépôt d'actions de préférence dont le nom ne le dit pas. Refusée, rien ne change en production.", "suite": "D47-1, la règle réécrite, jugée sur un trimestre jamais lu." },
     { "date": "2026-11-27 14:35 UTC", "etape": "Pilote local (Opus) : D46-1, les prix par action impossibles écartés", "resultat": "Un prix par action plus de 100 fois au-dessus des autres prix du même titre, ou un montant de plus de 100 milliards de dollars, n'entre plus dans la valeur des achats groupés. Vérifié sur deux trimestres non lus : 6 lignes écartées, 6 erreurs de saisie relues une à une. Mainz Biomed passe de 258,8 milliards à 1 million de dollars.", "suite": "D47, les actions de préférence et les obligations mêlées à l'action ordinaire." },

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 15:45 UTC — pilote local (Opus) : D47-2, un achat d'un autre papier que l'action sort des achats groupés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:08 UTC. Aucun ticket `arbitrage`. `#609` (D47-1) était `dirty` après la fusion de `#608` : `main` fusionnée dans sa branche (conflits levés par le cherry-pick des deux commits propres, `git diff` vide), CI verte, `clean`, laissée au pilote. Aucune ligne `F…` `PRÊT` : D47-2, seule ligne `PRÊT`.
+- **PR `#610`**, empilée sur `#609`. Règle et critères poussés avant le téléchargement de `2024q4` (`800c989`).
+- **`2024q4` (jamais lu)** : 66 lignes écartées, toutes un autre papier (P1) ; aucun manqué sur 35 libellés gardés relus (P2) ; P3, P4 tiennent. (n) n'a rien rendu sur ce jeu : jugée par les contrôles (`ISD` rendue en `2025q1`, rien d'autre ne bouge sur les quatre jeux).
+- **Codée** : `is_other_paper` dans `aggregate_insider_buys` ; le code servi rend exactement la sonde sur les cinq jeux. Test épinglé D46-1 changé en disant pourquoi.
+- **Suite locale** : la suite complète s'est figée au 59e test sur le poste (sans lien établi) ; les 133 tests des initiés et de la découverte passent, la CI tranche.
+- **Production** : visible après `--stage insiders` (instantané du 2026-09-18).
+- **Suite** : plus aucune ligne `PRÊT` ; compléter la file depuis « Reste à faire ».
+
 ## 2026-11-27 15:20 UTC — pilote local (Opus) : D47-1, la règle réécrite pour les certificats de dépôt, refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:59 UTC. Aucun ticket `arbitrage`. `#608` (D47-0) verte et `clean`, laissée au pilote ; cette branche part d'elle. Aucune ligne `F…` `PRÊT` : D47-1.

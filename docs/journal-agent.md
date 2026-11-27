@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 23:50 UTC — pilote local (Sonnet) : aucune ligne PRÊT, rien à ajouter
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:41 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **File** : aucune ligne `PRÊT` ; les feuilles restantes de « Reste à faire » ont leur ligne. Les jeux attendus en production restent `no_rows` (`health`).
+- **Contrôlé au MCP** (portefeuille, courbe, dividendes, watchlist, macro US, courbes, marchés, quelques lectures FINRA) : aucun défaut établi. Calendrier des introductions vide (`finnhub`, `[]`) : non vérifiable sans la clé, pas de dette ouverte.
+- **Relevé** : `b3_market_cap` (27 à 21:30) et `discovery_market` (27 à 23:00) sans passage. `#626` fusionnée à 21:36:29, pendant le premier ; `#630` à 23:01:45, avant le démarrage du second (≈ 23:04). Corrélation, cause non prouvée : la fenêtre D8 du pilote est hors dépôt. Âges au plus 4 j lundi soir, seuils 4 j.
+- **Suite** : D54-1 lundi, pendant la séance de Francfort ; relire `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-27 23:30 UTC — pilote local (Opus) : D57, les achats groupés planifiés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:02 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

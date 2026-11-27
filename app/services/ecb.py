@@ -47,14 +47,18 @@ _SERIES_CACHE_VERSION = "v2"
 # `ecb_main_rate` sert la DFR, `ecb_mrr` apparaît, chaque indicateur porte
 # `series_id` et `label`. `v3` : `hicp` change de série (flux `ICP` figé à
 # 2025-12 -> flux `HICP`, vivant) ; sans bump, un tableau de bord caché
-# servirait encore l'inflation de décembre 2025.
-DASHBOARD_CACHE_VERSION = "v3"
+# servirait encore l'inflation de décembre 2025. `v4` : les `change_*_pct` de
+# `hicp` passent à `null`.
+DASHBOARD_CACHE_VERSION = "v4"
 
 _ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
 
 # Séries dont la valeur est déjà un taux / % / spread : variation en points
-# uniquement (pas de change_*_pct). Seul HICP n'est pas rate-like.
+# uniquement (pas de change_*_pct). `HICP` en est : la série servie est un
+# glissement annuel, et son pourcentage annonçait +90,47 % là où l'inflation
+# passait de 2,1 à 4,0 % (mesuré le 2026-11-27, D49).
 _RATE_LIKE_SERIES_ECB: set[str] = {
+    "HICP",
     "ECB_MAIN_RATE",
     "ECB_MRR",
     "GDP_EUR",

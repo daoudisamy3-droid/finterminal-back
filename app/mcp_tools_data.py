@@ -2214,7 +2214,8 @@ def register(server: FastMCP) -> None:
         Mesuré sur `2026q1` : 5 935 achats, contre 24 690 attributions (`A`)
         et 27 019 retenues d'actions pour l'impôt (`F`). Une attribution de
         RSU n'est pas une conviction, et la compter comme telle serait
-        l'erreur la plus facile de cette famille.
+        l'erreur la plus facile de cette famille. Un achat déclaré pour ZÉRO
+        titre n'est compté ni comme achat ni comme acheteur.
 
         LES INITIÉS SONT COMPTÉS DISTINCTS. Un dirigeant qui achète trois fois
         dépose trois Form 4 ; `insider_buyers` le compte UNE fois, et

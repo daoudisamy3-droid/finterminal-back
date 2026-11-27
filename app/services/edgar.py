@@ -34,6 +34,7 @@ from app.exceptions import (
 from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
+    split_zero_share_transactions,
 )
 from app.services import (
     auditor,
@@ -925,11 +926,13 @@ class EDGARService:
     # v4 = drapeau 10b5-1 (`filing_10b5_1_plan` sur chaque transaction, bloc
     # `rule_10b5_1` sur le signal). La FORME change des deux côtés : sans bump,
     # tout ticker déjà chaud servirait un payload sans le drapeau pendant 6 h.
+    # v5 = lignes de zéro titre écartées et comptées (`n_zero_share_excluded`),
+    # quantité absente à `null` (D42-1).
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
     # très inférieure au TTL de 6 h.
-    _SMART_MONEY_CACHE_VERSION = "v4"
+    _SMART_MONEY_CACHE_VERSION = "v5"
 
     async def get_smart_money(
         self,
@@ -1750,8 +1753,10 @@ def _fetch_smart_money_sync(
             "edgar", f"All {failed} Form 4 filings failed to parse for {symbol}"
         )
 
+    transactions, zero_share_excluded = split_zero_share_transactions(transactions)
     signal = compute_smart_money_signal(
         transactions,
+        zero_share_excluded=zero_share_excluded,
         filings_count=len(filings_list),
         filings_failed=failed,
         window_truncated=window_truncated,

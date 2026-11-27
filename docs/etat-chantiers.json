@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 03:45 UTC",
-      "reveil_precedent": "D36-0 : mesuré quand le calcul de volatilité d'AIXTRON cesse d'être fiable",
-      "reveil_prochain": "D36-1 : afficher « — » au lieu du 160 412 % d'AIXTRON.",
+      "mis_a_jour": "2026-11-27 04:00 UTC",
+      "reveil_precedent": "D36-1 : AIXTRON affiche « — » au lieu de 160 412 %",
+      "reveil_prochain": "Vérifier AIXTRON en ligne, puis compléter la file.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -379,9 +379,10 @@
     { "ref": "D33", "type": "dette", "titre": "EOG et Kirby n'ont pas de score de solidité financière", "etat": "BLOQUÉ", "pr": "#579", "note": "Mesuré (D33-0) sur 5 628 sociétés qui publient leur total des dettes : le retrouver par soustraction tombe juste à 1 % près 94,9 fois sur 100, 95 étaient exigés. Les ratés sont gros (plus de 5 %) et touchent aussi BlackRock, Franklin Templeton ou Digital Realty. Pour EOG le chiffre retrouvé est exactement celui de Yahoo (21 966 M$), mais la règle ne passe pas : le score reste vide, aucune question ne t'est posée." },
     { "ref": "D34", "type": "dette", "titre": "TransMedics : le coût du capital compte sa dette pour zéro", "etat": "LIVRÉ", "pr": "#582", "note": "Mesuré (D34-0, #581) sur 5 906 sociétés cotées : 3 979 avaient un coût du capital qui comptait pour zéro une dette qu'on n'a pas su lire, et la moitié publient pourtant une dette. Corrigé (D34-1) : le coût du capital affiche « — » avec la raison « dette non lue », au lieu d'un chiffre trop bas. À vérifier sur TransMedics après la mise en ligne." },
     { "ref": "D35", "type": "dette", "titre": "TransMedics : la dette à long terme n'est plus lue depuis 2023", "etat": "BLOQUÉ", "pr": "#583", "note": "Mesuré sur 307 sociétés qui publient leur dette à long terme en plusieurs morceaux sans le total : additionner les morceaux retrouve le chiffre de Yahoo 29 fois sur 37 (90 exigés), et compte deux fois la dette 25 fois sur 151 là où le total existe. Pour TransMedics la somme serait juste (502 M$), mais la règle ne tient pas en général : rien de changé, les ratios restent « — » plutôt que faux." },
-    { "ref": "D36", "type": "dette", "titre": "AIXTRON : une volatilité de long terme absurde (160 412 %) au portefeuille", "etat": "PRÊT", "pr": "—", "note": "Mesuré sur 21 titres (portefeuille, watchlist, concurrents) : un calcul est hors d'usage quand un choc mettrait plus longtemps à s'estomper que toute l'histoire regardée. Seul AIXTRON tombe dedans aujourd'hui ; EOG et ses pairs restent. Reste à le coder : la ligne AIXTRON affichera « — » au lieu de 160 412 % et de 75 %." }
+    { "ref": "D36", "type": "dette", "titre": "AIXTRON : une volatilité de long terme absurde (160 412 %) au portefeuille", "etat": "LIVRÉ", "pr": "#586", "note": "Mesuré (D36-0, #585) sur 21 titres puis corrigé (D36-1) : quand un choc mettrait plus longtemps à s'estomper que toute l'histoire regardée, la ligne affiche « — » avec la raison. AIXTRON n'affiche plus 160 412 %. À vérifier après la mise en ligne." }
   ],
   "journal": [
+    { "date": "2026-11-27 04:00 UTC", "etape": "Pilote local (Sonnet) : D36-1, le chiffre absurde d'AIXTRON", "resultat": "Corrigé : quand le calcul de risque n'est pas fiable, la ligne AIXTRON affiche « — » au lieu de 160 412 %.", "suite": "Vérifier en ligne, puis compléter la file : plus aucune ligne prête." },
     { "date": "2026-11-27 03:45 UTC", "etape": "Pilote local (Opus) : D36-0, quand la volatilité d'AIXTRON cesse d'être fiable", "resultat": "Règle trouvée et vérifiée sur 90 calculs : elle écarte AIXTRON (160 412 %) et garde les 85 autres, tous cohérents avec la volatilité observée. La prévision à un jour d'AIXTRON (75 %) n'est pas fiable non plus : elle partira avec.", "suite": "D36-1, le code." },
     { "date": "2026-11-27 03:25 UTC", "etape": "Pilote local (Sonnet) : la file complétée, un chiffre absurde sur AIXTRON", "resultat": "Plus aucune ligne prête. Ajouté : le tableau de volatilité du portefeuille sert pour AIXTRON une valeur de long terme de 160 412 %, à ne pas lire.", "suite": "D36-0, la mesure, en Opus. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 03:15 UTC", "etape": "Pilote local (Opus) : D35-0, la dette à long terme publiée en morceaux", "resultat": "307 sociétés publient leur dette à long terme en morceaux sans le total. Les additionner retrouve le chiffre de Yahoo 29 fois sur 37 (90 exigés) et compte deux fois la dette dans 17 % des cas où le total existe. Juste pour TransMedics (502 M$), mais pas assez fiable : D35 bloquée, ratios toujours « — » (#583).", "suite": "Plus aucune ligne prête : compléter la file." },

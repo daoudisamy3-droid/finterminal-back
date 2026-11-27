@@ -1,6 +1,8 @@
 # D36-0 — un GARCH collé à sa borne : quelle garde, et la prévision reste-t-elle servable ?
 
-Protocole écrit et poussé **avant** la lecture des résultats (2026-11-27, ~03:45 UTC).
+Protocole écrit et poussé **avant** la lecture des résultats (`5ba10b8`, 2026-11-27
+à 03:30:44 UTC ; gel lu à 03:31:49 UTC). Les §1 à §4 n'ont pas changé depuis ; le
+§5 est écrit après la lecture.
 Mesure : `python -m scripts.measure_garch_persistance --fetch` (lit Yahoo et la
 BCE depuis le pilote, fige les clôtures dans `docs/phase0/garch-persistance-brut.json`),
 puis `python -m scripts.measure_garch_persistance` (relit le gel, écrit
@@ -80,3 +82,52 @@ la décision actuelle de `fit_garch` est relevée à côté.
 en `null` ; C4 tombe → tout le bloc du titre part en `degenerate_fit`. Une
 règle qui tombe sur C1, C2 ou C3 n'est pas réécrite après lecture : D36 passe
 en `BLOQUÉ` avec ce qui a été vu.
+
+## 5. Résultats (après lecture) — `docs/phase0/garch-persistance-mesure.md`
+
+Gel : 21 séries sur 21 lues, clôtures jusqu'au 2026-11-26. 120 fenêtres, **90
+ajustées**, 30 sous 1 000 rendements (`TTAN`, `NAVN`, `6525.T`, `BGL`, `GMTL`,
+`ITGR` — ce dernier ne rend que 85 séances chez Yahoo). Aucun fit en échec.
+
+| critère | résultat |
+|---|---|
+| C1 — la cible | **passe** : `AIXA.DE` en USD, `alpha + beta` 0,999999999959 pour une borne H de 0,999456 ; inconditionnelle 245 175 % pour 55,47 % d'empirique |
+| C2 — persistances réelles | **passe** : aucune fenêtre ≤ 0,995 marquée ; EOG (0,9876 à 0,9893), OXY (0,9939 à 0,9947), WAF.DE (0,9851 à 0,9908) gardés |
+| C3 — séparation | **passe** : 85 sur 85 non marquées servies dans la bande `[0,5 ; 2]` (rapport 0,906 à 1,162) ; 0 marquée dans la bande |
+| C4 — H+1 d'une marquée | **tombe** : 2 sur 2 hors ±25 % de RiskMetrics (75,50 % contre 101,36 % en USD, rapport 0,745 ; 75,30 % contre 102,42 % en cotation, 0,735) |
+
+**Décision, telle qu'écrite au §4** : la règle H est retenue ; C4 tombe, donc un
+ajustement marqué met **tout** le bloc du titre en `null` avec `degenerate_fit` —
+pas seulement l'inconditionnelle. C'est déjà ce que sert `ticker_volatility` sur
+la vue en euros du même titre (`alpha + beta` arrondi à 1, garde stricte tombée),
+donc les deux vues disent enfin la même chose.
+
+Ce que la mesure dit aussi, sans rien décider :
+
+- **Le panel est mince là où ça compte** : 2 fenêtres marquées, toutes deux
+  `AIXA.DE` à la fenêtre entière. C3 est vrai, mais la séparation n'est vue
+  que sur un titre. Aucune fenêtre ne tombe entre 0,995 et la borne H sauf
+  `AXGN` −126 (0,99858, demi-vie 486 séances, déjà refusée par `fit_garch` sur
+  une autre garde) : la zone grise est presque vide, ce qui rend la règle
+  facile à appliquer mais peu éprouvée près de sa borne.
+- **L'ajustement d'AIXA est instable, pas seulement collé** : 0,9843 à 63
+  séances près, 0,6730 à 189 séances près. Le passage à la borne vient des
+  trois derniers mois (clôture de 39,67 € au plus haut à 25,51 € le
+  2026-11-25) : un changement de régime que le GARCH(1,1) lit comme une
+  persistance infinie.
+- **C4 est un test faible** : 15 des 88 fenêtres non marquées sont elles aussi
+  hors ±25 % de RiskMetrics. Le refus de la prévision H+1 repose donc sur la
+  règle écrite d'avance (« une garde tombe, tout le bloc part »), pas sur une
+  preuve que la prévision est fausse. Elle n'est pas fabriquée pour autant :
+  servir 75,50 % sous un modèle dont la variance de long terme est infinie
+  serait servir un chiffre dont personne ne peut dire ce qu'il suppose.
+
+## 6. Ce que D36-1 code
+
+`passes_parameter_guards(omega, alpha, beta, n)` : ajouter
+`alpha + beta <= 0,5 ** (1 / n)` (demi-vie d'un choc au plus égale à la fenêtre),
+`n` = le nombre de rendements ajustés. Rien d'autre ne bouge : la raison reste
+`degenerate_fit`, la forme du payload est inchangée, le bloc du titre part en
+`null` entier. Tests : `AIXA.DE` USD tiré du gel (marquée), `EOG` (gardée).
+Le cache `risk` (`PORTFOLIO_SHAPE_VERSION` et clé de `ticker_volatility`) se
+relit pour qu'un ancien ajustement ne reste pas servi.

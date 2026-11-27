@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 13:30 UTC",
-      "reveil_precedent": "Les achats groupés de dirigeants ne comptent plus deux fois un même achat (D43-2)",
-      "reveil_prochain": "Une déclaration commune comptée comme plusieurs acheteurs (D44), à décider avant de coder.",
+      "mis_a_jour": "2026-11-27 13:45 UTC",
+      "reveil_precedent": "Une déclaration commune (un fonds et ses gérants) compte pour un seul acheteur dans les achats groupés (D44)",
+      "reveil_prochain": "Un achat sans prix déclaré deux fois (D45), à décider avant de coder.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 298 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 327 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -393,11 +393,12 @@
     { "ref": "D43-1", "type": "dette", "titre": "Initiés : ne compter qu'une fois une vente déclarée sous plusieurs noms", "etat": "LIVRÉ", "pr": "#601", "note": "Une vente déclarée par un fonds et par son administrateur ne compte plus qu'une fois. Règle lue dans les déclarations elles-mêmes, pas sur la seule égalité des chiffres." },
     { "ref": "F26", "type": "lot", "titre": "Front : dire combien de ventes en double ont été écartées", "etat": "LIVRÉ", "pr": "front#167", "note": "Le nombre de lignes en double mises de côté est écrit sous la liste." },
     { "ref": "D43-2", "type": "dette", "titre": "Achats groupés : même règle pour les achats de dirigeants", "etat": "LIVRÉ", "pr": "#603", "note": "Un achat déclaré par un fonds et par son dirigeant ne compte plus qu'une fois dans les achats groupés. Sur le dernier trimestre : 175 achats en double retirés, 6 sociétés n'ont plus « plusieurs acheteurs »." },
-    { "ref": "D44", "type": "dette", "titre": "Achats groupés : une déclaration commune comptée comme plusieurs acheteurs", "etat": "PRÊT", "pr": "—", "note": "56 sociétés n'ont « plusieurs acheteurs » que par une seule déclaration commune. À décider avant de coder." },
+    { "ref": "D44", "type": "dette", "titre": "Achats groupés : une déclaration commune comptée comme plusieurs acheteurs", "etat": "LIVRÉ", "pr": "à venir", "note": "Les signataires d'une déclaration commune détiennent les mêmes titres (règle SEC publiée) : ils comptent pour un acheteur. Sur le dernier trimestre, 81 sociétés n'ont plus « plusieurs acheteurs » (497 → 416). Visible après la relance de l'étape des achats groupés en production." },
     { "ref": "D45", "type": "dette", "titre": "Achats groupés : un achat sans prix déclaré deux fois compte deux fois", "etat": "PRÊT", "pr": "—", "note": "8 sociétés (parts de SPAC) n'ont deux acheteurs que par un achat sans prix déclaré par le sponsor et son dirigeant. À décider avant de coder." },
     { "ref": "D46", "type": "dette", "titre": "Achats groupés : un montant total écrit à la place du prix par action", "etat": "PRÊT", "pr": "—", "note": "REEMF : 4,8 millions de milliards de dollars d'achats, parce que le déclarant a mis le total dans la case du prix." }
   ],
   "journal": [
+    { "date": "2026-11-27 13:45 UTC", "etape": "Pilote local (Opus) : D44, une déclaration commune compte pour un acheteur", "resultat": "Un fonds, son associé gérant et ses dirigeants qui signent ensemble comptent pour un acheteur, pas cinq. Dernier trimestre : 497 → 416 sociétés à plusieurs acheteurs ; les 81 retirées relues une à une.", "suite": "D45, l'achat sans prix déclaré deux fois." },
     { "date": "2026-11-27 13:30 UTC", "etape": "Pilote local (Opus) : D43-2, les achats groupés comptés une fois", "resultat": "Sur le dernier trimestre, 175 achats de dirigeants déclarés deux fois sont retirés ; 6 sociétés n'ont plus « plusieurs acheteurs » (14 annoncés, 8 restent : parts de SPAC sans prix, D45).", "suite": "D44, la déclaration commune, à décider avant de coder." },
     { "date": "2026-11-27 12:30 UTC", "etape": "Pilote local (Sonnet) : F26 en ligne", "resultat": "Sous la liste des dirigeants : 6 lignes en double écartées sur TTAN, 18 sur Navan.", "suite": "D43-2, les achats groupés, confiée à Opus." },
     { "date": "2026-11-27 12:00 UTC", "etape": "Pilote local (Sonnet) : D43-1, une vente ne compte qu'une fois", "resultat": "TTAN : 46 M$ de ventes de dirigeants au lieu de 52 M$. Navan : 67 M$ au lieu de 167 M$.", "suite": "F26, le dire à l'écran." },

@@ -56,3 +56,48 @@ qui passent sous deux (comparés aux 56 de D43-0, mesurés avant D43-2), et
 Rejouer : `python -m scripts.measure_achats_conjoints` (lecture seule,
 `SEC_EDGAR_USER_AGENT` requise et jamais imprimée ; sortie 3, rien d'écrit, si
 le jeu ne se lit pas).
+
+## 4. Mesure (2026-11-27, `scripts/measure_achats_conjoints.py`, gel `achats-conjoints-mesure.json`)
+
+Jeu `2026q1` (celui de D43-2), lu par `read_form345` avec la règle du §2.
+
+| `2026q1` | avant (D43-2) | après (D44) |
+|---|---|---|
+| émetteurs avec au moins un achat | 1 125 | 1 125 |
+| dont avec un dépôt conjoint gardé | 113 | 113 |
+| émetteurs à deux acheteurs ou plus | 497 | **416** |
+| émetteurs à trois acheteurs ou plus | 285 | **212** |
+
+- **K1 tient** : `MLYS` 5 → **1** (RA Capital, deux de ses fonds et deux de ses
+  dirigeants sur un dépôt).
+- **K2 tient** : 1 012 émetteurs sans dépôt conjoint gardé, **aucun** ne change.
+- **K3 tient** : aucun compte ne monte.
+
+**81 émetteurs passent sous deux acheteurs**, pas les 56 de D43-0 : celui-ci
+comptait les émetteurs à un seul dépôt, sur le code d'avant D43-2 ; la règle
+compte aussi ceux dont un déclarant du dépôt conjoint a déposé seul (`RMCF`).
+L'écart n'est pas décomposé plus avant. Chacun des 81 n'a qu'**un** dépôt
+conjoint gardé : sur ce jeu, la transitivité ne réunit jamais deux dépôts
+conjoints distincts.
+
+**Relus un à un (noms dans le gel)** : les 81 groupes sont tous une seule chaîne
+de détention — un fonds, son commandité et ses gérants (`SONO` Coliseum 6 → 1,
+`LYEL` ARCH 9 → 1, `CLYM` RA Capital 7 → 1), une maison mère et sa filiale
+(`PMO`, `VKI`, `NZF`, `NMCO` : Bank of America et Merrill Lynch ; `WRB` : MS&AD
+et Mitsui Sumitomo ; `BACQ` : Goldman Sachs), un groupe déclaré (`RMCF`, la
+famille Geygan et Global Value Investment 8 → 1 ; `CVI`, Icahn 3 → 1), ou le
+sponsor d'une SPAC et son dirigeant (`WLIIU`, `MLAA`, `SUMA`…). Aucun n'est fait
+de deux acheteurs sans lien déclaré.
+
+Relus du §3 de D43 : `HTGC` 11, `AHCO` 3, `LOGC` 2, `SABR` 1, `TPVG` 1 ne
+bougent pas (aucun dépôt conjoint gardé). `RMCF` 8 → 1.
+
+**Vu hors critère, côté écran** : le front signale « dépôt groupé — X initiés
+sur Y transactions » quand les initiés dépassent les transactions
+(`isCollectiveFiling`, `src/utils/discovery.js`). Après D44, un acheteur a au
+moins un dépôt gardé, donc au moins une transaction : la mention ne s'allumera
+plus. Elle s'éteint d'elle-même, sans erreur ; la retirer est un lot front.
+
+**En production** : rien ne change avant que l'étape `insiders` soit relancée
+(instantané servi du 2026-09-18, aucune planification écrite) :
+`python -m scripts.refresh_discovery_metrics --stage insiders`.

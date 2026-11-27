@@ -1,0 +1,1161 @@
+{
+ "jeu": "2026q1",
+ "fenetre_depots": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "emetteurs_acheteurs": 1125,
+ "emetteurs_avec_depot_conjoint_garde": 113,
+ "deux_acheteurs_ou_plus_avant": 497,
+ "deux_acheteurs_ou_plus_apres": 416,
+ "trois_acheteurs_ou_plus_avant": 285,
+ "trois_acheteurs_ou_plus_apres": 212,
+ "K1_mlys": [
+  {
+   "issuer_cik": 1933414,
+   "symbol": "MLYS",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "RA Capital Nexus Fund III, L.P.",
+    "Shah Rajeev M."
+   ]
+  }
+ ],
+ "K1_tient": true,
+ "K2_emetteurs_sans_conjoint": 1012,
+ "K2_changes": [],
+ "K2_tient": true,
+ "K3_hausses": [],
+ "K3_tient": true,
+ "passent_sous_deux": 81,
+ "emetteurs_passes_sous_deux": [
+  {
+   "issuer_cik": 6207,
+   "symbol": "AXR",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "DAHL JAMES H",
+    "Lancaster Rainey E."
+   ]
+  },
+  {
+   "issuer_cik": 11544,
+   "symbol": "WRB",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "MITSUI SUMITOMO INSURANCE CO LTD",
+    "MS&AD Insurance Group Holdings, Inc."
+   ]
+  },
+  {
+   "issuer_cik": 708821,
+   "symbol": "PAR",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Cocke Travis W.",
+    "Voss Advisors GP, LLC",
+    "Voss Capital, LP",
+    "Voss Value Master Fund, LP",
+    "Voss Value-Oriented Special Situations Fund, LP"
+   ]
+  },
+  {
+   "issuer_cik": 718937,
+   "symbol": "STAA",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BROADWOOD CAPITAL INC",
+    "BROADWOOD PARTNERS, L.P.",
+    "Bradsher Neal C"
+   ]
+  },
+  {
+   "issuer_cik": 809844,
+   "symbol": "CMU",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Bulldog Investors, LLP",
+    "Dakos Andrew",
+    "GOLDSTEIN PHILLIP"
+   ]
+  },
+  {
+   "issuer_cik": 840715,
+   "symbol": "CLRO",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "First Finance Ltd.",
+    "HROMYK ANDREW"
+   ]
+  },
+  {
+   "issuer_cik": 847411,
+   "symbol": "CXH",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Bulldog Investors, LLP",
+    "Dakos Andrew",
+    "GOLDSTEIN PHILLIP"
+   ]
+  },
+  {
+   "issuer_cik": 881787,
+   "symbol": "CRT",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "OLIVER ERIC L",
+    "SoftVest GP I, LLC",
+    "SoftVest, LP"
+   ]
+  },
+  {
+   "issuer_cik": 896493,
+   "symbol": "GPUS",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "AULT MILTON C III",
+    "Ault & Company, Inc."
+   ]
+  },
+  {
+   "issuer_cik": 900422,
+   "symbol": "PMO",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BANK OF AMERICA CORP /DE/",
+    "MERRILL LYNCH, PIERCE, FENNER & SMITH INC."
+   ]
+  },
+  {
+   "issuer_cik": 908993,
+   "symbol": "VKI",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BANK OF AMERICA CORP /DE/",
+    "MERRILL LYNCH, PIERCE, FENNER & SMITH INC."
+   ]
+  },
+  {
+   "issuer_cik": 1000045,
+   "symbol": "OMCC",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "MAGNOLIA CAPITAL FUND, LP",
+    "MAGNOLIA GROUP, LLC",
+    "Peterson Adam K"
+   ]
+  },
+  {
+   "issuer_cik": 1007587,
+   "symbol": "KVHI",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Radoff Bradley Louis",
+    "Radoff Family Foundation"
+   ]
+  },
+  {
+   "issuer_cik": 1043000,
+   "symbol": "SNDA",
+   "avant": 7,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Conversant Capital LLC",
+    "Conversant Dallas Parkway (A) LP",
+    "Conversant Dallas Parkway (B) LP",
+    "Conversant GP Holdings LLC",
+    "Conversant PIF Aggregator A, LP",
+    "Conversant Private GP LLC",
+    "Simanovsky Michael"
+   ]
+  },
+  {
+   "issuer_cik": 1062822,
+   "symbol": "LXRX",
+   "avant": 9,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Artal Group S.A.",
+    "Artal International Management S.A.",
+    "Artal International S.C.A.",
+    "Artal Participations S.a r.l.",
+    "DEBBANE RAYMOND",
+    "Invus Global Management, LLC",
+    "Siren, L.L.C.",
+    "Stichting Administratiekantoor Westend",
+    "Westend S.A."
+   ]
+  },
+  {
+   "issuer_cik": 1137887,
+   "symbol": "NZF",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BANK OF AMERICA CORP /DE/",
+    "MERRILL LYNCH, PIERCE, FENNER & SMITH INC."
+   ]
+  },
+  {
+   "issuer_cik": 1162896,
+   "symbol": "PROP",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Narrogal Nominees Pty Ltd",
+    "Narrogal Nominees Pty Ltd ATF Gregory K O'Neill Family Trust",
+    "O'Neill Gregory K"
+   ]
+  },
+  {
+   "issuer_cik": 1218683,
+   "symbol": "MIGI",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Endeavor Blockchain, LLC",
+    "Kilgore Joshua Allen",
+    "PM Squared LLC",
+    "Smith Cody"
+   ]
+  },
+  {
+   "issuer_cik": 1273441,
+   "symbol": "GTE",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "LM Asset (IM) Inc.",
+    "Lau Daniel",
+    "Man Christine"
+   ]
+  },
+  {
+   "issuer_cik": 1314727,
+   "symbol": "SONO",
+   "avant": 6,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "COLISEUM CAPITAL PARTNERS, L.P.",
+    "Coliseum Capital Co-Invest IV, L.P.",
+    "Coliseum Capital Management, LLC",
+    "Coliseum Capital, LLC",
+    "Gray Adam",
+    "Shackelton Christopher S"
+   ]
+  },
+  {
+   "issuer_cik": 1320695,
+   "symbol": "THS",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "MULE EDWARD A",
+    "O'Shea Robert J",
+    "Silver Point Capital L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1336917,
+   "symbol": "UA",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "FAIRFAX FINANCIAL HOLDINGS LTD/ CAN",
+    "WATSA V PREM ET AL"
+   ]
+  },
+  {
+   "issuer_cik": 1376139,
+   "symbol": "CVI",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "ICAHN CARL C",
+    "ICAHN ENTERPRISES G.P. INC.",
+    "ICAHN ENTERPRISES HOLDINGS L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1409269,
+   "symbol": "VERO",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Madryn Asset Management, LP",
+    "Madryn Health Advisors, LP",
+    "Madryn Health Partners (Cayman Master), LP",
+    "Madryn Health Partners, LP"
+   ]
+  },
+  {
+   "issuer_cik": 1412408,
+   "symbol": "PHR",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Barta Jan",
+    "Pale Fire Capital SE",
+    "Pale Fire Capital SICAV a.s.",
+    "Pale Fire Capital investicni spolecnost a.s.",
+    "Senkypl Dusan"
+   ]
+  },
+  {
+   "issuer_cik": 1438472,
+   "symbol": "MIAX",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "HORIZON KINETICS ASSET MANAGEMENT LLC",
+    "STAHL MURRAY"
+   ]
+  },
+  {
+   "issuer_cik": 1467761,
+   "symbol": "FIEE",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Elements Corporate Services Ltd",
+    "Wong Man Ching"
+   ]
+  },
+  {
+   "issuer_cik": 1476840,
+   "symbol": "EXFY",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "EXP 2020 SPV LP",
+    "McLaughlin Steven J.",
+    "SF Roofdeck GP LLC",
+    "Steven J. McLaughlin Revocable Trust"
+   ]
+  },
+  {
+   "issuer_cik": 1567892,
+   "symbol": null,
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "MULE EDWARD A",
+    "O'Shea Robert J",
+    "Silver Point Capital L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1580560,
+   "symbol": "FLYW",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Cocke Travis W.",
+    "Voss Advisors GP, LLC",
+    "Voss Capital, LP",
+    "Voss Value Master Fund, LP",
+    "Voss Value-Oriented Special Situations Fund, LP"
+   ]
+  },
+  {
+   "issuer_cik": 1595527,
+   "symbol": "NYC",
+   "avant": 6,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "AR Global Investments, LLC",
+    "American Realty Capital III, LLC",
+    "Bellevue Capital Partners, LLC",
+    "New York City Advisors, LLC",
+    "New York City Special Ltd. Partnership, LLC",
+    "SCHORSCH NICHOLAS S"
+   ]
+  },
+  {
+   "issuer_cik": 1616262,
+   "symbol": "RMCF",
+   "avant": 8,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "GEYGAN JAMES",
+    "GEYGAN JEFFREY RICHART",
+    "GLOBAL VALUE INVESTMENT CORP.",
+    "GVP 2021-A, L.P.",
+    "GVP 2021-A, LLC",
+    "Geygan Kathleen",
+    "Rice Shawn G",
+    "Wilke Stacy"
+   ]
+  },
+  {
+   "issuer_cik": 1631574,
+   "symbol": "WVE",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "Shah Rajeev M."
+   ]
+  },
+  {
+   "issuer_cik": 1632790,
+   "symbol": "ENR",
+   "avant": 6,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Aqua Capital, Ltd.",
+    "Brinza International Corp",
+    "Diez Ramirez Alfredo Jose",
+    "Durango Capital, Ltd.",
+    "Fundacion Barniz",
+    "Fundacion Omerinta"
+   ]
+  },
+  {
+   "issuer_cik": 1642380,
+   "symbol": "IMDX",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BROADWOOD CAPITAL INC",
+    "BROADWOOD PARTNERS, L.P.",
+    "Bradsher Neal C"
+   ]
+  },
+  {
+   "issuer_cik": 1703647,
+   "symbol": "KRRO",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "NEA 17 GP, LLC",
+    "NEA Partners 17, L.P.",
+    "New Enterprise Associates 17, L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1718405,
+   "symbol": "HYMC",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "2176423 Ontario Ltd.",
+    "Sprott Eric"
+   ]
+  },
+  {
+   "issuer_cik": 1720592,
+   "symbol": "RPAY",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Forager Capital Management, LLC",
+    "Forager Fund, L.P.",
+    "Kissel Edward Urban",
+    "MacArthur Robert Symmes"
+   ]
+  },
+  {
+   "issuer_cik": 1725160,
+   "symbol": "ZNTL",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "WALTERS GROUP",
+    "WALTERS SUSAN BERKLEY",
+    "WALTERS WILLIAM THURMAN"
+   ]
+  },
+  {
+   "issuer_cik": 1726173,
+   "symbol": "BH",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BIGLARI CAPITAL CORP.",
+    "BIGLARI, SARDAR",
+    "LION FUND, L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1754068,
+   "symbol": "KLRS",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "AKKARAJU SRINIVAS",
+    "Samsara BioCapital GP, LLC",
+    "Samsara BioCapital, L.P.",
+    "Samsara Opportunity Fund GP, LLC",
+    "Samsara Opportunity Fund, L.P."
+   ]
+  },
+  {
+   "issuer_cik": 1768446,
+   "symbol": "CLYM",
+   "avant": 7,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "RA Capital Nexus Fund II, L.P.",
+    "RA Capital Nexus Fund III, L.P.",
+    "RA Capital Nexus Fund, L.P.",
+    "Shah Rajeev M."
+   ]
+  },
+  {
+   "issuer_cik": 1772720,
+   "symbol": "SPRU",
+   "avant": 7,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "SPH Group Holdings LLC",
+    "SPH Group LLC",
+    "STEEL PARTNERS HOLDINGS L.P.",
+    "Steel Connect LLC",
+    "Steel Connect Sub LLC",
+    "Steel Excel Inc.",
+    "Steel Partners Holdings GP Inc."
+   ]
+  },
+  {
+   "issuer_cik": 1772921,
+   "symbol": "ONEW",
+   "avant": 6,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Auburn OWMH, LLLP",
+    "Austin Singleton Irrevocable Trust, dated December 30, 2015",
+    "Philip Singleton Irrevocable Trust, dated December 24, 2015",
+    "Singleton Asset Management, LLC",
+    "Singleton Michelle",
+    "Singleton Philip Austin Jr."
+   ]
+  },
+  {
+   "issuer_cik": 1774342,
+   "symbol": "NMCO",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BANK OF AMERICA CORP /DE/",
+    "MERRILL LYNCH, PIERCE, FENNER & SMITH INC."
+   ]
+  },
+  {
+   "issuer_cik": 1786318,
+   "symbol": "IBATF",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "EV Metals 7 LLC",
+    "EV Metals VI LLC",
+    "WARNOCK JACOB AARON"
+   ]
+  },
+  {
+   "issuer_cik": 1806952,
+   "symbol": "LYEL",
+   "avant": 9,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "ARCH Venture Fund XIII, L.P.",
+    "ARCH Venture Partners XIII, L.P.",
+    "ARCH Venture Partners XIII, LLC",
+    "BERNS PAUL L",
+    "BYBEE CLINTON",
+    "Burow Kristina",
+    "CRANDELL KEITH",
+    "GILLIS STEVEN",
+    "NELSEN ROBERT"
+   ]
+  },
+  {
+   "issuer_cik": 1818331,
+   "symbol": "WGS",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Corvex Management LP",
+    "Meister Keith A."
+   ]
+  },
+  {
+   "issuer_cik": 1830081,
+   "symbol": "RUM",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Devasini Giancarlo",
+    "Tether Global Investments Fund, S.I.C.A.F., S.A.",
+    "Tether Investments, S.A. de C.V."
+   ]
+  },
+  {
+   "issuer_cik": 1855644,
+   "symbol": "ZURA",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "ACCESS INDUSTRIES MANAGEMENT, LLC",
+    "AI Biotechnology LLC",
+    "Access Industries Holdings LLC",
+    "Blavatnik Len"
+   ]
+  },
+  {
+   "issuer_cik": 1913724,
+   "symbol": null,
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "AG GP LLC",
+    "ANGELO GORDON & CO., L.P.",
+    "COULTER JAMES G",
+    "TPG GP A, LLC",
+    "WINKELRIED JON"
+   ]
+  },
+  {
+   "issuer_cik": 1923622,
+   "symbol": null,
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "PRUCO LIFE INSURANCE CO",
+    "PRUDENTIAL FINANCIAL INC",
+    "PRUDENTIAL INSURANCE CO OF AMERICA"
+   ]
+  },
+  {
+   "issuer_cik": 1929561,
+   "symbol": "RXO",
+   "avant": 6,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "DeMichele Michael",
+    "MFN Partners GP, LLC",
+    "MFN Partners Management, LLC",
+    "MFN Partners Management, LP",
+    "MFN Partners, LP",
+    "NANJI FARHAD"
+   ]
+  },
+  {
+   "issuer_cik": 1933414,
+   "symbol": "MLYS",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "RA Capital Nexus Fund III, L.P.",
+    "Shah Rajeev M."
+   ]
+  },
+  {
+   "issuer_cik": 1950976,
+   "symbol": null,
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Abu Dhabi Investment Council Co P.J.S.C",
+    "Amwal Investments LLC"
+   ]
+  },
+  {
+   "issuer_cik": 1954360,
+   "symbol": null,
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BlueArc Capital Management, LLC",
+    "BlueArc Core Alternatives Management, LLC",
+    "Crescent Private Credit (QP) (TE Onshore), a series of BlueArc Core Alternatives, LLC",
+    "Crescent Private Credit (QP), a series of BlueArc Core Alternatives, LLC",
+    "Zazworsky Ronald Jr"
+   ]
+  },
+  {
+   "issuer_cik": 1959568,
+   "symbol": null,
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Abu Dhabi Investment Authority",
+    "Platinum Falcon B 2018 RSC Ltd",
+    "Platinum International Investment Holding RSC Ltd"
+   ]
+  },
+  {
+   "issuer_cik": 1965934,
+   "symbol": null,
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Abu Dhabi Investment Authority",
+    "Platinum Falcon B 2018 RSC Ltd",
+    "Platinum International Investment Holding RSC Ltd"
+   ]
+  },
+  {
+   "issuer_cik": 1998387,
+   "symbol": null,
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "DELL MICHAEL S",
+    "MSD CAPITAL, L.P.",
+    "MSD Portfolio L.P. - Investments",
+    "Noble Environmental Investments, LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2023658,
+   "symbol": "BCAX",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "RA Capital Nexus Fund III, L.P.",
+    "Shah Rajeev M."
+   ]
+  },
+  {
+   "issuer_cik": 2028707,
+   "symbol": "BACQ",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "GOLDMAN SACHS & CO. LLC",
+    "GOLDMAN SACHS GROUP INC"
+   ]
+  },
+  {
+   "issuer_cik": 2033362,
+   "symbol": null,
+   "avant": 7,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "101 HUNTINGTON HOLDINGS LLC",
+    "101 Huntington Holdings Subsidiary, LLC",
+    "AUDAX GROUP LP",
+    "AUDAX HOLDINGS I LLC",
+    "Audax Group Parent, LP",
+    "Audax Institutional Feeder, LP",
+    "Audax Private Credit Business, LP"
+   ]
+  },
+  {
+   "issuer_cik": 2033991,
+   "symbol": "TVA",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "ANGELO MARK",
+    "YA II PN, Ltd."
+   ]
+  },
+  {
+   "issuer_cik": 2052152,
+   "symbol": null,
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "APH Holdings (DC), L.P.",
+    "Apollo Origination Advisors II GP, LLC",
+    "Apollo Origination Advisors II, L.P.",
+    "Apollo Origination Partnership II (Levered AIV), L.P.",
+    "Apollo Principal Holdings B GP, LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2052153,
+   "symbol": null,
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "APH Holdings (DC), L.P.",
+    "Apollo Origination Advisors II GP, LLC",
+    "Apollo Origination Advisors II, L.P.",
+    "Apollo Origination Partnership II (Unlevered AIV), L.P.",
+    "Apollo Principal Holdings B GP, LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2052250,
+   "symbol": null,
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "GOLDENTREE ASSET MANAGEMENT LP",
+    "GoldenTree Asset Management LLC",
+    "GoldenVest LLC",
+    "Tananbaum Steven A."
+   ]
+  },
+  {
+   "issuer_cik": 2054995,
+   "symbol": "LNPIX",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "LINCOLN NATIONAL CORP",
+    "LINCOLN NATIONAL LIFE INSURANCE CO /IN/"
+   ]
+  },
+  {
+   "issuer_cik": 2083946,
+   "symbol": "WLIIU",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Weil B. Luke",
+    "Willow Lane Sponsor II, LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2088805,
+   "symbol": "CMIIU",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "COLUMBUS CIRCLE 2 SPONSOR Corp LLC",
+    "Cohen & Co Inc.",
+    "Cohen & Company, LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2089536,
+   "symbol": "CEPS",
+   "avant": 4,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "CANTOR FITZGERALD, L. P.",
+    "CF GROUP MANAGEMENT INC",
+    "Cantor EP Holdings VI, LLC",
+    "Lutnick Brandon"
+   ]
+  },
+  {
+   "issuer_cik": 2091024,
+   "symbol": "CLBR U",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Colombier Sponsor III LLC",
+    "Knights Court LLC",
+    "Malik Omeed"
+   ]
+  },
+  {
+   "issuer_cik": 2093484,
+   "symbol": "MUZE",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Lam Von Villy Mendoza",
+    "Muzero Acquisition Sponsors LLC",
+    "Zou Yuming"
+   ]
+  },
+  {
+   "issuer_cik": 2094265,
+   "symbol": "MLAA",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Grinberg Paul",
+    "Horlick Douglas",
+    "MOUNTAIN LAKE ACQUISITION SPONSOR II LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2096900,
+   "symbol": "ACAAU",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Averin Capital Acquisition Sponsor LLC",
+    "BERRY DAVID A",
+    "Handel Rose LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2097288,
+   "symbol": "BHAV",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "BHAV Partners LLC",
+    "Devanur Giri"
+   ]
+  },
+  {
+   "issuer_cik": 2098669,
+   "symbol": "UACU",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "PACKER PAUL",
+    "United Acquisition SPAC LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2098780,
+   "symbol": "TRGS",
+   "avant": 3,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Rohatyn Nicolas S",
+    "TRG Allocation LLC",
+    "TRG Latin America Acquisitions LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2099093,
+   "symbol": "HCIC",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "HC VIII Sponsor LLC",
+    "Hennessy Capital Group LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2099656,
+   "symbol": "HLXC",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Chen Bihua",
+    "Helix Holdings III LLC"
+   ]
+  },
+  {
+   "issuer_cik": 2101562,
+   "symbol": "PALOU",
+   "avant": 2,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "PALOMA CAPITAL GROUP LLC",
+    "Staples Anna Maria"
+   ]
+  },
+  {
+   "issuer_cik": 2105838,
+   "symbol": "SUMA",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "SUMA Canada II Sponsor LP",
+    "SUMA Canada Sponsor LP",
+    "SUMA Management Corp",
+    "SUMA Sponsor LP",
+    "Saloojee Naseem"
+   ]
+  }
+ ],
+ "relus": [
+  {
+   "issuer_cik": 1933414,
+   "symbol": "MLYS",
+   "avant": 5,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "Kolchinsky Peter",
+    "RA CAPITAL MANAGEMENT, L.P.",
+    "RA Capital Healthcare Fund LP",
+    "RA Capital Nexus Fund III, L.P.",
+    "Shah Rajeev M."
+   ]
+  },
+  {
+   "issuer_cik": 1597033,
+   "symbol": "SABR",
+   "avant": 1,
+   "apres": 1,
+   "depots_conjoints_gardes": 0,
+   "declarants": [
+    "CONSTELLATION SOFTWARE INC"
+   ]
+  },
+  {
+   "issuer_cik": 1280784,
+   "symbol": "HTGC",
+   "avant": 11,
+   "apres": 11,
+   "depots_conjoints_gardes": 0,
+   "declarants": [
+    "Aguirre DeAnne",
+    "BADAVAS ROBERT P",
+    "Bluestein Scott",
+    "Botelho Kiersten Zaza",
+    "CROWELL GAYLE A",
+    "Fallon Thomas J",
+    "Follmann Christian",
+    "Loo Wade",
+    "Meyer Seth H",
+    "Randhawa Paramjeet K",
+    "Theodosopoulos Nikos"
+   ]
+  },
+  {
+   "issuer_cik": 1725255,
+   "symbol": "AHCO",
+   "avant": 3,
+   "apres": 3,
+   "depots_conjoints_gardes": 0,
+   "declarants": [
+    "CASHIN RICHARD M JR",
+    "Rew Richard W. II",
+    "WOLF DALE B"
+   ]
+  },
+  {
+   "issuer_cik": 2064307,
+   "symbol": "LOGC",
+   "avant": 2,
+   "apres": 2,
+   "depots_conjoints_gardes": 0,
+   "declarants": [
+    "Abrams David C",
+    "Bobbili Raja"
+   ]
+  },
+  {
+   "issuer_cik": 1616262,
+   "symbol": "RMCF",
+   "avant": 8,
+   "apres": 1,
+   "depots_conjoints_gardes": 1,
+   "declarants": [
+    "GEYGAN JAMES",
+    "GEYGAN JEFFREY RICHART",
+    "GLOBAL VALUE INVESTMENT CORP.",
+    "GVP 2021-A, L.P.",
+    "GVP 2021-A, LLC",
+    "Geygan Kathleen",
+    "Rice Shawn G",
+    "Wilke Stacy"
+   ]
+  },
+  {
+   "issuer_cik": 1580345,
+   "symbol": "TPVG",
+   "avant": 1,
+   "apres": 1,
+   "depots_conjoints_gardes": 0,
+   "declarants": [
+    "Labe James"
+   ]
+  }
+ ]
+}

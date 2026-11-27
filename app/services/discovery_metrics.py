@@ -640,6 +640,12 @@ def aggregate_insider_buys(
     (`docs/phase0/ventes-doublees.md` §3). Le doublon écarté est compté dans
     `duplicates_excluded`. Sans `owner_names` ni `footnotes`, seule la
     condition du déclarant commun peut relier deux dépôts.
+
+    **Les déclarants d'un dépôt conjoint sont un acheteur** (D44) : 17 CFR
+    240.16a-3(j) ne permet le dépôt conjoint qu'aux détenteurs des mêmes titres.
+    `buyers` reste l'ensemble des CIK déclarants ; `owner_groups` porte les
+    déclarants de chaque dépôt gardé, et `count_buyers` compte les groupes.
+    Mesuré sur `2026q1` : `docs/phase0/achats-conjoints.md`.
     """
     names = owner_names or {}
     notes = footnotes or {}
@@ -702,6 +708,7 @@ def aggregate_insider_buys(
                 "cik": cik,
                 "symbol": None,
                 "buyers": set(),
+                "owner_groups": set(),
                 "transactions": 0,
                 "value": Decimal(0),
                 "first_trade": None,
@@ -717,10 +724,14 @@ def aggregate_insider_buys(
                     submission.get("ISSUERTRADINGSYMBOL")
                 )
             bucket["transactions"] += 1
-            for owner in owners.get(accession, ()):  # type: ignore[arg-type]
-                owner_id = str(owner or "").strip()
-                if owner_id:
-                    bucket["buyers"].add(owner_id)
+            group = frozenset(
+                owner_id
+                for owner in owners.get(accession, ())  # type: ignore[arg-type]
+                if (owner_id := str(owner or "").strip())
+            )
+            if group:
+                bucket["buyers"].update(group)
+                bucket["owner_groups"].add(group)
 
             shares, price = purchase["shares"], purchase["price"]
             # **Un achat à prix nul n'est pas compté en valeur, et la transaction
@@ -737,6 +748,28 @@ def aggregate_insider_buys(
                     bucket["last_trade"] = traded
 
     return aggregates
+
+
+def count_buyers(bucket: Mapping[str, Any]) -> int:
+    """Nombre d'acheteurs d'un agrégat : les déclarants reliés par un dépôt
+    conjoint gardé comptent pour un (D44), et le lien est transitif.
+
+    Un agrégat sans `owner_groups` (écrit avant D44) compte ses déclarants.
+    """
+    buyers = bucket.get("buyers") or ()
+    parent = {b: b for b in buyers}
+
+    def root(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for group in bucket.get("owner_groups") or ():
+        members = [m for m in group if m in parent]
+        for other in members[1:]:
+            parent[root(other)] = root(members[0])
+    return len({root(b) for b in parent})
 
 
 _MONTHS = {
@@ -790,7 +823,7 @@ def insider_rows(
             {
                 "symbol": symbol,
                 "cik": cik,
-                "insider_buyers": len(bucket.get("buyers") or ()),
+                "insider_buyers": count_buyers(bucket),
                 "insider_buy_transactions": bucket.get("transactions") or 0,
                 "insider_buy_value": float(bucket.get("value") or 0) or None,
                 "insider_window_start": start,

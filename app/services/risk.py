@@ -149,12 +149,15 @@ logger = logging.getLogger(__name__)
 # exactement le défaut des PR #18/#19.
 # **v9** : `value_at_risk` dans `portfolio` et `portfolio_eur` (lot 5b). Même
 # raison que v7 : la forme change, et le payload est caché 7 jours.
-PORTFOLIO_SHAPE_VERSION = "v9"
+PORTFOLIO_SHAPE_VERSION = "v10"
+# **v10 / v3** (D36-1) : garde de demi-vie sur le GARCH. La forme ne change pas,
+# mais un ajustement collé à sa borne part en `degenerate_fit` : sans bump,
+# l'entrée chaude continuerait de servir ses 160 412 %.
 # v1 → v2 : même correctif que le portefeuille — une ligne en pence avait une
 # volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
 # plus `params.dividend_adjustment`. Une version par payload, chacune bumpée
 # pour sa propre raison (cf. commentaire ci-dessus).
-TICKER_VOLATILITY_SHAPE_VERSION = "v2"
+TICKER_VOLATILITY_SHAPE_VERSION = "v3"
 
 # Source de change de CE module. `/portfolio/summary` sert
 # `FX_SOURCE_YFINANCE` sous le même nom de champ — deux endpoints, deux
@@ -1100,22 +1103,25 @@ def _risk_contribution_block(
 # --- Bloc 2 : GARCH(1,1) univarié --------------------------------------------
 
 
-def passes_parameter_guards(omega: float, alpha: float, beta: float) -> bool:
-    """Trois gardes sur les paramètres d'un GARCH(1,1) ajusté.
+def passes_parameter_guards(omega: float, alpha: float, beta: float, n: int) -> bool:
+    """Gardes sur les paramètres d'un GARCH(1,1) ajusté sur `n` rendements.
 
     `ω > 0` : sans variance de long terme strictement positive, la récursion
     n'a pas de point d'ancrage. `α > 0` : à zéro, le modèle ne réagit plus aux
-    chocs — c'est un GARCH sans effet ARCH, donc plus un GARCH. `α + β < 1`
-    **strict** : à 1 ou au-delà, la variance inconditionnelle `ω/(1-α-β)` est
-    infinie ou négative, et le processus est explosif.
+    chocs — c'est un GARCH sans effet ARCH, donc plus un GARCH. `α + β <=
+    0,5^(1/n)` : la demi-vie d'un choc, `ln 0,5 / ln(α+β)`, ne dépasse pas la
+    fenêtre. Au-delà, l'échantillon n'a jamais vu la variance revenir à son
+    niveau de long terme `ω/(1-α-β)` : mesuré, `α+β = 0,9999999999` sur AIXA en
+    USD servait 160 412 % sous une garde `α+β < 1` (D36-0,
+    `docs/phase0/garch-persistance.md`).
 
-    Les trois sont vérifiées APRÈS le fit, sur les paramètres, jamais sur le
+    Toutes sont vérifiées APRÈS le fit, sur les paramètres, jamais sur le
     flag de convergence : mesuré, l'optimiseur rend `α = 7,674253987032144e-10`
     et `β = 1.0` en annonçant `convergence_flag = 0`.
     """
     if not all(math.isfinite(v) for v in (omega, alpha, beta)):
         return False
-    return omega > 0 and alpha > _ALPHA_FLOOR and (alpha + beta) < 1.0
+    return omega > 0 and alpha > _ALPHA_FLOOR and (alpha + beta) <= 0.5 ** (1.0 / n)
 
 
 def fit_garch(returns: Sequence[float]) -> dict[str, Any]:
@@ -1172,7 +1178,7 @@ def fit_garch(returns: Sequence[float]) -> dict[str, Any]:
     # Gardes POST-fit sur les paramètres eux-mêmes. Une seule qui tombe et tout
     # le bloc du ticker part en null : pas de fallback, pas d'écrêtage.
     persistence = alpha + beta
-    if not passes_parameter_guards(omega, alpha, beta):
+    if not passes_parameter_guards(omega, alpha, beta, len(scaled)):
         return {"degraded_reason": "degenerate_fit"}
 
     if not math.isfinite(variance_h1) or variance_h1 <= 0:

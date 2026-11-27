@@ -444,11 +444,10 @@ def test_the_payload_versions_protecting_rebuilt_content_are_bumped():
     son propre bump — v5 → v6 — et qu'elle entre dans la clé de cache. C'est
     vrai à tous les numéros au-dessus.
 
-    `TICKER_VOLATILITY_SHAPE_VERSION` garde son épingle littérale : son
-    payload n'a pas d'autre chantier en cours, et c'est elle qu'on lit dans la
-    clé ci-dessous.
+    `TICKER_VOLATILITY_SHAPE_VERSION` a connu le même sort à D36-1 (v2 → v3,
+    garde de demi-vie du GARCH) : même règle, au moins v2.
     """
-    assert TICKER_VOLATILITY_SHAPE_VERSION == "v2"
+    assert int(TICKER_VOLATILITY_SHAPE_VERSION.removeprefix("v")) >= 2
     assert int(PORTFOLIO_SHAPE_VERSION.removeprefix("v")) >= 6
     key = build_ticker_volatility_cache_key("RIO.L", date(2026, 9, 16))
-    assert "V2" in key.split(":")
+    assert TICKER_VOLATILITY_SHAPE_VERSION.upper() in key.split(":")

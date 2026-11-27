@@ -338,7 +338,8 @@ def register(server: FastMCP) -> None:
         DEUX BLOCS, DEUX NIVEAUX DE CONFIANCE, jamais fusionnés. `portfolio`
         est une covariance empirique sur séances intersectées : pas de modèle,
         pas d'hypothèse de loi. `garch` est un modèle, donc il a des gardes —
-        `omega > 0`, `alpha > 0`, `alpha + beta < 1` strict — et une seule qui
+        `omega > 0`, `alpha > 0`, demi-vie d'un choc au plus égale au nombre de
+        rendements ajustés (`alpha + beta <= 0.5^(1/n)`) — et une seule qui
         tombe met TOUT le bloc du ticker à `null`. Les agréger donnerait un
         chiffre dont personne ne pourrait dire ce qu'il suppose.
 

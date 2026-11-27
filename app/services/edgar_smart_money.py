@@ -343,8 +343,11 @@ def split_duplicate_transactions(transactions: list[dict]) -> tuple[list[dict], 
     groups = [[i] for i in range(len(transactions))]
     figures: dict[tuple, list[int]] = {}
     for i, t in enumerate(transactions):
+        # Un prix vide n'égale qu'un prix vide (D45) : les chiffres ne font que
+        # désigner les candidates, la preuve reste ce que les dépôts déclarent.
+        # Mesuré sur `2026q1` : `docs/phase0/achats-sans-prix.md`.
         key = (t.get("date"), t.get("type"), t.get("shares"), t.get("price"))
-        if t.get("_form4") and None not in key:
+        if t.get("_form4") and None not in key[:3]:
             figures.setdefault(key, []).append(i)
 
     def filing(i: int) -> str:

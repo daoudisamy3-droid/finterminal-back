@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 13:55 UTC — pilote local (Opus) : D45, un achat sans prix déclaré deux fois compte une fois
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:36 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D45, première dette.
+- **PR `#605`**. **Décision sans ticket**, écrite et poussée avant la lecture (`cb25f23`) : un prix vide n'égale qu'un prix vide, la preuve reste la déclaration (C3 de D43-0).
+- **Mesuré sur `2026q1`** : K1 (les 8 SPAC à 1 acheteur), K2 (aucun achat au prix déclaré ni aucune valeur ne bouge), K3 (14 paires relues, 14 même détention), K4 tiennent. 416 → 407 émetteurs à deux acheteurs ou plus.
+- **Test épinglé remplacé, et pourquoi** : `test_a_missing_price_is_not_proof_of_equality` (D43-1) devient la règle de D45 ; l'épingle littérale `v6` du cache devient « au moins v6 ».
+- **Non mesuré** : l'effet sur les ventes sans prix de `ticker_insiders` (panel non rejoué).
+- **Production** : visible après `--stage insiders` (instantané du 2026-09-18).
+- **Suite** : D46 (`REEMF`, le total dans la case du prix), mesure d'abord.
+
 ## 2026-11-27 13:45 UTC — pilote local (Opus) : D44, une déclaration commune compte pour un acheteur
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:09 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D44, première dette.

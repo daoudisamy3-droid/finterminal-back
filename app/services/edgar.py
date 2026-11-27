@@ -932,11 +932,12 @@ class EDGARService:
     # quantité absente à `null` (D42-1).
     # v6 = transaction déclarée par deux dépôts comptée une fois
     # (`n_duplicate_excluded`, D43-1).
+    # v7 = deux prix vides se rapprochent comme deux prix égaux (D45).
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
     # très inférieure au TTL de 6 h.
-    _SMART_MONEY_CACHE_VERSION = "v6"
+    _SMART_MONEY_CACHE_VERSION = "v7"
 
     async def get_smart_money(
         self,

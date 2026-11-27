@@ -166,5 +166,7 @@ def test_the_fetch_serves_the_rows_without_zeros(monkeypatch):
 def test_the_cache_shape_version_moved():
     from app.services.edgar import EDGARService
 
-    # v6 depuis D43-1 : la forme porte aussi `n_duplicate_excluded`.
-    assert EDGARService._SMART_MONEY_CACHE_VERSION == "v6"
+    # v6 depuis D43-1 : la forme porte aussi `n_duplicate_excluded`. Au moins v6,
+    # pas « égal » : D45 (v7) change ce qui est écarté, pas cette forme, et une
+    # épingle littérale tombe au bump suivant (`test_pence_total_return.py`).
+    assert int(EDGARService._SMART_MONEY_CACHE_VERSION.removeprefix("v")) >= 6

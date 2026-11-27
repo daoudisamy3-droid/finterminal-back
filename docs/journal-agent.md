@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 01:30 UTC — pilote local (Opus) : D33-0, le total du passif reconstruit
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:04 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D33 (aucune `F…`).
+- **Mesuré** (protocole `452cf35` avant lecture, hors réseau, archive SEC) : `LSE − fonds propres − temporaires` redonne `Liabilities` à 1 % sur **94,88 %** de 5 628 bilans (95 % exigés) ; 256 des 288 écarts dépassent 5 %.
+- **Causes nommées** : 101 sociétés « Acquisition » (actions remboursables sous d'autres tags), gestionnaires et foncières (BlackRock 5,0 %, Franklin 5,9 %, Digital Realty 6,1 %) ; 196 des 288 sans `MinorityInterest` déposé.
+- **C3 tombe aussi** (82 %), mais 115 cas sur 116 ont des fonds propres négatifs : l'encadrement du protocole était faux pour eux, dit sans changer le verdict.
+- **EOG** : 21 966 M$ reconstruits = total Yahoo relu au MCP. D33 `BLOQUÉ`, aucun ticket, rien dans `app/`.
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file ; les six fronts dès que leur jeu est écrit.
+
 ## 2026-11-27 00:52 UTC — pilote local (Sonnet) : la file complétée, D33 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:51 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 04:15 UTC",
-      "reveil_precedent": "AIXTRON vérifié en ligne ; file complétée avec D37",
-      "reveil_prochain": "D37-0 : mesurer la dette à moins d'un an manquante.",
+      "mis_a_jour": "2026-11-27 04:50 UTC",
+      "reveil_precedent": "D37-0 : aucune preuve fiable de la dette à moins d'un an, D37 bloquée",
+      "reveil_prochain": "Plus aucune ligne PRÊT : compléter la file depuis « Reste à faire ».",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -380,7 +380,7 @@
     { "ref": "D34", "type": "dette", "titre": "TransMedics : le coût du capital compte sa dette pour zéro", "etat": "LIVRÉ", "pr": "#582", "note": "Mesuré (D34-0, #581) sur 5 906 sociétés cotées : 3 979 avaient un coût du capital qui comptait pour zéro une dette qu'on n'a pas su lire, et la moitié publient pourtant une dette. Corrigé (D34-1) : le coût du capital affiche « — » avec la raison « dette non lue », au lieu d'un chiffre trop bas. À vérifier sur TransMedics après la mise en ligne." },
     { "ref": "D35", "type": "dette", "titre": "TransMedics : la dette à long terme n'est plus lue depuis 2023", "etat": "BLOQUÉ", "pr": "#583", "note": "Mesuré sur 307 sociétés qui publient leur dette à long terme en plusieurs morceaux sans le total : additionner les morceaux retrouve le chiffre de Yahoo 29 fois sur 37 (90 exigés), et compte deux fois la dette 25 fois sur 151 là où le total existe. Pour TransMedics la somme serait juste (502 M$), mais la règle ne tient pas en général : rien de changé, les ratios restent « — » plutôt que faux." },
     { "ref": "D36", "type": "dette", "titre": "AIXTRON : une volatilité de long terme absurde (160 412 %) au portefeuille", "etat": "LIVRÉ", "pr": "#586", "note": "Mesuré (D36-0, #585) sur 21 titres puis corrigé (D36-1) : quand un choc mettrait plus longtemps à s'estomper que toute l'histoire regardée, la ligne affiche « — » avec la raison. AIXTRON n'affiche plus 160 412 %. Vérifié en ligne le 27/11 à 04:12 UTC." },
-    { "ref": "D37", "type": "dette", "titre": "La rentabilité du capital investi manque sur 5 sociétés suivies", "etat": "PRÊT", "pr": "", "note": "Sur 11 sociétés (portefeuille et liste suivie), AIXTRON, Navan, Monolithic Power, Kirby et Ardelyx n'affichent pas ce chiffre : la dette à moins d'un an n'est pas trouvée. D37-0 mesure d'abord s'il existe une preuve publiée de son montant, sans jamais la supposer nulle." }
+    { "ref": "D37", "type": "dette", "titre": "La rentabilité du capital investi manque sur 5 sociétés suivies", "etat": "BLOQUÉ", "pr": "#588", "note": "Mesuré (D37-0) sur 3 143 sociétés qui ne publient pas leur dette à moins d'un an : quatre façons de la retrouver ailleurs dans leurs comptes ont été testées, aucune ne tombe juste assez souvent (au mieux 3 fois sur 4, 9 sur 10 exigés). Un zéro publié ne prouve rien : chez Qualcomm, il cache 1,99 milliard de dollars. Le chiffre reste « — » plutôt que faux." }
   ],
   "journal": [
     { "date": "2026-11-27 04:15 UTC", "etape": "Pilote local (Sonnet) : la file complétée, la rentabilité du capital manquante", "resultat": "Correction AIXTRON vérifiée en ligne. Plus aucune ligne prête : ajouté la rentabilité du capital investi, absente sur 5 des 11 sociétés suivies.", "suite": "D37-0, la mesure, en Opus. Six affichages attendent toujours que les relectures automatiques tournent en production." },

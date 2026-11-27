@@ -1,0 +1,3146 @@
+{
+ "read_at": "2026-11-27T04:42:28+00:00",
+ "archive": "mesures\\companyfacts.zip",
+ "counts": {
+  "files": 20609,
+  "population": 5366,
+  "reason:current_debt_not_reported": 3143,
+  "reason:None": 1948,
+  "outside_population": 15243,
+  "reason:current_debt_components_without_total": 275
+ },
+ "T": 3143,
+ "T_any_rule": 987,
+ "T_rules_disagree": 115,
+ "T_by_A_tag": {
+  "NotesPayableCurrent": 328,
+  "ConvertibleNotesPayableCurrent": 177,
+  "LoansPayableCurrent": 128,
+  "ConvertibleDebtCurrent": 118,
+  "LinesOfCreditCurrent": 112,
+  "SecuredDebtCurrent": 28,
+  "NotesAndLoansPayableCurrent": 26,
+  "BankOverdrafts": 26,
+  "OtherLongTermDebtCurrent": 16,
+  "NotesPayableToBankCurrent": 14,
+  "OtherShortTermBorrowings": 14,
+  "ShortTermBankLoansAndNotesPayable": 13,
+  "UnsecuredDebtCurrent": 11,
+  "SeniorNotesCurrent": 11,
+  "CommercialPaper": 4,
+  "ConvertibleSubordinatedDebtCurrent": 4,
+  "ShortTermNonBankLoansAndNotesPayable": 4,
+  "NotesPayableRelatedPartiesClassifiedCurrent": 1
+ },
+ "A_tags_never_seen": [
+  "LongTermNotesPayableCurrent"
+ ],
+ "T_R2_negative": 4,
+ "named": {
+  "KEX": {
+   "end": "2025-12-31",
+   "reason": "current_debt_not_reported",
+   "A": {
+    "NotesPayableToBankCurrent": 7357000.0
+   },
+   "R1": 7357000.0,
+   "R1s": null,
+   "R2": 7357000.0,
+   "R3": 7357000.0
+  },
+  "MPWR": {
+   "end": "2025-12-31",
+   "reason": "current_debt_not_reported",
+   "A": {},
+   "R1": null,
+   "R1s": null,
+   "R2": null,
+   "R3": null
+  },
+  "ARDX": {
+   "end": "2025-12-31",
+   "reason": "current_debt_not_reported",
+   "A": {
+    "LoansPayableCurrent": 0.0
+   },
+   "R1": 0.0,
+   "R1s": null,
+   "R2": null,
+   "R3": null
+  },
+  "NAVN": {
+   "end": "2026-01-31",
+   "reason": "current_debt_not_reported",
+   "A": {
+    "NotesPayableCurrent": 584000.0,
+    "LinesOfCreditCurrent": 0.0
+   },
+   "R1": null,
+   "R1s": 584000.0,
+   "R2": null,
+   "R3": null
+  }
+ },
+ "rules": {
+  "R1": {
+   "fires_on_T": 574,
+   "zero_on_T": 91,
+   "Kc": {
+    "judged": 28,
+    "within": 12,
+    "share": 0.42857142857142855,
+    "decidable": false,
+    "passes": false,
+    "zero_truth": 3,
+    "misses": [
+     {
+      "cik": 59478,
+      "entity": "ELI LILLY AND COMPANY",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 1635000000.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     },
+     {
+      "cik": 10795,
+      "entity": "BECTON, DICKINSON AND COMPANY",
+      "end": "2025-09-30",
+      "rule": 1000000.0,
+      "truth": 1560000000.0,
+      "A": {
+       "OtherShortTermBorrowings": 1000000.0
+      }
+     },
+     {
+      "cik": 310764,
+      "entity": "STRYKER CORP",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 1000000000.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     },
+     {
+      "cik": 1029199,
+      "entity": "EURONET WORLDWIDE, INC.",
+      "end": "2025-12-31",
+      "rule": 34900000.0,
+      "truth": 983200000.0,
+      "A": {
+       "OtherShortTermBorrowings": 34900000.0
+      }
+     },
+     {
+      "cik": 1739940,
+      "entity": "The Cigna Group",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 592000000.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     },
+     {
+      "cik": 12927,
+      "entity": "THE BOEING COMPANY",
+      "end": "2025-12-31",
+      "rule": 8249000000.0,
+      "truth": 8461000000.0,
+      "A": {
+       "UnsecuredDebtCurrent": 8249000000.0
+      }
+     },
+     {
+      "cik": 61986,
+      "entity": "The Manitowoc Company, Inc.",
+      "end": "2025-12-31",
+      "rule": 47700000.0,
+      "truth": 13700000.0,
+      "A": {
+       "BankOverdrafts": 47700000.0
+      }
+     },
+     {
+      "cik": 1897762,
+      "entity": "Ingram Micro Holding Corp",
+      "end": "2025-12-27",
+      "rule": 416799000.0,
+      "truth": 449583000.0,
+      "A": {
+       "BankOverdrafts": 416799000.0
+      }
+     },
+     {
+      "cik": 1392694,
+      "entity": "SurgePays, Inc.",
+      "end": "2025-12-31",
+      "rule": 3068878.0,
+      "truth": 14976775.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 3068878.0
+      }
+     },
+     {
+      "cik": 1843714,
+      "entity": "Zapata     Quantum, Inc.",
+      "end": "2025-12-31",
+      "rule": 1273000.0,
+      "truth": 4406000.0,
+      "A": {
+       "SeniorNotesCurrent": 1273000.0
+      }
+     },
+     {
+      "cik": 1065059,
+      "entity": "Centrus Energy Corp.",
+      "end": "2025-12-31",
+      "rule": 1500000.0,
+      "truth": 0.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 1500000.0
+      }
+     },
+     {
+      "cik": 8670,
+      "entity": "AUTOMATIC DATA PROCESSING, INC.",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "truth": 1000000.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     },
+     {
+      "cik": 97134,
+      "entity": "TENNANT CO",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 400000.0,
+      "A": {
+       "BankOverdrafts": 0.0
+      }
+     },
+     {
+      "cik": 1624517,
+      "entity": "FREQUENCY HOLDINGS INC",
+      "end": "2024-12-31",
+      "rule": 1175000.0,
+      "truth": 900000.0,
+      "A": {
+       "NotesPayableCurrent": 1175000.0
+      }
+     },
+     {
+      "cik": 1849380,
+      "entity": "ONEMEDNET CORPORATION",
+      "end": "2025-12-31",
+      "rule": 754000.0,
+      "truth": 974000.0,
+      "A": {
+       "LoansPayableCurrent": 754000.0
+      }
+     },
+     {
+      "cik": 1130781,
+      "entity": "BMP AI Technologies Inc.",
+      "end": "2025-12-31",
+      "rule": 231538.0,
+      "truth": 127650.0,
+      "A": {
+       "NotesPayableCurrent": 231538.0
+      }
+     }
+    ]
+   },
+   "Kt": {
+    "mapped": 448,
+    "step": 11,
+    "panel": 40,
+    "judged": 29,
+    "within": 22,
+    "share": 0.7586206896551724,
+    "decidable": true,
+    "passes": false,
+    "unwitnessed": 11,
+    "unwitnessed_by_reason": {
+     "no_current_debt_row": 2,
+     "no_column_at_end": 2,
+     "yahoo_empty": 3,
+     "nan_at_end": 4
+    },
+    "judged_lines": [
+     {
+      "symbol": "NET",
+      "cik": 1477333,
+      "entity": "Cloudflare, Inc.",
+      "end": "2025-12-31",
+      "rule": 1291281000.0,
+      "A": {
+       "ConvertibleDebtCurrent": 1291281000.0
+      },
+      "yahoo": 1291281000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NAKA",
+      "cik": 1946573,
+      "entity": "NAKAMOTO INC.",
+      "end": "2025-12-31",
+      "rule": 209557614.0,
+      "A": {
+       "NotesPayableCurrent": 209557614.0
+      },
+      "yahoo": 209557614.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "OPAD",
+      "cik": 1825024,
+      "entity": "Offerpad Solutions Inc.",
+      "end": "2025-12-31",
+      "rule": 75494000.0,
+      "A": {
+       "NotesAndLoansPayableCurrent": 75494000.0
+      },
+      "yahoo": 78076000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "AIFA",
+      "cik": 1708341,
+      "entity": "ALL IN FUTURETECH ALLIANCE, INC.",
+      "end": "2025-12-31",
+      "rule": 33140009.0,
+      "A": {
+       "LoansPayableCurrent": 33140009.0
+      },
+      "yahoo": 33140009.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NXB",
+      "cik": 2067767,
+      "entity": "NextBoat Inc.",
+      "end": "2025-12-31",
+      "rule": 25312694.0,
+      "A": {
+       "NotesPayableCurrent": 25312694.0
+      },
+      "yahoo": 25345147.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GTBIF",
+      "cik": 1795139,
+      "entity": "GREEN THUMB INDUSTRIES INC.",
+      "end": "2025-12-31",
+      "rule": 18495000.0,
+      "A": {
+       "NotesPayableCurrent": 18495000.0
+      },
+      "yahoo": 18495000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GTEC",
+      "cik": 1735041,
+      "entity": "GREENLAND TECHNOLOGIES HOLDING CORPORATION",
+      "end": "2025-12-31",
+      "rule": 12759720.0,
+      "A": {
+       "NotesPayableToBankCurrent": 12759720.0
+      },
+      "yahoo": 12870162.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "REED",
+      "cik": 1140215,
+      "entity": "REED’S, INC.",
+      "end": "2025-12-31",
+      "rule": 9182000.0,
+      "A": {
+       "SecuredDebtCurrent": 9182000.0
+      },
+      "yahoo": 9182000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NSYS",
+      "cik": 722313,
+      "entity": "NORTECH SYSTEMS INCORPORATED",
+      "end": "2025-12-31",
+      "rule": 7000000.0,
+      "A": {
+       "LinesOfCreditCurrent": 7000000.0
+      },
+      "yahoo": 7000000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "FTLF",
+      "cik": 1374328,
+      "entity": "FITLIFE BRANDS, INC.",
+      "end": "2025-12-31",
+      "rule": 6094000.0,
+      "A": {
+       "LoansPayableCurrent": 6094000.0
+      },
+      "yahoo": 6094000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "PDEX",
+      "cik": 788920,
+      "entity": "PRO-DEX, INC.",
+      "end": "2026-06-30",
+      "rule": 4205000.0,
+      "A": {
+       "NotesPayableCurrent": 4205000.0
+      },
+      "yahoo": 4205000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "KWIK",
+      "cik": 1884164,
+      "entity": "KwikClick, Inc.",
+      "end": "2025-12-31",
+      "rule": 3293781.0,
+      "A": {
+       "LoansPayableCurrent": 3293781.0
+      },
+      "yahoo": 3293781.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "MRMD",
+      "cik": 1522767,
+      "entity": "MARIMED INC.",
+      "end": "2025-12-31",
+      "rule": 2553000.0,
+      "A": {
+       "NotesPayableCurrent": 2553000.0
+      },
+      "yahoo": 2553000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "AFJK",
+      "cik": 1979005,
+      "entity": "AIMEI HEALTH TECHNOLOGY CO., LTD",
+      "end": "2025-12-31",
+      "rule": 2024062.0,
+      "A": {
+       "OtherShortTermBorrowings": 2024062.0
+      },
+      "yahoo": 2024062.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "TMGI",
+      "cik": 1434601,
+      "entity": "Transglobal Management Group, Inc.",
+      "end": "2026-05-31",
+      "rule": 1775661.0,
+      "A": {
+       "NotesPayableCurrent": 1775661.0
+      },
+      "yahoo": 4294461.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "ALLR",
+      "cik": 1860657,
+      "entity": "Allarity Therapeutics, Inc.",
+      "end": "2025-12-31",
+      "rule": 1400000.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 1400000.0
+      },
+      "yahoo": 1400000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "IOVA",
+      "cik": 1425205,
+      "entity": "IOVANCE BIOTHERAPEUTICS, INC.",
+      "end": "2025-12-31",
+      "rule": 1000000.0,
+      "A": {
+       "NotesPayableCurrent": 1000000.0
+      },
+      "yahoo": 1000000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CNSY",
+      "cik": 1095981,
+      "entity": "CERENOME, INC.",
+      "end": "2025-12-31",
+      "rule": 750000.0,
+      "A": {
+       "LinesOfCreditCurrent": 750000.0
+      },
+      "yahoo": 750000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "FNGR",
+      "cik": 1602409,
+      "entity": "FINGERMOTION, INC.",
+      "end": "2026-02-28",
+      "rule": 576233.0,
+      "A": {
+       "LoansPayableCurrent": 576233.0
+      },
+      "yahoo": 576233.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CNSP",
+      "cik": 1729427,
+      "entity": "CNS Pharmaceuticals, Inc.",
+      "end": "2025-12-31",
+      "rule": 328571.0,
+      "A": {
+       "NotesPayableCurrent": 328571.0
+      },
+      "yahoo": 328571.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "LMED",
+      "cik": 1477960,
+      "entity": "LATAMED AI CORP.",
+      "end": "2025-12-31",
+      "rule": 272304.0,
+      "A": {
+       "NotesPayableCurrent": 272304.0
+      },
+      "yahoo": 394937.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "PRPH",
+      "cik": 868278,
+      "entity": "ProPhase Labs, Inc.",
+      "end": "2025-12-31",
+      "rule": 244000.0,
+      "A": {
+       "ConvertibleDebtCurrent": 244000.0
+      },
+      "yahoo": 5155000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "JOB",
+      "cik": 40570,
+      "entity": "GEE GROUP INC.",
+      "end": "2025-09-30",
+      "rule": 196000.0,
+      "A": {
+       "NotesPayableCurrent": 196000.0
+      },
+      "yahoo": 196000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "FFR",
+      "cik": 1460702,
+      "entity": "FF EAI Robotics Ecosystem Inc.",
+      "end": "2025-12-31",
+      "rule": 142236.0,
+      "A": {
+       "ConvertibleDebtCurrent": 142236.0
+      },
+      "yahoo": 142236.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "SOPAQ",
+      "cik": 1817511,
+      "entity": "SOCIETY PASS INCORPORATED",
+      "end": "2024-12-31",
+      "rule": 113041.0,
+      "A": {
+       "LoansPayableCurrent": 113041.0
+      },
+      "yahoo": 113041.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CVAT",
+      "cik": 1376793,
+      "entity": "Cavitation Technologies, Inc.",
+      "end": "2026-06-30",
+      "rule": 34000.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 34000.0
+      },
+      "yahoo": 252000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "NRHI",
+      "cik": 1680689,
+      "entity": "Natural Resource Holdings, Inc.",
+      "end": "2025-04-30",
+      "rule": 6973.0,
+      "A": {
+       "LoansPayableCurrent": 6973.0
+      },
+      "yahoo": 6973.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "MLP",
+      "cik": 63330,
+      "entity": "MAUI LAND & PINEAPPLE CO INC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0
+      },
+      "yahoo": 85000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "TOON",
+      "cik": 1355848,
+      "entity": "KARTOON STUDIOS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0
+      },
+      "yahoo": 11819000.0,
+      "why": "ok",
+      "within": false
+     }
+    ],
+    "unwitnessed_lines": [
+     {
+      "symbol": "KALU",
+      "cik": 811596,
+      "entity": "KAISER ALUMINUM CORPORATION",
+      "end": "2025-12-31",
+      "rule": 45800000.0,
+      "A": {
+       "BankOverdrafts": 45800000.0
+      },
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "HODO",
+      "cik": 1903595,
+      "entity": "House of Doge Inc.",
+      "end": "2025-12-31",
+      "rule": 3771845.0,
+      "A": {
+       "ConvertibleDebtCurrent": 3771845.0
+      },
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "HOST",
+      "cik": 1948864,
+      "entity": "HOST DIGITAL INC.",
+      "end": "2025-12-31",
+      "rule": 1117959.0,
+      "A": {
+       "LoansPayableCurrent": 1117959.0
+      },
+      "yahoo": null,
+      "why": "no_column_at_end"
+     },
+     {
+      "symbol": "TPTI",
+      "cik": 2016167,
+      "entity": "TRANSIT PRO TECH INC.",
+      "end": "2025-09-30",
+      "rule": 494083.0,
+      "A": {
+       "NotesPayableCurrent": 494083.0
+      },
+      "yahoo": null,
+      "why": "yahoo_empty"
+     },
+     {
+      "symbol": "TRXA",
+      "cik": 1437750,
+      "entity": "T-REX Acquisition Corp.",
+      "end": "2025-06-30",
+      "rule": 401780.0,
+      "A": {
+       "NotesPayableCurrent": 401780.0
+      },
+      "yahoo": null,
+      "why": "no_column_at_end"
+     },
+     {
+      "symbol": "BYOP",
+      "cik": 95572,
+      "entity": "KiNRG, Inc.",
+      "end": "2025-12-31",
+      "rule": 80000.0,
+      "A": {
+       "NotesPayableCurrent": 80000.0
+      },
+      "yahoo": null,
+      "why": "yahoo_empty"
+     },
+     {
+      "symbol": "BLNH",
+      "cik": 2029586,
+      "entity": "BLUE LINE HOLDINGS INC.",
+      "end": "2026-06-30",
+      "rule": 59000.0,
+      "A": {
+       "NotesPayableCurrent": 59000.0
+      },
+      "yahoo": null,
+      "why": "yahoo_empty"
+     },
+     {
+      "symbol": "KTEL",
+      "cik": 845819,
+      "entity": "KonaTel, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0
+      },
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "MTEX",
+      "cik": 1056358,
+      "entity": "MANNATECH INC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "NotesPayableCurrent": 0.0
+      },
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "SHOP",
+      "cik": 1594805,
+      "entity": "Shopify Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "ConvertibleDebtCurrent": 0.0
+      },
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "HWKE",
+      "cik": 1750777,
+      "entity": "HAWKEYE DIGITAL, INC.",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "A": {
+       "NotesPayableCurrent": 0.0
+      },
+      "yahoo": null,
+      "why": "nan_at_end"
+     }
+    ]
+   },
+   "decision": "undecidable"
+  },
+  "R1s": {
+   "fires_on_T": 203,
+   "zero_on_T": 4,
+   "Kc": {
+    "judged": 11,
+    "within": 3,
+    "share": 0.2727272727272727,
+    "decidable": false,
+    "passes": false,
+    "zero_truth": 0,
+    "misses": [
+     {
+      "cik": 2019793,
+      "entity": "XCF Global, Inc.",
+      "end": "2025-12-31",
+      "rule": 122508844.0,
+      "truth": 176169.0,
+      "A": {
+       "NotesPayableCurrent": 121915613.0,
+       "LoansPayableCurrent": 593231.0
+      }
+     },
+     {
+      "cik": 16732,
+      "entity": "The Campbell’s Company",
+      "end": "2026-08-02",
+      "rule": 873000000.0,
+      "truth": 977000000.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 500000000.0,
+       "CommercialPaper": 373000000.0
+      }
+     },
+     {
+      "cik": 1519472,
+      "entity": "SolarMax Technology, Inc.",
+      "end": "2025-12-31",
+      "rule": 40300000.0,
+      "truth": 20200000.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 14650000.0,
+       "SecuredDebtCurrent": 5500000.0,
+       "UnsecuredDebtCurrent": 0.0,
+       "OtherLongTermDebtCurrent": 20150000.0
+      }
+     },
+     {
+      "cik": 1023994,
+      "entity": "OLENOX INDUSTRIES INC.",
+      "end": "2025-12-31",
+      "rule": 14312262.0,
+      "truth": 394329.0,
+      "A": {
+       "NotesPayableCurrent": 3204175.0,
+       "LinesOfCreditCurrent": 2001667.0,
+       "NotesPayableToBankCurrent": 3204175.0,
+       "ConvertibleNotesPayableCurrent": 1035581.0,
+       "OtherLongTermDebtCurrent": 4866664.0
+      }
+     },
+     {
+      "cik": 1930313,
+      "entity": "SBC Medical Group Holdings Incorporated",
+      "end": "2025-12-31",
+      "rule": 9099046.0,
+      "truth": 228210.0,
+      "A": {
+       "NotesPayableCurrent": 0.0,
+       "LoansPayableCurrent": 9099046.0
+      }
+     },
+     {
+      "cik": 1375793,
+      "entity": "MetAlert, Inc.",
+      "end": "2024-12-31",
+      "rule": 249893.0,
+      "truth": 1812250.0,
+      "A": {
+       "LoansPayableCurrent": 146195.0,
+       "LinesOfCreditCurrent": 85642.0,
+       "OtherShortTermBorrowings": 18056.0
+      }
+     },
+     {
+      "cik": 1621672,
+      "entity": "SUPER LEAGUE ENTERPRISE, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 1500000.0,
+      "A": {
+       "NotesPayableCurrent": 0.0,
+       "SecuredDebtCurrent": 0.0
+      }
+     },
+     {
+      "cik": 802257,
+      "entity": "MITESCO, INC.",
+      "end": "2025-12-31",
+      "rule": 871142.0,
+      "truth": 639416.0,
+      "A": {
+       "LoansPayableCurrent": 367801.0,
+       "ConvertibleNotesPayableCurrent": 503341.0
+      }
+     }
+    ]
+   },
+   "Kt": {
+    "mapped": 159,
+    "step": 3,
+    "panel": 40,
+    "judged": 38,
+    "within": 19,
+    "share": 0.5,
+    "decidable": true,
+    "passes": false,
+    "unwitnessed": 2,
+    "unwitnessed_by_reason": {
+     "nan_at_end": 1,
+     "no_column_at_end": 1
+    },
+    "judged_lines": [
+     {
+      "symbol": "XYZ",
+      "cik": 1512673,
+      "entity": "Block, Inc.",
+      "end": "2025-12-31",
+      "rule": 2040201000.0,
+      "A": {
+       "SecuredDebtCurrent": 466942000.0,
+       "OtherLongTermDebtCurrent": 1573259000.0
+      },
+      "yahoo": 2040201000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GLXY",
+      "cik": 1859392,
+      "entity": "Galaxy Digital Inc.",
+      "end": "2025-12-31",
+      "rule": 481171000.0,
+      "A": {
+       "NotesPayableCurrent": 428545000.0,
+       "LoansPayableCurrent": 52626000.0
+      },
+      "yahoo": 2842332000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "OPEN",
+      "cik": 1801169,
+      "entity": "Opendoor Technologies Inc.",
+      "end": "2025-12-31",
+      "rule": 245000000.0,
+      "A": {
+       "LinesOfCreditCurrent": 52000000.0,
+       "ConvertibleDebtCurrent": 193000000.0
+      },
+      "yahoo": 245000000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "SHAZ",
+      "cik": 2068385,
+      "entity": "SHARONAI HOLDINGS INC.",
+      "end": "2025-12-31",
+      "rule": 131272254.0,
+      "A": {
+       "NotesPayableToBankCurrent": 2254968.0,
+       "ConvertibleNotesPayableCurrent": 129017286.0
+      },
+      "yahoo": 131272254.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GPUS",
+      "cik": 896493,
+      "entity": "Hyperscale Data, Inc.",
+      "end": "2025-12-31",
+      "rule": 88805000.0,
+      "A": {
+       "NotesPayableCurrent": 82055000.0,
+       "ConvertibleNotesPayableCurrent": 6750000.0
+      },
+      "yahoo": 90491000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "VERI",
+      "cik": 1615165,
+      "entity": "Veritone, Inc.",
+      "end": "2025-12-31",
+      "rule": 45317000.0,
+      "A": {
+       "LoansPayableCurrent": 0.0,
+       "ConvertibleDebtCurrent": 45317000.0
+      },
+      "yahoo": 45317000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CDIX",
+      "cik": 811222,
+      "entity": "CARDIFF LEXINGTON CORPORATION",
+      "end": "2025-12-31",
+      "rule": 35875362.0,
+      "A": {
+       "NotesPayableCurrent": 125774.0,
+       "LinesOfCreditCurrent": 17209908.0,
+       "ConvertibleDebtCurrent": 118295.0,
+       "NotesAndLoansPayableCurrent": 18421385.0
+      },
+      "yahoo": 18539680.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "VIPZ",
+      "cik": 1832161,
+      "entity": "VIP     Play, Inc.",
+      "end": "2026-06-30",
+      "rule": 30268000.0,
+      "A": {
+       "LinesOfCreditCurrent": 29831000.0,
+       "ConvertibleNotesPayableCurrent": 437000.0
+      },
+      "yahoo": 30379000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "OMER",
+      "cik": 1285819,
+      "entity": "OMEROS CORPORATION",
+      "end": "2025-12-31",
+      "rule": 17063000.0,
+      "A": {
+       "LoansPayableCurrent": 0.0,
+       "SeniorNotesCurrent": 17063000.0
+      },
+      "yahoo": 17063000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "TSNDF",
+      "cik": 1778129,
+      "entity": "TERRASCEND CORP.",
+      "end": "2025-12-31",
+      "rule": 15677000.0,
+      "A": {
+       "LoansPayableCurrent": 5322000.0,
+       "ConvertibleDebtCurrent": 10355000.0
+      },
+      "yahoo": 15677000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NTIC",
+      "cik": 875582,
+      "entity": "NORTHERN TECHNOLOGIES INTERNATIONAL CORPORATION",
+      "end": "2026-08-31",
+      "rule": 14160510.0,
+      "A": {
+       "LinesOfCreditCurrent": 11126335.0,
+       "SecuredDebtCurrent": 3034175.0
+      },
+      "yahoo": 14160510.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "ATDS",
+      "cik": 1068689,
+      "entity": "DATA443 RISK MITIGATION, INC.",
+      "end": "2025-12-31",
+      "rule": 8593279.0,
+      "A": {
+       "NotesPayableCurrent": 2566177.0,
+       "ConvertibleNotesPayableCurrent": 6027102.0
+      },
+      "yahoo": 8593279.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "BRLS",
+      "cik": 1852973,
+      "entity": "Borealis Foods Inc.",
+      "end": "2025-12-31",
+      "rule": 8099528.0,
+      "A": {
+       "NotesPayableCurrent": 2408432.0,
+       "LinesOfCreditCurrent": 2691096.0,
+       "ConvertibleNotesPayableCurrent": 3000000.0
+      },
+      "yahoo": 25791476.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "IPSI",
+      "cik": 1591913,
+      "entity": "INNOVATIVE PAYMENT SOLUTIONS, INC.",
+      "end": "2025-12-31",
+      "rule": 7353664.0,
+      "A": {
+       "NotesPayableCurrent": 1997040.0,
+       "ConvertibleDebtCurrent": 5356624.0
+      },
+      "yahoo": 7618367.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "CLNV",
+      "cik": 1391426,
+      "entity": "CLEAN VISION CORPORATION",
+      "end": "2024-12-31",
+      "rule": 6453712.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 6044125.0,
+       "BankOverdrafts": 409587.0
+      },
+      "yahoo": 11538312.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "CYCU",
+      "cik": 1868419,
+      "entity": "Cycurion, Inc.",
+      "end": "2025-12-31",
+      "rule": 6295648.0,
+      "A": {
+       "NotesPayableCurrent": 2499662.0,
+       "LoansPayableCurrent": 669693.0,
+       "LinesOfCreditCurrent": 2933396.0,
+       "ConvertibleNotesPayableCurrent": 192897.0
+      },
+      "yahoo": 7930976.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "NROM",
+      "cik": 709005,
+      "entity": "NOBLE ROMAN’S, INC.",
+      "end": "2025-12-31",
+      "rule": 6045824.0,
+      "A": {
+       "LoansPayableCurrent": 5470824.0,
+       "ConvertibleSubordinatedDebtCurrent": 575000.0
+      },
+      "yahoo": 6045824.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "AUSI",
+      "cik": 826253,
+      "entity": "AURA SYSTEMS, INC.",
+      "end": "2026-02-28",
+      "rule": 5611000.0,
+      "A": {
+       "NotesPayableCurrent": 733000.0,
+       "NotesPayableToBankCurrent": 365000.0,
+       "ConvertibleNotesPayableCurrent": 1493000.0,
+       "OtherLongTermDebtCurrent": 3020000.0
+      },
+      "yahoo": 14870000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "DVLT",
+      "cik": 1682149,
+      "entity": "Datavault AI Inc.",
+      "end": "2025-12-31",
+      "rule": 4949000.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 3936000.0,
+       "ShortTermNonBankLoansAndNotesPayable": 1013000.0
+      },
+      "yahoo": 4949000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GBUX",
+      "cik": 1169138,
+      "entity": "GivBux Inc",
+      "end": "2025-12-31",
+      "rule": 4469400.0,
+      "A": {
+       "NotesPayableCurrent": 807740.0,
+       "LoansPayableCurrent": 434500.0,
+       "ConvertibleNotesPayableCurrent": 1613580.0,
+       "ConvertibleDebtCurrent": 1613580.0
+      },
+      "yahoo": 2855820.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "STEK",
+      "cik": 1511820,
+      "entity": "STEMTECH CORPORATION",
+      "end": "2025-12-31",
+      "rule": 4162199.0,
+      "A": {
+       "NotesPayableCurrent": 2336554.0,
+       "ConvertibleDebtCurrent": 1825645.0
+      },
+      "yahoo": 4162199.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GPOX",
+      "cik": 1673475,
+      "entity": "GPO PLUS, INC.",
+      "end": "2026-04-30",
+      "rule": 3747081.0,
+      "A": {
+       "NotesPayableCurrent": 3747081.0,
+       "ConvertibleNotesPayableCurrent": 0.0
+      },
+      "yahoo": 3747081.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "GIFT",
+      "cik": 1760233,
+      "entity": "GIFTIFY, INC.",
+      "end": "2025-12-31",
+      "rule": 3271312.0,
+      "A": {
+       "LinesOfCreditCurrent": 3212935.0,
+       "ConvertibleDebtCurrent": 46137.0,
+       "NotesAndLoansPayableCurrent": 12240.0
+      },
+      "yahoo": 3271312.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "SCTH",
+      "cik": 1703157,
+      "entity": "SecureTech Innovations, Inc.",
+      "end": "2025-12-31",
+      "rule": 2661774.0,
+      "A": {
+       "ConvertibleDebtCurrent": 162167.0,
+       "OtherShortTermBorrowings": 2499607.0
+      },
+      "yahoo": 3243893.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "SATT",
+      "cik": 1661600,
+      "entity": "SATIVUS TECH CORP.",
+      "end": "2025-12-31",
+      "rule": 2549000.0,
+      "A": {
+       "LoansPayableCurrent": 98000.0,
+       "ConvertibleDebtCurrent": 2451000.0
+      },
+      "yahoo": 3275000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "POSC",
+      "cik": 844985,
+      "entity": "POSITRON     CORPORATION",
+      "end": "2025-12-31",
+      "rule": 2326000.0,
+      "A": {
+       "NotesPayableCurrent": 1200000.0,
+       "ConvertibleNotesPayableCurrent": 563000.0,
+       "ConvertibleDebtCurrent": 563000.0
+      },
+      "yahoo": 1763000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "SUNE",
+      "cik": 22701,
+      "entity": "SUNATION ENERGY, INC.",
+      "end": "2025-12-31",
+      "rule": 2130248.0,
+      "A": {
+       "NotesPayableCurrent": 1763424.0,
+       "LoansPayableCurrent": 366824.0
+      },
+      "yahoo": 2130248.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CRCW",
+      "cik": 1688126,
+      "entity": "THE CRYPTO COMPANY",
+      "end": "2025-12-31",
+      "rule": 1659343.0,
+      "A": {
+       "NotesPayableCurrent": 533670.0,
+       "ConvertibleDebtCurrent": 1125673.0
+      },
+      "yahoo": 1659343.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "TKLS",
+      "cik": 1429393,
+      "entity": "TRUTANKLESS, INC.",
+      "end": "2025-12-31",
+      "rule": 1512500.0,
+      "A": {
+       "NotesPayableCurrent": 765000.0,
+       "ConvertibleNotesPayableCurrent": 747500.0
+      },
+      "yahoo": 9322250.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "HYEX",
+      "cik": 1630176,
+      "entity": "Healthy Extracts Inc.",
+      "end": "2025-12-31",
+      "rule": 1358000.0,
+      "A": {
+       "NotesPayableCurrent": 1246670.0,
+       "ConvertibleNotesPayableCurrent": 111330.0
+      },
+      "yahoo": 712580.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "SGLY",
+      "cik": 1422892,
+      "entity": "Singularity Future Technology Ltd.",
+      "end": "2026-06-30",
+      "rule": 1013221.0,
+      "A": {
+       "LoansPayableCurrent": 863221.0,
+       "ConvertibleDebtCurrent": 150000.0
+      },
+      "yahoo": 863221.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "EDGM",
+      "cik": 1652958,
+      "entity": "EDGEMODE, INC.",
+      "end": "2025-12-31",
+      "rule": 950137.0,
+      "A": {
+       "NotesPayableCurrent": 35000.0,
+       "ConvertibleDebtCurrent": 915137.0
+      },
+      "yahoo": 2724582.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "LIMX",
+      "cik": 1803977,
+      "entity": "LIMITLESS X HOLDINGS INC.",
+      "end": "2025-12-31",
+      "rule": 889815.0,
+      "A": {
+       "LoansPayableCurrent": 339249.0,
+       "ConvertibleNotesPayableCurrent": 550566.0
+      },
+      "yahoo": 1088907.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "DPLS",
+      "cik": 866439,
+      "entity": "DarkPulse, Inc.",
+      "end": "2025-12-31",
+      "rule": 814030.0,
+      "A": {
+       "LoansPayableCurrent": 359805.0,
+       "ConvertibleNotesPayableCurrent": 181000.0,
+       "SecuredDebtCurrent": 273225.0
+      },
+      "yahoo": 1179652.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "MAGE",
+      "cik": 1515317,
+      "entity": "MAGELLAN COPPER & GOLD CORP.",
+      "end": "2025-12-31",
+      "rule": 665978.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 285000.0,
+       "ConvertibleDebtCurrent": 380978.0
+      },
+      "yahoo": 858978.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "RPMT",
+      "cik": 1437283,
+      "entity": "REGO         PAYMENT ARCHITECTURES, INC.",
+      "end": "2025-12-31",
+      "rule": 637600.0,
+      "A": {
+       "NotesPayableCurrent": 595000.0,
+       "LoansPayableCurrent": 42600.0
+      },
+      "yahoo": 21760087.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "TAAG",
+      "cik": 1386044,
+      "entity": "The Awareness Group, Inc.",
+      "end": "2025-09-30",
+      "rule": 595240.0,
+      "A": {
+       "NotesPayableCurrent": 435240.0,
+       "ConvertibleNotesPayableCurrent": 160000.0
+      },
+      "yahoo": 603594.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "ADMT",
+      "cik": 849401,
+      "entity": "ADM TRONICS UNLIMITED, INC.",
+      "end": "2026-03-31",
+      "rule": 513331.0,
+      "A": {
+       "NotesPayableCurrent": 0.0,
+       "LinesOfCreditCurrent": 379446.0,
+       "BankOverdrafts": 133885.0
+      },
+      "yahoo": 513331.0,
+      "why": "ok",
+      "within": true
+     }
+    ],
+    "unwitnessed_lines": [
+     {
+      "symbol": "FBLG",
+      "cik": 1958777,
+      "entity": "FibroBiologics, Inc.",
+      "end": "2025-12-31",
+      "rule": 11600000.0,
+      "A": {
+       "NotesPayableCurrent": 0.0,
+       "ConvertibleNotesPayableCurrent": 11600000.0
+      },
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "QIND",
+      "cik": 1393781,
+      "entity": "QUALITY INDUSTRIAL CORP.",
+      "end": "2025-12-31",
+      "rule": 10031512.0,
+      "A": {
+       "ConvertibleDebtCurrent": 2066056.0,
+       "NotesAndLoansPayableCurrent": 7875000.0,
+       "OtherShortTermBorrowings": 90456.0
+      },
+      "yahoo": null,
+      "why": "no_column_at_end"
+     }
+    ]
+   },
+   "decision": "undecidable"
+  },
+  "R2": {
+   "fires_on_T": 144,
+   "zero_on_T": 100,
+   "Kc": {
+    "judged": 871,
+    "within": 652,
+    "share": 0.748564867967853,
+    "decidable": true,
+    "passes": false,
+    "zero_truth": 99,
+    "misses": [
+     {
+      "cik": 1140536,
+      "entity": "WILLIS TOWERS WATSON PLC",
+      "end": "2025-12-31",
+      "rule": 3929000000.0,
+      "truth": 550000000.0,
+      "A": {}
+     },
+     {
+      "cik": 804328,
+      "entity": "QUALCOMM INC/DE",
+      "end": "2026-09-27",
+      "rule": 0.0,
+      "truth": 1993000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1413447,
+      "entity": "NXP Semiconductors N.V.",
+      "end": "2025-12-31",
+      "rule": 68000000.0,
+      "truth": 1250000000.0,
+      "A": {
+       "CommercialPaper": 2000000000.0
+      }
+     },
+     {
+      "cik": 723254,
+      "entity": "Cintas Corporation",
+      "end": "2026-05-31",
+      "rule": 0.0,
+      "truth": 998987000.0,
+      "A": {}
+     },
+     {
+      "cik": 40987,
+      "entity": "GENUINE PARTS CO",
+      "end": "2025-12-31",
+      "rule": 1297328000.0,
+      "truth": 353788000.0,
+      "A": {
+       "CommercialPaper": 343000000.0
+      }
+     },
+     {
+      "cik": 1004980,
+      "entity": "PG&E CORP",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 821000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1539838,
+      "entity": "Diamondback Energy, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 763000000.0,
+      "A": {}
+     },
+     {
+      "cik": 815097,
+      "entity": "Carnival Corp Ltd.",
+      "end": "2025-11-30",
+      "rule": 3346000000.0,
+      "truth": 2603000000.0,
+      "A": {}
+     },
+     {
+      "cik": 63908,
+      "entity": "MCDONALDS CORP",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 725000000.0,
+      "A": {
+       "CommercialPaper": 798000000.0
+      }
+     },
+     {
+      "cik": 1898496,
+      "entity": "GETTY IMAGES HOLDINGS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 696474000.0,
+      "A": {}
+     },
+     {
+      "cik": 1652044,
+      "entity": "Alphabet Inc.",
+      "end": "2025-12-31",
+      "rule": 2538000000.0,
+      "truth": 1996000000.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     },
+     {
+      "cik": 1018724,
+      "entity": "AMAZON.COM, INC.",
+      "end": "2025-12-31",
+      "rule": 3188000000.0,
+      "truth": 2748000000.0,
+      "A": {}
+     },
+     {
+      "cik": 891103,
+      "entity": "Match Group, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 423854000.0,
+      "A": {}
+     },
+     {
+      "cik": 1433660,
+      "entity": "JBT Marel Corporation",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 411900000.0,
+      "A": {}
+     },
+     {
+      "cik": 1370946,
+      "entity": "Owens Corning",
+      "end": "2025-12-31",
+      "rule": 435000000.0,
+      "truth": 36000000.0,
+      "A": {
+       "SeniorNotesCurrent": 399000000.0
+      }
+     },
+     {
+      "cik": 51253,
+      "entity": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
+      "end": "2025-12-31",
+      "rule": 897000000.0,
+      "truth": 1254000000.0,
+      "A": {
+       "CommercialPaper": 314000000.0
+      }
+     },
+     {
+      "cik": 1819516,
+      "entity": "WHEELS UP EXPERIENCE INC.",
+      "end": "2025-12-31",
+      "rule": 354961000.0,
+      "truth": 19039000.0,
+      "A": {}
+     },
+     {
+      "cik": 3570,
+      "entity": "CHENIERE ENERGY, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 306000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1383650,
+      "entity": "Cheniere Energy Partners, L.P.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 306000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1499200,
+      "entity": "Sabine Pass Liquefaction, LLC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 306000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1772695,
+      "entity": "Sunnova Energy International Inc.",
+      "end": "2024-12-31",
+      "rule": 588033000.0,
+      "truth": 327228000.0,
+      "A": {}
+     },
+     {
+      "cik": 1002910,
+      "entity": "AMEREN CORP",
+      "end": "2025-12-31",
+      "rule": 1217000000.0,
+      "truth": 973000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1922446,
+      "entity": "Diversified Energy Company",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 236553000.0,
+      "A": {}
+     },
+     {
+      "cik": 1819994,
+      "entity": "ROCKET LAB CORP",
+      "end": "2025-12-31",
+      "rule": 150679000.0,
+      "truth": 0.0,
+      "A": {}
+     },
+     {
+      "cik": 21665,
+      "entity": "COLGATE-PALMOLIVE COMPANY",
+      "end": "2025-12-31",
+      "rule": 968000000.0,
+      "truth": 1115000000.0,
+      "A": {
+       "NotesAndLoansPayableCurrent": 2000000.0,
+       "ShortTermBankLoansAndNotesPayable": 1117000000.0
+      }
+     },
+     {
+      "cik": 1720592,
+      "entity": "Repay Holdings Corporation",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 146477000.0,
+      "A": {}
+     },
+     {
+      "cik": 1818643,
+      "entity": "PHOENIX ENERGY ONE, LLC",
+      "end": "2025-12-31",
+      "rule": 294177000.0,
+      "truth": 147922000.0,
+      "A": {}
+     },
+     {
+      "cik": 1690820,
+      "entity": "CARVANA CO.",
+      "end": "2025-12-31",
+      "rule": 88000000.0,
+      "truth": 211000000.0,
+      "A": {
+       "NotesPayableCurrent": 227000000.0,
+       "LinesOfCreditCurrent": 58000000.0
+      }
+     },
+     {
+      "cik": 1590895,
+      "entity": "CAESARS ENTERTAINMENT, INC.",
+      "end": "2025-12-31",
+      "rule": 235000000.0,
+      "truth": 114000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1531152,
+      "entity": "BJ’S WHOLESALE CLUB HOLDINGS, INC.",
+      "end": "2026-01-31",
+      "rule": 0.0,
+      "truth": 120000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1057877,
+      "entity": "IDACORP, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 116300000.0,
+      "A": {
+       "SecuredDebtCurrent": 116300000.0
+      }
+     },
+     {
+      "cik": 47217,
+      "entity": "HP INC.",
+      "end": "2025-10-31",
+      "rule": 902000000.0,
+      "truth": 788000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1408075,
+      "entity": "Graphic Packaging Holding Co",
+      "end": "2025-12-31",
+      "rule": 412000000.0,
+      "truth": 525000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1703056,
+      "entity": "ADT Inc.",
+      "end": "2025-12-31",
+      "rule": 419778000.0,
+      "truth": 310204000.0,
+      "A": {}
+     },
+     {
+      "cik": 1024795,
+      "entity": "HELIOS TECHNOLOGIES, INC.",
+      "end": "2026-01-03",
+      "rule": 111800000.0,
+      "truth": 5400000.0,
+      "A": {}
+     },
+     {
+      "cik": 2001184,
+      "entity": "PACS Group, Inc.",
+      "end": "2025-12-31",
+      "rule": 108408000.0,
+      "truth": 4463000.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0
+      }
+     },
+     {
+      "cik": 1071739,
+      "entity": "CENTENE CORPORATION",
+      "end": "2025-12-31",
+      "rule": 142000000.0,
+      "truth": 50000000.0,
+      "A": {}
+     },
+     {
+      "cik": 892553,
+      "entity": "CHART INDUSTRIES, INC.",
+      "end": "2025-12-31",
+      "rule": 91000000.0,
+      "truth": 600000.0,
+      "A": {}
+     },
+     {
+      "cik": 1871509,
+      "entity": "PORTILLO'S INC.",
+      "end": "2025-12-28",
+      "rule": 96250000.0,
+      "truth": 6250000.0,
+      "A": {}
+     },
+     {
+      "cik": 1543151,
+      "entity": "UBER TECHNOLOGIES, INC.",
+      "end": "2025-12-31",
+      "rule": 79000000.0,
+      "truth": 0.0,
+      "A": {
+       "CommercialPaper": 0.0
+      }
+     }
+    ]
+   },
+   "Kt": {
+    "mapped": 126,
+    "step": 3,
+    "panel": 40,
+    "judged": 10,
+    "within": 3,
+    "share": 0.3,
+    "decidable": false,
+    "passes": false,
+    "unwitnessed": 30,
+    "unwitnessed_by_reason": {
+     "no_current_debt_row": 13,
+     "nan_at_end": 16,
+     "no_column_at_end": 1
+    },
+    "judged_lines": [
+     {
+      "symbol": "DRTTF",
+      "cik": 1340476,
+      "entity": "DIRTT ENVIRONMENTAL SOLUTIONS LTD",
+      "end": "2025-12-31",
+      "rule": 23159000.0,
+      "A": {},
+      "yahoo": 23070000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "PANL",
+      "cik": 1606909,
+      "entity": "PANGAEA LOGISTICS SOLUTIONS LTD.",
+      "end": "2025-12-31",
+      "rule": 16910000.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 16910000.0
+      },
+      "yahoo": 16910000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "MDAI",
+      "cik": 1833498,
+      "entity": "SPECTRAL AI, INC.",
+      "end": "2025-12-31",
+      "rule": 3712000.0,
+      "A": {
+       "NotesPayableCurrent": 2854000.0
+      },
+      "yahoo": 2854000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "VENU",
+      "cik": 1770501,
+      "entity": "Venu Holding Corp",
+      "end": "2025-12-31",
+      "rule": 2307638.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 400108.0
+      },
+      "yahoo": 1426408.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "BIO",
+      "cik": 12208,
+      "entity": "BIO-RAD LABORATORIES, INC.",
+      "end": "2025-12-31",
+      "rule": 1300000.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 1300000.0,
+       "NotesAndLoansPayableCurrent": 1300000.0
+      },
+      "yahoo": 1300000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "FLL",
+      "cik": 891482,
+      "entity": "FULL HOUSE RESORTS INC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": 307000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "CVAT",
+      "cik": 1376793,
+      "entity": "Cavitation Technologies, Inc.",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 34000.0
+      },
+      "yahoo": 252000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "NMRK",
+      "cik": 1690680,
+      "entity": "NEWMARK GROUP, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": 892439000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "KARX",
+      "cik": 1729637,
+      "entity": "KARBON-X CORP.",
+      "end": "2026-05-31",
+      "rule": 0.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 1906056.0,
+       "ShortTermBankLoansAndNotesPayable": 363777.0
+      },
+      "yahoo": 591080.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "HGTY",
+      "cik": 1840776,
+      "entity": "HAGERTY, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": 153368000.0,
+      "why": "ok",
+      "within": false
+     }
+    ],
+    "unwitnessed_lines": [
+     {
+      "symbol": "WMG",
+      "cik": 1319161,
+      "entity": "Warner Music Group Corp.",
+      "end": "2026-09-30",
+      "rule": 665000000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "NEXT",
+      "cik": 1612720,
+      "entity": "NEXTDECADE CORPORATION",
+      "end": "2025-12-31",
+      "rule": 316443000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "INSE",
+      "cik": 1615063,
+      "entity": "INSPIRED ENTERTAINMENT, INC.",
+      "end": "2025-12-31",
+      "rule": 18000000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "TTI",
+      "cik": 844965,
+      "entity": "TETRA Technologies, Inc.",
+      "end": "2025-12-31",
+      "rule": 8643000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "RRGB",
+      "cik": 1171759,
+      "entity": "RED ROBIN GOURMET BURGERS, INC.",
+      "end": "2025-12-28",
+      "rule": 5476000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_column_at_end"
+     },
+     {
+      "symbol": "URGN",
+      "cik": 1668243,
+      "entity": "UroGen Pharma Ltd.",
+      "end": "2025-12-31",
+      "rule": 2790000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "WOR",
+      "cik": 108516,
+      "entity": "WORTHINGTON ENTERPRISES, INC",
+      "end": "2026-05-31",
+      "rule": 1018000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "ELTX",
+      "cik": 1601485,
+      "entity": "Elicio Therapeutics, Inc.",
+      "end": "2025-12-31",
+      "rule": 593000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "APOG",
+      "cik": 6845,
+      "entity": "APOGEE ENTERPRISES, INC.",
+      "end": "2026-02-28",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "EVI",
+      "cik": 65312,
+      "entity": "EVI INDUSTRIES, INC.",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "VECO",
+      "cik": 103145,
+      "entity": "VEECO INSTRUMENTS INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "SXI",
+      "cik": 310354,
+      "entity": "STANDEX INTERNATIONAL CORP/DE/",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "SMTI",
+      "cik": 714256,
+      "entity": "SANARA MEDTECH INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "MGM",
+      "cik": 789570,
+      "entity": "MGM Resorts International",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "MMSI",
+      "cik": 856982,
+      "entity": "MERIT MEDICAL SYSTEMS INC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "STGW",
+      "cik": 876883,
+      "entity": "Stagwell Inc",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "FWRD",
+      "cik": 912728,
+      "entity": "FORWARD AIR CORPORATION",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "SCCO",
+      "cik": 1001838,
+      "entity": "SOUTHERN COPPER CORP/",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "ON",
+      "cik": 1097864,
+      "entity": "ON SEMICONDUCTOR CORP",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "MDGL",
+      "cik": 1157601,
+      "entity": "MADRIGAL PHARMACEUTICALS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "QXO",
+      "cik": 1236275,
+      "entity": "QXO, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "CF",
+      "cik": 1324404,
+      "entity": "CF INDUSTRIES HOLDINGS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "PGEN",
+      "cik": 1356090,
+      "entity": "PRECIGEN, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "SIBN",
+      "cik": 1459839,
+      "entity": "SI-BONE, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "CHRD",
+      "cik": 1486159,
+      "entity": "Chord Energy Corporation",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "SXC",
+      "cik": 1514705,
+      "entity": "SUNCOKE ENERGY, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "TTSH",
+      "cik": 1552800,
+      "entity": "TILE SHOP HOLDINGS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "AM",
+      "cik": 1623925,
+      "entity": "ANTERO MIDSTREAM CORPORATION",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "FOXA",
+      "cik": 1754301,
+      "entity": "Fox Corp",
+      "end": "2026-06-30",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "TCRX",
+      "cik": 1783328,
+      "entity": "TSCAN THERAPEUTICS, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     }
+    ]
+   },
+   "decision": "undecidable"
+  },
+  "R3": {
+   "fires_on_T": 264,
+   "zero_on_T": 90,
+   "Kc": {
+    "judged": 904,
+    "within": 667,
+    "share": 0.7378318584070797,
+    "decidable": true,
+    "passes": false,
+    "zero_truth": 80,
+    "misses": [
+     {
+      "cik": 1276187,
+      "entity": "Energy Transfer LP",
+      "end": "2025-12-31",
+      "rule": 3512000000.0,
+      "truth": 25000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1138118,
+      "entity": "CBRE GROUP, INC.",
+      "end": "2025-12-31",
+      "rule": 2536000000.0,
+      "truth": 71000000.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0,
+       "OtherShortTermBorrowings": 4000000.0
+      }
+     },
+     {
+      "cik": 1254699,
+      "entity": "QVC GROUP, INC.",
+      "end": "2025-12-31",
+      "rule": 2900000000.0,
+      "truth": 5046000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1355096,
+      "entity": "QVC GROUP, INC.",
+      "end": "2025-12-31",
+      "rule": 2900000000.0,
+      "truth": 5046000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1839530,
+      "entity": "XBP Global Holdings, Inc.",
+      "end": "2024-12-31",
+      "rule": 5166000.0,
+      "truth": 1433484000.0,
+      "A": {
+       "NotesPayableCurrent": 3383000.0
+      }
+     },
+     {
+      "cik": 732712,
+      "entity": "Verizon Communications Inc.",
+      "end": "2025-12-31",
+      "rule": 17267000000.0,
+      "truth": 18618000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1309108,
+      "entity": "WEX Inc.",
+      "end": "2025-12-31",
+      "rule": 1335000000.0,
+      "truth": 54700000.0,
+      "A": {}
+     },
+     {
+      "cik": 82811,
+      "entity": "REGAL REXNORD CORP",
+      "end": "2025-12-31",
+      "rule": 1124100000.0,
+      "truth": 24100000.0,
+      "A": {}
+     },
+     {
+      "cik": 40987,
+      "entity": "GENUINE PARTS CO",
+      "end": "2025-12-31",
+      "rule": 1297328000.0,
+      "truth": 353788000.0,
+      "A": {
+       "CommercialPaper": 343000000.0
+      }
+     },
+     {
+      "cik": 1868159,
+      "entity": "Lineage, Inc.",
+      "end": "2025-12-31",
+      "rule": 809000000.0,
+      "truth": 2000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1803599,
+      "entity": "Concentrix Corporation",
+      "end": "2025-11-30",
+      "rule": 865625000.0,
+      "truth": 65625000.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 65625000.0
+      }
+     },
+     {
+      "cik": 68505,
+      "entity": "MOTOROLA SOLUTIONS, INC.",
+      "end": "2025-12-31",
+      "rule": 750000000.0,
+      "truth": 0.0,
+      "A": {
+       "OtherShortTermBorrowings": 179000000.0
+      }
+     },
+     {
+      "cik": 63908,
+      "entity": "MCDONALDS CORP",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "truth": 725000000.0,
+      "A": {
+       "CommercialPaper": 798000000.0
+      }
+     },
+     {
+      "cik": 884614,
+      "entity": "UGI CORP",
+      "end": "2026-09-30",
+      "rule": 81000000.0,
+      "truth": 774000000.0,
+      "A": {
+       "ShortTermBankLoansAndNotesPayable": 328000000.0
+      }
+     },
+     {
+      "cik": 1031308,
+      "entity": "BENTLEY SYSTEMS, INCORPORATED",
+      "end": "2025-12-31",
+      "rule": 677830000.0,
+      "truth": 0.0,
+      "A": {}
+     },
+     {
+      "cik": 793952,
+      "entity": "HARLEY-DAVIDSON, INC.",
+      "end": "2025-12-31",
+      "rule": 1319590000.0,
+      "truth": 819629000.0,
+      "A": {}
+     },
+     {
+      "cik": 939930,
+      "entity": "Pyxus International, Inc.",
+      "end": "2026-03-31",
+      "rule": 477132000.0,
+      "truth": 0.0,
+      "A": {}
+     },
+     {
+      "cik": 1006837,
+      "entity": "INNOVATE CORP.",
+      "end": "2025-12-31",
+      "rule": 145200000.0,
+      "truth": 581400000.0,
+      "A": {}
+     },
+     {
+      "cik": 1567683,
+      "entity": "Clearway Energy, Inc.",
+      "end": "2025-12-31",
+      "rule": 1139000000.0,
+      "truth": 708000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1637757,
+      "entity": "Clearway Energy LLC",
+      "end": "2025-12-31",
+      "rule": 1145000000.0,
+      "truth": 714000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1370946,
+      "entity": "Owens Corning",
+      "end": "2025-12-31",
+      "rule": 436000000.0,
+      "truth": 36000000.0,
+      "A": {
+       "SeniorNotesCurrent": 399000000.0
+      }
+     },
+     {
+      "cik": 720154,
+      "entity": "INOTIV, INC.",
+      "end": "2025-09-30",
+      "rule": 6337000.0,
+      "truth": 402123000.0,
+      "A": {
+       "LinesOfCreditCurrent": 3000000.0
+      }
+     },
+     {
+      "cik": 827054,
+      "entity": "MICROCHIP TECHNOLOGY INC",
+      "end": "2026-03-31",
+      "rule": 386900000.0,
+      "truth": 0.0,
+      "A": {}
+     },
+     {
+      "cik": 1405495,
+      "entity": "INTERDIGITAL, INC.",
+      "end": "2025-12-31",
+      "rule": 80003000.0,
+      "truth": 458376000.0,
+      "A": {}
+     },
+     {
+      "cik": 51253,
+      "entity": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
+      "end": "2025-12-31",
+      "rule": 940000000.0,
+      "truth": 1254000000.0,
+      "A": {
+       "CommercialPaper": 314000000.0
+      }
+     },
+     {
+      "cik": 1091667,
+      "entity": "Charter Communications, Inc.",
+      "end": "2025-12-31",
+      "rule": 1055000000.0,
+      "truth": 750000000.0,
+      "A": {
+       "OtherShortTermBorrowings": 918000000.0
+      }
+     },
+     {
+      "cik": 1271833,
+      "entity": "CCO Holdings, LLC",
+      "end": "2025-12-31",
+      "rule": 1055000000.0,
+      "truth": 750000000.0,
+      "A": {
+       "OtherShortTermBorrowings": 918000000.0
+      }
+     },
+     {
+      "cik": 310158,
+      "entity": "Merck & Co., Inc.",
+      "end": "2025-12-31",
+      "rule": 2600000000.0,
+      "truth": 2300000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1659166,
+      "entity": "Fortive Corporation",
+      "end": "2025-12-31",
+      "rule": 1191300000.0,
+      "truth": 899500000.0,
+      "A": {}
+     },
+     {
+      "cik": 1002638,
+      "entity": "OPEN TEXT CORP",
+      "end": "2026-06-30",
+      "rule": 319534000.0,
+      "truth": 35850000.0,
+      "A": {}
+     },
+     {
+      "cik": 1140536,
+      "entity": "WILLIS TOWERS WATSON PLC",
+      "end": "2025-12-31",
+      "rule": 828000000.0,
+      "truth": 550000000.0,
+      "A": {}
+     },
+     {
+      "cik": 1804745,
+      "entity": "Driven Brands Holdings Inc.",
+      "end": "2025-12-27",
+      "rule": 276691000.0,
+      "truth": 33771000.0,
+      "A": {}
+     },
+     {
+      "cik": 1124804,
+      "entity": "VERADIGM INC.",
+      "end": "2024-12-31",
+      "rule": 0.0,
+      "truth": 218496000.0,
+      "A": {}
+     },
+     {
+      "cik": 1003078,
+      "entity": "MSC INDUSTRIAL DIRECT CO., INC.",
+      "end": "2026-08-29",
+      "rule": 100000000.0,
+      "truth": 317018000.0,
+      "A": {}
+     },
+     {
+      "cik": 940944,
+      "entity": "DARDEN RESTAURANTS, INC.",
+      "end": "2026-05-31",
+      "rule": 500000000.0,
+      "truth": 693600000.0,
+      "A": {}
+     },
+     {
+      "cik": 1137789,
+      "entity": "Seagate Technology Holdings plc",
+      "end": "2026-07-03",
+      "rule": 0.0,
+      "truth": 185000000.0,
+      "A": {}
+     },
+     {
+      "cik": 885590,
+      "entity": "Bausch Health Companies Inc.",
+      "end": "2025-12-31",
+      "rule": 58000000.0,
+      "truth": 225000000.0,
+      "A": {}
+     },
+     {
+      "cik": 59527,
+      "entity": "LINCOLN ELECTRIC HOLDINGS INC",
+      "end": "2025-12-31",
+      "rule": 143780000.0,
+      "truth": 0.0,
+      "A": {
+       "ShortTermBankLoansAndNotesPayable": 143780000.0
+      }
+     },
+     {
+      "cik": 310142,
+      "entity": "Sensient Technologies Corp",
+      "end": "2025-12-31",
+      "rule": 139845000.0,
+      "truth": 229000.0,
+      "A": {}
+     },
+     {
+      "cik": 1826600,
+      "entity": "MONTAUK RENEWABLES, INC.",
+      "end": "2025-12-31",
+      "rule": 129000000.0,
+      "truth": 2733000.0,
+      "A": {}
+     }
+    ]
+   },
+   "Kt": {
+    "mapped": 229,
+    "step": 5,
+    "panel": 40,
+    "judged": 25,
+    "within": 14,
+    "share": 0.56,
+    "decidable": true,
+    "passes": false,
+    "unwitnessed": 15,
+    "unwitnessed_by_reason": {
+     "yahoo_empty": 1,
+     "nan_at_end": 8,
+     "no_current_debt_row": 5,
+     "no_column_at_end": 1
+    },
+    "judged_lines": [
+     {
+      "symbol": "AMRZ",
+      "cik": 2035989,
+      "entity": "Amrize Ltd",
+      "end": "2025-12-31",
+      "rule": 333000000.0,
+      "A": {},
+      "yahoo": 333000000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "VRM",
+      "cik": 1580864,
+      "entity": "VROOM, INC.",
+      "end": "2025-12-31",
+      "rule": 199100000.0,
+      "A": {},
+      "yahoo": 337155000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "GPUS",
+      "cik": 896493,
+      "entity": "Hyperscale Data, Inc.",
+      "end": "2025-12-31",
+      "rule": 82055000.0,
+      "A": {
+       "NotesPayableCurrent": 82055000.0,
+       "ConvertibleNotesPayableCurrent": 6750000.0
+      },
+      "yahoo": 90491000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "MNKD",
+      "cik": 899460,
+      "entity": "MannKind Corporation",
+      "end": "2025-12-31",
+      "rule": 36319000.0,
+      "A": {
+       "ConvertibleNotesPayableCurrent": 36280000.0
+      },
+      "yahoo": 36280000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "BRLS",
+      "cik": 1852973,
+      "entity": "Borealis Foods Inc.",
+      "end": "2025-12-31",
+      "rule": 25792000.0,
+      "A": {
+       "NotesPayableCurrent": 2408432.0,
+       "LinesOfCreditCurrent": 2691096.0,
+       "ConvertibleNotesPayableCurrent": 3000000.0
+      },
+      "yahoo": 25791476.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "PPIH",
+      "cik": 914122,
+      "entity": "Perma-Pipe International Holdings, Inc.",
+      "end": "2026-01-31",
+      "rule": 19843000.0,
+      "A": {},
+      "yahoo": 19669000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "REKR",
+      "cik": 1697851,
+      "entity": "Rekor Systems, Inc.",
+      "end": "2025-12-31",
+      "rule": 15084000.0,
+      "A": {
+       "NotesPayableCurrent": 0.0,
+       "LoansPayableCurrent": 83000.0,
+       "ConvertibleDebtCurrent": 0.0
+      },
+      "yahoo": 14886000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "VTIX",
+      "cik": 1606242,
+      "entity": "Virtuix Holdings Inc.",
+      "end": "2026-03-31",
+      "rule": 11991608.0,
+      "A": {
+       "NotesPayableCurrent": 6086943.0
+      },
+      "yahoo": 6087513.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "CNK",
+      "cik": 1385280,
+      "entity": "Cinemark Holdings, Inc.",
+      "end": "2025-12-31",
+      "rule": 6400000.0,
+      "A": {},
+      "yahoo": 6400000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "SCHL",
+      "cik": 866729,
+      "entity": "SCHOLASTIC CORPORATION",
+      "end": "2026-05-31",
+      "rule": 5500000.0,
+      "A": {},
+      "yahoo": 5500000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NRC",
+      "cik": 70487,
+      "entity": "NRC Health",
+      "end": "2025-12-31",
+      "rule": 4121000.0,
+      "A": {
+       "NotesPayableCurrent": 4014000.0,
+       "SecuredDebtCurrent": 4014000.0
+      },
+      "yahoo": 4014000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "AIRT",
+      "cik": 353184,
+      "entity": "Air T, Inc.",
+      "end": "2026-03-31",
+      "rule": 3633000.0,
+      "A": {},
+      "yahoo": 4548000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "MDAI",
+      "cik": 1833498,
+      "entity": "SPECTRAL AI, INC.",
+      "end": "2025-12-31",
+      "rule": 2429000.0,
+      "A": {
+       "NotesPayableCurrent": 2854000.0
+      },
+      "yahoo": 2854000.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "SUNE",
+      "cik": 22701,
+      "entity": "SUNATION ENERGY, INC.",
+      "end": "2025-12-31",
+      "rule": 2130248.0,
+      "A": {
+       "NotesPayableCurrent": 1763424.0,
+       "LoansPayableCurrent": 366824.0
+      },
+      "yahoo": 2130248.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "BIO",
+      "cik": 12208,
+      "entity": "BIO-RAD LABORATORIES, INC.",
+      "end": "2025-12-31",
+      "rule": 1300000.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 1300000.0,
+       "NotesAndLoansPayableCurrent": 1300000.0
+      },
+      "yahoo": 1300000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "ODC",
+      "cik": 74046,
+      "entity": "Oil-Dri Corporation of America",
+      "end": "2026-07-31",
+      "rule": 1000000.0,
+      "A": {
+       "SeniorNotesCurrent": 1000000.0
+      },
+      "yahoo": 1000000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "COPR",
+      "cik": 1263364,
+      "entity": "IDAHO COPPER CORPORATION",
+      "end": "2026-01-31",
+      "rule": 569000.0,
+      "A": {},
+      "yahoo": 539876.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "VENU",
+      "cik": 1770501,
+      "entity": "Venu Holding Corp",
+      "end": "2025-12-31",
+      "rule": 400108.0,
+      "A": {
+       "OtherLongTermDebtCurrent": 400108.0
+      },
+      "yahoo": 1426408.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "TRT",
+      "cik": 732026,
+      "entity": "TRIO-TECH INTERNATIONAL",
+      "end": "2026-06-30",
+      "rule": 246000.0,
+      "A": {
+       "LinesOfCreditCurrent": 0.0
+      },
+      "yahoo": 246000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "SODI",
+      "cik": 91668,
+      "entity": "Solitron Devices, Inc.",
+      "end": "2026-02-28",
+      "rule": 160000.0,
+      "A": {
+       "SecuredDebtCurrent": 160000.0
+      },
+      "yahoo": 160000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "NXGL",
+      "cik": 1468929,
+      "entity": "NexGel, Inc.",
+      "end": "2025-12-31",
+      "rule": 99000.0,
+      "A": {
+       "NotesPayableCurrent": 99000.0
+      },
+      "yahoo": 99000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "CATX",
+      "cik": 728387,
+      "entity": "PERSPECTIVE THERAPEUTICS, INC.",
+      "end": "2025-12-31",
+      "rule": 56000.0,
+      "A": {
+       "NotesPayableCurrent": 56000.0
+      },
+      "yahoo": 56000.0,
+      "why": "ok",
+      "within": true
+     },
+     {
+      "symbol": "ASFH",
+      "cik": 1828748,
+      "entity": "ASIAFIN HOLDINGS CORP.",
+      "end": "2025-12-31",
+      "rule": 15972.0,
+      "A": {},
+      "yahoo": 70687.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "SRTM",
+      "cik": 1879403,
+      "entity": "Stratum Holdings Corp.",
+      "end": "2025-12-31",
+      "rule": 5900.0,
+      "A": {
+       "NotesPayableCurrent": 148757.0
+      },
+      "yahoo": 148757.0,
+      "why": "ok",
+      "within": false
+     },
+     {
+      "symbol": "FTK",
+      "cik": 928054,
+      "entity": "FLOTEK INDUSTRIES INC/CN",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {
+       "LinesOfCreditCurrent": 3332000.0,
+       "UnsecuredDebtCurrent": 0.0
+      },
+      "yahoo": 3332000.0,
+      "why": "ok",
+      "within": false
+     }
+    ],
+    "unwitnessed_lines": [
+     {
+      "symbol": "TWOD",
+      "cik": 1465740,
+      "entity": "TWO HARBORS INVESTMENT CORP.",
+      "end": "2025-12-31",
+      "rule": 7598256000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "yahoo_empty"
+     },
+     {
+      "symbol": "MGM",
+      "cik": 789570,
+      "entity": "MGM Resorts International",
+      "end": "2025-12-31",
+      "rule": 1150000000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "BBIO",
+      "cik": 1743881,
+      "entity": "BridgeBio Pharma, Inc.",
+      "end": "2025-12-31",
+      "rule": 40632000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "GWRE",
+      "cik": 1528396,
+      "entity": "GUIDEWIRE SOFTWARE, INC.",
+      "end": "2026-07-31",
+      "rule": 8625000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "GERN",
+      "cik": 886744,
+      "entity": "GERON CORP",
+      "end": "2025-12-31",
+      "rule": 3110000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "CVCO",
+      "cik": 278166,
+      "entity": "CAVCO INDUSTRIES, INC.",
+      "end": "2026-03-28",
+      "rule": 338000.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_column_at_end"
+     },
+     {
+      "symbol": "APOG",
+      "cik": 6845,
+      "entity": "APOGEE ENTERPRISES, INC.",
+      "end": "2026-02-28",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "PKG",
+      "cik": 75677,
+      "entity": "PACKAGING CORP OF AMERICA",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "BELFA",
+      "cik": 729580,
+      "entity": "BEL FUSE INC /NJ",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "TRS",
+      "cik": 842633,
+      "entity": "TRIMAS CORPORATION",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "CHH",
+      "cik": 1046311,
+      "entity": "CHOICE HOTELS INTERNATIONAL INC /DE",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "INSM",
+      "cik": 1104506,
+      "entity": "INSMED INC",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "CDXS",
+      "cik": 1200375,
+      "entity": "Codexis, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "no_current_debt_row"
+     },
+     {
+      "symbol": "PGEN",
+      "cik": 1356090,
+      "entity": "PRECIGEN, INC.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     },
+     {
+      "symbol": "ZVRA",
+      "cik": 1434647,
+      "entity": "Zevra Therapeutics, Inc.",
+      "end": "2025-12-31",
+      "rule": 0.0,
+      "A": {},
+      "yahoo": null,
+      "why": "nan_at_end"
+     }
+    ]
+   },
+   "decision": "refused"
+  }
+ },
+ "seconds": 810
+}

@@ -118,3 +118,58 @@ balises de A rencontrées dans T, les désaccords entre règles sur T, les quatr
 nommés.
 
 Si Yahoo ne répond sur aucun panel : sortie 3, rien d'écrit.
+
+## Résultats — lus le 2026-11-27 à 04:42 UTC, après le protocole (`768a3a8`)
+
+20 609 fichiers lus, aucun illisible, aucune erreur du code servi, 810 s.
+
+| | émetteurs |
+|---|---:|
+| population N (`us-gaap`, bilan classé, exercice ≥ 2024) | 5 366 |
+| dette courante servie | 1 948 |
+| deux composantes sans total (`null` voulu, hors D37) | 275 |
+| **T** — `current_debt_not_reported` | **3 143** |
+| T où au moins une règle se déclenche | 987 |
+| T où deux règles se déclenchent et divergent | 115 |
+
+`LongTermNotesPayableCurrent` n'est jamais vue. Les balises de A les plus
+fréquentes dans T : `NotesPayableCurrent` 328, `ConvertibleNotesPayableCurrent`
+177, `LoansPayableCurrent` 128, `ConvertibleDebtCurrent` 118,
+`LinesOfCreditCurrent` 112.
+
+| règle | déclenchée sur T (à zéro) | K c : jugées, dans ±1 % | K t : jugées, dans ±2 % | sortie de la sonde |
+|---|---:|---:|---:|---|
+| R1 une balise seule | 574 (91) | 28, **42,9 %** | 29, **75,9 %** | indécidable |
+| R1s plusieurs, sommées | 203 (4) | 11, 27,3 % | 38, **50,0 %** | indécidable |
+| R2 identité du long terme | 144 (100) | 871, **74,9 %** | 10, 30,0 % | indécidable |
+| R3 échéancier à douze mois | 264 (90) | 904, **73,8 %** | 25, **56,0 %** | refusée |
+
+**Chaque règle tombe sur au moins un critère DÉCIDABLE** (en gras) : la sonde
+range R1, R1s et R2 en « indécidable » parce que leur autre jambe a moins de
+lignes que le minimum, mais aucune ne pourrait passer avec plus de lignes.
+
+- **Un zéro publié ne prouve pas l'absence de dette courante.** R2 rend 0 chez
+  `QUALCOMM` (dette courante publiée 1 993 M$), `Cintas` (999 M$), `PG&E`
+  (821 M$), `Diamondback` (763 M$) : le total et la part non courante y sont
+  égaux, la dette courante est ailleurs. R1 rend 0 sur un `CommercialPaper` à
+  zéro chez `Eli Lilly` (1 635 M$), `Stryker`, `Cigna`. Sur la cible,
+  `NMRK` 0 contre 892 M$ chez Yahoo, `HGTY` 0 contre 153 M$, `TOON` 0 contre
+  11,8 M$.
+- **Une balise ne dit qu'un morceau.** R1 lit 1 M$ d'`OtherShortTermBorrowings`
+  chez `Becton Dickinson` pour 1 560 M$ publiés ; R1s rate un sur deux
+  (`GLXY` 481 M$ contre 2 842 M$, `RPMT` 0,6 M$ contre 21,8 M$).
+- **L'échéancier n'est pas le bilan** : principal contractuel contre valeur
+  comptable, et des reclassements (`Energy Transfer` 3 512 M$ contre 25 M$,
+  `CBRE` 2 536 M$ contre 71 M$).
+
+Les quatre nommés (lus avant, hors critère) : `KEX` 7 357 000 $ par R1, R2 et
+R3, d'accord entre elles ; `ARDX` 0 par R1 (`LoansPayableCurrent`) ; `NAVN`
+584 000 $ par R1s ; `MPWR` rien.
+
+**Décision : D37 `BLOQUÉ`.** Aucune règle ne redonne la dette courante assez
+souvent, et la plus utile aux nommés (le zéro publié) est justement la plus
+trompeuse : servir un ROIC sur ces bases afficherait un chiffre faux une fois
+sur quatre au lieu d'un « — ». Rien dans `app/`. **Rouvrir seulement si** une
+règle écrite d'avance passe K c et K t sur un panel neuf ; pistes non
+mesurées : la fermeture du passif courant (le seul chemin pour `MPWR`), ou
+l'accord de R1, R2 et R3 sur une même valeur non nulle (le cas de `KEX`).

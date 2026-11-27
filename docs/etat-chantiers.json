@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 00:52 UTC",
-      "reveil_precedent": "File complétée : D33, le score de solidité manquant d'EOG et Kirby",
-      "reveil_prochain": "D33-0 (mesure) ; les affichages R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.",
+      "mis_a_jour": "2026-11-27 01:40 UTC",
+      "reveil_precedent": "File complétée : D34 (coût du capital de TransMedics faux) et D35 (sa dette long terme non lue)",
+      "reveil_prochain": "D34-0, la mesure ; les affichages R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 dès que leur jeu est écrit.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 295 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 324 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -376,9 +376,13 @@
     { "ref": "D30", "type": "dette", "titre": "les « concurrents » d'EOG sont surtout des pipelines et des raffineurs", "etat": "LIVRÉ", "pr": "#573", "note": "Les comparables sont maintenant choisis par métier (code SIC de la SEC à 4 chiffres, puis à 3, puis l'industrie) et la réponse dit quel niveau a servi. Mesure (D30-0, #572) : contre ses dix producteurs, la décote EV/EBITDA d'EOG (-48,3 %) devient une prime de +23,0 %. RS reste sur l'industrie (aucun pair de son code dans sa taille)." },
     { "ref": "D31", "type": "dette", "titre": "ServiceTitan n'a pas de capitalisation : ses concurrents sont pris par ordre alphabétique", "etat": "BLOQUÉ", "pr": "#575", "note": "Cause trouvée : le calcul quotidien ne lit le nombre d'actions que sur la page de garde des dépôts, où ServiceTitan et Navan ne déclarent rien de global. Le relire dans les comptes rattraperait 593 sociétés, mais moins d'une sur deux tomberait juste (Shopify serait comptée sur ses actions de 2014). Bloquée tant qu'une règle plus fine ne passe pas la même épreuve sur d'autres sociétés." },
     { "ref": "D32", "type": "dette", "titre": "Navan : la comparaison aux concurrents part d'un nombre d'actions 2,7 fois trop petit", "etat": "BLOQUÉ", "pr": "#577", "note": "Mesuré (D32-0) : 869 sociétés ont leur capitalisation calculée sur un nombre d'actions moyen de l'année, et trois sur dix tombent à plus de 10 % du vrai nombre. La meilleure garde tirée des comptes (le trimestre suivant) n'en repère que deux sur trois, 80 % étaient exigés : rien n'est changé à l'écran. Bloquée tant qu'une garde qui voit les classes d'actions ne passe pas la même épreuve." },
-    { "ref": "D33", "type": "dette", "titre": "EOG et Kirby n'ont pas de score de solidité financière", "etat": "PRÊT", "pr": "—", "note": "Relu en ligne le 27/11 : le score reste vide parce que ces sociétés ne publient pas leur total des dettes. Mesurer d'abord si on le retrouve exactement par soustraction, puis te poser la question avant d'afficher quoi que ce soit." }
+    { "ref": "D33", "type": "dette", "titre": "EOG et Kirby n'ont pas de score de solidité financière", "etat": "BLOQUÉ", "pr": "#579", "note": "Mesuré (D33-0) sur 5 628 sociétés qui publient leur total des dettes : le retrouver par soustraction tombe juste à 1 % près 94,9 fois sur 100, 95 étaient exigés. Les ratés sont gros (plus de 5 %) et touchent aussi BlackRock, Franklin Templeton ou Digital Realty. Pour EOG le chiffre retrouvé est exactement celui de Yahoo (21 966 M$), mais la règle ne passe pas : le score reste vide, aucune question ne t'est posée." },
+    { "ref": "D34", "type": "dette", "titre": "TransMedics : le coût du capital compte sa dette pour zéro", "etat": "PRÊT", "pr": "—", "note": "Mesuré le 2026-11-27 : WACC 10,20 % servi avec un poids de la dette nul alors que la société publie des intérêts de 13,8 M$. D34-0, la mesure, d'abord." },
+    { "ref": "D35", "type": "dette", "titre": "TransMedics : la dette à long terme n'est plus lue depuis 2023", "etat": "PRÊT", "pr": "—", "note": "502 M$ publiés sous deux libellés non lus ; rentabilité du capital, dette sur résultat et DCF vides. Après D34." }
   ],
   "journal": [
+    { "date": "2026-11-27 01:40 UTC", "etape": "Pilote local : la file complétée, le coût du capital de TransMedics", "resultat": "Plus aucune ligne prête. Ajoutés : le coût du capital de TransMedics compte sa dette pour zéro, et environ 500 M$ de dette à long terme ne sont pas lus.", "suite": "D34-0, la mesure, en Opus." },
+    { "date": "2026-11-27 01:30 UTC", "etape": "Pilote local (Opus) : D33-0, retrouver le total des dettes par soustraction", "resultat": "Sur 5 628 sociétés qui le publient, la soustraction retrouve le total à 1 % près 94,9 fois sur 100, pour 95 exigés ; les ratés dépassent 5 % et touchent BlackRock ou Digital Realty. D33 bloquée, score d'EOG et Kirby toujours vide (#579).", "suite": "Plus aucune ligne prête : compléter la file. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 00:52 UTC", "etape": "Pilote local : la file complétée, le score manquant d'EOG et Kirby", "resultat": "Plus aucune ligne prête. Ajouté : EOG et Kirby n'ont pas de score de solidité financière, faute d'un total des dettes publié.", "suite": "D33-0, la mesure. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 01:00 UTC", "etape": "Pilote local (Opus) : D32-0, repérer les nombres d'actions sous-comptés", "resultat": "Trois capitalisations sur dix calculées sur la moyenne de l'année sont fausses de plus de 10 %. Aucune garde tirée des comptes ne les repère assez (66,7 % au mieux pour 80 % exigés) : D32 bloquée, rien de changé à l'écran (#577).", "suite": "Plus aucune ligne prête : compléter la file. Six affichages attendent toujours que les relectures automatiques tournent en production." },
     { "date": "2026-11-27 00:20 UTC", "etape": "Pilote local (Sonnet) : la file complétée, les comparaisons de Navan sont fausses", "resultat": "Plus aucune ligne prête et toutes les feuilles de l'arborescence ont la leur. Ajoutée : Navan, dont la comparaison aux concurrents ne compte que 38 % des actions.", "suite": "D32-0, la mesure, en Opus. Six affichages attendent toujours que les relectures automatiques tournent en production." },

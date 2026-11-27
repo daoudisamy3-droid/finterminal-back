@@ -216,3 +216,54 @@ aucune clause ne l'écarte — un fonds qui se nomme « … Bond Fund » ou
 serait-ce qu'un mot (« Series A Preferred Stock » de Preferred Bank) reste
 jugé par (a) à (c). Elle se juge sur un jeu **non lu** (`2024q4`), critères
 poussés avant.
+
+## 8. D47-2 — la règle de D47-1 plus le nom de l'émetteur, écrite AVANT la lecture de `2024q4`
+
+Les mots sont ceux de §2 (lettres et chiffres, sans casse), pour le libellé
+(`SECURITY_TITLE`) comme pour le nom de l'émetteur (`ISSUERNAME` de
+`SUBMISSION.tsv`, même numéro d'accession). Un achat `P` :
+
+- **(n)** dont le libellé a **au moins un mot** et dont **chaque mot** est un
+  mot du nom de l'émetteur reste **l'action** — aucune clause ne l'écarte.
+  « PGIM High Yield Bond Fund, Inc. » chez « PGIM High Yield Bond Fund, Inc. »
+  reste l'action ; « Series A Preferred Stock » chez « Preferred Bank » ne
+  l'est pas par (n) (`series`, `a`, `stock` ne sont pas dans le nom) ;
+- sinon, (a), (b) et (c) de §5, **inchangées**.
+
+Rien d'autre ne change : ni la liste de (a), ni (b), ni (c), ni l'effet (ni
+achat, ni acheteur, ni valeur, compté dans `other_paper_excluded`).
+
+**Ce qu'on sait d'avance du prix de (n)** : un émetteur dont le nom contient
+un mot de la liste et qui déclare un autre papier sous un libellé fait des
+seuls mots de son nom (« Preferred » chez Preferred Bank) serait gardé à tort.
+C'est P2 qui le jugera.
+
+## 9. Critères de D47-2, poussés AVANT la lecture
+
+**Jeu jugé : `2024q4`**, qu'aucune mesure du dépôt n'a lu (téléchargé après
+ce commit). **P1 à P4 de §3, inchangés** (précision 100 % sur les libellés
+écartés ; rappel 90 % en lignes ET en valeur sur les libellés gardés sans
+`common` ni `ordinary` ; innocuité ; au moins 3 lignes écartées). **Les
+lignes que (n) garde alors que (a) à (c) les écartaient** sont relues une à
+une dans P2 : chacune doit être la part de l'émetteur, sinon elle est un
+manqué.
+
+**Puis en contrôle (P5''), sur les quatre jeux déjà lus :**
+
+- `2025q1` : `ISD` **gardée** ; les 58 autres lignes écartées par D47-1 le
+  restent ;
+- `2025q2` : les 70 lignes de D47-1 écartées (dont les dix de `XOMA`, `TFIN`,
+  `CFR`, `BWB`) ;
+- `2025q4` : `XOMA`, `FCNCA` et les obligations de `KYN` écartées ;
+- `2026q1` : aucun ADS écarté (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR`), `PRHI` et
+  `GPUS` écartés ;
+- sur les quatre, chaque ligne que (n) rend à l'action est relue (P1 et P2),
+  et P3 tient.
+
+P1 à P5'' tiennent, ou rien n'entre dans `app/`. Si elles tiennent : le code
+dans `aggregate_insider_buys`, la ligne comptée dans `other_paper_excluded`,
+le compteur au journal du passage `insiders`.
+
+Rejouer : `python -m scripts.measure_papier_ordinaire --quarter 2024q4 --rule d47-2`,
+puis `--zip mesures/form345-<jeu>.zip --rule d47-2` pour `2025q1`, `2025q2`,
+`2025q4`, `2026q1`.

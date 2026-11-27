@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 03:25 UTC — pilote local (Sonnet) : la file complétée, D36 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:17 UTC. `#583` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Ajouté** : **D36** — `portfolio_risk` sert sur `AIXA` un GARCH collé à sa borne (`persistence` 0,9999999999) : volatilité inconditionnelle **160 412 %**, prévision 75,50 % contre 54,21 % empirique, `degraded_reason: null` ; affiché par le front. En euros, le même titre sort `degenerate_fit`.
+- **Relevé** (`health`) : six jeux toujours en `no_rows` (services à créer) ; `exclusions` en échec le 2026-11-21 (l'OHCHR muet depuis plus de 10 j, prévu par D10) ; `universe` périmé (D1).
+- **Relevé au passage** : le bêta de `RIO` (cotation de New York) est régressé sur `^FTSE` : choix produit ouvert (`docs/risk-performance.md`), pas de ligne.
+- **Suite** : D36-0 en Opus.
+
 ## 2026-11-27 03:15 UTC — pilote local (Opus) : D35-0, la dette long terme en composantes
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:34 UTC. `#582` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D35 en tête.

@@ -385,7 +385,7 @@
     { "ref": "D39", "type": "dette", "titre": "Trois lignes détenues sur six sans indice de comparaison", "etat": "LIVRÉ", "pr": "#591", "note": "TransMedics et ServiceTitan sont maintenant comparées au S&P 500, la ligne AIXTRON de Francfort au DAX, par la même règle que la fiche de l'action." },
     { "ref": "D40", "type": "dette", "titre": "La fiche dit « pas de réponse » au lieu de « historique trop court »", "etat": "LIVRÉ", "pr": "#593", "note": "La fiche ne présente plus un manque d'historique comme une panne." },
     { "ref": "F24", "type": "lot", "titre": "Front : la fiche synthèse dit « historique trop court »", "etat": "EN COURS", "pr": "front#165", "note": "Prête. Attend que GitHub relance les vérifications (paiement à régler)." },
-    { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "EN COURS", "pr": "—", "note": "Corrigé sur le poste : le total est dit incomplet, avec le poids qui manque. Attend les vérifications de GitHub." }
+    { "ref": "D41", "type": "dette", "titre": "Test de résistance 2022 : une hausse annoncée « sous-estimée »", "etat": "EN COURS", "pr": "#595", "note": "Corrigé sur le poste : le total est dit incomplet, avec le poids qui manque. Attend les vérifications de GitHub." }
   ],
   "journal": [
     { "date": "2026-11-27 07:40 UTC", "etape": "Pilote local (Sonnet) : D41, le test de résistance", "resultat": "Le total d'un épisode est dit incomplet, avec le poids qui manque, sans annoncer dans quel sens. Pas encore en ligne : GitHub ne lance plus les vérifications (paiement à régler).", "suite": "Relancer les vérifications." },

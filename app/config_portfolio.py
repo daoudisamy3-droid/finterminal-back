@@ -49,7 +49,7 @@ INDEX_DISPLAY_NAMES: dict[str, str] = {
     "^OMX": "OMX Stockholm 30",
 }
 
-# --- Indice de référence d'un TITRE (`/ticker/{symbol}/risk-metrics`) ---------
+# --- Indice de référence d'un TITRE (`risk-metrics` et `macro-context`) -------
 #
 # Règle EXPLICITE, servie dans le payload, jamais une heuristique silencieuse.
 # Trois étages, dans cet ordre, et le payload dit lequel a tranché

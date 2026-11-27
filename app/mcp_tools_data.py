@@ -720,9 +720,11 @@ def register(server: FastMCP) -> None:
     async def portfolio_macro_context() -> dict[str, Any]:
         """Pour chaque position, son indice de référence et ses matières premières.
 
-        Mappings manuels, définis dans `app/config_portfolio.py`. Une position
-        sans mapping sort avec des références `null` — jamais un rapprochement
-        deviné.
+        L'indice suit la règle de `ticker_risk_metrics` : liste manuelle, puis
+        marché du titre ; `index_selection` dit lequel a tranché
+        (`portfolio_mapping`, `market_rule`). Sans règle, `index_ref: null`.
+        Les matières premières viennent de la liste manuelle seule — jamais un
+        rapprochement deviné.
         """
         return await relay_get("/api/v1/portfolio/macro-context")
 

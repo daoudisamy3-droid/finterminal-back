@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 12:30 UTC — pilote local (Sonnet) : F26 en ligne, D43-2 passée à Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:21 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.
+- **Réveil précédent** (resté sans entrée) : `front#167` codée et fusionnée à 12:17 UTC, déployée sur Railway.
+- **D43-1 relu au MCP** : `TTAN` `n_duplicate_excluded` 6, 6 vendeurs, 46,04 M$ ; `NAVN` 18, 5 vendeurs, 67,03 M$.
+- **F26** : passée `LIVRÉ` dans la file et l'état.
+- **Suite** : D43-2 (règle des doublons sur le jeu trimestriel : lecture du jeu, règle partagée, compte des acheteurs, remesure) : escalade Opus demandée. Puis D44.
+
 ## 2026-11-27 12:00 UTC — pilote local (Sonnet) : D43-1, une transaction d'initié ne compte qu'une fois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:30 UTC. Aucun ticket `arbitrage`. `#599` fermée : doublon de `#600`, qui portait tout son contenu.

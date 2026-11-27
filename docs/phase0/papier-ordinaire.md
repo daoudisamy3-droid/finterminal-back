@@ -120,3 +120,49 @@ Shares », qui sont l'action (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` en
 « American » ni d'actions ordinaires, ou dont la note du dépôt nomme une
 action de préférence) se juge d'abord sur un jeu **non lu** (`2025q1`),
 critères poussés avant : D47-1.
+
+## 5. D47-1 — la règle réécrite, écrite AVANT la lecture de `2025q1`
+
+Les mots du libellé sont ceux de §2 (lettres et chiffres, sans casse). Un
+achat `P` porte sur **un autre papier que l'action** si :
+
+- **(a)** l'un de ses mots est dans la liste fermée de §2, inchangée ; **ou**
+- **(b)** ses mots contiennent `depositary` ou `depository`, et **aucun** de
+  `american`, `common`, `ordinary` : un certificat de dépôt qui ne se dit ni
+  « American » (l'ADS d'un émetteur étranger, qui EST l'action) ni d'actions
+  ordinaires ou communes ; **ou**
+- **(c)** ses mots contiennent `depositary` ou `depository`, et l'une des notes
+  du même dépôt (`FOOTNOTES.tsv`, toute note du numéro d'accession, pas
+  seulement celles que la ligne appelle) contient le mot `preferred`.
+
+L'effet est celui de §2 : ni achat, ni acheteur, ni valeur, compté dans
+`other_paper_excluded`. Rien d'autre ne change : ni la liste de (a), ni les
+classes d'actions, ni la référence de D46-1.
+
+**Ce qu'on sait d'avance du prix de (c)** : une note qui dit « preferred » dans
+le dépôt d'un ADS l'écarterait. C'est P1 qui le jugera, sur un jeu non lu.
+
+## 6. Critères de D47-1, poussés AVANT la lecture
+
+**Jeu jugé : `2025q1`**, qu'aucune mesure du dépôt n'a lu (téléchargé après
+ce commit). **P1 à P4 de §3, inchangés** (précision 100 % sur les libellés
+écartés ; rappel 90 % en lignes ET en valeur sur les libellés gardés sans
+`common` ni `ordinary` ; innocuité ; au moins 3 lignes écartées).
+
+**Puis en contrôle (P5'), sur les trois jeux déjà lus :**
+
+- `2025q2` : les **dix** lignes manquées par D47-0 (`XOMA` 4, `TFIN` 4, `CFR`
+  1, `BWB` 1) sont écartées ;
+- `2025q4` : les certificats de `XOMA` et `FCNCA` sont écartés, les obligations
+  de `KYN` aussi ;
+- `2026q1` : **aucun** ADS écarté (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` gardés),
+  `PRHI` et `GPUS` écartés ;
+- P1 et P3 tiennent sur les trois.
+
+P1 à P5' tiennent, ou rien n'entre dans `app/`. Si elles tiennent : le code
+dans `aggregate_insider_buys`, la ligne comptée dans `other_paper_excluded`,
+le compteur au journal du passage `insiders`.
+
+Rejouer : `python -m scripts.measure_papier_ordinaire --quarter 2025q1 --rule d47-1`,
+puis `--zip mesures/form345-<jeu>.zip --rule d47-1` pour `2025q2`, `2025q4`,
+`2026q1`.

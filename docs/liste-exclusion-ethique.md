@@ -386,6 +386,11 @@ la seconde n'est pas gratuite :
    oublié servirait une liste périmée en croyant servir un repli, et il faudrait
    donc surveiller l'âge du fichier déposé comme celui d'une source.
 
+**Tranché par Daoudi le 2026-11-27 (ticket `#622`) : option 1, ne rien
+faire.** La liste du 25/09 reste affichée avec sa date, aucun contournement
+du refus, et la tâche du samedi reste en échec tant que le site refuse. Ne
+pas rouvrir la question sur ce seul rouge.
+
 **À relever aussi, et non corrigé d'office** : la page de l'OHCHR annonce
 **214** sociétés pour la mise à jour 2026 quand nous en servons **212**. L'écart
 de deux lignes n'est pas expliqué. Le corriger en silence — en forçant un compte

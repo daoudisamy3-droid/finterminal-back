@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 19:30 UTC — pilote local (Sonnet) : F27 notée livrée, D53 vérifiée, file complétée avec D54
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:20 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **F27** : `front#168` fusionnée à 19:16 UTC, ligne passée `LIVRÉ`. **D53** vérifiée au MCP : sept indices `ok`, clôtures du 25/11.
+- **`#622`** : réponse de Daoudi, option A, consignée (§9 bis et D10) : rien à coder.
+- **Trouvé** : **D54**, `portfolio_history` s'arrête au 25/11 alors qu'`AIXA.DE` a clôturé le 26 et le 27 (`ticker_ohlcv`, Yahoo lu du poste). Cause non mesurée. Rien dans `app/`.
+- **Suite** : D54, Phase 0 d'abord.
+
 ## 2026-11-27 19:05 UTC — pilote local (Sonnet) : D53, les indices de volatilité en clôtures
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:24 UTC. Aucune PR ouverte ; `#622` sans réponse.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 05:30 UTC — pilote local (Sonnet) : D39, un indice pour chaque ligne détenue
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:21 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D39 en tête.
+- **Mesuré** : la règle de `risk-metrics` donne `^GSPC` à `TMDX` et `TTAN`, `^GDAXI` à `AIXA.DE` ; les trois indices déjà servis ne bougent pas.
+- **Livré** (`#PRNUM`) : `/macro-context` appelle la même fonction, ajoute `index_selection` ; matières inchangées. 235 tests des zones touchées passés, la CI fait foi.
+- **D38 vérifiée au MCP** (05:23 UTC) : `portfolio_benchmark.caveats[0]` dit 13,99 € sur 419,38 € (3,33 %) ; juste après la fusion (05:20) l'ancienne phrase sortait encore.
+- **À vérifier après déploiement** : `portfolio_macro_context`, six `index_ref` non nuls.
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file.
+
 ## 2026-11-27 05:20 UTC — pilote local (Sonnet) : D38, les frais face à l'ETF halal
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:06 UTC. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `F…` `PRÊT` : D38 en tête.

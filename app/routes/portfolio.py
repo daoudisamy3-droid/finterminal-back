@@ -21,7 +21,6 @@ from app.config import CACHE_TTL
 from app.config_portfolio import (
     commodity_display_name,
     get_commodities_for_ticker,
-    get_index_for_ticker,
     index_display_name,
 )
 from app.db.database import get_db
@@ -45,6 +44,7 @@ from app.services.portfolio_service import (
 )
 from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
+from app.services.risk_metrics import select_benchmark
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.volatility_sizing import (
     SIZING_SHAPE_VERSION,
@@ -1569,20 +1569,39 @@ async def get_dividends_calendar(
     return dividend_calendar.build_payload(list(items.values()), as_of=today)
 
 
+async def _line_benchmark(yfinance: Any, ticker: str) -> dict[str, Any]:
+    """L'indice d'une ligne, par la règle de `/ticker/{symbol}/risk-metrics`.
+
+    Le champ `market` n'est demandé à Yahoo que pour une ligne absente de la
+    liste manuelle. Illisible, il laisse la ligne sans indice.
+    """
+    quote = resolve_quote_ticker(ticker)
+    chosen = select_benchmark(quote, None)
+    if chosen["symbol"] is not None:
+        return chosen
+    try:
+        info = await yfinance.get_info(quote)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("macro-context : marché de %s illisible (%s)", quote, e)
+        return chosen
+    return select_benchmark(quote, (info or {}).get("market"))
+
+
 @router.get("/macro-context")
 async def macro_context(
     request: Request, db: AsyncSession = Depends(get_db)
 ) -> dict[str, Any]:
     """Croise positions ouvertes × indices de référence × commodities corrélées.
 
-    Mapping configurable dans `app/config_portfolio.py`. Si une position n'a
-    pas de mapping, `index_ref` vaut null et `commodities` est vide (pas de crash).
-    Cache Redis 5 min.
+    L'indice suit la règle de `risk-metrics` (liste manuelle de
+    `app/config_portfolio.py`, puis marché du titre), et `index_selection` dit
+    lequel a tranché ; sans règle, `index_ref` vaut null. Les matières
+    premières restent la liste manuelle seule. Cache Redis 5 min.
     """
     cache = request.app.state.cache
     yfinance = request.app.state.yfinance
 
-    cache_key = Cache.build_key("portfolio", "macro_context")
+    cache_key = Cache.build_key("portfolio", "macro_context", "v2")
     cached = await cache.get(cache_key)
     if cached is not None:
         return cached
@@ -1597,15 +1616,18 @@ async def macro_context(
 
     # Collecte des tickers à interroger pour parallélisation.
     unique_tickers: set[str] = set()
-    mappings: list[tuple[dict, str | None, list[str]]] = []
-    for pos in computed["open_positions"]:
-        ticker = pos["ticker"]
-        idx = get_index_for_ticker(ticker)
-        coms = get_commodities_for_ticker(ticker)
+    mappings: list[tuple[dict, str | None, str | None, list[str]]] = []
+    open_positions = computed["open_positions"]
+    benchmarks = await asyncio.gather(
+        *(_line_benchmark(yfinance, p["ticker"]) for p in open_positions)
+    )
+    for pos, benchmark in zip(open_positions, benchmarks):
+        idx = benchmark["symbol"]
+        coms = get_commodities_for_ticker(pos["ticker"])
         if idx:
             unique_tickers.add(idx)
         unique_tickers.update(coms)
-        mappings.append((pos, idx, coms))
+        mappings.append((pos, idx, benchmark["selection"], coms))
 
     ordered = sorted(unique_tickers)
     quotes = await asyncio.gather(
@@ -1627,7 +1649,7 @@ async def macro_context(
         }
 
     positions_with_index: list[dict[str, Any]] = []
-    for pos, idx, coms in mappings:
+    for pos, idx, selection, coms in mappings:
         index_ref = (
             _summarize(idx, index_display_name(idx), quote_map.get(idx))
             if idx
@@ -1646,6 +1668,7 @@ async def macro_context(
                 "company": pos.get("company"),
                 "currency": pos.get("currency"),
                 "index_ref": index_ref,
+                "index_selection": selection,
                 "commodities": commodities,
             }
         )

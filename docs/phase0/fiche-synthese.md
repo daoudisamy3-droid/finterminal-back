@@ -201,3 +201,20 @@ Passé le 2026-11-17 à 05:37 UTC, après le commit du protocole (`04e7032`) ;
   Yahoo le donne, en **fraction** (AIXA.DE 0,01598). Le gel du §5 l'avait
   recopié multiplié par 100 (1,598) ; la fiche ne convertit rien et le dit
   (`unit: fraction`).
+
+## 9. D40 — les refus nommés que la fiche reçoit (protocole écrit avant la lecture)
+
+La fiche range tout non-200 sous `tool_unavailable`, y compris un refus que
+l'outil a nommé (§8 : TTAN, `out_of_coverage`). Avant de relayer l'étiquette :
+quelles réponses autres que 200 les huit routes rendent-elles réellement ?
+
+- **Panel**, par une règle : les lignes détenues (`portfolio_summary`) et la
+  watchlist (`watchlist`), toutes.
+- **Lecture** : `ticker_tear_sheet` au MCP de production ; son bloc `tools`
+  relaie `http_status`, `error` et `detail` de chacun des huit outils.
+- **Règle candidate** : un **404 portant une étiquette** devient la raison de
+  ses concepts et sort de `tools_unavailable` ; tout le reste (sans étiquette,
+  autre statut, délai) reste `tool_unavailable`.
+- **Critère** : chaque 404 étiqueté du panel dit un manque durable (historique
+  ou couverture) dans son `detail`, et aucune étiquette n'accompagne un 5xx.
+  Un seul 404 étiqueté passager, et la règle tombe.

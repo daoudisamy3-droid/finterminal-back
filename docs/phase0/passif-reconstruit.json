@@ -1,0 +1,7071 @@
+{
+ "read_at": "2026-11-27T01:26:53+00:00",
+ "archive": "mesures\\companyfacts.zip",
+ "counts": {
+  "files": 20609,
+  "unreadable": 0,
+  "no_gaap": 3961,
+  "no_balance_sheet": 10228,
+  "ambiguous": 0,
+  "A_non_reconstructible": 101,
+  "A_non_positive": 8,
+  "B_non_reconstructible": 27,
+  "A": 5628,
+  "B": 683,
+  "reasons": {
+   "B_no_equity": 27,
+   "A_no_equity": 101
+  }
+ },
+ "C1": {
+  "within_1pct": 5340,
+  "exact_0_1pct": 5296,
+  "share": 0.9488272921108742,
+  "exact_share": 0.9410092395167022,
+  "passes": false
+ },
+ "C2": {
+  "computable": 656,
+  "share": 0.9604685212298683,
+  "named_computable": true,
+  "passes": true
+ },
+ "C3": {
+  "checked": 644,
+  "inside": 528,
+  "share": 0.8198757763975155,
+  "passes": false
+ },
+ "passes": false,
+ "side": {
+  "A_dz2_readable": 5370,
+  "A_dz2_notable": 186,
+  "A_over_1pct_minority_missing": 196,
+  "A_over_1pct": 288,
+  "A_signed_over_1pct_positive": 276,
+  "B_bracket_outside": 116,
+  "B_bracket_outside_negative_equity": 115,
+  "B_bracket_outside_below_current": 2,
+  "A_over_1pct_name_acquisition": 101,
+  "A_name_acquisition": 306
+ },
+ "A_over_1pct": [
+  {
+   "cik": 2031561,
+   "entity": "ALDEL FINANCIAL II INC.",
+   "end": "2025-12-31",
+   "e": 8635.481080120802,
+   "signed": 8635.481080120802,
+   "dz2": 24.303724946669668,
+   "l_star": 243073760.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2034267,
+   "entity": "CANTOR EQUITY PARTNERS IV, INC.",
+   "end": "2025-12-31",
+   "e": 4787.224701788223,
+   "signed": 4787.224701788223,
+   "dz2": 1.5671665037446623,
+   "l_star": 456806213.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2034266,
+   "entity": "CANTOR EQUITY PARTNERS V, INC.",
+   "end": "2025-12-31",
+   "e": 2759.3342728977705,
+   "signed": 2759.3342728977705,
+   "dz2": 3.6493958190538995,
+   "l_star": 251678998.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2043630,
+   "entity": "STONEBRIDGE ACQUISITION II CORPORATION",
+   "end": "2025-12-31",
+   "e": 1270.6783486198367,
+   "signed": 1270.6783486198367,
+   "dz2": 12.516208906444456,
+   "l_star": 58094082.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2075816,
+   "entity": "Emmis Acquisition Corp.",
+   "end": "2025-12-31",
+   "e": 1201.0465219684202,
+   "signed": 1201.0465219684202,
+   "dz2": 11.657143010659576,
+   "l_star": 116246313.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2080019,
+   "entity": "GigCapital8 Corp.",
+   "end": "2025-12-31",
+   "e": 892.1260707218325,
+   "signed": 892.1260707218325,
+   "dz2": 5.323844624992781,
+   "l_star": 255453705.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2026767,
+   "entity": "Calisa Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 709.3797572371047,
+   "signed": -709.3797572371047,
+   "dz2": null,
+   "l_star": -60344038.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 2035644,
+   "entity": "Range Capital Acquisition Corp.",
+   "end": "2025-12-31",
+   "e": 583.2386677120539,
+   "signed": 583.2386677120539,
+   "dz2": 1.0688653032404183,
+   "l_star": 120716562.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1906364,
+   "entity": "BOXABL Inc.",
+   "end": "2025-12-31",
+   "e": 421.39201099949724,
+   "signed": 421.39201099949724,
+   "dz2": 2.0933784579589365,
+   "l_star": 82331806.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2032528,
+   "entity": "Roman DBDR Acquisition Corp. II",
+   "end": "2025-12-31",
+   "e": 220.10171061457103,
+   "signed": 220.10171061457103,
+   "dz2": 0.742196402331065,
+   "l_star": 242284360.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1879851,
+   "entity": "TMT     Acquisition Corp",
+   "end": "2023-12-31",
+   "e": 155.15250598992714,
+   "signed": 155.15250598992714,
+   "dz2": 0.7721164295475232,
+   "l_star": 63869498.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2034268,
+   "entity": "CANTOR EQUITY PARTNERS III, INC.",
+   "end": "2025-12-31",
+   "e": 138.98558025444837,
+   "signed": 138.98558025444837,
+   "dz2": 3.017890337760926,
+   "l_star": 288082205.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2025396,
+   "entity": "Vine Hill Capital Investment Corp.",
+   "end": "2025-12-31",
+   "e": 62.79016657710908,
+   "signed": 62.79016657710908,
+   "dz2": 0.9521783758904941,
+   "l_star": 237427000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2023730,
+   "entity": "Hadron Energy, Inc.",
+   "end": "2025-12-31",
+   "e": 58.095860212233575,
+   "signed": 58.095860212233575,
+   "dz2": 0.9356459827838519,
+   "l_star": 215178487.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2030829,
+   "entity": "PANTAGES CAPITAL ACQUISITION CORPORATION",
+   "end": "2025-12-31",
+   "e": 54.45072478484933,
+   "signed": 54.45072478484933,
+   "dz2": 0.8595829367094979,
+   "l_star": 91738899.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2032950,
+   "entity": "HORIZON SPACE ACQUISITION II CORP.",
+   "end": "2025-12-31",
+   "e": 54.05065298922308,
+   "signed": 54.05065298922308,
+   "dz2": 1.0083616208866613,
+   "l_star": 74273240.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2024459,
+   "entity": "CHARLTON ARIA ACQUISITION CORPORATION",
+   "end": "2025-12-31",
+   "e": 47.11306615510706,
+   "signed": 47.11306615510706,
+   "dz2": 1.0209783895810858,
+   "l_star": 91343041.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2024460,
+   "entity": "ChampionsGate Acquisition Corporation",
+   "end": "2025-12-31",
+   "e": 46.23651576022193,
+   "signed": 46.23651576022193,
+   "dz2": 0.9717439695740919,
+   "l_star": 78565568.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2064177,
+   "entity": "Blueport Acquisition Ltd",
+   "end": "2025-12-31",
+   "e": 41.5018078096443,
+   "signed": 41.5018078096443,
+   "dz2": 2.953273555232373,
+   "l_star": 54625746.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2034269,
+   "entity": "CANTOR EQUITY PARTNERS II, INC.",
+   "end": "2025-12-31",
+   "e": 40.02954765753021,
+   "signed": 40.02954765753021,
+   "dz2": 1.578545775175347,
+   "l_star": 256468194.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1850270,
+   "entity": "ProKidney Corp.",
+   "end": "2025-12-31",
+   "e": 37.72145711739168,
+   "signed": 37.72145711739168,
+   "dz2": 29.738549082488312,
+   "l_star": 1346771000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2075336,
+   "entity": "AA Mission Acquisition Corp. II",
+   "end": "2025-12-31",
+   "e": 36.00622480850908,
+   "signed": 36.00622480850908,
+   "dz2": 0.7497692754419828,
+   "l_star": 119594719.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2006291,
+   "entity": "Churchill Capital Corp IX/Cayman",
+   "end": "2025-12-31",
+   "e": 30.05405995563076,
+   "signed": 30.05405995563076,
+   "dz2": 1.0001339541480696,
+   "l_star": 317852868.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2028027,
+   "entity": "Newbury Street II Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 29.402285666611263,
+   "signed": 29.402285666611263,
+   "dz2": 0.8683079202223862,
+   "l_star": 188032178.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2047497,
+   "entity": "Rithm Acquisition Corp.",
+   "end": "2025-09-30",
+   "e": 29.129921502343894,
+   "signed": 29.129921502343894,
+   "dz2": 0.9047352312175915,
+   "l_star": 244090358.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1827635,
+   "entity": "Veradermics, Inc",
+   "end": "2025-12-31",
+   "e": 28.88564875491481,
+   "signed": 28.88564875491481,
+   "dz2": 13.413390538965052,
+   "l_star": 273633000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2050501,
+   "entity": "Blue Water Acquisition Corp. III",
+   "end": "2025-12-31",
+   "e": 28.6116417761609,
+   "signed": 28.6116417761609,
+   "dz2": 1.0017089517817601,
+   "l_star": 267841712.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2025065,
+   "entity": "BLACK SPADE ACQUISITION II CO",
+   "end": "2024-12-31",
+   "e": 28.55507524180204,
+   "signed": 28.55507524180204,
+   "dz2": 0.5948784963567995,
+   "l_star": 160785343.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2078653,
+   "entity": "Range Capital Acquisition Corp II",
+   "end": "2025-12-31",
+   "e": 28.529486201512807,
+   "signed": 28.529486201512807,
+   "dz2": 0.8572581652490447,
+   "l_star": 240240147.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2064355,
+   "entity": "Bain Capital GSS Investment Corp.",
+   "end": "2025-12-31",
+   "e": 28.346527278329884,
+   "signed": 28.346527278329884,
+   "dz2": 0.9404350957948479,
+   "l_star": 481039794.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2083689,
+   "entity": "ACTIVATE ENERGY ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 28.026424707210644,
+   "signed": 28.026424707210644,
+   "dz2": 0.8654094207553158,
+   "l_star": 238782748.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1926599,
+   "entity": "TRANSLATIONAL DEVELOPMENT ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 27.600895864863915,
+   "signed": 27.600895864863915,
+   "dz2": 1.0072118985093845,
+   "l_star": 188238884.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2044635,
+   "entity": "GESHER ACQUISITION CORP. II",
+   "end": "2025-12-31",
+   "e": 27.327602341738693,
+   "signed": 27.327602341738693,
+   "dz2": 0.7900219763719761,
+   "l_star": 154166772.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2021042,
+   "entity": "EQV Ventures Acquisition Corp.",
+   "end": "2024-12-31",
+   "e": 25.909701779784346,
+   "signed": 25.909701779784346,
+   "dz2": 0.9124140954217889,
+   "l_star": 369971587.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2042902,
+   "entity": "EQV Ventures Acquisition Corp. II",
+   "end": "2025-12-31",
+   "e": 25.840123721183577,
+   "signed": 25.840123721183577,
+   "dz2": 0.9133244924835757,
+   "l_star": 486649395.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2041047,
+   "entity": "COLLECTIVE ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 25.294802356640307,
+   "signed": 25.294802356640307,
+   "dz2": 0.9432166662489088,
+   "l_star": 153758252.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2052162,
+   "entity": "DIGITAL ASSET ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 25.269070163845367,
+   "signed": 25.269070163845367,
+   "dz2": 0.8416874069223701,
+   "l_star": 184133993.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2057030,
+   "entity": "AXIOM INTELLIGENCE ACQUISITION CORP 1",
+   "end": "2025-12-31",
+   "e": 25.19930771666181,
+   "signed": 25.19930771666181,
+   "dz2": 0.8952213564215583,
+   "l_star": 212339468.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2033991,
+   "entity": "Texas Ventures Acquisition III Corp",
+   "end": "2025-12-31",
+   "e": 25.174816858663103,
+   "signed": 25.174816858663103,
+   "dz2": 0.9013961809023245,
+   "l_star": 241694385.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2052161,
+   "entity": "REAL ASSET ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 25.15470735665785,
+   "signed": 25.15470735665785,
+   "dz2": 0.8364238600630549,
+   "l_star": 184165861.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2074850,
+   "entity": "GENERAL FUSION GROUP LTD.",
+   "end": "2025-12-31",
+   "e": 25.011105886784325,
+   "signed": 25.011105886784325,
+   "dz2": 0.8968317243234195,
+   "l_star": 241971798.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2032379,
+   "entity": "WILLOW LANE ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 24.778979665487807,
+   "signed": 24.778979665487807,
+   "dz2": 0.9234853840343046,
+   "l_star": 137934478.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2030482,
+   "entity": "PLUM ACQUISITION CORP. IV",
+   "end": "2025-12-31",
+   "e": 24.617982097886525,
+   "signed": 24.617982097886525,
+   "dz2": 0.9546477849413969,
+   "l_star": 188649155.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2043508,
+   "entity": "Lake Superior Acquisition Corp.",
+   "end": "2025-12-31",
+   "e": 24.53869862180765,
+   "signed": 24.53869862180765,
+   "dz2": 0.8893598176786657,
+   "l_star": 120754501.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2085408,
+   "entity": "GENERAL PURPOSE ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 24.50481037759374,
+   "signed": 24.50481037759374,
+   "dz2": 0.858746202393316,
+   "l_star": 240052474.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2047177,
+   "entity": "CHENGHE ACQUISITION III CO.",
+   "end": "2025-12-31",
+   "e": 24.409680139291808,
+   "signed": 24.409680139291808,
+   "dz2": 0.8529902175921606,
+   "l_star": 133108584.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2064658,
+   "entity": "Yorkville Acquisition Corp.",
+   "end": "2025-12-31",
+   "e": 24.39992397953176,
+   "signed": 24.39992397953176,
+   "dz2": 0.9413057014757632,
+   "l_star": 183565276.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2073340,
+   "entity": "TALON CAPITAL CORP.",
+   "end": "2025-12-31",
+   "e": 24.399288700555015,
+   "signed": 24.399288700555015,
+   "dz2": 0.7071087226006859,
+   "l_star": 262341684.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2015955,
+   "entity": "LIONHEART HOLDINGS",
+   "end": "2025-12-31",
+   "e": 24.35055073684652,
+   "signed": 24.35055073684652,
+   "dz2": 0.9785336515512119,
+   "l_star": 256271075.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2048948,
+   "entity": "New Providence Acquisition Corp. III/Cayman",
+   "end": "2025-12-31",
+   "e": 24.05927401867209,
+   "signed": 24.05927401867209,
+   "dz2": 0.9447154510930222,
+   "l_star": 322880827.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1956439,
+   "entity": "Enhanced Group Inc.",
+   "end": "2025-12-31",
+   "e": 23.998262789501148,
+   "signed": 23.998262789501148,
+   "dz2": 0.9084649895358555,
+   "l_star": 211790357.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2035173,
+   "entity": "RENATUS TACTICAL ACQUISITION CORP I",
+   "end": "2025-12-31",
+   "e": 23.811058103517833,
+   "signed": 23.811058103517833,
+   "dz2": 0.9662890367574324,
+   "l_star": 258606527.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2064683,
+   "entity": "COHEN CIRCLE ACQUISITION CORP. II",
+   "end": "2025-12-31",
+   "e": 23.64243478334279,
+   "signed": 23.64243478334279,
+   "dz2": 0.817021903412085,
+   "l_star": 268548104.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2059033,
+   "entity": "FIGX Capital Acquisition Corp.",
+   "end": "2025-12-31",
+   "e": 23.561123473532234,
+   "signed": 23.561123473532234,
+   "dz2": 0.8511709935779,
+   "l_star": 160231931.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2081358,
+   "entity": "CRANE HARBOR ACQUISITION CORP. II",
+   "end": "2025-12-31",
+   "e": 23.29686279801214,
+   "signed": 23.29686279801214,
+   "dz2": 0.8430214730815797,
+   "l_star": 360317786.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2080985,
+   "entity": "ITHAX ACQUISITION CORP III",
+   "end": "2025-12-31",
+   "e": 23.268181518748026,
+   "signed": 23.268181518748026,
+   "dz2": 0.8971651172055504,
+   "l_star": 240193550.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2065948,
+   "entity": "SOLARIUS CAPITAL ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 23.132902423215462,
+   "signed": 23.132902423215462,
+   "dz2": 0.8289929002803348,
+   "l_star": 183593927.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1859686,
+   "entity": "SILVERBOX CORP III",
+   "end": "2023-12-31",
+   "e": 22.588609775018664,
+   "signed": 22.588609775018664,
+   "dz2": 0.7067736904776671,
+   "l_star": 150179644.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2056634,
+   "entity": "ProCap Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 22.533240147252425,
+   "signed": 22.533240147252425,
+   "dz2": 0.8997563387401636,
+   "l_star": 267473842.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2010930,
+   "entity": "CENTURION ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 22.415948737214944,
+   "signed": 22.415948737214944,
+   "dz2": 0.9933960282868982,
+   "l_star": 321922112.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2054174,
+   "entity": "CRANE HARBOR ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 21.92026165082006,
+   "signed": 21.92026165082006,
+   "dz2": 0.9612749471146488,
+   "l_star": 236411268.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2014982,
+   "entity": "SIM Acquisition Corp. I",
+   "end": "2025-12-31",
+   "e": 21.77051846926126,
+   "signed": 21.77051846926126,
+   "dz2": 0.9708463741853632,
+   "l_star": 256272895.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2028707,
+   "entity": "MERLIN, INC.",
+   "end": "2025-12-31",
+   "e": 21.708378821999993,
+   "signed": 21.708378821999993,
+   "dz2": 0.9278466795934801,
+   "l_star": 274315672.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2069238,
+   "entity": "PYROPHYTE ACQUISITION CORP. II",
+   "end": "2025-12-31",
+   "e": 21.55759201693894,
+   "signed": 21.55759201693894,
+   "dz2": 0.9197231264792084,
+   "l_star": 213476885.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2030663,
+   "entity": "Sizzle Acquisition Corp. II",
+   "end": "2025-12-31",
+   "e": 21.37332214379263,
+   "signed": 21.37332214379263,
+   "dz2": 0.9166939667084005,
+   "l_star": 248096136.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2057043,
+   "entity": "WEN ACQUISITION CORP",
+   "end": "2025-12-31",
+   "e": 21.342622557724866,
+   "signed": 21.342622557724866,
+   "dz2": 0.9534384891377629,
+   "l_star": 322204792.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2034313,
+   "entity": "Oxley Bridge Acquisition Limited",
+   "end": "2025-12-31",
+   "e": 21.241876881245574,
+   "signed": 21.241876881245574,
+   "dz2": 0.9120152508157295,
+   "l_star": 270383532.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2040381,
+   "entity": "Pioneer Acquisition I Corp",
+   "end": "2025-12-31",
+   "e": 21.120264374663055,
+   "signed": 21.120264374663055,
+   "dz2": 0.9293138619181478,
+   "l_star": 270559103.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2054272,
+   "entity": "1RT ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 21.043868009588607,
+   "signed": 21.043868009588607,
+   "dz2": 0.9399605184713358,
+   "l_star": 184220627.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2073928,
+   "entity": "M3-BRIGADE ACQUISITION VI CORP.",
+   "end": "2025-12-31",
+   "e": 20.925277016807453,
+   "signed": 20.925277016807453,
+   "dz2": 0.9330263992925963,
+   "l_star": 366315908.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2009183,
+   "entity": "Titan Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 20.639031356819334,
+   "signed": 20.639031356819334,
+   "dz2": 0.9399482482461471,
+   "l_star": 299445287.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2049662,
+   "entity": "Factorial Energy Inc.",
+   "end": "2025-12-31",
+   "e": 20.277633801075346,
+   "signed": 20.277633801075346,
+   "dz2": 0.9449752277169576,
+   "l_star": 297352145.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2006815,
+   "entity": "Voyager Acquisition Corp./Cayman Islands",
+   "end": "2025-12-31",
+   "e": 20.23092853665437,
+   "signed": 20.23092853665437,
+   "dz2": 0.986019252529101,
+   "l_star": 283201861.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1868269,
+   "entity": "Chenghe Acquisition I Co.",
+   "end": "2023-12-31",
+   "e": 19.25501360925111,
+   "signed": 19.25501360925111,
+   "dz2": 0.9965566163133607,
+   "l_star": 45870233.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2035016,
+   "entity": "Ribbon Acquisition Corporation",
+   "end": "2025-12-31",
+   "e": 19.078028708838737,
+   "signed": 19.078028708838737,
+   "dz2": 0.13177107496614396,
+   "l_star": 52343461.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1975218,
+   "entity": "NABORS ENERGY TRANSITION CORP. II",
+   "end": "2024-12-31",
+   "e": 18.641513201616455,
+   "signed": 18.641513201616455,
+   "dz2": 0.8993871057300901,
+   "l_star": 349579102.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2069856,
+   "entity": "HCM III ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "e": 18.491649293092138,
+   "signed": 18.491649293092138,
+   "dz2": 0.915485549824659,
+   "l_star": 271213260.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1846975,
+   "entity": "SDCL EDGE Acquisition Corporation",
+   "end": "2023-12-31",
+   "e": 17.434491498063313,
+   "signed": 17.434491498063313,
+   "dz2": 0.9248691048314149,
+   "l_star": 150112562.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2012318,
+   "entity": "INFLECTION POINT ACQUISITION CORP. III",
+   "end": "2025-12-31",
+   "e": 17.294626291526075,
+   "signed": 17.294626291526075,
+   "dz2": 0.9031516347785749,
+   "l_star": 274801624.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2060337,
+   "entity": "Jena Acquisition Corporation II",
+   "end": "2025-12-31",
+   "e": 17.030708803006952,
+   "signed": 17.030708803006952,
+   "dz2": 0.9110814653682079,
+   "l_star": 249275018.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2025401,
+   "entity": "FIFTH ERA ACQUISITION CORP I",
+   "end": "2025-12-31",
+   "e": 16.912853140517274,
+   "signed": 16.912853140517274,
+   "dz2": 0.9399867573284745,
+   "l_star": 251918467.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2079173,
+   "entity": "AMERICAN EXCEPTIONALISM ACQUISITION CORP. A",
+   "end": "2025-12-31",
+   "e": 16.74743274031535,
+   "signed": 16.74743274031535,
+   "dz2": 0.9488031586059256,
+   "l_star": 369167330.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1590418,
+   "entity": "FOCUS UNIVERSAL INC.",
+   "end": "2025-12-31",
+   "e": 16.22579685705008,
+   "signed": 16.22579685705008,
+   "dz2": 6.943453078878347,
+   "l_star": 6312755.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2016221,
+   "entity": "Melar Acquisition Corp. I/Cayman",
+   "end": "2025-12-31",
+   "e": 15.732576182848382,
+   "signed": 15.732576182848382,
+   "dz2": 0.6330531449321268,
+   "l_star": 182300949.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2027708,
+   "entity": "CANTOR EQUITY PARTNERS I, INC.",
+   "end": "2025-12-31",
+   "e": 15.039674406542447,
+   "signed": 15.039674406542447,
+   "dz2": 1.1804126480045725,
+   "l_star": 224510691.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1843477,
+   "entity": "SPRING VALLEY ACQUISITION CORP. II",
+   "end": "2024-12-31",
+   "e": 14.95468314013371,
+   "signed": 14.95468314013371,
+   "dz2": 0.6635420373208599,
+   "l_star": 27262852.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1852061,
+   "entity": "GENERATION ASIA I ACQUISITION LIMITED",
+   "end": "2023-12-31",
+   "e": 14.909853646463153,
+   "signed": 14.909853646463153,
+   "dz2": 0.9233572255334048,
+   "l_star": 89478942.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2016072,
+   "entity": "VELOS ACQUISITION I CORP.",
+   "end": "2025-12-31",
+   "e": 14.827808572050214,
+   "signed": 14.827808572050214,
+   "dz2": 0.9218541730793605,
+   "l_star": 327577217.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2028355,
+   "entity": "INFLECTION     POINT ACQUISITION CORP. V",
+   "end": "2025-12-31",
+   "e": 14.366763850271852,
+   "signed": 14.366763850271852,
+   "dz2": 0.9518720454330423,
+   "l_star": 95557760.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2081909,
+   "entity": "SILVERBOX CORP V",
+   "end": "2025-12-31",
+   "e": 13.62725848704866,
+   "signed": 13.62725848704866,
+   "dz2": 0.9283695831458704,
+   "l_star": 297078830.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1829635,
+   "entity": "Transcode Therapeutics, Inc.",
+   "end": "2025-12-31",
+   "e": 13.456483304427634,
+   "signed": 13.456483304427634,
+   "dz2": 0.9603438232800278,
+   "l_star": 152063223.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1828248,
+   "entity": "CHURCHILL CAPITAL CORP VII",
+   "end": "2023-12-31",
+   "e": 12.828188402629424,
+   "signed": 12.828188402629424,
+   "dz2": 0.8750400394075412,
+   "l_star": 659871941.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1854149,
+   "entity": "Agriculture & Natural Solutions Acquisition Corporation",
+   "end": "2025-12-31",
+   "e": 12.446120259122113,
+   "signed": 12.446120259122113,
+   "dz2": 0.9648191729837086,
+   "l_star": 395372490.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1847440,
+   "entity": "Coliseum Acquisition Corp.",
+   "end": "2023-12-31",
+   "e": 12.050953713781192,
+   "signed": 12.050953713781192,
+   "dz2": 0.9695461095773217,
+   "l_star": 33539659.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1956055,
+   "entity": "BUKIT JALIL GLOBAL ACQUISITION 1 LTD.",
+   "end": "2024-12-31",
+   "e": 11.64544364563703,
+   "signed": 11.64544364563703,
+   "dz2": 0.9600129898399671,
+   "l_star": 35637756.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1970509,
+   "entity": "HAYMAKER ACQUISITION CORP. 4",
+   "end": "2025-12-31",
+   "e": 11.090009850163877,
+   "signed": 11.090009850163877,
+   "dz2": 0.9615382765793631,
+   "l_star": 281526845.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1850059,
+   "entity": "Flag Ship Acquisition Corporation",
+   "end": "2025-12-31",
+   "e": 10.37357626122065,
+   "signed": 10.37357626122065,
+   "dz2": 0.9501505461789678,
+   "l_star": 36268913.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1862993,
+   "entity": "AP Acquisition Corp",
+   "end": "2023-12-31",
+   "e": 9.652181313467507,
+   "signed": 9.652181313467507,
+   "dz2": 0.9361095127637505,
+   "l_star": 138996117.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1856995,
+   "entity": "MOUNTAIN & CO. I ACQUISITION CORP.",
+   "end": "2023-12-31",
+   "e": 8.743455401507447,
+   "signed": 8.743455401507447,
+   "dz2": 0.9378048740717067,
+   "l_star": 144725243.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1863719,
+   "entity": "Everest Consolidator Acquisition Corporation",
+   "end": "2023-12-31",
+   "e": 7.635581392982207,
+   "signed": 7.635581392982207,
+   "dz2": 0.8877439501328087,
+   "l_star": 167170253.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1759546,
+   "entity": "STARK NOVUS FINANCIAL INC.",
+   "end": "2025-12-31",
+   "e": 6.401668056713929,
+   "signed": 6.401668056713929,
+   "dz2": 0.3932496515671878,
+   "l_star": 44373000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1912461,
+   "entity": "SK GROWTH OPPORTUNITIES CORPORATION",
+   "end": "2024-12-31",
+   "e": 6.3658691597388115,
+   "signed": 6.3658691597388115,
+   "dz2": 0.8927618822177354,
+   "l_star": 130268998.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2028699,
+   "entity": "Dynamix Corporation",
+   "end": "2025-12-31",
+   "e": 6.340249183567719,
+   "signed": 6.340249183567719,
+   "dz2": 0.8971041963813146,
+   "l_star": 200740775.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1420565,
+   "entity": "Rein Therapeutics, Inc.",
+   "end": "2025-12-31",
+   "e": 6.2161602209944755,
+   "signed": -6.2161602209944755,
+   "dz2": null,
+   "l_star": -37765000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1498233,
+   "entity": "Cepton, Inc.",
+   "end": "2023-12-31",
+   "e": 6.209795918367347,
+   "signed": 6.209795918367347,
+   "dz2": 2.1788235263377924,
+   "l_star": 114816000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1936255,
+   "entity": "Four Leaf Acquisition Corporation",
+   "end": "2024-12-31",
+   "e": 5.435486574872657,
+   "signed": 5.435486574872657,
+   "dz2": 0.8604923741300805,
+   "l_star": 35547517.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2007825,
+   "entity": "Infleqtion, Inc.",
+   "end": "2025-12-31",
+   "e": 5.377072291178788,
+   "signed": 5.377072291178788,
+   "dz2": 0.8721259387182139,
+   "l_star": 502485078.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1848821,
+   "entity": "GLOBAL TECHNOLOGY ACQUISITION CORP. I",
+   "end": "2023-12-31",
+   "e": 4.936381281000647,
+   "signed": 4.936381281000647,
+   "dz2": 0.8582492524699749,
+   "l_star": 27527000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1865506,
+   "entity": "ZEO ENERGY CORP.",
+   "end": "2025-12-31",
+   "e": 4.4592840479490805,
+   "signed": 4.4592840479490805,
+   "dz2": 0.48369866092709257,
+   "l_star": 51598112.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1160308,
+   "entity": "Savara Inc.",
+   "end": "2025-12-31",
+   "e": 4.039918096336202,
+   "signed": 4.039918096336202,
+   "dz2": 3.39879504737722,
+   "l_star": 253523000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1563577,
+   "entity": "Galera Therapeutics, Inc.",
+   "end": "2025-12-31",
+   "e": 3.9953488372093022,
+   "signed": 3.9953488372093022,
+   "dz2": 5.174237148672644,
+   "l_star": 3222000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1086745,
+   "entity": "FABRIC.AI, INC.",
+   "end": "2025-12-31",
+   "e": 3.53903582448074,
+   "signed": 3.53903582448074,
+   "dz2": 1.7910021231717523,
+   "l_star": 7698291.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1884046,
+   "entity": "Spark I Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 3.424873617770926,
+   "signed": 3.424873617770926,
+   "dz2": 0.7913169642223401,
+   "l_star": 32511989.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1861541,
+   "entity": "PEGASUS DIGITAL MOBILITY ACQUISITION CORP.",
+   "end": "2023-12-31",
+   "e": 3.3399977085013663,
+   "signed": 3.3399977085013663,
+   "dz2": 0.7867522485446293,
+   "l_star": 65076330.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1857803,
+   "entity": "DP CAP ACQUISITION CORP I",
+   "end": "2023-12-31",
+   "e": 3.2166308303911175,
+   "signed": 3.2166308303911175,
+   "dz2": 0.7761879871571614,
+   "l_star": 58059220.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1788451,
+   "entity": "Ethos Technologies Inc.",
+   "end": "2025-12-31",
+   "e": 2.9824961611150482,
+   "signed": 2.9824961611150482,
+   "dz2": 0.13999768523397413,
+   "l_star": 539453000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1820175,
+   "entity": "OCA ACQUISITION CORP.",
+   "end": "2023-12-31",
+   "e": 2.9678937012965836,
+   "signed": 2.9678937012965836,
+   "dz2": 0.7815550112391332,
+   "l_star": 56450938.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1865407,
+   "entity": "KENSINGTON CAPITAL ACQUISITION CORP. V",
+   "end": "2023-12-31",
+   "e": 2.893354166245722,
+   "signed": 2.893354166245722,
+   "dz2": 0.7136539354598579,
+   "l_star": 66092424.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 914712,
+   "entity": "Steel Connect, Inc.",
+   "end": "2024-07-31",
+   "e": 2.537019251291245,
+   "signed": 2.537019251291245,
+   "dz2": 1.239166966189171,
+   "l_star": 331447000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 773717,
+   "entity": "AMERICAN CLEAN RESOURCES GROUP, INC.",
+   "end": "2025-12-31",
+   "e": 2.2379435268378662,
+   "signed": 2.2379435268378662,
+   "dz2": 1.7085579826873558,
+   "l_star": 14468388.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1849737,
+   "entity": "PATRIA LATIN AMERICAN OPPORTUNITY ACQUISITION CORP.",
+   "end": "2024-12-31",
+   "e": 2.098098417792247,
+   "signed": 2.098098417792247,
+   "dz2": 0.7086436234332085,
+   "l_star": 79815882.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2077954,
+   "entity": "Evolution Global Acquisition Corp",
+   "end": "2025-12-31",
+   "e": 2.028598953626645,
+   "signed": -2.028598953626645,
+   "dz2": null,
+   "l_star": -10046003.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1832136,
+   "entity": "OSIRIS ACQUISITION CORP.",
+   "end": "2023-12-31",
+   "e": 2.016854458523577,
+   "signed": 2.016854458523577,
+   "dz2": 0.6937867371277683,
+   "l_star": 49337134.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1852749,
+   "entity": "EXCELFIN ACQUISITION CORP.",
+   "end": "2023-12-31",
+   "e": 1.9893785697275794,
+   "signed": 1.9893785697275794,
+   "dz2": 0.6769468261148087,
+   "l_star": 35688430.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1848861,
+   "entity": "HEALTHCARE AI ACQUISITION CORP.",
+   "end": "2024-12-31",
+   "e": 1.9481665156844048,
+   "signed": 1.9481665156844048,
+   "dz2": 0.40561797581435644,
+   "l_star": 7058857.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1838293,
+   "entity": "CATCHA INVESTMENT CORP",
+   "end": "2023-12-31",
+   "e": 1.8428241777314032,
+   "signed": 1.8428241777314032,
+   "dz2": 0.5044950883393549,
+   "l_star": 38230237.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1407878,
+   "entity": "DIGITAL     LOCATIONS, INC.",
+   "end": "2023-12-31",
+   "e": 1.8190706253609907,
+   "signed": 1.8190706253609907,
+   "dz2": 1.8999122722345956,
+   "l_star": 9180763.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1848437,
+   "entity": "CARTICA ACQUISITION CORP",
+   "end": "2024-12-31",
+   "e": 1.803384013247027,
+   "signed": 1.803384013247027,
+   "dz2": 0.6744026036540187,
+   "l_star": 40970336.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1404281,
+   "entity": "ELEDON PHARMACEUTICALS, INC.",
+   "end": "2025-12-31",
+   "e": 1.7280173751163512,
+   "signed": 1.7280173751163512,
+   "dz2": 1.673287194672385,
+   "l_star": 87924000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1879297,
+   "entity": "LAMF GLOBAL VENTURES CORP. I",
+   "end": "2023-12-31",
+   "e": 1.7093479149821582,
+   "signed": 1.7093479149821582,
+   "dz2": 0.6528605695914487,
+   "l_star": 50845254.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1931055,
+   "entity": "Medinotec Inc.",
+   "end": "2026-02-28",
+   "e": 1.5545319794171335,
+   "signed": -1.5545319794171335,
+   "dz2": null,
+   "l_star": -610924.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1463208,
+   "entity": "Transportation and Logistics Systems, Inc.",
+   "end": "2025-12-31",
+   "e": 1.5276044686301709,
+   "signed": 1.5276044686301709,
+   "dz2": 1.6026012221744272,
+   "l_star": 20098070.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1843370,
+   "entity": "bleuacacia ltd",
+   "end": "2023-12-31",
+   "e": 1.4773277204600495,
+   "signed": 1.4773277204600495,
+   "dz2": 0.6189249921525004,
+   "l_star": 28370964.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 100122,
+   "entity": "TUCSON ELECTRIC POWER CO",
+   "end": "2025-12-31",
+   "e": 1.4712975895127762,
+   "signed": 1.4712975895127762,
+   "dz2": 1.1357589934094576,
+   "l_star": 4690723000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1826892,
+   "entity": "BIOATLA, INC.",
+   "end": "2025-12-31",
+   "e": 1.4470679968810605,
+   "signed": -1.4470679968810605,
+   "dz2": null,
+   "l_star": -22361000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 887151,
+   "entity": "Capstone Holding Corp.",
+   "end": "2024-12-31",
+   "e": 1.4335220947679201,
+   "signed": 1.4335220947679201,
+   "dz2": 0.09154708912449164,
+   "l_star": 50279000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1889112,
+   "entity": "CARTESIAN GROWTH CORPORATION II",
+   "end": "2025-12-31",
+   "e": 1.4196899821423081,
+   "signed": 1.4196899821423081,
+   "dz2": 0.6076792143707228,
+   "l_star": 64620577.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1604738,
+   "entity": "ASHFORD INC.",
+   "end": "2024-12-31",
+   "e": 1.3123575762567607,
+   "signed": 1.3123575762567607,
+   "dz2": 0.5904926604264741,
+   "l_star": 842230000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1915328,
+   "entity": "ISRAEL ACQUISITIONS CORP",
+   "end": "2025-12-31",
+   "e": 1.2376482546473193,
+   "signed": 1.2376482546473193,
+   "dz2": 0.5780000798427276,
+   "l_star": 17959300.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1090872,
+   "entity": "AGILENT TECHNOLOGIES, INC.",
+   "end": "2025-10-31",
+   "e": 1.16388239224858,
+   "signed": 1.16388239224858,
+   "dz2": 0.6359930337724898,
+   "l_star": 12953000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1877557,
+   "entity": "INTEGRATED WELLNESS ACQUISITION CORP",
+   "end": "2025-12-31",
+   "e": 1.1496887156202085,
+   "signed": 1.1496887156202085,
+   "dz2": 0.5614473377862068,
+   "l_star": 28626893.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1832487,
+   "entity": "Guerrilla RF, Inc.",
+   "end": "2025-12-31",
+   "e": 1.1347015341297075,
+   "signed": 1.1347015341297075,
+   "dz2": 0.5748700100229834,
+   "l_star": 37688907.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1842279,
+   "entity": "OPAL FUELS INC.",
+   "end": "2025-12-31",
+   "e": 1.1000320546141318,
+   "signed": 1.1000320546141318,
+   "dz2": 0.015402672403820879,
+   "l_star": 969610000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1827899,
+   "entity": "CROWN PROPTECH ACQUISITIONS",
+   "end": "2025-12-31",
+   "e": 1.0924402736720242,
+   "signed": 1.0924402736720242,
+   "dz2": 0.5480469553894504,
+   "l_star": 11086709.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1386044,
+   "entity": "The Awareness Group, Inc.",
+   "end": "2025-09-30",
+   "e": 1.0369904330071362,
+   "signed": -1.0369904330071362,
+   "dz2": null,
+   "l_star": -1125315.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1465470,
+   "entity": "NATURALSHRIMP INCORPORATED",
+   "end": "2025-03-30",
+   "e": 1.030393920162459,
+   "signed": 1.030393920162459,
+   "dz2": 0.7944563282028321,
+   "l_star": 91352535.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1901336,
+   "entity": "ALCHEMY INVESTMENTS ACQUISITION CORP 1",
+   "end": "2025-12-31",
+   "e": 1.0028446229317929,
+   "signed": 1.0028446229317929,
+   "dz2": 0.5148975282740162,
+   "l_star": 17401359.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1787740,
+   "entity": "Valion Bio, Inc.",
+   "end": "2025-12-31",
+   "e": 0.9905913978494624,
+   "signed": 0.9905913978494624,
+   "dz2": 1.1796699456557254,
+   "l_star": 14810000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1355790,
+   "entity": "INTERNATIONAL STEM CELL CORPORATION",
+   "end": "2025-12-31",
+   "e": 0.9390696658659096,
+   "signed": 0.9390696658659096,
+   "dz2": 0.4508676636542823,
+   "l_star": 8879000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1009759,
+   "entity": "Capstone Energy Plus, Inc.",
+   "end": "2026-03-31",
+   "e": 0.90186750588551,
+   "signed": 0.90186750588551,
+   "dz2": 0.2700700340785259,
+   "l_star": 155917000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1622244,
+   "entity": "ONE WORLD PRODUCTS, INC.",
+   "end": "2024-12-31",
+   "e": 0.8990832095031551,
+   "signed": 0.8990832095031551,
+   "dz2": 0.9375766901795309,
+   "l_star": 9980026.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1399306,
+   "entity": "BREWBILT BREWING COMPANY",
+   "end": "2023-12-31",
+   "e": 0.8982223594093275,
+   "signed": 0.8982223594093275,
+   "dz2": 0.8806604697193822,
+   "l_star": 36430600.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1692787,
+   "entity": "KINETIK HOLDINGS INC.",
+   "end": "2025-12-31",
+   "e": 0.8392724625704853,
+   "signed": 0.8392724625704853,
+   "dz2": 0.06503509247465585,
+   "l_star": 7660991000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1846809,
+   "entity": "OceanTech     Acquisitions I Corp.",
+   "end": "2023-12-31",
+   "e": 0.8196771321203434,
+   "signed": 0.8196771321203434,
+   "dz2": 0.47227067153482927,
+   "l_star": 20805899.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1566826,
+   "entity": "LogicMark, Inc.",
+   "end": "2025-12-31",
+   "e": 0.8158524468576387,
+   "signed": 0.8158524468576387,
+   "dz2": 3.4678763408711992,
+   "l_star": 4022529.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1341766,
+   "entity": "CELSIUS HOLDINGS, INC.",
+   "end": "2025-12-31",
+   "e": 0.8080029235430146,
+   "signed": 0.8080029235430146,
+   "dz2": 0.254525401894663,
+   "l_star": 3938154000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1805077,
+   "entity": "EOS ENERGY ENTERPRISES, INC.",
+   "end": "2025-12-31",
+   "e": 0.7724986482399886,
+   "signed": 0.7724986482399886,
+   "dz2": 0.5812930428092655,
+   "l_star": 3124059000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1421636,
+   "entity": "C-Bond Systems, Inc.",
+   "end": "2023-12-31",
+   "e": 0.7468899710008219,
+   "signed": 0.7468899710008219,
+   "dz2": 0.5301008369781344,
+   "l_star": 6607648.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1845942,
+   "entity": "BANNIX ACQUISITION CORP.",
+   "end": "2024-12-31",
+   "e": 0.7213509433055824,
+   "signed": 0.7213509433055824,
+   "dz2": 0.46496700664958573,
+   "l_star": 9745931.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1907730,
+   "entity": "Yotta Acquisition Corporation",
+   "end": "2024-12-31",
+   "e": 0.6304023144393783,
+   "signed": 0.6304023144393783,
+   "dz2": 0.3957247530308618,
+   "l_star": 14011190.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1852575,
+   "entity": "Strategic Storage Trust VI, Inc.",
+   "end": "2025-12-31",
+   "e": 0.6293885092407321,
+   "signed": 0.6293885092407321,
+   "dz2": 0.028367559444634725,
+   "l_star": 508163195.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1821393,
+   "entity": "THE AARON'S COMPANY, INC.",
+   "end": "2023-12-31",
+   "e": 0.6028324205261487,
+   "signed": 0.6028324205261487,
+   "dz2": 0.23759515152525948,
+   "l_star": 1827931000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1838162,
+   "entity": "SLAM CORP.",
+   "end": "2024-12-31",
+   "e": 0.5254530855100252,
+   "signed": 0.5254530855100252,
+   "dz2": 0.3571970236325177,
+   "l_star": 65551381.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1644378,
+   "entity": "RMR GROUP INC.",
+   "end": "2026-09-30",
+   "e": 0.5134685254245427,
+   "signed": -0.5134685254245427,
+   "dz2": 0.750556257380801,
+   "l_star": 151990000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1906324,
+   "entity": "QUIDELORTHO CORP",
+   "end": "2025-12-28",
+   "e": 0.5029879442943255,
+   "signed": 0.5029879442943255,
+   "dz2": 0.17533973488134466,
+   "l_star": 5784700000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1099132,
+   "entity": "MANHATTAN SCIENTIFICS, INC.",
+   "end": "2023-12-31",
+   "e": 0.4995278564683664,
+   "signed": 0.4995278564683664,
+   "dz2": 0.4723180582413427,
+   "l_star": 3176000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1166388,
+   "entity": "Verint Systems Inc",
+   "end": "2025-01-31",
+   "e": 0.4524020844954762,
+   "signed": 0.4524020844954762,
+   "dz2": 0.30074276956996304,
+   "l_star": 1400775000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1901886,
+   "entity": "Aura FAT Projects Acquisition Corp",
+   "end": "2024-11-30",
+   "e": 0.4520763992462277,
+   "signed": 0.4520763992462277,
+   "dz2": 0.31974943993699617,
+   "l_star": 10235415.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1416265,
+   "entity": "PROSPER MARKETPLACE, INC.",
+   "end": "2025-12-31",
+   "e": 0.4455490310219906,
+   "signed": 0.4455490310219906,
+   "dz2": 0.19709349328718112,
+   "l_star": 1278870000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1290658,
+   "entity": "IIOT-OXYS, INC.",
+   "end": "2025-12-31",
+   "e": 0.4365739389327222,
+   "signed": 0.4365739389327222,
+   "dz2": 0.45480493126290805,
+   "l_star": 3356374.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1158172,
+   "entity": "COMSCORE, INC.",
+   "end": "2025-12-31",
+   "e": 0.4343881325406201,
+   "signed": 0.4343881325406201,
+   "dz2": 0.17156029316941937,
+   "l_star": 296270000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1847986,
+   "entity": "Dragonfly Energy Holdings Corp.",
+   "end": "2025-12-31",
+   "e": 0.42181073858575135,
+   "signed": 0.42181073858575135,
+   "dz2": 0.06807144465653234,
+   "l_star": 75019000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1803977,
+   "entity": "LIMITLESS X HOLDINGS INC.",
+   "end": "2025-12-31",
+   "e": 0.390596346671561,
+   "signed": 0.390596346671561,
+   "dz2": 0.39799694529424845,
+   "l_star": 6205240.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1864032,
+   "entity": "AULT DISRUPTIVE TECHNOLOGIES CORPORATION",
+   "end": "2023-12-31",
+   "e": 0.39039571606101187,
+   "signed": 0.39039571606101187,
+   "dz2": 0.2857823334098064,
+   "l_star": 7840853.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1591670,
+   "entity": "Farmland Partners Inc.",
+   "end": "2025-12-31",
+   "e": 0.38975675750296807,
+   "signed": 0.38975675750296807,
+   "dz2": null,
+   "l_star": 251678000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1274173,
+   "entity": "JANUS HENDERSON GROUP PLC",
+   "end": "2025-12-31",
+   "e": 0.38970927549607753,
+   "signed": 0.38970927549607753,
+   "dz2": 0.6941160239386919,
+   "l_star": 3011500000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 918541,
+   "entity": "NN, Inc.",
+   "end": "2025-12-31",
+   "e": 0.38185388124751596,
+   "signed": 0.38185388124751596,
+   "dz2": null,
+   "l_star": 406786000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1801417,
+   "entity": "BYNORDIC ACQUISITION CORPORATION",
+   "end": "2025-12-31",
+   "e": 0.3755675087471246,
+   "signed": 0.3755675087471246,
+   "dz2": 0.2794874770148404,
+   "l_star": 20271129.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 764897,
+   "entity": "BROAD STREET REALTY, INC.",
+   "end": "2024-12-31",
+   "e": 0.3731939048081593,
+   "signed": 0.3731939048081593,
+   "dz2": 0.009708962586169698,
+   "l_star": 361908000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1756180,
+   "entity": "NOCERA, INC.",
+   "end": "2025-12-31",
+   "e": 0.332830025284977,
+   "signed": 0.332830025284977,
+   "dz2": 0.014596759354113286,
+   "l_star": 10551954.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1889450,
+   "entity": "FUTURETECH II ACQUISITION CORP.",
+   "end": "2024-12-31",
+   "e": 0.32554434316072856,
+   "signed": 0.32554434316072856,
+   "dz2": 0.08185900092623793,
+   "l_star": 36974775.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1514056,
+   "entity": "Titan Environmental Solutions Inc.",
+   "end": "2024-12-31",
+   "e": 0.3179840089733236,
+   "signed": 0.3179840089733236,
+   "dz2": 0.04838737067448853,
+   "l_star": 32524669.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1903382,
+   "entity": "BLUEROCK HOMES TRUST, INC.",
+   "end": "2025-12-31",
+   "e": 0.30723682077113484,
+   "signed": 0.30723682077113484,
+   "dz2": 0.0686829634772983,
+   "l_star": 604682000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1806347,
+   "entity": "Westrock Coffee Co",
+   "end": "2025-12-31",
+   "e": 0.3024328158674308,
+   "signed": 0.3024328158674308,
+   "dz2": 0.0005036241792580516,
+   "l_star": 1177846000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 40570,
+   "entity": "GEE GROUP INC.",
+   "end": "2025-09-30",
+   "e": 0.299989986983078,
+   "signed": -0.299989986983078,
+   "dz2": 2.253271951290933,
+   "l_star": 6991000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1734713,
+   "entity": "BrightView Holdings, Inc.",
+   "end": "2026-09-30",
+   "e": 0.2998639938501567,
+   "signed": 0.2998639938501567,
+   "dz2": 0.17576256127568174,
+   "l_star": 2198200000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1606268,
+   "entity": "Via Renewables, Inc.",
+   "end": "2025-12-31",
+   "e": 0.28792866453972293,
+   "signed": 0.28792866453972293,
+   "dz2": 0.0805834338586267,
+   "l_star": 253919000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1673475,
+   "entity": "GPO PLUS, INC.",
+   "end": "2026-04-30",
+   "e": 0.27800557967627787,
+   "signed": 0.27800557967627787,
+   "dz2": 0.27544923986861347,
+   "l_star": 8813253.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1574085,
+   "entity": "Braemar Hotels & Resorts Inc.",
+   "end": "2025-12-31",
+   "e": 0.27333158263698265,
+   "signed": 0.27333158263698265,
+   "dz2": 0.02338599221750292,
+   "l_star": 1701949000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1279704,
+   "entity": "Cellectar Biosciences, Inc.",
+   "end": "2025-12-31",
+   "e": 0.27317382777368615,
+   "signed": 0.27317382777368615,
+   "dz2": 0.38017024839206665,
+   "l_star": 6441157.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1356093,
+   "entity": "Creative Realities, Inc.",
+   "end": "2025-12-31",
+   "e": 0.2718400848273018,
+   "signed": 0.2718400848273018,
+   "dz2": 0.0473685681153464,
+   "l_star": 129542000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1777319,
+   "entity": "CISO GLOBAL, INC.",
+   "end": "2025-12-31",
+   "e": 0.2702698330670222,
+   "signed": 0.2702698330670222,
+   "dz2": 0.41198263324808915,
+   "l_star": 10208319.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1775734,
+   "entity": "Beneficient",
+   "end": "2026-03-31",
+   "e": 0.2681997558749985,
+   "signed": 0.2681997558749985,
+   "dz2": null,
+   "l_star": 428058000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 889971,
+   "entity": "LIGHTPATH TECHNOLOGIES INC",
+   "end": "2026-06-30",
+   "e": 0.24999021840546368,
+   "signed": 0.24999021840546368,
+   "dz2": 0.8809976216834452,
+   "l_star": 44534824.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 5513,
+   "entity": "Unum Group",
+   "end": "2025-12-31",
+   "e": 0.2467085112108137,
+   "signed": 0.2467085112108137,
+   "dz2": 0.0440904336027083,
+   "l_star": 65327900000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1337634,
+   "entity": "STUBHUB HOLDINGS, INC.",
+   "end": "2025-12-31",
+   "e": 0.2435476626361714,
+   "signed": 0.2435476626361714,
+   "dz2": 0.07820070597988407,
+   "l_star": 3870465000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1934064,
+   "entity": "PROSOMNUS, INC.",
+   "end": "2023-12-31",
+   "e": 0.21848056269853275,
+   "signed": 0.21848056269853275,
+   "dz2": 0.1358279653002107,
+   "l_star": 64443000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1571934,
+   "entity": "TAO Synergies Inc.",
+   "end": "2025-12-31",
+   "e": 0.2150712792674529,
+   "signed": 0.2150712792674529,
+   "dz2": 0.9938136603021402,
+   "l_star": 4783540.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 811222,
+   "entity": "CARDIFF LEXINGTON CORPORATION",
+   "end": "2025-12-31",
+   "e": 0.21305692547408295,
+   "signed": 0.21305692547408295,
+   "dz2": 0.017507817494834887,
+   "l_star": 31556606.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1937926,
+   "entity": "BROOKFIELD ASSET MANAGEMENT LTD.",
+   "end": "2025-12-31",
+   "e": 0.20751076146652814,
+   "signed": 0.20751076146652814,
+   "dz2": null,
+   "l_star": 8135000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 771266,
+   "entity": "KOPIN CORPORATION",
+   "end": "2025-12-27",
+   "e": 0.20578308428565723,
+   "signed": 0.20578308428565723,
+   "dz2": 0.31289178408310925,
+   "l_star": 44277094.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1162896,
+   "entity": "Prairie Operating Co.",
+   "end": "2025-12-31",
+   "e": 0.20073543722244175,
+   "signed": 0.20073543722244175,
+   "dz2": 0.03368806508880723,
+   "l_star": 814382000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1579091,
+   "entity": "MAPLEBEAR INC.",
+   "end": "2025-12-31",
+   "e": 0.2002053388090349,
+   "signed": 0.2002053388090349,
+   "dz2": 0.45279973933037426,
+   "l_star": 1169000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1604191,
+   "entity": "GRIDAI TECHNOLOGIES CORP",
+   "end": "2025-12-31",
+   "e": 0.19731020709116157,
+   "signed": 0.19731020709116157,
+   "dz2": null,
+   "l_star": 23608947.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2036307,
+   "entity": "OFA Group",
+   "end": "2026-03-31",
+   "e": 0.1945614882705127,
+   "signed": 0.1945614882705127,
+   "dz2": 0.21118767838402017,
+   "l_star": 10624271.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1946021,
+   "entity": "HORIZON SPACE ACQUISITION I CORP.",
+   "end": "2025-12-31",
+   "e": 0.19356944282907507,
+   "signed": 0.19356944282907507,
+   "dz2": 0.16887290476907008,
+   "l_star": 7275948.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1814114,
+   "entity": "Orchestra BioMed Holdings, Inc.",
+   "end": "2025-12-31",
+   "e": 0.19052429145865304,
+   "signed": 0.19052429145865304,
+   "dz2": null,
+   "l_star": 61287000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1041514,
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "end": "2026-06-30",
+   "e": 0.19031048476494347,
+   "signed": 0.19031048476494347,
+   "dz2": 0.08307689781838787,
+   "l_star": 493936000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1234006,
+   "entity": "GLADSTONE COMMERCIAL CORP",
+   "end": "2025-12-31",
+   "e": 0.18789060773480662,
+   "signed": 0.18789060773480662,
+   "dz2": 0.03152221001351404,
+   "l_star": 1075041000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1321834,
+   "entity": "Q/C Technologies, Inc.",
+   "end": "2025-12-31",
+   "e": 0.18085100688873612,
+   "signed": 0.18085100688873612,
+   "dz2": 0.2127543716874111,
+   "l_star": 19414421.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1845149,
+   "entity": "CHAIN BRIDGE I",
+   "end": "2025-12-31",
+   "e": 0.17891611334081167,
+   "signed": 0.17891611334081167,
+   "dz2": 0.14383127244037414,
+   "l_star": 5048812.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1755755,
+   "entity": "VINEBROOK HOMES TRUST, INC.",
+   "end": "2025-12-31",
+   "e": 0.171432873132415,
+   "signed": 0.171432873132415,
+   "dz2": 0.00393383391000264,
+   "l_star": 3221137000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1320350,
+   "entity": "LENSAR, INC.",
+   "end": "2025-12-31",
+   "e": 0.1647522859021096,
+   "signed": 0.1647522859021096,
+   "dz2": 0.04618851104917792,
+   "l_star": 97449000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1735092,
+   "entity": "GOFBA, INC.",
+   "end": "2023-12-31",
+   "e": 0.15995281627838395,
+   "signed": 0.15995281627838395,
+   "dz2": 0.1230486671196926,
+   "l_star": 19667000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1879403,
+   "entity": "Stratum Holdings Corp.",
+   "end": "2025-12-31",
+   "e": 0.1504690609654742,
+   "signed": 0.1504690609654742,
+   "dz2": 0.06291443319276717,
+   "l_star": 15291769.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1831359,
+   "entity": "JAWS MUSTANG ACQUISITION CORPORATION",
+   "end": "2025-12-31",
+   "e": 0.14722869282485215,
+   "signed": 0.14722869282485215,
+   "dz2": 0.13332639836608287,
+   "l_star": 8271964.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1527702,
+   "entity": "IQSTEL Inc.",
+   "end": "2025-12-31",
+   "e": 0.14714160026394457,
+   "signed": 0.14714160026394457,
+   "dz2": 0.06299534153547043,
+   "l_star": 39928911.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1157075,
+   "entity": "PHARMACYTE BIOTECH, INC.",
+   "end": "2026-04-30",
+   "e": 0.14320687056463477,
+   "signed": 0.14320687056463477,
+   "dz2": 0.3719978982547406,
+   "l_star": 13458316.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1083446,
+   "entity": "Astrana Health, Inc.",
+   "end": "2025-12-31",
+   "e": 0.1415154966461426,
+   "signed": -0.1415154966461426,
+   "dz2": 0.08123943028046329,
+   "l_star": 1425365000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 922864,
+   "entity": "Apartment Investment and Management Company",
+   "end": "2025-12-31",
+   "e": 0.14097366696115593,
+   "signed": 0.14097366696115593,
+   "dz2": 0.041808335955820494,
+   "l_star": 1281140000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1000228,
+   "entity": "HENRY SCHEIN, INC.",
+   "end": "2025-12-27",
+   "e": 0.13938638841301978,
+   "signed": 0.13938638841301978,
+   "dz2": 0.06491583815203136,
+   "l_star": 7316000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1304421,
+   "entity": "Consolidated Communications Holdings, Inc.",
+   "end": "2023-12-31",
+   "e": 0.13077637482090596,
+   "signed": 0.13077637482090596,
+   "dz2": null,
+   "l_star": 3221652000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 46619,
+   "entity": "HEICO CORPORATION",
+   "end": "2025-10-31",
+   "e": 0.127906585317993,
+   "signed": 0.127906585317993,
+   "dz2": 0.14029998711423144,
+   "l_star": 4121259000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1527541,
+   "entity": "Wheeler Real Estate Investment Trust, Inc.",
+   "end": "2025-12-31",
+   "e": 0.12465214981766833,
+   "signed": 0.12465214981766833,
+   "dz2": 5.3708363586658314e-05,
+   "l_star": 570247000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 880641,
+   "entity": "EAGLE FINANCIAL SERVICES, INC.",
+   "end": "2025-12-31",
+   "e": 0.11419018971200509,
+   "signed": 0.11419018971200509,
+   "dz2": 0.011955175389002615,
+   "l_star": 1893886000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1111741,
+   "entity": "DYNARESOURCE, INC.",
+   "end": "2025-12-31",
+   "e": 0.11086561289180599,
+   "signed": 0.11086561289180599,
+   "dz2": 0.002171725714891445,
+   "l_star": 58691536.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1384905,
+   "entity": "RingCentral, Inc.",
+   "end": "2025-12-31",
+   "e": 0.10665009023460999,
+   "signed": 0.10665009023460999,
+   "dz2": 0.03182253528485717,
+   "l_star": 2069574000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1819395,
+   "entity": "SONDER HOLDINGS INC.",
+   "end": "2024-12-31",
+   "e": 0.10356024703365722,
+   "signed": 0.10356024703365722,
+   "dz2": 0.037507474791439455,
+   "l_star": 1735972000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1616533,
+   "entity": "PENGUIN SOLUTIONS, INC.",
+   "end": "2026-08-28",
+   "e": 0.09945354762299594,
+   "signed": 0.09945354762299594,
+   "dz2": 0.024266123649950344,
+   "l_star": 2240948000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1072379,
+   "entity": "NORTHWEST BIOTHERAPEUTICS INC",
+   "end": "2025-12-31",
+   "e": 0.09863417662579543,
+   "signed": 0.09863417662579543,
+   "dz2": 0.044097983862068875,
+   "l_star": 141570000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1831874,
+   "entity": "Iris Acquisition Corp",
+   "end": "2024-12-31",
+   "e": 0.09393464222442569,
+   "signed": 0.09393464222442569,
+   "dz2": 0.08499082813477792,
+   "l_star": 20455299.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1342423,
+   "entity": "LIMONEIRA COMPANY",
+   "end": "2025-10-31",
+   "e": 0.08985868661679136,
+   "signed": 0.08985868661679136,
+   "dz2": null,
+   "l_star": 131110000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1040829,
+   "entity": "RYMAN HOSPITALITY PROPERTIES, INC.",
+   "end": "2025-12-31",
+   "e": 0.08505863979344014,
+   "signed": 0.08505863979344014,
+   "dz2": 0.012425080960369254,
+   "l_star": 5392098000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 879585,
+   "entity": "ATN INTERNATIONAL, INC.",
+   "end": "2025-12-31",
+   "e": 0.08409188205963655,
+   "signed": 0.08409188205963655,
+   "dz2": 0.03504895399901016,
+   "l_star": 1119275000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1786248,
+   "entity": "NexPoint Real Estate Finance, Inc.",
+   "end": "2025-12-31",
+   "e": 0.08055797239942031,
+   "signed": 0.08055797239942031,
+   "dz2": null,
+   "l_star": 4850977000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1698538,
+   "entity": "Strategic Student & Senior Housing Trust, Inc.",
+   "end": "2025-12-31",
+   "e": 0.07836936306846057,
+   "signed": 0.07836936306846057,
+   "dz2": 0.005176384153593748,
+   "l_star": 139879472.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1477246,
+   "entity": "S&W SEED CO",
+   "end": "2024-06-30",
+   "e": 0.07621123597809382,
+   "signed": 0.07621123597809382,
+   "dz2": null,
+   "l_star": 81463181.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1004724,
+   "entity": "Regional Health Properties, Inc.",
+   "end": "2025-12-31",
+   "e": 0.07473434338606637,
+   "signed": 0.07473434338606637,
+   "dz2": 0.00040596501828971305,
+   "l_star": 67460000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1512499,
+   "entity": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+   "end": "2025-12-31",
+   "e": 0.0732970020036049,
+   "signed": 0.0732970020036049,
+   "dz2": 0.01799999994384184,
+   "l_star": 1216536000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1747009,
+   "entity": "Equitrans Midstream Corp",
+   "end": "2023-12-31",
+   "e": 0.07161221214435956,
+   "signed": 0.07161221214435956,
+   "dz2": 0.0076914051859040015,
+   "l_star": 10203151000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1056288,
+   "entity": "Federated Hermes, Inc.",
+   "end": "2025-12-31",
+   "e": 0.06888058310728262,
+   "signed": 0.06888058310728262,
+   "dz2": 0.08385288878373415,
+   "l_star": 1032389000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1992243,
+   "entity": "T1 Energy Inc.",
+   "end": "2025-12-31",
+   "e": 0.06809506171546424,
+   "signed": 0.06809506171546424,
+   "dz2": null,
+   "l_star": 1121738000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1232582,
+   "entity": "ASHFORD HOSPITALITY TRUST, INC.",
+   "end": "2025-12-31",
+   "e": 0.06769302442191368,
+   "signed": 0.06769302442191368,
+   "dz2": 0.013002395852036181,
+   "l_star": 3423957000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1800315,
+   "entity": "DAMORA THERAPEUTICS, INC.",
+   "end": "2025-12-31",
+   "e": 0.06656077827964461,
+   "signed": -0.06656077827964461,
+   "dz2": 0.8933252088165496,
+   "l_star": 18806000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1040971,
+   "entity": "SL GREEN REALTY CORP",
+   "end": "2025-12-31",
+   "e": 0.06547899351469058,
+   "signed": 0.06547899351469058,
+   "dz2": 0.035201829019167484,
+   "l_star": 7170159000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1492869,
+   "entity": "SL GREEN REALTY CORP",
+   "end": "2025-12-31",
+   "e": 0.06547899351469058,
+   "signed": 0.06547899351469058,
+   "dz2": 0.035201829019167484,
+   "l_star": 7170159000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 862861,
+   "entity": "AI FINANCIAL CORPORATION",
+   "end": "2025-12-27",
+   "e": 0.06399681343667535,
+   "signed": 0.06399681343667535,
+   "dz2": 1.2073218619580683,
+   "l_star": 64109000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1297996,
+   "entity": "DIGITAL REALTY TRUST, INC.",
+   "end": "2025-12-31",
+   "e": 0.061022018202369646,
+   "signed": 0.061022018202369646,
+   "dz2": 0.05635929492469953,
+   "l_star": 26063469000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1785056,
+   "entity": "INTERACTIVE STRENGTH INC.",
+   "end": "2025-12-31",
+   "e": 0.060394767883823954,
+   "signed": 0.060394767883823954,
+   "dz2": 0.010017024574605503,
+   "l_star": 40453000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 38777,
+   "entity": "FRANKLIN TEMPLETON, INC.",
+   "end": "2026-09-30",
+   "e": 0.05908963813387085,
+   "signed": 0.05908963813387085,
+   "dz2": 0.02907622881583245,
+   "l_star": 25377800000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1770501,
+   "entity": "Venu Holding Corp",
+   "end": "2025-12-31",
+   "e": 0.05896786699113573,
+   "signed": 0.05896786699113573,
+   "dz2": 0.0417958799016485,
+   "l_star": 181828684.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1356115,
+   "entity": "NexPoint Diversified Real Estate Trust",
+   "end": "2025-12-31",
+   "e": 0.058461651496440815,
+   "signed": 0.058461651496440815,
+   "dz2": 0.11473404828768749,
+   "l_star": 374561000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 837852,
+   "entity": "IDEANOMICS, INC.",
+   "end": "2023-12-31",
+   "e": 0.057963617804673545,
+   "signed": 0.057963617804673545,
+   "dz2": 0.009274917849422729,
+   "l_star": 145105000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2000640,
+   "entity": "DAMON INC.",
+   "end": "2025-06-30",
+   "e": 0.05611711240522453,
+   "signed": -0.05611711240522453,
+   "dz2": 0.04418327929475187,
+   "l_star": 13186783.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1843973,
+   "entity": "flyExclusive, Inc.",
+   "end": "2025-12-31",
+   "e": 0.053341242804225336,
+   "signed": 0.053341242804225336,
+   "dz2": 0.03313969996052309,
+   "l_star": 552231000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2012383,
+   "entity": "BlackRock, Inc.",
+   "end": "2025-12-31",
+   "e": 0.05003872538172162,
+   "signed": 0.05003872538172162,
+   "dz2": 0.02578429175856229,
+   "l_star": 113883000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 912593,
+   "entity": "SUN COMMUNITIES, INC",
+   "end": "2025-12-31",
+   "e": 0.04922608963499153,
+   "signed": 0.04922608963499153,
+   "dz2": 0.06596992389414194,
+   "l_star": 5450100000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1725134,
+   "entity": "Digital Media Solutions, Inc.",
+   "end": "2023-12-31",
+   "e": 0.04820707670387082,
+   "signed": 0.04820707670387082,
+   "dz2": 0.02894572256347897,
+   "l_star": 361948000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1753373,
+   "entity": "M2i     GLOBAL, INC.",
+   "end": "2025-12-31",
+   "e": 0.04070537398208885,
+   "signed": 0.04070537398208885,
+   "dz2": 0.039437280743722686,
+   "l_star": 7989619.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1327978,
+   "entity": "ARES REAL ESTATE INCOME TRUST INC.",
+   "end": "2025-12-31",
+   "e": 0.03535343866798561,
+   "signed": 0.03535343866798561,
+   "dz2": 0.004089818046180728,
+   "l_star": 5949145000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1608092,
+   "entity": "Kisses From Italy Inc.",
+   "end": "2023-12-31",
+   "e": 0.03531469954025794,
+   "signed": 0.03531469954025794,
+   "dz2": 0.03253799635162323,
+   "l_star": 966986.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 2069785,
+   "entity": "GLOO HOLDINGS, INC.",
+   "end": "2026-01-31",
+   "e": 0.03358275852307576,
+   "signed": 0.03358275852307576,
+   "dz2": 0.043515297168311325,
+   "l_star": 109536000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1286043,
+   "entity": "KITE REALTY GROUP TRUST",
+   "end": "2025-12-31",
+   "e": 0.03347373228443501,
+   "signed": 0.03347373228443501,
+   "dz2": 0.030100414117284258,
+   "l_star": 3588968000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1497645,
+   "entity": "SUMMIT HOTEL PROPERTIES, INC.",
+   "end": "2025-12-31",
+   "e": 0.03343344036419342,
+   "signed": -0.03343344036419342,
+   "dz2": 0.020846682944436545,
+   "l_star": 1451840000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1796022,
+   "entity": "STEPSTONE GROUP INC.",
+   "end": "2026-03-31",
+   "e": 0.03318423544194031,
+   "signed": 0.03318423544194031,
+   "dz2": 0.002373280513278936,
+   "l_star": 6071689000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 883237,
+   "entity": "VIRTUS INVESTMENT PARTNERS, INC.",
+   "end": "2025-12-31",
+   "e": 0.03163869662118736,
+   "signed": 0.03163869662118736,
+   "dz2": 0.00924499889420242,
+   "l_star": 3356355000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 351834,
+   "entity": "SUNOPTA INC.",
+   "end": "2026-01-03",
+   "e": 0.029928888661703092,
+   "signed": 0.029928888661703092,
+   "dz2": 0.010245737649591974,
+   "l_star": 523862000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1604028,
+   "entity": "ADVANCED DRAINAGE SYSTEMS, INC.",
+   "end": "2026-03-31",
+   "e": 0.02888700018316175,
+   "signed": 0.02888700018316175,
+   "dz2": 0.02149112776501585,
+   "l_star": 2623311000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1314152,
+   "entity": "JLL Income Property Trust, Inc.",
+   "end": "2025-12-31",
+   "e": 0.027358510810552458,
+   "signed": 0.027358510810552458,
+   "dz2": 0.01047530819166479,
+   "l_star": 3686375000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 740260,
+   "entity": "Ventas, Inc.",
+   "end": "2025-12-31",
+   "e": 0.025641065948883955,
+   "signed": 0.025641065948883955,
+   "dz2": 0.02247565288441144,
+   "l_star": 15006137000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1511820,
+   "entity": "STEMTECH CORPORATION",
+   "end": "2025-12-31",
+   "e": 0.0252195779867277,
+   "signed": 0.0252195779867277,
+   "dz2": 0.016976997949736523,
+   "l_star": 10854013.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1108109,
+   "entity": "COMMUNITY HEALTH SYSTEMS, INC.",
+   "end": "2025-12-31",
+   "e": 0.02293283954134321,
+   "signed": 0.02293283954134321,
+   "dz2": 0.0023370324609527267,
+   "l_star": 14363000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1624517,
+   "entity": "FREQUENCY HOLDINGS INC",
+   "end": "2024-12-31",
+   "e": 0.02245895489972415,
+   "signed": 0.02245895489972415,
+   "dz2": 0.022799073697855717,
+   "l_star": 16253620.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1820877,
+   "entity": "APARTMENT INCOME REIT CORP.",
+   "end": "2023-12-31",
+   "e": 0.021994515342272182,
+   "signed": 0.021994515342272182,
+   "dz2": 0.015153327380148018,
+   "l_star": 3584378000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1842556,
+   "entity": "EON Resources Inc.",
+   "end": "2025-12-31",
+   "e": 0.021803541532898534,
+   "signed": 0.021803541532898534,
+   "dz2": 0.032356219544710366,
+   "l_star": 37491287.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1364742,
+   "entity": "BLACKROCK FINANCE, INC.",
+   "end": "2023-12-31",
+   "e": 0.021227019311707798,
+   "signed": 0.021227019311707798,
+   "dz2": 0.01047628752852857,
+   "l_star": 83711000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1598646,
+   "entity": "Minerva Neurosciences, Inc.",
+   "end": "2025-12-31",
+   "e": 0.02122701538406991,
+   "signed": 0.02122701538406991,
+   "dz2": 0.01314127264176885,
+   "l_star": 238716970.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1562528,
+   "entity": "FRANKLIN BSP REALTY TRUST, INC.",
+   "end": "2025-12-31",
+   "e": 0.020231626287047527,
+   "signed": 0.020231626287047527,
+   "dz2": 0.006766296288754648,
+   "l_star": 4525773000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1893311,
+   "entity": "LUXURBAN HOTELS INC.",
+   "end": "2023-12-31",
+   "e": 0.020138666650301694,
+   "signed": 0.020138666650301694,
+   "dz2": 0.0006702129496087124,
+   "l_star": 292566976.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 64463,
+   "entity": "Soluna Holdings, Inc",
+   "end": "2025-12-31",
+   "e": 0.017345240296969537,
+   "signed": 0.017345240296969537,
+   "dz2": 0.012664158351376483,
+   "l_star": 77011000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1903392,
+   "entity": "CLIMATEROCK",
+   "end": "2025-12-31",
+   "e": 0.015627110411946588,
+   "signed": 0.015627110411946588,
+   "dz2": 0.01614709961062123,
+   "l_star": 10459579.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1966394,
+   "entity": "Fortress Net Lease REIT",
+   "end": "2025-12-31",
+   "e": 0.01443806502842699,
+   "signed": 0.01443806502842699,
+   "dz2": 0.010526491479072144,
+   "l_star": 1917573000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1851959,
+   "entity": "Concord Acquisition Corp II",
+   "end": "2025-12-31",
+   "e": 0.014135355740250455,
+   "signed": 0.014135355740250455,
+   "dz2": 0.014265037665741075,
+   "l_star": 9100443.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2026738,
+   "entity": "Fortress Credit Realty Income Trust",
+   "end": "2025-12-31",
+   "e": 0.0137621705119233,
+   "signed": 0.0137621705119233,
+   "dz2": 0.008935022496442138,
+   "l_star": 1873028000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 732417,
+   "entity": "Hills Bancorporation",
+   "end": "2025-12-31",
+   "e": 0.013466707505585068,
+   "signed": 0.013466707505585068,
+   "dz2": 0.0018909123319113736,
+   "l_star": 4099636000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1482512,
+   "entity": "Hudson Pacific Properties, Inc.",
+   "end": "2025-12-31",
+   "e": 0.013137081119556152,
+   "signed": 0.013137081119556152,
+   "dz2": 0.009959661389174626,
+   "l_star": 4116379000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1096343,
+   "entity": "MARKEL GROUP INC.",
+   "end": "2025-12-31",
+   "e": 0.01016134394367424,
+   "signed": 0.01016134394367424,
+   "dz2": 0.003944173028172587,
+   "l_star": 50308925000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1144879,
+   "entity": "APPLIED DIGITAL CORPORATION",
+   "end": "2026-05-31",
+   "e": 0.010146894427258846,
+   "signed": 0.010146894427258846,
+   "dz2": 0.002928446364338979,
+   "l_star": 6248501000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "Liabilities",
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  }
+ ],
+ "B_outside": [
+  {
+   "cik": 6201,
+   "entity": "American Airlines Group Inc.",
+   "end": "2025-12-31",
+   "l_star": 65501000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 18926,
+   "entity": "LUMEN TECHNOLOGIES, INC.",
+   "end": "2025-12-31",
+   "l_star": 35459000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 47217,
+   "entity": "HP INC.",
+   "end": "2025-10-31",
+   "l_star": 42115000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 63908,
+   "entity": "MCDONALDS CORP",
+   "end": "2025-12-31",
+   "l_star": 61306000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 701985,
+   "entity": "BATH & BODY WORKS, INC.",
+   "end": "2026-01-31",
+   "l_star": 6348000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 720762,
+   "entity": "NON INVASIVE MONITORING SYSTEMS INC /FL/",
+   "end": "2025-12-31",
+   "l_star": 1002000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 721371,
+   "entity": "Cardinal Health, Inc.",
+   "end": "2026-06-30",
+   "l_star": 60023000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 723612,
+   "entity": "AVIS BUDGET GROUP, INC.",
+   "end": "2025-12-31",
+   "l_star": 34299000000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 727510,
+   "entity": "Viskase Holdings, Inc.",
+   "end": "2025-12-31",
+   "l_star": 45338000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 738214,
+   "entity": "AEMETIS, INC",
+   "end": "2025-12-31",
+   "l_star": 566672000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 746838,
+   "entity": "UNISYS CORP",
+   "end": "2025-12-31",
+   "l_star": 2114500000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 768216,
+   "entity": "COYNI, INC.",
+   "end": "2023-12-31",
+   "l_star": 158848.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 794323,
+   "entity": "LEVEL 3 PARENT, LLC",
+   "end": "2025-12-31",
+   "l_star": 19425000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 799698,
+   "entity": "LadRx Corporation",
+   "end": "2024-12-31",
+   "l_star": 2258941.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 807882,
+   "entity": "JACK IN THE BOX INC.",
+   "end": "2025-09-28",
+   "l_star": 3531692000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 812152,
+   "entity": "RIDGEFIELD ACQUISITION CORP.",
+   "end": "2024-12-31",
+   "l_star": 170004.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 828530,
+   "entity": "ADMIRAL FINANCIAL CORP.",
+   "end": "2026-06-30",
+   "l_star": 24000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 860730,
+   "entity": "HCA Healthcare, Inc.",
+   "end": "2025-12-31",
+   "l_star": 63491000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 866787,
+   "entity": "AutoZone, Inc.",
+   "end": "2026-08-29",
+   "l_star": 24132980000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 891103,
+   "entity": "Match Group, Inc.",
+   "end": "2025-12-31",
+   "l_star": 4714207000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 897078,
+   "entity": "Resonate Blends, Inc.",
+   "end": "2024-12-31",
+   "l_star": 5054040.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 898173,
+   "entity": "O Reilly Automotive Inc",
+   "end": "2025-12-31",
+   "l_star": 17301605000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 908315,
+   "entity": "WINMARK CORPORATION",
+   "end": "2025-12-27",
+   "l_star": 78566500.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 909494,
+   "entity": "TUCOWS INC.",
+   "end": "2025-12-31",
+   "l_star": 895109000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 927653,
+   "entity": "McKESSON CORPORATION",
+   "end": "2026-03-31",
+   "l_star": 84100000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 931148,
+   "entity": "GRAFTECH INTERNATIONAL LTD.",
+   "end": "2025-12-31",
+   "l_star": 1288417000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1008848,
+   "entity": "Acorda Therapeutics, Inc.",
+   "end": "2023-12-31",
+   "l_star": -49431000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1020569,
+   "entity": "IRON MOUNTAIN INC",
+   "end": "2025-12-31",
+   "l_star": 21769927000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1021162,
+   "entity": "Triumph Group, Inc.",
+   "end": "2025-03-31",
+   "l_star": 1703374000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1034054,
+   "entity": "SBA COMMUNICATIONS CORPORATION",
+   "end": "2025-12-31",
+   "l_star": 16350269000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1048286,
+   "entity": "MARRIOTT INTERNATIONAL INC /MD/",
+   "end": "2025-12-31",
+   "l_star": 31311000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1066684,
+   "entity": "THEGLOBE.COM, INC.",
+   "end": "2025-12-31",
+   "l_star": 1713196.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1073748,
+   "entity": "YUMMIES, INC.",
+   "end": "2023-09-30",
+   "l_star": 13948.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1080448,
+   "entity": "PATRIOT GOLD CORP.",
+   "end": "2025-12-31",
+   "l_star": 2027613.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1082733,
+   "entity": "VISIUM TECHNOLOGIES, INC.",
+   "end": "2026-06-30",
+   "l_star": 2065346.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1098972,
+   "entity": "AGENUS INC",
+   "end": "2025-12-31",
+   "l_star": 504659000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1100397,
+   "entity": "AYALA PHARMACEUTICALS, INC.",
+   "end": "2023-12-31",
+   "l_star": 40996000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1101433,
+   "entity": "QuoteMedia, Inc.",
+   "end": "2025-12-31",
+   "l_star": 6613572.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1107280,
+   "entity": "OCULUS INC.",
+   "end": "2025-12-31",
+   "l_star": 769982.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1121795,
+   "entity": "GHST World Inc.",
+   "end": "2026-06-30",
+   "l_star": 577901.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1138724,
+   "entity": "GLOBAL ARENA HOLDING, INC.",
+   "end": "2025-12-31",
+   "l_star": 12299304.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1158780,
+   "entity": "Pluri Inc.",
+   "end": "2026-06-30",
+   "l_star": 42312000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1284454,
+   "entity": "Nongfu Shop Digital New Retail Co., LTD.",
+   "end": "2024-12-31",
+   "l_star": 146453.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1285819,
+   "entity": "OMEROS CORPORATION",
+   "end": "2025-12-31",
+   "l_star": 446863000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1288403,
+   "entity": "W&T OFFSHORE, INC.",
+   "end": "2025-12-31",
+   "l_star": 1155559000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1308027,
+   "entity": "VYSTAR CORPORATION",
+   "end": "2025-12-31",
+   "l_star": 6988193.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1343009,
+   "entity": "CNBX PHARMACEUTICALS INC.",
+   "end": "2025-08-31",
+   "l_star": 2514730.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1346022,
+   "entity": "Enertopia Corp.",
+   "end": "2025-08-31",
+   "l_star": 325092.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1364885,
+   "entity": "Spirit AeroSystems Holdings, Inc.",
+   "end": "2024-12-31",
+   "l_star": 9378800000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1371128,
+   "entity": "NEWHYDROGEN, INC.",
+   "end": "2025-12-31",
+   "l_star": 3495099.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1383088,
+   "entity": "CYTTA CORP.",
+   "end": "2024-09-30",
+   "l_star": 2412635.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1392449,
+   "entity": "GREEN PLANET BIOENGINEERING CO., LTD.",
+   "end": "2025-12-31",
+   "l_star": 500976.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1394319,
+   "entity": "TRACON Pharmaceuticals, Inc.",
+   "end": "2023-12-31",
+   "l_star": 10914000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1400891,
+   "entity": "IHEARTMEDIA, INC.",
+   "end": "2025-12-31",
+   "l_star": 6953014000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1414382,
+   "entity": "Concrete Leveling Systems, Inc.",
+   "end": "2025-07-31",
+   "l_star": 641128.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1415397,
+   "entity": "Raphael Pharmaceutical Inc.",
+   "end": "2025-12-31",
+   "l_star": 1486000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1418302,
+   "entity": "Renewable Energy Acquisition Corp.",
+   "end": "2025-12-31",
+   "l_star": 219632.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1424404,
+   "entity": "WOLVERINE RESOURCES CORP.",
+   "end": "2024-05-31",
+   "l_star": 87542.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1437283,
+   "entity": "REGO         PAYMENT ARCHITECTURES, INC.",
+   "end": "2025-12-31",
+   "l_star": 48388416.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1446847,
+   "entity": "IRONWOOD PHARMACEUTICALS INC",
+   "end": "2025-12-31",
+   "l_star": 658736000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1462418,
+   "entity": "ALTISOURCE PORTFOLIO SOLUTIONS S.A.",
+   "end": "2025-12-31",
+   "l_star": 249264000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1467845,
+   "entity": "Kashin, Inc.",
+   "end": "2024-04-30",
+   "l_star": 97988.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1468639,
+   "entity": "VICAPSYS LIFE SCIENCES, INC.",
+   "end": "2023-12-31",
+   "l_star": 1968337.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1470129,
+   "entity": "VisitIQ Corp.",
+   "end": "2025-08-31",
+   "l_star": 4162310.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1498710,
+   "entity": "Spirit Aviation Holdings, Inc.",
+   "end": "2025-12-31",
+   "l_star": 8084825000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1519061,
+   "entity": "Trinseo PLC",
+   "end": "2025-12-31",
+   "l_star": 3378000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1530425,
+   "entity": "ARTISAN CONSUMER GOODS, INC.",
+   "end": "2026-06-30",
+   "l_star": 371705.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1544400,
+   "entity": "NFiniTi inc.",
+   "end": "2024-10-31",
+   "l_star": 156439.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1551152,
+   "entity": "AbbVie Inc.",
+   "end": "2025-12-31",
+   "l_star": 137188000000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1572386,
+   "entity": "GREENWAY TECHNOLOGIES, INC. & SUBSIDIARIES",
+   "end": "2025-12-31",
+   "l_star": 14131536.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1593034,
+   "entity": "Endo International plc",
+   "end": "2023-12-31",
+   "l_star": 11734854000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1593773,
+   "entity": "AMJ Global Technology",
+   "end": "2024-11-30",
+   "l_star": 200928.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1594204,
+   "entity": "ZHEN DING RESOURCES INC.",
+   "end": "2025-12-31",
+   "l_star": 11101065.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1597033,
+   "entity": "Sabre Corporation",
+   "end": "2025-12-31",
+   "l_star": 5526565000.0,
+   "equity_rule": "total",
+   "temp_rule": "parts",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1619096,
+   "entity": "SUMMIT NETWORKS INC.",
+   "end": "2025-12-31",
+   "l_star": 1009316.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1622996,
+   "entity": "ACRO BIOMEDICAL CO., LTD.",
+   "end": "2025-12-31",
+   "l_star": 401062.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1626644,
+   "entity": "ODYSSEY HEALTH, INC.",
+   "end": "2026-07-31",
+   "l_star": 12277546.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1637207,
+   "entity": "PLANET FITNESS, INC.",
+   "end": "2025-12-31",
+   "l_star": 3586773000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1650739,
+   "entity": "AJIA INNOGROUP HOLDINGS, LTD.",
+   "end": "2023-06-30",
+   "l_star": 1170034.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1655210,
+   "entity": "BEYOND MEAT, INC.",
+   "end": "2025-12-31",
+   "l_star": 615744000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1682265,
+   "entity": "ONAR Holding Corporation",
+   "end": "2025-12-31",
+   "l_star": 9666472.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1702015,
+   "entity": "AIS HOLDINGS GROUP, INC.",
+   "end": "2025-03-31",
+   "l_star": 163080.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1709542,
+   "entity": "ELECTRONIC SERVITOR PUBLICATION NETWORK INC.",
+   "end": "2025-12-31",
+   "l_star": 2883329.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1723128,
+   "entity": "Amneal Pharmaceuticals, Inc.",
+   "end": "2025-12-31",
+   "l_star": 3749609000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1733861,
+   "entity": "REST EZ, INC.",
+   "end": "2026-03-31",
+   "l_star": 18256.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1738827,
+   "entity": "KLX Energy Services Holdings, Inc.",
+   "end": "2025-12-31",
+   "l_star": 414500000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1739174,
+   "entity": "BiomX Inc.",
+   "end": "2025-12-31",
+   "l_star": 7085000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1765651,
+   "entity": "PACIFIC SPORTS EXCHANGE INC.",
+   "end": "2025-08-31",
+   "l_star": 52322.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1774675,
+   "entity": "Skillsoft Corp.",
+   "end": "2026-01-31",
+   "l_star": 993345000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1775194,
+   "entity": "UPEXI, INC.",
+   "end": "2026-06-30",
+   "l_star": 233934709.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1808220,
+   "entity": "GoHealth, Inc.",
+   "end": "2025-12-31",
+   "l_star": 1049585000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1816554,
+   "entity": "EVENTIKO INC.",
+   "end": "2025-04-30",
+   "l_star": 23867.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1830696,
+   "entity": "GLOBAL LEADERS CORP.",
+   "end": "2024-10-31",
+   "l_star": 94556.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1840229,
+   "entity": "MiNK Therapeutics, Inc.",
+   "end": "2025-12-31",
+   "l_star": 28466501.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1848334,
+   "entity": "OKMIN RESOURCES INC.",
+   "end": "2026-06-30",
+   "l_star": 730676.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1852536,
+   "entity": "Intorio, Corp.",
+   "end": "2024-02-29",
+   "l_star": 54160.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1854183,
+   "entity": "ORION BLISS CORP.",
+   "end": "2026-04-30",
+   "l_star": 181847.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1865861,
+   "entity": "Cactus Acquisition Corp. 1 Limited",
+   "end": "2025-12-31",
+   "l_star": 3038000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "parts",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity",
+    "TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  {
+   "cik": 1872789,
+   "entity": "EMBECTA CORP.",
+   "end": "2025-09-30",
+   "l_star": 1741500000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1888740,
+   "entity": "LSEB CREATIVE CORP.",
+   "end": "2026-03-31",
+   "l_star": 200990.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1893219,
+   "entity": "Abpro Holdings, Inc.",
+   "end": "2025-12-31",
+   "l_star": 9345000.0,
+   "equity_rule": "total",
+   "temp_rule": "none",
+   "minority_missing": false,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "MinorityInterest",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ]
+  },
+  {
+   "cik": 1978111,
+   "entity": "NAPLOY CORP.",
+   "end": "2026-07-31",
+   "l_star": 100657.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1990446,
+   "entity": "TRANS AMERICAN AQUACULTURE, INC.",
+   "end": "2024-12-31",
+   "l_star": 4170000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2001249,
+   "entity": "MEDICAL EXERCISE INC.",
+   "end": "2026-03-31",
+   "l_star": 244837.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2071607,
+   "entity": "BM Acquisition Corp.",
+   "end": "2025-12-31",
+   "l_star": 678189.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 1976870,
+   "entity": "BRB FOODS INC.",
+   "end": "2025-12-31",
+   "l_star": 8783458.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2086545,
+   "entity": "ART TECHNOLOGY ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "l_star": 387318.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2088295,
+   "entity": "BLEICHROEDER ACQUISITION CORP. II",
+   "end": "2025-12-31",
+   "l_star": 259104.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2099656,
+   "entity": "HELIX ACQUISITION CORP. III",
+   "end": "2025-12-31",
+   "l_star": 333819.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2091222,
+   "entity": "SPACE ASSET ACQUISITION CORP.",
+   "end": "2025-12-31",
+   "l_star": 450560.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2051985,
+   "entity": "Iron Horse Acquisition II Corp.",
+   "end": "2025-11-30",
+   "l_star": 538347.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2099093,
+   "entity": "HENNESSY CAPITAL INVESTMENT CORP. VIII",
+   "end": "2025-12-31",
+   "l_star": 363370.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2094073,
+   "entity": "ClearThink 1 Acquisition Corp.",
+   "end": "2025-12-31",
+   "l_star": 334034.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2082526,
+   "entity": "AEON ACQUISITION I CORP.",
+   "end": "2025-12-31",
+   "l_star": 342760.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2008027,
+   "entity": "CALOR DEL SOL INC.",
+   "end": "2026-04-30",
+   "l_star": 65807.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  },
+  {
+   "cik": 2082247,
+   "entity": "FedEx Freight Holding Company, Inc.",
+   "end": "2026-05-31",
+   "l_star": 7381000000.0,
+   "equity_rule": "parent_plus_minority",
+   "temp_rule": "none",
+   "minority_missing": true,
+   "tags": [
+    "LiabilitiesAndStockholdersEquity",
+    "LiabilitiesCurrent",
+    "StockholdersEquity"
+   ]
+  }
+ ],
+ "named": {
+  "EOG": [
+   {
+    "cik": 821189,
+    "entity": "EOG RESOURCES, INC.",
+    "accn": "0000821189-26-000054",
+    "end": "2025-12-31",
+    "form": "10-K",
+    "values": {
+     "LiabilitiesAndStockholdersEquity": 51799000000.0,
+     "LiabilitiesCurrent": 4691000000.0,
+     "StockholdersEquity": 29833000000.0
+    },
+    "l_star": 21966000000.0,
+    "reason": null,
+    "equity_rule": "parent_plus_minority",
+    "temp_rule": "none",
+    "minority_missing": true,
+    "bracket": true
+   }
+  ],
+  "KEX": [
+   {
+    "cik": 56047,
+    "entity": "KIRBY CORPORATION",
+    "accn": "0001193125-26-054016",
+    "end": "2025-12-31",
+    "form": "10-K",
+    "values": {
+     "LiabilitiesAndStockholdersEquity": 6008045000.0,
+     "LiabilitiesCurrent": 706524000.0,
+     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": 3382793000.0,
+     "StockholdersEquity": 3380512000.0,
+     "MinorityInterest": 2281000.0
+    },
+    "l_star": 2625252000.0,
+    "reason": null,
+    "equity_rule": "total",
+    "temp_rule": "none",
+    "minority_missing": false,
+    "bracket": true
+   }
+  ]
+ },
+ "seconds": 576
+}

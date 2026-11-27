@@ -89,3 +89,66 @@ leur bilan autrement que ceux qui ne le déposent pas (une ligne propre que la
 formule n'attrape pas, par exemple). C1 juge la formule là où on peut la
 juger ; C3 n'est qu'un garde-fou de vraisemblance sur B, pas un juge. La
 réponse à Daoudi le dira.
+
+## Résultats — lus le 2026-11-27, protocole poussé avant (`452cf35`)
+
+20 609 fichiers lus, aucun illisible ; 3 961 sans `us-gaap`, 10 228 sans bilan
+annuel domestique déposé depuis 2024, aucune ligne ambiguë. **A : 5 628
+bilans** (101 sans fonds propres, 8 à passif nul ou négatif, écartés).
+**B : 683 bilans** sans `Liabilities` (11 %, comme au lot qualité).
+
+| critère | seuil | mesuré | verdict |
+|---|---:|---:|---|
+| C1 — `e ≤ 1 %` dans A | 95 % | **94,88 %** (5 340 / 5 628) | **tombe** |
+| C2 — `L*` calculable dans B, EOG et KEX compris | 80 % | 96,05 % (656 / 683), EOG et KEX oui | tient |
+| C3 — encadrement respecté dans B | 98 % | **81,99 %** (528 / 644) | **tombe** |
+
+**D33-0 ne passe pas : D33 passe `BLOQUÉ`.** Aucun ticket `arbitrage` : le
+protocole n'en ouvre un que si les trois critères tiennent.
+
+### C1 : ce que sont les 288 écarts
+
+- 94,10 % de A tombent à `e ≤ 0,1 %` : quand la formule tombe juste, elle
+  tombe juste au million près. Les écarts ne sont pas de l'arrondi : **256 sur
+  288 dépassent 5 %**, 32 seulement sont entre 1 et 5 %.
+- 276 sur 288 sont positifs (`L* > L`) : un poste entre le passif et les fonds
+  propres que la formule n'enlève pas.
+- 101 sur 288 sont des sociétés dont le nom porte « Acquisition » (décompte
+  lexical, 306 dans A) : leurs actions remboursables sont déposées sous un tag
+  que la formule ne lit pas (écarts de plusieurs centaines de fois le passif).
+- Les 187 autres comptent de vrais émetteurs suivis : **BlackRock 5,0 %,
+  Franklin Templeton 5,9 %, Digital Realty 6,1 %, SL Green 6,6 %, Ventas
+  2,6 %, RingCentral 10,7 %, Federated Hermes 6,9 %** — gestionnaires d'actifs
+  et foncières, dont les intérêts minoritaires remboursables ou les fonds
+  consolidés se déposent sous des tags propres.
+- 196 des 288 n'ont pas de `MinorityInterest` déposé : la règle « 0 s'il
+  manque » est en cause dans deux tiers des écarts.
+- Effet sur le Z″ servi : `ΔZ″ ≥ 0,10` sur **186 lignes sur 5 370** (3,5 %).
+
+### C3 : tombé, et le protocole y a sa part
+
+115 des 116 bilans hors encadrement ont des **fonds propres négatifs**
+(American Airlines, Lumen, HP, McDonald's…) : leur passif dépasse le total du
+bilan, et l'encadrement `L* ≤ LSE` écrit avant la lecture était faux pour eux.
+Deux lignes seulement passent sous le passif courant. **Constaté après la lecture, donc sans effet sur le
+verdict** : C3 reste tombé tel qu'écrit, et C1 suffit à fermer.
+
+### EOG et KEX
+
+| | `LSE` | fonds propres | temporaires | `L*` | passif courant |
+|---|---:|---:|---:|---:|---:|
+| EOG, 10-K 2025 | 51 799 M$ | 29 833 M$ (part du groupe, aucun minoritaire déposé) | — | **21 966 M$** | 4 691 M$ |
+| KEX, 10-K 2025 | 6 008,0 M$ | 3 382,8 M$ (minoritaires compris) | — | **2 625,3 M$** | 706,5 M$ |
+
+Recoupé au MCP le 2026-11-27 (`ticker_fundamentals("EOG")`, source Yahoo) :
+« Total Liabilities Net Minority Interest » 2025 = **21 966 M$**, identique.
+Pour ces deux titres la formule tombe juste ; c'est sur l'ensemble des
+déposants qu'elle n'atteint pas le seuil fixé.
+
+### Rouvrir seulement si
+
+une règle écrite d'avance qui lit **aussi** les tags d'actions remboursables
+et d'intérêts minoritaires remboursables, et qui ne compte pas un
+`MinorityInterest` absent pour 0, passe C1 sur un panel **neuf** (une autre
+année de dépôt, par exemple les 10-K déposés en 2023), avec un encadrement
+corrigé pour les fonds propres négatifs.

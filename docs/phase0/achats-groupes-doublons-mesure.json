@@ -1,0 +1,148 @@
+{
+ "jeu": "2026q1",
+ "fenetre_depots": [
+  "2026-01-02",
+  "2026-03-31"
+ ],
+ "emetteurs_acheteurs": 1125,
+ "achats_avant": 5919,
+ "achats_apres": 5744,
+ "doublons_ecartes": 175,
+ "deux_acheteurs_ou_plus_avant": 503,
+ "deux_acheteurs_ou_plus_apres": 497,
+ "passent_sous_deux": 6,
+ "emetteurs_passes_sous_deux": [
+  {
+   "issuer_cik": 1460329,
+   "symbol": "FLNT",
+   "avant": 2,
+   "apres": 1,
+   "doublons_ecartes": 2
+  },
+  {
+   "issuer_cik": 1580345,
+   "symbol": "TPVG",
+   "avant": 2,
+   "apres": 1,
+   "doublons_ecartes": 9
+  },
+  {
+   "issuer_cik": 1597033,
+   "symbol": "SABR",
+   "avant": 3,
+   "apres": 1,
+   "doublons_ecartes": 1
+  },
+  {
+   "issuer_cik": 1814287,
+   "symbol": "ABX",
+   "avant": 2,
+   "apres": 1,
+   "doublons_ecartes": 1
+  },
+  {
+   "issuer_cik": 1829794,
+   "symbol": "EMPD",
+   "avant": 4,
+   "apres": 1,
+   "doublons_ecartes": 5
+  },
+  {
+   "issuer_cik": 2100125,
+   "symbol": "CAQ",
+   "avant": 2,
+   "apres": 1,
+   "doublons_ecartes": 1
+  }
+ ],
+ "relus_en_d43_0": {
+  "MLYS": {
+   "acheteurs_avant": 5,
+   "acheteurs_apres": 5,
+   "achats_avant": 2,
+   "achats_apres": 2,
+   "doublons_ecartes": 0,
+   "valeur_apres": 8762797.0
+  },
+  "SABR": {
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 1,
+   "achats_avant": 2,
+   "achats_apres": 1,
+   "doublons_ecartes": 1,
+   "valeur_apres": 12336254.32
+  },
+  "HTGC": {
+   "acheteurs_avant": 11,
+   "acheteurs_apres": 11,
+   "achats_avant": 24,
+   "achats_apres": 23,
+   "doublons_ecartes": 1,
+   "valeur_apres": 2792306.65
+  },
+  "AHCO": {
+   "acheteurs_avant": 11,
+   "acheteurs_apres": 3,
+   "achats_avant": 12,
+   "achats_apres": 7,
+   "doublons_ecartes": 5,
+   "valeur_apres": 24468520.81
+  },
+  "GAM": {
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 3,
+   "achats_avant": 11,
+   "achats_apres": 9,
+   "doublons_ecartes": 2,
+   "valeur_apres": 287340.27
+  },
+  "FMBM": {
+   "acheteurs_avant": 16,
+   "acheteurs_apres": 16,
+   "achats_avant": 60,
+   "achats_apres": 60,
+   "doublons_ecartes": 0,
+   "valeur_apres": 591945.0949
+  },
+  "GSM": {
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 2,
+   "achats_avant": 2,
+   "achats_apres": 2,
+   "doublons_ecartes": 0,
+   "valeur_apres": 200720.0
+  },
+  "OSUR": {
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 2,
+   "achats_avant": 4,
+   "achats_apres": 4,
+   "doublons_ecartes": 0,
+   "valeur_apres": 321407.0
+  },
+  "REEMF": {
+   "acheteurs_avant": 4,
+   "acheteurs_apres": 4,
+   "achats_avant": 2,
+   "achats_apres": 2,
+   "doublons_ecartes": 0,
+   "valeur_apres": 4814320425064128.0
+  },
+  "XSLLU": {
+   "acheteurs_avant": 2,
+   "acheteurs_apres": 2,
+   "achats_avant": 4,
+   "achats_apres": 4,
+   "doublons_ecartes": 0,
+   "valeur_apres": 0.0
+  },
+  "NBRG": {
+   "acheteurs_avant": 3,
+   "acheteurs_apres": 3,
+   "achats_avant": 3,
+   "achats_apres": 3,
+   "doublons_ecartes": 0,
+   "valeur_apres": 0.0
+  }
+ }
+}

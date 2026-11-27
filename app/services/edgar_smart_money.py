@@ -278,6 +278,30 @@ def form4_declarations(rows: list[dict], xml: str | None, accession: str) -> lis
     return out
 
 
+def form345_declaration(
+    accession: str,
+    owner_ciks: Any,
+    owner_names: Any,
+    held: str | None,
+    nature: str | None,
+    notes: list[str],
+) -> dict:
+    """Ce que `form4_declarations` rattache, lu dans une ligne du jeu trimestriel.
+
+    Les colonnes `DIRECT_INDIRECT_OWNERSHIP`, `NATURE_OF_OWNERSHIP` et les notes
+    de `FOOTNOTES.tsv` sont celles du XML (D43-0 les a lues ainsi sur `2026q1`).
+    """
+    nature = (nature or "").strip()
+    return {
+        "accession": accession,
+        "ciks": {str(c).strip() for c in owner_ciks if str(c or "").strip()},
+        "names": [_holder_words(str(n or "")) for n in owner_names],
+        "held": (held or "").strip(),
+        "nature": _holder_words(nature),
+        "said": _holder_words(" ".join([nature] + notes)),
+    }
+
+
 def _holder_words(text: str) -> str:
     """Nom ou nature comparables : « L.L.C. » = « LLC », « Limited » = « Ltd »."""
     words = re.sub(r"[^a-z0-9]+", " ", text.lower().replace(".", "")).split()

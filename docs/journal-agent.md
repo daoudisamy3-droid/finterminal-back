@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 12:00 UTC — pilote local (Sonnet) : D43-1, une transaction d'initié ne compte qu'une fois
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:30 UTC. Aucun ticket `arbitrage`. `#599` fermée : doublon de `#600`, qui portait tout son contenu.
+- **PR `#601`** : XML de chaque Form 4 relu, doublons écartés et comptés (`n_duplicate_excluded`, cache `v6`).
+- **Rejoué** sur les dépôts : `TTAN` 88 lignes et 46,04 M$ (6 écartées), `NAVN` 22 lignes et 67,03 M$ (18) ; ailleurs rien d'écarté.
+- **Trouvé au rejeu** : sur `TTAN`, fonds et administrateur sont indirects tous deux ; on gardait l'administrateur. Corrigé.
+- **À relire au MCP** après déploiement : `ticker_insiders('TTAN')` et `('NAVN')`.
+- **Suite** : F26 (dire le compte à l'écran), puis D43-2, D44.
+
 ## 2026-11-27 11:25 UTC — pilote local (Opus) : D43-0, les mêmes ventes sous deux noms
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:08 UTC. Aucun ticket `arbitrage`. `#599` verte, laissée au pilote.

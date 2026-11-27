@@ -34,6 +34,8 @@ from app.exceptions import (
 from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
+    form4_declarations,
+    split_duplicate_transactions,
     split_zero_share_transactions,
 )
 from app.services import (
@@ -928,11 +930,13 @@ class EDGARService:
     # tout ticker déjà chaud servirait un payload sans le drapeau pendant 6 h.
     # v5 = lignes de zéro titre écartées et comptées (`n_zero_share_excluded`),
     # quantité absente à `null` (D42-1).
+    # v6 = transaction déclarée par deux dépôts comptée une fois
+    # (`n_duplicate_excluded`, D43-1).
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
     # très inférieure au TTL de 6 h.
-    _SMART_MONEY_CACHE_VERSION = "v5"
+    _SMART_MONEY_CACHE_VERSION = "v6"
 
     async def get_smart_money(
         self,
@@ -1732,7 +1736,19 @@ def _fetch_smart_money_sync(
                 failed += 1
                 continue
             insider = getattr(form4, "insider_name", None) or None
-            transactions.extend(extract_market_transactions(form4, insider))
+            rows = extract_market_transactions(form4, insider)
+            if rows:
+                # `filing.xml()` relit le dépôt que `.obj()` vient de charger.
+                try:
+                    rows = form4_declarations(rows, filing.xml(), _accession(filing))
+                except Exception as e:  # noqa: BLE001 — les lignes restent servies
+                    logger.warning(
+                        "edgar form4.xml() failed for %s: %s: %s",
+                        symbol,
+                        type(e).__name__,
+                        e,
+                    )
+            transactions.extend(rows)
         except Exception as e:  # noqa: BLE001
             failed += 1
             logger.warning(
@@ -1754,9 +1770,11 @@ def _fetch_smart_money_sync(
         )
 
     transactions, zero_share_excluded = split_zero_share_transactions(transactions)
+    transactions, duplicates_excluded = split_duplicate_transactions(transactions)
     signal = compute_smart_money_signal(
         transactions,
         zero_share_excluded=zero_share_excluded,
+        duplicates_excluded=duplicates_excluded,
         filings_count=len(filings_list),
         filings_failed=failed,
         window_truncated=window_truncated,

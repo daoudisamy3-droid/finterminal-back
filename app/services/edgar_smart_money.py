@@ -71,7 +71,9 @@ from __future__ import annotations
 
 import logging
 import re
+from itertools import combinations
 from typing import Any
+from xml.etree import ElementTree
 
 logger = logging.getLogger(__name__)
 
@@ -218,6 +220,137 @@ def split_zero_share_transactions(transactions: list[dict]) -> tuple[list[dict],
     return kept, len(transactions) - len(kept)
 
 
+def _text(node: Any) -> str:
+    return " ".join("".join(node.itertext()).split()) if node is not None else ""
+
+
+def form4_declarations(rows: list[dict], xml: str | None, accession: str) -> list[dict]:
+    """Rattache à chaque ligne ce que SON dépôt déclare : qui, à quel titre.
+
+    Les lignes de `market_trades` sont les `nonDerivativeTransaction` P/S du XML,
+    dans l'ordre (toutes appariées au panel de D43-0). Un compte ou un code qui ne
+    concorde pas : rien n'est rattaché, donc rien ne sera écarté.
+    """
+    if not rows or not xml:
+        return rows
+    try:
+        root = ElementTree.fromstring(xml)
+    except ElementTree.ParseError as e:
+        logger.warning("form4 %s : XML illisible (%s), doublons non cherches", accession, e)
+        return rows
+    notes = {n.get("id"): _text(n) for n in root.iter("footnote")}
+    lines = []
+    for tx in root.iter("nonDerivativeTransaction"):
+        code = (tx.findtext("transactionCoding/transactionCode") or "").strip()
+        if code in ("P", "S"):
+            lines.append((code, tx))
+    codes = ["P" if r["type"] == "purchase" else "S" for r in rows]
+    if codes != [code for code, _ in lines]:
+        logger.warning("form4 %s : lignes non appariees, doublons non cherches", accession)
+        return rows
+
+    owners = [
+        (
+            (o.findtext("reportingOwnerId/rptOwnerCik") or "").strip(),
+            (o.findtext("reportingOwnerId/rptOwnerName") or "").strip(),
+        )
+        for o in root.iter("reportingOwner")
+    ]
+    out = []
+    for row, (_, tx) in zip(rows, lines):
+        nature = (tx.findtext("ownershipNature/natureOfOwnership/value") or "").strip()
+        ids = sorted({m.get("id") for m in tx.iter("footnoteId") if m.get("id")})
+        out.append(
+            {
+                **row,
+                "_form4": {
+                    "accession": accession,
+                    "ciks": {cik for cik, _ in owners if cik},
+                    "names": [_holder_words(name) for _, name in owners],
+                    "held": (
+                        tx.findtext("ownershipNature/directOrIndirectOwnership/value") or ""
+                    ).strip(),
+                    "nature": _holder_words(nature),
+                    "said": _holder_words(" ".join([nature] + [notes.get(i, "") for i in ids])),
+                },
+            }
+        )
+    return out
+
+
+def _holder_words(text: str) -> str:
+    """Nom ou nature comparables : « L.L.C. » = « LLC », « Limited » = « Ltd »."""
+    words = re.sub(r"[^a-z0-9]+", " ", text.lower().replace(".", "")).split()
+    return " ".join("ltd" if w == "limited" else w for w in words)
+
+
+def _same_transaction(a: dict, b: dict) -> bool:
+    """Règle C3 de `docs/phase0/ventes-doublees.md`, pour deux lignes de mêmes chiffres."""
+    if a["ciks"] & b["ciks"]:
+        return True
+    if a["held"] == "D" and b["held"] == "D":
+        return False
+    for indirect, other in ((a, b), (b, a)):
+        if indirect["held"] == "I" and any(
+            name and f" {name} " in f" {indirect['said']} " for name in other["names"]
+        ):
+            return True
+    # « See footnote » n'est pas un porteur : deux personnes l'écrivent pareil.
+    return (
+        a["held"] == b["held"] == "I"
+        and a["nature"] == b["nature"]
+        and bool(a["nature"])
+        and not a["nature"].startswith("see ")
+    )
+
+
+def split_duplicate_transactions(transactions: list[dict]) -> tuple[list[dict], int]:
+    """Compte une fois la transaction déclarée par deux dépôts, et compte l'écart.
+
+    Mesuré : sur `NAVN`, la vente de Lightspeed sortait trois fois (167,4 M$
+    servis pour 67,0 M$). Même date, sens, quantité et prix ne suffisent pas (une
+    fois sur trois au jeu trimestriel) : il faut ce que les dépôts déclarent.
+    Deux lignes d'un même dépôt restent deux. La ligne gardée est celle du
+    porteur des titres : détention directe, sinon le dépôt qui déclare l'entité
+    que sa nature nomme (`TTAN` : cinq paires sur six sont indirectes des deux
+    côtés, et l'ordre seul gardait l'administrateur à la place du fonds).
+    """
+    # Un groupe par transaction réelle ; il ne reçoit jamais deux lignes d'un dépôt.
+    groups = [[i] for i in range(len(transactions))]
+    figures: dict[tuple, list[int]] = {}
+    for i, t in enumerate(transactions):
+        key = (t.get("date"), t.get("type"), t.get("shares"), t.get("price"))
+        if t.get("_form4") and None not in key:
+            figures.setdefault(key, []).append(i)
+
+    def filing(i: int) -> str:
+        return transactions[i]["_form4"]["accession"]
+
+    for members in figures.values():
+        for a, b in combinations(members, 2):
+            first, second = groups[a], groups[b]
+            if first is second or {filing(i) for i in first} & {filing(i) for i in second}:
+                continue
+            if _same_transaction(transactions[a]["_form4"], transactions[b]["_form4"]):
+                merged = first + second
+                for i in merged:
+                    groups[i] = merged
+
+    def holder_first(i: int) -> tuple:
+        declared = transactions[i].get("_form4") or {}
+        said = f" {declared.get('nature', '')} "
+        own = any(name and f" {name} " in said for name in declared.get("names", ()))
+        return (declared.get("held") != "D", not own, i)
+
+    keep = {min(g, key=holder_first) for g in {id(g): g for g in groups}.values()}
+    kept = [
+        {k: v for k, v in t.items() if k != "_form4"}
+        for i, t in enumerate(transactions)
+        if i in keep
+    ]
+    return kept, len(transactions) - len(kept)
+
+
 def _sum_shares(side_transactions: list[dict]) -> int | None:
     """Même règle que `_aggregate_value` : une quantité absente annule la somme."""
     shares = [t.get("shares") for t in side_transactions]
@@ -300,6 +433,7 @@ def compute_smart_money_signal(
     window_days_effective: int | None = None,
     market_cap: float | None = None,
     zero_share_excluded: int = 0,
+    duplicates_excluded: int = 0,
 ) -> dict:
     """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
@@ -411,6 +545,8 @@ def compute_smart_money_signal(
         "zero_sells_flag": shares_disposed == 0,
         # Lignes de zéro titre déclaré, écartées de `transactions` et des comptes.
         "n_zero_share_excluded": zero_share_excluded,
+        # Mêmes titres déclarés par un second dépôt : comptés une fois (D43-1).
+        "n_duplicate_excluded": duplicates_excluded,
         # Champs additifs : rendent le seuil auditable côté front plutôt que
         # magique. `selling_intensity_bps` est None si la capitalisation manque.
         "selling_intensity_bps": intensity_bps,

@@ -1121,6 +1121,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `signal.n_zero_share_excluded` dit combien. `shares: null` = quantité
         non lue : la ligne reste, et les sommes de titres de son côté sont `null`.
 
+        DOUBLONS : un fonds et son administrateur peuvent déclarer chacun la même
+        transaction. Elle compte UNE fois, sous la détention directe, et
+        `signal.n_duplicate_excluded` dit combien de lignes ont été écartées.
+        Deux détentions directes de deux déclarants restent deux transactions.
+
         PLANS DE CESSION 10b5-1 : chaque transaction porte
         `filing_10b5_1_plan`, et `signal.rule_10b5_1` répartit les cessions
         entre programmées, discrétionnaires et inconnues. Le drapeau vient de

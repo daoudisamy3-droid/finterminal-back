@@ -2049,6 +2049,40 @@ def test_the_session_date_needs_no_network_call():
     assert isinstance(valuation.current_session(), _date)
 
 
+@pytest.mark.parametrize(
+    "instant, attendu",
+    [
+        # Thanksgiving, après 16:00 ET : le mesuré du 2026-11-27 (D50).
+        ("2026-11-26T17:00:00-05:00", "2026-11-25"),
+        # Le lendemain, demi-séance close à 13:00 ET.
+        ("2026-11-27T12:59:00-05:00", "2026-11-25"),
+        ("2026-11-27T13:00:00-05:00", "2026-11-27"),
+        # Samedi, que l'horloge seule datait du samedi.
+        ("2026-11-28T17:00:00-05:00", "2026-11-27"),
+        # Séance ordinaire, de part et d'autre de la clôture.
+        ("2026-11-24T15:59:00-05:00", "2026-11-23"),
+        ("2026-11-24T16:00:00-05:00", "2026-11-24"),
+        # Instant donné en UTC : la date se lit à New York, pas à Greenwich.
+        ("2026-11-25T02:00:00+00:00", "2026-11-24"),
+    ],
+)
+def test_the_reference_session_is_a_day_the_exchange_traded(instant, attendu):
+    """D50 : la valeur est SERVIE (`as_of_session`) et affichée « séance de
+    référence » ; un férié ou un samedi n'est pas une séance."""
+    from datetime import datetime as _dt
+
+    assert valuation.current_session(_dt.fromisoformat(instant)).isoformat() == attendu
+
+
+def test_outside_the_calendar_bounds_the_clock_answers_and_says_so(caplog):
+    from datetime import datetime as _dt
+
+    instant = _dt.fromisoformat("2100-03-06T17:00:00-05:00")
+    with caplog.at_level("WARNING", logger="app.services.valuation"):
+        assert valuation.current_session(instant).isoformat() == "2100-03-06"
+    assert "XNYS" in caplog.text
+
+
 def test_math_module_is_not_needed_for_nan_handling():
     """`_f` neutralise les NaN : un NaN qui traverserait rendrait un WACC NaN,
     sérialisé en `NaN` non valide en JSON."""

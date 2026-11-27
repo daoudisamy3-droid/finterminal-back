@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 06:40 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:39 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 06:39 UTC (essai 2) : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner** : D41 attend que la CI redémarre.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans.
+- **Suite** : relancer la CI de `front#165` et de `#594` ; F24 à `LIVRÉ` après fusion ; puis D41.
+
 ## 2026-11-27 06:35 UTC — pilote local (Sonnet) : F24 prête, CI GitHub arrêtée (facturation)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:14 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.

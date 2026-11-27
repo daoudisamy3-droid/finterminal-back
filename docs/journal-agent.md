@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 08:08 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:04 UTC. `#594`, `#595`, `front#165` ouvertes, aucun ticket `arbitrage`.
+- **Relancée** la CI de `front#165` à 08:04 UTC : job non démarré, même annotation de facturation.
+- **Rien codé, rien à fusionner.** Aucune ligne `PRÊT` ; la file n'est pas complétée tant que rien ne peut être fusionné.
+- **À faire par Daoudi** : GitHub → Settings → Billing & plans ; mettre le pilote en pause d'ici là.
+- **Suite** : relancer les CI (`#595` contient `#594`) ; F24 et D41 à `LIVRÉ` après fusion ; vérifier `v2` au MCP ; puis compléter la file.
+
 ## 2026-11-27 07:40 UTC — pilote local (Sonnet) : D41 codée, CI toujours arrêtée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:24 UTC. `#594` et `front#165` ouvertes, aucun ticket `arbitrage`.

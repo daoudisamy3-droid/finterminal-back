@@ -119,6 +119,85 @@ poste, lu dans l'environnement et jamais imprimé ; Yahoo pour les cours et
 les `marketCap` du panel. Erreur réseau persistante après deux reprises :
 sortie 3, rien d'écrit. Un cadre en 404 est un cadre non publié, nommé.
 
-## Résultats
+## Résultats (lus le 2026-11-26 à 23:58 UTC, 521 s)
 
-À remplir après la lecture.
+Cadres `CY2026Q3I` (4 214 CIK), `CY2026Q2I` (4 462), `CY2026Q1I` (4 615).
+Périmètre approché : **6 965** symboles principaux, 0 illisible.
+
+### Q1 — TTAN et NAVN : `archive_only` tous les deux
+
+| | dans un cadre | mode A | mode B | base en mode B |
+|---|---|---|---|---|
+| `TTAN` | aucun des trois | `share_count_unavailable` | `computed` | moyenne diluée 92 378 699 au 2026-01-31 (10-K) |
+| `NAVN` | aucun des trois | `share_count_unavailable` | `computed` | **fin d'exercice 45 782 871 au 2025-01-31**, avant l'introduction en bourse |
+
+Ni l'un ni l'autre ne porte **aucun** `dei:EntityCommonStockSharesOutstanding`
+dans l'archive (MPWR en porte 62 points) : leur page de garde n'est déclarée
+que sous une dimension. La cause « plusieurs classes » reste **non vérifiée**
+au sens du protocole — aucun concept par classe dans l'archive (elle n'en
+porte pas par construction), et le 10-K n'a pas été lu. Le chemin, lui, est
+établi : la passe quotidienne (cadres seuls) ne peut pas leur trouver
+d'actions ; une passe avec archive leur en trouverait.
+
+### Q2 — MPWR : `never_qualified`
+
+Actions de la page de garde en mode A (48 768 000 au 2026-10-27, cadres),
+`computed` en mode B (forme 10-K). Seule une passe avec archive manquait :
+`quarterly_bulk` ne lance pas `--stage market`, et la passe quotidienne ne
+qualifie que les lignes déjà `computed` avant elle.
+
+### Q3 — la base de `/relative-valuation`
+
+| | concept | valeur | Yahoo implicite | rapport | verdict |
+|---|---|---|---|---|---|
+| `TTAN` | moyenne diluée (aucun nombre de clôture) | 92 378 699 (exercice 2026) | 96 467 908 | 0,958 | sûre |
+| `MPWR` | nombre de clôture | 47 877 000 (2025) | 48 767 998 | 0,982 | sûre |
+| `NAVN` | moyenne diluée (clôture sur moins de la moitié des exercices) | 97 795 703 (exercice 2026) | 260 410 509 | **0,376** | **base différente** |
+
+La moyenne pondérée de l'exercice de l'introduction en bourse ne compte les
+actions nouvelles qu'au prorata des jours : chez NAVN, la capitalisation de
+`/relative-valuation` est donc **2,7 fois trop petite**, et ses multiples
+aussi. Constat hors du périmètre de D31, nommé ici.
+
+### Q4 — une passe avec archive : **K4 échoue**
+
+Sur le périmètre : **2 468** lignes sans actions en mode A ; **1 594** en
+trouvent dans l'archive ; **593** deviennent `computed` en mode B. En mode B :
+4 714 `computed`, 874 `share_count_unavailable`, 1 128 ADR, 249
+`share_basis_unverified`.
+
+Panel de justesse (règle du protocole, 40 + TTAN + NAVN) : 42 lignes, 39
+lisibles des deux côtés, **18 dans [0,9 ; 1,1] du `marketCap` Yahoo, soit
+46,2 %** pour 90 % exigés. TTAN y est (0,958). **K4 échoue : rien dans
+`app/`.**
+
+Les écarts, ligne par ligne (`docs/phase0/capitalisation-sans-actions.json`,
+`panel`), se rangent en deux familles — observation, pas une règle :
+
+- **la base retenue est ancienne** (plus d'un an) : 16 lignes, **2 dans la
+  bande**. `resolve_shares` prend la clôture XBRL AVANT la moyenne diluée
+  quel que soit son âge : `SHOP` sort sur sa clôture de **2014** (rapport
+  0,031), `IBKR` 2015 (0,038), `EVGO` 2021 (0,001), `NAVN` janvier 2025
+  (0,176), `TOP`, `OPFI`, `VIA`, `RDAR`… ;
+- **la base est récente mais n'est pas celle de la société entière** : 23
+  lignes, 16 dans la bande. Hors bande : `SDHC` 0,181, `BHM` 0,289, `NTSK`
+  0,524, `PTRN` 0,651, `BRCB` 0,740 (une classe seule, ou l'année de
+  l'introduction), `FRSH` 1,120 et `HIMS` 1,102 (dilution potentielle comptée).
+
+Même en ne gardant que les bases récentes, la part tombe à 70 % : une règle
+de fraîcheur seule ne passerait pas.
+
+### Décision
+
+D31 passe **`BLOQUÉ` — non servable sur mesure**. Le `null` servi
+aujourd'hui pour TTAN est plus juste que ce qu'une passe avec archive
+écrirait pour les 593 lignes qu'elle rattraperait. **Rouvrir seulement si**
+une règle écrite d'avance — base bornée en âge ET repérage des bases d'une
+seule classe ou de l'année d'introduction — est mesurée sur un panel NEUF
+(même tirage, rangs décalés) et passe K4.
+
+**Conséquence pour la commande de D29** (`refresh_discovery_metrics --stage
+market --archive …`, à lancer par Daoudi) : elle écrit ces 593 lignes, dont
+`SHOP` à 5,2 Md$ au lieu d'environ 170 ; la passe quotidienne suivante
+(23:00 UTC, sans archive) les remet en `share_count_unavailable`. Le défaut
+dure donc au plus une journée, mais il existe.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 00:10 UTC — pilote local (Opus) : D31-0, la capitalisation manquante de TTAN
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:46 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. Alternance → front, aucune `F…` `PRÊT` : D31.
+- **Mesuré** (protocole `0987105` avant lecture, `#575`) : `discovery_market` tourne sans archive, donc n'a que les actions des cadres de page de garde ; TTAN et NAVN n'y sont pas, MPWR n'a jamais été qualifié (`quarterly_bulk` n'a pas `--stage market`).
+- **K4 tombe** : une passe avec archive rattrape 593 lignes, mais 18 sur 39 seulement à ±10 % du `marketCap` Yahoo — clôtures XBRL anciennes prises avant la moyenne diluée (`SHOP` 2014), une seule classe comptée (`SDHC`). D31 `BLOQUÉ`, rien dans `app/`.
+- **Constaté** : `/relative-valuation` de `NAVN` calcule sur 0,376 des actions réelles (moyenne de l'année d'introduction). La commande de D29 (`--stage market --archive`) écrirait 593 capitalisations, fausses pour beaucoup, jusqu'à la passe suivante.
+- **Suite** : plus de ligne `PRÊT` → compléter la file (NAVN en dette) ; R40-2 dès que `fails_to_deliver` sert un jeu.
+
 ## 2026-11-26 23:50 UTC — pilote local (Sonnet) : D30-1 vérifié en ligne, D31 ajoutée à la file
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:30 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

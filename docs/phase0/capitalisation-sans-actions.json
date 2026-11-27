@@ -1,0 +1,1203 @@
+{
+ "read_at": "2026-11-26T23:58:41+00:00",
+ "archive": "mesures\\companyfacts.zip",
+ "frames": {
+  "CY2026Q3I": 4214,
+  "CY2026Q2I": 4462,
+  "CY2026Q1I": 4615
+ },
+ "counts": {
+  "scope": 6965,
+  "illisibles": 0,
+  "A_sans_actions": 2468,
+  "A_sans_actions_B_avec": 1594,
+  "A_sans_actions_B_computed": 593,
+  "A_avec_actions_B_computed": 4121,
+  "B_par_statut": {
+   "computed": 4714,
+   "share_count_unavailable": 874,
+   "foreign_private_issuer_adr_ratio_unknown": 1128,
+   "share_basis_unverified": 249
+  },
+  "B_base": {
+   "dei_cover_page": 4497,
+   "None": 874,
+   "xbrl_period_end": 990,
+   "xbrl_diluted_average": 604
+  }
+ },
+ "named": {
+  "TTAN": {
+   "cik": 1638826,
+   "in_scope": true,
+   "in_frames": {
+    "CY2026Q3I": false,
+    "CY2026Q2I": false,
+    "CY2026Q1I": false
+   },
+   "share_concepts": [
+    {
+     "concept": "us-gaap:ClassOfWarrantOrRightNumberOfSecuritiesCalledByWarrantsOrRights",
+     "points": 2,
+     "end": "2022-10-31",
+     "val": 1262516,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesAuthorized",
+     "points": 2,
+     "end": "2024-10-31",
+     "val": 94490000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesIssued",
+     "points": 2,
+     "end": "2024-10-31",
+     "val": 35397085,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesOutstanding",
+     "points": 2,
+     "end": "2024-10-31",
+     "val": 35397085,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ConversionOfStockSharesIssued1",
+     "points": 2,
+     "end": "2024-12-12",
+     "val": 44257289,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesAuthorized",
+     "points": 16,
+     "end": "2026-07-31",
+     "val": 100000000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesIssued",
+     "points": 14,
+     "end": "2026-07-31",
+     "val": 0,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesOutstanding",
+     "points": 14,
+     "end": "2026-07-31",
+     "val": 0,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesAuthorized",
+     "points": 1,
+     "end": "2024-01-31",
+     "val": 42465855,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesIssued",
+     "points": 1,
+     "end": "2024-01-31",
+     "val": 42465855,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesOutstanding",
+     "points": 3,
+     "end": "2024-12-12",
+     "val": 42465855,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+     "points": 27,
+     "end": "2026-07-31",
+     "val": 95440743,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
+     "points": 27,
+     "end": "2026-07-31",
+     "val": 95440743,
+     "form": "10-Q"
+    }
+   ],
+   "A": {
+    "status": "share_count_unavailable",
+    "shares": null,
+    "form": null
+   },
+   "B": {
+    "status": "computed",
+    "shares": {
+     "basis": "xbrl_diluted_average",
+     "value": 92378699.0,
+     "as_of": "2026-01-31"
+    },
+    "form": "10-K"
+   },
+   "relative_valuation_basis": {
+    "concept": "shares_outstanding_diluted",
+    "reason": "no_period_end_share_count",
+    "value": 92378699.0,
+    "year": 2026,
+    "yahoo_implied_shares": 96467907.59213439,
+    "ratio_to_yahoo": 0.9576106842762308,
+    "safe": true
+   },
+   "yahoo": {
+    "marketCap": 7407770624,
+    "price": 76.79,
+    "sharesOutstanding": 84082058,
+    "impliedSharesOutstanding": 96467903
+   }
+  },
+  "NAVN": {
+   "cik": 1639723,
+   "in_scope": true,
+   "in_frames": {
+    "CY2026Q3I": false,
+    "CY2026Q2I": false,
+    "CY2026Q1I": false
+   },
+   "share_concepts": [
+    {
+     "concept": "us-gaap:AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+     "points": 9,
+     "end": "2026-07-31",
+     "val": 54337797,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockCapitalSharesReservedForFutureIssuance",
+     "points": 12,
+     "end": "2026-07-31",
+     "val": 95633967,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesAuthorized",
+     "points": 2,
+     "end": "2025-01-31",
+     "val": 253919000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesIssued",
+     "points": 2,
+     "end": "2025-01-31",
+     "val": 45782871,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesOutstanding",
+     "points": 2,
+     "end": "2025-01-31",
+     "val": 45782871,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:PreferredStockCapitalSharesReservedForFutureIssuance",
+     "points": 4,
+     "end": "2026-01-31",
+     "val": 20000000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesAuthorized",
+     "points": 8,
+     "end": "2026-07-31",
+     "val": 20000000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesIssued",
+     "points": 8,
+     "end": "2026-07-31",
+     "val": 0,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:PreferredStockSharesOutstanding",
+     "points": 8,
+     "end": "2026-07-31",
+     "val": 0,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisableNumber",
+     "points": 4,
+     "end": "2026-07-31",
+     "val": 26754146,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsForfeituresAndExpirationsInPeriod",
+     "points": 4,
+     "end": "2026-07-31",
+     "val": 624052,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross",
+     "points": 4,
+     "end": "2026-07-31",
+     "val": 1010099,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingNumber",
+     "points": 8,
+     "end": "2026-07-31",
+     "val": 31865065,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestOutstandingNumber",
+     "points": 5,
+     "end": "2026-07-31",
+     "val": 31865065,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod",
+     "points": 4,
+     "end": "2025-10-31",
+     "val": 934353,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:SharesPaidForTaxWithholdingForShareBasedCompensation",
+     "points": 4,
+     "end": "2025-10-31",
+     "val": 709106,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesConversionOfConvertibleSecurities",
+     "points": 4,
+     "end": "2025-10-31",
+     "val": 146599125,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesReverseStockSplits",
+     "points": 1,
+     "end": "2025-09-18",
+     "val": 1,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesStockOptionsExercised",
+     "points": 4,
+     "end": "2026-07-31",
+     "val": 7804467,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesAuthorized",
+     "points": 4,
+     "end": "2026-01-31",
+     "val": 0,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesIssued",
+     "points": 4,
+     "end": "2026-01-31",
+     "val": 0,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:TemporaryEquitySharesOutstanding",
+     "points": 22,
+     "end": "2026-07-31",
+     "val": 0,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+     "points": 13,
+     "end": "2026-07-31",
+     "val": 253375867,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
+     "points": 13,
+     "end": "2026-07-31",
+     "val": 253375867,
+     "form": "10-Q"
+    }
+   ],
+   "A": {
+    "status": "share_count_unavailable",
+    "shares": null,
+    "form": null
+   },
+   "B": {
+    "status": "computed",
+    "shares": {
+     "basis": "xbrl_period_end",
+     "value": 45782871.0,
+     "as_of": "2025-01-31"
+    },
+    "form": "10-K"
+   },
+   "relative_valuation_basis": {
+    "concept": "shares_outstanding_diluted",
+    "reason": "period_end_share_count_covers_fewer_than_half_the_years",
+    "value": 97795703.0,
+    "year": 2026,
+    "yahoo_implied_shares": 260410508.8897086,
+    "ratio_to_yahoo": 0.3755443795911451,
+    "safe": false
+   },
+   "yahoo": {
+    "marketCap": 7059728896,
+    "price": 27.11,
+    "sharesOutstanding": 245330797,
+    "impliedSharesOutstanding": 260410493
+   }
+  },
+  "MPWR": {
+   "cik": 1280452,
+   "in_scope": true,
+   "in_frames": {
+    "CY2026Q3I": true,
+    "CY2026Q2I": true,
+    "CY2026Q1I": true
+   },
+   "share_concepts": [
+    {
+     "concept": "dei:EntityCommonStockSharesOutstanding",
+     "points": 62,
+     "end": "2026-10-27",
+     "val": 48768000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+     "points": 46,
+     "end": "2015-09-30",
+     "val": 10000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesAuthorized",
+     "points": 126,
+     "end": "2026-09-30",
+     "val": 150000000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesIssued",
+     "points": 127,
+     "end": "2026-09-30",
+     "val": 48792000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:CommonStockSharesOutstanding",
+     "points": 127,
+     "end": "2026-09-30",
+     "val": 48792000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:EmployeeStockOwnershipPlanESOPNumberOfAllocatedShares",
+     "points": 12,
+     "end": "2013-09-30",
+     "val": 4820424,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:EmployeeStockOwnershipPlanESOPSharesContributedToESOP",
+     "points": 6,
+     "end": "2013-09-30",
+     "val": 713466,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:EmployeeStockOwnershipPlanESOPSharesInESOP",
+     "points": 3,
+     "end": "2012-09-30",
+     "val": 200000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsForfeitedInPeriod",
+     "points": 74,
+     "end": "2024-12-31",
+     "val": 6000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+     "points": 72,
+     "end": "2024-12-31",
+     "val": 402000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+     "points": 112,
+     "end": "2024-12-31",
+     "val": 1704000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriod",
+     "points": 74,
+     "end": "2024-12-31",
+     "val": 778000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardMaximumNumberOfSharesPerEmployee",
+     "points": 3,
+     "end": "2012-09-30",
+     "val": 2000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardNonOptionEquityInstrumentsGranted",
+     "points": 5,
+     "end": "2013-09-30",
+     "val": 563930,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardNonOptionEquityInstrumentsOutstandingNumber",
+     "points": 10,
+     "end": "2013-09-30",
+     "val": 1812990,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfAdditionalSharesAuthorized",
+     "points": 1,
+     "end": "2012-12-28",
+     "val": 73805,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+     "points": 1,
+     "end": "2013-09-30",
+     "val": 5500000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+     "points": 12,
+     "end": "2013-09-30",
+     "val": 5963216,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisableNumber",
+     "points": 17,
+     "end": "2017-12-31",
+     "val": 5000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsForfeituresAndExpirationsInPeriod",
+     "points": 25,
+     "end": "2015-12-31",
+     "val": 2000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsForfeituresInPeriod",
+     "points": 1,
+     "end": "2012-12-31",
+     "val": 0,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod",
+     "points": 4,
+     "end": "2013-09-30",
+     "val": 563930,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross",
+     "points": 32,
+     "end": "2017-12-31",
+     "val": 0,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingNumber",
+     "points": 49,
+     "end": "2017-12-31",
+     "val": 5000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestExercisableNumber",
+     "points": 10,
+     "end": "2014-09-30",
+     "val": 709524,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsVestedAndExpectedToVestOutstandingNumber",
+     "points": 7,
+     "end": "2016-12-31",
+     "val": 14000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationSharesAuthorizedUnderStockOptionPlansExercisePriceRangeNumberOfExercisableOptions",
+     "points": 2,
+     "end": "2015-12-31",
+     "val": 89000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:ShareBasedCompensationSharesAuthorizedUnderStockOptionPlansExercisePriceRangeNumberOfOutstandingOptions",
+     "points": 2,
+     "end": "2015-12-31",
+     "val": 90000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesEmployeeStockOwnershipPlan",
+     "points": 6,
+     "end": "2013-09-30",
+     "val": 111002,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesEmployeeStockPurchasePlans",
+     "points": 26,
+     "end": "2015-09-30",
+     "val": 56000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesShareBasedCompensationForfeited",
+     "points": 5,
+     "end": "2013-09-30",
+     "val": 161747,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesShareBasedCompensationGross",
+     "points": 5,
+     "end": "2013-09-30",
+     "val": 1783664,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockIssuedDuringPeriodSharesStockOptionsExercised",
+     "points": 33,
+     "end": "2018-12-31",
+     "val": 5000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+     "points": 65,
+     "end": "2026-09-30",
+     "val": 365000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
+     "points": 13,
+     "end": "2015-09-30",
+     "val": 600000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberDilutedSharesOutstandingAdjustment",
+     "points": 190,
+     "end": "2026-09-30",
+     "val": 133000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+     "points": 264,
+     "end": "2026-09-30",
+     "val": 49230000,
+     "form": "10-Q"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfSharesIssuedBasic",
+     "points": 48,
+     "end": "2019-12-31",
+     "val": 43496000,
+     "form": "10-K"
+    },
+    {
+     "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
+     "points": 216,
+     "end": "2026-09-30",
+     "val": 49097000,
+     "form": "10-Q"
+    }
+   ],
+   "A": {
+    "status": "share_basis_unverified",
+    "shares": {
+     "basis": "dei_cover_page",
+     "value": 48768000.0,
+     "as_of": "2026-10-27"
+    },
+    "form": null
+   },
+   "B": {
+    "status": "computed",
+    "shares": {
+     "basis": "dei_cover_page",
+     "value": 48768000.0,
+     "as_of": "2026-10-27"
+    },
+    "form": "10-K"
+   },
+   "relative_valuation_basis": {
+    "concept": "shares_outstanding_end",
+    "reason": null,
+    "value": 47877000.0,
+    "year": 2025,
+    "yahoo_implied_shares": 48767998.499953955,
+    "ratio_to_yahoo": 0.9817298530314957,
+    "safe": true
+   },
+   "yahoo": {
+    "marketCap": 58259714048,
+    "price": 1194.63,
+    "sharesOutstanding": 48768000,
+    "impliedSharesOutstanding": 48768000
+   }
+  }
+ },
+ "k4": {
+  "flipped": 593,
+  "panel": 42,
+  "readable": 39,
+  "in_band": 18,
+  "share": 0.46153846153846156,
+  "ttan_in_band": true,
+  "passes": false
+ },
+ "panel": [
+  {
+   "symbol": "AATC",
+   "basis": "xbrl_period_end",
+   "shares": 5378857.0,
+   "shares_as_of": "2021-12-31",
+   "close": 5.71999979019165,
+   "split_factor": 1.0,
+   "market_cap": 30767060.911470886,
+   "yahoo_market_cap": 31543980,
+   "ratio": 0.9753702897183832,
+   "in_band": true
+  },
+  {
+   "symbol": "AFRM",
+   "basis": "xbrl_diluted_average",
+   "shares": 348846647.0,
+   "shares_as_of": "2026-06-30",
+   "close": 60.52000045776367,
+   "split_factor": 1.0,
+   "market_cap": 21112199236.129322,
+   "yahoo_market_cap": 20517124096,
+   "ratio": 1.029003828087453,
+   "in_band": true
+  },
+  {
+   "symbol": "AMPL",
+   "basis": "xbrl_diluted_average",
+   "shares": 131976000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 17.100000381469727,
+   "split_factor": 1.0,
+   "market_cap": 2256789650.3448486,
+   "yahoo_market_cap": 2180215040,
+   "ratio": 1.0351225034870177,
+   "in_band": true
+  },
+  {
+   "symbol": "APPF",
+   "basis": "xbrl_diluted_average",
+   "shares": 36327000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 212.5,
+   "split_factor": 1.0,
+   "market_cap": 7719487500.0,
+   "yahoo_market_cap": 7534352384,
+   "ratio": 1.0245721339491838,
+   "in_band": true
+  },
+  {
+   "symbol": "AXIM",
+   "basis": "xbrl_period_end",
+   "shares": 245929403.0,
+   "shares_as_of": "2023-12-31",
+   "close": 0.003000000026077032,
+   "split_factor": 1.0,
+   "market_cap": 737788.2154131089,
+   "yahoo_market_cap": 1049413,
+   "ratio": 0.7030484808298629,
+   "in_band": false
+  },
+  {
+   "symbol": "BHM",
+   "basis": "xbrl_diluted_average",
+   "shares": 3889301.0,
+   "shares_as_of": "2025-12-31",
+   "close": 7.679999828338623,
+   "split_factor": 1.0,
+   "market_cap": 29869831.012357235,
+   "yahoo_market_cap": 103290072,
+   "ratio": 0.2891839499575258,
+   "in_band": false
+  },
+  {
+   "symbol": "BRCB",
+   "basis": "xbrl_diluted_average",
+   "shares": 17021377.0,
+   "shares_as_of": "2025-12-31",
+   "close": 10.329999923706055,
+   "split_factor": 1.0,
+   "market_cap": 175830823.111372,
+   "yahoo_market_cap": 237531120,
+   "ratio": 0.7402433125873022,
+   "in_band": false
+  },
+  {
+   "symbol": "CANN",
+   "basis": "xbrl_period_end",
+   "shares": 108746520.0,
+   "shares_as_of": "2023-12-31",
+   "close": 0.015699999406933784,
+   "split_factor": 1.0,
+   "market_cap": 1707320.299506113,
+   "yahoo_market_cap": 1806979,
+   "ratio": 0.94484789225891,
+   "in_band": true
+  },
+  {
+   "symbol": "CHCI",
+   "basis": "xbrl_diluted_average",
+   "shares": 10470000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 16.1200008392334,
+   "split_factor": 1.0,
+   "market_cap": 168776408.7867737,
+   "yahoo_market_cap": 165745072,
+   "ratio": 1.0182891518293449,
+   "in_band": true
+  },
+  {
+   "symbol": "CPPTL",
+   "basis": "xbrl_diluted_average",
+   "shares": 75000000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 9.460000038146973,
+   "split_factor": 1.0,
+   "market_cap": 709500002.861023,
+   "yahoo_market_cap": null,
+   "ratio": null,
+   "in_band": false
+  },
+  {
+   "symbol": "CWST",
+   "basis": "xbrl_diluted_average",
+   "shares": 63565000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 99.91999816894531,
+   "split_factor": 1.0,
+   "market_cap": 6351414683.609009,
+   "yahoo_market_cap": 6359322624,
+   "ratio": 0.9987564807042267,
+   "in_band": true
+  },
+  {
+   "symbol": "DKNG",
+   "basis": "xbrl_diluted_average",
+   "shares": 495903000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 17.649999618530273,
+   "split_factor": 1.0,
+   "market_cap": 8752687760.828018,
+   "yahoo_market_cap": 8794838016,
+   "ratio": 0.9952073869813975,
+   "in_band": true
+  },
+  {
+   "symbol": "EBZT",
+   "basis": "xbrl_period_end",
+   "shares": 16902546.0,
+   "shares_as_of": "2024-01-31",
+   "close": 0.024000000208616257,
+   "split_factor": 1.0,
+   "market_cap": 405661.1075261459,
+   "yahoo_market_cap": 644101,
+   "ratio": 0.6298097775444315,
+   "in_band": false
+  },
+  {
+   "symbol": "EVGO",
+   "basis": "xbrl_period_end",
+   "shares": 264537.0,
+   "shares_as_of": "2021-07-01",
+   "close": 1.5099999904632568,
+   "split_factor": 1.0,
+   "market_cap": 399450.8674771786,
+   "yahoo_market_cap": 475546304,
+   "ratio": 0.0008399831186095783,
+   "in_band": false
+  },
+  {
+   "symbol": "FGRS",
+   "basis": "xbrl_diluted_average",
+   "shares": 141802002.0,
+   "shares_as_of": "2025-12-31",
+   "close": null,
+   "split_factor": 1.0,
+   "market_cap": null,
+   "yahoo_market_cap": null,
+   "ratio": null,
+   "in_band": false
+  },
+  {
+   "symbol": "FRSH",
+   "basis": "xbrl_diluted_average",
+   "shares": 293769000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 13.029999732971191,
+   "split_factor": 1.0,
+   "market_cap": 3827809991.555214,
+   "yahoo_market_cap": 3418132480,
+   "ratio": 1.1198541934674264,
+   "in_band": false
+  },
+  {
+   "symbol": "GGBY",
+   "basis": "xbrl_period_end",
+   "shares": 11224401.0,
+   "shares_as_of": "2023-12-31",
+   "close": null,
+   "split_factor": 1.0,
+   "market_cap": null,
+   "yahoo_market_cap": null,
+   "ratio": null,
+   "in_band": false
+  },
+  {
+   "symbol": "GROW",
+   "basis": "xbrl_diluted_average",
+   "shares": 12686445.0,
+   "shares_as_of": "2026-06-30",
+   "close": 2.4700000286102295,
+   "split_factor": 1.0,
+   "market_cap": 31335519.512962103,
+   "yahoo_market_cap": 30130050,
+   "ratio": 1.0400088786099626,
+   "in_band": true
+  },
+  {
+   "symbol": "HIMS",
+   "basis": "xbrl_diluted_average",
+   "shares": 258230547.0,
+   "shares_as_of": "2025-12-31",
+   "close": 14.649999618530273,
+   "split_factor": 1.0,
+   "market_cap": 3783077415.042864,
+   "yahoo_market_cap": 3434141696,
+   "ratio": 1.1016078397258027,
+   "in_band": false
+  },
+  {
+   "symbol": "IBKR",
+   "basis": "xbrl_period_end",
+   "shares": 63985335.0,
+   "shares_as_of": "2015-12-31",
+   "close": 74.73999786376953,
+   "split_factor": 1.0,
+   "market_cap": 4782263801.212578,
+   "yahoo_market_cap": 127345082368,
+   "ratio": 0.03755358049392799,
+   "in_band": false
+  },
+  {
+   "symbol": "JBSS",
+   "basis": "xbrl_diluted_average",
+   "shares": 11777400.0,
+   "shares_as_of": "2026-06-25",
+   "close": 61.2599983215332,
+   "split_factor": 1.0,
+   "market_cap": 721483504.2320251,
+   "yahoo_market_cap": 716342656,
+   "ratio": 1.007176521164789,
+   "in_band": true
+  },
+  {
+   "symbol": "LAMR",
+   "basis": "xbrl_diluted_average",
+   "shares": 101634142.0,
+   "shares_as_of": "2025-12-31",
+   "close": 156.38999938964844,
+   "split_factor": 1.0,
+   "market_cap": 15894563405.347443,
+   "yahoo_market_cap": 15886149632,
+   "ratio": 1.0005296294912454,
+   "in_band": true
+  },
+  {
+   "symbol": "LUCN",
+   "basis": "xbrl_period_end",
+   "shares": 5600000.0,
+   "shares_as_of": "2023-12-31",
+   "close": 4.25,
+   "split_factor": 1.0,
+   "market_cap": 23800000.0,
+   "yahoo_market_cap": 72341160,
+   "ratio": 0.3289966597162666,
+   "in_band": false
+  },
+  {
+   "symbol": "META",
+   "basis": "xbrl_diluted_average",
+   "shares": 2574000000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 609.8900146484375,
+   "split_factor": 1.0,
+   "market_cap": 1569856897705.0781,
+   "yahoo_market_cap": 1559025942528,
+   "ratio": 1.0069472578240202,
+   "in_band": true
+  },
+  {
+   "symbol": "MRP",
+   "basis": "xbrl_diluted_average",
+   "shares": 166026608.0,
+   "shares_as_of": "2025-12-31",
+   "close": 26.079999923706055,
+   "split_factor": 1.0,
+   "market_cap": 4329973923.973175,
+   "yahoo_market_cap": 4330529792,
+   "ratio": 0.9998716397176503,
+   "in_band": true
+  },
+  {
+   "symbol": "NET",
+   "basis": "xbrl_diluted_average",
+   "shares": 348421000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 283.29998779296875,
+   "split_factor": 1.0,
+   "market_cap": 98707665046.81396,
+   "yahoo_market_cap": 101532524544,
+   "ratio": 0.9721777872669575,
+   "in_band": true
+  },
+  {
+   "symbol": "NTSK",
+   "basis": "xbrl_diluted_average",
+   "shares": 213896041.0,
+   "shares_as_of": "2026-01-31",
+   "close": 26.440000534057617,
+   "split_factor": 1.0,
+   "market_cap": 5655411438.27281,
+   "yahoo_market_cap": 10803059712,
+   "ratio": 0.5235008959536528,
+   "in_band": false
+  },
+  {
+   "symbol": "OPFI",
+   "basis": "xbrl_period_end",
+   "shares": 13631484.0,
+   "shares_as_of": "2021-12-31",
+   "close": 6.0,
+   "split_factor": 1.0,
+   "market_cap": 81788904.0,
+   "yahoo_market_cap": 860206656,
+   "ratio": 0.09508052911415743,
+   "in_band": false
+  },
+  {
+   "symbol": "PGY",
+   "basis": "xbrl_diluted_average",
+   "shares": 83097227.0,
+   "shares_as_of": "2025-12-31",
+   "close": 14.3100004196167,
+   "split_factor": 1.0,
+   "market_cap": 1189121353.238984,
+   "yahoo_market_cap": 1202436096,
+   "ratio": 0.9889268603917427,
+   "in_band": true
+  },
+  {
+   "symbol": "PTRN",
+   "basis": "xbrl_diluted_average",
+   "shares": 114998000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 19.299999237060547,
+   "split_factor": 1.0,
+   "market_cap": 2219461312.263489,
+   "yahoo_market_cap": 3410323456,
+   "ratio": 0.6508066876643764,
+   "in_band": false
+  },
+  {
+   "symbol": "RDAR",
+   "basis": "xbrl_period_end",
+   "shares": 117124984.0,
+   "shares_as_of": "2015-12-31",
+   "close": 0.00019999999494757503,
+   "split_factor": 1.0,
+   "market_cap": 23424.996208234807,
+   "yahoo_market_cap": 1599252,
+   "ratio": 0.014647470322522534,
+   "in_band": false
+  },
+  {
+   "symbol": "RMR",
+   "basis": "xbrl_period_end",
+   "shares": 15000000.0,
+   "shares_as_of": "2024-09-30",
+   "close": 16.329999923706055,
+   "split_factor": 1.0,
+   "market_cap": 244949998.85559082,
+   "yahoo_market_cap": 280956416,
+   "ratio": 0.8718434066855082,
+   "in_band": false
+  },
+  {
+   "symbol": "RTON",
+   "basis": "xbrl_period_end",
+   "shares": 32577585.0,
+   "shares_as_of": "2016-03-31",
+   "close": 0.02290000021457672,
+   "split_factor": 1.0,
+   "market_cap": 746026.7034903914,
+   "yahoo_market_cap": 1342197,
+   "ratio": 0.5558250416968533,
+   "in_band": false
+  },
+  {
+   "symbol": "SDHC",
+   "basis": "xbrl_diluted_average",
+   "shares": 9213200.0,
+   "shares_as_of": "2025-12-31",
+   "close": 8.9399995803833,
+   "split_factor": 1.0,
+   "market_cap": 82366004.13398743,
+   "yahoo_market_cap": 454224928,
+   "ratio": 0.1813330776376664,
+   "in_band": false
+  },
+  {
+   "symbol": "SHOP",
+   "basis": "xbrl_period_end",
+   "shares": 39310446.0,
+   "shares_as_of": "2014-12-31",
+   "close": 133.39999389648438,
+   "split_factor": 1.0,
+   "market_cap": 5244013256.468079,
+   "yahoo_market_cap": 171622023168,
+   "ratio": 0.03055559630208262,
+   "in_band": false
+  },
+  {
+   "symbol": "SOPAQ",
+   "basis": "xbrl_period_end",
+   "shares": 3718030.0,
+   "shares_as_of": "2024-12-31",
+   "close": 0.00039999998989515007,
+   "split_factor": 1.0,
+   "market_cap": 1487.2119624298648,
+   "yahoo_market_cap": 5146,
+   "ratio": 0.289003490561575,
+   "in_band": false
+  },
+  {
+   "symbol": "TAP",
+   "basis": "xbrl_diluted_average",
+   "shares": 199100000.0,
+   "shares_as_of": "2025-12-31",
+   "close": 40.97999954223633,
+   "split_factor": 1.0,
+   "market_cap": 8159117908.859253,
+   "yahoo_market_cap": 7595790336,
+   "ratio": 1.0741631282513657,
+   "in_band": true
+  },
+  {
+   "symbol": "TOP",
+   "basis": "xbrl_period_end",
+   "shares": 37015807.0,
+   "shares_as_of": "2024-03-31",
+   "close": 17.290000915527344,
+   "split_factor": 0.2,
+   "market_cap": 128000667.38379669,
+   "yahoo_market_cap": 2138885504,
+   "ratio": 0.059844562574489585,
+   "in_band": false
+  },
+  {
+   "symbol": "UA",
+   "basis": "xbrl_diluted_average",
+   "shares": 426575000.0,
+   "shares_as_of": "2026-03-31",
+   "close": 4.659999847412109,
+   "split_factor": 1.0,
+   "market_cap": 1987839434.9098203,
+   "yahoo_market_cap": 2001682176,
+   "ratio": 0.9930844460443556,
+   "in_band": true
+  },
+  {
+   "symbol": "VIA",
+   "basis": "xbrl_period_end",
+   "shares": 12711902.0,
+   "shares_as_of": "2024-12-31",
+   "close": 46.709999084472656,
+   "split_factor": 1.0,
+   "market_cap": 593772930.7819061,
+   "yahoo_market_cap": 3843854080,
+   "ratio": 0.1544733276612587,
+   "in_band": false
+  },
+  {
+   "symbol": "TTAN",
+   "basis": "xbrl_diluted_average",
+   "shares": 92378699.0,
+   "shares_as_of": "2026-01-31",
+   "close": 76.79000091552734,
+   "split_factor": 1.0,
+   "market_cap": 7093760380.785225,
+   "yahoo_market_cap": 7407770624,
+   "ratio": 0.9576106956933261,
+   "in_band": true
+  },
+  {
+   "symbol": "NAVN",
+   "basis": "xbrl_period_end",
+   "shares": 45782871.0,
+   "shares_as_of": "2025-01-31",
+   "close": 27.110000610351562,
+   "split_factor": 1.0,
+   "market_cap": 1241173660.7536469,
+   "yahoo_market_cap": 7059728896,
+   "ratio": 0.17581038578646957,
+   "in_band": false
+  }
+ ],
+ "seconds": 521
+}

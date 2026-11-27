@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 09:50 UTC — pilote local (Sonnet) : D41 et F24 en ligne, file complétée (D42, D43)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:42 UTC. Aucun ticket `arbitrage`.
+- **Constaté** : `#595` et `front#165` fusionnées ; `#594`, contenue dans `#595`, fermée sans fusion.
+- **Vérifié au MCP** : `portfolio_historical_stress` en `v2`, « somme INCOMPLÈTE ». F24 à `LIVRÉ`.
+- **Aucune ligne `PRÊT`** : deux défauts mesurés sur `ticker_insiders('TTAN')` et mis en file.
+- **D42** : 16 ventes à 0 action et 0 $. **D43** : 6 ventes (6,0 M$) sous deux noms, cause non vérifiée.
+- **Vu, hors file** : dividende `RIO` détaché le 2026-08-14 (1,14 $ brut) sans saisie correspondante.
+- **Suite** : D42-0 (Form 4 à la SEC, critères poussés avant lecture).
+
 ## 2026-11-27 09:26 UTC — pilote local (Sonnet) : la CI repart, `#595` et `front#165` vertes
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:13 UTC. Aucun ticket `arbitrage`.

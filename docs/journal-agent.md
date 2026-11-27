@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 21:15 UTC — pilote local (Opus) : D54-0, la cause de la courbe arrêtée au 25/11
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:36 UTC, rafraîchi à 20:54. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **Mesuré** : `portfolio_history` sert `to` 25/11 (191 séances) à 19:36 UTC, puis **27/11 (193)** à 21:01 UTC, première lecture après la rotation de clé de 16:00 New York — sans aucun changement de code. Cause : la série lue après la rotation du 26 a été servie 24 h sans la clôture européenne du 26, et New York fermé ne portait pas la date.
+- **Non reproduit** : le contenu de cet instantané. Sonde du poste, 68 lectures de 19:39 à 20:59 UTC : 0 `NaN`.
+- **PR** : Phase 0 seule (`docs/phase0/courbe-derniere-seance.md`, sonde rejouable et ses deux tests). Rien dans `app/`.
+- **Suite** : D54-1 est `BLOQUÉ` jusqu'à une séance XETRA (la sonde doit voir ce que Yahoo sert en séance avant qu'un TTL court soit sûr). Plus aucune ligne `PRÊT` : compléter la file.
+
 ## 2026-11-27 19:30 UTC — pilote local (Sonnet) : F27 notée livrée, D53 vérifiée, file complétée avec D54
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:20 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

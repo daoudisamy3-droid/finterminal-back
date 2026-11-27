@@ -1,0 +1,1544 @@
+{
+ "jeu": "2025q4",
+ "regle": "d47-1",
+ "fenetre_depots": [
+  "2025-10-01",
+  "2025-12-31"
+ ],
+ "achats_P": 5447,
+ "lignes_ecartees": 70,
+ "montant_ecarte": "325000094775476.010",
+ "valeur_totale_avant": "12979987411.7230",
+ "valeur_totale_apres": "12885211935.7130",
+ "emetteurs_avant": 1119,
+ "emetteurs_apres": 1110,
+ "emetteurs_disparus": [
+  {
+   "issuer_cik": 40417,
+   "symbol": "GAM",
+   "avant": {
+    "valeur": "2618777.080",
+    "acheteurs": 3,
+    "achats": 22
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 791908,
+   "symbol": "XOMA",
+   "avant": {
+    "valeur": "2505000.000",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 794685,
+   "symbol": "GAB.Q",
+   "avant": {
+    "valeur": "6675000.00",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 936528,
+   "symbol": "WAFD",
+   "avant": {
+    "valeur": "100200.000",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1050446,
+   "symbol": "MSTR",
+   "avant": {
+    "valeur": "2421219.000",
+    "acheteurs": 2,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1077428,
+   "symbol": "TCBI",
+   "avant": {
+    "valeur": "413650.000",
+    "acheteurs": 1,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1703644,
+   "symbol": "GPMT",
+   "avant": {
+    "valeur": "314181.040",
+    "acheteurs": 1,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1805521,
+   "symbol": "FFAI",
+   "avant": {
+    "valeur": "100.00",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1818643,
+   "symbol": "PHXE.P",
+   "avant": {
+    "valeur": "410000.00",
+    "acheteurs": 9,
+    "achats": 9
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  }
+ ],
+ "P1_libelles_ecartes": [
+  {
+   "libelle": "4.60% Series BBB Senior Unsecured Notes Due October 15, 2030",
+   "lignes": 1,
+   "montant": "225000000000000.00",
+   "emetteurs": [
+    "KYN"
+   ],
+   "exemple": {
+    "depot": "0000905148-25-003613",
+    "titres": "15000000.0",
+    "prix": "15000000.0",
+    "notes_du_depot": [
+     "F4: This price reflects the aggregate principal amount of the 4.60% Series BBB Senior Unsecured Notes Due October 15, 2030 purchased.",
+     "F3: The Reporting Person disclaims beneficial ownership of the securities reported herein, except to the extent of its pecuniary interest therein, and this report shall not be deemed an admission that the Reporting Person is the beneficial owner of such securities for purposes of Section 16 of the Securities Exchange Act of 1934, as amended, or for any other purpose.",
+     "F2: These securities are held directly by a client for whom the Reporting Person serves as investment manager.",
+     "F1: This price reflects the aggregate principal amount of the 4.43% Series AAA Senior Unsecured Notes Due October 16, 2028 purchased."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "4.43% Series AAA Senior Unsecured Notes Due October 16, 2028",
+   "lignes": 1,
+   "montant": "100000000000000.00",
+   "emetteurs": [
+    "KYN"
+   ],
+   "exemple": {
+    "depot": "0000905148-25-003613",
+    "titres": "10000000.0",
+    "prix": "10000000.0",
+    "notes_du_depot": [
+     "F4: This price reflects the aggregate principal amount of the 4.60% Series BBB Senior Unsecured Notes Due October 15, 2030 purchased.",
+     "F3: The Reporting Person disclaims beneficial ownership of the securities reported herein, except to the extent of its pecuniary interest therein, and this report shall not be deemed an admission that the Reporting Person is the beneficial owner of such securities for purposes of Section 16 of the Securities Exchange Act of 1934, as amended, or for any other purpose.",
+     "F2: These securities are held directly by a client for whom the Reporting Person serves as investment manager.",
+     "F1: This price reflects the aggregate principal amount of the 4.43% Series AAA Senior Unsecured Notes Due October 16, 2028 purchased."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series M Cumulative Preferred Shares",
+   "lignes": 4,
+   "montant": "58185000.00",
+   "emetteurs": [
+    "GDV.M"
+   ],
+   "exemple": {
+    "depot": "0001185533-25-000018",
+    "titres": "3000000.0",
+    "prix": "10.0",
+    "notes_du_depot": [
+     "F1: The shares reported reflect the total shares owned by Associated Capital Group, Inc. (ACG).  Mario J. Gabelli is the Executive Chair and controlling shareholder of ACG.  Mr. Gabelli has less than a 100% interest in ACG and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest.",
+     "F2: The shares reported reflect the total shares owned by GAMCO Investors, Inc. (GAMCO).  Mario J. Gabelli is the Chairman, Chief Executive Officer, and controlling shareholder of GAMCO.  Mr. Gabelli has less than a 100% interest in GAMCO and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest.",
+     "F3: The shares reported reflect the total shares owned by GGCP, Inc. (GGCP).  Mario J. Gabelli is the Chief Executive Officer, a director, and the controlling shareholder of GGCP.   Mr. Gabelli has less than a 100% interest in GGCP and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest.",
+     "F4: The shares reported reflect the total shares owned by GPJ Retirement Partners, LLC, a limited liability company.  Mr. Gabelli has less than a 100% interest in the entity and disclaims beneficial ownership of the shares held by this entity which are in excess of his indirect pecuniary interest."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series G Cumulative Preferred Shares",
+   "lignes": 2,
+   "montant": "19324000.000",
+   "emetteurs": [
+    "GRX.G"
+   ],
+   "exemple": {
+    "depot": "0001185533-25-000016",
+    "titres": "100000.0",
+    "prix": "10.0",
+    "notes_du_depot": [
+     "F3: The shares reported reflect the total shares owned by Associated Capital Group, Inc. (AC).  Mario J. Gabelli is the Executive Chair and controlling shareholder of AC.  Mr. Gabelli has less than a 100% interest in AC and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest.",
+     "F2: Shares were surrendered in accordance with Right to Put to the Fund up to 100% of Outstanding Series G Cumulative Preferred Shares.",
+     "F1: The shares reported reflect the total shares owned by GAMCO Investors, Inc. (GAMCO).  Mario J. Gabelli is the Chairman, Chief Executive Officer, and controlling shareholder of GAMCO.  Mr. Gabelli has less than a 100% interest in GAMCO and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series Q Cumulative Preferred Shares",
+   "lignes": 2,
+   "montant": "6675000.00",
+   "emetteurs": [
+    "GAB.Q"
+   ],
+   "exemple": {
+    "depot": "0001185533-25-000017",
+    "titres": "167500.0",
+    "prix": "10.0",
+    "notes_du_depot": [
+     "F1: The shares reported reflect the total shares owned by GAMCO Investors, Inc. (GAMCO).  Mario J. Gabelli is the Chairman, Chief Executive Officer, controlling shareholder of GAMCO and Chief Investment Officer of Value Portfolios of Gabelli Funds, LLC (the Adviser).  Mr. Gabelli has less than a 100% interest in GAMCO and disclaims beneficial ownership of the shares held by it which are in excess of his indirect pecuniary interest."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "5.95% Preferred Stock",
+   "lignes": 22,
+   "montant": "2618777.080",
+   "emetteurs": [
+    "GAM"
+   ],
+   "exemple": {
+    "depot": "0000040417-25-000063",
+    "titres": "16608.0",
+    "prix": "25.0",
+    "notes_du_depot": [
+     "F1: Mr. Priest has dispositive power but disclaims any beneficial interest in these shares.",
+     "F2: By Issuer's Employees' Thrift Plan Trust. The undersigned disclaims any beneficial interest in these shares."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Depositary Shares - 8.375% B Cumulative Stock",
+   "lignes": 1,
+   "montant": "2505000.000",
+   "emetteurs": [
+    "XOMA"
+   ],
+   "exemple": {
+    "depot": "0001214659-25-017720",
+    "titres": "100000.0",
+    "prix": "25.05",
+    "notes_du_depot": []
+   },
+   "clauses": [
+    "b"
+   ]
+  },
+  {
+   "libelle": "Series A Perpetual Stretch Preferred Stock",
+   "lignes": 3,
+   "montant": "2421219.000",
+   "emetteurs": [
+    "MSTR"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-297328",
+    "titres": "1100.0",
+    "prix": "95.28",
+    "notes_du_depot": []
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Variable Rate Series A Perpetual Preferred Stock",
+   "lignes": 1,
+   "montant": "1250000.00",
+   "emetteurs": [
+    "ASST"
+   ],
+   "exemple": {
+    "depot": "0000950103-25-014486",
+    "titres": "15625.0",
+    "prix": "80.0",
+    "notes_du_depot": [
+     "F1: Represents shares purchased in connection with the underwritten public offering of Variable Rate Series A Perpetual Preferred Stock, $0.001 par value per share, of the Issuer (the \"SATA Stock\"). The shares of SATA Stock were purchased at the public offering price of $80.00 per share."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Depositary Shares for Series B Preferred Stock",
+   "lignes": 3,
+   "montant": "413650.000",
+   "emetteurs": [
+    "TCBI"
+   ],
+   "exemple": {
+    "depot": "0000900764-25-000007",
+    "titres": "5000.0",
+    "prix": "20.83",
+    "notes_du_depot": [
+     "F4: The Stallings Foundation is a charitable foundation of which Mr. Stallings is an officer.",
+     "F2: The stated price represents the average based on prices ranging from $20.78 to $20.88. Upon request from the SEC staff, the issuer, or a security holder of the issuer, full information regarding the number of shares purchased or sold at each separate price will be provided.",
+     "F3: SCG Ventures LP is owned by the RWS Investment Trust (49.5%), the LES Investment Trust (49.5%) and Stallings Management LLC (1%), its general partner. Stallings Management LLC is owned by Mr. and Mrs. Stallings (100%).",
+     "F1: Each Depositary Share represents a 1/40th interest in a share of the issuer's 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock, Series B, par value $.01 per share."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series A Cumulative Redeemable Preferred Shares",
+   "lignes": 9,
+   "montant": "410000.00",
+   "emetteurs": [
+    "PHXE.P"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-226769",
+    "titres": "500.0",
+    "prix": "20.0",
+    "notes_du_depot": []
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "7.00% Series A Preferred Stock",
+   "lignes": 3,
+   "montant": "314181.040",
+   "emetteurs": [
+    "GPMT"
+   ],
+   "exemple": {
+    "depot": "0001779867-25-000004",
+    "titres": "3500.0",
+    "prix": "19.3",
+    "notes_du_depot": [
+     "F4: Per share price reflects the weighted average price paid. The shares were purchased in multiple transactions at prices ranging from $19.32 to $19.45. The reporting person undertakes to provide, upon request, full information regarding the shares purchased in such transactions.",
+     "F1: Per share price reflects the weighted average price paid. The shares were purchased in multiple transactions at prices ranging from $19.30 to $19.31. The reporting person undertakes to provide, upon request, full information regarding the shares purchased in such transactions.",
+     "F2: The Reporting Person is a Managing Member of Soaring Eagle LLC's investment advisor.",
+     "F5: The Reporting Person is a Managing Member of JPL Opportunity Fund LP's manager.",
+     "F3: Per share price reflects the weighted average price paid. The shares were purchased in multiple transactions at prices ranging from $19.285 to $19.3099. The reporting person undertakes to provide, upon request, full information regarding the shares purchased in such transactions."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Depositary Shares",
+   "lignes": 1,
+   "montant": "300000.00",
+   "emetteurs": [
+    "FCNCA"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-284842",
+    "titres": "300.0",
+    "prix": "1000.0",
+    "notes_du_depot": [
+     "F1: Each Depositary Share represents a 1/100th interest in a share of the Issuer's 7% Non-Cumulative Perpetual Preferred Stock, Series D.",
+     "F4: On September 8, 2025, 1,240 shares of Class A Common Stock were distributed from the Alemany August 2024 GRAT #1 (the \"GRAT,\" of which she serves as trustee) to the reporting person, and on September 10, 2025, 5 shares of Class A Common Stock were distributed from the GRAT to the reporting person. The remaining 1,325 shares held by the GRAT continue to be reported in this Form 4 as indirectly owned.",
+     "F5: On September 15, 2025, the reporting person contributed 4,716 shares of Class A Common Stock held directly by her to a new grantor retained annuity trust (the \"Alemany September 2025 GRAT #1,\" of which she serves as trustee), which shares continue to be reported in this Form 4 as indirectly owned.",
+     "F2: On August 7, 2024, the reporting person contributed 2,570 shares of Class A Common Stock held directly by her to a new grantor retained annuity trust (the \"Alemany August 2024 GRAT #1,\" of which she serves as trustee), which shares continued to be reported as indirectly owned.",
+     "F3: On June 6, 2025, 1,690 shares of Class A Common Stock were distributed from the Alemany March 2024 GRAT #1 (the \"GRAT,\" of which she serves as trustee) to the reporting person and the remaining 2,295 shares held by the GRAT continue to be reported in this Form 4 as indirectly owned."
+    ]
+   },
+   "clauses": [
+    "b"
+   ]
+  },
+  {
+   "libelle": "Series G Perpetual Preferred Shares",
+   "lignes": 3,
+   "montant": "114790.000",
+   "emetteurs": [
+    "AMH"
+   ],
+   "exemple": {
+    "depot": "0001227454-25-000005",
+    "titres": "2000.0",
+    "prix": "22.93",
+    "notes_du_depot": [
+     "F2: Represents weighted average price. The price ranged from $22.91 to $22.94. The reporting person will provide the issuer, any security holder of issuer or the Securities Exchange Commission, upon request, full information regarding the number of shares purchased at each price",
+     "F1: Represents weighted average price. The price ranged from $22.95 to $23.11. The reporting person will provide the issuer, any security holder of issuer or the Securities Exchange Commission, upon request, full information regarding the number of shares purchased at each price"
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Depositary Shares of Series A Preferred Stock",
+   "lignes": 2,
+   "montant": "100200.000",
+   "emetteurs": [
+    "WAFD"
+   ],
+   "exemple": {
+    "depot": "0001200836-25-000011",
+    "titres": "3000.0",
+    "prix": "16.85",
+    "notes_du_depot": [
+     "F2: Includes 123,823 stock units awarded pursuant to a Supplemental Executive Retirement Plan (\"SERP\") for the benefit of the reporting person.",
+     "F1: Each Depositary Share represents a 1/40th interest in a share of 4.875% Fixed Rate Series A Non-Cumulative Perpetual Preferred Stock, (\"Series A Preferred Stock\")."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series D Preferred Stock",
+   "lignes": 7,
+   "montant": "67891.500",
+   "emetteurs": [
+    "BFS"
+   ],
+   "exemple": {
+    "depot": "0001849267-25-000003",
+    "titres": "300.0",
+    "prix": "20.55",
+    "notes_du_depot": [
+     "F1: The options vest 25% per year over four years from the date of grant."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Depositary Shares, 1/40 interest in Series B Preferred Stock",
+   "lignes": 2,
+   "montant": "60134.000",
+   "emetteurs": [
+    "BUSE"
+   ],
+   "exemple": {
+    "depot": "0001776678-25-000012",
+    "titres": "1000.0",
+    "prix": "25.52",
+    "notes_du_depot": [
+     "F3: The price reported above reflects the weighted average purchase price.  The purchase was executed in multiple trades at prices ranging from $25.51 to $25.52 inclusive.  The reporting person undertakes to provide the issuer, any security holder of the issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the shares purchased at each separate price within the range set forth in this footnote (3) to this Form 4.",
+     "F1: The reporting person disclaims beneficial ownership of these securities, and this report shall not be deemed an admission that the reporting person is the beneficial owner of the securities for purposes of Section 16 or for any other purpose.",
+     "F2: Each Depositary Share represents a 1/40th interest in a share of the issuer's 8.25% Fixed Rate Non-Cumulative Perpetual Preferred Stock, Series B, par value $0.001 per share."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Preferred Stock - Series D",
+   "lignes": 1,
+   "montant": "14780.000",
+   "emetteurs": [
+    "PPTINC"
+   ],
+   "exemple": {
+    "depot": "0001437749-25-038905",
+    "titres": "1000.0",
+    "prix": "14.78",
+    "notes_du_depot": []
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "13% Series D Cumulative Redeemable Perpetual Preferred Stock",
+   "lignes": 1,
+   "montant": "753.390",
+   "emetteurs": [
+    "GPUS"
+   ],
+   "exemple": {
+    "depot": "0001214659-25-018630",
+    "titres": "33.0",
+    "prix": "22.83",
+    "notes_du_depot": [
+     "F2: The common stock was purchased by the reporting person in open market transactions on the transaction date, with a volume weighted average purchase price of $0.2140. The range of purchase prices on the transaction date was $0.2131 to $0.2148 per share. The reporting person undertakes to provide, upon request by the SEC staff, the issuer, or a security holder of the issuer, full information regarding the number of shares purchased at each price.",
+     "F1: The common stock was purchased by the reporting person in open market transactions on the transaction date, with a volume weighted average purchase price of $0.225. The range of purchase prices on the transaction date was $0.2248 to $0.2252 per share. The reporting person undertakes to provide, upon request by the SEC staff, the issuer, or a security holder of the issuer, full information regarding the number of shares purchased at each price.",
+     "F3: The common stock was purchased by the reporting person in open market transactions on the transaction date, with a volume weighted average purchase price of $0.2027. The range of purchase prices on the transaction date was $0.1988 to $0.2099 per share. The reporting person undertakes to provide, upon request by the SEC staff, the issuer, or a security holder of the issuer, full information regarding the number of shares purchased at each price.",
+     "F4: Milton C. Ault, III, is the Chief Executive Officer of Ault & Company, Inc. (\"Ault & Co.\") and is deemed to beneficially own the shares held by Ault & Co."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  },
+  {
+   "libelle": "Series A Preferred Stock, par value $0.0001 per share",
+   "lignes": 1,
+   "montant": "100.00",
+   "emetteurs": [
+    "FFAI"
+   ],
+   "exemple": {
+    "depot": "0001213900-25-126059",
+    "titres": "1.0",
+    "prix": "100.0",
+    "notes_du_depot": [
+     "F2: On December 22, 2025, the Reporting Person purchased one (1) share of Series A Preferred Stock, par value $0.0001 per share (the \"Preferred Stock\") of the Issuer from the Issuer for cash consideration of $100.00. The Preferred Stock has the rights, preferences, privileges and restrictions set forth in the Certificate of Designation of Preferences, Rights and Limitations of Series A Preferred Stock filed by the Issuer with the Secretary of State of the State of Delaware (the \"Series A COD\").",
+     "F1: On September 19, 2025, Faraday Future Intelligent Electric Inc. (the \"Issuer\") automatically redeemed, pursuant to the terms of the Certificate of Designation of Preferences, Rights and Limitations of Series A Preferred Stock, one (1) share of Series A Preferred Stock, par value $0.0001 per share of the Issuer after the conclusion of the Issuer's Special Meeting of Stockholders held on September 19, 2025."
+    ]
+   },
+   "clauses": [
+    "a"
+   ]
+  }
+ ],
+ "P2_libelles_gardes_a_relire": [
+  {
+   "libelle": "Units of Limited Liability Company Interests $10.00 per Unit",
+   "lignes": 12,
+   "montant": "266620920.00",
+   "emetteurs": [
+    "0001925531",
+    "0001976719"
+   ],
+   "exemple": {
+    "depot": "0001580642-25-007868",
+    "titres": "3329140.0",
+    "prix": "10.0",
+    "notes_du_depot": [
+     "F1: On December 15, 2025, the Issuer delivered a capital drawdown notice and upon delivery of such notice, each Reporting Person became obligated to purchase LLC Interests, which purchase is expected to close on or about December 30, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Limited Liability Company Units",
+   "lignes": 2,
+   "montant": "71990760.5672",
+   "emetteurs": [
+    "0002020354"
+   ],
+   "exemple": {
+    "depot": "0001140361-25-046821",
+    "titres": "1541025.52",
+    "prix": "17.52",
+    "notes_du_depot": [
+     "F2: West Bay Holding LLC is the direct holder of the securities reflected in this Form 4.  Qatar Investment Authority is the ultimate parent of West Bay Holding LLC.",
+     "F1: On December 23, 2025, West Bay Holding LLC purchased Limited Liability Company Units in an aggregate amount equal to $27,000,000 at $17.5208 per Unit."
+    ]
+   }
+  },
+  {
+   "libelle": "Class I Shares",
+   "lignes": 10,
+   "montant": "36122255.5709",
+   "emetteurs": [
+    "0002066799",
+    "ALTIX",
+    "CCLFX",
+    "LNPIX",
+    "MONIX"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-121098",
+    "titres": "777669.77",
+    "prix": "10.63",
+    "notes_du_depot": [
+     "F1: Shares held by the Nesbitt Family Trust of 1995, BN 2021 Trust, JN 2021 Trust, JN and BN 2023 Trust, and The Terry/Anne Trust, which are trusts for the benefit of Mr. Nesbitt's family. Mr. Nesbitt disclaims beneficial ownership of such shares. This report shall not be deemed an admission that he is the beneficial owner of such shares for purposes of Section 16 of the Securities Exchange Act of 1934 or for any other purpose."
+    ]
+   }
+  },
+  {
+   "libelle": "Class I Shares of Beneficial Interest",
+   "lignes": 5,
+   "montant": "23825000.2392",
+   "emetteurs": [
+    "0002052250",
+    "PAYIX",
+    "STRUX"
+   ],
+   "exemple": {
+    "depot": "0001493152-25-025755",
+    "titres": "1949317.74",
+    "prix": "10.26",
+    "notes_du_depot": [
+     "F3: The securities are held of record by GoldenVest LLC. Steven A. Tananbaum is the managing member of GoldenVest LLC and therefore may be deemed to share beneficial ownership of the securities held of record by GoldenVest LLC. Steven A. Tananbaum disclaims any such beneficial ownership except to the extent of his pecuniary interest therein, if any.",
+     "F2: These securities are held by accounts managed by GoldenTree Asset Management LP. GoldenTree Asset Management LLC (the \"General Partner\") is the general partner of GoldenTree Asset Management LP. Steven A. Tananbaum is the managing member of the General Partner. Accordingly, each of the foregoing entities and Steven A. Tananbaum may be deemed to share beneficial ownership of the securities reported herein. Each of them disclaims any such beneficial ownership except to the extent of their pecuniary interest therein, if any.",
+     "F1: Includes 16,139.61 shares acquired by an account managed by GoldenTree Asset Management LP since the filing of its last Form 4 pursuant to the Issuer's dividend reinvestment plan."
+    ]
+   }
+  },
+  {
+   "libelle": "Registered Shares",
+   "lignes": 3,
+   "montant": "18090000.000",
+   "emetteurs": [
+    "RIG"
+   ],
+   "exemple": {
+    "depot": "0001737912-25-000008",
+    "titres": "1500000.0",
+    "prix": "4.02",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Limited liability company interests, par value $0.001",
+   "lignes": 2,
+   "montant": "10339679.1011",
+   "emetteurs": [
+    "0002033362"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-329143",
+    "titres": "403363.41",
+    "prix": "24.89",
+    "notes_du_depot": [
+     "F6: Information with respect to each of the reporting persons is given solely by such Reporting Person, and no Reporting Person has responsibility for the accuracy or completeness of information supplied by another Reporting Person. Each of the reporting persons (other than the direct holder of securities to the extent of its direct ownership), disclaims beneficial ownership of the securities reported herein, except to the extent of such reporting person's pecuniary interest therein, and, pursuant to Rule 16a-1(a)(4) under the Securities Exchange Act of 1934,",
+     "F7: (Continued from footnote 6) each of the reporting persons (other than the direct holder of securities to the extent of its direct ownership) states that the inclusion of these securities in this report shall not be deemed an admission of beneficial ownership of all of the reported securities for purposes of Section 16 or for any other purpose.",
+     "F4: Audax Private Credit Business, LP is the direct holder of the LLC Interests.",
+     "F1: On November 24, 2025, Audax Private Credit Fund, LLC (the \"Issuer\") determined that Audax Institutional Feeder, LP purchased 403,363.41 limited liability company interests, par value $0.001 (the \"LLC Interests\") effective as of November 3, 2025, upon the Issuer's determination of its net asset value as of October 31, 2025.",
+     "F2: On November 24, 2025, the Issuer determined that Audax Private Credit Business, LP purchased 12,051.58 LLC Interests effective as of November 3, 2025, upon the Issuer's determination of its net asset value as of October 31, 2025.",
+     "F3: Audax Institutional Feeder, LP is the direct holder of the LLC Interests."
+    ]
+   }
+  },
+  {
+   "libelle": "Trust Certificates",
+   "lignes": 3,
+   "montant": "8460728.720",
+   "emetteurs": [
+    "0001837671"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-248792",
+    "titres": "200000.0",
+    "prix": "12.15",
+    "notes_du_depot": [
+     "F1: Silver Point Capital, L.P. (\"Silver Point\") or its wholly owned subsidiaries are the investment managers of Silver Point Capital Fund, L.P., Silver Point Capital Offshore Master Fund, L.P., Silver Point Distressed Opportunities Fund, L.P., and Silver Point Distressed Opportunity Institutional Partners, L.P. (the \"Funds\") and, by reason of such status, may be deemed to be the beneficial owner of all the reported securities held by the Funds. Silver Point Capital Management, LLC (\"Management\") is the general partner of Silver Point and as a result may be deemed to be the beneficial owner of all securities held by the Funds. Messrs. Edward A. Mule and Robert J. O'Shea are each members of Management and as a result may be deemed to be the beneficial owner of all of the securities held by the Funds. Messrs. Mule and O'Shea disclaim beneficial ownership of the reported securities held by Funds except to the extent of their pecuniary interests."
+    ]
+   }
+  },
+  {
+   "libelle": "Class A Shares",
+   "lignes": 11,
+   "montant": "7142132.900",
+   "emetteurs": [
+    "OWL"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-306958",
+    "titres": "33670.0",
+    "prix": "14.87",
+    "notes_du_depot": [
+     "F1: The price reported in Column 4 is a weighted average price. These shares were bought in multiple transactions at prices ranging from $14.775 to $14.90. The reporting person undertakes to provide the Issuer, any security holder of the Issuer, or the staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares purchased at each separate price within the ranges set forth in this footnote.",
+     "F2: The reported transaction represents open market purchases of the Issuer's Class A common stock by the Alan Kirshenbaum Revocable Trust."
+    ]
+   }
+  },
+  {
+   "libelle": "Units",
+   "lignes": 3,
+   "montant": "2910750.000",
+   "emetteurs": [
+    "0001109448"
+   ],
+   "exemple": {
+    "depot": "0001628280-25-047809",
+    "titres": "50000.0",
+    "prix": "38.81",
+    "notes_du_depot": [
+     "F6: Prior to the transactions contemplated in this Form 4, as of October 29, 2025, the Reporting Person's affiliates beneficially owned AB Units as follows: Alpha Units Holdings, LLC beneficially owned directly 75,851,289 AB Units, and Alpha Units Holding II, LLC beneficially owned directly 41,934,582 AB Units. For more information on the Reporting Person's affiliates' holdings of AB Units, see their separate Form 4 filings with respect to AB Units.",
+     "F5: On October 30, 2025, EQH purchased 50,000 AB Units in a privately-negotiated transaction.",
+     "F2: On October 30, 2025, Equitable Holdings Inc. (\"EQH\") purchased 10,000 AB Units in a privately-negotiated transaction.",
+     "F3: Prior to the transactions contemplated in this Form 4, as of October 29, 2025, the Reporting Person beneficially owned directly 81,445,154 AB Units. For more information on the Reporting Person and its direct holdings of AB Units, see its prior Form 4 filings with respect to AB Units.",
+     "F1: Units Representing Assignments of Beneficial Ownership of Limited Partnership Interests (\"AB Units\") in AllianceBernstein L.P. (\"AB\").",
+     "F4: On October 30, 2025, EQH purchased 15,000 AB Units in a privately-negotiated transaction."
+    ]
+   }
+  },
+  {
+   "libelle": "Class Z Shares",
+   "lignes": 4,
+   "montant": "2325000.1860",
+   "emetteurs": [
+    "0001788420"
+   ],
+   "exemple": {
+    "depot": "0001797834-25-000008",
+    "titres": "8305.48",
+    "prix": "98.73",
+    "notes_du_depot": [
+     "F4: Includes 143.244 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from November 20, 2025 through the date of this report.",
+     "F2: Mr. Earl disclaims beneficial ownership of Shares held by RWE Investments LLC, Earls Gate Investments LLC, and Earls Gate Investments II, LLC, except to the extent of his pecuniary interest therein.",
+     "F3: Includes 74.813 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from November 20, 2025 through the date of this report.",
+     "F1: Subscription of the Shares was dated December 1, 2025, with NAV per share pricing as of December 1, 2025, which was finalized on December 16, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Class I Limited Partnership Units",
+   "lignes": 4,
+   "montant": "1292825.8215",
+   "emetteurs": [
+    "0001930054",
+    "0002030772"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-250028",
+    "titres": "9416.87",
+    "prix": "26.55",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Farmers National Banc Corp",
+   "lignes": 2,
+   "montant": "1022675.670",
+   "emetteurs": [
+    "FMNB"
+   ],
+   "exemple": {
+    "depot": "0001437749-25-032370",
+    "titres": "1833.0",
+    "prix": "12.99",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Limited Liability Company Interests",
+   "lignes": 12,
+   "montant": "747193.8358",
+   "emetteurs": [
+    "0001169578",
+    "0001169580",
+    "0001169583",
+    "0001979306"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-124895",
+    "titres": "3887.34",
+    "prix": "15.4",
+    "notes_du_depot": [
+     "F2: Shares held indirectly through Gulf BLVD, LLC, where Mr. Otting has sole voting and dispositive control.",
+     "F1: The amount of securities beneficially owned following the reported transaction reflects a prior transfer of shares to the reporting person's former spouse as separate property."
+    ]
+   }
+  },
+  {
+   "libelle": "Class I shares of limited liability company interests",
+   "lignes": 2,
+   "montant": "600226.8876",
+   "emetteurs": [
+    "ASPJX"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-302188",
+    "titres": "28366.11",
+    "prix": "10.58",
+    "notes_du_depot": [
+     "F1: All future Section 16 filings for Francis Michael Porcelli will be made under CIK 0001319575.",
+     "F2: On November 3, 2025, the Reporting Person subscribed for a $300,000 interest in the Issuer. On November 26, 2025, the Issuer determined the purchase price per Class I share and fixed the number of Class I shares acquired in respect of the Reporting Person's prior subscription."
+    ]
+   }
+  },
+  {
+   "libelle": "Class E Shares",
+   "lignes": 5,
+   "montant": "596400.2528",
+   "emetteurs": [
+    "0002059924"
+   ],
+   "exemple": {
+    "depot": "0001213900-25-119268",
+    "titres": "619.9",
+    "prix": "25.0",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Class S Limited Partnership Units",
+   "lignes": 1,
+   "montant": "499937.8932",
+   "emetteurs": [
+    "0001953940"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-227048",
+    "titres": "15916.52",
+    "prix": "31.41",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Shares Of Beneficial Interest",
+   "lignes": 1,
+   "montant": "453383.940",
+   "emetteurs": [
+    "UHT"
+   ],
+   "exemple": {
+    "depot": "0000798783-25-000005",
+    "titres": "12247.0",
+    "prix": "37.02",
+    "notes_du_depot": [
+     "F2: Mr. Miller disclaims beneficial ownership of these securities, and this report shall not be deemed an admission that Mr. Miller is the beneficial owner of these securities for purposes of Section 16 or for any other purpose.",
+     "F1: All shares were purchased at the same price of $37.0217."
+    ]
+   }
+  },
+  {
+   "libelle": "Membership Units",
+   "lignes": 3,
+   "montant": "305000.00",
+   "emetteurs": [
+    "GGROU"
+   ],
+   "exemple": {
+    "depot": "0000914190-25-000007",
+    "titres": "45000.0",
+    "prix": "5.0",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Shares of Beneficial Interest",
+   "lignes": 4,
+   "montant": "219380.0144",
+   "emetteurs": [
+    "0002063706",
+    "USA"
+   ],
+   "exemple": {
+    "depot": "0001212780-25-000008",
+    "titres": "1600.0",
+    "prix": "6.3",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "CBRE GLOBAL REAL ESTATE INCOME FUND",
+   "lignes": 3,
+   "montant": "216861.390",
+   "emetteurs": [
+    "IGR"
+   ],
+   "exemple": {
+    "depot": "0001033984-25-000021",
+    "titres": "46500.0",
+    "prix": "4.32",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Reaves Utility Income Fund",
+   "lignes": 2,
+   "montant": "204120.00",
+   "emetteurs": [
+    "UTG"
+   ],
+   "exemple": {
+    "depot": "0001717520-25-000003",
+    "titres": "2700.0",
+    "prix": "37.8",
+    "notes_du_depot": [
+     "F1: Reaves Utility Income Fund cash reinvestment."
+    ]
+   }
+  },
+  {
+   "libelle": "PGIM Credit Income Fund - Class Z Shares",
+   "lignes": 3,
+   "montant": "151000.1414",
+   "emetteurs": [
+    "0001989582",
+    "PGIWX"
+   ],
+   "exemple": {
+    "depot": "0001922175-25-000002",
+    "titres": "2538.28",
+    "prix": "24.82",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "PGIM Private Real Estate Fund, Inc. - Class I Shares",
+   "lignes": 3,
+   "montant": "151000.0744",
+   "emetteurs": [
+    "PPRUX"
+   ],
+   "exemple": {
+    "depot": "0001922583-25-000004",
+    "titres": "823.18",
+    "prix": "30.37",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "First Financial Corp Stock",
+   "lignes": 3,
+   "montant": "130019.910",
+   "emetteurs": [
+    "THFF"
+   ],
+   "exemple": {
+    "depot": "0001899752-25-000005",
+    "titres": "28.0",
+    "prix": "60.23",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "ADSs",
+   "lignes": 1,
+   "montant": "128640.480",
+   "emetteurs": [
+    "QNRX"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-099782",
+    "titres": "15152.0",
+    "prix": "8.49",
+    "notes_du_depot": [
+     "F1: Ordinary Shares are represented by American Depositary Shares (\"ADSs\"). Each ADS represents thirty-five (35) ordinary shares of the Issuer.",
+     "F2: Each ADS purchased together with a Series H Warrant, a Series I Warrant, a Series J Warrant and a Series K Warrant to purchase one ADS in the Issuer's private placement which closed on October 14, 2025, at a combined price of $8.49. The Series H Warrants, Series I Warrants, Series J Warrants and Series K Warrants are collectively referred to as the \"Warrants.\"",
+     "F3: The Warrants were exercisable immediately upon issuance, subject to a beneficial ownership cap.",
+     "F7: The Series K Warrants will expire on the earlier of (i) five (5) years from the Closing Date or (ii) 30 days after the public announcement of the Company's sale of a Priority Review Voucher (PRV).",
+     "F5: The Series I Warrants will expire as follows: (i) 50% of the Series I Warrants will expire on the earlier of (A) five (5) years from the Closing Date or (B) 30 days after the Company's public announcement that the primary endpoint has been met in the monotherapy pivotal trial of QRX003 for the treatment of Netherton Syndrome, and (ii) 50% of the Series I Warrants will expire on the earlier of (A) five (5) years from the Closing Date or (B) 30 days after the Company's public announcement that the primary endpoint has been met in the adjuvant pivotal trial of QRX003 for the treatment of Netherton Syndrome.",
+     "F6: The Series J Warrants will expire on the earlier of (i) five (5) years from the Closing Date or (ii) 30 days after the public announcement of the receipt of either accelerated or traditional approval by the FDA of QRX003 for the treatment of Netherton Syndrome."
+    ]
+   }
+  },
+  {
+   "libelle": "CommonStock",
+   "lignes": 1,
+   "montant": "119600.000",
+   "emetteurs": [
+    "NTHI"
+   ],
+   "exemple": {
+    "depot": "0001213900-25-114323",
+    "titres": "20000.0",
+    "prix": "5.98",
+    "notes_du_depot": [
+     "F3: Such shares are held by KIG LLC of which Reporting Person's spouse is the sole member. Reporting Person disclaims beneficial ownership of such shares except to the extent of his pecuniary interest, if any, therein.",
+     "F2: Such shares represent only Reporting Person's proportionate interest in HCWG LLC.",
+     "F1: Includes 275,000 shares held by certain members of Reporting Person's immediate family of which Reporting Person disclaims beneficial ownership, except to the extent of his pecuniary interest, if any, therein.",
+     "F4: Reporting Person is the sole member and manager of AFH Holding & Advisory, LLC."
+    ]
+   }
+  },
+  {
+   "libelle": "Class S units of beneficial interest",
+   "lignes": 1,
+   "montant": "100000.0512",
+   "emetteurs": [
+    "PBLSX"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-290748",
+    "titres": "9765.63",
+    "prix": "10.24",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Peoples Financial Corp/MS/",
+   "lignes": 1,
+   "montant": "60900.00",
+   "emetteurs": [
+    "PFBX"
+   ],
+   "exemple": {
+    "depot": "0001853565-25-000007",
+    "titres": "3000.0",
+    "prix": "20.3",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Shares of ODCYX",
+   "lignes": 1,
+   "montant": "59998.8766",
+   "emetteurs": [
+    "ODCYX"
+   ],
+   "exemple": {
+    "depot": "0001398344-25-022338",
+    "titres": "6500.42",
+    "prix": "9.23",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Hartford Schroders Private Opportunities Fund - I Shares",
+   "lignes": 1,
+   "montant": "50000.430",
+   "emetteurs": [
+    "XHFIX"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-096141",
+    "titres": "3873.0",
+    "prix": "12.91",
+    "notes_du_depot": [
+     "F1: Actual number of shares purchased will be based upon the NAV of the Fund as determined on or about October 20th, 2025. Price used was the NAV as determined on September 20th, 2025, as of August 31st, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Hartford Schroders Private Opportunities Fund - SDR Shares",
+   "lignes": 1,
+   "montant": "50000.430",
+   "emetteurs": [
+    "XHFIX"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-095518",
+    "titres": "3873.0",
+    "prix": "12.91",
+    "notes_du_depot": [
+     "F1: Actual number of shares purchased will be based upon the NAV of the Fund as determined on or about October 20th, 2025. Price used was the NAV as determined on September 20th, 2025, as of August 31st, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Coller Secondaries Private Equity Opportunities Fund - CLI",
+   "lignes": 1,
+   "montant": "50000.0094",
+   "emetteurs": [
+    "0001969180"
+   ],
+   "exemple": {
+    "depot": "0001999826-25-000002",
+    "titres": "8417.51",
+    "prix": "5.94",
+    "notes_du_depot": [
+     "F1: Purchase as of 10/01/25 for which NAV pricing was finalized on 10/20/25."
+    ]
+   }
+  },
+  {
+   "libelle": "Commmon Stock",
+   "lignes": 1,
+   "montant": "45988.80",
+   "emetteurs": [
+    "RFM"
+   ],
+   "exemple": {
+    "depot": "0001398344-25-019783",
+    "titres": "3216.0",
+    "prix": "14.3",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "UMH Properties, Inc.",
+   "lignes": 7,
+   "montant": "41343.5727",
+   "emetteurs": [
+    "UMH"
+   ],
+   "exemple": {
+    "depot": "0000752642-25-000118",
+    "titres": "32.79",
+    "prix": "15.25",
+    "notes_du_depot": [
+     "F1: Purchase of shares through the Dividend Reinvestment and Stock Purchase Plan on 12/15/2025.",
+     "F2: Purchase of shares through the Dividend Reinvestment and Stock Purchase Plan on 12/15/2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Cmmon Stock",
+   "lignes": 2,
+   "montant": "37761.830",
+   "emetteurs": [
+    "RMCF"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-248817",
+    "titres": "8775.0",
+    "prix": "1.78",
+    "notes_du_depot": [
+     "F2: In addition to Global Value Investment Corporation, a Delaware corporation (\"GVIC\"), this Form 4 is being filed jointly by GVP 2021-A, L.P., a Delaware limited partnership, GVP 2021-A, L.L.C., a Delaware limited liability company, Jeffrey R. Geygan, a citizen of the United States of America, James P. Geygan, a citizen of the United States of America, Stacy A. Wilke, a citizen of the United States of America, Kathleen M. Geygan, a citizen of the United States of America, and Shawn G. Rice, a citizen of the United States of America, each of whom has the same business address as GVIC. GVIC beneficially owns the shares of common stock, par value $0.01 per share (\"Common Stock\"), of Rocky Mountain Chocolate Factory, Inc. reported on this Form 4.",
+     "F3: In accordance with Instruction 4(b)(iv), the entire amount of Common Stock held by GVIC is reported herein. Common Stock reported as indirectly owned by GVIC includes shares owned by GVP 2021-A, L.P., GVP 2021-A, L.L.C., Jeffrey R. Geygan, James P. Geygan, Stacy A. Wilke, Kathleen M. Geygan, and Shawn G. Rice.",
+     "F1: The reported price represents a weighted average purchase price. The Reporting Person undertakes to provide to the staff, the issuer, or a security holder full information regarding the number of shares purchased at each separate price."
+    ]
+   }
+  },
+  {
+   "libelle": "Class 4 units of beneficial interest",
+   "lignes": 1,
+   "montant": "25000.0924",
+   "emetteurs": [
+    "XPEPX"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-229313",
+    "titres": "854.12",
+    "prix": "29.27",
+    "notes_du_depot": [
+     "F1: $29.27 is an approximate price and is the net asset value per Class 4 Unit (\"Unit\") as of August 31, 2025.  The Reporting Person purchased $25,000 worth of Units in the Fund."
+    ]
+   }
+  },
+  {
+   "libelle": "Limited Liability Company Units, Class I",
+   "lignes": 1,
+   "montant": "24999.9936",
+   "emetteurs": [
+    "0002039471"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-305321",
+    "titres": "2208.48",
+    "prix": "11.32",
+    "notes_du_depot": [
+     "F1: On December 1, 2025, the Reporting Person made an investment of $25,000 in the issuer. The amount of shares purchased, the price, and the amount of shares beneficially owned after the transaction, are estimated due to the timing of the calculation of the issuer's net asset value. $11.32 is the net asset value per Class I Unit as of October 31, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "Beneficial Unit Certificates",
+   "lignes": 1,
+   "montant": "19810.950",
+   "emetteurs": [
+    "GHI"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-284632",
+    "titres": "2285.0",
+    "prix": "8.67",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "FMFG",
+   "lignes": 1,
+   "montant": "12000.00",
+   "emetteurs": [
+    "FMFG"
+   ],
+   "exemple": {
+    "depot": "0001991135-25-000003",
+    "titres": "750.0",
+    "prix": "16.0",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "CTTH",
+   "lignes": 5,
+   "montant": "11842.900",
+   "emetteurs": [
+    "CTTH"
+   ],
+   "exemple": {
+    "depot": "0001035422-25-000018",
+    "titres": "8300.0",
+    "prix": "0.06",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Shares of Limited Liability Company Interests",
+   "lignes": 2,
+   "montant": "10000.576",
+   "emetteurs": [
+    "0001811114"
+   ],
+   "exemple": {
+    "depot": "0001104659-25-099366",
+    "titres": "340.0",
+    "prix": "14.71",
+    "notes_du_depot": [
+     "F1: The amount disclosed in the original Form 4 for this investment was based on the Fund's estimated net asset value (\"NAV\") as of October 1, 2025. Due to the timing of the calculation of the Fund's NAV, the final number of shares purchased, purchase price per share and total amount of securities beneficially owned (collectively, the \"Transaction Information\") could not be determined at the time of the original filing. This amendment discloses the final Transaction Information following the definitive calculation of the Fund's NAV per share as of October 1, 2025."
+    ]
+   }
+  },
+  {
+   "libelle": "commmon",
+   "lignes": 1,
+   "montant": "5500.000",
+   "emetteurs": [
+    "XPL"
+   ],
+   "exemple": {
+    "depot": "0001058874-25-000002",
+    "titres": "10000.0",
+    "prix": "0.55",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Coomon Stock",
+   "lignes": 1,
+   "montant": "3825.000",
+   "emetteurs": [
+    "FNGR"
+   ],
+   "exemple": {
+    "depot": "0001847701-25-000008",
+    "titres": "2500.0",
+    "prix": "1.53",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Columbia Seligman Premium Technology Growth Fund, Inc",
+   "lignes": 1,
+   "montant": "3600.00",
+   "emetteurs": [
+    "STK"
+   ],
+   "exemple": {
+    "depot": "0001140361-25-045598",
+    "titres": "100.0",
+    "prix": "36.0",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Beneficial Unit Certficiates",
+   "lignes": 1,
+   "montant": "2490.00",
+   "emetteurs": [
+    "GHI"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-284632",
+    "titres": "300.0",
+    "prix": "8.3",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Institutional Investment Strategy - Founder Class Shares",
+   "lignes": 3,
+   "montant": "1499.9991",
+   "emetteurs": [
+    "XIVYX"
+   ],
+   "exemple": {
+    "depot": "0002004397-25-000014",
+    "titres": "41.02",
+    "prix": "12.19",
+    "notes_du_depot": []
+   }
+  },
+  {
+   "libelle": "Commom Stock",
+   "lignes": 1,
+   "montant": "1315.00",
+   "emetteurs": [
+    "NWFL"
+   ],
+   "exemple": {
+    "depot": "0001193125-25-264069",
+    "titres": "50.0",
+    "prix": "26.3",
+    "notes_du_depot": [
+     "F2: Award vests in five equal installments beginning on December 14, 2022 and annually thereafter during such periods of continued service as an Employee, Outside Director or Director Emeritus, as applicable.",
+     "F1: Award vests in five equal installments beginning on December 8, 2021 and annually thereafter during such periods of continued service as an Employee, Outside Director or Director Emeritus, as applicable.",
+     "F3: Award vests in five equal installments beginning on December 13, 2023 and annually thereafter during such periods of continued service as an Employee, Outside Director or Director Emeritus, as applicable.",
+     "F5: Award vests in three equal installments beginning on December 15 , 2025 and annually thereafter during such periods of continued service as an Employee, Outside Director or Director Emeritus, as applicable.",
+     "F4: Award vests in five equal installments beginning on December 12, 2024 and annually thereafter during such periods of continued service as an Employee, Outside Director or Director Emeritus, as applicable."
+    ]
+   }
+  },
+  {
+   "libelle": "Institutional Investment Strategy Fund - Investor Class Shar",
+   "lignes": 3,
+   "montant": "30.4950",
+   "emetteurs": [
+    "IVYIX"
+   ],
+   "exemple": {
+    "depot": "0002004397-25-000016",
+    "titres": "0.25",
+    "prix": "12.24",
+    "notes_du_depot": []
+   }
+  }
+ ],
+ "P3_changes_sans_ligne_ecartee": [],
+ "P3_tient": true,
+ "emetteurs_changes": [
+  {
+   "issuer_cik": 40417,
+   "symbol": "GAM",
+   "avant": {
+    "valeur": "2618777.080",
+    "acheteurs": 3,
+    "achats": 22
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 314489,
+   "symbol": "BUSE",
+   "avant": {
+    "valeur": "93604.000",
+    "acheteurs": 3,
+    "achats": 4
+   },
+   "apres": {
+    "valeur": "33470.000",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 791908,
+   "symbol": "XOMA",
+   "avant": {
+    "valeur": "2505000.000",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 794685,
+   "symbol": "GAB.Q",
+   "avant": {
+    "valeur": "6675000.00",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 798941,
+   "symbol": "FCNCA",
+   "avant": {
+    "valeur": "520005.500",
+    "acheteurs": 2,
+    "achats": 3
+   },
+   "apres": {
+    "valeur": "220005.500",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 896493,
+   "symbol": "GPUS",
+   "avant": {
+    "valeur": "269793.830",
+    "acheteurs": 1,
+    "achats": 24
+   },
+   "apres": {
+    "valeur": "269040.440",
+    "acheteurs": 1,
+    "achats": 23
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 907254,
+   "symbol": "BFS",
+   "avant": {
+    "valeur": "227842.780",
+    "acheteurs": 3,
+    "achats": 9
+   },
+   "apres": {
+    "valeur": "159951.280",
+    "acheteurs": 2,
+    "achats": 2
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 936528,
+   "symbol": "WAFD",
+   "avant": {
+    "valeur": "100200.000",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1050446,
+   "symbol": "MSTR",
+   "avant": {
+    "valeur": "2421219.000",
+    "acheteurs": 2,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1077428,
+   "symbol": "TCBI",
+   "avant": {
+    "valeur": "413650.000",
+    "acheteurs": 1,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1080657,
+   "symbol": "PPTINC",
+   "avant": {
+    "valeur": "75880.000",
+    "acheteurs": 1,
+    "achats": 3
+   },
+   "apres": {
+    "valeur": "61100.000",
+    "acheteurs": 1,
+    "achats": 2
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1260729,
+   "symbol": "GDV",
+   "avant": {
+    "valeur": "58317450.000",
+    "acheteurs": 1,
+    "achats": 5
+   },
+   "apres": {
+    "valeur": "132450.000",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1293613,
+   "symbol": "KYN",
+   "avant": {
+    "valeur": "711150.000",
+    "acheteurs": 3,
+    "achats": 5
+   },
+   "apres": {
+    "valeur": "711150.000",
+    "acheteurs": 2,
+    "achats": 3
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1391437,
+   "symbol": "GRX.G",
+   "avant": {
+    "valeur": "19977059.150",
+    "acheteurs": 2,
+    "achats": 11
+   },
+   "apres": {
+    "valeur": "653059.150",
+    "acheteurs": 2,
+    "achats": 9
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1562401,
+   "symbol": "AMH",
+   "avant": {
+    "valeur": "146440.000",
+    "acheteurs": 2,
+    "achats": 4
+   },
+   "apres": {
+    "valeur": "31650.000",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1703644,
+   "symbol": "GPMT",
+   "avant": {
+    "valeur": "314181.040",
+    "acheteurs": 1,
+    "achats": 3
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1805521,
+   "symbol": "FFAI",
+   "avant": {
+    "valeur": "100.00",
+    "acheteurs": 1,
+    "achats": 1
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1818643,
+   "symbol": "PHXE.P",
+   "avant": {
+    "valeur": "410000.00",
+    "acheteurs": 9,
+    "achats": 9
+   },
+   "apres": null,
+   "ligne_ecartee": true
+  },
+  {
+   "issuer_cik": 1920406,
+   "symbol": "ASST",
+   "avant": {
+    "valeur": "1666892.6839",
+    "acheteurs": 2,
+    "achats": 5
+   },
+   "apres": {
+    "valeur": "416892.6839",
+    "acheteurs": 1,
+    "achats": 4
+   },
+   "ligne_ecartee": true
+  }
+ ]
+}

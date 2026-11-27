@@ -35,14 +35,41 @@ OTHER_PAPER_WORDS = frozenset(
     }
 )
 ORDINARY_WORDS = ("common", "ordinary")
+# D47-1 (§5, poussé avant la lecture de `2025q1`, `526d883`).
+DEPOSITARY_WORDS = frozenset({"depositary", "depository"})
+NOT_PREFERRED_DEPOSITARY_WORDS = frozenset({"american", "common", "ordinary"})
 
 
 def words(title: str | None) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", (title or "").casefold()))
 
 
-def is_other_paper(title: str | None) -> bool:
-    return bool(words(title) & OTHER_PAPER_WORDS)
+def other_paper_clause(
+    title: str | None, filing_notes: str = "", rule: str = "d47-0"
+) -> str | None:
+    """La clause qui écarte la ligne (`a`, `b`, `c`), ou `None` si elle reste l'action."""
+    w = words(title)
+    if w & OTHER_PAPER_WORDS:
+        return "a"
+    if rule != "d47-1" or not w & DEPOSITARY_WORDS:
+        return None
+    if not w & NOT_PREFERRED_DEPOSITARY_WORDS:
+        return "b"
+    if "preferred" in words(filing_notes):
+        return "c"
+    return None
+
+
+def is_other_paper(title: str | None, filing_notes: str = "", rule: str = "d47-0") -> bool:
+    return other_paper_clause(title, filing_notes, rule) is not None
+
+
+def filing_notes(zf: zipfile.ZipFile) -> dict[str, str]:
+    """Toutes les notes d'un dépôt, jointes, par numéro d'accession."""
+    out: dict[str, list[str]] = {}
+    for r in _rows(zf, "FOOTNOTES.tsv"):
+        out.setdefault(r["ACCESSION_NUMBER"], []).append(r.get("FOOTNOTE_TXT") or "")
+    return {k: " ".join(v) for k, v in out.items()}
 
 
 def _rows(zf: zipfile.ZipFile, name: str):
@@ -52,10 +79,11 @@ def _rows(zf: zipfile.ZipFile, name: str):
         )
 
 
-def without_other_paper(payload: bytes) -> bytes:
+def without_other_paper(payload: bytes, rule: str = "d47-0") -> bytes:
     """Le même jeu, sans les lignes `P` d'un autre papier (le seul fichier
     réécrit est `NONDERIV_TRANS.tsv`)."""
     source = zipfile.ZipFile(io.BytesIO(payload))
+    notes = filing_notes(source)
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as target:
         for name in source.namelist():
@@ -71,7 +99,7 @@ def without_other_paper(payload: bytes) -> bytes:
             writer.writeheader()
             for row in reader:
                 if (row.get("TRANS_CODE") or "").strip() == "P" and is_other_paper(
-                    row.get("SECURITY_TITLE")
+                    row.get("SECURITY_TITLE"), notes.get(row.get("ACCESSION_NUMBER"), ""), rule
                 ):
                     continue
                 writer.writerow(row)
@@ -83,7 +111,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", default=None)
     parser.add_argument("--quarter", default=None)
+    parser.add_argument("--rule", default="d47-0", choices=("d47-0", "d47-1"))
     args = parser.parse_args()
+    rule = args.rule
     if args.zip:
         with open(args.zip, "rb") as handle:
             payload = handle.read()
@@ -114,6 +144,12 @@ def main() -> int:
             notes.setdefault(r["ACCESSION_NUMBER"], []).append(
                 f"{(r.get('FOOTNOTE_ID') or '').strip()}: {(r.get('FOOTNOTE_TXT') or '').strip()}"
             )
+        joined = filing_notes(zf)
+
+    def clause(r: dict) -> str | None:
+        return other_paper_clause(
+            r.get("SECURITY_TITLE"), joined.get(r.get("ACCESSION_NUMBER"), ""), rule
+        )
 
     def symbol(r: dict) -> str | None:
         s = submissions.get(r.get("ACCESSION_NUMBER")) or {}
@@ -132,8 +168,10 @@ def main() -> int:
     to_read: dict[str, dict] = {}
     for r in buys:
         raw = " ".join((r.get("SECURITY_TITLE") or "").split())
-        if is_other_paper(raw):
-            bucket = excluded.setdefault(raw, {"lignes": 0, "montant": Decimal(0), "emetteurs": set(), "exemple": None})
+        c = clause(r)
+        if c is not None:
+            bucket = excluded.setdefault(raw, {"lignes": 0, "montant": Decimal(0), "emetteurs": set(), "exemple": None, "clauses": set()})
+            bucket["clauses"].add(c)
         elif not any(w in words(raw) for w in ORDINARY_WORDS):
             bucket = to_read.setdefault(raw, {"lignes": 0, "montant": Decimal(0), "emetteurs": set(), "exemple": None})
         else:
@@ -150,7 +188,7 @@ def main() -> int:
             }
 
     before, window = rdm.read_form345(payload)
-    after, _ = rdm.read_form345(without_other_paper(payload))
+    after, _ = rdm.read_form345(without_other_paper(payload, rule))
 
     def view(b: dict | None) -> dict | None:
         if b is None:
@@ -159,7 +197,7 @@ def main() -> int:
 
     touched_ciks: set[int] = set()
     for r in buys:
-        if is_other_paper(r.get("SECURITY_TITLE")):
+        if clause(r) is not None:
             try:
                 touched_ciks.add(int(str(submissions[r["ACCESSION_NUMBER"]].get("ISSUERCIK")).strip()))
             except (KeyError, TypeError, ValueError):
@@ -181,12 +219,14 @@ def main() -> int:
     def dump(d: dict) -> list[dict]:
         return [
             {"libelle": k, "lignes": v["lignes"], "montant": str(v["montant"]),
-             "emetteurs": sorted(v["emetteurs"])[:10], "exemple": v["exemple"]}
+             "emetteurs": sorted(v["emetteurs"])[:10], "exemple": v["exemple"],
+             **({"clauses": sorted(v["clauses"])} if "clauses" in v else {})}
             for k, v in sorted(d.items(), key=lambda kv: -kv[1]["montant"])
         ]
 
     result = {
         "jeu": quarter,
+        "regle": rule,
         "fenetre_depots": [str(window[0]), str(window[1])],
         "achats_P": len(buys),
         "lignes_ecartees": sum(v["lignes"] for v in excluded.values()),
@@ -202,7 +242,8 @@ def main() -> int:
         "P3_tient": all(c["ligne_ecartee"] for c in changed),
         "emetteurs_changes": changed,
     }
-    with open(OUT % quarter, "w", encoding="utf-8") as handle:
+    name = quarter if rule == "d47-0" else f"{quarter}-{rule}"
+    with open(OUT % name, "w", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
     sys.stdout.write(

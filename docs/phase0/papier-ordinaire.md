@@ -120,3 +120,99 @@ Shares », qui sont l'action (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` en
 « American » ni d'actions ordinaires, ou dont la note du dépôt nomme une
 action de préférence) se juge d'abord sur un jeu **non lu** (`2025q1`),
 critères poussés avant : D47-1.
+
+## 5. D47-1 — la règle réécrite, écrite AVANT la lecture de `2025q1`
+
+Les mots du libellé sont ceux de §2 (lettres et chiffres, sans casse). Un
+achat `P` porte sur **un autre papier que l'action** si :
+
+- **(a)** l'un de ses mots est dans la liste fermée de §2, inchangée ; **ou**
+- **(b)** ses mots contiennent `depositary` ou `depository`, et **aucun** de
+  `american`, `common`, `ordinary` : un certificat de dépôt qui ne se dit ni
+  « American » (l'ADS d'un émetteur étranger, qui EST l'action) ni d'actions
+  ordinaires ou communes ; **ou**
+- **(c)** ses mots contiennent `depositary` ou `depository`, et l'une des notes
+  du même dépôt (`FOOTNOTES.tsv`, toute note du numéro d'accession, pas
+  seulement celles que la ligne appelle) contient le mot `preferred`.
+
+L'effet est celui de §2 : ni achat, ni acheteur, ni valeur, compté dans
+`other_paper_excluded`. Rien d'autre ne change : ni la liste de (a), ni les
+classes d'actions, ni la référence de D46-1.
+
+**Ce qu'on sait d'avance du prix de (c)** : une note qui dit « preferred » dans
+le dépôt d'un ADS l'écarterait. C'est P1 qui le jugera, sur un jeu non lu.
+
+## 6. Critères de D47-1, poussés AVANT la lecture
+
+**Jeu jugé : `2025q1`**, qu'aucune mesure du dépôt n'a lu (téléchargé après
+ce commit). **P1 à P4 de §3, inchangés** (précision 100 % sur les libellés
+écartés ; rappel 90 % en lignes ET en valeur sur les libellés gardés sans
+`common` ni `ordinary` ; innocuité ; au moins 3 lignes écartées).
+
+**Puis en contrôle (P5'), sur les trois jeux déjà lus :**
+
+- `2025q2` : les **dix** lignes manquées par D47-0 (`XOMA` 4, `TFIN` 4, `CFR`
+  1, `BWB` 1) sont écartées ;
+- `2025q4` : les certificats de `XOMA` et `FCNCA` sont écartés, les obligations
+  de `KYN` aussi ;
+- `2026q1` : **aucun** ADS écarté (`QFIN`, `SBSW`, `ZLAB`, `IPX`, `TOUR` gardés),
+  `PRHI` et `GPUS` écartés ;
+- P1 et P3 tiennent sur les trois.
+
+P1 à P5' tiennent, ou rien n'entre dans `app/`. Si elles tiennent : le code
+dans `aggregate_insider_buys`, la ligne comptée dans `other_paper_excluded`,
+le compteur au journal du passage `insiders`.
+
+Rejouer : `python -m scripts.measure_papier_ordinaire --quarter 2025q1 --rule d47-1`,
+puis `--zip mesures/form345-<jeu>.zip --rule d47-1` pour `2025q2`, `2025q4`,
+`2026q1`.
+
+## 7. Mesure (2026-11-27) — D47-1 est REFUSÉE (P1), et par la clause (a)
+
+Critères poussés à 15:01 UTC (`526d883`), `2025q1` téléchargé à 15:02 UTC.
+Gels : `papier-ordinaire-<jeu>-d47-1.json` pour les quatre jeux.
+
+**`2025q1`** (dépôts de janvier à mars 2025) : 5 681 achats `P` ; **59 lignes
+écartées** sous 25 libellés ; 4,52 Md$ → 4,31 Md$ servis (204 M$ de moins,
+**4,5 %**, hors les 1 000 Md$ de `FAX` que D46-1 écartait déjà) ; 11 émetteurs
+perdent tous leurs achats (`CADCX`, `TAKNX`, `MSTR`, `AMH`, `WTFC`…).
+
+- **P1 tombe** : **`ISD`, « PGIM High Yield Bond Fund, Inc. »**, une ligne de
+  9 000 titres à 13,70 $. Le libellé est le nom de l'émetteur lui-même
+  (`ISSUERNAME` du dépôt), et le prix est de l'ordre de sa part cotée (relue au
+  MCP `ticker_quote` le 2026-11-27 : 11,39 $, plus haut sur un an 14,79 $, sous
+  son nom actuel « PGIM Short Duration High Yield ») : c'est **l'action du
+  fonds**, écartée par le
+  mot `bond` de son nom. Le faux écart vient de la **clause (a), la liste de
+  D47-0 inchangée** : D47-0 serait tombée de la même façon sur ce jeu. Les 24
+  autres libellés sont des actions de préférence (ou leurs certificats de
+  dépôt), des obligations (`FAX`, 3,70 % Series D Senior Secured Notes) et un
+  bon de souscription (`JFB`, « Warrants to purchase Class A Common Stock ») :
+  aucun ne désigne l'action.
+- **P2 tient** : 45 libellés gardés sans `common` ni `ordinary`, relus (parts
+  de fonds de classe I ou Y, parts de société en commandite ou de LLC,
+  « Subordinate Voting Shares », « American Depositary Shares » d'`IMCR`, le
+  nom de l'émetteur pour `ASA`, `CSQ`, `JOF`…). Un seul reste incertain :
+  `NRIS`, « Convertible Stock », 17,4 M de titres à 0,08 $, sans note ; même
+  compté manqué, le rappel est de 58 sur 59 lignes (98,3 %).
+- **P3 tient**, **P4 tient** (59 ≥ 3).
+- **La clause (b) a fait ce pour quoi elle était écrite** : `XOMA`
+  (« Depositary Shares - 8.375% B Cumulative Stock ») écartée. **La clause (c)
+  n'a écarté aucune ligne**, ni ici ni sur les trois contrôles.
+
+**Contrôles (P5') : ils tiennent tous.** `2025q2` : 70 lignes écartées, dont
+les **dix** manquées par D47-0 (`XOMA` 4, `TFIN` 4, `CFR` 1, `BWB` 1) ; rappel
+70 sur 70. `2025q4` : `XOMA` 2,5 M$ et `FCNCA` 0,3 M$ écartées, les deux
+obligations de `KYN` aussi. `2026q1` : aucun ADS écarté (`QFIN`, `SBSW`,
+`ZLAB`, `IPX`, `TOUR` gardés), `PRHI` et `GPUS` écartés. P1 et P3 tiennent sur
+les trois.
+
+**Rien n'entre dans `app/`.** Retirer `bond` de la liste serait l'ajuster au
+jeu qui l'a refusée, et perdrait les obligations qu'une ligne nomme
+« Bonds ». La règle réécrite (D47-2) : **un libellé dont tous les mots sont
+des mots du nom de l'émetteur (`ISSUERNAME`) est l'action de l'émetteur**, et
+aucune clause ne l'écarte — un fonds qui se nomme « … Bond Fund » ou
+« … Preferred … » déclare ses parts sous son nom ; un libellé qui ajoute ne
+serait-ce qu'un mot (« Series A Preferred Stock » de Preferred Bank) reste
+jugé par (a) à (c). Elle se juge sur un jeu **non lu** (`2024q4`), critères
+poussés avant.

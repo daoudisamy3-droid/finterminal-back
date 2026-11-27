@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 03:45 UTC — pilote local (Opus) : D36-0, la garde de persistance GARCH
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:28 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : D36 en tête.
+- **Mesuré** (protocole `5ba10b8` poussé avant la lecture, gel Yahoo + BCE depuis le pilote) : 21 titres (portefeuille, watchlist, deux premiers pairs), 90 ajustements sur 5 origines, cotation et USD.
+- **Règle H** (`alpha + beta > 0,5^(1/n)` : demi-vie d'un choc plus longue que la fenêtre) : C1, C2, C3 passent — AIXA.DE USD marquée, EOG/OXY/WAF.DE gardés, 85 sur 85 non marquées à 0,906–1,162 fois l'empirique.
+- **C4 tombe** : la prévision H+1 d'AIXA (75,50 %) est à 0,745 de RiskMetrics pour ±25 % : tout le bloc du titre partira en `degenerate_fit`.
+- **Limites** : 2 fenêtres marquées, toutes deux AIXA à la fenêtre entière (0,9843 à 63 séances près) ; C4 est un test faible (15 non marquées sur 88 hors tolérance aussi).
+- **Suite** : D36-1, le code (`passes_parameter_guards` reçoit `n`).
+
 ## 2026-11-27 03:25 UTC — pilote local (Sonnet) : la file complétée, D36 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:17 UTC. `#583` fusionnée ; aucune PR ouverte (back ni front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

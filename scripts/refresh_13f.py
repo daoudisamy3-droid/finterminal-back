@@ -57,7 +57,7 @@ from app.services.edgar import SEC_LIMITER
 from app.services.thirteenf import (
     MIN_INVESTORS_FOR_SIGNAL,
     dataset_name,
-    dataset_url,
+    dataset_urls,
     latest_available_quarter,
     previous_quarter,
     pct_change,
@@ -97,20 +97,28 @@ class DatasetUnavailable(RuntimeError):
 def download_dataset(
     client: httpx.Client, year: int, quarter: int, target_dir: Path
 ) -> Path:
-    """Télécharge le ZIP d'un trimestre. Lève `DatasetUnavailable` sur 404."""
-    url = dataset_url(year, quarter)
-    path = target_dir / f"{dataset_name(year, quarter)}.zip"
+    """Télécharge le ZIP d'un trimestre.
 
-    # Même budget SEC que le reste de l'app — un script n'a pas de passe-droit.
-    SEC_LIMITER.acquire_sync()
+    `DatasetUnavailable` sur 404 aux DEUX adresses seulement ; tout autre statut
+    est une panne et remonte tel quel.
+    """
+    path = target_dir / f"{dataset_name(year, quarter)}.zip"
     started = time.monotonic()
-    with client.stream("GET", url) as resp:
-        if resp.status_code == 404:
-            raise DatasetUnavailable(f"{url} : pas encore publié")
-        resp.raise_for_status()
-        with path.open("wb") as fh:
-            for chunk in resp.iter_bytes(chunk_size=1 << 20):
-                fh.write(chunk)
+    for url in dataset_urls(year, quarter):
+        # Même budget SEC que le reste de l'app — un script n'a pas de passe-droit.
+        SEC_LIMITER.acquire_sync()
+        with client.stream("GET", url) as resp:
+            if resp.status_code == 404:
+                continue
+            resp.raise_for_status()
+            with path.open("wb") as fh:
+                for chunk in resp.iter_bytes(chunk_size=1 << 20):
+                    fh.write(chunk)
+        break
+    else:
+        raise DatasetUnavailable(
+            f"{dataset_name(year, quarter)} : 404 aux deux adresses, pas encore publié"
+        )
 
     size_mb = path.stat().st_size / 1048576
     logger.info(
@@ -364,22 +372,25 @@ def _resolve_quarters(
     """Trimestre cible : celui demandé, sinon le dernier réellement publié.
 
     Le délai de publication est régulier mais pas contractuel. Plutôt que de
-    faire confiance au calendrier seul, on sonde l'URL et on recule d'un
-    trimestre si la SEC n'a pas encore publié.
+    faire confiance au calendrier seul, on sonde les adresses et on recule d'un
+    trimestre si la SEC n'a pas encore publié (404 aux deux). Un autre statut
+    est une panne : reculer écrirait un trimestre ancien sans le dire.
     """
     if year is not None and quarter is not None:
         return year, quarter
 
     candidate = latest_available_quarter(today)
     for _ in range(3):
-        SEC_LIMITER.acquire_sync()
-        response = client.head(dataset_url(*candidate), follow_redirects=True)
-        if response.status_code == 200:
+        for url in dataset_urls(*candidate):
+            SEC_LIMITER.acquire_sync()
+            response = client.head(url, follow_redirects=True)
+            if response.status_code == 404:
+                continue
+            response.raise_for_status()
             return candidate
         logger.warning(
-            "%s indisponible (HTTP %d) : recul d'un trimestre",
+            "%s en 404 aux deux adresses : recul d'un trimestre",
             dataset_name(*candidate),
-            response.status_code,
         )
         candidate = previous_quarter(*candidate)
     raise DatasetUnavailable("Aucun jeu 13F publié trouvé sur 3 trimestres")

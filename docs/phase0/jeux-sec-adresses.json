@@ -1,0 +1,346 @@
+{
+ "pages": {
+  "form345": {
+   "liens": 83,
+   "premiers": [
+    "/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip",
+    "/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q2_form345.zip",
+    "/files/structureddata/data/insider-transactions-data-sets/2026q1_form345.zip",
+    "/files/structureddata/data/insider-transactions-data-sets/2025q4_form345.zip",
+    "/files/structureddata/data/insider-transactions-data-sets/2025q3_form345.zip",
+    "/files/structureddata/data/insider-transactions-data-sets/2025q2_form345.zip"
+   ]
+  },
+  "13f": {
+   "liens": 54,
+   "premiers": [
+    "/files/datastandardsinnovation/data/form-13f-data-sets/01jun2026-31aug2026_form13f.zip",
+    "/files/structureddata/data/form-13f-data-sets/01mar2026-31may2026_form13f.zip",
+    "/files/structureddata/data/form-13f-data-sets/01dec2025-28feb2026_form13f.zip",
+    "/files/structureddata/data/form-13f-data-sets/01sep2025-30nov2025_form13f.zip",
+    "/files/structureddata/data/form-13f-data-sets/01jun2025-31aug2025_form13f.zip",
+    "/files/structureddata/data/form-13f-data-sets/01mar2025-31may2025_form13f.zip"
+   ]
+  }
+ },
+ "statuts": {
+  "form345": {
+   "2025q4_form345": {
+    "datastandardsinnovation": 404,
+    "structureddata": 200
+   },
+   "2026q1_form345": {
+    "datastandardsinnovation": 404,
+    "structureddata": 200
+   },
+   "2026q2_form345": {
+    "datastandardsinnovation": 200,
+    "structureddata": 404
+   },
+   "2026q3_form345": {
+    "datastandardsinnovation": 200,
+    "structureddata": 404
+   }
+  },
+  "13f": {
+   "01sep2025-30nov2025_form13f": {
+    "datastandardsinnovation": 404,
+    "structureddata": 200
+   },
+   "01dec2025-28feb2026_form13f": {
+    "datastandardsinnovation": 404,
+    "structureddata": 200
+   },
+   "01mar2026-31may2026_form13f": {
+    "datastandardsinnovation": 404,
+    "structureddata": 200
+   },
+   "01jun2026-31aug2026_form13f": {
+    "datastandardsinnovation": 200,
+    "structureddata": 404
+   }
+  }
+ },
+ "colonnes": {
+  "form345": {
+   "2026q1_form345": {
+    "root": "structureddata",
+    "octets": 13874904,
+    "colonnes": {
+     "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "PERIOD_OF_REPORT",
+      "DATE_OF_ORIG_SUB",
+      "NO_SECURITIES_OWNED",
+      "NOT_SUBJECT_SEC16",
+      "FORM3_HOLDINGS_REPORTED",
+      "FORM4_TRANS_REPORTED",
+      "DOCUMENT_TYPE",
+      "ISSUERCIK",
+      "ISSUERNAME",
+      "ISSUERTRADINGSYMBOL",
+      "REMARKS",
+      "AFF10B5ONE"
+     ],
+     "REPORTINGOWNER.tsv": [
+      "ACCESSION_NUMBER",
+      "RPTOWNERCIK",
+      "RPTOWNERNAME",
+      "RPTOWNER_RELATIONSHIP",
+      "RPTOWNER_TITLE",
+      "RPTOWNER_TXT",
+      "RPTOWNER_STREET1",
+      "RPTOWNER_STREET2",
+      "RPTOWNER_CITY",
+      "RPTOWNER_STATE",
+      "RPTOWNER_ZIPCODE",
+      "RPTOWNER_STATE_DESC",
+      "FILE_NUMBER"
+     ],
+     "NONDERIV_TRANS.tsv": [
+      "ACCESSION_NUMBER",
+      "NONDERIV_TRANS_SK",
+      "SECURITY_TITLE",
+      "SECURITY_TITLE_FN",
+      "TRANS_DATE",
+      "TRANS_DATE_FN",
+      "DEEMED_EXECUTION_DATE",
+      "DEEMED_EXECUTION_DATE_FN",
+      "TRANS_FORM_TYPE",
+      "TRANS_CODE",
+      "EQUITY_SWAP_INVOLVED",
+      "EQUITY_SWAP_TRANS_CD_FN",
+      "TRANS_TIMELINESS",
+      "TRANS_TIMELINESS_FN",
+      "TRANS_SHARES",
+      "TRANS_SHARES_FN",
+      "TRANS_PRICEPERSHARE",
+      "TRANS_PRICEPERSHARE_FN",
+      "TRANS_ACQUIRED_DISP_CD",
+      "TRANS_ACQUIRED_DISP_CD_FN",
+      "SHRS_OWND_FOLWNG_TRANS",
+      "SHRS_OWND_FOLWNG_TRANS_FN",
+      "VALU_OWND_FOLWNG_TRANS",
+      "VALU_OWND_FOLWNG_TRANS_FN",
+      "DIRECT_INDIRECT_OWNERSHIP",
+      "DIRECT_INDIRECT_OWNERSHIP_FN",
+      "NATURE_OF_OWNERSHIP",
+      "NATURE_OF_OWNERSHIP_FN"
+     ],
+     "FOOTNOTES.tsv": [
+      "ACCESSION_NUMBER",
+      "FOOTNOTE_ID",
+      "FOOTNOTE_TXT"
+     ]
+    }
+   },
+   "2026q2_form345": {
+    "root": "datastandardsinnovation",
+    "octets": 11498860,
+    "colonnes": {
+     "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "PERIOD_OF_REPORT",
+      "DATE_OF_ORIG_SUB",
+      "NO_SECURITIES_OWNED",
+      "NOT_SUBJECT_SEC16",
+      "FORM3_HOLDINGS_REPORTED",
+      "FORM4_TRANS_REPORTED",
+      "DOCUMENT_TYPE",
+      "ISSUERCIK",
+      "ISSUERNAME",
+      "ISSUERTRADINGSYMBOL",
+      "REMARKS",
+      "AFF10B5ONE"
+     ],
+     "REPORTINGOWNER.tsv": [
+      "ACCESSION_NUMBER",
+      "RPTOWNERCIK",
+      "RPTOWNERNAME",
+      "RPTOWNER_RELATIONSHIP",
+      "RPTOWNER_TITLE",
+      "RPTOWNER_TXT",
+      "RPTOWNER_STREET1",
+      "RPTOWNER_STREET2",
+      "RPTOWNER_CITY",
+      "RPTOWNER_STATE",
+      "RPTOWNER_ZIPCODE",
+      "RPTOWNER_STATE_DESC",
+      "FILE_NUMBER"
+     ],
+     "NONDERIV_TRANS.tsv": [
+      "ACCESSION_NUMBER",
+      "NONDERIV_TRANS_SK",
+      "SECURITY_TITLE",
+      "SECURITY_TITLE_FN",
+      "TRANS_DATE",
+      "TRANS_DATE_FN",
+      "DEEMED_EXECUTION_DATE",
+      "DEEMED_EXECUTION_DATE_FN",
+      "TRANS_FORM_TYPE",
+      "TRANS_CODE",
+      "EQUITY_SWAP_INVOLVED",
+      "EQUITY_SWAP_TRANS_CD_FN",
+      "TRANS_TIMELINESS",
+      "TRANS_TIMELINESS_FN",
+      "TRANS_SHARES",
+      "TRANS_SHARES_FN",
+      "TRANS_PRICEPERSHARE",
+      "TRANS_PRICEPERSHARE_FN",
+      "TRANS_ACQUIRED_DISP_CD",
+      "TRANS_ACQUIRED_DISP_CD_FN",
+      "SHRS_OWND_FOLWNG_TRANS",
+      "SHRS_OWND_FOLWNG_TRANS_FN",
+      "VALU_OWND_FOLWNG_TRANS",
+      "VALU_OWND_FOLWNG_TRANS_FN",
+      "DIRECT_INDIRECT_OWNERSHIP",
+      "DIRECT_INDIRECT_OWNERSHIP_FN",
+      "NATURE_OF_OWNERSHIP",
+      "NATURE_OF_OWNERSHIP_FN"
+     ],
+     "FOOTNOTES.tsv": [
+      "ACCESSION_NUMBER",
+      "FOOTNOTE_ID",
+      "FOOTNOTE_TXT"
+     ]
+    }
+   },
+   "2026q3_form345": {
+    "root": "datastandardsinnovation",
+    "octets": 8660776,
+    "colonnes": {
+     "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "PERIOD_OF_REPORT",
+      "DATE_OF_ORIG_SUB",
+      "NO_SECURITIES_OWNED",
+      "NOT_SUBJECT_SEC16",
+      "FORM3_HOLDINGS_REPORTED",
+      "FORM4_TRANS_REPORTED",
+      "DOCUMENT_TYPE",
+      "ISSUERCIK",
+      "ISSUERNAME",
+      "ISSUERTRADINGSYMBOL",
+      "REMARKS",
+      "AFF10B5ONE"
+     ],
+     "REPORTINGOWNER.tsv": [
+      "ACCESSION_NUMBER",
+      "RPTOWNERCIK",
+      "RPTOWNERNAME",
+      "RPTOWNER_RELATIONSHIP",
+      "RPTOWNER_TITLE",
+      "RPTOWNER_TXT",
+      "RPTOWNER_STREET1",
+      "RPTOWNER_STREET2",
+      "RPTOWNER_CITY",
+      "RPTOWNER_STATE",
+      "RPTOWNER_ZIPCODE",
+      "RPTOWNER_STATE_DESC",
+      "FILE_NUMBER"
+     ],
+     "NONDERIV_TRANS.tsv": [
+      "ACCESSION_NUMBER",
+      "NONDERIV_TRANS_SK",
+      "SECURITY_TITLE",
+      "SECURITY_TITLE_FN",
+      "TRANS_DATE",
+      "TRANS_DATE_FN",
+      "DEEMED_EXECUTION_DATE",
+      "DEEMED_EXECUTION_DATE_FN",
+      "TRANS_FORM_TYPE",
+      "TRANS_CODE",
+      "EQUITY_SWAP_INVOLVED",
+      "EQUITY_SWAP_TRANS_CD_FN",
+      "TRANS_TIMELINESS",
+      "TRANS_TIMELINESS_FN",
+      "TRANS_SHARES",
+      "TRANS_SHARES_FN",
+      "TRANS_PRICEPERSHARE",
+      "TRANS_PRICEPERSHARE_FN",
+      "TRANS_ACQUIRED_DISP_CD",
+      "TRANS_ACQUIRED_DISP_CD_FN",
+      "SHRS_OWND_FOLWNG_TRANS",
+      "SHRS_OWND_FOLWNG_TRANS_FN",
+      "VALU_OWND_FOLWNG_TRANS",
+      "VALU_OWND_FOLWNG_TRANS_FN",
+      "DIRECT_INDIRECT_OWNERSHIP",
+      "DIRECT_INDIRECT_OWNERSHIP_FN",
+      "NATURE_OF_OWNERSHIP",
+      "NATURE_OF_OWNERSHIP_FN"
+     ],
+     "FOOTNOTES.tsv": [
+      "ACCESSION_NUMBER",
+      "FOOTNOTE_ID",
+      "FOOTNOTE_TXT"
+     ]
+    }
+   }
+  },
+  "13f": {
+   "01mar2026-31may2026_form13f": {
+    "root": "structureddata",
+    "octets": 99411274,
+    "colonnes": {
+     "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "SUBMISSIONTYPE",
+      "CIK",
+      "PERIODOFREPORT"
+     ],
+     "INFOTABLE.tsv": [
+      "ACCESSION_NUMBER",
+      "INFOTABLE_SK",
+      "NAMEOFISSUER",
+      "TITLEOFCLASS",
+      "CUSIP",
+      "FIGI",
+      "VALUE",
+      "SSHPRNAMT",
+      "SSHPRNAMTTYPE",
+      "PUTCALL",
+      "INVESTMENTDISCRETION",
+      "OTHERMANAGER",
+      "VOTING_AUTH_SOLE",
+      "VOTING_AUTH_SHARED",
+      "VOTING_AUTH_NONE"
+     ]
+    }
+   },
+   "01jun2026-31aug2026_form13f": {
+    "root": "datastandardsinnovation",
+    "octets": 100719015,
+    "colonnes": {
+     "SUBMISSION.tsv": [
+      "ACCESSION_NUMBER",
+      "FILING_DATE",
+      "SUBMISSIONTYPE",
+      "CIK",
+      "PERIODOFREPORT"
+     ],
+     "INFOTABLE.tsv": [
+      "ACCESSION_NUMBER",
+      "INFOTABLE_SK",
+      "NAMEOFISSUER",
+      "TITLEOFCLASS",
+      "CUSIP",
+      "FIGI",
+      "VALUE",
+      "SSHPRNAMT",
+      "SSHPRNAMTTYPE",
+      "PUTCALL",
+      "INVESTMENTDISCRETION",
+      "OTHERMANAGER",
+      "VOTING_AUTH_SOLE",
+      "VOTING_AUTH_SHARED",
+      "VOTING_AUTH_NONE"
+     ]
+    }
+   }
+  }
+ }
+}

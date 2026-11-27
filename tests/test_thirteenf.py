@@ -30,7 +30,7 @@ from app.services.thirteenf import (
     SOURCE_SEC_BULK,
     compute_breadth_signal,
     dataset_name,
-    dataset_url,
+    dataset_urls,
     format_quarter,
     latest_available_quarter,
     pct_change,
@@ -113,10 +113,13 @@ def test_dataset_name_handles_leap_february():
     assert dataset_name(2025, 4) == "01dec2025-28feb2026_form13f"
 
 
-def test_dataset_url_is_absolute_and_zipped():
-    url = dataset_url(2026, 1)
-    assert url.startswith("https://www.sec.gov/")
-    assert url.endswith("01mar2026-31may2026_form13f.zip")
+def test_dataset_urls_are_absolute_and_zipped():
+    """Deux adresses depuis D56, la nouvelle d'abord."""
+    new, old = dataset_urls(2026, 1)
+    assert "/datastandardsinnovation/" in new and "/structureddata/" in old
+    for url in (new, old):
+        assert url.startswith("https://www.sec.gov/")
+        assert url.endswith("01mar2026-31may2026_form13f.zip")
 
 
 # ---------------------------------------------------------------------------

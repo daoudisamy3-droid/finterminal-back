@@ -24,6 +24,7 @@ from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
+from app.quote_symbol import QuoteSymbolMiddleware
 from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.exclusions import router as exclusions_router
@@ -275,6 +276,9 @@ app = FastAPI(
 # un 401. S'il était le plus externe, ce 401 sortirait sans en-tête CORS et un
 # navigateur l'afficherait comme une erreur CORS — c'est-à-dire en masquant la
 # vraie cause derrière un message qui envoie chercher au mauvais endroit.
+# Ajouté en PREMIER, donc le plus interne : la clé est contrôlée avant que le
+# chemin d'une fiche ne soit traduit vers son symbole de cotation (D51).
+app.add_middleware(QuoteSymbolMiddleware)
 app.add_middleware(
     SharedKeyMiddleware,
     expected_key=config.API_SHARED_KEY,

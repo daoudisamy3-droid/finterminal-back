@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-27 14:25 UTC",
+      "mis_a_jour": "2026-11-27 14:05 UTC",
       "reveil_precedent": "Les prix par action aberrants des achats groupés mesurés (D46-0) : la première règle est refusée, rien ne change à l'écran",
       "reveil_prochain": "La règle corrigée des prix aberrants (D46-1), jugée d'abord sur le trimestre précédent.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -401,7 +401,7 @@
     { "ref": "D47", "type": "dette", "titre": "Achats groupés : les actions de préférence mêlées à l'action ordinaire", "etat": "PRÊT", "pr": "—", "note": "PRHI : 8 des 17,1 millions de dollars d'achats servis sont des actions de préférence rachetées à 5 000 $." }
   ],
   "journal": [
-    { "date": "2026-11-27 14:25 UTC", "etape": "Pilote local (Opus) : D46-0, les prix par action aberrants mesurés", "resultat": "Mainz Biomed est servi avec 258,8 milliards de dollars d'achats d'initiés pour 51 millions de capitalisation : un montant écrit dans la case du prix. La première règle essayée le corrige mais rate REEMF et écarterait deux vrais prix d'actions de préférence : refusée, rien changé à l'écran.", "suite": "D46-1, la règle corrigée, jugée d'abord sur le trimestre précédent ; puis D47 (actions de préférence)." },
+    { "date": "2026-11-27 14:05 UTC", "etape": "Pilote local (Opus) : D46-0, les prix par action aberrants mesurés", "resultat": "Mainz Biomed est servi avec 258,8 milliards de dollars d'achats d'initiés pour 51 millions de capitalisation : un montant écrit dans la case du prix. La première règle essayée le corrige mais rate REEMF et écarterait deux vrais prix d'actions de préférence : refusée, rien changé à l'écran.", "suite": "D46-1, la règle corrigée, jugée d'abord sur le trimestre précédent ; puis D47 (actions de préférence)." },
     { "date": "2026-11-27 13:55 UTC", "etape": "Pilote local (Opus) : D45, un achat sans prix déclaré deux fois compte une fois", "resultat": "Les parts de SPAC achetées sans prix, déclarées par le sponsor puis par son dirigeant, comptent une fois. Dernier trimestre : 14 doublons écartés, 416 → 407 sociétés à plusieurs acheteurs ; les 14 relus un à un, tous la même détention.", "suite": "D46, le montant total écrit à la place du prix (REEMF)." },
     { "date": "2026-11-27 13:45 UTC", "etape": "Pilote local (Opus) : D44, une déclaration commune compte pour un acheteur", "resultat": "Un fonds, son associé gérant et ses dirigeants qui signent ensemble comptent pour un acheteur, pas cinq. Dernier trimestre : 497 → 416 sociétés à plusieurs acheteurs ; les 81 retirées relues une à une.", "suite": "D45, l'achat sans prix déclaré deux fois." },
     { "date": "2026-11-27 13:30 UTC", "etape": "Pilote local (Opus) : D43-2, les achats groupés comptés une fois", "resultat": "Sur le dernier trimestre, 175 achats de dirigeants déclarés deux fois sont retirés ; 6 sociétés n'ont plus « plusieurs acheteurs » (14 annoncés, 8 restent : parts de SPAC sans prix, D45).", "suite": "D44, la déclaration commune, à décider avant de coder." },

@@ -5,7 +5,7 @@
 - **`REEMF`** (D43-2, jeu `2026q1`) : deux achats de 100 149 060 titres déclarés
   à « 24 035 774,4 $ par action » — soit 100 149 060 × 0,24 $, le total de
   l'opération. `aggregate_insider_buys` multiplie sans borne : 4,8 × 10¹⁵ $.
-- **Relu au MCP le 2026-11-27 à 14:05 UTC, avant toute lecture du jeu** :
+- **Relu au MCP le 2026-11-27 à 13:56 UTC, avant toute lecture du jeu** :
   `screener_insider_cluster_buys` (`min_buyers=1`, tri par valeur, instantané
   du 2026-09-18) **ne sert pas `REEMF`** — il serait en tête. Hors du périmètre
   servi (`financial_metrics`), donc. Mais il sert en tête **`QUCY`** (Mainz
@@ -60,7 +60,7 @@ le jeu ne se lit pas).
 
 ## 4. Mesure (2026-11-27, gel `prix-aberrants-mesure.json`) — la règle est REFUSÉE
 
-Critères poussés à 14:10 UTC (`35f79d2`), sonde lancée ensuite. Jeu `2026q1`
+Critères poussés à 13:57 UTC (`35f79d2`), sonde lancée ensuite. Jeu `2026q1`
 (dépôts du 2026-01-02 au 2026-03-31). **4 achats** écartés par la règle
 (1 `total_dans_le_prix`, 3 `prix_lointain`, 0 `sans_reference`), 4 émetteurs
 dont la valeur change.

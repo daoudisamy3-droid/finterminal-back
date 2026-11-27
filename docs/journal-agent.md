@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-27 14:25 UTC — pilote local (Opus) : D46-0, les prix par action aberrants mesurés, première règle refusée
+## 2026-11-27 14:05 UTC — pilote local (Opus) : D46-0, les prix par action aberrants mesurés, première règle refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:55 UTC. Aucun ticket `arbitrage`, aucune PR ouverte. Aucune ligne `F…` `PRÊT` : D46, seule ligne `PRÊT`.
 - **Relu au MCP avant la lecture** : `REEMF` hors du périmètre servi ; mais `QUCY` (Mainz Biomed) servi en tête à 258,8 Md$ d'achats pour 51,0 M$ de capitalisation.

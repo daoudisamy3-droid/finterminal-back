@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-27 11:25 UTC — pilote local (Opus) : D43-0, les mêmes ventes sous deux noms
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:08 UTC. Aucun ticket `arbitrage`. `#599` verte, laissée au pilote.
+- **PR `#600`** (Phase 0, base `docs/f25-livree`) : critères poussés à 11:09 UTC avant toute lecture (`d7e88c8`).
+- **Mesuré** : 33 paires sur le panel, 32 doublons lus dans les dépôts (`TTAN` 6, `NAVN` 26), 1 vraie double vente.
+- **NAVN** : la vente de Lightspeed servie trois fois, 167,4 M$ pour 67,0 M$ ; verdicts inchangés sur les deux titres.
+- **Jeu `2026q1`** : la clé « chiffres égaux » se tromperait 136 fois sur 414 ; la règle lue dans le Form 4 fait passer 14 émetteurs sous deux acheteurs.
+- **Vu, hors critère** : un dépôt conjoint compte chaque déclarant comme un acheteur, 56 émetteurs touchés : D44.
+- **Suite** : D43-1 (aucune ligne `F…` prête), puis D43-2, D44.
+
 ## 2026-11-27 11:05 UTC — pilote local (Sonnet) : F25 en ligne, D43-0 passée à Opus
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:57 UTC. Aucun ticket `arbitrage`, aucune PR ouverte.

@@ -97,3 +97,52 @@ sur un jeu **non lu** (`2025q4`), critères poussés avant (D46-1).
 valeur des « achats d'initiés » de l'action ordinaire (`PRHI` : 8 M$ sur
 17,1 M$ servis ; `GPUS`), et `aggregate_insider_buys` ne lit pas
 `SECURITY_TITLE`. Ce n'est pas un prix aberrant : dette à part (D47).
+
+## 5. D46-1 — la règle réécrite, et ses critères, poussés AVANT la lecture de `2025q4`
+
+Les deux échecs de §4 ont deux causes nommées ; la règle réécrite répond à
+chacune, et à rien d'autre. Aucun seuil n'est retouché : le facteur 100 et le
+plafond de 100 Md$ sont ceux de D46-0.
+
+- **La référence ne mélange plus les papiers** (cause de K2) : médiane des prix
+  des AUTRES lignes `P`, `S`, `F` du même émetteur dans le jeu **et du même
+  titre du papier** (`SECURITY_TITLE`, comparé sans casse ni espaces
+  multiples). Un papier qui n'a pas d'autre ligne n'a pas de référence.
+- **Le plafond s'applique à toute ligne, avec ou sans référence** (cause de
+  K1) : un achat dont le montant (prix × quantité) dépasse **100 Md$** est
+  écarté même quand une référence existe — deux lignes aberrantes ne se
+  couvrent plus l'une l'autre.
+
+**Règle réécrite** : un achat est traité comme un prix absent si son prix
+dépasse 100 fois la référence du même papier, **ou** si son montant dépasse
+100 Md$. L'achat et l'acheteur restent comptés, le montant n'entre pas dans la
+valeur, la ligne est comptée à part ; jamais de correction.
+
+### Critères
+
+**Sur deux jeux non lus par cette règle, `2025q4` puis `2025q3`** (le second
+s'ajoute pour que le jugement porte sur plus que les quelques lignes d'un
+trimestre ; ni l'un ni l'autre n'a servi à écrire la règle) :
+
+- **L1 — la lecture, 100 % exigé** : chaque ligne écartée est relue une à une
+  (quantité, prix, titre du papier, lignes de référence, notes du dépôt).
+  **Aucune** ne doit être un prix vrai (un regroupement d'actions, un papier
+  cher, un prix d'unité). Une seule suffit à refuser la règle.
+- **L2 — innocuité** : aucun émetteur sans ligne écartée ne change de valeur ;
+  acheteurs et nombre d'achats ne changent pour aucun émetteur.
+- **L3 — la règle a été mise à l'épreuve** : au moins **3 lignes écartées**
+  sur les deux jeux réunis. En dessous, la règle n'est ni acceptée ni refusée :
+  elle n'a pas été jugée, et rien n'entre dans `app/`.
+
+**Puis sur `2026q1`** (le jeu qui l'a fait naître, en contrôle seulement) :
+
+- **L4 — les cas nommés** : `MYNZ` (CIK 1874252), le CIK 1950803 et `REEMF`
+  sont écartés ; les lignes de préférence de `PRHI` et `GPUS` ne le sont pas.
+- **L5** : L1 et L2 tiennent aussi sur `2026q1`.
+
+L1 à L5 tiennent, ou rien n'entre dans `app/`. Si elles tiennent, le code va
+dans `aggregate_insider_buys` (prix absent, ligne comptée à part), qui doit
+alors lire les lignes `S` et `F` en plus des achats.
+
+Rejouer : `python -m scripts.measure_prix_aberrants --quarter 2025q4 --rule d46-1`
+(puis `2025q3`, puis `--zip mesures/form345-2026q1.zip`).

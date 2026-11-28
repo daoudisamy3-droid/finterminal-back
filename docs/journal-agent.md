@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 01:30 UTC — pilote local (Sonnet) : CI toujours refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:29 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 01:29 UTC, refusé en 3 s (même annotation de facturation). Rien de fusionné, aucune étape neuve.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`. D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 01:18 UTC — pilote local (Sonnet) : CI toujours refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:17 UTC. `#636` sans réponse ; aucune PR front.

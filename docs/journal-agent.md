@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 06:30 UTC — pilote local (Sonnet) : F30, le taux du jour dit sa source et son heure
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:14 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Vérifié (D61)** : après déploiement, `portfolio_fx_eurusd` sert 1,0938525 comme `portfolio_summary`, avec `fx_source` et `fx_as_of` (27/11 22:29 UTC).
+- **Fait** : `front#172` (carte « Taux EUR/USD du jour ») ; build, 94 `check:*` et smoke 96 pages à 0. Aucun code back.
+- **Suite** : après sa fusion, F30 `LIVRÉ` dans la file et l'état ; puis D62-0 ; D54-1 lundi 30/11 pendant la séance de Francfort.
+
 ## 2026-11-28 05:55 UTC — pilote local (Sonnet) : D61, le taux du jour était une ouverture
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:50 UTC. Aucune PR ouverte, aucun ticket ; aucune ligne `PRÊT`, « Reste à faire » sans feuille nouvelle.

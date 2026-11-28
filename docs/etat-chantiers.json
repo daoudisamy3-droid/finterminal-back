@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 05:55 UTC",
-      "reveil_precedent": "D61 : le taux euro/dollar du jour est maintenant le dernier cours, daté.",
-      "reveil_prochain": "F30, puis D62-0 ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 06:30 UTC",
+      "reveil_precedent": "F30 : la carte du taux euro/dollar dit sa source et son heure (front#172, à fusionner).",
+      "reveil_prochain": "F30 à inscrire après fusion, puis D62-0 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],

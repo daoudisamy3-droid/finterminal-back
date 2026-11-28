@@ -1219,7 +1219,8 @@ async def import_excel(
     dépôt qui puisse détruire la seule table non reconstructible. Deux
     garde-fous, décrits dans `portfolio_import.py` :
 
-    - **400 `import_aborted`** quand la purge n'a rien remplacé. La purge est
+    - **400 `import_aborted`** quand la purge n'a rien remplacé, ou qu'une
+      ligne en dollars est restée sans taux de change (D63). La purge est
       annulée par `rollback` et la table est intacte. Le corps porte le nombre
       de lignes présentes et le détail des lignes illisibles — c'est ce que
       l'ancien `200 {"imported": 0, "errors": []}` taisait.

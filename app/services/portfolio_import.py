@@ -3,6 +3,7 @@
 Lit UNIQUEMENT la feuille "Transactions" (positions/clôturées sont recalculées).
 Pour les transactions USD, le taux EUR/USD à la date est récupéré automatiquement ;
 sans taux, la ligne est comptée illisible (D63) et un `replace` est annulé.
+Même sort pour une devise autre que l'euro ou le dollar (D64).
 Idempotence via le paramètre `replace`.
 
 **`replace=true` est le seul chemin du dépôt qui peut détruire `transactions`
@@ -36,6 +37,7 @@ import pandas as pd
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config_portfolio import TRANSACTION_CURRENCIES
 from app.db.models import Transaction
 from app.exceptions import ImportAbortedError
 from app.services.fx import FXService
@@ -185,6 +187,7 @@ async def import_from_excel(
     imported = 0
     unreadable_rows = 0
     missing_rates = 0
+    unsupported_currencies = 0
     errors: list[str] = []
     fx_cache: dict[date, tuple[float | None, str]] = {}
 
@@ -222,6 +225,13 @@ async def import_from_excel(
                 continue
 
             currency = (_clean_str(row.get("currency")) or "EUR").upper()
+            # D64 : tout ce qui n'était pas EUR recevait le taux du dollar. La
+            # saisie manuelle refuse la même devise.
+            if currency not in TRANSACTION_CURRENCIES:
+                unsupported_currencies += 1
+                unreadable_rows += 1
+                _report(f"Ligne {idx}: devise non gérée '{currency}' (EUR ou USD)")
+                continue
             quantity = _to_float(row.get("quantity"))
             unit_price = _to_float(row.get("unit_price"))
             fees = _to_float(row.get("fees")) or 0.0
@@ -288,23 +298,29 @@ async def import_from_excel(
     # mais `existing` est le comptage fait AVANT toute écriture, donc celui qui
     # ne dépend pas du succès de la sérialisation.
     #
-    # Un taux manquant annule aussi la purge, même si d'autres lignes passent :
-    # la source reviendra, les lignes effacées non.
-    if replace and existing and (imported == 0 or missing_rates):
+    # Un taux manquant ou une devise non gérée annule aussi la purge, même si
+    # d'autres lignes passent : la source reviendra ou le classeur se corrige,
+    # les lignes effacées non.
+    if replace and existing and (
+        imported == 0 or missing_rates or unsupported_currencies
+    ):
         await db.rollback()
         logger.error(
             "Import annulé : %d transactions présentes, %d lues, "
-            "%d lignes illisibles dont %d sans taux — purge annulée, table intacte",
+            "%d lignes illisibles dont %d sans taux et %d en devise non gérée "
+            "— purge annulée, table intacte",
             existing,
             imported,
             unreadable_rows,
             missing_rates,
+            unsupported_currencies,
         )
         raise ImportAbortedError(
             existing=int(existing),
             unreadable_rows=unreadable_rows,
             errors=errors,
             missing_rates=missing_rates,
+            unsupported_currencies=unsupported_currencies,
         )
 
     await db.commit()

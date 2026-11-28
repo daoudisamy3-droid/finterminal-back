@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 09:02 UTC — pilote local (Sonnet) : F31, le registre dit d'où vient chaque taux
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:48 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Fait** : `front#173` (colonne « Change » : BCE, cours du moment, saisi, auto) ; build, chaque `check:*` et smoke à 0. Fixture des vraies routes sur base d'exemple. Aucun code back.
+- **Mesuré** : au MCP, toutes les transactions en production sont encore `auto` ; les nouveaux libellés attendent la prochaine saisie.
+- **Suite** : après sa fusion, F31 `LIVRÉ` dans la file et l'état ; puis D63 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 08:33 UTC — pilote local (Sonnet) : D62-2, le change d'une opération datée est le fixing BCE
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:59 UTC. Aucune PR ouverte, aucun ticket ouvert.

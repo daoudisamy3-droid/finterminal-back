@@ -85,6 +85,29 @@ def test_forex_and_commodities_snapshots_use_same_format():
             assert key in d
 
 
+def test_enriched_quote_reads_official_quote_from_fetch():
+    """D59 : le cours et la veille viennent de la cotation officielle relevée au fetch."""
+    closes = _synthetic_closes(60)
+
+    def fake(_):
+        return {
+            "closes": closes,
+            "currency": "USD",
+            "quote": {
+                "price": 200.0,
+                "previous_close": 190.0,
+                "time": 1795798800,
+                "timezone": "UTC",
+            },
+        }
+
+    svc = _make_service(fake)
+    out = _run(svc.get_yahoo_quote_enriched("^GSPC"))
+    assert out["price"] == 200.0
+    assert out["previous_close"] == 190.0
+    assert out["price_date"] == "2026-11-27"
+
+
 def test_get_yahoo_quote_enriched_returns_none_on_no_data():
     def fake(_):
         return None

@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 02:40 UTC — pilote local (Opus) : D59, la page Marchés corrigée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:05 UTC. `#637` (D59 inscrite) verte, à fusionner par le pilote ; aucun ticket ouvert, aucune PR front.
+- **Mesuré** (`docs/phase0/marches-variation.md`, 32 symboles, Yahoo lu depuis le poste) : 7 indices hors États-Unis sans la séance du 27 ; 8 matières premières sur 9 comparées au 25 faute de ligne à Thanksgiving (`BZ=F` −3,98 % pour +0,22 %) — pas un changement d'échéance ; paires lues sur une barre non arrêtée.
+- **Livré** : `#638`, partie de la branche de `#637`. Cours, veille et heure officiels lus dans `history_metadata`, déjà téléchargées pour la devise. Vérifié contre Yahoo : 32/32.
+- **Suite** : fusionner `#637` puis `#638`, relire `markets_commodities` au MCP ; `get_yahoo_quote` (`/portfolio/macro-context`) a le même raccourci, ligne à inscrire ; D54-1 lundi.
+
+## 2026-11-28 01:58 UTC — pilote local (Sonnet) : D59, la page Marchés est fausse par endroits
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:52 UTC. `#635` fusionnée, `#636` fermé ; aucune PR ouverte, aucune ligne `PRÊT`.
+- **Vérifié** : le texte de `#635` est servi (`exclusions_sources`).
+- **Mesuré** : `BZ=F` à −3,98 % contre +0,22 % à la cotation ; `^GDAXI` et `^N225` restés à la clôture du 26. Détail dans la ligne D59, passée `PRÊT`. Rien dans `app/`.
+- **Suite** : D59 en Opus (mesure délicate) ; D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 01:41 UTC — pilote local (Sonnet) : GitHub relance les vérifications
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.

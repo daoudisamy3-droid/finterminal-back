@@ -1818,6 +1818,11 @@ def register(server: FastMCP) -> None:
 
         Enveloppe `{source, data, cached}`. Aucune source ne répond ->
         `source: "none"` et `data` vide.
+
+        Cours et veille officiels de Yahoo ; `price_date` (date locale de la
+        place) dit de quelle séance date le cours. Sans veille officielle,
+        `percent_change` est `null` et `change_unavailable_reason` le nomme.
+        Même forme pour `markets_forex` et `markets_commodities`.
         """
         return await relay_get("/api/v1/markets/indices")
 

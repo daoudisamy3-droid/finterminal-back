@@ -1475,16 +1475,23 @@ class YFinanceService:
             closes.append((iso, value))
         if not closes:
             return None
-        currency: str | None = None
+        # D59 : la cotation officielle vient des métadonnées, que
+        # `fast_info.currency` téléchargeait déjà (requête `5d`/`1h`, yfinance
+        # 0.2.66) — la lire ici ne coûte aucune requête de plus. Mesuré le
+        # 2026-11-28 : `regularMarketPrice` et `previousClose` s'y accordent à
+        # `.info` sur 32 symboles sur 32 (`docs/phase0/marches-variation.md`).
         try:
-            fi = ticker.fast_info
-            if hasattr(fi, "currency"):
-                currency = getattr(fi, "currency", None)
-            if currency is None and hasattr(fi, "get"):
-                currency = fi.get("currency")
-        except Exception:
-            currency = None
-        return {"closes": closes, "currency": currency}
+            meta = ticker.history_metadata or {}
+        except Exception as e:  # noqa: BLE001 — absence nommée par la quote
+            logger.warning("yfinance métadonnées %s : %s", yahoo_ticker, e)
+            meta = {}
+        quote = {
+            "price": meta.get("regularMarketPrice"),
+            "previous_close": meta.get("previousClose"),
+            "time": meta.get("regularMarketTime"),
+            "timezone": meta.get("exchangeTimezoneName"),
+        }
+        return {"closes": closes, "currency": meta.get("currency"), "quote": quote}
 
     async def get_yahoo_quote_enriched(
         self, yahoo_ticker: str
@@ -1508,7 +1515,7 @@ class YFinanceService:
                 len(raw["closes"]),
             )
         return markets_enrichment.build_enriched_quote(
-            yahoo_ticker, raw["closes"], raw["currency"]
+            yahoo_ticker, raw["closes"], raw["currency"], raw.get("quote")
         )
 
     async def _market_snapshot(

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 03:30 UTC — pilote local (Sonnet) : F28 inscrite LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:28 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#169` fusionnée à 03:24 UTC.
+- **Vérifié au MCP** (suite de D60) : `portfolio_macro_context` sert les mêmes cours, dates et variations que `markets_indices` et `markets_commodities` (Brent +0,22 %, gaz −4,57 %, DAX au 27).
+- **Fait** : F28 `PRÊT` → `LIVRÉ` dans la file et l'état. Aucun code. Plus aucune ligne `PRÊT` ; « Reste à faire » n'a pas de feuille sans ligne (relevé de 00:30, copie inchangée).
+- **Suite** : D54-1 lundi 30/11 pendant la séance de Francfort ; relire `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 03:00 UTC — pilote local (Sonnet) : D60, la carte des liens avec les marchés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 UTC. Aucun ticket ouvert, aucune PR front ; `#637` fermée (doublon de `#638`).

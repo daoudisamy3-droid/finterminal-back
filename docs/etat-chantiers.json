@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 12:45 UTC",
-      "reveil_precedent": "F32 notée livrée ; contrôle des données du portefeuille, aucun défaut nouveau.",
-      "reveil_prochain": "D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 13:05 UTC",
+      "reveil_precedent": "Un défaut trouvé sur la date affichée des listes d'exclusion ; correction inscrite.",
+      "reveil_prochain": "D66-1 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 308 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 334 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 335 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -432,9 +432,12 @@
     { "ref": "F32", "type": "lot", "titre": "Front : afficher les retraits à côté des versements", "etat": "LIVRÉ", "pr": "front#175", "note": "Le tableau des versements montre ce que tu as retiré et l'apport net de chaque mois." },
     { "ref": "D65-2", "type": "dette", "titre": "Juger la cible mensuelle sur les versements moins les retraits ?", "etat": "LIVRÉ", "pr": "—", "note": "Tranché par toi au #654 : un type « change » à part, et un apport net séparé." },
     { "ref": "D65-2a", "type": "dette", "titre": "Un change a son propre type d'opération", "etat": "LIVRÉ", "pr": "#656", "note": "Sortie et entrée de change : le solde ne bouge pas, les versements de mars passent de 225 € à 153 € une fois la paire requalifiée." },
-    { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "LIVRÉ", "pr": "front#174", "note": "Tu peux saisir un change, et requalifier tes anciens retraits et versements." }
+    { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "LIVRÉ", "pr": "front#174", "note": "Tu peux saisir un change, et requalifier tes anciens retraits et versements." },
+    { "ref": "D66-1", "type": "dette", "titre": "Listes d'exclusion : dire quand elles ont été vérifiées", "etat": "PRÊT", "pr": "—", "note": "La date affichée est celle du dernier changement de la liste, pas celle du dernier contrôle." },
+    { "ref": "F34", "type": "lot", "titre": "Front : la date de vérification des listes d'exclusion", "etat": "BLOQUÉ", "pr": "—", "note": "Après D66-1 en ligne." }
   ],
   "journal": [
+    { "date": "2026-11-28 13:05 UTC", "etape": "La file complétée : la date des listes d'exclusion", "resultat": "La page dit « Lue le 08/11 » pour des listes recontrôlées depuis ; correction inscrite.", "suite": "D66-1, puis F34 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 12:45 UTC", "etape": "F32 : les retraits à côté des versements", "resultat": "Livrée à l'écran ; plus aucune ligne prête, aucun défaut nouveau au contrôle des données.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-28 12:20 UTC", "etape": "D65-1 : l'apport net du mois", "resultat": "En mars : 225,08 € versés, 84,78 € retirés, 140,30 € de net. Ta cible reste jugée sur les versements.", "suite": "F32 : l'afficher dans le portefeuille." },
     { "date": "2026-11-28 10:50 UTC", "etape": "D65-2a : un change a son propre type", "resultat": "Sortie et entrée de change acceptées ; le solde reste à 130,00 € et 0,01 $, les versements les écartent.", "suite": "F33 : les proposer à l'écran, pour que tu requalifies tes changes." },

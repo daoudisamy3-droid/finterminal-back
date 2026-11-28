@@ -209,7 +209,14 @@ ne fabrique aucun lien. La marge est connue — le cron `universe` est
 ## 4. Deux régimes de date, et un seuil d'âge qui ne porte pas sur la donnée
 
 `list_date` est la date que la **source** publie ; `snapshot_date` est le jour
-où **nous** avons lu.
+où **nous** avons écrit la liste servie.
+
+**Corrigé le 2026-11-28 (D66).** `snapshot_date` était servi comme « le jour de
+notre lecture » : relevé au MCP à 12:55 UTC, AFSC, KLP et OFAC portaient le
+08/11 alors qu'elles sortaient `unchanged` du passage du jour. `/sources` sert
+désormais `checked_on` (`last_checked_on`) à côté : `null` si jamais vérifiée,
+inchangé quand la source est injoignable. Sur `refused`, le fichier a été
+téléchargé ce jour-là mais la liste servie reste celle de `snapshot_date`.
 
 **Corrigé le 2026-11-28 (D58).** Le texte servi disait « quatre sources sur sept
 ne datent pas leur fichier » à côté de sept `list_date` renseignées. Relevé au

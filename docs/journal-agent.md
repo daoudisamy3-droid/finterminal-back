@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 13:12 UTC — pilote local (Sonnet) : D66-1, le jour de vérification est servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:07 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Fait** : `#661`, `exclusions_sources` sert `checked_on` à côté de `snapshot_date`, textes corrigés. Test d'abord.
+- **Mesuré** (MCP, avant) : AFSC, KLP, OFAC `unchanged` avec le seul 08/11 ; OHCHR muette, 08/11 aussi.
+- **Dit** : sur `refused`, `checked_on` avance alors que la liste servie ne change pas ; écrit dans le texte servi. 277 tests ciblés en local, la CI fait foi.
+- **Suite** : relire `checked_on` au MCP après déploiement, passer F34 `PRÊT` et la prendre ; D54-1 lundi 30/11.
+
 ## 2026-11-28 13:05 UTC — pilote local (Sonnet) : D66, la date des listes d'exclusion
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:54 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`.

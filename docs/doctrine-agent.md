@@ -208,6 +208,9 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `started_at` et son `finished_at`. Fenêtre sûre : **après la fin du dernier job
   lancé, et au moins dix minutes avant le suivant.** Décaler de quelques minutes
   ne coûte rien ; le dire dans le journal. `docs/phase0/fusion-vs-cron.md`.
+  **La minute passée ne libère rien** : les passages démarrent 1 à 5 min après
+  elle. Le 2026-11-27, fusions à 21:36:29 et 23:01:45, et les passages de 21:30
+  et 23:00 manquent tous deux (ligne D8 de la file).
 - **Une source tierce « hors réseau » ne l'est pas forcément : regarder le
   DISQUE.** Mesuré sur le barème XTB du lot 8c. `www.xtb.com` sort en
   `CONNECT 403` depuis le cloud **et** depuis le poste, et le lecteur web rend

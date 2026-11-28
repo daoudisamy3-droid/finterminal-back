@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 17:55 UTC — pilote local (Sonnet) : file complétée, F39 et D71 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:41 UTC. Aucune PR ouverte, aucun ticket.
+- **Mesuré** (MCP `ticker_earnings_surprises`, `RIO`) : dernier résultat publié servi du 2008-08-26 ; le front en tire un Beat Rate de 18,2 %.
+- **Mesuré** (MCP, `6525.T`) : `yearAgoRevenue` 168,4 Md JPY contre 235,1 Md aux comptes ; non affiché.
+- **Relevé** (`health`) : cinq jeux toujours en `no_rows` (services à créer) ; `exclusions` : échec connu (`#622`).
+- **Suite** : F39 (alternance : D70 était back) ; D71-0 ; D54-1 lundi 30/11. Aucun code.
+
 ## 2026-11-28 17:40 UTC — pilote local (Sonnet) : D70 en PR #670
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:28 UTC. Aucune PR ouverte, aucun ticket.

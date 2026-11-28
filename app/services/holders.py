@@ -107,29 +107,23 @@ def _stringify_date(value: Any) -> str | None:
 
 
 async def _fetch_breadth(symbol: str, session_factory: Any) -> dict[str, Any] | None:
-    """Dernière ligne `thirteenf_breadth` du symbole. None si indisponible.
+    """Dernière ligne `thirteenf_breadth` du symbole. None sans base ou sans ligne.
 
-    Ne lève jamais : sans `DATABASE_URL`, sans table ou sans ligne, on renvoie
-    None et le signal sera null avec une source honnête. La règle de
-    dégradation gracieuse du projet interdit de faire tomber l'endpoint parce
-    que la base n'est pas câblée.
+    Lève si la lecture échoue : « pas de ligne » et « pas lu » ne sont pas le
+    même fait. L'appelant dégrade, l'endpoint ne tombe pas.
     """
     if session_factory is None:
         logger.info("holders %s : pas de base configurée, breadth 13F absente", symbol)
         return None
-    try:
-        async with session_factory() as session:
-            row = (
-                await session.execute(
-                    select(ThirteenFBreadth)
-                    .where(ThirteenFBreadth.symbol == symbol)
-                    .order_by(ThirteenFBreadth.period.desc())
-                    .limit(1)
-                )
-            ).scalar_one_or_none()
-    except Exception as e:  # noqa: BLE001
-        logger.warning("holders %s : lecture breadth 13F impossible : %s", symbol, e)
-        return None
+    async with session_factory() as session:
+        row = (
+            await session.execute(
+                select(ThirteenFBreadth)
+                .where(ThirteenFBreadth.symbol == symbol)
+                .order_by(ThirteenFBreadth.period.desc())
+                .limit(1)
+            )
+        ).scalar_one_or_none()
     return row.to_dict() if row is not None else None
 
 
@@ -209,13 +203,15 @@ def _normalize_yf_holders(rows: Any, limit: int) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
-#: Les deux raisons d'une breadth absente, et elles ne se réparent pas pareil.
+#: Les raisons d'une breadth absente, et elles ne se réparent pas pareil.
 #: « Hors couverture US » est DÉFINITIF — un 13F est déposé par un gérant
 #: américain, donc un émetteur étranger n'y est jamais compté. « Pas de ligne »
 #: se répare par `python -m scripts.refresh_13f`. Les fondre en un `null` muet
 #: enverrait chercher la panne au mauvais endroit.
 BREADTH_OUT_OF_US_COVERAGE = "out_of_us_coverage"
 BREADTH_NO_ROW = "no_breadth_row"
+#: La base a levé : on ne sait pas si la ligne existe.
+BREADTH_READ_FAILED = "breadth_read_failed"
 
 
 def build_payload(
@@ -223,6 +219,7 @@ def build_payload(
     breadth: dict[str, Any] | None,
     yf_block: dict[str, Any],
     us_covered: bool = True,
+    breadth_failed: bool = False,
 ) -> dict[str, Any]:
     """Assemble l'enveloppe holders. Fonction pure, testable sans I/O.
 
@@ -279,9 +276,11 @@ def build_payload(
             "breadth_unavailable_reason": (
                 None
                 if breadth
-                else BREADTH_NO_ROW
-                if us_covered
                 else BREADTH_OUT_OF_US_COVERAGE
+                if not us_covered
+                else BREADTH_READ_FAILED
+                if breadth_failed
+                else BREADTH_NO_ROW
             ),
             "as_of_quarter": (
                 period_to_label(date.fromisoformat(breadth["period"]))
@@ -309,7 +308,7 @@ async def get_holders(
     Stratégie :
     1. cache hit → renvoie avec `cached: True`
     2. lecture breadth 13F (Postgres) en parallèle du bloc yfinance
-    3. assemble, cache 7j (sauf jambe yfinance en échec), renvoie `cached: False`
+    3. assemble, cache 7j (sauf lecture en échec), renvoie `cached: False`
 
     Aucun appel SEC ici : la breadth est pré-calculée hors ligne, ce qui garde
     l'endpoint très en dessous du timeout de 20 s du front.
@@ -322,22 +321,31 @@ async def get_holders(
         # Flip cached flag à True (le payload stocké a cached:false).
         return {**cached_payload, "cached": True}
 
-    breadth, yf_block = await asyncio.gather(
-        _fetch_breadth(symbol, session_factory),
+    async def _breadth_or_failure() -> tuple[dict[str, Any] | None, bool]:
+        try:
+            return await _fetch_breadth(symbol, session_factory), False
+        except Exception as e:  # noqa: BLE001
+            logger.warning("holders %s : lecture breadth 13F impossible : %s", symbol, e)
+            return None, True
+
+    (breadth, breadth_failed), yf_block = await asyncio.gather(
+        _breadth_or_failure(),
         _fetch_yfinance_block(symbol, yfinance),
     )
 
     # La couverture se décide ICI, par la même regex que la grille des sept
     # endpoints EDGAR (`app.routing.is_us_ticker`), et pas par la présence
     # d'une ligne : « pas de ligne » et « hors couverture » sont deux faits.
+    us_covered = is_us_ticker(symbol)
     payload = build_payload(
-        symbol, breadth, yf_block, us_covered=is_us_ticker(symbol)
+        symbol, breadth, yf_block, us_covered=us_covered, breadth_failed=breadth_failed
     )
 
-    # Mesuré (`scripts/measure_holders_panne_cache.py`) : une jambe en échec
-    # était gardée 604 800 s et relue comme « aucun détenteur ». Servie, pas
-    # gardée ; les jambes qui ont répondu ont leur propre cache.
-    if not yf_block["leg_failed"]:
+    # Mesuré (`scripts/measure_holders_panne_cache.py`) : une jambe yfinance en
+    # échec ou une base qui lève était gardée 604 800 s et relue comme une
+    # absence. Servie, pas gardée ; les jambes qui ont répondu ont leur propre
+    # cache. Hors US la base n'avait rien à dire : son échec ne retient rien.
+    if not yf_block["leg_failed"] and not (breadth_failed and us_covered):
         await cache.set(cache_key, payload, CACHE_TTL["holders"])
     logger.info(
         "holders %s résolu via %s (as_of=%s, verdict=%s, top_inst=%d, top_mf=%d)",

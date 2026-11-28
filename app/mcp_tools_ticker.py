@@ -1188,7 +1188,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         jamais compté, donc `signal.verdict` est `null` et
         `data.breadth_unavailable_reason` vaut `out_of_us_coverage` — un fait
         définitif, à ne pas confondre avec `no_breadth_row`, qui est un
-        trimestre non ingéré et se répare. Les détenteurs, eux, sont servis :
+        trimestre non ingéré et se répare, ni avec `breadth_read_failed`, une
+        lecture de la base en échec (rien de gardé, reposer la question). Les
+        détenteurs, eux, sont servis :
         mesuré sur 30 cotations locales hors US, `institutional_holders` et
         `mutualfund_holders` répondent 27 fois sur 30, à 40 jours d'âge médian.
 

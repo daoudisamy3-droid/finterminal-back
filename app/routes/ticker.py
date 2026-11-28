@@ -1223,7 +1223,8 @@ async def get_holders(
     13F est déposé par un gérant américain, donc l'émetteur étranger n'y est
     jamais compté, et c'est définitif — contre `no_breadth_row` pour un
     émetteur US dont le trimestre n'est pas ingéré, qui se répare par
-    `refresh_13f`.
+    `refresh_13f`, et `breadth_read_failed` quand la base a levé (payload non
+    gardé).
     """
     _, _, yfsvc = services
     cache = request.app.state.cache

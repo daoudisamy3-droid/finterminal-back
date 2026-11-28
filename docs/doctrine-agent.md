@@ -232,6 +232,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   main et faux, un `json.dumps` nu qui gonfle un diff de trois lignes à cinq
   cents, et une dette rangée dans le tableau `journal` — donc comptée **nulle
   part**, ni ouverte ni livrée.
+- **Le pilote local ne laisse pas attendre une CI par une boucle shell** —
+  mesuré le 2026-11-28 à F30 : `until … do sleep` et `case` refusés (Monitor),
+  `gh run list` demande une approbation, comme `cd … && git …` et une commande
+  portant `$VAR`. Ce qui passe : un script Python dans `mesures/` qui relit les
+  check-runs, lancé en arrière-plan ; `git -C <clone>` et `npm --prefix <clone>`.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

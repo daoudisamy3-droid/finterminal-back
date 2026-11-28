@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 13:12 UTC",
-      "reveil_precedent": "Les listes d'exclusion disent maintenant quand elles ont été vérifiées.",
-      "reveil_prochain": "F34, la date à l'écran ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 13:55 UTC",
+      "reveil_precedent": "Deux défauts de dates de résultats trouvés sur la fiche action et inscrits à la file.",
+      "reveil_prochain": "F35, la bonne date sur la vue d'ensemble ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 308 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 335 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 309 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 337 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -434,9 +434,12 @@
     { "ref": "D65-2a", "type": "dette", "titre": "Un change a son propre type d'opération", "etat": "LIVRÉ", "pr": "#656", "note": "Sortie et entrée de change : le solde ne bouge pas, les versements de mars passent de 225 € à 153 € une fois la paire requalifiée." },
     { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "LIVRÉ", "pr": "front#174", "note": "Tu peux saisir un change, et requalifier tes anciens retraits et versements." },
     { "ref": "D66-1", "type": "dette", "titre": "Listes d'exclusion : dire quand elles ont été vérifiées", "etat": "LIVRÉ", "pr": "#661", "note": "La date affichée est celle du dernier changement de la liste, pas celle du dernier contrôle." },
-    { "ref": "F34", "type": "lot", "titre": "Front : la date de vérification des listes d'exclusion", "etat": "BLOQUÉ", "pr": "—", "note": "Après D66-1 en ligne." }
+    { "ref": "F34", "type": "lot", "titre": "Front : la date de vérification des listes d'exclusion", "etat": "LIVRÉ", "pr": "front#176", "note": "La page distingue le jour où la liste a changé du dernier jour où elle a été vérifiée." },
+    { "ref": "F35", "type": "lot", "titre": "Front : la bonne date de prochains résultats sur la fiche", "etat": "PRÊT", "pr": "—", "note": "La carte de la vue d'ensemble prend la date la plus lointaine : sur TTAN, mars 2027 au lieu du 3 décembre." },
+    { "ref": "F36", "type": "lot", "titre": "Front : la date des résultats hors États-Unis", "etat": "PRÊT", "pr": "—", "note": "AIXA.DE : l'écran dit qu'aucune date n'est annoncée alors que le 4 mars 2027 est servi par une source." }
   ],
   "journal": [
+    { "date": "2026-11-28 13:55 UTC", "etape": "La file complétée : les dates de résultats sur la fiche action", "resultat": "La vue d'ensemble annonce une mauvaise date de résultats (TTAN, EOG) et l'écran dit « rien d'annoncé » pour AIXA.DE.", "suite": "F35 puis F36 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 13:12 UTC", "etape": "D66-1 : la date de vérification des listes d'exclusion", "resultat": "La date du dernier contrôle est servie à côté de la date du dernier changement.", "suite": "F34 : l'afficher à l'écran ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 13:05 UTC", "etape": "La file complétée : la date des listes d'exclusion", "resultat": "La page dit « Lue le 08/11 » pour des listes recontrôlées depuis ; correction inscrite.", "suite": "D66-1, puis F34 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 12:45 UTC", "etape": "F32 : les retraits à côté des versements", "resultat": "Livrée à l'écran ; plus aucune ligne prête, aucun défaut nouveau au contrôle des données.", "suite": "D54-1 lundi 30/11." },

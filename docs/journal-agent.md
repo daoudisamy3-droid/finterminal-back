@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 17:20 UTC — pilote local (Sonnet) : file complétée, D70 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:17 UTC. Aucune PR ouverte, aucun ticket.
+- **Mesuré** (MCP `ticker_ownership_filings`, `EOG`) : `percent_of_holdings` est la part du capital (code d'`edgartools`), pas des avoirs.
+- **Contrôlé** (MCP) : calendrier et dépôts de la watchlist, initiés et révisions `TMDX`, alertes `TTAN`, objectif `AIXA.DE`, estimations `6525.T` : aucun défaut établi.
+- **Suite** : D70 ; D54-1 lundi 30/11. Aucun code.
+
 ## 2026-11-28 17:05 UTC — pilote local (Sonnet) : D69 en PR #668
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:35 UTC. Aucune PR ouverte, aucun ticket.

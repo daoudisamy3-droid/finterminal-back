@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 00:30 UTC — pilote local (Sonnet) : aucune ligne PRÊT, fiches action contrôlées
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:19 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.
+- **File** : inchangée, rien à ajouter ni à débloquer.
+- **Contrôlé au MCP** : `portfolio_summary`, `ticker_ratios` et `ticker_earnings_calendar` sur EOG, TMDX, TTAN, RIO, AIXA.DE : aucun défaut établi. Calendrier d'AIXA.DE vide (`source: none`).
+- **Relevé** (`health`) : `exclusions` rouge (OHCHR en 403, D10), prochain passage ce jour 04:00 UTC ; achats groupés périmés tant que `cron-insiders` n'existe pas.
+- **Suite** : D54-1 lundi, pendant la séance de Francfort ; relire `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 00:10 UTC — pilote local (Sonnet) : file toujours vide, rien à corriger
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:06 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.

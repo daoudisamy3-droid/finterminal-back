@@ -84,7 +84,8 @@ propre séance de référence.
 La règle était appliquée depuis le premier jour ; ce qui manquait était de
 pouvoir la **vérifier depuis la réponse**. `fx_max_staleness_days` donne le
 plus grand écart, en jours calendaires, entre la date d'un point et celle du
-taux qui l'a converti. Mesuré sur le portefeuille réel : **0** — la série
+taux qui l'a converti. Le taux daté du jour J est celui de sa FIN de journée
+(`FXService.get_eurusd_daily_series`). Mesuré sur le portefeuille réel : **0** — la série
 `EURUSD=X` couvre chacune des 123 séances de la fenêtre, y compris les jours
 fériés d'une place où l'autre cote encore. Aucun point n'est donc converti par
 un taux plus vieux que lui.

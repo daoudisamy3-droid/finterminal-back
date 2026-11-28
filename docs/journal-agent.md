@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 04:35 UTC — pilote local (Sonnet) : F29 inscrite LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:30 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#170` fusionnée à 04:25 UTC, déployée à 04:27.
+- **Vérifié** : la vue pétrole de `main` lit les champs servis (7 séries `ok` au MCP) ; la section gaz lit déjà les siens.
+- **Fait** : F29 `PRÊT` → `LIVRÉ` dans la file et l'état. Aucun code. Plus aucune ligne `PRÊT` ; « Reste à faire » n'a pas de feuille sans ligne (relevé précédent, copie inchangée).
+- **Suite** : D54-1 lundi 30/11 pendant la séance de Francfort ; relire `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 04:20 UTC — pilote local (Sonnet) : le pétrole contre sa moyenne 5 ans
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:50 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 04:20 UTC",
-      "reveil_precedent": "Pétrole : moyenne 5 ans vérifiée (#641), correction de l'écran ouverte (F29).",
-      "reveil_prochain": "Passer F29 LIVRÉ après fusion ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 04:35 UTC",
+      "reveil_precedent": "F29 livrée (front#170) : le pétrole contre sa moyenne 5 ans s'affiche.",
+      "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 301 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 302 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 330 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -419,9 +419,10 @@
     { "ref": "D59", "type": "dette", "titre": "La page Marchés affiche des variations fausses et des cours de la veille", "etat": "LIVRÉ", "pr": "#638", "note": "Cours et variation du jour officiels, avec la date de la séance : le Brent passe de -3,98 % (faux) à +0,22 %, le DAX à la clôture de vendredi. Vérifié sur les 32 lignes de la page." },
     { "ref": "D60", "type": "dette", "titre": "La carte des liens avec les marchés gardait les anciens chiffres faux", "etat": "LIVRÉ", "pr": "#639", "note": "Elle affiche maintenant les mêmes cours et variations que la page Marchés (6 lignes sur 8 différaient)." },
     { "ref": "F28", "type": "lot", "titre": "Front : dire de quelle séance date chaque cours des pages Marchés", "etat": "LIVRÉ", "pr": "front#169", "note": "Chaque cours des pages Marchés dit sa séance ; une variation absente s'écrit « — » avec sa raison, sans flèche." },
-    { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "PRÊT", "pr": "—", "note": "Correction ouverte côté écran, à passer LIVRÉ après sa fusion." }
+    { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "LIVRÉ", "pr": "front#170", "note": "Les sept écarts à la moyenne 5 ans s'affichent à la place des tirets." }
   ],
   "journal": [
+    { "date": "2026-11-28 04:35 UTC", "etape": "F29 : le pétrole contre sa moyenne 5 ans à l'écran", "resultat": "Livrée (front#170) et en ligne. Plus aucune ligne prête.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:20 UTC", "etape": "R25 et F29, pétrole contre sa moyenne 5 ans", "resultat": "7 séries sur 7 recoupées ; l'écran affichait des tirets, correction ouverte.", "suite": "Passer F29 LIVRÉ après fusion." },
     { "date": "2026-11-28 03:30 UTC", "etape": "F28 : la séance de chaque cours", "resultat": "Livrée (front#169) ; carte des liens vérifiée identique aux pages Marchés.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 03:00 UTC", "etape": "Pilote local (Sonnet) : D60, la carte des liens avec les marchés", "resultat": "Page Marchés vérifiée en ligne. La carte reliant tes actions aux indices et matières premières différait sur 6 lignes sur 8 : corrigée.", "suite": "F28 : afficher la date de chaque cours." },

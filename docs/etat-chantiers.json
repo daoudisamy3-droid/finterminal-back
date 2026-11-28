@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 04:35 UTC",
-      "reveil_precedent": "F29 livrée (front#170) : le pétrole contre sa moyenne 5 ans s'affiche.",
+      "mis_a_jour": "2026-11-28 04:55 UTC",
+      "reveil_precedent": "Aucune ligne prête ; page Macro et calendriers contrôlés sans défaut établi.",
       "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -422,6 +422,8 @@
     { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "LIVRÉ", "pr": "front#170", "note": "Les sept écarts à la moyenne 5 ans s'affichent à la place des tirets." }
   ],
   "journal": [
+    { "date": "2026-11-28 04:55 UTC", "etape": "Aucune ligne prête : état de la production relu", "resultat": "Seul échec du matin : la liste ONU des colonies, toujours refusée, cas déjà tranché. Aucun défaut neuf.", "suite": "D54-1 lundi pendant la séance de Francfort." },
+    { "date": "2026-11-28 04:45 UTC", "etape": "Aucune ligne prête : contrôle de la page Macro et des calendriers", "resultat": "Stocks de gaz, positions des fonds, banque centrale américaine, trafic maritime, séances, calendriers relus : aucun défaut établi.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:35 UTC", "etape": "F29 : le pétrole contre sa moyenne 5 ans à l'écran", "resultat": "Livrée (front#170) et en ligne. Plus aucune ligne prête.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:20 UTC", "etape": "R25 et F29, pétrole contre sa moyenne 5 ans", "resultat": "7 séries sur 7 recoupées ; l'écran affichait des tirets, correction ouverte.", "suite": "Passer F29 LIVRÉ après fusion." },
     { "date": "2026-11-28 03:30 UTC", "etape": "F28 : la séance de chaque cours", "resultat": "Livrée (front#169) ; carte des liens vérifiée identique aux pages Marchés.", "suite": "D54-1 lundi pendant la séance de Francfort." },

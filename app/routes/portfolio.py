@@ -29,7 +29,7 @@ from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services import dca_projection
 from app.services import dividend_calendar
 from app.services import mirr
-from app.services.fx import FXService
+from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
 from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
@@ -1239,12 +1239,20 @@ async def import_excel(
 
 @router.get("/fx/eurusd")
 async def get_fx_eurusd(fx: FXService = Depends(get_fx)) -> dict[str, Any]:
-    """Taux EUR/USD courant (utile au front pour le formulaire de saisie)."""
-    eurusd = await fx.get_eurusd_rate_current()
+    """Taux EUR/USD courant (utile au front pour le formulaire de saisie).
+
+    Le même relevé que `/portfolio/summary`, avec son heure. La « clôture »
+    de la barre quotidienne, servie jusqu'à D61, est le cours d'OUVERTURE de
+    la journée (`docs/phase0/fx-courant.md`) : 0,31 % d'écart le 27/11.
+    """
+    snapshot = await fx.get_eurusd_snapshot()
+    eurusd = snapshot.get("rate")
     return {
         "pair": "EURUSD",
         "rate": eurusd,
         "usd_to_eur": FXService.usd_to_eur_rate(eurusd),
+        "fx_source": FX_SOURCE_YFINANCE if eurusd is not None else None,
+        "fx_as_of": snapshot.get("as_of"),
     }
 
 

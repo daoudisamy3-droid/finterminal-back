@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 00:40 UTC",
+      "mis_a_jour": "2026-11-28 00:33 UTC",
       "reveil_precedent": "D58 : explication des dates des listes d'exclusion corrigée.",
       "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -418,7 +418,7 @@
     { "ref": "D58", "type": "dette", "titre": "L'explication des dates des listes d'exclusion est fausse", "etat": "LIVRÉ", "pr": "#635", "note": "La réponse disait que quatre listes sur sept n'ont pas de date, alors que les sept en servent une. Texte corrigé, aucune date ni aucun résultat ne change." }
   ],
   "journal": [
-    { "date": "2026-11-28 00:40 UTC", "etape": "Pilote local (Sonnet) : D58, les dates des listes d'exclusion", "resultat": "L'explication servie avec les listes disait que quatre sur sept n'étaient pas datées : les sept le sont. Texte corrigé.", "suite": "D54-1 lundi pendant la séance de Francfort." },
+    { "date": "2026-11-28 00:33 UTC", "etape": "Pilote local (Sonnet) : D58, les dates des listes d'exclusion", "resultat": "L'explication servie avec les listes disait que quatre sur sept n'étaient pas datées : les sept le sont. Texte corrigé, mais GitHub ne lance plus les tests (paiement ou limite de dépense).", "suite": "Daoudi : vérifier la facturation GitHub ; la correction attend ses tests." },
     { "date": "2026-11-28 00:30 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des fiches action", "resultat": "Ratios et calendrier de résultats d'EOG, TMDX, TTAN, RIO et AIXA relus, aucun défaut établi.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 23:50 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des données", "resultat": "Portefeuille, macro et marchés relus sans défaut établi. Les chiffres de marché du screener n'ont pas été rafraîchis vendredi soir, probablement à cause de fusions faites à l'heure des mises à jour.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 23:30 UTC", "etape": "Pilote local (Opus) : D57, les achats groupés d'initiés planifiés", "resultat": "La liste se mettra à jour seule chaque dimanche, avec une alerte si elle vieillit ; un nouveau trimestre remplace entièrement l'ancien. Il reste à créer la tâche planifiée sur Railway.", "suite": "Compléter la file ; D54-1 lundi pendant la séance de Francfort." },

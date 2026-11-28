@@ -1,6 +1,8 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-28 00:40 UTC — pilote local (Sonnet) : D58, les dates des listes d'exclusion
+## 2026-11-28 00:33 UTC — pilote local (Sonnet) : D58, les dates des listes d'exclusion
+
+- **Obstacle (Daoudi)** : la CI de `#635` n'a pas démarré (« recent account payments have failed or your spending limit needs to be increased ») ; même échec sur `main` à 00:29 UTC, dernier vert à 00:28 sur `#634`. GitHub › Settings › Billing & plans. `#635` non fusionnable d'ici là ; ensuite relancer le job.
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:30 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.
 - **Trouvé** : `exclusions_sources` servait « quatre sources sur sept ne datent pas leur fichier » (et la notice : leur `list_date` est `null`) à côté de sept dates renseignées ; seul KLP a `dates_its_file: false`, daté par le nom de son fichier.

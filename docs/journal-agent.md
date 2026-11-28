@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 12:45 UTC — pilote local (Sonnet) : F32 inscrite LIVRÉ, file sans ligne PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:40 UTC. Aucune PR ouverte, aucun ticket ; `front#175` fusionnée à 12:37 (F32 `LIVRÉ`).
+- **Relu** (MCP) : `portfolio_dca` v2 ; mars 225,08 versés, 84,78 retirés, 140,30 net. La page en ligne n'est pas contrôlée ici.
+- **File** : plus aucune ligne `PRÊT` ; les feuilles de « Reste à faire » ont déjà leur ligne.
+- **Contrôlé** (MCP) : performance, tailles, projection, stress, frais des fonds halal, contexte macro, actualités AIXA.DE, détenteurs TMDX, exclusions : aucun défaut nouveau.
+- **Vu** : tailles et stress datés du 27 lisent la clôture du 26 d'AIXA.DE, ligne par ligne comme servi ; à regarder avec D54-1.
+- **Suite** : D54-1 lundi 30/11 ; `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 12:20 UTC — pilote local (Sonnet) : D65-1, l'apport net du mois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:32 UTC. Aucune PR ouverte, aucun ticket ouvert. `front#174` fusionnée à 11:28 : F33 `LIVRÉ`.

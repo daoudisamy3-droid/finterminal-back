@@ -150,7 +150,7 @@ async def lifespan(app: FastAPI):
     # multpl : HTML scrapé, aucune clé, budget de débit propre.
     app.state.multpl = MultplClient(cache=cache)
 
-    app.state.fx = FXService(cache=cache)
+    app.state.fx = FXService(cache=cache, ecb=app.state.ecb)
     app.state.portfolio = PortfolioService(
         cache=cache, fx=app.state.fx, yfinance=app.state.yfinance
     )

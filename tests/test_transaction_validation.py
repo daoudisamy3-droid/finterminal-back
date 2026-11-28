@@ -286,8 +286,8 @@ class _FakeFX:
     def __init__(self, eurusd: float | None = 1.1636) -> None:
         self._eurusd = eurusd
 
-    async def get_eurusd_rate_at_date(self, _d: date) -> float | None:
-        return self._eurusd
+    async def get_eurusd_rate_at_date(self, _d: date) -> tuple[float, str] | None:
+        return (self._eurusd, "auto_bce") if self._eurusd else None
 
     @staticmethod
     def usd_to_eur_rate(eurusd: float | None) -> float | None:
@@ -309,6 +309,16 @@ def test_a_mute_fx_source_refuses_the_write_instead_of_storing_a_null() -> None:
     assert caught.value.status_code == 503
     assert "fx_rate_to_eur" in caught.value.detail
     assert "Réessayer" in caught.value.detail
+
+
+def test_a_resolved_rate_keeps_the_provenance_the_source_gave() -> None:
+    """D62-2 : fixing BCE ou cours courant, la ligne écrite le dit."""
+    payload = TransactionIn(**_base(fx_rate_to_eur=None))
+
+    fields = run(_resolved_fields(payload, _FakeFX(eurusd=1.25)))
+
+    assert fields["fx_rate_to_eur"] == 0.8
+    assert fields["fx_rate_source"] == "auto_bce"
 
 
 def test_a_manual_rate_lets_the_write_through_despite_a_mute_source() -> None:

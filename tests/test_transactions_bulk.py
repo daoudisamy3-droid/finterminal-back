@@ -153,9 +153,9 @@ class _FakeFX:
         self._eurusd = eurusd
         self.calls = 0
 
-    async def get_eurusd_rate_at_date(self, _d: Any) -> float | None:
+    async def get_eurusd_rate_at_date(self, _d: Any) -> tuple[float, str] | None:
         self.calls += 1
-        return self._eurusd
+        return (self._eurusd, "auto_bce") if self._eurusd else None
 
     @staticmethod
     def usd_to_eur_rate(eurusd: float | None) -> float | None:

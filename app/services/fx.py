@@ -5,6 +5,9 @@ usd_to_eur_rate convertit ce taux en EUR par USD (ex: 0.926).
 
 Source yfinance volontairement (pas FMP) : robuste au rate limit FMP.
 
+**Seule une transaction DATÉE lit la BCE** (`get_eurusd_rate_at_date`, D62-2) ;
+tout le reste du service est Yahoo.
+
 **Ce service sert le SPOT du jour, et `/portfolio/risk` n'en veut pas.** Le
 module risque convertit ses prix par le taux de référence ECB
 (`app/services/ecb.py`), figé une fois publié. Ce n'est pas une redondance,
@@ -21,17 +24,31 @@ import asyncio
 import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import yfinance as yf
 from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
+from app.services.ecb import EcbClient
 
 logger = logging.getLogger(__name__)
 
 _PAIR = "EURUSD=X"
 _TTL_CURRENT = 3600  # 1h
-_TTL_HISTORICAL = 604800  # 7j (le passé ne change pas)
+
+# Provenance du change d'une transaction datée. Préfixe `auto` : le front ne
+# distingue que `manual` du reste. 20 caractères au plus (modèle de restauration).
+FX_RATE_SOURCE_ECB = "auto_bce"
+FX_RATE_SOURCE_SPOT = "auto_cours"
+
+# Jours remontés pour trouver le dernier fixing : la plus longue fermeture TARGET
+# (Pâques, Noël) en compte quatre.
+_FIXING_LOOKBACK_DAYS = 10
+
+# Le fixing du jour est publié vers 16:00 CET : une fenêtre qui finit
+# aujourd'hui est incomplète jusque-là, elle ne se garde pas 24 h.
+_TTL_FIXING_DU_JOUR = 3600
 
 # Le snapshot `{rate, as_of}` a sa PROPRE clé, versionnée : l'ancienne clé
 # `fx:EURUSD:CURRENT` stocke un float nu, qui ne sert plus qu'au repli du
@@ -83,8 +100,10 @@ def usd_to_eur_rate(eurusd: float | None) -> float | None:
 class FXService:
     """Récupère les taux EUR/USD courants et historiques (caché Redis)."""
 
-    def __init__(self, cache: Cache) -> None:
+    def __init__(self, cache: Cache, ecb: EcbClient | None = None) -> None:
         self.cache = cache
+        # Requis par `get_eurusd_rate_at_date` seulement.
+        self.ecb = ecb
         self.session = curl_requests.Session(impersonate="chrome124")
 
     async def close(self) -> None:
@@ -281,34 +300,36 @@ class FXService:
             await self.cache.set(cache_key, series, _TTL_CURRENT)
         return series
 
-    async def get_eurusd_rate_at_date(self, at_date: date) -> float | None:
-        """Taux EUR/USD à une date passée (jour ouvré <= date). None si KO."""
-        cache_key = Cache.build_key("fx", "eurusd", at_date.isoformat())
-        cached = await self.cache.get(cache_key)
-        if cached is not None:
-            return cached
+    @staticmethod
+    def _today() -> date:
+        """Le jour courant à l'heure de la BCE."""
+        return datetime.now(ZoneInfo("Europe/Paris")).date()
 
-        def _fetch() -> float | None:
-            ticker = yf.Ticker(_PAIR, session=self.session)
-            start = at_date - timedelta(days=7)
-            end = at_date + timedelta(days=1)
-            df = ticker.history(start=start.isoformat(), end=end.isoformat())
-            if df is None or df.empty:
-                return None
-            closes = df["Close"].dropna()
-            if closes.empty:
-                return None
-            return float(closes.iloc[-1])
+    async def get_eurusd_rate_at_date(
+        self, at_date: date
+    ) -> tuple[float, str] | None:
+        """Change d'une transaction datée : `(EUR/USD, provenance)`. None si KO.
 
-        try:
-            rate = await asyncio.to_thread(_fetch)
-        except Exception as e:
-            logger.warning("EUR/USD au %s indisponible : %s", at_date, e)
+        Le fixing BCE du jour, à 0,105 % d'écart médian du marché à 11:00 à New
+        York contre 0,461 % au 90ᵉ centile pour la barre Yahoo du jour
+        (`docs/phase0/change-historique.md`). Un jour passé sans fixing
+        (week-end, férié TARGET) prend le dernier d'avant ; aujourd'hui avant
+        la publication prend le cours courant. Une BCE muette ne se remplace
+        pas : la saisie refuse et propose le taux manuel.
+        """
+        today = self._today()
+        end = min(at_date, today)
+        fixings = await self.ecb.get_eurusd_reference_rates(
+            end - timedelta(days=_FIXING_LOOKBACK_DAYS),
+            end,
+            ttl=_TTL_FIXING_DU_JOUR if end == today else None,
+        )
+        if not fixings:
             return None
-
-        if rate is not None:
-            await self.cache.set(cache_key, rate, _TTL_HISTORICAL)
-        return rate
+        if at_date >= today and at_date.isoformat() not in fixings:
+            rate = (await self.get_eurusd_snapshot()).get("rate")
+            return (float(rate), FX_RATE_SOURCE_SPOT) if rate else None
+        return fixings[max(fixings)], FX_RATE_SOURCE_ECB
 
     @staticmethod
     def usd_to_eur_rate(eurusd: float | None) -> float | None:

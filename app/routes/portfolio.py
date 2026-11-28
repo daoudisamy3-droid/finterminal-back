@@ -483,6 +483,9 @@ async def _resolve_fx_rate(
 ) -> tuple[float, str]:
     """Détermine fx_rate_to_eur + source pour une transaction manuelle.
 
+    Un taux résolu ici est le fixing BCE du jour, ou le cours courant pour une
+    saisie du jour avant sa publication ; `fx_rate_source` le dit (D62-2).
+
     **Lève plutôt que d'enregistrer un `null`, et c'est le correctif.** Quand
     yfinance ne répondait pas, `usd_to_eur_rate(None)` rendait `None` et la
     transaction partait en base avec `fx_rate_to_eur: null` et
@@ -502,14 +505,15 @@ async def _resolve_fx_rate(
         return 1.0, "auto"
     if payload.fx_rate_to_eur is not None:
         return payload.fx_rate_to_eur, "manual"
-    eurusd = await fx.get_eurusd_rate_at_date(payload.date)
+    resolved = await fx.get_eurusd_rate_at_date(payload.date)
+    eurusd, source = resolved if resolved else (None, None)
     rate = FXService.usd_to_eur_rate(eurusd)
     if rate is None:
         raise SourceUnavailableError(
-            "yfinance",
+            "ecb",
             f"taux EUR/USD indisponible au {payload.date.isoformat()}",
         )
-    return rate, "auto"
+    return rate, source
 
 
 class TransactionRestoreIn(TransactionIn):
@@ -761,14 +765,29 @@ async def update_transaction(
     db: AsyncSession = Depends(get_db),
     fx: FXService = Depends(get_fx),
 ) -> dict[str, Any]:
-    """Met à jour une transaction existante. Mêmes gardes que la création."""
+    """Met à jour une transaction existante. Mêmes gardes que la création.
+
+    Date et devise inchangées, sans `fx_rate_to_eur` au corps : le taux
+    enregistré et sa provenance sont CONSERVÉS. Le front n'envoie pas le champ,
+    et le recalculer récrivait l'historique à chaque modification (D62-2).
+    """
     tx = await db.get(Transaction, tx_id)
     if tx is None:
         raise HTTPException(404, f"Transaction {tx_id} introuvable")
 
     # Le change est résolu AVANT la première écriture sur l'objet : un 503 en
     # cours de mise à jour laisserait sinon la ligne à moitié modifiée.
-    for field, value in (await _resolved_fields(payload, fx)).items():
+    keep = (
+        payload.fx_rate_to_eur is None
+        and tx.fx_rate_to_eur is not None
+        and (tx.date, tx.currency) == (payload.date, payload.currency)
+    )
+    if keep:
+        payload = payload.model_copy(update={"fx_rate_to_eur": tx.fx_rate_to_eur})
+    fields = await _resolved_fields(payload, fx)
+    if keep:
+        fields["fx_rate_source"] = tx.fx_rate_source
+    for field, value in fields.items():
         setattr(tx, field, value)
 
     await db.commit()

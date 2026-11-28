@@ -82,7 +82,7 @@ class Transaction(Base):
     # trésorerie, c'est le type qui porte le sens, pas le signe.
     net_cash_flow = Column(Float, nullable=True)
     fx_rate_to_eur = Column(Float, nullable=True)  # 1 unité native -> EUR (EUR=1.0)
-    fx_rate_source = Column(String, default="auto")  # auto | manual
+    fx_rate_source = Column(String, default="auto")  # auto | auto_bce | auto_cours | manual
     dividend_amount = Column(Float, nullable=True)  # montant du dividende (devise native)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=_utcnow)

@@ -184,7 +184,7 @@ async def import_from_excel(
     imported = 0
     unreadable_rows = 0
     errors: list[str] = []
-    fx_cache: dict[date, float | None] = {}
+    fx_cache: dict[date, tuple[float | None, str]] = {}
 
     def _report(message: str) -> None:
         """Ajoute une erreur au rapport, sous le plafond."""
@@ -229,13 +229,15 @@ async def import_from_excel(
             if ttype == "DIVIDEND":
                 dividend_amount = net_cash_flow
 
+            fx_source = "auto"
             if currency == "EUR":
                 fx_rate = 1.0
             else:
                 if tx_date not in fx_cache:
-                    eurusd = await fx.get_eurusd_rate_at_date(tx_date)
-                    fx_cache[tx_date] = FXService.usd_to_eur_rate(eurusd)
-                fx_rate = fx_cache[tx_date]
+                    resolved = await fx.get_eurusd_rate_at_date(tx_date)
+                    eurusd, source = resolved if resolved else (None, "auto")
+                    fx_cache[tx_date] = (FXService.usd_to_eur_rate(eurusd), source)
+                fx_rate, fx_source = fx_cache[tx_date]
 
             db.add(
                 Transaction(
@@ -250,7 +252,7 @@ async def import_from_excel(
                     fees=fees,
                     net_cash_flow=net_cash_flow,
                     fx_rate_to_eur=fx_rate,
-                    fx_rate_source="auto",
+                    fx_rate_source=fx_source,
                     dividend_amount=dividend_amount,
                 )
             )

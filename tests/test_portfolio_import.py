@@ -122,8 +122,8 @@ class _FakeSession:
 class _FakeFX:
     """Change toujours résolu : ces tests ne portent pas sur le FX."""
 
-    async def get_eurusd_rate_at_date(self, _d: date) -> float:
-        return 1.17
+    async def get_eurusd_rate_at_date(self, _d: date) -> tuple[float, str]:
+        return 1.17, "auto_cours"
 
     @staticmethod
     def usd_to_eur_rate(eurusd: float | None) -> float | None:
@@ -218,6 +218,16 @@ def test_a_valid_import_commits_and_hands_back_what_it_replaced() -> None:
     assert report["imported"] == 3
     assert report["replaced_count"] == 15
     assert len(report["replaced"]) == 15
+
+
+def test_an_imported_line_keeps_the_provenance_of_its_rate() -> None:
+    db = _FakeSession(existing=0)
+
+    run(import_from_excel(_xlsx(_valid_frame(2)), db, _FakeFX()))
+
+    assert [(t.fx_rate_to_eur, t.fx_rate_source) for t in db.added] == [
+        (1.0 / 1.17, "auto_cours")
+    ] * 2
 
 
 def test_replaced_carries_the_exact_shape_that_get_transactions_serves() -> None:

@@ -337,7 +337,7 @@ class EcbClient:
         return history
 
     async def get_reference_rates(
-        self, currency: str, start: date, end: date
+        self, currency: str, start: date, end: date, *, ttl: int | None = None
     ) -> dict[str, float] | None:
         """Taux de référence BCE quotidiens (`currency` pour 1 EUR), bornés par dates.
 
@@ -374,11 +374,11 @@ class EcbClient:
             return None
 
         rates = {d.isoformat(): v for d, v in history}
-        await self.cache.set(cache_key, rates, CACHE_TTL["fx_reference"])
+        await self.cache.set(cache_key, rates, ttl or CACHE_TTL["fx_reference"])
         return rates
 
     async def get_eurusd_reference_rates(
-        self, start: date, end: date
+        self, start: date, end: date, *, ttl: int | None = None
     ) -> dict[str, float] | None:
         """Taux de référence EUR/USD quotidiens (USD pour 1 EUR), bornés par dates.
 
@@ -386,7 +386,7 @@ class EcbClient:
         (`app/services/risk.py`), et la renommer aurait fait diverger la mesure
         de change de `/portfolio/risk` pour une raison de style.
         """
-        return await self.get_reference_rates("USD", start, end)
+        return await self.get_reference_rates("USD", start, end, ttl=ttl)
 
     async def get_series_history(
         self, series_key: str, last_n: int = 400

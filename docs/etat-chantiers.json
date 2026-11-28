@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 18:40 UTC",
-      "reveil_precedent": "F39 livrée (taux de réussite de RIO retiré) ; chiffre d'affaires faux mesuré sur Kokusai (D71-0).",
-      "reveil_prochain": "D71-1 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 18:50 UTC",
+      "reveil_precedent": "D71 : l'aide dit que le chiffre d'affaires de l'an passé peut être faux.",
+      "reveil_prochain": "Compléter la file ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 314 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 340 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -444,9 +444,10 @@
     { "ref": "D69", "type": "dette", "titre": "Détenteurs : une panne discrète encore gardée une semaine", "etat": "LIVRÉ", "pr": "#668", "note": "Une base en panne n'est plus retenue ; la panne discrète de la source n'existait pas, vérifié." },
     { "ref": "D70", "type": "dette", "titre": "Ventes annoncées par les dirigeants : un pourcentage mal nommé", "etat": "LIVRÉ", "pr": "#670", "note": "Le chiffre est la part de toute la société, pas la part des actions du vendeur." },
     { "ref": "F39", "type": "lot", "titre": "Front : un taux de réussite des résultats calculé sur de très vieux chiffres", "etat": "LIVRÉ", "pr": "front#181", "note": "Sur RIO, plus de taux de réussite : l'écran dit que les derniers résultats connus datent de 2008." },
-    { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "PRÊT", "pr": "—", "note": "Mesuré : faux sur les deux valeurs japonaises essayées (21 en tout) ; reste à le dire dans l'aide." }
+    { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "LIVRÉ", "pr": "#673", "note": "Faux sur les deux valeurs japonaises essayées (21 en tout) ; l'aide le dit, le chiffre n'est pas modifié." }
   ],
   "journal": [
+    { "date": "2026-11-28 18:50 UTC", "etape": "Prévisions : prévenir qu'un chiffre peut être faux", "resultat": "D71 livrée : l'aide le dit, aucune valeur modifiée.", "suite": "Compléter la file ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 18:40 UTC", "etape": "Chiffre d'affaires de l'an passé : mesuré sur 21 valeurs", "resultat": "F39 livrée ; le chiffre est faux sur les deux valeurs japonaises essayées.", "suite": "D71-1 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:55 UTC", "etape": "La file complétée : un taux trompeur sur RIO", "resultat": "Deux étapes ajoutées : le taux de réussite de RIO bâti sur 2002-2008, un chiffre d'affaires faux sur Kokusai.", "suite": "F39 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:40 UTC", "etape": "Ventes annoncées par les dirigeants : le pourcentage bien nommé", "resultat": "D70 corrigée : le chiffre est présenté comme une part de la société.", "suite": "Compléter la file ; D54-1 lundi 30/11." },

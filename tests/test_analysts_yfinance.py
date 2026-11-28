@@ -676,6 +676,15 @@ def test_the_estimates_tool_tells_the_truth_about_depth_and_currency(tools):
         assert needle in text, needle
 
 
+def test_the_estimates_tool_warns_that_last_year_revenue_can_be_wrong(tools):
+    """D71-0 : `yearAgoRevenue` contredit les comptes sur les deux valeurs
+    japonaises du panel ; aucune valeur modifiée, donc l'aide le dit."""
+    text = " ".join(tools["ticker_analyst_estimates"].split())
+    for needle in ("`yearAgoRevenue` PEUT CONTREDIRE LES COMPTES", "6525.T", "−28 %",
+                   "285A.T", "−96 %", "2026-11-28", "`growth`", "`ticker_fundamentals`"):
+        assert needle in text, needle
+
+
 def test_the_revisions_tool_names_its_store_its_limits_and_its_refusals(tools):
     text = tools["ticker_estimate_revisions"]
     for needle in ("JAMAIS DEUX SOURCES", "store_unreachable", "no_capture_in_window",

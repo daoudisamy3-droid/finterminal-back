@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 19:45 UTC",
-      "reveil_precedent": "F40 en ligne ; la cause des valorisations fausses sur trois sociétés est trouvée.",
-      "reveil_prochain": "D72-1 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 20:36 UTC",
+      "reveil_precedent": "Le nombre d'actions mille fois trop petit est corrigé (MPWR, KEX, AXGN) ; PR #676 prête.",
+      "reveil_prochain": "D73 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 315 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 341 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -447,11 +447,12 @@
     { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "LIVRÉ", "pr": "#673", "note": "Faux sur les deux valeurs japonaises essayées (21 en tout) ; l'aide le dit, le chiffre n'est pas modifié." },
     { "ref": "F40", "type": "lot", "titre": "Front : un multiple de valorisation négatif affiché sur TTAN", "etat": "LIVRÉ", "pr": "front#182", "note": "Sur TTAN, plus de multiple négatif : un tiret et la raison, le bénéfice d'exploitation est négatif." },
     { "ref": "D72-0", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : le mesurer", "etat": "LIVRÉ", "pr": "—", "note": "Trois sociétés sur 21 touchées ; un rapport annuel plus récent a recopié l'ancien chiffre en milliers." },
-    { "ref": "D72-1", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : reprendre le chiffre juste", "etat": "PRÊT", "pr": "—", "note": "Le bon chiffre existe dans un rapport antérieur : il sera repris et l'écart signalé, sans calcul de redressement." },
+    { "ref": "D72-1", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : reprendre le chiffre juste", "etat": "LIVRÉ", "pr": "#676", "note": "Le chiffre juste d'un rapport antérieur est repris (MPWR, KEX, AXGN) ; sur toute la base SEC, 730 chiffres corrigés et 1 712 retirés faute de chiffre juste." },
     { "ref": "D73", "type": "dette", "titre": "Monolithic Power : l'année 2025 valorisée au cours de mars", "etat": "PRÊT", "pr": "—", "note": "La date de fin d'année semble fausse ; à vérifier dans les comptes avant de corriger." },
     { "ref": "D74", "type": "dette", "titre": "Calendrier des divisions d'actions : un rapport affiché à zéro", "etat": "PRÊT", "pr": "—", "note": "Les regroupements très forts sont arrondis à zéro." }
   ],
   "journal": [
+    { "date": "2026-11-28 20:36 UTC", "etape": "Nombre d'actions mille fois trop petit : le chiffre juste repris", "resultat": "Corrigé sur MPWR, KEX, AXGN ; sur toute la base SEC, 730 chiffres corrigés, 1 712 retirés.", "suite": "D73 (alternance : pas de ligne front prête) ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 19:45 UTC", "etape": "Nombre d'actions mille fois trop petit : mesuré sur 21 valeurs", "resultat": "Trois sociétés touchées ; le chiffre juste existe dans un rapport antérieur.", "suite": "D72-1 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 19:05 UTC", "etape": "La file complétée : des valorisations fausses sur Kirby et Monolithic Power", "resultat": "Un nombre d'actions mille fois trop petit sur certaines années ; cinq étapes inscrites.", "suite": "F40, puis D72-0 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 18:50 UTC", "etape": "Prévisions : prévenir qu'un chiffre peut être faux", "resultat": "D71 livrée : l'aide le dit, aucune valeur modifiée.", "suite": "Compléter la file ; D54-1 lundi 30/11." },

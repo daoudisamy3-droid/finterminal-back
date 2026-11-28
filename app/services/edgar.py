@@ -493,7 +493,16 @@ class EDGARService:
     # RIO, la forme pour tous (un bloc de couverture de plus). Sans bump, un
     # titre déjà chaud aurait servi les cents pendant 7 jours.
     # `docs/phase0/bpa-echelle.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v9"
+    #
+    # v10 : dette D72. Un nombre d'actions qu'un 10-K plus récent redépose en
+    # milliers sous l'unité `shares` (rapport 0,001 au témoin résultat net / BPA
+    # dilué) cède la place au dernier dépôt antérieur à l'échelle, nommé dans
+    # `coverage.share_scale_check`. Le contenu change pour `MPWR`, `KEX` et
+    # `AXGN` (cinq exercices), la forme pour tous. Sans bump, `/quality`,
+    # `/valuation-bands` et `/shareholder-returns` auraient servi pendant
+    # 7 jours une capitalisation de 794 794 $ et une dilution de +99 905 %.
+    # `docs/phase0/actions-echelle.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v10"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

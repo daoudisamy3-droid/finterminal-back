@@ -81,6 +81,7 @@ les exercices publiés — ou retraités — dans la devise actuelle.
 from __future__ import annotations
 
 import logging
+import math
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -973,6 +974,151 @@ def _check_per_share_scale(concepts: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# Facteur au-delà duquel un nombre d'actions est hors d'échelle face au témoin
+# du même exercice (résultat net / BPA dilué). Mesuré sur 21 titres
+# (`docs/phase0/actions-echelle.md`) : 424 points dans un facteur 3, trois entre
+# 3 et 3,4, et cinq à 0,00097-0,0010 — un 10-K plus récent qui redépose
+# l'exercice comparatif en milliers sous l'unité `shares`. Le facteur 100 laisse
+# passer un fractionnement non retraité.
+SHARE_SCALE_FACTOR = 100.0
+SHARE_CONCEPTS = ("shares_outstanding_diluted", "shares_outstanding_end")
+# Hors d'échelle ne suffit pas : seule une ERREUR D'UNITÉ est corrigée, et une
+# erreur d'unité tombe sur une puissance de 1 000 (milliers, millions). Mesuré
+# sur les 20 609 émetteurs de `companyfacts.zip` (2026-11-28,
+# `docs/phase0/actions-echelle.md` §D72-1) : au facteur 100 seul, la garde
+# retirait aussi des actions JUSTES — regroupements d'actions dont le BPA a été
+# retraité et pas le nombre d'actions (`BIOLASE` 2021 à 108, Expand Energy 2019
+# à 116), BPA arrondi qui fausse le témoin (Fannie Mae 2016 à 0,0048,
+# Centerspace 2021 à 224). Un rapport à moins d'un quart de décade (facteur
+# 1,78) d'une puissance de 1 000 est une erreur d'unité ; les autres sont
+# nommés, pas touchés. Sur l'archive, 704 corrections sur 870 tombent à moins
+# de 0,05 décade ; entre 0,25 et 0,5 on trouvait surtout des témoins faux
+# (Fannie Mae 2021, Freddie Mac 2016).
+UNIT_SLIP_TOLERANCE = 0.25
+# Un BPA arrondi au cent ne fait un témoin qu'au-delà de 0,10 (erreur
+# d'arrondi ≤ 5 %). En dessous, Zion Oil 2021 (364 M d'actions, justes)
+# sortait à 1 359 fois son témoin.
+WITNESS_MIN_EPS = 0.10
+
+
+def _unit_slip(ratio: float) -> bool:
+    """Vrai si le rapport au témoin signe un dépôt en milliers ou en millions
+    (ou un zéro, qui n'est jamais un nombre d'actions)."""
+    if ratio == 0:
+        return True
+    exponent = math.log10(ratio)
+    return abs(exponent - 3 * round(exponent / 3)) <= UNIT_SLIP_TOLERANCE
+
+
+def _share_witness(concepts: dict[str, Any]) -> dict[int, float]:
+    """|résultat net / BPA dilué| par exercice, là où les deux sont servis, de
+    même signe, et le BPA d'au moins `WITNESS_MIN_EPS` en valeur absolue. Un témoin qui se contredit n'en est pas un : mesuré sur
+    l'archive SEC, Dominari 2011 sert un résultat net de +19 585 $ pour un BPA
+    de −5,14 $, et sortait des actions de l'échelle sur ce seul désaccord."""
+    eps = {r["year"]: r["value"] for r in concepts["eps_diluted"]["series"]}
+    witness: dict[int, float] = {}
+    for row in concepts["net_income"]["series"]:
+        e = eps.get(row["year"])
+        if (
+            e and abs(e) >= WITNESS_MIN_EPS
+            and row["value"] and (e > 0) == (row["value"] > 0)
+        ):
+            witness[row["year"]] = row["value"] / e
+    return witness
+
+
+def _earlier_filings(
+    facts: dict[str, Any] | None, point: dict[str, Any], unit: str, period_type: str
+) -> list[dict[str, Any]]:
+    """Dépôts annuels du même tag et du même exercice, antérieurs à `point`,
+    le plus récent d'abord — les filtres de `series_for_tag`, sans la
+    déduplication."""
+    node = (_facts_of(facts).get(point["taxonomy"]) or {}).get(point["tag_used"]) or {}
+    keep = _is_annual_duration if period_type == DURATION else _is_annual_instant
+    out = []
+    for row in (node.get("units") or {}).get(unit) or ():
+        value = _to_float(row.get("val"))
+        filed = row.get("filed")
+        if (
+            value is None or not filed or filed >= point["filed"]
+            or not _is_annual_report(row) or not keep(row)
+            or _year_of(row) != point["year"]
+        ):
+            continue
+        out.append({**point, "value": value, "end": row.get("end"),
+                    "filed": filed, "form": row.get("form")})
+    return sorted(out, key=lambda r: r["filed"], reverse=True)
+
+
+def _check_share_scale(facts: dict[str, Any] | None, concepts: dict[str, Any]) -> dict[str, Any]:
+    """Remplace un nombre d'actions déposé dans la mauvaise unité (milliers,
+    millions) par le dernier dépôt antérieur à l'échelle ; le retire s'il n'y
+    en a aucun. Un écart hors d'échelle qui n'est pas une erreur d'unité est
+    nommé dans `not_judged` et servi tel quel.
+
+    Jamais multiplié : la valeur juste est DÉPOSÉE sur les cinq cas mesurés, et
+    une valeur reconstruite ressemblerait trait pour trait à une valeur déposée.
+    Le chiffre écarté est nommé. Sans témoin, rien n'est touché et l'exercice
+    est listé.
+
+    Appelée APRÈS `_check_per_share_scale` : le BPA en cents de RIO 2015-2017
+    ferait un témoin cent fois trop petit (rapport 100,00 à 100,08) et sortirait
+    des actions justes de l'échelle.
+    """
+    witness = _share_witness(concepts)
+    low, high = 1 / SHARE_SCALE_FACTOR, SHARE_SCALE_FACTOR
+    replaced: list[dict[str, Any]] = []
+    removed: list[dict[str, Any]] = []
+    not_judged: list[dict[str, Any]] = []
+    unchecked: dict[str, list[int]] = {}
+    for name in SHARE_CONCEPTS:
+        block = concepts[name]
+        kept: list[dict[str, Any]] = []
+        for row in block["series"]:
+            w = witness.get(row["year"])
+            if not w:
+                unchecked.setdefault(name, []).append(row["year"])
+                kept.append(row)
+                continue
+            ratio = abs(row["value"]) / w
+            if low <= ratio <= high:
+                kept.append(row)
+                continue
+            named = {
+                "concept": name,
+                "year": row["year"],
+                "value_filed": row["value"],
+                "form": row["form"],
+                "filed": row["filed"],
+                "witness": round(w, 2),
+                "ratio": round(ratio, 6),
+            }
+            if not _unit_slip(ratio):
+                not_judged.append(named)
+                kept.append(row)
+                continue
+            good = next(
+                (c for c in _earlier_filings(facts, row, block["unit"], block["period_type"])
+                 if low <= abs(c["value"]) / w <= high),
+                None,
+            )
+            if good is None:
+                removed.append(named)
+                continue
+            replaced.append({**named, "value_served": good["value"],
+                             "form_served": good["form"], "filed_served": good["filed"]})
+            kept.append(good)
+        block["series"] = kept
+    return {
+        "rule": "shares_over_net_income_per_diluted_eps",
+        "factor": SHARE_SCALE_FACTOR,
+        "replaced": replaced,
+        "removed": removed,
+        "not_judged": not_judged,
+        "unchecked_years": unchecked,
+    }
+
+
 def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """Corps de la réponse `/fundamentals/long`, depuis un payload companyfacts.
 
@@ -999,6 +1145,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     # Avant le décompte : un BPA retiré ne doit compter ni dans les années
     # couvertes ni dans `concepts_with_data`.
     scale_check = _check_per_share_scale(concepts)
+    share_check = _check_share_scale(facts, concepts)
     for name, block in concepts.items():
         series = block["series"]
         if series:
@@ -1025,5 +1172,6 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "currency_mismatched": skipped_total.currency,
             "other_currencies": sorted(skipped_total.currencies or ()),
             "per_share_scale_check": scale_check,
+            "share_scale_check": share_check,
         },
     }

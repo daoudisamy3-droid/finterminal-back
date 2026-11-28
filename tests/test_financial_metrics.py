@@ -317,10 +317,13 @@ def test_fundamentals_long_cache_version_was_bumped():
     payloads déjà chauds n'auraient nommé aucune provenance.
     v9 = dette D12 : un BPA déposé en cents sous `USD/shares` sort de la série
     (RIO 2015-2017) — sans lui, 486,919 « $ » de BPA pendant 7 jours.
+    v10 = dette D72 : un nombre d'actions redéposé en milliers cède la place au
+    dépôt antérieur juste (MPWR, KEX, AXGN) — sans lui, une capitalisation
+    2012 de MPWR à 794 794 $ dans `/quality` pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v9"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v10"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

@@ -41,7 +41,10 @@ logger = logging.getLogger(__name__)
 # score qui ne nomme pas son entité est inutilisable. La forme change pour tous
 # les émetteurs, le contenu pour les trois tickers substitués.
 # v3 : le bloc `solvency` entre dans chaque exercice (R3-1).
-QUALITY_CACHE_VERSION = "v3"
+# v4 : les fondamentaux lus passent en v10 (D72) : l'Altman Z 2012 de `MPWR`
+# prenait une capitalisation de 794 794 $, et le critère Piotroski « pas
+# d'émission » sortait −99,9 % puis +107 239 %. La clé de 24 h l'aurait gardé.
+QUALITY_CACHE_VERSION = "v4"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

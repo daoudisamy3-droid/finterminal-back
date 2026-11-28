@@ -486,6 +486,16 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         et le BPA implicite ; `unchecked_years` liste ceux qu'on n'a pas pu
         contrôler.
 
+        UN NOMBRE D'ACTIONS REDÉPOSÉ EN MILLIERS NE REMPLACE PLUS LE BON.
+        Un 10-K plus récent redépose parfois un exercice comparatif à un
+        millième de sa valeur (`MPWR` 2010 et 2012, `KEX` 2019, `AXGN` 2016 et
+        2017). Quand un point d'actions sort d'un facteur 100 de résultat net /
+        BPA dilué du même exercice, le dernier dépôt antérieur à l'échelle est
+        servi, et le chiffre écarté nommé dans
+        `coverage.share_scale_check.replaced` ; sans dépôt à l'échelle, le
+        point est retiré (`removed`). Jamais multiplié. Sans témoin, rien
+        n'est touché (`unchecked_years`, par concept).
+
         LA DEVISE DE COTATION N'EST PAS CELLE DES COMPTES, ET LE CHEMIN
         YFINANCE LE DIT. `currency_basis.relation` vaut `same`, `minor_unit`
         (MÊME devise dans une autre unité — GBp face à GBP : facteur 100, pas

@@ -1,8 +1,12 @@
-"""D68 : ce que le cache des détenteurs garde quand Yahoo tombe. Hors réseau.
+"""D68 et D69 : ce que le cache des détenteurs garde quand une lecture tombe. Hors réseau.
 
 La vraie `get_holders`, le vrai `YFinanceService`, un cache en mémoire qui note
-les TTL. Deux pannes : une erreur qui remonte (délai, quota) et une erreur HTTP,
-que la bibliothèque `yfinance` avale elle-même.
+les TTL. Trois pannes : une erreur qui remonte (délai), une vraie erreur HTTP de
+`curl_cffi` (sans `response` attachée, donc non avalée par `yfinance`), et une
+base qui lève pendant la lecture 13F.
+
+D68 simulait l'erreur HTTP avec une `response` factice et concluait que
+`yfinance` l'avalait : la vraie `raise_for_status` n'en attache pas.
 
     python -m scripts.measure_holders_panne_cache
 """
@@ -10,9 +14,8 @@ que la bibliothèque `yfinance` avale elle-même.
 from __future__ import annotations
 
 import asyncio
-from types import SimpleNamespace
 
-from curl_cffi.requests.exceptions import HTTPError
+from curl_cffi.requests import Response
 from yfinance.scrapers.holders import Holders
 
 from app.services.holders import get_holders
@@ -35,22 +38,39 @@ def _timeout(self):
 
 
 def _http_500(self):
-    raise HTTPError("500", response=SimpleNamespace(text="erreur"))
+    response = Response()
+    response.ok = False
+    response.status_code = 500
+    response.reason = "Internal Server Error"
+    response.raise_for_status()
+
+
+def _empty_answer(self):
+    return {"quoteSummary": {"result": [{}]}}
+
+
+def _broken_session():
+    raise ConnectionError("base injoignable")
 
 
 async def main() -> None:
     original = Holders._fetch
-    for name, fetch in (("delai depasse", _timeout), ("HTTP 500", _http_500)):
+    cases = (
+        ("delai depasse", _timeout, None),
+        ("HTTP 500", _http_500, None),
+        ("base en panne", _empty_answer, _broken_session),
+    )
+    for name, fetch, session_factory in cases:
         Holders._fetch = fetch
         cache = MemoryCache()
         service = YFinanceService(cache)
-        # Le profil est coupé : seules les deux jambes détenteurs sont mesurées.
+        # Le profil est coupé : seules les jambes détenteurs sont mesurées.
         service.get_info = lambda symbol: asyncio.sleep(0, result={})
-        payload = await get_holders("EOG", cache, service)
+        payload = await get_holders("EOG", cache, service, session_factory)
         data = payload["data"]
         print(
             f"{name}: top_holders={len(data['top_holders'])} "
-            f"top_mutual_funds={len(data['top_mutual_funds'])}"
+            f"raison={data['breadth_unavailable_reason']}"
         )
         for key, ttl in sorted(cache.ttl.items()):
             print(f"  garde {ttl} s : {key}")

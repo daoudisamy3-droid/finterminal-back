@@ -15,7 +15,9 @@ from __future__ import annotations
 import asyncio
 
 import pytest
+from curl_cffi.requests import Response
 from fastapi.testclient import TestClient
+from yfinance.scrapers.holders import Holders
 
 from app.services.holders import SOURCE_YFINANCE, build_payload, get_holders
 from app.services.thirteenf import (
@@ -23,6 +25,7 @@ from app.services.thirteenf import (
     BREADTH_STABLE,
     SOURCE_SEC_BULK,
 )
+from app.services.yfinance_service import YFinanceService
 
 # Ligne `thirteenf_breadth` telle que le script l'écrit pour EOG, Q1-2026.
 BREADTH_EOG = {
@@ -403,3 +406,61 @@ def test_an_EMPTY_answer_is_an_answer_and_stays_cached():
     cache = _MemoryCache()
     asyncio.run(get_holders("EOG", cache, yf))
     assert asyncio.run(get_holders("EOG", cache, yf))["cached"] is True
+
+
+# ---------------------------------------------------------------------------
+# D69 : une base en panne ne se garde pas 7 jours
+# ---------------------------------------------------------------------------
+
+
+def _broken_session():
+    raise ConnectionError("base injoignable")
+
+
+def test_a_failed_13F_read_is_NAMED_and_not_cached():
+    """Mesuré : l'erreur de base sortait en `no_breadth_row`, gardée 604 800 s
+    — « trimestre non ingéré » pour une ligne qui n'avait pas été lue."""
+    cache = _MemoryCache()
+    payload = asyncio.run(
+        get_holders("EOG", cache, _YfMock(), session_factory=_broken_session)
+    )
+    assert payload["data"]["breadth_unavailable_reason"] == "breadth_read_failed"
+    assert payload["data"]["signal"]["verdict"] is None
+    assert payload["data"]["top_holders"]
+    assert cache.store == {}
+
+
+def test_a_failed_13F_read_changes_NOTHING_outside_US_coverage():
+    """Hors US, la base n'avait rien à dire : la réponse est entière et gardée."""
+    cache = _MemoryCache()
+    payload = asyncio.run(
+        get_holders("AIXA.DE", cache, _YfMock(), session_factory=_broken_session)
+    )
+    assert payload["data"]["breadth_unavailable_reason"] == "out_of_us_coverage"
+    assert cache.store
+
+
+def test_a_real_HTTP_error_from_Yahoo_is_NOT_cached(monkeypatch):
+    """Garde de dépendance. `yfinance` prétend avaler l'HTTPError et rendre des
+    tableaux vides ; avec `curl_cffi` 0.7.4 l'erreur n'a pas de `response`, son
+    gestionnaire lève, et rien n'est gardé. Une montée de version qui attacherait
+    la réponse ferait rougir ce test."""
+
+    def _http_500(self):
+        response = Response()
+        response.ok = False
+        response.status_code = 500
+        response.reason = "Internal Server Error"
+        response.raise_for_status()
+
+    monkeypatch.setattr(Holders, "_fetch", _http_500)
+    cache = _MemoryCache()
+    service = YFinanceService(cache)
+
+    async def _no_info(symbol):
+        return {}
+
+    service.get_info = _no_info
+    payload = asyncio.run(get_holders("EOG", cache, service))
+    assert payload["data"]["top_holders"] == []
+    assert cache.store == {}

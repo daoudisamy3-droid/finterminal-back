@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 16:30 UTC — pilote local (Sonnet) : D67 en PR, F38 inscrite LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:06 UTC. Aucune PR ouverte, aucun ticket ; `front#180` fusionnée à 16:01.
+- **Fait** : `#666` — quatre descriptions d'outils MCP disent leur vrai contrat sans source.
+- **Mesuré** (MCP, `ZZZZQQ`) : dividendes 404 ; états financiers, surprises et détenteurs 200 vides sous `source: "yfinance"` ; cotation `source: "none"`.
+- **Trouvé** (code) : `holders` garde 7 jours un bloc vide dû à une panne. D68 `PRÊT`.
+- **Suite** : D68 ; D54-1 lundi 30/11 ; compléter la file ensuite.
+
 ## 2026-11-28 16:00 UTC — pilote local (Sonnet) : F37 inscrite LIVRÉ, F38 en PR front
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:35 UTC. Aucune PR ouverte, aucun ticket ; `front#179` fusionnée à 15:31 (F37 `LIVRÉ`).

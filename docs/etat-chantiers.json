@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 16:00 UTC",
-      "reveil_precedent": "F37 livrée ; F38 envoyée au front ; un petit défaut ajouté à la file (D67).",
-      "reveil_prochain": "Inscrire F38 après sa fusion, puis D67 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 16:30 UTC",
+      "reveil_precedent": "F38 inscrite livrée ; aide de quatre outils de lecture corrigée (D67).",
+      "reveil_prochain": "D68 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 312 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 313 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 339 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -438,10 +438,12 @@
     { "ref": "F35", "type": "lot", "titre": "Front : la bonne date de prochains résultats sur la fiche", "etat": "LIVRÉ", "pr": "front#177", "note": "La fiche annonce la date de résultats la plus proche à venir, sur la vue d'ensemble comme sur Événements." },
     { "ref": "F36", "type": "lot", "titre": "Front : la date des résultats hors États-Unis", "etat": "LIVRÉ", "pr": "front#178", "note": "Hors États-Unis, la fiche montre la date de résultats servie par une source et la nomme." },
     { "ref": "F37", "type": "lot", "titre": "Front : le prochain détachement de dividende sur la fiche", "etat": "LIVRÉ", "pr": "front#179", "note": "La fiche montre le prochain détachement de dividende annoncé (EOG : 15 janvier 2027)." },
-    { "ref": "F38", "type": "lot", "titre": "Front : une panne de lecture n'est pas « pas de dividende »", "etat": "PRÊT", "pr": "—", "note": "Si la lecture échoue, l'écran affirme que la société ne verse aucun dividende." },
-    { "ref": "D67", "type": "dette", "titre": "Dividendes : l'aide de l'outil de lecture dit « vide » là où il y a une erreur", "etat": "PRÊT", "pr": "—", "note": "Une absence de réponse pourrait être prise pour « aucun dividende »." }
+    { "ref": "F38", "type": "lot", "titre": "Front : une panne de lecture n'est pas « pas de dividende »", "etat": "LIVRÉ", "pr": "front#180", "note": "Si la lecture échoue, l'écran affirme que la société ne verse aucun dividende." },
+    { "ref": "D67", "type": "dette", "titre": "Dividendes : l'aide de l'outil de lecture dit « vide » là où il y a une erreur", "etat": "LIVRÉ", "pr": "#666", "note": "L'aide des outils de lecture dit maintenant la différence entre une erreur et une réponse vide." },
+    { "ref": "D68", "type": "dette", "titre": "Détenteurs : une panne gardée en mémoire une semaine", "etat": "PRÊT", "pr": "—", "note": "Si la source tombe, la fiche pourrait montrer « aucun détenteur » pendant une semaine." }
   ],
   "journal": [
+    { "date": "2026-11-28 16:30 UTC", "etape": "L'aide des outils de lecture : erreur ou réponse vide", "resultat": "F38 livrée ; quatre aides corrigées ; une panne gardée une semaine repérée (D68).", "suite": "D68 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 16:00 UTC", "etape": "F38 : une panne de lecture n'est plus « pas de dividende »", "resultat": "F37 livrée ; F38 envoyée au front ; défaut D67 inscrit.", "suite": "Inscrire F38 après fusion, puis D67 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 15:05 UTC", "etape": "La file complétée : les dividendes sur la fiche action", "resultat": "Le détachement d'EOG du 15/01/2027 n'apparaît pas ; une panne s'affiche comme « pas de dividende ».", "suite": "F37 puis F38 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 14:50 UTC", "etape": "La date des résultats hors États-Unis sur la fiche action", "resultat": "Bonne date TTAN inscrite livrée ; la date d'AIXA.DE est prête à être affichée, avec sa source.", "suite": "Inscrire F36 après fusion ; D54-1 lundi 30/11." },

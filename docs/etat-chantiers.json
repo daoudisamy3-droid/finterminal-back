@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 08:20 UTC",
-      "reveil_precedent": "D62-1 : historique du portefeuille au taux de fin de journée (#649).",
-      "reveil_prochain": "Vérifier D62-1 en ligne, puis D62-2 ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 08:33 UTC",
+      "reveil_precedent": "D62-2 : taux officiel pour une opération datée (#650).",
+      "reveil_prochain": "F31 après la mise en service ; D63 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 305 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 331 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 332 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -423,10 +423,13 @@
     { "ref": "D61", "type": "dette", "titre": "Le taux euro/dollar du jour était celui du début de journée", "etat": "LIVRÉ", "pr": "#646", "note": "Le taux proposé à la saisie est le même que celui qui valorise le portefeuille." },
     { "ref": "D62-0", "type": "dette", "titre": "Mesurer le taux de change utilisé pour l'historique du portefeuille", "etat": "LIVRÉ", "pr": "#648", "note": "Il faut le taux de fin de journée : ton fonds de comparaison ressort 0,6 point trop haut." },
     { "ref": "F30", "type": "lot", "titre": "Front : dire la source et l'heure du taux euro/dollar", "etat": "LIVRÉ", "pr": "front#172", "note": "La carte du taux du jour dit d'où il vient et de quelle heure il date." },
-    { "ref": "D62-1", "type": "dette", "titre": "Historique du portefeuille au taux de fin de journée", "etat": "LIVRÉ", "pr": "#649", "note": "Courbe, performance et comparaison converties au taux du soir." },
-    { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "PRÊT", "pr": "", "note": "Après D62-1. Tes opérations déjà saisies ne changent pas." }
+    { "ref": "D62-1", "type": "dette", "titre": "Historique du portefeuille au taux de fin de journée", "etat": "LIVRÉ", "pr": "#649", "note": "Vérifié en ligne : le fonds de comparaison est à 296,92 € au 27/11." },
+    { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "LIVRÉ", "pr": "#650", "note": "Le taux officiel de la Banque centrale européenne ; un taux déjà saisi ne change plus." },
+    { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "PRÊT", "pr": "", "note": "Après la mise en service de D62-2." },
+    { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "PRÊT", "pr": "", "note": "Elle disparaît des totaux en euros sans prévenir." }
   ],
   "journal": [
+    { "date": "2026-11-28 08:33 UTC", "etape": "D62-2 : le taux d'une opération datée", "resultat": "Taux officiel du jour ; modifier une ancienne opération ne change plus son taux. D62-1 vérifié en ligne.", "suite": "F31, puis D63." },
     { "date": "2026-11-28 08:20 UTC", "etape": "D62-1 : l'historique au taux du soir", "resultat": "Courbe, performance et comparaison corrigées ; à relire en ligne après la mise en service.", "suite": "D62-2 : le taux proposé pour une opération passée." },
     { "date": "2026-11-28 07:05 UTC", "etape": "D62-0 : le taux de change de ton historique", "resultat": "Il date du début de journée ; au bon taux, le fonds de comparaison passe de +11,1 % à +10,5 %. F30 notée livrée.", "suite": "D62-1 : corriger la courbe et la performance." },
     { "date": "2026-11-28 05:55 UTC", "etape": "D61 : le taux euro/dollar du jour", "resultat": "Il datait du début de journée (0,3 % d'écart vendredi) ; corrigé.", "suite": "F30 : afficher son heure ; D62-0 : mesurer le change de l'historique." },

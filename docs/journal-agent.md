@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 08:33 UTC — pilote local (Sonnet) : D62-2, le change d'une opération datée est le fixing BCE
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:59 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Vérifié (D62-1)** : `portfolio_benchmark` au 27/11, ETF 297,02 → 296,92 €, XIRR 10,22 → 10,15 %.
+- **Fait** : `#650` — `auto_bce` / `auto_cours` ; une modification garde le taux enregistré (elle le recalculait, vu en lisant le code). Écriture en production non rejouée : aucune saisie d'essai.
+- **Mesuré** : fixings réels du poste (05/03 : 1,1618 ; 06/04, lundi de Pâques : dernier d'avant ; samedi 28/11 : cours courant).
+- **Suite** : F31 (`PRÊT` après déploiement), D63 (import sans taux) ; D54-1 lundi 30/11.
+
 ## 2026-11-28 08:20 UTC — pilote local (Sonnet) : D62-1, l'historique au taux de fin de journée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:19 UTC. Aucune PR ouverte, aucun ticket.

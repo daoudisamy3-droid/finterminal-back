@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 01:41 UTC — pilote local (Sonnet) : GitHub relance les vérifications
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 01:41 UTC : il a démarré (étapes en cours), après les refus de facturation des réveils précédents.
+- **Suite** : `#635` à fusionner si la vérification de ce commit est verte ; puis D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 01:30 UTC — pilote local (Sonnet) : CI toujours refusée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:29 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.

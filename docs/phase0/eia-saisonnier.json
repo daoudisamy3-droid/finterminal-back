@@ -296,7 +296,7 @@
      "status": "ok",
      "source": "eia_api_v2",
      "method": "moyenne des observations situées à +/- 7 jours de la même semaine calendaire, sur les 5 années précédentes",
-     "route_names_verified": false,
+     "route_names_verified": true,
      "series": {
       "crude_commercial": {
        "key": "crude_commercial",

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 16:00 UTC — pilote local (Sonnet) : F37 inscrite LIVRÉ, F38 en PR front
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:35 UTC. Aucune PR ouverte, aucun ticket ; `front#179` fusionnée à 15:31 (F37 `LIVRÉ`).
+- **Fait** : F38 en PR front — Calendrier de la fiche : « Dividendes non lus » / « Splits non lus » quand rien n'est lu ; « ne verse pas de dividende » disparaît.
+- **Mesuré** (vraie route) : deux sources en panne → 503 ; une seule jambe → `null` en 200 ; `TTAN` → dictionnaires vides ; `ZZZZQQ` → 404 au MCP.
+- **Trouvé** : la description de `ticker_dividends_splits` annonce « 200 vide » à tort. D67 `PRÊT`.
+- **Suite** : après la fusion de la PR front, inscrire F38 `LIVRÉ`, puis D67 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 15:25 UTC — pilote local (Sonnet) : F37 en PR front (`front#179`, CI verte)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:10 UTC. Aucune PR ouverte, aucun ticket.

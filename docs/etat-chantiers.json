@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 17:40 UTC",
-      "reveil_precedent": "Le pourcentage des ventes annoncées par les dirigeants porte son vrai nom (D70).",
-      "reveil_prochain": "Compléter la file ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 17:55 UTC",
+      "reveil_precedent": "File complétée : le taux de réussite des résultats de RIO (F39) et un chiffre d'affaires de Kokusai (D71).",
+      "reveil_prochain": "F39 (front) ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 313 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 339 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 340 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -442,9 +442,12 @@
     { "ref": "D67", "type": "dette", "titre": "Dividendes : l'aide de l'outil de lecture dit « vide » là où il y a une erreur", "etat": "LIVRÉ", "pr": "#666", "note": "L'aide des outils de lecture dit maintenant la différence entre une erreur et une réponse vide." },
     { "ref": "D68", "type": "dette", "titre": "Détenteurs : une panne gardée en mémoire une semaine", "etat": "LIVRÉ", "pr": "#667", "note": "Une panne qui remonte n'est plus gardée en mémoire ; la panne discrète est notée à part (D69)." },
     { "ref": "D69", "type": "dette", "titre": "Détenteurs : une panne discrète encore gardée une semaine", "etat": "LIVRÉ", "pr": "#668", "note": "Une base en panne n'est plus retenue ; la panne discrète de la source n'existait pas, vérifié." },
-    { "ref": "D70", "type": "dette", "titre": "Ventes annoncées par les dirigeants : un pourcentage mal nommé", "etat": "LIVRÉ", "pr": "#670", "note": "Le chiffre est la part de toute la société, pas la part des actions du vendeur." }
+    { "ref": "D70", "type": "dette", "titre": "Ventes annoncées par les dirigeants : un pourcentage mal nommé", "etat": "LIVRÉ", "pr": "#670", "note": "Le chiffre est la part de toute la société, pas la part des actions du vendeur." },
+    { "ref": "F39", "type": "lot", "titre": "Front : un taux de réussite des résultats calculé sur de très vieux chiffres", "etat": "PRÊT", "pr": "—", "note": "Sur RIO, le taux affiché (18,2 %) repose sur des résultats de 2002 à 2008." },
+    { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "PRÊT", "pr": "—", "note": "Sur Kokusai Electric, il est inférieur de 28 % aux comptes ; pas affiché à l'écran, à mesurer." }
   ],
   "journal": [
+    { "date": "2026-11-28 17:55 UTC", "etape": "La file complétée : un taux trompeur sur RIO", "resultat": "Deux étapes ajoutées : le taux de réussite de RIO bâti sur 2002-2008, un chiffre d'affaires faux sur Kokusai.", "suite": "F39 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:40 UTC", "etape": "Ventes annoncées par les dirigeants : le pourcentage bien nommé", "resultat": "D70 corrigée : le chiffre est présenté comme une part de la société.", "suite": "Compléter la file ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:20 UTC", "etape": "La file complétée : les ventes annoncées par les dirigeants", "resultat": "Un pourcentage porte un nom trompeur (EOG) : part de la société, pas des actions du vendeur.", "suite": "D70 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:05 UTC", "etape": "Détenteurs : une base en panne n'est plus retenue une semaine", "resultat": "D69 corrigée ; la moitié sur la source de cours était fausse.", "suite": "Compléter la file ; D54-1 lundi 30/11." },

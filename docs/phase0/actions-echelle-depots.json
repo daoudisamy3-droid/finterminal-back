@@ -1,0 +1,215 @@
+{
+ "fetched": "2026-11-28",
+ "points": [
+  {
+   "symbol": "MPWR",
+   "concept": "shares_outstanding_diluted",
+   "year": 2010,
+   "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "served": 37826.0,
+   "end": "2010-12-31",
+   "filings": [
+    {
+     "start": "2010-01-01",
+     "end": "2010-12-31",
+     "val": 37826000,
+     "filed": "2012-03-12",
+     "form": "10-K",
+     "accn": "0001437749-12-002162",
+     "fy": 2011,
+     "fp": "FY"
+    },
+    {
+     "start": "2010-01-01",
+     "end": "2010-12-31",
+     "val": 37826,
+     "filed": "2013-03-05",
+     "form": "10-K",
+     "accn": "0001437749-13-002333",
+     "fy": 2012,
+     "fp": "FY"
+    }
+   ]
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "shares_outstanding_end",
+   "year": 2012,
+   "tag": "CommonStockSharesOutstanding",
+   "served": 35673.0,
+   "end": "2012-12-31",
+   "filings": [
+    {
+     "start": null,
+     "end": "2012-12-31",
+     "val": 35673282,
+     "filed": "2013-03-05",
+     "form": "10-K",
+     "accn": "0001437749-13-002333",
+     "fy": 2012,
+     "fp": "FY"
+    },
+    {
+     "start": null,
+     "end": "2012-12-31",
+     "val": 35673282,
+     "filed": "2013-05-02",
+     "form": "10-Q",
+     "accn": "0001437749-13-005195",
+     "fy": 2013,
+     "fp": "Q1"
+    },
+    {
+     "start": null,
+     "end": "2012-12-31",
+     "val": 35673000,
+     "filed": "2013-08-06",
+     "form": "10-Q",
+     "accn": "0001437749-13-010006",
+     "fy": 2013,
+     "fp": "Q2"
+    },
+    {
+     "start": null,
+     "end": "2012-12-31",
+     "val": 35673000,
+     "filed": "2013-10-28",
+     "form": "10-Q",
+     "accn": "0001437749-13-013503",
+     "fy": 2013,
+     "fp": "Q3"
+    },
+    {
+     "start": null,
+     "end": "2012-12-31",
+     "val": 35673,
+     "filed": "2014-03-10",
+     "form": "10-K",
+     "accn": "0001437749-14-003761",
+     "fy": 2013,
+     "fp": "FY"
+    }
+   ]
+  },
+  {
+   "symbol": "KEX",
+   "concept": "shares_outstanding_diluted",
+   "year": 2019,
+   "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "served": 59909.0,
+   "end": "2019-12-31",
+   "filings": [
+    {
+     "start": "2019-01-01",
+     "end": "2019-12-31",
+     "val": 59909000,
+     "filed": "2020-02-24",
+     "form": "10-K",
+     "accn": "0001140361-20-003820",
+     "fy": 2019,
+     "fp": "FY"
+    },
+    {
+     "start": "2019-01-01",
+     "end": "2019-12-31",
+     "val": 59909000,
+     "filed": "2021-02-23",
+     "form": "10-K",
+     "accn": "0001140361-21-005871",
+     "fy": 2020,
+     "fp": "FY"
+    },
+    {
+     "start": "2019-01-01",
+     "end": "2019-12-31",
+     "val": 59909,
+     "filed": "2022-02-18",
+     "form": "10-K",
+     "accn": "0000950170-22-001486",
+     "fy": 2021,
+     "fp": "FY"
+    }
+   ]
+  },
+  {
+   "symbol": "AXGN",
+   "concept": "shares_outstanding_diluted",
+   "year": 2016,
+   "tag": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+   "served": 30702.0,
+   "end": "2016-12-31",
+   "filings": [
+    {
+     "start": "2016-01-01",
+     "end": "2016-12-31",
+     "val": 30702164,
+     "filed": "2017-03-01",
+     "form": "10-K",
+     "accn": "0001558370-17-001241",
+     "fy": 2016,
+     "fp": "FY"
+    },
+    {
+     "start": "2016-01-01",
+     "end": "2016-12-31",
+     "val": 30702164,
+     "filed": "2018-02-28",
+     "form": "10-K",
+     "accn": "0001558370-18-001268",
+     "fy": 2017,
+     "fp": "FY"
+    },
+    {
+     "start": "2016-01-01",
+     "end": "2016-12-31",
+     "val": 30702,
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "accn": "0001558370-19-001095",
+     "fy": 2018,
+     "fp": "FY"
+    }
+   ]
+  },
+  {
+   "symbol": "AXGN",
+   "concept": "shares_outstanding_diluted",
+   "year": 2017,
+   "tag": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+   "served": 33323.0,
+   "end": "2017-12-31",
+   "filings": [
+    {
+     "start": "2017-01-01",
+     "end": "2017-12-31",
+     "val": 33322767,
+     "filed": "2018-02-28",
+     "form": "10-K",
+     "accn": "0001558370-18-001268",
+     "fy": 2017,
+     "fp": "FY"
+    },
+    {
+     "start": "2017-01-01",
+     "end": "2017-12-31",
+     "val": 33323,
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "accn": "0001558370-19-001095",
+     "fy": 2018,
+     "fp": "FY"
+    },
+    {
+     "start": "2017-01-01",
+     "end": "2017-12-31",
+     "val": 33323,
+     "filed": "2020-02-24",
+     "form": "10-K",
+     "accn": "0001558370-20-001238",
+     "fy": 2019,
+     "fp": "FY"
+    }
+   ]
+  }
+ ]
+}

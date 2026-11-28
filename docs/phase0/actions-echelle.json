@@ -1,0 +1,7682 @@
+{
+ "fetched": "2026-11-28",
+ "rows": {
+  "RIO": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 1638000000.0,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2024,
+      "value": 1633400000.0,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2023,
+      "value": 1631500000.0,
+      "end": "2023-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2022,
+      "value": 1629600000.0,
+      "end": "2022-12-31",
+      "form": "20-F",
+      "filed": "2025-02-20",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2021,
+      "value": 1628900000.0,
+      "end": "2021-12-31",
+      "form": "20-F",
+      "filed": "2024-02-23",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2020,
+      "value": 1628600000.0,
+      "end": "2020-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2019,
+      "value": 1642100000.0,
+      "end": "2019-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2018,
+      "value": 1731700000.0,
+      "end": "2018-12-31",
+      "form": "20-F",
+      "filed": "2021-03-02",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2017,
+      "value": 1799500000.0,
+      "end": "2017-12-31",
+      "form": "20-F",
+      "filed": "2020-02-28",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2016,
+      "value": 1808600000.0,
+      "end": "2016-12-31",
+      "form": "20-F",
+      "filed": "2019-03-04",
+      "tag_used": "AdjustedWeightedAverageShares"
+     },
+     {
+      "year": 2015,
+      "value": 1824700000.0,
+      "end": "2015-12-31",
+      "form": "20-F/A",
+      "filed": "2018-03-29",
+      "tag_used": "AdjustedWeightedAverageShares"
+     }
+    ],
+    "shares_outstanding_end": [],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 9966000000.0,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2024,
+      "value": 11552000000.0,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2023,
+      "value": 10058000000.0,
+      "end": "2023-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2022,
+      "value": 12392000000.0,
+      "end": "2022-12-31",
+      "form": "20-F",
+      "filed": "2025-02-20",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2021,
+      "value": 21115000000.0,
+      "end": "2021-12-31",
+      "form": "20-F",
+      "filed": "2024-02-23",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2020,
+      "value": 9769000000.0,
+      "end": "2020-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2019,
+      "value": 8010000000.0,
+      "end": "2019-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2018,
+      "value": 13638000000.0,
+      "end": "2018-12-31",
+      "form": "20-F",
+      "filed": "2021-03-02",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2017,
+      "value": 8762000000.0,
+      "end": "2017-12-31",
+      "form": "20-F",
+      "filed": "2020-02-28",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2016,
+      "value": 4617000000.0,
+      "end": "2016-12-31",
+      "form": "20-F",
+      "filed": "2019-03-04",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     },
+     {
+      "year": 2015,
+      "value": -866000000.0,
+      "end": "2015-12-31",
+      "form": "20-F/A",
+      "filed": "2018-03-29",
+      "tag_used": "ProfitLossAttributableToOwnersOfParent"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 6.084,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2024,
+      "value": 7.072,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2023,
+      "value": 6.165,
+      "end": "2023-12-31",
+      "form": "20-F",
+      "filed": "2026-02-19",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2022,
+      "value": 7.604,
+      "end": "2022-12-31",
+      "form": "20-F",
+      "filed": "2025-02-20",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2021,
+      "value": 12.963,
+      "end": "2021-12-31",
+      "form": "20-F",
+      "filed": "2024-02-23",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2020,
+      "value": 5.998,
+      "end": "2020-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2019,
+      "value": 4.878,
+      "end": "2019-12-31",
+      "form": "20-F/A",
+      "filed": "2023-03-30",
+      "tag_used": "DilutedEarningsLossPerShare"
+     },
+     {
+      "year": 2018,
+      "value": 7.876,
+      "end": "2018-12-31",
+      "form": "20-F",
+      "filed": "2021-03-02",
+      "tag_used": "DilutedEarningsLossPerShare"
+     }
+    ]
+   }
+  },
+  "AIXA.DE": {
+   "source": "yahoo",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 112785858.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2024,
+      "value": 112621622.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2023,
+      "value": 112497842.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2022,
+      "value": 112354397.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 112785858.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2024,
+      "value": 112671861.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2023,
+      "value": 112534618.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2022,
+      "value": 112383196.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 85227000.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2024,
+      "value": 106283000.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2023,
+      "value": 145185000.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2022,
+      "value": 100437000.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 0.76,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2024,
+      "value": 0.94,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2023,
+      "value": 1.29,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2022,
+      "value": 0.89,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     }
+    ]
+   }
+  },
+  "EOG": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 546000000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 569000000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 584000000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 587000000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 584000000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 579000000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 581000000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 580441000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 578693000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 553384000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 545697000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 548539000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 546227000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 541524000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 266268000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 254500000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 251884000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 250542000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2007,
+      "value": 247637000.0,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2010-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2012,
+      "value": 271632000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 269019000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 254077000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 252509000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 249632000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2007,
+      "value": 246525000.0,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 4980000000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 6403000000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 7594000000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 7759000000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 4664000000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -605000000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 2735000000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 3419040000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 2582579000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -1096686000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": -4524515000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 2915487000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 2197109000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 570279000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-18",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 1091123000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 160654000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 546627000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 2436919000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2007,
+      "value": 1089918000.0,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2010-02-25",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 9.12,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 11.25,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 13.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 13.22,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 7.99,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -1.04,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 4.71,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 5.89,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 4.46,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -1.98,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": -8.29,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 5.32,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 4.02,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 1.05,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 4.1,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 0.63,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 2.17,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 9.72,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2007,
+      "value": 4.37,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2010-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "TMDX": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 40540694.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 35216837.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 32517372.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 29556633.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 27616839.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 24702764.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 14204787.0,
+      "end": "2019-12-28",
+      "form": "10-K",
+      "filed": "2021-03-11",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 1358694.0,
+      "end": "2018-12-29",
+      "form": "10-K",
+      "filed": "2020-03-17",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 34267802.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 33617972.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 32670803.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 32141368.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 27791615.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 27175305.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 190291000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 35464000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": -25028000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": -36231000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": -44215000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -28748000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": -33547000.0,
+      "end": "2019-12-28",
+      "form": "10-K",
+      "filed": "2021-03-11",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": -23756000.0,
+      "end": "2018-12-29",
+      "form": "10-K",
+      "filed": "2020-03-17",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 4.87,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 1.01,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": -0.77,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": -1.23,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": -1.6,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -1.16,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": -2.36,
+      "end": "2019-12-28",
+      "form": "10-K",
+      "filed": "2021-03-11",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2018,
+      "value": -17.48,
+      "end": "2018-12-29",
+      "form": "10-K",
+      "filed": "2020-03-17",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     }
+    ]
+   }
+  },
+  "TTAN": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2026,
+      "value": 92378699.0,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2025,
+      "value": 42148552.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 33267131.0,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 30410373.0,
+      "end": "2023-01-31",
+      "form": "10-K",
+      "filed": "2025-04-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [],
+    "net_income": [
+     {
+      "year": 2026,
+      "value": -159853000.0,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2025,
+      "value": -239094000.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": -195145000.0,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": -269523000.0,
+      "end": "2023-01-31",
+      "form": "10-K",
+      "filed": "2025-04-02",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2026,
+      "value": -1.73,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2025,
+      "value": -8.53,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": -7.24,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-03-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": -9.31,
+      "end": "2023-01-31",
+      "form": "10-K",
+      "filed": "2025-04-02",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "NAVN": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2026,
+      "value": 97795703.0,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2025,
+      "value": 45271666.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 44583919.0,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 45782871.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2026,
+      "value": -398030000.0,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2025,
+      "value": -181078000.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": -331552000.0,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2026,
+      "value": -4.07,
+      "end": "2026-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2025,
+      "value": -4.0,
+      "end": "2025-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": -7.44,
+      "end": "2024-01-31",
+      "form": "10-K",
+      "filed": "2026-04-02",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "6525.T": {
+   "source": "yahoo",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2026,
+      "value": 234178791.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2025,
+      "value": 236032000.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2024,
+      "value": 238783351.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2023,
+      "value": 238722000.0,
+      "end": "2023-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2026,
+      "value": 233615456.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2025,
+      "value": 232944585.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2024,
+      "value": 232928202.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2023,
+      "value": 230404200.0,
+      "end": "2023-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2026,
+      "value": 30099000000.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2025,
+      "value": 36004000000.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2024,
+      "value": 22374000000.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2023,
+      "value": 40305000000.0,
+      "end": "2023-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2026,
+      "value": 128.53,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2025,
+      "value": 152.54,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2024,
+      "value": 93.7,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2023,
+      "value": 168.836555,
+      "end": "2023-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     }
+    ]
+   }
+  },
+  "RS": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 52875000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 56246000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 59015000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 61495000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 64327000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 65263000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 67855000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 72441000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 73539000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 73121000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 74902064.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 78615939.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 77646192.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 75694212.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 75041753.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 74472380.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 73701979.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 73597717.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 51735000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 53715000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 57271000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 58787000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 61806000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 63600000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 66854000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 66882000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 72610000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 72682793.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 71739072.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 77337251.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 77492017.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 76042546.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 75007694.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 74639223.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 73750771.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 739400000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 875200000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 1335900000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 1844200000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2021,
+      "value": 1417400000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2020,
+      "value": 372400000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-28",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2019,
+      "value": 706100000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2018,
+      "value": 641800000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2017,
+      "value": 621000000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2016,
+      "value": 309100000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2015,
+      "value": 316200000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2014,
+      "value": 376300000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2013,
+      "value": 324700000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2012,
+      "value": 408300000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2011,
+      "value": 349200000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-27",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2010,
+      "value": 194353000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 148158000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 482777000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 13.98,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 15.56,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 22.64,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 29.92,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 21.97,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 5.66,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 10.34,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 8.75,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 8.34,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 4.16,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 4.16,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 4.73,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 4.14,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 5.33,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 4.58,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 2.61,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 2.01,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 6.56,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "MPWR": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 48309000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 48835000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 48771000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 48358000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-03-03",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 47889000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 47014000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 45763000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 44602000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 43578000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 41915000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 40869000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 39793000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 38620000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 36247000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 35160000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-10",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 37826.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-05",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 36634000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-03-12",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 47877000.0,
+      "end": "2025-03-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 47823000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 48028000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-03-03",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 47107000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 46256000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 45267000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 43616000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 42505000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 41614000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 40793000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 39689000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 38832000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 38291000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-02",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 35673.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-03-10",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 33826032.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2013-03-05",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 35063033.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2012-03-12",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 621483000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 1592058000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 427374000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 437672000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-03-03",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 242023000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 164375000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 108839000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 105268000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 65203000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": 52720000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 35172000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 35495000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 22898000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 15756000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-02",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 13301000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-10",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 29563000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-05",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 19674000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-03-12",
+      "tag_used": "ProfitLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 12.86,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 32.6,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 8.76,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 9.05,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-03-03",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 5.05,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 3.5,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 2.38,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 2.36,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 1.5,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 1.26,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 0.86,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 0.89,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 0.59,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 0.43,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-02",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 0.38,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-10",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 0.78,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-05",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 0.54,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-03-12",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "KEX": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 56045000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 58355000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 59857000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 60329000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 60053000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-20",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 59912000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-21",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 59909.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 59689000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 55361000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 53512000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 54826000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 56867000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 56552000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 55674000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 54413000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 53466000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 53313000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 354569000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 286707000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 222935000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 122291000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": -246954000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-20",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -272546000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-21",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 142347000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-18",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 78452000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 313187000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": 141406000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 226684000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 282006000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 253061000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 209438000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 183026000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 116249000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 125941000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 157168000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 6.33,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 4.91,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 3.72,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-17",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 2.03,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": -4.11,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-20",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -4.55,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-21",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 2.37,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 1.31,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 5.62,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 2.62,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 4.11,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 4.93,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 4.44,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 3.73,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 3.33,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 2.15,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 2.34,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 2.91,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "ARDX": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 241033750.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 235232927.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 219331253.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 158690083.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-20",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 104205645.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 89582138.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-02",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 64478066.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 56219919.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-08",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 47435331.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-03-06",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 40118522.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-06",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 22892640.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-14",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 10248337.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-17",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 1127948.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-04",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 864020.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 244351501.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 238015825.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 232453190.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-20",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 198575016.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 130182535.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-03-02",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 93599975.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 88817741.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-03-08",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 62516627.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-03-06",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 47534979.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-03-06",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 47309422.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-03-14",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 25964886.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-02-17",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 18589245.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-03-04",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 1225481.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": -61599000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": -39136000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": -66067000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": -67207000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-20",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": -158165000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -94313000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-02",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": -94940000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": -91298000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-08",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": -64339000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-03-06",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -112387000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-06",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": -29621000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-14",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": -3214000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-17",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": -6564000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-04",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": -9785000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": -0.26,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": -0.17,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": -0.3,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": -0.42,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-20",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": -1.52,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -1.05,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-02",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": -1.47,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": -1.62,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-08",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2017,
+      "value": -1.36,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-03-06",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -2.8,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-06",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": -1.29,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-14",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": -0.31,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-17",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": -5.82,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-04",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2012,
+      "value": -11.32,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     }
+    ]
+   }
+  },
+  "BGL": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 14071660.0,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 9224923.0,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": -21909914.0,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": -11637637.0,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": -1.56,
+      "end": "2025-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": -1.27,
+      "end": "2024-12-31",
+      "form": "20-F",
+      "filed": "2026-04-29",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "ELG.DE": {
+   "source": "yahoo",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 17185582.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2024,
+      "value": 17132965.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2023,
+      "value": 17119902.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2022,
+      "value": 17112849.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 17224937.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2024,
+      "value": 17142187.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2023,
+      "value": 17120726.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2022,
+      "value": 17118636.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 101116000.0,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2024,
+      "value": 128697000.0,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2023,
+      "value": 99148000.0,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2022,
+      "value": 71382000.0,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 5.88,
+      "end": "2025-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2024,
+      "value": 7.51,
+      "end": "2024-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2023,
+      "value": 5.79,
+      "end": "2023-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2022,
+      "value": 4.17,
+      "end": "2022-12-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     }
+    ]
+   }
+  },
+  "OXY": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 1000100000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 967100000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 960900000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 1002000000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 958800000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 918700000.0,
+      "end": "2020-12-31",
+      "form": "10-K/A",
+      "filed": "2023-05-09",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 809500000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 763300000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 765900000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 763800000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-21",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 765600000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 781100000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 804600000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 810000000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 812900000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-03",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 813800000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 813800000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 820500000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 942049921.0,
+      "end": "2025-03-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 938457983.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 879463103.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 899858944.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 934074700.0,
+      "end": "2021-12-31",
+      "form": "10-K/A",
+      "filed": "2023-05-09",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 1080565000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 1044435000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 895116000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 893469000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 892215000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 891360000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2019-02-21",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 890558000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 889919000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 888801000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 886809000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 885275000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2014-03-03",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 883643000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2013-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 881423000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2012-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2007,
+      "value": 877124000.0,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 2369000000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2024,
+      "value": 3078000000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2023,
+      "value": 4696000000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 13304000000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 2322000000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -14831000000.0,
+      "end": "2020-12-31",
+      "form": "10-K/A",
+      "filed": "2023-05-09",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": -985000000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 4131000000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 1311000000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -574000000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-21",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": -7829000000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 616000000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 5903000000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 4598000000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 6771000000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-03",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 4530000000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 2915000000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 6857000000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2007,
+      "value": 5400000000.0,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2010-02-25",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 1.61,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 2.44,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 3.9,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 12.4,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 1.58,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-14",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -17.06,
+      "end": "2020-12-31",
+      "form": "10-K/A",
+      "filed": "2023-05-09",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": -1.22,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 5.39,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 1.7,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -0.75,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-21",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": -10.23,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 0.79,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 7.32,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 5.67,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 8.32,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-03-03",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 5.56,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 3.58,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 8.34,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2007,
+      "value": 6.42,
+      "end": "2007-12-31",
+      "form": "10-K",
+      "filed": "2010-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "AXGN": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 46050266.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 44257754.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 42878543.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 42083125.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 41214889.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-03-05",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 39966937.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-14",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 39235000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 37127000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 33323.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 30702.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 26075670.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 17721742.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 13499793.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 11089425.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-03-06",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 47199797.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 44148836.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 43124496.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 42445517.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-03-05",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 41736950.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-03-14",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 40618766.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 39589755.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 38900875.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 34350329.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 33008865.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 29984591.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 19488814.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 17339561.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 11122573.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-03-06",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 11062188.0,
+      "end": "2011-12-31",
+      "form": "10-K/A",
+      "filed": "2013-08-07",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 1205624.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2012-03-15",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": -15703000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": -9964000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": -21716000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": -28948000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": -26985000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-03-05",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": -23786000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-14",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": -29135000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": -22397000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": -10445000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -14411000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": -13356425.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": -17710476.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": -14556885.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": -9417958.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-03-06",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": -9219220.0,
+      "end": "2011-12-31",
+      "form": "10-K/A",
+      "filed": "2013-08-07",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": -5423161.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2012-03-15",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": -0.34,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": -0.23,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": -0.51,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": -0.69,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": -0.65,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-03-05",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": -0.6,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-14",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": -0.74,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": -0.6,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-03-01",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2017,
+      "value": -0.31,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-24",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -0.47,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-26",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": -0.51,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-28",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": -0.99,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-29",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": -1.08,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-03-05",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2012,
+      "value": -0.85,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-03-06",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2011,
+      "value": -2.77,
+      "end": "2011-12-31",
+      "form": "10-K/A",
+      "filed": "2013-08-07",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2010,
+      "value": -8.35,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2012-03-15",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     }
+    ]
+   }
+  },
+  "ACIW": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 104805000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 106493000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 108857000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 114238000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 118647000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 118079000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 118571000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 117632000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 119444000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 118847000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 118919000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 116771000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 120054000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 119716000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 34195000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 33870000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 34554000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 34795000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 102712071.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 105254913.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 108077738.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 108068828.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 115730046.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 117112185.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 115986352.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 116123361.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 117096731.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 117336797.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 119033770.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 115637804.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 116564967.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 39447773.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 33643089.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 226658000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 203118000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 121509000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 142177000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 127791000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 72660000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 67062000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 68921000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 5135000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": 129535000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 85436000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 67560000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 63868000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 48846000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 45852000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 27195000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 19626000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 10582000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-18",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 2.16,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 1.91,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 1.12,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 1.24,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 1.08,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-29",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 0.62,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 0.57,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 0.59,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 0.04,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 1.09,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 0.72,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 0.58,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 0.53,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 0.41,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 1.34,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 0.8,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 0.57,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 0.3,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-18",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "285A.T": {
+   "source": "yahoo",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2026,
+      "value": 1648382718.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2025,
+      "value": 1584905850.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     },
+     {
+      "year": 2024,
+      "value": 1552500000.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted Average Shares"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2026,
+      "value": 1638258387.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2025,
+      "value": 1618065540.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     },
+     {
+      "year": 2024,
+      "value": 1617187500.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Ordinary Shares Number"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2026,
+      "value": 554490000000.0,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2025,
+      "value": 272315000000.0,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     },
+     {
+      "year": 2024,
+      "value": -243728000000.0,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Net Income Common Stockholders"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2026,
+      "value": 336.383333,
+      "end": "2026-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2025,
+      "value": 171.816667,
+      "end": "2025-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     },
+     {
+      "year": 2024,
+      "value": -156.99,
+      "end": "2024-03-31",
+      "form": null,
+      "filed": null,
+      "tag_used": "Diluted EPS"
+     }
+    ]
+   }
+  },
+  "RGLD": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 69560911.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 65776834.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 65739110.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 65661748.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-13",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 65627591.0,
+      "end": "2021-06-30",
+      "form": "10-K",
+      "filed": "2024-02-15",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 65643390.0,
+      "end": "2020-06-30",
+      "form": "10-K",
+      "filed": "2023-02-16",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 65505535.0,
+      "end": "2019-06-30",
+      "form": "10-KT",
+      "filed": "2022-02-17",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 65291855.0,
+      "end": "2018-06-30",
+      "form": "10-K",
+      "filed": "2020-08-06",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 65277953.0,
+      "end": "2017-06-30",
+      "form": "10-K",
+      "filed": "2019-08-08",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 65074455.0,
+      "end": "2016-06-30",
+      "form": "10-K",
+      "filed": "2018-08-09",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 65125173.0,
+      "end": "2015-06-30",
+      "form": "10-K",
+      "filed": "2017-08-10",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 65026256.0,
+      "end": "2014-06-30",
+      "form": "10-K",
+      "filed": "2016-08-11",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 63429822.0,
+      "end": "2013-06-30",
+      "form": "10-K",
+      "filed": "2015-08-06",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 57463850.0,
+      "end": "2012-06-30",
+      "form": "10-K",
+      "filed": "2014-08-07",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 55323410.0,
+      "end": "2011-06-30",
+      "form": "10-K",
+      "filed": "2013-08-08",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 43980817.0,
+      "end": "2010-06-30",
+      "form": "10-K",
+      "filed": "2012-08-09",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 35789076.0,
+      "end": "2009-06-30",
+      "form": "10-K",
+      "filed": "2011-08-18",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 84500000.0,
+      "end": "2025-10-20",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 65691151.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 65631760.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-13",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 65592597.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-15",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 65564364.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-16",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 65531288.0,
+      "end": "2020-06-30",
+      "form": "10-KT",
+      "filed": "2022-02-17",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 65440492.0,
+      "end": "2019-06-30",
+      "form": "10-K",
+      "filed": "2020-08-06",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 65360041.0,
+      "end": "2018-06-30",
+      "form": "10-K",
+      "filed": "2019-08-08",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 65179527.0,
+      "end": "2017-06-30",
+      "form": "10-K",
+      "filed": "2018-08-09",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 65093950.0,
+      "end": "2016-06-30",
+      "form": "10-K",
+      "filed": "2017-08-10",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 65033547.0,
+      "end": "2015-06-30",
+      "form": "10-K",
+      "filed": "2016-08-11",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 64578401.0,
+      "end": "2014-06-30",
+      "form": "10-K",
+      "filed": "2015-08-06",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 64184036.0,
+      "end": "2013-06-30",
+      "form": "10-K",
+      "filed": "2014-08-07",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 58614221.0,
+      "end": "2012-06-30",
+      "form": "10-K",
+      "filed": "2013-08-08",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 54231787.0,
+      "end": "2011-06-30",
+      "form": "10-K",
+      "filed": "2012-08-09",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 53324171.0,
+      "end": "2010-06-30",
+      "form": "10-K",
+      "filed": "2011-08-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 466281000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 332023000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 239440000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 238982000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-13",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 302532000.0,
+      "end": "2021-06-30",
+      "form": "10-K",
+      "filed": "2024-02-15",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 199343000.0,
+      "end": "2020-06-30",
+      "form": "10-K",
+      "filed": "2023-02-16",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 93825000.0,
+      "end": "2019-06-30",
+      "form": "10-KT",
+      "filed": "2022-02-17",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": -113134000.0,
+      "end": "2018-06-30",
+      "form": "10-K",
+      "filed": "2020-08-06",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 101530000.0,
+      "end": "2017-06-30",
+      "form": "10-K",
+      "filed": "2019-08-08",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -77149000.0,
+      "end": "2016-06-30",
+      "form": "10-K",
+      "filed": "2018-08-09",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 51965000.0,
+      "end": "2015-06-30",
+      "form": "10-K",
+      "filed": "2017-08-10",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 63472000.0,
+      "end": "2014-06-30",
+      "form": "10-K",
+      "filed": "2016-08-11",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2013,
+      "value": 73409000.0,
+      "end": "2013-06-30",
+      "form": "10-K",
+      "filed": "2015-08-06",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2012,
+      "value": 98309000.0,
+      "end": "2012-06-30",
+      "form": "10-K",
+      "filed": "2014-08-07",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2011,
+      "value": 77299000.0,
+      "end": "2011-06-30",
+      "form": "10-K",
+      "filed": "2013-08-08",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2010,
+      "value": 29422000.0,
+      "end": "2010-06-30",
+      "form": "10-K",
+      "filed": "2012-08-09",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2009,
+      "value": 41357000.0,
+      "end": "2009-06-30",
+      "form": "10-K",
+      "filed": "2011-08-18",
+      "tag_used": "ProfitLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 6.69,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 5.04,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 3.63,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-19",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 3.63,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-13",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 4.6,
+      "end": "2021-06-30",
+      "form": "10-K",
+      "filed": "2024-02-15",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 3.03,
+      "end": "2020-06-30",
+      "form": "10-K",
+      "filed": "2023-02-16",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 1.43,
+      "end": "2019-06-30",
+      "form": "10-KT",
+      "filed": "2022-02-17",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": -1.73,
+      "end": "2018-06-30",
+      "form": "10-K",
+      "filed": "2020-08-06",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 1.55,
+      "end": "2017-06-30",
+      "form": "10-K",
+      "filed": "2019-08-08",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -1.18,
+      "end": "2016-06-30",
+      "form": "10-K",
+      "filed": "2018-08-09",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 0.8,
+      "end": "2015-06-30",
+      "form": "10-K",
+      "filed": "2017-08-10",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 0.96,
+      "end": "2014-06-30",
+      "form": "10-K",
+      "filed": "2016-08-11",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 1.09,
+      "end": "2013-06-30",
+      "form": "10-K",
+      "filed": "2015-08-06",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 1.61,
+      "end": "2012-06-30",
+      "form": "10-K",
+      "filed": "2014-08-07",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 1.29,
+      "end": "2011-06-30",
+      "form": "10-K",
+      "filed": "2013-08-08",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 0.49,
+      "end": "2010-06-30",
+      "form": "10-K",
+      "filed": "2012-08-09",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 1.07,
+      "end": "2009-06-30",
+      "form": "10-K",
+      "filed": "2011-08-18",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "ADI": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2026,
+      "value": 489251000.0,
+      "end": "2026-10-31",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2025,
+      "value": 496709000.0,
+      "end": "2025-11-01",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 498697000.0,
+      "end": "2024-11-02",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 505959000.0,
+      "end": "2023-10-28",
+      "form": "10-K",
+      "filed": "2025-11-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 523178000.0,
+      "end": "2022-10-29",
+      "form": "10-K",
+      "filed": "2024-11-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 401288000.0,
+      "end": "2021-10-30",
+      "form": "10-K",
+      "filed": "2023-11-21",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 371973000.0,
+      "end": "2020-10-31",
+      "form": "10-K",
+      "filed": "2022-11-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 372871000.0,
+      "end": "2019-11-02",
+      "form": "10-K",
+      "filed": "2021-12-03",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 374938000.0,
+      "end": "2018-11-03",
+      "form": "10-K",
+      "filed": "2020-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 350484000.0,
+      "end": "2017-10-28",
+      "form": "10-K",
+      "filed": "2019-11-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 312308000.0,
+      "end": "2016-10-29",
+      "form": "10-K",
+      "filed": "2018-11-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 316872000.0,
+      "end": "2015-10-31",
+      "form": "10-K",
+      "filed": "2017-11-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 318027000.0,
+      "end": "2014-11-01",
+      "form": "10-K",
+      "filed": "2016-11-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 314041000.0,
+      "end": "2013-11-02",
+      "form": "10-K",
+      "filed": "2015-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 306191000.0,
+      "end": "2012-11-03",
+      "form": "10-K",
+      "filed": "2014-12-10",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 308236000.0,
+      "end": "2011-10-29",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 305861000.0,
+      "end": "2010-10-30",
+      "form": "10-K",
+      "filed": "2012-11-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 292698000.0,
+      "end": "2009-10-31",
+      "form": "10-K",
+      "filed": "2011-11-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 297110000.0,
+      "end": "2008-11-01",
+      "form": "10-K",
+      "filed": "2010-11-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2007,
+      "value": 332301000.0,
+      "end": "2007-11-03",
+      "form": "10-K",
+      "filed": "2009-11-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2026,
+      "value": 482676413.0,
+      "end": "2026-10-31",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2025,
+      "value": 489654097.0,
+      "end": "2025-11-01",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 496296854.0,
+      "end": "2024-11-02",
+      "form": "10-K",
+      "filed": "2025-11-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 496261678.0,
+      "end": "2023-10-28",
+      "form": "10-K",
+      "filed": "2024-11-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 509295941.0,
+      "end": "2022-10-29",
+      "form": "10-K",
+      "filed": "2023-11-21",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 525330672.0,
+      "end": "2021-10-30",
+      "form": "10-K",
+      "filed": "2022-11-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 369484899.0,
+      "end": "2020-10-31",
+      "form": "10-K",
+      "filed": "2021-12-03",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 368302369.0,
+      "end": "2019-11-02",
+      "form": "10-K",
+      "filed": "2020-11-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 370159553.0,
+      "end": "2018-11-03",
+      "form": "10-K",
+      "filed": "2019-11-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 368635788.0,
+      "end": "2017-10-28",
+      "form": "10-K",
+      "filed": "2017-11-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 368635788.0,
+      "end": "2016-10-29",
+      "form": "10-K",
+      "filed": "2018-11-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 312060682.0,
+      "end": "2015-10-31",
+      "form": "10-K",
+      "filed": "2016-11-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 311204926.0,
+      "end": "2014-11-01",
+      "form": "10-K",
+      "filed": "2015-11-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 311045084.0,
+      "end": "2013-11-02",
+      "form": "10-K",
+      "filed": "2014-12-10",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 301389176.0,
+      "end": "2012-11-03",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 297960718.0,
+      "end": "2011-10-29",
+      "form": "10-K",
+      "filed": "2012-11-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 298652994.0,
+      "end": "2010-10-30",
+      "form": "10-K",
+      "filed": "2011-11-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 291861767.0,
+      "end": "2009-10-31",
+      "form": "10-K",
+      "filed": "2010-11-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 291193451.0,
+      "end": "2008-11-01",
+      "form": "10-K",
+      "filed": "2009-11-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2026,
+      "value": 4997425000.0,
+      "end": "2026-10-31",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2025,
+      "value": 2267342000.0,
+      "end": "2025-11-01",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 1635273000.0,
+      "end": "2024-11-02",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 3314579000.0,
+      "end": "2023-10-28",
+      "form": "10-K",
+      "filed": "2025-11-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 2748561000.0,
+      "end": "2022-10-29",
+      "form": "10-K",
+      "filed": "2024-11-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 1390422000.0,
+      "end": "2021-10-30",
+      "form": "10-K",
+      "filed": "2023-11-21",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 1220761000.0,
+      "end": "2020-10-31",
+      "form": "10-K",
+      "filed": "2022-11-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 1363011000.0,
+      "end": "2019-11-02",
+      "form": "10-K",
+      "filed": "2021-12-03",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 1506980000.0,
+      "end": "2018-11-03",
+      "form": "10-K",
+      "filed": "2020-11-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 805379000.0,
+      "end": "2017-10-28",
+      "form": "10-K",
+      "filed": "2019-11-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": 861664000.0,
+      "end": "2016-10-29",
+      "form": "10-K",
+      "filed": "2018-11-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 696878000.0,
+      "end": "2015-10-31",
+      "form": "10-K",
+      "filed": "2017-11-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 629320000.0,
+      "end": "2014-11-01",
+      "form": "10-K",
+      "filed": "2016-11-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 673487000.0,
+      "end": "2013-11-02",
+      "form": "10-K",
+      "filed": "2015-11-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 651236000.0,
+      "end": "2012-11-03",
+      "form": "10-K",
+      "filed": "2014-12-10",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 867394000.0,
+      "end": "2011-10-29",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 712084000.0,
+      "end": "2010-10-30",
+      "form": "10-K",
+      "filed": "2012-11-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 247772000.0,
+      "end": "2009-10-31",
+      "form": "10-K",
+      "filed": "2011-11-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 786284000.0,
+      "end": "2008-11-01",
+      "form": "10-K",
+      "filed": "2010-11-22",
+      "tag_used": "ProfitLoss"
+     },
+     {
+      "year": 2007,
+      "value": 496907000.0,
+      "end": "2007-11-03",
+      "form": "10-K",
+      "filed": "2009-11-24",
+      "tag_used": "ProfitLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2026,
+      "value": 10.21,
+      "end": "2026-10-31",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2025,
+      "value": 4.56,
+      "end": "2025-11-01",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 3.28,
+      "end": "2024-11-02",
+      "form": "10-K",
+      "filed": "2026-11-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 6.55,
+      "end": "2023-10-28",
+      "form": "10-K",
+      "filed": "2025-11-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 5.25,
+      "end": "2022-10-29",
+      "form": "10-K",
+      "filed": "2024-11-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 3.46,
+      "end": "2021-10-30",
+      "form": "10-K",
+      "filed": "2023-11-21",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 3.28,
+      "end": "2020-10-31",
+      "form": "10-K",
+      "filed": "2022-11-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 2.14,
+      "end": "2013-11-02",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 2.13,
+      "end": "2012-11-03",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 2.81,
+      "end": "2011-10-29",
+      "form": "10-K",
+      "filed": "2013-11-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 2.33,
+      "end": "2010-10-30",
+      "form": "10-K",
+      "filed": "2012-11-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 0.85,
+      "end": "2009-10-31",
+      "form": "10-K",
+      "filed": "2011-11-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 2.65,
+      "end": "2008-11-01",
+      "form": "10-K",
+      "filed": "2010-11-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2007,
+      "value": 1.5,
+      "end": "2007-11-03",
+      "form": "10-K",
+      "filed": "2009-11-24",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "MATX": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 32200000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 34200000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 35700000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 39300000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 43200000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 43500000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 43300000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 43000000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 43200000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 43500000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-04",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 44000000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 43400000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 43100000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 42700000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 42000000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 41500000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 41100000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2008,
+      "value": 41500000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 30400000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 33000000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 34400000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 36300000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 41000000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 43200000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 42900000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 42700000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 42500000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-03-04",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 42900000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 43500000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 43200000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 42800000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2015-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2012,
+      "value": 42600000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2011,
+      "value": 41700000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2010,
+      "value": 41300000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2009,
+      "value": 41000000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 444800000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 476400000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 297100000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": 1063900000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 927400000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 193100000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": 82700000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": 109000000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": 231000000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": 81400000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-04",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": 103000000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": 70800000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": 53700000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2012,
+      "value": 45900000.0,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2011,
+      "value": 34200000.0,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2010,
+      "value": 92100000.0,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2009,
+      "value": 44000000.0,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2008,
+      "value": 132000000.0,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 13.81,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 13.93,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 8.32,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": 27.07,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 21.47,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 4.44,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": 1.91,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": 2.53,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": 5.35,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 1.87,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-03-04",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 2.34,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 1.63,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 1.25,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2012,
+      "value": 1.08,
+      "end": "2012-12-31",
+      "form": "10-K",
+      "filed": "2015-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2011,
+      "value": 0.81,
+      "end": "2011-12-31",
+      "form": "10-K",
+      "filed": "2014-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2010,
+      "value": 2.22,
+      "end": "2010-12-31",
+      "form": "10-K",
+      "filed": "2013-03-01",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2009,
+      "value": 1.08,
+      "end": "2009-12-31",
+      "form": "10-K",
+      "filed": "2012-02-28",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2008,
+      "value": 3.19,
+      "end": "2008-12-31",
+      "form": "10-K",
+      "filed": "2011-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     }
+    ]
+   }
+  },
+  "COLL": {
+   "source": "edgar",
+   "series": {
+    "shares_outstanding_diluted": [
+     {
+      "year": 2025,
+      "value": 39701693.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 40424180.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 41788125.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 33829495.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 41045805.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 35151353.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 33453844.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 32953808.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 30265262.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": 24262945.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": 13542282.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-07",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": 933997.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-10",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": 1697044.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-18",
+      "tag_used": "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+     }
+    ],
+    "shares_outstanding_end": [
+     {
+      "year": 2025,
+      "value": 31707608.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2024,
+      "value": 31440155.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2023,
+      "value": 31868549.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2022,
+      "value": 33848936.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2021,
+      "value": 33655402.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2020,
+      "value": 34612054.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2019,
+      "value": 33678840.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2018,
+      "value": 33265629.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2017,
+      "value": 32770678.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2016,
+      "value": 29364100.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2018-03-07",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2015,
+      "value": 20739351.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2017-03-10",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2014,
+      "value": 1006219.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2016-03-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     },
+     {
+      "year": 2013,
+      "value": 962960.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-18",
+      "tag_used": "CommonStockSharesOutstanding"
+     }
+    ],
+    "net_income": [
+     {
+      "year": 2025,
+      "value": 62870000.0,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2024,
+      "value": 69190000.0,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2023,
+      "value": 48155000.0,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2022,
+      "value": -25002000.0,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2021,
+      "value": 71517000.0,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2020,
+      "value": 26752000.0,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2019,
+      "value": -22722000.0,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2018,
+      "value": -39128000.0,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2017,
+      "value": -74865000.0,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2016,
+      "value": -94176000.0,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2015,
+      "value": -27255000.0,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-07",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2014,
+      "value": -17917000.0,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-10",
+      "tag_used": "NetIncomeLoss"
+     },
+     {
+      "year": 2013,
+      "value": -16197000.0,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-18",
+      "tag_used": "NetIncomeLoss"
+     }
+    ],
+    "eps_diluted": [
+     {
+      "year": 2025,
+      "value": 1.73,
+      "end": "2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2024,
+      "value": 1.86,
+      "end": "2024-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2023,
+      "value": 1.29,
+      "end": "2023-12-31",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2022,
+      "value": -0.74,
+      "end": "2022-12-31",
+      "form": "10-K",
+      "filed": "2025-02-27",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2021,
+      "value": 1.86,
+      "end": "2021-12-31",
+      "form": "10-K",
+      "filed": "2024-02-22",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2020,
+      "value": 0.76,
+      "end": "2020-12-31",
+      "form": "10-K",
+      "filed": "2023-02-23",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2019,
+      "value": -0.68,
+      "end": "2019-12-31",
+      "form": "10-K",
+      "filed": "2022-02-24",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2018,
+      "value": -1.19,
+      "end": "2018-12-31",
+      "form": "10-K",
+      "filed": "2021-02-25",
+      "tag_used": "EarningsPerShareDiluted"
+     },
+     {
+      "year": 2017,
+      "value": -2.47,
+      "end": "2017-12-31",
+      "form": "10-K",
+      "filed": "2020-02-27",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2016,
+      "value": -3.88,
+      "end": "2016-12-31",
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2015,
+      "value": -1.48,
+      "end": "2015-12-31",
+      "form": "10-K",
+      "filed": "2018-03-07",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2014,
+      "value": -22.72,
+      "end": "2014-12-31",
+      "form": "10-K",
+      "filed": "2017-03-10",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     },
+     {
+      "year": 2013,
+      "value": -4.06,
+      "end": "2013-12-31",
+      "form": "10-K",
+      "filed": "2016-03-18",
+      "tag_used": "EarningsPerShareBasicAndDiluted"
+     }
+    ]
+   }
+  }
+ }
+}

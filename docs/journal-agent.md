@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 10:00 UTC — pilote local (Sonnet) : D64, l'import refuse une devise sans taux
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:31 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : à l'import, une devise autre que EUR ou USD rend la ligne illisible avec sa devise ; `replace=true` rend alors `import_aborted`. Test d'abord (3 rouges, puis verts). Le message dit « corriger le classeur », pas « réessayer ».
+- **Mesuré** : `portfolio_summary` ne porte que EUR (17,2 %) et USD (82,8 %). `transactions` non touchée.
+- **Suite** : plus aucune ligne `PRÊT`, donc compléter la file ; D54-1 lundi 30/11.
+
 ## 2026-11-28 09:35 UTC — pilote local (Sonnet) : D63, l'import n'écrit plus de ligne sans change
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:18 UTC. Aucune PR ouverte, aucun ticket ; `front#173` fusionnée à 09:14 (F31 inscrite `LIVRÉ`).

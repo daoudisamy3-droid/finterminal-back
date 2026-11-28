@@ -173,3 +173,7 @@ PORTFOLIO_BENCHMARK: dict[str, str] = {
 # EUR/USD, et accepter une devise de plus reviendrait à lui appliquer le taux
 # du dollar en silence.
 BENCHMARK_SUPPORTED_CURRENCIES: tuple[str, ...] = ("EUR", "USD")
+
+# Devises qu'une transaction peut porter, saisie comme import (D64). Même
+# raison : un seul taux câblé.
+TRANSACTION_CURRENCIES: tuple[str, ...] = ("EUR", "USD")

@@ -98,7 +98,8 @@ class DataIncompleteError(Exception):
 class ImportAbortedError(Exception):
     """`replace=true` n'aurait pas rendu la table qu'il purge — purge annulée.
 
-    Deux cas : rien d'importé, ou au moins une ligne sans taux de change (D63).
+    Trois cas : rien d'importé, au moins une ligne sans taux de change (D63),
+    ou au moins une en devise non gérée (D64).
 
     Levée APRÈS le `rollback`, jamais avant : la purge et les insertions
     partagent une seule session, donc tant que rien n'est committé la table est
@@ -118,14 +119,24 @@ class ImportAbortedError(Exception):
         unreadable_rows: int,
         errors: list[str],
         missing_rates: int = 0,
+        unsupported_currencies: int = 0,
     ) -> None:
         self.existing = existing
         self.unreadable_rows = unreadable_rows
         self.errors = errors
+        # Chaque cause porte son remède : réessayer ne change rien à une devise.
+        causes = []
+        if missing_rates:
+            causes.append(
+                f"{missing_rates} sans taux de change : réessayer plus tard"
+            )
+        if unsupported_currencies:
+            causes.append(
+                f"{unsupported_currencies} en devise non gérée : corriger le classeur"
+            )
         cause = (
-            f"{unreadable_rows} lignes illisibles dont {missing_rates} sans taux "
-            "de change : réessayer plus tard"
-            if missing_rates
+            f"{unreadable_rows} lignes illisibles dont {' ; '.join(causes)}"
+            if causes
             else f"0 importée ({unreadable_rows} lignes illisibles)"
         )
         super().__init__(

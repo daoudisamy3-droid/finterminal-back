@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.config_portfolio import (
+    TRANSACTION_CURRENCIES,
     commodity_display_name,
     get_commodities_for_ticker,
     index_display_name,
@@ -109,7 +110,7 @@ SETTINGS_ROW_ID = 1
 # du dollar appliqué en silence à une monnaie qui n'est pas le dollar, et une
 # ligne qui entre dans les totaux EUR avec un change faux que rien ne signale.
 # Élargir cet ensemble = câbler le taux correspondant d'abord.
-CURRENCIES = ("EUR", "USD")
+CURRENCIES = TRANSACTION_CURRENCIES
 
 # Une transaction antérieure à la cotation électronique est une faute de
 # frappe, pas une archive. Borne haute : demain, et pas aujourd'hui — un
@@ -1219,9 +1220,10 @@ async def import_excel(
     dépôt qui puisse détruire la seule table non reconstructible. Deux
     garde-fous, décrits dans `portfolio_import.py` :
 
-    - **400 `import_aborted`** quand la purge n'a rien remplacé, ou qu'une
-      ligne en dollars est restée sans taux de change (D63). La purge est
-      annulée par `rollback` et la table est intacte. Le corps porte le nombre
+    - **400 `import_aborted`** quand la purge n'a rien remplacé, qu'une ligne
+      en dollars est restée sans taux de change (D63) ou qu'une ligne porte
+      une devise non gérée (D64). La purge est annulée par `rollback` et la
+      table est intacte. Le corps porte le nombre
       de lignes présentes et le détail des lignes illisibles — c'est ce que
       l'ancien `200 {"imported": 0, "errors": []}` taisait.
     - **`replaced`** dans la réponse de succès : les lignes écrasées, sous la

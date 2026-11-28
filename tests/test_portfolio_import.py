@@ -397,6 +397,60 @@ def test_replace_is_cancelled_when_a_rate_is_missing() -> None:
     assert "0 importée" not in str(caught.value), "une ligne en euros passait"
 
 
+# --- D64 : une devise sans taux câblé ---------------------------------------
+
+
+class _NoCallFX(_FakeFX):
+    """Une devise non gérée ne doit jamais demander le taux du dollar."""
+
+    async def get_eurusd_rate_at_date(self, _d: date) -> None:
+        raise AssertionError("taux EUR/USD demandé pour une ligne non gérée")
+
+
+def _pound_frame() -> pd.DataFrame:
+    frame = _valid_frame(3)
+    frame["Devise"] = ["EUR", "gbp", "EUR"]
+    return frame
+
+
+def test_a_row_in_an_unsupported_currency_is_unreadable_and_named() -> None:
+    """Toute devise hors EUR recevait le taux du dollar : une ligne en livres
+    entrait dans les totaux avec un change faux."""
+    db = _FakeSession(existing=0)
+
+    report = run(import_from_excel(_xlsx(_pound_frame()), db, _NoCallFX()))
+
+    assert [t.currency for t in db.added] == ["EUR", "EUR"]
+    assert report["unreadable_rows"] == 1
+    assert report["errors"] == ["Ligne 1: devise non gérée 'GBP' (EUR ou USD)"]
+
+
+def test_replace_is_cancelled_when_a_currency_is_unsupported() -> None:
+    db = _FakeSession(existing=15)
+
+    with pytest.raises(ImportAbortedError) as caught:
+        run(import_from_excel(_xlsx(_pound_frame()), db, _NoCallFX(), replace=True))
+
+    assert "rollback" in db.journal and "commit" not in db.journal
+    message = str(caught.value)
+    assert "1 en devise non gérée" in message
+    assert "réessayer plus tard" not in message, "réessayer n'y changerait rien"
+    assert "n'a pas été modifiée" in message
+
+
+def test_the_abort_names_both_causes_when_both_are_present() -> None:
+    frame = _valid_frame(2)
+    frame["Devise"] = ["USD", "GBP"]
+    db = _FakeSession(existing=15)
+
+    with pytest.raises(ImportAbortedError) as caught:
+        run(import_from_excel(_xlsx(frame), db, _MuteFX(), replace=True))
+
+    message = str(caught.value)
+    assert "1 sans taux de change" in message
+    assert "1 en devise non gérée" in message
+
+
 # --- 3. D24 : les retraits du portefeuille réel ------------------------------
 
 

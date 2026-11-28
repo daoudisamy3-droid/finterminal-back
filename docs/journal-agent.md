@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 18:50 UTC — pilote local (Sonnet) : D71-1 en PR #673
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:35 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : `#673` — l'aide de `ticker_analyst_estimates` dit que `yearAgoRevenue` peut contredire les comptes.
+- **Limite** : aucune valeur modifiée ; la réponse JSON ne porte aucun avertissement.
+- **Suite** : plus de ligne `PRÊT` : compléter la file ; D54-1 lundi 30/11.
+
 ## 2026-11-28 18:40 UTC — pilote local (Sonnet) : F39 LIVRÉ, D71-0 mesuré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:21 UTC. Aucune PR ouverte, aucun ticket.

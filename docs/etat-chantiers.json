@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 18:50 UTC",
-      "reveil_precedent": "D71 : l'aide dit que le chiffre d'affaires de l'an passé peut être faux.",
-      "reveil_prochain": "Compléter la file ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 19:05 UTC",
+      "reveil_precedent": "File complétée : valorisation faussée sur deux valeurs suivies, et trois autres défauts.",
+      "reveil_prochain": "F40, puis D72-0 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 314 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 340 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 341 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -444,9 +444,15 @@
     { "ref": "D69", "type": "dette", "titre": "Détenteurs : une panne discrète encore gardée une semaine", "etat": "LIVRÉ", "pr": "#668", "note": "Une base en panne n'est plus retenue ; la panne discrète de la source n'existait pas, vérifié." },
     { "ref": "D70", "type": "dette", "titre": "Ventes annoncées par les dirigeants : un pourcentage mal nommé", "etat": "LIVRÉ", "pr": "#670", "note": "Le chiffre est la part de toute la société, pas la part des actions du vendeur." },
     { "ref": "F39", "type": "lot", "titre": "Front : un taux de réussite des résultats calculé sur de très vieux chiffres", "etat": "LIVRÉ", "pr": "front#181", "note": "Sur RIO, plus de taux de réussite : l'écran dit que les derniers résultats connus datent de 2008." },
-    { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "LIVRÉ", "pr": "#673", "note": "Faux sur les deux valeurs japonaises essayées (21 en tout) ; l'aide le dit, le chiffre n'est pas modifié." }
+    { "ref": "D71", "type": "dette", "titre": "Prévisions : le chiffre d'affaires de l'an passé contredit les comptes", "etat": "LIVRÉ", "pr": "#673", "note": "Faux sur les deux valeurs japonaises essayées (21 en tout) ; l'aide le dit, le chiffre n'est pas modifié." },
+    { "ref": "F40", "type": "lot", "titre": "Front : un multiple de valorisation négatif affiché sur TTAN", "etat": "PRÊT", "pr": "—", "note": "La société dégage un résultat négatif : le multiple n'a pas de sens, il doit laisser place à un tiret." },
+    { "ref": "D72-0", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : le mesurer", "etat": "PRÊT", "pr": "—", "note": "Sur Kirby (2019) et Monolithic Power (2010, 2012), la valorisation et la dilution sont fausses." },
+    { "ref": "D72-1", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : ne plus en tirer de chiffres", "etat": "PRÊT", "pr": "—", "note": "Après la mesure : l'année douteuse sera écartée et signalée, jamais redressée." },
+    { "ref": "D73", "type": "dette", "titre": "Monolithic Power : l'année 2025 valorisée au cours de mars", "etat": "PRÊT", "pr": "—", "note": "La date de fin d'année semble fausse ; à vérifier dans les comptes avant de corriger." },
+    { "ref": "D74", "type": "dette", "titre": "Calendrier des divisions d'actions : un rapport affiché à zéro", "etat": "PRÊT", "pr": "—", "note": "Les regroupements très forts sont arrondis à zéro." }
   ],
   "journal": [
+    { "date": "2026-11-28 19:05 UTC", "etape": "La file complétée : des valorisations fausses sur Kirby et Monolithic Power", "resultat": "Un nombre d'actions mille fois trop petit sur certaines années ; cinq étapes inscrites.", "suite": "F40, puis D72-0 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 18:50 UTC", "etape": "Prévisions : prévenir qu'un chiffre peut être faux", "resultat": "D71 livrée : l'aide le dit, aucune valeur modifiée.", "suite": "Compléter la file ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 18:40 UTC", "etape": "Chiffre d'affaires de l'an passé : mesuré sur 21 valeurs", "resultat": "F39 livrée ; le chiffre est faux sur les deux valeurs japonaises essayées.", "suite": "D71-1 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 17:55 UTC", "etape": "La file complétée : un taux trompeur sur RIO", "resultat": "Deux étapes ajoutées : le taux de réussite de RIO bâti sur 2002-2008, un chiffre d'affaires faux sur Kokusai.", "suite": "F39 ; D54-1 lundi 30/11." },

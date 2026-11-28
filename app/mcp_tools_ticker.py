@@ -921,6 +921,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         d'exercice résolue ; pour l'exercice suivant c'est l'anniversaire,
         à quelques jours près chez un émetteur à exercice de 52/53 semaines.
 
+        `yearAgoRevenue` PEUT CONTREDIRE LES COMPTES (yfinance, servi tel
+        quel) : mesuré le 2026-11-28, 6525.T −28 % et 285A.T −96 % contre le
+        chiffre d'affaires publié ; `growth` en est dérivé. Pour l'an passé,
+        lire `ticker_fundamentals`.
+
         À NE PAS CONFONDRE avec `ticker_recommendations`, qui compte des
         avis : les deux familles ont été séparées précisément parce qu'un
         comptage servi sous ce nom obligeait à renifler la forme. Pour

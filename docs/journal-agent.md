@@ -6,6 +6,7 @@
 - **Mesuré** (MCP, 14 jours) : 4 cotations de `3676.T` (2 975 211 pour 1) à `ratio: 0`.
 - **Fait** : sept chiffres significatifs au lieu de six décimales ; cache splits v2.
 - **À vérifier** : payload MCP après déploiement (`markets_splits_calendar(14)`).
+- **Sur le poste seulement** : 2 tests de `test_governance.py` rouges (7 109 verts), verts en CI ; la trace résout `XOM` vers le CIK 2115436 (« ExxonMobil Holdings Corp »). Cause non mesurée ; `ticker_governance("XOM")` à relire.
 - **Suite** : F41 (le front affiche le rapport brut) ; D54-1 lundi 30/11.
 
 ## 2026-11-28 21:15 UTC — pilote local (Opus) : D73 en PR #677

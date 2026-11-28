@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 01:18 UTC — pilote local (Sonnet) : CI toujours refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:17 UTC. `#636` sans réponse ; aucune PR front.
+- **Mesuré** : job de `#635` relancé à 01:18 UTC, refusé en 2 s (même annotation de facturation). `tests/test_exclusions.py` en local : 41 passés. Rien de fusionné, aucune étape neuve.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`. Relancer avant n'apporte rien.
+
 ## 2026-11-28 01:07 UTC — pilote local (Sonnet) : même blocage de facturation
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:06 UTC. `#636` sans réponse ; aucune PR front.

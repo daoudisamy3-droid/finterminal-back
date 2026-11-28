@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 15:05 UTC — pilote local (Sonnet) : F36 inscrite LIVRÉ, F37 et F38 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:58 UTC. Aucune PR ouverte, aucun ticket ; `front#178` fusionnée à 14:54 (F36 `LIVRÉ`).
+- **Trouvé** (MCP et code du front) : « Prochains événements » n'affiche jamais le dividende servi par `yfinance` ; `EOG` : détachement 2027-01-15 absent. F37 `PRÊT`.
+- **Lu dans le code** : une lecture en panne s'affiche « Cette société ne verse pas de dividende ». F38 `PRÊT`.
+- **Relevé** (`health`) : jeux en `no_rows` faute de service Railway, inchangés ; rien de débloqué.
+- **Suite** : F37, puis F38 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 14:50 UTC — pilote local (Sonnet) : F35 inscrite LIVRÉ, F36 en PR front
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:27 UTC. Aucune PR ouverte, aucun ticket ; `front#177` fusionnée à 14:23 (F35 `LIVRÉ`).

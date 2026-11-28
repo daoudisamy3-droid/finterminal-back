@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 14:50 UTC",
-      "reveil_precedent": "F35 inscrite livrée ; F36 codée, sa PR attend la fusion.",
-      "reveil_prochain": "Inscrire F36 une fois fusionnée ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 15:05 UTC",
+      "reveil_precedent": "F36 inscrite livrée ; deux correctifs sur les dividendes ajoutés à la file.",
+      "reveil_prochain": "F37 : le dividende annoncé sur la fiche ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 310 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 337 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 311 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 339 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -436,9 +436,12 @@
     { "ref": "D66-1", "type": "dette", "titre": "Listes d'exclusion : dire quand elles ont été vérifiées", "etat": "LIVRÉ", "pr": "#661", "note": "La date affichée est celle du dernier changement de la liste, pas celle du dernier contrôle." },
     { "ref": "F34", "type": "lot", "titre": "Front : la date de vérification des listes d'exclusion", "etat": "LIVRÉ", "pr": "front#176", "note": "La page distingue le jour où la liste a changé du dernier jour où elle a été vérifiée." },
     { "ref": "F35", "type": "lot", "titre": "Front : la bonne date de prochains résultats sur la fiche", "etat": "LIVRÉ", "pr": "front#177", "note": "La fiche annonce la date de résultats la plus proche à venir, sur la vue d'ensemble comme sur Événements." },
-    { "ref": "F36", "type": "lot", "titre": "Front : la date des résultats hors États-Unis", "etat": "PRÊT", "pr": "—", "note": "AIXA.DE : l'écran dit qu'aucune date n'est annoncée alors que le 4 mars 2027 est servi par une source." }
+    { "ref": "F36", "type": "lot", "titre": "Front : la date des résultats hors États-Unis", "etat": "LIVRÉ", "pr": "front#178", "note": "Hors États-Unis, la fiche montre la date de résultats servie par une source et la nomme." },
+    { "ref": "F37", "type": "lot", "titre": "Front : le prochain détachement de dividende sur la fiche", "etat": "PRÊT", "pr": "—", "note": "EOG : un détachement est annoncé le 15 janvier 2027 et la carte des prochains événements ne le montre pas." },
+    { "ref": "F38", "type": "lot", "titre": "Front : une panne de lecture n'est pas « pas de dividende »", "etat": "PRÊT", "pr": "—", "note": "Si la lecture échoue, l'écran affirme que la société ne verse aucun dividende." }
   ],
   "journal": [
+    { "date": "2026-11-28 15:05 UTC", "etape": "La file complétée : les dividendes sur la fiche action", "resultat": "Le détachement d'EOG du 15/01/2027 n'apparaît pas ; une panne s'affiche comme « pas de dividende ».", "suite": "F37 puis F38 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 14:50 UTC", "etape": "La date des résultats hors États-Unis sur la fiche action", "resultat": "Bonne date TTAN inscrite livrée ; la date d'AIXA.DE est prête à être affichée, avec sa source.", "suite": "Inscrire F36 après fusion ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 13:55 UTC", "etape": "La file complétée : les dates de résultats sur la fiche action", "resultat": "La vue d'ensemble annonce une mauvaise date de résultats (TTAN, EOG) et l'écran dit « rien d'annoncé » pour AIXA.DE.", "suite": "F35 puis F36 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 13:12 UTC", "etape": "D66-1 : la date de vérification des listes d'exclusion", "resultat": "La date du dernier contrôle est servie à côté de la date du dernier changement.", "suite": "F34 : l'afficher à l'écran ; D54-1 lundi 30/11." },

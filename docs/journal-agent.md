@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 21:15 UTC — pilote local (Opus) : D73 en PR #677
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:48 UTC. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.
+- **Cause lue** (faits bruts) : le 10-K 2025 de `MPWR` porte quatre bilans 2025 sous le même dépôt ; à dépôt égal, le 31/03 gagnait.
+- **Fait** : un instant n'est retenu que daté d'une clôture (fin d'un fait de durée annuelle) ; cache v11.
+- **Mesuré** (archive SEC, 15 912 émetteurs) : 7 452 points remplacés, 3 101 écartés, 34 290 vraies clôtures anciennes intactes ; `TM` 2019 corrigé aussi.
+- **À vérifier** : payload MCP après déploiement (`ticker_shareholder_returns("MPWR")`, 2025 au 31/12).
+- **Suite** : D74 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 20:36 UTC — pilote local (Opus) : D72-1 en PR #676
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:41 UTC, rafraîchi à 20:22. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.

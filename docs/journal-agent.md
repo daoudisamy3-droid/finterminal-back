@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 22:30 UTC — pilote local (Sonnet) : F41 LIVRÉ, file sans ligne prête
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:24 UTC. Aucune PR ouverte, aucun ticket.
+- **F41** : `front#183` déjà fusionnée (22:18 UTC) ; file mise à jour ici, page en ligne non contrôlée.
+- **Vérifié au MCP** : D72-1 (`KEX` 2019), D73 (`MPWR` 2025 au 31/12), D74 (`3676.T`) ; `ticker_governance("XOM")` répond.
+- **Complément de file** : toutes les feuilles de « À faire » y sont déjà. Sondé `TMDX`, `RIO`, `AIXA.DE`, `KEX` : les absences vues sont connues (D35, D36, `FinanceCosts`). Aucune ligne ajoutée.
+- **Relevé** (`health`) : `discovery_market` et `b3_market_cap` sans passage constaté le 27/11 (cause non mesurée) ; cinq jeux en `no_rows` (services à créer).
+- **Suite** : D54-1 lundi 30/11 ; R34-2 si `presented_statements` est écrit après le 29/11 à 04:00 UTC ; R35-2 après le 30/11.
+
 ## 2026-11-28 21:30 UTC — pilote local (Sonnet) : D74 en PR #678
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:19 UTC. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.

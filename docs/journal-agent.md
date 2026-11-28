@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 12:20 UTC — pilote local (Sonnet) : D65-1, l'apport net du mois
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:32 UTC. Aucune PR ouverte, aucun ticket ouvert. `front#174` fusionnée à 11:28 : F33 `LIVRÉ`.
+- **Fait** : `#658`, `portfolio_dca` v2 sert les retraits du mois et `net_eur` ; versé, écart et statut inchangés. Test d'abord.
+- **Tranché** : le net est la différence des deux totaux affichés (depuis les valeurs exactes, mars sortait 140,29 pour 225,08 − 84,78).
+- **Dit** : suite complète arrêtée par la limite de temps du poste ; 916 tests portefeuille et MCP passés en local, la CI fait foi.
+- **Suite** : relire `portfolio_dca` au MCP, puis F32 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 11:16 UTC — pilote local (Sonnet) : F33, saisir et requalifier un change à l'écran
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:56 UTC. Aucune PR ouverte, aucun ticket ouvert.

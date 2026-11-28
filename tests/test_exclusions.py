@@ -263,6 +263,28 @@ def test_l_age_n_est_calcule_que_sur_la_date_de_la_LISTE():
     assert par_source["afsc"]["dates_its_file"] is True  # l'en-tête existe, la date est figée
 
 
+def test_le_jour_de_verification_est_servi_a_cote_du_jour_d_ecriture():
+    """D66 : `unchanged` du 28/11 gardait le seul 08/11, nommé « jour de notre lecture »."""
+    payload = X.build_sources_payload(
+        [
+            {
+                "source": "afsc",
+                "last_written_snapshot_date": "2026-11-08",
+                "last_checked_on": "2026-11-28",
+                "last_outcome": "unchanged",
+            }
+        ]
+    )
+    par_source = {s["source"]: s for s in payload["sources"]}
+    assert par_source["afsc"]["snapshot_date"] == "2026-11-08"
+    assert par_source["afsc"]["checked_on"] == "2026-11-28"
+    # Jamais vérifiée : `null`, pas la date du jour.
+    assert par_source["klp"]["checked_on"] is None
+    regle = payload["convention"]["two_date_regimes"]
+    assert "checked_on" in regle
+    assert "jour de notre lecture" not in regle
+
+
 def test_la_regle_des_dates_ne_porte_aucun_compte():
     """D58 : « quatre sources sur sept ne datent pas leur fichier » était servi
     à côté de sept dates, et d'un seul `dates_its_file: false` (KLP)."""
@@ -746,8 +768,10 @@ def test_la_route_sources_sert_les_deux_dates_et_les_sources_ecartees(monkeypatc
     assert par_source["klp"]["rows"] == 2
     assert par_source["klp"]["list_date"] == "2026-10-01"
     assert par_source["klp"]["snapshot_date"] == "2026-11-01"
+    assert par_source["klp"]["checked_on"] == "2026-11-01"
     assert par_source["klp"]["last_outcome"] == OUTCOME_WRITTEN
     # Une source jamais ingérée n'invente rien.
+    assert par_source["afsc"]["checked_on"] is None
     assert par_source["afsc"]["last_outcome"] is None
     assert par_source["afsc"]["rows"] is None
     assert {r["source"] for r in data["refused"]} >= {"dbio", "nbim"}

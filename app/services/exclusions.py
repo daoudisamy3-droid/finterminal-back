@@ -373,10 +373,12 @@ def build_sources_payload(
     """L'état de chaque source : ce qu'elle a servi, quand, et ce qu'elle vaut.
 
     Les deux régimes de date mesurés en Phase 0 sont servis côte à côte :
-    `list_date` (la date de la source, quand elle en publie une) et
-    `snapshot_date` (le jour de notre lecture). `list_age_days` n'est calculé
-    que sur la première — calculer un âge sur la seconde donnerait la fraîcheur
-    de notre job sous le nom de celle de la liste.
+    `list_date` (la date de la source, quand elle en publie une) et les nôtres,
+    `snapshot_date` (la liste servie a été écrite) et `checked_on` (le fichier a
+    été regardé). `list_age_days` n'est calculé que sur la première — calculer un
+    âge sur les nôtres donnerait la fraîcheur de notre job sous le nom de celle
+    de la liste. D66 : sans `checked_on`, trois listes `unchanged` le 28/11
+    n'affichaient que leur 08/11.
     """
     par_source = {str(s.get("source")): s for s in states}
     lignes = []
@@ -404,6 +406,9 @@ def build_sources_payload(
                     if state.get("last_written_snapshot_date")
                     else None
                 ),
+                "checked_on": (
+                    str(state.get("last_checked_on")) if state.get("last_checked_on") else None
+                ),
                 "rows": (counts or {}).get(key, state.get("last_rows")),
                 "last_outcome": state.get("last_outcome"),
                 "last_error": state.get("last_error"),
@@ -419,7 +424,10 @@ def build_sources_payload(
             "two_date_regimes": (
                 "`list_date` est la date que la SOURCE publie (dans son document, dans "
                 "le nom du fichier ou dans l'en-tête de son serveur) ; `snapshot_date` "
-                "est le jour de notre lecture. Sans date de la source, `list_date` est "
+                "est le jour où nous avons écrit la liste servie, et `checked_on` le "
+                "dernier jour où nous avons téléchargé le fichier (inchangé quand la "
+                "source est muette ; sur `refused`, le fichier lu n'est pas la liste "
+                "servie). Sans date de la source, `list_date` est "
                 "`null` : notre fraîcheur n'est jamais servie à sa place. "
                 "`dates_its_file: false` écarte seulement l'en-tête du serveur"
             ),

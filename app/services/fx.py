@@ -44,6 +44,14 @@ _SNAPSHOT_CACHE_VERSION = "current_snapshot_v1"
 # littéraux finiraient par diverger.
 FX_SOURCE_YFINANCE = "yfinance"
 
+# Clé versionnée : l'ancienne `series` porte des taux d'OUVERTURE du jour.
+_SERIES_CACHE_KEY = "series_fin_de_journee_v1"
+
+# Écart maximal, en jours, entre la dernière barre et le relevé courant qui la
+# date : 2, du vendredi à la réouverture du dimanche soir. Au-delà la barre est
+# en retard sur le marché, et le relevé appartient à une autre séance.
+_MAX_SNAPSHOT_LAG_DAYS = 2
+
 
 def _iso_from_epoch(ts: Any) -> str | None:
     """Epoch -> ISO 8601 UTC. `None` si absent, nul, négatif ou illisible.
@@ -206,6 +214,14 @@ class FXService:
     async def get_eurusd_daily_series(self, period: str) -> dict[str, float]:
         """Série quotidienne EUR/USD `{"AAAA-MM-JJ": taux}` sur `period`.
 
+        **Le taux du jour J est celui de FIN de journée**, c'est-à-dire
+        l'ouverture de la barre SUIVANTE : la « clôture » Yahoo d'une barre de
+        change est son ouverture, à 0,199 % d'écart médian de la clôture de New
+        York contre 0,046 % pour l'ouverture suivante
+        (`docs/phase0/change-historique.md`). La dernière barre n'a pas de
+        suivante : elle prend le relevé courant s'il est daté de sa séance,
+        sinon elle manque — jamais son ouverture.
+
         Un appel unique pour toute la fenêtre, là où `get_eurusd_rate_at_date`
         en coûte un PAR JOUR : sur 123 séances, la différence est de 123
         allers-retours contre 1. Chaque date garde sa propre clé de cache
@@ -222,34 +238,44 @@ class FXService:
         sans change se refuse en aval avec sa raison, elle ne fait pas tomber
         la page.
         """
-        cache_key = Cache.build_key("fx", "eurusd", "series", period)
+        cache_key = Cache.build_key("fx", "eurusd", _SERIES_CACHE_KEY, period)
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
 
-        def _fetch() -> dict[str, float]:
+        def _fetch() -> tuple[dict[str, float], date | None]:
             ticker = yf.Ticker(_PAIR, session=self.session)
             df = ticker.history(period=period, interval="1d", auto_adjust=False)
             if df is None or df.empty:
-                return {}
+                return {}, None
+            days = [index.date() for index in df.index]
             out: dict[str, float] = {}
-            for index, row in df.iterrows():
-                value = row.get("Close")
+            for day, value in zip(days, df["Open"].iloc[1:]):
                 # `value != value` teste le NaN sans importer numpy. yfinance
                 # en rend un sur la séance du jour des places européennes —
                 # mesuré le 2026-08-21 sur AIXA.DE et ISDW.L. Un NaN n'est pas
-                # une clôture, et le laisser passer contaminerait toute somme
+                # un cours, et le laisser passer contaminerait toute somme
                 # qui le touche.
                 if value is None or value != value:
                     continue
-                out[str(index.date())] = float(value)
-            return out
+                out[str(day)] = float(value)
+            return out, days[-1]
 
         try:
-            series = await asyncio.to_thread(_fetch)
+            series, last_day = await asyncio.to_thread(_fetch)
         except Exception as e:  # noqa: BLE001
             logger.warning("Série EUR/USD %s indisponible : %s", period, e)
             return {}
+
+        if last_day is not None:
+            snapshot = await self.get_eurusd_snapshot()
+            rate, as_of = snapshot.get("rate"), snapshot.get("as_of")
+            # `as_of` absent : le taux est le repli sur la barre du jour, donc
+            # une ouverture.
+            if rate and as_of:
+                lag = (datetime.fromisoformat(as_of).date() - last_day).days
+                if 0 <= lag <= _MAX_SNAPSHOT_LAG_DAYS:
+                    series[str(last_day)] = float(rate)
 
         if series:
             await self.cache.set(cache_key, series, _TTL_CURRENT)

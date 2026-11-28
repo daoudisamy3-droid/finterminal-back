@@ -201,7 +201,9 @@ def register(server: FastMCP) -> None:
         prix réellement payés (mesuré : RIO à 88,88 contre 93,37 le 2026-03-05).
 
         LE CHANGE EST CHERCHÉ VERS L'ARRIÈRE UNIQUEMENT (`fx_rule`) : un point
-        n'est jamais converti par un taux postérieur à sa date.
+        n'est jamais converti par un taux postérieur à sa date. Le taux d'un
+        jour est celui de sa FIN de journée (EUR/USD yfinance) ; la dernière
+        séance prend le cours courant.
         `fx_max_staleness_days` donne le pire écart en jours entre un point et
         le taux qui l'a converti — `0` sur le portefeuille actuel, et `null`
         quand aucun taux n'a servi (portefeuille intégralement en euros). `0`

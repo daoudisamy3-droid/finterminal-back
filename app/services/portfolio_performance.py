@@ -138,7 +138,8 @@ ASSUMPTIONS: tuple[str, ...] = (
     "ventes et dividendes en fin de séance ; montants en euros au taux de la "
     "transaction, frais compris.",
     "La valeur du portefeuille est celle de /portfolio/history : clôtures "
-    "ajustées des seuls splits, change EUR/USD yfinance, dividendes comptés à "
+    "ajustées des seuls splits, change EUR/USD yfinance de fin de journée, "
+    "dividendes comptés à "
     "leur date de PAIEMENT saisie (la baisse de cours du détachement tombe "
     "donc un autre jour que le coupon).",
     "Versements et retraits n'entrent pas : ils déplacent de la trésorerie, "

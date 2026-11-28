@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 08:20 UTC — pilote local (Sonnet) : D62-1, l'historique au taux de fin de journée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:19 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : `#649` — la série EUR/USD rend l'ouverture de la barre suivante, la dernière prend le relevé daté ; 192 séances identiques au candidat mesuré.
+- **Mesuré** : suite locale 6 992 verts, 2 rouges dans `tests/test_governance.py` (module non touché, rouges aussi relancés seuls) ; la CI tranche.
+- **Suite** : relire `portfolio_benchmark` au MCP après déploiement (avant : ETF 297,02 € au 27/11) ; D62-2 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 07:05 UTC — pilote local (Sonnet) : D62-0, le taux de l'historique doit être celui du soir
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:53 UTC. Aucune PR ouverte, aucun ticket ; `front#172` fusionnée à 06:49 (F30 inscrite `LIVRÉ`).

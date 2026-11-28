@@ -12,10 +12,12 @@ Les valeurs de breadth sont des mesures réelles issues des jeux structurés SEC
 
 from __future__ import annotations
 
+import asyncio
+
 import pytest
 from fastapi.testclient import TestClient
 
-from app.services.holders import SOURCE_YFINANCE, build_payload
+from app.services.holders import SOURCE_YFINANCE, build_payload, get_holders
 from app.services.thirteenf import (
     BREADTH_DOWN,
     BREADTH_STABLE,
@@ -352,3 +354,52 @@ def test_a_NON_US_ticker_never_carries_a_sec_bulk_source():
     assert sources["investors_holding"] is None
     assert sources["previous_investors_holding"] is None
     assert sources["investors_holding_change_qoq"] is None
+
+
+# ---------------------------------------------------------------------------
+# D68 : une jambe en échec ne se garde pas 7 jours
+# ---------------------------------------------------------------------------
+
+
+class _MemoryCache:
+    def __init__(self):
+        self.store = {}
+
+    async def get(self, key):
+        return self.store.get(key)
+
+    async def set(self, key, value, ttl):
+        self.store[key] = value
+
+
+async def _raise(symbol):
+    raise TimeoutError("delai depasse")
+
+
+async def _empty(symbol):
+    return []
+
+
+@pytest.mark.parametrize(
+    "leg", ["get_info", "get_institutional_holders", "get_mutualfund_holders"]
+)
+def test_a_failed_yfinance_leg_is_served_but_NOT_cached(leg):
+    """Mesuré (`scripts/measure_holders_panne_cache.py`) : une panne était
+    gardée 604 800 s et relue comme « aucun détenteur »."""
+    yf = _YfMock()
+    setattr(yf, leg, _raise)
+    cache = _MemoryCache()
+    payload = asyncio.run(get_holders("EOG", cache, yf))
+    assert payload["family"] == "holders"
+    assert cache.store == {}
+
+
+def test_an_EMPTY_answer_is_an_answer_and_stays_cached():
+    """Vide sans exception n'est pas une panne : 3 cotations sur 30 hors US
+    n'ont aucun détenteur chez Yahoo."""
+    yf = _YfMock()
+    yf.get_institutional_holders = _empty
+    yf.get_mutualfund_holders = _empty
+    cache = _MemoryCache()
+    asyncio.run(get_holders("EOG", cache, yf))
+    assert asyncio.run(get_holders("EOG", cache, yf))["cached"] is True

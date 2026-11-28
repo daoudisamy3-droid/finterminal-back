@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 22:30 UTC",
-      "reveil_precedent": "Le rapport des divisions d'actions s'écrit au format français ; plus aucune étape prête.",
+      "mis_a_jour": "2026-11-28 22:55 UTC",
+      "reveil_precedent": "Cause trouvée pour les deux mises à jour manquées de vendredi soir ; plus aucune étape prête.",
       "reveil_prochain": "D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -453,6 +453,7 @@
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
   ],
   "journal": [
+    { "date": "2026-11-28 22:55 UTC", "etape": "Deux mises à jour manquées vendredi soir", "resultat": "Elles coïncident avec deux livraisons de code faites au même moment ; la règle d'attente est précisée.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-28 22:30 UTC", "etape": "Divisions d'actions : le rapport au format français", "resultat": "Livré ; aucun défaut nouveau trouvé en complétant la file.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-28 21:30 UTC", "etape": "Calendrier des divisions d'actions : rapport affiché à zéro", "resultat": "Corrigé : 2 975 211 actions pour 1 donnent un très petit rapport, plus zéro.", "suite": "F41 (affichage au format français) ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 21:15 UTC", "etape": "Monolithic Power : bilan 2025 de mars pris pour celui de décembre", "resultat": "Corrigé : le bilan servi est celui de fin d'exercice ; 2 919 sociétés concernées sur la base SEC.", "suite": "D74 (rapport de regroupement à zéro) ; D54-1 lundi 30/11." },

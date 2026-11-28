@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 22:55 UTC — pilote local (Sonnet) : les deux passages manqués du 27
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:38 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.
+- **Mesuré** (`health`, historique de `main`) : `b3_market_cap` et `discovery_market` manqués le 27 ; fusions à 21:36 (`#626`) et 23:01 (`#630`), après la minute du cron et avant la fin du passage. Consigné à D8 et dans la doctrine. Journaux Railway non lus.
+- **Complément de file** : aucune ligne ajoutée. Relus sans défaut établi : portefeuille, watchlist (mesures, calendrier), dividendes, TTAN (gouvernance, vente à découvert), AIXA (objectif, croissance, fiche d'ordre), TMDX (options), EOG (notes d'analystes), calendriers macro et IPO.
+- **Attend Daoudi** : `fails_to_deliver` (25/11) et `proxy_contests` (26/11) sans aucun passage ; services Railway à créer, commandes dans leurs lignes.
+- **Suite** : D54-1 lundi 30/11 pendant la séance de Francfort ; R34-2 et R35-2 selon `health`.
+
 ## 2026-11-28 22:30 UTC — pilote local (Sonnet) : F41 LIVRÉ, file sans ligne prête
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:24 UTC. Aucune PR ouverte, aucun ticket.

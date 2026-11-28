@@ -38,9 +38,9 @@ CE QUI EST ÉCARTÉ, ET POURQUOI
   une route à elles, jamais dans un bloc de ce payload.
 - **La production par bassin (Permian) : ÉCARTÉE pour l'instant.** Elle vivait
   dans le *Drilling Productivity Report* ; sans clé, rien de ce qui est servi
-  par `ir.eia.gov` ne la porte, et son chemin v2 ne peut pas être vérifié
-  (cf. `V2_ROUTE_VERIFIED` plus bas). Une route dont on ne peut pas mesurer le
-  nom n'est pas une route, c'est une hypothèse.
+  par `ir.eia.gov` ne la porte, et son chemin v2 ne pouvait pas être vérifié
+  sans clé. Une route dont on n'a pas mesuré le nom n'est pas une route, c'est
+  une hypothèse.
 - **`psw09.xls` (le classeur complet du WPSR) : ÉCARTÉ, sur mesure.** 8,91 Mo,
   **41,9 s** de téléchargement mesurées, un 302 vers une URL CloudFront signée,
   et un format BIFF8 (`Composite Document File V2`) qu'`openpyxl` ne lit pas —
@@ -313,11 +313,11 @@ def _realign(row: list[str], src: WpsrColumns, dst: WpsrColumns) -> list[str]:
 ROUTE_STOCKS = "petroleum/stoc/wstk"
 ROUTE_WEEKLY_SUPPLY = "petroleum/sum/sndw"
 
-# LES NOMS DE ROUTE v2 NE SONT PAS VÉRIFIÉS, et ils ne peuvent pas l'être sans
-# clé : `api.eia.gov` rend 403 `API_KEY_MISSING` sur TOUT chemin, valide ou
-# non, avant d'avoir regardé le chemin (mesuré le 2026-09-17). Les
-# IDENTIFIANTS de série, eux, SONT vérifiés — cf. `PETROLEUM_METRICS`.
-V2_ROUTE_VERIFIED = False
+# NOMS DE ROUTE v2 VÉRIFIÉS le 2026-11-28, la clé posée en production : les sept
+# séries sont servies par ces deux routes et leurs moyennes 5 ans égalent, à
+# 0,001 près et sur 264 observations chacune, celles recalculées sur
+# l'historique public sans clé (`docs/phase0/eia-saisonnier.md`).
+V2_ROUTE_VERIFIED = True
 
 # Facteur qui ramène l'unité de l'API v2 à celle du RAPPORT. Le piège est réel
 # et mesuré : la fiche EIA de `WCESTUS1` dit « Thousand Barrels », le tableau 4
@@ -663,9 +663,10 @@ def build_petroleum_series(
 # POURQUOI UNE FENÊTRE ET PAS LA « MÊME SEMAINE » : les semaines du WPSR sont
 # indexées sur le vendredi et glissent d'une année à l'autre ; exiger la date
 # exacte rendrait la moyenne nulle une année sur deux. +/- 7 jours attrape
-# exactement un relevé par année (mesuré côté gaz, où l'EIA publie sa propre
-# moyenne : notre fenêtre la reproduit — cf. la vérification croisée dans
-# `docs/phase0/eia-energy.md`).
+# DEUX relevés hebdomadaires par année (trois quand la date tombe un vendredi),
+# moyennés par année avant la moyenne des années. Ce n'est pas la moyenne 5 ans
+# que l'EIA publie elle-même (elle n'en publie pas dans ce rapport) : la règle
+# est dite dans `method`.
 SEASONAL_WINDOW_DAYS = 7
 SEASONAL_YEARS = 5
 # Sous 4 des 5 années, la moyenne n'est PAS servie. Une « moyenne 5 ans » sur

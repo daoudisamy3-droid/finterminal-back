@@ -177,15 +177,24 @@ def test_the_v2_fixture_says_out_loud_that_it_is_NOT_a_measurement():
     assert "FROM_DOCS" in "api_v2_weekly_stocks_FROM_DOCS.json"
 
 
-def test_the_route_names_of_the_v2_api_are_declared_UNVERIFIED():
-    """Un nom de route qu'on ne peut pas mesurer ne se déclare pas vérifié.
+def test_the_route_names_of_the_v2_api_are_declared_verified_by_a_measure():
+    """Le drapeau valait `False` tant qu'aucune clé n'existait.
 
-    `api.eia.gov` rend 403 `API_KEY_MISSING` avant de regarder le chemin :
-    `petroleum/stoc/wstk` et `petroleum/sum/sndw` viennent de la
-    documentation, pas d'une mesure. Les IDENTIFIANTS de série, eux, sont
-    vérifiés — cf. le test suivant.
+    Il passe à `True` sur mesure (R25, 2026-11-28,
+    `docs/phase0/eia-saisonnier.md`) : la production sert les sept séries par
+    les deux routes, et leurs moyennes égalent celles recalculées sur
+    l'historique public. Le gel qui le prouve est relu ici, hors réseau.
     """
-    assert energy.V2_ROUTE_VERIFIED is False
+    measure = json.loads(
+        (Path(__file__).resolve().parent.parent / "docs" / "phase0"
+         / "eia-saisonnier.json").read_text(encoding="utf-8")
+    )
+    assert measure["passed"] is True
+    assert {row["key"] for row in measure["series"]} == {
+        m.key for m in energy.PETROLEUM_METRICS if m.v2_series
+    }
+    assert all(row["c1"] and row["c2"] and row["c3"] for row in measure["series"])
+    assert energy.V2_ROUTE_VERIFIED is True
 
 
 def test_every_v2_series_id_is_one_that_was_verified_on_an_eia_page():
@@ -826,7 +835,7 @@ def test_with_a_key_the_seasonal_block_serves_a_deviation(app_client):
     seasonal = data["blocks"]["seasonal"]
     assert seasonal["status"] == "ok"
     assert seasonal["source"] == "eia_api_v2"
-    assert seasonal["route_names_verified"] is False
+    assert seasonal["route_names_verified"] is True
     entry = seasonal["series"]["crude_commercial"]
     assert entry["status"] == "ok"
     assert entry["eia_series_id"] == "WCESTUS1"

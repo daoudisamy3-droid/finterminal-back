@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 00:10 UTC",
-      "reveil_precedent": "Aucune ligne prête : watchlist contrôlée, aucun défaut établi ; sept jeux attendent encore leur tâche planifiée en production.",
+      "mis_a_jour": "2026-11-28 00:30 UTC",
+      "reveil_precedent": "Aucune ligne prête : ratios et calendrier de résultats de cinq valeurs contrôlés, aucun défaut établi.",
       "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -417,6 +417,7 @@
     { "ref": "D57", "type": "dette", "titre": "La liste des achats groupés d'initiés ne se met jamais à jour seule", "etat": "LIVRÉ", "pr": "#631", "note": "Mise à jour chaque dimanche matin une fois la tâche créée par Daoudi ; les chiffres d'un ancien trimestre disparaissent (738 sociétés les auraient gardés)." }
   ],
   "journal": [
+    { "date": "2026-11-28 00:30 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des fiches action", "resultat": "Ratios et calendrier de résultats d'EOG, TMDX, TTAN, RIO et AIXA relus, aucun défaut établi.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 23:50 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des données", "resultat": "Portefeuille, macro et marchés relus sans défaut établi. Les chiffres de marché du screener n'ont pas été rafraîchis vendredi soir, probablement à cause de fusions faites à l'heure des mises à jour.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 23:30 UTC", "etape": "Pilote local (Opus) : D57, les achats groupés d'initiés planifiés", "resultat": "La liste se mettra à jour seule chaque dimanche, avec une alerte si elle vieillit ; un nouveau trimestre remplace entièrement l'ancien. Il reste à créer la tâche planifiée sur Railway.", "suite": "Compléter la file ; D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 22:49 UTC", "etape": "Pilote local (Sonnet) : D56, les fichiers déplacés de la SEC", "resultat": "Les achats d'initiés et les positions des grands fonds du trimestre récent sont de nouveau lisibles ; EOG passerait de 1 599 à 1 632 grands fonds.", "suite": "D57 : planifier les achats groupés, puis les relancer." },

@@ -512,7 +512,7 @@ def test_the_dca_payload_carries_its_own_shape_version():
     from app.services.portfolio_dca import SHAPE_VERSION
 
     assert compute_dca(DEPOSITS, TARGET, TODAY)["shape_version"] == SHAPE_VERSION
-    assert SHAPE_VERSION == "v1"
+    assert SHAPE_VERSION == "v2"  # D65-1 : retraits et apport net
 
 
 def test_the_two_routes_are_mounted_and_the_put_is_not_a_get():

@@ -37,6 +37,15 @@ cible (150 × 25/31 = 120,97 €) fabriquerait un objectif que personne n'a déc
 et le comparerait à un versé, lui, réel. La partialité se dit au niveau de la
 série (`first_deposit_date`), jamais en modifiant la cible d'un mois.
 
+LES RETRAITS ET L'APPORT NET (D65-1, ticket `#654`)
+---------------------------------------------------
+
+Les `WITHDRAWAL` sont servis À CÔTÉ, jamais soustraits des versements : la cible,
+l'écart et le statut restent jugés sur les `DEPOSIT` seuls (décision de Daoudi).
+`net_eur` est l'apport net, versé moins retiré. Les jambes `FX_CONVERSION_*`
+n'entrent d'aucun côté. Aucune paire de change n'est devinée parmi les retraits :
+tant qu'une ligne n'est pas requalifiée, elle reste un retrait.
+
 LE CHANGE
 ---------
 
@@ -60,7 +69,7 @@ from typing import Any, Mapping, Sequence
 
 from app.services.portfolio_engine import _as_date, _fx_for, _num
 
-SHAPE_VERSION = "v1"
+SHAPE_VERSION = "v2"
 
 # Vocabulaire fermé des statuts mensuels. DESCRIPTIF, jamais évaluatif.
 STATUS_WITHIN = "within_target"
@@ -224,6 +233,38 @@ def _record_completeness(
     }
 
 
+def _cash_line(tx: Mapping[str, Any], day: date) -> dict[str, Any]:
+    """Un mouvement de trésorerie converti au taux de SON jour."""
+    fx = _fx_for(tx)
+    amount = _num(tx.get("net_cash_flow"))
+    return {
+        "id": tx.get("id"),
+        "date": day.isoformat(),
+        "currency": (tx.get("currency") or "EUR").upper(),
+        "amount": amount,
+        "fx_rate_to_eur": fx,
+        # Arrondi d'AFFICHAGE seulement. Le total du mois est calculé sur
+        # `_amount_eur_exact` : sommer des valeurs déjà arrondies décale
+        # le total d'un centime dès trois lignes — mesuré sur août,
+        # 33,59 + 59,51 + 34,68 = 127,78 contre 127,79 réels.
+        "amount_eur": None if fx is None else round(amount * fx, 2),
+        "_amount_eur_exact": None if fx is None else amount * fx,
+    }
+
+
+def _total_eur(lines: Sequence[Mapping[str, Any]]) -> float | None:
+    """Total NON arrondi ; `None` dès qu'une ligne n'a pas de taux."""
+    if any(line["fx_rate_to_eur"] is None for line in lines):
+        return None
+    return float(sum(line["_amount_eur_exact"] for line in lines))
+
+
+def _served(lines: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    # La clé de travail sort du payload : elle n'a servi qu'à éviter l'arrondi
+    # prématuré, et la servir inviterait à la lire.
+    return [{k: v for k, v in line.items() if k != "_amount_eur_exact"} for line in lines]
+
+
 def compute_dca(
     transactions: Sequence[Mapping[str, Any]],
     target: Mapping[str, Any] | None,
@@ -238,33 +279,22 @@ def compute_dca(
     max_eur = target.get("max_eur") if target else None
 
     deposits_by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    withdrawals_by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     first_deposit: date | None = None
 
     for tx in transactions:
-        if str(tx.get("transaction_type", "")).upper() != "DEPOSIT":
+        kind = str(tx.get("transaction_type", "")).upper()
+        if kind not in ("DEPOSIT", "WITHDRAWAL"):
             continue
         day = _safe_date(tx.get("date"))
         if day is None:
             continue
+        if kind == "WITHDRAWAL":
+            withdrawals_by_month[_month_key(day)].append(_cash_line(tx, day))
+            continue
         if first_deposit is None or day < first_deposit:
             first_deposit = day
-        fx = _fx_for(tx)
-        amount = _num(tx.get("net_cash_flow"))
-        deposits_by_month[_month_key(day)].append(
-            {
-                "id": tx.get("id"),
-                "date": day.isoformat(),
-                "currency": (tx.get("currency") or "EUR").upper(),
-                "amount": amount,
-                "fx_rate_to_eur": fx,
-                # Arrondi d'AFFICHAGE seulement. Le total du mois est calculé sur
-                # `_amount_eur_exact` : sommer des valeurs déjà arrondies décale
-                # le total d'un centime dès trois lignes — mesuré sur août,
-                # 33,59 + 59,51 + 34,68 = 127,78 contre 127,79 réels.
-                "amount_eur": None if fx is None else round(amount * fx, 2),
-                "_amount_eur_exact": None if fx is None else amount * fx,
-            }
-        )
+        deposits_by_month[_month_key(day)].append(_cash_line(tx, day))
 
     base: dict[str, Any] = {
         "shape_version": SHAPE_VERSION,
@@ -273,8 +303,8 @@ def compute_dca(
             "rule": "transaction_date_rate",
             "source_field": "fx_rate_to_eur",
             "note": (
-                "chaque versement est converti au taux de son jour, pas au spot "
-                "d'aujourd'hui"
+                "chaque versement et chaque retrait est converti au taux de son "
+                "jour, pas au spot d'aujourd'hui"
             ),
         },
     }
@@ -290,6 +320,7 @@ def compute_dca(
                     "record_completeness": None,
                     "purchases_before_first_deposit": None,
                     "purchases_before_first_deposit_eur": None,
+                    "withdrawals_before_first_month": None,
                 },
                 "months": [],
                 "unavailable_reason": REASON_NO_DEPOSIT_RECORDED,
@@ -302,12 +333,10 @@ def compute_dca(
 
     for key in _months_between(first_deposit, today):
         lines = deposits_by_month.get(key, [])
-        fx_unknown = any(line["fx_rate_to_eur"] is None for line in lines)
-        total = (
-            None
-            if fx_unknown
-            else round(float(sum(line["_amount_eur_exact"] for line in lines)), 2)
-        )
+        deposited = _total_eur(lines)
+        total = _round_or_none(deposited)
+        outs = withdrawals_by_month.get(key, [])
+        withdrawn = _total_eur(outs)
         is_current = key == current_key
 
         months.append(
@@ -324,13 +353,22 @@ def compute_dca(
                     total, min_eur, max_eur, is_current_month=is_current
                 ),
                 "deposits_count": len(lines),
-                # La clé de travail sort du payload : elle n'a servi qu'à éviter
-                # l'arrondi prématuré, et la servir inviterait à la lire.
-                "deposits": [
-                    {k: v for k, v in line.items() if k != "_amount_eur_exact"}
-                    for line in lines
-                ],
-                "degraded_reason": DEGRADED_FX_UNKNOWN if fx_unknown else None,
+                "deposits": _served(lines),
+                "degraded_reason": DEGRADED_FX_UNKNOWN if deposited is None else None,
+                "withdrawn_eur": _round_or_none(withdrawn),
+                "withdrawals_count": len(outs),
+                "withdrawals": _served(outs),
+                "withdrawals_degraded_reason": (
+                    DEGRADED_FX_UNKNOWN if withdrawn is None else None
+                ),
+                # Différence des deux totaux SERVIS, comme `gap_eur` : les trois
+                # colonnes se vérifient de tête. Depuis les valeurs exactes, mars
+                # sortait 140,29 à côté de 225,08 et 84,78.
+                "net_eur": (
+                    None
+                    if deposited is None or withdrawn is None
+                    else round(total - round(withdrawn, 2), 2)
+                ),
             }
         )
 
@@ -347,6 +385,13 @@ def compute_dca(
                 "purchases_before_first_deposit_eur": completeness[
                     "purchases_before_first_deposit_eur"
                 ],
+                # La série s'ouvre au premier versement : un retrait d'un mois
+                # antérieur n'y a pas de ligne, il se compte au lieu de disparaître.
+                "withdrawals_before_first_month": sum(
+                    len(outs)
+                    for key, outs in withdrawals_by_month.items()
+                    if key < _month_key(first_deposit)
+                ),
             },
             "months": months,
             # La cible absente n'est pas une panne : c'est l'état du jour du

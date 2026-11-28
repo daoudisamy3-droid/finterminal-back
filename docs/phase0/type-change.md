@@ -36,7 +36,7 @@ pas — D62-2).
 | `compute_fee_summary`, historique, fiche d'ordre | `BUY`/`SELL` seuls | rien à faire |
 | `compute_dca` | `!= "DEPOSIT"` écarté | rien à faire : **sortent des versements**, c'est la décision |
 | **`compute_cash`** | branches `DEPOSIT` / `WITHDRAWAL` ; un type inconnu est IGNORÉ | **à câbler** : sans branche, requalifier la paire de mars ferait disparaître 72,74 € de sortie et 83,93 $ d'entrée du solde |
-| import Excel (`_SENS_MAP`) | libellé inconnu = ligne illisible | inchangé : la requalification se fait à l'écran |
+| import Excel (`_SENS_MAP`) | libellé inconnu = ligne illisible | **à câbler aussi** — écrit « inchangé » ici d'abord, contredit par la suite complète : `test_every_served_transaction_type_has_an_import_label` exige un libellé par type servi, sinon un réimport avec `replace=true` purge les lignes requalifiées sans les réécrire |
 
 ## 3. Le livre réel, avant et après l'exemple du ticket
 

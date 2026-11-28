@@ -499,9 +499,9 @@ def test_the_shape_version_moved_because_the_shape_did():
     """
     # v5 quand ce fichier est né ; le bloc C la fait avancer PR par PR, et
     # c'est le propos du bump : deux formes différentes ne portent pas le même
-    # numéro. Le test suit, il ne fige pas — v12 depuis que `concentration`
-    # porte `by_isin` à côté du HHI de lignes.
-    assert _summary()["shape_version"] == "v12"
+    # numéro. Le test suit, il ne fige pas — v13 depuis que `cash_diagnostics`
+    # porte les jambes de change (D65-2a).
+    assert _summary()["shape_version"] == "v13"
 
 
 def test_the_sector_exposure_rides_the_same_payload_as_the_two_others():

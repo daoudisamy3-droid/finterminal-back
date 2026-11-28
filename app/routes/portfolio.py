@@ -59,7 +59,15 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/portfolio", tags=["portfolio"])
 
 
-TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND", "DEPOSIT", "WITHDRAWAL")
+TRANSACTION_TYPES = (
+    "BUY",
+    "SELL",
+    "DIVIDEND",
+    "DEPOSIT",
+    "WITHDRAWAL",
+    "FX_CONVERSION_OUT",
+    "FX_CONVERSION_IN",
+)
 
 # Les deux mouvements de TRÉSORERIE, et la seule chose qui les distingue est le
 # SENS — que porte le mot, jamais le signe du montant.
@@ -88,6 +96,24 @@ CASH_MOVEMENTS: dict[str, tuple[str, str, str, str]] = {
         "ne vend rien",
         "le montant retiré, celui qui SORT",
         "un versement n'est pas un retrait négatif",
+    ),
+    # Les deux jambes d'un change (D65-2a, décision de Daoudi au ticket #654) :
+    # le courtier voit une sortie dans une devise puis une entrée dans l'autre,
+    # le change se faisant sur le compte personnel (`docs/cash-served.md` §1).
+    # Deux types et non un montant signé : requalifier un retrait ne change
+    # alors QUE son type, et un signe oublié ne peut pas faire entrer la somme
+    # (`docs/phase0/type-change.md` §1).
+    "FX_CONVERSION_OUT": (
+        "une sortie de change",
+        "ne vend rien",
+        "le montant qui SORT dans la devise de la ligne",
+        "une entrée de change n'est pas une sortie négative",
+    ),
+    "FX_CONVERSION_IN": (
+        "une entrée de change",
+        "n'achète rien",
+        "le montant qui ENTRE dans la devise de la ligne",
+        "une sortie de change n'est pas une entrée négative",
     ),
 }
 

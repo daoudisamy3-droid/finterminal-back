@@ -134,7 +134,12 @@ logger = logging.getLogger(__name__)
 # v12 : `concentration.by_isin`, la même concentration comptée par titre et non
 # par ligne. Ajout pur : `hhi`, `lines` et `effective_lines` ne changent ni de
 # type ni de règle. Bump documentaire, comme les précédents.
-SUMMARY_SHAPE_VERSION = "v12"
+# v13 : `cash_diagnostics` porte les deux jambes de change (D65-2a) —
+# `fx_conversions_out_eur`/`_in_eur` et leurs `_count`. Ajout pur : les poches,
+# `cash_eur` et `computed_eur` gardent leur règle et leur valeur tant qu'aucune
+# ligne n'est requalifiée, et la gardent APRÈS (mesuré au millième sur la paire
+# du 3 mars, `docs/phase0/type-change.md` §3). Bump documentaire.
+SUMMARY_SHAPE_VERSION = "v13"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même

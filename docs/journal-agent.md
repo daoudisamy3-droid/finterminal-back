@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 10:50 UTC — pilote local (Opus) : D65-2a, un change a son propre type
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:08 UTC. Aucune PR ouverte. Ticket `#654` répondu par Daoudi à 09:58 : ni A ni B, un type « change » hors versements, un « apport net » à part, il requalifie lui-même. Appliqué, ticket fermé.
+- **Décidé** : deux types (`FX_CONVERSION_OUT`/`_IN`) et non un montant signé : requalifier ne change que le type, un signe oublié ne peut pas faire entrer la somme.
+- **Mesuré** (`docs/phase0/type-change.md`, 46 lignes, les mêmes qu'au MCP — et non 49 comme écrit à D63, 49 est le plus grand id) : paire du 3 mars requalifiée, poches identiques au millième (130,00 € / +0,0114 $), versés de mars 225,08 → 153,32 €.
+- **Fait** : saisie, modification et restauration acceptent les deux types ; le solde les bouge ; versements, rendement, positions les écartaient déjà. `/summary` v13. `transactions` non touchée.
+- **Suite** : F33 (les proposer à l'écran) dès D65-2a en ligne, puis D65-1 (apport net) ; D54-1 lundi 30/11.
+
 ## 2026-11-28 10:05 UTC — pilote local (Sonnet) : file complétée, les versements comptent un change deux fois
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:54 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`, « Reste à faire » sans feuille nouvelle.

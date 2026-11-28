@@ -3,6 +3,10 @@
 **Date de la décision** : 2026-09-13.
 **Branche** : `fix/cash-withdrawal-pockets`.
 **Renverse, sur un point précis** : `docs/phase0/currency-conversion.md` (PR #85).
+**Renversée à son tour sur le §2, le 2026-11-28** (ticket `#654`, décision de
+Daoudi) : la paire reçoit ses types, `FX_CONVERSION_OUT` et `FX_CONVERSION_IN`,
+pour sortir les changes des versements. Le §1 tient toujours : chaque ligne
+garde une seule devise. Cf. `docs/phase0/type-change.md`.
 
 > `CLAUDE.md` porte la même doctrine mais **n'est pas versionné** — décision
 > actée en `.gitignore:13-16`, qui renvoie explicitement la doctrine mesurée

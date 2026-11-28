@@ -66,7 +66,7 @@ _EPS = 1e-9
 _MIN_GROSS_FOR_RATIO = 1e-9
 
 # Les types qui portent un TITRE, et eux seuls. Tout le reste — `DEPOSIT`,
-# `WITHDRAWAL`, et la `CURRENCY_CONVERSION` qui viendra — est un mouvement de
+# `WITHDRAWAL`, `FX_CONVERSION_OUT`/`_IN` (D65-2a) — est un mouvement de
 # trésorerie : il n'a pas de ticker qui cote, pas de position, pas de split et
 # pas de calendrier de dividendes.
 #

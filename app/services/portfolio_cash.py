@@ -28,6 +28,12 @@ tuple nommait un manque de MODÈLE, et le manque était un manque de DONNÉE.
 
 Cf. `docs/cash-served.md` pour la décision et sa trace.
 
+**4.** D65-2a (2026-11-28, Daoudi au ticket `#654`) : la paire reste deux lignes
+d'une devise chacune, mais elle reçoit ses propres types, `FX_CONVERSION_OUT` et
+`FX_CONVERSION_IN`, pour qu'un change ne compte plus comme un versement. Ici rien
+ne change de valeur : une jambe bouge sa poche comme le retrait ou le versement
+qu'elle était (`docs/phase0/type-change.md`).
+
 ## Ce que ça vaut, mesuré sur les 46 transactions réelles au 2026-09-13
 
 Rapprochées ligne à ligne avec le relevé depuis février :
@@ -149,8 +155,12 @@ def compute_cash(
     purchases_eur = 0.0
     sales_eur = 0.0
     dividends_eur = 0.0
+    fx_out_eur = 0.0
+    fx_in_eur = 0.0
     deposits = 0
     withdrawals = 0
+    fx_out = 0
+    fx_in = 0
     fx_known = True
     pockets: dict[str, float] = defaultdict(float)
 
@@ -186,6 +196,27 @@ def compute_cash(
                 fx_known = False
             else:
                 withdrawals_eur += amount * fx
+        elif ttype in ("FX_CONVERSION_OUT", "FX_CONVERSION_IN"):
+            # Les jambes d'un change (D65-2a) bougent leur poche EXACTEMENT
+            # comme le retrait et le versement qu'elles étaient : ce sont de
+            # vrais mouvements du compte. Sans cette branche, requalifier la
+            # paire du 3 mars faisait disparaître 72,74 € de sortie et 83,93 $
+            # d'entrée du solde (`docs/phase0/type-change.md` §2). Comptées à
+            # part, et pas comme un versement : `no_deposit_recorded` reste une
+            # affaire d'argent APPORTÉ.
+            amount = _num(tx.get("net_cash_flow"))
+            outgoing = ttype == "FX_CONVERSION_OUT"
+            pockets[currency] += -amount if outgoing else amount
+            if outgoing:
+                fx_out += 1
+            else:
+                fx_in += 1
+            if fx is None:
+                fx_known = False
+            elif outgoing:
+                fx_out_eur += amount * fx
+            else:
+                fx_in_eur += amount * fx
         elif ttype == "BUY":
             amount = gross + fee
             pockets[currency] -= amount
@@ -212,7 +243,13 @@ def compute_cash(
                 dividends_eur += amount * fx
 
     computed = (
-        deposits_eur - withdrawals_eur - purchases_eur + sales_eur + dividends_eur
+        deposits_eur
+        - withdrawals_eur
+        + fx_in_eur
+        - fx_out_eur
+        - purchases_eur
+        + sales_eur
+        + dividends_eur
     )
 
     # LE SOLDE SERVI : les poches, la devise étrangère au spot du jour.
@@ -271,8 +308,12 @@ def compute_cash(
             "purchases_eur": purchases_eur if fx_known else None,
             "sales_eur": sales_eur if fx_known else None,
             "dividends_eur": dividends_eur if fx_known else None,
+            "fx_conversions_out_eur": fx_out_eur if fx_known else None,
+            "fx_conversions_in_eur": fx_in_eur if fx_known else None,
             "deposits_count": deposits,
             "withdrawals_count": withdrawals,
+            "fx_conversions_out_count": fx_out,
+            "fx_conversions_in_count": fx_in,
             # Sans AUCUNE conversion : chacune dans sa devise. C'est la forme
             # qui ne peut pas mentir, et celle qui se pointe du doigt sur un
             # relevé ligne par ligne.

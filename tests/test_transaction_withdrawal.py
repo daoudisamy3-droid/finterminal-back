@@ -283,7 +283,12 @@ def test_an_unknown_type_is_STILL_rejected_and_the_message_names_the_five() -> N
         TransactionIn(**_withdrawal(transaction_type="RETRAIT"))
     message = str(caught.value)
     assert "type inconnu" in message
-    assert "BUY, SELL, DIVIDEND, DEPOSIT, WITHDRAWAL" in message
+    # Sept depuis D65-2a : les deux jambes de change, décidées par Daoudi au
+    # ticket #654. Le vocabulaire reste fermé, et `RETRAIT` toujours refusé.
+    assert (
+        "BUY, SELL, DIVIDEND, DEPOSIT, WITHDRAWAL, FX_CONVERSION_OUT, "
+        "FX_CONVERSION_IN" in message
+    )
 
 
 # =============================================================================

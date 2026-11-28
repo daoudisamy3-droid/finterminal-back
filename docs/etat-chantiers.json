@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 06:30 UTC",
-      "reveil_precedent": "F30 : la carte du taux euro/dollar dit sa source et son heure (front#172, à fusionner).",
-      "reveil_prochain": "F30 à inscrire après fusion, puis D62-0 ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 07:05 UTC",
+      "reveil_precedent": "D62-0 : taux de change de l'historique mesuré (#648) ; F30 inscrite livrée.",
+      "reveil_prochain": "Une ligne front prête s'il y en a, sinon D62-1 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 304 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 305 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 331 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -421,10 +421,13 @@
     { "ref": "F28", "type": "lot", "titre": "Front : dire de quelle séance date chaque cours des pages Marchés", "etat": "LIVRÉ", "pr": "front#169", "note": "Chaque cours des pages Marchés dit sa séance ; une variation absente s'écrit « — » avec sa raison, sans flèche." },
     { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "LIVRÉ", "pr": "front#170", "note": "Les sept écarts à la moyenne 5 ans s'affichent à la place des tirets." },
     { "ref": "D61", "type": "dette", "titre": "Le taux euro/dollar du jour était celui du début de journée", "etat": "LIVRÉ", "pr": "#646", "note": "Le taux proposé à la saisie est le même que celui qui valorise le portefeuille." },
-    { "ref": "D62-0", "type": "dette", "titre": "Mesurer le taux de change utilisé pour l'historique du portefeuille", "etat": "PRÊT", "pr": "", "note": "L'historique lit aussi le cours de début de journée : mesurer l'effet avant de changer." },
-    { "ref": "F30", "type": "lot", "titre": "Front : dire la source et l'heure du taux euro/dollar", "etat": "PRÊT", "pr": "", "note": "La carte dit encore que la date n'est pas servie." }
+    { "ref": "D62-0", "type": "dette", "titre": "Mesurer le taux de change utilisé pour l'historique du portefeuille", "etat": "LIVRÉ", "pr": "#648", "note": "Il faut le taux de fin de journée : ton fonds de comparaison ressort 0,6 point trop haut." },
+    { "ref": "F30", "type": "lot", "titre": "Front : dire la source et l'heure du taux euro/dollar", "etat": "LIVRÉ", "pr": "front#172", "note": "La carte du taux du jour dit d'où il vient et de quelle heure il date." },
+    { "ref": "D62-1", "type": "dette", "titre": "Historique du portefeuille au taux de fin de journée", "etat": "PRÊT", "pr": "", "note": "Courbe, performance et comparaison." },
+    { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "PRÊT", "pr": "", "note": "Après D62-1. Tes opérations déjà saisies ne changent pas." }
   ],
   "journal": [
+    { "date": "2026-11-28 07:05 UTC", "etape": "D62-0 : le taux de change de ton historique", "resultat": "Il date du début de journée ; au bon taux, le fonds de comparaison passe de +11,1 % à +10,5 %. F30 notée livrée.", "suite": "D62-1 : corriger la courbe et la performance." },
     { "date": "2026-11-28 05:55 UTC", "etape": "D61 : le taux euro/dollar du jour", "resultat": "Il datait du début de journée (0,3 % d'écart vendredi) ; corrigé.", "suite": "F30 : afficher son heure ; D62-0 : mesurer le change de l'historique." },
     { "date": "2026-11-28 05:42 UTC", "etape": "R47-2 : les chapitres du rapport annuel à l'écran", "resultat": "Livrée (front#171) et en ligne ; chiffres d'EOG identiques à la production. Plus aucune ligne prête.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:55 UTC", "etape": "Aucune ligne prête : état de la production relu", "resultat": "Seul échec du matin : la liste ONU des colonies, toujours refusée, cas déjà tranché. Aucun défaut neuf.", "suite": "D54-1 lundi pendant la séance de Francfort." },

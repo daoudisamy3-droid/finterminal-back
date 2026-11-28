@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 07:05 UTC — pilote local (Sonnet) : D62-0, le taux de l'historique doit être celui du soir
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:53 UTC. Aucune PR ouverte, aucun ticket ; `front#172` fusionnée à 06:49 (F30 inscrite `LIVRÉ`).
+- **Mesuré** (`docs/phase0/change-historique.md`) : écart médian à la clôture de New York 0,199 % (code), 0,142 % (BCE), 0,046 % (ouverture suivante) ; ETF de référence 11,11 → 10,48 %.
+- **Fait** : `#648`, aucun code dans `app/`. D62-1 et D62-2 inscrites `PRÊT`. D54-1 : Yahoo rend `NaN` une séance pourtant terminée.
+- **Suite** : alternance, dernière livrée = D62-0 (back) mais aucune ligne front `PRÊT`, donc D62-1 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 06:30 UTC — pilote local (Sonnet) : F30, le taux du jour dit sa source et son heure
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:14 UTC. Aucune PR ouverte, aucun ticket ouvert.

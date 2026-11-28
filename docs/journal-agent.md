@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 13:05 UTC — pilote local (Sonnet) : D66, la date des listes d'exclusion
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:54 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`.
+- **Mesuré** (MCP) : `exclusions_sources` date quatre lectures du 08/11 alors que trois de ces listes sont `unchanged` du passage du jour : `snapshot_date` est le jour d'écriture, `last_checked_on` n'est pas servi.
+- **Fait** : D66-1 `PRÊT`, F34 `BLOQUÉ`. Aucun code.
+- **Relevé** (`health`) : `exclusions` (OHCHR, `#622`), `universe_b3_listed` (D27) : connus. Watchlist, historique, comparaison au fonds, dépôts : aucun autre défaut vu.
+- **Suite** : D66-1 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 12:45 UTC — pilote local (Sonnet) : F32 inscrite LIVRÉ, file sans ligne PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:40 UTC. Aucune PR ouverte, aucun ticket ; `front#175` fusionnée à 12:37 (F32 `LIVRÉ`).

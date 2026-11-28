@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 13:55 UTC — pilote local (Sonnet) : F34 inscrite LIVRÉ, F35 et F36 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:45 UTC. Aucune PR ouverte, aucun ticket ; `front#176` fusionnée à 13:41 (F34 `LIVRÉ`). Plus aucune ligne `PRÊT`.
+- **Trouvé** (MCP et code du front) : la carte « Prochains événements » prend la première date reçue : `TTAN` mars 2027 au lieu du 03/12, `EOG` mai au lieu de février, `ARDX` une date passée. F35 `PRÊT`.
+- **Trouvé** : hors US, « Aucun prochain earnings annoncé » alors que les surprises servent une date (`AIXA.DE` 2027-03-04). F36 `PRÊT`.
+- **Contrôlé** : indices, devises, matières premières, énergie, courbes, GDPNow, secteurs, SOMA, FOMC, ports, positions courtes TMDX : aucun autre défaut vu.
+- **Non vérifié** : la ligne dividende de la même carte (aucun détachement à venir affiché pour `EOG` au 15/01 ?).
+- **Suite** : F35, puis F36 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 13:12 UTC — pilote local (Sonnet) : D66-1, le jour de vérification est servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:07 UTC. Aucune PR ouverte, aucun ticket ouvert.

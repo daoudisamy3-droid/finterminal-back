@@ -320,10 +320,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     v10 = dette D72 : un nombre d'actions redéposé en milliers cède la place au
     dépôt antérieur juste (MPWR, KEX, AXGN) — sans lui, une capitalisation
     2012 de MPWR à 794 794 $ dans `/quality` pendant 7 jours.
+    v11 = dette D73 : un instant n'est retenu que daté d'une clôture — sans
+    lui, le bilan 2025 de MPWR restait celui du 31/03/2025 pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v10"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v11"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

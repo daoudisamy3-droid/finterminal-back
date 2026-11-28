@@ -591,5 +591,7 @@ def test_the_cache_version_was_bumped_for_this_change():
 
     Passée à v9 par la dette D12 (BPA en cents retiré, `bpa-echelle.md`) : un
     bump plus récent contient celui-ci, la garde tient toujours. Puis v10 par
-    la dette D72 (actions redéposées en milliers, `actions-echelle.md`)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v10"
+    la dette D72 (actions redéposées en milliers, `actions-echelle.md`), puis
+    v11 par la dette D73 (bilan trimestriel pris pour la clôture,
+    `fin-exercice.md`)."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v11"

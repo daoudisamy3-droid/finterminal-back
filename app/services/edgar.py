@@ -502,7 +502,14 @@ class EDGARService:
     # `/valuation-bands` et `/shareholder-returns` auraient servi pendant
     # 7 jours une capitalisation de 794 794 $ et une dilution de +99 905 %.
     # `docs/phase0/actions-echelle.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v10"
+    #
+    # v11 : dette D73. Un instant n'est retenu que daté d'une clôture : le 10-K
+    # 2025 de `MPWR` porte ses bilans trimestriels sous le même dépôt, et le
+    # 31/03/2025 devenait le bilan de l'exercice (actions, actif, capitaux
+    # propres), valorisé au cours de ce jour. Nouveau compteur
+    # `coverage.instants_off_fiscal_year_end`. Sans bump, le bilan de mars
+    # restait servi 7 jours. `docs/phase0/fin-exercice.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v11"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

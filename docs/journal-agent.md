@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 01:58 UTC — pilote local (Sonnet) : D59, la page Marchés est fausse par endroits
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:52 UTC. `#635` fusionnée, `#636` fermé ; aucune PR ouverte, aucune ligne `PRÊT`.
+- **Vérifié** : le texte de `#635` est servi (`exclusions_sources`).
+- **Mesuré** : `BZ=F` à −3,98 % contre +0,22 % à la cotation ; `^GDAXI` et `^N225` restés à la clôture du 26. Détail dans la ligne D59, passée `PRÊT`. Rien dans `app/`.
+- **Suite** : D59 en Opus (mesure délicate) ; D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 01:41 UTC — pilote local (Sonnet) : GitHub relance les vérifications
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 00:33 UTC",
-      "reveil_precedent": "D58 : explication des dates des listes d'exclusion corrigée.",
-      "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 01:58 UTC",
+      "reveil_precedent": "D59 inscrite : variations et cours faux sur la page Marchés.",
+      "reveil_prochain": "D59 (page Marchés), puis D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 299 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 328 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -415,9 +415,11 @@
     { "ref": "D55", "type": "dette", "titre": "La croissance de la zone euro est arrêtée au 1er trimestre 2026", "etat": "LIVRÉ", "pr": "#628", "note": "La page Macro affiche 0,49 % (1er trimestre) alors que la BCE publie 1,30 % pour le 3e trimestre : on lit encore la zone euro à 20 pays, elle en compte 21 depuis le 1er janvier 2026." },
     { "ref": "D56", "type": "dette", "titre": "Achats d'initiés et grands investisseurs restent au 1er trimestre 2026", "etat": "LIVRÉ", "pr": "#630", "note": "Les fichiers récents de la SEC sont de nouveau lus. Rien ne change encore à l'écran : les grands fonds au passage du 12/12, les achats groupés après D57." },
     { "ref": "D57", "type": "dette", "titre": "La liste des achats groupés d'initiés ne se met jamais à jour seule", "etat": "LIVRÉ", "pr": "#631", "note": "Mise à jour chaque dimanche matin une fois la tâche créée par Daoudi ; les chiffres d'un ancien trimestre disparaissent (738 sociétés les auraient gardés)." },
-    { "ref": "D58", "type": "dette", "titre": "L'explication des dates des listes d'exclusion est fausse", "etat": "LIVRÉ", "pr": "#635", "note": "La réponse disait que quatre listes sur sept n'ont pas de date, alors que les sept en servent une. Texte corrigé, aucune date ni aucun résultat ne change." }
+    { "ref": "D58", "type": "dette", "titre": "L'explication des dates des listes d'exclusion est fausse", "etat": "LIVRÉ", "pr": "#635", "note": "La réponse disait que quatre listes sur sept n'ont pas de date, alors que les sept en servent une. Texte corrigé, aucune date ni aucun résultat ne change." },
+    { "ref": "D59", "type": "dette", "titre": "La page Marchés affiche des variations fausses et des cours de la veille", "etat": "PRÊT", "pr": "—", "note": "Vendredi soir, le pétrole Brent est affiché à -3,98 % alors qu'il fait +0,22 %, et le DAX et le Nikkei montrent encore la clôture de jeudi." }
   ],
   "journal": [
+    { "date": "2026-11-28 01:58 UTC", "etape": "Pilote local (Sonnet) : D59 inscrite, la page Marchés est fausse par endroits", "resultat": "Brent à -3,98 % au lieu de +0,22 % ; DAX et Nikkei restés à la clôture de jeudi. Rien n'est encore corrigé.", "suite": "D59 à mesurer puis corriger (en Opus)." },
     { "date": "2026-11-28 00:33 UTC", "etape": "Pilote local (Sonnet) : D58, les dates des listes d'exclusion", "resultat": "L'explication servie avec les listes disait que quatre sur sept n'étaient pas datées : les sept le sont. Texte corrigé, mais GitHub ne lance plus les tests (paiement ou limite de dépense).", "suite": "Daoudi : vérifier la facturation GitHub ; la correction attend ses tests." },
     { "date": "2026-11-28 00:30 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des fiches action", "resultat": "Ratios et calendrier de résultats d'EOG, TMDX, TTAN, RIO et AIXA relus, aucun défaut établi.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-27 23:50 UTC", "etape": "Pilote local (Sonnet) : aucune ligne prête, contrôle des données", "resultat": "Portefeuille, macro et marchés relus sans défaut établi. Les chiffres de marché du screener n'ont pas été rafraîchis vendredi soir, probablement à cause de fusions faites à l'heure des mises à jour.", "suite": "D54-1 lundi pendant la séance de Francfort." },

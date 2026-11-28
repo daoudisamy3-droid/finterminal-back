@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 17:40 UTC — pilote local (Sonnet) : D70 en PR #670
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:28 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : `#670` — `percent_of_holdings` servi sous `percent_of_outstanding`, cache `v7`.
+- **Mesuré** (chemin réel, `EOG`, poste) : mêmes valeurs (9 039 titres, 0,00172 %), ancien nom absent.
+- **Suite** : plus de ligne `PRÊT` : compléter la file ; D54-1 lundi 30/11.
+
 ## 2026-11-28 17:20 UTC — pilote local (Sonnet) : file complétée, D70 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:17 UTC. Aucune PR ouverte, aucun ticket.

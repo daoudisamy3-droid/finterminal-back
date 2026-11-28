@@ -1014,7 +1014,8 @@ class EDGARService:
     # v5 : `block_changes` à côté des blocs (R16-1b) ; sans ce saut, une réponse
     # v4 en cache servirait 24 h sans la comparaison.
     # v6 : blocs qui ne portent pas sur l'émetteur écartés et comptés (D16).
-    _OWNERSHIP_CACHE_VERSION = "v6"
+    # v7 : préavis, `percent_of_holdings` renommé `percent_of_outstanding` (D70).
+    _OWNERSHIP_CACHE_VERSION = "v7"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.

@@ -1209,6 +1209,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Deux blocs de dépôts datés, servis tels quels : `blocks` et
         `planned_sales`. Aucun verdict, aucun classement.
 
+        Dans `planned_sales`, `percent_of_outstanding` est en pourcent des
+        actions en CIRCULATION (0,0017 = 0,0017 % du capital) : ce n'est PAS la
+        part de sa ligne que le vendeur cède, qui n'est pas servie.
+
         `percent_of_class` est absent sur les dépôts d'avant fin 2024 (ère
         `SC 13*`, HTML) : mesuré, 0 % de remplissage contre 88 % sur l'ère
         `SCHEDULE 13*` (XML). Ces trous sortent en `null`, jamais en `0` —

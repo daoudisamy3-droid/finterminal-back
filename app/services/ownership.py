@@ -394,7 +394,7 @@ def build_planned_sale_row(
         "exchange": None,
         "is_10b5_1_plan": None,
         "holding_period_days": None,
-        "percent_of_holdings": None,
+        "percent_of_outstanding": None,
         "accession_number": accession_number,
         "edgar_url": edgar_url,
         "degraded": True,
@@ -425,7 +425,10 @@ def build_planned_sale_row(
     row["is_10b5_1_plan"] = bool(plan) if plan is not None else None
     hold = getattr(notice, "holding_period_days", None)
     row["holding_period_days"] = int(hold) if hold is not None else None
-    row["percent_of_holdings"] = coerce_disclosed(
+    # Sous son nom d'edgartools `percent_of_holdings`, c'est titres à vendre /
+    # actions en CIRCULATION × 100 : la part du capital, pas de la ligne du
+    # vendeur (mesuré le 2026-11-28 sur EOG : 9 039 titres -> 0,001723).
+    row["percent_of_outstanding"] = coerce_disclosed(
         getattr(notice, "percent_of_holdings", None)
     )
 

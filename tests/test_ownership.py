@@ -361,6 +361,17 @@ def test_planned_sale_row_is_complete():
     assert row["degraded"] is False
 
 
+def test_planned_sale_percent_is_named_for_the_capital():
+    """edgartools nomme `percent_of_holdings` ce qu'il calcule sur les actions en
+    CIRCULATION (D70) : l'ancien nom ferait lire la part de la ligne du vendeur.
+    """
+    row = build_planned_sale_row(
+        notice_date=date(2026, 5, 28), notice=_Form144(), **SALE_COMMON
+    )
+    assert row["percent_of_outstanding"] == pytest.approx(0.000354, abs=1e-6)
+    assert "percent_of_holdings" not in row
+
+
 def test_planned_sale_vocabulary_never_says_transaction():
     """Le Form 144 est un PRÉAVIS : le vocabulaire doit l'imposer."""
     row = build_planned_sale_row(

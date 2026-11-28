@@ -478,6 +478,27 @@ def test_every_served_transaction_type_has_an_import_label() -> None:
     assert set(TRANSACTION_TYPES) <= set(_SENS_MAP.values())
 
 
+@pytest.mark.parametrize(
+    ("sens", "attendu"),
+    [
+        ("Change sortie", "FX_CONVERSION_OUT"),
+        ("FX_CONVERSION_OUT", "FX_CONVERSION_OUT"),
+        ("Change entrée", "FX_CONVERSION_IN"),
+        ("fx_conversion_in", "FX_CONVERSION_IN"),
+    ],
+)
+def test_a_fx_leg_row_is_imported_with_its_own_type(sens: str, attendu: str) -> None:
+    """D65-2a : une jambe de change requalifiée survit à un réimport."""
+    db = _FakeSession(existing=0)
+
+    report = run(import_from_excel(_xlsx(_withdrawal_frame(sens)), db, _FakeFX()))
+
+    assert report["imported"] == 1
+    assert report["unreadable_rows"] == 0
+    assert db.added[0].transaction_type == attendu
+    assert db.added[0].net_cash_flow == 18.83
+
+
 @pytest.mark.parametrize("sens", ["Retrait", "retrait", "Withdrawal"])
 def test_a_withdrawal_row_is_imported_not_reported_unreadable(sens: str) -> None:
     db = _FakeSession(existing=0)

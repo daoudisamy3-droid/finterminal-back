@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 14:50 UTC — pilote local (Sonnet) : F35 inscrite LIVRÉ, F36 en PR front
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:27 UTC. Aucune PR ouverte, aucun ticket ; `front#177` fusionnée à 14:23 (F35 `LIVRÉ`).
+- **Fait** : F36 en PR front (calendrier sans date à venir : la fiche lit `/earnings-surprises` et nomme la source).
+- **Mesuré** (MCP) : `AIXA.DE` 2027-03-04, `RIO.L` 2027-02-18, `6525.T` 2027-02-12 ; `ARDX`, calendrier seulement passé, 2027-02-18 : même défaut, même remède.
+- **Suite** : après la fusion de la PR front F36, l'inscrire `LIVRÉ` ; D54-1 lundi 30/11.
+
 ## 2026-11-28 13:55 UTC — pilote local (Sonnet) : F34 inscrite LIVRÉ, F35 et F36 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:45 UTC. Aucune PR ouverte, aucun ticket ; `front#176` fusionnée à 13:41 (F34 `LIVRÉ`). Plus aucune ligne `PRÊT`.

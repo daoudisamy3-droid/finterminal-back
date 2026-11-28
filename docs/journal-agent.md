@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 19:05 UTC — pilote local (Sonnet) : file complétée, F40, D72, D73, D74 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:46 UTC. Aucune PR ouverte, aucun ticket.
+- **Mesuré** (MCP, `KEX`, `MPWR`) : nombre d'actions 1 000 fois trop petit sur 2019, 2010 et 2012 ; P/E 0,038, dilution +99 905 %, rendement 4 487 %.
+- **Mesuré** (MCP) : `MPWR` 2025 daté du 31/03 ; `TTAN` EV/EBITDA −96 ; splits à `ratio: 0`. Causes de D72 et D73 non mesurées.
+- **Suite** : F40 (alternance : D71 était back), puis D72-0 ; D54-1 lundi 30/11. Aucun code.
+
 ## 2026-11-28 18:50 UTC — pilote local (Sonnet) : D71-1 en PR #673
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:35 UTC. Aucune PR ouverte, aucun ticket.

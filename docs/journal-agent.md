@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 11:16 UTC — pilote local (Sonnet) : F33, saisir et requalifier un change à l'écran
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:56 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Mesuré** (MCP) : D65-2a en ligne (déployé à 10:57 UTC, `/summary` v13, `fx_conversions_*` à 0, solde 130,01 € inchangé, aucune ligne requalifiée).
+- **Fait** : `front#174` (menu « Sens », registre, deux lignes dans la carte Liquidités) ; build, chaque `check:*` et smoke à 0, CI verte. Fixture des vraies routes sur base d'exemple.
+- **Dit** : `CLAUDE.md` du front (261 Ko) lu en partie seulement : lignes 1-759, DCA/transactions/import et F31.
+- **Suite** : après la fusion de `front#174`, F33 `LIVRÉ` dans la file et l'état (D65-2a relue en ligne) ; puis D65-1 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 10:50 UTC — pilote local (Opus) : D65-2a, un change a son propre type
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:08 UTC. Aucune PR ouverte. Ticket `#654` répondu par Daoudi à 09:58 : ni A ni B, un type « change » hors versements, un « apport net » à part, il requalifie lui-même. Appliqué, ticket fermé.

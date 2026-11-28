@@ -52,7 +52,7 @@ NEW_YORK = ZoneInfo("America/New_York")
 MAX_DAYS = 31
 
 # Version du payload caché. Entre dans la clé.
-SPLITS_CACHE_VERSION = "v1"
+SPLITS_CACHE_VERSION = "v2"
 
 SOURCE_NOTE = (
     "Calendrier interne de Yahoo, non documenté et non officiel : sa forme peut "
@@ -108,7 +108,9 @@ def shape_row(row: dict[str, Any]) -> dict[str, Any]:
     elif old == new:
         reason = "one_for_one"
     else:
-        ratio = round(new / old, 6)
+        # Sept chiffres significatifs, pas six décimales : 1 pour 2 975 211
+        # (`3676.T`, 2026-11-28) sortait à 0.
+        ratio = float(f"{new / old:.7g}")
         direction = "split" if new > old else "reverse_split"
     symbol = row.get("ticker")
     return {

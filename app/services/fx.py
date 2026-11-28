@@ -34,9 +34,9 @@ _TTL_CURRENT = 3600  # 1h
 _TTL_HISTORICAL = 604800  # 7j (le passé ne change pas)
 
 # Le snapshot `{rate, as_of}` a sa PROPRE clé, versionnée : l'ancienne clé
-# `fx:EURUSD:CURRENT` stocke un float nu et reste servie à l'identique aux
-# autres appelants (`/portfolio/fx/eurusd`, l'import de transactions). Deux
-# formes, deux clés — jamais un float et un objet sous le même nom.
+# `fx:EURUSD:CURRENT` stocke un float nu, qui ne sert plus qu'au repli du
+# snapshot. Deux formes, deux clés — jamais un float et un objet sous le même
+# nom.
 _SNAPSHOT_CACHE_VERSION = "current_snapshot_v1"
 
 # Nom de la source servie dans les payloads. Constante plutôt que littéral :
@@ -87,7 +87,12 @@ class FXService:
             pass
 
     async def get_eurusd_rate_current(self) -> float | None:
-        """Taux EUR/USD courant (dernier close). None si indisponible."""
+        """Repli du snapshot : la « clôture » de la dernière barre quotidienne.
+
+        Ce n'est PAS le taux courant : chez Yahoo, la clôture d'une barre de
+        change est le cours d'ouverture de la journée (D61,
+        `docs/phase0/fx-courant.md`). None si indisponible.
+        """
         cache_key = Cache.build_key("fx", "eurusd", "current")
         cached = await self.cache.get(cache_key)
         if cached is not None:
@@ -113,10 +118,10 @@ class FXService:
     async def get_eurusd_snapshot(self) -> dict[str, Any]:
         """Taux EUR/USD courant AVEC son horodatage. `{rate, as_of}`.
 
-        Même taux que `get_eurusd_rate_current`, sous une clé de cache
-        distincte — mesuré le 20/08 : `history(period="5d")` rend un dernier
-        close de 1,168088 et `.info` un `regularMarketPrice` de 1,1680878. Le
-        chiffre est le même ; **seul `.info` sait dire QUAND**.
+        Mesuré le 20/08 en séance : `history(period="5d")` rend un dernier
+        close de 1,168088 et `.info` un `regularMarketPrice` de 1,1680878.
+        Hors séance les deux divergent (D61, 28/11 : 1,0972 contre 1,0939) et
+        **seul `.info` sait dire QUAND**.
 
         Pourquoi il fallait changer de chemin plutôt qu'ajouter un champ :
         l'index du DataFrame de `history` est horodaté à **minuit Europe/London**

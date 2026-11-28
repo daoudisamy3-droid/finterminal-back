@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 10:05 UTC — pilote local (Sonnet) : file complétée, les versements comptent un change deux fois
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:54 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`, « Reste à faire » sans feuille nouvelle.
+- **Mesuré** (MCP) : `portfolio_dca` ignore les retraits ; mars 225,08 € versés, 84,78 € retirés, « dans la cible ». Sur dix mois 684,98 contre 270,24 €.
+- **Fait** : D65-1 `PRÊT`, F32 et D65-2 `BLOQUÉ` ; ticket `#654` (juger la cible sur la différence ? défaut : non). Aucun code.
+- **Vu** (`health`) : `tenk_sections` écrit ; `exclusions` en échec connu (`#622`).
+- **Suite** : D65-1 ; D54-1 lundi 30/11 ; `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 10:00 UTC — pilote local (Sonnet) : D64, l'import refuse une devise sans taux
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:31 UTC. Aucune PR ouverte, aucun ticket.

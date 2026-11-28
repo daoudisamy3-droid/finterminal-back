@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 10:00 UTC",
-      "reveil_precedent": "D64 : l'import d'un fichier n'enregistre plus d'opération dans une devise autre que l'euro ou le dollar.",
-      "reveil_prochain": "Compléter la file ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 10:05 UTC",
+      "reveil_precedent": "File complétée : les versements du mois comptent deux fois un change en dollars (D65), question #654 posée.",
+      "reveil_prochain": "D65-1 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 306 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 332 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 333 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -427,9 +427,13 @@
     { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "LIVRÉ", "pr": "#650", "note": "Le taux officiel de la Banque centrale européenne ; un taux déjà saisi ne change plus." },
     { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "LIVRÉ", "pr": "front#173", "note": "La liste des opérations dit : BCE, cours du moment ou saisi." },
     { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "LIVRÉ", "pr": "#652", "note": "La ligne est signalée ; un remplacement est annulé plutôt que d'effacer." },
-    { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "LIVRÉ", "pr": "#653", "note": "La ligne est signalée avec sa devise ; un remplacement est annulé." }
+    { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "LIVRÉ", "pr": "#653", "note": "La ligne est signalée avec sa devise ; un remplacement est annulé." },
+    { "ref": "D65-1", "type": "dette", "titre": "Versements du mois : montrer aussi ce qui est ressorti", "etat": "PRÊT", "pr": "—", "note": "Un change d'euros en dollars compte aujourd'hui deux fois ; mars affiche 225 € dont 85 € sont ressortis." },
+    { "ref": "F32", "type": "lot", "titre": "Front : afficher les retraits à côté des versements", "etat": "BLOQUÉ", "pr": "—", "note": "Attend que D65-1 soit en ligne." },
+    { "ref": "D65-2", "type": "dette", "titre": "Juger la cible mensuelle sur les versements moins les retraits ?", "etat": "BLOQUÉ", "pr": "—", "note": "Ton choix, question #654. En attendant, la cible reste jugée sur les versements." }
   ],
   "journal": [
+    { "date": "2026-11-28 10:05 UTC", "etape": "La file complétée : tes versements du mois", "resultat": "Un change en dollars y compte deux fois ; correction inscrite et question posée (#654).", "suite": "D65-1 ; D54-1 lundi." },
     { "date": "2026-11-28 10:00 UTC", "etape": "D64 : l'import et les autres devises", "resultat": "Une opération en livres ou autre devise est signalée au lieu d'être comptée au taux du dollar.", "suite": "Compléter la file ; D54-1 lundi." },
     { "date": "2026-11-28 09:35 UTC", "etape": "D63 : l'import sans taux de change", "resultat": "Une opération en dollars sans taux est signalée au lieu d'entrer incomplète ; F31 notée livrée.", "suite": "D64 : les autres devises." },
     { "date": "2026-11-28 08:33 UTC", "etape": "D62-2 : le taux d'une opération datée", "resultat": "Taux officiel du jour ; modifier une ancienne opération ne change plus son taux. D62-1 vérifié en ligne.", "suite": "F31, puis D63." },

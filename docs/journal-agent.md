@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 19:45 UTC — pilote local (Sonnet) : F40 LIVRÉ, D72-0 mesuré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:28 UTC. Aucune PR ouverte, aucun ticket.
+- **F40** : `front#182` fusionnée à 19:24 UTC ; file mise à jour ici, page en ligne non contrôlée.
+- **D72-0** (21 titres, poste) : 5 points hors d'échelle (`MPWR`, `KEX`, `AXGN`) ; un 10-K plus récent redépose l'exercice en milliers.
+- **Mesuré** (MCP) : capitalisation 2012 de `MPWR` à 794 794 $ dans `ticker_quality` ; `AXGN` +111 316 % d'actions en 2018.
+- **Suite** : D72-1 (reprendre le dépôt antérieur juste ; touche cache et plusieurs routes) ; D54-1 lundi 30/11.
+
 ## 2026-11-28 19:05 UTC — pilote local (Sonnet) : file complétée, F40, D72, D73, D74 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:46 UTC. Aucune PR ouverte, aucun ticket.

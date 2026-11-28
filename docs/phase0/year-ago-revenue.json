@@ -1,0 +1,924 @@
+{
+ "fetched": "2026-11-28",
+ "rows": {
+  "RIO": {
+   "yearAgoRevenue": 57638000000.0,
+   "avg_0y": 62832516100.0,
+   "analysts": 22.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 57638000000.0,
+     "Operating Revenue": 57638000000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 53658000000.0,
+     "Operating Revenue": 53658000000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 54041000000.0,
+     "Operating Revenue": 54041000000.0
+    }
+   ],
+   "quarters": []
+  },
+  "AIXA.DE": {
+   "yearAgoRevenue": 556552000.0,
+   "avg_0y": 573002300.0,
+   "analysts": 14.0,
+   "estimate_currency": null,
+   "financial_currency": "EUR",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 556552000.0,
+     "Operating Revenue": 556552000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 633159000.0,
+     "Operating Revenue": 633159000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 629879000.0,
+     "Operating Revenue": 629879000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 183613000.0,
+     "Operating Revenue": 183613000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 115105000.0,
+     "Operating Revenue": 115105000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 59378000.0,
+     "Operating Revenue": 59378000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 187047000.0,
+     "Operating Revenue": 187047000.0
+    }
+   ]
+  },
+  "EOG": {
+   "yearAgoRevenue": 22632000000.0,
+   "avg_0y": 32501761830.0,
+   "analysts": 8.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 22582000000.0,
+     "Operating Revenue": 22582000000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 23378000000.0,
+     "Operating Revenue": 23378000000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 23182000000.0,
+     "Operating Revenue": 23182000000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 8181000000.0,
+     "Operating Revenue": 8181000000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": null,
+     "Operating Revenue": null
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 6758000000.0,
+     "Operating Revenue": 6758000000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 5653000000.0,
+     "Operating Revenue": 5653000000.0
+    }
+   ]
+  },
+  "TMDX": {
+   "yearAgoRevenue": 605494000.0,
+   "avg_0y": 767138060.0,
+   "analysts": 12.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 605494000.0,
+     "Operating Revenue": 605494000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 441540000.0,
+     "Operating Revenue": 441354000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 241623000.0,
+     "Operating Revenue": 241601000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 203005000.0,
+     "Operating Revenue": 203005000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 189948000.0,
+     "Operating Revenue": 189948000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 173933000.0,
+     "Operating Revenue": 173933000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 160764000.0,
+     "Operating Revenue": 160764000.0
+    }
+   ]
+  },
+  "TTAN": {
+   "yearAgoRevenue": 960965000.0,
+   "avg_0y": 1142235930.0,
+   "analysts": 18.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2026-01-31",
+     "Total Revenue": 960965000.0,
+     "Operating Revenue": 960965000.0
+    },
+    {
+     "end": "2025-01-31",
+     "Total Revenue": 771878000.0,
+     "Operating Revenue": 771878000.0
+    },
+    {
+     "end": "2024-01-31",
+     "Total Revenue": 614341000.0,
+     "Operating Revenue": 614341000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-07-31",
+     "Total Revenue": 292756000.0,
+     "Operating Revenue": 292756000.0
+    },
+    {
+     "end": "2026-04-30",
+     "Total Revenue": 268824000.0,
+     "Operating Revenue": 268824000.0
+    },
+    {
+     "end": "2026-01-31",
+     "Total Revenue": 253987000.0,
+     "Operating Revenue": 253987000.0
+    },
+    {
+     "end": "2025-10-31",
+     "Total Revenue": 249163000.0,
+     "Operating Revenue": 249163000.0
+    }
+   ]
+  },
+  "NAVN": {
+   "yearAgoRevenue": 702265000.0,
+   "avg_0y": 931082590.0,
+   "analysts": 15.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2026-01-31",
+     "Total Revenue": 702265000.0,
+     "Operating Revenue": 702265000.0
+    },
+    {
+     "end": "2025-01-31",
+     "Total Revenue": null,
+     "Operating Revenue": null
+    },
+    {
+     "end": "2024-01-31",
+     "Total Revenue": null,
+     "Operating Revenue": null
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-07-31",
+     "Total Revenue": 232790000.0,
+     "Operating Revenue": 232790000.0
+    },
+    {
+     "end": "2026-04-30",
+     "Total Revenue": 220231000.0,
+     "Operating Revenue": 220231000.0
+    },
+    {
+     "end": "2026-01-31",
+     "Total Revenue": 177918000.0,
+     "Operating Revenue": 177918000.0
+    },
+    {
+     "end": "2025-10-31",
+     "Total Revenue": 194934000.0,
+     "Operating Revenue": 194934000.0
+    }
+   ]
+  },
+  "6525.T": {
+   "yearAgoRevenue": 168370000000.0,
+   "avg_0y": 348827290470.0,
+   "analysts": 13.0,
+   "estimate_currency": null,
+   "financial_currency": "JPY",
+   "annual": [
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 235079000000.0,
+     "Operating Revenue": 235079000000.0
+    },
+    {
+     "end": "2025-03-31",
+     "Total Revenue": 238933000000.0,
+     "Operating Revenue": 238933000000.0
+    },
+    {
+     "end": "2024-03-31",
+     "Total Revenue": 180838000000.0,
+     "Operating Revenue": 180838000000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 88629000000.0,
+     "Operating Revenue": 88629000000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 75414000000.0,
+     "Operating Revenue": 75414000000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 62021000000.0,
+     "Operating Revenue": 62021000000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 55853000000.0,
+     "Operating Revenue": 55853000000.0
+    }
+   ]
+  },
+  "RS": {
+   "yearAgoRevenue": 14294300000.0,
+   "avg_0y": 18926035190.0,
+   "analysts": 7.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 14294300000.0,
+     "Operating Revenue": 13988700000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 13835000000.0,
+     "Operating Revenue": 13511400000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 14805900000.0,
+     "Operating Revenue": 14485000000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 5213200000.0,
+     "Operating Revenue": 5213200000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 4630000000.0,
+     "Operating Revenue": 4630000000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 4026000000.0,
+     "Operating Revenue": 4026000000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 3498600000.0,
+     "Operating Revenue": 3193000000.0
+    }
+   ]
+  },
+  "MPWR": {
+   "yearAgoRevenue": 2790459000.0,
+   "avg_0y": 4343611730.0,
+   "analysts": 15.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 2790459000.0,
+     "Operating Revenue": 2790459000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 2207100000.0,
+     "Operating Revenue": 2207100000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 1821072000.0,
+     "Operating Revenue": 1821072000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 1202409000.0,
+     "Operating Revenue": 1202409000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 980642000.0,
+     "Operating Revenue": 980642000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 804185000.0,
+     "Operating Revenue": 804185000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 751155000.0,
+     "Operating Revenue": 751155000.0
+    }
+   ]
+  },
+  "KEX": {
+   "yearAgoRevenue": 3364050000.0,
+   "avg_0y": 3690963470.0,
+   "analysts": 6.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 3364050000.0,
+     "Operating Revenue": 3364050000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 3265876000.0,
+     "Operating Revenue": 3265876000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 3091640000.0,
+     "Operating Revenue": 3091640000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 977207000.0,
+     "Operating Revenue": 977207000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 922399000.0,
+     "Operating Revenue": 922399000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 844099000.0,
+     "Operating Revenue": 844099000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 851775000.0,
+     "Operating Revenue": 851775000.0
+    }
+   ]
+  },
+  "ARDX": {
+   "yearAgoRevenue": 407320000.0,
+   "avg_0y": 482240510.0,
+   "analysts": 11.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 407320000.0,
+     "Operating Revenue": 407320000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 333615000.0,
+     "Operating Revenue": 333615000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 124456000.0,
+     "Operating Revenue": 124456000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 127655000.0,
+     "Operating Revenue": 127655000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 120877000.0,
+     "Operating Revenue": 120877000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 94473000.0,
+     "Operating Revenue": 94473000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 125215000.0,
+     "Operating Revenue": 125215000.0
+    }
+   ]
+  },
+  "BGL": {
+   "yearAgoRevenue": null,
+   "avg_0y": 8395000.0,
+   "analysts": 1.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 0.0,
+     "Operating Revenue": 0.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 0.0,
+     "Operating Revenue": 0.0
+    }
+   ],
+   "quarters": []
+  },
+  "ELG.DE": {
+   "yearAgoRevenue": 582632000.0,
+   "avg_0y": 659424400.0,
+   "analysts": 5.0,
+   "estimate_currency": null,
+   "financial_currency": "EUR",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 582632000.0,
+     "Operating Revenue": 582632000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 581105000.0,
+     "Operating Revenue": 581105000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 575013000.0,
+     "Operating Revenue": 575013000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 166668000.0,
+     "Operating Revenue": 166668000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 161997000.0,
+     "Operating Revenue": 161997000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 152488000.0,
+     "Operating Revenue": 152488000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 169285000.0,
+     "Operating Revenue": 169285000.0
+    }
+   ]
+  },
+  "OXY": {
+   "yearAgoRevenue": 22075000000.0,
+   "avg_0y": 27899797130.0,
+   "analysts": 11.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 21593000000.0,
+     "Operating Revenue": 21569000000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 22019000000.0,
+     "Operating Revenue": 22710000000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 23156000000.0,
+     "Operating Revenue": 23230000000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 6567000000.0,
+     "Operating Revenue": 7079000000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 8065000000.0,
+     "Operating Revenue": 7053000000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 5230000000.0,
+     "Operating Revenue": 5569000000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 1752000000.0,
+     "Operating Revenue": 1658000000.0
+    }
+   ]
+  },
+  "AXGN": {
+   "yearAgoRevenue": 225208000.0,
+   "avg_0y": 290348380.0,
+   "analysts": 10.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 225208000.0,
+     "Operating Revenue": 225208000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 187338000.0,
+     "Operating Revenue": 187338000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 159012000.0,
+     "Operating Revenue": 159012000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 75834000.0,
+     "Operating Revenue": 75834000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 69731000.0,
+     "Operating Revenue": 69731000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 61457000.0,
+     "Operating Revenue": 61457000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 59904000.0,
+     "Operating Revenue": 59904000.0
+    }
+   ]
+  },
+  "ACIW": {
+   "yearAgoRevenue": 1759782000.0,
+   "avg_0y": 1908548250.0,
+   "analysts": 4.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 1759782000.0,
+     "Operating Revenue": 1759782000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 1594288000.0,
+     "Operating Revenue": 1594288000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 1452579000.0,
+     "Operating Revenue": 1452579000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 426811000.0,
+     "Operating Revenue": 426811000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 430423000.0,
+     "Operating Revenue": 430423000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 425749000.0,
+     "Operating Revenue": 425749000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 481600000.0,
+     "Operating Revenue": 481600000.0
+    }
+   ]
+  },
+  "285A.T": {
+   "yearAgoRevenue": 99583000000.0,
+   "avg_0y": 9860007519640.0,
+   "analysts": 13.0,
+   "estimate_currency": null,
+   "financial_currency": "JPY",
+   "annual": [
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 2337628000000.0,
+     "Operating Revenue": 2337628000000.0
+    },
+    {
+     "end": "2025-03-31",
+     "Total Revenue": 1706460000000.0,
+     "Operating Revenue": 1706460000000.0
+    },
+    {
+     "end": "2024-03-31",
+     "Total Revenue": 1076584000000.0,
+     "Operating Revenue": 1076584000000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 2480035000000.0,
+     "Operating Revenue": 2480035000000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 1767117000000.0,
+     "Operating Revenue": 1767117000000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 211707000000.0,
+     "Operating Revenue": 211707000000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 1334776000000.0,
+     "Operating Revenue": 1334776000000.0
+    }
+   ]
+  },
+  "RGLD": {
+   "yearAgoRevenue": 1030471000.0,
+   "avg_0y": 1872251390.0,
+   "analysts": 5.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 1030471000.0,
+     "Operating Revenue": 1030471000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 719395000.0,
+     "Operating Revenue": 719395000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 605717000.0,
+     "Operating Revenue": 605717000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 464766000.0,
+     "Operating Revenue": 464766000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 450539000.0,
+     "Operating Revenue": 450539000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 469125000.0,
+     "Operating Revenue": 469125000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 375323000.0,
+     "Operating Revenue": 375323000.0
+    }
+   ]
+  },
+  "ADI": {
+   "yearAgoRevenue": 15179047000.0,
+   "avg_0y": 18831562130.0,
+   "analysts": 28.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-10-31",
+     "Total Revenue": 11019707000.0,
+     "Operating Revenue": 11019707000.0
+    },
+    {
+     "end": "2024-10-31",
+     "Total Revenue": 9427157000.0,
+     "Operating Revenue": 9427157000.0
+    },
+    {
+     "end": "2023-10-31",
+     "Total Revenue": 12305539000.0,
+     "Operating Revenue": 12305539000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-07-31",
+     "Total Revenue": 4021899000.0,
+     "Operating Revenue": 4021899000.0
+    },
+    {
+     "end": "2026-04-30",
+     "Total Revenue": 3623465000.0,
+     "Operating Revenue": 3623465000.0
+    },
+    {
+     "end": "2026-01-31",
+     "Total Revenue": 3160263000.0,
+     "Operating Revenue": 3160263000.0
+    },
+    {
+     "end": "2025-10-31",
+     "Total Revenue": 3076117000.0,
+     "Operating Revenue": 3076117000.0
+    }
+   ]
+  },
+  "MATX": {
+   "yearAgoRevenue": 3344500000.0,
+   "avg_0y": 3873716980.0,
+   "analysts": 3.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 3344500000.0,
+     "Operating Revenue": 3344500000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 3421800000.0,
+     "Operating Revenue": 3421800000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 3094600000.0,
+     "Operating Revenue": 3094600000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 1113500000.0,
+     "Operating Revenue": 1113500000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": null,
+     "Operating Revenue": null
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 757800000.0,
+     "Operating Revenue": 757800000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 851900000.0,
+     "Operating Revenue": 851900000.0
+    }
+   ]
+  },
+  "COLL": {
+   "yearAgoRevenue": 780567000.0,
+   "avg_0y": 831967710.0,
+   "analysts": 7.0,
+   "estimate_currency": null,
+   "financial_currency": "USD",
+   "annual": [
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 780567000.0,
+     "Operating Revenue": 780567000.0
+    },
+    {
+     "end": "2024-12-31",
+     "Total Revenue": 631449000.0,
+     "Operating Revenue": 631449000.0
+    },
+    {
+     "end": "2023-12-31",
+     "Total Revenue": 566767000.0,
+     "Operating Revenue": 566767000.0
+    }
+   ],
+   "quarters": [
+    {
+     "end": "2026-09-30",
+     "Total Revenue": 216339000.0,
+     "Operating Revenue": 216339000.0
+    },
+    {
+     "end": "2026-06-30",
+     "Total Revenue": 199878000.0,
+     "Operating Revenue": 199878000.0
+    },
+    {
+     "end": "2026-03-31",
+     "Total Revenue": 193520000.0,
+     "Operating Revenue": 193520000.0
+    },
+    {
+     "end": "2025-12-31",
+     "Total Revenue": 205449000.0,
+     "Operating Revenue": 205449000.0
+    }
+   ]
+  }
+ }
+}

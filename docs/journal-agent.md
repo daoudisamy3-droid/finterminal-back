@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 18:40 UTC — pilote local (Sonnet) : F39 LIVRÉ, D71-0 mesuré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:21 UTC. Aucune PR ouverte, aucun ticket.
+- **F39** : `front#181` fusionnée à 18:17 UTC ; diff relu, `check:analysts` 122/122.
+- **D71-0** (21 titres, poste) : `yearAgoRevenue` faux sur `6525.T` (−28 %) et `285A.T` (−96 %) ; `ADI` juste.
+- **Suite** : D71-1 (le dire dans l'aide de l'outil) ; D54-1 lundi 30/11.
+
 ## 2026-11-28 17:55 UTC — pilote local (Sonnet) : file complétée, F39 et D71 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:41 UTC. Aucune PR ouverte, aucun ticket.

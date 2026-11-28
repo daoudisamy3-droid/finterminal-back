@@ -39,8 +39,11 @@ class _YF:
             raise market
         return {"market": market}
 
-    async def get_yahoo_quote(self, symbol: str) -> dict:
-        return {"price": 1.0, "percent_change": 0.5}
+    async def get_yahoo_quote_enriched(self, symbol: str) -> dict:
+        return {
+            "price": 1.0, "percent_change": None, "price_date": "2026-11-27",
+            "change_unavailable_reason": "previous_close_unavailable",
+        }
 
 
 class _Cache:
@@ -110,3 +113,13 @@ def test_without_a_readable_tabulated_market_the_index_stays_null(market) -> Non
     assert lines["ZZZZ"]["index_selection"] is None
     # La règle ne vaut que pour les indices : aucune matière n'est attribuée.
     assert lines["ZZZZ"]["commodities"] == []
+
+
+def test_a_quote_is_the_official_one_with_its_session_and_its_reason() -> None:
+    """D60 : la carte lit la même cotation que la page Marchés."""
+    lines, _ = _get(["EOG"], dict(FROZEN))
+    brent = next(c for c in lines["EOG"]["commodities"] if c["symbol"] == "BZ=F")
+    for quote in (lines["EOG"]["index_ref"], brent):
+        assert quote["price_date"] == "2026-11-27"
+        assert quote["percent_change"] is None
+        assert quote["change_unavailable_reason"] == "previous_close_unavailable"

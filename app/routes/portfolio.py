@@ -1601,7 +1601,7 @@ async def macro_context(
     cache = request.app.state.cache
     yfinance = request.app.state.yfinance
 
-    cache_key = Cache.build_key("portfolio", "macro_context", "v2")
+    cache_key = Cache.build_key("portfolio", "macro_context", "v3")
     cached = await cache.get(cache_key)
     if cached is not None:
         return cached
@@ -1631,7 +1631,8 @@ async def macro_context(
 
     ordered = sorted(unique_tickers)
     quotes = await asyncio.gather(
-        *(yfinance.get_yahoo_quote(t) for t in ordered),
+        # D60 : la même lecture que la page Marchés, sinon les deux se contredisent.
+        *(yfinance.get_yahoo_quote_enriched(t) for t in ordered),
         return_exceptions=True,
     )
     quote_map: dict[str, dict | None] = {}
@@ -1645,7 +1646,9 @@ async def macro_context(
             "symbol": symbol,
             "name": name,
             "price": quote.get("price"),
+            "price_date": quote.get("price_date"),
             "percent_change": quote.get("percent_change"),
+            "change_unavailable_reason": quote.get("change_unavailable_reason"),
         }
 
     positions_with_index: list[dict[str, Any]] = []

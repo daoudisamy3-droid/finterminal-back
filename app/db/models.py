@@ -64,7 +64,8 @@ class Transaction(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     date = Column(Date, nullable=False)
-    # BUY | SELL | DIVIDEND | DEPOSIT | WITHDRAWAL. `String` nu et non `Enum` :
+    # BUY | SELL | DIVIDEND | DEPOSIT | WITHDRAWAL | FX_CONVERSION_OUT |
+    # FX_CONVERSION_IN (D65-2a, sans migration). `String` nu et non `Enum` :
     # l'énumération vit dans `app.routes.portfolio.TRANSACTION_TYPES`, seul
     # endroit qui la fait respecter. Ajouter un type ne coûte donc AUCUNE
     # migration — ce qui est la seule raison pour laquelle `WITHDRAWAL` a pu

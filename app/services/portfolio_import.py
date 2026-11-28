@@ -73,6 +73,15 @@ _SENS_MAP = {
     # purgées et non réécrites. Le montant reste POSITIF, comme sur la route.
     "retrait": "WITHDRAWAL",
     "withdrawal": "WITHDRAWAL",
+    # Les deux jambes d'un change (D65-2a). Sans elles, une ligne requalifiée
+    # par Daoudi devenait « sens inconnu » au réimport, et `replace=true` la
+    # purgeait sans la réécrire — trouvé par la suite complète, pas par la
+    # Phase 0. Montant POSITIF, le sens est dans le libellé.
+    "change sortie": "FX_CONVERSION_OUT",
+    "fx_conversion_out": "FX_CONVERSION_OUT",
+    "change entrée": "FX_CONVERSION_IN",
+    "change entree": "FX_CONVERSION_IN",
+    "fx_conversion_in": "FX_CONVERSION_IN",
 }
 
 # En-têtes français -> clé interne. Normalisés (lower, strip).

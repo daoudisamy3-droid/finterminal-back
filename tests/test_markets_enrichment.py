@@ -67,9 +67,14 @@ def test_build_enriched_quote_full():
     assert out is not None
     assert out["symbol"] == "^GSPC"
     assert out["price"] == 112.0
-    assert out["previous_close"] == 111.0
-    assert out["change"] == pytest.approx(1.0)
-    assert out["percent_change"] == pytest.approx(1.0 / 111.0 * 100.0)
+    assert out["price_date"] == "2026-12-15"
+    # D59 : sans cotation officielle, plus de variation contre `closes[-2]`.
+    # C'était le défaut lui-même (BZ=F -3,98 % servi contre +0,22 %) : cette
+    # assertion valait 1,0 avant, elle épinglait le raccourci.
+    assert out["previous_close"] is None
+    assert out["change"] is None
+    assert out["percent_change"] is None
+    assert out["change_unavailable_reason"] == "official_quote_unavailable"
     assert out["high_52w"] == 112.0
     assert out["low_52w"] == 101.0
     assert out["position_in_52w_pct"] == pytest.approx(100.0)
@@ -81,6 +86,84 @@ def test_build_enriched_quote_full():
 
 def test_build_enriched_quote_empty():
     assert build_enriched_quote("X", [], None) is None
+
+
+# D59 — cas figés le 2026-11-28 vers 02:10 UTC (`docs/phase0/marches-variation.json`).
+
+
+def test_session_missing_from_history_is_appended_from_official_quote():
+    """^GDAXI : l'historique s'arrête au 26, la cotation officielle est du 27."""
+    closes = [
+        ("2026-11-24T00:00:00+01:00", 25017.810546875),
+        ("2026-11-25T00:00:00+01:00", 24702.130859375),
+        ("2026-11-26T00:00:00+01:00", 25215.51953125),
+    ]
+    quote = {
+        "price": 25441.24,
+        "previous_close": 25215.52,
+        "time": 1795798800,
+        "timezone": "Europe/Berlin",
+    }
+    out = build_enriched_quote("^GDAXI", closes, "EUR", quote)
+    assert out["price"] == 25441.24
+    assert out["price_date"] == "2026-11-27"
+    assert out["price_time"] == "2026-11-27T17:00:00Z"
+    assert out["previous_close"] == 25215.52
+    assert out["percent_change"] == pytest.approx(0.8952, abs=1e-3)
+    assert out["change_unavailable_reason"] is None
+    # La série porte la séance du 27 : sparkline et 52 semaines finissent au cours servi.
+    assert out["sparkline_30d"][-1] == 25441.24
+    assert len(out["sparkline_30d"]) == 4
+    assert out["high_52w"] == 25441.24
+
+
+def test_holiday_gap_uses_official_previous_close_not_previous_row():
+    """BZ=F : pas de ligne du 26 (Thanksgiving) ; la veille officielle est le 26."""
+    closes = [
+        ("2026-11-24T00:00:00-05:00", 91.4000015258789),
+        ("2026-11-25T00:00:00-05:00", 94.61000061035156),
+        ("2026-11-27T00:00:00-05:00", 90.83999633789062),
+    ]
+    quote = {
+        "price": 90.84,
+        "previous_close": 90.64,
+        "time": 1795808698,
+        "timezone": "America/New_York",
+    }
+    out = build_enriched_quote("BZ=F", closes, "USD", quote)
+    assert out["percent_change"] == pytest.approx(0.2207, abs=1e-3)
+    assert out["percent_change"] > 0  # servi à -3,98 % avant D59
+    # Même séance : la ligne du jour est remplacée, pas doublée.
+    assert out["sparkline_30d"] == [91.4000015258789, 94.61000061035156, 90.84]
+
+
+def test_same_day_bar_is_replaced_by_official_price():
+    """EURUSD=X : la barre du 27 vaut 1,09721, la cotation officielle 1,09385."""
+    closes = [
+        ("2026-11-26T00:00:00+00:00", 1.097008466720581),
+        ("2026-11-27T00:00:00+00:00", 1.0972130298614502),
+    ]
+    quote = {
+        "price": 1.0938525,
+        "previous_close": 1.097454,
+        "time": 1795818586,
+        "timezone": "Europe/London",
+    }
+    out = build_enriched_quote("EURUSD=X", closes, "USD", quote)
+    assert out["price"] == 1.0938525
+    assert out["sparkline_30d"][-1] == 1.0938525
+    assert out["percent_change"] == pytest.approx(-0.3282, abs=1e-3)
+
+
+def test_missing_official_previous_close_yields_null_with_reason():
+    closes = [("2026-11-26", 100.0), ("2026-11-27", 101.0)]
+    quote = {"price": 101.0, "previous_close": None, "time": 1795798800, "timezone": "UTC"}
+    out = build_enriched_quote("X", closes, "USD", quote)
+    assert out["price"] == 101.0
+    assert out["change"] is None
+    assert out["percent_change"] is None
+    assert out["previous_close"] is None
+    assert out["change_unavailable_reason"] == "previous_close_unavailable"
 
 
 def test_build_enriched_quote_sparkline_capped_to_30():

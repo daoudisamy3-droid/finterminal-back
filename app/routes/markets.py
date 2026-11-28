@@ -28,6 +28,8 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/markets", tags=["markets"])
 
+_SNAPSHOT_CACHE_VERSION = "v2"
+
 
 def _has_data(snapshot: dict | None) -> bool:
     return bool(snapshot) and any(v is not None for v in snapshot.values())
@@ -44,7 +46,9 @@ async def _resolve_snapshot(
     yfsvc = getattr(request.app.state, "yfinance", None)
     twelvedata = getattr(request.app.state, "twelvedata", None)
 
-    cache_key = Cache.build_key("markets", "snapshot", kind)
+    # `v2` (D59) : chaque entrée porte désormais `price_date`, `price_time` et
+    # `change_unavailable_reason` ; une entrée v1 servirait l'ancienne variation.
+    cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
     cached = await cache.get(cache_key)
     if cached is not None:
         return {

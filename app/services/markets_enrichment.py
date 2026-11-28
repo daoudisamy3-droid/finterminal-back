@@ -2,7 +2,8 @@
 
 Fonctions stdlib uniquement, donc testables sans dépendance externe.
 Format de sortie de `build_enriched_quote` :
-    {symbol, name, price, change, percent_change, currency,
+    {symbol, name, price, price_date, price_time, change, percent_change,
+     change_unavailable_reason, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct,
      sparkline_30d, previous_close}
@@ -10,7 +11,9 @@ Format de sortie de `build_enriched_quote` :
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Sequence
+from zoneinfo import ZoneInfo
 
 
 def _year_of(date_str: str) -> int | None:
@@ -60,18 +63,60 @@ def compute_52w_position(price: float, high: float, low: float) -> float | None:
     return (price - low) / (high - low) * 100.0
 
 
+def _quote_moment(quote: dict) -> tuple[str, str] | None:
+    """(date locale de la place, horodatage UTC) de `regularMarketTime`."""
+    ts, tz = quote.get("time"), quote.get("timezone")
+    # Sans le fuseau de la place, la date de séance n'est pas connue : un
+    # défaut UTC rangerait la clôture de Séoul la veille.
+    if ts is None or not tz:
+        return None
+    moment = datetime.fromtimestamp(ts, timezone.utc)
+    local = moment.astimezone(ZoneInfo(tz))
+    return local.date().isoformat(), moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def build_enriched_quote(
     symbol: str,
     closes: list[tuple[str, float]],
     currency: str | None,
+    quote: dict | None = None,
 ) -> dict | None:
-    """Construit la quote enrichie à partir d'une liste (date_iso, close) triée ASC."""
+    """Construit la quote enrichie à partir d'une liste (date_iso, close) triée ASC.
+
+    `quote` est la cotation officielle de Yahoo (`price`, `previous_close`,
+    `time`, `timezone`), lue dans les métadonnées de l'historique. D59, mesuré
+    le 2026-11-28 sur les 32 symboles (`docs/phase0/marches-variation.md`) :
+    l'historique quotidien n'avait pas la séance du 27 sur 7 indices hors
+    États-Unis (^GDAXI servi au 26), et sa ligne précédente n'était pas la
+    veille officielle sur 8 matières premières sur 9 (pas de ligne le jour de
+    Thanksgiving : BZ=F à -3,98 % contre +0,22 %). La cotation officielle
+    s'accordait à `.info` sur 32 symboles sur 32.
+
+    Le cours officiel remplace la ligne de sa séance, ou s'y ajoute quand
+    l'historique ne l'a pas encore. La variation se calcule contre la veille
+    officielle seulement ; sans elle, `null` avec sa raison — jamais contre
+    l'avant-dernière ligne, qui peut être deux séances plus tôt.
+    """
     if not closes:
         return None
-    last_date, last = closes[-1]
-    prev = closes[-2][1] if len(closes) >= 2 else last
-    change = last - prev
-    percent_change = (change / prev * 100.0) if prev else None
+    official = quote or {}
+    moment = _quote_moment(official) if official.get("price") is not None else None
+    reason: str | None = None
+    if moment is None:
+        price_date, price_time = closes[-1][0][:10], None
+        reason = "official_quote_unavailable"
+    else:
+        price_date, price_time = moment
+        while closes and closes[-1][0][:10] >= price_date:
+            closes = closes[:-1]
+        closes = [*closes, (price_date, float(official["price"]))]
+    last = closes[-1][1]
+    prev = official.get("previous_close") if reason is None else None
+    if reason is None and not prev:
+        reason = "previous_close_unavailable"
+        prev = None
+    change = last - prev if prev else None
+    percent_change = change / prev * 100.0 if prev else None
     values = [v for _, v in closes]
     high_52w = max(values)
     low_52w = min(values)
@@ -81,8 +126,11 @@ def build_enriched_quote(
         "symbol": symbol,
         "name": symbol,
         "price": last,
+        "price_date": price_date,
+        "price_time": price_time,
         "change": change,
         "percent_change": percent_change,
+        "change_unavailable_reason": reason,
         "currency": currency,
         "perf_5d_pct": compute_perf_n_back(values, 5),
         "perf_1mo_pct": compute_perf_n_back(values, 22),

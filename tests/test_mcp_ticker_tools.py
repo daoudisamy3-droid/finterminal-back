@@ -24,16 +24,16 @@ from mcp.server.fastmcp import FastMCP
 
 from app.mcp_tools_ticker import _EMPTY_ON_UNKNOWN, register
 
-# Les dix familles mesurées à 200 + `data` vide sur `ZZZZ` le 2026-08-20.
+# Les familles mesurées à 200 + `data` vide sur `ZZZZ` le 2026-08-20.
+# `fundamentals`, `dividends_splits`, `earnings_surprises` et `holders` en sont
+# SORTIES au 2026-11-28 (D67) : les trois premières LÈVENT quand aucune source
+# ne répond, `holders` sert son bloc sous un nom de source. Leur contrat propre
+# est épinglé plus bas (`docs/phase0/reponse-sans-source.md`).
 EMPTY_ON_UNKNOWN_TOOLS = {
     "ticker_quote",
-    "ticker_fundamentals",
-    "ticker_dividends_splits",
     "ticker_recommendations",
     "ticker_analyst_grades",
-    "ticker_earnings_surprises",
     "ticker_earnings_calendar",
-    "ticker_holders",
     "ticker_short_interest",
     "ticker_news",
     # Mesurées sur `ZZZZ` le 2026-09-16 : 200 et `data` vide, `source: none`.
@@ -323,6 +323,25 @@ def test_the_shared_warning_is_copied_verbatim_everywhere(tools: dict):
             assert canonical in normalised, name
         else:
             assert canonical not in normalised, f"{name} porte l'avertissement à tort"
+
+
+@pytest.mark.parametrize(
+    "name", ["ticker_fundamentals", "ticker_dividends_splits", "ticker_earnings_surprises"]
+)
+def test_the_raising_families_announce_their_errors(tools: dict, name: str):
+    """Une absence de réponse n'est pas une réponse vide, et l'inverse non plus."""
+    text = " ".join(tools[name].description.split())
+
+    assert "404" in text and "503" in text, name
+    # Mesuré sur `ZZZZQQ` : `source: "yfinance"` et un contenu vide en 200.
+    assert "peut aussi répondre vide" in text, name
+
+
+def test_holders_says_it_never_raises_and_names_a_source_anyway(tools: dict):
+    text = " ".join(tools["ticker_holders"].description.split())
+
+    assert "Une source muette ne lève pas" in text
+    assert "même sur un symbole inexistant" in text
 
 
 def test_the_families_whose_shape_depends_on_the_source_say_so(tools: dict):

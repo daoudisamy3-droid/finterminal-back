@@ -31,7 +31,10 @@ null}}` se lit « FMP a répondu que ce titre ne verse pas de dividende ». Le
 MCP ne peut RIEN y faire sans inférer : « `data` vide ⇒ le ticker n'existe
 pas » serait faux pour un titre réel sans dividende. Le seul levier honnête
 est la description, qui nomme le comportement et indique où vérifier
-l'existence d'un symbole.
+l'existence d'un symbole. Toutes ne le font pas (D67, 2026-11-28) :
+`fundamentals`, `dividends-splits` et `earnings-surprises` LÈVENT (404, 503)
+quand aucune source ne répond, et `holders` sert son bloc sous un nom de
+source (`docs/phase0/reponse-sans-source.md`).
 
 **Les familles dont la forme dépend de la source.** `profile` sert 36 clés
 FMP ou 170 clés yfinance brutes ; `earnings-surprises` sert `epsActual` ou
@@ -60,7 +63,7 @@ from mcp.server.fastmcp import FastMCP
 from app.mcp_server import relay_get
 
 # Phrase canonique du comportement « 200 avec `data` vide ». Elle est RECOPIÉE
-# dans les dix descriptions concernées, pas interpolée : une docstring ne
+# dans les descriptions concernées, pas interpolée : une docstring ne
 # s'interpole pas, et bricoler l'attribut privé du gestionnaire d'outils du SDK
 # pour y arriver ferait dépendre le dépôt d'un détail interne.
 #
@@ -71,7 +74,7 @@ from app.mcp_server import relay_get
 _EMPTY_ON_UNKNOWN = (
     "Rend 200 avec `data` vide quand aucune source ne répond, y compris sur "
     "un symbole inexistant : vérifier l'existence d'un ticker par "
-    "`ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc."
+    "`ticker_profile` ou `ticker_peers`, qui rendent un 404 franc."
 )
 
 
@@ -127,7 +130,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/quote")
 
@@ -403,9 +406,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `period` : `annual` (défaut) ou `quarter`.
 
-        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
-        un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        Aucune source ne répond -> une ERREUR, pas une réponse vide : 404 si
+        l'une d'elles dit le ticker introuvable, 503 sinon (réessayer). Une
+        source peut aussi répondre vide en 200, y compris sur un symbole
+        inexistant (`source: "yfinance"` mesuré) : ce vide ne prouve pas que
+        la société n'a rien, vérifier le ticker par `ticker_profile`.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/fundamentals", {"period": period}
@@ -840,9 +845,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         "yfinance"` rend un dict horodaté (`{"2026-07-17 00:00:00-04:00":
         1.02}`). Lire `source` avant `data`.
 
-        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
-        un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        Aucune source ne répond -> une ERREUR, pas une réponse vide : 404 si
+        l'une d'elles dit le ticker introuvable, 503 sinon (réessayer). Une
+        source peut aussi répondre vide en 200, y compris sur un symbole
+        inexistant (`source: "yfinance"` mesuré) : ce vide ne prouve pas que
+        la société n'a rien, vérifier le ticker par `ticker_profile`.
+        Sous `source: "fmp"`, une jambe en échec sur les deux sort à `null`.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/dividends-splits")
 
@@ -988,7 +996,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/growth-estimates")
 
@@ -1019,7 +1027,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/analyst-actions",
@@ -1037,7 +1045,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/recommendations")
 
@@ -1053,7 +1061,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/analyst-grades")
 
@@ -1080,9 +1088,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `{'Earnings Date', 'Reported EPS', 'EPS Estimate', 'Surprise(%)'}`.
         Un agent qui cherche `epsActual` ne trouvera rien sur le second.
 
-        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
-        un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        Aucune source ne répond -> une ERREUR, pas une réponse vide : 404 si
+        l'une d'elles dit le ticker introuvable, 503 sinon (réessayer). Une
+        source peut aussi répondre vide en 200, y compris sur un symbole
+        inexistant (`source: "yfinance"` mesuré) : ce vide ne prouve pas que
+        la société n'a rien, vérifier le ticker par `ticker_profile`.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/earnings-surprises")
 
@@ -1092,7 +1102,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/earnings-calendar")
 
@@ -1182,9 +1192,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         mesuré sur 30 cotations locales hors US, `institutional_holders` et
         `mutualfund_holders` répondent 27 fois sur 30, à 40 jours d'âge médian.
 
-        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
-        un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        Une source muette ne lève pas : 200, `source: "yfinance"` quand la
+        breadth manque, listes `top_holders` et `top_mutual_funds` vides et
+        pourcentage `null`, même sur un symbole inexistant. Une liste vide ne
+        dit donc pas « aucun détenteur » : vérifier le ticker par
+        `ticker_profile`.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/holders")
 
@@ -1335,7 +1347,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         servie invoque NOTRE gate et non la SEC : FINRA couvre bel et bien
         `BRK-B`, sous le symbole `BRKB`. Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/short-interest", {"years": years}
@@ -1421,7 +1433,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
-        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
 
         Hors US, repli par recherche Yahoo sur le nom de l'émetteur
         (`source: yahoo_search`) : `name_search` dit le nom envoyé et compte

@@ -1,7 +1,8 @@
 """Import des transactions depuis un fichier Excel.
 
 Lit UNIQUEMENT la feuille "Transactions" (positions/clôturées sont recalculées).
-Pour les transactions USD, le taux EUR/USD à la date est récupéré automatiquement.
+Pour les transactions USD, le taux EUR/USD à la date est récupéré automatiquement ;
+sans taux, la ligne est comptée illisible (D63) et un `replace` est annulé.
 Idempotence via le paramètre `replace`.
 
 **`replace=true` est le seul chemin du dépôt qui peut détruire `transactions`
@@ -183,6 +184,7 @@ async def import_from_excel(
 
     imported = 0
     unreadable_rows = 0
+    missing_rates = 0
     errors: list[str] = []
     fx_cache: dict[date, tuple[float | None, str]] = {}
 
@@ -238,6 +240,16 @@ async def import_from_excel(
                     eurusd, source = resolved if resolved else (None, "auto")
                     fx_cache[tx_date] = (FXService.usd_to_eur_rate(eurusd), source)
                 fx_rate, fx_source = fx_cache[tx_date]
+                # D63 : écrite sans taux, la ligne sortait des totaux en euros
+                # sans rien dire. La saisie manuelle refuse en 503 (N5).
+                if fx_rate is None:
+                    missing_rates += 1
+                    unreadable_rows += 1
+                    _report(
+                        f"Ligne {idx}: taux EUR/USD indisponible au "
+                        f"{tx_date.isoformat()}"
+                    )
+                    continue
 
             db.add(
                 Transaction(
@@ -275,16 +287,24 @@ async def import_from_excel(
     # `existing` et non `replaced` dans la condition : ce sont les mêmes lignes,
     # mais `existing` est le comptage fait AVANT toute écriture, donc celui qui
     # ne dépend pas du succès de la sérialisation.
-    if replace and existing and imported == 0:
+    #
+    # Un taux manquant annule aussi la purge, même si d'autres lignes passent :
+    # la source reviendra, les lignes effacées non.
+    if replace and existing and (imported == 0 or missing_rates):
         await db.rollback()
         logger.error(
-            "Import annulé : %d transactions présentes, 0 importée, "
-            "%d lignes illisibles — purge annulée, table intacte",
+            "Import annulé : %d transactions présentes, %d lues, "
+            "%d lignes illisibles dont %d sans taux — purge annulée, table intacte",
             existing,
+            imported,
             unreadable_rows,
+            missing_rates,
         )
         raise ImportAbortedError(
-            existing=int(existing), unreadable_rows=unreadable_rows, errors=errors
+            existing=int(existing),
+            unreadable_rows=unreadable_rows,
+            errors=errors,
+            missing_rates=missing_rates,
         )
 
     await db.commit()

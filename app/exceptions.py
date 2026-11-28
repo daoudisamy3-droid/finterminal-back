@@ -96,7 +96,9 @@ class DataIncompleteError(Exception):
 
 
 class ImportAbortedError(Exception):
-    """`replace=true` a purgé `transactions` sans rien importer — purge annulée.
+    """`replace=true` n'aurait pas rendu la table qu'il purge — purge annulée.
+
+    Deux cas : rien d'importé, ou au moins une ligne sans taux de change (D63).
 
     Levée APRÈS le `rollback`, jamais avant : la purge et les insertions
     partagent une seule session, donc tant que rien n'est committé la table est
@@ -110,13 +112,25 @@ class ImportAbortedError(Exception):
     et non 422 (pydantic a validé le multipart) ni 500 (rien n'a échoué).
     """
 
-    def __init__(self, existing: int, unreadable_rows: int, errors: list[str]) -> None:
+    def __init__(
+        self,
+        existing: int,
+        unreadable_rows: int,
+        errors: list[str],
+        missing_rates: int = 0,
+    ) -> None:
         self.existing = existing
         self.unreadable_rows = unreadable_rows
         self.errors = errors
+        cause = (
+            f"{unreadable_rows} lignes illisibles dont {missing_rates} sans taux "
+            "de change : réessayer plus tard"
+            if missing_rates
+            else f"0 importée ({unreadable_rows} lignes illisibles)"
+        )
         super().__init__(
-            f"Import annulé : {existing} transactions présentes, 0 importée "
-            f"({unreadable_rows} lignes illisibles). La table n'a pas été modifiée."
+            f"Import annulé : {existing} transactions présentes, {cause}. "
+            "La table n'a pas été modifiée."
         )
 
 

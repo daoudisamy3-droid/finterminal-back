@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 08:33 UTC",
-      "reveil_precedent": "D62-2 : taux officiel pour une opération datée (#650).",
-      "reveil_prochain": "F31 après la mise en service ; D63 ; D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 09:35 UTC",
+      "reveil_precedent": "D63 : l'import d'un fichier n'enregistre plus d'opération sans taux de change.",
+      "reveil_prochain": "D64 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 305 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 306 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 332 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -425,10 +425,12 @@
     { "ref": "F30", "type": "lot", "titre": "Front : dire la source et l'heure du taux euro/dollar", "etat": "LIVRÉ", "pr": "front#172", "note": "La carte du taux du jour dit d'où il vient et de quelle heure il date." },
     { "ref": "D62-1", "type": "dette", "titre": "Historique du portefeuille au taux de fin de journée", "etat": "LIVRÉ", "pr": "#649", "note": "Vérifié en ligne : le fonds de comparaison est à 296,92 € au 27/11." },
     { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "LIVRÉ", "pr": "#650", "note": "Le taux officiel de la Banque centrale européenne ; un taux déjà saisi ne change plus." },
-    { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "PRÊT", "pr": "", "note": "Après la mise en service de D62-2." },
-    { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "PRÊT", "pr": "", "note": "Elle disparaît des totaux en euros sans prévenir." }
+    { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "LIVRÉ", "pr": "front#173", "note": "La liste des opérations dit : BCE, cours du moment ou saisi." },
+    { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "LIVRÉ", "pr": "", "note": "La ligne est signalée ; un remplacement est annulé plutôt que d'effacer." },
+    { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "PRÊT", "pr": "", "note": "Elle recevrait le taux du dollar." }
   ],
   "journal": [
+    { "date": "2026-11-28 09:35 UTC", "etape": "D63 : l'import sans taux de change", "resultat": "Une opération en dollars sans taux est signalée au lieu d'entrer incomplète ; F31 notée livrée.", "suite": "D64 : les autres devises." },
     { "date": "2026-11-28 08:33 UTC", "etape": "D62-2 : le taux d'une opération datée", "resultat": "Taux officiel du jour ; modifier une ancienne opération ne change plus son taux. D62-1 vérifié en ligne.", "suite": "F31, puis D63." },
     { "date": "2026-11-28 08:20 UTC", "etape": "D62-1 : l'historique au taux du soir", "resultat": "Courbe, performance et comparaison corrigées ; à relire en ligne après la mise en service.", "suite": "D62-2 : le taux proposé pour une opération passée." },
     { "date": "2026-11-28 07:05 UTC", "etape": "D62-0 : le taux de change de ton historique", "resultat": "Il date du début de journée ; au bon taux, le fonds de comparaison passe de +11,1 % à +10,5 %. F30 notée livrée.", "suite": "D62-1 : corriger la courbe et la performance." },

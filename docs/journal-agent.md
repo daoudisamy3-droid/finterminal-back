@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 09:35 UTC — pilote local (Sonnet) : D63, l'import n'écrit plus de ligne sans change
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:18 UTC. Aucune PR ouverte, aucun ticket ; `front#173` fusionnée à 09:14 (F31 inscrite `LIVRÉ`).
+- **Fait** : sans taux EUR/USD, la ligne est illisible avec sa date ; `replace=true` rend alors `import_aborted` et la table reste entière. Test d'abord (2 rouges, puis verts).
+- **Mesuré** : au MCP, les 49 transactions en production ont toutes un taux ; aucune n'a été touchée.
+- **Trouvé** : l'import donne le taux du dollar à toute devise hors euro, inscrit D64 `PRÊT`.
+- **Suite** : D64 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 09:02 UTC — pilote local (Sonnet) : F31, le registre dit d'où vient chaque taux
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:48 UTC. Aucune PR ouverte, aucun ticket ouvert.

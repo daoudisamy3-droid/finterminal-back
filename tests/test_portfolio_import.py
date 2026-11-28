@@ -349,6 +349,54 @@ def test_the_error_list_is_capped_but_the_COUNT_never_is() -> None:
     assert "50 au total" in error.errors[-1]
 
 
+# --- D63 : une ligne en dollars sans taux de change -------------------------
+
+
+class _MuteFX(_FakeFX):
+    """Source de change muette : `get_eurusd_rate_at_date` rend `None`."""
+
+    async def get_eurusd_rate_at_date(self, _d: date) -> None:
+        return None
+
+
+def _mixed_currency_frame() -> pd.DataFrame:
+    frame = _valid_frame(3)
+    frame.loc[0, "Devise"] = "EUR"
+    return frame
+
+
+def test_a_dollar_row_without_a_rate_is_unreadable_and_named() -> None:
+    """Écrite avec `fx_rate_to_eur=None`, elle sortait des totaux en euros sans
+    rien dire (la saisie manuelle refuse en 503 depuis N5)."""
+    db = _FakeSession(existing=0)
+
+    report = run(import_from_excel(_xlsx(_mixed_currency_frame()), db, _MuteFX()))
+
+    assert [t.currency for t in db.added] == ["EUR"]
+    assert report["imported"] == 1
+    assert report["unreadable_rows"] == 2
+    assert all("taux EUR/USD indisponible au 2026-03-05" in e for e in report["errors"])
+
+
+def test_replace_is_cancelled_when_a_rate_is_missing() -> None:
+    """Une panne de la source ne doit pas effacer les lignes qu'elle empêche de
+    réécrire, même quand le reste du classeur passe."""
+    db = _FakeSession(existing=15)
+
+    with pytest.raises(ImportAbortedError) as caught:
+        run(
+            import_from_excel(
+                _xlsx(_mixed_currency_frame()), db, _MuteFX(), replace=True
+            )
+        )
+
+    assert "rollback" in db.journal and "commit" not in db.journal
+    assert caught.value.unreadable_rows == 2
+    assert "2 sans taux de change" in str(caught.value)
+    assert "n'a pas été modifiée" in str(caught.value)
+    assert "0 importée" not in str(caught.value), "une ligne en euros passait"
+
+
 # --- 3. D24 : les retraits du portefeuille réel ------------------------------
 
 

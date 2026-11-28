@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 306 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 334 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -431,7 +431,7 @@
     { "ref": "D65-1", "type": "dette", "titre": "Versements du mois : l'apport net à côté", "etat": "PRÊT", "pr": "—", "note": "Versements moins vrais retraits ; un change n'y entre plus. À prendre après D65-2a." },
     { "ref": "F32", "type": "lot", "titre": "Front : afficher les retraits à côté des versements", "etat": "BLOQUÉ", "pr": "—", "note": "Attend que D65-1 soit en ligne." },
     { "ref": "D65-2", "type": "dette", "titre": "Juger la cible mensuelle sur les versements moins les retraits ?", "etat": "LIVRÉ", "pr": "—", "note": "Tranché par toi au #654 : un type « change » à part, et un apport net séparé." },
-    { "ref": "D65-2a", "type": "dette", "titre": "Un change a son propre type d'opération", "etat": "EN COURS", "pr": "—", "note": "Sortie et entrée de change : le solde ne bouge pas, les versements de mars passent de 225 € à 153 € une fois la paire requalifiée." },
+    { "ref": "D65-2a", "type": "dette", "titre": "Un change a son propre type d'opération", "etat": "LIVRÉ", "pr": "#656", "note": "Sortie et entrée de change : le solde ne bouge pas, les versements de mars passent de 225 € à 153 € une fois la paire requalifiée." },
     { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "BLOQUÉ", "pr": "—", "note": "Attend D65-2a en ligne ; c'est ce qui te permettra de requalifier tes anciens changes." }
   ],
   "journal": [

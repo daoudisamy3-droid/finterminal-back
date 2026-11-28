@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 00:56 UTC — pilote local (Sonnet) : facturation GitHub toujours en cause
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:55 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 00:55 UTC, même annotation de facturation. Rien de fusionné.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`.
+
 ## 2026-11-28 00:45 UTC — pilote local (Sonnet) : CI toujours à l'arrêt, ticket #636
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:43 UTC. `#635` ouverte, en échec ; aucune PR front, aucun ticket.

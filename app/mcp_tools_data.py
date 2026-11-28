@@ -3279,12 +3279,13 @@ def register_discovery(server: FastMCP) -> None:
         soit d'une absence.
 
         **DEUX DATES PAR SOURCE, et les confondre est l'erreur à ne pas faire.**
-        `list_date` est la date que la SOURCE publie ; `snapshot_date` est le
-        jour de NOTRE lecture. Quatre sources sur sept ne datent pas leur
-        fichier : pour celles-là `list_date` est `null`, et servir notre
-        fraîcheur à sa place ferait passer un fichier de 16 mois pour une liste
-        du jour — c'est exactement le cas d'AFSC, dont le fichier public est
-        figé au 31/07/2025.
+        `list_date` est la date que la SOURCE publie (dans son document, dans le
+        nom du fichier ou dans l'en-tête de son serveur) ; `snapshot_date` est le
+        jour de NOTRE lecture. Sans date de la source, `list_date` est `null` :
+        servir notre fraîcheur à sa place ferait passer un vieux fichier pour une
+        liste du jour. Une date servie peut elle-même être vieille — le fichier
+        public d'AFSC est figé au 31/07/2025. `dates_its_file: false` ne veut pas
+        dire « sans date » : seul l'en-tête du serveur est alors écarté.
 
         `last_outcome` distingue quatre issues et elles ne se confondent pas :
         `written` (la liste a changé, elle est réécrite), `unchanged` (le

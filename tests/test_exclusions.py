@@ -248,7 +248,7 @@ def test_le_payload_dit_qu_aucun_verdict_charia_n_est_rendu_ici():
 
 
 def test_l_age_n_est_calcule_que_sur_la_date_de_la_LISTE():
-    """Quatre sources sur sept ne datent pas leur fichier : leur âge est `null`."""
+    """Sans date publiée par la source, l'âge est `null`."""
     payload = X.build_sources_payload(
         [
             {"source": "un_sc", "last_list_date": "2026-10-25", "last_outcome": "written"},
@@ -261,6 +261,14 @@ def test_l_age_n_est_calcule_que_sur_la_date_de_la_LISTE():
     assert par_source["afsc"]["list_date"] is None
     assert par_source["afsc"]["list_age_days"] is None
     assert par_source["afsc"]["dates_its_file"] is True  # l'en-tête existe, la date est figée
+
+
+def test_la_regle_des_dates_ne_porte_aucun_compte():
+    """D58 : « quatre sources sur sept ne datent pas leur fichier » était servi
+    à côté de sept dates, et d'un seul `dates_its_file: false` (KLP)."""
+    regle = X.build_sources_payload([])["convention"]["two_date_regimes"]
+    assert "sur sept" not in regle
+    assert "nom du fichier" in regle
 
 
 def test_les_sources_ecartees_sont_SERVIES_avec_leur_motif():

@@ -33,11 +33,11 @@ from datetime import date
 class Source:
     """Une source d'exclusion, et ce qu'on sait d'elle AVANT de la lire.
 
-    `dates_its_file` n'est pas une commodité d'affichage : c'est elle qui décide
-    sur quoi porte le seuil d'âge de `/health`. Quatre sources datent leur
-    fichier (en-tête HTTP ou nom de fichier), trois non — pour celles-là, la
-    seule date disponible est celle de NOTRE ingestion, et la confondre avec
-    celle de la liste serait un faux vert.
+    `dates_its_file` autorise l'en-tête HTTP comme dernier recours pour la date
+    de la liste, après le document et le nom du fichier
+    (`exclusion_ingest`). `False` ne veut donc pas dire « sans date » : KLP la
+    porte dans le nom de son fichier. La date de NOTRE ingestion n'est jamais
+    servie à la place.
     """
 
     key: str

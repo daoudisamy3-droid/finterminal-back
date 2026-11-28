@@ -209,7 +209,14 @@ ne fabrique aucun lien. La marge est connue — le cron `universe` est
 ## 4. Deux régimes de date, et un seuil d'âge qui ne porte pas sur la donnée
 
 `list_date` est la date que la **source** publie ; `snapshot_date` est le jour
-où **nous** avons lu. Trois sources sur sept ne datent pas leur fichier.
+où **nous** avons lu.
+
+**Corrigé le 2026-11-28 (D58).** Le texte servi disait « quatre sources sur sept
+ne datent pas leur fichier » à côté de sept `list_date` renseignées. Relevé au
+MCP `exclusions_sources` à 00:30 UTC : AFSC 2025-07-31, OHCHR 2026-09-25, KLP
+2026-10-01, OFAC 2026-11-06, ONU 2026-11-21, UE et Royaume-Uni 2026-11-20 ; seul
+KLP a `dates_its_file: false`. Le texte ne porte plus de compte. Le tableau
+ci-dessous est le relevé d'origine.
 
 | source | lignes | date de la liste | où elle se lit |
 |---|---:|---|---|

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 00:40 UTC — pilote local (Sonnet) : D58, les dates des listes d'exclusion
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:30 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.
+- **Trouvé** : `exclusions_sources` servait « quatre sources sur sept ne datent pas leur fichier » (et la notice : leur `list_date` est `null`) à côté de sept dates renseignées ; seul KLP a `dates_its_file: false`, daté par le nom de son fichier.
+- **PR** : texte servi, notice MCP, commentaire et document corrigés, test d'abord ; aucun comportement ne change.
+- **Contrôlé sans défaut établi** : `health`, `fund_book`, `fund_scorecard`, `ticker_dcf` EOG, `ticker_relative_valuation` TMDX.
+- **Suite** : D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 00:30 UTC — pilote local (Sonnet) : aucune ligne PRÊT, fiches action contrôlées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:19 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

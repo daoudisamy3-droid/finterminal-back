@@ -2250,7 +2250,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         remplit pendant un an — CY2025 comptait 5 655 sociétés contre 6 056
         pour CY2024 au 2026-09-18 — et le rattachement au secteur ne couvre que
         4 083 des 6 563 émetteurs. Sous vingt sociétés dans le secteur, le
-        percentile est `null` avec sa raison.
+        percentile ET les quartiles sont `null` avec sa raison.
+
+        LE CADRE SUIT LA RÈGLE DE LA SEC, PAS LE NOM DE L'EXERCICE : un
+        exercice clos avant le 30 juin est comparé à l'année civile
+        précédente (`TTAN` clos le 31/01/2026 → `CY2025`). `sector.year` reste
+        l'exercice de l'émetteur, `period_end` sa clôture, `period_annual` le
+        cadre réellement lu.
 
         LIRE `status` AVANT toute valeur, sur les DEUX blocs : `peers` et
         `sector` ont chacun le leur, et `not_applicable` sur l'un n'empêche pas

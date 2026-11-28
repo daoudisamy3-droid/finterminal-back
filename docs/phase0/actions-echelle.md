@@ -65,3 +65,38 @@ dépôt antérieur à la bonne échelle.
 
 Les exercices hors du panel, les autres concepts exprimés en actions, et les
 montants en devise déposés à la mauvaise échelle.
+
+## D72-1 — la règle passée sur toute l'archive SEC
+
+Mesuré le 2026-11-28 vers 20:30 UTC, sur les **20 609** émetteurs de
+`companyfacts.zip` (archive du poste, hors dépôt), par `extract_fundamentals`
+lui-même. Fixtures réelles des cinq points : `scripts/extract_shares_scale_fixtures.py`.
+
+**La règle de la ligne D72-1 telle qu'écrite (facteur 100 seul) retirait des
+actions justes.** Premier passage : 944 remplacements, 2 288 retraits. En lisant
+les cas proches du seuil :
+
+- regroupements d'actions dont le BPA a été retraité et pas le nombre d'actions
+  de l'époque : `BIOLASE` 2021 (rapport 108), Expand Energy 2019 (116) ;
+- témoins faux : BPA arrondi au cent (Zion Oil 2021, 364 M d'actions justes,
+  rapport 1 359 ; Fannie Mae 2016 et 2021, 0,0048 et 0,0027), résultat net et BPA
+  de signes opposés (Dominari 2011), Centerspace 2021 (224).
+
+D'où trois resserrements, chacun pour une cause lue :
+
+| garde | pourquoi |
+|---|---|
+| témoin seulement si résultat net et BPA ont le même signe | Dominari 2011 |
+| témoin seulement si \|BPA\| ≥ 0,10 (arrondi ≤ 5 %) | Zion Oil, Fannie Mae |
+| corriger seulement un rapport à moins de 0,25 décade d'une puissance de 1 000 (ou un zéro) ; les autres hors d'échelle sont **nommés** (`not_judged`), servis tels quels | regroupements, Centerspace |
+
+**Résultat final** : 730 points remplacés chez 495 émetteurs (646 à moins de
+0,05 décade de la puissance de 1 000), 1 712 retirés chez 880 émetteurs (aucun
+dépôt antérieur à l'échelle ; 270 sont des zéros), 341 nommés sans être touchés.
+Le panel de D72-0 reste exactement à **5 remplacés, 0 retiré**.
+
+**Ce qui reste douteux** : quelques retraits du côté « mille fois trop grand »
+sont des regroupements d'un facteur voisin de 1 000 (Dryships 2014 à 754, The
+Container Store 2013 à 696). Les retraits récents (72 points de 2025, 9 de 2026)
+font perdre sa capitalisation à un émetteur qui dépose TOUJOURS ses actions en
+milliers (Dillard's) : elle était fausse d'un facteur 1 000, elle devient absente.

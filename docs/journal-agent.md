@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 20:36 UTC — pilote local (Opus) : D72-1 en PR #676
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:41 UTC, rafraîchi à 20:22. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.
+- **Fait** : un nombre d'actions redéposé en milliers cède la place au dernier dépôt antérieur juste, nommé dans `coverage.share_scale_check` ; panel D72-0 : 5 remplacés, 0 retiré. Cache v10.
+- **Mesuré** (archive SEC, 20 609 émetteurs) : la règle au facteur 100 seul retirait des actions justes (regroupements, BPA arrondis). Resserrée : erreur d'unité seulement, témoin de même signe, BPA ≥ 0,10. Final : 730 remplacés, 1 712 retirés, 341 nommés.
+- **À vérifier** : payload MCP après déploiement (`ticker_quality("MPWR")`, `ticker_valuation_bands("KEX")`).
+- **Suite** : D73 ; D54-1 lundi 30/11.
+
 ## 2026-11-28 19:45 UTC — pilote local (Sonnet) : F40 LIVRÉ, D72-0 mesuré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:28 UTC. Aucune PR ouverte, aucun ticket.

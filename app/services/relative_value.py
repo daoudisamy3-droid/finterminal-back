@@ -69,7 +69,10 @@ logger = logging.getLogger(__name__)
 # AUCUNE date de séance, contrairement à `portfolio:risk` et
 # `ticker:volatility*`, et le TTL vaut 24 h. Sans bump, tout ticker déjà chaud
 # aurait servi l'ancien prix pendant toute cette durée — la leçon #158 -> #159.
-RELATIVE_VALUATION_CACHE_VERSION = "v3"
+# `v4` : les fondamentaux lus passent en v10 (D72) : les bandes de `KEX`
+# avaient pour minimum un P/E de 0,038 (2019), et la dilution d'`AXGN` sortait
+# −99,9 % puis +111 316 %.
+RELATIVE_VALUATION_CACHE_VERSION = "v4"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -79,6 +82,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v3"
 # `v3` : même raison, portée aux ONZE émetteurs du bloc. `current_multiples`
 # borne désormais son prix, donc les quatre multiples de la cible, ceux de
 # chaque pair, les médianes et les primes en % changent tous.
+# Pas de bump pour D72 : un multiple courant lit le DERNIER exercice, et un
+# redépôt est toujours postérieur à l'exercice qu'il redépose.
 PEERS_CACHE_VERSION = "v3"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend

@@ -4,8 +4,8 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-28 16:30 UTC",
-      "reveil_precedent": "F38 inscrite livrée ; aide de quatre outils de lecture corrigée (D67).",
-      "reveil_prochain": "D68 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "reveil_precedent": "Détenteurs : une panne qui remonte n'est plus gardée une semaine (D68).",
+      "reveil_prochain": "D69 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -440,9 +440,11 @@
     { "ref": "F37", "type": "lot", "titre": "Front : le prochain détachement de dividende sur la fiche", "etat": "LIVRÉ", "pr": "front#179", "note": "La fiche montre le prochain détachement de dividende annoncé (EOG : 15 janvier 2027)." },
     { "ref": "F38", "type": "lot", "titre": "Front : une panne de lecture n'est pas « pas de dividende »", "etat": "LIVRÉ", "pr": "front#180", "note": "Si la lecture échoue, l'écran affirme que la société ne verse aucun dividende." },
     { "ref": "D67", "type": "dette", "titre": "Dividendes : l'aide de l'outil de lecture dit « vide » là où il y a une erreur", "etat": "LIVRÉ", "pr": "#666", "note": "L'aide des outils de lecture dit maintenant la différence entre une erreur et une réponse vide." },
-    { "ref": "D68", "type": "dette", "titre": "Détenteurs : une panne gardée en mémoire une semaine", "etat": "PRÊT", "pr": "—", "note": "Si la source tombe, la fiche pourrait montrer « aucun détenteur » pendant une semaine." }
+    { "ref": "D68", "type": "dette", "titre": "Détenteurs : une panne gardée en mémoire une semaine", "etat": "LIVRÉ", "pr": "#667", "note": "Une panne qui remonte n'est plus gardée en mémoire ; la panne discrète est notée à part (D69)." },
+    { "ref": "D69", "type": "dette", "titre": "Détenteurs : une panne discrète encore gardée une semaine", "etat": "PRÊT", "pr": "—", "note": "La bibliothèque de lecture cache certaines erreurs : le vide reste gardé une semaine." }
   ],
   "journal": [
+    { "date": "2026-11-28 16:30 UTC", "etape": "Détenteurs : une panne n'est plus retenue une semaine", "resultat": "D68 corrigée pour les erreurs qui remontent ; la panne discrète est inscrite (D69).", "suite": "D69 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 16:30 UTC", "etape": "L'aide des outils de lecture : erreur ou réponse vide", "resultat": "F38 livrée ; quatre aides corrigées ; une panne gardée une semaine repérée (D68).", "suite": "D68 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 16:00 UTC", "etape": "F38 : une panne de lecture n'est plus « pas de dividende »", "resultat": "F37 livrée ; F38 envoyée au front ; défaut D67 inscrit.", "suite": "Inscrire F38 après fusion, puis D67 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 15:05 UTC", "etape": "La file complétée : les dividendes sur la fiche action", "resultat": "Le détachement d'EOG du 15/01/2027 n'apparaît pas ; une panne s'affiche comme « pas de dividende ».", "suite": "F37 puis F38 ; D54-1 lundi 30/11." },

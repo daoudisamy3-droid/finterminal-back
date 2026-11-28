@@ -139,7 +139,10 @@ async def _fetch_yfinance_block(
     """Agrégat yfinance + top institutional + top mutualfund en parallèle.
 
     Robuste aux exceptions : champ par champ, jamais d'exception remontée.
+    `leg_failed` dit qu'au moins une jambe a levé : un vide de panne et un vide
+    répondu se ressemblent dans le payload, pas pour le cache.
     """
+    failed: list[str] = []
 
     async def _info_pct() -> float | None:
         try:
@@ -148,6 +151,7 @@ async def _fetch_yfinance_block(
             return _to_float(held) * 100.0 if held is not None else None
         except Exception as e:  # noqa: BLE001
             logger.info("holders yfinance info %s indispo : %s", symbol, e)
+            failed.append("info")
             return None
 
     async def _top_inst() -> list[dict[str, Any]]:
@@ -155,6 +159,7 @@ async def _fetch_yfinance_block(
             rows = await yfinance.get_institutional_holders(symbol)
         except Exception as e:  # noqa: BLE001
             logger.info("holders yfinance inst %s indispo : %s", symbol, e)
+            failed.append("inst")
             return []
         return _normalize_yf_holders(rows, TOP_INSTITUTIONAL_LIMIT)
 
@@ -163,6 +168,7 @@ async def _fetch_yfinance_block(
             rows = await yfinance.get_mutualfund_holders(symbol)
         except Exception as e:  # noqa: BLE001
             logger.info("holders yfinance mf %s indispo : %s", symbol, e)
+            failed.append("mf")
             return []
         return _normalize_yf_holders(rows, TOP_MUTUALFUND_LIMIT)
 
@@ -171,6 +177,7 @@ async def _fetch_yfinance_block(
         "institutional_ownership_pct": pct,
         "top_institutional": inst,
         "top_mutualfund": mf,
+        "leg_failed": bool(failed),
     }
 
 
@@ -302,7 +309,7 @@ async def get_holders(
     Stratégie :
     1. cache hit → renvoie avec `cached: True`
     2. lecture breadth 13F (Postgres) en parallèle du bloc yfinance
-    3. assemble, cache 7j, renvoie `cached: False`
+    3. assemble, cache 7j (sauf jambe yfinance en échec), renvoie `cached: False`
 
     Aucun appel SEC ici : la breadth est pré-calculée hors ligne, ce qui garde
     l'endpoint très en dessous du timeout de 20 s du front.
@@ -327,7 +334,11 @@ async def get_holders(
         symbol, breadth, yf_block, us_covered=is_us_ticker(symbol)
     )
 
-    await cache.set(cache_key, payload, CACHE_TTL["holders"])
+    # Mesuré (`scripts/measure_holders_panne_cache.py`) : une jambe en échec
+    # était gardée 604 800 s et relue comme « aucun détenteur ». Servie, pas
+    # gardée ; les jambes qui ont répondu ont leur propre cache.
+    if not yf_block["leg_failed"]:
+        await cache.set(cache_key, payload, CACHE_TTL["holders"])
     logger.info(
         "holders %s résolu via %s (as_of=%s, verdict=%s, top_inst=%d, top_mf=%d)",
         symbol,

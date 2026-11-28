@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 05:55 UTC — pilote local (Sonnet) : D61, le taux du jour était une ouverture
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:50 UTC. Aucune PR ouverte, aucun ticket ; aucune ligne `PRÊT`, « Reste à faire » sans feuille nouvelle.
+- **Trouvé** : `portfolio_fx_eurusd` à 1,097213 contre 1,093853 dans la synthèse ; la « clôture » de barre `EURUSD=X` est l'ouverture (`docs/phase0/fx-courant.md`).
+- **Fait** : `#646` — la route lit le relevé de la synthèse, avec source et heure. À relire au MCP après déploiement.
+- **Suite** : F30 (`PRÊT` après déploiement), D62-0 (change historique, `PRÊT`) ; D54-1 lundi 30/11 ; `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 05:42 UTC — pilote local (Sonnet) : R47-2 inscrite LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:38 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#171` fusionnée à 05:33 UTC, déployée à 05:34.

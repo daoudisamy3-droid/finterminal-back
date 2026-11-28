@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 05:42 UTC",
-      "reveil_precedent": "R47-2 livrée : le volume des chapitres du rapport annuel est en ligne.",
-      "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 05:55 UTC",
+      "reveil_precedent": "D61 : le taux euro/dollar du jour est maintenant le dernier cours, daté.",
+      "reveil_prochain": "F30, puis D62-0 ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 304 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 330 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 331 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -419,9 +419,13 @@
     { "ref": "D59", "type": "dette", "titre": "La page Marchés affiche des variations fausses et des cours de la veille", "etat": "LIVRÉ", "pr": "#638", "note": "Cours et variation du jour officiels, avec la date de la séance : le Brent passe de -3,98 % (faux) à +0,22 %, le DAX à la clôture de vendredi. Vérifié sur les 32 lignes de la page." },
     { "ref": "D60", "type": "dette", "titre": "La carte des liens avec les marchés gardait les anciens chiffres faux", "etat": "LIVRÉ", "pr": "#639", "note": "Elle affiche maintenant les mêmes cours et variations que la page Marchés (6 lignes sur 8 différaient)." },
     { "ref": "F28", "type": "lot", "titre": "Front : dire de quelle séance date chaque cours des pages Marchés", "etat": "LIVRÉ", "pr": "front#169", "note": "Chaque cours des pages Marchés dit sa séance ; une variation absente s'écrit « — » avec sa raison, sans flèche." },
-    { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "LIVRÉ", "pr": "front#170", "note": "Les sept écarts à la moyenne 5 ans s'affichent à la place des tirets." }
+    { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "LIVRÉ", "pr": "front#170", "note": "Les sept écarts à la moyenne 5 ans s'affichent à la place des tirets." },
+    { "ref": "D61", "type": "dette", "titre": "Le taux euro/dollar du jour était celui du début de journée", "etat": "LIVRÉ", "pr": "#646", "note": "Le taux proposé à la saisie est le même que celui qui valorise le portefeuille." },
+    { "ref": "D62-0", "type": "dette", "titre": "Mesurer le taux de change utilisé pour l'historique du portefeuille", "etat": "PRÊT", "pr": "", "note": "L'historique lit aussi le cours de début de journée : mesurer l'effet avant de changer." },
+    { "ref": "F30", "type": "lot", "titre": "Front : dire la source et l'heure du taux euro/dollar", "etat": "PRÊT", "pr": "", "note": "La carte dit encore que la date n'est pas servie." }
   ],
   "journal": [
+    { "date": "2026-11-28 05:55 UTC", "etape": "D61 : le taux euro/dollar du jour", "resultat": "Il datait du début de journée (0,3 % d'écart vendredi) ; corrigé.", "suite": "F30 : afficher son heure ; D62-0 : mesurer le change de l'historique." },
     { "date": "2026-11-28 05:42 UTC", "etape": "R47-2 : les chapitres du rapport annuel à l'écran", "resultat": "Livrée (front#171) et en ligne ; chiffres d'EOG identiques à la production. Plus aucune ligne prête.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:55 UTC", "etape": "Aucune ligne prête : état de la production relu", "resultat": "Seul échec du matin : la liste ONU des colonies, toujours refusée, cas déjà tranché. Aucun défaut neuf.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 04:45 UTC", "etape": "Aucune ligne prête : contrôle de la page Macro et des calendriers", "resultat": "Stocks de gaz, positions des fonds, banque centrale américaine, trafic maritime, séances, calendriers relus : aucun défaut établi.", "suite": "D54-1 lundi pendant la séance de Francfort." },

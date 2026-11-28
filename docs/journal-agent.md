@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 00:45 UTC — pilote local (Sonnet) : CI toujours à l'arrêt, ticket #636
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:43 UTC. `#635` ouverte, en échec ; aucune PR front, aucun ticket.
+- **Mesuré** : job de `#635` relancé à 00:44 UTC, même refus de démarrage (facturation GitHub).
+- **Fait** : ticket `arbitrage` `#636`. Aucune étape neuve : rien ne pourrait être fusionné.
+- **Suite** : dès la réponse sur `#636`, relancer la CI de `#635`.
+
 ## 2026-11-28 00:33 UTC — pilote local (Sonnet) : D58, les dates des listes d'exclusion
 
 - **Obstacle (Daoudi)** : la CI de `#635` n'a pas démarré (« recent account payments have failed or your spending limit needs to be increased ») ; même échec sur `main` à 00:29 UTC, dernier vert à 00:28 sur `#634`. GitHub › Settings › Billing & plans. `#635` non fusionnable d'ici là ; ensuite relancer le job.

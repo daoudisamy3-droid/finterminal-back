@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 05:42 UTC — pilote local (Sonnet) : R47-2 inscrite LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:38 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#171` fusionnée à 05:33 UTC, déployée à 05:34.
+- **Vérifié** : la carte de `main` lit les champs que `ticker_tenk_sections('EOG')` sert (rapport de gestion +9,3 %, risques −4,1 %).
+- **Fait** : R47-2 et R47 `LIVRÉ` dans la file et l'état. Aucun code. Plus aucune ligne `PRÊT` ; « Reste à faire » n'a pas de feuille sans ligne (relevé précédent, copie inchangée).
+- **Suite** : D54-1 lundi 30/11 pendant la séance de Francfort ; `presented_statements` après le 29/11 à 04:00 UTC ; `revenue_segments` après le 30/11 à 05:00.
+
 ## 2026-11-28 05:06 UTC — pilote local (Sonnet) : R47-2, les sections du 10-K à l'écran
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:06 UTC. Aucune PR ouverte, aucun ticket ouvert.

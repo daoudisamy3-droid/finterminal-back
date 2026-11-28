@@ -726,7 +726,8 @@ def register(server: FastMCP) -> None:
         marché du titre ; `index_selection` dit lequel a tranché
         (`portfolio_mapping`, `market_rule`). Sans règle, `index_ref: null`.
         Les matières premières viennent de la liste manuelle seule — jamais un
-        rapprochement deviné.
+        rapprochement deviné. Cours et variation sont ceux de `markets_indices`
+        et `markets_commodities` (`price_date`, `change_unavailable_reason`).
         """
         return await relay_get("/api/v1/portfolio/macro-context")
 

@@ -1400,56 +1400,6 @@ class YFinanceService:
             _fetch,
         )
 
-    def _sync_fetch_market_quote(self, yahoo_ticker: str) -> dict[str, Any] | None:
-        """Fetch synchrone (history 5j + fast_info) pour indices/forex/commodities."""
-        ticker = yf.Ticker(yahoo_ticker, session=self.session)
-        df = ticker.history(period="5d")
-        if df is None or df.empty:
-            return None
-        closes = df["Close"].dropna()
-        if len(closes) == 0:
-            return None
-        last = float(closes.iloc[-1])
-        prev = float(closes.iloc[-2]) if len(closes) >= 2 else last
-        currency: str | None = None
-        try:
-            fi = ticker.fast_info
-            if hasattr(fi, "currency"):
-                currency = getattr(fi, "currency", None)
-            elif hasattr(fi, "get"):
-                currency = fi.get("currency")
-        except Exception:
-            currency = None
-        return {"price": last, "prev_close": prev, "currency": currency}
-
-    async def get_yahoo_quote(self, yahoo_ticker: str) -> dict[str, Any] | None:
-        """Quote normalisée pour un ticker Yahoo (indice/forex/commodity).
-
-        Format : {symbol, name, price, change, percent_change, currency}.
-        None si yfinance n'a pas de données.
-        """
-        try:
-            raw = await asyncio.to_thread(
-                self._sync_fetch_market_quote, yahoo_ticker
-            )
-        except Exception as e:  # noqa: BLE001
-            logger.warning("yfinance market %s failed: %s", yahoo_ticker, e)
-            return None
-        if raw is None:
-            return None
-        change = raw["price"] - raw["prev_close"]
-        pct = (
-            (change / raw["prev_close"] * 100.0) if raw["prev_close"] else None
-        )
-        return {
-            "symbol": yahoo_ticker,
-            "name": yahoo_ticker,
-            "price": raw["price"],
-            "change": change,
-            "percent_change": pct,
-            "currency": raw["currency"],
-        }
-
     def _sync_fetch_market_history(
         self, yahoo_ticker: str
     ) -> dict[str, Any] | None:

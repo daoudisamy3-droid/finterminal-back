@@ -1,0 +1,24 @@
+{
+ "lu_le": "2026-11-28, vers 02:33 UTC, apres le deploiement de #638 (4c10cbd)",
+ "source": "outils MCP portfolio_macro_context, markets_indices, markets_commodities (champs recopies, cours arrondis a 4 decimales)",
+ "macro_context": {
+  "^FTSE": {"price": 10609.2998, "percent_change": 1.7493},
+  "^GDAXI": {"price": 25215.5195, "percent_change": 2.0783},
+  "^GSPC": {"price": 7297.4902, "percent_change": 1.597},
+  "HG=F": {"price": 5.6005, "percent_change": 5.0258},
+  "GC=F": {"price": 3668.5, "percent_change": 3.753},
+  "CL=F": {"price": 83.08, "percent_change": -0.717},
+  "BZ=F": {"price": 90.84, "percent_change": -3.9848},
+  "NG=F": {"price": 3.491, "percent_change": 6.7911}
+ },
+ "marches": {
+  "^FTSE": {"price": 10698.81, "percent_change": 0.8437, "price_date": "2026-11-27"},
+  "^GDAXI": {"price": 25441.24, "percent_change": 0.8952, "price_date": "2026-11-27"},
+  "^GSPC": {"price": 7297.49, "percent_change": 1.597, "price_date": "2026-11-27"},
+  "HG=F": {"price": 5.6005, "percent_change": 3.3017, "price_date": "2026-11-27"},
+  "GC=F": {"price": 3668.5, "percent_change": 2.9148, "price_date": "2026-11-27"},
+  "CL=F": {"price": 83.08, "percent_change": -0.717, "price_date": "2026-11-27"},
+  "BZ=F": {"price": 90.84, "percent_change": 0.2207, "price_date": "2026-11-27"},
+  "NG=F": {"price": 3.491, "percent_change": -4.5653, "price_date": "2026-11-27"}
+ }
+}

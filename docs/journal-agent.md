@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 03:00 UTC — pilote local (Sonnet) : D60, la carte des liens avec les marchés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 UTC. Aucun ticket ouvert, aucune PR front ; `#637` fermée (doublon de `#638`).
+- **Vérifié** : `#638` servi (Brent +0,22 %, DAX au 27, `price_date` présent).
+- **Mesuré** : `portfolio_macro_context` contredit les pages Marchés sur 6 symboles sur 8.
+- **Livré** : `#639`, la carte lit la même cotation.
+- **Suite** : relire `portfolio_macro_context` au MCP après fusion ; F28 (inscrite `PRÊT`) ; D54-1 lundi.
+
 ## 2026-11-28 02:40 UTC — pilote local (Opus) : D59, la page Marchés corrigée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:05 UTC. `#637` (D59 inscrite) verte, à fusionner par le pilote ; aucun ticket ouvert, aucune PR front.

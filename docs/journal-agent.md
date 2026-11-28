@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 16:30 UTC — pilote local (Sonnet) : D68 en PR #667
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:18 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : `#667` — une jambe Yahoo des détenteurs qui lève est servie, plus gardée en cache.
+- **Mesuré** (hors réseau) : panne gardée 604 800 s avant, rien après ; erreur HTTP avalée par `yfinance`, inchangée.
+- **Production** (MCP) : EOG, TTAN, TMDX, AIXA.DE servent des détenteurs ; pas de changement de clé.
+- **Suite** : D69 `PRÊT` ; D54-1 lundi 30/11 ; compléter la file ensuite.
+
 ## 2026-11-28 16:30 UTC — pilote local (Sonnet) : D67 en PR, F38 inscrite LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:06 UTC. Aucune PR ouverte, aucun ticket ; `front#180` fusionnée à 16:01.

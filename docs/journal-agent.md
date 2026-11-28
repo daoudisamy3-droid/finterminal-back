@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 04:45 UTC — pilote local (Sonnet) : aucune ligne PRÊT, macro et calendriers contrôlés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:43 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert ; aucune ligne `PRÊT`.
+- **Contrôlé au MCP** : `energy_gas_storage`, `cftc_positioning`, `macro_fed_holdings`, `macro_primary_dealers`, `macro_calendar`, `macro_fomc_meetings`, `macro_chokepoints`, `macro_port_traffic` (Dampier), `markets_sessions`, `markets_splits_calendar` (7 j) : aucun défaut établi. Aucun code.
+- **File** : inchangée.
+- **Suite** : D54-1 lundi 30/11 pendant la séance de Francfort ; relire `presented_statements` après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 04:35 UTC — pilote local (Sonnet) : F29 inscrite LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:30 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#170` fusionnée à 04:25 UTC, déployée à 04:27.

@@ -136,6 +136,12 @@ def register(server: FastMCP) -> None:
         sont jamais stockés : ils sont recalculés depuis ces transactions, au
         prix moyen pondéré, frais inclus dans le coût.
 
+        `fx_rate_source` dit d'où vient le change enregistré : `auto_bce`
+        (fixing BCE du jour), `auto_cours` (cours courant, saisie du jour avant
+        publication), `manual` (fourni à la saisie), `auto` (lignes écrites
+        avant, cours Yahoo de la barre du jour). Un taux enregistré n'est pas
+        récrit.
+
         Lecture seule. Créer, modifier ou supprimer une transaction est hors
         périmètre du MCP — c'est la seule table non reconstructible du dépôt,
         sans migration ni sauvegarde automatique.

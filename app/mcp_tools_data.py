@@ -486,9 +486,19 @@ def register(server: FastMCP) -> None:
         statuts sont descriptifs : `below_target` dit où se situe un mois, pas ce
         qu'il aurait fallu faire.
 
-        SEULS LES VERSEMENTS (`DEPOSIT`) entrent. Un achat mesure ce qu'on
-        investit, un versement ce qu'on apporte : ne pas confondre cette série
-        avec les flux d'achat de `portfolio_transactions`.
+        LA CIBLE NE LIT QUE LES VERSEMENTS (`DEPOSIT`) : `deposited_eur`,
+        `gap_eur` et `status`. Un achat mesure ce qu'on investit, un versement ce
+        qu'on apporte : ne pas confondre cette série avec les flux d'achat de
+        `portfolio_transactions`.
+
+        À CÔTÉ, les retraits (`WITHDRAWAL`) : `withdrawn_eur`, leur détail dans
+        `withdrawals`, et `net_eur`, l'apport net (versé moins retiré), qui peut
+        être négatif et qu'aucun statut ne juge. Les deux jambes d'un change
+        (`FX_CONVERSION_*`) n'entrent d'aucun côté ; un change encore saisi comme
+        retrait puis versement gonfle les deux colonnes, et rien ici ne devine
+        les paires. `null` quand un taux manque, `0` quand il n'y a rien eu.
+        `coverage.withdrawals_before_first_month` compte les retraits antérieurs
+        à la série, qui n'y figurent pas.
 
         LA SÉRIE COMMENCE AU PREMIER DÉPÔT, jamais avant, et `coverage` dit
         pourquoi AVEC sa preuve chiffrée : `purchases_before_first_deposit`
@@ -507,7 +517,7 @@ def register(server: FastMCP) -> None:
         `target.max_eur` est `null`, la cible n'a qu'une borne basse et
         `above_target` est inatteignable par construction.
 
-        CHANGE : chaque versement est converti au taux de SON jour
+        CHANGE : chaque versement ou retrait est converti au taux de SON jour
         (`fx_rate_to_eur`), jamais au spot d'aujourd'hui. Le détail par versement
         est servi dans `deposits` pour que le total du mois soit vérifiable — un
         mois peut agréger plusieurs taux.

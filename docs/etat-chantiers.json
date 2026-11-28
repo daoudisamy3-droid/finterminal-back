@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 10:50 UTC",
-      "reveil_precedent": "Ta réponse au #654 appliquée : un change a son propre type d'opération (D65-2a), le solde ne bouge pas.",
-      "reveil_prochain": "F33 (saisir un change à l'écran) dès D65-2a en ligne, puis D65-1 ; D54-1 lundi.",
+      "mis_a_jour": "2026-11-28 12:20 UTC",
+      "reveil_precedent": "D65-1 : les retraits du mois et le net sont calculés à côté des versements ; F33 notée livrée.",
+      "reveil_prochain": "F32 (les afficher) dès D65-1 en ligne ; D54-1 lundi 30/11.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 306 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 307 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 334 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -428,13 +428,14 @@
     { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "LIVRÉ", "pr": "front#173", "note": "La liste des opérations dit : BCE, cours du moment ou saisi." },
     { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "LIVRÉ", "pr": "#652", "note": "La ligne est signalée ; un remplacement est annulé plutôt que d'effacer." },
     { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "LIVRÉ", "pr": "#653", "note": "La ligne est signalée avec sa devise ; un remplacement est annulé." },
-    { "ref": "D65-1", "type": "dette", "titre": "Versements du mois : l'apport net à côté", "etat": "PRÊT", "pr": "—", "note": "Versements moins vrais retraits ; un change n'y entre plus. À prendre après D65-2a." },
-    { "ref": "F32", "type": "lot", "titre": "Front : afficher les retraits à côté des versements", "etat": "BLOQUÉ", "pr": "—", "note": "Attend que D65-1 soit en ligne." },
+    { "ref": "D65-1", "type": "dette", "titre": "Versements du mois : l'apport net à côté", "etat": "LIVRÉ", "pr": "#658", "note": "Chaque mois montre versé, retiré et le net ; la cible reste jugée sur les versements." },
+    { "ref": "F32", "type": "lot", "titre": "Front : afficher les retraits à côté des versements", "etat": "PRÊT", "pr": "—", "note": "Après la mise en service de D65-1." },
     { "ref": "D65-2", "type": "dette", "titre": "Juger la cible mensuelle sur les versements moins les retraits ?", "etat": "LIVRÉ", "pr": "—", "note": "Tranché par toi au #654 : un type « change » à part, et un apport net séparé." },
     { "ref": "D65-2a", "type": "dette", "titre": "Un change a son propre type d'opération", "etat": "LIVRÉ", "pr": "#656", "note": "Sortie et entrée de change : le solde ne bouge pas, les versements de mars passent de 225 € à 153 € une fois la paire requalifiée." },
-    { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "BLOQUÉ", "pr": "—", "note": "Attend D65-2a en ligne ; c'est ce qui te permettra de requalifier tes anciens changes." }
+    { "ref": "F33", "type": "lot", "titre": "Front : saisir et modifier une opération de change", "etat": "LIVRÉ", "pr": "front#174", "note": "Tu peux saisir un change, et requalifier tes anciens retraits et versements." }
   ],
   "journal": [
+    { "date": "2026-11-28 12:20 UTC", "etape": "D65-1 : l'apport net du mois", "resultat": "En mars : 225,08 € versés, 84,78 € retirés, 140,30 € de net. Ta cible reste jugée sur les versements.", "suite": "F32 : l'afficher dans le portefeuille." },
     { "date": "2026-11-28 10:50 UTC", "etape": "D65-2a : un change a son propre type", "resultat": "Sortie et entrée de change acceptées ; le solde reste à 130,00 € et 0,01 $, les versements les écartent.", "suite": "F33 : les proposer à l'écran, pour que tu requalifies tes changes." },
     { "date": "2026-11-28 10:05 UTC", "etape": "La file complétée : tes versements du mois", "resultat": "Un change en dollars y compte deux fois ; correction inscrite et question posée (#654).", "suite": "D65-1 ; D54-1 lundi." },
     { "date": "2026-11-28 10:00 UTC", "etape": "D64 : l'import et les autres devises", "resultat": "Une opération en livres ou autre devise est signalée au lieu d'être comptée au taux du dollar.", "suite": "Compléter la file ; D54-1 lundi." },

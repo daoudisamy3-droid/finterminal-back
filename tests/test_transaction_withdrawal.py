@@ -561,7 +561,12 @@ def test_the_dca_cadence_is_unchanged_by_a_withdrawal() -> None:
 
     base = compute_dca(transactions(), target, today)
     with_w = compute_dca(book_with_withdrawals(), target, today)
-    assert with_w == base
+    # D65-1 (`#654`) : les retraits sont désormais SERVIS à côté. Ce qui reste
+    # gardé, c'est la cadence : versé, écart et statut ne les lisent pas.
+    cadence = ("month", "deposited_eur", "gap_eur", "status", "deposits")
+    assert [[m[k] for k in cadence] for m in with_w["months"]] == [
+        [m[k] for k in cadence] for m in base["months"]
+    ]
 
     july = next(m for m in with_w["months"] if m["month"] == "2026-07")
     assert round(july["deposited_eur"], 2) == 18.72

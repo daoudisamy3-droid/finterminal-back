@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 23:10 UTC — pilote local (Sonnet) : file complétée, D75
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:58 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.
+- **Trouvé** (MCP) : la comparaison au secteur de `TTAN`, `CRWD`, `NVDA` demande à la SEC le cadre `CY2026` (143 sociétés, `n` 1 sur les actions) au lieu de `CY2025` (4 174 pour `EOG`). Cause lue sur `companyfacts.zip` : D75, `PRÊT`.
+- **Relu sans défaut établi** : indices, matières premières, changes, positions CFTC, GDPNow, fiches `NVO` et `CRWD`, portefeuille, watchlist.
+- **Suite** : D75 ; D54-1 lundi 30/11 pendant la séance de Francfort ; R34-2 si `presented_statements` est écrit après le 29/11 à 04:00 UTC.
+
 ## 2026-11-28 22:55 UTC — pilote local (Sonnet) : les deux passages manqués du 27
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:38 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.

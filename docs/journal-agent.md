@@ -1,5 +1,52 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 01:41 UTC — pilote local (Sonnet) : GitHub relance les vérifications
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 01:41 UTC : il a démarré (étapes en cours), après les refus de facturation des réveils précédents.
+- **Suite** : `#635` à fusionner si la vérification de ce commit est verte ; puis D54-1 lundi pendant la séance de Francfort.
+
+## 2026-11-28 01:30 UTC — pilote local (Sonnet) : CI toujours refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:29 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 01:29 UTC, refusé en 3 s (même annotation de facturation). Rien de fusionné, aucune étape neuve.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`. D54-1 lundi pendant la séance de Francfort.
+
+## 2026-11-28 01:18 UTC — pilote local (Sonnet) : CI toujours refusée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:17 UTC. `#636` sans réponse ; aucune PR front.
+- **Mesuré** : job de `#635` relancé à 01:18 UTC, refusé en 2 s (même annotation de facturation). `tests/test_exclusions.py` en local : 41 passés. Rien de fusionné, aucune étape neuve.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`. Relancer avant n'apporte rien.
+
+## 2026-11-28 01:07 UTC — pilote local (Sonnet) : même blocage de facturation
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:06 UTC. `#636` sans réponse ; aucune PR front.
+- **Mesuré** : job de `#635` relancé à 01:06 UTC, mis en file puis refusé en 2 s, même annotation de facturation. Rien de fusionné, aucune étape neuve.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`.
+
+## 2026-11-28 00:56 UTC — pilote local (Sonnet) : facturation GitHub toujours en cause
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:55 UTC. `#636` sans réponse ; aucune PR front ; aucune ligne `PRÊT`.
+- **Mesuré** : job de `#635` relancé à 00:55 UTC, même annotation de facturation. Rien de fusionné.
+- **Suite** : après réponse sur `#636`, relancer la CI de `#635`.
+
+## 2026-11-28 00:45 UTC — pilote local (Sonnet) : CI toujours à l'arrêt, ticket #636
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:43 UTC. `#635` ouverte, en échec ; aucune PR front, aucun ticket.
+- **Mesuré** : job de `#635` relancé à 00:44 UTC, même refus de démarrage (facturation GitHub).
+- **Fait** : ticket `arbitrage` `#636`. Aucune étape neuve : rien ne pourrait être fusionné.
+- **Suite** : dès la réponse sur `#636`, relancer la CI de `#635`.
+
+## 2026-11-28 00:33 UTC — pilote local (Sonnet) : D58, les dates des listes d'exclusion
+
+- **Obstacle (Daoudi)** : la CI de `#635` n'a pas démarré (« recent account payments have failed or your spending limit needs to be increased ») ; même échec sur `main` à 00:29 UTC, dernier vert à 00:28 sur `#634`. GitHub › Settings › Billing & plans. `#635` non fusionnable d'ici là ; ensuite relancer le job.
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:30 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.
+- **Trouvé** : `exclusions_sources` servait « quatre sources sur sept ne datent pas leur fichier » (et la notice : leur `list_date` est `null`) à côté de sept dates renseignées ; seul KLP a `dates_its_file: false`, daté par le nom de son fichier.
+- **PR** : texte servi, notice MCP, commentaire et document corrigés, test d'abord ; aucun comportement ne change.
+- **Contrôlé sans défaut établi** : `health`, `fund_book`, `fund_scorecard`, `ticker_dcf` EOG, `ticker_relative_valuation` TMDX.
+- **Suite** : D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 00:30 UTC — pilote local (Sonnet) : aucune ligne PRÊT, fiches action contrôlées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:19 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

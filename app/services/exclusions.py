@@ -417,10 +417,11 @@ def build_sources_payload(
         "refused": [{"source": k, "reason": v} for k, v in sorted(REFUSED_SOURCES.items())],
         "convention": {
             "two_date_regimes": (
-                "`list_date` est la date que la SOURCE publie ; `snapshot_date` est le "
-                "jour de notre lecture. Quatre sources sur sept ne datent pas leur "
-                "fichier, donc confondre les deux ferait passer notre fraîcheur pour "
-                "la leur"
+                "`list_date` est la date que la SOURCE publie (dans son document, dans "
+                "le nom du fichier ou dans l'en-tête de son serveur) ; `snapshot_date` "
+                "est le jour de notre lecture. Sans date de la source, `list_date` est "
+                "`null` : notre fraîcheur n'est jamais servie à sa place. "
+                "`dates_its_file: false` écarte seulement l'en-tête du serveur"
             ),
             "no_page_is_read_as_data": (
                 "le socle ne lit que des fichiers ; la seule page lue l'est pour "

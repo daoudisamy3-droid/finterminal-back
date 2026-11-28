@@ -427,7 +427,7 @@
     { "ref": "D62-2", "type": "dette", "titre": "Saisie d'une opération passée : le taux officiel du jour", "etat": "LIVRÉ", "pr": "#650", "note": "Le taux officiel de la Banque centrale européenne ; un taux déjà saisi ne change plus." },
     { "ref": "F31", "type": "lot", "titre": "Front : dire d'où vient le taux de chaque opération", "etat": "LIVRÉ", "pr": "front#173", "note": "La liste des opérations dit : BCE, cours du moment ou saisi." },
     { "ref": "D63", "type": "dette", "titre": "Import d'un fichier : une opération en dollars sans taux", "etat": "LIVRÉ", "pr": "#652", "note": "La ligne est signalée ; un remplacement est annulé plutôt que d'effacer." },
-    { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "LIVRÉ", "pr": "", "note": "La ligne est signalée avec sa devise ; un remplacement est annulé." }
+    { "ref": "D64", "type": "dette", "titre": "Import d'un fichier : une devise autre que euro ou dollar", "etat": "LIVRÉ", "pr": "#653", "note": "La ligne est signalée avec sa devise ; un remplacement est annulé." }
   ],
   "journal": [
     { "date": "2026-11-28 10:00 UTC", "etape": "D64 : l'import et les autres devises", "resultat": "Une opération en livres ou autre devise est signalée au lieu d'être comptée au taux du dollar.", "suite": "Compléter la file ; D54-1 lundi." },

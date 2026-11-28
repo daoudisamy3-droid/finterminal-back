@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 20:36 UTC",
-      "reveil_precedent": "Le nombre d'actions mille fois trop petit est corrigé (MPWR, KEX, AXGN) ; PR #676 prête.",
-      "reveil_prochain": "D73 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 21:15 UTC",
+      "reveil_precedent": "Le bilan 2025 de Monolithic Power est celui de décembre, plus celui de mars ; PR #677 prête.",
+      "reveil_prochain": "D74 ; D54-1 lundi 30/11, pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 315 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 341 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -448,10 +448,11 @@
     { "ref": "F40", "type": "lot", "titre": "Front : un multiple de valorisation négatif affiché sur TTAN", "etat": "LIVRÉ", "pr": "front#182", "note": "Sur TTAN, plus de multiple négatif : un tiret et la raison, le bénéfice d'exploitation est négatif." },
     { "ref": "D72-0", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : le mesurer", "etat": "LIVRÉ", "pr": "—", "note": "Trois sociétés sur 21 touchées ; un rapport annuel plus récent a recopié l'ancien chiffre en milliers." },
     { "ref": "D72-1", "type": "dette", "titre": "Nombre d'actions mille fois trop petit : reprendre le chiffre juste", "etat": "LIVRÉ", "pr": "#676", "note": "Le chiffre juste d'un rapport antérieur est repris (MPWR, KEX, AXGN) ; sur toute la base SEC, 730 chiffres corrigés et 1 712 retirés faute de chiffre juste." },
-    { "ref": "D73", "type": "dette", "titre": "Monolithic Power : l'année 2025 valorisée au cours de mars", "etat": "PRÊT", "pr": "—", "note": "La date de fin d'année semble fausse ; à vérifier dans les comptes avant de corriger." },
+    { "ref": "D73", "type": "dette", "titre": "Monolithic Power : l'année 2025 valorisée au cours de mars", "etat": "LIVRÉ", "pr": "#677", "note": "Le rapport annuel contenait aussi les bilans trimestriels, et celui de mars l'emportait ; c'est maintenant celui de fin d'année. Sur toute la base SEC, 2 919 sociétés concernées." },
     { "ref": "D74", "type": "dette", "titre": "Calendrier des divisions d'actions : un rapport affiché à zéro", "etat": "PRÊT", "pr": "—", "note": "Les regroupements très forts sont arrondis à zéro." }
   ],
   "journal": [
+    { "date": "2026-11-28 21:15 UTC", "etape": "Monolithic Power : bilan 2025 de mars pris pour celui de décembre", "resultat": "Corrigé : le bilan servi est celui de fin d'exercice ; 2 919 sociétés concernées sur la base SEC.", "suite": "D74 (rapport de regroupement à zéro) ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 20:36 UTC", "etape": "Nombre d'actions mille fois trop petit : le chiffre juste repris", "resultat": "Corrigé sur MPWR, KEX, AXGN ; sur toute la base SEC, 730 chiffres corrigés, 1 712 retirés.", "suite": "D73 (alternance : pas de ligne front prête) ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 19:45 UTC", "etape": "Nombre d'actions mille fois trop petit : mesuré sur 21 valeurs", "resultat": "Trois sociétés touchées ; le chiffre juste existe dans un rapport antérieur.", "suite": "D72-1 ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 19:05 UTC", "etape": "La file complétée : des valorisations fausses sur Kirby et Monolithic Power", "resultat": "Un nombre d'actions mille fois trop petit sur certaines années ; cinq étapes inscrites.", "suite": "F40, puis D72-0 ; D54-1 lundi 30/11." },

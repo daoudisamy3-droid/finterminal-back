@@ -670,10 +670,14 @@ def test_v5_leaves_the_thirty_v4_series_unchanged():
         full = xbrl_facts.extract_fundamentals(facts)
         taxonomy, currency = xbrl_facts.profile(facts)
         order = xbrl_facts.taxonomy_order(taxonomy)
+        # Dette D73 : les instants se filtrent sur les clôtures de l'émetteur,
+        # lues sur TOUS ses faits ; un concept seul les reçoit donc d'en haut
+        # (sans elles, TM 2019 reprend son bilan d'ouverture du 2019-04-01).
+        closings = xbrl_facts.fiscal_year_ends(facts)
         for name, concept in xbrl_facts.CONCEPTS.items():
             if name in NEW_CONCEPTS:
                 continue
-            alone, _ = xbrl_facts.build_concept(facts, concept, currency, order)
+            alone, _ = xbrl_facts.build_concept(facts, concept, currency, order, closings)
             # Dette D12 : la garde d'échelle retire du BPA les exercices
             # déposés en cents (RIO 2015-2017) et les NOMME. Seuls ceux-là
             # peuvent manquer, et un BPA retiré sans être nommé ferait rougir.

@@ -44,7 +44,9 @@ logger = logging.getLogger(__name__)
 # v4 : les fondamentaux lus passent en v10 (D72) : l'Altman Z 2012 de `MPWR`
 # prenait une capitalisation de 794 794 $, et le critère Piotroski « pas
 # d'émission » sortait −99,9 % puis +107 239 %. La clé de 24 h l'aurait gardé.
-QUALITY_CACHE_VERSION = "v4"
+# v5 : les fondamentaux lus passent en v11 (D73) : le bilan 2025 de `MPWR`
+# était celui du 31/03/2025, et sa capitalisation prise au cours de ce jour.
+QUALITY_CACHE_VERSION = "v5"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

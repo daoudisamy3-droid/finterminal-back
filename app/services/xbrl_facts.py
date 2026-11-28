@@ -584,6 +584,37 @@ def _is_annual_instant(row: dict[str, Any]) -> bool:
     return not row.get("start")
 
 
+def fiscal_year_ends(facts: dict[str, Any] | None) -> frozenset[str]:
+    """Clôtures de l'émetteur : la fin de chacun de ses faits de DURÉE annuelle
+    déposés dans un rapport annuel, toutes taxonomies supportées confondues.
+
+    Un 10-K peut porter des bilans trimestriels : mesuré sur `MPWR`, le 10-K
+    déposé le 2026-02-27 date quatre instants de 2025 (31/03, 30/06, 30/09,
+    31/12) sous le même dépôt, et le premier rencontré devenait le bilan de
+    l'exercice. Seule la fin d'un exercice dit quel instant en est la clôture
+    (`docs/phase0/fin-exercice.md`).
+    """
+    ends: set[str] = set()
+    all_facts = _facts_of(facts)
+    for taxonomy in SUPPORTED_TAXONOMIES:
+        for node in (all_facts.get(taxonomy) or {}).values():
+            for rows in ((node or {}).get("units") or {}).values():
+                for row in rows or ():
+                    if _is_annual_report(row) and _is_annual_duration(row):
+                        ends.add(str(row["end"]))
+    return frozenset(ends)
+
+
+def _off_closing(row: dict[str, Any], closings: frozenset[str] | None, years: set[str]) -> bool:
+    """Vrai si l'instant est daté hors clôture d'une année qui EN A une connue.
+    Une année sans clôture connue (exercice transitoire, comparatif ancien)
+    garde l'ancien choix."""
+    if not closings:
+        return False
+    end = str(row.get("end"))
+    return end not in closings and end[:4] in years
+
+
 def _year_of(row: dict[str, Any]) -> int | None:
     end = row.get("end")
     try:
@@ -799,10 +830,12 @@ class Skipped:
     unit: int = 0            # une autre unité (ex. `USD/shares` sous un montant)
     currency: int = 0        # la bonne nature, une autre devise
     currencies: set[str] | None = None
+    off_closing: int = 0     # un instant d'un rapport annuel daté hors clôture (D73)
 
     def add(self, other: Skipped) -> None:
         self.unit += other.unit
         self.currency += other.currency
+        self.off_closing += other.off_closing
         if other.currencies:
             self.currencies = (self.currencies or set()) | other.currencies
 
@@ -814,6 +847,7 @@ def series_for_tag(
     expected_unit: str | None,
     taxonomy: str = USGAAP,
     kind: str | None = None,
+    closings: frozenset[str] | None = None,
 ) -> tuple[dict[int, dict[str, Any]], Skipped]:
     """Série annuelle d'UN tag, dédupliquée par `filed` le plus récent.
 
@@ -827,11 +861,16 @@ def series_for_tag(
     premier est une traduction de commodité ou un changement de devise de
     présentation, le second une erreur de tag. Un écart silencieux serait une
     omission silencieuse, d'où les compteurs.
+
+    `closings` (`fiscal_year_ends`) écarte un instant daté hors clôture d'une
+    année qui en a une connue, compté dans `off_closing` ; sans lui, rien ne
+    change.
     """
     skipped = Skipped()
     node = tax_facts.get(tag)
     if not node:
         return {}, skipped
+    closing_years = {c[:4] for c in closings or ()}
 
     expected_currency = _currency_of_unit(expected_unit) if expected_unit else None
     if kind is None:
@@ -863,6 +902,9 @@ def series_for_tag(
             )
             if not keep:
                 continue
+            if period_type == INSTANT and _off_closing(row, closings, closing_years):
+                skipped.off_closing += 1
+                continue
             year = _year_of(row)
             value = _to_float(row.get("val"))
             filed = row.get("filed")
@@ -887,6 +929,7 @@ def build_concept(
     concept: Concept,
     currency: str | None,
     taxonomies: tuple[str, ...] = SUPPORTED_TAXONOMIES,
+    closings: frozenset[str] | None = None,
 ) -> tuple[list[dict[str, Any]], Skipped]:
     """Série d'un concept, coalescée par priorité sémantique.
 
@@ -906,7 +949,7 @@ def build_concept(
         for tag in concept.chain(taxonomy):
             rows, tag_skipped = series_for_tag(
                 tax_facts, tag, concept.period_type, expected_unit, taxonomy,
-                concept.kind,
+                concept.kind, closings,
             )
             skipped.add(tag_skipped)
             for year, row in rows.items():
@@ -1028,13 +1071,15 @@ def _share_witness(concepts: dict[str, Any]) -> dict[int, float]:
 
 
 def _earlier_filings(
-    facts: dict[str, Any] | None, point: dict[str, Any], unit: str, period_type: str
+    facts: dict[str, Any] | None, point: dict[str, Any], unit: str, period_type: str,
+    closings: frozenset[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Dépôts annuels du même tag et du même exercice, antérieurs à `point`,
     le plus récent d'abord — les filtres de `series_for_tag`, sans la
     déduplication."""
     node = (_facts_of(facts).get(point["taxonomy"]) or {}).get(point["tag_used"]) or {}
     keep = _is_annual_duration if period_type == DURATION else _is_annual_instant
+    closing_years = {c[:4] for c in closings or ()}
     out = []
     for row in (node.get("units") or {}).get(unit) or ():
         value = _to_float(row.get("val"))
@@ -1043,6 +1088,7 @@ def _earlier_filings(
             value is None or not filed or filed >= point["filed"]
             or not _is_annual_report(row) or not keep(row)
             or _year_of(row) != point["year"]
+            or (period_type == INSTANT and _off_closing(row, closings, closing_years))
         ):
             continue
         out.append({**point, "value": value, "end": row.get("end"),
@@ -1050,7 +1096,10 @@ def _earlier_filings(
     return sorted(out, key=lambda r: r["filed"], reverse=True)
 
 
-def _check_share_scale(facts: dict[str, Any] | None, concepts: dict[str, Any]) -> dict[str, Any]:
+def _check_share_scale(
+    facts: dict[str, Any] | None, concepts: dict[str, Any],
+    closings: frozenset[str] | None = None,
+) -> dict[str, Any]:
     """Remplace un nombre d'actions déposé dans la mauvaise unité (milliers,
     millions) par le dernier dépôt antérieur à l'échelle ; le retire s'il n'y
     en a aucun. Un écart hors d'échelle qui n'est pas une erreur d'unité est
@@ -1098,7 +1147,8 @@ def _check_share_scale(facts: dict[str, Any] | None, concepts: dict[str, Any]) -
                 kept.append(row)
                 continue
             good = next(
-                (c for c in _earlier_filings(facts, row, block["unit"], block["period_type"])
+                (c for c in _earlier_filings(
+                    facts, row, block["unit"], block["period_type"], closings)
                  if low <= abs(c["value"]) / w <= high),
                 None,
             )
@@ -1127,6 +1177,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """
     taxonomy, currency = profile(facts)
     order = taxonomy_order(taxonomy)
+    closings = fiscal_year_ends(facts)
 
     concepts: dict[str, Any] = {}
     missing: list[str] = []
@@ -1135,7 +1186,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     used: set[str] = set()
 
     for name, concept in CONCEPTS.items():
-        series, skipped = build_concept(facts, concept, currency, order)
+        series, skipped = build_concept(facts, concept, currency, order, closings)
         skipped_total.add(skipped)
         concepts[name] = {
             "unit": unit_for(concept.kind, currency),
@@ -1145,7 +1196,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     # Avant le décompte : un BPA retiré ne doit compter ni dans les années
     # couvertes ni dans `concepts_with_data`.
     scale_check = _check_per_share_scale(concepts)
-    share_check = _check_share_scale(facts, concepts)
+    share_check = _check_share_scale(facts, concepts, closings)
     for name, block in concepts.items():
         series = block["series"]
         if series:
@@ -1171,6 +1222,10 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "unit_mismatched": skipped_total.unit,
             "currency_mismatched": skipped_total.currency,
             "other_currencies": sorted(skipped_total.currencies or ()),
+            # D73 : instants de rapports annuels datés hors clôture, écartés
+            # (bilans trimestriels d'un 10-K). Des lignes déposées, pas des
+            # exercices perdus.
+            "instants_off_fiscal_year_end": skipped_total.off_closing,
             "per_share_scale_check": scale_check,
             "share_scale_check": share_check,
         },

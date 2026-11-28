@@ -496,6 +496,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         point est retiré (`removed`). Jamais multiplié. Sans témoin, rien
         n'est touché (`unchecked_years`, par concept).
 
+        UN POSTE DE BILAN EST CELUI DE LA CLÔTURE, JAMAIS D'UN TRIMESTRE.
+        Un rapport annuel porte parfois des bilans trimestriels ou d'ouverture
+        (`MPWR` : quatre bilans 2025 dans le 10-K du 2026-02-27 ; `TM` : une
+        ouverture au 2019-04-01). Un instant n'est servi que daté de la fin
+        d'un exercice de l'émetteur ; les autres sont comptés dans
+        `coverage.instants_off_fiscal_year_end`. Une année sans clôture connue
+        garde l'ancien choix.
+
         LA DEVISE DE COTATION N'EST PAS CELLE DES COMPTES, ET LE CHEMIN
         YFINANCE LE DIT. `currency_basis.relation` vaut `same`, `minor_unit`
         (MÊME devise dans une autre unité — GBp face à GBP : facteur 100, pas

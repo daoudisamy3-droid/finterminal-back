@@ -72,7 +72,9 @@ logger = logging.getLogger(__name__)
 # `v4` : les fondamentaux lus passent en v10 (D72) : les bandes de `KEX`
 # avaient pour minimum un P/E de 0,038 (2019), et la dilution d'`AXGN` sortait
 # −99,9 % puis +111 316 %.
-RELATIVE_VALUATION_CACHE_VERSION = "v4"
+# `v5` : les fondamentaux lus passent en v11 (D73) : l'exercice 2025 de `MPWR`
+# était daté du 31/03/2025 et valorisé au cours de ce jour (579,98 $).
+RELATIVE_VALUATION_CACHE_VERSION = "v5"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne

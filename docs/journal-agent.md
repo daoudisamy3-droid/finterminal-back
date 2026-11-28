@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 00:10 UTC — pilote local (Sonnet) : file toujours vide, rien à corriger
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:06 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert. Aucune ligne `PRÊT`.
+- **Contrôlé au MCP** : `health`, watchlist (colonnes, métriques, calendrier, dépôts), `MPWR` (volatilité, cours), `TTAN` (objectif, résultats le 03/12). Aucun défaut établi.
+- **En attente de Daoudi** (`health`) : `presented_statements`, `revenue_segments`, `fails_to_deliver`, `proxy_contests`, `foreign_reports`, `tenk_sections` sans aucune ligne, achats groupés périmés. Passages du 25 et du 26/11 non constatés (`fails_to_deliver`, `proxy_contests`). R34-2, R35-2, R40-2, R42-3, R45-2, R47-2 en dépendent ; services et commandes : `docs/scheduled-refreshes.md`.
+- **Suite** : D54-1 lundi pendant la séance de Francfort ; relire les jeux après les passages du 28/11 au 01/12. Un réveil d'ici là n'a rien à prendre.
+
 ## 2026-11-27 23:50 UTC — pilote local (Sonnet) : aucune ligne PRÊT, rien à ajouter
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:41 UTC. Aucune PR ouverte (back et front), aucun ticket ouvert.

@@ -71,6 +71,13 @@ def test_a_bonus_issue_is_a_split_with_its_exact_ratio():
     assert (s["ratio"], s["direction"]) == (1.01, "split")
 
 
+def test_a_very_strong_reverse_split_never_rounds_to_zero():
+    # `3676.T`, relu au MCP le 2026-11-28 : six décimales servaient `ratio: 0`.
+    s = ys.shape_row({"ticker": "3676.T", "old_share_worth": 2975211, "share_worth": 1})
+    assert (s["ratio"], s["direction"]) == (3.361106e-07, "reverse_split")
+    assert s["ratio_unavailable_reason"] is None
+
+
 def test_a_zero_ratio_is_null_named_never_a_value():
     s = line(payload(), "3008.SR")
     assert (s["old_shares"], s["new_shares"]) == (1, 0)

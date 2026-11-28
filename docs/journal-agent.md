@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 05:06 UTC — pilote local (Sonnet) : R47-2, les sections du 10-K à l'écran
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:06 UTC. Aucune PR ouverte, aucun ticket ouvert.
+- **Débloqué** : `cron-tenk-sections` a écrit son premier jeu à 05:01 UTC ; `ticker_tenk_sections('EOG')` rend `source: tenk_sections_store`. R47-2 remplit sa condition.
+- **Fait** : `front#171` (volume des sections dans Dépôts SEC) ; build, 94 `check:*` et smoke à 0 ; écarts d'EOG identiques à la production.
+- **Suite** : après sa fusion, R47-2 `LIVRÉ` dans la file et l'état ; D54-1 lundi 30/11 ; `presented_statements` après le 29/11 à 04:00 UTC (R34-2), `revenue_segments` après le 30/11 à 05:00 (R35-2).
+
 ## 2026-11-28 04:55 UTC — pilote local (Sonnet) : aucune ligne PRÊT, état de la production relu
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:55 UTC. Aucun ticket ouvert, aucune PR front ; `#643` ouverte, verte, complétée par cette entrée.

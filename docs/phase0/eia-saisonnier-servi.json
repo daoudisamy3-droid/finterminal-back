@@ -1,0 +1,14 @@
+{
+ "source": "MCP FinTerminal, energy_petroleum_status, production ; valeurs recopiees de la reponse (arrivee en ligne, sans fichier)",
+ "read_on": "2026-11-28",
+ "period_end": "2026-11-20",
+ "series": {
+  "crude_commercial": {"five_year_average": 432.5422, "deviation": -13.6362, "deviation_pct": -3.15, "observations": 264},
+  "crude_cushing": {"five_year_average": 25.1331, "deviation": 0.4799, "deviation_pct": 1.91, "observations": 264},
+  "gasoline": {"five_year_average": 212.4648, "deviation": 5.2172, "deviation_pct": 2.46, "observations": 264},
+  "distillate": {"five_year_average": 113.6007, "deviation": -7.9847, "deviation_pct": -7.03, "observations": 264},
+  "domestic_production": {"five_year_average": 12804.2, "deviation": 1260.8, "deviation_pct": 9.85, "observations": 264},
+  "crude_net_imports": {"five_year_average": 2381.8, "deviation": 599.2, "deviation_pct": 25.16, "observations": 264},
+  "refinery_utilization": {"five_year_average": 90.63, "deviation": 6.87, "deviation_pct": 7.58, "observations": 264}
+ }
+}

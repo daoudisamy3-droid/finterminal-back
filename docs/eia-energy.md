@@ -410,11 +410,10 @@ jamais additionner » pour les composantes Salt/Nonsalt, la fenêtre 5 ans
 
 ## 11. Points ouverts
 
-1. **Poser `EIA_API_KEY` et remesurer.** Tant qu'elle n'existe pas, le §6 reste
-   une hypothèse documentée. Ce qu'il faudra vérifier en priorité : les deux
-   noms de route, le nom de facette `facets[series][]`, la date portée par une
-   observation hebdomadaire (vendredi ?), et si l'en-tête `X-Api-Key` marche
-   avec une clé valide — la mesure et la documentation se contredisent là-dessus.
+1. **Clé posée et remesurée le 2026-11-28** (`docs/phase0/eia-saisonnier.md`) :
+   noms de route, facette et dates vérifiés par recoupement avec l'historique
+   public, 7 séries sur 7. Le §6 n'est plus une hypothèse. Reste non mesuré :
+   l'en-tête `X-Api-Key` avec une clé valide (la clé n'est pas sur le poste).
 2. **Production par bassin (Permian).** Écartée faute de chemin vérifiable.
    À rouvrir avec une clé, en identifiant d'abord ce qui a remplacé le
    *Drilling Productivity Report*.

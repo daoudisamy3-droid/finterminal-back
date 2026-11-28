@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 04:20 UTC — pilote local (Sonnet) : le pétrole contre sa moyenne 5 ans
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:50 UTC. Aucune PR ouverte, aucun ticket ouvert ; aucune ligne `PRÊT`.
+- **Trouvé** : `EIA_API_KEY` est posée (bloc `seasonal` en `ok`), R25 l'attendait encore ; et le front affiche sept tirets (il lit `value`, absent de ce bloc).
+- **Mesuré** (`docs/phase0/eia-saisonnier.md`) : 7 moyennes sur 7 égales à celles recalculées sur l'historique public, 264 observations de chaque côté.
+- **PR** : `#641` (drapeau des routes v2, R25 `LIVRÉ`, F29 inscrite) ; PR front `fix/f29-ecart-5-ans`.
+- **Suite** : fusion de la PR front, puis F29 `LIVRÉ` ; D54-1 lundi pendant la séance de Francfort.
+
 ## 2026-11-28 03:30 UTC — pilote local (Sonnet) : F28 inscrite LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:28 UTC. Aucune PR ouverte, aucun ticket ouvert ; `front#169` fusionnée à 03:24 UTC.

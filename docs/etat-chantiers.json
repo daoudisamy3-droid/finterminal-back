@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-28 03:35 UTC",
-      "reveil_precedent": "Pages Marchés : chaque cours dit sa séance (front#169).",
-      "reveil_prochain": "D54-1 lundi pendant la séance de Francfort.",
+      "mis_a_jour": "2026-11-28 04:20 UTC",
+      "reveil_precedent": "Pétrole : moyenne 5 ans vérifiée (#641), correction de l'écran ouverte (F29).",
+      "reveil_prochain": "Passer F29 LIVRÉ après fusion ; D54-1 lundi pendant la séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 300 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 329 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 301 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 330 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -211,7 +211,7 @@
     { "ref": "R24-1a", "type": "lot", "titre": "Estimation du PIB en temps réel — l'erreur selon la position dans le trimestre, et le module pur", "etat": "LIVRÉ", "pr": "#314", "note": "La date de publication du trimestre en cours n'est connue nulle part au moment de l'estimation : classes fixées avant la mesure sur les jours avant la fin du trimestre. 1,311 pt plus de 30 jours avant (574 estimations), 0,921 de 0 à 30 jours, 0,707 après ; C7 et C8 passent. Module pur app/services/gdpnow.py, parse_workbook rejoué sur le classeur réel : identique au gel. Aucune route, aucun outil (97)." },
     { "ref": "R24-1b", "type": "lot", "titre": "Estimation du PIB en temps réel — clients, route et outil MCP", "etat": "LIVRÉ", "pr": "#315", "note": "GET /api/v1/macro/us/gdpnow et macro_us_gdpnow (98 outils). current : valeur FRED GDPNOW datée par last_updated (jamais l'heure de lecture), classe de position et son erreur moyenne ; workbook : évolution, palmarès, précision, erreur par position, lus dans le classeur de l'Atlanta Fed (curl_cffi, verrou, résumé caché 6 h, panne jamais cachée). Rejoué sur le vrai classeur : 3,8 s à froid, 0,611 hors 2020, 1,311 / 0,921 / 0,707, 13 198 o. À vérifier au MCP après déploiement : source fred, workbook ok. Payload MCP vérifié le 2026-11-17 à 01:05 UTC : source fred, current ok (3,481, estimation du 9/11, erreur attendue 1,311 pt), workbook ok : atlantafed.org répond depuis Railway." },
     { "ref": "R24-2", "type": "lot", "titre": "Estimation du PIB en temps réel — l'affichage dans Macro › Cycle & récession", "etat": "LIVRÉ", "pr": "front#94", "note": "Fusionnée le 2026-11-17 à 01:51 UTC, le lot R24 se clôt. Page Macro, section « PIB en temps réel (GDPNow) » sous « Cycle et récession » : étiquette « Estimation de modèle » avant le chiffre, erreur de sa position à côté de la valeur (± 1,31 pt à 52 jours de la fin du trimestre), palmarès global jamais seul ; deux blocs, deux status. Fixture sortie de la vraie route ; check:macro-gdpnow 93 vérifications, smoke 21/21." },
-    { "ref": "R25", "type": "lot", "titre": "Rapport hebdomadaire pétrole, perspectives à court terme", "etat": "BLOQUÉ", "pr": "—", "note": "Arbitrage #313 tranché le 2026-11-17 : option A appliquée (réponse de Daoudi lue comme « tranche toi-même », ticket fermé) — les perspectives de l'EIA restent écartées, seul le rapport hebdomadaire se sert ; reste l'écart à la moyenne 5 ans du pétrole, qui attend EIA_API_KEY. P2 · Macro › Énergie & commerce mondial. Source : EIA (clé gratuite). En partie fait : ['back #107 + front #58', 'Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend EIA_API_KEY ; celui du gaz est déjà là, publié par l’EIA…" },
+    { "ref": "R25", "type": "lot", "titre": "Rapport hebdomadaire pétrole, perspectives à court terme", "etat": "LIVRÉ", "pr": "#641", "note": "La clé est posée : l'écart à la moyenne 5 ans du pétrole est servi et vérifié sur 7 séries sur 7. Les perspectives de l'EIA restent écartées. L'affichage : F29." },
     { "ref": "R26-0", "type": "lot", "titre": "Consensus, réel et précédent, tous pays — Phase 0", "etat": "LIVRÉ", "pr": "#367", "note": "Lu sur le poste le 2026-11-17 à 21:28 UTC (gel 299 + 1 240 lignes, complet). Requête corrigée, critères intacts : startdatetime en minuscules, date nue = minuit à New York, total au niveau du résultat. C3 tombe : 8 publications FRED sur 19, l'horizon US de Yahoo s'arrête au 8 décembre ; C5 tombe : réel sur 87,3 % des lignes (répétitions sans réel). Aucun consensus servi (0 sur 1 539), valeurs en texte. R26 close sans code." },
     { "ref": "R26-1", "type": "lot", "titre": "Consensus, réel et précédent — la route et l'outil MCP", "etat": "BLOQUÉ", "pr": "—", "note": "Non servable sur mesure (R26-0) : calendrier US de Yahoo sur trois semaines, FRED reste la référence des dates US. Rouvrir seulement si une source sert réel et précédent hors US sur au moins un mois." },
     { "ref": "R26-2", "type": "lot", "titre": "Consensus, réel et précédent — l'affichage dans Macro › Calendrier", "etat": "BLOQUÉ", "pr": "—", "note": "Non servable sur mesure (R26-0) : rien à afficher sans R26-1. Front, pilote local." },
@@ -418,9 +418,11 @@
     { "ref": "D58", "type": "dette", "titre": "L'explication des dates des listes d'exclusion est fausse", "etat": "LIVRÉ", "pr": "#635", "note": "La réponse disait que quatre listes sur sept n'ont pas de date, alors que les sept en servent une. Texte corrigé, aucune date ni aucun résultat ne change." },
     { "ref": "D59", "type": "dette", "titre": "La page Marchés affiche des variations fausses et des cours de la veille", "etat": "LIVRÉ", "pr": "#638", "note": "Cours et variation du jour officiels, avec la date de la séance : le Brent passe de -3,98 % (faux) à +0,22 %, le DAX à la clôture de vendredi. Vérifié sur les 32 lignes de la page." },
     { "ref": "D60", "type": "dette", "titre": "La carte des liens avec les marchés gardait les anciens chiffres faux", "etat": "LIVRÉ", "pr": "#639", "note": "Elle affiche maintenant les mêmes cours et variations que la page Marchés (6 lignes sur 8 différaient)." },
-    { "ref": "F28", "type": "lot", "titre": "Front : dire de quelle séance date chaque cours des pages Marchés", "etat": "LIVRÉ", "pr": "front#169", "note": "Chaque cours des pages Marchés dit sa séance ; une variation absente s'écrit « — » avec sa raison, sans flèche." }
+    { "ref": "F28", "type": "lot", "titre": "Front : dire de quelle séance date chaque cours des pages Marchés", "etat": "LIVRÉ", "pr": "front#169", "note": "Chaque cours des pages Marchés dit sa séance ; une variation absente s'écrit « — » avec sa raison, sans flèche." },
+    { "ref": "F29", "type": "lot", "titre": "Front : le comparatif du pétrole à sa moyenne 5 ans affiche ses chiffres", "etat": "PRÊT", "pr": "—", "note": "Correction ouverte côté écran, à passer LIVRÉ après sa fusion." }
   ],
   "journal": [
+    { "date": "2026-11-28 04:20 UTC", "etape": "R25 et F29, pétrole contre sa moyenne 5 ans", "resultat": "7 séries sur 7 recoupées ; l'écran affichait des tirets, correction ouverte.", "suite": "Passer F29 LIVRÉ après fusion." },
     { "date": "2026-11-28 03:30 UTC", "etape": "F28 : la séance de chaque cours", "resultat": "Livrée (front#169) ; carte des liens vérifiée identique aux pages Marchés.", "suite": "D54-1 lundi pendant la séance de Francfort." },
     { "date": "2026-11-28 03:00 UTC", "etape": "Pilote local (Sonnet) : D60, la carte des liens avec les marchés", "resultat": "Page Marchés vérifiée en ligne. La carte reliant tes actions aux indices et matières premières différait sur 6 lignes sur 8 : corrigée.", "suite": "F28 : afficher la date de chaque cours." },
     { "date": "2026-11-28 02:40 UTC", "etape": "Pilote local (Opus) : D59, la page Marchés corrigée", "resultat": "Trois causes mesurées sur 32 lignes : séance de vendredi absente pour 7 indices, jour férié américain qui faussait 8 matières premières sur 9, devises lues sur une barre non arrêtée. Les cours et variations officiels sont maintenant servis, vérifiés 32 sur 32.", "suite": "Fusion de #637 puis #638 ; relire la page en ligne." },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 21:30 UTC — pilote local (Sonnet) : D74 en PR #678
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:19 UTC. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.
+- **Mesuré** (MCP, 14 jours) : 4 cotations de `3676.T` (2 975 211 pour 1) à `ratio: 0`.
+- **Fait** : sept chiffres significatifs au lieu de six décimales ; cache splits v2.
+- **À vérifier** : payload MCP après déploiement (`markets_splits_calendar(14)`).
+- **Suite** : F41 (le front affiche le rapport brut) ; D54-1 lundi 30/11.
+
 ## 2026-11-28 21:15 UTC — pilote local (Opus) : D73 en PR #677
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:48 UTC. Aucune PR ouverte, aucun ticket. Pas de ligne `F…` prête : back.

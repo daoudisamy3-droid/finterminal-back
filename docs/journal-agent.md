@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-28 17:05 UTC — pilote local (Sonnet) : D69 en PR #668
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:35 UTC. Aucune PR ouverte, aucun ticket.
+- **Fait** : `#668` — une lecture 13F qui lève est nommée `breadth_read_failed` et n'est plus gardée.
+- **Mesuré** (hors réseau) : base en panne gardée 604 800 s avant ; vraie erreur HTTP jamais gardée (D68 se trompait).
+- **Local** : suite 7 058 passés, 2 échecs `test_governance.py` (délais dépassés, module non touché) ; la CI tranche.
+- **Suite** : plus de ligne `PRÊT` : compléter la file ; D54-1 lundi 30/11.
+
 ## 2026-11-28 16:30 UTC — pilote local (Sonnet) : D68 en PR #667
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:18 UTC. Aucune PR ouverte, aucun ticket.

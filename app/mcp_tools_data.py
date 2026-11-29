@@ -3086,7 +3086,9 @@ def register_discovery(server: FastMCP) -> None:
 
         `hit_rate` et `hit_rate_vs_benchmark` sont servis côte à côte parce
         qu'ils diffèrent : en marché porteur, gagner de l'argent huit fois sur
-        dix peut rester sous l'indice.
+        dix peut rester sous l'indice. La référence (`ISDW.L`, cotée en
+        dollars) est convertie en EUROS au fixing BCE, comme le livre ; sans
+        taux, `benchmark_available` est `false`, jamais un repli en dollars.
 
         La performance du livre est CHAÎNÉE sur l'ensemble commun de deux
         séances consécutives. La valeur brute d'un livre monte quand on y

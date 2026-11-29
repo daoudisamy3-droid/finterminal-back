@@ -24,7 +24,7 @@ Décision : `docs/portefeuille-fictif-note.md`, mesures :
 from __future__ import annotations
 
 import logging
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Query, Request
@@ -42,7 +42,7 @@ from app.services.fund_book import (
     build_scorecard_payload,
     read_rows,
 )
-from app.services.risk import last_closed_session_date
+from app.services.risk import last_closed_session_date, parse_closes
 
 logger = logging.getLogger(__name__)
 
@@ -136,9 +136,9 @@ async def get_fund_scorecard(request: Request) -> dict[str, Any]:
     dans `convention`.
 
     Référence : l'ETF du portefeuille réel, lu **en prix** comme le livre —
-    aucun dividende n'étant crédité d'aucun côté. `caveats` nomme ce que cette
-    symétrie laisse en dehors (frais, écart achat-vente, avantage d'un ETF de
-    capitalisation).
+    aucun dividende n'étant crédité d'aucun côté — et **convertie en euros** au
+    fixing BCE, comme le livre. `caveats` nomme ce que cette symétrie laisse en
+    dehors (frais, écart achat-vente, avantage d'un ETF de capitalisation).
 
     Référence muette → la régression sort en `null` avec sa raison, le reste du
     payload vit. 200 toujours.
@@ -160,7 +160,15 @@ async def get_fund_scorecard(request: Request) -> dict[str, Any]:
                 interval="1d",
                 auto_adjust=False,
             )
-            benchmark_returns = benchmark_price_returns(rows or [], as_of)
+            closes_days = parse_closes(rows or [], as_of)
+            if closes_days:
+                # Une semaine de marge : la première séance doit avoir un taux
+                # à elle ou antérieur.
+                rates = await request.app.state.ecb.get_eurusd_reference_rates(
+                    min(closes_days) - timedelta(days=7), as_of
+                )
+                fx_series = {date.fromisoformat(d): r for d, r in (rates or {}).items()}
+                benchmark_returns = benchmark_price_returns(rows, as_of, fx_series)
         except Exception as e:  # noqa: BLE001
             # La référence muette ne met pas le scorecard par terre : les
             # comptes, le taux de réussite et l'IC n'en dépendent pas. Seule la

@@ -588,13 +588,73 @@ def test_les_rendements_de_la_reference_sont_des_rendements_de_PRIX():
         {"Date": "2026-10-20", "Close": 101.0},
         {"Date": "2026-10-21", "Close": 99.0},
     ]
-    returns = benchmark_price_returns(rows, date(2026, 10, 21))
+    returns = benchmark_price_returns(rows, date(2026, 10, 21), _FX_FIXE)
     assert returns[date(2026, 10, 20)] == pytest.approx(0.01)
     assert returns[date(2026, 10, 21)] == pytest.approx(99.0 / 101.0 - 1.0)
     # Bornée : une clôture postérieure à la date de référence n'entre pas.
-    assert benchmark_price_returns(rows, date(2026, 10, 20)) == {
+    assert benchmark_price_returns(rows, date(2026, 10, 20), _FX_FIXE) == {
         date(2026, 10, 20): pytest.approx(0.01)
     }
+
+
+#: Un taux constant : le change ne bouge pas, le rendement en euros est celui
+#: de la cotation.
+_FX_FIXE = {date(2026, 10, 19): 1.10}
+
+
+def test_D81_la_reference_est_convertie_en_EUR_comme_le_livre():
+    """Le livre est en euros : un indice plat en dollars quand l'euro monte BAISSE."""
+    rows = [
+        {"Date": "2026-10-19", "Close": 100.0},
+        {"Date": "2026-10-20", "Close": 100.0},
+    ]
+    fx = {date(2026, 10, 19): 1.00, date(2026, 10, 20): 1.25}  # USD pour 1 EUR
+    returns = benchmark_price_returns(rows, date(2026, 10, 20), fx)
+    assert returns == {date(2026, 10, 20): pytest.approx(-0.20)}
+
+
+def test_D81_sans_taux_la_reference_est_ABSENTE_et_jamais_lue_en_dollars():
+    rows = [
+        {"Date": "2026-10-19", "Close": 100.0},
+        {"Date": "2026-10-20", "Close": 101.0},
+    ]
+    assert benchmark_price_returns(rows, date(2026, 10, 20), {}) == {}
+
+
+@pytest.mark.parametrize("taux", [{"2026-10-19": 1.00, "2026-10-20": 1.25}, None])
+def test_D81_la_route_du_scorecard_demande_le_change_a_la_BCE(monkeypatch, taux):
+    from types import SimpleNamespace
+
+    from app.routes import fund
+
+    async def lignes(_factory):
+        return [], [], []
+
+    recu: dict = {}
+
+    def espion(proposals, positions, valuations, benchmark_returns, *, as_of):
+        recu["returns"] = benchmark_returns
+        return {}
+
+    class Yahoo:
+        async def get_history(self, *args, **kwargs):
+            return [{"Date": "2026-10-19", "Close": 100.0},
+                    {"Date": "2026-10-20", "Close": 100.0}]
+
+    class Bce:
+        async def get_eurusd_reference_rates(self, start, end):
+            assert start < date(2026, 10, 19)  # une marge avant la première séance
+            return taux
+
+    monkeypatch.setattr(fund, "read_rows", lignes)
+    monkeypatch.setattr(fund, "build_scorecard_payload", espion)
+    state = SimpleNamespace(yfinance=Yahoo(), ecb=Bce())
+    payload = run(fund.get_fund_scorecard(SimpleNamespace(app=SimpleNamespace(state=state))))
+
+    assert payload["data"]["benchmark_available"] is bool(taux)
+    assert recu["returns"] == (
+        {date(2026, 10, 20): pytest.approx(-0.20)} if taux else {}
+    )
 
 
 # --- Aucune surface d'écriture ----------------------------------------------

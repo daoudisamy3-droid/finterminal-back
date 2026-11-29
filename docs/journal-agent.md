@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 22:50 UTC — pilote local (Sonnet) : D81, référence du livre en EUR (`#713`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:10 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Mesuré** (`reference-livre-eur.md`) : `ISDW.L` sur 252 séances, +11,02 % en USD, +17,19 % en EUR. Livre vide (MCP) : aucun chiffre servi n'était faux.
+- **Corrigé** : référence convertie au fixing BCE, jamais de repli en USD. À fusionner par le pilote.
+- **Vu au passage** : 2 tests de `test_governance.py` échouent sur ce poste, sur `main` aussi ; non traités.
+- **Suite** : lot 15.
+
 ## 2026-11-29 22:15 UTC — pilote local (Sonnet) : D80, devises sans taux (`#712`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:46 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 09:51 UTC — pilote local (Sonnet) : rien de neuf depuis 09:40
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:50 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Relu** (`health`, `exclusions_sources`, 09:50) : rien d'inconnu (OHCHR en 403 = `#622` ; univers = D1, D27).
+- **Suite** : mettre le pilote en pause (fichier `PAUSE`) jusqu'à lundi 30/11 après 09:00 Paris ; chaque entrée « rien » fusionnée redéploie les crons pour rien.
+
 ## 2026-11-29 09:40 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:37 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage` ouvert.

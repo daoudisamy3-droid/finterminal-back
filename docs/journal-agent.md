@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 05:25 UTC — pilote local (Sonnet) : D77 en PR #692, R34-2 débloquée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:10 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Mesuré** (`docs/phase0/etats-presentes-signe.md`) : 19 des 195 retraitements de 21 titres ne diffèrent que par le signe (18 VOXR, 1 KEX).
+- **Livré** : `#692`, `restated[].sign_flip` posé à la lecture, aucune valeur modifiée (le pilote fusionne). À relire au MCP sur KEX.
+- **Corrigé** : VOXR n'est plus détenu (position close) ; la file le disait détenu.
+- **Relevé** (`health`, 05:12) : `discovery_insiders` de 05:00 sans passage constaté (service à créer, ou passage en cours).
+- **Suite** : R34-2 (front) après la fusion ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 04:50 UTC — pilote local (Opus) : D76 corrigée, D77 inscrite
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 04:18 UTC. #690 (inscription de D76, verte) reprise dans `#691` et fermée.

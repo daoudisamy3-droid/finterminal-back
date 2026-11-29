@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 01:02 UTC",
-      "reveil_precedent": "Secteurs, filtres de titres, pétrole, horaires de bourse et volatilité relus : rien à corriger de repéré.",
-      "reveil_prochain": "Courbe du portefeuille lundi 30/11.",
+      "mis_a_jour": "2026-11-29 01:14 UTC",
+      "reveil_precedent": "Rien à coder : la liste est vide et les prochaines vérifications attendent les mises à jour automatiques.",
+      "reveil_prochain": "Après la mise à jour de 04:00 UTC le 29/11, puis la courbe du portefeuille lundi 30/11.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],

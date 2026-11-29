@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-29 23:25 UTC — pilote local (Opus) : lot 16-0, la piste d'audit mesurée (`#PR16`)
+## 2026-11-29 23:25 UTC — pilote local (Opus) : lot 16-0, la piste d'audit mesurée (`#717`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:07 UTC. `#715` verte, laissée au pilote. `#714` sans réponse. Aucune ligne `F…` `PRÊT`.
 - **Branche** tirée de `feat/15-0-porte-limites` (fichiers d'état communs) : fusionner `#715` d'abord.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 07:28 UTC — pilote local (Sonnet) : F42 ouverte au front (front#185)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:08 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **Livré** : `front#185`, « somme calculée » sur les cellules de `computed` (fixture vraie SEC : EOG 10, RIO 5, VOXR 0) ; build, 96 `check:*` et smoke à 0. Le pilote la fusionne.
+- **Reste** : F42 passe `LIVRÉ` dans la file et l'état **après** la fusion ; la ligne reste `PRÊT` d'ici là, ne pas la recoder.
+- **Limite** : en production, la mention attend la relecture du 2026-12-06 04:00 UTC (ou `--force` sur `cron-presented-statements`).
+- **Suite** : D79 ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 07:15 UTC — pilote local (Sonnet) : file complétée, F42 et D79 PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:56 UTC. `#695` fusionnée ; `#694`, reprise par elle, fermée. Aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

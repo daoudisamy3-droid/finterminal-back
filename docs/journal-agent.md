@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 21:45 UTC — pilote local (Sonnet) : les lots 14 à 29 entrent dans la file
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:32 UTC. Aucune PR ouverte.
+- **`#704` répondu** (A) : texte des lots recopié dans `docs/lots-14-29.md` ; 15 à 29 et 14 dans la file, le 14 placé en dernier ; 21 `BLOQUÉ` (export XTB). Ticket fermé.
+- **Deux correctifs hors lot** relus dans le code : dettes D80 (réalisé GBP/DKK) et D81 (référence du livre fictif en USD).
+- **Pas fait** : la ligne `FILE_HORS` de la page Arborescence (pas d'outil Artifact ici).
+- **Suite** : D80, D81, lot 15.
+
 ## 2026-11-29 20:46 UTC — pilote local (Sonnet) : rien à coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:46 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.

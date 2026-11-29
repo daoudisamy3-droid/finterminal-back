@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 00:00 UTC — pilote local (Opus) : lot 16-1a, l'historique des statuts halal (`#718`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:23 UTC. Aucune PR ouverte (back, front) ; `#714` et `#716` sans réponse. Aucune ligne `F…` `PRÊT`.
+- **Découpé** : 16-1 en 16-1a (historique halal), 16-1b (chaîne et triggers, 9 tables), 16-1c (vérificateur). L'historique d'abord : la chaîne de 16-1b doit le couvrir.
+- **Livré** : `halal_status_history` en ajout seul, écrite dans la transaction de `set_halal_status` ; trace refusée → rien d'écrit (testé). Table neuve, aucun `ALTER`, aucune route.
+- **Suite** : 16-1b, ou 15-1 / 16-2 si une réponse arrive.
+
 ## 2026-11-29 23:25 UTC — pilote local (Opus) : lot 16-0, la piste d'audit mesurée (`#717`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:07 UTC. `#715` verte, laissée au pilote. `#714` sans réponse. Aucune ligne `F…` `PRÊT`.

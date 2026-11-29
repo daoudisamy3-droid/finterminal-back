@@ -36,7 +36,11 @@ Garanties :
   et sans base ;
 - la ligne est affichée AVANT et APRÈS écriture, et l'état dérivé avec elle ;
 - `--dry-run` valide et affiche sans jamais ouvrir de transaction ;
-- l'upsert est idempotent : relancer la même saisie ne crée pas de doublon ;
+- l'upsert est idempotent : relancer la même saisie ne crée pas de doublon
+  dans `halal_status` ;
+- chaque saisie écrite laisse sa trace dans `halal_status_history`, en ajout
+  seul, dans la même transaction (lot 16-1a) : relancer la même saisie est une
+  re-vérification, elle se trace ;
 - aucune autre table n'est touchée. `transactions` n'est ni lue ni écrite ici.
 
 Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
@@ -51,12 +55,12 @@ import sys
 from datetime import date, datetime, timezone
 from typing import Any, Iterable
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import HalalStatus
+from app.db.models import HalalStatus, HalalStatusHistory
 from app.services.halal_status import (
     DEFAULT_VALID_FOR_DAYS,
     VERDICTS,
@@ -140,7 +144,18 @@ async def _write(fields: dict[str, Any], dry_run: bool, today: date) -> int:
             existing.updated_at = datetime.now(timezone.utc)
             action = "mise à jour"
 
+        # La trace de CETTE saisie, dans la même transaction (lot 16-1a) :
+        # `halal_status` est écrasée, l'historique ne l'est jamais.
+        session.add(HalalStatusHistory(**fields))
         await session.commit()
+
+        traces = (
+            await session.execute(
+                select(func.count())
+                .select_from(HalalStatusHistory)
+                .where(HalalStatusHistory.symbol == symbol)
+            )
+        ).scalar_one()
 
         written = (
             await session.execute(
@@ -149,7 +164,7 @@ async def _write(fields: dict[str, Any], dry_run: bool, today: date) -> int:
         ).scalar_one_or_none()
 
     _render("APRÈS", symbol, written.to_dict() if written else None, today)
-    print(f"\nLigne {action} pour {symbol}.")
+    print(f"\nLigne {action} pour {symbol}. Historique : {traces} saisie(s).")
     return 0
 
 

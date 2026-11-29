@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 02:36 UTC — pilote local (Sonnet) : rien de neuf, pause conseillée jusqu'à 05:00 UTC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:35 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Relu** (`health`, commentaires GitHub depuis 01:00) : rien de neuf ; `presented_statements` et `discovery_insiders` pas encore passés.
+- **Constat** : les réveils rapprochés n'apportent rien et chaque fusion de journal redéploie les services cron.
+- **Suite** : ne relancer qu'après 05:00 UTC (R34-2, `discovery_insiders`) ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 02:20 UTC — pilote local (Sonnet) : rien avant 04:00 UTC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:19 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage` ouvert, aucune ligne `PRÊT`.

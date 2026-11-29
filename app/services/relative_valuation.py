@@ -1069,14 +1069,18 @@ def sector_comparison(
         dist = distributions.get(name) or {}
         values = dist.get("values") or []
         value = own.get(name)
+        # Sous vingt sociétés, ni percentile ni quartiles : `TTAN` servait une
+        # « médiane du secteur » à 0 sur `n: 1` (D75). Même seuil que l'écran
+        # secteurs (`/discovery/sectors/fundamentals`).
+        enough = len(values) >= 20
         out[name] = {
             "definition": definition,
             "value": value,
             "n": len(values),
-            "q1": _quantile(values, 0.25),
-            "median": _quantile(values, 0.5),
-            "q3": _quantile(values, 0.75),
-            "percentile": percentile_of(values, value) if len(values) >= 20 else None,
-            "reason": None if len(values) >= 20 else "fewer_than_twenty_sector_issuers",
+            "q1": _quantile(values, 0.25) if enough else None,
+            "median": _quantile(values, 0.5) if enough else None,
+            "q3": _quantile(values, 0.75) if enough else None,
+            "percentile": percentile_of(values, value) if enough else None,
+            "reason": None if enough else "fewer_than_twenty_sector_issuers",
         }
     return out

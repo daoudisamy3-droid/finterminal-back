@@ -45,6 +45,7 @@ deux formes de période sont donc explicites dans l'appelant, jamais devinées.
 from __future__ import annotations
 
 import logging
+from datetime import date
 from typing import Any
 
 from app.cache import Cache
@@ -62,6 +63,23 @@ USGAAP = "us-gaap"
 def annual_period(year: int) -> str:
     """Cadre de DURÉE d'un exercice : `CY2024`."""
     return f"CY{year}"
+
+
+def frame_year(period_end: str | None) -> int | None:
+    """Année du cadre `CYaaaa` où la SEC range un exercice, d'après sa clôture.
+
+    **Clôture avant le 30 juin → année civile précédente.** Mesuré sur
+    `companyfacts.zip` (D75-0, `docs/phase0/cadre-secteur.md`) : 99,9989 % de
+    440 121 faits annuels. L'année de la clôture n'en explique que 89,9 % —
+    `TTAN` clos le 31/01/2026 est dans `CY2025`, et demander `CY2026` le
+    comparait à 143 sociétés au lieu de 4 174. Le cadre instantané suit :
+    une clôture de janvier est rangée en `CYaaaaQ4I` de l'année précédente.
+    """
+    try:
+        end = date.fromisoformat(str(period_end))
+    except ValueError:
+        return None
+    return end.year - 1 if (end.month, end.day) < (6, 30) else end.year
 
 
 def instant_period(year: int) -> str:

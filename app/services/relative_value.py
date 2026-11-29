@@ -486,12 +486,17 @@ async def get_relative_valuation(
     peer_block = await load_peer_block(symbol, peers, edgar, yfsvc, selection)
 
     year = returns["coverage"]["years_max"]
+    latest = returns["years"][0] if returns["years"] else {}
+    # L'exercice garde son nom ; seul le CADRE suit la règle de la SEC (D75).
+    period_end = latest.get("period_end")
+    frame = sec_frames.frame_year(period_end)
     sector_block: dict[str, Any] = {
         "status": relative_valuation.NOT_APPLICABLE,
         "sector": sector,
         "reason": None,
         "taxonomy": sec_frames.USGAAP,
         "year": year,
+        "period_end": period_end,
         "metrics": {},
     }
     if core["taxonomy"] != sec_frames.USGAAP:
@@ -500,10 +505,11 @@ async def get_relative_valuation(
         sector_block["reason"] = "sector_unknown_for_symbol"
     elif year is None:
         sector_block["reason"] = "no_fiscal_year_available"
+    elif frame is None:
+        sector_block["reason"] = "fiscal_period_end_unknown"
     else:
-        distributions = await _sector_distributions(year, edgar, session)
+        distributions = await _sector_distributions(frame, edgar, session)
         values = (distributions.get("sectors") or {}).get(sector) or {}
-        latest = returns["years"][0] if returns["years"] else {}
         own = {
             "payout_ratio": (latest.get("payout_ratio") or {}).get("value"),
             "fcf_dividend_coverage": (latest.get("fcf_dividend_coverage") or {}).get("value"),

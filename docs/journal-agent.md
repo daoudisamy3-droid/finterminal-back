@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 00:20 UTC — pilote local (Opus) : D75 en PR #682
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:21 UTC le 28. Aucune PR ouverte, aucun ticket. Dernière livrée : F41 (front), donc ligne back : D75.
+- **Mesuré** (`scripts/measure_cadre_secteur.py`, `companyfacts.zip` du 23/11) : la SEC range un exercice clos avant le 30 juin dans l'année civile précédente, 99,9989 % de 440 121 faits ; l'année de la clôture, que le code demandait, n'en explique que 89,9 %.
+- **Corrigé** : le cadre du secteur suit cette règle, l'exercice garde son nom ; quartiles à `null` sous vingt sociétés. Aucune clé de cache changée (contenu inchangé par cadre).
+- **À relire après déploiement** : `ticker_relative_valuation("TTAN")`, `period_annual` `CY2025` (servait `CY2026`, `n` 1).
+- **Poste** : `test_governance_cache_key_carries_a_shape_version` dépasse son délai ici (accès réseau), sans lien avec D75 ; la CI tranche.
+- **Suite** : file sans ligne `PRÊT` → la compléter ; D54-1 lundi 30/11.
+
 ## 2026-11-28 23:10 UTC — pilote local (Sonnet) : file complétée, D75
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:58 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.

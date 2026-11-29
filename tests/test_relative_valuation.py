@@ -701,6 +701,27 @@ def test_the_sector_percentile_needs_twenty_issuers():
     assert out["shares_change_pct"]["percentile"] is None
 
 
+def test_the_sector_quartiles_need_twenty_issuers_too():
+    """Une « médiane du secteur » d'une seule société n'en est pas une.
+
+    `TTAN` servait `n: 1` et ses trois quartiles à 0 (MCP, 2026-11-28) : le
+    percentile était refusé, la médiane non. Même seuil que l'écran secteurs
+    (`/discovery/sectors/fundamentals`), qui les refusait déjà.
+    """
+    out = rv.sector_comparison(
+        {"payout_ratio": 5.0, "fcf_dividend_coverage": 1.0, "shares_change_pct": 0.0},
+        {"payout_ratio": {"values": [float(i) for i in range(20)]},
+         "fcf_dividend_coverage": {"values": [1.0, 2.0, 3.0]},
+         "shares_change_pct": {"values": [0.0]}},
+    )
+    assert out["payout_ratio"]["median"] is not None
+    for name in ("fcf_dividend_coverage", "shares_change_pct"):
+        assert out[name]["n"] in (3, 1), name
+        assert out[name]["q1"] is None, name
+        assert out[name]["median"] is None, name
+        assert out[name]["q3"] is None, name
+
+
 class _FrameEdgar:
     """Un EDGAR minimal qui rend des cadres `frames` figés et compte ses appels."""
 
@@ -791,6 +812,91 @@ def test_the_sector_block_refuses_ifrs_full_by_name():
     assert served["sector"]["status"] == quality_scores.NOT_APPLICABLE
     assert served["sector"]["reason"] == "sector_frames_cover_us_gaap_only"
     assert fundamentals["taxonomy"] == "ifrs-full"
+    assert edgar.urls == []
+
+
+@pytest.mark.parametrize(("period_end", "frame_year"), [
+    ("2026-01-31", 2025),   # TTAN, CRWD : CY2025 dans l'archive SEC
+    ("2026-01-25", 2025),   # NVDA
+    ("2026-05-31", 2025),   # ORCL
+    ("2025-06-29", 2024),   # 212 faits sur 217 en CY-1 (D75-0)
+    ("2025-06-30", 2025),   # MSFT : CY2025
+    ("2025-09-27", 2025),   # AAPL
+    ("2025-12-31", 2025),   # EOG
+    ("2026-01-02", 2025),   # exercice de 52-53 semaines
+    (None, None),
+    ("2026", None),
+])
+def test_the_frame_year_follows_the_sec_rule(period_end, frame_year):
+    """La SEC range un exercice clos AVANT le 30 juin dans l'année précédente.
+
+    Mesuré par D75-0 sur `companyfacts.zip` (`docs/phase0/cadre-secteur.md`) :
+    99,9989 % de 440 121 faits annuels ; l'année de la clôture n'en explique
+    que 89,9 %, celle du milieu de l'exercice 95,7 %.
+    """
+    assert sec_frames.frame_year(period_end) == frame_year
+
+
+def _january_core() -> dict[str, Any]:
+    return {
+        "entity_name": "TTAN", "cik": "1638826", "taxonomy": "us-gaap",
+        "computed_at": "2026-11-29",
+        "shareholder_returns": {
+            "coverage": {"years_max": 2026},
+            "years": [{
+                "year": 2026, "period_end": "2026-01-31",
+                "payout_ratio": {"value": None},
+                "fcf_dividend_coverage": {"value": None},
+                "shares": {"change_pct": 1.5},
+            }],
+        },
+        "valuation_bands": {"currency": "USD", "price_basis": "close"},
+    }
+
+
+def _seed(edgar: _FrameEdgar, symbol: str, core: dict[str, Any]) -> None:
+    edgar.cache.store[relative_value.Cache.build_key(
+        "relative_valuation", symbol, relative_value.RELATIVE_VALUATION_CACHE_VERSION
+    )] = core
+    edgar.cache.store[relative_value.Cache.build_key(
+        "relative_valuation_peers", symbol, relative_value.PEERS_CACHE_VERSION
+    )] = {"status": "missing_inputs", "peers_requested": [], "peers_comparable": [],
+          "multiples": {}}
+
+
+def test_an_exercise_closed_in_january_is_compared_to_the_previous_calendar_year():
+    """`TTAN` clôt au 31/01/2026 : la SEC range cet exercice dans `CY2025`.
+
+    Demander `CY2026` le comparait à 143 sociétés (une seule pour la variation
+    du nombre d'actions) au lieu de 4 174 — mesuré au MCP le 2026-11-28.
+    L'exercice servi garde son nom : seul le cadre change.
+    """
+    edgar = _FrameEdgar({})
+    _seed(edgar, "TTAN", _january_core())
+    served = run(relative_value.get_relative_valuation(
+        "TTAN", [], "Technology", edgar, None, None
+    ))
+    sector = served["sector"]
+    assert sector["year"] == 2026
+    assert sector["period_end"] == "2026-01-31"
+    assert sector["period_annual"] == "CY2025"
+    assert sector["period_instant"] == "CY2025Q4I"
+    assert any(url.endswith("/CY2025.json") for url in edgar.urls)
+    assert any(url.endswith("/CY2024Q4I.json") for url in edgar.urls)
+    assert not any("CY2026" in url for url in edgar.urls)
+
+
+def test_an_unknown_closing_date_refuses_the_sector_by_name():
+    """Sans date de clôture, le cadre ne se choisit pas : refus nommé, aucun appel."""
+    core = _january_core()
+    core["shareholder_returns"]["years"][0]["period_end"] = None
+    edgar = _FrameEdgar({})
+    _seed(edgar, "TTAN", core)
+    served = run(relative_value.get_relative_valuation(
+        "TTAN", [], "Technology", edgar, None, None
+    ))
+    assert served["sector"]["status"] == quality_scores.NOT_APPLICABLE
+    assert served["sector"]["reason"] == "fiscal_period_end_unknown"
     assert edgar.urls == []
 
 

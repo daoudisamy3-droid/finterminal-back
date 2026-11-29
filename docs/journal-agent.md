@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 16:57 UTC — pilote local (Sonnet) : rien à coder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:54 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **File** : feuilles « À faire » de la copie de l'Arborescence recoupées par mot-clé, aucune ajoutée.
+- **Relu** (`health`, `exclusions_sources`, 16:53) : rien de neuf (OHCHR en 403 = `#622`, tranche brésilienne = D27, à vérifier après le 2026-12-01 02:00 UTC).
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` (D75) après le 30/11 00:00 UTC. Fichier `PAUSE` conseillé d'ici là.
+
 ## 2026-11-29 09:51 UTC — pilote local (Sonnet) : rien de neuf depuis 09:40
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:50 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

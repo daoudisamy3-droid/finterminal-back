@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 09:51 UTC",
-      "reveil_precedent": "Rien de neuf depuis 09:40 ; inutile de relancer avant lundi.",
+      "mis_a_jour": "2026-11-29 16:57 UTC",
+      "reveil_precedent": "Rien à coder ; prochain passage utile lundi.",
       "reveil_prochain": "D54-1 lundi 30/11 en séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -460,6 +460,7 @@
     { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." }
   ],
   "journal": [
+    { "date": "2026-11-29 16:57 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune demande en attente, aucune étape prête. Aucun code.", "suite": "Relancer lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 09:51 UTC", "etape": "Pilote local (Sonnet) : rien de neuf", "resultat": "Aucun changement depuis le passage précédent. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 09:40 UTC", "etape": "Pilote local (Sonnet) : rien à prendre", "resultat": "Rien de prêt à coder. Quatre affichages attendent des données qui ne sont pas encore produites en ligne.", "suite": "Lundi 30/11 pendant la séance de Francfort : la courbe de valeur du portefeuille." },
     { "date": "2026-11-29 09:30 UTC", "etape": "Pilote local (Sonnet) : monnaie des comptes publiés livrée", "resultat": "L'écran dit la monnaie. Plus rien de prêt à coder, aucun nouveau défaut trouvé.", "suite": "D54-1 lundi 30/11 pendant la séance." },

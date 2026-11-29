@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 09:11 UTC — pilote local (Sonnet) : F43 ouverte au front (front#186)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **Livré** : `front#186`, la monnaie du tableau et l'unité des lignes (EOG en USD, NVO en DKK) ; clé absente = « devise non précisée ». Build, 96 `check:*`, smoke 97/97, CI verte. Le pilote la fusionne.
+- **Reste** : F43 passe `LIVRÉ` dans la file et l'état **après** la fusion ; la ligne reste `PRÊT` d'ici là, ne pas la recoder.
+- **Limite** : au MCP, le jeu d'`EOG` (écrit à 04:01 UTC) n'a pas encore `units` : monnaie visible après le 2026-12-06 04:00 UTC (ou `--force` sur `cron-presented-statements`).
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC ; compléter la file si plus de `PRÊT`.
+
 ## 2026-11-29 08:55 UTC — pilote local (Sonnet) : D79 en PR #698, F42 LIVRÉE
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:42 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. `front#185` fusionnée à 07:38 : F42 `LIVRÉ`.

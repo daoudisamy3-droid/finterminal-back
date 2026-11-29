@@ -971,6 +971,58 @@ class HalalStatus(Base):
         }
 
 
+class HalalStatusHistory(Base):
+    """Chaque saisie de statut halal, telle qu'écrite (lot 16-1a).
+
+    `halal_status` est écrasée par conception — une ligne par symbole, clé
+    primaire — donc une re-vérification efface la précédente. Phase 0
+    `docs/phase0/piste-audit.md` §2 : l'historique ne se fait pas en
+    verrouillant cette table, il se fait ici, en **ajout seul** : ni
+    `updated_at`, ni retrait. Écrite par `scripts.set_halal_status` **dans la
+    transaction** de la saisie : une ligne écrasée sans sa trace, ou une trace
+    sans sa ligne, ne peut pas exister.
+
+    Production au 2026-11-29 : 0 statut saisi sur 6 lignes détenues (§3),
+    donc rien n'a encore été écrasé et l'historique part complet.
+
+    Les colonnes sont celles que `halal_status.validate_entry` rend, recopiées
+    telles qu'écrites dans `halal_status` — y compris un `isin` remis à `null`
+    par une re-saisie qui ne le donne pas.
+    """
+
+    __tablename__ = "halal_status_history"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE : deux saisies d'un même jour restent ordonnées, et
+    # le poste qui saisit ne choisit pas l'instant de sa trace.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    verdict = Column(String, nullable=False)
+    verified_source = Column(Text, nullable=False)
+    verified_at = Column(Date, nullable=False)
+    valid_for_days = Column(Integer, nullable=False)
+    isin = Column(String, nullable=True)
+    company = Column(String, nullable=True)
+    notes = Column(Text, nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "symbol": self.symbol,
+            "verdict": self.verdict,
+            "verified_source": self.verified_source,
+            "verified_at": self.verified_at.isoformat() if self.verified_at else None,
+            "valid_for_days": self.valid_for_days,
+            "isin": self.isin,
+            "company": self.company,
+            "notes": self.notes,
+        }
+
+
 class WatchlistItem(Base):
     """Un titre SUIVI. Une ligne = un symbole mis en favori par l'utilisateur.
 

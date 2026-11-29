@@ -97,7 +97,7 @@ la ligne repart en arbitrage.
   somme des lignes présentées, pas un montant faux. `plain_differs` : **0 sur
   tout le panel** (une valeur sans fait propre n'en contredit jamais un).
 - **F3** : la règle stricte rétablit CRWD (2 612 705 000 et −1 148 163 000)
-  mais met 20 cellules servies à `null` (EOG 10, RIO 5, XOM 3, CRWD 2) et
+  mais met 22 cellules servies à `null` (EOG 10, RIO 5, XOM 3, CRWD 2, NVO 2) et
   efface le retraitement du chiffre d'affaires 2021 d'EOG (19 669 contre
   18 642), celui que R34-1b vérifie.
 - **F4** : VOXR n'a **aucune** cellule servie changée, ni par la règle stricte

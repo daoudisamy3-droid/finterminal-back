@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 21:45 UTC",
-      "reveil_precedent": "Ta réponse sur les lots 14 à 29 est entrée dans la file, avec deux défauts à corriger d'abord.",
-      "reveil_prochain": "Corriger les gains réalisés en livres et en couronnes (D80).",
+      "mis_a_jour": "2026-11-29 22:15 UTC",
+      "reveil_precedent": "Les gains réalisés sans taux de change connu affichent « — » au lieu d'un chiffre faux (D80).",
+      "reveil_prochain": "Comparer le portefeuille fictif à une référence en euros (D81).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 319 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 359 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -473,10 +473,11 @@
     { "ref": "F42", "type": "lot", "titre": "Front : dire quand un montant des comptes est une addition de l'outil", "etat": "LIVRÉ", "pr": "front#185", "note": "L'écran dit « somme calculée » sous ces montants. Visible après la relecture du 6 décembre." },
     { "ref": "D79", "type": "dette", "titre": "Comptes tels que publiés : la devise n'est pas indiquée", "etat": "LIVRÉ", "pr": "#698", "note": "Chaque montant porte sa monnaie, lue dans le rapport (dollars, couronnes, par action). Un défaut de l'outil de lecture est contourné. Disponible après la relecture du 6 décembre." },
     { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." },
-    { "ref": "D80", "type": "dette", "titre": "Gains réalisés faux pour une ligne vendue en livres ou en couronnes", "etat": "PRÊT", "pr": "—", "note": "Une vente en livres ou en couronnes est convertie comme du dollar." },
+    { "ref": "D80", "type": "dette", "titre": "Gains réalisés faux pour une ligne vendue en livres ou en couronnes", "etat": "LIVRÉ", "pr": "#712", "note": "Sans taux connu, le montant affiche « — » au lieu d'un chiffre faux. Tes lignes, en euros et en dollars, étaient justes." },
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "PRÊT", "pr": "—", "note": "Le livre en euros est comparé à une référence en dollars." }
   ],
   "journal": [
+    { "date": "2026-11-29 22:15 UTC", "etape": "Pilote local (Sonnet) : gains réalisés dans une devise sans taux", "resultat": "Tes chiffres étaient justes (euros et dollars seulement). Sans taux, l'écran affiche maintenant « — » au lieu de 0 €.", "suite": "D81, puis le lot 15." },
     { "date": "2026-11-29 21:45 UTC", "etape": "Pilote local (Sonnet) : les lots 14 à 29 entrent dans la file", "resultat": "Réponse à #704 appliquée : seize lots et deux défauts ajoutés ; le lot 21 attend ton export XTB. Aucun code.", "suite": "D80, puis D81, puis le lot 15." },
     { "date": "2026-11-29 20:25 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun élément à ajouter à la file, aucun nouveau défaut. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 18:06 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun nouveau défaut trouvé. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },

@@ -269,7 +269,7 @@ def compute_cash(
             # un portefeuille purement européen tomberait en `fx_unknown` le
             # jour où la source se tait, pour une poche qui ne pèse rien.
             continue
-        elif usd_to_eur is None:
+        elif currency != "USD" or usd_to_eur is None:
             convertible = False
             break
         else:

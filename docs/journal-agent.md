@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 05:15 UTC — pilote local (Sonnet) : R34-2 arrêtée sur un montant faux (D76), escalade Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 04:05 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Mesuré** : `presented_statements` passé à 04:01 UTC (service créé) ; EOG au MCP conforme à R34-1b.
+- **Trouvé** (fixture des vraies routes) : CRWD, bilan au 2023-01-31, primes d'émission servies 29,3 M$ contre 2 612,7 M$ premier publié, déficit −29,3 M$ contre −1 148,2 M$. CRWD n'est plus suivie ; titres suivis non contrôlés.
+- **Bloqué** : R34-2 attend D76 (`PRÊT`, Opus : mesure délicate). Générateur de fixture gardé, non commité, dans `../depot-front`.
+- **Suite** : D76 ; puis R34-2 ; `discovery_insiders` à relire après 05:00 UTC ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 02:36 UTC — pilote local (Sonnet) : rien de neuf, pause conseillée jusqu'à 05:00 UTC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:35 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

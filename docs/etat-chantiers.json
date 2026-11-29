@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 02:36 UTC",
-      "reveil_precedent": "Rien à coder : la liste est vide et les prochaines vérifications attendent les mises à jour automatiques.",
-      "reveil_prochain": "Après la mise à jour de 04:00 UTC le 29/11, puis la courbe du portefeuille lundi 30/11.",
+      "mis_a_jour": "2026-11-29 05:15 UTC",
+      "reveil_precedent": "Avant d'afficher les comptes tels que publiés, un chiffre faux a été trouvé dans leur préparation : il sera corrigé d'abord.",
+      "reveil_prochain": "Tout de suite : correction de ce chiffre, puis l'affichage.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 316 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 342 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -234,7 +234,7 @@
     { "ref": "R34-0", "type": "lot", "titre": "États tels que présentés — Phase 0", "etat": "LIVRÉ", "pr": "#514", "note": "Option B de #412. 13 titres × 5 dépôts annuels lus à la SEC : 12 sur 13 couverts, 5 exercices sur 11. Sur 11 titres, l'assemblage d'edgartools garde la valeur du dépôt le plus ancien au lieu du retraitement (EOG, chiffre d'affaires 2021 : 18 642 contre 19 669 M$) : la route assemblera elle-même. 135 s au pire (RIO, 20-F) : jeu reconstruit. 41 Ko au pire." },
     { "ref": "R34-1a", "type": "lot", "titre": "États tels que présentés — l'assemblage et le jeu reconstruit", "etat": "LIVRÉ", "pr": "#516", "note": "Assemblage maison rejoué sur le gel de R34-0 : valeur du dépôt le plus récent (EOG CA 2021 19 669 M$), retraitement marqué, ligne recodée nommée sur 10 titres sur 13, signe présenté servi ; 59 629 octets au pire. Job hebdomadaire dimanche 04:00 UTC, seuil 10 j. Service Railway cron-presented-statements à créer par Daoudi." },
     { "ref": "R34-1b", "type": "lot", "titre": "États tels que présentés — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#517", "note": "Payload MCP à vérifier après déploiement et après le premier passage du job (2026-11-29 04:00 UTC) : ticker_presented_statements(\"EOG\") → CA 2021 19 669 M$, 18 642 M$ en restated. GET /presented-statements et ticker_presented_statements (120 outils) : lit la seule table ; hors SEC → 404 out_of_coverage, absent du jeu → not_in_dataset, base injoignable → store_unreachable, périmé → stale: true (10 j)." },
-    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "R34-1b livrée ; attend un jeu écrit en production (service cron-presented-statements, passage attendu le 2026-11-29 04:00 UTC)." },
+    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "Les comptes sont bien préparés depuis le 29/11 ; l'affichage attend la correction D76." },
     { "ref": "R35-0", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — Phase 0", "etat": "LIVRÉ", "pr": "#520", "note": "C1 échoue : 8 sur 13 (seuil 9). Lu le 2026-11-23 à 22:10 UTC depuis le pilote, docs/phase0/segments-revenus.md §5. Défaut de lecture corrigé avant de conclure : edgartools rend un fait une fois par tableau où il paraît ; compté en double, C1 sortait à 9/13. C2 8/9 additifs (NVO : zones imbriquées), C4 : RS, TMDX, TTAM, XOM n'ont leur découpage que croisé, C5 10/13, C6 6 774 octets (RIO), C7 133/133. Comptés croisés : 12/13, critère vu après lecture : arbitrage #519." },
     { "ref": "R35-0b", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — la règle des découpages croisés, sur un panel neuf", "etat": "LIVRÉ", "pr": "#537", "note": "K1 passe : 13 sur 15 (seuil 11), protocole poussé avant la lecture (1177d03), lu le 2026-11-24 à 07:16 UTC. K0 12/13 sur l'ancien gel. Non couverts : NEE, TTAN ; PG, NUE, PLD, VZ couverts par leurs seuls croisés. K3 échoue : JNJ 74 028 octets pour un exercice (faits à 4 dimensions). Deux libellés faux trouvés à la relecture (PLD, XOM). docs/phase0/segments-revenus.md §6.4-6.5." },
     { "ref": "R35-1a", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — le jeu reconstruit (table, job, seuil d'âge)", "etat": "LIVRÉ", "pr": "#538", "note": "Service Railway cron-revenue-segments à créer par Daoudi (python -m scripts.scheduled_refresh --job revenue_segments, 0 5 * * 1, DATABASE_URL et EDGAR_IDENTITY). Règle du §6.1 rejouée : 12/13 et 13/15. Lu hors route (NVO 41,2 s). Table revenue_segments, job lundi 05:00 UTC, seuil /health 10 j. Trouvé : NVO porte 168 faits à trois dimensions par exercice (93 397 octets en 2025), la borne « quatre dimensions » ne tient pas ; le jeu garde tout (§6.6)." },
@@ -451,9 +451,11 @@
     { "ref": "D73", "type": "dette", "titre": "Monolithic Power : l'année 2025 valorisée au cours de mars", "etat": "LIVRÉ", "pr": "#677", "note": "Le rapport annuel contenait aussi les bilans trimestriels, et celui de mars l'emportait ; c'est maintenant celui de fin d'année. Sur toute la base SEC, 2 919 sociétés concernées." },
     { "ref": "D74", "type": "dette", "titre": "Calendrier des divisions d'actions : un rapport affiché à zéro", "etat": "LIVRÉ", "pr": "#678", "note": "Un regroupement très fort garde son rapport au lieu de zéro." },
     { "ref": "D75", "type": "dette", "titre": "ServiceTitan : la comparaison au secteur porte sur la mauvaise année", "etat": "LIVRÉ", "pr": "#682", "note": "Une société dont l'année comptable finit avant le 30 juin est désormais comparée à l'année civile précédente, comme la SEC la range : ServiceTitan face à des milliers de sociétés au lieu d'une seule." },
+    { "ref": "D76", "type": "dette", "titre": "Comptes tels que publiés : un montant faux dans un bilan", "etat": "PRÊT", "pr": "—", "note": "Sur CrowdStrike, un bilan de janvier 2023 affiche 29 millions au lieu d'environ 2,6 milliards sur une ligne. Rien à l'écran : l'affichage attend la correction." },
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
   ],
   "journal": [
+    { "date": "2026-11-29 05:15 UTC", "etape": "Préparation de l'affichage des comptes tels que publiés", "resultat": "Un montant faux trouvé dans un bilan de CrowdStrike avant tout affichage ; inscrit à corriger.", "suite": "Corriger, puis afficher." },
     { "date": "2026-11-29 00:50 UTC", "etape": "Recherche de défauts à corriger", "resultat": "Portefeuille, versements, taux européens, EOG et Aixtron relus : aucun défaut repéré.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-29 00:45 UTC", "etape": "Vérification en ligne des dernières corrections", "resultat": "Dates de Monolithic Power, rapports de division et comparaison au secteur : corrigés en ligne.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-29 00:20 UTC", "etape": "ServiceTitan : comparaison au secteur sur la mauvaise année", "resultat": "Corrigé : une année comptable close avant le 30 juin est comparée à l'année civile précédente, comme la SEC la range.", "suite": "Compléter la file ; D54-1 lundi 30/11." },

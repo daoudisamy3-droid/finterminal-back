@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 20:46 UTC",
-      "reveil_precedent": "Rien à coder ; la question #704 attend une réponse.",
-      "reveil_prochain": "D54-1 lundi 30/11 en séance de Francfort.",
+      "mis_a_jour": "2026-11-29 21:45 UTC",
+      "reveil_precedent": "Ta réponse sur les lots 14 à 29 est entrée dans la file, avec deux défauts à corriger d'abord.",
+      "reveil_prochain": "Corriger les gains réalisés en livres et en couronnes (D80).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 319 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 344 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 359 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -77,7 +77,22 @@
     { "ref": "13-2a", "type": "lot", "titre": "Documents de résultats — apparier chaque rapport à son communiqué (module pur)", "etat": "LIVRÉ", "pr": "#485", "note": "Les 8 derniers 10-Q/10-K appariés au 8-K 2.02 le plus tardif de [reportDate, filingDate] ; rejoué sur l'index de 13-0 : 56 appariements sur 56 à la date près ; 2.02 non appariés servis à part avec has_item_901 ; RIO null nommé. Rien encore servi" },
     { "ref": "13-2b", "type": "lot", "titre": "Documents de résultats — lire le communiqué et le MD&A, la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#486", "note": "Route /earnings-documents et outil ticker_earnings_documents (118) : la liste appariée, puis un document entier par appel. Lu à la SEC par le chemin de l'application : communiqué KEX servi (35 151 car.), EOG refusé nommément (258 921 car.), MD&A MPWR 26 975 car. comme en 13-1, TTAN null nommé" },
     { "ref": "13-2c", "type": "lot", "titre": "Documents de résultats — la coupe du communiqué d'EOG", "etat": "LIVRÉ", "pr": "#488", "note": "communiqués d'EOG servis en 2 ou 3 parties, sans perte, coupées à une ligne vide ; la prose seule ne sauvait rien (tableaux en colonnes d'espaces) Payload MCP vérifié le 2026-11-23 vers 05:00 UTC : parts 2, chars 258 921." },
-    { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi (#704) : le contenu du lot est dans la page Arborescence, que le pilote ne peut pas ouvrir" },
+    { "ref": "15", "type": "lot", "titre": "Équipe : une porte de limites avant chaque proposition", "etat": "PRÊT", "pr": "—", "note": "Chaque idée sera contrôlée contre tes limites avant d'être enregistrée." },
+    { "ref": "16", "type": "lot", "titre": "Équipe : une piste d'audit infalsifiable", "etat": "PRÊT", "pr": "—", "note": "L'historique des décisions ne pourra plus être réécrit." },
+    { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "PRÊT", "pr": "—", "note": "On saura si la perte maximale annoncée a tenu dans la réalité." },
+    { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
+    { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
+    { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
+    { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
+    { "ref": "22", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies", "etat": "PRÊT", "pr": "—", "note": "Doublons et incohérences refusés à la saisie." },
+    { "ref": "23", "type": "lot", "titre": "Équipe : garder la trace de chaque donnée consultée", "etat": "PRÊT", "pr": "—", "note": "Chaque chiffre cité pourra être retrouvé." },
+    { "ref": "24", "type": "lot", "titre": "Équipe : des rapports matin, semaine et mois", "etat": "PRÊT", "pr": "—", "note": "Rapports réguliers à partir d'un dossier figé." },
+    { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "PRÊT", "pr": "—", "note": "Un rapport avec un chiffre introuvable est signalé." },
+    { "ref": "26", "type": "lot", "titre": "Équipe : savoir si la saisie est à jour", "etat": "PRÊT", "pr": "—", "note": "Alerte quand la saisie ou le surveillant s'arrêtent." },
+    { "ref": "27", "type": "lot", "titre": "Équipe : la fiche fiscale du compte et ses échéances", "etat": "PRÊT", "pr": "—", "note": "Les déclarations à faire et leurs dates." },
+    { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "PRÊT", "pr": "—", "note": "Dividendes étrangers et crédit d'impôt, pays par pays." },
+    { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "PRÊT", "pr": "—", "note": "Plus-values calculées comme l'attend l'administration." },
+    { "ref": "14", "type": "lot", "titre": "Équipe : à quels grands styles de marché le portefeuille est exposé", "etat": "PRÊT", "pr": "—", "note": "Seule la partie non couverte par R49 peut avancer." },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
     { "ref": "F1-a", "type": "lot", "titre": "Front — lot 1 du labo, socle : Vitest et palette en variables", "etat": "LIVRÉ", "pr": "front#119", "note": "Fusionnée le 2026-11-20 à 23:04 UTC. Vitest + jsdom + Testing Library par check:unit (donc la CI), src/theme/tokens.css lu par Tailwind, markets/colors.js aligné. Build 0, 68 check:* à 0, smoke 22/22. Le socle shadcn n'est pas porté (src/components/ui/ intouchable, il ira en F1-d)." },
     { "ref": "F1-b", "type": "lot", "titre": "Front — lot 1 du labo : manifeste de navigation, redirections, contrôle de couverture", "etat": "LIVRÉ", "pr": "front#121", "note": "Fusionnée le 2026-11-21 à 12:21 UTC. Neuf onglets (7 FONDS, 8 EXCLUSIONS, 9 OUTILS ; Daoudi a écrit « équipes », aucune page de ce nom). 44 sous-onglets, 23 anciennes adresses redirigées. check:route-coverage : 115 routes affichées, 9 exclues avec motif, 11 orphelines, 0 non placée. Mesure de F0 aveugle depuis F16, corrigée. Build 0, 69 check:* à 0, smoke 22/22. Rien à l'écran : F1-c et F1-d le liront." },
@@ -457,9 +472,12 @@
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." },
     { "ref": "F42", "type": "lot", "titre": "Front : dire quand un montant des comptes est une addition de l'outil", "etat": "LIVRÉ", "pr": "front#185", "note": "L'écran dit « somme calculée » sous ces montants. Visible après la relecture du 6 décembre." },
     { "ref": "D79", "type": "dette", "titre": "Comptes tels que publiés : la devise n'est pas indiquée", "etat": "LIVRÉ", "pr": "#698", "note": "Chaque montant porte sa monnaie, lue dans le rapport (dollars, couronnes, par action). Un défaut de l'outil de lecture est contourné. Disponible après la relecture du 6 décembre." },
-    { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." }
+    { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." },
+    { "ref": "D80", "type": "dette", "titre": "Gains réalisés faux pour une ligne vendue en livres ou en couronnes", "etat": "PRÊT", "pr": "—", "note": "Une vente en livres ou en couronnes est convertie comme du dollar." },
+    { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "PRÊT", "pr": "—", "note": "Le livre en euros est comparé à une référence en dollars." }
   ],
   "journal": [
+    { "date": "2026-11-29 21:45 UTC", "etape": "Pilote local (Sonnet) : les lots 14 à 29 entrent dans la file", "resultat": "Réponse à #704 appliquée : seize lots et deux défauts ajoutés ; le lot 21 attend ton export XTB. Aucun code.", "suite": "D80, puis D81, puis le lot 15." },
     { "date": "2026-11-29 20:25 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun élément à ajouter à la file, aucun nouveau défaut. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 18:06 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun nouveau défaut trouvé. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 17:20 UTC", "etape": "Pilote local (Sonnet) : question sur le lot 14", "resultat": "Aucune étape prête. Le lot 14 n'a jamais été lu : question posée (#704). Aucun code.", "suite": "Réponse à #704, sinon D54-1 lundi 30/11 en séance." },

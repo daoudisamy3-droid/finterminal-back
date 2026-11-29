@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 00:45 UTC — pilote local (Sonnet) : D73, D74, D75 relus en ligne, file inchangée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:33 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.
+- **Relu au MCP** : D73 (`MPWR` 2025 au 31/12), D74 (`3676.T`), D75 sur `NKE` (`CY2025`, 4 174 sociétés).
+- **Reste** : `TTAN` sert la réponse du 28, en cache 24 h au plus ; à relire après le 30/11 00:00 UTC.
+- **Complément de file** : aucune ligne ajoutée. Sondés `ARDX`, `6525.T` (fiches), `RS` (modèles), `ARDX` (DCF), `NKE`. `NKE` a ses pairs pris par ordre alphabétique : famille de D31, déjà bloquée.
+- **Relevé** (`health`) : rien de neuf (`exclusions` : `#622` ; `universe_b3_listed` : D27 ; services à créer).
+- **Suite** : D54-1 lundi 30/11 ; R34-2 et `discovery_insiders` après les passages du 29/11 (04:00 et 05:00 UTC).
+
 ## 2026-11-29 00:20 UTC — pilote local (Opus) : D75 en PR #682
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:21 UTC le 28. Aucune PR ouverte, aucun ticket. Dernière livrée : F41 (front), donc ligne back : D75.

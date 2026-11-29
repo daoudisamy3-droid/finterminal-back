@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 09:30 UTC — pilote local (Sonnet) : F43 LIVRÉE, rien de prêt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:24 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Noté** : `front#186` fusionnée à 09:20 UTC, F43 `LIVRÉ`.
+- **File** : les feuilles « À faire » de la copie de l'Arborescence ont toutes déjà une ligne ; aucune ajoutée.
+- **Relu** (`health`, 09:25, portefeuille, watchlist, dividendes) : aucun nouveau défaut. `revenue_segments`, `fails_to_deliver`, `proxy_contests`, `foreign_reports` toujours sans ligne : R35-2, R40-2, R42-3, R45-2 restent bloquées.
+- **Suite** : ne relancer que lundi 30/11 après 09:00 Paris (D54-1) ; `TTAN` (D75) à relire après le 30/11 00:00 UTC.
+
 ## 2026-11-29 09:11 UTC — pilote local (Sonnet) : F43 ouverte au front (front#186)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.

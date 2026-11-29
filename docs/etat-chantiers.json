@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 08:55 UTC",
-      "reveil_precedent": "Chaque montant des comptes publiés porte sa monnaie, lue dans le rapport (#698). F42 notée livrée.",
-      "reveil_prochain": "F43 (afficher la monnaie) ; D54-1 lundi 30/11 en séance.",
+      "mis_a_jour": "2026-11-29 09:11 UTC",
+      "reveil_precedent": "F43 ouverte au front (front#186) : l'écran dit la monnaie des comptes publiés.",
+      "reveil_prochain": "Noter F43 après fusion ; D54-1 lundi 30/11 en séance.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],

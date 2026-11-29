@@ -603,3 +603,50 @@ def test_an_unpriced_line_gets_null_everywhere_it_should_and_is_counted():
 
     assert par_ticker["EOG"]["weight"] == pytest.approx(1.0)
     assert payload["totals"]["unpriced_lines"] == 1
+
+
+# --- D80 : le taux du dollar ne sert qu'au dollar ----------------------------
+
+
+def _round_trip(ticker: str, currency: str, buy: float, sell: float) -> list[dict[str, Any]]:
+    """Une ligne achetée puis revendue en entier : seule la clôture reste."""
+    achat = _buy(ticker, currency, 1.0, buy, 1.15)
+    vente = dict(achat, id=2, date="2024-02-15", transaction_type="SELL",
+                 unit_price=sell, net_cash_flow=sell)
+    return [achat, vente]
+
+
+@pytest.mark.parametrize("currency", ["GBP", "DKK"])
+def test_a_closed_line_in_another_currency_is_not_converted_at_the_dollar_rate(currency):
+    db = _FakeDB(
+        _round_trip("EOG", "USD", 100.0, 110.0) + _round_trip("AUTRE", currency, 100.0, 130.0)
+    )
+
+    payload = run(_service(_FakeYFinance(), 1.25).get_portfolio_summary(db))
+    par_ticker = {p["ticker"]: p for p in payload["closed_positions"]}
+
+    assert par_ticker["EOG"]["realized_pnl_eur"] == pytest.approx(8.0)
+    assert par_ticker["AUTRE"]["realized_pnl_native"] == pytest.approx(30.0)
+    assert par_ticker["AUTRE"]["realized_pnl_eur"] is None
+    assert payload["totals"]["realized_pnl_eur"] is None, "pas de total amputé"
+
+
+def test_without_a_dollar_rate_the_realized_total_is_null_and_not_zero():
+    db = _FakeDB(_round_trip("EOG", "USD", 100.0, 110.0))
+
+    payload = run(_service(_FakeYFinance(), None).get_portfolio_summary(db))
+
+    assert payload["totals"]["realized_pnl_eur"] is None
+
+
+def test_an_open_line_in_another_currency_is_not_valued_at_the_dollar_rate():
+    yfinance = _FakeYFinance(AUTRE=_quote(120.0, currency="GBP"))
+    db = _FakeDB([_buy("AUTRE", "GBP", 1.0, 100.0, 1.15)])
+
+    payload = run(_service(yfinance, 1.25).get_portfolio_summary(db))
+
+    assert payload["open_positions"][0]["current_value_eur"] is None
+    assert payload["totals"]["unpriced_lines"] == 1
+    # La poche en livres n'a pas de taux : pas de solde plutôt qu'un solde faux.
+    assert payload["totals"]["cash_eur"] is None
+    assert payload["totals"]["cash_unavailable_reason"] == "fx_unknown"

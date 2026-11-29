@@ -1266,6 +1266,9 @@ class PortfolioService:
         eurusd = fx_snapshot.get("rate")
         fx_as_of = fx_snapshot.get("as_of")
         usd_to_eur_now = FXService.usd_to_eur_rate(eurusd)
+        # D80 : les seuls taux lus. Toute autre devise rend `None`, jamais le
+        # taux du dollar — la saisie la refuse déjà (`TRANSACTION_CURRENCIES`).
+        spot_to_eur = {"EUR": 1.0, "USD": usd_to_eur_now}
 
         open_positions: list[dict[str, Any]] = []
         totals = {
@@ -1297,9 +1300,8 @@ class PortfolioService:
             )
             dividends_status = reconciliation.get("status", STATUS_UNKNOWN)
 
-            is_eur = currency == "EUR"
-            weighted_buy_fx = 1.0 if is_eur else pos["weighted_fx_rate"]
-            rate_now = 1.0 if is_eur else usd_to_eur_now
+            weighted_buy_fx = 1.0 if currency == "EUR" else pos["weighted_fx_rate"]
+            rate_now = spot_to_eur.get(currency)
 
             quote = await self._get_quote(ticker)
             price = quote["price"]
@@ -1442,6 +1444,7 @@ class PortfolioService:
                 totals["fx_effect_eur"] += fx_effect_eur
 
         closed_positions: list[dict[str, Any]] = []
+        unconverted_closed = False
         for pos in computed["closed_positions"]:
             currency = (pos["currency"] or "EUR").upper()
             realized_native = pos["realized_pnl_native"]
@@ -1454,9 +1457,11 @@ class PortfolioService:
                 "dividends_native", pos["dividends_received_native"]
             )
             dividends_status = reconciliation.get("status", STATUS_UNKNOWN)
-            conv = 1.0 if currency == "EUR" else usd_to_eur_now
+            conv = spot_to_eur.get(currency)
             realized_eur = realized_native * conv if conv is not None else None
-            if realized_eur is not None:
+            if realized_eur is None:
+                unconverted_closed = True
+            else:
                 totals["realized_pnl_eur"] += realized_eur
             closed_positions.append(
                 {
@@ -1491,6 +1496,9 @@ class PortfolioService:
         )
         if not any_value:
             totals["current_value_eur"] = None
+        # Une ligne vendue sans taux : le total des autres serait un total faux.
+        if unconverted_closed:
+            totals["realized_pnl_eur"] = None
 
         # Seconde passe : le poids d'une ligne demande le total, qui demande
         # toutes les lignes. Le dénominateur est `totals.current_value_eur`,

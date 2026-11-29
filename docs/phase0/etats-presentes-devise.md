@@ -1,0 +1,32 @@
+# Phase 0 D79 - la devise des comptes tels que publies
+
+Protocole ecrit et committe AVANT la lecture du panel (2026-11-29).
+
+## 1. La question
+
+Relu au MCP le 2026-11-29 : `ticker_presented_statements("EOG")` ne sert aucune
+devise, ni sur `data`, ni sur les colonnes, ni sur les lignes. La lecture
+(`XBRL.get_statement`, edgartools installe) porte `units` par periode : un
+identifiant d'unite, a resoudre dans `XBRL.units` du depot.
+
+## 2. Panel
+
+Les 21 titres de D76 (13 de R34-0 et 8 neufs), 20-F et 40-F compris (RIO, NVO,
+SHEL, VOXR), cinq depots annuels chacun, lus par le chemin du job.
+
+## 3. Criteres, fixes avant la lecture
+
+| | mesure | regle appliquee selon le resultat |
+|---|---|---|
+| U1 | cellules servies dont l'unite se resout | toute cellule sans unite lue est servie `null`, jamais completee par la voisine |
+| U2 | cellules publiees : l'unite lue sur la ligne contre l'unite des faits sans dimension de meme concept, periode et valeur | un seul desaccord : l'unite se prend sur le fait, pas sur la ligne |
+| U3 | identifiants d'unite absents de `XBRL.units` | servis `null` |
+| U4 | unites distinctes par etat ; lignes dont l'unite change d'une colonne a l'autre ; retraitements reliant deux unites | une seule devise partout n'autorise PAS a la servir au niveau du titre ; deux unites differentes ne se comparent jamais |
+| U5 | poids du payload (JSON compact) avec une liste d'unites par ligne | sous le plafond MCP de 200 Ko, sinon une forme plus courte |
+
+Rendu d'une unite : la mesure XBRL sans son prefixe (`iso4217:USD` -> `USD`,
+`xbrli:shares` -> `shares`), un quotient en `USD/shares`. Aucune traduction,
+aucune deduction depuis le pays ou le formulaire.
+
+Rejeu : `python -m scripts.measure_etats_presentes_devise --fetch` (SEC), puis
+sans argument (gel).

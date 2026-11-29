@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 07:05 UTC",
-      "reveil_precedent": "La fausse mention de correction sur EOG est corrigée (D78, PR #695).",
-      "reveil_prochain": "D54-1 lundi 30/11 en séance ; relire EOG après le 6 décembre.",
+      "mis_a_jour": "2026-11-29 07:15 UTC",
+      "reveil_precedent": "File complétée : deux manques des « comptes tels que publiés » ajoutés (F42, D79).",
+      "reveil_prochain": "F42 (écran), puis D79 ; D54-1 lundi 30/11 en séance.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 317 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 342 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 343 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -454,9 +454,12 @@
     { "ref": "D76", "type": "dette", "titre": "Comptes tels que publiés : un montant faux dans un bilan", "etat": "LIVRÉ", "pr": "#691", "note": "Un chiffre tiré d'un autre tableau ne remplace plus le chiffre publié : 36 cases corrigées sur 10 sociétés (CrowdStrike, Exxon, Microsoft, Shell…), toutes vers le chiffre publié." },
     { "ref": "D77", "type": "dette", "titre": "Comptes tels que publiés : un changement de signe présenté comme une correction", "etat": "LIVRÉ", "pr": "#692", "note": "Un chiffre dont seul le signe change d'un rapport à l'autre n'est plus confondu avec un chiffre corrigé (19 cas sur 195, surtout Vox Royalty)." },
     { "ref": "D78", "type": "dette", "titre": "Comptes tels que publiés : une correction annoncée qui n'en est pas une", "etat": "LIVRÉ", "pr": "#695", "note": "Une addition faite par l'outil de lecture n'est plus présentée comme une correction : 2 cas sur 195 (EOG, Exxon), les 193 vraies corrections restent. Visible après la relecture du 6 décembre." },
-    { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
+    { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." },
+    { "ref": "F42", "type": "lot", "titre": "Front : dire quand un montant des comptes est une addition de l'outil", "etat": "PRÊT", "pr": "—", "note": "Certains montants affichés comme publiés sont des additions faites par l'outil de lecture (EOG, Rio Tinto) : l'écran doit le dire." },
+    { "ref": "D79", "type": "dette", "titre": "Comptes tels que publiés : la devise n'est pas indiquée", "etat": "PRÊT", "pr": "—", "note": "Les montants sont affichés sans dire s'il s'agit de dollars ou d'autre chose. La devise sera lue dans le rapport, jamais devinée." }
   ],
   "journal": [
+    { "date": "2026-11-29 07:15 UTC", "etape": "Pilote local (Sonnet) : file complétée", "resultat": "Deux lignes prêtes : marquer les montants additionnés par l'outil, et indiquer la devise des comptes. Un ancien envoi en double fermé.", "suite": "F42, puis D79. D54-1 lundi." },
     { "date": "2026-11-29 07:05 UTC", "etape": "Pilote local (Opus) : la fausse correction d'EOG", "resultat": "Mesuré sur 21 sociétés : 2 corrections annoncées sur 195 n'étaient que des additions de l'outil ; elles disparaissent, les 193 autres restent.", "suite": "Relire EOG après le 6 décembre ; D54-1 lundi." },
     { "date": "2026-11-29 06:30 UTC", "etape": "Pilote local (Sonnet) : les comptes tels que publiés sont en ligne, un défaut repéré", "resultat": "La nouvelle vue est livrée. En la vérifiant à la source officielle, la correction annoncée sur le chiffre d'affaires 2021 d'EOG est fausse : le total publié n'a jamais changé.", "suite": "D78 : mesurer combien de mentions sont touchées, puis corriger." },
     { "date": "2026-11-29 05:25 UTC", "etape": "Comptes tels que publiés : les changements de signe nommés", "resultat": "Un montant dont seul le signe change n'est plus confondu avec un chiffre corrigé ; 19 cas sur 195.", "suite": "Afficher les comptes dans Fondamentaux." },

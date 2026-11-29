@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 07:15 UTC — pilote local (Sonnet) : file complétée, F42 et D79 PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:56 UTC. `#695` fusionnée ; `#694`, reprise par elle, fermée. Aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Inscrit** : F42 (l'écran ne marque pas les sommes calculées, `EOG` et `RIO` détenus) ; D79 (aucune devise servie sur les comptes tels que publiés).
+- **Vu au MCP** : `EOG` sert encore le faux « retraité » de 2021 : jeu écrit à 04:01 UTC, avant D76 et D78, relu le 2026-12-06. Plus tôt, sur `cron-presented-statements` : `python -m scripts.refresh_presented_statements --force`.
+- **Relevé** (`health`) : `revenue_segments`, `fails_to_deliver`, `proxy_contests`, `foreign_reports`, `discovery_insiders` sans passage (services à créer, déjà notés).
+- **Suite** : F42, puis D79 ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 07:05 UTC — pilote local (Opus) : D78 en PR #695
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:26 UTC. `#694` ouverte et verte (le pilote fusionne) ; aucun ticket `arbitrage`. Branche partie de `#694`.

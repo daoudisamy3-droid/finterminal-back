@@ -7,9 +7,10 @@ et passe ici leurs trois états, tels que chaque dépôt les présente
 **Pourquoi un assemblage maison et pas `XBRLS`** : mesuré en R34-0
 (`docs/phase0/etats-presentes.md` §5, C4a), l'assemblage d'edgartools garde la
 valeur du dépôt le plus ANCIEN quand un exercice est repris par un dépôt plus
-récent, sur 11 titres sur 13 — EOG, chiffre d'affaires 2021 : 18 642 M$
-assemblés, 19 669 M$ dans les 10-K de 2023 et 2024. Ici, chaque valeur vient du
-dépôt le plus récent qui porte l'exercice, et le dépôt d'origine est nommé.
+récent, sur 11 titres sur 13. Ici, chaque valeur vient du dépôt le plus récent
+qui porte l'exercice, et le dépôt d'origine est nommé. (L'exemple de R34-0, le
+chiffre d'affaires 2021 d'EOG, 18 642 puis 19 669 M$, s'est révélé être deux
+sommes de membres faites par la bibliothèque, pas un retraitement : D78.)
 
 Ce que l'assemblage ne fait jamais :
 
@@ -20,7 +21,10 @@ Ce que l'assemblage ne fait jamais :
 - **retourner une valeur** : la valeur servie est la valeur stockée, et le
   signe présenté par l'émetteur est servi à côté (C9, les 13 titres) ;
 - **compléter un exercice par une autre source** : un dépôt sans la colonne
-  laisse `null`.
+  laisse `null` ;
+- **dire « retraité » une somme** : une valeur que la lecture a dite
+  `computed` (aucun fait sans dimension, D78) est servie et nommée dans
+  `computed`, jamais comparée.
 """
 
 from __future__ import annotations
@@ -181,10 +185,15 @@ def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[st
         values: list[float | None] = []
         origin: list[str | None] = []
         restated: list[dict[str, Any]] = []
+        computed: list[int] = []
         for col_index, col in enumerate(columns):
             period = col["period"]
+            # (dépôt, valeur, publiée) — une valeur est publiée sauf si la
+            # lecture l'a dite `computed` (D78) ; un jeu lu avant D78 ne le
+            # dit pas et reste comparé comme avant.
             holders = [
-                (filings[i].get("accession_no"), c[concept]["values"][period])
+                (filings[i].get("accession_no"), c[concept]["values"][period],
+                 period not in (c[concept].get("computed") or ()))
                 for i, c in enumerate(carried)
                 if concept in c and period in (c[concept].get("values") or {})
             ]
@@ -192,11 +201,16 @@ def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[st
                 values.append(None)
                 origin.append(None)
                 continue
-            value_acc, value = holders[0]
+            value_acc, value, published = holders[0]
             values.append(value)
             origin.append(value_acc)
-            first_acc, first = holders[-1]
-            if len(holders) > 1 and _differs(value, first):
+            if not published:
+                # Une somme de la bibliothèque ne contredit rien (D78 : 2 des
+                # 195 retraitements de 21 titres, EOG et XOM, n'étaient que ça).
+                computed.append(col_index)
+                continue
+            first_acc, first, _ = [h for h in holders if h[2]][-1]
+            if first_acc != value_acc and _differs(value, first):
                 restated.append({
                     "column": col_index,
                     "first_reported": first,
@@ -210,6 +224,7 @@ def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[st
             "values": values,
             "origin": origin,
             "restated": restated,
+            "computed": computed,
             "same_label_concepts": [],
         })
         out_rows.append(line)

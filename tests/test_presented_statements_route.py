@@ -131,7 +131,8 @@ def test_the_corrected_figure_is_served_and_the_first_one_named(served):
         "2025-12-31", "2024-12-31", "2023-12-31", "2022-12-31", "2021-12-31",
     ]
     revenue = _row(income, "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax")
-    # R34-0, C4a : `XBRLS` servait 18 642 M$, la valeur que l'émetteur a corrigée.
+    # R34-0, C4a : le dépôt le plus récent gagne. Le gel de R34-0 ne dit pas
+    # quelles valeurs sont des sommes (D78) : `restated` y reste posé.
     assert revenue["values"][4] == 19_669_000_000.0
     assert revenue["restated"] == [{
         "column": 4, "first_reported": 18_642_000_000.0,

@@ -56,3 +56,33 @@ K1 et K3 passent → la règle va dans le job (`_rows` porte la liste des pério
 calculées) et dans l'assemblage, test d'abord ; le jeu de production se relit
 une fois au passage suivant (`READ_RULE_SINCE`). K1 tombe → la cause est
 ailleurs, rien n'est codé.
+
+## 5. Lecture (2026-11-29, 06:45 UTC, `python -m scripts.measure_etats_presentes_somme`, code 0)
+
+Sortie figée : `etats-presentes-somme.json`.
+
+- **K1 passe** : l'entrée d'EOG 2021 sort `both_computed` (19 669 contre 18 642 M$).
+- **K2** : **195** entrées `restated` sur 21 titres (le compte de D77) ;
+  **193 `both_plain`**, 1 `both_computed` (EOG), 1 `served_computed` (XOM),
+  0 `first_computed`.
+- **K3 passe** : 0 valeur servie changée ; EOG 2021 perd `restated` ;
+  `us-gaap_Revenues` d'EOG en 2021 est servi 18 642 M$, sans `restated`.
+- **K4** : une entrée retirée avec un bout publié, aucune apparue, aucun premier
+  chiffre changé. Relue dans le gel : XOM, `us-gaap_OtherLiabilitiesNoncurrent`
+  au 2022-12-31, servi 24 071 M$ (10-K 2023, aucun fait sans dimension du
+  concept dans ce dépôt ni les deux suivants) contre 21 733 M$ publiés par le
+  10-K 2022. **24 071 = 21 733 + 2 338**, où 2 338 M$ est
+  `us-gaap_DueToRelatedPartiesNoncurrent` (« Long-term obligations to equity
+  companies »), ligne à part du bilan du 10-K 2022 et absente de celui de 2023.
+  Le chiffre publié n'a pas changé : la bibliothèque a additionné deux lignes.
+  Ce n'est pas un retraitement non plus.
+- **K5** : cellules servies calculées — EOG 10, CRWD 2, RIO 5, XOM 4, PG 9,
+  NEE 16, VZ 5, PLD 23 ; les 13 autres titres 0. Ce sont les « sommes
+  d'edgartools » de G3 (D76) : elles restent servies, désormais nommées.
+
+**Décision** : la règle va dans le job et l'assemblage. Les deux seules entrées
+qu'elle retire étaient des sommes ; les 193 autres sont gardées telles quelles.
+Ce que la règle ne fait pas : elle ne dit pas quelle ligne publiée porte le
+total (le front affiche la somme marquée, à côté du total que l'état présente
+déjà), et elle ne corrige pas les valeurs calculées de XOM 2023 à 2025 qui
+mêlent deux lignes.

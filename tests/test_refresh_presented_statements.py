@@ -276,3 +276,45 @@ def test_plain_facts_keeps_only_undimensioned_facts_under_the_statement_concept_
 
 def test_without_facts_the_rows_are_read_as_before():
     assert job._rows(_crwd_items())[3]["values"]["instant_2023-01-31"] == 29300000.0
+
+
+# --- D78 : la lecture dit quelles valeurs sont des sommes de la bibliothèque --
+
+
+def test_a_value_without_its_own_fact_is_named_computed():
+    items = _crwd_items()[:3] + [{
+        "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax", "label": "Revenues",
+        "values": {"instant_2026-01-31": 22582000000, "instant_2025-01-31": 23378000000},
+    }]
+    rows = job._rows(items, plain=_CRWD_PLAIN)
+    assert rows[3]["computed"] == ["instant_2026-01-31", "instant_2025-01-31"]
+    assert rows[0]["computed"] == []
+    # Une ligne ventilée n'est pas assemblée : rien à marquer.
+    assert "computed" not in job._rows(_crwd_items(), plain=_CRWD_PLAIN)[4]
+
+
+def test_without_facts_nothing_is_named_computed():
+    assert "computed" not in job._rows(_crwd_items())[3]
+
+
+def test_a_row_written_without_the_computed_mark_is_reread_once():
+    """D78 : une ligne écrite avant la règle ne porte pas `computed` ; elle est
+    relue une fois, quel que soit le jour où la règle est déployée."""
+    factory, sec = _factory(), _Sec()
+    _run(factory, sec, ["EOG"])
+
+    async def strip():
+        async with factory() as session:
+            row = await session.get(PresentedStatements, "EOG")
+            st = json.loads(row.statements)
+            for table in st.values():
+                for line in table["rows"]:
+                    line.pop("computed", None)
+            row.statements = json.dumps(st)
+            await session.commit()
+
+    asyncio.run(strip())
+    later = TODAY + timedelta(days=7)
+    _run(factory, sec, ["EOG"], today=later)
+    _run(factory, sec, ["EOG"], today=later + timedelta(days=7))
+    assert sec.reads == ["EOG", "EOG"]

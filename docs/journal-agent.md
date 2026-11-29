@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 21:20 UTC — pilote local (Sonnet) : rien à coder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:20 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.
+- **Relu** (`health`, 21:20) : rien d'inconnu. Les feuilles « livrées en partie » encore ouvertes sur la copie de l'Arborescence relues : aucune ne demande une ligne neuve (l'ATM est livré, `#504` et `front#150`).
+- **Pas de PR** : entrée sur sa branche, pour ne pas redéployer les crons.
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC. **Poser le fichier `PAUSE` d'ici là.**
+
 ## 2026-11-29 21:08 UTC — pilote local (Sonnet) : rien à coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:08 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.

@@ -297,6 +297,56 @@ def test_without_facts_nothing_is_named_computed():
     assert "computed" not in job._rows(_crwd_items())[3]
 
 
+_INSTANCE = """<?xml version="1.0" encoding="utf-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
+  <xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="shares"><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="usdPerShare"><xbrli:divide>
+    <xbrli:unitNumerator><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unitNumerator>
+    <xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator>
+  </xbrli:divide></xbrli:unit>
+</xbrli:xbrl>"""
+
+
+def test_a_per_share_unit_keeps_its_denominator():
+    """D79 : edgartools rend le bénéfice par action d'EOG en `USD` (la mesure du
+    numérateur) ; l'unité se lit dans le document déposé."""
+    assert job._document_units(_INSTANCE) == {"usd": "USD", "shares": "shares", "usdPerShare": "USD/shares"}
+
+
+def test_each_value_carries_the_unit_of_its_own_period_or_nothing():
+    items = _crwd_items()[:3]
+    items[0] = {**items[0], "units": {"instant_2026-01-31": "usd", "instant_2025-01-31": "inconnue"}}
+    rows = job._rows(items, plain=_CRWD_PLAIN, units={"usd": "USD"})
+    assert rows[0]["units"] == {"instant_2026-01-31": "USD", "instant_2025-01-31": None}
+    # Lecture sans unité : null, jamais la devise de la ligne voisine.
+    assert rows[1]["units"] == {"instant_2026-01-31": None, "instant_2025-01-31": None}
+    # Sans table d'unités, rien n'est ajouté.
+    assert "units" not in job._rows(items, plain=_CRWD_PLAIN)[0]
+
+
+def test_a_row_written_without_the_units_is_reread_once():
+    """D79 : la ligne écrite avant la règle ne porte pas `units`."""
+    factory, sec = _factory(), _Sec()
+    _run(factory, sec, ["EOG"])
+
+    async def strip():
+        async with factory() as session:
+            row = await session.get(PresentedStatements, "EOG")
+            st = json.loads(row.statements)
+            for table in st.values():
+                for line in table["rows"]:
+                    line.pop("units", None)
+            row.statements = json.dumps(st, separators=(",", ":"))
+            await session.commit()
+
+    asyncio.run(strip())
+    later = TODAY + timedelta(days=7)
+    _run(factory, sec, ["EOG"], today=later)
+    _run(factory, sec, ["EOG"], today=later + timedelta(days=7))
+    assert sec.reads == ["EOG", "EOG"]
+
+
 def test_a_row_written_without_the_computed_mark_is_reread_once():
     """D78 : une ligne écrite avant la règle ne porte pas `computed` ; elle est
     relue une fois, quel que soit le jour où la règle est déployée."""

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 08:55 UTC — pilote local (Sonnet) : D79 en PR #698, F42 LIVRÉE
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:42 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. `front#185` fusionnée à 07:38 : F42 `LIVRÉ`.
+- **Mesuré** (`docs/phase0/etats-presentes-devise.md`, 21 titres) : 9 152 cellules sur 9 152 ont une unité ; edgartools en perd la division sur 197 unités sur 1 273 (BPA d'EOG en `USD`).
+- **Livré** : `#698`, `rows[].units` lu dans le document d'instance ; deux unités différentes ne se comparent plus. F43 (affichage) `PRÊT`.
+- **À relire** : `ticker_presented_statements("EOG")` après le 2026-12-06, ou plus tôt `python -m scripts.refresh_presented_statements --force` sur `cron-presented-statements`.
+- **Limite** : suite locale arrêtée par le temps à 78 % sans échec ; la CI fait foi.
+- **Suite** : F43 ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 07:28 UTC — pilote local (Sonnet) : F42 ouverte au front (front#185)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:08 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.

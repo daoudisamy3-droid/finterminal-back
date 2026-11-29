@@ -179,7 +179,10 @@ async def get_presented_statements(
     **La valeur servie est celle du dépôt le plus RÉCENT qui porte l'exercice**
     — CRWD, recherche et développement de l'exercice clos le 2024-01-31 :
     780,3 M$, le premier chiffre publié (768,5 M$) nommé dans `restated`.
-    Rien n'est converti ni retourné. `restated` ne relie que deux chiffres
+    Rien n'est converti ni retourné. `units` porte, par colonne, l'unité
+    déclarée par le dépôt d'origine (`USD`, `DKK`, `USD/shares`, `shares`),
+    `null` si elle n'est pas lue ; la clé est absente d'un jeu écrit avant D79.
+    `restated` ne relie que deux chiffres
     publiés : une colonne de `computed` n'en porte jamais (D78 : EOG, chiffre
     d'affaires 2021, 19 669 puis 18 642 M$ étaient deux sommes de membres
     différents, le total publié restant 18 642).

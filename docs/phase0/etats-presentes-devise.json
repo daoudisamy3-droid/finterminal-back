@@ -1,0 +1,1869 @@
+{
+ "read_at": "2026-11-29T08:05:42Z",
+ "titles": {
+  "EOG": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 144,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 166
+    },
+    "CashFlowStatement": {
+     "USD": 180
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 54456,
+   "bytes_after": 54456
+  },
+  "TMDX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 72,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 126
+    },
+    "CashFlowStatement": {
+     "USD": 151
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 46715,
+   "bytes_after": 46715
+  },
+  "TTAM": {
+   "form": "20-F",
+   "filings_read": 2,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 33,
+     "USD/shares": 4,
+     "shares": 4
+    },
+    "BalanceSheet": {
+     "USD": 95
+    },
+    "CashFlowStatement": {
+     "USD": 100
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 41477,
+   "bytes_after": 41477
+  },
+  "RS": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 75,
+     "USD/shares": 12,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 179
+    },
+    "CashFlowStatement": {
+     "USD": 152
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 48079,
+   "bytes_after": 48079
+  },
+  "MPWR": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 57,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 120
+    },
+    "CashFlowStatement": {
+     "USD": 171
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 41811,
+   "bytes_after": 41811
+  },
+  "KEX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 80,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 203
+    },
+    "CashFlowStatement": {
+     "USD": 179
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 48379,
+   "bytes_after": 48379
+  },
+  "ARDX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 78,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 155
+    },
+    "CashFlowStatement": {
+     "USD": 193
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 50119,
+   "bytes_after": 50119
+  },
+  "CRWD": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 84,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 175,
+     "shares": 2
+    },
+    "CashFlowStatement": {
+     "USD": 280
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 66409,
+   "bytes_after": 66409
+  },
+  "RIO": {
+   "form": "20-F",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 113,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 227
+    },
+    "CashFlowStatement": {
+     "USD": 137
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 55031,
+   "bytes_after": 55031
+  },
+  "NVO": {
+   "form": "20-F",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "DKK": 65,
+     "DKK/shares": 10
+    },
+    "BalanceSheet": {
+     "DKK": 190
+    },
+    "CashFlowStatement": {
+     "DKK": 135
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 43842,
+   "bytes_after": 43842
+  },
+  "VOXR": {
+   "form": "40-F",
+   "filings_read": 4,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 70,
+     "shares": 8,
+     "USD/shares": 8
+    },
+    "BalanceSheet": {
+     "USD": 93
+    },
+    "CashFlowStatement": {
+     "USD": 132
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 41639,
+   "bytes_after": 41639
+  },
+  "AAPL": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 55,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 137,
+     "shares": 8
+    },
+    "CashFlowStatement": {
+     "USD": 139
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 39360,
+   "bytes_after": 39360
+  },
+  "XOM": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 78,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 143
+    },
+    "CashFlowStatement": {
+     "USD": 168
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 45011,
+   "bytes_after": 45011
+  },
+  "MSFT": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 55,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 168
+    },
+    "CashFlowStatement": {
+     "USD": 164
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 42272,
+   "bytes_after": 42272
+  },
+  "JNJ": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 79,
+     "USD/shares": 30,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 170
+    },
+    "CashFlowStatement": {
+     "USD": 235
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 58458,
+   "bytes_after": 58458
+  },
+  "PG": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 69,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 156,
+     "USD/shares": 4,
+     "shares": 8
+    },
+    "CashFlowStatement": {
+     "USD": 157
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 44131,
+   "bytes_after": 44131
+  },
+  "NEE": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 108,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 238
+    },
+    "CashFlowStatement": {
+     "USD": 255
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 64544,
+   "bytes_after": 64544
+  },
+  "VZ": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 77,
+     "USD/shares": 10,
+     "shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 196
+    },
+    "CashFlowStatement": {
+     "USD": 143
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 48262,
+   "bytes_after": 48262
+  },
+  "NUE": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 59,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 149
+    },
+    "CashFlowStatement": {
+     "USD": 177
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 43240,
+   "bytes_after": 43240
+  },
+  "PLD": {
+   "form": "10-K",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 146,
+     "shares": 10,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 122
+    },
+    "CashFlowStatement": {
+     "USD": 230
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 59864,
+   "bytes_after": 59864
+  },
+  "SHEL": {
+   "form": "20-F",
+   "filings_read": 5,
+   "units_by_statement": {
+    "IncomeStatement": {
+     "USD": 87,
+     "USD/shares": 10
+    },
+    "BalanceSheet": {
+     "USD": 213
+    },
+    "CashFlowStatement": {
+     "USD": 201
+    }
+   },
+   "cells_without_unit": [],
+   "rows_changing_unit": [],
+   "restated_across_units": [],
+   "bytes_before": 52716,
+   "bytes_after": 52716
+  }
+ },
+ "u2_cases": [],
+ "u3_cases": [],
+ "u6_cases": [
+  [
+   "EOG",
+   "0000821189-26-000054",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "EOG",
+   "0000821189-26-000054",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "EOG",
+   "0000821189-26-000054",
+   "usdPerMMBTu",
+   "USD",
+   "USD/mMBTu"
+  ],
+  [
+   "EOG",
+   "0000821189-25-000011",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "EOG",
+   "0000821189-25-000011",
+   "usdPerMMBTu",
+   "USD",
+   "USD/mMBTu"
+  ],
+  [
+   "EOG",
+   "0000821189-25-000011",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "EOG",
+   "0000821189-24-000011",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "EOG",
+   "0000821189-24-000011",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "EOG",
+   "0000821189-24-000011",
+   "usdPerMMBTu",
+   "USD",
+   "USD/mMBTu"
+  ],
+  [
+   "EOG",
+   "0000821189-24-000011",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "EOG",
+   "0000821189-23-000015",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "EOG",
+   "0000821189-23-000015",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "EOG",
+   "0000821189-22-000017",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "EOG",
+   "0000821189-22-000017",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "TMDX",
+   "0001193125-26-067032",
+   "U_PerUnit",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TMDX",
+   "0000950170-25-029104",
+   "U_PerUnit",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TMDX",
+   "0000950170-24-021155",
+   "U_PerUnit",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TMDX",
+   "0000950170-23-004652",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TMDX",
+   "0001564590-22-008045",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TTAM",
+   "0002035304-26-000047",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TTAM",
+   "0002035304-26-000047",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "TTAM",
+   "0002035304-26-000047",
+   "usdPerTon",
+   "USD",
+   "USD/ton"
+  ],
+  [
+   "TTAM",
+   "0002035304-25-000006",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "TTAM",
+   "0002035304-25-000006",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "TTAM",
+   "0002035304-25-000006",
+   "usdPerTon",
+   "USD",
+   "USD/ton"
+  ],
+  [
+   "RS",
+   "0001104659-26-020651",
+   "Unit_Divide_USD_shares__bzt3XLZDEeZzW84hX-68A",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RS",
+   "0001558370-25-001806",
+   "Unit_Divide_USD_shares_IUxpkv6fFEulB9h1T18N6w",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RS",
+   "0001558370-24-002166",
+   "Unit_Divide_USD_shares_TAIdh3SoH0yE5aAOFONCQQ",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RS",
+   "0001558370-23-002368",
+   "Unit_Divide_USD_shares_iZH38YhNYUGT1_SCI7qb7g",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RS",
+   "0001558370-22-001918",
+   "Unit_Divide_USD_shares_ZCzJZGryQ0iKsxpPxidWQA",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MPWR",
+   "0001437749-26-006113",
+   "USDPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MPWR",
+   "0001437749-25-005903",
+   "USDPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MPWR",
+   "0001437749-24-006133",
+   "USDPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MPWR",
+   "0001437749-23-004540",
+   "USDPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MPWR",
+   "0001437749-22-004460",
+   "USDPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "KEX",
+   "0001193125-26-054016",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "KEX",
+   "0000950170-25-022012",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "KEX",
+   "0000950170-24-016786",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "KEX",
+   "0000950170-23-003306",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "KEX",
+   "0000950170-22-001486",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "ARDX",
+   "0001437402-26-000013",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "ARDX",
+   "0001628280-25-006653",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "ARDX",
+   "0001628280-24-006393",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "ARDX",
+   "0001628280-23-006041",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "ARDX",
+   "0001628280-22-004226",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "CRWD",
+   "0001535527-26-000010",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "CRWD",
+   "0001535527-25-000009",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "CRWD",
+   "0001535527-24-000007",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "CRWD",
+   "0001535527-23-000008",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "CRWD",
+   "0001535527-22-000006",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-26-009531",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-26-009531",
+   "gbpPerShare",
+   "GBP",
+   "GBP/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-26-009531",
+   "audPerShare",
+   "AUD",
+   "AUD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-25-006642",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-25-006642",
+   "gbpPerShare",
+   "GBP",
+   "GBP/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-25-006642",
+   "audPerShare",
+   "AUD",
+   "AUD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-24-006512",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-24-006512",
+   "gbpPerShare",
+   "GBP",
+   "GBP/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-24-006512",
+   "audPerShare",
+   "AUD",
+   "AUD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-24-006512",
+   "cadPerShare",
+   "CAD",
+   "CAD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-23-004989",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-23-004989",
+   "gbpPerShare",
+   "GBP",
+   "GBP/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-23-004989",
+   "audPerShare",
+   "AUD",
+   "AUD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-23-004989",
+   "cadPerShare",
+   "CAD",
+   "CAD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-22-003937",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-22-003937",
+   "gbpPerShare",
+   "GBP",
+   "GBP/shares"
+  ],
+  [
+   "RIO",
+   "0001628280-22-003937",
+   "audPerShare",
+   "AUD",
+   "AUD/shares"
+  ],
+  [
+   "NVO",
+   "0000353278-26-000012",
+   "dkkPerShare",
+   "DKK",
+   "DKK/shares"
+  ],
+  [
+   "NVO",
+   "0000353278-26-000012",
+   "dkkPerUSD",
+   "DKK",
+   "DKK/USD"
+  ],
+  [
+   "NVO",
+   "0000353278-26-000012",
+   "dkkPerCNY",
+   "DKK",
+   "DKK/CNY"
+  ],
+  [
+   "NVO",
+   "0000353278-26-000012",
+   "dkkPerCAD",
+   "DKK",
+   "DKK/CAD"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerShare",
+   "DKK",
+   "DKK/shares"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerUSD",
+   "DKK",
+   "DKK/USD"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerCNY",
+   "DKK",
+   "DKK/CNY"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerJPY",
+   "DKK",
+   "DKK/JPY"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerCAD",
+   "DKK",
+   "DKK/CAD"
+  ],
+  [
+   "NVO",
+   "0001628280-25-003920",
+   "dkkPerGBP",
+   "DKK",
+   "DKK/GBP"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerShare",
+   "DKK",
+   "DKK/shares"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerUSD",
+   "DKK",
+   "DKK/USD"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerCNY",
+   "DKK",
+   "DKK/CNY"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerJPY",
+   "DKK",
+   "DKK/JPY"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerCAD",
+   "DKK",
+   "DKK/CAD"
+  ],
+  [
+   "NVO",
+   "0001628280-24-002635",
+   "dkkPerGBP",
+   "DKK",
+   "DKK/GBP"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerShare",
+   "DKK",
+   "DKK/shares"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerUSD",
+   "DKK",
+   "DKK/USD"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerCNY",
+   "DKK",
+   "DKK/CNY"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerJPY",
+   "DKK",
+   "DKK/JPY"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerCAD",
+   "DKK",
+   "DKK/CAD"
+  ],
+  [
+   "NVO",
+   "0001628280-23-001868",
+   "dkkPerGBP",
+   "DKK",
+   "DKK/GBP"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerShare",
+   "DKK",
+   "DKK/shares"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerUSD",
+   "DKK",
+   "DKK/USD"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerCNY",
+   "DKK",
+   "DKK/CNY"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerJPY",
+   "DKK",
+   "DKK/JPY"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerCAD",
+   "DKK",
+   "DKK/CAD"
+  ],
+  [
+   "NVO",
+   "0001628280-22-001639",
+   "dkkPerGBP",
+   "DKK",
+   "DKK/GBP"
+  ],
+  [
+   "VOXR",
+   "0001654954-26-002978",
+   "USDPShares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VOXR",
+   "0001654954-26-002978",
+   "CADPShares",
+   "CAD",
+   "CAD/shares"
+  ],
+  [
+   "VOXR",
+   "0001654954-25-003357",
+   "USDPShares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VOXR",
+   "0001654954-25-003357",
+   "CADPShares",
+   "CAD",
+   "CAD/shares"
+  ],
+  [
+   "VOXR",
+   "0001654954-24-002828",
+   "USDPShares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VOXR",
+   "0001654954-23-002880",
+   "USDPShares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "AAPL",
+   "0000320193-26-000026",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "AAPL",
+   "0000320193-25-000079",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "AAPL",
+   "0000320193-24-000123",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "AAPL",
+   "0000320193-23-000106",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "AAPL",
+   "0000320193-22-000108",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "XOM",
+   "0000034088-26-000045",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "XOM",
+   "0000034088-25-000010",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "XOM",
+   "0000034088-24-000018",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "XOM",
+   "0000034088-23-000020",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "XOM",
+   "0000034088-22-000011",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MSFT",
+   "0001193125-26-323660",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MSFT",
+   "0000950170-25-100235",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MSFT",
+   "0000950170-24-087843",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MSFT",
+   "0000950170-23-035122",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "MSFT",
+   "0001564590-22-026876",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "JNJ",
+   "0000200406-26-000016",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "JNJ",
+   "0000200406-25-000038",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "JNJ",
+   "0000200406-24-000013",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "JNJ",
+   "0000200406-23-000016",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "JNJ",
+   "0000200406-22-000022",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PG",
+   "0000080424-26-000103",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PG",
+   "0000080424-25-000076",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PG",
+   "0000080424-24-000083",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PG",
+   "0000080424-23-000073",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PG",
+   "0000080424-22-000064",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-26-000015",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-25-000011",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-25-000011",
+   "usdPerKW",
+   "USD",
+   "USD/kW"
+  ],
+  [
+   "NEE",
+   "0000753308-24-000008",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-24-000008",
+   "usdPerKW",
+   "USD",
+   "USD/kW"
+  ],
+  [
+   "NEE",
+   "0000753308-23-000019",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-23-000019",
+   "usdPerKW",
+   "USD",
+   "USD/kW"
+  ],
+  [
+   "NEE",
+   "0000753308-22-000014",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NEE",
+   "0000753308-22-000014",
+   "usdPerKW",
+   "USD",
+   "USD/kW"
+  ],
+  [
+   "VZ",
+   "0000732712-26-000007",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VZ",
+   "0000732712-25-000006",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VZ",
+   "0000732712-24-000010",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VZ",
+   "0000732712-23-000012",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "VZ",
+   "0000732712-22-000008",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NUE",
+   "0001193125-26-071575",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NUE",
+   "0000950170-25-028427",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NUE",
+   "0000950170-24-021195",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NUE",
+   "0001564590-23-002793",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "NUE",
+   "0001564590-22-007679",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0001193125-26-051453",
+   "U_U_iso4217MXN_xbrlishares",
+   "MXN",
+   "MXN/shares"
+  ],
+  [
+   "PLD",
+   "0001193125-26-051453",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0001193125-26-051453",
+   "U_U_iso4217JPY_xbrlishares",
+   "JPY",
+   "JPY/shares"
+  ],
+  [
+   "PLD",
+   "0001193125-26-051453",
+   "U_UIso4217CnhXbrlishares",
+   "CNY",
+   "CNY/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-25-021272",
+   "U_U_iso4217MXN_xbrlishares",
+   "MXN",
+   "MXN/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-25-021272",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-25-021272",
+   "U_U_iso4217JPY_xbrlishares",
+   "JPY",
+   "JPY/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-24-014539",
+   "U_U_iso4217MXN_xbrlishares",
+   "MXN",
+   "MXN/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-24-014539",
+   "U_UnitedStatesOfAmericaDollarsShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0000950170-24-014539",
+   "U_U_iso4217JPY_xbrlishares",
+   "JPY",
+   "JPY/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-23-001902",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-23-001902",
+   "U_iso4217MXN_xbrlishares",
+   "MXN",
+   "MXN/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-23-001902",
+   "U_iso4217JPY_xbrlishares",
+   "JPY",
+   "JPY/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-22-004436",
+   "U_iso4217USD_xbrlishares",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-22-004436",
+   "U_iso4217MXN_xbrlishares",
+   "MXN",
+   "MXN/shares"
+  ],
+  [
+   "PLD",
+   "0001564590-22-004436",
+   "U_iso4217JPY_xbrlishares",
+   "JPY",
+   "JPY/shares"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerT",
+   "USD",
+   "USD/t"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerTonne",
+   "USD",
+   "USD/Tonne"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "usdPerBoe",
+   "USD",
+   "USD/Boe"
+  ],
+  [
+   "SHEL",
+   "0001628280-26-017024",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerBarrel",
+   "USD",
+   "USD/barrel"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerTonne",
+   "USD",
+   "USD/Tonne"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerT",
+   "USD",
+   "USD/t"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "usdPerBoe",
+   "USD",
+   "USD/Boe"
+  ],
+  [
+   "SHEL",
+   "0001306965-25-000007",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerBarrel",
+   "USD",
+   "USD/barrel"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerTonne",
+   "USD",
+   "USD/Tonne"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerT",
+   "USD",
+   "USD/t"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "usdPerBoe",
+   "USD",
+   "USD/Boe"
+  ],
+  [
+   "SHEL",
+   "0001306965-24-000026",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerBarrel",
+   "USD",
+   "USD/barrel"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerTonne",
+   "USD",
+   "USD/Tonne"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "usdPerBoe",
+   "USD",
+   "USD/Boe"
+  ],
+  [
+   "SHEL",
+   "0001306965-23-000007",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "usdPerShare",
+   "USD",
+   "USD/shares"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "usdPerTonne",
+   "USD",
+   "USD/Tonne"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "usdPerBarrel",
+   "USD",
+   "USD/barrel"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "usdPerMMBTU",
+   "USD",
+   "USD/MMBTU"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "usdPerBbl",
+   "USD",
+   "USD/bbl"
+  ],
+  [
+   "SHEL",
+   "0001306965-22-000012",
+   "eurPerShare",
+   "EUR",
+   "EUR/shares"
+  ]
+ ],
+ "U1": {
+  "cells": 9152,
+  "with_unit": 9152
+ },
+ "U2": {
+  "published_checked": 24995,
+  "disagree": 0
+ },
+ "U3": {
+  "unresolved_refs": 0
+ },
+ "U4": {
+  "rows_changing_unit": 0,
+  "restated_across_units": 0
+ },
+ "U6": {
+  "declared": 1273,
+  "library_differs": 197
+ },
+ "U5": {
+  "max_bytes": 66409,
+  "cap": 204800
+ }
+}

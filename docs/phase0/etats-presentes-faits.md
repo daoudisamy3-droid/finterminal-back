@@ -75,7 +75,70 @@ Rien n'est filtré au gel ; les critères se rejouent sans réseau.
   `no_plain_fact` / `plain_differs`) ou si c'est une autre cause (signe publié
   par le dépôt), sans corriger ici.
 
-Décision écrite ensuite : F1 et F2 passent → la règle va dans `sec_read`
+Décision écrite ensuite (voir §5 et §6) : F1 et F2 passent → la règle va dans `sec_read`
 (`_rows`), test d'abord, et le jeu de production se relit par
 `--force`. F2 tombe → la règle est restreinte à ce que la mesure justifie, ou
 la ligne repart en arbitrage.
+
+## 5. Lecture du panel (2026-11-29, 04:27 UTC, pilote local)
+
+`python -m scripts.measure_etats_presentes_faits --fetch`, code 0, 13 titres,
+62 dépôts lus (TTAM 2, VOXR 4). Gel : `etats-presentes-faits-brut.json`.
+
+- **F1 passe** : la valeur de CRWD sort `no_plain_fact`.
+- **F2 TOMBE : 19 valeurs de colonne principale** n'ont pas de fait sans
+  dimension, sur EOG (9 : chiffre d'affaires de contrats et hors contrats, les
+  cinq exercices), RIO (5 : capital émis), XOM (3 : autres passifs non
+  courants), CRWD (2 : actions autorisées, valeur nominale). Lu sur EOG
+  (`0000821189-26-000054`) : aucun fait sans dimension pour
+  `RevenueFromContractWithCustomerIncludingAssessedTax` en 2025, quatre faits
+  ventilés par produit (`srt:ProductOrServiceAxis`) que l'état présente en
+  lignes, et **22 582 M$ = 12 501 + 2 376 + 2 791 + 4 914** : la valeur est la
+  somme des lignes présentées, pas un montant faux. `plain_differs` : **0 sur
+  tout le panel** (une valeur sans fait propre n'en contredit jamais un).
+- **F3** : la règle stricte rétablit CRWD (2 612 705 000 et −1 148 163 000)
+  mais met 20 cellules servies à `null` (EOG 10, RIO 5, XOM 3, CRWD 2) et
+  efface le retraitement du chiffre d'affaires 2021 d'EOG (19 669 contre
+  18 642), celui que R34-1b vérifie.
+- **F4** : VOXR n'a **aucune** cellule servie changée, ni par la règle stricte
+  ni par la règle amendée : ses charges négatives en 2023 et 2022 sont des faits
+  sans dimension publiés ainsi par ses 40-F anciens (une autre cause, hors de
+  cette dette).
+
+La règle stricte ne s'applique donc pas telle quelle.
+
+## 6. Amendement, écrit après la lecture du §5 et avant le panel neuf
+
+Constat du §5 : les valeurs fausses sont toutes **hors des colonnes de
+l'état** du dépôt qui les porte — CRWD 2023-01-31 est portée par 10 lignes du
+bilan du 10-K de 2026 contre 48 pour une vraie colonne (des soldes d'ouverture
+du tableau des capitaux propres et du tableau de retraitement, que
+`get_statement` mêle au bilan). Les valeurs sans fait propre des colonnes
+principales sont des sommes de lignes présentées (EOG).
+
+**Règle amendée** : une période est une **colonne de l'état** si elle est
+portée par au moins la moitié du nombre de lignes non ventilées de la période
+la plus portée. Hors des colonnes, une valeur n'est gardée que si un fait sans
+dimension du dépôt la porte ; dans une colonne, rien ne change.
+
+Rejouée sur le gel du §5 (donc **après** lecture, à ne pas compter comme
+preuve) : 0 colonne principale touchée, 0 cellule d'EOG changée (retraitement
+2021 gardé), CRWD rétabli, 19 cellules servies changées (CRWD 2, RIO 4, NVO 6,
+XOM 7), 2 à `null` (NVO, deux lignes que le dépôt de l'exercice ne présentait
+pas encore). Bilan XOM 2023 : actif 262 978 M$ contre passif 376 317 M$ avant,
+**équilibré après** (376 317).
+
+**Panel neuf** pour la juger, aucun titre du §1 : `MSFT`, `JNJ`, `PG`, `NEE`,
+`VZ`, `NUE`, `PLD` (10-K, panel de R35-0b), `SHEL` (20-F, IFRS). Même lecture
+(`--fetch --panel neuf`, gel `etats-presentes-faits-neuf-brut.json`).
+
+- **G1** : chaque cellule servie que la règle amendée change finit sur une
+  valeur portée par un fait sans dimension de son dépôt d'origine, ou sur
+  `null`. Une seule exception fait tomber G1.
+- **G2** : aucune colonne de bilan servie (actif contre passif et capitaux
+  propres) ne se rompt par la règle ; on compte celles qu'elle répare.
+- **G3** (compté, sans seuil) : les cellules servies sans fait propre que la
+  règle laisse dans les colonnes, pour dire ce qui reste de sommes
+  d'edgartools.
+
+G1 et G2 passent → la règle amendée va dans `sec_read`, test d'abord.

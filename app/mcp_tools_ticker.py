@@ -667,9 +667,18 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         LE CHIFFRE CORRIGÉ GAGNE. Chaque valeur vient du dépôt le plus RÉCENT
         qui porte l'exercice (`origin[i]` le nomme). Quand un dépôt plus
         ancien disait autre chose à plus de 0,5 %, `restated` porte la colonne,
-        le premier chiffre publié et son dépôt — EOG, chiffre d'affaires 2021 :
-        19 669 M$ servis, 18 642 M$ premier publié. Mesuré en R34-0 : 12
-        titres sur 13 ont au moins une valeur retraitée.
+        le premier chiffre publié et son dépôt — CRWD, recherche et
+        développement de l'exercice clos le 2024-01-31 : 780,3 M$ servis,
+        768,5 M$ premier publié. Mesuré en R34-0 : 12 titres sur 13 ont au
+        moins une valeur retraitée.
+
+        `computed[i]` : LA VALEUR N'EST PAS UN CHIFFRE PUBLIÉ. L'émetteur n'a
+        déposé que la ventilation (par produit, par zone) ; la ligne est la
+        somme des membres faite à la lecture, et la liste des membres peut
+        changer d'un dépôt à l'autre. Une telle colonne ne porte jamais
+        `restated` (EOG, chiffre d'affaires de contrats 2021 : 19 669 M$ puis
+        18 642 M$, deux sommes ; le total publié `us-gaap_Revenues` reste
+        18 642). Chercher le chiffre publié sur une autre ligne (le total).
 
         `restated[].sign_flip: true` N'EST PAS UN CHIFFRE CORRIGÉ : même
         montant, signe contraire d'un dépôt à l'autre (VOXR, charges 2024 :

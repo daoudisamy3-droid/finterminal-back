@@ -60,6 +60,9 @@ N_FILINGS = 5
 #: Le premier passage de production (2026-11-29 04:01 UTC) l'a précédée ; la
 #: correction ne peut pas être déployée avant ce réveil (04:18 UTC).
 READ_RULE_SINCE = datetime(2026, 11, 29, 4, 30, tzinfo=timezone.utc)
+#: Depuis D78, chaque ligne assemblée porte `computed` : une ligne écrite sans
+#: cette clé est relue une fois, quel que soit le jour du déploiement.
+COMPUTED_MARK = '"computed":'
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -151,11 +154,17 @@ def _rows(
     columns = _columns([v for it, v in lines if it.get("concept") and not it.get("is_dimension")])
     out = []
     for it, values in lines:
+        computed: list[str] | None = None
         if plain is not None and not it.get("is_dimension"):
             facts = plain.get(it.get("concept") or "", {})
-            values = {k: v for k, v in values.items()
-                      if k in columns or any(_same(v, p) for p in facts.get(k, ()))}
-        out.append({
+            published = {k for k, v in values.items() if any(_same(v, p) for p in facts.get(k, ()))}
+            values = {k: v for k, v in values.items() if k in columns or k in published}
+            # D78 : une valeur sans fait propre est la somme de la bibliothèque,
+            # pas un chiffre publié (EOG, chiffre d'affaires 2021 : 18 642 puis
+            # 19 669 M$, deux sommes de membres différents ; le total publié ne
+            # bouge pas). L'assemblage ne la compare à rien.
+            computed = [k for k in values if k not in published]
+        row = {
             "concept": it.get("concept"),
             "label": it.get("label"),
             "level": it.get("level"),
@@ -164,7 +173,10 @@ def _rows(
             "total": bool(it.get("is_total")),
             "values": values,
             "preferred_signs": {k: s for k, s in (it.get("preferred_signs") or {}).items() if k in values},
-        })
+        }
+        if computed is not None:
+            row["computed"] = computed
+        out.append(row)
     return out
 
 
@@ -249,7 +261,8 @@ async def _existing(session_factory: Any, symbol: str) -> str | None:
     Une ligne calculée avant `READ_RULE_SINCE` a été lue sans la règle des faits
     sans dimension (D76) : elle est relue une fois, même si son dernier dépôt
     n'a pas changé — sinon le montant faux de CRWD resterait servi jusqu'au
-    prochain dépôt annuel."""
+    prochain dépôt annuel. De même une ligne écrite sans la marque `computed`
+    (D78) : elle servirait encore le « retraité » d'EOG."""
     async with session_factory() as session:
         row = await session.get(PresentedStatements, symbol)
         if row is None:
@@ -257,7 +270,9 @@ async def _existing(session_factory: Any, symbol: str) -> str | None:
         at = row.computed_at
         if at is not None and at.tzinfo is None:
             at = at.replace(tzinfo=timezone.utc)
-        return row.latest_accession if at is not None and at >= READ_RULE_SINCE else None
+        if at is None or at < READ_RULE_SINCE or COMPUTED_MARK not in (row.statements or ""):
+            return None
+        return row.latest_accession
 
 
 async def _touch(session_factory: Any, symbol: str, today: date) -> None:

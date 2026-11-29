@@ -1,5 +1,23 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 07:05 UTC — pilote local (Opus) : D78 en PR #695
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:26 UTC. `#694` ouverte et verte (le pilote fusionne) ; aucun ticket `arbitrage`. Branche partie de `#694`.
+- **Mesuré** (`docs/phase0/etats-presentes-somme.md`, gels de D76, sans réseau) : 193 des 195 retraitements de 21 titres relient deux faits publiés ; 2 comparaient une somme d'edgartools (EOG 2021 ; XOM autres passifs 2022 = 21 733 + 2 338 d'une autre ligne).
+- **Livré** : `#695`, `computed` posé à la lecture, `restated` seulement entre deux faits publiés ; aucune valeur changée. Ligne stockée sans la marque relue une fois.
+- **À relire** : `ticker_presented_statements("EOG")` après le passage du 2026-12-06 (ou `--force`). L'écran ne marque pas encore les sommes.
+- **Noté** : `tests/test_governance.py::test_governance_cache_key_carries_a_shape_version` rouge en local, aussi sans ce lot.
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
+## 2026-11-29 06:30 UTC — pilote local (Sonnet) : R34-2 LIVRÉE, D78 inscrite
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:13 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Noté** : `front#184` fusionnée à 06:08 UTC, R34-2 `LIVRÉ`.
+- **Trouvé** (SEC, instances des 10-K 2021 et 2023 d'EOG) : le « retraité » du chiffre d'affaires 2021 compare deux sommes de membres faites par edgartools ; le total publié (18 642 M$) n'a pas changé. D78 `PRÊT`.
+- **Escalade** : D78 (mesure délicate) pour Opus, rien de codé.
+- **Relevé** (`health`, 06:13) : `discovery_insiders` du 29/11 05:00 sans passage constaté ; service à vérifier sur Railway.
+- **Suite** : D78 ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 05:59 UTC — pilote local (Sonnet) : R34-2 ouverte au front (front#184)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:24 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

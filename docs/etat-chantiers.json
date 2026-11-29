@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 05:25 UTC",
-      "reveil_precedent": "Dans les comptes tels que publiés, un changement de signe n'est plus confondu avec un chiffre corrigé.",
-      "reveil_prochain": "Afficher les comptes tels que publiés dans Fondamentaux.",
+      "mis_a_jour": "2026-11-29 07:05 UTC",
+      "reveil_precedent": "La fausse mention de correction sur EOG est corrigée (D78, PR #695).",
+      "reveil_prochain": "D54-1 lundi 30/11 en séance ; relire EOG après le 6 décembre.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 316 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 317 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 342 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -234,7 +234,7 @@
     { "ref": "R34-0", "type": "lot", "titre": "États tels que présentés — Phase 0", "etat": "LIVRÉ", "pr": "#514", "note": "Option B de #412. 13 titres × 5 dépôts annuels lus à la SEC : 12 sur 13 couverts, 5 exercices sur 11. Sur 11 titres, l'assemblage d'edgartools garde la valeur du dépôt le plus ancien au lieu du retraitement (EOG, chiffre d'affaires 2021 : 18 642 contre 19 669 M$) : la route assemblera elle-même. 135 s au pire (RIO, 20-F) : jeu reconstruit. 41 Ko au pire." },
     { "ref": "R34-1a", "type": "lot", "titre": "États tels que présentés — l'assemblage et le jeu reconstruit", "etat": "LIVRÉ", "pr": "#516", "note": "Assemblage maison rejoué sur le gel de R34-0 : valeur du dépôt le plus récent (EOG CA 2021 19 669 M$), retraitement marqué, ligne recodée nommée sur 10 titres sur 13, signe présenté servi ; 59 629 octets au pire. Job hebdomadaire dimanche 04:00 UTC, seuil 10 j. Service Railway cron-presented-statements à créer par Daoudi." },
     { "ref": "R34-1b", "type": "lot", "titre": "États tels que présentés — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#517", "note": "Payload MCP à vérifier après déploiement et après le premier passage du job (2026-11-29 04:00 UTC) : ticker_presented_statements(\"EOG\") → CA 2021 19 669 M$, 18 642 M$ en restated. GET /presented-statements et ticker_presented_statements (120 outils) : lit la seule table ; hors SEC → 404 out_of_coverage, absent du jeu → not_in_dataset, base injoignable → store_unreachable, périmé → stale: true (10 j)." },
-    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "PRÊT", "pr": "—", "note": "Les comptes sont préparés, le montant faux corrigé et les changements de signe nommés : reste à les afficher." },
+    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "LIVRÉ", "pr": "front#184", "note": "Fiche d'une action, Financiers, « Tels que publiés ». Attention : la mention « retraité » sur le chiffre d'affaires 2021 d'EOG est fausse (D78)." },
     { "ref": "R35-0", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — Phase 0", "etat": "LIVRÉ", "pr": "#520", "note": "C1 échoue : 8 sur 13 (seuil 9). Lu le 2026-11-23 à 22:10 UTC depuis le pilote, docs/phase0/segments-revenus.md §5. Défaut de lecture corrigé avant de conclure : edgartools rend un fait une fois par tableau où il paraît ; compté en double, C1 sortait à 9/13. C2 8/9 additifs (NVO : zones imbriquées), C4 : RS, TMDX, TTAM, XOM n'ont leur découpage que croisé, C5 10/13, C6 6 774 octets (RIO), C7 133/133. Comptés croisés : 12/13, critère vu après lecture : arbitrage #519." },
     { "ref": "R35-0b", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — la règle des découpages croisés, sur un panel neuf", "etat": "LIVRÉ", "pr": "#537", "note": "K1 passe : 13 sur 15 (seuil 11), protocole poussé avant la lecture (1177d03), lu le 2026-11-24 à 07:16 UTC. K0 12/13 sur l'ancien gel. Non couverts : NEE, TTAN ; PG, NUE, PLD, VZ couverts par leurs seuls croisés. K3 échoue : JNJ 74 028 octets pour un exercice (faits à 4 dimensions). Deux libellés faux trouvés à la relecture (PLD, XOM). docs/phase0/segments-revenus.md §6.4-6.5." },
     { "ref": "R35-1a", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — le jeu reconstruit (table, job, seuil d'âge)", "etat": "LIVRÉ", "pr": "#538", "note": "Service Railway cron-revenue-segments à créer par Daoudi (python -m scripts.scheduled_refresh --job revenue_segments, 0 5 * * 1, DATABASE_URL et EDGAR_IDENTITY). Règle du §6.1 rejouée : 12/13 et 13/15. Lu hors route (NVO 41,2 s). Table revenue_segments, job lundi 05:00 UTC, seuil /health 10 j. Trouvé : NVO porte 168 faits à trois dimensions par exercice (93 397 octets en 2025), la borne « quatre dimensions » ne tient pas ; le jeu garde tout (§6.6)." },
@@ -453,9 +453,12 @@
     { "ref": "D75", "type": "dette", "titre": "ServiceTitan : la comparaison au secteur porte sur la mauvaise année", "etat": "LIVRÉ", "pr": "#682", "note": "Une société dont l'année comptable finit avant le 30 juin est désormais comparée à l'année civile précédente, comme la SEC la range : ServiceTitan face à des milliers de sociétés au lieu d'une seule." },
     { "ref": "D76", "type": "dette", "titre": "Comptes tels que publiés : un montant faux dans un bilan", "etat": "LIVRÉ", "pr": "#691", "note": "Un chiffre tiré d'un autre tableau ne remplace plus le chiffre publié : 36 cases corrigées sur 10 sociétés (CrowdStrike, Exxon, Microsoft, Shell…), toutes vers le chiffre publié." },
     { "ref": "D77", "type": "dette", "titre": "Comptes tels que publiés : un changement de signe présenté comme une correction", "etat": "LIVRÉ", "pr": "#692", "note": "Un chiffre dont seul le signe change d'un rapport à l'autre n'est plus confondu avec un chiffre corrigé (19 cas sur 195, surtout Vox Royalty)." },
+    { "ref": "D78", "type": "dette", "titre": "Comptes tels que publiés : une correction annoncée qui n'en est pas une", "etat": "LIVRÉ", "pr": "#695", "note": "Une addition faite par l'outil de lecture n'est plus présentée comme une correction : 2 cas sur 195 (EOG, Exxon), les 193 vraies corrections restent. Visible après la relecture du 6 décembre." },
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
   ],
   "journal": [
+    { "date": "2026-11-29 07:05 UTC", "etape": "Pilote local (Opus) : la fausse correction d'EOG", "resultat": "Mesuré sur 21 sociétés : 2 corrections annoncées sur 195 n'étaient que des additions de l'outil ; elles disparaissent, les 193 autres restent.", "suite": "Relire EOG après le 6 décembre ; D54-1 lundi." },
+    { "date": "2026-11-29 06:30 UTC", "etape": "Pilote local (Sonnet) : les comptes tels que publiés sont en ligne, un défaut repéré", "resultat": "La nouvelle vue est livrée. En la vérifiant à la source officielle, la correction annoncée sur le chiffre d'affaires 2021 d'EOG est fausse : le total publié n'a jamais changé.", "suite": "D78 : mesurer combien de mentions sont touchées, puis corriger." },
     { "date": "2026-11-29 05:25 UTC", "etape": "Comptes tels que publiés : les changements de signe nommés", "resultat": "Un montant dont seul le signe change n'est plus confondu avec un chiffre corrigé ; 19 cas sur 195.", "suite": "Afficher les comptes dans Fondamentaux." },
     { "date": "2026-11-29 04:50 UTC", "etape": "Comptes tels que publiés : le montant faux corrigé", "resultat": "Cause trouvée et corrigée ; mesuré sur 21 sociétés, 36 cases reviennent au chiffre publié.", "suite": "D77, puis l'affichage des comptes." },
     { "date": "2026-11-29 04:15 UTC", "etape": "Préparation de l'affichage des comptes tels que publiés", "resultat": "Un montant faux trouvé dans un bilan de CrowdStrike avant tout affichage ; inscrit à corriger.", "suite": "Corriger, puis afficher." },

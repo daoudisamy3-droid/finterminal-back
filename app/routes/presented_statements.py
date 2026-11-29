@@ -171,12 +171,18 @@ async def get_presented_statements(
     dépôt le plus récent, le niveau, la valeur STOCKÉE par colonne et
     `presented_sign` (−1 : l'émetteur l'affiche en déduction), `origin` (le
     dépôt qui porte la valeur), `restated` (un dépôt plus ancien disait autre
-    chose, à plus de 0,5 %) et `same_label_concepts` (même libellé, autre
-    concept : ligne recodée, jamais fusionnée).
+    chose, à plus de 0,5 %), `computed` (les colonnes dont la valeur n'est
+    pas un chiffre publié mais la somme des membres faite par la
+    bibliothèque) et `same_label_concepts` (même libellé, autre concept :
+    ligne recodée, jamais fusionnée).
 
     **La valeur servie est celle du dépôt le plus RÉCENT qui porte l'exercice**
-    — EOG, chiffre d'affaires 2021 : 19 669 M$, le premier chiffre publié
-    (18 642 M$) nommé dans `restated`. Rien n'est converti ni retourné.
+    — CRWD, recherche et développement de l'exercice clos le 2024-01-31 :
+    780,3 M$, le premier chiffre publié (768,5 M$) nommé dans `restated`.
+    Rien n'est converti ni retourné. `restated` ne relie que deux chiffres
+    publiés : une colonne de `computed` n'en porte jamais (D78 : EOG, chiffre
+    d'affaires 2021, 19 669 puis 18 642 M$ étaient deux sommes de membres
+    différents, le total publié restant 18 642).
     `restated[].sign_flip: true` : même montant, signe contraire d'un dépôt à
     l'autre (convention de présentation, pas un chiffre corrigé).
 

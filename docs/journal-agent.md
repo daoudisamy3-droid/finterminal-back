@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 23:50 UTC — pilote local (Opus) : lot 16-1b, registres verrouillés et chaîne sha256 (`#719`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:39 UTC. Aucune PR ouverte (back, front) ; `#714` et `#716` sans réponse. Aucune ligne `F…` `PRÊT`.
+- **Livré** : 3 fonctions et 32 triggers (`app/services/audit_trail.py`) ; 9 registres + `audit_chain` en ajout seul, `fund_position` écrite une fois par colonne ; chaque insertion chaînée par `sha256` calculé dans Postgres. Table `audit_chain` par `create_all`.
+- **Reste à Daoudi** : après déploiement, `python -m scripts.audit_trail_ddl`, coller le DDL rendu dans `psql`, relancer → 0.
+- **Non vérifié sur le poste** : les 9 tests Postgres (aucun Postgres local) ; la CI de `#719` tranche.
+- **Suite** : 16-1c (vérificateur), ou 15-1 / 16-2 si une réponse arrive.
+
 ## 2026-11-30 00:00 UTC — pilote local (Opus) : lot 16-1a, l'historique des statuts halal (`#718`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:23 UTC. Aucune PR ouverte (back, front) ; `#714` et `#716` sans réponse. Aucune ligne `F…` `PRÊT`.

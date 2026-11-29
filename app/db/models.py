@@ -1975,6 +1975,56 @@ class CommitteeClaimRisk(Base):
         }
 
 
+class AuditChain(Base):
+    """La chaîne d'empreintes des registres du fonds (lot 16-1b).
+
+    Une ligne par ligne INSÉRÉE dans l'un des neuf registres chaînés
+    (`app/services/audit_trail.CHAINED_TABLES`), écrite par le trigger
+    `audit_chain_append` — **jamais par le code Python** : un processus qui
+    calculerait sa propre chaîne pourrait la recalculer (Phase 0
+    `docs/phase0/piste-audit.md` §4). Le hachage est fait par Postgres,
+    `sha256` natif depuis la version 11.
+
+    Une table à part plutôt qu'une colonne `hash` sur chaque registre : une
+    colonne sur une table existante exige un `ALTER TABLE` à la main
+    (`docs/no-nominal-ddl.md`), cette table naît de `create_all`. Seuls les
+    triggers et leurs fonctions sont du DDL à passer à la main
+    (`python -m scripts.audit_trail_ddl`).
+
+    `row_json` est le texte EXACT que le trigger a haché, pas une
+    resérialisation : le vérificateur (16-1c) recalcule l'empreinte sur ce
+    texte, puis compare ce texte à la ligne du registre.
+
+    `prev_hash` UNIQUE : deux maillons ne peuvent pas suivre le même, donc la
+    chaîne ne fourche pas — le schéma le garantit, pas le verrou du trigger.
+    """
+
+    __tablename__ = "audit_chain"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, comme partout dans le fonds. Hors de l'empreinte :
+    # c'est l'ordre des `id` qui fait la chaîne.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    table_name = Column(String, nullable=False, index=True)
+    row_id = Column(Integer, nullable=False)
+    row_json = Column(Text, nullable=False)
+    prev_hash = Column(String(64), nullable=False, unique=True)
+    hash = Column(String(64), nullable=False, unique=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "table_name": self.table_name,
+            "row_id": self.row_id,
+            "row_json": self.row_json,
+            "prev_hash": self.prev_hash,
+            "hash": self.hash,
+        }
+
+
 class ExclusionEntry(Base):
     """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
 

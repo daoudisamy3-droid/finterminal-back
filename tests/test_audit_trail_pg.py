@@ -1,0 +1,353 @@
+"""Lot 16-1b — les triggers de la piste d'audit, sur un VRAI Postgres.
+
+Réveillé par `TEST_DATABASE_URL` (le Postgres 16 jetable de la CI), skippé
+sans elle : SQLite ne connaît ni `plpgsql` ni `sha256()`. Le DDL passé ici est
+celui que `scripts.audit_trail_ddl` rend à Daoudi, instruction par
+instruction, dans un schéma jetable — les fonctions y trouvent `audit_chain`
+par `TG_TABLE_SCHEMA`, jamais par le `search_path`.
+
+Ce qui est vérifié : l'empreinte calculée par Postgres est celle de
+`audit_trail.chain_hash` (c'est la formule que le vérificateur 16-1c
+rejouera), la chaîne se suit d'une table à l'autre, UPDATE / DELETE /
+TRUNCATE sont refusés avec une erreur NOMMÉE, et les quatre UPDATE réels de
+`fund_position` passent tandis que réécrire une colonne posée est refusé.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from datetime import date, datetime, timezone
+
+import pytest
+from sqlalchemy import func, insert, select, text, update
+from sqlalchemy.exc import DBAPIError
+
+from app.db.database import Base
+from app.db.models import (
+    AuditChain,
+    CommitteeClaim,
+    CommitteeClaimDraw,
+    CommitteeClaimRisk,
+    CommitteeDraw,
+    CommitteeRisk,
+    CommitteeVerdict,
+    FundPosition,
+    FundProposal,
+    FundValuation,
+    HalalStatusHistory,
+)
+from app.services import audit_trail as at
+from scripts.audit_trail_ddl import read_state
+from tests.db_guard import make_engine
+
+SCHEMA = "audit_trail_test"
+
+_TABLES = [
+    FundProposal.__table__,
+    FundPosition.__table__,
+    FundValuation.__table__,
+    CommitteeClaim.__table__,
+    CommitteeDraw.__table__,
+    CommitteeClaimDraw.__table__,
+    CommitteeVerdict.__table__,
+    CommitteeRisk.__table__,
+    CommitteeClaimRisk.__table__,
+    HalalStatusHistory.__table__,
+    AuditChain.__table__,
+]
+
+
+def run(coro):
+    """Pas de pytest-asyncio dans ce repo : on pilote la boucle à la main."""
+    return asyncio.run(coro)
+
+
+# Ce que le script a vu avant et après le DDL, rempli par la fixture.
+STATES: dict[str, tuple] = {}
+
+
+@pytest.fixture(scope="module")
+def engine():
+    eng = make_engine(SCHEMA)
+    states = STATES
+
+    async def _setup() -> None:
+        async with eng.begin() as conn:
+            await conn.execute(text(f'DROP SCHEMA IF EXISTS "{SCHEMA}" CASCADE'))
+            await conn.execute(text(f'CREATE SCHEMA "{SCHEMA}"'))
+            await conn.run_sync(Base.metadata.create_all, tables=_TABLES)
+        async with eng.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            states["avant"] = at.check_state(**await read_state(conn))
+            raw = (await conn.get_raw_connection()).driver_connection
+            for statement in at.ddl_statements():
+                await raw.execute(statement)
+        async with eng.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            states["apres"] = at.check_state(**await read_state(conn))
+
+    async def _teardown() -> None:
+        async with eng.begin() as conn:
+            await conn.execute(text(f'DROP SCHEMA IF EXISTS "{SCHEMA}" CASCADE'))
+        await eng.dispose()
+
+    run(_setup())
+    try:
+        yield eng
+    finally:
+        run(_teardown())
+
+
+async def _last_link(conn):
+    return (
+        await conn.execute(select(AuditChain).order_by(AuditChain.id.desc()).limit(1))
+    ).first()
+
+
+async def _new_proposal(conn, symbol: str = "RIO") -> int:
+    return (
+        await conn.execute(
+            insert(FundProposal)
+            .values(
+                symbol=symbol,
+                role="analyste",
+                action="BUY",
+                conviction=0.6,
+                horizon_days=90,
+                notional_eur=1000.0,
+                thesis="thèse",
+            )
+            .returning(FundProposal.id)
+        )
+    ).scalar_one()
+
+
+def _refused(eng, statement, name: str = "audit_append_only") -> str:
+    async def _go():
+        async with eng.begin() as conn:
+            await conn.execute(statement)
+
+    with pytest.raises(DBAPIError) as excinfo:
+        run(_go())
+    assert f"{name}:" in str(excinfo.value)
+    return str(excinfo.value)
+
+
+def test_le_script_voit_la_base_nue_puis_la_piste_posee(engine):
+    verdict, reasons = STATES["avant"]
+    assert verdict == "ddl_required"
+    assert len(reasons) == 3 + 32
+    assert STATES["apres"] == ("ok", [])
+
+
+def test_une_insertion_entre_dans_la_chaine_avec_l_empreinte_de_python(engine):
+    async def _go():
+        async with engine.begin() as conn:
+            before = await _last_link(conn)
+            proposal_id = await _new_proposal(conn)
+        async with engine.begin() as conn:
+            link = await _last_link(conn)
+        return before, proposal_id, link
+
+    before, proposal_id, link = run(_go())
+    prev = before.hash if before else at.GENESIS_HASH
+    assert link.table_name == "fund_proposal"
+    assert link.row_id == proposal_id
+    assert link.prev_hash == prev
+    assert link.hash == at.chain_hash(prev, "fund_proposal", link.row_json)
+    row = json.loads(link.row_json)
+    assert row["id"] == proposal_id and row["thesis"] == "thèse"
+
+
+def test_la_chaine_se_suit_d_une_table_a_l_autre_et_hache_l_utf8(engine):
+    async def _go():
+        async with engine.begin() as conn:
+            first = await _new_proposal(conn, "EOG")
+            await conn.execute(
+                insert(CommitteeRisk).values(
+                    symbol="EOG",
+                    label="Marché du pétrole",
+                    label_key="marché du pétrole",
+                    comparator="nfkc_casefold_espaces",
+                )
+            )
+        async with engine.begin() as conn:
+            return first, (
+                await conn.execute(select(AuditChain).order_by(AuditChain.id.desc()).limit(2))
+            ).all()
+
+    first, (risk, proposal) = run(_go())
+    assert proposal.table_name == "fund_proposal" and proposal.row_id == first
+    assert risk.table_name == "committee_risk"
+    assert risk.prev_hash == proposal.hash
+    assert risk.hash == at.chain_hash(proposal.hash, "committee_risk", risk.row_json)
+    assert "Marché du pétrole" in risk.row_json
+
+
+def test_une_transaction_annulee_ne_laisse_aucun_maillon(engine):
+    async def _count():
+        async with engine.connect() as conn:
+            return (await conn.execute(select(func.count()).select_from(AuditChain))).scalar_one()
+
+    async def _rolled_back():
+        async with engine.connect() as conn:
+            trans = await conn.begin()
+            await _new_proposal(conn, "TMDX")
+            await trans.rollback()
+
+    before = run(_count())
+    run(_rolled_back())
+    assert run(_count()) == before
+
+
+def test_un_registre_refuse_update_delete_et_truncate(engine):
+    async def _seed():
+        async with engine.begin() as conn:
+            return await _new_proposal(conn, "CRWD")
+
+    pid = run(_seed())
+    message = _refused(
+        engine, update(FundProposal).where(FundProposal.id == pid).values(thesis="réécrite")
+    )
+    assert "UPDATE" in message and "fund_proposal" in message
+    assert "DELETE" in _refused(
+        engine, FundProposal.__table__.delete().where(FundProposal.id == pid)
+    )
+    assert "TRUNCATE" in _refused(engine, text(f'TRUNCATE "{SCHEMA}".committee_risk'))
+
+
+def test_la_chaine_elle_meme_refuse_update_et_delete(engine):
+    run(_seed_one(engine))
+    _refused(engine, update(AuditChain).values(row_json="{}"))
+    _refused(engine, AuditChain.__table__.delete())
+
+
+async def _seed_one(eng):
+    async with eng.begin() as conn:
+        await _new_proposal(conn, "NVO")
+
+
+def test_l_historique_halal_est_chaine(engine):
+    async def _go():
+        async with engine.begin() as conn:
+            await conn.execute(
+                insert(HalalStatusHistory).values(
+                    symbol="AIXA",
+                    verdict="COMPLIANT",
+                    verified_source="Musaffa",
+                    verified_at=date(2026, 11, 29),
+                    valid_for_days=90,
+                )
+            )
+        async with engine.begin() as conn:
+            return await _last_link(conn)
+
+    link = run(_go())
+    assert link.table_name == "halal_status_history"
+    assert link.hash == at.chain_hash(link.prev_hash, "halal_status_history", link.row_json)
+
+
+def test_fund_position_ses_quatre_updates_passent_une_reecriture_non(engine):
+    """Les UPDATE copiés de `fund_book` et `record_proposal`, dans leur ordre de vie."""
+
+    async def _lifecycle():
+        async with engine.begin() as conn:
+            buy = await _new_proposal(conn, "RIO")
+            pos = (
+                await conn.execute(
+                    insert(FundPosition)
+                    .values(
+                        proposal_id=buy,
+                        symbol="RIO",
+                        quote_symbol="RIO",
+                        pending_reason="no_session_yet",
+                    )
+                    .returning(FundPosition.id)
+                )
+            ).scalar_one()
+        async with engine.begin() as conn:  # `_set_pending`
+            await conn.execute(
+                update(FundPosition)
+                .where(FundPosition.id == pos, FundPosition.entry_price.is_(None))
+                .values(pending_reason="no_close")
+            )
+        async with engine.begin() as conn:  # l'entrée
+            await conn.execute(
+                update(FundPosition)
+                .where(FundPosition.id == pos, FundPosition.entry_price.is_(None))
+                .values(
+                    currency="USD",
+                    entry_date=date(2026, 11, 27),
+                    entry_price=58.9,
+                    entry_fx_rate_to_eur=0.95,
+                    entry_fx_source="ecb",
+                    quantity=17.8,
+                    entry_resolved_at=datetime.now(tz=timezone.utc),
+                    pending_reason=None,
+                )
+            )
+        async with engine.begin() as conn:  # `record_proposal` EXIT
+            exit_id = await _new_proposal(conn, "RIO")
+            await conn.execute(
+                update(FundPosition)
+                .where(FundPosition.id == pos, FundPosition.exit_proposal_id.is_(None))
+                .values(exit_proposal_id=exit_id)
+            )
+        async with engine.begin() as conn:  # la sortie
+            await conn.execute(
+                update(FundPosition)
+                .where(FundPosition.id == pos, FundPosition.exit_price.is_(None))
+                .values(
+                    exit_date=date(2026, 11, 28),
+                    exit_price=60.1,
+                    exit_fx_rate_to_eur=0.95,
+                    exit_resolved_at=datetime.now(tz=timezone.utc),
+                )
+            )
+        return pos
+
+    pos = run(_lifecycle())
+    where = FundPosition.id == pos
+    assert "entry_price" in _refused(
+        engine, update(FundPosition).where(where).values(entry_price=50.0), "audit_write_once"
+    )
+    assert "exit_price" in _refused(
+        engine, update(FundPosition).where(where).values(exit_price=61.0), "audit_write_once"
+    )
+    assert "pending_reason" in _refused(
+        engine,
+        update(FundPosition).where(where).values(pending_reason="no_close"),
+        "audit_write_once",
+    )
+    assert "symbol" in _refused(
+        engine, update(FundPosition).where(where).values(symbol="EOG"), "audit_write_once"
+    )
+    _refused(engine, FundPosition.__table__.delete().where(where))
+
+
+def test_une_valorisation_du_soir_est_chainee(engine):
+    async def _go():
+        async with engine.begin() as conn:
+            buy = await _new_proposal(conn, "AIXA")
+            pos = (
+                await conn.execute(
+                    insert(FundPosition)
+                    .values(proposal_id=buy, symbol="AIXA", quote_symbol="AIXA.DE")
+                    .returning(FundPosition.id)
+                )
+            ).scalar_one()
+            await conn.execute(
+                insert(FundValuation).values(
+                    position_id=pos,
+                    session_date=date(2026, 11, 27),
+                    close_native=21.4,
+                    currency="EUR",
+                )
+            )
+        async with engine.begin() as conn:
+            return await _last_link(conn)
+
+    link = run(_go())
+    assert link.table_name == "fund_valuation"
+    assert link.hash == at.chain_hash(link.prev_hash, "fund_valuation", link.row_json)

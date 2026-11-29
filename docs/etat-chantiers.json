@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 09:30 UTC",
-      "reveil_precedent": "F43 notée livrée ; plus aucune ligne prête.",
+      "mis_a_jour": "2026-11-29 09:40 UTC",
+      "reveil_precedent": "Rien de prêt à coder ; aucune question ni envoi en attente.",
       "reveil_prochain": "D54-1 lundi 30/11 en séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -460,6 +460,7 @@
     { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." }
   ],
   "journal": [
+    { "date": "2026-11-29 09:40 UTC", "etape": "Pilote local (Sonnet) : rien à prendre", "resultat": "Rien de prêt à coder. Quatre affichages attendent des données qui ne sont pas encore produites en ligne.", "suite": "Lundi 30/11 pendant la séance de Francfort : la courbe de valeur du portefeuille." },
     { "date": "2026-11-29 09:30 UTC", "etape": "Pilote local (Sonnet) : monnaie des comptes publiés livrée", "resultat": "L'écran dit la monnaie. Plus rien de prêt à coder, aucun nouveau défaut trouvé.", "suite": "D54-1 lundi 30/11 pendant la séance." },
     { "date": "2026-11-29 08:55 UTC", "etape": "Pilote local (Sonnet) : la monnaie des comptes publiés", "resultat": "Chaque montant porte sa monnaie. Un défaut de l'outil de lecture est contourné : il oubliait le « par action ». L'écran qui signale les montants additionnés est livré.", "suite": "Afficher la monnaie à l'écran ; D54-1 lundi." },
     { "date": "2026-11-29 07:15 UTC", "etape": "Pilote local (Sonnet) : file complétée", "resultat": "Deux lignes prêtes : marquer les montants additionnés par l'outil, et indiquer la devise des comptes. Un ancien envoi en double fermé.", "suite": "F42, puis D79. D54-1 lundi." },

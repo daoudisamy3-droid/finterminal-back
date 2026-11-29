@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 22:15 UTC — pilote local (Sonnet) : D80, devises sans taux (`#712`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:46 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Mesuré** (MCP `portfolio_summary`) : 9 lignes, toutes en EUR/USD ; saisie et import refusent le reste. Le défaut GBP/DKK n'était pas atteignable.
+- **Corrigé** : hors EUR/USD → `null` ; réalisé total `null` au lieu de 0,00 sans taux du dollar. À fusionner par le pilote.
+- **Suite** : D81, puis le lot 15.
+
 ## 2026-11-29 21:45 UTC — pilote local (Sonnet) : les lots 14 à 29 entrent dans la file
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:32 UTC. Aucune PR ouverte.

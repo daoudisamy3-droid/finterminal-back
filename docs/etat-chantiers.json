@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 06:30 UTC",
-      "reveil_precedent": "Comptes tels que publiés affichés ; une fausse mention de correction repérée sur EOG.",
-      "reveil_prochain": "Corriger cette fausse mention (D78).",
+      "mis_a_jour": "2026-11-29 07:05 UTC",
+      "reveil_precedent": "La fausse mention de correction sur EOG est corrigée (D78, PR #695).",
+      "reveil_prochain": "D54-1 lundi 30/11 en séance ; relire EOG après le 6 décembre.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 317 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 342 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -453,10 +453,11 @@
     { "ref": "D75", "type": "dette", "titre": "ServiceTitan : la comparaison au secteur porte sur la mauvaise année", "etat": "LIVRÉ", "pr": "#682", "note": "Une société dont l'année comptable finit avant le 30 juin est désormais comparée à l'année civile précédente, comme la SEC la range : ServiceTitan face à des milliers de sociétés au lieu d'une seule." },
     { "ref": "D76", "type": "dette", "titre": "Comptes tels que publiés : un montant faux dans un bilan", "etat": "LIVRÉ", "pr": "#691", "note": "Un chiffre tiré d'un autre tableau ne remplace plus le chiffre publié : 36 cases corrigées sur 10 sociétés (CrowdStrike, Exxon, Microsoft, Shell…), toutes vers le chiffre publié." },
     { "ref": "D77", "type": "dette", "titre": "Comptes tels que publiés : un changement de signe présenté comme une correction", "etat": "LIVRÉ", "pr": "#692", "note": "Un chiffre dont seul le signe change d'un rapport à l'autre n'est plus confondu avec un chiffre corrigé (19 cas sur 195, surtout Vox Royalty)." },
-    { "ref": "D78", "type": "dette", "titre": "Comptes tels que publiés : une correction annoncée qui n'en est pas une", "etat": "PRÊT", "pr": "—", "note": "Sur EOG, le chiffre d'affaires 2021 est dit « retraité » : en réalité l'écran compare deux additions différentes, et le total publié (18 642 millions) n'a jamais changé." },
+    { "ref": "D78", "type": "dette", "titre": "Comptes tels que publiés : une correction annoncée qui n'en est pas une", "etat": "LIVRÉ", "pr": "#695", "note": "Une addition faite par l'outil de lecture n'est plus présentée comme une correction : 2 cas sur 195 (EOG, Exxon), les 193 vraies corrections restent. Visible après la relecture du 6 décembre." },
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
   ],
   "journal": [
+    { "date": "2026-11-29 07:05 UTC", "etape": "Pilote local (Opus) : la fausse correction d'EOG", "resultat": "Mesuré sur 21 sociétés : 2 corrections annoncées sur 195 n'étaient que des additions de l'outil ; elles disparaissent, les 193 autres restent.", "suite": "Relire EOG après le 6 décembre ; D54-1 lundi." },
     { "date": "2026-11-29 06:30 UTC", "etape": "Pilote local (Sonnet) : les comptes tels que publiés sont en ligne, un défaut repéré", "resultat": "La nouvelle vue est livrée. En la vérifiant à la source officielle, la correction annoncée sur le chiffre d'affaires 2021 d'EOG est fausse : le total publié n'a jamais changé.", "suite": "D78 : mesurer combien de mentions sont touchées, puis corriger." },
     { "date": "2026-11-29 05:25 UTC", "etape": "Comptes tels que publiés : les changements de signe nommés", "resultat": "Un montant dont seul le signe change n'est plus confondu avec un chiffre corrigé ; 19 cas sur 195.", "suite": "Afficher les comptes dans Fondamentaux." },
     { "date": "2026-11-29 04:50 UTC", "etape": "Comptes tels que publiés : le montant faux corrigé", "resultat": "Cause trouvée et corrigée ; mesuré sur 21 sociétés, 36 cases reviennent au chiffre publié.", "suite": "D77, puis l'affichage des comptes." },

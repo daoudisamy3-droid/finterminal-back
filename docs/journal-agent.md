@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 07:05 UTC — pilote local (Opus) : D78 en PR #695
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:26 UTC. `#694` ouverte et verte (le pilote fusionne) ; aucun ticket `arbitrage`. Branche partie de `#694`.
+- **Mesuré** (`docs/phase0/etats-presentes-somme.md`, gels de D76, sans réseau) : 193 des 195 retraitements de 21 titres relient deux faits publiés ; 2 comparaient une somme d'edgartools (EOG 2021 ; XOM autres passifs 2022 = 21 733 + 2 338 d'une autre ligne).
+- **Livré** : `#695`, `computed` posé à la lecture, `restated` seulement entre deux faits publiés ; aucune valeur changée. Ligne stockée sans la marque relue une fois.
+- **À relire** : `ticker_presented_statements("EOG")` après le passage du 2026-12-06 (ou `--force`). L'écran ne marque pas encore les sommes.
+- **Noté** : `tests/test_governance.py::test_governance_cache_key_carries_a_shape_version` rouge en local, aussi sans ce lot.
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 06:30 UTC — pilote local (Sonnet) : R34-2 LIVRÉE, D78 inscrite
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:13 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

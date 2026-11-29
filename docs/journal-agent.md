@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 23:25 UTC — pilote local (Opus) : lot 16-0, la piste d'audit mesurée (`#PR16`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:07 UTC. `#715` verte, laissée au pilote. `#714` sans réponse. Aucune ligne `F…` `PRÊT`.
+- **Branche** tirée de `feat/15-0-porte-limites` (fichiers d'état communs) : fusionner `#715` d'abord.
+- **Mesuré** (`docs/phase0/piste-audit.md`) : 8 tables sur 11 jamais modifiées par le code, verrouillables telles quelles ; `fund_position` écrite une fois par colonne ; `halal_status` écrasée ; `transactions` éditée par le front, hors lot. Production vide : la chaîne part de zéro.
+- **Bloqué** : 16-2 (`compliance_override`) attend `#716`, défaut écrit.
+- **Suite** : 16-1 (triggers et chaîne, DDL rendu à Daoudi), ou 15-1 / 16-2 si une réponse arrive.
+
 ## 2026-11-29 23:10 UTC — pilote local (Opus) : lot 15-0, la porte de limites mesurée (`#715`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:50 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : alternance sans objet, première ligne back prise.

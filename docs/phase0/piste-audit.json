@@ -1,0 +1,30 @@
+{
+  "frozen_at": "2026-11-29T23:15:00Z",
+  "via": "MCP FinTerminal, depuis le pilote local",
+  "fund_proposals(limit=5)": {
+    "source": "fund_journal",
+    "rows_available": 0,
+    "append_only": true,
+    "timestamp_source": "database_server_clock"
+  },
+  "fund_committee(limit=3)": {
+    "source": "committee_claim",
+    "rows_available": 0,
+    "counts": {"frozen": 0, "pending": 0, "unresolved": 0, "awaiting_pass": 0, "unknown": 0}
+  },
+  "fund_book (relu au lot 15-0, docs/phase0/porte-limites.json)": {
+    "lines": 0
+  },
+  "ticker_halal_status": {
+    "RIO": "never_verified",
+    "AIXA": "never_verified",
+    "AIXA.DE": "never_verified",
+    "EOG": "never_verified",
+    "TMDX": "never_verified",
+    "TTAN": "never_verified"
+  },
+  "portfolio_summary": {
+    "open_positions": ["RIO", "AIXA", "EOG", "TMDX", "AIXA.DE", "TTAN"],
+    "orders": 19
+  }
+}

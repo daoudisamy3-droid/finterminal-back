@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 01:02 UTC — pilote local (Sonnet) : sondes marchés et titres, file inchangée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:59 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert, aucune ligne `PRÊT`.
+- **Relu au MCP, aucun défaut établi** : performance des secteurs, fiches `RIO`, `VOXR`, `AIXA.DE`, indicateurs d'`AIXA.DE`, rendement actionnaire d'`EOG`, les deux filtres de titres, pétrole, séances des places, volatilité, divisions, primary dealers, livre fictif (vide).
+- **Déjà tranché, ne pas rouvrir** : volatilité d'`AIXA.DE` à `degenerate_fit` (D36) ; `universe` `stale` dans `health` (`#203`, option A) ; charge d'intérêts de `RIO` absente (`dcf.py`, voulu).
+- **Complément de file** : aucune ligne ajoutée.
+- **Suite** : R34-2 après le passage du 29/11 à 04:00 UTC ; `discovery_insiders` à 05:00 UTC ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 00:50 UTC — pilote local (Sonnet) : sondes portefeuille et macro, file inchangée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:46 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert, aucune ligne `PRÊT`.

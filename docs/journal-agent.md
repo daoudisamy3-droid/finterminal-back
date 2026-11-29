@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 01:55 UTC — pilote local (Sonnet) : rien de neuf, attente de 04:00 UTC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:55 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage` ouvert, aucune ligne `PRÊT`.
+- **Relu** : `health` et les derniers commentaires de tickets, rien de neuf. Aucune sonde, copie de « Reste à faire » inchangée.
+- **Suite** : ne relancer qu'après 04:00 UTC (`presented_statements`, R34-2) et 05:00 (`discovery_insiders`) ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 01:14 UTC — pilote local (Sonnet) : rien d'actionnable avant 04:00 UTC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:11 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 07:15 UTC",
-      "reveil_precedent": "File complétée : deux manques des « comptes tels que publiés » ajoutés (F42, D79).",
-      "reveil_prochain": "F42 (écran), puis D79 ; D54-1 lundi 30/11 en séance.",
+      "mis_a_jour": "2026-11-29 07:28 UTC",
+      "reveil_precedent": "F42 ouverte au front (front#185) : les sommes calculées sont signalées dans les comptes publiés.",
+      "reveil_prochain": "Noter F42 après fusion, puis D79 ; D54-1 lundi 30/11 en séance.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],

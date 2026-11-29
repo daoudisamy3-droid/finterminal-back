@@ -30,3 +30,16 @@ aucune deduction depuis le pays ou le formulaire.
 
 Rejeu : `python -m scripts.measure_etats_presentes_devise --fetch` (SEC), puis
 sans argument (gel).
+
+## 4. Amendement, ecrit apres la premiere lecture et avant la seconde
+
+U1 a U4 passent (9 152 cellules sur 9 152, 0 desaccord sur 24 995), mais aucune
+unite par action ne ressort : EOG, benefice par action 9,17, rendu `USD`.
+`_extract_units` (edgartools installe) cherche la premiere mesure AVANT de
+chercher la division, et trouve celle du numerateur : un quotient devient une
+unite simple. U2 comparait deux lectures de la meme table, il ne pouvait pas le
+voir.
+
+| | mesure | regle |
+|---|---|---|
+| U6 | table des unites de la bibliotheque contre les elements `unit` du document d'instance depose | un seul ecart : les unites se lisent dans le document, pas dans `XBRL.units` |

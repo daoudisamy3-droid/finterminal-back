@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 23:10 UTC — pilote local (Opus) : lot 15-0, la porte de limites mesurée (`#PR15`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:50 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : alternance sans objet, première ligne back prise.
+- **Mesuré** (`docs/phase0/porte-limites.md`) : livre fictif vide, sans capital. Assiette « valeur du livre » : 0 idée admise sur 10, le livre ne s'ouvre jamais. Capital fixe 5 000 € : poids jusqu'à 200 %. Plus grand des deux : 10/10, vrais poids. Frais 0,0997 % d'une ligne de 1 000 €.
+- **Bloqué** : 15-1 attend `#714` (assiette, −15 %, REDUCING), option par défaut écrite.
+- **Suite** : 15-1 si `#714` répond, sinon le lot 16 (son DDL sera rendu, pas passé).
+
 ## 2026-11-29 22:50 UTC — pilote local (Sonnet) : D81, référence du livre en EUR (`#713`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:10 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

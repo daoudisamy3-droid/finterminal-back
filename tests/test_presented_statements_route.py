@@ -136,6 +136,7 @@ def test_the_corrected_figure_is_served_and_the_first_one_named(served):
     assert revenue["restated"] == [{
         "column": 4, "first_reported": 18_642_000_000.0,
         "first_reported_in": "0000821189-22-000017",
+        "sign_flip": False,
     }]
     # Une ligne recodée reste deux lignes, chacune nomme l'autre.
     interest = _row(income, "us-gaap_InterestExpenseNonoperating")
@@ -152,6 +153,22 @@ def test_the_stored_value_and_the_presented_sign_are_both_served(served):
     assert capitalized["presented_sign"] == -1
     # La valeur servie est la valeur STOCKÉE (positive), jamais retournée.
     assert capitalized["values"][:3] == [86_000_000.0, 45_000_000.0, 33_000_000.0]
+
+
+def test_a_change_of_sign_is_named_and_no_value_is_flipped(served):
+    """D77 : VOXR publie la meme charge positive dans un 40-F, negative dans un autre."""
+    client, _, _ = served
+    income = client.get(URL.format("VOXR")).json()["data"]["statements"]["IncomeStatement"]
+    opex = _row(income, "ifrs-full_OperatingExpense")
+    years = [c["fiscal_year_end"][:4] for c in income["columns"]]
+    column = years.index("2024")
+    entry = next(r for r in opex["restated"] if r["column"] == column)
+
+    assert entry["sign_flip"] is True
+    # Les valeurs servies restent celles des depots, signe compris.
+    assert opex["values"][column] == 6_821_000.0
+    assert entry["first_reported"] == -6_820_676.0
+    assert opex["values"][years.index("2023")] < 0
 
 
 def test_the_three_statements_and_the_ages_are_served(served):

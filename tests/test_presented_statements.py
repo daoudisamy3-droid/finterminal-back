@@ -13,7 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from app.services.presented_statements import STATEMENTS, assemble, assemble_statement
+from app.services.presented_statements import (
+    STATEMENTS,
+    assemble,
+    assemble_statement,
+    mark_sign_flips,
+)
 
 RAW = Path(__file__).resolve().parents[1] / "docs" / "phase0" / "etats-presentes-brut.json"
 
@@ -159,3 +164,22 @@ def test_ten_titles_out_of_thirteen_carry_a_recoded_line():
     }
     assert len(with_cut) == 10
     assert {"AAPL", "KEX", "TTAM"}.isdisjoint(with_cut)
+
+
+@pytest.mark.parametrize(("value", "first", "flip"), [
+    (6_821_000.0, -6_820_676.0, True),        # arrondi du depot
+    (-9_115_000.0, 9_115_000.0, True),
+    (3_693_000.0, -3_673_928.0, False),       # 0,52 % : le montant a change aussi
+    (-502_000.0, 8_904_000.0, False),         # signes contraires, autre montant
+    (19_669_000_000.0, 18_642_000_000.0, False),
+    (0.0, 5.0, False),
+])
+def test_a_sign_flip_is_the_same_amount_with_the_opposite_sign(value, first, flip):
+    statements = {"IncomeStatement": {"rows": [
+        {"abstract": True},
+        {"abstract": False, "values": [value], "restated": [{"column": 0, "first_reported": first}]},
+    ]}}
+    marked = mark_sign_flips(statements)
+    row = marked["IncomeStatement"]["rows"][1]
+    assert row["restated"][0]["sign_flip"] is flip
+    assert row["values"] == [value]

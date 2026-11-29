@@ -95,6 +95,24 @@ def _differs(a: float, b: float) -> bool:
     return bool(base) and abs(a - b) / base > RESTATED_TOLERANCE
 
 
+def mark_sign_flips(statements: dict[str, Any]) -> dict[str, Any]:
+    """Dit, sur chaque retraitement, si seul le SIGNE a changé (D77). Rien d'autre ne bouge.
+
+    VOXR publie la même charge positive dans un 40-F et négative dans un autre :
+    19 des 195 retraitements de 21 titres sont dans ce cas, dont 18 chez VOXR
+    (`docs/phase0/etats-presentes-signe.md`). `sign_flip` : signes contraires et
+    montants égaux à `RESTATED_TOLERANCE` près. Appliqué à la LECTURE, sur le
+    jeu déjà écrit : aucun dépôt à relire.
+    """
+    for table in statements.values():
+        for row in table.get("rows") or []:
+            for entry in row.get("restated") or []:
+                value = row["values"][entry["column"]]
+                first = entry["first_reported"]
+                entry["sign_flip"] = value * first < 0 and not _differs(value, -first)
+    return statements
+
+
 def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[str, Any]:
     """Un état, une colonne par dépôt. `filings` est trié du plus récent au plus ancien.
 

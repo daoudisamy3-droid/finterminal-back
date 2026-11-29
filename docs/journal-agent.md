@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 18:06 UTC — pilote local (Sonnet) : rien à coder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:02 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.
+- **Sondé** (`health`, change, matières premières, short interest, volume hors bourse, dividendes d'`AIXA.DE`, GDPNow) : aucun défaut sans ligne.
+- **Suite** : réponse à `#704` ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC. **Poser le fichier `PAUSE` d'ici là** : chaque entrée « rien » fusionnée redéploie les crons.
+
 ## 2026-11-29 17:20 UTC — pilote local (Sonnet) : question sur le lot 14 (`#704`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:16 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage` avant ce réveil, aucune ligne `PRÊT`.

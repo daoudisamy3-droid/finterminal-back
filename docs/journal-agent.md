@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 00:50 UTC — pilote local (Sonnet) : sondes portefeuille et macro, file inchangée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:46 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert, aucune ligne `PRÊT`.
+- **Relu au MCP, aucun défaut repéré** : `portfolio_dca`, `portfolio_performance`, `macro_eu_dashboard`, `ticker_cost_of_capital("EOG")`, dividendes d'`AIXA.DE`, `health`.
+- **À voir seul** : volatilité et VaR 95 % du portefeuille à 185 séances pour 189 requises ; elles doivent apparaître d'elles-mêmes sous peu.
+- **Attend une heure** : `presented_statements` (29/11 04:00 UTC, R34-2) et `discovery_insiders` (05:00 UTC) ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+- **Attend Daoudi** : services Railway à créer (commandes dans les lignes de la file).
+- **Suite** : rien d'actionnable avant le passage du 29/11 à 04:00 UTC.
+
 ## 2026-11-29 00:45 UTC — pilote local (Sonnet) : D73, D74, D75 relus en ligne, file inchangée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:33 UTC. Aucune PR ouverte, aucun ticket, aucune ligne `PRÊT`.

@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 00:45 UTC",
-      "reveil_precedent": "Trois corrections récentes vérifiées en ligne ; rien de neuf à ajouter à la liste.",
+      "mis_a_jour": "2026-11-29 00:50 UTC",
+      "reveil_precedent": "Portefeuille, versements, taux européens et coût du capital relus : rien à corriger de repéré.",
       "reveil_prochain": "Courbe du portefeuille lundi 30/11.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -454,6 +454,7 @@
     { "ref": "F41", "type": "lot", "titre": "Front : le rapport des divisions d'actions au format français", "etat": "LIVRÉ", "pr": "front#183", "note": "Le rapport s'écrit avec une virgule et reste lisible même très petit." }
   ],
   "journal": [
+    { "date": "2026-11-29 00:50 UTC", "etape": "Recherche de défauts à corriger", "resultat": "Portefeuille, versements, taux européens, EOG et Aixtron relus : aucun défaut repéré.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-29 00:45 UTC", "etape": "Vérification en ligne des dernières corrections", "resultat": "Dates de Monolithic Power, rapports de division et comparaison au secteur : corrigés en ligne.", "suite": "D54-1 lundi 30/11." },
     { "date": "2026-11-29 00:20 UTC", "etape": "ServiceTitan : comparaison au secteur sur la mauvaise année", "resultat": "Corrigé : une année comptable close avant le 30 juin est comparée à l'année civile précédente, comme la SEC la range.", "suite": "Compléter la file ; D54-1 lundi 30/11." },
     { "date": "2026-11-28 23:10 UTC", "etape": "Recherche de défauts à corriger", "resultat": "Un trouvé : ServiceTitan, CrowdStrike et Nvidia sont comparés au secteur sur la mauvaise année.", "suite": "Le corriger." },

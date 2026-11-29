@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 06:30 UTC — pilote local (Sonnet) : R34-2 LIVRÉE, D78 inscrite
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:13 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Noté** : `front#184` fusionnée à 06:08 UTC, R34-2 `LIVRÉ`.
+- **Trouvé** (SEC, instances des 10-K 2021 et 2023 d'EOG) : le « retraité » du chiffre d'affaires 2021 compare deux sommes de membres faites par edgartools ; le total publié (18 642 M$) n'a pas changé. D78 `PRÊT`.
+- **Escalade** : D78 (mesure délicate) pour Opus, rien de codé.
+- **Relevé** (`health`, 06:13) : `discovery_insiders` du 29/11 05:00 sans passage constaté ; service à vérifier sur Railway.
+- **Suite** : D78 ; D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 05:59 UTC — pilote local (Sonnet) : R34-2 ouverte au front (front#184)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:24 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

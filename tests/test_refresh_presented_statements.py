@@ -22,7 +22,7 @@ from app.services.scheduled_refresh import JOBS, max_interval_between_runs
 from scripts import refresh_presented_statements as job
 
 RAW = Path(__file__).resolve().parents[1] / "docs" / "phase0" / "etats-presentes-brut.json"
-NOW = datetime(2026, 11, 29, 3, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 11, 29, 6, 0, tzinfo=timezone.utc)  # après `READ_RULE_SINCE`
 TODAY = NOW.date()
 
 
@@ -108,6 +108,20 @@ def test_an_unchanged_latest_filing_is_NOT_reread_only_checked_on_moves():
     assert sec.reads == ["RIO", "RIO"]
 
 
+def test_a_row_computed_before_the_plain_fact_rule_is_reread_once():
+    """D76 : la ligne écrite par le passage du 2026-11-29 à 04:01 UTC porte le
+    montant faux ; elle est relue une fois, puis la garde reprend."""
+    factory, sec = _factory(), _Sec()
+    asyncio.run(job.run(
+        session_factory=factory, symbols=["EOG"], latest=sec.latest, read=sec.read, today=TODAY,
+        dry_run=False, force=False, now=datetime(2026, 11, 29, 4, 1, tzinfo=timezone.utc),
+    ))
+    later = TODAY + timedelta(days=7)
+    _run(factory, sec, ["EOG"], today=later)
+    _run(factory, sec, ["EOG"], today=later + timedelta(days=7))
+    assert sec.reads == ["EOG", "EOG"]
+
+
 def test_a_silent_SEC_keeps_the_old_row_and_exits_1():
     """Un titre que la SEC ne sert pas garde sa ligne d'avant, `checked_on`
     compris : son âge monte. Les autres titres sont écrits."""
@@ -179,3 +193,86 @@ def test_no_identity_is_a_config_refusal(monkeypatch):
 
 def test_the_table_is_born_by_create_all():
     assert "presented_statements" in Base.metadata.tables
+
+
+# --- D76 : une ligne non ventilée ne porte que des faits sans dimension ------
+
+
+def _crwd_items():
+    """Le bilan tel qu'edgartools 5.49.0 le rend sur le 10-K de CRWD clos le
+    2026-01-31 (`0001535527-26-000010`, sonde du 2026-11-29), réduit : deux
+    vraies colonnes ; la valeur au 2023-01-31 est le fait VENTILÉ
+    « Adjustments », sans fait propre à cette date."""
+    cash = {"concept": "us-gaap_Cash", "label": "Cash",
+            "values": {"instant_2026-01-31": 1.0, "instant_2025-01-31": 2.0}}
+    return [
+        cash, {**cash, "concept": "us-gaap_Assets"}, {**cash, "concept": "us-gaap_Liabilities"},
+        {"concept": "us-gaap_AdditionalPaidInCapital", "label": "Additional paid-in capital",
+         "values": {"instant_2026-01-31": 5694549000, "instant_2025-01-31": 4409503000,
+                    "instant_2023-01-31": 29300000},
+         "preferred_signs": {"instant_2026-01-31": 1, "instant_2023-01-31": 1}},
+        {"concept": "us-gaap_AdditionalPaidInCapital", "label": "Adjustments", "is_dimension": True,
+         "values": {"instant_2023-01-31": 29300000, "instant_2025-01-31": 42433000}},
+    ]
+
+
+_CRWD_PLAIN = {
+    "us-gaap_Cash": {"instant_2026-01-31": [1.0], "instant_2025-01-31": [2.0]},
+    "us-gaap_Assets": {"instant_2026-01-31": [1.0], "instant_2025-01-31": [2.0]},
+    "us-gaap_Liabilities": {"instant_2026-01-31": [1.0], "instant_2025-01-31": [2.0]},
+    "us-gaap_AdditionalPaidInCapital": {
+        "instant_2026-01-31": [5694549000.0], "instant_2025-01-31": [4409503000.0],
+    },
+}
+
+
+def test_a_dimensioned_fact_never_fills_a_plain_line_outside_the_columns():
+    *_, line, adjustments = job._rows(_crwd_items(), plain=_CRWD_PLAIN)
+    assert line["values"] == {"instant_2026-01-31": 5694549000.0, "instant_2025-01-31": 4409503000.0}
+    assert line["preferred_signs"] == {"instant_2026-01-31": 1}
+    # La ligne ventilée garde ses valeurs : elle est écartée de l'assemblage, pas réécrite.
+    assert adjustments["values"] == {"instant_2023-01-31": 29300000.0, "instant_2025-01-31": 42433000.0}
+
+
+def test_a_plain_fact_outside_the_columns_is_kept():
+    plain = {**_CRWD_PLAIN, "us-gaap_AdditionalPaidInCapital": {
+        **_CRWD_PLAIN["us-gaap_AdditionalPaidInCapital"], "instant_2023-01-31": [29300000.0]}}
+    assert job._rows(_crwd_items(), plain=plain)[3]["values"]["instant_2023-01-31"] == 29300000.0
+
+
+def test_inside_a_column_a_value_without_its_own_fact_is_kept():
+    """EOG, 10-K 2025 : le chiffre d'affaires de contrats n'a aucun fait sans
+    dimension ; 22 582 M$ est la somme des quatre produits que l'état présente."""
+    items = _crwd_items()[:3] + [{
+        "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax", "label": "Revenues",
+        "values": {"instant_2026-01-31": 22582000000, "instant_2025-01-31": 23378000000},
+    }]
+    assert job._rows(items, plain=_CRWD_PLAIN)[3]["values"] == {
+        "instant_2026-01-31": 22582000000.0, "instant_2025-01-31": 23378000000.0}
+
+
+def test_plain_facts_keeps_only_undimensioned_facts_under_the_statement_concept_name():
+    import pandas as pd
+
+    class _X:
+        class facts:  # noqa: N801 - la forme d'edgartools : x.facts.query().to_dataframe()
+            @staticmethod
+            def query():
+                class _Q:
+                    @staticmethod
+                    def to_dataframe():
+                        return pd.DataFrame([
+                            {"concept": "us-gaap:AdditionalPaidInCapital", "period_key": "instant_2026-01-31",
+                             "numeric_value": 5694549000.0, "is_dimensioned": False},
+                            {"concept": "us-gaap:AdditionalPaidInCapital", "period_key": "instant_2023-01-31",
+                             "numeric_value": 29300000.0, "is_dimensioned": True},
+                            {"concept": "dei:EntityRegistrantName", "period_key": "duration_x",
+                             "numeric_value": float("nan"), "is_dimensioned": False},
+                        ])
+                return _Q
+
+    assert job._plain_facts(_X) == {"us-gaap_AdditionalPaidInCapital": {"instant_2026-01-31": [5694549000.0]}}
+
+
+def test_without_facts_the_rows_are_read_as_before():
+    assert job._rows(_crwd_items())[3]["values"]["instant_2023-01-31"] == 29300000.0

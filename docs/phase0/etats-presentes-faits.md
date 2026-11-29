@@ -142,3 +142,43 @@ pas encore). Bilan XOM 2023 : actif 262 978 M$ contre passif 376 317 M$ avant,
   d'edgartools.
 
 G1 et G2 passent → la règle amendée va dans `sec_read`, test d'abord.
+
+## 7. Lecture du panel neuf (2026-11-29, 04:34 UTC) et décision
+
+`python -m scripts.measure_etats_presentes_faits --fetch --panel neuf`, code 0,
+8 titres, 40 dépôts. Gel : `etats-presentes-faits-neuf-brut.json`. Les deux gels
+ne portent que les lignes non ventilées (§2) ; l'analyse rejouée après cette
+coupe est identique octet pour octet.
+
+- **G1 passe : 0 cellule** changée ne finit sur une valeur sans fait propre.
+- **G2 passe : aucun bilan rompu** par la règle. NUE 2022-12-31 était rompu
+  avant et le reste (pas une cellule que la règle touche : hors de cette dette).
+- **G3** (sommes d'edgartools laissées dans les colonnes, servies) : PG 9,
+  NEE 16, VZ 5, PLD 23 ; MSFT, JNJ, NUE, SHEL 0.
+- La règle **stricte** aurait mis 53 cellules servies à `null` sur ce panel
+  (PG 9, NEE 16, VZ 5, PLD 22, SHEL 1) ; l'amendée **1** (SHEL, immobilisations
+  2021, que seul un dépôt plus récent portait hors colonne).
+- Les 17 cellules changées, relues : toutes vont vers le chiffre publié.
+  MSFT capitaux propres au 2023-06-30 199 880 → **206 223** M$ ; JNJ frais
+  commerciaux 2021 800 → **20 118** M$ ; NUE immobilisations 2022 0 → **9 617**
+  M$ ; SHEL immobilisations 2023 116 000 → **194 835** M$, autres réserves
+  2023 42 290 → **21 145** M$ (le double exact : deux membres additionnés).
+
+Sur les deux panels réunis (21 titres), la règle amendée change **36 cellules
+servies sur 10 titres**, toutes vers un fait publié, n'en met que **3** à `null`, ne
+touche aucune colonne principale et répare un bilan (XOM 2023).
+
+**Décision : la règle amendée va dans le job** (`scripts/refresh_presented_statements.py`,
+`_rows` et `_columns`, faits lus par `_plain_facts`), test d'abord. Le jeu de
+production, écrit le 2026-11-29 à 04:01 UTC sans la règle, est relu une fois au
+passage suivant sans geste manuel (`READ_RULE_SINCE`).
+
+**Vérifié de bout en bout** (2026-11-29, 04:35 UTC, `mesures/verif_d76.py`, non
+versionné) : vrai job, vraie SEC, base SQLite en mémoire, vraie route. CRWD
+2023-01-31 : primes d'émission **2 612 705 000**, déficit **−1 148 163 000**
+(dépôt `0001535527-24-000007`) ; EOG chiffre d'affaires 2021 **19 669 M$**,
+retraitement 18 642 gardé ; EOG 2025 22 582 M$ ; XOM 2023 actif et passif
+**376 317 M$** tous deux.
+
+Hors de cette dette, nommé : les charges de VOXR servies négatives en 2023 et
+2022 (faits publiés ainsi, F4) et le bilan NUE 2022 rompu.

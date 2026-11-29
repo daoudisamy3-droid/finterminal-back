@@ -56,6 +56,10 @@ logger = logging.getLogger("refresh_presented_statements")
 FORMS = ("10-K", "20-F", "40-F")
 #: Cinq dépôts : 11 titres sur 13 ont ainsi cinq exercices (R34-0, C2).
 N_FILINGS = 5
+#: Depuis D76, une valeur n'est gardée que si un fait sans dimension la porte.
+#: Le premier passage de production (2026-11-29 04:01 UTC) l'a précédée ; la
+#: correction ne peut pas être déployée avant ce réveil (04:18 UTC).
+READ_RULE_SINCE = datetime(2026, 11, 29, 4, 30, tzinfo=timezone.utc)
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -93,10 +97,64 @@ def _num(v: Any) -> float | None:
     return None if f != f else f
 
 
-def _rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    out = []
+def _same(a: float, b: float) -> bool:
+    base = max(abs(a), abs(b))
+    return a == b or (base > 0 and abs(a - b) / base <= 1e-9)
+
+
+def _plain_facts(x: Any) -> dict[str, dict[str, list[float]]]:
+    """Les faits SANS dimension du dépôt : concept (forme `us-gaap_X`), période, valeurs."""
+    out: dict[str, dict[str, list[float]]] = {}
+    for rec in x.facts.query().to_dataframe().to_dict("records"):
+        n = _num(rec.get("numeric_value"))
+        if rec.get("is_dimensioned") or n is None:
+            continue
+        concept = str(rec.get("concept") or "").replace(":", "_", 1)
+        out.setdefault(concept, {}).setdefault(str(rec.get("period_key")), []).append(n)
+    return out
+
+
+#: Une période est une colonne de l'état si au moins cette part du nombre de
+#: lignes de la période la plus portée la porte aussi. CRWD, bilan du 10-K de
+#: 2026 : 44 et 48 lignes pour les deux vraies colonnes, 10 au plus ailleurs.
+COLUMN_SHARE = 0.5
+
+
+def _columns(values: list[dict[str, float]]) -> set[str]:
+    counts: dict[str, int] = {}
+    for v in values:
+        for k in v:
+            counts[k] = counts.get(k, 0) + 1
+    top = max(counts.values(), default=0)
+    return {k for k, n in counts.items() if n >= COLUMN_SHARE * top}
+
+
+def _rows(
+    items: list[dict[str, Any]], plain: dict[str, dict[str, list[float]]] | None = None
+) -> list[dict[str, Any]]:
+    """Les lignes d'un état. Avec `plain` (D76), une valeur d'une ligne non
+    ventilée HORS des colonnes de l'état n'est gardée que si un fait sans
+    dimension du dépôt la porte.
+
+    edgartools 5.49.0 remplit une ligne non ventilée avec des faits VENTILÉS
+    quand elle n'a pas de fait propre à la date, et mêle au bilan les soldes
+    d'autres tableaux : CRWD, primes d'émission au 2023-01-31 servies à 29,3 M$
+    (l'ajustement d'un retraitement) au lieu de 2 612,7 M$. Mesuré
+    (`docs/phase0/etats-presentes-faits.md`) : toutes les valeurs fausses sont
+    hors des colonnes ; DANS une colonne, une valeur sans fait propre est la
+    somme des lignes que l'état présente (EOG, chiffre d'affaires 2025 :
+    22 582 M$ = quatre produits), qu'une règle stricte aurait effacée."""
+    lines = []
     for it in items or []:
         values = {k: n for k, v in (it.get("values") or {}).items() if (n := _num(v)) is not None}
+        lines.append((it, values))
+    columns = _columns([v for it, v in lines if it.get("concept") and not it.get("is_dimension")])
+    out = []
+    for it, values in lines:
+        if plain is not None and not it.get("is_dimension"):
+            facts = plain.get(it.get("concept") or "", {})
+            values = {k: v for k, v in values.items()
+                      if k in columns or any(_same(v, p) for p in facts.get(k, ()))}
         out.append({
             "concept": it.get("concept"),
             "label": it.get("label"),
@@ -151,11 +209,18 @@ def sec_read(symbol: str) -> dict[str, Any]:
             rec["unreadable"] = True
             filings.append(rec)
             continue
+        try:
+            plain = _plain_facts(x)
+        except Exception as exc:  # noqa: BLE001 - sans les faits, aucune valeur n'est vérifiable (D76)
+            logger.warning("%s %s faits illisibles : %s", symbol, f.accession_no, type(exc).__name__)
+            rec["unreadable"] = True
+            filings.append(rec)
+            continue
         rec["period_of_report"] = x.period_of_report
         rec["statements"] = {}
         for st in STATEMENTS:
             try:
-                rec["statements"][st] = _rows(x.get_statement(st))
+                rec["statements"][st] = _rows(x.get_statement(st), plain)
             except Exception as exc:  # noqa: BLE001 - un état absent reste absent
                 logger.warning("%s %s %s absent : %s", symbol, f.accession_no, st, type(exc).__name__)
         filings.append(rec)
@@ -179,9 +244,20 @@ async def tracked_symbols(session_factory: Any) -> list[str]:
 
 
 async def _existing(session_factory: Any, symbol: str) -> str | None:
+    """Le dernier dépôt lu, ou `None` si la ligne est à relire en entier.
+
+    Une ligne calculée avant `READ_RULE_SINCE` a été lue sans la règle des faits
+    sans dimension (D76) : elle est relue une fois, même si son dernier dépôt
+    n'a pas changé — sinon le montant faux de CRWD resterait servi jusqu'au
+    prochain dépôt annuel."""
     async with session_factory() as session:
         row = await session.get(PresentedStatements, symbol)
-        return row.latest_accession if row is not None else None
+        if row is None:
+            return None
+        at = row.computed_at
+        if at is not None and at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        return row.latest_accession if at is not None and at >= READ_RULE_SINCE else None
 
 
 async def _touch(session_factory: Any, symbol: str, today: date) -> None:

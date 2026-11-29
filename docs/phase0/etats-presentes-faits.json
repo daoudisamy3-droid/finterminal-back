@@ -1,0 +1,3671 @@
+{
+ "read_at": "2026-11-29T04:27:45Z",
+ "titles": {
+  "EOG": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1354,
+    "no_plain_fact": 35,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 9,
+   "served_changed": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "fiscal_year_end": "2025-12-31",
+     "before": 22582000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "fiscal_year_end": "2024-12-31",
+     "before": 23378000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "fiscal_year_end": "2023-12-31",
+     "before": 23182000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "fiscal_year_end": "2022-12-31",
+     "before": 29492000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "fiscal_year_end": "2021-12-31",
+     "before": 19669000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+     "fiscal_year_end": "2025-12-31",
+     "before": 85000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+     "fiscal_year_end": "2024-12-31",
+     "before": 304000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+     "fiscal_year_end": "2023-12-31",
+     "before": 909000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+     "fiscal_year_end": "2022-12-31",
+     "before": -3864000000.0,
+     "after": null
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+     "fiscal_year_end": "2021-12-31",
+     "before": -1044000000.0,
+     "after": null
+    }
+   ],
+   "served_to_null": 10,
+   "restated_lost": 1,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": [
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+      "2021-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+      "2022-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+      "2023-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+      "2024-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+      "2025-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueNotFromContractWithCustomer",
+      "2021-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueNotFromContractWithCustomer",
+      "2022-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueNotFromContractWithCustomer",
+      "2023-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueNotFromContractWithCustomer",
+      "2024-12-31"
+     ],
+     [
+      "IncomeStatement",
+      "us-gaap_RevenueNotFromContractWithCustomer",
+      "2025-12-31"
+     ]
+    ]
+   }
+  },
+  "TMDX": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 987,
+    "no_plain_fact": 17,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "TTAM": {
+   "filings_read": 2,
+   "counts": {
+    "plain": 632,
+    "no_plain_fact": 0,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "RS": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1117,
+    "no_plain_fact": 6,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "MPWR": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1187,
+    "no_plain_fact": 3,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "KEX": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1248,
+    "no_plain_fact": 30,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "ARDX": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1160,
+    "no_plain_fact": 29,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "CRWD": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1480,
+    "no_plain_fact": 21,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 2,
+   "served_changed": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AdditionalPaidInCapital",
+     "fiscal_year_end": "2023-01-31",
+     "before": 29300000.0,
+     "after": 2612705000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "fiscal_year_end": "2023-01-31",
+     "before": -29300000.0,
+     "after": -1148163000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_CommonStockSharesAuthorized",
+     "fiscal_year_end": "2025-01-31",
+     "before": 2300000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_CommonStockSharesAuthorized",
+     "fiscal_year_end": "2024-01-31",
+     "before": 2092364000.0,
+     "after": null
+    }
+   ],
+   "served_to_null": 2,
+   "restated_lost": 2,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_AdditionalPaidInCapital",
+      "fiscal_year_end": "2023-01-31",
+      "before": 29300000.0,
+      "after": 2612705000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+      "fiscal_year_end": "2023-01-31",
+      "before": -29300000.0,
+      "after": -1148163000.0
+     }
+    ],
+    "served_to_null": 0,
+    "restated_lost": 2,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": [
+     [
+      "BalanceSheet",
+      "us-gaap_CommonStockSharesAuthorized",
+      "2024-01-31"
+     ],
+     [
+      "BalanceSheet",
+      "us-gaap_CommonStockSharesAuthorized",
+      "2025-01-31"
+     ]
+    ]
+   }
+  },
+  "RIO": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1215,
+    "no_plain_fact": 54,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 5,
+   "served_changed": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IssuedCapital",
+     "fiscal_year_end": "2025-12-31",
+     "before": 3505000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IssuedCapital",
+     "fiscal_year_end": "2024-12-31",
+     "before": 3267000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IssuedCapital",
+     "fiscal_year_end": "2023-12-31",
+     "before": 3584000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IssuedCapital",
+     "fiscal_year_end": "2022-12-31",
+     "before": 3537000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IssuedCapital",
+     "fiscal_year_end": "2021-12-31",
+     "before": 3777000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "fiscal_year_end": "2023-12-31",
+     "before": 19870000000.0,
+     "after": 8328000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "fiscal_year_end": "2022-12-31",
+     "before": 11554000000.0,
+     "after": 7755000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "fiscal_year_end": "2021-12-31",
+     "before": 11582000000.0,
+     "after": 9998000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "fiscal_year_end": "2021-12-31",
+     "before": 52445000000.0,
+     "after": 51432000000.0
+    }
+   ],
+   "served_to_null": 5,
+   "restated_lost": 3,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_OtherReserves",
+      "fiscal_year_end": "2023-12-31",
+      "before": 19870000000.0,
+      "after": 8328000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_OtherReserves",
+      "fiscal_year_end": "2022-12-31",
+      "before": 11554000000.0,
+      "after": 7755000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_OtherReserves",
+      "fiscal_year_end": "2021-12-31",
+      "before": 11582000000.0,
+      "after": 9998000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+      "fiscal_year_end": "2021-12-31",
+      "before": 52445000000.0,
+      "after": 51432000000.0
+     }
+    ],
+    "served_to_null": 0,
+    "restated_lost": 3,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": [
+     [
+      "BalanceSheet",
+      "ifrs-full_IssuedCapital",
+      "2021-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "ifrs-full_IssuedCapital",
+      "2022-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "ifrs-full_IssuedCapital",
+      "2023-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "ifrs-full_IssuedCapital",
+      "2024-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "ifrs-full_IssuedCapital",
+      "2025-12-31"
+     ]
+    ]
+   }
+  },
+  "NVO": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1036,
+    "no_plain_fact": 16,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "fiscal_year_end": "2023-12-31",
+     "before": 55942000000.0,
+     "after": 60406000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Goodwill",
+     "fiscal_year_end": "2023-12-31",
+     "before": 4464000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "fiscal_year_end": "2022-12-31",
+     "before": 66671000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "fiscal_year_end": "2023-12-31",
+     "before": 2514000000.0,
+     "after": 31811000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "fiscal_year_end": "2022-12-31",
+     "before": 1715000000.0,
+     "after": 24388000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "fiscal_year_end": "2021-12-31",
+     "before": 2256000000.0,
+     "after": 19621000000.0
+    }
+   ],
+   "served_to_null": 2,
+   "restated_lost": 4,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+      "fiscal_year_end": "2023-12-31",
+      "before": 55942000000.0,
+      "after": 60406000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_Goodwill",
+      "fiscal_year_end": "2023-12-31",
+      "before": 4464000000.0,
+      "after": null
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets",
+      "fiscal_year_end": "2022-12-31",
+      "before": 66671000000.0,
+      "after": null
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_Inventories",
+      "fiscal_year_end": "2023-12-31",
+      "before": 2514000000.0,
+      "after": 31811000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_Inventories",
+      "fiscal_year_end": "2022-12-31",
+      "before": 1715000000.0,
+      "after": 24388000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "ifrs-full_Inventories",
+      "fiscal_year_end": "2021-12-31",
+      "before": 2256000000.0,
+      "after": 19621000000.0
+     }
+    ],
+    "served_to_null": 2,
+    "restated_lost": 4,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "VOXR": {
+   "filings_read": 4,
+   "counts": {
+    "plain": 604,
+    "no_plain_fact": 9,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "AAPL": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 976,
+    "no_plain_fact": 6,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 0,
+   "served_changed": [],
+   "served_to_null": 0,
+   "restated_lost": 0,
+   "restated_new": 0,
+   "balance_breaks_before": [],
+   "amended": {
+    "served_changed": [],
+    "served_to_null": 0,
+    "restated_lost": 0,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": []
+   }
+  },
+  "XOM": {
+   "filings_read": 5,
+   "counts": {
+    "plain": 1076,
+    "no_plain_fact": 27,
+    "plain_differs": 0
+   },
+   "primary_column_not_plain": 3,
+   "served_changed": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "fiscal_year_end": "2023-12-31",
+     "before": 71794000000.0,
+     "after": 96609000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "fiscal_year_end": "2022-12-31",
+     "before": 102451000000.0,
+     "after": 97631000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "fiscal_year_end": "2021-12-31",
+     "before": 60809000000.0,
+     "after": 59154000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Assets",
+     "fiscal_year_end": "2023-12-31",
+     "before": 262978000000.0,
+     "after": 376317000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "fiscal_year_end": "2023-12-31",
+     "before": 40373000000.0,
+     "after": 65316000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "fiscal_year_end": "2022-12-31",
+     "before": 69195000000.0,
+     "after": 69045000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "fiscal_year_end": "2021-12-31",
+     "before": 37159000000.0,
+     "after": 56643000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "fiscal_year_end": "2025-12-31",
+     "before": 26720000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "fiscal_year_end": "2024-12-31",
+     "before": 27065000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "fiscal_year_end": "2023-12-31",
+     "before": 26032000000.0,
+     "after": null
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "fiscal_year_end": "2022-12-31",
+     "before": 24071000000.0,
+     "after": 21733000000.0
+    }
+   ],
+   "served_to_null": 3,
+   "restated_lost": 7,
+   "restated_new": 0,
+   "balance_breaks_before": [
+    "2023-12-31"
+   ],
+   "amended": {
+    "served_changed": [
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_AssetsCurrent",
+      "fiscal_year_end": "2023-12-31",
+      "before": 71794000000.0,
+      "after": 96609000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_AssetsCurrent",
+      "fiscal_year_end": "2022-12-31",
+      "before": 102451000000.0,
+      "after": 97631000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_AssetsCurrent",
+      "fiscal_year_end": "2021-12-31",
+      "before": 60809000000.0,
+      "after": 59154000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_Assets",
+      "fiscal_year_end": "2023-12-31",
+      "before": 262978000000.0,
+      "after": 376317000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_LiabilitiesCurrent",
+      "fiscal_year_end": "2023-12-31",
+      "before": 40373000000.0,
+      "after": 65316000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_LiabilitiesCurrent",
+      "fiscal_year_end": "2022-12-31",
+      "before": 69195000000.0,
+      "after": 69045000000.0
+     },
+     {
+      "statement": "BalanceSheet",
+      "concept": "us-gaap_LiabilitiesCurrent",
+      "fiscal_year_end": "2021-12-31",
+      "before": 37159000000.0,
+      "after": 56643000000.0
+     }
+    ],
+    "served_to_null": 0,
+    "restated_lost": 6,
+    "restated_new": 0,
+    "balance_breaks": [],
+    "changed_not_plain": [],
+    "served_not_plain": [
+     [
+      "BalanceSheet",
+      "us-gaap_OtherLiabilitiesNoncurrent",
+      "2022-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "us-gaap_OtherLiabilitiesNoncurrent",
+      "2023-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "us-gaap_OtherLiabilitiesNoncurrent",
+      "2024-12-31"
+     ],
+     [
+      "BalanceSheet",
+      "us-gaap_OtherLiabilitiesNoncurrent",
+      "2025-12-31"
+     ]
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2025-01-01_2025-12-31",
+   "value": 22582000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2024-01-01_2024-12-31",
+   "value": 23378000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 23182000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2025-01-01_2025-12-31",
+   "value": 85000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2024-01-01_2024-12-31",
+   "value": 304000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-26-000054",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 909000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2024-01-01_2024-12-31",
+   "value": 23378000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 23182000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": 29492000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2024-01-01_2024-12-31",
+   "value": 304000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 909000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-25-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": -3864000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 23182000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": 29492000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2021-01-01_2021-12-31",
+   "value": 19669000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2023-01-01_2023-12-31",
+   "value": 909000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": -3864000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2021-01-01_2021-12-31",
+   "value": -1044000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_GainLossOnDispositionOfAssets1",
+   "period": "duration_2021-04-01_2021-06-30",
+   "value": 58000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-24-000011",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainLossOnDispositionOfAssets1",
+   "period": "duration_2021-04-01_2021-06-30",
+   "value": 58000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": 29492000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2021-01-01_2021-12-31",
+   "value": 19669000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2020-01-01_2020-12-31",
+   "value": 9874000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_GainLossOnDispositionOfAssets1",
+   "period": "duration_2021-04-01_2021-06-30",
+   "value": 58000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2022-01-01_2022-12-31",
+   "value": -3864000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2021-01-01_2021-12-31",
+   "value": -1044000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueNotFromContractWithCustomer",
+   "period": "duration_2020-01-01_2020-12-31",
+   "value": 1205000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2020-12-31",
+   "value": -24000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-23-000015",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainLossOnDispositionOfAssets1",
+   "period": "duration_2021-04-01_2021-06-30",
+   "value": 58000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2021-01-01_2021-12-31",
+   "value": 18642000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2020-01-01_2020-12-31",
+   "value": 11032000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+   "period": "duration_2019-01-01_2019-12-31",
+   "value": 17380000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_ImpairmentOfOilAndGasProperties",
+   "period": "duration_2021-10-01_2021-12-31",
+   "value": 38000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2019-12-31",
+   "value": -10000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "EOG",
+   "accession_no": "0000821189-22-000017",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ImpairmentOfOilAndGasProperties",
+   "period": "duration_2021-10-01_2021-12-31",
+   "value": 38000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0001193125-26-067032",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_IncomeTaxExpenseBenefit",
+   "period": "duration_2025-10-01_2025-12-31",
+   "value": -103300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0001193125-26-067032",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OperatingLeaseRightOfUseAsset",
+   "period": "instant_2024-09-30",
+   "value": 1500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0001193125-26-067032",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromConvertibleDebt",
+   "period": "duration_2023-05-11_2023-05-11",
+   "value": 393300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0001193125-26-067032",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_DebtConversionConvertedInstrumentAmount1",
+   "period": "duration_2023-05-11_2023-05-11",
+   "value": 1000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-25-029104",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OperatingLeaseRightOfUseAsset",
+   "period": "instant_2024-09-30",
+   "value": 1500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-25-029104",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2023-08-16",
+   "value": 11549000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-25-029104",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainsLossesOnExtinguishmentOfDebt",
+   "period": "duration_2022-07-01_2022-07-31",
+   "value": -600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-25-029104",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromConvertibleDebt",
+   "period": "duration_2023-05-11_2023-05-11",
+   "value": 393300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-25-029104",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_DebtConversionConvertedInstrumentAmount1",
+   "period": "duration_2023-05-11_2023-05-11",
+   "value": 1000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-24-021155",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2023-08-16",
+   "value": 11990000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-24-021155",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainsLossesOnExtinguishmentOfDebt",
+   "period": "duration_2022-07-01_2022-07-31",
+   "value": -600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-24-021155",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireBusinessesGross",
+   "period": "duration_2023-08-16_2023-08-16",
+   "value": 18000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-24-021155",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromConvertibleDebt",
+   "period": "duration_2023-05-11_2023-05-11",
+   "value": 393300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-24-021155",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromWarrantExercises",
+   "period": "duration_2022-11-01_2022-11-30",
+   "value": 400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-23-004652",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainsLossesOnExtinguishmentOfDebt",
+   "period": "duration_2022-07-01_2022-07-31",
+   "value": -600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-23-004652",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-07-01_2022-07-31",
+   "value": 35000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "TMDX",
+   "accession_no": "0000950170-23-004652",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfWarrants",
+   "period": "duration_2022-11-01_2022-11-30",
+   "value": 400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001104659-26-020651",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-08-16",
+   "value": 59500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001558370-24-002166",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2023-01-15_2023-01-15",
+   "value": 500000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001558370-23-002368",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+   "period": "instant_2020-03-31",
+   "value": -5500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001558370-23-002368",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2023-01-15_2023-01-15",
+   "value": 500000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001558370-22-001918",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromStockOptionsExercised",
+   "period": "duration_2020-01-01_2020-12-31",
+   "value": 300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RS",
+   "accession_no": "0001558370-22-001918",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromStockOptionsExercised",
+   "period": "duration_2019-01-01_2019-12-31",
+   "value": 800000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "MPWR",
+   "accession_no": "0001437749-26-006113",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-01-03",
+   "value": 19724000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "MPWR",
+   "accession_no": "0001437749-25-005903",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-01-03",
+   "value": 19724000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "MPWR",
+   "accession_no": "0001437749-24-006133",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_GainOnSaleOfInvestments",
+   "period": "duration_2023-05-01_2023-05-31",
+   "value": 1400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2025-10-14_2025-10-14",
+   "value": 9300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2025-08-07_2025-08-07",
+   "value": 9200000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2025-03-27_2025-03-27",
+   "value": 97300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-12-31_2024-12-31",
+   "value": 2700000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-12-30_2024-12-30",
+   "value": 9900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-05-15_2024-05-15",
+   "value": 65200000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2023-07-14_2023-07-14",
+   "value": 37000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-06-28_2022-07-29",
+   "value": 250000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-10-01_2022-12-31",
+   "value": 80000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0001193125-26-054016",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2024-10-01_2024-12-31",
+   "value": 100000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-12-31_2024-12-31",
+   "value": 2700000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-12-30_2024-12-30",
+   "value": 9900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2024-05-15_2024-05-15",
+   "value": 65200000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2023-07-14_2023-07-14",
+   "value": 37000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2022-03-31_2022-03-31",
+   "value": 3900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-06-28_2022-07-29",
+   "value": 250000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-10-01_2022-12-31",
+   "value": 80000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-25-022012",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2024-10-01_2024-12-31",
+   "value": 100000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-24-016786",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2023-07-14_2023-07-14",
+   "value": 37000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-24-016786",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2022-03-31_2022-03-31",
+   "value": 3900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-24-016786",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-06-28_2022-07-29",
+   "value": 250000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-24-016786",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-10-01_2022-12-31",
+   "value": 80000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-23-003306",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2020-03-31",
+   "value": 81635000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-23-003306",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2020-01-03",
+   "value": 10309000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-23-003306",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireProductiveAssets",
+   "period": "duration_2022-03-31_2022-03-31",
+   "value": 3900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-23-003306",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-06-28_2022-07-29",
+   "value": 250000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-23-003306",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2022-10-01_2022-12-31",
+   "value": 80000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-22-001486",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2020-03-31",
+   "value": 81635000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-22-001486",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2020-01-03",
+   "value": 10309000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "KEX",
+   "accession_no": "0000950170-22-001486",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RepaymentsOfLongTermDebt",
+   "period": "duration_2020-02-27_2020-02-27",
+   "value": 150000000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001437402-26-000013",
+   "statement": "BalanceSheet",
+   "concept": "ardx_DeferredRoyaltyObligationNoncurrent",
+   "period": "instant_2022-12-31",
+   "value": 11254000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001437402-26-000013",
+   "statement": "BalanceSheet",
+   "concept": "ardx_DeferredRoyaltyObligationNoncurrent",
+   "period": "instant_2023-12-31",
+   "value": 20179000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001437402-26-000013",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2023-01-25_2025-12-31",
+   "value": 70000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001437402-26-000013",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsForDerivativeInstrumentFinancingActivities",
+   "period": "duration_2024-10-01_2024-10-31",
+   "value": 1000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-25-006653",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityCurrent",
+   "period": "instant_2022-12-31",
+   "value": 4211000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-25-006653",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityNoncurrent",
+   "period": "instant_2022-12-31",
+   "value": 9025000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-25-006653",
+   "statement": "BalanceSheet",
+   "concept": "ardx_DeferredRoyaltyObligationNoncurrent",
+   "period": "instant_2021-12-31",
+   "value": 0.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-25-006653",
+   "statement": "BalanceSheet",
+   "concept": "ardx_DeferredRoyaltyObligationNoncurrent",
+   "period": "instant_2022-12-31",
+   "value": 11254000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-25-006653",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsForDerivativeInstrumentFinancingActivities",
+   "period": "duration_2024-10-01_2024-10-31",
+   "value": 1000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OperatingLeaseRightOfUseAsset",
+   "period": "instant_2021-05-31",
+   "value": 1600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OperatingLeaseRightOfUseAsset",
+   "period": "instant_2023-08-31",
+   "value": 300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityCurrent",
+   "period": "instant_2021-12-31",
+   "value": 0.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityNoncurrent",
+   "period": "instant_2021-12-31",
+   "value": 4727000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2023-01-01_2023-03-31",
+   "value": 51900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-24-006393",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",
+   "period": "duration_2020-11-01_2020-11-30",
+   "value": 400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-23-006041",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityCurrent",
+   "period": "instant_2020-12-31",
+   "value": 4177000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-23-006041",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityNoncurrent",
+   "period": "instant_2020-12-31",
+   "value": 0.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-23-006041",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",
+   "period": "duration_2021-04-01_2021-05-31",
+   "value": 1600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-23-006041",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",
+   "period": "duration_2020-11-01_2020-11-30",
+   "value": 400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_CostOfRevenue",
+   "period": "duration_2017-01-01_2017-12-31",
+   "value": 9400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "IncomeStatement",
+   "concept": "us-gaap_CostOfRevenue",
+   "period": "duration_2018-01-01_2018-12-31",
+   "value": 466000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityCurrent",
+   "period": "instant_2019-12-31",
+   "value": 4541000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_ContractWithCustomerLiabilityNoncurrent",
+   "period": "instant_2019-12-31",
+   "value": 0.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2020-11-13_2021-12-31",
+   "value": 100000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2021-08-01_2021-12-31",
+   "value": 25000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2019-12-01_2019-12-31",
+   "value": 134900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_ProceedsFromIssuanceOfCommonStock",
+   "period": "duration_2019-11-22_2019-11-22",
+   "value": 20000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",
+   "period": "duration_2021-04-01_2021-05-31",
+   "value": 1600000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "ARDX",
+   "accession_no": "0001628280-22-004226",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",
+   "period": "duration_2020-11-01_2020-11-30",
+   "value": 400000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2025-09-26",
+   "value": 209900000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2025-09-12",
+   "value": 233100000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-11-20",
+   "value": 191000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-03-26",
+   "value": 84000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AdditionalPaidInCapital",
+   "period": "instant_2023-01-31",
+   "value": 29300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-26-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+   "period": "instant_2023-01-31",
+   "value": -29300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-25-000009",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-11-20",
+   "value": 191000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-25-000009",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2024-03-26",
+   "value": 84000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-25-000009",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2023-09-28",
+   "value": 207500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-25-000009",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesAuthorized",
+   "period": "instant_2025-01-31",
+   "value": 2300000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-25-000009",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesAuthorized",
+   "period": "instant_2024-01-31",
+   "value": 2092364000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-24-000007",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2023-09-28",
+   "value": 207500000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-24-000007",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2022-10-03",
+   "value": 14200000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-23-000008",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2022-10-03",
+   "value": 14200000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-23-000008",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2021-11-29",
+   "value": 43100000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-23-000008",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2021-03-05",
+   "value": 291300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-22-000006",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2021-11-29",
+   "value": 43000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-22-000006",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2021-03-05",
+   "value": 291300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-22-000006",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Goodwill",
+   "period": "instant_2020-09-30",
+   "value": 75300000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-22-000006",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockValue",
+   "period": "instant_2022-01-31",
+   "value": 115000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "CRWD",
+   "accession_no": "0001535527-22-000006",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockValue",
+   "period": "instant_2021-01-31",
+   "value": 112000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_InvestmentAccountedForUsingEquityMethod",
+   "period": "instant_2023-12-31",
+   "value": 4407000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2024-12-31",
+   "value": 3267000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2022-12-31",
+   "value": 3537000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2025-12-31",
+   "value": 3505000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2023-12-31",
+   "value": 3584000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2022-12-31",
+   "value": 11554000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2023-12-31",
+   "value": 19870000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromBorrowingsClassifiedAsFinancingActivities",
+   "period": "duration_2025-03-06_2025-03-06",
+   "value": 7000000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-26-009531",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromChangesInOwnershipInterestsInSubsidiaries",
+   "period": "duration_2024-06-28_2024-06-28",
+   "value": 411000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "IncomeStatement",
+   "concept": "rio_GainLossRecognisedOnMeasurementToFairValueOfBusinessCombinationAndDisposalOfAssetsOrDisposalGroupsConstitutingDiscontinuedOperation",
+   "period": "duration_2024-11-01_2024-11-01",
+   "value": 638000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_InvestmentAccountedForUsingEquityMethod",
+   "period": "instant_2022-12-31",
+   "value": 3298000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2023-12-31",
+   "value": 3584000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2021-12-31",
+   "value": 3777000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2024-12-31",
+   "value": 3267000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2022-12-31",
+   "value": 3537000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2021-12-31",
+   "value": 11582000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2022-12-31",
+   "value": 19309000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities",
+   "period": "duration_2024-07-17_2024-07-17",
+   "value": 313000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromSalesOrMaturityOfFinancialInstrumentsClassifiedAsInvestingActivities",
+   "period": "duration_2022-08-02_2022-08-02",
+   "value": 525000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_RepaymentsOfBorrowingsClassifiedAsFinancingActivities",
+   "period": "duration_2024-12-11_2024-12-11",
+   "value": 546000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-25-006642",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromChangesInOwnershipInterestsInSubsidiaries",
+   "period": "duration_2024-06-28_2024-06-28",
+   "value": 411000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_InvestmentAccountedForUsingEquityMethod",
+   "period": "instant_2021-12-31",
+   "value": 3504000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2022-12-31",
+   "value": 3537000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2020-12-31",
+   "value": 3988000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2023-12-31",
+   "value": 3584000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2021-12-31",
+   "value": 3777000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2020-12-31",
+   "value": 11628000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2021-12-31",
+   "value": 21558000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+   "period": "instant_2023-01-01",
+   "value": 50175000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+   "period": "instant_2022-01-01",
+   "value": 51415000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+   "period": "instant_2021-01-01",
+   "value": 47054000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+   "period": "instant_2021-12-31",
+   "value": 52445000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-24-006512",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromSalesOrMaturityOfFinancialInstrumentsClassifiedAsInvestingActivities",
+   "period": "duration_2022-08-02_2022-08-02",
+   "value": 525000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_InvestmentAccountedForUsingEquityMethod",
+   "period": "instant_2020-12-31",
+   "value": 3764000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2021-12-31",
+   "value": 3777000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2019-12-31",
+   "value": 3655000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2022-12-31",
+   "value": 3537000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2020-12-31",
+   "value": 3988000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2019-12-31",
+   "value": 11643000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2020-12-31",
+   "value": 23588000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RetainedEarnings",
+   "period": "instant_2019-12-31",
+   "value": 23387000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RetainedEarnings",
+   "period": "instant_2020-12-31",
+   "value": 26792000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-23-004989",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ProceedsFromSalesOrMaturityOfFinancialInstrumentsClassifiedAsInvestingActivities",
+   "period": "duration_2022-08-02_2022-08-02",
+   "value": 525000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ProfitLossBeforeTax",
+   "period": "duration_2019-07-16_2019-07-16",
+   "value": -289000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ProfitLoss",
+   "period": "duration_2019-07-16_2019-07-16",
+   "value": -289000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_InvestmentAccountedForUsingEquityMethod",
+   "period": "instant_2019-12-31",
+   "value": 3971000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2020-12-31",
+   "value": 3988000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2018-12-31",
+   "value": 3688000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2021-12-31",
+   "value": 3777000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IssuedCapital",
+   "period": "instant_2019-12-31",
+   "value": 3655000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2018-12-31",
+   "value": 11650000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherReserves",
+   "period": "instant_2019-12-31",
+   "value": 20820000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RetainedEarnings",
+   "period": "instant_2018-12-31",
+   "value": 27025000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "RIO",
+   "accession_no": "0001628280-22-003937",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RetainedEarnings",
+   "period": "instant_2019-12-31",
+   "value": 23387000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0000353278-26-000012",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+   "period": "instant_2023-12-31",
+   "value": 55942000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0000353278-26-000012",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Goodwill",
+   "period": "instant_2023-12-31",
+   "value": 4464000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0000353278-26-000012",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets",
+   "period": "instant_2023-12-31",
+   "value": 90961000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0000353278-26-000012",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Inventories",
+   "period": "instant_2023-12-31",
+   "value": 2514000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-25-003920",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+   "period": "instant_2022-12-31",
+   "value": 50939000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-25-003920",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets",
+   "period": "instant_2022-12-31",
+   "value": 66671000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-25-003920",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Inventories",
+   "period": "instant_2022-12-31",
+   "value": 1715000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-24-002635",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+   "period": "instant_2021-12-31",
+   "value": 43171000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-24-002635",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_PropertyPlantAndEquipment",
+   "period": "instant_2021-12-31",
+   "value": 55362000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-24-002635",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Inventories",
+   "period": "instant_2021-12-31",
+   "value": 2256000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-23-001868",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+   "period": "instant_2020-12-31",
+   "value": 20657000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-23-001868",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_PropertyPlantAndEquipment",
+   "period": "instant_2020-12-31",
+   "value": 50269000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-23-001868",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Inventories",
+   "period": "instant_2020-12-31",
+   "value": 2153000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-22-001639",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+   "period": "instant_2019-12-31",
+   "value": 5835000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-22-001639",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_PropertyPlantAndEquipment",
+   "period": "instant_2019-12-31",
+   "value": 50551000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "NVO",
+   "accession_no": "0001628280-22-001639",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_Inventories",
+   "period": "instant_2019-12-31",
+   "value": -1426000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-26-002978",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+   "period": "duration_2025-05-01_2025-05-15",
+   "value": 61000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-26-002978",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_OtherPayables",
+   "period": "instant_2026-02-26",
+   "value": 140000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-25-003357",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ReversalOfImpairmentLoss",
+   "period": "duration_2023-09-01_2023-09-21",
+   "value": 250000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-25-003357",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ReversalOfImpairmentLoss",
+   "period": "duration_2023-10-01_2023-12-31",
+   "value": 1000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-24-002828",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ReversalOfImpairmentLoss",
+   "period": "duration_2023-09-01_2023-09-21",
+   "value": 250000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-24-002828",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_ReversalOfImpairmentLoss",
+   "period": "duration_2023-10-01_2023-12-31",
+   "value": 1000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-24-002828",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RestrictedCashAndCashEquivalents",
+   "period": "instant_2022-05-26",
+   "value": 700000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-23-002880",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RestrictedCashAndCashEquivalents",
+   "period": "instant_2022-05-26",
+   "value": 700000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "VOXR",
+   "accession_no": "0001654954-23-002880",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_DividendsPaid",
+   "period": "duration_2022-11-01_2022-11-04",
+   "value": 445940.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-25-000079",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2022-09-24",
+   "value": 15943425000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-25-000079",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2023-09-30",
+   "value": 15550061000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-24-000123",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2021-09-25",
+   "value": 16426786000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-24-000123",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2022-09-24",
+   "value": 15943425000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-23-000106",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2020-09-26",
+   "value": 16976763000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "AAPL",
+   "accession_no": "0000320193-23-000106",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CommonStockSharesOutstanding",
+   "period": "instant_2021-09-25",
+   "value": 16426786000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AssetsCurrent",
+   "period": "instant_2023-12-31",
+   "value": 71794000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_Assets",
+   "period": "instant_2023-12-31",
+   "value": 262978000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_LiabilitiesCurrent",
+   "period": "instant_2023-12-31",
+   "value": 40373000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2025-12-31",
+   "value": 26720000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2024-12-31",
+   "value": 27065000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2022-12-31",
+   "value": -13270000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-26-000045",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2023-12-31",
+   "value": -11989000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AssetsCurrent",
+   "period": "instant_2022-12-31",
+   "value": 102451000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_LiabilitiesCurrent",
+   "period": "instant_2022-12-31",
+   "value": 69195000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2024-12-31",
+   "value": 27065000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2023-12-31",
+   "value": 26032000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2021-12-31",
+   "value": -13764000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-25-000010",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2022-12-31",
+   "value": -13270000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AssetsCurrent",
+   "period": "instant_2021-12-31",
+   "value": 60809000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_LiabilitiesCurrent",
+   "period": "instant_2021-12-31",
+   "value": 37159000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2023-12-31",
+   "value": 26032000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": true
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+   "period": "instant_2022-12-31",
+   "value": 24071000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2020-12-31",
+   "value": -16705000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-24-000018",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2021-12-31",
+   "value": -13764000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-23-000020",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CashAndCashEquivalentsAtCarryingValue",
+   "period": "instant_2020-12-31",
+   "value": 45388000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-23-000020",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_LiabilitiesCurrent",
+   "period": "instant_2020-12-31",
+   "value": 24072000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-23-000020",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2019-12-31",
+   "value": -19493000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-23-000020",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2020-12-31",
+   "value": -16705000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-22-000011",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_CashAndCashEquivalentsAtCarryingValue",
+   "period": "instant_2019-12-31",
+   "value": 36035000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-22-000011",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_LiabilitiesCurrent",
+   "period": "instant_2019-12-31",
+   "value": 24583000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-22-000011",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2018-12-31",
+   "value": -19564000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  },
+  {
+   "symbol": "XOM",
+   "accession_no": "0000034088-22-000011",
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "period": "instant_2019-12-31",
+   "value": -19493000000.0,
+   "class": "no_plain_fact",
+   "plain_values": null,
+   "primary_column": false
+  }
+ ],
+ "G1": {
+  "changed_not_plain": 0,
+  "passes": true
+ },
+ "G2": {
+  "new_breaks": {},
+  "fixed": {
+   "XOM": [
+    "2023-12-31"
+   ]
+  },
+  "passes": true
+ },
+ "G3": {
+  "EOG": 10,
+  "TMDX": 0,
+  "TTAM": 0,
+  "RS": 0,
+  "MPWR": 0,
+  "KEX": 0,
+  "ARDX": 0,
+  "CRWD": 2,
+  "RIO": 5,
+  "NVO": 0,
+  "VOXR": 0,
+  "AAPL": 0,
+  "XOM": 4
+ },
+ "F1": {
+  "class": "no_plain_fact",
+  "passes": true
+ },
+ "F2": {
+  "primary_column_not_plain": 19,
+  "passes": false
+ },
+ "F3": {
+  "crwd_2023": {
+   "statement": "BalanceSheet",
+   "concept": "us-gaap_AdditionalPaidInCapital",
+   "fiscal_year_end": "2023-01-31",
+   "before": 29300000.0,
+   "after": 2612705000.0
+  },
+  "crwd_restored": true
+ },
+ "F4": {
+  "voxr_served_changed": []
+ }
+}

@@ -1,5 +1,21 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 04:50 UTC — pilote local (Opus) : D76 corrigée, D77 inscrite
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 04:18 UTC. #690 (inscription de D76, verte) reprise dans `#691` et fermée.
+- **Mesuré** (`docs/phase0/etats-presentes-faits.md`) : la cause est lue, edgartools remplit une ligne du bilan avec un fait ventilé d'un autre tableau. La règle stricte tombe (19 colonnes principales sont des sommes de lignes présentées, EOG) ; la règle amendée (hors des colonnes de l'état seulement), jugée sur un panel neuf de 8 titres, corrige 36 cellules sur 10 titres sur 21, toutes vers le chiffre publié.
+- **Livré** : `#691`, PR prête (le pilote fusionne). Le jeu de production se relit seul au passage du 2026-12-06 ; plus tôt : `python -m scripts.refresh_presented_statements --force` sur `cron-presented-statements`.
+- **Inscrit** : D77, un changement de signe de VOXR servi comme retraitement ; R34-2 l'attend.
+- **Suite** : D77 (Phase 0 sur les gels de D76, sans réseau), puis R34-2 ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
+## 2026-11-29 04:15 UTC — pilote local (Sonnet) : R34-2 arrêtée sur un montant faux (D76), escalade Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 04:05 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Mesuré** : `presented_statements` passé à 04:01 UTC (service créé) ; EOG au MCP conforme à R34-1b.
+- **Trouvé** (fixture des vraies routes) : CRWD, bilan au 2023-01-31, primes d'émission servies 29,3 M$ contre 2 612,7 M$ premier publié, déficit −29,3 M$ contre −1 148,2 M$. CRWD n'est plus suivie ; titres suivis non contrôlés.
+- **Bloqué** : R34-2 attend D76 (`PRÊT`, Opus : mesure délicate). Générateur de fixture gardé, non commité, dans `../depot-front`.
+- **Suite** : D76 ; puis R34-2 ; `discovery_insiders` à relire après 05:00 UTC ; D54-1 lundi 30/11 ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 02:36 UTC — pilote local (Sonnet) : rien de neuf, pause conseillée jusqu'à 05:00 UTC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:35 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

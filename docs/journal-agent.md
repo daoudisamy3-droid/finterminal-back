@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 23:25 UTC — pilote local (Opus) : lot 16-0, la piste d'audit mesurée (`#717`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:07 UTC. `#715` verte, laissée au pilote. `#714` sans réponse. Aucune ligne `F…` `PRÊT`.
+- **Branche** tirée de `feat/15-0-porte-limites` (fichiers d'état communs) : fusionner `#715` d'abord.
+- **Mesuré** (`docs/phase0/piste-audit.md`) : 8 tables sur 11 jamais modifiées par le code, verrouillables telles quelles ; `fund_position` écrite une fois par colonne ; `halal_status` écrasée ; `transactions` éditée par le front, hors lot. Production vide : la chaîne part de zéro.
+- **Bloqué** : 16-2 (`compliance_override`) attend `#716`, défaut écrit.
+- **Suite** : 16-1 (triggers et chaîne, DDL rendu à Daoudi), ou 15-1 / 16-2 si une réponse arrive.
+
+## 2026-11-29 23:10 UTC — pilote local (Opus) : lot 15-0, la porte de limites mesurée (`#715`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:50 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : alternance sans objet, première ligne back prise.
+- **Mesuré** (`docs/phase0/porte-limites.md`) : livre fictif vide, sans capital. Assiette « valeur du livre » : 0 idée admise sur 10, le livre ne s'ouvre jamais. Capital fixe 5 000 € : poids jusqu'à 200 %. Plus grand des deux : 10/10, vrais poids. Frais 0,0997 % d'une ligne de 1 000 €.
+- **Bloqué** : 15-1 attend `#714` (assiette, −15 %, REDUCING), option par défaut écrite.
+- **Suite** : 15-1 si `#714` répond, sinon le lot 16 (son DDL sera rendu, pas passé).
+
 ## 2026-11-29 22:50 UTC — pilote local (Sonnet) : D81, référence du livre en EUR (`#713`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:10 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 22:50 UTC",
-      "reveil_precedent": "Le portefeuille fictif est comparé à son indice de référence en euros (D81).",
-      "reveil_prochain": "Vérifier chaque proposition contre une porte de limites (lot 15).",
+      "mis_a_jour": "2026-11-29 23:25 UTC",
+      "reveil_precedent": "Piste d'audit : mesure faite, question posée sur #716 (lot 16-0).",
+      "reveil_prochain": "Lot 16-1 (registres verrouillés), ou 15-1 / 16-2 si #714 ou #716 a sa réponse.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 319 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 359 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 321 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 362 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -77,8 +77,11 @@
     { "ref": "13-2a", "type": "lot", "titre": "Documents de résultats — apparier chaque rapport à son communiqué (module pur)", "etat": "LIVRÉ", "pr": "#485", "note": "Les 8 derniers 10-Q/10-K appariés au 8-K 2.02 le plus tardif de [reportDate, filingDate] ; rejoué sur l'index de 13-0 : 56 appariements sur 56 à la date près ; 2.02 non appariés servis à part avec has_item_901 ; RIO null nommé. Rien encore servi" },
     { "ref": "13-2b", "type": "lot", "titre": "Documents de résultats — lire le communiqué et le MD&A, la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#486", "note": "Route /earnings-documents et outil ticker_earnings_documents (118) : la liste appariée, puis un document entier par appel. Lu à la SEC par le chemin de l'application : communiqué KEX servi (35 151 car.), EOG refusé nommément (258 921 car.), MD&A MPWR 26 975 car. comme en 13-1, TTAN null nommé" },
     { "ref": "13-2c", "type": "lot", "titre": "Documents de résultats — la coupe du communiqué d'EOG", "etat": "LIVRÉ", "pr": "#488", "note": "communiqués d'EOG servis en 2 ou 3 parties, sans perte, coupées à une ligne vide ; la prose seule ne sauvait rien (tableaux en colonnes d'espaces) Payload MCP vérifié le 2026-11-23 vers 05:00 UTC : parts 2, chars 258 921." },
-    { "ref": "15", "type": "lot", "titre": "Équipe : une porte de limites avant chaque proposition", "etat": "PRÊT", "pr": "—", "note": "Chaque idée sera contrôlée contre tes limites avant d'être enregistrée." },
-    { "ref": "16", "type": "lot", "titre": "Équipe : une piste d'audit infalsifiable", "etat": "PRÊT", "pr": "—", "note": "L'historique des décisions ne pourra plus être réécrit." },
+    { "ref": "15-0", "type": "lot", "titre": "Équipe : une porte de limites — sur quoi se calcule un « 20 % »", "etat": "LIVRÉ", "pr": "#715", "note": "Mesuré : calculées sur la valeur du livre (vide), les limites refuseraient toute idée, le livre ne s'ouvrirait jamais. Les frais (1 € par ordre) ne pèsent que 0,1 % d'une ligne de 1 000 €." },
+    { "ref": "15-1", "type": "lot", "titre": "Équipe : une porte de limites avant chaque proposition", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse sur #714 : sur quel montant calculer 20 % et 40 %, ce que veut dire −15 % et l'état REDUCING." },
+    { "ref": "16-0", "type": "lot", "titre": "Équipe : une piste d'audit — quelles tables verrouiller", "etat": "LIVRÉ", "pr": "#717", "note": "Mesuré : 8 registres sur 11 ne sont jamais modifiés par l'application, ils peuvent être verrouillés tout de suite ; tes transactions restent modifiables, comme aujourd'hui. Tout est encore vide : la chaîne de contrôle part de zéro." },
+    { "ref": "16-1", "type": "lot", "titre": "Équipe : une piste d'audit — registres verrouillés, chaîne de contrôle, historique halal", "etat": "PRÊT", "pr": "—", "note": "L'historique des décisions ne pourra plus être réécrit, et chaque ancien statut halal sera gardé." },
+    { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse sur #716 : ce qu'une dérogation peut lever, et qui l'approuve." },
     { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "PRÊT", "pr": "—", "note": "On saura si la perte maximale annoncée a tenu dans la réalité." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
@@ -477,6 +480,8 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-29 23:25 UTC", "etape": "Pilote local (Opus) : lot 16-0, la piste d'audit mesurée avant le code", "resultat": "8 registres du fonds sur 11 peuvent être verrouillés sans rien casser ; tes transactions restent modifiables. Question posée sur #716 (la dérogation). Aucun code dans l'application.", "suite": "Lot 16-1, ou 15-1 / 16-2 si une réponse arrive." },
+    { "date": "2026-11-29 23:10 UTC", "etape": "Pilote local (Opus) : lot 15-0, la porte de limites mesurée avant le code", "resultat": "Calculées sur la valeur du livre fictif, les limites de 20 % et 40 % refuseraient toute idée (0 sur 10). Question posée sur #714, avec une option par défaut. Aucun code dans l'application.", "suite": "Lot 15-1 si #714 a sa réponse, sinon le lot 16." },
     { "date": "2026-11-29 22:50 UTC", "etape": "Pilote local (Sonnet) : l'indice de référence du portefeuille fictif en euros", "resultat": "Sur un an, l'indice fait +11 % en dollars et +17 % en euros ; la comparaison se fait maintenant en euros.", "suite": "Lot 15." },
     { "date": "2026-11-29 22:15 UTC", "etape": "Pilote local (Sonnet) : gains réalisés dans une devise sans taux", "resultat": "Tes chiffres étaient justes (euros et dollars seulement). Sans taux, l'écran affiche maintenant « — » au lieu de 0 €.", "suite": "D81, puis le lot 15." },
     { "date": "2026-11-29 21:45 UTC", "etape": "Pilote local (Sonnet) : les lots 14 à 29 entrent dans la file", "resultat": "Réponse à #704 appliquée : seize lots et deux défauts ajoutés ; le lot 21 attend ton export XTB. Aucun code.", "suite": "D80, puis D81, puis le lot 15." },

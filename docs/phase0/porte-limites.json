@@ -1,0 +1,25 @@
+{
+  "lu_le": "2026-11-29T22:58Z",
+  "lu_par": "MCP FinTerminal",
+  "fund_book": {
+    "source": "fund_book",
+    "lines": [],
+    "totals": {"lines": 0, "open": 0, "unpriced_lines": 0, "value_eur": null, "cost_eur": null, "pnl_eur": null},
+    "book_currencies": ["EUR", "USD"]
+  },
+  "portfolio_order_ticket(amount_eur=1000)": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.9971,
+      "orders_paid": 14,
+      "orders_free": 5,
+      "free_rule_known": false,
+      "break_even_amount_eur": 99.71,
+      "break_even_amount_eur_with_conversion": 199.41,
+      "break_even_amount_eur_with_weekend_conversion": 498.53
+    },
+    "order_fee_ratio_if_paid": 0.000997
+  }
+}

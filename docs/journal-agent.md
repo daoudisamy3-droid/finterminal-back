@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 05:59 UTC — pilote local (Sonnet) : R34-2 ouverte au front (front#184)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:24 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Livré** : `front#184`, vue Financiers › « Tels que publiés » (EOG, CA 2021 19 669 M$, premier publié 18 642) ; 96 `check:*` et smoke à 0, CI verte. Le pilote la fusionne.
+- **Reste** : R34-2 passe `LIVRÉ` dans la file et l'état **après** la fusion ; la ligne reste `PRÊT` d'ici là, ne pas la recoder.
+- **Limite** : la route ne sert aucune devise, les montants sont affichés nus.
+- **Suite** : D54-1 lundi 30/11 pendant la séance ; `TTAN` après le 30/11 00:00 UTC.
+
 ## 2026-11-29 05:25 UTC — pilote local (Sonnet) : D77 en PR #692, R34-2 débloquée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:10 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

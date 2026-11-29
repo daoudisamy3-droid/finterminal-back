@@ -65,6 +65,7 @@ from app.services.fund_journal import (
     quantity_for,
 )
 from app.services.fund_scorecard import build_scorecard, exposed_on
+from app.services.portfolio_performance import benchmark_eur_levels
 from app.services.risk import last_closed_session_date, parse_closes
 
 logger = logging.getLogger(__name__)
@@ -316,18 +317,29 @@ def build_scorecard_payload(
     )
 
 
-def benchmark_price_returns(rows: Sequence[Mapping[str, Any]], until: date) -> dict[date, float]:
-    """Rendements quotidiens de la référence, **en PRIX**, depuis ses clôtures.
+def benchmark_price_returns(
+    rows: Sequence[Mapping[str, Any]], until: date, fx_series: Mapping[date, float]
+) -> dict[date, float]:
+    """Rendements quotidiens de la référence, **en PRIX** et **en EUR**.
 
     `auto_adjust=False` en amont : le livre fictif ne crédite aucun dividende,
     donc la référence est lue en prix elle aussi. C'est la règle de
     `/ticker/{s}/risk-metrics` — régression sur le prix des deux côtés — et pas
     celle de `/portfolio/benchmark`, qui rejoue de vrais flux et doit donc
     compter les coupons.
+
+    Convertie parce que le livre est tenu en euros (dette D81) : sur 252
+    séances au 2026-11-27, ISDW.L fait +11,02 % en dollars et +17,19 % en euros
+    (`docs/phase0/reference-livre-eur.md`). `fx_series` est le fixing BCE (USD
+    pour 1 EUR), celui qui valorise le livre. Sans taux, aucun rendement : la
+    référence n'est jamais lue en dollars par repli.
     """
     closes = parse_closes(rows, until)
-    days = sorted(closes)
-    return {b: closes[b] / closes[a] - 1.0 for a, b in zip(days, days[1:])}
+    levels, _, _, _ = benchmark_eur_levels(
+        sorted(closes), closes, fx_series, currency=PORTFOLIO_BENCHMARK["currency"]
+    )
+    days = sorted(levels)
+    return {b: levels[b] / levels[a] - 1.0 for a, b in zip(days, days[1:])}
 
 
 # --- Le travail du soir ----------------------------------------------------------

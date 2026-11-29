@@ -623,6 +623,9 @@ def build_scorecard(
             "total_return_rule": TOTAL_RETURN_RULE,
             "book_currencies": list(BOOK_CURRENCIES),
             "benchmark_symbol": benchmark_symbol,
+            # La référence cote en dollars et le livre est en euros (D81).
+            "benchmark_returns_currency": "EUR",
+            "benchmark_fx_source": "ecb_reference_rate",
             "scoring_library": SCORING_LIBRARY,
             "trading_sessions_per_year": TRADING_SESSIONS_PER_YEAR,
             "min_closed_for_hit_rate": MIN_CLOSED_FOR_HIT_RATE,

@@ -24,7 +24,9 @@ Ce que l'assemblage ne fait jamais :
   laisse `null` ;
 - **dire « retraité » une somme** : une valeur que la lecture a dite
   `computed` (aucun fait sans dimension, D78) est servie et nommée dans
-  `computed`, jamais comparée.
+  `computed`, jamais comparée ;
+- **supposer une devise** : `units` porte, par colonne, l'unité que le dépôt
+  d'origine déclare (`USD`, `DKK`, `USD/shares`, `shares`), `null` sinon (D79).
 """
 
 from __future__ import annotations
@@ -186,30 +188,38 @@ def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[st
         origin: list[str | None] = []
         restated: list[dict[str, Any]] = []
         computed: list[int] = []
+        units: list[str | None] = []
         for col_index, col in enumerate(columns):
             period = col["period"]
-            # (dépôt, valeur, publiée) — une valeur est publiée sauf si la
-            # lecture l'a dite `computed` (D78) ; un jeu lu avant D78 ne le
+            # (dépôt, valeur, publiée, unité) — une valeur est publiée sauf si
+            # la lecture l'a dite `computed` (D78) ; un jeu lu avant D78 ne le
             # dit pas et reste comparé comme avant.
             holders = [
                 (filings[i].get("accession_no"), c[concept]["values"][period],
-                 period not in (c[concept].get("computed") or ()))
+                 period not in (c[concept].get("computed") or ()),
+                 (c[concept].get("units") or {}).get(period))
                 for i, c in enumerate(carried)
                 if concept in c and period in (c[concept].get("values") or {})
             ]
             if not holders:
                 values.append(None)
                 origin.append(None)
+                units.append(None)
                 continue
-            value_acc, value, published = holders[0]
+            value_acc, value, published, unit = holders[0]
             values.append(value)
             origin.append(value_acc)
+            units.append(unit)
             if not published:
                 # Une somme de la bibliothèque ne contredit rien (D78 : 2 des
                 # 195 retraitements de 21 titres, EOG et XOM, n'étaient que ça).
                 computed.append(col_index)
                 continue
-            first_acc, first, _ = [h for h in holders if h[2]][-1]
+            # Deux unités lues différentes ne se comparent pas (D79) : un
+            # changement de devise n'est pas un chiffre corrigé.
+            first_acc, first = [
+                h[:2] for h in holders if h[2] and (h[3] is None or unit is None or h[3] == unit)
+            ][-1]
             if first_acc != value_acc and _differs(value, first):
                 restated.append({
                     "column": col_index,
@@ -225,6 +235,7 @@ def assemble_statement(filings: list[dict[str, Any]], statement: str) -> dict[st
             "origin": origin,
             "restated": restated,
             "computed": computed,
+            "units": units,
             "same_label_concepts": [],
         })
         out_rows.append(line)

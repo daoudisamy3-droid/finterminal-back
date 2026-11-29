@@ -691,8 +691,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         nomme l'autre concept quand l'émetteur a recodé la ligne (10 titres
         sur 13) : souvent un changement de DÉFINITION (EOG, capitaux propres
         avec ou sans minoritaires). Une ligne `abstract: true` est une
-        rubrique, sans valeur. Montants dans la devise de publication, jamais
-        convertis.
+        rubrique, sans valeur.
+
+        `units[i]` : l'unité que le dépôt déclare pour la valeur — `USD`,
+        `DKK`, `USD/shares` (par action), `shares` (un nombre d'actions) —,
+        `null` si elle n'a pas été lue. Montants jamais convertis. La clé est
+        ABSENTE d'un jeu écrit avant le 2026-11-29 : unité inconnue, jamais
+        « dollars ». Deux colonnes d'unités différentes ne sont jamais dites
+        retraitées l'une par rapport à l'autre.
 
         LU DANS UN JEU RECONSTRUIT CHAQUE DIMANCHE, jamais à la SEC (un 20-F de
         RIO se lit en 135 s). Périmètre : watchlist et positions ouvertes.
@@ -701,7 +707,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         assemblage (un dépôt neuf). Titre suivi absent → `data: null`,
         `unavailable_reason: "not_in_dataset"` ; base injoignable →
         `store_unreachable` ; titre sans dépôt SEC (`AIXA.DE`) → 404
-        `out_of_coverage`. 60 Ko au pire titre mesuré (CRWD).
+        `out_of_coverage`. 66 Ko au pire titre mesuré (CRWD).
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/presented-statements")
 

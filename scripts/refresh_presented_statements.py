@@ -38,6 +38,7 @@ import sys
 import time
 from datetime import date, datetime, timezone
 from typing import Any, Callable
+from xml.etree import ElementTree
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -63,6 +64,8 @@ READ_RULE_SINCE = datetime(2026, 11, 29, 4, 30, tzinfo=timezone.utc)
 #: Depuis D78, chaque ligne assemblée porte `computed` : une ligne écrite sans
 #: cette clé est relue une fois, quel que soit le jour du déploiement.
 COMPUTED_MARK = '"computed":'
+#: De même D79 : chaque ligne assemblée porte `units`.
+UNITS_MARK = '"units":'
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -132,8 +135,39 @@ def _columns(values: list[dict[str, float]]) -> set[str]:
     return {k for k, n in counts.items() if n >= COLUMN_SHARE * top}
 
 
+def _document_units(instance: str | bytes) -> dict[str, str]:
+    """Les unités déclarées par le document d'instance : identifiant -> `USD`,
+    `shares`, `USD/shares`.
+
+    Lues dans le DOCUMENT et non dans `XBRL.units` (D79) : edgartools 5.49.0
+    cherche la première mesure avant la division, et rend le bénéfice par action
+    d'EOG en `USD` (`docs/phase0/etats-presentes-devise.md`, U6)."""
+    ns = "{http://www.xbrl.org/2003/instance}"
+    root = ElementTree.fromstring(instance.encode("utf-8") if isinstance(instance, str) else instance)
+
+    def measures(node: Any) -> str:
+        return "*".join(m.text.strip().split(":", 1)[-1] for m in node.findall(f"{ns}measure") if m.text)
+
+    out: dict[str, str] = {}
+    for unit in root.iter(f"{ns}unit"):
+        divide = unit.find(f"{ns}divide")
+        if divide is None:
+            name = measures(unit)
+        else:
+            num = divide.find(f"{ns}unitNumerator")
+            den = divide.find(f"{ns}unitDenominator")
+            top = measures(num) if num is not None else ""
+            bottom = measures(den) if den is not None else ""
+            name = f"{top}/{bottom}" if top and bottom else ""
+        if name and unit.get("id"):
+            out[unit.get("id")] = name
+    return out
+
+
 def _rows(
-    items: list[dict[str, Any]], plain: dict[str, dict[str, list[float]]] | None = None
+    items: list[dict[str, Any]],
+    plain: dict[str, dict[str, list[float]]] | None = None,
+    units: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Les lignes d'un état. Avec `plain` (D76), une valeur d'une ligne non
     ventilée HORS des colonnes de l'état n'est gardée que si un fait sans
@@ -176,6 +210,9 @@ def _rows(
         }
         if computed is not None:
             row["computed"] = computed
+        if units is not None:
+            refs = it.get("units") or {}
+            row["units"] = {k: units.get(refs.get(k)) for k in values}
         out.append(row)
     return out
 
@@ -205,6 +242,7 @@ def sec_latest(symbol: str) -> str:
 def sec_read(symbol: str) -> dict[str, Any]:
     """Les cinq derniers dépôts annuels, chaque état tel que le dépôt le présente."""
     from edgar.xbrl import XBRL
+    from edgar.xbrl.xbrl import XBRLAttachments
 
     same = _annual_filings(symbol)
     filings: list[dict[str, Any]] = []
@@ -228,11 +266,16 @@ def sec_read(symbol: str) -> dict[str, Any]:
             rec["unreadable"] = True
             filings.append(rec)
             continue
+        try:
+            units = _document_units(XBRLAttachments(f.attachments).get("instance").content)
+        except Exception as exc:  # noqa: BLE001 - sans la table, les unités sont `null`, pas supposées
+            logger.warning("%s %s unites illisibles : %s", symbol, f.accession_no, type(exc).__name__)
+            units = {}
         rec["period_of_report"] = x.period_of_report
         rec["statements"] = {}
         for st in STATEMENTS:
             try:
-                rec["statements"][st] = _rows(x.get_statement(st), plain)
+                rec["statements"][st] = _rows(x.get_statement(st), plain, units)
             except Exception as exc:  # noqa: BLE001 - un état absent reste absent
                 logger.warning("%s %s %s absent : %s", symbol, f.accession_no, st, type(exc).__name__)
         filings.append(rec)
@@ -262,7 +305,8 @@ async def _existing(session_factory: Any, symbol: str) -> str | None:
     sans dimension (D76) : elle est relue une fois, même si son dernier dépôt
     n'a pas changé — sinon le montant faux de CRWD resterait servi jusqu'au
     prochain dépôt annuel. De même une ligne écrite sans la marque `computed`
-    (D78) : elle servirait encore le « retraité » d'EOG."""
+    (D78) : elle servirait encore le « retraité » d'EOG. Ou sans les unités
+    (D79) : elle servirait des montants sans devise."""
     async with session_factory() as session:
         row = await session.get(PresentedStatements, symbol)
         if row is None:
@@ -270,7 +314,8 @@ async def _existing(session_factory: Any, symbol: str) -> str | None:
         at = row.computed_at
         if at is not None and at.tzinfo is None:
             at = at.replace(tzinfo=timezone.utc)
-        if at is None or at < READ_RULE_SINCE or COMPUTED_MARK not in (row.statements or ""):
+        written = row.statements or ""
+        if at is None or at < READ_RULE_SINCE or COMPUTED_MARK not in written or UNITS_MARK not in written:
             return None
         return row.latest_accession
 

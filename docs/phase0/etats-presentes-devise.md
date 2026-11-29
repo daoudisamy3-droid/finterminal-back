@@ -43,3 +43,27 @@ voir.
 | | mesure | regle |
 |---|---|---|
 | U6 | table des unites de la bibliotheque contre les elements `unit` du document d'instance depose | un seul ecart : les unites se lisent dans le document, pas dans `XBRL.units` |
+
+## 5. Resultats (seconde lecture, 2026-11-29, 21 titres, 101 depots)
+
+| | resultat | consequence |
+|---|---|---|
+| U1 | 9 152 cellules servies sur 9 152 ont une unite | aucune absente aujourd'hui ; la regle `null` reste |
+| U2 | 24 995 valeurs publiees controlees, 0 desaccord | l'unite se prend sur la ligne |
+| U3 | 0 identifiant non resolu | - |
+| U4 | 0 ligne ne change d'unite entre colonnes, 0 retraitement entre deux unites | la garde « deux unites ne se comparent pas » ne retire rien |
+| U5 | 66 409 octets au pire titre (CRWD) | une liste `units` par ligne, sous le plafond |
+| U6 | **197 unites sur 1 273 declarees sont fausses dans la bibliotheque**, toutes des quotients (`USD/shares`, `USD/bbl`, `USD/MMBTU`, `DKK/USD`...), sur les 21 titres | les unites se lisent dans le document d'instance |
+
+Cellules servies par unite : `USD` 8 394, `DKK` 390, `USD/shares` 218,
+`shares` 140, `DKK/shares` 10. Les trois 20-F en dollars (RIO, SHEL, TTAM)
+sortent en `USD`, NVO en `DKK` : rien n'est deduit du formulaire ni du pays.
+
+Servi : `rows[].units`, aligne sur `values`. Le jeu deja ecrit n'a pas la cle ;
+le job relit une fois chaque ligne qui en manque.
+
+Verifie par la vraie lecture du job (`sec_read`) le meme jour : EOG, benefice
+par action 9,17 `USD/shares` ; NVO, chiffre d'affaires 309 064 M `DKK`.
+
+Limite : panel sans emetteur ayant change de devise de presentation ; la garde
+de comparaison n'est prouvee que par un test, pas par un cas reel.

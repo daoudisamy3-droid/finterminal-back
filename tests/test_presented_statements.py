@@ -282,6 +282,34 @@ def test_a_served_sum_is_never_restated_even_against_a_published_figure():
     assert rows[0]["restated"] == [] and rows[0]["computed"] == [0]
 
 
+def _with_unit(filing: dict, unit: str | None) -> dict:
+    row = filing["statements"]["IncomeStatement"][0]
+    row["units"] = {period: unit for period in row["values"]}
+    return filing
+
+
+def test_the_unit_served_is_the_one_of_the_filing_that_carries_the_value():
+    """D79 : alignée sur `values`, `null` quand la lecture n'en a pas."""
+    rows = assemble_statement([_with_unit(_filing("b", 120.0, False, newest=True), "DKK")],
+                              "IncomeStatement")["rows"]
+    assert rows[0]["units"] == ["DKK"]
+    rows = assemble_statement([_filing("b", 120.0, False, newest=True)], "IncomeStatement")["rows"]
+    assert rows[0]["units"] == [None]
+
+
+@pytest.mark.parametrize(("older", "restated"), [("DKK", 1), ("USD", 0), (None, 1)])
+def test_two_different_units_are_never_compared(older, restated):
+    """Un changement de devise de présentation n'est pas un chiffre corrigé.
+    Aucun cas sur les 21 titres mesurés : la garde ne retire rien aujourd'hui.
+    Une unité non lue ne bloque pas la comparaison (jeu lu avant D79)."""
+    rows = assemble_statement(
+        [_with_unit(_filing("b", 120.0, False, newest=True), "DKK"),
+         _with_unit(_filing("a", 18.0, False), older)],
+        "IncomeStatement",
+    )["rows"]
+    assert len(rows[0]["restated"]) == restated
+
+
 def test_rows_read_before_d78_carry_no_computed_mark_and_stay_compared():
     """Le jeu écrit avant D78 ne dit pas quelles valeurs sont des sommes : il
     est comparé comme avant, et relu au passage suivant."""

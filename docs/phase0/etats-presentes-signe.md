@@ -35,3 +35,26 @@ S1 passe → chaque entrée `restated` du payload porte `sign_flip` (booléen).
 **Aucune valeur modifiée ni retournée** ; aucun signe n'est inféré pour une
 colonne qu'aucun second dépôt ne contredit : deux signes sur une même ligne sont
 souvent justes (résultat, flux de trésorerie).
+
+## 4. Lecture (2026-11-29, pilote local, `python -m scripts.measure_etats_presentes_signe`)
+
+- **S1 passe** : la charge de VOXR en 2024 sort changement de signe.
+- **19 changements de signe sur 195 retraitements** servis (21 titres), dont 12
+  exacts : 18 chez VOXR, 1 chez KEX (acquisitions 2021, 9 115 000 servis,
+  −9 115 000 premier publié ; relu au MCP le même jour sur le jeu de production).
+- **8 signes contraires au-delà de 0,5 %**, non marqués. Sept ont un autre
+  montant (34 % à 96 % d'écart) ; le huitième est au ras du seuil : VOXR,
+  regroupements d'entreprises 2024, 3 693 000 contre −3 673 928 (0,52 %). Le
+  seuil, écrit avant la lecture, n'est pas déplacé après elle.
+- Lignes servant les deux signes : de 7 à 23 par titre, presque toutes sans
+  changement de signe constaté (VOXR : 20, dont 7 avec). Confirmé : deux signes
+  sur une ligne ne disent rien à eux seuls.
+
+**Décision** : `restated[].sign_flip`, posé à la lecture par la route
+(`mark_sign_flips`), donc sans réécrire le jeu. Aucune valeur modifiée.
+
+**Reste** : les colonnes qu'un seul dépôt porte (VOXR, charges 2023, négatives)
+n'ont pas de marque propre ; l'entrée `sign_flip` d'une autre colonne de la même
+ligne est le seul fait constaté, et l'affichage (R34-2) le dit au niveau de la
+ligne. VOXR n'est plus détenu (position close, `portfolio_summary` du même jour) :
+le jeu de production ne le porte plus.

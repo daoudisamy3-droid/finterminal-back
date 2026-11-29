@@ -48,6 +48,7 @@ from app.exceptions import (
 )
 from app.routes.ticker import get_services
 from app.routing import is_sec_class_ticker, is_us_ticker
+from app.services.presented_statements import mark_sign_flips
 
 logger = logging.getLogger(__name__)
 
@@ -98,7 +99,8 @@ def build_payload(row: PresentedStatements, *, today: date) -> dict[str, Any]:
 
     Les états sont servis TELS QUE STOCKÉS : valeur stockée, signe présenté à
     côté, dépôt d'origine de chaque valeur, retraitements et lignes recodées
-    nommés. Rien n'est recalculé ici.
+    nommés. Aucune valeur n'est recalculée ici ; seul `sign_flip` est posé sur
+    chaque retraitement (D77).
     """
     filings = json.loads(row.filings or "[]")
     threshold = FRESHNESS_MAX_AGE_DAYS[FAMILY]
@@ -116,7 +118,7 @@ def build_payload(row: PresentedStatements, *, today: date) -> dict[str, Any]:
         "computed_age_days": (today - row.computed_on).days,
         "stale": checked_age > threshold,
         "stale_after_days": threshold,
-        "statements": json.loads(row.statements or "{}"),
+        "statements": mark_sign_flips(json.loads(row.statements or "{}")),
     }
 
 
@@ -175,6 +177,8 @@ async def get_presented_statements(
     **La valeur servie est celle du dépôt le plus RÉCENT qui porte l'exercice**
     — EOG, chiffre d'affaires 2021 : 19 669 M$, le premier chiffre publié
     (18 642 M$) nommé dans `restated`. Rien n'est converti ni retourné.
+    `restated[].sign_flip: true` : même montant, signe contraire d'un dépôt à
+    l'autre (convention de présentation, pas un chiffre corrigé).
 
     Lu dans le jeu reconstruit chaque dimanche, jamais à la SEC. `stale: true`
     quand la dernière vérification a plus de `stale_after_days` jours. Titre

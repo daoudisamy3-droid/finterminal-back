@@ -1,0 +1,379 @@
+{
+ "titles": {
+  "EOG": {
+   "restated": 1,
+   "sign_flip": 0,
+   "lines_both_signs": 20,
+   "lines_both_signs_with_flip": 0
+  },
+  "TMDX": {
+   "restated": 0,
+   "sign_flip": 0,
+   "lines_both_signs": 23,
+   "lines_both_signs_with_flip": 0
+  },
+  "TTAM": {
+   "restated": 0,
+   "sign_flip": 0,
+   "lines_both_signs": 14,
+   "lines_both_signs_with_flip": 0
+  },
+  "RS": {
+   "restated": 6,
+   "sign_flip": 0,
+   "lines_both_signs": 10,
+   "lines_both_signs_with_flip": 0
+  },
+  "MPWR": {
+   "restated": 18,
+   "sign_flip": 0,
+   "lines_both_signs": 16,
+   "lines_both_signs_with_flip": 0
+  },
+  "KEX": {
+   "restated": 1,
+   "sign_flip": 1,
+   "lines_both_signs": 21,
+   "lines_both_signs_with_flip": 0
+  },
+  "ARDX": {
+   "restated": 6,
+   "sign_flip": 0,
+   "lines_both_signs": 12,
+   "lines_both_signs_with_flip": 0
+  },
+  "CRWD": {
+   "restated": 22,
+   "sign_flip": 0,
+   "lines_both_signs": 14,
+   "lines_both_signs_with_flip": 0
+  },
+  "RIO": {
+   "restated": 13,
+   "sign_flip": 0,
+   "lines_both_signs": 12,
+   "lines_both_signs_with_flip": 0
+  },
+  "NVO": {
+   "restated": 22,
+   "sign_flip": 0,
+   "lines_both_signs": 7,
+   "lines_both_signs_with_flip": 0
+  },
+  "VOXR": {
+   "restated": 21,
+   "sign_flip": 18,
+   "lines_both_signs": 20,
+   "lines_both_signs_with_flip": 7
+  },
+  "AAPL": {
+   "restated": 4,
+   "sign_flip": 0,
+   "lines_both_signs": 10,
+   "lines_both_signs_with_flip": 0
+  },
+  "XOM": {
+   "restated": 3,
+   "sign_flip": 0,
+   "lines_both_signs": 10,
+   "lines_both_signs_with_flip": 0
+  },
+  "MSFT": {
+   "restated": 4,
+   "sign_flip": 0,
+   "lines_both_signs": 11,
+   "lines_both_signs_with_flip": 0
+  },
+  "JNJ": {
+   "restated": 36,
+   "sign_flip": 0,
+   "lines_both_signs": 12,
+   "lines_both_signs_with_flip": 0
+  },
+  "PG": {
+   "restated": 0,
+   "sign_flip": 0,
+   "lines_both_signs": 9,
+   "lines_both_signs_with_flip": 0
+  },
+  "NEE": {
+   "restated": 7,
+   "sign_flip": 0,
+   "lines_both_signs": 18,
+   "lines_both_signs_with_flip": 0
+  },
+  "VZ": {
+   "restated": 4,
+   "sign_flip": 0,
+   "lines_both_signs": 14,
+   "lines_both_signs_with_flip": 0
+  },
+  "NUE": {
+   "restated": 22,
+   "sign_flip": 0,
+   "lines_both_signs": 13,
+   "lines_both_signs_with_flip": 0
+  },
+  "PLD": {
+   "restated": 1,
+   "sign_flip": 0,
+   "lines_both_signs": 10,
+   "lines_both_signs_with_flip": 0
+  },
+  "SHEL": {
+   "restated": 4,
+   "sign_flip": 0,
+   "lines_both_signs": 14,
+   "lines_both_signs_with_flip": 0
+  }
+ },
+ "flips": [
+  {
+   "symbol": "KEX",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "fiscal_year_end": "2021-12-31",
+   "value": 9115000.0,
+   "first_reported": -9115000.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+   "fiscal_year_end": "2024-12-31",
+   "value": 2140000.0,
+   "first_reported": -2139900.0,
+   "gap": 4.672897196261682e-05
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+   "fiscal_year_end": "2022-12-31",
+   "value": -1054336.0,
+   "first_reported": 1054336.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "voxr_ProjectEvaluationExpenses",
+   "fiscal_year_end": "2024-12-31",
+   "value": 163000.0,
+   "first_reported": -163194.0,
+   "gap": 0.0011887691949458927
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_OperatingExpense",
+   "fiscal_year_end": "2024-12-31",
+   "value": 6821000.0,
+   "first_reported": -6820676.0,
+   "gap": 4.750036651517373e-05
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_OperatingExpense",
+   "fiscal_year_end": "2022-12-31",
+   "value": -6214749.0,
+   "first_reported": 6214749.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+   "fiscal_year_end": "2024-12-31",
+   "value": 2625000.0,
+   "first_reported": -2625113.0,
+   "gap": 4.304576602988138e-05
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+   "fiscal_year_end": "2023-12-31",
+   "value": -2514058.0,
+   "first_reported": 2514058.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "IncomeStatement",
+   "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+   "fiscal_year_end": "2022-12-31",
+   "value": -1467901.0,
+   "first_reported": 1467901.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "BalanceSheet",
+   "concept": "ifrs-full_RetainedEarnings",
+   "fiscal_year_end": "2022-12-31",
+   "value": -24909171.0,
+   "first_reported": 24909171.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_ForeignExchangeLoss",
+   "fiscal_year_end": "2022-12-31",
+   "value": -98185.0,
+   "first_reported": 98185.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_AdjustmentsForSharebasedPayments",
+   "fiscal_year_end": "2022-12-31",
+   "value": 1054336.0,
+   "first_reported": -1054336.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_AdjustmentsForDecreaseIncreaseInPrepaidExpenses",
+   "fiscal_year_end": "2022-12-31",
+   "value": -218371.0,
+   "first_reported": 218371.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_PaymentsForShareIssueCosts",
+   "fiscal_year_end": "2024-12-31",
+   "value": 24000.0,
+   "first_reported": -24003.0,
+   "gap": 0.00012498437695288088
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "voxr_TransactionCostsRelatedToCreditFacility",
+   "fiscal_year_end": "2024-12-31",
+   "value": 503000.0,
+   "first_reported": -502884.0,
+   "gap": 0.00023061630218687874
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "voxr_PaymentsOfInterestOnCreditFacility",
+   "fiscal_year_end": "2024-12-31",
+   "value": 68000.0,
+   "first_reported": -67733.0,
+   "gap": 0.003926470588235294
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_DividendsPaid",
+   "fiscal_year_end": "2022-12-31",
+   "value": -445940.0,
+   "first_reported": 445940.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents",
+   "fiscal_year_end": "2022-12-31",
+   "value": 98185.0,
+   "first_reported": -98185.0,
+   "gap": 0.0
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "voxr_ShareRedemptionNormalCourseIssuerBid",
+   "fiscal_year_end": "2022-12-31",
+   "value": 454214.0,
+   "first_reported": -454214.0,
+   "gap": 0.0
+  }
+ ],
+ "opposite_not_flip": [
+  {
+   "symbol": "RS",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_OtherNoncashIncomeExpense",
+   "fiscal_year_end": "2021-12-31",
+   "value": 5000000.0,
+   "first_reported": -3300000.0,
+   "gap": 0.34
+  },
+  {
+   "symbol": "ARDX",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+   "fiscal_year_end": "2021-12-31",
+   "value": -502000.0,
+   "first_reported": 8904000.0,
+   "gap": 0.9436208445642408
+  },
+  {
+   "symbol": "NVO",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+   "fiscal_year_end": "2024-12-31",
+   "value": -2589000000.0,
+   "first_reported": 11995000000.0,
+   "gap": 0.784160066694456
+  },
+  {
+   "symbol": "NVO",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+   "fiscal_year_end": "2023-12-31",
+   "value": -19713000000.0,
+   "first_reported": 12245000000.0,
+   "gap": 0.37883630091817583
+  },
+  {
+   "symbol": "VOXR",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_AcquisitionsThroughBusinessCombinationsOtherProvisions",
+   "fiscal_year_end": "2024-12-31",
+   "value": 3693000.0,
+   "first_reported": -3673928.0,
+   "gap": 0.0051643650148930405
+  },
+  {
+   "symbol": "VZ",
+   "statement": "CashFlowStatement",
+   "concept": "us-gaap_PaymentsForProceedsFromOtherInvestingActivities",
+   "fiscal_year_end": "2024-12-31",
+   "value": 684000000.0,
+   "first_reported": -28000000.0,
+   "gap": 0.9590643274853801
+  },
+  {
+   "symbol": "SHEL",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_AdjustmentsForProvisions",
+   "fiscal_year_end": "2023-12-31",
+   "value": 220000000.0,
+   "first_reported": -473000000.0,
+   "gap": 0.5348837209302325
+  },
+  {
+   "symbol": "SHEL",
+   "statement": "CashFlowStatement",
+   "concept": "ifrs-full_AdjustmentsForProvisions",
+   "fiscal_year_end": "2022-12-31",
+   "value": -379000000.0,
+   "first_reported": 35000000.0,
+   "gap": 0.9076517150395779
+  }
+ ],
+ "exact_flips": 12,
+ "S1": true
+}

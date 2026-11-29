@@ -671,6 +671,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         19 669 M$ servis, 18 642 M$ premier publié. Mesuré en R34-0 : 12
         titres sur 13 ont au moins une valeur retraitée.
 
+        `restated[].sign_flip: true` N'EST PAS UN CHIFFRE CORRIGÉ : même
+        montant, signe contraire d'un dépôt à l'autre (VOXR, charges 2024 :
+        6 821 000 servis, −6 820 676 premier publié). Les colonnes d'une telle
+        ligne peuvent porter des signes de conventions différentes : une charge
+        négative n'y est pas un produit. 19 retraitements sur 195 mesurés sur
+        21 titres, dont 18 chez VOXR.
+
         DEUX LIGNES DE MÊME LIBELLÉ NE SE FUSIONNENT PAS. `same_label_concepts`
         nomme l'autre concept quand l'émetteur a recodé la ligne (10 titres
         sur 13) : souvent un changement de DÉFINITION (EOG, capitaux propres

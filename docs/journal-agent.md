@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-29 20:46 UTC — pilote local (Sonnet) : rien à coder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:46 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.
+- **Relu** (`health`, 20:46) : aucun défaut neuf relevé.
+- **Suite** : D54-1 lundi 30/11 en séance ; `TTAN` après le 30/11 00:00 UTC. **Poser le fichier `PAUSE` d'ici là.**
+
 ## 2026-11-29 20:36 UTC — pilote local (Sonnet) : rien à coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:36 UTC. Aucune PR ouverte (back, front), aucune ligne `PRÊT`, `#704` sans réponse.

@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 18:06 UTC",
+      "mis_a_jour": "2026-11-29 20:25 UTC",
       "reveil_precedent": "Rien à coder ; la question #704 attend une réponse.",
       "reveil_prochain": "D54-1 lundi 30/11 en séance de Francfort.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -460,6 +460,7 @@
     { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." }
   ],
   "journal": [
+    { "date": "2026-11-29 20:25 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun élément à ajouter à la file, aucun nouveau défaut. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 18:06 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune étape prête, aucun nouveau défaut trouvé. Aucun code.", "suite": "Mettre le pilote en pause jusqu'à lundi 30/11 après 09:00 Paris." },
     { "date": "2026-11-29 17:20 UTC", "etape": "Pilote local (Sonnet) : question sur le lot 14", "resultat": "Aucune étape prête. Le lot 14 n'a jamais été lu : question posée (#704). Aucun code.", "suite": "Réponse à #704, sinon D54-1 lundi 30/11 en séance." },
     { "date": "2026-11-29 16:57 UTC", "etape": "Pilote local (Sonnet) : rien à coder", "resultat": "Aucune demande en attente, aucune étape prête. Aucun code.", "suite": "Relancer lundi 30/11 après 09:00 Paris." },

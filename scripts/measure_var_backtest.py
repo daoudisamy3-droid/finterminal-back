@@ -42,9 +42,9 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from scipy import stats
-from scipy.special import xlogy
 
 from app.services.risk_metrics import historical_var
+from app.services.var_backtest import kupiec_power, lr_independence, lr_pof, traffic_light
 
 PHASE0 = Path(__file__).resolve().parents[1] / "docs" / "phase0"
 POSITIONS = PHASE0 / "var-backtest-positions.json"
@@ -55,9 +55,7 @@ RESULTS = PHASE0 / "var-backtest.json"
 WINDOW = 189  # le seuil servi de la VaR 95 % (`MIN_SESSIONS_DISPERSION`)
 LEVEL = 0.95
 P = 1 - LEVEL
-SIZE = 0.05  # niveau des tests
 BASEL_WINDOW = 250
-YELLOW, RED = 0.95, 0.9999  # BCBS 1996, probabilités cumulées
 ALTERNATIVES = (0.075, 0.10)  # taux d'exception réels contre lesquels la puissance est lue
 BLOCKS = ("portfolio", "portfolio_eur")
 # Point de % de perte : le gel doit redonner la VaR servie à ce près. Mesuré le
@@ -67,67 +65,8 @@ BLOCKS = ("portfolio", "portfolio_eur")
 TOLERANCE = 1e-4
 
 
-# --- Portage d'arch 9.0.0 (arch/univariate/backtest.py) ----------------------
-
-
-def lr_pof(exceptions: int, nobs: int, p: float) -> float:
-    """Kupiec : `_lr_pof` d'arch 9, `xlogy` donnant 0·log 0 = 0."""
-    x, t = float(exceptions), float(nobs)
-    stat = 2.0 * (xlogy(x, x / (t * p)) + xlogy(t - x, (t - x) / (t * (1.0 - p))))
-    return max(float(stat), 0.0)
-
-
-def lr_independence(flags: Sequence[bool]) -> float:
-    """Christoffersen (1998), chaîne de Markov d'ordre 1 : `_lr_independence`."""
-    prev, cur = flags[:-1], flags[1:]
-    n11 = float(sum(a and b for a, b in zip(prev, cur)))
-    n10 = float(sum(a and not b for a, b in zip(prev, cur)))
-    n01 = float(sum((not a) and b for a, b in zip(prev, cur)))
-    n00 = float(sum((not a) and (not b) for a, b in zip(prev, cur)))
-    from_clear, from_exc = n00 + n01, n10 + n11
-    pooled = (n01 + n11) / (from_clear + from_exc)
-    pi01 = n01 / from_clear if from_clear > 0 else 0.0
-    pi11 = n11 / from_exc if from_exc > 0 else 0.0
-    markov = xlogy(n00, 1 - pi01) + xlogy(n01, pi01) + xlogy(n10, 1 - pi11) + xlogy(n11, pi11)
-    iid = xlogy(n00 + n10, 1 - pooled) + xlogy(n01 + n11, pooled)
-    return max(float(2.0 * (markov - iid)), 0.0)
-
-
-def traffic_light(flags: Sequence[bool], p: float, window: int) -> dict[str, Any]:
-    """Zone de Bâle des `window` dernières séances : `traffic_light` d'arch 9."""
-    count = int(sum(flags[-window:]))
-    probability = float(stats.binom.cdf(count, window, p))
-    if count == 0 or probability < YELLOW:
-        zone = "green"
-    elif probability < RED:
-        zone = "yellow"
-    else:
-        zone = "red"
-    return {
-        "zone": zone, "exceptions": count, "window": window, "p": p,
-        "probability": probability,
-        "type1_error": float(stats.binom.sf(count - 1, window, p)),
-    }
-
-
-# --- Puissance, exacte -------------------------------------------------------
-
-
-def kupiec_power(nobs: int, p: float, alternatives: Sequence[float]) -> dict[str, Any]:
-    """Région d'acceptation, taille exacte et puissance du test de Kupiec."""
-    critical = float(stats.chi2.ppf(1 - SIZE, 1))
-    reject = [x for x in range(nobs + 1) if lr_pof(x, nobs, p) > critical]
-    accept = [x for x in range(nobs + 1) if x not in set(reject)]
-
-    def rejection_probability(q: float) -> float:
-        return float(sum(stats.binom.pmf(x, nobs, q) for x in reject))
-
-    return {
-        "nobs": nobs, "p": p, "size_nominal": SIZE, "critical_value": critical,
-        "accept_exceptions_from": min(accept), "accept_exceptions_to": max(accept),
-        "size_exact": rejection_probability(p),
-        "power": {f"{q:g}": rejection_probability(q) for q in alternatives},
-    }
+# Le portage d'arch 9.0.0 et la puissance exacte vivent depuis le lot 17-1 dans
+# `app/services/var_backtest.py`, servi : une seule copie, rejugée ici.
 
 
 # --- Jugement du portage -----------------------------------------------------

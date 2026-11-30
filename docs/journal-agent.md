@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 02:20 UTC — pilote local (Opus) : lot 17-1, le contrôle après coup de la VaR servi (`#725`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:51 UTC. `#724` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 17-1.
+- **Livré** : `value_at_risk.backtest` dans les deux blocs de `/portfolio/risk`, sur la série de la VaR servie ; module pur `app/services/var_backtest.py` (portage d'arch 9), que la sonde 17-0 importe désormais. `PORTFOLIO_SHAPE_VERSION` v11, description MCP.
+- **Mesuré** : rejeu du gel 17-0 par le module servi : 15 / 16 exceptions sur 291 jours, Kupiec p 0,904 / 0,701, vert ; rouge à p = 0,01 ; `var-backtest.json` redonné au 16ᵉ chiffre (non réécrit).
+- **Non vérifié** : la suite entière sur le poste (466 tests des tranches touchées verts) ; la CI tranche. Le payload MCP après déploiement.
+- **Suite** : une ligne `F…` si une est prête, sinon le lot 18.
+
 ## 2026-11-30 01:50 UTC — pilote local (Opus) : lot 17-0, la VaR servie rejouée hors échantillon (`#724`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:32 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` ni dette `PRÊT` : la ligne back suivante, 17.

@@ -399,6 +399,21 @@ def register(server: FastMCP) -> None:
         réutilise `volatility.daily_pct`. Pas de Monte Carlo. `null` quand le
         bloc entier est dégradé.
 
+        CONTRÔLE APRÈS COUP de la VaR 95 % : `value_at_risk.backtest`. Pour
+        chaque séance après les 189 premières, la VaR est recalculée sur les
+        189 séances d'avant et comparée à la perte du jour ; exception = perte
+        STRICTEMENT au-dessus. Ce n'est PAS la VaR annoncée jour après jour
+        (aucune n'est gardée) : `basis` = poids actuels appliqués à
+        l'historique. Servi dès 250 jours testés (`tested_days`), sinon les
+        mesures sont `null` et `unavailable_reason` le dit. Kupiec,
+        Christoffersen (indépendance, couverture conditionnelle), zone de
+        Bâle sur les 250 derniers jours à p = 0,05 (jamais 0,01, qui mettrait
+        une VaR 95 % juste au rouge), région d'acceptation de Kupiec et
+        `power` : la probabilité de rejeter si le vrai taux d'exception était
+        celui de sa clé (`0.075`, `0.1`). Un vert à 291 jours exclut une
+        erreur grossière, pas une fine (`power["0.075"]` y vaut 0,43).
+        Mesures : docs/phase0/var-backtest.md.
+
         Change au FIXING ECB, pas au spot — cf. `portfolio_summary`.
         """
         return await relay_get("/api/v1/portfolio/risk")

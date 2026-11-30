@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 08:45 UTC — pilote local (Opus) : lot 22-1, les garde-fous dans la base (`#739`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:13 UTC. Aucune PR ouverte (back, front) ; `#736` sans réponse. Dernière ligne livrée : F48 (front), donc 22-1.
+- **Livré** : 16 CHECK (= les règles tenues à 22-0, rapprochées du JSON par un test) et `uq_transactions_natural_key`, dans le modèle ; `scripts/transactions_contract_ddl.py` rend le DDL en lecture seule ; refus de la base → 422 / 409 dans les routes de saisie, restauration, import.
+- **Mesuré** : chacune des 46 lignes porte un NULL dans la clé naturelle → un `UNIQUE` nu n'attrape rien ; `NULLS NOT DISTINCT` (Postgres ≥ 15). Les 46 lignes passent sur SQLite.
+- **Découpé** : « un ticker = un ISIN » (règle entre lignes) → 22-1b, `PRÊT`.
+- **Reste à Daoudi** : `python -m scripts.transactions_contract_ddl`, coller le DDL, relancer → 0.
+- **Suite** : ligne front (alternance), puis 22-1b ou 22-3.
+
 ## 2026-11-30 08:05 UTC — pilote local (Sonnet) : F48 close (`front#191`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:01 UTC. `front#191` fusionnée à 07:57 sans que la file ait suivi ; aucune PR ouverte (back, front) ; `#736` sans réponse.

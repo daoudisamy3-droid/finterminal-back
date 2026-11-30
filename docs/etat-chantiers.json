@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 05:25 UTC",
-      "reveil_precedent": "La phrase technique en bas du bloc performance est retirée (F45, front#188).",
-      "reveil_prochain": "Le lot 20 (un second calcul pour contrôler les chiffres), puis F46.",
+      "mis_a_jour": "2026-11-30 06:05 UTC",
+      "reveil_precedent": "Lot 20 découpé en quatre ; la mesure de la seconde source de cours est prête, elle attend la clé TwelveData (20-0).",
+      "reveil_prochain": "F46 (ce que chaque ligne a apporté face à l'indice, à l'écran), puis 20-1.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 338 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 377 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 381 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -96,7 +96,11 @@
     { "ref": "19-0", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — la mesure", "etat": "LIVRÉ", "pr": "#728", "note": "Ton portefeuille fait +18,8 points de mieux que l'indice halal mondial depuis mars. TTAN (+11,8) et TMDX (+10,2) font l'écart ; VOXR (−5,8) et RIO (−3,4) le réduisent. Selon la méthode de calcul, la part d'AIXTRON bouge d'un point : elle sera montrée." },
     { "ref": "19-1", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — servie avec la performance", "etat": "LIVRÉ", "pr": "#730", "note": "La performance servie dit ce que chaque ligne a apporté face à l'indice (TTAN +11,8 points, RIO −3,4), à côté de ce qu'elle a rapporté tout court, et de combien la méthode de calcul la déplace (AIXTRON : un point). Rien à l'écran pour l'instant : ligne F46." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "LIVRÉ", "pr": "#730", "note": "Découpée le 2026-11-30 en 19-0 (mesure, #728), 19-1 (servi, #730)." },
-    { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
+    { "ref": "20-0", "type": "lot", "titre": "Équipe : un contrôle indépendant — une seconde source confirme-t-elle nos cours de clôture ?", "etat": "BLOQUÉ", "pr": "#PR", "note": "La mesure est prête mais demande la clé TwelveData, absente du poste du pilote. Pose-la dans l'environnement du poste (comme pour la SEC) et le réveil suivant la lance tout seul." },
+    { "ref": "20-1", "type": "lot", "titre": "Équipe : un contrôle indépendant — refaire chaque valorisation du portefeuille fictif au centime", "etat": "PRÊT", "pr": "—", "note": "Le portefeuille fictif est vide aujourd'hui : le contrôle se code et se teste sans attendre." },
+    { "ref": "20-2", "type": "lot", "titre": "Équipe : un contrôle indépendant — les cours de clôture recoupés par une seconde source", "etat": "BLOQUÉ", "pr": "—", "note": "Attend la mesure 20-0." },
+    { "ref": "20-3", "type": "lot", "titre": "Équipe : un contrôle indépendant — rapprochement avec ton export XTB", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB (lot 21)." },
+    { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 20-0 (mesure), 20-1 (recalcul du portefeuille fictif), 20-2 (cours recoupés), 20-3 (export XTB)." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
     { "ref": "22", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies", "etat": "PRÊT", "pr": "—", "note": "Doublons et incohérences refusés à la saisie." },
     { "ref": "23", "type": "lot", "titre": "Équipe : garder la trace de chaque donnée consultée", "etat": "PRÊT", "pr": "—", "note": "Chaque chiffre cité pourra être retrouvé." },
@@ -495,6 +499,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 06:05 UTC", "etape": "Pilote local (Opus) : lot 20-0, une seconde source pour contrôler les cours de clôture", "resultat": "Lot 20 découpé en quatre. Le portefeuille fictif est vide, donc son recalcul (20-1) se code sans attendre. La mesure qui dira si TwelveData confirme les cours de tes 5 lignes et de ta watchlist est écrite, critères fixés d'avance, mais la clé TwelveData manque sur le poste.", "suite": "Pose TWELVEDATA_API_KEY dans l'environnement du poste ; prochain réveil : F46, puis 20-1." },
     { "date": "2026-11-30 05:25 UTC", "etape": "Pilote local : F45 close, la phrase technique du bloc performance est retirée", "resultat": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » se termine maintenant en clair. La contribution de chaque ligne face à l'indice est bien servie en ligne (écart +18,8 points). Trois autres textes techniques restent dans la même carte : ajoutés à la file.", "suite": "Le lot 20, puis F46 (afficher la contribution de chaque ligne)." },
     { "date": "2026-11-30 04:45 UTC", "etape": "Pilote local (Opus) : lot 19-1, la contribution de chaque ligne à l'écart avec l'indice servie", "resultat": "Ta performance servie dit maintenant ce que chaque ligne a apporté face à l'indice halal mondial (+18,8 points au total) : TTAN +11,8, TMDX +10,2, RIO −3,4 alors qu'elle a rapporté +2,7 au portefeuille. La part d'AIXTRON bouge d'un point selon la méthode, et c'est servi avec. Rien à l'écran pour l'instant : ligne front F46.", "suite": "La ligne front F45, puis le lot 20." },
     { "date": "2026-11-30 04:10 UTC", "etape": "Pilote local : F44 close, le pont de performance est à l'écran", "resultat": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » reprend les chiffres servis ce matin (35,0 points de cours, +1,3 de dividendes, +7,0 de change, −12,3 de frais, soit +31,0 %). Un défaut trouvé : la phrase tout en bas contient un mot technique ; sa correction est la ligne F45.", "suite": "Le lot 19-1, puis la ligne front F45." },

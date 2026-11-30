@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 23:45 UTC — pilote local (Sonnet) : lot 25-1, le vérificateur et son tampon (`#763`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:37 UTC. `#762` fusionnée, aucune PR ouverte (back, front). `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 25-1.
+- **Livré** : `scripts.verify_report_figures` (rappelé / sans preuve / calcul nommé / écart), rien dans `app/`.
+- **Défaut trouvé** dans la sonde : « 3,75-4 % » lu « 3 », « 55-60 $ » non lu. Corrigé ; rejouée avant/après, aucune décision de 25-0 ne bouge.
+- **Essai réel** (2 `ticker_quote`) : 9 chiffres, le seul écart est celui inventé exprès.
+- **Suite** : 25-2 ; 24-2 attend `#761`.
+
 ## 2026-12-01 00:55 UTC — pilote local (Opus) : lot 25-0, vérifier les chiffres, la mesure (`#762`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:14 UTC. `#760` fusionnée, `#759` fermée (couverte par `#760`), aucune PR ouverte (back, front). `#761` sans réponse → 24-2 passe `BLOQUÉ`. Aucune ligne `F…` `PRÊT` → lot 25, découpé en 25-0 / 25-1 / 25-2.

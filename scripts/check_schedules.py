@@ -67,13 +67,26 @@ premier jour de service, et crier dessus apprendrait à ignorer ce script. Il es
 quand même COMPTÉ et affiché — un `null` qui durerait des semaines est un signal
 en soi, mais un signal qu'on lit, pas une alarme qu'on subit.
 
+## Il laisse sa ligne dans `scheduler_runs`, qu'il ait trouvé quelque chose ou non
+
+**Lot 26-2a** (`docs/phase0/saisie-fraicheur.md` §3). Mesuré le 2026-11-30 :
+ce service sortait en 1 chaque matin depuis au moins le 25/11, sur sept
+alertes, sans laisser aucune trace. Un import cassé ou une base injoignable
+donnent le même rouge dans Railway : **il ne distinguait plus « il a parlé »
+de « il est mort »**. Chaque passage écrit donc une ligne (`job` et `dataset`
+`watchdog`) : `ok` quand il a pu lire l'état, avec le code (0 ou 1) et le
+décompte en raison ; `failed` en code 3. `/health` la sert dans son bloc
+`watchdog`, avec le passage attendu (`0 6 * * *`). Une ligne qui ne s'écrit
+pas ne change pas le code de sortie : un journal ne fait pas tomber ce qu'il
+observe.
+
 ## Ce que ce script ne sait PAS faire
 
-**Si lui-même ne tourne pas, personne ne le saura.** Un surveillant qui
-surveille le surveillant n'existe pas, et la régression est infinie : elle est
-nommée ici plutôt que masquée. Le garde-fou réel est que son service porte le
-même cron et la même journalisation que les quatre autres, donc son silence se
-lit au même endroit qu'eux.
+**Si lui-même ne tourne pas, rien ne le CRIE encore.** Depuis 26-2a son
+silence se LIT (`/health`, bloc `watchdog`, `expected_run_observed: false`),
+mais il faut ouvrir la page. Le second cron qui lit cette ligne et rougit à sa
+place est le lot 26-2b. Ce qui restera commun aux deux : Railway ou la base
+tombés ensemble.
 """
 
 from __future__ import annotations
@@ -83,12 +96,16 @@ import asyncio
 import json
 import logging
 import sys
+from datetime import datetime, timezone
 from typing import Any
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
+from app.db import database as db_module
+from app.db.models import SchedulerRun
 from app.log_redaction import install_secret_redaction
 from app.routes.health import _freshness
+from app.services.scheduled_refresh import WATCHDOG
 
 logger = logging.getLogger("check_schedules")
 
@@ -295,7 +312,41 @@ def _verdict(
     return alerts, undecided, healthy, arriere
 
 
+async def _record(
+    *, outcome: str, reason: str, exit_code: int, started_at: datetime
+) -> None:
+    """Écrit la ligne du passage. **Ne change jamais le code de sortie.**
+
+    Même règle que `scripts.scheduled_refresh.record_run` : sans base, ou table
+    illisible, on logge et on rend le code du TRAVAIL. La fabrique de sessions
+    est relue à l'appel, pas à l'import, pour qu'un test la remplace.
+    """
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return
+    finished_at = datetime.now(timezone.utc)
+    try:
+        async with factory() as session:
+            session.add(
+                SchedulerRun(
+                    job=WATCHDOG.name,
+                    dataset=WATCHDOG.dataset,
+                    started_at=started_at,
+                    finished_at=finished_at,
+                    duration_seconds=(finished_at - started_at).total_seconds(),
+                    outcome=outcome,
+                    reason=reason,
+                    exit_code=exit_code,
+                    age_days_before=None,
+                )
+            )
+            await session.commit()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("trace `scheduler_runs` du surveillant non écrite (%s)", exc)
+
+
 def main(argv: list[str] | None = None) -> int:
+    started_at = datetime.now(timezone.utc)
     install_secret_redaction()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
@@ -310,8 +361,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Rend le bloc `freshness` tel quel, pour inspection.",
     )
     args = parser.parse_args(argv)
+    # UNE boucle pour la lecture ET l'écriture : le moteur asyncpg garde ses
+    # connexions liées à la boucle qui les a ouvertes, et un second
+    # `asyncio.run` ferait échouer l'écriture — en silence, puisqu'elle ne
+    # change pas le code de sortie.
+    return asyncio.run(_watch(as_json=args.as_json, started_at=started_at))
 
-    payload = asyncio.run(_freshness())
+
+async def _watch(*, as_json: bool, started_at: datetime) -> int:
+    """Lit l'état, le juge, écrit la ligne du passage, rend le code."""
+    payload = await _freshness()
 
     # `_freshness` ne lève jamais : base absente ⇒ toutes les lignes portent
     # `database_unreachable`. C'est une panne d'infrastructure, pas un cron
@@ -319,9 +378,17 @@ def main(argv: list[str] | None = None) -> int:
     reasons = {(e or {}).get("unavailable_reason") for e in payload.values()}
     if payload and reasons == {"database_unreachable"}:
         logger.error("SURVEILLANCE | BASE INDISPONIBLE | état illisible")
+        # Tentée quand même : une base qui revient entre la lecture et
+        # l'écriture laisse ainsi la trace de la panne. Sinon, rien de plus.
+        await _record(
+            outcome="failed",
+            reason="base indisponible : état illisible",
+            exit_code=EXIT_NO_DATABASE,
+            started_at=started_at,
+        )
         return EXIT_NO_DATABASE
 
-    if args.as_json:
+    if as_json:
         print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
 
     alerts, undecided, healthy, arriere = _verdict(payload)
@@ -334,15 +401,17 @@ def main(argv: list[str] | None = None) -> int:
     for line in healthy:
         logger.info("SURVEILLANCE | %s", line)
 
-    logger.info(
-        "SURVEILLANCE | %s | %d à signaler, %d arriéré(s) amont, "
-        "%d indécidable(s), %d sain(s)",
-        "ALERTE" if alerts else "ARRIÉRÉ AMONT" if arriere else "RIEN À SIGNALER",
-        len(alerts),
-        len(arriere),
-        len(undecided),
-        len(healthy),
+    summary = (
+        f"{'ALERTE' if alerts else 'ARRIÉRÉ AMONT' if arriere else 'RIEN À SIGNALER'}"
+        f" | {len(alerts)} à signaler, {len(arriere)} arriéré(s) amont, "
+        f"{len(undecided)} indécidable(s), {len(healthy)} sain(s)"
     )
+    logger.info("SURVEILLANCE | %s", summary)
+    code = EXIT_ALERT if alerts else EXIT_OK
+    # `ok` en 0 COMME en 1 : le surveillant a fait son travail, qui est de
+    # lire et de parler. C'est le code qui dit s'il a trouvé quelque chose, et
+    # la raison combien — la ligne que Railway rougit sans la montrer.
+    await _record(outcome="ok", reason=summary, exit_code=code, started_at=started_at)
     # **L'arriéré ne rougit PAS le service, et c'est le cœur de la décision.**
     # Un code non nul met le cron Railway au rouge, chaque jour, pour un état
     # que personne ne peut éteindre en relançant quoi que ce soit : c'est
@@ -354,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
     # périmètre vit dans la file (dette D1). Le garde-fou de
     # `_upstream_backlog` garantit qu'un jeu dont les lignes ENCORE PUBLIÉES
     # vieillissent repasse en alerte.
-    return EXIT_ALERT if alerts else EXIT_OK
+    return code
 
 
 if __name__ == "__main__":

@@ -932,10 +932,16 @@ alarme qu'on subit.
 
 ### Ce qu'il ne sait pas faire, et ça se dit
 
-**Si lui-même ne tourne pas, personne ne le saura.** Un surveillant du
-surveillant n'existe pas et la régression est infinie. Le seul garde-fou réel est
-qu'il porte le même cron, la même journalisation et le même écran que les quatre
-autres services : son silence se lit au même endroit que le leur.
+**Si lui-même ne tourne pas, rien ne le CRIE encore.** Mesuré le 2026-11-30
+(`docs/phase0/saisie-fraicheur.md` §3) : il sortait en 1 chaque matin depuis au
+moins le 25/11 sans laisser de trace, et un surveillant mort aurait eu le même
+rouge. **Depuis le lot 26-2a**, chaque passage écrit sa ligne dans
+`scheduler_runs` (`job` et `dataset` `watchdog` ; `ok` avec le code 0 ou 1 et le
+décompte en raison, `failed` en code 3), et `/health` la sert dans un bloc
+`watchdog` à part de `freshness` — dedans, il se jugerait avant d'avoir écrit la
+ligne du passage en cours. `expected_run_observed: false` y dit qu'il s'est tu.
+Le second cron qui lira ce bloc et rougira à sa place est le lot 26-2b ; Railway
+ou la base tombés ensemble resteront hors de portée des deux.
 
 ## 9 bis. Les motifs de surveillance — POSÉS, RELUS, et pourtant SANS EFFET
 

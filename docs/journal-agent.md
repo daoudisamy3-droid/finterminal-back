@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 14:50 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation, `#747`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48 UTC. `#746` ouverte, `#747` sans réponse.
+- **Relancée** la CI de `#746` à 14:47 UTC (17e essai) : mise en file puis échec en moins de 10 s, annotation de facturation relue. Rien de fusionné, aucune étape neuve (rien ne s'empile sur `#746`).
+- **Suite** : Daoudi règle Settings › Billing & plans et répond « réglé » sur `#747` ; relancer, puis `#746`, puis 23-1.
+
 ## 2026-11-30 11:40 UTC — pilote local (Opus) : lot 23-0, le journal des appels MCP mesuré (`#746`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:12 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 22-3a (back) ; aucune ligne `F…` `PRÊT` → lot 23.

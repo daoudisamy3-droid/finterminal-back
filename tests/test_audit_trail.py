@@ -25,7 +25,11 @@ def _complete_state() -> dict:
 
 
 def test_les_registres_chaines_sont_ceux_de_la_phase_0_plus_l_historique():
-    """16-0 §2 : les huit tables en ajout seul, plus `halal_status_history` (16-1a)."""
+    """16-0 §2 : les huit tables en ajout seul, plus `halal_status_history` (16-1a).
+
+    16-2a y ajoute la demande de dérogation et son approbation : `#716` les
+    veut « inscrites dans le registre infalsifiable ».
+    """
     assert set(at.CHAINED_TABLES) == {
         "fund_proposal",
         "fund_valuation",
@@ -36,6 +40,8 @@ def test_les_registres_chaines_sont_ceux_de_la_phase_0_plus_l_historique():
         "committee_risk",
         "committee_claim_risk",
         "halal_status_history",
+        "compliance_override",
+        "compliance_override_approval",
     }
     for table in (*at.CHAINED_TABLES, at.CHAIN_TABLE, at.WRITE_ONCE_TABLE):
         assert table in Base.metadata.tables, table
@@ -54,9 +60,14 @@ def test_transactions_et_halal_status_ne_sont_jamais_touchees():
     assert not re.search(r"\bON halal_status\b", ddl)
 
 
-def test_trente_deux_triggers_tous_crees_par_le_ddl():
+# 32 au lot 16-1b ; +6 au lot 16-2a (trois par registre de la dérogation :
+# refus d'UPDATE/DELETE, refus de TRUNCATE, maillon de chaîne).
+TRIGGERS = 38
+
+
+def test_trente_huit_triggers_tous_crees_par_le_ddl():
     expected = at.expected_triggers()
-    assert len(expected) == 32
+    assert len(expected) == TRIGGERS
     created = set(
         re.findall(r"CREATE TRIGGER (\w+) [A-Z ]+? ON (\w+)\n", at.required_ddl())
     )
@@ -66,7 +77,7 @@ def test_trente_deux_triggers_tous_crees_par_le_ddl():
 def test_le_ddl_est_idempotent_et_tient_en_une_transaction():
     ddl = at.required_ddl()
     assert ddl.startswith("BEGIN;") and ddl.endswith("COMMIT;")
-    assert ddl.count("DROP TRIGGER IF EXISTS") == ddl.count("CREATE TRIGGER") == 32
+    assert ddl.count("DROP TRIGGER IF EXISTS") == ddl.count("CREATE TRIGGER") == TRIGGERS
     assert ddl.count("CREATE OR REPLACE FUNCTION") == 3
 
 
@@ -115,7 +126,7 @@ def test_base_nue_tout_est_a_poser():
     state = {**_complete_state(), "triggers": [], "function_sources": {}}
     verdict, reasons = at.check_state(**state)
     assert verdict == "ddl_required"
-    assert len(reasons) == 3 + 32
+    assert len(reasons) == 3 + TRIGGERS
 
 
 def test_base_complete_rien_a_faire():

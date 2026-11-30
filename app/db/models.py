@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    CheckConstraint,
     Column,
     Date,
     DateTime,
@@ -51,6 +52,14 @@ from app.db.database import Base
 # péremption vit là-bas parce que c'est là que sa justification mesurée est
 # écrite, et le dupliquer ici en ferait deux vérités.
 from app.services.halal_status import DEFAULT_VALID_FOR_DAYS
+
+# Même import à sens unique : les valeurs admises vivent dans le module pur
+# (`#716`), les CHECK de la base les recopient sans en faire une seconde vérité.
+from app.services.compliance_override import APPROVED_BY, GATES, REQUESTED_BY
+
+
+def _in(column: str, values: tuple[str, ...]) -> str:
+    return f"{column} IN ({', '.join(repr(v) for v in values)})"
 
 
 def _utcnow() -> datetime:
@@ -1978,7 +1987,7 @@ class CommitteeClaimRisk(Base):
 class AuditChain(Base):
     """La chaîne d'empreintes des registres du fonds (lot 16-1b).
 
-    Une ligne par ligne INSÉRÉE dans l'un des neuf registres chaînés
+    Une ligne par ligne INSÉRÉE dans l'un des onze registres chaînés
     (`app/services/audit_trail.CHAINED_TABLES`), écrite par le trigger
     `audit_chain_append` — **jamais par le code Python** : un processus qui
     calculerait sa propre chaîne pourrait la recalculer (Phase 0
@@ -2022,6 +2031,88 @@ class AuditChain(Base):
             "row_json": self.row_json,
             "prev_hash": self.prev_hash,
             "hash": self.hash,
+        }
+
+
+class ComplianceOverride(Base):
+    """Une DEMANDE de dérogation à la porte de limites (lot 16-2a, `#716`).
+
+    En ajout seul et chaînée (16-1b) : ni `updated_at`, ni colonne d'état.
+    L'approbation n'est PAS une colonne qu'on remplit après coup — ce serait un
+    UPDATE, refusé par la piste et hors de la chaîne — mais une ligne de
+    `compliance_override_approval`. L'état (en réflexion, à approuver,
+    approuvée, expirée) se calcule à la lecture
+    (`compliance_override.override_state`).
+
+    Les CHECK portent la décision de `#716` dans le schéma : la porte de
+    limites seule, un demandeur `agent` ou `samy`, un montant positif. Une
+    table neuve : `create_all` suffit, aucun `ALTER`.
+    """
+
+    __tablename__ = "compliance_override"
+    __table_args__ = (
+        CheckConstraint(_in("requested_by", REQUESTED_BY), name="ck_compliance_override_requested_by"),
+        CheckConstraint(_in("gate_overridden", GATES), name="ck_compliance_override_gate"),
+        CheckConstraint("max_amount_eur > 0", name="ck_compliance_override_amount"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE : le délai de réflexion court depuis elle, et le
+    # poste qui demande ne la choisit pas.
+    requested_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    requested_by = Column(String, nullable=False)
+    scope_ticker = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    max_amount_eur = Column(Float, nullable=False)
+    gate_overridden = Column(String, nullable=False)
+    reason = Column(Text, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "requested_at": self.requested_at,
+            "requested_by": self.requested_by,
+            "scope_ticker": self.scope_ticker,
+            "max_amount_eur": self.max_amount_eur,
+            "gate_overridden": self.gate_overridden,
+            "reason": self.reason,
+            "expires_at": self.expires_at,
+        }
+
+
+class ComplianceOverrideApproval(Base):
+    """L'APPROBATION d'une demande de dérogation (lot 16-2a, `#716`).
+
+    `override_id` UNIQUE : une demande ne s'approuve qu'une fois, et c'est le
+    schéma qui le garantit. `approved_by` borné par CHECK à `samy` : l'agent
+    n'approuve jamais. `confirmation` est le texte retapé (symbole et montant),
+    gardé tel qu'admis. Écrite par `scripts.approve_override` seulement.
+    """
+
+    __tablename__ = "compliance_override_approval"
+    __table_args__ = (
+        CheckConstraint(_in("approved_by", APPROVED_BY), name="ck_compliance_override_approved_by"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    override_id = Column(
+        Integer, ForeignKey("compliance_override.id"), nullable=False, unique=True, index=True
+    )
+    approved_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    approved_by = Column(String, nullable=False)
+    confirmation = Column(Text, nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "override_id": self.override_id,
+            "approved_at": self.approved_at,
+            "approved_by": self.approved_by,
+            "confirmation": self.confirmation,
         }
 
 

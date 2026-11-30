@@ -5,7 +5,9 @@ Deux garanties, posées DANS POSTGRES et non dans le code qui écrit :
 1. **Les registres refusent UPDATE, DELETE et TRUNCATE.** Mesuré en Phase 0
    (`docs/phase0/piste-audit.md` §2) : 8 tables sur 11 ne sont jamais
    modifiées par le code, donc un trigger qui refuse ne casse aucun chemin.
-   `halal_status_history` (16-1a) s'y ajoute, et `audit_chain` elle-même.
+   `halal_status_history` (16-1a) s'y ajoute, les deux registres de la
+   dérogation (16-2a, `compliance_override` et son approbation), et
+   `audit_chain` elle-même.
    `fund_position` est écrite UNE FOIS PAR COLONNE : chaque UPDATE du code
    porte `entry_price IS NULL`, `exit_price IS NULL` ou `exit_proposal_id IS
    NULL` dans son `WHERE` ; son trigger refuse qu'une colonne déjà posée
@@ -37,7 +39,8 @@ import hashlib
 from collections.abc import Iterable, Mapping
 
 # Les huit registres en ajout seul de la Phase 0 (§2), plus l'historique halal
-# de 16-1a. L'ordre est celui du DDL rendu, rien d'autre.
+# de 16-1a et la dérogation de 16-2a (`#716` : « inscrite dans le registre
+# infalsifiable »). L'ordre est celui du DDL rendu, rien d'autre.
 CHAINED_TABLES: tuple[str, ...] = (
     "fund_proposal",
     "fund_valuation",
@@ -48,6 +51,8 @@ CHAINED_TABLES: tuple[str, ...] = (
     "committee_risk",
     "committee_claim_risk",
     "halal_status_history",
+    "compliance_override",
+    "compliance_override_approval",
 )
 CHAIN_TABLE = "audit_chain"
 WRITE_ONCE_TABLE = "fund_position"
@@ -140,7 +145,7 @@ def _trigger_ddl(table: str, trigger: str, timing: str, level: str, function: st
 
 
 def expected_triggers() -> dict[tuple[str, str], str]:
-    """(table, trigger) → la fonction qu'il doit appeler. Trente-deux triggers."""
+    """(table, trigger) → la fonction qu'il doit appeler. Trente-huit triggers."""
     expected: dict[tuple[str, str], str] = {}
     for table in (*CHAINED_TABLES, CHAIN_TABLE):
         expected[(table, TRG_APPEND_ONLY)] = FN_APPEND_ONLY

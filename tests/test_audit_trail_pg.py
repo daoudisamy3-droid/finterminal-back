@@ -32,6 +32,8 @@ from app.db.models import (
     CommitteeDraw,
     CommitteeRisk,
     CommitteeVerdict,
+    ComplianceOverride,
+    ComplianceOverrideApproval,
     FundPosition,
     FundProposal,
     FundValuation,
@@ -55,6 +57,8 @@ _TABLES = [
     CommitteeRisk.__table__,
     CommitteeClaimRisk.__table__,
     HalalStatusHistory.__table__,
+    ComplianceOverride.__table__,
+    ComplianceOverrideApproval.__table__,
     AuditChain.__table__,
 ]
 
@@ -138,7 +142,8 @@ def _refused(eng, statement, name: str = "audit_append_only") -> str:
 def test_le_script_voit_la_base_nue_puis_la_piste_posee(engine):
     verdict, reasons = STATES["avant"]
     assert verdict == "ddl_required"
-    assert len(reasons) == 3 + 32
+    # 32 au lot 16-1b, +6 pour les deux registres de la dérogation (16-2a).
+    assert len(reasons) == 3 + 38
     assert STATES["apres"] == ("ok", [])
 
 
@@ -426,6 +431,84 @@ def test_le_verificateur_lit_dans_une_transaction_en_lecture_seule(engine):
 
     facts = run(_go())
     assert facts["state"] == "ok" and facts["first_break"] is None
+
+
+def test_la_derogation_et_son_approbation_sont_chainees_et_verrouillees(engine):
+    """16-2a : deux insertions, deux maillons ; ni l'une ni l'autre ne se réécrit."""
+
+    async def _go():
+        async with engine.begin() as conn:
+            override_id = (
+                await conn.execute(
+                    insert(ComplianceOverride)
+                    .values(
+                        requested_by="agent",
+                        scope_ticker="RIO",
+                        max_amount_eur=1500.0,
+                        gate_overridden="limits",
+                        reason="ligne à 21 % après l'achat",
+                        expires_at=datetime(2026, 12, 31, tzinfo=timezone.utc),
+                    )
+                    .returning(ComplianceOverride.id)
+                )
+            ).scalar_one()
+            await conn.execute(
+                insert(ComplianceOverrideApproval).values(
+                    override_id=override_id, approved_by="samy", confirmation="RIO 1500.00"
+                )
+            )
+        async with engine.begin() as conn:
+            links = (
+                await conn.execute(select(AuditChain).order_by(AuditChain.id.desc()).limit(2))
+            ).all()
+        return override_id, links
+
+    override_id, (approval, request) = run(_go())
+    assert (request.table_name, request.row_id) == ("compliance_override", override_id)
+    assert approval.table_name == "compliance_override_approval"
+    assert approval.prev_hash == request.hash
+    assert approval.hash == at.chain_hash(
+        request.hash, "compliance_override_approval", approval.row_json
+    )
+    _refused(
+        engine,
+        update(ComplianceOverride)
+        .where(ComplianceOverride.id == override_id)
+        .values(max_amount_eur=99999.0),
+    )
+    _refused(
+        engine,
+        ComplianceOverrideApproval.__table__.delete().where(
+            ComplianceOverrideApproval.override_id == override_id
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("model", "values"),
+    [
+        (ComplianceOverride, {"requested_by": "samy", "gate_overridden": "halal"}),
+        (ComplianceOverride, {"requested_by": "fund_manager", "gate_overridden": "limits"}),
+    ],
+)
+def test_la_base_refuse_une_porte_ou_un_demandeur_hors_decision(engine, model, values):
+    """`#716` dans le schéma : la porte de limites seule, `agent` ou `samy`."""
+
+    async def _go():
+        async with engine.begin() as conn:
+            await conn.execute(
+                insert(model).values(
+                    scope_ticker="RIO",
+                    max_amount_eur=1500.0,
+                    reason="x",
+                    expires_at=datetime(2026, 12, 31, tzinfo=timezone.utc),
+                    **values,
+                )
+            )
+
+    with pytest.raises(DBAPIError) as excinfo:
+        run(_go())
+    assert "ck_compliance_override_" in str(excinfo.value)
 
 
 def test_une_valorisation_du_soir_est_chainee(engine):

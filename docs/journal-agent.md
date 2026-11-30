@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 00:55 UTC — pilote local (Opus) : lot 25-0, vérifier les chiffres, la mesure (`#762`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:14 UTC. `#760` fusionnée, `#759` fermée (couverte par `#760`), aucune PR ouverte (back, front). `#761` sans réponse → 24-2 passe `BLOQUÉ`. Aucune ligne `F…` `PRÊT` → lot 25, découpé en 25-0 / 25-1 / 25-2.
+- **Source lue** : `extract_numbers.py` (Apache-2.0) compare une présentation à elle-même et lit « 1,5 % » comme 15 : rien repris.
+- **Mesuré** (protocole poussé avant lecture) : rappel 68,1 % (447 « Exemple : ») et 54,8 % (analyses), sous 80 % ; ~55 % des manques ne sortent d'aucun corps reçu. Témoin faussé de ±10 % : 66 % / 46 % / 10,2 % / 3,6 % de faux rappels de 1 à ≥ 4 significatifs.
+- **Décidé** : le tampon compte à part les rappels sous 4 significatifs ; calcul nommé requis.
+- **Défaut de sonde** trouvé en relisant (date suivie d'une virgule), corrigé avant les chiffres.
+- **Suite** : 25-1 (le vérificateur et le tampon).
+
 ## 2026-12-01 00:10 UTC — pilote local (Sonnet) : lot 24-1b, retrouver les appels d'un dossier (`#760`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:59 UTC. `#759` ouverte, CI verte (à fusionner par le pilote) ; `#760` part de sa branche. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `F…` `PRÊT`.

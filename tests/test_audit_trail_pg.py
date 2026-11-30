@@ -39,6 +39,7 @@ from app.db.models import (
     FundProposal,
     FundValuation,
     HalalStatusHistory,
+    McpCallLog,
 )
 from app.services import audit_trail as at
 from scripts.audit_trail_ddl import read_state
@@ -62,6 +63,7 @@ _TABLES = [
     ComplianceOverrideApproval.__table__,
     ComplianceOverrideUse.__table__,
     AuditChain.__table__,
+    McpCallLog.__table__,
 ]
 
 
@@ -146,7 +148,8 @@ def test_le_script_voit_la_base_nue_puis_la_piste_posee(engine):
     assert verdict == "ddl_required"
     # 32 au lot 16-1b, +6 pour les deux registres de la dérogation (16-2a).
     # +3 pour la liaison proposition ↔ dérogation (16-2b).
-    assert len(reasons) == 3 + 41
+    # +2 pour le journal des appels MCP, en ajout seul hors chaîne (23-1).
+    assert len(reasons) == 3 + 43
     assert STATES["apres"] == ("ok", [])
 
 

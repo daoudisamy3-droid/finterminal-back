@@ -271,6 +271,21 @@ async def relay_get(
     # Compter après coup (nombre de lignes, longueur du JSON réencodé) mesurerait
     # autre chose que ce qui traverse.
     refusal = too_large(str(response.url.path), len(response.content), narrow_with)
+
+    # Le journal des appels (lot 23-1) : empreinte des mêmes octets, corps
+    # gardé seulement s'il est transporté. Il ne lève jamais et ne change rien
+    # à la réponse (`docs/phase0/journal-mcp.md` §2.4). Import paresseux : il
+    # tire SQLAlchemy, que ce module de transport n'importe pas.
+    from app.services import mcp_call_log
+
+    await mcp_call_log.record(
+        str(response.url.path),
+        params,
+        response.status_code,
+        response.content,
+        transported=refusal is None,
+    )
+
     if refusal is not None:
         return refusal
 

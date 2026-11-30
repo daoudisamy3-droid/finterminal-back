@@ -111,8 +111,8 @@ def test_un_ticker_un_isin_tient_sur_les_46_lignes_a_la_phase_0():
 
 def test_le_modele_declare_l_exclusion_pour_postgres_seul():
     table = Transaction.__table__
-    (exclude,) = [c for c in table.constraints if isinstance(c, ExcludeConstraint)]
-    assert exclude.name == contract.EXCLUDE_NAME
+    excludes = [c for c in table.constraints if isinstance(c, ExcludeConstraint)]
+    assert contract.EXCLUDE_NAME in {c.name for c in excludes}
     ddl = str(CreateTable(table).compile(dialect=postgresql.dialect()))
     assert f"CONSTRAINT {contract.EXCLUDE_NAME} EXCLUDE USING gist (ticker WITH =, isin WITH <>)" in ddl
     # SQLite ne connaît pas EXCLUDE : la contrainte n'y est pas rendue.
@@ -131,6 +131,61 @@ def test_le_refus_d_exclusion_postgres_est_reconnu():
         'conflicting key value violates exclusion constraint "ex_transactions_un_isin_par_ticker"'
     )
     assert contract.violated_constraint(message) == contract.EXCLUDE_NAME
+
+
+# ---------------------------------------------------------------------------
+# Lot 22-2 : un ISIN = un ticker, tranché par Daoudi au ticket #736
+# ---------------------------------------------------------------------------
+
+
+def test_un_isin_un_ticker_ne_tenait_que_par_aixtron_a_la_phase_0():
+    """La seule contradiction mesurée est celle que le renommage lève."""
+    assert MEASURED["isin_with_several_tickers"] == {"DE000A0WMPJ6": ["AIXA", "AIXA.DE"]}
+
+
+def test_le_modele_declare_les_deux_exclusions_pour_postgres_seul():
+    table = Transaction.__table__
+    names = {c.name for c in table.constraints if isinstance(c, ExcludeConstraint)}
+    assert names == set(contract.EXCLUDE_NAMES)
+    ddl = str(CreateTable(table).compile(dialect=postgresql.dialect()))
+    assert (
+        f"CONSTRAINT {contract.EXCLUDE_TICKER_NAME} EXCLUDE USING gist (isin WITH =, ticker WITH <>)"
+        in ddl
+    )
+
+
+def test_l_exclusion_de_22_2_rendue_est_celle_que_le_modele_declare():
+    assert contract.exclude_ddl(contract.EXCLUDE_TICKER_NAME) == (
+        f"ALTER TABLE transactions ADD CONSTRAINT {contract.EXCLUDE_TICKER_NAME} "
+        "EXCLUDE USING gist (isin WITH =, ticker WITH <>);"
+    )
+    message = (
+        'conflicting key value violates exclusion constraint "ex_transactions_un_ticker_par_isin"'
+    )
+    assert contract.violated_constraint(message) == contract.EXCLUDE_TICKER_NAME
+
+
+def test_les_isin_a_plusieurs_tickers_sont_cherches_sans_les_null():
+    sql = contract.SEVERAL_TICKERS_SQL
+    assert "isin IS NOT NULL" in sql and "count(DISTINCT ticker) > 1" in sql
+
+
+def test_un_isin_a_deux_tickers_bloque_tout_et_est_nomme(capsys):
+    state, reasons, to_add = _state(several_tickers=[("DE000A0WMPJ6", [7, 8, 9, 15, 30])])
+    assert (state, to_add) == ("refused", [])
+    assert (
+        f"{contract.EXCLUDE_TICKER_NAME} : DE000A0WMPJ6 porte plusieurs tickers, "
+        "lignes 7, 8, 9, 15, 30"
+    ) in reasons
+    assert report(state, reasons, to_add) == 2
+    assert "ALTER TABLE" not in capsys.readouterr().out
+
+
+def test_le_renommage_documente_est_celui_que_la_ci_rejoue():
+    from tests.test_transactions_contract_pg import AIXA_RENAME_SQL
+
+    doc = (PHASE0 / "contrat-transactions.md").read_text(encoding="utf-8")
+    assert AIXA_RENAME_SQL in doc
 
 
 def test_les_lignes_qui_contrediraient_la_regle_sont_cherchees_sans_les_null():
@@ -264,6 +319,18 @@ def test_un_titre_saisi_sous_un_autre_isin_sort_en_409_nomme():
     assert session.rolled_back
 
 
+def test_un_isin_saisi_sous_un_autre_ticker_sort_en_409_nomme():
+    session, exc = _through_the_route(
+        _refusal(
+            "conflicting key value violates exclusion constraint "
+            '"ex_transactions_un_ticker_par_isin"'
+        )
+    )
+    assert isinstance(exc, HTTPException) and exc.status_code == 409
+    assert "autre ticker" in exc.detail and contract.EXCLUDE_TICKER_NAME in exc.detail
+    assert session.rolled_back
+
+
 def test_une_autre_erreur_d_integrite_reste_ce_qu_elle_est():
     _, exc = _through_the_route(_refusal("NOT NULL constraint failed: transactions.date"))
     assert isinstance(exc, IntegrityError)
@@ -283,24 +350,27 @@ def _state(**over: Any) -> tuple[str, list[str], list[str]]:
         "duplicates": [],
         "extension_available": True,
         "several_isins": [],
+        "several_tickers": [],
     }
     facts.update(over)
     return contract.check_state(**facts)
 
 
-def test_base_nue_les_dix_huit_contraintes_sont_rendues():
-    """Dix-sept au lot 22-1, la dix-huitième est l'exclusion de 22-1b."""
+def test_base_nue_les_dix_neuf_contraintes_sont_rendues():
+    """Dix-sept au lot 22-1, l'exclusion de 22-1b, puis celle de 22-2."""
     state, _, to_add = _state()
     assert state == "ddl"
     assert to_add == list(contract.CONSTRAINT_NAMES)
-    assert len(contract.CONSTRAINT_NAMES) == 18
+    assert len(contract.CONSTRAINT_NAMES) == 19
     ddl = contract.required_ddl(to_add)
     assert ddl.startswith("BEGIN;") and ddl.endswith("COMMIT;")
-    assert ddl.count("ADD CONSTRAINT") == 18
+    assert ddl.count("ADD CONSTRAINT") == 19
     assert "UNIQUE NULLS NOT DISTINCT (date, transaction_type" in ddl
-    # L'extension précède la contrainte qui en a besoin, dans la même transaction.
+    # L'extension précède les deux exclusions, une seule fois, dans la même transaction.
     lines = ddl.splitlines()
-    assert lines.index(contract.EXTENSION_DDL) < lines.index(contract.exclude_ddl())
+    assert lines.count(contract.EXTENSION_DDL) == 1
+    for name in contract.EXCLUDE_NAMES:
+        assert lines.index(contract.EXTENSION_DDL) < lines.index(contract.exclude_ddl(name))
 
 
 def test_sans_l_exclusion_a_poser_aucune_extension_n_est_creee():
@@ -319,10 +389,10 @@ def test_un_ticker_a_deux_isin_bloque_tout_et_est_nomme(capsys):
 def test_sans_btree_gist_l_exclusion_est_nommee_non_posable_et_le_reste_rendu():
     state, reasons, to_add = _state(extension_available=False)
     assert state == "ddl"
-    assert contract.EXCLUDE_NAME not in to_add and len(to_add) == 17
+    assert not set(contract.EXCLUDE_NAMES) & set(to_add) and len(to_add) == 17
     assert "EXTENSION" not in contract.required_ddl(to_add)
-    assert any("btree_gist" in r and "non posable" in r for r in reasons)
-    present = set(contract.CONSTRAINT_NAMES) - {contract.EXCLUDE_NAME}
+    assert sum("btree_gist" in r and "non posable" in r for r in reasons) == 2
+    present = set(contract.CONSTRAINT_NAMES) - set(contract.EXCLUDE_NAMES)
     state, _, _ = _state(extension_available=False, present=present)
     assert state == "refused"
 
@@ -357,7 +427,7 @@ def test_un_doublon_bloque_tout_et_est_nomme():
 def test_sous_postgres_15_l_unique_est_nomme_non_posable_et_les_check_rendus():
     state, reasons, to_add = _state(server_version_num=140010)
     assert state == "ddl"
-    assert contract.UNIQUE_NAME not in to_add and len(to_add) == 17
+    assert contract.UNIQUE_NAME not in to_add and len(to_add) == 18
     assert any("non posable" in r for r in reasons)
     present = set(contract.CONSTRAINT_NAMES) - {contract.UNIQUE_NAME}
     state, _, _ = _state(server_version_num=140010, present=present)

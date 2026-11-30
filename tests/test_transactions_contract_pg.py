@@ -1,4 +1,4 @@
-"""Lot 22-1 — les garde-fous de `transactions`, sur un VRAI Postgres.
+"""Lots 22-1, 22-1b, 22-2 — les garde-fous de `transactions`, sur un VRAI Postgres.
 
 Réveillé par `TEST_DATABASE_URL` (le Postgres 16 jetable de la CI), skippé
 sans elle. On rejoue le chemin de la production dans un schéma jetable : une
@@ -32,6 +32,13 @@ SERVED = json.loads(
 ROWS = [{**r, "date": date.fromisoformat(r["date"])} for r in SERVED["transactions"]]
 _DEPOSIT = next(r for r in ROWS if r["id"] == 40)
 _DIVIDEND = next(r for r in ROWS if r["transaction_type"] == "DIVIDEND")
+# Lot 22-2 : le renommage tranché par Daoudi au ticket `#736`, tel qu'il le
+# passera. Recopié de `docs/phase0/contrat-transactions.md` §7, que
+# `test_transactions_contract.py` rapproche de cette chaîne.
+AIXA_RENAME_SQL = (
+    "UPDATE transactions SET ticker = 'AIXA.DE' "
+    "WHERE ticker = 'AIXA' AND isin = 'DE000A0WMPJ6';"
+)
 
 
 def run(coro):
@@ -69,22 +76,33 @@ async def _state(eng) -> tuple[str, list[str], list[str]]:
 
 
 async def _strip_guards(eng) -> None:
-    """L'état de la base peuplée : la table, sans aucun des dix-huit."""
+    """L'état de la base peuplée : la table, sans aucun des dix-neuf."""
     async with eng.begin() as conn:
         await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
         for name in contract.CONSTRAINT_NAMES:
             await conn.execute(text(f"ALTER TABLE transactions DROP CONSTRAINT {name}"))
 
 
-def test_une_base_neuve_nait_avec_ses_dix_huit_garde_fous(engine):
+def test_une_base_neuve_nait_avec_ses_dix_neuf_garde_fous(engine):
     assert run(_state(engine)) == ("ok", [], [])
 
 
-def test_la_base_peuplee_recoit_le_ddl_rendu_et_le_script_sort_en_0(engine):
+def test_la_base_peuplee_nomme_aixa_puis_recoit_le_ddl_apres_le_renommage(engine):
+    """Le chemin de la production, dans l'ordre que Daoudi suivra (`#736`).
+
+    Les 46 lignes réelles : l'ISIN d'Aixtron porte AIXA et AIXA.DE, le script
+    nomme les cinq lignes et ne rend rien. Le renommage passé (quatre lignes),
+    il rend les dix-neuf contraintes, qui passent, et sort en 0.
+    """
+
     async def _go():
         await _strip_guards(engine)
         async with engine.begin() as conn:
             await conn.execute(insert(Transaction), ROWS)
+        blocked = await _state(engine)
+        async with engine.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            renamed = (await conn.execute(text(AIXA_RENAME_SQL))).rowcount
         before = await _state(engine)
         async with engine.begin() as conn:
             await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
@@ -92,9 +110,17 @@ def test_la_base_peuplee_recoit_le_ddl_rendu_et_le_script_sort_en_0(engine):
             # la transaction est celle du test.
             for statement in contract.required_ddl(before[2]).splitlines()[1:-1]:
                 await conn.execute(text(statement))
-        return before, await _state(engine)
+        return blocked, renamed, before, await _state(engine)
 
-    before, after = run(_go())
+    blocked, renamed, before, after = run(_go())
+    aixtron = (
+        f"{contract.EXCLUDE_TICKER_NAME} : DE000A0WMPJ6 porte plusieurs tickers, "
+        "lignes 7, 8, 9, 15, 30"
+    )
+    assert (blocked[0], blocked[2]) == ("refused", [])
+    # Seule l'exclusion de 22-2 bloquait : les dix-huit autres tenaient.
+    assert [r for r in blocked[1] if not r.endswith(": absente")] == [aixtron]
+    assert renamed == 4
     assert before[0] == "ddl" and before[2] == list(contract.CONSTRAINT_NAMES)
     assert after == ("ok", [], [])
 
@@ -156,6 +182,24 @@ def test_un_ticker_saisi_sous_un_second_isin_est_refuse(engine):
     with pytest.raises(IntegrityError) as excinfo:
         run(_go())
     assert contract.violated_constraint(str(excinfo.value.orig)) == contract.EXCLUDE_NAME
+
+
+def test_un_isin_saisi_sous_un_second_ticker_est_refuse(engine):
+    """Lot 22-2 : DE000A0WMPJ6 est AIXA.DE ; le saisir sous AIXA est refusé."""
+    aixa_de = next(r for r in ROWS if r["ticker"] == "AIXA.DE")
+
+    async def _go():
+        async with engine.begin() as conn:
+            await conn.execute(insert(Transaction), [aixa_de])
+        async with engine.begin() as conn:
+            await conn.execute(
+                insert(Transaction),
+                [{**aixa_de, "id": 900, "ticker": "AIXA", "date": date(2026, 1, 2)}],
+            )
+
+    with pytest.raises(IntegrityError) as excinfo:
+        run(_go())
+    assert contract.violated_constraint(str(excinfo.value.orig)) == contract.EXCLUDE_TICKER_NAME
 
 
 def test_une_ligne_sans_isin_ne_contredit_pas_le_titre(engine):

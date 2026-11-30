@@ -103,7 +103,7 @@ de performance (marche « dividendes »).
   (sortie 2) si une ligne viole une règle, en la nommant. Daoudi le passe.
 - **22-1b** (2026-11-30) — « un ticker = un ISIN », sorti de 22-1 parce que
   ce n'est pas un CHECK. Voir §6.
-- **22-2** — « un ISIN = un ticker », après la réponse au ticket.
+- **22-2** — « un ISIN = un ticker », après la réponse au ticket. Voir §7.
 - **22-3** — brut et retenue : deux colonnes NULLABLES (`ALTER TABLE … ADD
   COLUMN`, à la main), `dividend_amount` restant le net reçu ; les quatre
   dividendes passés se complètent depuis le relevé, jamais depuis le rapport
@@ -144,3 +144,47 @@ l'extension, est mesuré :
 c'est la règle de la sonde 22-0 (`one_to_one` écarte les lignes sans ISIN), et
 l'ISIN reste optionnel à la saisie. Sur les 46 lignes, aucun titre ne porte
 deux ISIN : le DDL passe tel quel.
+
+## 7. Lot 22-2 — un ISIN = un ticker, après le ticket `#736`
+
+**Tranché par Daoudi le 2026-11-30 à 08:38 UTC** (option 1) : renommer les
+quatre lignes AIXA (#7, #8, #9, #15) en AIXA.DE, puis poser la règle. La
+normalisation à la saisie qu'il demande aussi (le ticker résolu depuis l'ISIN)
+est sortie en **22-2b** : aucune source servie ne résout un ISIN en ticker
+(`symbol_search` ne sert aucun ISIN, mesuré faux sur `ASML.AS` et `MC.PA`),
+c'est une Phase 0 à part.
+
+- **La règle** : `ex_transactions_un_ticker_par_isin`,
+  `EXCLUDE USING gist (isin WITH =, ticker WITH <>)` — la forme de §6, colonnes
+  inversées, même extension (créée une seule fois dans le DDL rendu). Une ligne
+  sans ISIN n'entre pas en conflit.
+- **Le renommage est une écriture dans `transactions`** : il revient à Daoudi,
+  jamais au dépôt. Tant qu'il n'est pas passé, le script nomme
+  `DE000A0WMPJ6 porte plusieurs tickers, lignes 7, 8, 9, 15, 30` et ne rend
+  **aucun** DDL (sortie 2) — y compris les dix-huit autres contraintes, puisque
+  le DDL passe en une transaction.
+- **Ce que le renommage change à l'écran, mesuré au MCP (`portfolio_summary`,
+  2026-11-30 09:06 UTC)** : deux lignes Aixtron aujourd'hui, AIXA (1,0014
+  action, PRU 34,44 €) et AIXA.DE (1 action, PRU 36,60 €), chacune ~8,9 % du
+  portefeuille ; après, une seule ligne de 2,0014 actions (71,09 € investis,
+  PRU ≈ 35,52 €), ~17,8 % — le poids que `concentration.by_isin` calculait déjà.
+  Aucune clé du code ne dépend de la forme `AIXA` pour les prix ou l'indice :
+  `PORTFOLIO_TICKER_TO_QUOTE` ramène déjà AIXA.DE à la clé AIXA du DAX. Reste
+  `halal_status`, clé par la forme portefeuille (0 ligne mesurée au 2026-09-13,
+  non relisible d'ici) : la vérifier avant.
+- **Le chemin, rejoué sur le Postgres 16 de la CI** avec les 46 lignes
+  (`test_la_base_peuplee_nomme_aixa_puis_recoit_le_ddl_apres_le_renommage`) :
+  refus nommé → renommage (4 lignes) → DDL des dix-neuf → sortie 0.
+
+Les commandes, dans l'ordre, pour Daoudi :
+
+```sql
+SELECT symbol FROM halal_status WHERE symbol IN ('AIXA', 'AIXA.DE');  -- à renommer aussi s'il sort AIXA
+BEGIN;
+UPDATE transactions SET ticker = 'AIXA.DE' WHERE ticker = 'AIXA' AND isin = 'DE000A0WMPJ6';
+-- doit afficher UPDATE 4 ; sinon ROLLBACK;
+COMMIT;
+```
+
+puis `python -m scripts.transactions_contract_ddl`, coller le DDL rendu dans
+`psql`, relancer → 0.

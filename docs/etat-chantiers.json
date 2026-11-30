@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 08:50 UTC",
-      "reveil_precedent": "Lot 22-1b : une action, un seul code ISIN, règle posée dans la base (#740), mise à jour à passer par toi.",
-      "reveil_prochain": "Aucune ligne front prête : le lot 22-3 (dividende brut et retenue).",
+      "mis_a_jour": "2026-11-30 09:40 UTC",
+      "reveil_precedent": "Lot 22-2 : ta réponse sur Aixtron appliquée, un code ISIN = un seul nom (#PR22_2) ; renommage et mise à jour de la base à passer par toi.",
+      "reveil_prochain": "Une ligne front prête s'il y en a (alternance), sinon le lot 22-2b ou 22-3.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 345 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 387 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 346 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 388 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -105,7 +105,8 @@
     { "ref": "22-0", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — ce que tes 46 opérations respectent déjà", "etat": "LIVRÉ", "pr": "#737", "note": "16 règles passent sur tes 46 opérations. Aixtron est saisi sous deux noms (question posée). Les dividendes saisis sont nets de retenue, et deux semblent manquer (EOG en octobre, RIO en août)." },
     { "ref": "22-1", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — les règles dans la base", "etat": "LIVRÉ", "pr": "#739", "note": "16 règles et une protection contre les doublons, qui tiennent sur tes 46 opérations. Une saisie fausse ou en double sera refusée avec un message. Reste à toi : lancer une fois la commande fournie et coller ce qu'elle rend." },
     { "ref": "22-1b", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — un nom d'action, un seul code ISIN", "etat": "LIVRÉ", "pr": "#740", "note": "Une même action ne peut plus être saisie avec deux codes ISIN : refus clair à la saisie. Mise à jour de la base à passer par toi, avec la même commande que 22-1." },
-    { "ref": "22-2", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — une action, un seul nom", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse au ticket #736 (Aixtron sous deux noms)." },
+    { "ref": "22-2", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — une action, un seul nom", "etat": "LIVRÉ", "pr": "#PR22_2", "note": "Ta réponse au ticket #736 appliquée : un code ISIN ne peut plus être saisi sous deux noms. Reste à toi : renommer les quatre lignes AIXA en AIXA.DE, puis la mise à jour de la base (commandes dans la file)." },
+    { "ref": "22-2b", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — le nom de l'action déduit de son code ISIN", "etat": "PRÊT", "pr": "—", "note": "Demandé au ticket #736. D'abord mesurer : aucune source ne traduit aujourd'hui un code ISIN en nom de cotation." },
     { "ref": "22-3", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies — dividende brut et retenue", "etat": "PRÊT", "pr": "—", "note": "Garder le brut et la retenue de chaque dividende, utiles pour la déclaration. Après 22-1." },
     { "ref": "22", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 22-0 (mesure), 22-1 (règles), 22-2 (un nom par action), 22-3 (brut et retenue)." },
     { "ref": "23", "type": "lot", "titre": "Équipe : garder la trace de chaque donnée consultée", "etat": "PRÊT", "pr": "—", "note": "Chaque chiffre cité pourra être retrouvé." },
@@ -505,6 +506,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 09:40 UTC", "etape": "Pilote local (Opus) : lot 22-2, un code ISIN = un seul nom", "resultat": "Ta réponse au ticket #736 appliquée (#PR22_2). Tant que les quatre lignes AIXA ne sont pas renommées, la commande nomme les lignes 7, 8, 9, 15 et 30 et ne propose rien. Le chemin entier a été rejoué sur une copie de tes 46 opérations.", "suite": "Une ligne front si prête, sinon 22-2b (nom déduit du code ISIN) ou 22-3." },
     { "date": "2026-11-30 08:50 UTC", "etape": "Pilote local (Opus) : lot 22-1b, une action, un seul code ISIN", "resultat": "Règle posée dans la base (#740) : une action déjà saisie avec un code ISIN refuse un second code. Tes 46 opérations la respectent. Choix fait une fois pour la règle inverse (Aixtron, question #736).", "suite": "Le lot 22-3." },
     { "date": "2026-11-30 08:45 UTC", "etape": "Pilote local (Opus) : lot 22-1, les garde-fous de tes opérations dans la base", "resultat": "16 règles et une protection contre les doublons (#739). Trouvé : sans un réglage précis, la protection contre les doublons n'en aurait attrapé aucun, car chaque opération a une case vide. Reste à toi : lancer une fois la commande fournie.", "suite": "Une ligne front (alternance), puis 22-1b ou 22-3." },
     { "date": "2026-11-30 08:05 UTC", "etape": "Pilote local : F48 close, le taux sous le MIRR porte son nom", "resultat": "Portefeuille, onglet Performance : sous le MIRR, on lit « €STR » au lieu du code « estr ».", "suite": "Le lot 22-1." },

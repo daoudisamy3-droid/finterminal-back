@@ -80,7 +80,8 @@ class Transaction(Base):
     # NEUVE. La base peuplée ne les reçoit pas de `create_all` (la table existe
     # déjà) : `python -m scripts.transactions_contract_ddl` rend le DDL, et
     # Daoudi le passe. `NULLS NOT DISTINCT` est ignoré par SQLite (tests).
-    # Lot 22-1b : l'exclusion « un ticker = un ISIN » n'existe qu'en Postgres
+    # Lots 22-1b et 22-2 : les exclusions « un ticker = un ISIN » et « un ISIN
+    # = un ticker » n'existent qu'en Postgres
     # (`ddl_if`) ; son extension est créée juste avant la table (événement
     # sous la classe), jamais sur la base peuplée où la table existe déjà.
     __table_args__ = (
@@ -93,9 +94,10 @@ class Transaction(Base):
             name=tx_contract.UNIQUE_NAME,
             postgresql_nulls_not_distinct=True,
         ),
-        ExcludeConstraint(
-            *tx_contract.EXCLUDE_ELEMENTS, name=tx_contract.EXCLUDE_NAME, using="gist"
-        ).ddl_if(dialect="postgresql"),
+        *(
+            ExcludeConstraint(*elements, name=name, using="gist").ddl_if(dialect="postgresql")
+            for name, elements in tx_contract.EXCLUDES
+        ),
     )
 
     id = Column(Integer, primary_key=True, autoincrement=True)

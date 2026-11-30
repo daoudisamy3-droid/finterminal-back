@@ -99,6 +99,7 @@ from app.services.risk_metrics import (
     ticker_risk_metrics_payload,
 )
 from app.services.ticker_mapping import resolve_quote_ticker
+from app.services.var_backtest import var_backtest
 from app.services.total_return import adjustment_rule, adjustment_rule_block
 
 logger = logging.getLogger(__name__)
@@ -149,7 +150,8 @@ logger = logging.getLogger(__name__)
 # exactement le défaut des PR #18/#19.
 # **v9** : `value_at_risk` dans `portfolio` et `portfolio_eur` (lot 5b). Même
 # raison que v7 : la forme change, et le payload est caché 7 jours.
-PORTFOLIO_SHAPE_VERSION = "v10"
+# **v11** : `value_at_risk.backtest` (lot 17-1). Même raison que v9.
+PORTFOLIO_SHAPE_VERSION = "v11"
 # **v10 / v3** (D36-1) : garde de demi-vie sur le GARCH. La forme ne change pas,
 # mais un ajustement collé à sa borne part en `degenerate_fit` : sans bump,
 # l'entrée chaude continuerait de servir ses 160 412 %.
@@ -741,7 +743,7 @@ def covariance_block(
             "daily_pct": daily * 100,
             "annualized_pct": daily * math.sqrt(ANNUALIZATION_FACTOR) * 100,
         },
-        "value_at_risk": _value_at_risk_block(weights @ matrix, daily),
+        "value_at_risk": _value_at_risk_block(weights @ matrix, daily, sessions),
         # Calculé depuis `covariance` et `weights`, PAS depuis les champs
         # servis juste en dessous. L'aller-retour `ρ_ij × σ_i × σ_j` retombe
         # bien sur Σ (écart max mesuré 2,2e-19), mais il est INDÉFINI dès
@@ -772,7 +774,9 @@ def covariance_block(
     }
 
 
-def _value_at_risk_block(portfolio_returns: np.ndarray, daily: float) -> dict[str, Any]:
+def _value_at_risk_block(
+    portfolio_returns: np.ndarray, daily: float, sessions: Sequence[date]
+) -> dict[str, Any]:
     """VaR et CVaR 1 séance des POIDS ACTUELS appliqués à l'historique commun.
 
     Ce n'est pas la VaR de `portfolio_performance`, qui lit la courbe du
@@ -790,6 +794,10 @@ def _value_at_risk_block(portfolio_returns: np.ndarray, daily: float) -> dict[st
     Pas de Monte Carlo : tirée d'une normale sur la même Σ, elle ne dit rien
     que la paramétrique ne dise déjà, et y ajoute un bruit de tirage
     (Phase 0 : 2,7636 % contre 2,8596 % en paramétrique, sur 10⁵ tirages).
+
+    `backtest` (lot 17-1) rejoue la VaR 95 % sur CETTE série, jamais une
+    seconde construction : Phase 0 `var-backtest.md`, 15 exceptions en USD
+    et 16 en EUR sur 291 jours testés pour 14,55 attendues.
     """
     series = [float(r) for r in portfolio_returns]
     by_level: dict[str, dict[str, Any]] = {}
@@ -808,6 +816,7 @@ def _value_at_risk_block(portfolio_returns: np.ndarray, daily: float) -> dict[st
         "parametric": "normal_zero_mean",
         "levels_served": [k for k, v in by_level.items() if v["unavailable_reason"] is None],
         "by_level": by_level,
+        "backtest": var_backtest(series, sessions),
     }
 
 

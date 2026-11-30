@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 04:10 UTC",
-      "reveil_precedent": "Le bloc « D'où vient la performance » est en ligne (F44, front#187).",
-      "reveil_prochain": "Le lot 19-1 (contribution de chaque ligne à l'écart avec l'indice), puis F45.",
+      "mis_a_jour": "2026-11-30 04:45 UTC",
+      "reveil_precedent": "La contribution de chaque ligne à l'écart avec l'indice est servie (lot 19-1, #730).",
+      "reveil_prochain": "La ligne front F45, puis le lot 20.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 335 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 375 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 337 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 376 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -94,8 +94,8 @@
     { "ref": "18-1", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette — servi avec la performance", "etat": "LIVRÉ", "pr": "#727", "note": "La performance servie porte maintenant son pont : cours 35,0 points, dividendes +1,3, change +7,0 (ligne par ligne), frais −12,3, et la marge de chaque marche selon l'ordre. Rien à l'écran tant que la page Portefeuille ne l'affiche pas." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "LIVRÉ", "pr": "#726, #727", "note": "Découpée le 2026-11-30 en 18-0 (mesure), 18-1 (servi)." },
     { "ref": "19-0", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — la mesure", "etat": "LIVRÉ", "pr": "#728", "note": "Ton portefeuille fait +18,8 points de mieux que l'indice halal mondial depuis mars. TTAN (+11,8) et TMDX (+10,2) font l'écart ; VOXR (−5,8) et RIO (−3,4) le réduisent. Selon la méthode de calcul, la part d'AIXTRON bouge d'un point : elle sera montrée." },
-    { "ref": "19-1", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — servie avec la performance", "etat": "PRÊT", "pr": "—", "note": "La contribution de chaque ligne servie avec la performance, et ce que le choix de méthode change." },
-    { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 19-0 (mesure), 19-1 (servi)." },
+    { "ref": "19-1", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — servie avec la performance", "etat": "LIVRÉ", "pr": "#730", "note": "La performance servie dit ce que chaque ligne a apporté face à l'indice (TTAN +11,8 points, RIO −3,4), à côté de ce qu'elle a rapporté tout court, et de combien la méthode de calcul la déplace (AIXTRON : un point). Rien à l'écran pour l'instant : ligne F46." },
+    { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "LIVRÉ", "pr": "#730", "note": "Découpée le 2026-11-30 en 19-0 (mesure, #728), 19-1 (servi, #730)." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
     { "ref": "22", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies", "etat": "PRÊT", "pr": "—", "note": "Doublons et incohérences refusés à la saisie." },
@@ -172,6 +172,7 @@
     { "ref": "F23", "type": "lot", "titre": "Front — contribution de chaque ligne au risque (remplace la frontière efficiente)", "etat": "LIVRÉ", "pr": "front#73", "note": "Clos sans code le 2026-11-23 : la carte est à l'écran depuis le 2026-10-10 (Portefeuille › Risque). Payload portfolio_risk v9 relu au MCP, champs lus tous présents ; check:risk-contribution 0 (219 vérifications)." },
     { "ref": "F44", "type": "lot", "titre": "Front — d'où vient la performance : cours, dividendes, change, frais", "etat": "LIVRÉ", "pr": "front#187", "note": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » est en ligne." },
     { "ref": "F45", "type": "lot", "titre": "Front : un mot technique dans le bloc « D'où vient la performance »", "etat": "PRÊT", "pr": "—", "note": "La phrase tout en bas du bloc contient un mot technique et répète le texte au-dessus : la retirer." },
+    { "ref": "F46", "type": "lot", "titre": "Front — ce que chaque ligne a apporté face à l'indice", "etat": "PRÊT", "pr": "—", "note": "Portefeuille, onglet Performance : par ligne, ce qu'elle a apporté face à l'indice et ce qu'elle a rapporté tout court, en deux colonnes séparées, avec la marge due à la méthode de calcul." },
     { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
     { "ref": "R2", "type": "lot", "titre": "Trimestriel et TTM américains (faits 10-Q + TTMCalculator)", "etat": "LIVRÉ", "pr": "front#147", "note": "Découpée le 2026-11-23 en R2-0 / R2-0b / R2-1 / R2-2 / R2-3. Option B tranchée par Daoudi sur #408 (10-Q officiels en témoin de Yahoo). Toutes les sous-lignes livrées : le lot se clôt (relevé du 2026-11-24)." },
@@ -493,6 +494,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 04:45 UTC", "etape": "Pilote local (Opus) : lot 19-1, la contribution de chaque ligne à l'écart avec l'indice servie", "resultat": "Ta performance servie dit maintenant ce que chaque ligne a apporté face à l'indice halal mondial (+18,8 points au total) : TTAN +11,8, TMDX +10,2, RIO −3,4 alors qu'elle a rapporté +2,7 au portefeuille. La part d'AIXTRON bouge d'un point selon la méthode, et c'est servi avec. Rien à l'écran pour l'instant : ligne front F46.", "suite": "La ligne front F45, puis le lot 20." },
     { "date": "2026-11-30 04:10 UTC", "etape": "Pilote local : F44 close, le pont de performance est à l'écran", "resultat": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » reprend les chiffres servis ce matin (35,0 points de cours, +1,3 de dividendes, +7,0 de change, −12,3 de frais, soit +31,0 %). Un défaut trouvé : la phrase tout en bas contient un mot technique ; sa correction est la ligne F45.", "suite": "Le lot 19-1, puis la ligne front F45." },
     { "date": "2026-11-30 03:55 UTC", "etape": "Pilote local (Opus) : lot 19-0, la contribution de chaque ligne à l'écart avec l'indice mesurée", "resultat": "Lot 19 découpé en deux. Depuis mars, ton portefeuille fait +18,8 points de mieux que l'indice halal mondial : TTAN +11,8 et TMDX +10,2 font l'écart, VOXR −5,8 et RIO −3,4 le réduisent. Le calcul ferme exactement ; la part d'AIXTRON bouge d'un point selon la méthode, ce sera montré. Le pont du lot 18 est vérifié en ligne ; son affichage devient la ligne front F44.", "suite": "La ligne front F44, puis le lot 19-1." },
     { "date": "2026-11-30 03:20 UTC", "etape": "Pilote local (Opus) : lot 18-1, le pont de performance servi", "resultat": "Ta performance servie dit maintenant d'où elle vient : 35,0 points de cours, +1,3 de dividendes, +7,0 de change (ligne par ligne) et −12,3 de frais, avec la marge de chaque marche selon l'ordre, et le même calcul au taux officiel de la BCE à côté. Rien à l'écran pour l'instant.", "suite": "Une ligne front si une est prête, sinon le lot 19." },

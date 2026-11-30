@@ -33,9 +33,10 @@ import sys
 from datetime import date, timedelta
 from typing import Any, Mapping, Sequence
 
+from app.services import active_contribution as AC
 from app.services import performance_bridge as PB
 from app.services.portfolio_engine import typed_portfolio_cash_flows
-from app.services.portfolio_performance import benchmark_eur_levels, flows_on_calendar, twr_chain
+from app.services.portfolio_performance import flows_on_calendar, twr_chain
 from scripts.measure_pont_performance import PHASE0, SERIES, SERVED, _dates, _history, _inputs, reproduce
 
 BENCH_SERVED = PHASE0 / "contribution-ecart-served.json"
@@ -109,18 +110,8 @@ def _calendar(spec: Mapping[str, Any], frozen: Mapping[str, Any]) -> tuple[list[
 def benchmark_chain(
     calendar: Sequence[date], fx: Mapping[date, float], bench_frozen: Mapping[str, Any], currency: str
 ) -> tuple[list[tuple[date, float]] | None, set[date], date | None]:
-    """La chaîne ISDW servie : `benchmark_eur_levels` puis clôture sur clôture."""
-    levels, carried, reference, reference_day = benchmark_eur_levels(
-        calendar, _dates(bench_frozen["closes"]), fx, currency=currency
-    )
-    if len(levels) != len(calendar) or reference is None:
-        return None, carried, reference_day
-    out: list[tuple[date, float]] = []
-    previous = reference
-    for day in calendar:
-        out.append((day, levels[day] / previous - 1.0))
-        previous = levels[day]
-    return out, carried, reference_day
+    """La chaîne ISDW servie, par le module servi (lot 19-1)."""
+    return AC.benchmark_chain(calendar, _dates(bench_frozen["closes"]), fx, currency=currency)
 
 
 def reproduce_benchmark(
@@ -153,72 +144,23 @@ def line_contributions(
     la somme des lignes se contrôle (C2).
     """
     inp = _inputs(spec, frozen)
-    fx = _dates(frozen["fx_yfinance"])
     calendar, curve = _calendar(spec, frozen)
-    lines = PB.line_values(
-        inp["orders"], inp["closes"], fx, splits=inp["splits"],
+    daily = AC.daily_lines(
+        inp["txs"], inp["closes"], _dates(frozen["fx_yfinance"]), splits=inp["splits"],
         currencies=inp["currencies"], calendar=calendar,
     )
-    if lines is None:
-        raise SystemExit("une ligne detenue sans cloture ni change")
-    txs = inp["txs"]
-    tickers = sorted({tx["ticker"] for tx in txs if tx.get("ticker")})
-    per_line: dict[str, tuple[dict[date, float], dict[date, float]]] = {}
-    for t in tickers:
-        flows, reason, _ = typed_portfolio_cash_flows([tx for tx in txs if tx.get("ticker") == t])
-        if reason is not None:
-            raise SystemExit(f"flux de {t} non convertibles")
-        buys, ends, _, _ = flows_on_calendar(flows, calendar)
-        per_line[t] = (buys, ends)
-    flows, _, _ = typed_portfolio_cash_flows(txs)
+    if isinstance(daily, str):
+        raise SystemExit(f"lignes refusees : {daily}")
+    flows, _, _ = typed_portfolio_cash_flows(inp["txs"])
     buys_all, ends_all, _, _ = flows_on_calendar(flows, calendar)
     served_chain, why = twr_chain(curve, buys_all, ends_all)
     if why is not None:
         raise SystemExit(f"chaine servie refusee : {why}")
-
-    contrib: dict[date, dict[str, float]] = {}
-    weight: dict[date, dict[str, float]] = {}
-    previous: dict[str, float] = {}
-    for day in calendar:
-        today = {t: v for t, (v, _) in lines[day].items()}
-        base = sum(previous.values()) + buys_all.get(day, 0.0)
-        if base > 0:
-            c_day: dict[str, float] = {}
-            w_day: dict[str, float] = {}
-            for t in tickers:
-                b_i = per_line[t][0].get(day, 0.0)
-                s_i = per_line[t][1].get(day, 0.0)
-                v0 = previous.get(t, 0.0)
-                v1 = today.get(t, 0.0)
-                if v0 == 0 and v1 == 0 and b_i == 0 and s_i == 0:
-                    continue
-                c_day[t] = (v1 + s_i - v0 - b_i) / base
-                w_day[t] = (v0 + b_i) / base
-            contrib[day] = c_day
-            weight[day] = w_day
-        previous = today
+    contrib, weight = daily
     return contrib, weight, served_chain
 
 
-def menchero(
-    active: Mapping[date, Mapping[str, float]],
-    p_chain: Sequence[tuple[date, float]],
-    b_chain: Sequence[tuple[date, float]],
-) -> dict[str, float]:
-    """Lien de Menchero (2000) : facteur commun M et correction quadratique."""
-    rp, rb = PB.cumulative(p_chain), PB.cumulative(b_chain)
-    n = len(p_chain)
-    b_by_day = dict(b_chain)
-    diffs = [(d, r - b_by_day[d]) for d, r in p_chain]
-    big_m = (rp - rb) / (n * ((1 + rp) ** (1 / n) - (1 + rb) ** (1 / n)))
-    total = sum(a for _, a in diffs)
-    squares = sum(a * a for _, a in diffs)
-    out: dict[str, float] = {}
-    for day, a in diffs:
-        factor = big_m + ((rp - rb) - big_m * total) / squares * a
-        for t, x in active.get(day, {}).items():
-            out[t] = out.get(t, 0.0) + x * factor
-    return out
+menchero = AC.menchero_lines
 
 
 def contribution(

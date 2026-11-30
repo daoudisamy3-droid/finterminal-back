@@ -117,7 +117,10 @@ from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 #
 # v3 (lot 18-1) : bloc `bridge`, le TWR servi décomposé en cours, dividendes,
 # change et frais (`performance_bridge.py`). Additif, posé par le service.
-PERFORMANCE_SHAPE_VERSION = "v3"
+#
+# v4 (lot 19-1) : bloc `active_contribution`, l'écart avec l'indice réparti
+# ligne par ligne (`active_contribution.py`). Additif, posé par le service.
+PERFORMANCE_SHAPE_VERSION = "v4"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"

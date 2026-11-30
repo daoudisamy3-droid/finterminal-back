@@ -64,6 +64,11 @@ from app.services.portfolio_engine import (
     portfolio_cash_flows,
     typed_portfolio_cash_flows,
 )
+from app.services.active_contribution import (
+    REASON_NO_BENCHMARK as REASON_CONTRIBUTION_NO_BENCHMARK,
+    build_active_contribution,
+    contribution_unavailable,
+)
 from app.services.performance_bridge import bridge_unavailable, build_bridge
 from app.services.portfolio_performance import build_performance
 from app.services.risk import last_closed_session_date
@@ -1114,6 +1119,9 @@ class PortfolioService:
             payload["history_source"] = _history_source(history)
             payload["fx_source"] = FX_SOURCE_YFINANCE
             payload["bridge"] = bridge_unavailable(payload["unavailable_reason"])
+            payload["active_contribution"] = contribution_unavailable(
+                payload["unavailable_reason"]
+            )
             return payload
 
         first = date.fromisoformat(points[0]["date"])
@@ -1125,14 +1133,16 @@ class PortfolioService:
             rows = []
         fx_raw = await self.fx.get_eurusd_daily_series(period)
         estr = await _load_estr(ecb, first - timedelta(days=14))
+        benchmark_closes = parse_closes(rows)
+        fx_series = {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()}
 
         payload = await asyncio.to_thread(
             build_performance,
             points,
             flows,
             as_of=cutoff,
-            benchmark_closes=parse_closes(rows),
-            fx_series={date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
+            benchmark_closes=benchmark_closes,
+            fx_series=fx_series,
             benchmark=benchmark_meta,
             estr=estr,
             money_weighted=money_weighted,
@@ -1143,6 +1153,10 @@ class PortfolioService:
         payload["fx_source"] = FX_SOURCE_YFINANCE
         payload["bridge"] = await self._bridge_block(
             payload, points, transactions, ecb, first=first, cutoff=cutoff
+        )
+        payload["active_contribution"] = await self._active_contribution_block(
+            payload, points, transactions, cutoff=cutoff,
+            benchmark_closes=benchmark_closes, benchmark_fx=fx_series,
         )
         return payload
 
@@ -1193,6 +1207,54 @@ class PortfolioService:
             curve=curve,
             served_twr_pct=payload["twr"]["cumulative_pct"],
             ecb_rates=ecb_rates,
+        )
+
+    async def _active_contribution_block(
+        self,
+        payload: Mapping[str, Any],
+        points: Sequence[Mapping[str, Any]],
+        transactions: Sequence[Mapping[str, Any]],
+        *,
+        cutoff: date,
+        benchmark_closes: Mapping[date, float],
+        benchmark_fx: Mapping[date, float],
+    ) -> dict[str, Any]:
+        """La contribution de chaque ligne à l'écart avec l'indice (lot 19-1).
+
+        Les lignes sont valorisées sur `_history_inputs`, comme le pont ;
+        l'indice sur les clôtures et le change que `build_performance` vient
+        de lire, donc la chaîne même de l'indice servi. Le bloc redonne les
+        deux TWR servis et leur écart, ou se refuse.
+        """
+        if payload.get("unavailable_reason") is not None:
+            return contribution_unavailable(payload["unavailable_reason"])
+        bench = payload.get("benchmark") or {}
+        if bench.get("unavailable_reason") is not None or bench.get("twr_cumulative_pct") is None:
+            return contribution_unavailable(REASON_CONTRIBUTION_NO_BENCHMARK)
+        orders = [
+            tx
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() in ("BUY", "SELL")
+        ]
+        inputs = await self._history_inputs(orders, cutoff)
+        curve = {
+            date.fromisoformat(p["date"]): float(p["value_eur"])
+            for p in points
+            if date.fromisoformat(p["date"]) <= cutoff
+        }
+        return await asyncio.to_thread(
+            build_active_contribution,
+            transactions,
+            inputs["closes"],
+            inputs["fx"],
+            splits=inputs["splits"],
+            currencies=inputs["currencies"],
+            curve=curve,
+            benchmark_closes=benchmark_closes,
+            benchmark_fx=benchmark_fx,
+            benchmark_currency=bench.get("currency") or "EUR",
+            served_twr_pct=payload["twr"]["cumulative_pct"],
+            served_benchmark_twr_pct=bench["twr_cumulative_pct"],
         )
 
     async def _money_weighted_block(self, db: AsyncSession) -> dict[str, Any]:

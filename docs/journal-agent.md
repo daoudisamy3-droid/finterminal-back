@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 04:45 UTC — pilote local (Opus) : lot 19-1, la contribution à l'écart avec ISDW servie (`#730`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:16 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F44 (front), donc la ligne back suivante, 19-1.
+- **Livré** : bloc `active_contribution` de `/portfolio/performance` (module pur `active_contribution.py`, que la sonde 19-0 importe : son JSON redonné à l'identique). Lignes sur `_history_inputs`, indice sur les entrées mêmes de `build_performance`. `PERFORMANCE_SHAPE_VERSION` v4, description MCP.
+- **Mesuré** : rejeu du gel 19-0 par le module servi : écart 18,7739, TTAN +11,8057, AIXA +0,8270 (Menchero +1,8366), RIO −3,39 à l'écart et +2,72 au TWR ; AIXA + AIXA.DE regroupés −2,47.
+- **Garde** : refus nommé si les lignes ne redonnent pas le jour (1e-9) ou l'écart servi (1e-6 pp), et si une séance n'a pas de capital exposé (l'écart du jour ne se répartirait sur rien).
+- **Ajouté** : F46, l'affichage (servi, affiché nulle part).
+- **Suite** : F45 (alternance), puis le lot 20 ; relire `portfolio_performance` au MCP (v4) après déploiement.
+
 ## 2026-11-30 04:10 UTC — pilote local (Sonnet) : F44 close (`front#187`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:03 UTC. `front#187` fusionnée à 03:59 ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.

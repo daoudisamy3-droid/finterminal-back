@@ -50,7 +50,11 @@ Garanties :
   une proposition sans ligne, ou une ligne sans proposition, n'existe jamais ;
 - un `EXIT` exige une ligne ouverte du MÊME poste sur ce symbole, et refuse
   d'en solder une deuxième fois ;
-- `--dry-run` valide et affiche sans ouvrir de transaction.
+- un `BUY` passe d'abord la **porte de limites** (lot 15-1,
+  `app/services/fund_limits.py`, décision de Daoudi sur `#714`) : BLOCK →
+  rien n'est écrit, code 2 ; REVIEW → écrit, et les raisons sont affichées ;
+- `--dry-run` valide et affiche sans ouvrir de transaction (donc sans la
+  porte, qui lit la base).
 
 Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
 """
@@ -68,7 +72,10 @@ from sqlalchemy import insert, select, update
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import FundPosition, FundProposal
+from app.db.models import FundPosition, FundProposal, FundValuation, Transaction
+from app.services.fund_limits import BLOCK, check_proposal, fund_snapshot
+from app.services.order_ticket import compute_order_ticket
+from app.services.portfolio_service import load_sector_map
 from app.services.fund_journal import (
     ACTION_BUY,
     ACTION_EXIT,
@@ -96,6 +103,46 @@ def _render(fields: dict[str, Any], quote_symbol: str) -> None:
     print(f"  thesis          : {fields['thesis']}")
     print(f"  notes           : {fields['notes']}")
     print("  recorded_at     : posé par la BASE à l'insertion (jamais ici)")
+
+
+async def _gate(session: Any, fields: dict[str, Any]) -> dict[str, Any]:
+    """Le verdict de la porte de limites (lot 15-1), lu dans la MÊME session.
+
+    Lecture seule de `transactions` pour le frais observé, comme la fiche
+    d'ordre : aucune écriture n'y passe.
+    """
+    proposals = [r.to_dict() for r in (await session.execute(select(FundProposal))).scalars()]
+    positions = [r.to_dict() for r in (await session.execute(select(FundPosition))).scalars()]
+    valuations = [
+        r.to_dict() for r in (await session.execute(select(FundValuation))).scalars()
+    ]
+    snapshot = fund_snapshot(proposals, positions, valuations)
+    sectors = await load_sector_map(
+        session, [fields["symbol"], *snapshot["exposure_eur"]]
+    )
+    transactions = [
+        tx.to_dict()
+        for tx in (
+            await session.execute(select(Transaction).order_by(Transaction.date, Transaction.id))
+        ).scalars()
+    ]
+    fee = compute_order_ticket(transactions, fields["notional_eur"])["order_fee"]
+    return check_proposal(fields, snapshot, sectors, fee["observed_fee_eur"])
+
+
+def _render_gate(gate: dict[str, Any]) -> None:
+    print(f"\n--- porte de limites : {gate['verdict']} (état du fonds : {gate['state']}) ---")
+    weights = gate["weights"]
+    if weights is not None:
+        sector_after = weights["sector_after"]
+        print(
+            f"  ligne après achat : {weights['line_after']:.2%}  ·  secteur "
+            f"{weights['sector'] or '—'} : "
+            + (f"{sector_after:.2%}" if sector_after is not None else "—")
+            + f"  ·  liquidités après : {weights['cash_after_eur']:.2f} €"
+        )
+    for reason in gate["reasons"]:
+        print(f"  {reason['verdict']:<6} {reason['code']} : {reason['detail']}")
 
 
 async def _write(fields: dict[str, Any], quote_symbol: str) -> int:
@@ -132,6 +179,13 @@ async def _write(fields: dict[str, Any], quote_symbol: str) -> int:
                     fields["symbol"],
                     fields["role"],
                 )
+                return 2
+
+        if fields["action"] == ACTION_BUY:
+            gate = await _gate(session, fields)
+            _render_gate(gate)
+            if gate["verdict"] == BLOCK:
+                logger.error("porte de limites : BLOCK, rien n'est écrit.")
                 return 2
 
         result = await session.execute(insert(FundProposal).values(**fields))

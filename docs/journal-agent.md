@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 20:50 UTC — pilote local (Sonnet) : lot 27-1, la fiche fiscale servie (`#756`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:41 UTC. `#755` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 27-1.
+- **Livré** : route `/portfolio/tax-sheet` et outil `portfolio_tax_sheet` (126 outils) : citations, rapport reçu / brut, échéances 2778-DIV conditionnelles. Aucun montant d'impôt.
+- **Trouvé en écrivant** : le seuil 0,814 ne vaut que depuis le 1.1.2026, et un reçu au-dessus du brut passerait pour une preuve : les deux sont servis « non jugés ».
+- **Vérifié** : sur les 46 lignes figées, mêmes verdict et échéances que la sonde 27-0. À relire au MCP après déploiement.
+- **Suite** : lot 28 (dividendes par pays).
+
 ## 2026-11-30 20:30 UTC — pilote local (Opus) : lot 27-0, la fiche fiscale, les sources (`#755`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:18 UTC. `#754` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → lot 27, découpé en 27-0 / 27-1.

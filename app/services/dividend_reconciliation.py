@@ -169,17 +169,18 @@ DETACHMENT_STATUS_VALUES: dict[str, str] = {
 PAID_WITHIN_DAYS = 41
 
 
-def unrecorded_payments(
+def reconcile_by_isin(
     txs: list[dict[str, Any]],
     dividend_plan: dict[str, list[tuple[date, float]] | None],
     *,
     as_of: date,
     splits: dict[str, list[tuple[date, float]]] | None = None,
-) -> dict[str, Any]:
-    """Les dividendes sûrement versés et jamais saisis, tout le carnet.
+) -> list[dict[str, Any]]:
+    """Le rapprochement de tout le carnet, une entrée par ISIN.
 
     Rapproché par ISIN et non par ticker : Aixtron vit sous `AIXA` et `AIXA.DE`,
     et un dividende saisi sous l'un répond au détachement de l'autre.
+    `result` vaut `None` quand la source n'a répondu pour aucun des tickers.
     """
     rows = [
         t
@@ -192,15 +193,21 @@ def unrecorded_payments(
         key = tx.get("isin") or isin_of.get(tx["ticker"]) or tx["ticker"]
         groups.setdefault(key, []).append(tx)
 
-    missing: list[dict[str, Any]] = []
-    awaiting: list[dict[str, Any]] = []
-    unavailable: list[dict[str, Any]] = []
+    out: list[dict[str, Any]] = []
     for group in groups.values():
         tickers = sorted({t["ticker"] for t in group})
         isin = next((isin_of[t] for t in tickers if t in isin_of), None)
         answered = [t for t in tickers if dividend_plan.get(t) is not None]
+        entry: dict[str, Any] = {
+            "tickers": tickers,
+            "isin": isin,
+            "ticker": None,
+            "currency": None,
+            "transactions": group,
+            "result": None,
+        }
+        out.append(entry)
         if not answered:
-            unavailable.append({"tickers": tickers, "isin": isin})
             continue
         ticker = next((t for t in answered if dividend_plan[t]), answered[0])
         currencies = {
@@ -208,12 +215,36 @@ def unrecorded_payments(
             for t in group
             if str(t.get("transaction_type", "")).upper() != "DIVIDEND"
         }
-        result = reconcile_ticker(
+        entry["ticker"] = ticker
+        # Celle des ordres de la ligne ; deux devises = on ne choisit pas.
+        entry["currency"] = (
+            next(iter(currencies)) if len(currencies) == 1 else None
+        )
+        entry["result"] = reconcile_ticker(
             group,
             dividend_plan[ticker],
             as_of=as_of,
             splits=(splits or {}).get(ticker),
         )
+    return out
+
+
+def unrecorded_payments(
+    txs: list[dict[str, Any]],
+    dividend_plan: dict[str, list[tuple[date, float]] | None],
+    *,
+    as_of: date,
+    splits: dict[str, list[tuple[date, float]]] | None = None,
+) -> dict[str, Any]:
+    """Les dividendes sûrement versés et jamais saisis, tout le carnet."""
+    missing: list[dict[str, Any]] = []
+    awaiting: list[dict[str, Any]] = []
+    unavailable: list[dict[str, Any]] = []
+    for group in reconcile_by_isin(txs, dividend_plan, as_of=as_of, splits=splits):
+        isin, ticker, result = group["isin"], group["ticker"], group["result"]
+        if result is None:
+            unavailable.append({"tickers": group["tickers"], "isin": isin})
+            continue
         for row in result["detachments"]:
             if row["status"] == DETACHMENT_MATCHED:
                 continue
@@ -228,8 +259,7 @@ def unrecorded_payments(
                 "amount_per_share": row["amount_per_share"],
                 "quantity_held": row["quantity_held"],
                 "gross_expected": row["gross_due_native"],
-                # Celle des ordres de la ligne ; deux devises = on ne choisit pas.
-                "currency": next(iter(currencies)) if len(currencies) == 1 else None,
+                "currency": group["currency"],
             }
             (missing if as_of > paid_by else awaiting).append(line)
 

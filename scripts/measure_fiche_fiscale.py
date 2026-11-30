@@ -44,6 +44,14 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
 
+# La fiche vit dans l application depuis 27-1 : une seule transcription.
+from app.services.tax_sheet import (
+    INCOME_TAX_RATE,
+    NO_FRENCH_LEVY_ABOVE,
+    SHEET,
+    SOCIAL_RATE,
+    next_month_15,
+)
 from scripts.measure_contrat_transactions import EXPECTED_ROWS, SERVED, dividends
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,116 +64,6 @@ DEPOSITED = {
     "impots-brochure-ir-2026-nouveautes.pdf": "cd6fd98ea4ff2eb0a0089f61bbdae1d12611e8d623eacb514e7b9105b4d96f84",
 }
 
-INCOME_TAX_RATE = 0.128  # brochure IR 2026, folio 121 et tableau 1 folio 122
-SOCIAL_RATE = 0.186  # Service-Public F2329 ; CSG 10,6 % depuis le 1.1.2026
-NO_FRENCH_LEVY_ABOVE = round(1 - SOCIAL_RATE, 3)
-
-# La fiche : ce que la loi demande, et ce qui le tranche. `status` vaut
-# `established` (une source publiée le dit) ou `to_verify` (aucune ne le dit,
-# ou le fait dépend d'une donnée que FinTerminal n'a pas).
-SHEET: tuple[dict[str, Any], ...] = (
-    {
-        "item": "pfu_rate",
-        "value": 0.314,
-        "parts": {"income_tax": INCOME_TAX_RATE, "social": SOCIAL_RATE},
-        "status": "established",
-        "source": "service-public-prelevements-sociaux-2026-11-30.md ; impots-brochure-ir-2026-rcm.md page 4",
-        "note": "12,8 % d'impôt + 18,6 % de prélèvements sociaux, dividendes encaissés depuis le 1.1.2026",
-    },
-    {
-        "item": "social_rate_from",
-        "value": "2026-01-01",
-        "status": "established",
-        "source": "impots-brochure-ir-2026-nouveautes.md page 1",
-        "note": "CSG 9,2 % -> 10,6 % pour les produits de placement",
-    },
-    {
-        "item": "option_bareme",
-        "value": "case 2OP de la 2042",
-        "status": "established",
-        "source": "impots-brochure-ir-2026-rcm.md page 4",
-        "note": "option globale ; la fiche ne la conseille pas",
-    },
-    {
-        "item": "dispense_threshold",
-        "value": {"single": 50000, "joint": 75000},
-        "status": "established",
-        "source": "impots-brochure-ir-2026-rcm.md page 1 ; bofip-2778-div-2026-11-30.md § 260",
-        "note": "revenu fiscal de référence de l'avant-dernière année",
-    },
-    {
-        "item": "dispense_deadline",
-        "value": "30 novembre de l'année précédant le paiement",
-        "status": "established",
-        "source": "impots-brochure-ir-2026-rcm.md page 1",
-        "note": "attestation remise au payeur ; ne couvre pas les prélèvements sociaux",
-    },
-    {
-        "item": "form_2778_div_deadline",
-        "value": "15 du mois qui suit le paiement",
-        "status": "established",
-        "source": "bofip-2778-div-2026-11-30.md § 10 et § 290",
-        "note": "due par le contribuable si le payeur est hors de France et non mandaté",
-    },
-    {
-        "item": "form_3916_fine",
-        "value": {"per_account": 1500, "non_cooperative_state": 10000},
-        "status": "established",
-        "source": "bofip-comptes-etranger-3916-2026-11-30.md § 2 (BOI-CF-INF-20-10-50 § 10)",
-        "note": "par compte et par année",
-    },
-    {
-        "item": "form_3916_with",
-        "value": "jointe à la 2042",
-        "status": "established",
-        "source": "bofip-comptes-etranger-3916-2026-11-30.md § 200",
-        "note": "une déclaration par compte, même non utilisé depuis 2019",
-    },
-    {
-        "item": "payer_established_in_france",
-        "value": None,
-        "status": "to_verify",
-        "source": "bofip-2778-div-2026-11-30.md § 60",
-        "note": "établi en France si succursale française ET compte-titres géré par elle ; "
-        "se lit sur le contrat d'ouverture ou un relevé XTB (entité, adresse)",
-    },
-    {
-        "item": "account_abroad_3916",
-        "value": None,
-        "status": "to_verify",
-        "source": "bofip-comptes-etranger-3916-2026-11-30.md § 120",
-        "note": "aucun paragraphe ne traite la succursale ; même pièce que ci-dessus",
-    },
-    {
-        "item": "ifu_2561_ter",
-        "value": None,
-        "status": "to_verify",
-        "source": "impots-brochure-ir-2026-rcm.md page 1",
-        "note": "délivré par un payeur établi en France ; sinon la 2047 et la 2778-DIV",
-    },
-    {
-        "item": "household_rfr_vs_threshold",
-        "value": None,
-        "status": "to_verify",
-        "source": "bofip-2778-div-2026-11-30.md § 260",
-        "note": "le revenu fiscal de référence n'est pas dans FinTerminal",
-    },
-    {
-        "item": "social_levies_below_threshold_foreign_payer",
-        "value": None,
-        "status": "to_verify",
-        "source": "bofip-2778-div-2026-11-30.md (silence)",
-        "note": "comment se paient les 18,6 % sous le seuil quand le payeur est étranger",
-    },
-    {
-        "item": "form_2042_2027_deadline",
-        "value": None,
-        "status": "to_verify",
-        "source": None,
-        "note": "calendrier de la campagne 2027 non publié au 2026-11-30",
-    },
-)
-
 
 def check_deposited(sources: Path = SOURCES) -> list[str]:
     """Noms des documents déposés absents ou dont l'empreinte a changé."""
@@ -175,12 +73,6 @@ def check_deposited(sources: Path = SOURCES) -> list[str]:
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             bad.append(name)
     return bad
-
-
-def next_month_15(paid: date) -> date:
-    if paid.month == 12:
-        return date(paid.year + 1, 1, 15)
-    return date(paid.year, paid.month + 1, 15)
 
 
 def french_levy(lines: list[Mapping[str, Any]]) -> dict[str, Any]:

@@ -37,6 +37,7 @@ from app.services import mirr
 from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.dividend_reconciliation import unrecorded_payments
+from app.services.tax_sheet import tax_sheet
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import SECURITY_TYPES, compute_positions
 from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
@@ -1707,6 +1708,16 @@ async def get_unrecorded_dividends(
     par action), donc ici et pas dans `/health`. Lignes soldées comprises : un
     dividende détaché avant la vente reste dû. 200 toujours.
     """
+    transactions, splits, plan = await _dividend_inputs(request, db)
+    return unrecorded_payments(
+        transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
+    )
+
+
+async def _dividend_inputs(
+    request: Request, db: AsyncSession
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    """Tout le carnet, les splits et les détachements de ses titres."""
     result = await db.execute(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
@@ -1720,7 +1731,20 @@ async def get_unrecorded_dividends(
     splits, plan = await asyncio.gather(
         load_split_map(yfinance, tickers), load_dividend_map(yfinance, tickers)
     )
-    return unrecorded_payments(
+    return transactions, splits, plan
+
+
+@router.get("/tax-sheet")
+async def get_tax_sheet(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Fiche fiscale du compte et échéancier 2778-DIV (lot 27-1).
+
+    `docs/phase0/fiche-fiscale.md` §5. Des citations et des dates, aucun montant
+    d'impôt. 200 toujours.
+    """
+    transactions, splits, plan = await _dividend_inputs(request, db)
+    return tax_sheet(
         transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
     )
 

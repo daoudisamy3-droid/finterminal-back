@@ -194,6 +194,35 @@ def chain_hash(prev_hash: str, table_name: str, row_json: str) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def first_broken_link(links: Iterable[tuple]) -> dict | None:
+    """Le premier maillon rompu de la chaîne, ou `None`. Pur, testé sans base.
+
+    `links` : (id, table, row_id, row_json, prev_hash, hash), dans l'ordre des
+    `id`. Les trous de numérotation ne comptent pas (une transaction annulée
+    consomme un numéro) : seul le chaînage des empreintes fait foi.
+
+    - `prev_hash_mismatch` : le maillon ne suit pas le précédent — un maillon
+      a été retiré, ajouté ou réécrit avant lui ;
+    - `unknown_table` : le trigger n'écrit que les registres chaînés ;
+    - `hash_mismatch` : son contenu n'a plus l'empreinte inscrite.
+
+    Ne voit PAS le retrait des derniers maillons : rien ne les suit.
+    """
+    previous = GENESIS_HASH
+    for link_id, table, row_id, row_json, prev_hash, digest in links:
+        if prev_hash != previous:
+            reason = "prev_hash_mismatch"
+        elif table not in CHAINED_TABLES:
+            reason = "unknown_table"
+        elif chain_hash(prev_hash, table, row_json) != digest:
+            reason = "hash_mismatch"
+        else:
+            previous = digest
+            continue
+        return {"link_id": link_id, "table": table, "row_id": row_id, "reason": reason}
+    return None
+
+
 def check_state(
     *,
     server_version_num: int,

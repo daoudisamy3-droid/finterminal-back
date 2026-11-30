@@ -39,6 +39,7 @@ from app.db.models import (
 )
 from app.services import audit_trail as at
 from scripts.audit_trail_ddl import read_state
+from scripts.audit_trail_verify import SNAPSHOT_SQL, read_and_verify
 from tests.db_guard import make_engine
 
 SCHEMA = "audit_trail_test"
@@ -324,6 +325,107 @@ def test_fund_position_ses_quatre_updates_passent_une_reecriture_non(engine):
         engine, update(FundPosition).where(where).values(symbol="EOG"), "audit_write_once"
     )
     _refused(engine, FundPosition.__table__.delete().where(where))
+
+
+def _verified_after(eng, *statements: str) -> dict:
+    """Le vérificateur (16-1c) après des écritures, le tout ANNULÉ ensuite."""
+
+    async def _go():
+        async with eng.connect() as conn:
+            trans = await conn.begin()
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            for statement in statements:
+                await conn.execute(text(statement))
+            facts = await read_and_verify(conn)
+            await trans.rollback()
+            return facts
+
+    return run(_go())
+
+
+def _forced(table: str, statement: str) -> tuple[str, str, str]:
+    """Ce que ferait quelqu'un qui a les droits : couper les triggers, écrire, les remettre."""
+    return (
+        f"ALTER TABLE {table} DISABLE TRIGGER USER",
+        statement,
+        f"ALTER TABLE {table} ENABLE TRIGGER USER",
+    )
+
+
+def test_le_verificateur_trouve_la_chaine_intacte_dans_un_autre_fuseau(engine):
+    run(_seed_one(engine))
+    facts = _verified_after(engine, "SET LOCAL TIME ZONE 'Asia/Tokyo'")
+    assert facts["state"] == "ok"
+    assert facts["links"] > 0
+    assert facts["first_break"] is None and facts["unchained"] == []
+
+
+@pytest.mark.parametrize(
+    ("statement", "table", "reason"),
+    [
+        ("UPDATE {t} SET thesis = 'réécrite' WHERE id = {id}", "fund_proposal", "row_differs"),
+        ("DELETE FROM {t} WHERE id = {id}", "committee_risk", "row_missing"),
+    ],
+)
+def test_le_verificateur_nomme_la_ligne_touchee(engine, statement, table, reason):
+    async def _seed():
+        async with engine.begin() as conn:
+            if table == "fund_proposal":
+                return await _new_proposal(conn, "TTAN")
+            return (
+                await conn.execute(
+                    insert(CommitteeRisk)
+                    .values(
+                        symbol="TTAN",
+                        label="Dilution",
+                        label_key="dilution",
+                        comparator="nfkc_casefold_espaces",
+                    )
+                    .returning(CommitteeRisk.id)
+                )
+            ).scalar_one()
+
+    row_id = run(_seed())
+    facts = _verified_after(engine, *_forced(table, statement.format(t=table, id=row_id)))
+    broken = facts["first_break"]
+    assert (broken["table"], broken["row_id"], broken["reason"]) == (table, row_id, reason)
+
+
+def test_le_verificateur_voit_un_maillon_recrit(engine):
+    run(_seed_one(engine))
+    facts = _verified_after(
+        engine,
+        *_forced(
+            "audit_chain",
+            "UPDATE audit_chain SET row_json = '{}' "
+            "WHERE id = (SELECT max(id) FROM audit_chain)",
+        ),
+    )
+    assert facts["first_break"]["reason"] == "hash_mismatch"
+
+
+def test_le_verificateur_voit_une_ligne_entree_triggers_coupes(engine):
+    facts = _verified_after(
+        engine,
+        *_forced(
+            "committee_risk",
+            "INSERT INTO committee_risk (symbol, label, label_key, comparator) "
+            "VALUES ('NUE', 'Acier', 'acier', 'nfkc_casefold_espaces')",
+        ),
+    )
+    assert facts["first_break"] is None
+    assert [table for table, _ in facts["unchained"]] == ["committee_risk"]
+
+
+def test_le_verificateur_lit_dans_une_transaction_en_lecture_seule(engine):
+    async def _go():
+        async with engine.connect() as conn:
+            await conn.execute(text(SNAPSHOT_SQL))
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            return await read_and_verify(conn)
+
+    facts = run(_go())
+    assert facts["state"] == "ok" and facts["first_break"] is None
 
 
 def test_une_valorisation_du_soir_est_chainee(engine):

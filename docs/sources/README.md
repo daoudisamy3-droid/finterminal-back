@@ -41,6 +41,9 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 | `bofip-2778-div-2026-11-30.md` (page web, empreinte citée) | BOFiP BOI-RPPM-RCM-30-20-50 | lot 27, l'échéance du 15 et ce qui fait un payeur « établi en France » |
 | `bofip-comptes-etranger-3916-2026-11-30.md` (pages web, empreintes citées) | BOFiP BOI-CF-CPF-30-20 et BOI-CF-INF-20-10-50 | lot 27, la 3916 et son amende |
 | `service-public-prelevements-sociaux-2026-11-30.md` (page web, empreinte citée) | Service-Public F2329, vérifiée le 30/06/2026 | lot 27, 18,6 % de prélèvements sociaux, PFU à 31,4 % |
+| `impots-notice-2047-2026.pdf` | impots.gouv.fr, notice 2047-NOT « Revenus 2025 » (n° 50545#28) | lot 28, la table des taux par pays, exprimés sur le NET (`impots-notice-2047-2026.md`) |
+| `impots-formulaire-2047-2026.pdf` | impots.gouv.fr, formulaire 2047 « Revenus 2025 » (cerfa 11226*28) | lot 28, les lignes 202 à 208 : crédit = min(net × taux, impôt étranger) (`impots-formulaire-2047-2026.md`) |
+| `impots-brochure-ir-2026-etranger.pdf` | impots.gouv.fr, brochure IR 2026, revenus encaissés à l'étranger (folios 365-368) | lot 28, 8VL / 8PL et la conversion au cours du jour de l'encaissement (`impots-brochure-ir-2026-etranger.md`) |
 
 ## Ce qui manque encore, et pourquoi
 

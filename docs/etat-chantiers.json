@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 03:20 UTC",
-      "reveil_precedent": "Le pont de performance servi avec ta performance : cours, dividendes, change et frais (lot 18-1, #727).",
-      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 19 (la contribution de chaque ligne à l'écart avec l'indice).",
+      "mis_a_jour": "2026-11-30 03:55 UTC",
+      "reveil_precedent": "La contribution de chaque ligne à ton avance sur l'indice, mesurée (lot 19-0, #728).",
+      "reveil_prochain": "La ligne front F44 (afficher le pont de ta performance), puis le lot 19-1.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 333 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 371 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 334 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 374 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -93,7 +93,9 @@
     { "ref": "18-0", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette — la mesure", "etat": "LIVRÉ", "pr": "#726", "note": "Tes 31,0 % de performance se décomposent en 35,0 points de cours, +1,3 de dividendes, +7,0 de change et −12,3 de frais (14 € sur 14 ordres). Au taux officiel de la BCE, la performance serait 0,34 point plus basse." },
     { "ref": "18-1", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette — servi avec la performance", "etat": "LIVRÉ", "pr": "#727", "note": "La performance servie porte maintenant son pont : cours 35,0 points, dividendes +1,3, change +7,0 (ligne par ligne), frais −12,3, et la marge de chaque marche selon l'ordre. Rien à l'écran tant que la page Portefeuille ne l'affiche pas." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "LIVRÉ", "pr": "#726, #727", "note": "Découpée le 2026-11-30 en 18-0 (mesure), 18-1 (servi)." },
-    { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
+    { "ref": "19-0", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — la mesure", "etat": "LIVRÉ", "pr": "#728", "note": "Ton portefeuille fait +18,8 points de mieux que l'indice halal mondial depuis mars. TTAN (+11,8) et TMDX (+10,2) font l'écart ; VOXR (−5,8) et RIO (−3,4) le réduisent. Selon la méthode de calcul, la part d'AIXTRON bouge d'un point : elle sera montrée." },
+    { "ref": "19-1", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice — servie avec la performance", "etat": "PRÊT", "pr": "—", "note": "La contribution de chaque ligne servie avec la performance, et ce que le choix de méthode change." },
+    { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 19-0 (mesure), 19-1 (servi)." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
     { "ref": "22", "type": "lot", "titre": "Équipe : des garde-fous sur les opérations saisies", "etat": "PRÊT", "pr": "—", "note": "Doublons et incohérences refusés à la saisie." },
@@ -168,6 +170,7 @@
     { "ref": "F21", "type": "lot", "titre": "Front — correctif : le panier de la taille lit les noms v2 (D15)", "etat": "LIVRÉ", "pr": "front#83", "note": "Fusionnée le 2026-11-16 à 12:12 UTC : le panier lit les noms v2 et garde le repli v1. L'ordre prévu n'a pas été tenu : #278 a fusionné à 11:56, seize minutes avant, donc le panier a pu manquer en production entre les deux déploiements. Payload v2 relu au MCP à 12:20 UTC." },
     { "ref": "F22", "type": "lot", "titre": "Front — onglet Séances : les places ajoutées depuis F13 et leurs mentions", "etat": "LIVRÉ", "pr": "front#120", "note": "Fusionnée le 2026-11-21 à 06:39 UTC. Marchés › Séances affiche les neuf places servies (Francfort, Sydney, Hong Kong, Paris en plus des cinq de F13), pause de Hong Kong comprise ; « places sans état » ne garde que Séoul. opening_note (Sydney) et closing_note (Paris) rendues mot pour mot, null ailleurs. Fixture régénérée par la vraie route, recoupée au MCP ; build 0, 68 check:* à 0 (check:markets-sessions 51 → 67), smoke 22/22. Page : /markets." },
     { "ref": "F23", "type": "lot", "titre": "Front — contribution de chaque ligne au risque (remplace la frontière efficiente)", "etat": "LIVRÉ", "pr": "front#73", "note": "Clos sans code le 2026-11-23 : la carte est à l'écran depuis le 2026-10-10 (Portefeuille › Risque). Payload portfolio_risk v9 relu au MCP, champs lus tous présents ; check:risk-contribution 0 (219 vérifications)." },
+    { "ref": "F44", "type": "lot", "titre": "Front — d'où vient la performance : cours, dividendes, change, frais", "etat": "PRÊT", "pr": "—", "note": "Afficher sur la page Portefeuille le pont de ta performance (cours, dividendes, change, frais), déjà calculé par le serveur." },
     { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
     { "ref": "R2", "type": "lot", "titre": "Trimestriel et TTM américains (faits 10-Q + TTMCalculator)", "etat": "LIVRÉ", "pr": "front#147", "note": "Découpée le 2026-11-23 en R2-0 / R2-0b / R2-1 / R2-2 / R2-3. Option B tranchée par Daoudi sur #408 (10-Q officiels en témoin de Yahoo). Toutes les sous-lignes livrées : le lot se clôt (relevé du 2026-11-24)." },
@@ -489,6 +492,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 03:55 UTC", "etape": "Pilote local (Opus) : lot 19-0, la contribution de chaque ligne à l'écart avec l'indice mesurée", "resultat": "Lot 19 découpé en deux. Depuis mars, ton portefeuille fait +18,8 points de mieux que l'indice halal mondial : TTAN +11,8 et TMDX +10,2 font l'écart, VOXR −5,8 et RIO −3,4 le réduisent. Le calcul ferme exactement ; la part d'AIXTRON bouge d'un point selon la méthode, ce sera montré. Le pont du lot 18 est vérifié en ligne ; son affichage devient la ligne front F44.", "suite": "La ligne front F44, puis le lot 19-1." },
     { "date": "2026-11-30 03:20 UTC", "etape": "Pilote local (Opus) : lot 18-1, le pont de performance servi", "resultat": "Ta performance servie dit maintenant d'où elle vient : 35,0 points de cours, +1,3 de dividendes, +7,0 de change (ligne par ligne) et −12,3 de frais, avec la marge de chaque marche selon l'ordre, et le même calcul au taux officiel de la BCE à côté. Rien à l'écran pour l'instant.", "suite": "Une ligne front si une est prête, sinon le lot 19." },
     { "date": "2026-11-30 02:50 UTC", "etape": "Pilote local (Opus) : lot 18-0, le pont de performance mesuré", "resultat": "Lot 18 découpé en deux. Tes 31,0 % de performance se décomposent en 35,0 points de cours, +1,3 de dividendes, +7,0 de change et −12,3 de frais : les frais d'environ 1 € par ordre pèsent plus que le change. Au taux officiel de la BCE, 0,34 point de moins.", "suite": "Une ligne front si une est prête, sinon le lot 18-1." },
     { "date": "2026-11-30 02:20 UTC", "etape": "Pilote local (Opus) : lot 17-1, le contrôle après coup de la perte maximale servi", "resultat": "Le risque du portefeuille dit maintenant combien de fois sa perte maximale à 95 % aurait été dépassée sur l'historique : 15 fois en dollars, 16 en euros, pour 14,5 attendues, feu vert ; et ce que ce test est capable de voir.", "suite": "Une ligne front si une est prête, sinon le lot 18." },

@@ -1,0 +1,18 @@
+{
+ "read_at": "2026-11-30T03:11:31Z",
+ "source": "MCP FinTerminal : portfolio_performance (benchmark et twr). Ordres, dividendes, clôtures et change : le gel 18-0 (pont-performance-served.json, pont-performance-series.json), même as_of.",
+ "served": {
+  "as_of": "2026-11-29",
+  "first_session": "2026-03-03",
+  "last_session": "2026-11-27",
+  "sessions": 193,
+  "twr_cumulative_pct": 31.007408836420836,
+  "benchmark": {
+   "symbol": "ISDW.L",
+   "currency": "USD",
+   "reference_close_date": "2026-03-02",
+   "carried_forward_sessions": 4,
+   "twr_cumulative_pct": 12.233546935385275
+  }
+ }
+}

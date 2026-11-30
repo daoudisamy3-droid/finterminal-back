@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 03:55 UTC — pilote local (Opus) : lot 19-0, la contribution à l'écart avec ISDW mesurée (`#728`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:09 UTC. `#727` fusionnée, **payload vérifié au MCP à 03:11** (`bridge` v3, 31,0074 fermé). Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : lot 19.
+- **Découpé** : 19 en 19-0 (mesure) et 19-1 (servi). Protocole `62d3b5f` poussé avant la lecture.
+- **Mesuré** : ISDW figé redonne l'indice servi à 7,1e-6 pp ; écart +18,77 pp ; lignes = jour à 3,7e-16 ; Carino ferme à 2,1e-14. TTAN +11,81, TMDX +10,25, VOXR −5,84, RIO −3,39.
+- **C4 tombe** : Carino − Menchero jusqu'à 1,01 pp (AIXA), sur 188 séances et non un jour : l'écart des deux liens se sert avec chaque ligne.
+- **Ajouté** : F44, l'affichage du pont du lot 18 (servi, affiché nulle part).
+- **Suite** : F44 (alternance), puis 19-1.
+
 ## 2026-11-30 03:20 UTC — pilote local (Opus) : lot 18-1, le pont de performance servi (`#727`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:37 UTC. `#726` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 18-1.

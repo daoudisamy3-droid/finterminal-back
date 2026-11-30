@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 09:55 UTC — pilote local (Opus) : lot 22-1b, un ticker = un ISIN (`#740`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:33 UTC. Aucune PR ouverte (back, front) ; `#736` sans réponse. Dernière ligne livrée : 22-1 (back), aucune ligne `F…` `PRÊT` → 22-1b.
+- **Tranché** pour 22-1b et 22-2 : contrainte d'exclusion `EXCLUDE USING gist` plutôt que trigger (exacte en concurrence, lue dans `pg_constraint` par le script de 22-1). Phase 0 §6.
+- **Mesuré** : SQLite ignore la contrainte (`ddl_if`), table créée sans erreur ; `btree_gist` et la contrainte exercées sur le Postgres 16 de la CI (4 tests neufs). Production non mesurable d'ici : le script lit `pg_available_extensions`.
+- **Reste à Daoudi** : `python -m scripts.transactions_contract_ddl`, coller le DDL (18 contraintes si 22-1 n'est pas passé), relancer → 0.
+- **Suite** : 22-3 (aucune ligne front prête).
+
 ## 2026-11-30 08:45 UTC — pilote local (Opus) : lot 22-1, les garde-fous dans la base (`#739`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:13 UTC. Aucune PR ouverte (back, front) ; `#736` sans réponse. Dernière ligne livrée : F48 (front), donc 22-1.

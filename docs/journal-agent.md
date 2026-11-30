@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 01:40 UTC — pilote local (Opus) : lot 16-2a, la dérogation demandée et approuvée (`#722`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:55 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 16-2.
+- **Découpé** : 16-2 en 16-2a (demande et approbation) et 16-2b (la porte de limites qui consomme une dérogation approuvée).
+- **Livré** : deux registres en ajout seul et chaînés (38 triggers), CHECK de `#716` dans la base, `request_override` et `approve_override` ; 24 h sur l'horloge de la base pour une demande de Samy, reconfirmation retapée toujours.
+- **Choix nommés** : deux tables plutôt qu'une ligne complétée (un UPDATE serait refusé et hors chaîne) ; la reconfirmation n'est jamais pré-remplie ; le script ne sait pas qui le lance.
+- **Non vérifié sur le poste** : les tests Postgres (CHECK, triggers) ; la CI tranche. **Reste à Daoudi** : `audit_trail_ddl` à relancer après déploiement.
+- **Suite** : 16-2b, puis 17.
+
 ## 2026-11-30 00:50 UTC — pilote local (Sonnet) : lot 16-1c, le vérificateur de chaîne (`#721`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:38 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.

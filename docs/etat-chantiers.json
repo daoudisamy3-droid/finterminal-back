@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 00:50 UTC",
-      "reveil_precedent": "Contrôle de la piste d'audit du fonds (lot 16-1c, #721).",
-      "reveil_prochain": "Lot 16-2 (la dérogation, avec tes règles de #716).",
+      "mis_a_jour": "2026-11-30 01:40 UTC",
+      "reveil_precedent": "La dérogation demandée puis approuvée par toi seul (lot 16-2a, #722).",
+      "reveil_prochain": "Lot 16-2b (la porte de limites tient compte d'une dérogation approuvée).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 325 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 365 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 326 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 367 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -84,7 +84,9 @@
     { "ref": "16-1b", "type": "lot", "titre": "Équipe : une piste d'audit — registres verrouillés et chaîne de contrôle", "etat": "LIVRÉ", "pr": "#719", "note": "Les registres du fonds refusent toute retouche ou effacement, et chaque ligne est scellée par une empreinte liée à la précédente. Reste à toi : lancer une fois python -m scripts.audit_trail_ddl et coller ce qu'il rend." },
     { "ref": "16-1c", "type": "lot", "titre": "Équipe : une piste d'audit — vérifier la chaîne", "etat": "LIVRÉ", "pr": "#721", "note": "Une relecture dit si le journal du fonds a été retouché et désigne la première ligne touchée. À lancer à la main après l'activation du verrou." },
     { "ref": "16-1", "type": "lot", "titre": "Équipe : une piste d'audit — registres verrouillés, chaîne de contrôle, historique halal", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 16-1a, 16-1b, 16-1c." },
-    { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "PRÊT", "pr": "—", "note": "Ta réponse sur #716 appliquée : une dérogation ne lève qu'un refus de limite, l'agent demande sans jamais approuver, 24 h de réflexion pour une demande de toi." },
+    { "ref": "16-2a", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation : demande et approbation", "etat": "LIVRÉ", "pr": "#722", "note": "Une dérogation se demande (agent ou toi) et ne s'approuve que par toi, en retapant le symbole et le montant ; 24 h d'attente si c'est toi qui demandes. Demande et approbation scellées dans le journal du fonds. Commande du verrou à relancer après déploiement." },
+    { "ref": "16-2b", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation consommée par la porte de limites", "etat": "PRÊT", "pr": "—", "note": "Un achat bloqué par une limite de ligne ou de secteur passe avec une dérogation approuvée, dans son montant et avant son expiration. Le manque de liquidités reste bloquant." },
+    { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 16-2a, 16-2b." },
     { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "PRÊT", "pr": "—", "note": "On saura si la perte maximale annoncée a tenu dans la réalité." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
@@ -483,6 +485,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 01:40 UTC", "etape": "Pilote local (Opus) : lot 16-2a, la dérogation demandée et approuvée", "resultat": "Lot 16-2 découpé en deux. Une dérogation à une limite du fonds fictif se demande avec un symbole, un montant maximal, une raison et une date de fin ; seul toi l'approuves, en retapant symbole et montant, et après 24 h si la demande vient de toi. Tout est scellé dans le journal du fonds.", "suite": "Lot 16-2b : la porte de limites tient compte d'une dérogation approuvée." },
     { "date": "2026-11-30 00:50 UTC", "etape": "Pilote local (Sonnet) : lot 16-1c, vérifier la chaîne d'audit", "resultat": "FinTerminal sait dire si le journal du fonds a été retouché, effacé ou complété en douce, et désigne la première ligne touchée. Limite : l'effacement des toutes dernières lignes ne se voit qu'en notant l'empreinte affichée.", "suite": "Lot 16-2, la dérogation." },
     { "date": "2026-11-30 00:45 UTC", "etape": "Pilote local (Opus) : lot 15-1, la porte de limites du fonds fictif", "resultat": "Tes deux réponses (#714, #716) appliquées. Chaque idée d'achat est vérifiée avant d'entrer au fonds fictif : 20 % par ligne, 40 % par secteur, frais compris, liquidités suffisantes. Une ligne qui a trop monté n'est plus achetée, jamais vendue de force.", "suite": "Lot 16-1c, puis 16-2." },
     { "date": "2026-11-29 23:50 UTC", "etape": "Pilote local (Opus) : lot 16-1b, registres verrouillés et chaîne d'empreintes", "resultat": "Neuf registres du fonds et la chaîne refusent retouche et effacement ; la ligne du livre ne change plus une fois posée ; chaque insertion est scellée par Postgres. Commande à passer à la main par Daoudi après déploiement.", "suite": "Lot 16-1c (vérifier la chaîne), ou 15-1 / 16-2 si une réponse arrive." },

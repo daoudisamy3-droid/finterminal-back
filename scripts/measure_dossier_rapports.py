@@ -130,6 +130,11 @@ async def _measure_one(name: str, body: Any) -> dict[str, Any]:
     recomputed = client_recompute(text)
     row["journal_sha256_visible"] = journal_sha in text
     row["status"] = "match" if recomputed == journal_sha else "mismatch"
+    # Témoin : une réécriture « presque » juste (séparateurs par défaut de
+    # `json.dumps`) doit échouer, sinon C1 ne prouverait rien.
+    witness = json.dumps(json.loads(text)["body"], ensure_ascii=False).encode("utf-8")
+    row["witness_differs"] = _sha(witness) != journal_sha
+    row["has_non_ascii"] = any(b > 127 for b in served.content)
     return row
 
 
@@ -174,6 +179,8 @@ def main() -> int:
         "envelope_keys_seen": [list(e) for e in envelopes],
         "journal_sha256_visible_in_client_text": sum(r["journal_sha256_visible"] for r in measured),
         "served_bytes_max_measured": max(r["bytes"] for r in measured),
+        "witness_default_separators_differs": sum(r["witness_differs"] for r in measured),
+        "bodies_with_non_ascii": sum(r["has_non_ascii"] for r in measured),
         "C1_all_recomputed": len(measured) > 0 and len(matches) == len(measured),
         "sources_sha256": DEPOSITED,
     }

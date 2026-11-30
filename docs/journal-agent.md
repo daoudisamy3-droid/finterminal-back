@@ -1,5 +1,29 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 17:36 UTC — pilote local (Sonnet) : facturation réglée, `#746` relancée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:36 UTC. Daoudi a répondu sur `#747` (« je viens de payer », 17:33) → ticket fermé.
+- **Relancée** la CI de `#746` par ce commit. Aucune étape neuve : 23-1 (seule suite `PRÊT` avant 24) part de `main` une fois `#746` fusionnée.
+- **Suite** : 23-1 (table, triggers, CI Postgres : plusieurs modules, à prendre en Opus). Aucune ligne `F…` ni dette `PRÊT`.
+
+## 2026-11-30 14:50 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation, `#747`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48 UTC. `#746` ouverte, `#747` sans réponse.
+- **Relancée** la CI de `#746` à 14:47 UTC (17e essai) : mise en file puis échec en moins de 10 s, annotation de facturation relue. Rien de fusionné, aucune étape neuve (rien ne s'empile sur `#746`).
+- **Suite** : Daoudi règle Settings › Billing & plans et répond « réglé » sur `#747` ; relancer, puis `#746`, puis 23-1.
+- **Réveil de 15:21 UTC** : même état (`#747` sans réponse) ; CI de `#746` relancée une fois, refusée à 15:21:19 pour facturation. Rien d'autre.
+- **Réveil de 16:39 UTC** : même état (`#747` sans réponse, pas de `PAUSE`, verrou libre) ; CI de `#746` relancée à 16:39:40, échec en 3 s (annotation de facturation lue sur le run de 16:07). Rien d'autre.
+- **Réveil de 17:02 UTC** : même état (`#747` sans réponse, pas de `PAUSE`, verrou libre) ; annotation de facturation relue sur le run de 16:40 ; CI de `#746` relancée par ce commit. Rien d'autre.
+
+## 2026-11-30 11:40 UTC — pilote local (Opus) : lot 23-0, le journal des appels MCP mesuré (`#746`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:12 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 22-3a (back) ; aucune ligne `F…` `PRÊT` → lot 23.
+- **Découpé** : 23-0 (mesure), 23-1 (table et écriture, `PRÊT`).
+- **Mesuré** sur les sessions Claude Code du poste (borne basse, claude.ai n'y laisse rien) : 2 058 appels sur 21 jours actifs, médiane 37 par jour, pic 476 ; réponse servie médiane 6 461 o, max 194 066 ; zlib ×4,79 ; 0 `\u0000`. Un an : 38 Mo compressé au rythme médian, 494 Mo au pic chaque jour.
+- **Tranché** : empreinte sur les octets servis ; corps en `text` et non `jsonb` (clés réordonnées = empreinte invérifiable) — écart au texte du lot, nommé ; ajout seul SANS la chaîne (`audit_chain_append` doublerait le stockage et sérialiserait chaque appel).
+- **Ordre de lecture** : un comptage brut lu avant le protocole, dit dans la Phase 0 ; aucune décision n'est un seuil sur ces nombres.
+- **Suite** : 23-1.
+
 ## 2026-11-30 11:30 UTC — pilote local (Opus) : lot 22-3a, brut et retenue d'un dividende (`#745`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:53 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : F49 (front) → back : 22-3 (aucune dette ouverte `PRÊT`).

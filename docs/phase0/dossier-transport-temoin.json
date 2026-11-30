@@ -1,0 +1,8 @@
+{
+  "tool": "goal_simulator",
+  "arguments": {"solve": "fv", "annual_rate_pct": 0, "months": 12, "monthly_contribution": 100, "present_value": 1000},
+  "route_params": {"solve": "fv", "annual_rate_pct": 0.0, "present_value": 1000.0, "timing": "end", "months": 12, "monthly_contribution": 100.0},
+  "received_at": "2026-11-30T22:40Z",
+  "received_by": "connecteur claude.ai FinTerminal, session du pilote local",
+  "text": "{\"http_status\":200,\"body\":{\"source\":\"computed\",\"data\":{\"solve\":\"fv\",\"inputs\":{\"annual_rate_pct\":0,\"present_value_eur\":1000,\"monthly_contribution_eur\":100,\"target_value_eur\":null,\"months\":12,\"timing\":\"end\"},\"result\":{\"convention\":\"effective\",\"monthly_rate_pct\":0,\"future_value_eur\":2200,\"total_paid_in_eur\":2200,\"growth_eur\":0},\"witness\":{\"convention\":\"exceljet\",\"monthly_rate_pct\":0,\"future_value_eur\":2200,\"gap_eur\":0,\"gap_pct\":0},\"conventions\":{\"effective\":\"taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1\",\"exceljet\":\"taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin\"},\"not_included\":[\"impôt\",\"frais\",\"inflation\"],\"hypothesis\":\"le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé\",\"shape_version\":1}}}"
+}

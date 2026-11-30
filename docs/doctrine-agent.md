@@ -314,6 +314,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   du communiqué contient « outlook »). Toute règle heuristique sur du texte se
   remesure sur un panel choisi par une règle (portefeuille, watchlist, premier
   pair de `ticker_peers`), y compris celles qu'on ne réécrit pas.
+- **Le texte d'un outil MCP reçu par le client n'est pas celui du serveur** —
+  mesuré le 2026-11-30 à 24-1 : le connecteur claude.ai relit et réécrit
+  chaque réponse à la manière de JavaScript (compact, `2200.0` → `2200`,
+  clés entières en tête ; 0 `N.0` sur 339 401 décimaux reçus). Une empreinte
+  ou une taille d'octets prise côté client ne vaut donc rien pour le serveur :
+  comparer des valeurs, ou la forme canonique RFC 8785
+  (`app/services/canonical_json.py`).
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

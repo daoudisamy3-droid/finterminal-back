@@ -1,0 +1,151 @@
+{
+  "station": {
+    "transcripts": 1373,
+    "responses": {
+      "inline": 2936,
+      "file": 185,
+      "file_missing": 1,
+      "non_json": 30
+    },
+    "shapes": {
+      "compact": 3121,
+      "indented": 0
+    },
+    "tool_prefixes": {
+      "mcp__claude_ai_": 3121
+    },
+    "literals": {
+      "decimals": 339401,
+      "decimals_dot0": 0,
+      "ints": 481377,
+      "ints_over_2_53": 0,
+      "intkey_objects": 228,
+      "intkey_objects_ascending_first": 228
+    }
+  },
+  "witness": {
+    "tool": "goal_simulator",
+    "served_bytes": 801,
+    "received_bytes": 806,
+    "same_values": true,
+    "rule_24_0_matches_journal": false,
+    "canonical_matches": true,
+    "C4_simulation_equals_received_text": true
+  },
+  "panel": {
+    "panel_rule": "chaque docs/phase0/*.json, sauf les sorties des sondes du lot 24",
+    "panel_size": 293,
+    "measured": 267,
+    "excluded": [
+      {
+        "file": "alfred-revisions-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "chaines-bulk-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "communiques-6k-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "communiques-6k-sujet-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "etats-presentes-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "etats-presentes-devise-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "etats-presentes-faits-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "etats-presentes-faits-neuf-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "fama-french-expositions-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "fomc-documents-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "garch-persistance-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "indicateurs-techniques-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "journal-mcp-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "portwatch-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "prime-de-terme-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "resultats-guidance-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "resultats-guidance-coupe-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "resultats-guidance-regles-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "sections-10k-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "segments-croises-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "segments-revenus-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "soma-gel.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "trimestriels-10q-apparies-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "ventes-doublees-mesure.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "volatilite-horaire-brut.json",
+        "reason": "above_payload_limit"
+      },
+      {
+        "file": "volumes-hors-bourse-brut.json",
+        "reason": "above_payload_limit"
+      }
+    ],
+    "rule_24_0_matches_journal": 131,
+    "rule_24_0_misses": 136,
+    "canonical_matches": 267,
+    "canonical_misses": [],
+    "C3_canonical_all": true
+  }
+}

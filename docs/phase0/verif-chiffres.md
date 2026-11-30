@@ -185,3 +185,53 @@ dans tout le dossier — la voie pour rendre une preuve aux petits chiffres.
 
 **25-2** (le rappel) n'est pas touché par cette mesure : il compare des corps
 (empreinte canonique d'abord), pas des chiffres écrits.
+
+## 7. 25-1 — le vérificateur livré (2026-12-01)
+
+```
+python -m scripts.verify_report_figures <rapport.md> --dossier <dossier.json> [--calculs <calculs.json>]
+```
+
+Écrit `<rapport>.tampon.md` et `.tampon.json` à côté du rapport. Codes : 0
+aucun écart, 1 au moins un, 2 fichier illisible, 3 dossier sans aucun corps.
+Extraction, aplatissement et rapprochement sont **importés de la sonde**, aucune
+variante ajoutée (ni « points », ni milliers, ni corps cité seul).
+
+Quatre issues : `rappele` (≥ 4 significatifs), `sans_preuve` (moins de 4),
+`calcul`, `ecart`. Dans le tampon, les rappelés comprennent les sans-preuve et
+les calculs ; N = rappelés + écarts.
+
+**Le calcul nommé** — ce que 24-2 doit demander au rédacteur :
+
+```json
+[{"nom": "ecart au plus haut", "operation": "ecart", "termes": [112.58, 77.29], "resultat": 35.29},
+ {"nom": "part sous le plus haut", "operation": "quotient",
+  "termes": [{"calcul": "ecart au plus haut"}, 112.58], "resultat": 0.3135}]
+```
+
+`somme`, `ecart`, `produit`, `quotient`. Chaque terme est au dossier **à
+l'identique** (ou reprend un calcul précédent), le résultat déclaré est
+recalculé à une demi-unité de sa dernière décimale ; sinon le calcul est refusé,
+nommé, et ne couvre rien.
+
+**Défaut de la sonde corrigé** (trouvé en la relisant pour 25-1) : le motif
+« référence » mangeait les fourchettes. « 3,75-4 % » masquait « 75-4 » et
+rendait **« 3 »** ; « 55-60 $ » disparaissait. Trois vecteurs ajoutés à la porte
+C1. Sonde rejouée avant/après sur le même panel : A 1 144 → 1 145 chiffres
+(68,1 % → 68,0 %), B 1 712 → 1 714, C inchangée, témoin inchangé (trois
+significatifs 10,17 % → 10,14 %) : aucune décision du §6 ne bouge.
+`verif-chiffres.json` garde la lecture du §5.
+
+**Essai réel** (session du pilote, 2 appels `ticker_quote`) : 9 chiffres, 8
+rappelés dont 2 sans preuve, 1 écart — le chiffre inventé exprès, et lui seul ;
+une part calculée en deux pas reconnue.
+
+Limites :
+
+- un **nombre écrit dans un texte** du corps (titre d'actualité, extrait d'un
+  dépôt) n'est pas lu : il sort en écart ;
+- un **numéro de liste** (« 1. ») est compté comme un chiffre ;
+- la borne basse d'une fourchette perd son unité (« 3,75-4 % » : « 3,75 » sans
+  `%`), donc pas de variante `pourcent` pour elle ;
+- un petit entier est presque toujours au dossier : un calcul sur « 2 » ou
+  « 100 » est peu contraint.

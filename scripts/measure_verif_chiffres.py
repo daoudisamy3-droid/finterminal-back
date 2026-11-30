@@ -50,7 +50,9 @@ EXCLUSIONS: list[tuple[str, re.Pattern[str]]] = [
         r"(?:[a-z]*#\d+\b)"
         r"|(?:\b(?:lots?|PR|ticket|étape|feuille)\s+\d+(?:[-–]\d+)*[a-z]?\b)"
         r"|(?:\b[A-Z]{1,2}\d+(?:-\w+)*\b)"
-        r"|(?:\b\d+-\d+[a-z]?(?:-\d+)*\b)",
+        # Ni une fourchette : sans ces deux gardes, « 3,75-4 % » masquait « 75-4 »
+        # et rendait « 3 » ; « 55-60 $ » disparaissait (25-1).
+        r"|(?:(?<![\d,.])\b\d+-\d+[a-z]?(?:-\d+)*\b(?![,.]\d|[    ]?[%€$]))",
         re.IGNORECASE,
     )),
     ("ordinal", re.compile(r"\b\d+(?:ᵉʳ|ᵉ|er|ère|e|ème|eme)\b")),
@@ -104,6 +106,8 @@ def extract_numbers(text: str) -> tuple[list[dict[str, Any]], Counter]:
         if m.group("sign") in ("−", "-"):
             value = -value
         numbers.append({
+            # Le masquage garde les longueurs : la position vaut dans le texte d'origine (25-1).
+            "start": m.start(),
             "token": m.group(0).strip(),
             "value": value,
             "decimals": len(dec),

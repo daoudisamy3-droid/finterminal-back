@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 10:35 UTC — pilote local (Sonnet) : lot 22-2b-1, le ticker d'un ISIN à la saisie (`#743`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:43 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → 22-2b-1.
+- **Livré** : route `/portfolio/isin/{isin}` (ticker des saisies, propositions de l'univers non choisies) ; à la saisie, ticker complété ou 422. 17 tests sur SQLite.
+- **Tranché** : sous deux tickers, l'un des deux passe ; une ligne dont ni ticker ni ISIN ne bougent n'est pas rejugée.
+- **Non mesuré** : temps de la route en production (`universe.isin` non indexée, DDL optionnel dans la PR). Pas d'outil MCP.
+- **Suite** : F49 (front), une fois `#743` fusionnée et déployée.
+
 ## 2026-11-30 10:05 UTC — pilote local (Opus) : lot 22-2b-0, un ISIN dit-il son ticker ? (`#742`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:24 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 22-2 (back) ; aucune ligne `F…` `PRÊT` → 22-2b.

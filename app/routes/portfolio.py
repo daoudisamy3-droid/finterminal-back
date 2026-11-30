@@ -32,6 +32,7 @@ from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services import dca_projection
 from app.services import dividend_calendar
+from app.services import isin_ticker
 from app.services import mirr
 from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
@@ -477,7 +478,10 @@ class TransactionIn(BaseModel):
                 object.__setattr__(self, "ticker", CASH_TICKER)
             return self
 
-        if self.ticker is None:
+        # À la saisie, un ISIN seul est admis : la route le complète depuis les
+        # lignes déjà saisies, ou refuse (`_ticker_from_isin`). Une
+        # restauration, elle, ne déduit rien.
+        if self.ticker is None and (self._REPLAYS_HISTORY or self.isin is None):
             raise ValueError(f"{self.transaction_type} exige un ticker")
 
         if self.transaction_type in ("BUY", "SELL"):
@@ -663,6 +667,63 @@ async def _refused_by_the_base(db: AsyncSession) -> AsyncIterator[None]:
         ) from e
 
 
+async def _ticker_from_isin(
+    payload: TransactionIn, db: AsyncSession, exclude_id: int | None = None
+) -> TransactionIn:
+    """Le ticker qu'impose l'ISIN déjà saisi — complété, ou refusé en 422.
+
+    Vaut avant le DDL du lot 22-2 : sous deux tickers, l'un des deux passe et
+    rien n'est complété.
+    """
+    if payload.isin is None or payload.transaction_type in CASH_MOVEMENTS:
+        return payload
+    known = await isin_ticker.entered_tickers(db, payload.isin, exclude_id)
+    named = " et ".join(f"« {ticker} »" for ticker in known)
+    if payload.ticker is None:
+        if len(known) == 1:
+            return payload.model_copy(update={"ticker": known[0]})
+        raise HTTPException(
+            422,
+            f"{payload.transaction_type} exige un ticker : l'ISIN {payload.isin} "
+            + (f"est saisi sous {named}." if known else "n'a encore jamais été saisi."),
+        )
+    if known and payload.ticker not in known:
+        raise HTTPException(
+            422,
+            f"L'ISIN {payload.isin} est déjà saisi sous {named}, pas sous "
+            f"« {payload.ticker} ». Rien n'a été écrit.",
+        )
+    return payload
+
+
+@router.get("/isin/{isin}")
+async def get_isin_ticker(
+    isin: str, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Le ticker déjà saisi sous cet ISIN, et les cotations proposées.
+
+    `ticker` ne vient QUE des opérations saisies (`source: transactions`) ;
+    jamais saisi ou saisi sous deux tickers, il vaut `null` avec sa raison.
+    `proposals` ne choisit rien. **422** sur un ISIN de clé fausse.
+    """
+    code = isin.strip().upper()
+    if not is_valid_isin(code):
+        raise HTTPException(422, f"ISIN invalide (clé de contrôle) : {isin!r}")
+    known = await isin_ticker.entered_tickers(db, code)
+    ticker = known[0] if len(known) == 1 else None
+    return {
+        "isin": code,
+        "ticker": ticker,
+        "source": "transactions" if ticker else None,
+        "ticker_unavailable_reason": (
+            None if ticker else "several_tickers" if known else "never_entered"
+        ),
+        "entered_tickers": known,
+        "proposals": await isin_ticker.universe_proposals(db, code),
+        "proposals_note": isin_ticker.PROPOSALS_NOTE,
+    }
+
+
 @router.post("/transactions")
 async def create_transaction(
     payload: TransactionIn,
@@ -673,9 +734,12 @@ async def create_transaction(
 
     **422** sur un corps invalide — type inconnu, devise non gérée, quantité
     négative, ISIN de clé fausse, date hors bornes, `net_cash_flow` absent ou
-    incohérent sur un ordre. **503** quand le change ne se résout pas :
-    fournir `fx_rate_to_eur` permet alors de passer outre.
+    incohérent sur un ordre, ticker étranger à celui sous lequel l'ISIN est déjà
+    saisi. `ticker` peut être omis quand l'ISIN est connu : il est complété.
+    **503** quand le change ne se résout pas : fournir `fx_rate_to_eur` permet
+    alors de passer outre.
     """
+    payload = await _ticker_from_isin(payload, db)
     tx = Transaction(**await _resolved_fields(payload, fx))
     db.add(tx)
     async with _refused_by_the_base(db):
@@ -852,6 +916,11 @@ async def update_transaction(
     tx = await db.get(Transaction, tx_id)
     if tx is None:
         raise HTTPException(404, f"Transaction {tx_id} introuvable")
+
+    # Une ligne dont ni le ticker ni l'ISIN ne bougent n'est pas rejugée : une
+    # note doit rester modifiable sur une ligne saisie avant la règle.
+    if (payload.ticker, payload.isin) != (tx.ticker, tx.isin):
+        payload = await _ticker_from_isin(payload, db, exclude_id=tx_id)
 
     # Le change est résolu AVANT la première écriture sur l'objet : un 503 en
     # cours de mise à jour laisserait sinon la ligne à moitié modifiée.

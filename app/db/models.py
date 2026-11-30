@@ -262,9 +262,10 @@ class Universe(Base):
     # **PAS INDEXÉE, et c'est délibéré.** Son unique lecteur
     # (`ExclusionIngestService._universe_index`) balaie la table entière pour
     # bâtir son index en mémoire : un index Postgres ne lui servirait à rien et
-    # coûterait 94 772 entrées à chaque upsert trimestriel. Aucune route ne
-    # filtre par ISIN. Le jour où l'une le fera, l'index se créera à la main,
-    # exactement comme l'index trigram de `name` que le screener attend.
+    # coûterait 94 772 entrées à chaque upsert trimestriel. Une seule route
+    # filtre par ISIN (lot 22-2b-1, `/portfolio/isin/{isin}`, appelée à la
+    # saisie) : si elle traîne, l'index se crée à la main, exactement comme
+    # l'index trigram de `name` que le screener attend.
     isin = Column(String, nullable=True)
 
     def to_dict(self) -> dict:

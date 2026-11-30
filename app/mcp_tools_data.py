@@ -1017,6 +1017,36 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dividends/unrecorded")
 
     @server.tool()
+    async def portfolio_tax_sheet() -> dict[str, Any]:
+        """Fiche fiscale du compte-titres (France) et échéancier 2778-DIV.
+
+        Objet métier nu. LECTURE SEULE. La fiche CITE des textes publiés : elle
+        ne choisit ni l'option au barème ni la dispense, et ne calcule AUCUN
+        montant d'impôt — ne pas en calculer un à partir d'elle. Pas un conseil
+        fiscal.
+
+        `items` : une règle par ligne avec `value`, `status` et `source`
+        (fichier et page ou paragraphe, lus le `sources_read_on`).
+        `to_verify` = aucune source ne le tranche : `value` est null, le dire
+        tel quel, ne pas le supposer.
+
+        `french_levy` : MESURE du rapport reçu / brut attendu de chaque
+        dividende saisi. Au-dessus de `threshold`, aucun prélèvement français
+        n'a été opéré. Ce n'est PAS une conclusion juridique sur le courtier.
+        `proves_no_french_levy: false` ne prouve pas le contraire (la retenue
+        étrangère suffit) ; null = non jugé, voir `reason`.
+
+        `schedule_2778_div` : le 15 du mois qui suit chaque paiement saisi,
+        CONDITIONNEL aux points `conditional_on`, tous deux non vérifiés : ne
+        jamais l'annoncer comme dû ni comme manqué. Report de week-end ou jour
+        férié non traité. `due_on: null` = dividende non saisi
+        (`dividend_not_entered`) ou pas encore en retard
+        (`payment_not_late_yet`). `unavailable` : lignes dont la source n'a pas
+        répondu. 200 toujours.
+        """
+        return await relay_get("/api/v1/portfolio/tax-sheet")
+
+    @server.tool()
     async def watchlist_calendar() -> dict[str, Any]:
         """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
 

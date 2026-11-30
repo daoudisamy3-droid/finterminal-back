@@ -19,7 +19,7 @@ from typing import Any
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import CheckConstraint, UniqueConstraint, create_engine, insert
+from sqlalchemy import CheckConstraint, UniqueConstraint, create_engine, insert, text
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.exc import IntegrityError
@@ -341,11 +341,17 @@ def test_une_autre_erreur_d_integrite_reste_ce_qu_elle_est():
 # ---------------------------------------------------------------------------
 
 
+_DIVIDEND_GUARDS = {*contract.DIVIDEND_COLUMN_NAMES, *contract.DIVIDEND_CHECK_NAMES}
+_ALL_POSED = set(contract.GUARD_ORDER)
+
+
 def _state(**over: Any) -> tuple[str, list[str], list[str]]:
+    """Les faits d'une base où les colonnes de 22-3 sont posées, sauf mention."""
     facts: dict[str, Any] = {
         "server_version_num": 160004,
         "table_exists": True,
         "present": set(),
+        "columns_present": set(contract.DIVIDEND_COLUMN_NAMES),
         "violations": {},
         "duplicates": [],
         "extension_available": True,
@@ -357,14 +363,20 @@ def _state(**over: Any) -> tuple[str, list[str], list[str]]:
 
 
 def test_base_nue_les_dix_neuf_contraintes_sont_rendues():
-    """Dix-sept au lot 22-1, l'exclusion de 22-1b, puis celle de 22-2."""
-    state, _, to_add = _state()
+    """Dix-sept au lot 22-1, l'exclusion de 22-1b, puis celle de 22-2.
+
+    Lot 22-3a : une base nue reçoit en plus les deux colonnes du brut et de la
+    retenue, puis leurs six règles, APRÈS les dix-neuf — 27 ordres en tout.
+    """
+    state, _, to_add = _state(columns_present=set())
     assert state == "ddl"
-    assert to_add == list(contract.CONSTRAINT_NAMES)
+    assert to_add == list(contract.GUARD_ORDER)
     assert len(contract.CONSTRAINT_NAMES) == 19
+    assert len(contract.GUARD_ORDER) == 27
     ddl = contract.required_ddl(to_add)
     assert ddl.startswith("BEGIN;") and ddl.endswith("COMMIT;")
-    assert ddl.count("ADD CONSTRAINT") == 19
+    assert ddl.count("ADD CONSTRAINT") == 25
+    assert ddl.count("ADD COLUMN") == 2
     assert "UNIQUE NULLS NOT DISTINCT (date, transaction_type" in ddl
     # L'extension précède les deux exclusions, une seule fois, dans la même transaction.
     lines = ddl.splitlines()
@@ -387,24 +399,26 @@ def test_un_ticker_a_deux_isin_bloque_tout_et_est_nomme(capsys):
 
 
 def test_sans_btree_gist_l_exclusion_est_nommee_non_posable_et_le_reste_rendu():
-    state, reasons, to_add = _state(extension_available=False)
+    present = set(contract.DIVIDEND_CHECK_NAMES)
+    state, reasons, to_add = _state(extension_available=False, present=present)
     assert state == "ddl"
     assert not set(contract.EXCLUDE_NAMES) & set(to_add) and len(to_add) == 17
     assert "EXTENSION" not in contract.required_ddl(to_add)
     assert sum("btree_gist" in r and "non posable" in r for r in reasons) == 2
-    present = set(contract.CONSTRAINT_NAMES) - set(contract.EXCLUDE_NAMES)
+    present = _ALL_POSED - set(contract.EXCLUDE_NAMES)
     state, _, _ = _state(extension_available=False, present=present)
     assert state == "refused"
 
 
 def test_tout_pose_sort_en_0(capsys):
-    state, reasons, to_add = _state(present=set(contract.CONSTRAINT_NAMES))
+    state, reasons, to_add = _state(present=_ALL_POSED)
     assert (state, reasons, to_add) == ("ok", [], [])
     assert report(state, reasons, to_add) == 0
+    assert "25 contraintes et 2 colonnes" in capsys.readouterr().out
 
 
 def test_seules_les_contraintes_absentes_sont_rendues():
-    present = set(contract.CONSTRAINT_NAMES) - {"ck_transactions_type_connu"}
+    present = _ALL_POSED - {"ck_transactions_type_connu"}
     state, _, to_add = _state(present=present)
     assert (state, to_add) == ("ddl", ["ck_transactions_type_connu"])
     assert contract.required_ddl(to_add).count("ADD CONSTRAINT") == 1
@@ -425,11 +439,13 @@ def test_un_doublon_bloque_tout_et_est_nomme():
 
 
 def test_sous_postgres_15_l_unique_est_nomme_non_posable_et_les_check_rendus():
-    state, reasons, to_add = _state(server_version_num=140010)
+    state, reasons, to_add = _state(
+        server_version_num=140010, present=set(contract.DIVIDEND_CHECK_NAMES)
+    )
     assert state == "ddl"
     assert contract.UNIQUE_NAME not in to_add and len(to_add) == 18
     assert any("non posable" in r for r in reasons)
-    present = set(contract.CONSTRAINT_NAMES) - {contract.UNIQUE_NAME}
+    present = _ALL_POSED - {contract.UNIQUE_NAME}
     state, _, _ = _state(server_version_num=140010, present=present)
     assert state == "refused"
 
@@ -437,3 +453,121 @@ def test_sous_postgres_15_l_unique_est_nomme_non_posable_et_les_check_rendus():
 def test_table_absente_refusee():
     state, reasons, _ = _state(table_exists=False)
     assert state == "refused" and "n'existe pas" in reasons[0]
+
+
+# ---------------------------------------------------------------------------
+# Lot 22-3a : le brut et la retenue, deux colonnes rendues par le script
+# ---------------------------------------------------------------------------
+
+
+def test_le_modele_ne_declare_pas_encore_les_colonnes_du_brut():
+    """22-3a : les mapper avant le DDL casserait chaque lecture de la table.
+
+    `select(Transaction)` nomme toutes les colonnes mappées : tant que Daoudi
+    n'a pas passé l'`ADD COLUMN`, la production sortirait en « column does not
+    exist » sur tout le portefeuille. Elles entrent dans le modèle à 22-3b,
+    une fois le script sorti en 0.
+    """
+    columns = set(Transaction.__table__.columns.keys())
+    assert not columns & set(contract.DIVIDEND_COLUMN_NAMES)
+    checks = {c.name for c in Transaction.__table__.constraints}
+    assert not checks & set(contract.DIVIDEND_CHECK_NAMES)
+
+
+def test_les_colonnes_absentes_sont_rendues_avant_leurs_regles():
+    state, reasons, to_add = _state(present=set(contract.CONSTRAINT_NAMES), columns_present=set())
+    assert state == "ddl"
+    assert to_add == [*contract.DIVIDEND_COLUMN_NAMES, *contract.DIVIDEND_CHECK_NAMES]
+    assert "colonne dividend_gross_amount : absente" in reasons
+    lines = contract.required_ddl(to_add).splitlines()
+    assert lines[1:3] == [
+        "ALTER TABLE transactions ADD COLUMN dividend_gross_amount double precision;",
+        "ALTER TABLE transactions ADD COLUMN dividend_withholding_tax double precision;",
+    ]
+    assert len(lines) == 2 + 2 + 6
+
+
+def test_une_regle_du_brut_violee_bloque_tout_et_est_nommee(capsys):
+    name = contract.check_name("net_sous_brut")
+    state, reasons, to_add = _state(
+        present=set(contract.CONSTRAINT_NAMES), violations={name: [15]}
+    )
+    assert (state, to_add) == ("refused", [])
+    assert f"{name} : refusée par les lignes 15" in reasons
+    assert report(state, reasons, to_add) == 2
+    assert "ALTER TABLE" not in capsys.readouterr().out
+
+
+def test_les_regles_du_brut_sont_reconnues_dans_un_refus():
+    for name in contract.DIVIDEND_CHECK_NAMES:
+        message = f'new row for relation "transactions" violates check constraint "{name}"'
+        assert contract.violated_constraint(message) == name
+
+
+# Le dividende EOG de 22-0 §4 : 0,32 $ reçu pour 0,3866 $ brut et une retenue
+# US de 15 % (0,0580 $). Le reçu n'est PAS brut − retenue (0,3286 $) : le
+# centime est tronqué, et chez RIO des frais de dépositaire mangent 2,2 %.
+_EOG = {"transaction_type": "DIVIDEND", "dividend_amount": 0.32}
+
+
+def _dividend_guards_engine():
+    """Une table SQLite qui ne porte que les colonnes lues par les six règles."""
+    engine = create_engine("sqlite://")
+    checks = ", ".join(
+        f"CONSTRAINT {contract.check_name(n)} CHECK ({sql})" for n, sql in contract.DIVIDEND_CHECKS
+    )
+    with engine.begin() as conn:
+        conn.exec_driver_sql(
+            "CREATE TABLE transactions (transaction_type TEXT, dividend_amount REAL, "
+            f"dividend_gross_amount REAL, dividend_withholding_tax REAL, {checks})"
+        )
+    return engine
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {**_EOG, "dividend_gross_amount": None, "dividend_withholding_tax": None},
+        {**_EOG, "dividend_gross_amount": 0.3866, "dividend_withholding_tax": 0.058},
+        # RIO, ADR britannique : aucune retenue, et 0 est une mesure.
+        {"transaction_type": "DIVIDEND", "dividend_amount": 0.66,
+         "dividend_gross_amount": 0.6747, "dividend_withholding_tax": 0.0},
+        {"transaction_type": "BUY", "dividend_amount": None,
+         "dividend_gross_amount": None, "dividend_withholding_tax": None},
+    ],
+)
+def test_les_dividendes_mesures_passent_les_regles_du_brut(row):
+    engine = _dividend_guards_engine()
+    with engine.begin() as conn:
+        conn.execute(text(_INSERT), row)
+
+
+_INSERT = (
+    "INSERT INTO transactions VALUES (:transaction_type, :dividend_amount, "
+    ":dividend_gross_amount, :dividend_withholding_tax)"
+)
+
+
+@pytest.mark.parametrize(
+    ("change", "rule"),
+    [
+        ({"dividend_gross_amount": -0.1, "dividend_withholding_tax": 0.0}, "brut_positif"),
+        ({"dividend_gross_amount": 0.3866, "dividend_withholding_tax": -0.01}, "retenue_positive"),
+        ({"dividend_gross_amount": 0.3866, "dividend_withholding_tax": None},
+         "brut_et_retenue_ensemble"),
+        ({"dividend_gross_amount": None, "dividend_withholding_tax": 0.058},
+         "brut_et_retenue_ensemble"),
+        ({"transaction_type": "BUY", "dividend_amount": None,
+          "dividend_gross_amount": 1.0, "dividend_withholding_tax": 0.0},
+         "brut_reserve_au_dividende"),
+        ({"dividend_gross_amount": 0.3866, "dividend_withholding_tax": 0.5}, "retenue_sous_brut"),
+        # Brut et reçu intervertis : le reçu dépasserait le brut.
+        ({"dividend_gross_amount": 0.30, "dividend_withholding_tax": 0.045}, "net_sous_brut"),
+    ],
+)
+def test_une_saisie_du_brut_fautive_est_refusee_sous_le_nom_de_sa_regle(change, rule):
+    engine = _dividend_guards_engine()
+    with pytest.raises(IntegrityError) as excinfo:
+        with engine.begin() as conn:
+            conn.execute(text(_INSERT), {**_EOG, **change})
+    assert contract.violated_constraint(str(excinfo.value.orig)) == contract.check_name(rule)

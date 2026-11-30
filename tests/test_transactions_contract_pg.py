@@ -1,4 +1,4 @@
-"""Lots 22-1, 22-1b, 22-2 — les garde-fous de `transactions`, sur un VRAI Postgres.
+"""Lots 22-1, 22-1b, 22-2, 22-3a — les garde-fous de `transactions`, sur un VRAI Postgres.
 
 Réveillé par `TEST_DATABASE_URL` (le Postgres 16 jetable de la CI), skippé
 sans elle. On rejoue le chemin de la production dans un schéma jetable : une
@@ -84,7 +84,58 @@ async def _strip_guards(eng) -> None:
 
 
 def test_une_base_neuve_nait_avec_ses_dix_neuf_garde_fous(engine):
-    assert run(_state(engine)) == ("ok", [], [])
+    """Et SANS les colonnes de 22-3a, que le modèle ne mappe qu'à 22-3b."""
+    state, reasons, to_add = run(_state(engine))
+    assert state == "ddl"
+    assert to_add == [*contract.DIVIDEND_COLUMN_NAMES, *contract.DIVIDEND_CHECK_NAMES]
+    assert all(r.endswith(": absente") for r in reasons)
+
+
+async def _pass_ddl(eng, to_add: list[str]) -> None:
+    """Le DDL rendu, instruction par instruction, sans son BEGIN/COMMIT."""
+    async with eng.begin() as conn:
+        await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+        for statement in contract.required_ddl(to_add).splitlines()[1:-1]:
+            await conn.execute(text(statement))
+
+
+_EOG_DIVIDEND_SQL = (
+    "INSERT INTO transactions (id, date, transaction_type, ticker, currency, fees, "
+    "net_cash_flow, dividend_amount, dividend_gross_amount, dividend_withholding_tax) "
+    "VALUES (:id, '2026-07-31', 'DIVIDEND', 'EOG', 'USD', 0, 0.32, 0.32, :gross, :wht)"
+)
+
+
+def test_le_brut_et_la_retenue_passent_puis_une_saisie_fautive_est_refusee(engine):
+    """22-3a sur un vrai Postgres : colonnes et règles posées par le DDL rendu."""
+
+    states = []
+
+    async def _go():
+        await _pass_ddl(engine, (await _state(engine))[2])
+        async with engine.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            await conn.execute(text(_EOG_DIVIDEND_SQL), {"id": 900, "gross": 0.3866, "wht": 0.058})
+        states.append(await _state(engine))
+        async with engine.begin() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            await conn.execute(text(_EOG_DIVIDEND_SQL), {"id": 901, "gross": 0.30, "wht": 0.0})
+
+    with pytest.raises(IntegrityError) as excinfo:
+        run(_go())
+    # Le dividende EOG mesuré à 22-0 est entré, et le script sort en 0 après lui.
+    assert states == [("ok", [], [])]
+    assert contract.violated_constraint(str(excinfo.value.orig)) == contract.check_name(
+        "net_sous_brut"
+    )
+
+
+def test_les_colonnes_posees_la_base_sort_en_0(engine):
+    async def _go():
+        await _pass_ddl(engine, (await _state(engine))[2])
+        return await _state(engine)
+
+    assert run(_go()) == ("ok", [], [])
 
 
 def test_la_base_peuplee_nomme_aixa_puis_recoit_le_ddl_apres_le_renommage(engine):
@@ -104,12 +155,7 @@ def test_la_base_peuplee_nomme_aixa_puis_recoit_le_ddl_apres_le_renommage(engine
             await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
             renamed = (await conn.execute(text(AIXA_RENAME_SQL))).rowcount
         before = await _state(engine)
-        async with engine.begin() as conn:
-            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
-            # Le DDL rendu, instruction par instruction, sans son BEGIN/COMMIT :
-            # la transaction est celle du test.
-            for statement in contract.required_ddl(before[2]).splitlines()[1:-1]:
-                await conn.execute(text(statement))
+        await _pass_ddl(engine, before[2])
         return blocked, renamed, before, await _state(engine)
 
     blocked, renamed, before, after = run(_go())
@@ -121,7 +167,9 @@ def test_la_base_peuplee_nomme_aixa_puis_recoit_le_ddl_apres_le_renommage(engine
     # Seule l'exclusion de 22-2 bloquait : les dix-huit autres tenaient.
     assert [r for r in blocked[1] if not r.endswith(": absente")] == [aixtron]
     assert renamed == 4
-    assert before[0] == "ddl" and before[2] == list(contract.CONSTRAINT_NAMES)
+    # Les dix-neuf, les deux colonnes de 22-3a et leurs six règles : les 46
+    # lignes réelles n'en heurtent aucune (brut et retenue vides).
+    assert before[0] == "ddl" and before[2] == list(contract.GUARD_ORDER)
     assert after == ("ok", [], [])
 
 

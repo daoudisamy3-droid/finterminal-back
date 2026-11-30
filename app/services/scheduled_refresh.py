@@ -1082,6 +1082,12 @@ def decide(
 # ---------------------------------------------------------------------------
 
 
+# Les lignes de `freshness` qu'AUCUN job n'écrit : une personne les saisit
+# (lot 26-1). `manual` sans job, plutôt qu'`unmanaged` qui se lirait comme une
+# planification oubliée.
+_HAND_ENTERED_DATASETS = frozenset({"transactions_entry"})
+
+
 def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
     """Le bloc `schedule` d'une ligne de `freshness`.
 
@@ -1097,7 +1103,7 @@ def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
     job = job_for_dataset(dataset)
     if job is None:
         return {
-            "mode": "unmanaged",
+            "mode": "manual" if dataset in _HAND_ENTERED_DATASETS else "unmanaged",
             "job": None,
             "cron": None,
             "timezone": "UTC",

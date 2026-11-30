@@ -933,6 +933,12 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 #   servir un jour de bourse un cours vieux de cinq jours, c'est servir un faux
 #   chiffre plausible, exactement ce que le dépôt refuse ailleurs.
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
+    # La saisie à la main (lot 26-1), sur la date de la dernière OPÉRATION.
+    # Rejoué sur 187 jours (`docs/phase0/saisie-fraicheur.md` §2) : 21 est le
+    # plus petit seuil sous 10 % de fausses alertes. Avec `âge > seuil`, comme
+    # les autres lignes, l'alerte part au 22e jour : aucune fausse alerte sur
+    # les 18 jours à jour, 23 jours de retard non vus (21 au 21e jour).
+    "transactions_entry": 21,
     "universe": 100,
     "thirteenf_breadth": 165,
     "financial_metrics": 120,

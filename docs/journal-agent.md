@@ -6,6 +6,7 @@
 - **Relancée** la CI de `#746` à 14:47 UTC (17e essai) : mise en file puis échec en moins de 10 s, annotation de facturation relue. Rien de fusionné, aucune étape neuve (rien ne s'empile sur `#746`).
 - **Suite** : Daoudi règle Settings › Billing & plans et répond « réglé » sur `#747` ; relancer, puis `#746`, puis 23-1.
 - **Réveil de 15:21 UTC** : même état (`#747` sans réponse) ; CI de `#746` relancée une fois, refusée à 15:21:19 pour facturation. Rien d'autre.
+- **Réveil de 16:39 UTC** : même état (`#747` sans réponse, pas de `PAUSE`, verrou libre) ; CI de `#746` relancée à 16:39:40, échec en 3 s (annotation de facturation lue sur le run de 16:07). Rien d'autre.
 
 ## 2026-11-30 11:40 UTC — pilote local (Opus) : lot 23-0, le journal des appels MCP mesuré (`#746`)
 

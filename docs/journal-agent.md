@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 19:20 UTC — pilote local (Opus) : lot 26-2a, la trace du surveillant (`#752`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:00 UTC. `#751` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Dernière livrée : 26-1 (back), aucune ligne `F…` `PRÊT` → 26-2, découpée en 26-2a / 26-2b.
+- **Vérifié au MCP `health`** (19:05 UTC) : 26-1 est en ligne, `transactions_entry` à 82 j pour 21, `stale: true`.
+- **Livré** : `check_schedules` écrit sa ligne `watchdog` à chaque passage (`ok` + code 0/1 + décompte ; `failed` en 3) ; `/health` sert un bloc `watchdog` à part de `freshness` (dedans, il se jugerait avant d'avoir écrit). Aucune table, aucun DDL.
+- **Trouvé en relisant** : deux `asyncio.run` successifs sur le moteur asyncpg auraient fait échouer l'écriture EN SILENCE (elle ne change pas le code) ; lecture et écriture passent dans une seule boucle.
+- **Suite** : relire au MCP le passage du 01/12 06:00 (bloc `watchdog`, `expected_run_observed: true`), puis 26-2b.
+
 ## 2026-11-30 18:48 UTC — pilote local (Sonnet) : lot 26-1, la saisie dans `/health` (`#751`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:41 UTC. `#750` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse (24 et 25 restent bloqués). Aucune ligne `F…` `PRÊT` → 26-1.

@@ -990,6 +990,37 @@ NOT_SCHEDULED: dict[str, str] = {
 }
 
 
+# Le surveillant lui-même (lot 26-2a, `docs/phase0/saisie-fraicheur.md` §3).
+# HORS de `JOBS`, délibérément : il ne rebâtit aucun jeu, n'a ni table datée ni
+# seuil, et `check_schedules` le jugerait avant d'avoir écrit sa propre ligne —
+# donc « passage manqué » sur lui-même, chaque matin. Il est déclaré ici pour
+# que son heure attendue se calcule comme celle des autres, et servie par
+# `/health` dans un bloc à part. Mesuré le 2026-11-30 : son service sort en 1
+# chaque matin depuis au moins le 25/11, et rien de ce que FinTerminal sert ne
+# dit quand il a tourné — son rouge ne distinguait plus « il a parlé » de « il
+# est mort ».
+WATCHDOG = Job(
+    name="watchdog",
+    dataset="watchdog",
+    steps=(("scripts.check_schedules",),),
+    min_interval_days=1,
+    where="railway",
+    cron="0 6 * * *",
+    # Le jour où il commence à ÉCRIRE sa ligne, pas celui de son service
+    # (2026-09) : avant, aucune trace n'existe, et un passage attendu ce
+    # jour-là n'est pas jugé.
+    declared_on=date(2026, 11, 30),
+    # Il ne prend aucun verrou ; la clé est réservée pour qu'aucun job futur ne
+    # la reprenne.
+    lock_key=_LOCK_BASE + 19,
+    purpose=(
+        "Le surveillant : lit le bloc `freshness` de `/health` et sort en 1 "
+        "sur un passage manqué ou un jeu périmé. Il écrit sa propre ligne "
+        "dans `scheduler_runs`, qu'il ait trouvé quelque chose ou non."
+    ),
+)
+
+
 def job_for_dataset(dataset: str) -> Job | None:
     """Le job qui alimente ce jeu, ou `None` s'il est alimenté à la main."""
     for job in JOBS.values():
@@ -1120,6 +1151,11 @@ def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
             "last_expected_run_at": None,
             "manual_interval_days": job.min_interval_days,
         }
+    return scheduled_view(job, now)
+
+
+def scheduled_view(job: Job, now: datetime) -> dict[str, object]:
+    """Le bloc d'un job planifié : son cron, et ses heures attendues."""
     assert job.cron is not None  # garanti par `scheduled`
     previous = previous_run_at_or_before(job.cron, now)
     upcoming = next_run_after(job.cron, now)

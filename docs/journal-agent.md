@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-30 09:40 UTC — pilote local (Opus) : lot 22-2, un ISIN = un ticker (`#PR22_2`)
+## 2026-11-30 09:40 UTC — pilote local (Opus) : lot 22-2, un ISIN = un ticker (`#741`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:05 UTC. Aucune PR ouverte (back, front). `#736` **répondu** par Daoudi à 08:38 (option 1) : le chantier redevient prioritaire, devant l'alternance.
 - **Livré** : `ex_transactions_un_ticker_par_isin` (forme de 22-1b, colonnes inversées), 409 nommé à la saisie ; le script nomme `DE000A0WMPJ6`, lignes 7, 8, 9, 15, 30, et ne rend aucun DDL tant que le renommage n'est pas passé.

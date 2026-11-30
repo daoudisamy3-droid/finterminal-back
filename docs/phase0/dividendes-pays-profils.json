@@ -1,0 +1,11 @@
+{
+ "read_at": "2026-11-30T22:20:00Z",
+ "how": "MCP FinTerminal tickers_batch(tool=ticker_profile, symbols=RIO,NVO,EOG,VOXR,AIXA.DE), champs recopies",
+ "profiles": [
+  {"symbol": "RIO", "isin": "US7672041008", "profile_source": "fmp", "country": "GB", "is_adr": true, "company": "Rio Tinto Group", "sec_state_of_incorporation": "X0"},
+  {"symbol": "NVO", "isin": "US6701002056", "profile_source": "fmp", "country": "DK", "is_adr": true, "company": "Novo Nordisk A/S", "sec_state_of_incorporation": null},
+  {"symbol": "EOG", "isin": "US26875P1012", "profile_source": "fmp", "country": "US", "is_adr": false, "company": "EOG Resources, Inc.", "sec_state_of_incorporation": "DE"},
+  {"symbol": "VOXR", "isin": "CA92919F1036", "profile_source": "fmp", "country": "US", "is_adr": false, "company": "Vox Royalty Corp.", "sec_state_of_incorporation": "A6"},
+  {"symbol": "AIXA.DE", "isin": "DE000A0WMPJ6", "profile_source": "yfinance", "country": "Germany", "is_adr": null, "company": "AIXTRON SE", "sec_state_of_incorporation": null}
+ ]
+}

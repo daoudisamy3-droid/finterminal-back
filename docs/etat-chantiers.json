@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 20:50 UTC",
-      "reveil_precedent": "Lot 27-1 : la fiche fiscale du compte est servie, avec les dates de déclaration de chaque dividende.",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon 28 (les dividendes par pays).",
+      "mis_a_jour": "2026-11-30 21:50 UTC",
+      "reveil_precedent": "Lot 28-0 : les taux officiels de crédit d'impôt par pays sont déposés, et mesuré que le code d'un titre se trompe de pays pour Rio Tinto et Novo Nordisk (#757).",
+      "reveil_prochain": "Une ligne écran si une est prête, sinon 28-1 (les dividendes par pays servis).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 363 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 403 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 364 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 405 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -128,7 +128,9 @@
     { "ref": "27", "type": "lot", "titre": "Équipe : la fiche fiscale du compte et ses échéances", "etat": "LIVRÉ", "pr": "—", "note": "Découpé en 27-0 (les sources et la mesure) et 27-1 (la route et l'outil)." },
     { "ref": "27-0", "type": "lot", "titre": "Équipe : la fiche fiscale — les sources et ce que le compte tranche", "etat": "LIVRÉ", "pr": "#755", "note": "Huit règles fiscales citées avec leur source officielle ; mesuré : XTB n'a retenu aucun impôt français sur tes dividendes. Six points restent à vérifier." },
     { "ref": "27-1", "type": "lot", "titre": "Équipe : la fiche fiscale — la route et l'outil", "etat": "LIVRÉ", "pr": "#756", "note": "La fiche est servie : chaque règle avec sa source, ce que tes dividendes montrent et les dates de déclaration. Rien à l'écran." },
-    { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "PRÊT", "pr": "—", "note": "Dividendes étrangers et crédit d'impôt, pays par pays." },
+    { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé en 28-0 (les sources et la mesure) et 28-1 (la route et l'outil)." },
+    { "ref": "28-0", "type": "lot", "titre": "Équipe : les dividendes par pays — les sources et ce que le résumé ne tient pas", "etat": "LIVRÉ", "pr": "#757", "note": "Les taux officiels par pays sont déposés. Mesuré : le code d'un titre se trompe de pays pour Rio Tinto et Novo Nordisk, et le formulaire calcule le crédit sur le montant reçu, pas sur le montant avant impôt." },
+    { "ref": "28-1", "type": "lot", "titre": "Équipe : les dividendes par pays — la route et l'outil", "etat": "PRÊT", "pr": "—", "note": "Chaque dividende avec son pays, son taux et la ligne du formulaire 2047 déjà calculable." },
     { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "PRÊT", "pr": "—", "note": "Plus-values calculées comme l'attend l'administration." },
     { "ref": "14", "type": "lot", "titre": "Équipe : à quels grands styles de marché le portefeuille est exposé", "etat": "PRÊT", "pr": "—", "note": "Seule la partie non couverte par R49 peut avancer." },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
@@ -521,6 +523,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 21:50 UTC", "etape": "Pilote local (Opus) : lot 28-0, les dividendes par pays, les sources", "resultat": "#757 : la notice officielle de la 2047 est déposée avec ses taux par pays. Mesuré : le code de Rio Tinto et Novo Nordisk dit « États-Unis » alors que leur dividende est britannique et danois ; et la différence brut moins reçu n'est pas forcément un impôt (frais du certificat chez Rio Tinto).", "suite": "Toi : rien de neuf (passer les colonnes brut et retenue de 22-3a reste utile ici). Moi : 28-1, les dividendes par pays servis." },
     { "date": "2026-11-30 20:50 UTC", "etape": "Pilote local (Sonnet) : lot 27-1, la fiche fiscale servie", "resultat": "FinTerminal sert maintenant la fiche fiscale du compte : chaque règle avec sa source, ce que tes dividendes montrent, et la date de déclaration de chacun. Aucun impôt n'est calculé. Rien à l'écran.", "suite": "Toi : vérifier dans ton contrat XTB qui tient ton compte. Moi : lot 28, les dividendes par pays." },
     { "date": "2026-11-30 20:30 UTC", "etape": "Pilote local (Opus) : lot 27-0, la fiche fiscale du compte, les sources", "resultat": "#755 : huit règles citées mot pour mot (impôt à 31,4 %, date du 15 du mois suivant, amende de 1 500 € pour un compte étranger non déclaré). Mesuré sur tes dividendes Rio Tinto et EOG : XTB n'a retenu aucun impôt français.", "suite": "Toi : retrouver dans ton contrat XTB l'entité et l'adresse qui tiennent ton compte. Moi : 27-1, la fiche servie." },
     { "date": "2026-11-30 20:15 UTC", "etape": "Pilote local (Sonnet) : lot 26-3, le dividende oublié", "resultat": "PR #754 : les dividendes sûrement versés mais pas saisis sont listés avec leur montant avant impôt. Aujourd'hui : Rio Tinto et EOG.", "suite": "Toi : saisir les dividendes Rio Tinto et EOG. Moi : lot 27, la fiche fiscale." },

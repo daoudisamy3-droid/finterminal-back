@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 21:50 UTC — pilote local (Opus) : lot 28-0, les dividendes par pays, les sources (`#757`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:43 UTC. `#756` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → lot 28, découpé en 28-0 / 28-1.
+- **Déposé** : notice 2047-NOT et formulaire 2047 « Revenus 2025 », brochure IR 2026 folios 365-368. La notice est `2047_5490.pdf` (`5489` est la 2047-SUISSE).
+- **Mesuré** : l'ISIN se trompe de pays sur RIO et NVO (ADR, « US ») ; le profil sur VOXR (US pour l'Ontario, SEC `A6`). Règle : ISIN sauf ADR.
+- **Démenti** : le formulaire plafonne sur le NET (ligne 205 = net × 17,6 %), pas « taux × brut » ; au-delà de 15 % de retenue, 0,861 (AIXA) et 0,850 (VOXR) du crédit sur le brut. Taux brut cité pour les É.-U. seulement.
+- **Piège** : brut − net n'est pas une retenue (RIO : 0,0147 $ de frais d'ADR deviendraient un crédit). 28-1 ne lit que la retenue saisie (22-3b).
+- **Suite** : 28-1 (route + outil).
+
 ## 2026-11-30 20:50 UTC — pilote local (Sonnet) : lot 27-1, la fiche fiscale servie (`#756`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:41 UTC. `#755` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 27-1.

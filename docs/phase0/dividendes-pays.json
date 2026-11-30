@@ -1,0 +1,162 @@
+{
+ "read_at": "2026-11-30T07:25:00Z",
+ "profiles_read_at": "2026-11-30T22:20:00Z",
+ "net_rates": {
+  "DE": {
+   "net_rate": 0.176,
+   "source": "impots-notice-2047-2026.md page 5, ALLEMAGNE"
+  },
+  "CA": {
+   "net_rate": 0.176,
+   "source": "impots-notice-2047-2026.md page 5, CANADA (QUÉBEC COMPRIS)"
+  },
+  "DK": {
+   "net_rate": 0.176,
+   "source": "impots-notice-2047-2026.md page 5, DANEMARK"
+  },
+  "US": {
+   "net_rate": 0.176,
+   "source": "impots-notice-2047-2026.md page 5, ÉTATS-UNIS"
+  },
+  "GB": {
+   "net_rate": 0.176,
+   "source": "impots-notice-2047-2026.md page 6, ROYAUME-UNI"
+  }
+ },
+ "gross_rates_cited": {
+  "US": 0.15,
+  "DE": null,
+  "CA": null,
+  "DK": null,
+  "GB": null
+ },
+ "countries": {
+  "rows": [
+   {
+    "symbol": "RIO",
+    "isin": "US7672041008",
+    "is_adr": true,
+    "by_isin": "US",
+    "by_profile": "GB",
+    "by_sec_incorporation": "GB",
+    "origin": "GB",
+    "origin_basis": "sec_incorporation",
+    "isin_agrees": false,
+    "profile_agrees_with_sec": true
+   },
+   {
+    "symbol": "NVO",
+    "isin": "US6701002056",
+    "is_adr": true,
+    "by_isin": "US",
+    "by_profile": "DK",
+    "by_sec_incorporation": null,
+    "origin": "DK",
+    "origin_basis": "profile",
+    "isin_agrees": false,
+    "profile_agrees_with_sec": null
+   },
+   {
+    "symbol": "EOG",
+    "isin": "US26875P1012",
+    "is_adr": false,
+    "by_isin": "US",
+    "by_profile": "US",
+    "by_sec_incorporation": "US",
+    "origin": "US",
+    "origin_basis": "sec_incorporation",
+    "isin_agrees": true,
+    "profile_agrees_with_sec": true
+   },
+   {
+    "symbol": "VOXR",
+    "isin": "CA92919F1036",
+    "is_adr": false,
+    "by_isin": "CA",
+    "by_profile": "US",
+    "by_sec_incorporation": "CA",
+    "origin": "CA",
+    "origin_basis": "sec_incorporation",
+    "isin_agrees": true,
+    "profile_agrees_with_sec": false
+   },
+   {
+    "symbol": "AIXA.DE",
+    "isin": "DE000A0WMPJ6",
+    "is_adr": null,
+    "by_isin": "DE",
+    "by_profile": "DE",
+    "by_sec_incorporation": null,
+    "origin": "DE",
+    "origin_basis": "profile",
+    "isin_agrees": true,
+    "profile_agrees_with_sec": null
+   }
+  ],
+  "isin_wrong": [
+   "RIO",
+   "NVO"
+  ],
+  "profile_wrong": [
+   "VOXR"
+  ]
+ },
+ "credits": [
+  {
+   "isin": "DE000A0WMPJ6",
+   "ex_date": "2026-05-14",
+   "origin_country": "DE",
+   "gross_reconstructed": 0.1502,
+   "net_received": 0.11,
+   "implied_withholding": 0.0402,
+   "implied_withholding_over_gross": 0.2676,
+   "line_205_net_times_rate": 0.0194,
+   "form_credit_min_205_206": 0.0194,
+   "convention_credit_min_withholding_gross_rate": null,
+   "excess_over_form_credit": 0.0208,
+   "form_credit_over_15pct_gross": 0.8611
+  },
+  {
+   "isin": "US26875P1012",
+   "ex_date": "2026-07-17",
+   "origin_country": "US",
+   "gross_reconstructed": 0.3866,
+   "net_received": 0.32,
+   "implied_withholding": 0.0666,
+   "implied_withholding_over_gross": 0.1723,
+   "line_205_net_times_rate": 0.0563,
+   "form_credit_min_205_206": 0.0563,
+   "convention_credit_min_withholding_gross_rate": 0.058,
+   "excess_over_form_credit": 0.0103,
+   "form_credit_over_15pct_gross": 0.9709
+  },
+  {
+   "isin": "US7672041008",
+   "ex_date": "2026-03-06",
+   "origin_country": "GB",
+   "gross_reconstructed": 0.6747,
+   "net_received": 0.66,
+   "implied_withholding": 0.0147,
+   "implied_withholding_over_gross": 0.0218,
+   "line_205_net_times_rate": 0.1162,
+   "form_credit_min_205_206": 0.0147,
+   "convention_credit_min_withholding_gross_rate": null,
+   "excess_over_form_credit": 0.0,
+   "form_credit_over_15pct_gross": 0.1452
+  },
+  {
+   "isin": "CA92919F1036",
+   "ex_date": "2026-06-30",
+   "origin_country": "CA",
+   "gross_reconstructed": 0.1381,
+   "net_received": 0.1,
+   "implied_withholding": 0.0381,
+   "implied_withholding_over_gross": 0.2759,
+   "line_205_net_times_rate": 0.0176,
+   "form_credit_min_205_206": 0.0176,
+   "convention_credit_min_withholding_gross_rate": null,
+   "excess_over_form_credit": 0.0205,
+   "form_credit_over_15pct_gross": 0.8496
+  }
+ ]
+}

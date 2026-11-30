@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 06:05 UTC — pilote local (Opus) : lot 20-0, TwelveData recoupe-t-il nos clôtures ? (`#732`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:31 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F45 (front), donc la ligne back suivante, le lot 20.
+- **Découpé** : 20 en 20-0 (mesure), 20-1 (recalcul de `fund_valuation`), 20-2 (clôtures contre TwelveData), 20-3 (XTB, après 21).
+- **Mesuré au MCP** (05:32 UTC) : livre fictif vide (`fund_book` 0 ligne, `/health` `fund_valuation` `no_rows`, 0 attendue) : 20-1 se code sans autre mesure, donc `PRÊT`.
+- **Livré** : sonde `measure_controle_clotures` (12 symboles par règle, deux formes de symbole TwelveData, critères C1-C3 écrits avant lecture, décision par issue écrite d'avance), 7 tests hors réseau dont la sortie 3 sans clé.
+- **Bloqué** : `TWELVEDATA_API_KEY` absente du pilote (présence testée, valeur jamais lue). Commande dans la file : poser la clé dans l'environnement du poste, ou lancer `--fetch` depuis le clone qui porte le `.env`.
+- **Suite** : F46 (alternance), puis 20-1.
+
 ## 2026-11-30 05:25 UTC — pilote local (Sonnet) : F45 close (`front#188`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:20 UTC. `#730` et `front#188` fusionnées ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.

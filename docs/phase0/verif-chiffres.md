@@ -104,6 +104,84 @@ strate A, les jetons (chiffre, unité, issue) sans phrase autour.
 - **C4 — exclusions** (descriptif) : la part de chaque catégorie dans la
   strate C fixe la liste d'exclusions de 25-1.
 
-## 5. Résultats
+## 5. Résultats — lus le 2026-12-01 vers 00:40 UTC
 
-À remplir après la lecture.
+Panel lu : strate A **447 lignes « Exemple : »** dans 403 sessions, strate B
+**835 blocs** dans 4 sessions, strate C **4 212 blocs** dans 524 sessions.
+
+**Un défaut de la sonde, trouvé en relisant A, corrigé avant les chiffres
+ci-dessous** : une date suivie d'une virgule (« au 13/11, un État… ») n'était
+pas masquée, et « 13 » et « 11 » passaient pour des chiffres non rappelés.
+Correction d'extraction (porte C1 : un vecteur ajouté), pas de règle de
+rapprochement changée. Avant : A 1 211 chiffres, 66,9 % ; après : 1 139, 68,1 %.
+
+| | A « Exemple : » | B analyses | C tout le pilote |
+|---|---|---|---|
+| chiffres lus | 1 139 | 1 712 | 5 285 |
+| rappelés | **776 (68,1 %)** | **939 (54,8 %)** | 2 678 (50,7 %) |
+| dont `brut` / `pourcent` / `signe` / `chaine` | 666 / 55 / 54 / 1 | 836 / 7 / 96 / 0 | 2 247 / 80 / 313 / 38 |
+| point décimal lu | 1 | 1 | 15 |
+
+**C1 passe** (34 vecteurs).
+
+**C2 échoue** : 68,1 % en A, 54,8 % en B, sous 80 %. Les chiffres non
+rappelés de A ont été relus ligne par ligne sur les **58 premières lignes
+fautives** (sur 181 ; ordre = nom du fichier de session, un UUID, donc non
+choisi), environ 110 chiffres, rangés à la lecture :
+
+| cause | part | exemples (jetons) |
+|---|---|---|
+| **hors dossier** : lu dans un fichier du dépôt, un dépôt SEC, ou hypothétique | ~55 % | « 79 463 € » (simulateur), « 737–757 » (communiqué), « confiance 4 / 5 » |
+| **calcul** : somme, écart, produit, arrondi « environ » | ~15 % | « 1,14 $ » = 2,11 × 0,54 ; « +1,93 » = écart de deux clôtures ; « 42 % » = 24,9 + 16,8 |
+| **échelle ou unité** | ~14 % | « +172 000 » emplois contre un corps en milliers ; « 6 365 milliards » contre des millions ; « +18,8 points » (de pourcentage) |
+| **nom ou quantité du texte** | ~9 % | « S&P 500 », « vote 12 à 0 », « 6 h », la borne « 3,75-4 % » |
+| **comptage** d'éléments du corps | ~6 % | « 20 articles », « 25 communiqués » |
+
+La strate A n'est donc pas « chaque chiffre vient du MCP » comme la règle 8 du
+pilote le dit : **plus de la moitié de ses manques sont des chiffres qui ne
+sortent d'aucun corps reçu**. C'est exactement ce que le tampon doit montrer,
+pas un défaut de la règle. Le « calcul nommé » du texte est confirmé (~15 %).
+
+**C3 ne passe que pour les chiffres à 4 significatifs ou plus** :
+
+| chiffres significatifs | 1 | 2 | 3 | ≥ 4 |
+|---|---|---|---|---|
+| A : rappel vrai | 125/165 | 254/348 | 189/295 | 208/331 |
+| A : rappel du chiffre **faussé de ±10 %** | **66,0 %** | **45,8 %** | **10,2 %** | 3,6 % |
+| B : faussé | 72,1 % | 41,1 % | 13,5 % | 5,3 % |
+| C : faussé | 67,2 % | 41,7 % | 11,7 % | 2,6 % |
+
+Un dossier porte des dizaines de milliers de nombres : un chiffre à un ou deux
+significatifs y trouve presque toujours un voisin à une demi-unité, **juste ou
+faux**. En A, 513 chiffres sur 1 139 (45 %) sont dans ces deux classes. La
+classe à trois significatifs échoue de peu (10,2 % pour 10 %), sur les trois
+strates.
+
+**C4** (strate C, exclusions masquées) : références 6 340 (numéros de PR, de
+lot, de ligne), heures 689, dates `jj/mm` 615, années 243, jours en lettres
+114, ordinaux 40, dates ISO 31 — plus que les 5 285 chiffres lus. Le point
+décimal ne coûte rien : 17 sur 8 136 chiffres lus.
+
+## 6. Ce que ça décide pour 25-1 et 25-2
+
+Par les règles écrites au §4, avant la lecture :
+
+1. **Le tampon sépare les preuves des coïncidences** (C3) : « N chiffres, M
+   rappelés, dont P sans preuve (moins de 4 chiffres significatifs), K
+   écarts », avec la liste des K et des P. Un rappel à 1-3 significatifs n'est
+   jamais compté comme une preuve.
+2. **Le calcul nommé est requis** (C2, cause « calcul ») : un chiffre calculé
+   doit figurer dans le dossier comme calcul (termes, opération, résultat),
+   sinon il est un écart.
+3. **L'extracteur de cette sonde est celui de 25-1**, avec ses exclusions
+   comptées (C4) et le vecteur de la virgule après une date.
+
+Nommé, non tranché ici, à mesurer en 25-1 avec cette même sonde avant de
+l'adopter : (a) lire « points » comme `%` et rapprocher « milliers / millions /
+milliards » d'un corps écrit dans l'unité inférieure — ~14 % des manques, mais
+chaque variante ajoutée **augmente** la coïncidence du témoin ; (b) chercher un
+chiffre dans le seul corps de l'appel qu'il cite (outil, symbole) plutôt que
+dans tout le dossier — la voie pour rendre une preuve aux petits chiffres.
+
+**25-2** (le rappel) n'est pas touché par cette mesure : il compare des corps
+(empreinte canonique d'abord), pas des chiffres écrits.

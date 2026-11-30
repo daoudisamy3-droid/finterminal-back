@@ -32,6 +32,7 @@ VECTEURS = [
 EXCLUS = [
     ("le 2026-11-30T23:14:28Z", "date_iso"),
     ("le 30/11/2026", "date_fr"),
+    ("au 13/11, un État", "date_fr"),
     ("à 23:14", "heure"),
     ("le 1er décembre 2026", "jour_mois"),
     ("PR #760", "reference"),

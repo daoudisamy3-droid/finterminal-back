@@ -41,7 +41,9 @@ _MOIS = (
 # date ISO contient une année, une référence `24-1b` ressemble à un signe).
 EXCLUSIONS: list[tuple[str, re.Pattern[str]]] = [
     ("date_iso", re.compile(r"\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?)?")),
-    ("date_fr", re.compile(r"(?<![\d,.])\d{1,2}/\d{1,2}(?:/\d{2,4})?(?![\d,])")),
+    # Une virgule APRÈS la date est la ponctuation de la phrase (« au 13/11, un
+    # État… ») : trouvé à la relecture de la strate A, 25-0 §5.
+    ("date_fr", re.compile(r"(?<![\d,.])\d{1,2}/\d{1,2}(?:/\d{2,4})?(?!\d|,\d)")),
     ("heure", re.compile(r"(?<![\d,.])\d{1,2}(?::\d{2}(?::\d{2})?|h\d{2}\b|h\b)")),
     ("jour_mois", re.compile(r"\b\d{1,2}(?:er|ᵉʳ)?\s+(?:" + _MOIS + r")(?:\s+\d{4})?", re.IGNORECASE)),
     ("reference", re.compile(

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 10:05 UTC — pilote local (Opus) : lot 22-2b-0, un ISIN dit-il son ticker ? (`#742`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:24 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 22-2 (back) ; aucune ligne `F…` `PRÊT` → 22-2b.
+- **Protocole** : critères C1-C4 et règle R poussés seuls (premier commit de la branche) avant le `--freeze`.
+- **Mesuré** (amont FinanceDatabase du 2026-11-01, 8 ISIN du portefeuille + 7 de la watchlist) : C1 8/8 ; C2 échoue — RIO, ISIN d'ADR, absent de la ligne `RIO` de New York (qui porte `GB0007188757`) ; C3 échoue — AIXA.DE entre Xetra et Vienne ; zéro faux choix. Règle interne : 15 lignes sur 23 couvertes, 0 erreur.
+- **Découpé** : 22-2b-1 (back, `PRÊT`), F49 (front, après 22-2b-1 déployée).
+- **Suite** : 22-2b-1, ou 22-3.
+
 ## 2026-11-30 09:40 UTC — pilote local (Opus) : lot 22-2, un ISIN = un ticker (`#741`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:05 UTC. Aucune PR ouverte (back, front). `#736` **répondu** par Daoudi à 08:38 (option 1) : le chantier redevient prioritaire, devant l'alternance.

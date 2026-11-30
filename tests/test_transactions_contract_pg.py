@@ -69,14 +69,14 @@ async def _state(eng) -> tuple[str, list[str], list[str]]:
 
 
 async def _strip_guards(eng) -> None:
-    """L'état de la base peuplée : la table, sans aucun des dix-sept."""
+    """L'état de la base peuplée : la table, sans aucun des dix-huit."""
     async with eng.begin() as conn:
         await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
         for name in contract.CONSTRAINT_NAMES:
             await conn.execute(text(f"ALTER TABLE transactions DROP CONSTRAINT {name}"))
 
 
-def test_une_base_neuve_nait_avec_ses_dix_sept_garde_fous(engine):
+def test_une_base_neuve_nait_avec_ses_dix_huit_garde_fous(engine):
     assert run(_state(engine)) == ("ok", [], [])
 
 
@@ -126,6 +126,71 @@ def test_un_versement_saisi_deux_fois_est_refuse_malgre_ses_null(engine):
     with pytest.raises(IntegrityError) as excinfo:
         run(_go())
     assert contract.violated_constraint(str(excinfo.value.orig)) == contract.UNIQUE_NAME
+
+
+def test_btree_gist_est_disponible_sur_le_postgres_de_la_ci(engine):
+    """La mesure de 22-1b : sans elle, l'exclusion serait « non posable »."""
+
+    async def _go():
+        async with engine.connect() as conn:
+            return await read_state(conn)
+
+    assert run(_go())["extension_available"] is True
+
+
+def test_un_ticker_saisi_sous_un_second_isin_est_refuse(engine):
+    """Lot 22-1b : AIXA porte DE000A0WMPJ6 ; un second ISIN sous AIXA est refusé."""
+    aixa = next(r for r in ROWS if r["ticker"] == "AIXA" and r["isin"])
+
+    async def _go():
+        async with engine.begin() as conn:
+            await conn.execute(insert(Transaction), [aixa])
+        async with engine.begin() as conn:
+            # Même titre, autre ISIN (celui de Rio Tinto plc) et autre jour :
+            # aucune autre règle n'est heurtée.
+            await conn.execute(
+                insert(Transaction),
+                [{**aixa, "id": 900, "isin": "GB0007188757", "date": date(2026, 1, 2)}],
+            )
+
+    with pytest.raises(IntegrityError) as excinfo:
+        run(_go())
+    assert contract.violated_constraint(str(excinfo.value.orig)) == contract.EXCLUDE_NAME
+
+
+def test_une_ligne_sans_isin_ne_contredit_pas_le_titre(engine):
+    """Même règle que la sonde 22-0 : l'ISIN reste optionnel à la saisie."""
+    aixa = next(r for r in ROWS if r["ticker"] == "AIXA" and r["isin"])
+
+    async def _go():
+        async with engine.begin() as conn:
+            await conn.execute(insert(Transaction), [aixa])
+            await conn.execute(
+                insert(Transaction), [{**aixa, "id": 900, "isin": None, "date": date(2026, 1, 2)}]
+            )
+        async with engine.connect() as conn:
+            await conn.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+            return (await conn.execute(text("SELECT count(*) FROM transactions"))).scalar_one()
+
+    assert run(_go()) == 2
+
+
+def test_un_ticker_a_deux_isin_dans_la_base_peuplee_est_nomme(engine):
+    async def _go():
+        await _strip_guards(engine)
+        aixa = next(r for r in ROWS if r["ticker"] == "AIXA" and r["isin"])
+        async with engine.begin() as conn:
+            await conn.execute(insert(Transaction), ROWS)
+            await conn.execute(
+                insert(Transaction),
+                [{**aixa, "id": 900, "isin": "GB0007188757", "date": date(2026, 1, 2)}],
+            )
+        return await _state(engine)
+
+    state, reasons, to_add = run(_go())
+    assert (state, to_add) == ("refused", [])
+    (reason,) = [r for r in reasons if r.startswith(contract.EXCLUDE_NAME)]
+    assert "AIXA porte plusieurs ISIN" in reason and reason.endswith(", 900")
 
 
 def test_un_refus_postgres_cite_la_regle(engine):

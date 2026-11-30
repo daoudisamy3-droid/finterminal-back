@@ -20,7 +20,10 @@ from typing import Any
 import pytest
 from fastapi import HTTPException
 from sqlalchemy import CheckConstraint, UniqueConstraint, create_engine, insert
+from sqlalchemy.dialects import postgresql, sqlite
+from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.schema import CreateTable
 
 from app.db.models import Transaction
 from app.routes import portfolio as routes
@@ -94,6 +97,46 @@ def test_le_modele_declare_seize_check_et_la_cle_naturelle():
     assert unique.name == contract.UNIQUE_NAME
     assert tuple(c.name for c in unique.columns) == contract.NATURAL_KEY
     assert unique.dialect_options["postgresql"]["nulls_not_distinct"] is True
+
+
+# ---------------------------------------------------------------------------
+# Lot 22-1b : un ticker = un ISIN, règle ENTRE lignes
+# ---------------------------------------------------------------------------
+
+
+def test_un_ticker_un_isin_tient_sur_les_46_lignes_a_la_phase_0():
+    """La règle n'entre dans la base que parce qu'elle a tenu à 22-0."""
+    assert MEASURED["ticker_with_several_isins"] == {}
+
+
+def test_le_modele_declare_l_exclusion_pour_postgres_seul():
+    table = Transaction.__table__
+    (exclude,) = [c for c in table.constraints if isinstance(c, ExcludeConstraint)]
+    assert exclude.name == contract.EXCLUDE_NAME
+    ddl = str(CreateTable(table).compile(dialect=postgresql.dialect()))
+    assert f"CONSTRAINT {contract.EXCLUDE_NAME} EXCLUDE USING gist (ticker WITH =, isin WITH <>)" in ddl
+    # SQLite ne connaît pas EXCLUDE : la contrainte n'y est pas rendue.
+    assert "EXCLUDE" not in str(CreateTable(table).compile(dialect=sqlite.dialect()))
+
+
+def test_l_exclusion_rendue_est_celle_que_le_modele_declare():
+    assert contract.exclude_ddl() == (
+        f"ALTER TABLE transactions ADD CONSTRAINT {contract.EXCLUDE_NAME} "
+        "EXCLUDE USING gist (ticker WITH =, isin WITH <>);"
+    )
+
+
+def test_le_refus_d_exclusion_postgres_est_reconnu():
+    message = (
+        'conflicting key value violates exclusion constraint "ex_transactions_un_isin_par_ticker"'
+    )
+    assert contract.violated_constraint(message) == contract.EXCLUDE_NAME
+
+
+def test_les_lignes_qui_contrediraient_la_regle_sont_cherchees_sans_les_null():
+    """Même règle que la sonde 22-0 : une ligne sans ISIN n'entre pas en conflit."""
+    sql = contract.SEVERAL_ISINS_SQL
+    assert "isin IS NOT NULL" in sql and "count(DISTINCT isin) > 1" in sql
 
 
 # ---------------------------------------------------------------------------
@@ -209,6 +252,18 @@ def test_un_doublon_sort_en_409():
     assert session.rolled_back
 
 
+def test_un_titre_saisi_sous_un_autre_isin_sort_en_409_nomme():
+    session, exc = _through_the_route(
+        _refusal(
+            "conflicting key value violates exclusion constraint "
+            '"ex_transactions_un_isin_par_ticker"'
+        )
+    )
+    assert isinstance(exc, HTTPException) and exc.status_code == 409
+    assert "autre ISIN" in exc.detail and contract.EXCLUDE_NAME in exc.detail
+    assert session.rolled_back
+
+
 def test_une_autre_erreur_d_integrite_reste_ce_qu_elle_est():
     _, exc = _through_the_route(_refusal("NOT NULL constraint failed: transactions.date"))
     assert isinstance(exc, IntegrityError)
@@ -226,19 +281,50 @@ def _state(**over: Any) -> tuple[str, list[str], list[str]]:
         "present": set(),
         "violations": {},
         "duplicates": [],
+        "extension_available": True,
+        "several_isins": [],
     }
     facts.update(over)
     return contract.check_state(**facts)
 
 
-def test_base_nue_les_dix_sept_contraintes_sont_rendues():
+def test_base_nue_les_dix_huit_contraintes_sont_rendues():
+    """Dix-sept au lot 22-1, la dix-huitième est l'exclusion de 22-1b."""
     state, _, to_add = _state()
     assert state == "ddl"
     assert to_add == list(contract.CONSTRAINT_NAMES)
+    assert len(contract.CONSTRAINT_NAMES) == 18
     ddl = contract.required_ddl(to_add)
     assert ddl.startswith("BEGIN;") and ddl.endswith("COMMIT;")
-    assert ddl.count("ADD CONSTRAINT") == 17
+    assert ddl.count("ADD CONSTRAINT") == 18
     assert "UNIQUE NULLS NOT DISTINCT (date, transaction_type" in ddl
+    # L'extension précède la contrainte qui en a besoin, dans la même transaction.
+    lines = ddl.splitlines()
+    assert lines.index(contract.EXTENSION_DDL) < lines.index(contract.exclude_ddl())
+
+
+def test_sans_l_exclusion_a_poser_aucune_extension_n_est_creee():
+    ddl = contract.required_ddl([contract.UNIQUE_NAME])
+    assert "EXTENSION" not in ddl
+
+
+def test_un_ticker_a_deux_isin_bloque_tout_et_est_nomme(capsys):
+    state, reasons, to_add = _state(several_isins=[("AIXA", [7, 30])])
+    assert (state, to_add) == ("refused", [])
+    assert f"{contract.EXCLUDE_NAME} : AIXA porte plusieurs ISIN, lignes 7, 30" in reasons
+    assert report(state, reasons, to_add) == 2
+    assert "ALTER TABLE" not in capsys.readouterr().out
+
+
+def test_sans_btree_gist_l_exclusion_est_nommee_non_posable_et_le_reste_rendu():
+    state, reasons, to_add = _state(extension_available=False)
+    assert state == "ddl"
+    assert contract.EXCLUDE_NAME not in to_add and len(to_add) == 17
+    assert "EXTENSION" not in contract.required_ddl(to_add)
+    assert any("btree_gist" in r and "non posable" in r for r in reasons)
+    present = set(contract.CONSTRAINT_NAMES) - {contract.EXCLUDE_NAME}
+    state, _, _ = _state(extension_available=False, present=present)
+    assert state == "refused"
 
 
 def test_tout_pose_sort_en_0(capsys):
@@ -271,9 +357,10 @@ def test_un_doublon_bloque_tout_et_est_nomme():
 def test_sous_postgres_15_l_unique_est_nomme_non_posable_et_les_check_rendus():
     state, reasons, to_add = _state(server_version_num=140010)
     assert state == "ddl"
-    assert contract.UNIQUE_NAME not in to_add and len(to_add) == 16
+    assert contract.UNIQUE_NAME not in to_add and len(to_add) == 17
     assert any("non posable" in r for r in reasons)
-    state, _, _ = _state(server_version_num=140010, present=set(contract.CHECK_NAMES))
+    present = set(contract.CONSTRAINT_NAMES) - {contract.UNIQUE_NAME}
+    state, _, _ = _state(server_version_num=140010, present=present)
     assert state == "refused"
 
 

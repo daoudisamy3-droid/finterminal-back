@@ -30,6 +30,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from sqlalchemy import (
+    DDL,
     BigInteger,
     Boolean,
     CheckConstraint,
@@ -42,8 +43,10 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    event,
     func,
 )
+from sqlalchemy.dialects.postgresql import ExcludeConstraint
 
 from app.db.database import Base
 
@@ -77,6 +80,9 @@ class Transaction(Base):
     # NEUVE. La base peuplée ne les reçoit pas de `create_all` (la table existe
     # déjà) : `python -m scripts.transactions_contract_ddl` rend le DDL, et
     # Daoudi le passe. `NULLS NOT DISTINCT` est ignoré par SQLite (tests).
+    # Lot 22-1b : l'exclusion « un ticker = un ISIN » n'existe qu'en Postgres
+    # (`ddl_if`) ; son extension est créée juste avant la table (événement
+    # sous la classe), jamais sur la base peuplée où la table existe déjà.
     __table_args__ = (
         *(
             CheckConstraint(sql, name=tx_contract.check_name(name))
@@ -87,6 +93,9 @@ class Transaction(Base):
             name=tx_contract.UNIQUE_NAME,
             postgresql_nulls_not_distinct=True,
         ),
+        ExcludeConstraint(
+            *tx_contract.EXCLUDE_ELEMENTS, name=tx_contract.EXCLUDE_NAME, using="gist"
+        ).ddl_if(dialect="postgresql"),
     )
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -135,6 +144,15 @@ class Transaction(Base):
             "notes": self.notes,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+
+
+# `before_create` ne part que quand `create_all` crée la table : jamais sur la
+# base peuplée, dont le DDL rendu porte sa propre ligne `CREATE EXTENSION`.
+event.listen(
+    Transaction.__table__,
+    "before_create",
+    DDL(tx_contract.EXTENSION_DDL).execute_if(dialect="postgresql"),
+)
 
 
 class Universe(Base):

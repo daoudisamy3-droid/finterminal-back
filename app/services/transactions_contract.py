@@ -1,4 +1,4 @@
-"""Les garde-fous de `transactions` dans la base (lot 22-1) : la règle, pure.
+"""Les garde-fous de `transactions` dans la base (lots 22-1, 22-1b) : la règle, pure.
 
 `transactions` est la seule table du dépôt qui ne se reconstruit pas. Ses règles
 vivaient jusqu'ici dans `TransactionIn` seul : l'import Excel, une restauration
@@ -114,19 +114,36 @@ NATURAL_KEY: tuple[str, ...] = (
 UNIQUE_NAME = "uq_transactions_natural_key"
 UNIQUE_MIN_SERVER_VERSION = 150000
 
+# Lot 22-1b : un ticker = un ISIN. Règle ENTRE lignes, qu'un CHECK ne sait pas
+# dire. Tenue à 22-0 (`ticker_with_several_isins` vide sur les 46 lignes).
+# Contrainte d'exclusion plutôt que trigger : déclarative, exacte sous écritures
+# concurrentes, listée dans `pg_constraint` comme les dix-sept autres, donc lue
+# et rendue par le même script. Son prix : l'extension `btree_gist` (`=` et `<>`
+# sur du texte en GiST), « trusted » depuis Postgres 13 — le propriétaire de la
+# base la crée sans être superutilisateur. Mesurée disponible sur le Postgres 16
+# de la CI ; en production, le script la lit avant de rendre le DDL. Une ligne
+# sans ISIN n'entre pas en conflit (`NULL <> x` est inconnu), exactement la
+# règle de la sonde 22-0 : l'ISIN reste optionnel à la saisie. 22-2 (un ISIN =
+# un ticker) prendra la même forme, colonnes inversées, si `#736` la rouvre.
+EXCLUDE_NAME = "ex_transactions_un_isin_par_ticker"
+EXCLUDE_ELEMENTS: tuple[tuple[str, str], ...] = (("ticker", "="), ("isin", "<>"))
+EXTENSION = "btree_gist"
+EXTENSION_DDL = f"CREATE EXTENSION IF NOT EXISTS {EXTENSION};"
+
 
 def check_name(rule: str) -> str:
     return f"ck_{TABLE}_{rule}"
 
 
 CHECK_NAMES: tuple[str, ...] = tuple(check_name(name) for name, _ in CHECKS)
-CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME)
+CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, EXCLUDE_NAME)
 
 _BY_NAME = {check_name(name): sql for name, sql in CHECKS}
 
 # Le nom de la contrainte refusée, tel que Postgres (« violates check
-# constraint "ck_…" ») et SQLite (« CHECK constraint failed: ck_… ») le citent.
-_CITED = re.compile(rf"\b((?:ck|uq)_{TABLE}_[a-z_]+)\b")
+# constraint "ck_…" », « violates exclusion constraint "ex_…" ») et SQLite
+# (« CHECK constraint failed: ck_… ») le citent.
+_CITED = re.compile(rf"\b((?:ck|uq|ex)_{TABLE}_[a-z_]+)\b")
 
 
 def violated_constraint(message: str) -> str | None:
@@ -153,19 +170,30 @@ def check_ddl(name: str) -> str:
     return f"ALTER TABLE {TABLE} ADD CONSTRAINT {name} CHECK ({_BY_NAME[name]});"
 
 
+def exclude_ddl() -> str:
+    elements = ", ".join(f"{col} WITH {op}" for col, op in EXCLUDE_ELEMENTS)
+    return f"ALTER TABLE {TABLE} ADD CONSTRAINT {EXCLUDE_NAME} EXCLUDE USING gist ({elements});"
+
+
 def required_ddl(missing: tuple[str, ...] | list[str] = CONSTRAINT_NAMES) -> str:
     """Le DDL des contraintes `missing`, dans une seule transaction.
 
     Postgres n'a pas d'`ADD CONSTRAINT IF NOT EXISTS` : le DDL ne porte donc
     que ce qui manque, et c'est le script qui lit la base pour le savoir. Une
     contrainte posée valide toute la table sous verrou exclusif — 46 lignes,
-    rien à attendre.
+    rien à attendre. L'extension de l'exclusion n'est créée que si l'exclusion
+    est à poser ; `CREATE EXTENSION` est transactionnel, un échec ne laisse rien.
     """
     lines = ["BEGIN;"]
     for name in CONSTRAINT_NAMES:
         if name not in missing:
             continue
-        lines.append(unique_ddl() if name == UNIQUE_NAME else check_ddl(name))
+        if name == UNIQUE_NAME:
+            lines.append(unique_ddl())
+        elif name == EXCLUDE_NAME:
+            lines.extend((EXTENSION_DDL, exclude_ddl()))
+        else:
+            lines.append(check_ddl(name))
     lines.append("COMMIT;")
     return "\n".join(lines)
 
@@ -186,6 +214,13 @@ DUPLICATES_SQL = (
     f"GROUP BY {', '.join(NATURAL_KEY)} HAVING count(*) > 1 ORDER BY min(id)"
 )
 
+# Les titres qui portent plusieurs ISIN, et leurs lignes. Les lignes sans ISIN
+# sont écartées : elles ne contredisent pas l'exclusion (même règle qu'à 22-0).
+SEVERAL_ISINS_SQL = (
+    f"SELECT ticker, array_agg(id ORDER BY id) FROM {TABLE} WHERE isin IS NOT NULL "
+    "GROUP BY ticker HAVING count(DISTINCT isin) > 1 ORDER BY ticker"
+)
+
 
 def check_state(
     server_version_num: int,
@@ -193,6 +228,8 @@ def check_state(
     present: set[str] | list[str],
     violations: dict[str, list[int]],
     duplicates: list[list[int]],
+    extension_available: bool,
+    several_isins: list[tuple[str, list[int]]],
 ) -> tuple[str, list[str], list[str]]:
     """Verdict sur la base lue : (`ok` | `ddl` | `refused`, raisons, à poser).
 
@@ -202,8 +239,9 @@ def check_state(
     - `ddl` quand il manque des contraintes posables ;
     - `ok` quand tout est posé.
 
-    Sous Postgres 15, l'`UNIQUE` ne peut pas se poser utilement : il est NOMMÉ
-    comme non posable, les CHECK restent rendus.
+    Sous Postgres 15, l'`UNIQUE` ne peut pas se poser utilement, et sans
+    `btree_gist` sur le serveur l'exclusion non plus : chacune est NOMMÉE comme
+    non posable, le reste est rendu.
     """
     if not table_exists:
         return "refused", [f"la table {TABLE} n'existe pas dans ce schéma"], []
@@ -234,11 +272,26 @@ def check_state(
         else:
             reasons.append(f"{UNIQUE_NAME} : absente")
             to_add.append(UNIQUE_NAME)
+    if EXCLUDE_NAME not in present:
+        if not extension_available:
+            reasons.append(
+                f"{EXCLUDE_NAME} : non posable, extension {EXTENSION} absente du serveur"
+            )
+        elif several_isins:
+            blocked = True
+            for ticker, ids in several_isins:
+                reasons.append(
+                    f"{EXCLUDE_NAME} : {ticker} porte plusieurs ISIN, lignes "
+                    f"{', '.join(map(str, ids))}"
+                )
+        else:
+            reasons.append(f"{EXCLUDE_NAME} : absente")
+            to_add.append(EXCLUDE_NAME)
     if blocked:
         return "refused", reasons, []
     if to_add:
         return "ddl", reasons, to_add
     if reasons:
-        # Seul l'UNIQUE manque, et il n'est pas posable sur ce serveur.
+        # Ne manquent que des contraintes non posables sur ce serveur.
         return "refused", reasons, []
     return "ok", [], []

@@ -1,18 +1,20 @@
-"""Les garde-fous de `transactions` (lot 22-1) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
+"""Les garde-fous de `transactions` (lots 22-1, 22-1b) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
 
-Seize CHECK et une clé naturelle `UNIQUE NULLS NOT DISTINCT`
-(`app/services/transactions_contract.py`). `create_all` les pose sur une base
-neuve ; sur la base peuplée, la table existe déjà et ils se passent À LA MAIN,
-une fois, par le product owner (`docs/no-nominal-ddl.md`). Ce script lit la
-base dans une transaction en lecture seule et :
+Seize CHECK, une clé naturelle `UNIQUE NULLS NOT DISTINCT` et l'exclusion
+« un ticker = un ISIN » (`app/services/transactions_contract.py`).
+`create_all` les pose sur une base neuve ; sur la base peuplée, la table existe
+déjà et ils se passent À LA MAIN, une fois, par le product owner
+(`docs/no-nominal-ddl.md`). Ce script lit la base dans une transaction en
+lecture seule et :
 
-- sort en **0** si les dix-sept contraintes sont posées ;
+- sort en **0** si les dix-huit contraintes sont posées ;
 - sort en **2** et rend le DDL de celles qui manquent, quand aucune ligne ne
   les viole ;
 - sort en **2** SANS DDL et nomme chaque ligne fautive quand une ligne viole
   une règle manquante (le DDL échouerait en entier : la ligne se corrige
   d'abord, par Daoudi, depuis son relevé) ;
-- nomme l'`UNIQUE` « non posable » sous Postgres 15 et rend les CHECK seuls ;
+- nomme l'`UNIQUE` « non posable » sous Postgres 15, et l'exclusion sans
+  l'extension `btree_gist` sur le serveur, et rend le reste ;
 - sort en **3** sans base, en **1** sur toute autre erreur.
 
     python -m scripts.transactions_contract_ddl            # lit la base
@@ -47,15 +49,21 @@ SNAPSHOT_SQL = "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"
 _REGCLASS = f"to_regclass(quote_ident(current_schema()) || '.{contract.TABLE}')"
 _PRESENT_SQL = text(
     f"SELECT conname FROM pg_constraint WHERE conrelid = {_REGCLASS} "
-    "AND contype IN ('c', 'u')"
+    "AND contype IN ('c', 'u', 'x')"
 )
+# Disponible = installable sur ce serveur (`pg_available_extensions`), qu'elle
+# soit déjà créée ou non : le DDL rendu porte `CREATE EXTENSION IF NOT EXISTS`.
+_EXTENSION_SQL = text(
+    "SELECT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = :name)"
+).bindparams(name=contract.EXTENSION)
 
 
 async def read_state(conn: Any) -> dict[str, Any]:
-    """Les cinq faits que `check_state` juge, lus sur une connexion ouverte."""
+    """Les sept faits que `check_state` juge, lus sur une connexion ouverte."""
     version = int(
         (await conn.execute(text("SELECT current_setting('server_version_num')"))).scalar_one()
     )
+    extension = bool((await conn.execute(_EXTENSION_SQL)).scalar_one())
     exists = bool((await conn.execute(text(f"SELECT {_REGCLASS} IS NOT NULL"))).scalar_one())
     if not exists:
         return {
@@ -64,6 +72,8 @@ async def read_state(conn: Any) -> dict[str, Any]:
             "present": set(),
             "violations": {},
             "duplicates": [],
+            "extension_available": extension,
+            "several_isins": [],
         }
     present = {row[0] for row in (await conn.execute(_PRESENT_SQL)).all()}
     violations = {
@@ -76,12 +86,22 @@ async def read_state(conn: Any) -> dict[str, Any]:
         if contract.UNIQUE_NAME in present
         else [list(row[0]) for row in (await conn.execute(text(contract.DUPLICATES_SQL))).all()]
     )
+    several_isins = (
+        []
+        if contract.EXCLUDE_NAME in present
+        else [
+            (row[0], list(row[1]))
+            for row in (await conn.execute(text(contract.SEVERAL_ISINS_SQL))).all()
+        ]
+    )
     return {
         "server_version_num": version,
         "table_exists": True,
         "present": present,
         "violations": violations,
         "duplicates": duplicates,
+        "extension_available": extension,
+        "several_isins": several_isins,
     }
 
 

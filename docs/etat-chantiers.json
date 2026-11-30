@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-29 23:50 UTC",
-      "reveil_precedent": "Registres du fonds verrouillés et chaînés (lot 16-1b, #719) ; commande de mise en place à lancer par Daoudi.",
-      "reveil_prochain": "Lot 16-1c (vérifier la chaîne), ou 15-1 / 16-2 si #714 ou #716 a sa réponse.",
+      "mis_a_jour": "2026-11-30 00:45 UTC",
+      "reveil_precedent": "Porte de limites du fonds fictif (lot 15-1, #720), selon ta réponse sur #714.",
+      "reveil_prochain": "Lot 16-1c (vérifier la chaîne), puis 16-2 (la dérogation, débloquée par ta réponse).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 323 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 324 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 365 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -78,13 +78,13 @@
     { "ref": "13-2b", "type": "lot", "titre": "Documents de résultats — lire le communiqué et le MD&A, la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#486", "note": "Route /earnings-documents et outil ticker_earnings_documents (118) : la liste appariée, puis un document entier par appel. Lu à la SEC par le chemin de l'application : communiqué KEX servi (35 151 car.), EOG refusé nommément (258 921 car.), MD&A MPWR 26 975 car. comme en 13-1, TTAN null nommé" },
     { "ref": "13-2c", "type": "lot", "titre": "Documents de résultats — la coupe du communiqué d'EOG", "etat": "LIVRÉ", "pr": "#488", "note": "communiqués d'EOG servis en 2 ou 3 parties, sans perte, coupées à une ligne vide ; la prose seule ne sauvait rien (tableaux en colonnes d'espaces) Payload MCP vérifié le 2026-11-23 vers 05:00 UTC : parts 2, chars 258 921." },
     { "ref": "15-0", "type": "lot", "titre": "Équipe : une porte de limites — sur quoi se calcule un « 20 % »", "etat": "LIVRÉ", "pr": "#715", "note": "Mesuré : calculées sur la valeur du livre (vide), les limites refuseraient toute idée, le livre ne s'ouvrirait jamais. Les frais (1 € par ordre) ne pèsent que 0,1 % d'une ligne de 1 000 €." },
-    { "ref": "15-1", "type": "lot", "titre": "Équipe : une porte de limites avant chaque proposition", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse sur #714 : sur quel montant calculer 20 % et 40 %, ce que veut dire −15 % et l'état REDUCING." },
+    { "ref": "15-1", "type": "lot", "titre": "Équipe : une porte de limites avant chaque proposition", "etat": "LIVRÉ", "pr": "#720", "note": "Ta règle appliquée : avant chaque idée d'achat, le fonds fictif de 10 000 € vérifie 20 % par ligne, 40 % par secteur, frais de 1 % compris, et les liquidités. Rejouée sur dix idées : 9 passent, la 10e est refusée faute de liquidités." },
     { "ref": "16-0", "type": "lot", "titre": "Équipe : une piste d'audit — quelles tables verrouiller", "etat": "LIVRÉ", "pr": "#717", "note": "Mesuré : 8 registres sur 11 ne sont jamais modifiés par l'application, ils peuvent être verrouillés tout de suite ; tes transactions restent modifiables, comme aujourd'hui. Tout est encore vide : la chaîne de contrôle part de zéro." },
     { "ref": "16-1a", "type": "lot", "titre": "Équipe : une piste d'audit — l'historique des statuts halal", "etat": "LIVRÉ", "pr": "#718", "note": "Chaque statut halal saisi est gardé, même après une nouvelle vérification ; la trace s'écrit avec la saisie ou pas du tout." },
     { "ref": "16-1b", "type": "lot", "titre": "Équipe : une piste d'audit — registres verrouillés et chaîne de contrôle", "etat": "LIVRÉ", "pr": "#719", "note": "Les registres du fonds refusent toute retouche ou effacement, et chaque ligne est scellée par une empreinte liée à la précédente. Reste à toi : lancer une fois python -m scripts.audit_trail_ddl et coller ce qu'il rend." },
     { "ref": "16-1c", "type": "lot", "titre": "Équipe : une piste d'audit — vérifier la chaîne", "etat": "PRÊT", "pr": "—", "note": "Une relecture qui dit si un maillon de la chaîne a été touché, et lequel." },
     { "ref": "16-1", "type": "lot", "titre": "Équipe : une piste d'audit — registres verrouillés, chaîne de contrôle, historique halal", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 16-1a, 16-1b, 16-1c." },
-    { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse sur #716 : ce qu'une dérogation peut lever, et qui l'approuve." },
+    { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "PRÊT", "pr": "—", "note": "Ta réponse sur #716 appliquée : une dérogation ne lève qu'un refus de limite, l'agent demande sans jamais approuver, 24 h de réflexion pour une demande de toi." },
     { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "PRÊT", "pr": "—", "note": "On saura si la perte maximale annoncée a tenu dans la réalité." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
@@ -483,6 +483,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 00:45 UTC", "etape": "Pilote local (Opus) : lot 15-1, la porte de limites du fonds fictif", "resultat": "Tes deux réponses (#714, #716) appliquées. Chaque idée d'achat est vérifiée avant d'entrer au fonds fictif : 20 % par ligne, 40 % par secteur, frais compris, liquidités suffisantes. Une ligne qui a trop monté n'est plus achetée, jamais vendue de force.", "suite": "Lot 16-1c, puis 16-2." },
     { "date": "2026-11-29 23:50 UTC", "etape": "Pilote local (Opus) : lot 16-1b, registres verrouillés et chaîne d'empreintes", "resultat": "Neuf registres du fonds et la chaîne refusent retouche et effacement ; la ligne du livre ne change plus une fois posée ; chaque insertion est scellée par Postgres. Commande à passer à la main par Daoudi après déploiement.", "suite": "Lot 16-1c (vérifier la chaîne), ou 15-1 / 16-2 si une réponse arrive." },
     { "date": "2026-11-30 00:00 UTC", "etape": "Pilote local (Opus) : lot 16-1a, l'historique des statuts halal", "resultat": "Lot 16-1 découpé en trois. Chaque saisie de statut halal laisse une trace qui ne s'efface plus, écrite avec la saisie ou pas du tout. Aucune commande à passer : la table naît au démarrage.", "suite": "Lot 16-1b (registres verrouillés), ou 15-1 / 16-2 si une réponse arrive." },
     { "date": "2026-11-29 23:25 UTC", "etape": "Pilote local (Opus) : lot 16-0, la piste d'audit mesurée avant le code", "resultat": "8 registres du fonds sur 11 peuvent être verrouillés sans rien casser ; tes transactions restent modifiables. Question posée sur #716 (la dérogation). Aucun code dans l'application.", "suite": "Lot 16-1, ou 15-1 / 16-2 si une réponse arrive." },

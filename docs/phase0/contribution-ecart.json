@@ -1,0 +1,135 @@
+{
+ "frozen_for": "2026-11-29",
+ "reproduced": {
+  "portfolio": {
+   "twr_pct": 31.007408836420836,
+   "gap_pp": 0.0,
+   "sessions": 193,
+   "ok": true
+  },
+  "benchmark": {
+   "twr_pct": 12.233539801691219,
+   "gap_pp": 7.133694056804529e-06,
+   "carried": 4,
+   "ok": true
+  }
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4_carino_alone": false
+ },
+ "sessions": 193,
+ "portfolio_twr_pct": 31.007408836420836,
+ "benchmark_twr_pct": 12.233539801691219,
+ "active_gap_pp": 18.773869034729618,
+ "geometric_excess_pct": 16.727503264979184,
+ "c2_worst_day_gap": 3.677613769070831e-16,
+ "c2_worst_weight_gap": 2.220446049250313e-16,
+ "c3_carino_sum_pp": 18.77386903472964,
+ "c3_carino_gap_pp": 2.1316282072803006e-14,
+ "menchero_sum_pp": 18.77386903472967,
+ "absolute_carino_sum_pp": 31.00740883642074,
+ "unlinked_sum_pp": 18.016739298329668,
+ "unlinked_residual_pp": 0.7571297363999498,
+ "c4_worst_link_gap_pp": 1.0095257254802577,
+ "c4_carino_alone": false,
+ "first_day": {
+  "date": "2026-03-03",
+  "portfolio_pct": 0.10514866960440461,
+  "benchmark_pct": -1.4399243719316002
+ },
+ "lines": {
+  "TTAN": {
+   "active_carino_pp": 11.805658904108771,
+   "active_menchero_pp": 11.515867432999963,
+   "carino_minus_menchero_pp": 0.2897914711088081,
+   "active_unlinked_pp": 9.689499244681933,
+   "absolute_carino_pp": 9.720301931502757,
+   "mean_exposed_weight_pct": 7.281042949589817,
+   "sessions_exposed": 58,
+   "first_day_active_pp": 0.0
+  },
+  "TMDX": {
+   "active_carino_pp": 10.2473671831303,
+   "active_menchero_pp": 10.221514683189564,
+   "carino_minus_menchero_pp": 0.02585249994073635,
+   "active_unlinked_pp": 8.92190890157,
+   "absolute_carino_pp": 9.825048301348962,
+   "mean_exposed_weight_pct": 11.564560085045441,
+   "sessions_exposed": 83,
+   "first_day_active_pp": 0.0
+  },
+  "NVO": {
+   "active_carino_pp": 3.353145605003036,
+   "active_menchero_pp": 3.261996569409812,
+   "carino_minus_menchero_pp": 0.09114903559322407,
+   "active_unlinked_pp": 2.829205502062953,
+   "absolute_carino_pp": 2.002212891154395,
+   "mean_exposed_weight_pct": 3.212964696461333,
+   "sessions_exposed": 10,
+   "first_day_active_pp": 0.5210974866193724
+  },
+  "EOG": {
+   "active_carino_pp": 2.8839897206884935,
+   "active_menchero_pp": 2.1726064049697373,
+   "carino_minus_menchero_pp": 0.7113833157187561,
+   "active_unlinked_pp": 1.9223676636773477,
+   "absolute_carino_pp": 5.695895050698573,
+   "mean_exposed_weight_pct": 18.439689815290734,
+   "sessions_exposed": 160,
+   "first_day_active_pp": 0.0
+  },
+  "CRWD": {
+   "active_carino_pp": 2.1797297270983087,
+   "active_menchero_pp": 2.1722115394019315,
+   "carino_minus_menchero_pp": 0.007518187696377243,
+   "active_unlinked_pp": 1.813635394519862,
+   "absolute_carino_pp": 1.737866257851929,
+   "mean_exposed_weight_pct": 0.40010833248475913,
+   "sessions_exposed": 3,
+   "first_day_active_pp": 1.0239755549166238
+  },
+  "AIXA": {
+   "active_carino_pp": 0.8270482737689383,
+   "active_menchero_pp": 1.8365739992491958,
+   "carino_minus_menchero_pp": -1.0095257254802577,
+   "active_unlinked_pp": 2.662004387594445,
+   "absolute_carino_pp": 6.6305311585287825,
+   "mean_exposed_weight_pct": 22.965642273455856,
+   "sessions_exposed": 188,
+   "first_day_active_pp": 0.0
+  },
+  "AIXA.DE": {
+   "active_carino_pp": -3.2937188059530866,
+   "active_menchero_pp": -3.0583426276850165,
+   "carino_minus_menchero_pp": -0.2353761782680701,
+   "active_unlinked_pp": -2.4466333864882066,
+   "absolute_carino_pp": -3.4558606423457117,
+   "mean_exposed_weight_pct": 3.73993342066497,
+   "sessions_exposed": 64,
+   "first_day_active_pp": 0.0
+  },
+  "RIO": {
+   "active_carino_pp": -3.3922598503606856,
+   "active_menchero_pp": -3.5354218121941208,
+   "carino_minus_menchero_pp": 0.14316196183343521,
+   "active_unlinked_pp": -2.667915607619059,
+   "absolute_carino_pp": 2.7194110217283467,
+   "mean_exposed_weight_pct": 25.730631730596333,
+   "sessions_exposed": 191,
+   "first_day_active_pp": 0.0
+  },
+  "VOXR": {
+   "active_carino_pp": -5.837091722754438,
+   "active_menchero_pp": -5.813137154611395,
+   "carino_minus_menchero_pp": -0.023954568143042643,
+   "active_unlinked_pp": -4.707332801669607,
+   "absolute_carino_pp": -3.8679971340472914,
+   "mean_exposed_weight_pct": 6.665426696410758,
+   "sessions_exposed": 67,
+   "first_day_active_pp": 0.0
+  }
+ }
+}

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 01:50 UTC",
-      "reveil_precedent": "La perte maximale servie, rejouée jour par jour sur 291 séances : elle tient (lot 17-0, #724).",
-      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 17-1 (afficher ce contrôle avec le risque).",
+      "mis_a_jour": "2026-11-30 02:20 UTC",
+      "reveil_precedent": "Le contrôle après coup de la perte maximale est servi avec le risque du portefeuille (lot 17-1, #725).",
+      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 18 (d'où vient l'écart entre performance brute et nette).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 328 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 330 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 369 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -88,8 +88,8 @@
     { "ref": "16-2b", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation consommée par la porte de limites", "etat": "LIVRÉ", "pr": "#723", "note": "Un achat bloqué par une limite de ligne ou de secteur passe avec une dérogation que tu as approuvée, sans jamais dépasser son montant au total ni sa date de fin. Le manque de liquidités reste bloquant. Commande du verrou à relancer après déploiement." },
     { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 16-2a, 16-2b." },
     { "ref": "17-0", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — la mesure rejouée", "etat": "LIVRÉ", "pr": "#724", "note": "Rejouée jour par jour sur 291 séances, ta perte maximale « 95 % » a été dépassée 15 fois pour 14,5 attendues : elle tient. Limite dite : sur si peu de jours, une erreur fine passerait inaperçue une fois sur deux." },
-    { "ref": "17-1", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — affichée avec le risque", "etat": "PRÊT", "pr": "—", "note": "Le contrôle sera servi à côté de la perte maximale, avec son feu vert, orange ou rouge." },
-    { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 17-0, 17-1." },
+    { "ref": "17-1", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — affichée avec le risque", "etat": "LIVRÉ", "pr": "#725", "note": "Servi avec le risque du portefeuille : 15 dépassements en dollars, 16 en euros, sur 291 jours, pour 14,5 attendus, feu vert. Rien à l'écran pour l'instant." },
+    { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "LIVRÉ", "pr": "#724, #725", "note": "Découpée le 2026-11-30 en 17-0 (mesure), 17-1 (servi)." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
@@ -487,6 +487,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 02:20 UTC", "etape": "Pilote local (Opus) : lot 17-1, le contrôle après coup de la perte maximale servi", "resultat": "Le risque du portefeuille dit maintenant combien de fois sa perte maximale à 95 % aurait été dépassée sur l'historique : 15 fois en dollars, 16 en euros, pour 14,5 attendues, feu vert ; et ce que ce test est capable de voir.", "suite": "Une ligne front si une est prête, sinon le lot 18." },
     { "date": "2026-11-30 01:30 UTC", "etape": "Pilote local (Opus) : lot 16-2b, la dérogation consommée par la porte de limites", "resultat": "Un achat du fonds fictif refusé parce qu'une ligne ou un secteur dépasserait sa limite passe désormais avec une dérogation que tu as approuvée, tant que le total levé reste sous son montant et avant sa date de fin. Le manque de liquidités n'est jamais levé. Après déploiement : relancer la commande du verrou (3 nouveaux).", "suite": "Une ligne front si une est prête, sinon le lot 17." },
     { "date": "2026-11-30 01:40 UTC", "etape": "Pilote local (Opus) : lot 16-2a, la dérogation demandée et approuvée", "resultat": "Lot 16-2 découpé en deux. Une dérogation à une limite du fonds fictif se demande avec un symbole, un montant maximal, une raison et une date de fin ; seul toi l'approuves, en retapant symbole et montant, et après 24 h si la demande vient de toi. Tout est scellé dans le journal du fonds.", "suite": "Lot 16-2b : la porte de limites tient compte d'une dérogation approuvée." },
     { "date": "2026-11-30 00:50 UTC", "etape": "Pilote local (Sonnet) : lot 16-1c, vérifier la chaîne d'audit", "resultat": "FinTerminal sait dire si le journal du fonds a été retouché, effacé ou complété en douce, et désigne la première ligne touchée. Limite : l'effacement des toutes dernières lignes ne se voit qu'en notant l'empreinte affichée.", "suite": "Lot 16-2, la dérogation." },

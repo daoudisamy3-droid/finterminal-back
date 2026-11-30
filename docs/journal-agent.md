@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 07:50 UTC — pilote local (Opus) : lot 22-0, ce que les 46 opérations respectent déjà (`#737`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:15 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F47 (front), donc la ligne back suivante, le lot 22.
+- **Découpé** : 22 en 22-0 (mesure), 22-1 (CHECK et UNIQUE, DDL rendu), 22-2 (un ISIN = un ticker), 22-3 (brut / retenue).
+- **Mesuré au MCP** (gel 07:25 UTC, 46 lignes) : 16 règles retenues tiennent, témoin `vente_encaisse` refuse #22 ; aucun doublon ; un ISIN = un ticker NE tient PAS (AIXA / AIXA.DE). SQL et prédicats rejoués sur SQLite : deux écarts `NULL` trouvés et corrigés.
+- **Dividendes** : `dividend_amount` est le NET (reçu / brut 0,73 DE, 0,83 US, 0,72 CA, 0,98 RIO). Détachements sans dividende saisi : EOG 2026-10-16, RIO 2026-08-14.
+- **Ouvert** : ticket `#736` (renommer AIXA ou renoncer à la règle ; défaut : renoncer).
+- **Suite** : F48 (alternance), puis 22-1.
+
 ## 2026-11-30 07:10 UTC — pilote local (Sonnet) : F47 close (`front#190`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:02 UTC. `front#190` fusionnée à 06:56 sans que la file ait suivi ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.

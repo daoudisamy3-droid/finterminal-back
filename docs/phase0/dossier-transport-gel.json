@@ -1,0 +1,24 @@
+{
+ "transcripts": 1373,
+ "responses": {
+  "inline": 2936,
+  "file": 185,
+  "file_missing": 1,
+  "non_json": 30
+ },
+ "shapes": {
+  "compact": 3121,
+  "indented": 0
+ },
+ "tool_prefixes": {
+  "mcp__claude_ai_": 3121
+ },
+ "literals": {
+  "decimals": 339401,
+  "decimals_dot0": 0,
+  "ints": 481377,
+  "ints_over_2_53": 0,
+  "intkey_objects": 228,
+  "intkey_objects_ascending_first": 228
+ }
+}

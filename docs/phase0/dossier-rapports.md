@@ -97,8 +97,12 @@ Limites, dites :
 - Une réponse en erreur (404, 422, 503) n'a pas de `body` : le dossier la
   garde telle quelle, sans empreinte recalculable — le journal, lui, a celle
   des octets d'erreur. Le rappel du lot 25 les compare par statut.
-- **Non mesuré ici** : que la transcription de `claude -p` porte le texte de
-  l'outil à l'identique. La Phase 0 du lot 23 a lu ces transcriptions
+- **Démenti en 24-1** (`dossier-transport.md`) : le connecteur claude.ai
+  réécrit le texte (`2200.0` servi, `2200` reçu) ; par ce chemin, la règle
+  ci-dessus ne retrouve que 131 empreintes sur 267. Le dossier porte donc
+  l'empreinte canonique RFC 8785 (267 sur 267). Énoncé d'origine : « non
+  mesuré ici : que la transcription de `claude -p` porte le texte de
+  l'outil à l'identique. » La Phase 0 du lot 23 a lu ces transcriptions
   (`~/.claude/projects/*/*.jsonl`, 2 058 appels) et y a trouvé le texte reçu,
   ou le chemin d'un fichier `tool-results/…` au-dessus du plafond du client.
   24-1 le vérifie sur une vraie session avant d'écrire l'assembleur.

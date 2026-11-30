@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 18:48 UTC — pilote local (Sonnet) : lot 26-1, la saisie dans `/health` (`#751`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:41 UTC. `#750` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse (24 et 25 restent bloqués). Aucune ligne `F…` `PRÊT` → 26-1.
+- **Livré** : `freshness.transactions_entry` (dernière opération et dernière écriture, `max_age_days` 21 sur l'opération, mode manuel). `check_schedules` inchangé ; aucun outil, aucune migration.
+- **Tranché** : règle du bloc (`âge > seuil`) gardée, alerte au 22e jour — rejoué : 0 fausse alerte, 23 jours non vus (21 en comptant dès 21).
+- **Décision renversée** : un test interdisait `transactions` dans ce bloc ; il dit désormais pourquoi elle y entre, en lecture seule.
+- **Prix** : `/health` répond sans clé, deux dates du carnet y sont lisibles (aucun montant).
+- **Suite** : 26-2 (témoin du surveillant, service Railway à créer par Daoudi), puis 26-3.
+
 ## 2026-11-30 18:30 UTC — pilote local (Opus) : lot 26-0, la saisie et le surveillant mesurés (`#750`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:19 UTC. `#748` fusionnée, aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 23-1 (back) ; aucune ligne `F…` `PRÊT` → lot 24.

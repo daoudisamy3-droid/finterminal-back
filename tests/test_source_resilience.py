@@ -848,7 +848,10 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     # raison : un job hebdomadaire daté par le jour du CALCUL, pas par la
     # donnée. Aucune valeur distincte de plus, donc le compte ne bouge pas.
     assert t["macro_regime_stress"] == 10
-    assert len(set(t.values())) == 8
+    # La saisie à la main (lot 26-1) apporte la NEUVIÈME valeur : 21 jours,
+    # rejoués sur le carnet réel, sans cadence de cron à encadrer.
+    assert t["transactions_entry"] == 21
+    assert len(set(t.values())) == 9
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -865,9 +868,12 @@ def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
 
 
 def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
-    """`transactions` n'y est pas : c'est la seule table NON reconstructible du
-    dépôt, elle n'a pas de `snapshot_date`, et une transaction ancienne n'est
-    pas une transaction périmée.
+    """La TABLE `transactions` y entre au lot 26-1, sous `transactions_entry`,
+    et ce docstring disait l'inverse : « une transaction ancienne n'est pas une
+    transaction périmée ». C'est vrai d'une ligne, pas du carnet : à jour 18
+    jours sur 187 sans qu'aucune ligne le dise
+    (`docs/phase0/saisie-fraicheur.md`). Elle reste la seule table non
+    reconstructible du dépôt : lue, jamais écrite, et jamais datée par un job.
 
     `cvm_financial_metrics` y entre EN MÊME TEMPS que la table qu'elle date, et
     pas après : un jeu peuplé dont l'âge n'est lisible nulle part est une panne
@@ -975,6 +981,9 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # servis du 2026-09-18 sans que ce bloc le dise. Daté par
         # `insider_snapshot_date`, colonne qu'aucun autre jeu ne partage.
         "discovery_metrics_insiders",
+        # La saisie à la main (lot 26-1) : le seul jeu qu'aucun job n'écrit.
+        # Daté par la dernière OPÉRATION (`transactions.date`).
+        "transactions_entry",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

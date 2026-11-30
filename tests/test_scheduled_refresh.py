@@ -973,7 +973,12 @@ def test_a_table_added_to_the_grid_must_declare_a_snapshot_column():
     import scripts.scheduled_refresh as sr
     from app.routes.health import _FRESHNESS_SOURCES
 
-    assert set(sr._SNAPSHOT_COLUMNS) == set(_FRESHNESS_SOURCES)
+    # `transactions_entry` (lot 26-1) est saisi à la main : aucun job ne le
+    # reconstruit, donc le point d'entrée n'a pas à savoir le dater — et ne
+    # doit rien connaître de `transactions`.
+    assert set(sr._SNAPSHOT_COLUMNS) == set(_FRESHNESS_SOURCES) - {
+        "transactions_entry"
+    }
 # ---------------------------------------------------------------------------
 # Le surveillant : `python -m scripts.check_schedules`
 # ---------------------------------------------------------------------------

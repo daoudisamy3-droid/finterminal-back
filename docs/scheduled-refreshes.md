@@ -842,8 +842,10 @@ et quelqu'un finit par « réparer » ce qui était une décision.**
 - **La sauvegarde de `transactions`** — manuelle et hebdomadaire, par décision
   documentée. C'est la **seule table non reconstructible** du dépôt : sa copie
   doit sortir du périmètre Railway, donc être prise par un humain, sur son
-  poste. `transactions` n'est d'ailleurs pas dans le bloc `freshness` non plus —
-  une transaction ancienne n'est pas une transaction périmée.
+  poste.
+- **La saisie de `transactions`** — à la main, depuis les relevés. Depuis le lot
+  26-1, `freshness.transactions_entry` dit son âge (dernière opération, seuil
+  21 jours) et le surveillant le lit ; aucun job ne l'écrit.
 
 ---
 

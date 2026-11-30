@@ -123,6 +123,11 @@ dernière fois. C'est le trou que `docs/scheduled-refreshes.md` §9 nommait
   opération, `stale` en conséquence. Le surveillant le lit sans changement
   (« JEU PÉRIMÉ »). Lu par la base seule, aucune source externe. Aujourd'hui il
   sortirait périmé : 82 jours.
+  **Écart nommé à la livraison** : le bloc entier juge `âge > max_age_days`, là
+  où le §2 comptait une alerte dès `âge >= seuil`. Avec `max_age_days` 21 et la
+  règle du bloc, l'alerte part au 22e jour. Rejoué sur les mêmes gels : 0 fausse
+  alerte sur les 18 jours à jour (au lieu de 1) et 23 jours de retard non vus
+  (au lieu de 21). Le critère reste tenu ; la règle commune n'a pas d'exception.
 - **26-2 — le témoin du surveillant.** `check_schedules` écrit sa propre ligne
   dans `scheduler_runs` (issue, nombre d'alertes, code), qu'il ait trouvé
   quelque chose ou non ; `/health` sert son dernier passage et son passage

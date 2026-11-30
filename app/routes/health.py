@@ -171,6 +171,7 @@ from app.db.models import (
     SchedulerRun,
     TenKSectionCheck,
     ThirteenFBreadth,
+    Transaction,
     Universe,
 )
 from app.models.universe import (
@@ -188,10 +189,8 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/health", tags=["health"])
 
-# Les jeux RECONSTRUCTIBLES et la colonne qui les date. `transactions`
-# n'y est PAS : c'est la seule table non reconstructible du dépôt, elle n'a pas
-# de `snapshot_date` et son âge ne veut rien dire — une transaction ancienne
-# n'est pas une transaction périmée.
+# Les jeux datés et la colonne qui les date. Tous sont RECONSTRUITS, sauf le
+# dernier, `transactions_entry` (lot 26-1), saisi à la main : cf. son entrée.
 #
 # `discovery_metrics_market` a rejoint la liste avec la planification, et c'est
 # la doctrine appliquée à elle-même : on venait de lui donner la cadence la plus
@@ -285,7 +284,17 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
     # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
     "tenk_sections": TenKSectionCheck.checked_on,
+    # La saisie à la main (lot 26-1). `transactions` était tenue hors du bloc :
+    # « une transaction ancienne n'est pas une transaction périmée ». C'est vrai
+    # d'une ligne, pas du carnet : mesuré le 2026-11-30, à jour 18 jours sur 187
+    # et deux dividendes versés non saisis (`docs/phase0/saisie-fraicheur.md`).
+    # La date est celle de l'OPÉRATION, jamais `created_at` : recopier en
+    # novembre un versement de mars, ou restaurer un export, rajeunirait
+    # l'écriture sans mettre le carnet à jour. LECTURE seule.
+    "transactions_entry": Transaction.date,
 }
+
+_ENTRY_DATASET = "transactions_entry"
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et
 # additif : `_FRESHNESS_SOURCES` garde sa forme « un nom, une colonne », et un
@@ -482,6 +491,34 @@ def _freshness_entry(
         "max_age_days": threshold,
         "stale": age > threshold,
         "unavailable_reason": None,
+    }
+
+
+async def _entry_ages(
+    conn: Any, newest: date | None, today: date
+) -> dict[str, Any]:
+    """Les deux âges de la saisie, côte à côte. Des dates, aucun montant.
+
+    Le verdict (`stale`) reste celui de la ligne commune, donc de la dernière
+    OPÉRATION ; la dernière écriture est servie pour distinguer « rien recopié
+    depuis » de « recopié, mais rien de neuf ». Illisible ou jamais daté ⇒
+    `null`.
+    """
+    written: date | None = None
+    try:
+        stamp = _as_utc(
+            (
+                await conn.execute(select(func.max(Transaction.created_at)))
+            ).scalar_one_or_none()
+        )
+        written = stamp.astimezone(timezone.utc).date() if stamp else None
+    except Exception as e:  # noqa: BLE001
+        logger.warning("health freshness saisie : `created_at` illisible (%s)", e)
+    return {
+        "last_operation_on": newest.isoformat() if newest else None,
+        "last_operation_age_days": (today - newest).days if newest else None,
+        "last_written_on": written.isoformat() if written else None,
+        "last_written_age_days": (today - written).days if written else None,
     }
 
 
@@ -1101,7 +1138,7 @@ def _with_schedule(
 
 
 async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
-    """Âge des quatre jeux reconstruits. Ne lève jamais.
+    """Âge de chaque jeu de `_FRESHNESS_SOURCES`. Ne lève jamais.
 
     Base absente ou injoignable ⇒ les quatre lignes sortent à `null` avec
     `database_unreachable`, et `/health` répond quand même. Un bloc
@@ -1188,6 +1225,8 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     )
                     continue
                 entry = _freshness_entry(name, dates_it, today)
+                if name == _ENTRY_DATASET:
+                    entry.update(await _entry_ages(conn, dates_it, today))
                 if oldest_wins:
                     slices = await _slices(conn, name, today)
                     if slices is not None:

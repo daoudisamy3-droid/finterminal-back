@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 01:50 UTC — pilote local (Opus) : lot 17-0, la VaR servie rejouée hors échantillon (`#724`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:32 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` ni dette `PRÊT` : la ligne back suivante, 17.
+- **Découpé** : 17 en 17-0 (mesure) et 17-1 (servi dans `/portfolio/risk`).
+- **Mesuré** : gel refait par le chemin du service, VaR servie redonnée à 0 près (480 rendements, plus 456 : 291 jours testés et non 267). Portage d'arch 9.0.0 exact contre rugarch (1,42e-14) et Bâle Table 2.
+- **Résultat** : 15 exceptions USD, 16 EUR, pour 14,55 attendues ; aucun test ne rejette, Bâle vert ; piège `p=0.01` : rouge des deux côtés. Fenêtre croissante : même verdict.
+- **Puissance** : à 291 jours, 43 % contre un vrai taux de 7,5 %, 90 % contre 10 % : le vert exclut une erreur grossière, pas une fine.
+- **Suite** : une ligne `F…` si une est prête, sinon 17-1.
+
 ## 2026-11-30 01:30 UTC — pilote local (Opus) : lot 16-2b, la dérogation consommée par la porte de limites (`#723`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:14 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` ni dette `PRÊT` : la ligne back suivante, 16-2b.

@@ -1,0 +1,29 @@
+{
+  "read_at": "2026-11-30T01:34:48Z",
+  "read_from": "MCP FinTerminal, portfolio_risk (shape_version v10), champs recopiés",
+  "as_of": "2026-11-27",
+  "positions": [
+    {"ticker": "RIO", "currency": "USD", "quantity_held": 0.54168507},
+    {"ticker": "AIXA", "currency": "EUR", "quantity_held": 1.00136051},
+    {"ticker": "EOG", "currency": "USD", "quantity_held": 0.37901706},
+    {"ticker": "TMDX", "currency": "USD", "quantity_held": 0.9975679},
+    {"ticker": "AIXA.DE", "currency": "EUR", "quantity_held": 1},
+    {"ticker": "TTAN", "currency": "USD", "quantity_held": 1.15391443}
+  ],
+  "served": {
+    "portfolio": {
+      "n_sessions": 480,
+      "first_session": "2024-12-13",
+      "last_session": "2026-11-27",
+      "var_pct_95": 2.710127353533548,
+      "cvar_pct_95": 3.991423720865576
+    },
+    "portfolio_eur": {
+      "n_sessions": 480,
+      "first_session": "2024-12-13",
+      "last_session": "2026-11-27",
+      "var_pct_95": 2.515349467659875,
+      "cvar_pct_95": 4.0230541654267675
+    }
+  }
+}

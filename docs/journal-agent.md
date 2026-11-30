@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 06:25 UTC — pilote local (Sonnet) : F46 close (`front#189`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:16 UTC. `front#189` fusionnée à 06:12 sans que la file ait suivi ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Vérifié** : déploiement Railway `success` (06:13). Bloc relu contre le payload de production (06:17) : écart 18,77 ; neuf lignes qui le redonnent ; AIXA 0,83 contre 1,84 ; AIXA + AIXA.DE −2,47 ; raisons de refus du module libellées.
+- **Non vérifié** : le rendu dans un navigateur avec des données (le pilote le capture).
+- **Suite** : 20-1 (alternance, ligne back), puis F47.
+
 ## 2026-11-30 06:05 UTC — pilote local (Opus) : lot 20-0, TwelveData recoupe-t-il nos clôtures ? (`#732`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:31 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F45 (front), donc la ligne back suivante, le lot 20.

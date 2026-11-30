@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 06:05 UTC",
-      "reveil_precedent": "Lot 20 découpé en quatre ; la mesure de la seconde source de cours est prête, elle attend la clé TwelveData (20-0).",
-      "reveil_prochain": "F46 (ce que chaque ligne a apporté face à l'indice, à l'écran), puis 20-1.",
+      "mis_a_jour": "2026-11-30 06:25 UTC",
+      "reveil_precedent": "Le détail de ce que chaque ligne a apporté face à l'indice est à l'écran (F46, front#189).",
+      "reveil_prochain": "Le lot 20-1 (recalculer les valorisations du livre fictif), puis F47.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 338 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 339 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 381 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -176,7 +176,7 @@
     { "ref": "F23", "type": "lot", "titre": "Front — contribution de chaque ligne au risque (remplace la frontière efficiente)", "etat": "LIVRÉ", "pr": "front#73", "note": "Clos sans code le 2026-11-23 : la carte est à l'écran depuis le 2026-10-10 (Portefeuille › Risque). Payload portfolio_risk v9 relu au MCP, champs lus tous présents ; check:risk-contribution 0 (219 vérifications)." },
     { "ref": "F44", "type": "lot", "titre": "Front — d'où vient la performance : cours, dividendes, change, frais", "etat": "LIVRÉ", "pr": "front#187", "note": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » est en ligne." },
     { "ref": "F45", "type": "lot", "titre": "Front : un mot technique dans le bloc « D'où vient la performance »", "etat": "LIVRÉ", "pr": "front#188", "note": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » n'affiche plus de phrase technique et dit quels taux de change il utilise." },
-    { "ref": "F46", "type": "lot", "titre": "Front — ce que chaque ligne a apporté face à l'indice", "etat": "PRÊT", "pr": "—", "note": "Portefeuille, onglet Performance : par ligne, ce qu'elle a apporté face à l'indice et ce qu'elle a rapporté tout court, en deux colonnes séparées, avec la marge due à la méthode de calcul." },
+    { "ref": "F46", "type": "lot", "titre": "Front — ce que chaque ligne a apporté face à l'indice", "etat": "LIVRÉ", "pr": "front#189", "note": "Portefeuille, onglet Performance : un bloc dit combien chaque ligne explique de ton avance ou de ton retard sur l'indice, avec l'écart entre deux méthodes de calcul." },
     { "ref": "F47", "type": "lot", "titre": "Front : d'autres mots techniques dans la carte Performance", "etat": "PRÊT", "pr": "—", "note": "Trois autres textes de la même carte affichent des mots techniques : les réécrire en clair." },
     { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
@@ -499,6 +499,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 06:25 UTC", "etape": "Pilote local : F46 close, ce que chaque ligne a apporté face à l'indice est à l'écran", "resultat": "Portefeuille, onglet Performance : avance de 18,8 points sur l'indice, répartie sur neuf lignes (TTAN +11,8, RIO -3,4). La part d'AIXA passe de 0,8 à 1,8 selon la méthode de calcul, et le bloc le dit.", "suite": "Le lot 20-1, puis F47." },
     { "date": "2026-11-30 06:05 UTC", "etape": "Pilote local (Opus) : lot 20-0, une seconde source pour contrôler les cours de clôture", "resultat": "Lot 20 découpé en quatre. Le portefeuille fictif est vide, donc son recalcul (20-1) se code sans attendre. La mesure qui dira si TwelveData confirme les cours de tes 5 lignes et de ta watchlist est écrite, critères fixés d'avance, mais la clé TwelveData manque sur le poste.", "suite": "Pose TWELVEDATA_API_KEY dans l'environnement du poste ; prochain réveil : F46, puis 20-1." },
     { "date": "2026-11-30 05:25 UTC", "etape": "Pilote local : F45 close, la phrase technique du bloc performance est retirée", "resultat": "Portefeuille, onglet Performance : le bloc « D'où vient la performance » se termine maintenant en clair. La contribution de chaque ligne face à l'indice est bien servie en ligne (écart +18,8 points). Trois autres textes techniques restent dans la même carte : ajoutés à la file.", "suite": "Le lot 20, puis F46 (afficher la contribution de chaque ligne)." },
     { "date": "2026-11-30 04:45 UTC", "etape": "Pilote local (Opus) : lot 19-1, la contribution de chaque ligne à l'écart avec l'indice servie", "resultat": "Ta performance servie dit maintenant ce que chaque ligne a apporté face à l'indice halal mondial (+18,8 points au total) : TTAN +11,8, TMDX +10,2, RIO −3,4 alors qu'elle a rapporté +2,7 au portefeuille. La part d'AIXTRON bouge d'un point selon la méthode, et c'est servi avec. Rien à l'écran pour l'instant : ligne front F46.", "suite": "La ligne front F45, puis le lot 20." },

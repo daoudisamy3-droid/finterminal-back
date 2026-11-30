@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 01:30 UTC",
-      "reveil_precedent": "La dérogation approuvée lève un refus de limite, dans son plafond (lot 16-2b, #723).",
-      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 17 (vérifier après coup la mesure du risque de perte).",
+      "mis_a_jour": "2026-11-30 01:50 UTC",
+      "reveil_precedent": "La perte maximale servie, rejouée jour par jour sur 291 séances : elle tient (lot 17-0, #PR170).",
+      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 17-1 (afficher ce contrôle avec le risque).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 327 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 367 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 328 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 369 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -87,7 +87,9 @@
     { "ref": "16-2a", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation : demande et approbation", "etat": "LIVRÉ", "pr": "#722", "note": "Une dérogation se demande (agent ou toi) et ne s'approuve que par toi, en retapant le symbole et le montant ; 24 h d'attente si c'est toi qui demandes. Demande et approbation scellées dans le journal du fonds. Commande du verrou à relancer après déploiement." },
     { "ref": "16-2b", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation consommée par la porte de limites", "etat": "LIVRÉ", "pr": "#723", "note": "Un achat bloqué par une limite de ligne ou de secteur passe avec une dérogation que tu as approuvée, sans jamais dépasser son montant au total ni sa date de fin. Le manque de liquidités reste bloquant. Commande du verrou à relancer après déploiement." },
     { "ref": "16-2", "type": "lot", "titre": "Équipe : une piste d'audit — la dérogation", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 16-2a, 16-2b." },
-    { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "PRÊT", "pr": "—", "note": "On saura si la perte maximale annoncée a tenu dans la réalité." },
+    { "ref": "17-0", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — la mesure rejouée", "etat": "LIVRÉ", "pr": "#PR170", "note": "Rejouée jour par jour sur 291 séances, ta perte maximale « 95 % » a été dépassée 15 fois pour 14,5 attendues : elle tient. Limite dite : sur si peu de jours, une erreur fine passerait inaperçue une fois sur deux." },
+    { "ref": "17-1", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — affichée avec le risque", "etat": "PRÊT", "pr": "—", "note": "Le contrôle sera servi à côté de la perte maximale, avec son feu vert, orange ou rouge." },
+    { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 17-0, 17-1." },
     { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },

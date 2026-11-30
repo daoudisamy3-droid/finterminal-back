@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 22:45 UTC — pilote local (Opus) : lot 24-0, le dossier des rapports et le journal (`#758`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:13 UTC. `#757` fusionnée, aucune PR ouverte (back, front). **`#749` a sa réponse** (Daoudi, 21:55) : lots 24 et 25 en entier, recopiés dans `docs/lots-14-29.md`, ticket fermé ; le lot 24 redevient la priorité, découpé en 24-0 / 24-1 / 24-2 / 24-3.
+- **Déposé** : `morning-note` d'anthropics/financial-services (Apache-2.0, `18162e3`, pas de `NOTICE`) et sa licence ; passages gardés et retirés listés.
+- **Mesuré** : le rédacteur ne voit ni numéro ni empreinte du journal, mais recalcule l'empreinte **267 / 267** (témoin : 267 échecs ; 26 au-dessus du plafond, nommés). Le dossier cite le journal par l'empreinte, aucun contrat changé.
+- **Ouvert** : « vetos recopiés tels quels » introuvable (source, `app/`, `docs/`) : à demander en 24-2.
+- **Suite** : 24-1 (l'assembleur, depuis une transcription `claude -p`).
+
 ## 2026-11-30 21:50 UTC — pilote local (Opus) : lot 28-0, les dividendes par pays, les sources (`#757`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:43 UTC. `#756` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → lot 28, découpé en 28-0 / 28-1.

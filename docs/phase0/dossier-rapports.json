@@ -1,0 +1,128 @@
+{
+  "panel_rule": "chaque docs/phase0/*.json sauf ce fichier",
+  "panel_size": 293,
+  "measured": 267,
+  "match": 267,
+  "mismatch": [],
+  "excluded": [
+    {
+      "file": "alfred-revisions-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "chaines-bulk-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "communiques-6k-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "communiques-6k-sujet-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "etats-presentes-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "etats-presentes-devise-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "etats-presentes-faits-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "etats-presentes-faits-neuf-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "fama-french-expositions-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "fomc-documents-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "garch-persistance-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "indicateurs-techniques-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "journal-mcp-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "portwatch-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "prime-de-terme-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "resultats-guidance-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "resultats-guidance-coupe-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "resultats-guidance-regles-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "sections-10k-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "segments-croises-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "segments-revenus-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "soma-gel.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "trimestriels-10q-apparies-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "ventes-doublees-mesure.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "volatilite-horaire-brut.json",
+      "reason": "above_payload_limit"
+    },
+    {
+      "file": "volumes-hors-bourse-brut.json",
+      "reason": "above_payload_limit"
+    }
+  ],
+  "envelope_keys_seen": [
+    [
+      "body",
+      "http_status"
+    ]
+  ],
+  "journal_sha256_visible_in_client_text": 0,
+  "served_bytes_max_measured": 184805,
+  "witness_default_separators_differs": 267,
+  "bodies_with_non_ascii": 80,
+  "C1_all_recomputed": true,
+  "sources_sha256": {
+    "anthropics-fs-morning-note-SKILL.md": "38f0b36cd414bb0b702bdef0f7f3d53480f8338f8495286d7ebb012f0a92774c",
+    "anthropics-fs-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

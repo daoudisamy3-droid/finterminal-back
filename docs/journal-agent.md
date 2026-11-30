@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-30 01:50 UTC — pilote local (Opus) : lot 17-0, la VaR servie rejouée hors échantillon (`#PR170`)
+## 2026-11-30 01:50 UTC — pilote local (Opus) : lot 17-0, la VaR servie rejouée hors échantillon (`#724`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:32 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` ni dette `PRÊT` : la ligne back suivante, 17.
 - **Découpé** : 17 en 17-0 (mesure) et 17-1 (servi dans `/portfolio/risk`).

@@ -28,7 +28,9 @@ def test_les_registres_chaines_sont_ceux_de_la_phase_0_plus_l_historique():
     """16-0 §2 : les huit tables en ajout seul, plus `halal_status_history` (16-1a).
 
     16-2a y ajoute la demande de dérogation et son approbation : `#716` les
-    veut « inscrites dans le registre infalsifiable ».
+    veut « inscrites dans le registre infalsifiable ». 16-2b y ajoute la
+    liaison proposition ↔ dérogation : sans elle, le cumul levé sous une
+    dérogation se récrirait sans trace.
     """
     assert set(at.CHAINED_TABLES) == {
         "fund_proposal",
@@ -42,6 +44,7 @@ def test_les_registres_chaines_sont_ceux_de_la_phase_0_plus_l_historique():
         "halal_status_history",
         "compliance_override",
         "compliance_override_approval",
+        "compliance_override_use",
     }
     for table in (*at.CHAINED_TABLES, at.CHAIN_TABLE, at.WRITE_ONCE_TABLE):
         assert table in Base.metadata.tables, table
@@ -62,10 +65,11 @@ def test_transactions_et_halal_status_ne_sont_jamais_touchees():
 
 # 32 au lot 16-1b ; +6 au lot 16-2a (trois par registre de la dérogation :
 # refus d'UPDATE/DELETE, refus de TRUNCATE, maillon de chaîne).
-TRIGGERS = 38
+# +3 au lot 16-2b, les mêmes trois pour la liaison proposition ↔ dérogation.
+TRIGGERS = 41
 
 
-def test_trente_huit_triggers_tous_crees_par_le_ddl():
+def test_quarante_et_un_triggers_tous_crees_par_le_ddl():
     expected = at.expected_triggers()
     assert len(expected) == TRIGGERS
     created = set(

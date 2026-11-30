@@ -34,6 +34,7 @@ from app.db.models import (
     CommitteeVerdict,
     ComplianceOverride,
     ComplianceOverrideApproval,
+    ComplianceOverrideUse,
     FundPosition,
     FundProposal,
     FundValuation,
@@ -59,6 +60,7 @@ _TABLES = [
     HalalStatusHistory.__table__,
     ComplianceOverride.__table__,
     ComplianceOverrideApproval.__table__,
+    ComplianceOverrideUse.__table__,
     AuditChain.__table__,
 ]
 
@@ -143,7 +145,8 @@ def test_le_script_voit_la_base_nue_puis_la_piste_posee(engine):
     verdict, reasons = STATES["avant"]
     assert verdict == "ddl_required"
     # 32 au lot 16-1b, +6 pour les deux registres de la dérogation (16-2a).
-    assert len(reasons) == 3 + 38
+    # +3 pour la liaison proposition ↔ dérogation (16-2b).
+    assert len(reasons) == 3 + 41
     assert STATES["apres"] == ("ok", [])
 
 
@@ -481,6 +484,58 @@ def test_la_derogation_et_son_approbation_sont_chainees_et_verrouillees(engine):
         ComplianceOverrideApproval.__table__.delete().where(
             ComplianceOverrideApproval.override_id == override_id
         ),
+    )
+
+
+def test_la_liaison_proposition_derogation_est_chainee_et_le_verrou_de_ligne_passe(engine):
+    """16-2b : la saisie lit la demande `FOR UPDATE` (cumul sous plafond),
+    ce qui ne déclenche pas le refus d'UPDATE de la piste ; puis la liaison
+    entre dans la chaîne et ne se réécrit plus."""
+
+    async def _go():
+        async with engine.begin() as conn:
+            override_id = (
+                await conn.execute(
+                    insert(ComplianceOverride)
+                    .values(
+                        requested_by="agent",
+                        scope_ticker="RIO",
+                        max_amount_eur=3000.0,
+                        gate_overridden="limits",
+                        reason="ligne à 25 % après l'achat",
+                        expires_at=datetime(2026, 12, 31, tzinfo=timezone.utc),
+                    )
+                    .returning(ComplianceOverride.id)
+                )
+            ).scalar_one()
+        async with engine.begin() as conn:
+            locked = (
+                await conn.execute(
+                    select(ComplianceOverride.id)
+                    .where(ComplianceOverride.id == override_id)
+                    .with_for_update()
+                )
+            ).scalar_one()
+            proposal_id = await _new_proposal(conn)
+            use_id = (
+                await conn.execute(
+                    insert(ComplianceOverrideUse)
+                    .values(proposal_id=proposal_id, override_id=override_id)
+                    .returning(ComplianceOverrideUse.id)
+                )
+            ).scalar_one()
+            link = await _last_link(conn)
+        return locked, override_id, use_id, link
+
+    locked, override_id, use_id, link = run(_go())
+    assert locked == override_id
+    assert (link.table_name, link.row_id) == ("compliance_override_use", use_id)
+    assert link.hash == at.chain_hash(link.prev_hash, "compliance_override_use", link.row_json)
+    _refused(
+        engine,
+        update(ComplianceOverrideUse)
+        .where(ComplianceOverrideUse.id == use_id)
+        .values(override_id=override_id + 1),
     )
 
 

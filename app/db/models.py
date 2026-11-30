@@ -1987,7 +1987,7 @@ class CommitteeClaimRisk(Base):
 class AuditChain(Base):
     """La chaîne d'empreintes des registres du fonds (lot 16-1b).
 
-    Une ligne par ligne INSÉRÉE dans l'un des onze registres chaînés
+    Une ligne par ligne INSÉRÉE dans l'un des douze registres chaînés
     (`app/services/audit_trail.CHAINED_TABLES`), écrite par le trigger
     `audit_chain_append` — **jamais par le code Python** : un processus qui
     calculerait sa propre chaîne pourrait la recalculer (Phase 0
@@ -2113,6 +2113,37 @@ class ComplianceOverrideApproval(Base):
             "approved_at": self.approved_at,
             "approved_by": self.approved_by,
             "confirmation": self.confirmation,
+        }
+
+
+class ComplianceOverrideUse(Base):
+    """Une proposition inscrite SOUS une dérogation approuvée (lot 16-2b).
+
+    Une table de liaison plutôt qu'une colonne `override_id` sur
+    `fund_proposal` : une colonne ajoutée à une table existante exige un
+    `ALTER` à la main (`docs/no-nominal-ddl.md`), une table neuve naît du
+    `create_all`. `proposal_id` UNIQUE : une proposition consomme au plus une
+    dérogation. Le montant levé n'est pas recopié ici : c'est le
+    `notional_eur` de la proposition liée, une seule vérité. En ajout seul et
+    chaînée (16-1b) ; écrite par `scripts.record_proposal`, dans la
+    transaction de la proposition.
+    """
+
+    __tablename__ = "compliance_override_use"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    proposal_id = Column(
+        Integer, ForeignKey("fund_proposal.id"), nullable=False, unique=True, index=True
+    )
+    override_id = Column(
+        Integer, ForeignKey("compliance_override.id"), nullable=False, index=True
+    )
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "proposal_id": self.proposal_id,
+            "override_id": self.override_id,
         }
 
 

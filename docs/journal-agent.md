@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 01:30 UTC — pilote local (Opus) : lot 16-2b, la dérogation consommée par la porte de limites (`#723`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:14 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` ni dette `PRÊT` : la ligne back suivante, 16-2b.
+- **Livré** : `record_proposal --override-id N` ; règle pure `check_use` ; table `compliance_override_use` chaînée (12 registres, 41 triggers) ; demande lue `FOR UPDATE`.
+- **Choix nommés** : `insufficient_cash` non dérogeable ; une porte PASS/REVIEW ne consomme rien (code 2) ; montant compté = `notional_eur`, frais hors.
+- **Mesuré sur SQLite** : fonds neuf, 2 500 € de RIO (25 %) passe sous 3 000 €, +600 € refusé (3 100), +500 € admis. Fonds fictif vide en production (MCP `fund_book`, 0 ligne).
+- **Non vérifié sur le poste** : les tests Postgres ; la CI tranche. **Reste à Daoudi** : `audit_trail_ddl` à relancer après déploiement.
+- **Suite** : une ligne `F…` si une est prête, sinon le lot 17.
+
 ## 2026-11-30 01:40 UTC — pilote local (Opus) : lot 16-2a, la dérogation demandée et approuvée (`#722`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:55 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 16-2.

@@ -25,6 +25,22 @@ d'audit refuse sur un registre (16-1b), et qui n'entrerait pas dans la chaîne
 (le trigger ne chaîne que les INSERT). Deux insertions, deux maillons : la
 demande et l'approbation sont datées par la base et chaînées chacune.
 
+## La consommation (lot 16-2b)
+
+Une dérogation approuvée lève un BLOCK de la porte de limites, et rien
+d'autre : `check_use` refuse quand la porte ne bloque pas (rien à lever),
+quand elle bloque aussi pour une raison qui n'est pas une limite, quand le
+symbole n'est pas celui de la demande, quand la dérogation n'est pas
+approuvée ou a expiré, et quand le cumul des montants déjà levés plus celui-ci
+dépasse `max_amount_eur`. Le montant compté est le `notional_eur` de la
+proposition, frais hors : c'est la grandeur que la demande nomme (« RIO
+1500.00 ») et celle que la porte pèse.
+
+`insufficient_cash` n'est PAS une limite : c'est l'arithmétique du fonds
+fictif (on n'achète pas avec de l'argent qu'il n'a pas). Le lever ferait
+naître des liquidités négatives, donc une valeur du fonds fausse pour toutes
+les propositions suivantes. Il reste non dérogeable.
+
 ## Ce que ce module ne garantit pas
 
 Le script d'approbation tourne sur le poste : il ne sait pas QUI le lance.
@@ -44,6 +60,7 @@ __all__ = [
     "APPROVED_BY",
     "COOLING_OFF",
     "GATES",
+    "LIFTABLE_CODES",
     "REQUESTED_BY",
     "STATE_APPROVED",
     "STATE_AWAITING_APPROVAL",
@@ -51,6 +68,7 @@ __all__ = [
     "STATE_EXPIRED",
     "ComplianceOverrideError",
     "check_approval",
+    "check_use",
     "confirmation_text",
     "override_state",
     "validate_request",
@@ -64,6 +82,18 @@ APPROVED_BY: tuple[str, ...] = ("samy",)
 GATES: tuple[str, ...] = ("limits",)
 # `#716` : 24 h [À CALIBRER], pour une demande de Samy seulement.
 COOLING_OFF = timedelta(hours=24)
+# Les raisons de BLOCK de `fund_limits.check_proposal` qui sont des LIMITES
+# (#714 : 20 % par ligne, 40 % par secteur, dépassées à l'achat ou par la
+# hausse des cours). `insufficient_cash` n'y est pas : voir l'en-tête.
+LIFTABLE_CODES: tuple[str, ...] = (
+    "line_limit",
+    "line_over_limit_by_drift",
+    "sector_limit",
+    "sector_over_limit_by_drift",
+)
+# Un montant au centime près : 1 500 € levés en 1 000 + 500 ne doivent pas
+# échouer sur un reste flottant.
+_AMOUNT_TOLERANCE_EUR = 0.005
 
 STATE_COOLING_OFF = "cooling_off"
 STATE_AWAITING_APPROVAL = "awaiting_approval"
@@ -214,4 +244,63 @@ def check_approval(
         "override_id": request["id"],
         "approved_by": approved_by,
         "confirmation": expected,
+    }
+
+
+# `fund_limits.BLOCK`, recopié et épinglé par un test : importer `fund_limits`
+# ici tirerait `app.services.risk` dans `app.db.models`, qui importe ce module.
+_GATE_BLOCK = "BLOCK"
+
+
+def check_use(
+    request: Mapping[str, Any],
+    approval: Mapping[str, Any] | None,
+    used_eur: float,
+    fields: Mapping[str, Any],
+    gate: Mapping[str, Any],
+    now: datetime,
+) -> dict[str, Any]:
+    """La dérogation lève-t-elle le BLOCK de cette proposition ? Sinon, pourquoi.
+
+    `used_eur` : la somme des `notional_eur` des propositions déjà inscrites
+    sous cette dérogation ; `fields` : la proposition validée ; `gate` : le
+    verdict de `fund_limits.check_proposal` sur elle ; `now` : l'horloge de la
+    base. Rend les codes levés et le reste disponible après cet achat.
+    """
+    override_id = request["id"]
+    if fields.get("action") != "BUY":
+        raise ComplianceOverrideError(
+            f"une dérogation lève un achat bloqué, pas un {fields.get('action')!r}"
+        )
+    if fields["symbol"] != request["scope_ticker"]:
+        raise ComplianceOverrideError(
+            f"dérogation #{override_id} limitée à {request['scope_ticker']}, "
+            f"pas {fields['symbol']}"
+        )
+    state = override_state(request, approval, now)
+    if state != STATE_APPROVED:
+        raise ComplianceOverrideError(f"dérogation #{override_id} non utilisable : {state}")
+    if gate["verdict"] != _GATE_BLOCK:
+        raise ComplianceOverrideError(
+            f"la porte rend {gate['verdict']} : rien à lever, relancer sans --override-id"
+        )
+    blocking = [r["code"] for r in gate["reasons"] if r["verdict"] == _GATE_BLOCK]
+    refused = [code for code in blocking if code not in LIFTABLE_CODES]
+    if refused:
+        raise ComplianceOverrideError(
+            f"non dérogeable : {', '.join(refused)} (seules les limites se lèvent, #716)"
+        )
+    amount = float(fields["notional_eur"])
+    ceiling = float(request["max_amount_eur"])
+    used_after = float(used_eur) + amount
+    if used_after > ceiling + _AMOUNT_TOLERANCE_EUR:
+        raise ComplianceOverrideError(
+            f"dérogation #{override_id} : {used_eur:.2f} EUR déjà levés + {amount:.2f} "
+            f"= {used_after:.2f} EUR, au-delà de son plafond de {ceiling:.2f} EUR"
+        )
+    return {
+        "override_id": override_id,
+        "lifted": blocking,
+        "used_after_eur": used_after,
+        "remaining_eur": max(ceiling - used_after, 0.0),
     }

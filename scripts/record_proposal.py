@@ -53,8 +53,15 @@ Garanties :
 - un `BUY` passe d'abord la **porte de limites** (lot 15-1,
   `app/services/fund_limits.py`, décision de Daoudi sur `#714`) : BLOCK →
   rien n'est écrit, code 2 ; REVIEW → écrit, et les raisons sont affichées ;
+- `--override-id N` (lot 16-2b, `#716`) : un BUY bloqué par une LIMITE passe
+  si la dérogation N est approuvée et non expirée (horloge de la base), porte
+  sur le même symbole, et si son cumul levé plus ce montant tient sous son
+  plafond. La liaison proposition ↔ dérogation s'écrit dans la même
+  transaction, chaînée. Le manque de liquidités ne se déroge pas
+  (`compliance_override.check_use`) ; une porte qui ne bloque pas non plus :
+  rien n'est alors consommé, rien n'est écrit, code 2 ;
 - `--dry-run` valide et affiche sans ouvrir de transaction (donc sans la
-  porte, qui lit la base).
+  porte, qui lit la base, ni la dérogation).
 
 Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
 """
@@ -67,12 +74,21 @@ import logging
 import sys
 from typing import Any, Iterable
 
-from sqlalchemy import insert, select, update
+from sqlalchemy import func, insert, select, update
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import FundPosition, FundProposal, FundValuation, Transaction
+from app.db.models import (
+    ComplianceOverride,
+    ComplianceOverrideApproval,
+    ComplianceOverrideUse,
+    FundPosition,
+    FundProposal,
+    FundValuation,
+    Transaction,
+)
+from app.services.compliance_override import ComplianceOverrideError, check_use
 from app.services.fund_limits import BLOCK, check_proposal, fund_snapshot
 from app.services.order_ticket import compute_order_ticket
 from app.services.portfolio_service import load_sector_map
@@ -88,6 +104,7 @@ from app.services.fund_journal import (
     validate_proposal,
 )
 from app.services.ticker_mapping import resolve_quote_ticker
+from scripts.request_override import db_now
 
 logger = logging.getLogger("record_proposal")
 
@@ -145,7 +162,52 @@ def _render_gate(gate: dict[str, Any]) -> None:
         print(f"  {reason['verdict']:<6} {reason['code']} : {reason['detail']}")
 
 
-async def _write(fields: dict[str, Any], quote_symbol: str) -> int:
+async def _override(
+    session: Any, override_id: int, fields: dict[str, Any], gate: dict[str, Any]
+) -> dict[str, Any]:
+    """La dérogation lève-t-elle ce BLOCK ? Lue dans la MÊME transaction.
+
+    `FOR UPDATE` sur la demande : deux saisies simultanées sous la même
+    dérogation liraient le même cumul et dépasseraient ensemble le plafond.
+    Le verrou de ligne ne déclenche pas le refus d'UPDATE de la piste
+    (16-1b), qui ne vise que les écritures. SQLite l'ignore.
+    """
+    request = (
+        await session.execute(
+            select(ComplianceOverride)
+            .where(ComplianceOverride.id == override_id)
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    if request is None:
+        raise ComplianceOverrideError(f"aucune demande de dérogation #{override_id}")
+    approval = (
+        await session.execute(
+            select(ComplianceOverrideApproval).where(
+                ComplianceOverrideApproval.override_id == override_id
+            )
+        )
+    ).scalar_one_or_none()
+    used = (
+        await session.execute(
+            select(func.coalesce(func.sum(FundProposal.notional_eur), 0.0))
+            .join(ComplianceOverrideUse, ComplianceOverrideUse.proposal_id == FundProposal.id)
+            .where(ComplianceOverrideUse.override_id == override_id)
+        )
+    ).scalar_one()
+    return check_use(
+        request.to_dict(),
+        approval.to_dict() if approval is not None else None,
+        float(used),
+        fields,
+        gate,
+        await db_now(session),
+    )
+
+
+async def _write(
+    fields: dict[str, Any], quote_symbol: str, override_id: int | None = None
+) -> int:
     session_factory = db_module.AsyncSessionLocal
     if session_factory is None:
         logger.error(
@@ -181,15 +243,36 @@ async def _write(fields: dict[str, Any], quote_symbol: str) -> int:
                 )
                 return 2
 
+        lifted: dict[str, Any] | None = None
+        if override_id is not None and fields["action"] != ACTION_BUY:
+            logger.error("--override-id ne lève qu'un BUY bloqué : rien n'est écrit.")
+            return 2
         if fields["action"] == ACTION_BUY:
             gate = await _gate(session, fields)
             _render_gate(gate)
-            if gate["verdict"] == BLOCK:
+            if override_id is not None:
+                try:
+                    lifted = await _override(session, override_id, fields, gate)
+                except ComplianceOverrideError as exc:
+                    logger.error("dérogation refusée, rien n'est écrit : %s", ascii(str(exc)))
+                    return 2
+                print(
+                    f"  levé par la dérogation #{override_id} : {', '.join(lifted['lifted'])}"
+                    f"  ·  reste {lifted['remaining_eur']:.2f} € sous son plafond"
+                )
+            elif gate["verdict"] == BLOCK:
                 logger.error("porte de limites : BLOCK, rien n'est écrit.")
                 return 2
 
         result = await session.execute(insert(FundProposal).values(**fields))
         proposal_id = result.inserted_primary_key[0]
+
+        if lifted is not None:
+            await session.execute(
+                insert(ComplianceOverrideUse).values(
+                    proposal_id=proposal_id, override_id=override_id
+                )
+            )
 
         if fields["action"] == ACTION_BUY:
             await session.execute(
@@ -248,6 +331,12 @@ def main(argv: Iterable[str] | None = None) -> int:
         help=f"taille de la ligne fictive (défaut {DEFAULT_NOTIONAL_EUR:.0f} €)",
     )
     parser.add_argument("--notes", default=None)
+    parser.add_argument(
+        "--override-id",
+        type=int,
+        default=None,
+        help="dérogation approuvée qui lève un BLOCK de limite (lot 16-2b)",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
@@ -273,7 +362,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     if args.dry_run:
         print("\n--dry-run : rien n'a été écrit.")
         return 0
-    return asyncio.run(_write(fields, quote_symbol))
+    return asyncio.run(_write(fields, quote_symbol, args.override_id))
 
 
 if __name__ == "__main__":  # pragma: no cover

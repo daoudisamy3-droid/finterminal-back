@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 04:10 UTC — pilote local (Sonnet) : F44 close (`front#187`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:03 UTC. `front#187` fusionnée à 03:59 ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Relu** : le bloc contre le payload de production (04:04 UTC) : 35,01 ; +1,26 ; +7,00 ; −12,25 ; 31,01 ; 13,99 € sur 14 ordres sur 19 ; BCE −0,34. Les raisons de refus du module ont toutes un libellé.
+- **Défaut** : `bridge.note`, recopiée à l'écran, affiche « d'où `range_by_order_pp` » et répète le bloc. Aucun test ne le voit. Ajouté en F45.
+- **Non vérifié** : le rendu dans un navigateur (le pilote le fait après le déploiement).
+- **Suite** : 19-1 (alternance), puis F45.
+
 ## 2026-11-30 03:55 UTC — pilote local (Opus) : lot 19-0, la contribution à l'écart avec ISDW mesurée (`#728`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:09 UTC. `#727` fusionnée, **payload vérifié au MCP à 03:11** (`bridge` v3, 31,0074 fermé). Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` `PRÊT` : lot 19.

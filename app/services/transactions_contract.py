@@ -1,4 +1,4 @@
-"""Les garde-fous de `transactions` dans la base (lots 22-1, 22-1b) : la règle, pure.
+"""Les garde-fous de `transactions` dans la base (lots 22-1, 22-1b, 22-2) : la règle, pure.
 
 `transactions` est la seule table du dépôt qui ne se reconstruit pas. Ses règles
 vivaient jusqu'ici dans `TransactionIn` seul : l'import Excel, une restauration
@@ -123,10 +123,23 @@ UNIQUE_MIN_SERVER_VERSION = 150000
 # base la crée sans être superutilisateur. Mesurée disponible sur le Postgres 16
 # de la CI ; en production, le script la lit avant de rendre le DDL. Une ligne
 # sans ISIN n'entre pas en conflit (`NULL <> x` est inconnu), exactement la
-# règle de la sonde 22-0 : l'ISIN reste optionnel à la saisie. 22-2 (un ISIN =
-# un ticker) prendra la même forme, colonnes inversées, si `#736` la rouvre.
+# règle de la sonde 22-0 : l'ISIN reste optionnel à la saisie.
 EXCLUDE_NAME = "ex_transactions_un_isin_par_ticker"
 EXCLUDE_ELEMENTS: tuple[tuple[str, str], ...] = (("ticker", "="), ("isin", "<>"))
+# Lot 22-2 : un ISIN = un ticker, la même forme, colonnes inversées. NE TENAIT
+# PAS à 22-0 (`DE000A0WMPJ6` sous AIXA #7-9, #15 et AIXA.DE #30) ; Daoudi a
+# tranché `#736` le 2026-11-30 : renommer les quatre lignes AIXA en AIXA.DE,
+# puis poser la règle. Le renommage est une écriture dans `transactions`, donc
+# le sien : tant qu'il n'est pas passé, le script nomme ces lignes et ne rend
+# aucun DDL. Une ligne sans ISIN n'entre pas en conflit (`NULL = x` inconnu).
+EXCLUDE_TICKER_NAME = "ex_transactions_un_ticker_par_isin"
+EXCLUDE_TICKER_ELEMENTS: tuple[tuple[str, str], ...] = (("isin", "="), ("ticker", "<>"))
+EXCLUDES: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
+    (EXCLUDE_NAME, EXCLUDE_ELEMENTS),
+    (EXCLUDE_TICKER_NAME, EXCLUDE_TICKER_ELEMENTS),
+)
+EXCLUDE_NAMES: tuple[str, ...] = tuple(name for name, _ in EXCLUDES)
+_EXCLUDE_ELEMENTS_BY_NAME = dict(EXCLUDES)
 EXTENSION = "btree_gist"
 EXTENSION_DDL = f"CREATE EXTENSION IF NOT EXISTS {EXTENSION};"
 
@@ -136,7 +149,7 @@ def check_name(rule: str) -> str:
 
 
 CHECK_NAMES: tuple[str, ...] = tuple(check_name(name) for name, _ in CHECKS)
-CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, EXCLUDE_NAME)
+CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, *EXCLUDE_NAMES)
 
 _BY_NAME = {check_name(name): sql for name, sql in CHECKS}
 
@@ -170,9 +183,9 @@ def check_ddl(name: str) -> str:
     return f"ALTER TABLE {TABLE} ADD CONSTRAINT {name} CHECK ({_BY_NAME[name]});"
 
 
-def exclude_ddl() -> str:
-    elements = ", ".join(f"{col} WITH {op}" for col, op in EXCLUDE_ELEMENTS)
-    return f"ALTER TABLE {TABLE} ADD CONSTRAINT {EXCLUDE_NAME} EXCLUDE USING gist ({elements});"
+def exclude_ddl(name: str = EXCLUDE_NAME) -> str:
+    elements = ", ".join(f"{col} WITH {op}" for col, op in _EXCLUDE_ELEMENTS_BY_NAME[name])
+    return f"ALTER TABLE {TABLE} ADD CONSTRAINT {name} EXCLUDE USING gist ({elements});"
 
 
 def required_ddl(missing: tuple[str, ...] | list[str] = CONSTRAINT_NAMES) -> str:
@@ -182,7 +195,8 @@ def required_ddl(missing: tuple[str, ...] | list[str] = CONSTRAINT_NAMES) -> str
     que ce qui manque, et c'est le script qui lit la base pour le savoir. Une
     contrainte posée valide toute la table sous verrou exclusif — 46 lignes,
     rien à attendre. L'extension de l'exclusion n'est créée que si l'exclusion
-    est à poser ; `CREATE EXTENSION` est transactionnel, un échec ne laisse rien.
+    est à poser, une seule fois pour les deux ; `CREATE EXTENSION` est
+    transactionnel, un échec ne laisse rien.
     """
     lines = ["BEGIN;"]
     for name in CONSTRAINT_NAMES:
@@ -190,8 +204,10 @@ def required_ddl(missing: tuple[str, ...] | list[str] = CONSTRAINT_NAMES) -> str
             continue
         if name == UNIQUE_NAME:
             lines.append(unique_ddl())
-        elif name == EXCLUDE_NAME:
-            lines.extend((EXTENSION_DDL, exclude_ddl()))
+        elif name in EXCLUDE_NAMES:
+            if EXTENSION_DDL not in lines:
+                lines.append(EXTENSION_DDL)
+            lines.append(exclude_ddl(name))
         else:
             lines.append(check_ddl(name))
     lines.append("COMMIT;")
@@ -221,6 +237,13 @@ SEVERAL_ISINS_SQL = (
     "GROUP BY ticker HAVING count(DISTINCT isin) > 1 ORDER BY ticker"
 )
 
+# Lot 22-2, l'inverse : les ISIN qui portent plusieurs tickers, et leurs lignes.
+# Sur la base de 22-0 : `DE000A0WMPJ6`, lignes 7, 8, 9, 15 (AIXA) et 30 (AIXA.DE).
+SEVERAL_TICKERS_SQL = (
+    f"SELECT isin, array_agg(id ORDER BY id) FROM {TABLE} WHERE isin IS NOT NULL "
+    "GROUP BY isin HAVING count(DISTINCT ticker) > 1 ORDER BY isin"
+)
+
 
 def check_state(
     server_version_num: int,
@@ -230,6 +253,7 @@ def check_state(
     duplicates: list[list[int]],
     extension_available: bool,
     several_isins: list[tuple[str, list[int]]],
+    several_tickers: list[tuple[str, list[int]]],
 ) -> tuple[str, list[str], list[str]]:
     """Verdict sur la base lue : (`ok` | `ddl` | `refused`, raisons, à poser).
 
@@ -272,21 +296,23 @@ def check_state(
         else:
             reasons.append(f"{UNIQUE_NAME} : absente")
             to_add.append(UNIQUE_NAME)
-    if EXCLUDE_NAME not in present:
+    conflicts = {
+        EXCLUDE_NAME: (several_isins, "plusieurs ISIN"),
+        EXCLUDE_TICKER_NAME: (several_tickers, "plusieurs tickers"),
+    }
+    for name in EXCLUDE_NAMES:
+        if name in present:
+            continue
+        groups, what = conflicts[name]
         if not extension_available:
-            reasons.append(
-                f"{EXCLUDE_NAME} : non posable, extension {EXTENSION} absente du serveur"
-            )
-        elif several_isins:
+            reasons.append(f"{name} : non posable, extension {EXTENSION} absente du serveur")
+        elif groups:
             blocked = True
-            for ticker, ids in several_isins:
-                reasons.append(
-                    f"{EXCLUDE_NAME} : {ticker} porte plusieurs ISIN, lignes "
-                    f"{', '.join(map(str, ids))}"
-                )
+            for key, ids in groups:
+                reasons.append(f"{name} : {key} porte {what}, lignes {', '.join(map(str, ids))}")
         else:
-            reasons.append(f"{EXCLUDE_NAME} : absente")
-            to_add.append(EXCLUDE_NAME)
+            reasons.append(f"{name} : absente")
+            to_add.append(name)
     if blocked:
         return "refused", reasons, []
     if to_add:

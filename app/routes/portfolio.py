@@ -652,6 +652,12 @@ async def _refused_by_the_base(db: AsyncSession) -> AsyncIterator[None]:
                 "Ce titre est déjà saisi avec un autre ISIN : un ticker ne porte "
                 f"qu'un ISIN ({name}). Rien n'a été écrit.",
             ) from e
+        if name == transactions_contract.EXCLUDE_TICKER_NAME:
+            raise HTTPException(
+                409,
+                "Cet ISIN est déjà saisi sous un autre ticker : un ISIN ne porte "
+                f"qu'un ticker ({name}). Rien n'a été écrit.",
+            ) from e
         raise HTTPException(
             422, f"Refusée par la base : règle {name}. Rien n'a été écrit."
         ) from e

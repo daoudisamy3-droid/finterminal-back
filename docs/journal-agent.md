@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 09:40 UTC — pilote local (Opus) : lot 22-2, un ISIN = un ticker (`#741`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:05 UTC. Aucune PR ouverte (back, front). `#736` **répondu** par Daoudi à 08:38 (option 1) : le chantier redevient prioritaire, devant l'alternance.
+- **Livré** : `ex_transactions_un_ticker_par_isin` (forme de 22-1b, colonnes inversées), 409 nommé à la saisie ; le script nomme `DE000A0WMPJ6`, lignes 7, 8, 9, 15, 30, et ne rend aucun DDL tant que le renommage n'est pas passé.
+- **Mesuré** : au MCP, Aixtron en deux lignes (~8,9 % chacune) → une de 2,0014 actions (~17,8 %) ; aucune clé de prix ni d'indice ne dépend de `AIXA` (`PORTFOLIO_TICKER_TO_QUOTE`). Chemin refus → renommage (4) → 19 contraintes → 0 rejoué en CI.
+- **Découpé** : la normalisation à la saisie → 22-2b (`PRÊT`, Phase 0 : aucune source ne résout un ISIN).
+- **Reste à Daoudi** : `halal_status` à relire, `UPDATE` (→ 4), script, DDL, relancer → 0 (§7 de la Phase 0).
+- **Suite** : ligne front si prête, sinon 22-2b ou 22-3.
+
 ## 2026-11-30 08:50 UTC — pilote local (Opus) : lot 22-1b, un ticker = un ISIN (`#740`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:33 UTC. Aucune PR ouverte (back, front) ; `#736` sans réponse. Dernière ligne livrée : 22-1 (back), aucune ligne `F…` `PRÊT` → 22-1b.

@@ -1,19 +1,20 @@
-"""Les garde-fous de `transactions` (lots 22-1, 22-1b) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
+"""Les garde-fous de `transactions` (lots 22-1, 22-1b, 22-2) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
 
-Seize CHECK, une clé naturelle `UNIQUE NULLS NOT DISTINCT` et l'exclusion
-« un ticker = un ISIN » (`app/services/transactions_contract.py`).
+Seize CHECK, une clé naturelle `UNIQUE NULLS NOT DISTINCT` et les deux
+exclusions « un ticker = un ISIN » et « un ISIN = un ticker »
+(`app/services/transactions_contract.py`).
 `create_all` les pose sur une base neuve ; sur la base peuplée, la table existe
 déjà et ils se passent À LA MAIN, une fois, par le product owner
 (`docs/no-nominal-ddl.md`). Ce script lit la base dans une transaction en
 lecture seule et :
 
-- sort en **0** si les dix-huit contraintes sont posées ;
+- sort en **0** si les dix-neuf contraintes sont posées ;
 - sort en **2** et rend le DDL de celles qui manquent, quand aucune ligne ne
   les viole ;
 - sort en **2** SANS DDL et nomme chaque ligne fautive quand une ligne viole
   une règle manquante (le DDL échouerait en entier : la ligne se corrige
   d'abord, par Daoudi, depuis son relevé) ;
-- nomme l'`UNIQUE` « non posable » sous Postgres 15, et l'exclusion sans
+- nomme l'`UNIQUE` « non posable » sous Postgres 15, et les exclusions sans
   l'extension `btree_gist` sur le serveur, et rend le reste ;
 - sort en **3** sans base, en **1** sur toute autre erreur.
 
@@ -59,7 +60,7 @@ _EXTENSION_SQL = text(
 
 
 async def read_state(conn: Any) -> dict[str, Any]:
-    """Les sept faits que `check_state` juge, lus sur une connexion ouverte."""
+    """Les huit faits que `check_state` juge, lus sur une connexion ouverte."""
     version = int(
         (await conn.execute(text("SELECT current_setting('server_version_num')"))).scalar_one()
     )
@@ -74,6 +75,7 @@ async def read_state(conn: Any) -> dict[str, Any]:
             "duplicates": [],
             "extension_available": extension,
             "several_isins": [],
+            "several_tickers": [],
         }
     present = {row[0] for row in (await conn.execute(_PRESENT_SQL)).all()}
     violations = {
@@ -94,6 +96,14 @@ async def read_state(conn: Any) -> dict[str, Any]:
             for row in (await conn.execute(text(contract.SEVERAL_ISINS_SQL))).all()
         ]
     )
+    several_tickers = (
+        []
+        if contract.EXCLUDE_TICKER_NAME in present
+        else [
+            (row[0], list(row[1]))
+            for row in (await conn.execute(text(contract.SEVERAL_TICKERS_SQL))).all()
+        ]
+    )
     return {
         "server_version_num": version,
         "table_exists": True,
@@ -102,6 +112,7 @@ async def read_state(conn: Any) -> dict[str, Any]:
         "duplicates": duplicates,
         "extension_available": extension,
         "several_isins": several_isins,
+        "several_tickers": several_tickers,
     }
 
 

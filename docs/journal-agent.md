@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-30 22:40 UTC — pilote local (Opus) : lot 28-0, les dividendes par pays, les sources (`#757`)
+## 2026-11-30 21:50 UTC — pilote local (Opus) : lot 28-0, les dividendes par pays, les sources (`#757`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:43 UTC. `#756` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → lot 28, découpé en 28-0 / 28-1.
 - **Déposé** : notice 2047-NOT et formulaire 2047 « Revenus 2025 », brochure IR 2026 folios 365-368. La notice est `2047_5490.pdf` (`5489` est la 2047-SUISSE).

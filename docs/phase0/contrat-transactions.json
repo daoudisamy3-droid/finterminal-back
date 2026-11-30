@@ -1,0 +1,216 @@
+{
+ "read_at": "2026-11-30T07:25:00Z",
+ "rows": 46,
+ "by_type": {
+  "BUY": 15,
+  "SELL": 4,
+  "DIVIDEND": 4,
+  "DEPOSIT": 15,
+  "WITHDRAWAL": 8,
+  "FX_CONVERSION_OUT": 0,
+  "FX_CONVERSION_IN": 0
+ },
+ "rules": [
+  {
+   "name": "type_connu",
+   "sql": "transaction_type IN ('BUY', 'SELL', 'DIVIDEND', 'DEPOSIT', 'WITHDRAWAL', 'FX_CONVERSION_OUT', 'FX_CONVERSION_IN')",
+   "why": "la liste de `TRANSACTION_TYPES`, seule énumération du dépôt",
+   "violations": []
+  },
+  {
+   "name": "devise_connue",
+   "sql": "currency IN ('EUR', 'USD')",
+   "why": "EUR et USD : un taux câblé par devise",
+   "violations": []
+  },
+  {
+   "name": "source_change_connue",
+   "sql": "fx_rate_source IS NULL OR fx_rate_source IN ('auto', 'auto_bce', 'auto_cours', 'manual')",
+   "why": "les quatre valeurs de la description de l'outil",
+   "violations": []
+  },
+  {
+   "name": "frais_positifs",
+   "sql": "fees IS NOT NULL AND fees >= 0",
+   "why": "`TransactionIn.fees` : `ge=0` ; `IS NOT NULL` redit le NOT NULL du modèle, sinon le CHECK laisse passer l'inconnu",
+   "violations": []
+  },
+  {
+   "name": "quantite_strictement_positive",
+   "sql": "quantity IS NULL OR quantity > 0",
+   "why": "`TransactionIn.quantity` : `gt=0`",
+   "violations": []
+  },
+  {
+   "name": "prix_positif",
+   "sql": "unit_price IS NULL OR unit_price >= 0",
+   "why": "`TransactionIn.unit_price` : `ge=0` (attribution gratuite à 0)",
+   "violations": []
+  },
+  {
+   "name": "change_strictement_positif",
+   "sql": "fx_rate_to_eur IS NULL OR fx_rate_to_eur > 0",
+   "why": "`TransactionIn.fx_rate_to_eur` : `gt=0`",
+   "violations": []
+  },
+  {
+   "name": "change_euro_a_un",
+   "sql": "currency <> 'EUR' OR fx_rate_to_eur = 1",
+   "why": "un euro vaut un euro : un autre taux sur une ligne EUR est une faute",
+   "violations": []
+  },
+  {
+   "name": "dividende_positif",
+   "sql": "dividend_amount IS NULL OR dividend_amount >= 0",
+   "why": "`TransactionIn.dividend_amount` : `ge=0`",
+   "violations": []
+  },
+  {
+   "name": "ordre_complet",
+   "sql": "transaction_type NOT IN ('BUY', 'SELL') OR (quantity IS NOT NULL AND unit_price IS NOT NULL)",
+   "why": "un ordre sans quantité ou sans prix ne fait pas de position",
+   "violations": []
+  },
+  {
+   "name": "achat_decaisse",
+   "sql": "transaction_type <> 'BUY' OR net_cash_flow IS NULL OR net_cash_flow <= 0",
+   "why": "12e garde, signe à l'achat ; `IS NULL` laissé : une restauration rejoue l'histoire",
+   "violations": []
+  },
+  {
+   "name": "vente_encaisse",
+   "sql": "transaction_type <> 'SELL' OR net_cash_flow IS NULL OR net_cash_flow >= 0",
+   "why": "candidate témoin : `expected_net_cash_flow` dit la vente à net négatif réelle",
+   "violations": [
+    22
+   ]
+  },
+  {
+   "name": "tresorerie_sur_cash",
+   "sql": "transaction_type NOT IN ('DEPOSIT', 'WITHDRAWAL') OR (ticker = 'CASH' AND quantity IS NULL AND unit_price IS NULL AND isin IS NULL AND dividend_amount IS NULL)",
+   "why": "un versement n'est attaché à aucun titre (`CASH_TICKER`)",
+   "violations": []
+  },
+  {
+   "name": "tresorerie_montant_positif",
+   "sql": "transaction_type NOT IN ('DEPOSIT', 'WITHDRAWAL') OR (net_cash_flow IS NOT NULL AND net_cash_flow > 0)",
+   "why": "le sens est dans le type, le montant est strictement positif",
+   "violations": []
+  },
+  {
+   "name": "cash_reserve_a_la_tresorerie",
+   "sql": "ticker <> 'CASH' OR transaction_type IN ('DEPOSIT', 'WITHDRAWAL', 'FX_CONVERSION_OUT', 'FX_CONVERSION_IN')",
+   "why": "un achat de « CASH » fabriquerait une position fantôme",
+   "violations": []
+  },
+  {
+   "name": "dividende_complet",
+   "sql": "transaction_type <> 'DIVIDEND' OR (dividend_amount IS NOT NULL AND quantity IS NULL AND unit_price IS NULL)",
+   "why": "un dividende porte un montant, pas une quantité",
+   "violations": []
+  },
+  {
+   "name": "dividende_egal_flux",
+   "sql": "transaction_type <> 'DIVIDEND' OR (net_cash_flow IS NOT NULL AND dividend_amount IS NOT NULL AND net_cash_flow = dividend_amount)",
+   "why": "deux colonnes pour un seul montant : ce qui les distinguerait est la retenue",
+   "violations": []
+  },
+  {
+   "name": "isin_present_sur_titre",
+   "sql": "ticker = 'CASH' OR isin IS NOT NULL",
+   "why": "candidate témoin : l'ISIN est optionnel à la saisie",
+   "violations": []
+  }
+ ],
+ "unique": {
+  "natural_key": "date, transaction_type, ticker, currency, quantity, unit_price, net_cash_flow, dividend_amount",
+  "duplicate_groups": []
+ },
+ "isin_with_several_tickers": {
+  "DE000A0WMPJ6": [
+   "AIXA",
+   "AIXA.DE"
+  ]
+ },
+ "ticker_with_several_isins": {},
+ "dividends": {
+  "payment_window_days": 75,
+  "lines": [
+   {
+    "isin": "DE000A0WMPJ6",
+    "ex_date": "2026-05-14",
+    "per_share": 0.15,
+    "held": 1.00136051,
+    "gross_expected": 0.1502,
+    "received_id": 15,
+    "received_amount": 0.11,
+    "days_after_ex": 5,
+    "received_over_gross": 0.7323,
+    "received_ticker": "AIXA"
+   },
+   {
+    "isin": "US26875P1012",
+    "ex_date": "2026-07-17",
+    "per_share": 1.02,
+    "held": 0.37901706,
+    "gross_expected": 0.3866,
+    "received_id": 20,
+    "received_amount": 0.32,
+    "days_after_ex": 17,
+    "received_over_gross": 0.8277,
+    "received_ticker": "EOG"
+   },
+   {
+    "isin": "US26875P1012",
+    "ex_date": "2026-10-16",
+    "per_share": 1.02,
+    "held": 0.37901706,
+    "gross_expected": 0.3866,
+    "received_id": null,
+    "received_amount": null,
+    "days_after_ex": null,
+    "received_over_gross": null
+   },
+   {
+    "isin": "US7672041008",
+    "ex_date": "2026-03-06",
+    "per_share": 2.54,
+    "held": 0.265625,
+    "gross_expected": 0.6747,
+    "received_id": 11,
+    "received_amount": 0.66,
+    "days_after_ex": 41,
+    "received_over_gross": 0.9782,
+    "received_ticker": "RIO"
+   },
+   {
+    "isin": "US7672041008",
+    "ex_date": "2026-08-14",
+    "per_share": 2.11,
+    "held": 0.54168507,
+    "gross_expected": 1.143,
+    "received_id": null,
+    "received_amount": null,
+    "days_after_ex": null,
+    "received_over_gross": null
+   },
+   {
+    "isin": "CA92919F1036",
+    "ex_date": "2026-06-30",
+    "per_share": 0.015,
+    "held": 9.2094156,
+    "gross_expected": 0.1381,
+    "received_id": 19,
+    "received_amount": 0.1,
+    "days_after_ex": 15,
+    "received_over_gross": 0.7239,
+    "received_ticker": "VOXR"
+   }
+  ],
+  "received_unmatched": [],
+  "ex_dates_without_receipt": [
+   "US26875P1012 2026-10-16",
+   "US7672041008 2026-08-14"
+  ]
+ }
+}

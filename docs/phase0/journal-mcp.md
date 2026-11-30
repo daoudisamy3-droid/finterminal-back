@@ -129,6 +129,22 @@ le rapport réel se mesurera en 23-1, `pg_column_size` sur le Postgres 16 de la
 CI. **Ajout seul veut dire aucune purge** : effacer exige que Daoudi retire le
 trigger. La taille du volume Postgres de Railway n'est pas lisible d'ici.
 
+**Mesuré en 23-1** (CI de `#748`, Postgres 16, 2026-11-30 18:07 UTC,
+`tests/test_mcp_call_log_pg.py`), sur deux vraies réponses `ticker_quality`
+relues au MCP et un extrait de la taille médiane :
+
+| corps | octets | stocké (`pg_column_size`) | pglz | zlib sur les mêmes octets |
+|---|---|---|---|---|
+| extrait médian (EOG) | 6 461 | 2 756 | ×2,34 | ×3,10 |
+| EOG | 88 435 | 22 328 | ×3,96 | ×7,45 |
+| AAPL | 99 829 | 35 052 | ×2,85 | ×6,16 |
+
+`pglz` garde **1,3 à 2,2 fois plus** que zlib : la borne optimiste du tableau
+ci-dessus est à relire. Avec le rapport zlib de 23-0 (×4,79) multiplié par
+celui observé ici (0,46 à 0,75), le stockage réel se situe vers **50 à 85 Mo
+par an** au rythme médian, et **0,7 à 1,1 Go** au pic chaque jour. Ordre de
+grandeur, pas une mesure sur le panel entier.
+
 ## 4. Ce que 23-1 vérifie
 
 - `sha256(convert_to(body, 'UTF8'))` = `sha256` sur chaque ligne écrite ;

@@ -410,8 +410,9 @@ def register(server: FastMCP) -> None:
         Bâle sur les 250 derniers jours à p = 0,05 (jamais 0,01, qui mettrait
         une VaR 95 % juste au rouge), région d'acceptation de Kupiec et
         `power` : la probabilité de rejeter si le vrai taux d'exception était
-        7,5 % ou 10 %. Un vert à 291 jours exclut une erreur grossière, pas
-        une fine (puissance 43 % à 7,5 %). Mesures : docs/phase0/var-backtest.md.
+        celui de sa clé (`0.075`, `0.1`). Un vert à 291 jours exclut une
+        erreur grossière, pas une fine (`power["0.075"]` y vaut 0,43).
+        Mesures : docs/phase0/var-backtest.md.
 
         Change au FIXING ECB, pas au spot — cf. `portfolio_summary`.
         """

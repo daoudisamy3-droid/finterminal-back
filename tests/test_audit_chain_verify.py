@@ -68,7 +68,7 @@ def test_seule_la_premiere_rupture_est_rendue():
 
 
 def test_une_table_hors_registre_est_une_rupture():
-    """Même recalculée juste : le trigger n'écrit que les onze registres."""
+    """Même recalculée juste : le trigger n'écrit que les douze registres."""
     broken = at.first_broken_link(_chain(("transactions", '{"id":1}')))
     assert broken["reason"] == "unknown_table"
 

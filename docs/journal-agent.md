@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 07:10 UTC — pilote local (Sonnet) : F47 close (`front#190`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:02 UTC. `front#190` fusionnée à 06:56 sans que la file ait suivi ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Vérifié** : déploiement Railway `success` (06:58). Payload de production (07:02) : formule servie reconnue par l'écran, 11 hypothèses des deux côtés.
+- **Défaut de description** : `front#190` annonce `Page : /portefeuille/performance`, route absente de `main.jsx` ; la bonne est `/portfolio`.
+- **Non vérifié** : le rendu dans un navigateur avec des données.
+- **Ajouté** : F48, le code « estr » affiché sous le MIRR.
+- **Suite** : lot 22 (alternance, ligne back), puis F48.
+
 ## 2026-11-30 06:45 UTC — pilote local (Opus) : lot 20-1, le livre fictif recalculé au centime (`#734`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:30 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F46 (front), donc la ligne back suivante, 20-1.

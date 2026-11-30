@@ -477,7 +477,12 @@ def test_the_service_bounds_history_reads_the_xirr_and_loads_estr():
     out = run(service.get_portfolio_performance(None, ecb, as_of=AS_OF))
 
     assert service.history_until == AS_OF
-    assert service.yfinance.calls == [("ISDW.L", "1y")]
+    # Le benchmark d'abord, puis (lot 18-1) les séries des lignes que le pont
+    # relit par `_history_inputs`, le chemin de la courbe — en cache derrière
+    # `get_history` en production. Toutes bornées à la même période, jamais `max`.
+    assert service.yfinance.calls[0] == ("ISDW.L", "1y")
+    assert {period for _, period in service.yfinance.calls} == {"1y"}
+    assert "ISDW.L" not in {s for s, _ in service.yfinance.calls[1:]}
     assert ecb.starts == [date(2026, 3, 3) - timedelta(days=14)]
     assert out["money_weighted"]["xirr"] == 0.1731265200718074
     assert out["money_weighted"]["source"] == "/portfolio/summary"
@@ -503,6 +508,8 @@ def test_the_service_with_no_transaction_is_a_200_reason():
     out = run(Empty().get_portfolio_performance(None, None, as_of=AS_OF))
     assert out["unavailable_reason"] == "no_transaction"
     assert out["money_weighted"]["source"] == "/portfolio/summary"
+    # Le bloc du pont est toujours servi, avec la raison de la performance.
+    assert out["bridge"]["unavailable_reason"] == "no_transaction"
 
 
 def test_the_route_is_registered():

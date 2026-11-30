@@ -324,6 +324,20 @@ def register(server: FastMCP) -> None:
         `mirr: null` + `mirr_unavailable_reason` quand il manque un achat, une
         rentrée, une durée, une valeur terminale ou le taux — JAMAIS `0.0`.
 
+        LE PONT (`bridge`) DÉCOMPOSE LE TWR SERVI, en points de %, dans un
+        ORDRE NOMMÉ (`order`) : cours seuls en devise locale bruts de frais,
+        + dividendes, + change, − frais observés (`transactions.fees`, jamais
+        le barème). `states_twr_pct` = quatre TWR réels, le dernier = `twr` ;
+        `steps_pp` = leurs différences. UN PONT COMPOSÉ N'EST PAS ADDITIF : la
+        taille d'une marche dépend de l'ordre, `range_by_order_pp` donne son
+        min et son max (frais −11,55 à −12,25, change +6,34 à +7,00 au
+        2026-11-29). `fx_by_line_pp` = la marche change ligne par ligne, liée
+        par Carino (somme = la marche). Change yfinance de fin de journée,
+        celui du TWR ; `ecb_fixing` refait le pont au fixing BCE et sert son
+        écart (`gap_vs_served_twr_pp`, −0,34 au 2026-11-29) — il ne remplace
+        pas le TWR. Le pont se refuse (`unavailable_reason`) s'il ne redonne
+        pas la courbe et le TWR servis. Mesures : docs/phase0/pont-performance.md.
+
         CHAQUE RATIO A SON SEUIL D'OBSERVATIONS, mesuré : sous le seuil,
         `value: null` et `unavailable_reason: insufficient_history`, avec les
         deux comptes. Sur un historique court, la plupart des ratios sont

@@ -114,7 +114,10 @@ from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 # AUTO-FUSIONNÉ la ligne de valeur et n'a signalé que le désaccord des
 # commentaires. Avant de bumper, relire la valeur sur `main`, pas dans sa
 # propre branche.
-PERFORMANCE_SHAPE_VERSION = "v2"
+#
+# v3 (lot 18-1) : bloc `bridge`, le TWR servi décomposé en cours, dividendes,
+# change et frais (`performance_bridge.py`). Additif, posé par le service.
+PERFORMANCE_SHAPE_VERSION = "v3"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"

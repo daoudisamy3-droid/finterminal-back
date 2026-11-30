@@ -13,7 +13,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Mapping
 
@@ -64,6 +64,7 @@ from app.services.portfolio_engine import (
     portfolio_cash_flows,
     typed_portfolio_cash_flows,
 )
+from app.services.performance_bridge import bridge_unavailable, build_bridge
 from app.services.portfolio_performance import build_performance
 from app.services.risk import last_closed_session_date
 from app.services.xirr import (
@@ -797,6 +798,33 @@ class PortfolioService:
                 "sessions": 0,
             }
 
+        inputs = await self._history_inputs(orders, as_of)
+        result = build_history(
+            orders,
+            inputs["closes"],
+            inputs["fx"],
+            splits=inputs["splits"],
+            currencies=inputs["currencies"],
+            until=as_of,
+        )
+        if result.get("unavailable_reason") == REASON_NO_PRICE_SERIES:
+            logger.warning("Courbe refusée : aucune série de prix (%s)", inputs["tickers"])
+        return {
+            **base,
+            **result,
+            "silent_sources": inputs["silent"],
+            "period_requested": inputs["period"],
+        }
+
+    async def _history_inputs(
+        self, orders: Sequence[Mapping[str, Any]], as_of: date
+    ) -> dict[str, Any]:
+        """Les entrées de la courbe : clôtures, change, splits, devises.
+
+        Partagé par `/portfolio/history` et par le pont de `/performance`, qui
+        refait la courbe ligne par ligne : un seul endroit choisit la période,
+        les séries et la règle de devise, sinon les deux divergeraient.
+        """
         first = min(_as_date(tx["date"]) for tx in orders)
         period = period_covering((as_of - first).days)
         tickers = sorted({tx["ticker"] for tx in orders})
@@ -816,24 +844,19 @@ class PortfolioService:
                 silent.append(ticker)
                 continue
             closes[ticker] = rows
-
-        currencies = {
-            tx["ticker"]: (tx.get("currency") or "EUR").upper() for tx in orders
+        return {
+            "tickers": tickers,
+            "period": period,
+            "splits": splits,
+            "closes": closes,
+            "silent": silent,
+            "currencies": {
+                tx["ticker"]: (tx.get("currency") or "EUR").upper() for tx in orders
+            },
+            "fx": {
+                date.fromisoformat(day): rate for day, rate in (fx_series or {}).items()
+            },
         }
-        fx_by_date = {
-            date.fromisoformat(day): rate for day, rate in (fx_series or {}).items()
-        }
-        result = build_history(
-            orders,
-            closes,
-            fx_by_date,
-            splits=splits,
-            currencies=currencies,
-            until=as_of,
-        )
-        if result.get("unavailable_reason") == REASON_NO_PRICE_SERIES:
-            logger.warning("Courbe refusée : aucune série de prix (%s)", tickers)
-        return {**base, **result, "silent_sources": silent, "period_requested": period}
 
     async def get_portfolio_benchmark(
         self, db: AsyncSession, *, valuation_date: date | None = None
@@ -1090,6 +1113,7 @@ class PortfolioService:
             )
             payload["history_source"] = _history_source(history)
             payload["fx_source"] = FX_SOURCE_YFINANCE
+            payload["bridge"] = bridge_unavailable(payload["unavailable_reason"])
             return payload
 
         first = date.fromisoformat(points[0]["date"])
@@ -1117,7 +1141,59 @@ class PortfolioService:
         )
         payload["history_source"] = _history_source(history)
         payload["fx_source"] = FX_SOURCE_YFINANCE
+        payload["bridge"] = await self._bridge_block(
+            payload, points, transactions, ecb, first=first, cutoff=cutoff
+        )
         return payload
+
+    async def _bridge_block(
+        self,
+        payload: Mapping[str, Any],
+        points: Sequence[Mapping[str, Any]],
+        transactions: Sequence[Mapping[str, Any]],
+        ecb: Any,
+        *,
+        first: date,
+        cutoff: date,
+    ) -> dict[str, Any]:
+        """Le pont du TWR servi (lot 18-1), ou sa raison.
+
+        Les entrées sont relues par `_history_inputs`, le chemin même de la
+        courbe (séries en cache derrière) ; le pont vérifie qu'il redonne la
+        courbe et le TWR servis, et se refuse sinon.
+        """
+        if payload.get("unavailable_reason") is not None:
+            return bridge_unavailable(payload["unavailable_reason"])
+        orders = [
+            tx
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() in ("BUY", "SELL")
+        ]
+        inputs = await self._history_inputs(orders, cutoff)
+        ecb_rates = None
+        if ecb is not None:
+            try:
+                raw = await ecb.get_eurusd_reference_rates(first - timedelta(days=14), cutoff)
+            except Exception as e:  # noqa: BLE001 — le pont reste servi sans le fixing
+                logger.warning("Pont : fixing BCE indisponible : %s", e)
+                raw = None
+            ecb_rates = {date.fromisoformat(d): r for d, r in (raw or {}).items()} or None
+        curve = {
+            date.fromisoformat(p["date"]): float(p["value_eur"])
+            for p in points
+            if date.fromisoformat(p["date"]) <= cutoff
+        }
+        return await asyncio.to_thread(
+            build_bridge,
+            transactions,
+            inputs["closes"],
+            inputs["fx"],
+            splits=inputs["splits"],
+            currencies=inputs["currencies"],
+            curve=curve,
+            served_twr_pct=payload["twr"]["cumulative_pct"],
+            ecb_rates=ecb_rates,
+        )
 
     async def _money_weighted_block(self, db: AsyncSession) -> dict[str, Any]:
         """Le XIRR tel que `/summary` le sert — relu, jamais recalculé ici.

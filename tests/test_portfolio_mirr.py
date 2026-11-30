@@ -450,9 +450,12 @@ def test_the_payload_serves_the_THREE_measures_side_by_side():
 
 
 def test_the_shape_version_was_bumped_for_the_additive_block():
-    """Un bloc ajouté change le contrat, donc la version DOCUMENTAIRE bouge."""
-    assert pp.PERFORMANCE_SHAPE_VERSION == "v2"
-    assert _build()["shape_version"] == "v2"
+    """Un bloc ajouté change le contrat, donc la version DOCUMENTAIRE bouge.
+
+    v2 au bloc `mirr_*`, v3 au bloc `bridge` du lot 18-1 (le pont du TWR).
+    """
+    assert pp.PERFORMANCE_SHAPE_VERSION == "v3"
+    assert _build()["shape_version"] == "v3"
 
 
 def test_a_refusing_payload_still_carries_the_mirr_structure():

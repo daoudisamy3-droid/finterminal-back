@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 20:30 UTC — pilote local (Opus) : lot 27-0, la fiche fiscale, les sources (`#755`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:18 UTC. `#754` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → lot 27, découpé en 27-0 / 27-1.
+- **Déposé** : cinq sources (BOFiP 2778-DIV et 3916, deux brochures IR 2026, Service-Public F2329). BOFiP, impots.gouv et service-public joignables depuis le poste ; **Légifrance en 403**.
+- **Établi** (8) : PFU 31,4 % = 12,8 + 18,6 ; CSG 10,6 % au 1.1.2026 ; dispense < 50 000 / 75 000 € au 30/11, hors prélèvements sociaux ; 2778-DIV le 15 du mois suivant ; 3916 à 1 500 € par compte.
+- **Mesuré** : XTB n'a opéré aucun prélèvement français — RIO 0,978 et EOG 0,828 du brut, au-dessus de 0,814 (= 1 − 18,6 %).
+- **À vérifier** (6) : payeur établi en France (BOFiP § 60), compte « hors de France », IFU, RFR, prélèvements sociaux sous le seuil, date 2042 2027.
+- **Suite** : 27-1 (route + outil, payload de citations).
+
 ## 2026-11-30 20:15 UTC — pilote local (Sonnet) : lot 26-3, le dividende oublié (`#754`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:33 UTC. `#753` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 26-3.

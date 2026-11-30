@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 20:15 UTC",
-      "reveil_precedent": "Lot 26-3 : les dividendes versés mais pas saisis sont listés avec le montant attendu (#754).",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon le lot 27 (la fiche fiscale du compte).",
+      "mis_a_jour": "2026-11-30 20:30 UTC",
+      "reveil_precedent": "Lot 27-0 : les règles fiscales du compte citées avec leur source, et mesuré qu'XTB ne retient aucun impôt français (#755).",
+      "reveil_prochain": "Une ligne écran si une est prête, sinon 27-1 (la fiche fiscale servie).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 360 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 401 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 361 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 403 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -125,7 +125,9 @@
     { "ref": "26-2a", "type": "lot", "titre": "Le témoin du surveillant — sa trace et la page d'état", "etat": "LIVRÉ", "pr": "#752", "note": "Chaque passage du surveillant du matin laisse une trace (combien d'alertes, ou la panne), et la page d'état dit s'il est passé à 6 h ou s'il s'est tu." },
     { "ref": "26-2b", "type": "lot", "titre": "Le témoin du surveillant — le second surveillant", "etat": "LIVRÉ", "pr": "#753", "note": "Un second passage à midi vérifie que celui du matin a bien eu lieu, et rougit s'il manque. Il reste à Daoudi à créer le service cron-watchdog-witness sur Railway." },
     { "ref": "26-3", "type": "lot", "titre": "Savoir si la saisie est à jour — le dividende oublié", "etat": "LIVRÉ", "pr": "#754", "note": "Un dividende sûrement versé sur une ligne détenue, mais jamais saisi, est nommé avec son montant attendu." },
-    { "ref": "27", "type": "lot", "titre": "Équipe : la fiche fiscale du compte et ses échéances", "etat": "PRÊT", "pr": "—", "note": "Les déclarations à faire et leurs dates." },
+    { "ref": "27", "type": "lot", "titre": "Équipe : la fiche fiscale du compte et ses échéances", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé en 27-0 (les sources et la mesure) et 27-1 (la route et l'outil)." },
+    { "ref": "27-0", "type": "lot", "titre": "Équipe : la fiche fiscale — les sources et ce que le compte tranche", "etat": "LIVRÉ", "pr": "#755", "note": "Huit règles fiscales citées avec leur source officielle ; mesuré : XTB n'a retenu aucun impôt français sur tes dividendes. Six points restent à vérifier." },
+    { "ref": "27-1", "type": "lot", "titre": "Équipe : la fiche fiscale — la route et l'outil", "etat": "PRÊT", "pr": "—", "note": "La fiche servie : chaque règle avec sa source, le constat mesuré et les dates de déclaration." },
     { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "PRÊT", "pr": "—", "note": "Dividendes étrangers et crédit d'impôt, pays par pays." },
     { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "PRÊT", "pr": "—", "note": "Plus-values calculées comme l'attend l'administration." },
     { "ref": "14", "type": "lot", "titre": "Équipe : à quels grands styles de marché le portefeuille est exposé", "etat": "PRÊT", "pr": "—", "note": "Seule la partie non couverte par R49 peut avancer." },
@@ -519,6 +521,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 20:30 UTC", "etape": "Pilote local (Opus) : lot 27-0, la fiche fiscale du compte, les sources", "resultat": "#755 : huit règles citées mot pour mot (impôt à 31,4 %, date du 15 du mois suivant, amende de 1 500 € pour un compte étranger non déclaré). Mesuré sur tes dividendes Rio Tinto et EOG : XTB n'a retenu aucun impôt français.", "suite": "Toi : retrouver dans ton contrat XTB l'entité et l'adresse qui tiennent ton compte. Moi : 27-1, la fiche servie." },
     { "date": "2026-11-30 20:15 UTC", "etape": "Pilote local (Sonnet) : lot 26-3, le dividende oublié", "resultat": "PR #754 : les dividendes sûrement versés mais pas saisis sont listés avec leur montant avant impôt. Aujourd'hui : Rio Tinto et EOG.", "suite": "Toi : saisir les dividendes Rio Tinto et EOG. Moi : lot 27, la fiche fiscale." },
     { "date": "2026-11-30 19:30 UTC", "etape": "Pilote local (Sonnet) : lot 26-2b, le second surveillant", "resultat": "PR #753 : un contrôle à midi alerte si la surveillance du matin n'a pas eu lieu ou a échoué, et celle du matin vérifie en retour ce contrôle.", "suite": "Toi : créer sur Railway le service cron-watchdog-witness (réglages dans la PR #753). Moi : 26-3, le dividende versé mais pas saisi." },
     { "date": "2026-11-30 19:20 UTC", "etape": "Pilote local (Opus) : lot 26-2a, la trace du surveillant", "resultat": "PR #752 : le surveillant du matin écrit à chaque passage combien d'alertes il a trouvées (8 au 30 novembre au soir), et la page d'état dit s'il est passé à 6 h ou s'il s'est tu.", "suite": "Toi : rien à faire pour celui-ci. Moi : relire le passage du 1er décembre à 6 h, puis 26-2b, le second surveillant (un service à créer par toi)." },

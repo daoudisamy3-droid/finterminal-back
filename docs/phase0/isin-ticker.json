@@ -1,0 +1,274 @@
+{
+ "gel": {
+  "files": 88,
+  "upstream_rows": 121559
+ },
+ "panel_a": {
+  "isins": 8,
+  "covered": 8,
+  "present": 7,
+  "right": 6,
+  "no_choice": 2,
+  "wrong": 0,
+  "lines": [
+   {
+    "isin": "CA92919F1036",
+    "ticker": "VOXR",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "VOXR (NMS)",
+     "VOXR.TO (TOR)"
+    ],
+    "present": true,
+    "rule_r": "VOXR",
+    "verdict": "juste"
+   },
+   {
+    "isin": "DE000A0WMPJ6",
+    "ticker": "AIXA.DE",
+    "currency": "EUR",
+    "covered": true,
+    "candidates": [
+     "0NP9.IL (IOB)",
+     "AIXA.DE (GER)",
+     "AIXA.DU (DUS)",
+     "AIXA.F (FRA)",
+     "AIXA.HA (HAN)",
+     "AIXA.HM (HAM)",
+     "AIXA.MU (MUN)",
+     "AIXA.SG (STU)",
+     "AIXT.VI (VIE)",
+     "AIXXF (PNK)"
+    ],
+    "present": true,
+    "rule_r": null,
+    "verdict": "aucun choix"
+   },
+   {
+    "isin": "US22788C1053",
+    "ticker": "CRWD",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "0A3N.L (LSE)",
+     "45C.BE (BER)",
+     "45C.DU (DUS)",
+     "45C.F (FRA)",
+     "45C.MU (MUN)",
+     "CRWD (NMS)",
+     "CRWD.MX (MEX)",
+     "US22788C1053.SG (STU)"
+    ],
+    "present": true,
+    "rule_r": "CRWD",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US26875P1012",
+    "ticker": "EOG",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "0IDR.L (LSE)",
+     "E1OG34.SA (SAO)",
+     "EO5.BE (BER)",
+     "EO5.DE (GER)",
+     "EO5.DU (DUS)",
+     "EO5.F (FRA)",
+     "EO5.MU (MUN)",
+     "EO5.SG (STU)",
+     "EOG (NYQ)",
+     "EOG.MX (MEX)",
+     "EOGR.VI (VIE)"
+    ],
+    "present": true,
+    "rule_r": "EOG",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US6701002056",
+    "ticker": "NVO",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "NOVA.BE (BER)",
+     "NOVA.DE (GER, radiée)",
+     "NOVA.DU (DUS)",
+     "NOVA.F (FRA)",
+     "NOVA.MU (MUN)",
+     "NOVA.SG (STU)",
+     "NVO (NYQ)",
+     "NVON.MX (MEX)"
+    ],
+    "present": true,
+    "rule_r": "NVO",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US7672041008",
+    "ticker": "RIO",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "RIOA.BE (BER)",
+     "RIOA.DU (DUS)",
+     "RIOA.HA (HAN)",
+     "RIOA.HM (HAM)",
+     "RIOA.MU (MUN)",
+     "RIOA.SG (STU)"
+    ],
+    "present": false,
+    "rule_r": null,
+    "verdict": "aucun choix"
+   },
+   {
+    "isin": "US81764X1037",
+    "ticker": "TTAN",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "TTAN (NMS)"
+    ],
+    "present": true,
+    "rule_r": "TTAN",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US89377M1099",
+    "ticker": "TMDX",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "TMDX (NMS)"
+    ],
+    "present": true,
+    "rule_r": "TMDX",
+    "verdict": "juste"
+   }
+  ]
+ },
+ "panel_b": {
+  "isins": 7,
+  "covered": 7,
+  "present": 7,
+  "right": 7,
+  "no_choice": 0,
+  "wrong": 0,
+  "lines": [
+   {
+    "isin": "JP3293330001",
+    "ticker": "6525.T",
+    "currency": "JPY",
+    "covered": true,
+    "candidates": [
+     "6525.T (JPX)"
+    ],
+    "present": true,
+    "rule_r": "6525.T",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US0396971071",
+    "ticker": "ARDX",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "41X.DU (DUS)",
+     "41X.F (FRA)",
+     "41X.SG (STU)",
+     "ARDX (NGM)"
+    ],
+    "present": true,
+    "rule_r": "ARDX",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US4972661064",
+    "ticker": "KEX",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "KEX (NYQ)",
+     "KIY.F (FRA)",
+     "KIY.SG (STU)"
+    ],
+    "present": true,
+    "rule_r": "KEX",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US6098391054",
+    "ticker": "MPWR",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "MPWR (NMS)",
+     "MPWR.MX (MEX)",
+     "NQG.BE (BER)",
+     "NQG.F (FRA)",
+     "NQG.MU (MUN)",
+     "NQG.SG (STU)"
+    ],
+    "present": true,
+    "rule_r": "MPWR",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US6391931010",
+    "ticker": "NAVN",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "NAVN (NMS)"
+    ],
+    "present": true,
+    "rule_r": "NAVN",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US7595091023",
+    "ticker": "RS",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "RS (NYQ)",
+     "RS6.F (FRA)",
+     "RS6.MU (MUN)",
+     "RS6.SG (STU)"
+    ],
+    "present": true,
+    "rule_r": "RS",
+    "verdict": "juste"
+   },
+   {
+    "isin": "US81764X1037",
+    "ticker": "TTAN",
+    "currency": "USD",
+    "covered": true,
+    "candidates": [
+     "TTAN (NMS)"
+    ],
+    "present": true,
+    "rule_r": "TTAN",
+    "verdict": "juste"
+   }
+  ],
+  "watchlist_without_upstream_isin": []
+ },
+ "internal_rule": {
+  "title_lines_with_isin": 23,
+  "ticker_imposed_by_an_earlier_line": 15,
+  "first_entry_of_an_isin": 8,
+  "imposed_differs_from_typed": 0,
+  "mismatch_ids": [],
+  "c4_passes": true
+ },
+ "criteria": {
+  "c1_coverage_a": 1.0,
+  "c1_passes": true,
+  "c2_passes": false,
+  "c3_passes": false,
+  "c4_passes": true
+ }
+}

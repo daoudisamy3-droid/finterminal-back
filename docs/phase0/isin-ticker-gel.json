@@ -1,0 +1,421 @@
+{
+ "read_from": "FinanceDatabase, dossier database/equities, CSV deja telecharges par scripts.measure_universe_isin",
+ "files": 88,
+ "upstream_rows": 121559,
+ "watchlist": [
+  "NAVN",
+  "6525.T",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "TTAN"
+ ],
+ "watchlist_isin": {
+  "6525.T": "JP3293330001",
+  "ARDX": "US0396971071",
+  "MPWR": "US6098391054",
+  "NAVN": "US6391931010",
+  "TTAN": "US81764X1037",
+  "KEX": "US4972661064",
+  "RS": "US7595091023"
+ },
+ "rows": [
+  {
+   "symbol": "VOXR",
+   "isin": "CA92919F1036",
+   "exchange": "NMS",
+   "delisted": false
+  },
+  {
+   "symbol": "VOXR.TO",
+   "isin": "CA92919F1036",
+   "exchange": "TOR",
+   "delisted": false
+  },
+  {
+   "symbol": "0NP9.IL",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "IOB",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.DE",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "GER",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.DU",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.F",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.HA",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "HAN",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.HM",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "HAM",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.MU",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXA.SG",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXT.VI",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "VIE",
+   "delisted": false
+  },
+  {
+   "symbol": "AIXXF",
+   "isin": "DE000A0WMPJ6",
+   "exchange": "PNK",
+   "delisted": false
+  },
+  {
+   "symbol": "6525.T",
+   "isin": "JP3293330001",
+   "exchange": "JPX",
+   "delisted": false
+  },
+  {
+   "symbol": "41X.DU",
+   "isin": "US0396971071",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "41X.F",
+   "isin": "US0396971071",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "41X.SG",
+   "isin": "US0396971071",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "ARDX",
+   "isin": "US0396971071",
+   "exchange": "NGM",
+   "delisted": false
+  },
+  {
+   "symbol": "0A3N.L",
+   "isin": "US22788C1053",
+   "exchange": "LSE",
+   "delisted": false
+  },
+  {
+   "symbol": "45C.BE",
+   "isin": "US22788C1053",
+   "exchange": "BER",
+   "delisted": false
+  },
+  {
+   "symbol": "45C.DU",
+   "isin": "US22788C1053",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "45C.F",
+   "isin": "US22788C1053",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "45C.MU",
+   "isin": "US22788C1053",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "CRWD",
+   "isin": "US22788C1053",
+   "exchange": "NMS",
+   "delisted": false
+  },
+  {
+   "symbol": "CRWD.MX",
+   "isin": "US22788C1053",
+   "exchange": "MEX",
+   "delisted": false
+  },
+  {
+   "symbol": "US22788C1053.SG",
+   "isin": "US22788C1053",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "0IDR.L",
+   "isin": "US26875P1012",
+   "exchange": "LSE",
+   "delisted": false
+  },
+  {
+   "symbol": "E1OG34.SA",
+   "isin": "US26875P1012",
+   "exchange": "SAO",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.BE",
+   "isin": "US26875P1012",
+   "exchange": "BER",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.DE",
+   "isin": "US26875P1012",
+   "exchange": "GER",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.DU",
+   "isin": "US26875P1012",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.F",
+   "isin": "US26875P1012",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.MU",
+   "isin": "US26875P1012",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "EO5.SG",
+   "isin": "US26875P1012",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "EOG",
+   "isin": "US26875P1012",
+   "exchange": "NYQ",
+   "delisted": false
+  },
+  {
+   "symbol": "EOG.MX",
+   "isin": "US26875P1012",
+   "exchange": "MEX",
+   "delisted": false
+  },
+  {
+   "symbol": "EOGR.VI",
+   "isin": "US26875P1012",
+   "exchange": "VIE",
+   "delisted": false
+  },
+  {
+   "symbol": "KEX",
+   "isin": "US4972661064",
+   "exchange": "NYQ",
+   "delisted": false
+  },
+  {
+   "symbol": "KIY.F",
+   "isin": "US4972661064",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "KIY.SG",
+   "isin": "US4972661064",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "MPWR",
+   "isin": "US6098391054",
+   "exchange": "NMS",
+   "delisted": false
+  },
+  {
+   "symbol": "MPWR.MX",
+   "isin": "US6098391054",
+   "exchange": "MEX",
+   "delisted": false
+  },
+  {
+   "symbol": "NQG.BE",
+   "isin": "US6098391054",
+   "exchange": "BER",
+   "delisted": false
+  },
+  {
+   "symbol": "NQG.F",
+   "isin": "US6098391054",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "NQG.MU",
+   "isin": "US6098391054",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "NQG.SG",
+   "isin": "US6098391054",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "NAVN",
+   "isin": "US6391931010",
+   "exchange": "NMS",
+   "delisted": false
+  },
+  {
+   "symbol": "NOVA.BE",
+   "isin": "US6701002056",
+   "exchange": "BER",
+   "delisted": false
+  },
+  {
+   "symbol": "NOVA.DE",
+   "isin": "US6701002056",
+   "exchange": "GER",
+   "delisted": true
+  },
+  {
+   "symbol": "NOVA.DU",
+   "isin": "US6701002056",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "NOVA.F",
+   "isin": "US6701002056",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "NOVA.MU",
+   "isin": "US6701002056",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "NOVA.SG",
+   "isin": "US6701002056",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "NVO",
+   "isin": "US6701002056",
+   "exchange": "NYQ",
+   "delisted": false
+  },
+  {
+   "symbol": "NVON.MX",
+   "isin": "US6701002056",
+   "exchange": "MEX",
+   "delisted": false
+  },
+  {
+   "symbol": "RS",
+   "isin": "US7595091023",
+   "exchange": "NYQ",
+   "delisted": false
+  },
+  {
+   "symbol": "RS6.F",
+   "isin": "US7595091023",
+   "exchange": "FRA",
+   "delisted": false
+  },
+  {
+   "symbol": "RS6.MU",
+   "isin": "US7595091023",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "RS6.SG",
+   "isin": "US7595091023",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.BE",
+   "isin": "US7672041008",
+   "exchange": "BER",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.DU",
+   "isin": "US7672041008",
+   "exchange": "DUS",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.HA",
+   "isin": "US7672041008",
+   "exchange": "HAN",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.HM",
+   "isin": "US7672041008",
+   "exchange": "HAM",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.MU",
+   "isin": "US7672041008",
+   "exchange": "MUN",
+   "delisted": false
+  },
+  {
+   "symbol": "RIOA.SG",
+   "isin": "US7672041008",
+   "exchange": "STU",
+   "delisted": false
+  },
+  {
+   "symbol": "TTAN",
+   "isin": "US81764X1037",
+   "exchange": "NMS",
+   "delisted": false
+  },
+  {
+   "symbol": "TMDX",
+   "isin": "US89377M1099",
+   "exchange": "NMS",
+   "delisted": false
+  }
+ ]
+}

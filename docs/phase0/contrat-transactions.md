@@ -101,8 +101,46 @@ de performance (marche « dividendes »).
   « un ticker = un ISIN » : déclarés dans le modèle (bases neuves), et un
   script qui **rend le DDL exact sans l'exécuter**, relit la table et refuse
   (sortie 2) si une ligne viole une règle, en la nommant. Daoudi le passe.
+- **22-1b** (2026-11-30) — « un ticker = un ISIN », sorti de 22-1 parce que
+  ce n'est pas un CHECK. Voir §6.
 - **22-2** — « un ISIN = un ticker », après la réponse au ticket.
 - **22-3** — brut et retenue : deux colonnes NULLABLES (`ALTER TABLE … ADD
   COLUMN`, à la main), `dividend_amount` restant le net reçu ; les quatre
   dividendes passés se complètent depuis le relevé, jamais depuis le rapport
   ci-dessus. **pandera refusé** (texte du lot) : la règle vit dans la base.
+
+## 6. Lot 22-1b — une règle entre lignes : contrainte d'exclusion ou trigger ?
+
+Tranché une fois pour 22-1b et 22-2 (même forme, colonnes inversées).
+
+| critère | `EXCLUDE USING gist (ticker WITH =, isin WITH <>)` | trigger `BEFORE INSERT OR UPDATE` |
+|---|---|---|
+| exactitude sous deux écritures simultanées | exacte (l'index arbitre) | deux transactions peuvent passer chacune sans voir l'autre |
+| lisible par le script de 22-1 | oui, `pg_constraint.contype = 'x'`, à côté des dix-sept | non, il faudrait lire `pg_trigger` et le corps de la fonction |
+| message de refus | `violates exclusion constraint "ex_transactions_…"`, le nom suffit | à écrire à la main (`RAISE … USING CONSTRAINT`) |
+| prix | l'extension `btree_gist` | une fonction PL/pgSQL à maintenir |
+
+**Retenu : l'exclusion**, `ex_transactions_un_isin_par_ticker`. Son prix,
+l'extension, est mesuré :
+
+- `btree_gist` est **« trusted » depuis Postgres 13** : le propriétaire de la
+  base la crée sans être superutilisateur ;
+- **disponible sur le Postgres 16 de la CI** :
+  `test_btree_gist_est_disponible_sur_le_postgres_de_la_ci`, et la contrainte
+  posée par `create_all` puis par le DDL rendu, refusant un second ISIN sous
+  AIXA ;
+- **en production, non mesurable d'ici** (aucun accès à la base, voulu) : le
+  script lit `pg_available_extensions` avant de rendre le DDL, et nomme
+  l'exclusion « non posable » si l'extension manque, en rendant le reste ;
+- **SQLite** (tests) ne connaît pas `EXCLUDE` : la contrainte est déclarée
+  `ddl_if(dialect="postgresql")`, mesuré par compilation — rendue en
+  Postgres, absente du `CREATE TABLE` SQLite, qui se crée sans erreur ;
+- **base neuve** : `create_all` exige l'extension AVANT la table ; un
+  `before_create` sur `transactions` lance `CREATE EXTENSION IF NOT EXISTS
+  btree_gist`, jamais sur la base peuplée (la table existe, l'événement ne part
+  pas).
+
+**Les lignes sans ISIN n'entrent pas en conflit** (`NULL <> x` est inconnu) :
+c'est la règle de la sonde 22-0 (`one_to_one` écarte les lignes sans ISIN), et
+l'ISIN reste optionnel à la saisie. Sur les 46 lignes, aucun titre ne porte
+deux ISIN : le DDL passe tel quel.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 08:05 UTC — pilote local (Sonnet) : F48 close (`front#191`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:01 UTC. `front#191` fusionnée à 07:57 sans que la file ait suivi ; aucune PR ouverte (back, front) ; `#736` sans réponse.
+- **Vérifié** : déploiement Railway `success` (07:57). Payload de production (08:00) : `estr` aux deux taux, 2,16 %, MIRR 11,13 %, XIRR 23,59 % — les nombres cités dans la PR.
+- **Non vérifié** : le rendu dans un navigateur avec des données (le pilote le capture).
+- **Suite** : lot 22-1 (ligne back).
+
 ## 2026-11-30 07:50 UTC — pilote local (Opus) : lot 22-0, ce que les 46 opérations respectent déjà (`#737`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:15 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F47 (front), donc la ligne back suivante, le lot 22.

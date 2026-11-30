@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 10:45 UTC — pilote local (Sonnet) : F49 close (`front#192`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:41 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#192` fusionnée à 10:36 UTC, la file disait encore `PRÊT` → clôture.
+- **Vérifié en ligne** (lecture seule, formulaire jamais envoyé, toute requête hors GET coupée) : `US26875P1012` → `EOG` ; `DE000A0WMPJ6` → rien de choisi, `AIXA` / `AIXA.DE` ; clé fausse → 422. Route : 193 à 195 ms (non mesurée jusque-là). Déploiement Railway `success`, CI de `main` verte.
+- **Vu, déjà suivi** : `/health` — trois jeux périmés à l'écran, `fails_to_deliver` / `proxy_contests` sans passage, `exclusions` en échec le 28/11 ; rien d'ouvert de plus.
+- **Suite** : 22-3 (back, `PRÊT`).
+
 ## 2026-11-30 10:35 UTC — pilote local (Sonnet) : lot 22-2b-1, le ticker d'un ISIN à la saisie (`#743`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:43 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → 22-2b-1.

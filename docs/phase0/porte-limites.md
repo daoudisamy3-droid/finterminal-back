@@ -1,5 +1,8 @@
 # Lot 15-0 — la porte de limites : sur quoi se calcule un « 20 % » ?
 
+> **Tranché par Daoudi le 2026-11-29 (`#714`) : voir §7.** Les §3 à §6 restent
+> la mesure qui a posé la question.
+
 Mesuré le 2026-11-29 vers 23:00 UTC, depuis le pilote local. Rejouable hors
 réseau : `python -m scripts.measure_porte_limites` relit
 `docs/phase0/porte-limites.json` (livre et fiche d'ordre figés par le MCP).
@@ -68,7 +71,54 @@ dessous, elle dit « frais sous 1 % au moins pour la part connue », jamais
 ## 6. Suite
 
 Ticket d'arbitrage `#714` ouvert le 2026-11-29 (assiette, −15 %, REDUCING), avec
-l'option appliquée par défaut : **assiette C, capital 5 000 € ; −15 % = perte
+l'option appliquée par défaut : assiette C, capital 5 000 € ; −15 % = perte
 du livre depuis son plus haut → HALTED ; une limite dépassée par la dérive des
-cours → REDUCING (tout BUY bloqué, EXIT admis).** Le code (15-1) attend sa
-réponse.
+cours → REDUCING (tout BUY bloqué, EXIT admis).
+
+## 7. La décision de Daoudi (`#714`, 2026-11-29 à 23:40 UTC) — elle prime sur §6
+
+Verbatim : « Les limites se calculent sur la valeur du fonds fictif, c'est-à-dire
+positions au prix du marché plus liquidités, avec un capital de départ fictif
+fixé à 10 000 €. Le contrôle se fait après l'achat, frais de 1 % compris : la
+ligne doit rester ≤ 20 % et le secteur ≤ 40 % de cette valeur totale. Si une
+ligne dépasse la limite parce qu'elle a monté, plus aucun achat sur elle, mais
+pas de vente forcée. Le −15 % reste un stop par ligne, mesuré depuis le prix
+d'entrée. »
+
+Ce n'est aucune des trois assiettes de §3 : c'est une **assiette D**, la valeur
+d'un fonds qui a des liquidités. Rejouée sur les mêmes dix propositions
+(`python -m scripts.measure_porte_limites`, dernier bloc) :
+
+| assiette | admises sur 10 | ce qui se passe |
+|---|---|---|
+| D — positions + liquidités, capital 10 000 €, 1 % de frais à l'achat | **9** | chaque ligne pèse 10,0 à 10,1 %, chaque secteur au plus 20,2 % ; la 10ᵉ est bloquée parce qu'il ne reste que 910 € de liquidités pour un achat de 1 010 € frais compris |
+
+Le livre ne se ferme plus (défaut de A), les poids restent des poids (défaut
+de B), et la plus grosse ligne admise sur un fonds neuf est de **1 996 €**
+(`A ≤ 0,20 × (10 000 − 0,01 A)`).
+
+### Ce que le code (15-1) en tire
+
+- **valeur du fonds** = liquidités + valeur des lignes exposées ;
+  **liquidités** = 10 000 € − Σ (montant × 1,01) de chaque achat inscrit
+  + Σ (produit de la sortie) de chaque ligne soldée ;
+- une ligne **ouverte** vaut sa dernière valorisation du soir ; une ligne **en
+  attente d'entrée** vaut son montant (c'est sa valeur à l'entrée, par
+  construction de `quantity_for`) ; une ligne ouverte sans valorisation, ou
+  soldée sans produit calculable, rend la valeur du fonds **inconnue** →
+  REVIEW nommé, aucun poids servi (§5) ;
+- `BUY` : contrôle après l'achat — liquidités moins montant × 1,01, puis la
+  ligne (toutes les positions du même symbole) ≤ 20 % et le secteur ≤ 40 % de
+  la valeur totale. Au-delà → **BLOCK**. Liquidités insuffisantes → **BLOCK**
+  (le fonds n'emprunte pas : c'est ce que « plus liquidités » implique) ;
+- une ligne ou un secteur **déjà** au-dessus de sa limite par la dérive des
+  cours → état **REDUCING** ; un `BUY` dessus est bloqué, rien n'est vendu ;
+- **stop −15 %** : par ligne, dernière clôture contre prix d'entrée, en devise
+  de cotation (« depuis le prix d'entrée »). Il ne déclenche rien tout seul :
+  il est servi, et un `BUY` sur une ligne à son stop passe en **REVIEW** ;
+- **HALTED n'a plus de déclencheur** : son seul candidat était le −15 % du
+  livre, et Daoudi en a fait un stop par ligne. L'état n'est pas rendu ;
+- frais **observés** au-dessus de 1 % du montant → REVIEW, jamais BLOCK (le
+  1 % de l'assiette est une hypothèse prudente, le frais observé est une
+  mesure, les deux ne se confondent pas) ;
+- `EXIT` réduit l'exposition : toujours PASS.

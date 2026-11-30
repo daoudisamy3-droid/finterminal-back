@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 00:45 UTC — pilote local (Opus) : lot 15-1, la porte de limites (`#720`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:59 UTC. Aucune PR ouverte (back, front). **Daoudi a répondu à `#714` (23:40) et `#716` (23:41)** : tickets fermés, 15-1 pris en priorité. Aucune ligne `F…` `PRÊT`.
+- **Phase 0 d'abord** (demande de Daoudi) : `docs/phase0/porte-limites.md` §7, assiette D rejouée — 9 achats sur 10 admis, le 10ᵉ bloqué faute de liquidités (910 € pour 1 010 €).
+- **Livré** : `app/services/fund_limits.py` (PASS/REVIEW/BLOCK, ALLOWED/REDUCING ; HALTED sans déclencheur, absent), appelé par `record_proposal` avant un BUY. 24 + 3 tests.
+- **Choix nommés dans la PR** : liquidités insuffisantes = BLOCK (déduit de « plus liquidités ») ; 1 % retiré à l'achat seulement ; verdict REVIEW affiché, non conservé en base.
+- **Débloqué** : 16-2 passe `PRÊT` avec la décision de `#716` (colonnes, 24 h [À CALIBRER], l'agent ne s'approuve jamais).
+- **Suite** : 16-1c (vérificateur de chaîne), puis 16-2.
+
 ## 2026-11-29 23:50 UTC — pilote local (Opus) : lot 16-1b, registres verrouillés et chaîne sha256 (`#719`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:39 UTC. Aucune PR ouverte (back, front) ; `#714` et `#716` sans réponse. Aucune ligne `F…` `PRÊT`.

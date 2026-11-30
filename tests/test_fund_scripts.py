@@ -169,6 +169,32 @@ def test_un_EXIT_d_un_AUTRE_poste_ne_solde_pas_la_ligne():
         assert db.rows(FundPosition)[0]["exit_proposal_id"] is None
 
 
+def test_la_porte_de_limites_BLOQUE_une_ligne_trop_grosse_et_rien_n_est_ecrit():
+    """Lot 15-1 : 5 000 € sur un fonds de 10 000 € pèse 50 % (limite 20 %, #714)."""
+    with _Engine() as db:
+        assert record_proposal.main([*BUY_ARGS, "--notional-eur", "5000"]) == 2
+        assert db.rows(FundProposal) == []
+        assert db.rows(FundPosition) == []
+
+
+def test_la_porte_juge_un_BUY_contre_les_lignes_DEJA_inscrites():
+    """1 500 € passe seul (15 %) ; le second porte la ligne à 30 %."""
+    with _Engine() as db:
+        assert record_proposal.main([*BUY_ARGS, "--notional-eur", "1500"]) == 0
+        assert record_proposal.main([*BUY_ARGS, "--notional-eur", "1500"]) == 2
+        assert len(db.rows(FundProposal)) == 1
+
+
+def test_un_REVIEW_s_inscrit_et_dit_pourquoi(capsys: pytest.CaptureFixture[str]):
+    """Base de test sans univers ni opérations : secteur et frais inconnus."""
+    with _Engine() as db:
+        assert record_proposal.main(BUY_ARGS) == 0
+        assert len(db.rows(FundProposal)) == 1
+    out = capsys.readouterr().out
+    assert "porte de limites : REVIEW" in out
+    assert "sector_unknown" in out and "fee_unknown" in out
+
+
 def test_sans_base_le_script_sort_en_3_et_le_dit():
     original = db_module.AsyncSessionLocal
     db_module.AsyncSessionLocal = None

@@ -27,6 +27,7 @@ LINE_LIMIT = 0.20
 SECTOR_LIMIT = 0.40
 FEE_LIMIT = 0.01
 ATTEMPTS = 10
+FUND_CAPITAL_EUR = 10_000.0  # décidé par Daoudi sur #714, le 2026-11-29
 
 
 def replay(capital: float | None, floor: bool = False) -> list[str]:
@@ -51,6 +52,36 @@ def replay(capital: float | None, floor: bool = False) -> list[str]:
     return verdicts
 
 
+def replay_fund(capital: float) -> list[str]:
+    """Assiette D, tranchée par Daoudi sur `#714` : la valeur du FONDS fictif.
+
+    Positions (au coût : aucun cours ne bouge dans ce rejeu) plus liquidités,
+    capital de départ `capital`, contrôle APRÈS l'achat avec 1 % de frais
+    retirés des liquidités. Un achat que les liquidités ne couvrent pas est
+    bloqué : le fonds n'emprunte pas.
+    """
+    book: list[tuple[str, float]] = []
+    cash = capital
+    verdicts = []
+    for i in range(ATTEMPTS):
+        sector = f"S{i // 2}"
+        amount = DEFAULT_NOTIONAL_EUR
+        cash_after = cash - amount * (1 + FEE_LIMIT)
+        value = sum(a for _, a in book) + amount + cash_after
+        line_w = amount / value
+        sector_w = (sum(a for s, a in book if s == sector) + amount) / value
+        if cash_after < 0:
+            verdicts.append(f"BLOCK(liquidites {cash:.0f} EUR < {amount * (1 + FEE_LIMIT):.0f})")
+            continue
+        if line_w > LINE_LIMIT or sector_w > SECTOR_LIMIT:
+            verdicts.append(f"BLOCK(ligne {line_w:.1%}, secteur {sector_w:.1%})")
+            continue
+        book.append((sector, amount))
+        cash = cash_after
+        verdicts.append(f"PASS(ligne {line_w:.1%}, secteur {sector_w:.1%})")
+    return verdicts
+
+
 def main() -> int:
     data = json.loads(FROZEN.read_text(encoding="utf-8"))
     lines = data["fund_book"]["lines"]
@@ -70,6 +101,15 @@ def main() -> int:
         sys.stdout.write(f"\nassiette {name}{label} : {admitted}/{ATTEMPTS} admises\n")
         for i, v in enumerate(verdicts, 1):
             sys.stdout.write(f"  {i:>2} {v}\n")
+
+    verdicts = replay_fund(FUND_CAPITAL_EUR)
+    admitted = sum(v.startswith("PASS") for v in verdicts)
+    sys.stdout.write(
+        f"\nassiette D (valeur du fonds, capital {FUND_CAPITAL_EUR:.0f} EUR, "
+        f"frais 1 %, #714) : {admitted}/{ATTEMPTS} admises\n"
+    )
+    for i, v in enumerate(verdicts, 1):
+        sys.stdout.write(f"  {i:>2} {v}\n")
 
     observed = fee["observed_fee_eur"]
     sys.stdout.write("\nfrais observe par ordre : %.4f EUR\n" % observed)

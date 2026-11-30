@@ -1,0 +1,308 @@
+"""Lot 15-1 — la porte de limites avant chaque proposition du portefeuille fictif.
+
+Logique pure : ni base, ni réseau, ni prix lu ici. Le script de saisie
+(`scripts/record_proposal.py`) lit les trois tables du livre, la carte des
+secteurs et le frais observé, puis demande à `check_proposal` un verdict :
+
+- **PASS** — la proposition s'inscrit ;
+- **REVIEW** — elle s'inscrit, et le script dit pourquoi elle mérite un regard ;
+- **BLOCK** — elle ne s'inscrit pas.
+
+## La décision qui fixe tout (Daoudi, `#714`, 2026-11-29)
+
+« Les limites se calculent sur la valeur du fonds fictif, c'est-à-dire
+positions au prix du marché plus liquidités, avec un capital de départ fictif
+fixé à 10 000 €. Le contrôle se fait après l'achat, frais de 1 % compris. »
+Rejouée sur dix propositions (`docs/phase0/porte-limites.md` §7) : 9 admises,
+chaque ligne à 10,0-10,1 %, la 10ᵉ bloquée faute de liquidités. L'assiette
+« valeur du livre » seule fermait le livre (0 sur 10, §3).
+
+Une ligne qui a monté au-delà de sa limite n'est **jamais vendue** par la
+porte : plus aucun achat sur elle, c'est tout (état REDUCING). Le −15 % est un
+**stop par ligne** depuis le prix d'entrée ; il est servi et fait passer un
+achat sur cette ligne en REVIEW, il ne vend rien non plus. L'état HALTED du
+résumé du lot n'a plus de déclencheur — son seul candidat était le −15 % du
+livre — donc il n'existe pas ici plutôt que d'exister sans jamais être rendu.
+"""
+
+from __future__ import annotations
+
+from types import MappingProxyType
+from typing import Any, Mapping, Sequence
+
+from app.services.fund_journal import (
+    ACTION_EXIT,
+    STATUS_CLOSED,
+    STATUS_OPEN,
+    STATUS_PENDING_ENTRY,
+    position_status,
+)
+
+__all__ = [
+    "BLOCK",
+    "LIMITS",
+    "PASS",
+    "REVIEW",
+    "STATE_ALLOWED",
+    "STATE_REDUCING",
+    "check_proposal",
+    "fund_snapshot",
+]
+
+#: Le fichier de limites, UNIQUE et en lecture seule. Le changer est un commit,
+#: jamais un argument du script : une limite qu'on desserre à la saisie n'en
+#: est pas une.
+LIMITS: Mapping[str, float] = MappingProxyType(
+    {
+        # #714 : capital de départ fictif.
+        "starting_capital_eur": 10_000.0,
+        "max_line_weight": 0.20,
+        "max_sector_weight": 0.40,
+        # #714 : « frais de 1 % compris » — une HYPOTHÈSE prudente retirée des
+        # liquidités à chaque achat. Le frais observé (0,0997 % d'une ligne de
+        # 1 000 €, Phase 0 §4) est une mesure, et il a son propre seuil.
+        "assumed_fee_rate": 0.01,
+        # #714 : stop par ligne, depuis le prix d'entrée.
+        "stop_loss": -0.15,
+        # Résumé du lot : frais 1 % = REVIEW, jamais BLOCK. Égal à
+        # `order_ticket.FEE_LIMIT_RATIO`, épinglé par un test.
+        "fee_review_ratio": 0.01,
+    }
+)
+
+PASS = "PASS"
+REVIEW = "REVIEW"
+BLOCK = "BLOCK"
+
+STATE_ALLOWED = "ALLOWED"
+STATE_REDUCING = "REDUCING"
+
+
+def _latest_marks(valuations: Sequence[Mapping[str, Any]]) -> dict[Any, Mapping[str, Any]]:
+    latest: dict[Any, Mapping[str, Any]] = {}
+    for row in sorted(valuations, key=lambda r: str(r.get("session_date") or "")):
+        latest[row.get("position_id")] = row
+    return latest
+
+
+def fund_snapshot(
+    proposals: Sequence[Mapping[str, Any]],
+    positions: Sequence[Mapping[str, Any]],
+    valuations: Sequence[Mapping[str, Any]],
+    limits: Mapping[str, float] = LIMITS,
+) -> dict[str, Any]:
+    """Liquidités, exposition par symbole et valeur du fonds fictif.
+
+    - un achat inscrit retire `montant × (1 + frais)` des liquidités ;
+    - une ligne en attente d'entrée vaut son montant : à l'entrée, quantité ×
+      prix × change = montant, par construction de `quantity_for` ;
+    - une ligne ouverte vaut sa dernière valorisation du soir ;
+    - une ligne soldée rend `quantité × prix de sortie × change` aux liquidités.
+
+    Une ligne ouverte sans valorisation, ou soldée sans produit calculable,
+    rend la valeur **inconnue** (`None`) et se nomme dans `unvalued` : une
+    valeur partielle se lirait comme un fonds plus petit, donc des poids plus
+    gros qu'ils ne sont.
+    """
+    fee = limits["assumed_fee_rate"]
+    by_proposal = {p.get("id"): p for p in proposals}
+    marks = _latest_marks(valuations)
+
+    cash = limits["starting_capital_eur"]
+    exposure: dict[str, float] = {}
+    unvalued: list[dict[str, Any]] = []
+    stops: list[dict[str, Any]] = []
+
+    for position in positions:
+        symbol = position.get("symbol")
+        notional = (by_proposal.get(position.get("proposal_id")) or {}).get("notional_eur")
+        if notional is None:
+            unvalued.append({"symbol": symbol, "reason": "notional_missing"})
+            continue
+        cash -= float(notional) * (1 + fee)
+
+        status = position_status(position)
+        if status == STATUS_PENDING_ENTRY:
+            exposure[symbol] = exposure.get(symbol, 0.0) + float(notional)
+        elif status == STATUS_OPEN:
+            mark = marks.get(position.get("id"))
+            value = mark.get("value_eur") if mark else None
+            if value is None:
+                unvalued.append({"symbol": symbol, "reason": "no_valuation"})
+                continue
+            exposure[symbol] = exposure.get(symbol, 0.0) + float(value)
+            entry = position.get("entry_price")
+            close = mark.get("close_native")
+            if entry and close is not None:
+                change = float(close) / float(entry) - 1
+                if change <= limits["stop_loss"] + 1e-12:
+                    stops.append(
+                        {
+                            "symbol": symbol,
+                            "position_id": position.get("id"),
+                            "entry_price": entry,
+                            "last_close": close,
+                            "last_session": mark.get("session_date"),
+                            "return_since_entry": change,
+                        }
+                    )
+        elif status == STATUS_CLOSED:
+            qty = position.get("quantity")
+            price = position.get("exit_price")
+            fx = position.get("exit_fx_rate_to_eur")
+            if qty is None or price is None or fx is None:
+                unvalued.append({"symbol": symbol, "reason": "exit_proceeds_unknown"})
+                continue
+            cash += float(qty) * float(price) * float(fx)
+
+    known = not unvalued
+    return {
+        "capital_eur": limits["starting_capital_eur"],
+        "cash_eur": cash if known else None,
+        "exposure_eur": exposure,
+        "value_eur": cash + sum(exposure.values()) if known else None,
+        "unvalued": unvalued,
+        "stops_hit": stops,
+    }
+
+
+def _sector_exposure(
+    exposure: Mapping[str, float], sectors: Mapping[str, str | None]
+) -> dict[str, float]:
+    by_sector: dict[str, float] = {}
+    for symbol, value in exposure.items():
+        sector = sectors.get(symbol)
+        if sector is not None:
+            by_sector[sector] = by_sector.get(sector, 0.0) + value
+    return by_sector
+
+
+def _state(
+    snapshot: Mapping[str, Any],
+    sectors: Mapping[str, str | None],
+    limits: Mapping[str, float],
+) -> str | None:
+    value = snapshot["value_eur"]
+    if value is None:
+        return None
+    lines_over = any(v / value > limits["max_line_weight"] for v in snapshot["exposure_eur"].values())
+    sectors_over = any(
+        v / value > limits["max_sector_weight"]
+        for v in _sector_exposure(snapshot["exposure_eur"], sectors).values()
+    )
+    return STATE_REDUCING if lines_over or sectors_over else STATE_ALLOWED
+
+
+def check_proposal(
+    fields: Mapping[str, Any],
+    snapshot: Mapping[str, Any],
+    sectors: Mapping[str, str | None],
+    observed_fee_eur: float | None,
+    limits: Mapping[str, float] = LIMITS,
+) -> dict[str, Any]:
+    """Le verdict de la porte sur une proposition déjà validée.
+
+    `sectors` : `{symbole portefeuille: secteur ou None}`, la forme de
+    `load_sector_map`, pour le symbole proposé ET chaque symbole exposé.
+    `observed_fee_eur` : `order_fee.observed_fee_eur` de la fiche d'ordre
+    (`None` quand le compte n'a aucun ordre payé — inconnu, pas nul).
+
+    Chaque raison porte son propre verdict ; celui de la proposition est le
+    plus sévère. Un `EXIT` réduit l'exposition : il passe toujours.
+    """
+    state = _state(snapshot, sectors, limits)
+    if fields.get("action") == ACTION_EXIT:
+        return {"verdict": PASS, "reasons": [], "state": state, "weights": None}
+
+    symbol = fields["symbol"]
+    amount = float(fields["notional_eur"])
+    reasons: list[dict[str, Any]] = []
+
+    def flag(code: str, verdict: str, detail: str) -> None:
+        reasons.append({"code": code, "verdict": verdict, "detail": detail})
+
+    weights: dict[str, Any] | None = None
+    value = snapshot["value_eur"]
+    if value is None:
+        names = ", ".join(f"{u['symbol']} ({u['reason']})" for u in snapshot["unvalued"])
+        flag("fund_value_unknown", REVIEW, f"valeur du fonds inconnue : {names}")
+    else:
+        exposure = snapshot["exposure_eur"]
+        cash_after = snapshot["cash_eur"] - amount * (1 + limits["assumed_fee_rate"])
+        value_after = value - amount * limits["assumed_fee_rate"]
+        line_before = exposure.get(symbol, 0.0) / value
+        line_after = (exposure.get(symbol, 0.0) + amount) / value_after
+        weights = {
+            "value_before_eur": value,
+            "value_after_eur": value_after,
+            "cash_after_eur": cash_after,
+            "line_before": line_before,
+            "line_after": line_after,
+            "sector": sectors.get(symbol),
+            "sector_before": None,
+            "sector_after": None,
+        }
+        if cash_after < 0:
+            flag(
+                "insufficient_cash",
+                BLOCK,
+                f"liquidités {snapshot['cash_eur']:.2f} € pour un achat de "
+                f"{amount * (1 + limits['assumed_fee_rate']):.2f} € frais compris",
+            )
+        max_line = limits["max_line_weight"]
+        if line_after > max_line:
+            drift = line_before > max_line
+            flag(
+                "line_over_limit_by_drift" if drift else "line_limit",
+                BLOCK,
+                f"ligne {symbol} à {line_after:.2%} après l'achat (limite {max_line:.0%})"
+                + (f", déjà à {line_before:.2%} par la hausse des cours" if drift else ""),
+            )
+
+        missing = sorted(s for s in {symbol, *exposure} if sectors.get(s) is None)
+        if missing:
+            flag(
+                "sector_unknown",
+                REVIEW,
+                f"secteur absent de l'univers pour {', '.join(missing)} : "
+                "la limite de secteur n'est pas évaluée",
+            )
+        else:
+            sector = sectors[symbol]
+            held = _sector_exposure(exposure, sectors).get(sector, 0.0)
+            weights["sector_before"] = held / value
+            weights["sector_after"] = (held + amount) / value_after
+            max_sector = limits["max_sector_weight"]
+            if weights["sector_after"] > max_sector:
+                drift = weights["sector_before"] > max_sector
+                flag(
+                    "sector_over_limit_by_drift" if drift else "sector_limit",
+                    BLOCK,
+                    f"secteur {sector} à {weights['sector_after']:.2%} après l'achat "
+                    f"(limite {max_sector:.0%})",
+                )
+
+    for stop in snapshot["stops_hit"]:
+        if stop["symbol"] == symbol:
+            flag(
+                "stop_loss_hit",
+                REVIEW,
+                f"{symbol} à {stop['return_since_entry']:.2%} depuis son entrée "
+                f"(stop {limits['stop_loss']:.0%})",
+            )
+            break
+
+    if observed_fee_eur is None:
+        flag("fee_unknown", REVIEW, "aucun frais observé sur le compte : inconnu, pas nul")
+    elif observed_fee_eur > limits["fee_review_ratio"] * amount:
+        flag(
+            "fee_over_limit",
+            REVIEW,
+            f"frais observé {observed_fee_eur:.2f} € = "
+            f"{observed_fee_eur / amount:.2%} du montant (seuil "
+            f"{limits['fee_review_ratio']:.0%})",
+        )
+
+    verdicts = {r["verdict"] for r in reasons}
+    verdict = BLOCK if BLOCK in verdicts else REVIEW if REVIEW in verdicts else PASS
+    return {"verdict": verdict, "reasons": reasons, "state": state, "weights": weights}

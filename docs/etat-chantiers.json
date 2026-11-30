@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 19:30 UTC",
-      "reveil_precedent": "Lot 26-2b : un second contrôle à midi vérifie que la surveillance du matin a bien eu lieu (#753).",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon le lot 26-3 (le dividende versé mais pas saisi).",
+      "mis_a_jour": "2026-11-30 20:15 UTC",
+      "reveil_precedent": "Lot 26-3 : les dividendes versés mais pas saisis sont listés avec le montant attendu (#754).",
+      "reveil_prochain": "Une ligne écran si une est prête, sinon le lot 27 (la fiche fiscale du compte).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 357 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 360 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 401 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -118,13 +118,13 @@
     { "ref": "23-1", "type": "lot", "titre": "Garder la trace de chaque donnée consultée — le journal", "etat": "LIVRÉ", "pr": "#748", "note": "Chaque réponse servie à l'équipe est gardée telle quelle, avec son empreinte. Une commande reste à passer dans la base pour qu'elle ne puisse plus être modifiée." },
     { "ref": "24", "type": "lot", "titre": "Équipe : des rapports matin, semaine et mois", "etat": "BLOQUÉ", "pr": "—", "note": "Le résumé tient en une ligne : le texte entier de la page t'est demandé au ticket #749 (contenu de chaque rapport, qui rédige, Telegram ou fichier)." },
     { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "BLOQUÉ", "pr": "—", "note": "Attend le lot 24 et ta réponse au ticket #749." },
-    { "ref": "26", "type": "lot", "titre": "Équipe : savoir si la saisie est à jour", "etat": "BLOQUÉ", "pr": "#750", "note": "Découpé en quatre : la mesure (26-0), l'alerte de saisie en retard (26-1), le témoin du surveillant (26-2), le dividende oublié (26-3)." },
+    { "ref": "26", "type": "lot", "titre": "Équipe : savoir si la saisie est à jour", "etat": "LIVRÉ", "pr": "#754", "note": "L'alerte de saisie en retard, le contrôle du surveillant et la liste des dividendes oubliés sont livrés. Reste à toi : créer le service du contrôle de midi." },
     { "ref": "26-0", "type": "lot", "titre": "Savoir si la saisie est à jour — la mesure", "etat": "LIVRÉ", "pr": "#750", "note": "Rien saisi depuis le 13 septembre ; deux dividendes versés et non entrés (Rio Tinto, EOG). Seuil retenu : 21 jours sans opération. Le surveillant est rouge chaque matin sans laisser de trace." },
     { "ref": "26-1", "type": "lot", "titre": "Savoir si la saisie est à jour — l'alerte de saisie en retard", "etat": "LIVRÉ", "pr": "#751", "note": "La page d'état dit depuis combien de jours aucune opération n'a été saisie, et alerte au-delà de 21." },
-    { "ref": "26-2", "type": "lot", "titre": "Savoir si la saisie est à jour — le témoin du surveillant", "etat": "BLOQUÉ", "pr": "#752", "note": "Découpé en deux : la trace du surveillant et la page d'état (26-2a), puis un second surveillant qui vérifie qu'il est passé (26-2b)." },
+    { "ref": "26-2", "type": "lot", "titre": "Savoir si la saisie est à jour — le témoin du surveillant", "etat": "LIVRÉ", "pr": "#753", "note": "Découpé en deux : la trace du surveillant et la page d'état (26-2a), puis un second surveillant qui vérifie qu'il est passé (26-2b)." },
     { "ref": "26-2a", "type": "lot", "titre": "Le témoin du surveillant — sa trace et la page d'état", "etat": "LIVRÉ", "pr": "#752", "note": "Chaque passage du surveillant du matin laisse une trace (combien d'alertes, ou la panne), et la page d'état dit s'il est passé à 6 h ou s'il s'est tu." },
     { "ref": "26-2b", "type": "lot", "titre": "Le témoin du surveillant — le second surveillant", "etat": "LIVRÉ", "pr": "#753", "note": "Un second passage à midi vérifie que celui du matin a bien eu lieu, et rougit s'il manque. Il reste à Daoudi à créer le service cron-watchdog-witness sur Railway." },
-    { "ref": "26-3", "type": "lot", "titre": "Savoir si la saisie est à jour — le dividende oublié", "etat": "PRÊT", "pr": "—", "note": "Un dividende sûrement versé sur une ligne détenue, mais jamais saisi, est nommé avec son montant attendu." },
+    { "ref": "26-3", "type": "lot", "titre": "Savoir si la saisie est à jour — le dividende oublié", "etat": "LIVRÉ", "pr": "#754", "note": "Un dividende sûrement versé sur une ligne détenue, mais jamais saisi, est nommé avec son montant attendu." },
     { "ref": "27", "type": "lot", "titre": "Équipe : la fiche fiscale du compte et ses échéances", "etat": "PRÊT", "pr": "—", "note": "Les déclarations à faire et leurs dates." },
     { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "PRÊT", "pr": "—", "note": "Dividendes étrangers et crédit d'impôt, pays par pays." },
     { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "PRÊT", "pr": "—", "note": "Plus-values calculées comme l'attend l'administration." },
@@ -519,6 +519,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 20:15 UTC", "etape": "Pilote local (Sonnet) : lot 26-3, le dividende oublié", "resultat": "PR #754 : les dividendes sûrement versés mais pas saisis sont listés avec leur montant avant impôt. Aujourd'hui : Rio Tinto et EOG.", "suite": "Toi : saisir les dividendes Rio Tinto et EOG. Moi : lot 27, la fiche fiscale." },
     { "date": "2026-11-30 19:30 UTC", "etape": "Pilote local (Sonnet) : lot 26-2b, le second surveillant", "resultat": "PR #753 : un contrôle à midi alerte si la surveillance du matin n'a pas eu lieu ou a échoué, et celle du matin vérifie en retour ce contrôle.", "suite": "Toi : créer sur Railway le service cron-watchdog-witness (réglages dans la PR #753). Moi : 26-3, le dividende versé mais pas saisi." },
     { "date": "2026-11-30 19:20 UTC", "etape": "Pilote local (Opus) : lot 26-2a, la trace du surveillant", "resultat": "PR #752 : le surveillant du matin écrit à chaque passage combien d'alertes il a trouvées (8 au 30 novembre au soir), et la page d'état dit s'il est passé à 6 h ou s'il s'est tu.", "suite": "Toi : rien à faire pour celui-ci. Moi : relire le passage du 1er décembre à 6 h, puis 26-2b, le second surveillant (un service à créer par toi)." },
     { "date": "2026-11-30 18:48 UTC", "etape": "Pilote local (Sonnet) : lot 26-1, l'alerte de saisie en retard", "resultat": "PR #751 : l'état du service dit depuis combien de jours aucune opération n'a été saisie (82 jours au 30 novembre) et alerte au-delà de 21.", "suite": "Toi : recopier tes relevés (dividendes RIO et EOG) ; recoller sur #749 le texte des lots 24 et 25. Moi : 26-2, le témoin du surveillant." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 20:15 UTC — pilote local (Sonnet) : lot 26-3, le dividende oublié (`#754`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:33 UTC. `#753` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 26-3.
+- **Livré** : route `/portfolio/dividends/unrecorded` et outil `portfolio_unrecorded_dividends` (125 outils). Oubli = détachement + 41 j sans saisie, rapproché par ISIN.
+- **Mesuré** : sur les 46 lignes figées, RIO (14/08, 1,143 $) et EOG (16/10, 0,387 $), eux seuls ; EOG bascule le 27/11.
+- **Limite** : 41 j repose sur quatre versements. La suite locale a dépassé 10 min (arrêtée une fois) : la CI fait foi.
+- **Lot 26 clos.** Reste à Daoudi : créer `cron-watchdog-witness`, saisir RIO et EOG, `#749`.
+- **Suite** : relire l'outil au MCP après déploiement, puis lot 27.
+
 ## 2026-11-30 19:30 UTC — pilote local (Sonnet) : lot 26-2b, le témoin du surveillant (`#753`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:19 UTC. `#752` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 26-2b.

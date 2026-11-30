@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 18:30 UTC — pilote local (Opus) : lot 26-0, la saisie et le surveillant mesurés (`#750`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:19 UTC. `#748` fusionnée, aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 23-1 (back) ; aucune ligne `F…` `PRÊT` → lot 24.
+- **Lot 24 non commencé** : son résumé tient en une ligne (contenu des rapports, rédacteur, canal Telegram ou fichier inconnus). Ticket `#749` (texte entier des lots 24 et 25, comme `#704`) ; 24 et 25 en `BLOQUÉ` → lot 26.
+- **Mesuré** (gels MCP 18:21 UTC) : dernière écriture le 13/09 (78 j), délai médian date → écriture 65 j ; RIO et EOG versés non saisis. Rejoué jour par jour : à jour 18 jours sur 187. Critère fixé d'avance → 21 j sur l'âge de la dernière opération.
+- **Trouvé** : le surveillant sort en 1 (sept alertes) chaque matin depuis au moins le 25/11, et ne laisse aucune trace : son rouge ne distingue plus une alerte d'une panne.
+- **Suite** : 26-1 (saisie dans `/health`), puis 26-2, 26-3. Daoudi : `#749`, et saisir les dividendes RIO et EOG.
+
 ## 2026-11-30 18:40 UTC — pilote local (Opus) : lot 23-1, le journal des appels MCP (`#748`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:48 UTC. `#746` fusionnée, aucune PR ouverte, aucun ticket `arbitrage`. Dernière livrée : 23-0 (back) ; aucune ligne `F…` `PRÊT` → 23-1.

@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-30 06:05 UTC — pilote local (Opus) : lot 20-0, TwelveData recoupe-t-il nos clôtures ? (`#PR`)
+## 2026-11-30 06:05 UTC — pilote local (Opus) : lot 20-0, TwelveData recoupe-t-il nos clôtures ? (`#732`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:31 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F45 (front), donc la ligne back suivante, le lot 20.
 - **Découpé** : 20 en 20-0 (mesure), 20-1 (recalcul de `fund_valuation`), 20-2 (clôtures contre TwelveData), 20-3 (XTB, après 21).

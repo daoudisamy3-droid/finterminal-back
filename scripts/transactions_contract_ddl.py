@@ -1,14 +1,15 @@
-"""Les garde-fous de `transactions` (lots 22-1, 22-1b, 22-2) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
+"""Les garde-fous de `transactions` (lots 22-1, 22-1b, 22-2, 22-3a) : dit ce qu'il manque, rend le DDL, n'écrit RIEN.
 
 Seize CHECK, une clé naturelle `UNIQUE NULLS NOT DISTINCT` et les deux
 exclusions « un ticker = un ISIN » et « un ISIN = un ticker »
-(`app/services/transactions_contract.py`).
-`create_all` les pose sur une base neuve ; sur la base peuplée, la table existe
-déjà et ils se passent À LA MAIN, une fois, par le product owner
-(`docs/no-nominal-ddl.md`). Ce script lit la base dans une transaction en
-lecture seule et :
+(`app/services/transactions_contract.py`) ; depuis 22-3a, les deux colonnes du
+brut et de la retenue d'un dividende et leurs six règles.
+`create_all` pose les dix-neuf premières sur une base neuve ; sur la base
+peuplée, la table existe déjà et tout se passe À LA MAIN, une fois, par le
+product owner (`docs/no-nominal-ddl.md`). Ce script lit la base dans une
+transaction en lecture seule et :
 
-- sort en **0** si les dix-neuf contraintes sont posées ;
+- sort en **0** si les vingt-cinq contraintes et les deux colonnes sont posées ;
 - sort en **2** et rend le DDL de celles qui manquent, quand aucune ligne ne
   les viole ;
 - sort en **2** SANS DDL et nomme chaque ligne fautive quand une ligne viole
@@ -57,10 +58,14 @@ _PRESENT_SQL = text(
 _EXTENSION_SQL = text(
     "SELECT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = :name)"
 ).bindparams(name=contract.EXTENSION)
+_COLUMNS_SQL = text(
+    "SELECT column_name FROM information_schema.columns "
+    "WHERE table_schema = current_schema() AND table_name = :table"
+).bindparams(table=contract.TABLE)
 
 
 async def read_state(conn: Any) -> dict[str, Any]:
-    """Les huit faits que `check_state` juge, lus sur une connexion ouverte."""
+    """Les neuf faits que `check_state` juge, lus sur une connexion ouverte."""
     version = int(
         (await conn.execute(text("SELECT current_setting('server_version_num')"))).scalar_one()
     )
@@ -71,6 +76,7 @@ async def read_state(conn: Any) -> dict[str, Any]:
             "server_version_num": version,
             "table_exists": False,
             "present": set(),
+            "columns_present": set(),
             "violations": {},
             "duplicates": [],
             "extension_available": extension,
@@ -78,9 +84,17 @@ async def read_state(conn: Any) -> dict[str, Any]:
             "several_tickers": [],
         }
     present = {row[0] for row in (await conn.execute(_PRESENT_SQL)).all()}
+    columns = {row[0] for row in (await conn.execute(_COLUMNS_SQL)).all()}
+    # Les règles de 22-3a ne se lisent que si leurs colonnes existent : sinon
+    # la requête sortirait en erreur, et des colonnes à créer naissent vides.
+    readable = contract.CHECK_NAMES + (
+        contract.DIVIDEND_CHECK_NAMES
+        if set(contract.DIVIDEND_COLUMN_NAMES) <= columns
+        else ()
+    )
     violations = {
         name: [row[0] for row in (await conn.execute(text(contract.violations_sql(name)))).all()]
-        for name in contract.CHECK_NAMES
+        for name in readable
         if name not in present
     }
     duplicates = (
@@ -108,6 +122,7 @@ async def read_state(conn: Any) -> dict[str, Any]:
         "server_version_num": version,
         "table_exists": True,
         "present": present,
+        "columns_present": columns,
         "violations": violations,
         "duplicates": duplicates,
         "extension_available": extension,
@@ -119,7 +134,11 @@ async def read_state(conn: Any) -> dict[str, Any]:
 def report(state: str, reasons: list[str], to_add: list[str]) -> int:
     """Affiche le verdict de `check_state` et rend le code de sortie."""
     if state == "ok":
-        print(f"Garde-fous posés : {len(contract.CONSTRAINT_NAMES)} contraintes sur transactions.")
+        constraints = len(contract.CONSTRAINT_NAMES) + len(contract.DIVIDEND_CHECK_NAMES)
+        columns = len(contract.DIVIDEND_COLUMN_NAMES)
+        print(
+            f"Garde-fous posés : {constraints} contraintes et {columns} colonnes sur transactions."
+        )
         return 0
     for reason in reasons:
         print(f"  - {reason}")
@@ -127,7 +146,7 @@ def report(state: str, reasons: list[str], to_add: list[str]) -> int:
         print("\nAucun DDL à passer dans cet état. Rien n'a été écrit.")
         return 2
     print(
-        f"\n{len(to_add)} contrainte(s) à poser. Le DDL ci-dessous est à passer "
+        f"\n{len(to_add)} contrainte(s) ou colonne(s) à poser. Le DDL ci-dessous est à passer "
         "À LA MAIN, une fois, dans psql (une seule transaction). Rien n'a été "
         "écrit.\n"
     )

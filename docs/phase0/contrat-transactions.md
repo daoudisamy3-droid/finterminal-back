@@ -108,6 +108,11 @@ de performance (marche « dividendes »).
   COLUMN`, à la main), `dividend_amount` restant le net reçu ; les quatre
   dividendes passés se complètent depuis le relevé, jamais depuis le rapport
   ci-dessus. **pandera refusé** (texte du lot) : la règle vit dans la base.
+  **Découpé le 2026-11-30** : 22-3a rend les colonnes et six règles par le
+  script de 22-1 sans les mapper (les mapper avant le DDL casserait toute
+  lecture de la table) ; 22-3b les mappe une fois le script sorti en 0. Le
+  reçu n'est pas contraint à brut − retenue : le tableau ci-dessus le dément
+  pour EOG (centime tronqué) et RIO (frais de dépositaire).
 
 ## 6. Lot 22-1b — une règle entre lignes : contrainte d'exclusion ou trigger ?
 

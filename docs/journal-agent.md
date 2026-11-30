@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 11:30 UTC — pilote local (Opus) : lot 22-3a, brut et retenue d'un dividende (`#745`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:53 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : F49 (front) → back : 22-3 (aucune dette ouverte `PRÊT`).
+- **Tranché** : 22-3 découpé. Mapper les colonnes avant l'`ADD COLUMN` casserait toute lecture de `transactions` en production (`select(Transaction)` les nomme) → 22-3a les rend par `transactions_contract_ddl`, non mappées ; 22-3b les mappe après le DDL.
+- **Livré** : 2 colonnes nullables, 6 CHECK, `ADD COLUMN` rendu avant les règles ; sortie 0 = 25 contraintes et 2 colonnes. Pas d'égalité net = brut − retenue (EOG centime tronqué, RIO frais de dépositaire, relus au MCP).
+- **Vérifié** : 830 tests du périmètre en local ; chemin Postgres (base neuve, production 46 lignes → 27 ordres → 0, refus `net_sous_brut`) en CI.
+- **Suite** : Daoudi passe le DDL ; 22-3b bloqué jusque-là. Prochain réveil : ligne `F…` `PRÊT` s'il y en a, sinon lot 23.
+
 ## 2026-11-30 10:45 UTC — pilote local (Sonnet) : F49 close (`front#192`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:41 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#192` fusionnée à 10:36 UTC, la file disait encore `PRÊT` → clôture.

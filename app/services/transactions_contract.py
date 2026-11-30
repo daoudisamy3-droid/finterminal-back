@@ -1,4 +1,4 @@
-"""Les garde-fous de `transactions` dans la base (lots 22-1, 22-1b, 22-2) : la règle, pure.
+"""Les garde-fous de `transactions` dans la base (lots 22-1, 22-1b, 22-2, 22-3a) : la règle, pure.
 
 `transactions` est la seule table du dépôt qui ne se reconstruit pas. Ses règles
 vivaient jusqu'ici dans `TransactionIn` seul : l'import Excel, une restauration
@@ -149,9 +149,57 @@ def check_name(rule: str) -> str:
 
 
 CHECK_NAMES: tuple[str, ...] = tuple(check_name(name) for name, _ in CHECKS)
+# Les dix-neuf que le modèle déclare (bases neuves).
 CONSTRAINT_NAMES: tuple[str, ...] = (*CHECK_NAMES, UNIQUE_NAME, *EXCLUDE_NAMES)
 
-_BY_NAME = {check_name(name): sql for name, sql in CHECKS}
+# Lot 22-3a : le brut et la retenue à la source d'un dividende. Mesuré à 22-0
+# (`docs/phase0/contrat-transactions.md` §4) : `dividend_amount` porte le NET
+# reçu (reçu / brut 0,73 DE, 0,83 US, 0,72 CA, 0,98 RIO) et le brut n'est
+# stocké nulle part, alors que la 2047 (lot 28) part du brut et de la retenue.
+# Deux colonnes NULLABLES, en devise native comme `dividend_amount`, qui reste
+# le net reçu. `NULL` = pas encore saisi depuis le relevé ; une retenue de 0
+# est une mesure (RIO, ADR britannique).
+#
+# Elles ne sont PAS dans le modèle à 22-3a : `select(Transaction)` nomme
+# chaque colonne mappée, donc les mapper avant que Daoudi ait passé l'`ADD
+# COLUMN` ferait sortir toute lecture du portefeuille en « column does not
+# exist ». Elles y entrent à 22-3b, quand ce script sort en 0 sur la
+# production.
+DIVIDEND_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("dividend_gross_amount", "double precision"),
+    ("dividend_withholding_tax", "double precision"),
+)
+DIVIDEND_COLUMN_NAMES: tuple[str, ...] = tuple(name for name, _ in DIVIDEND_COLUMNS)
+
+# Leurs six règles. Le reçu n'est PAS contraint à brut − retenue : mesuré à
+# 22-0, EOG reçoit 0,32 $ pour 0,3286 $ attendus (centime tronqué) et RIO
+# 0,66 $ pour 0,6747 $ sans retenue (frais de dépositaire) ; et une égalité
+# entre flottants refuserait des saisies justes au dix-septième chiffre. Seuls
+# des ordres entre valeurs SAISIES, sans arithmétique.
+DIVIDEND_CHECKS: tuple[tuple[str, str], ...] = (
+    ("brut_positif", "dividend_gross_amount IS NULL OR dividend_gross_amount >= 0"),
+    ("retenue_positive", "dividend_withholding_tax IS NULL OR dividend_withholding_tax >= 0"),
+    # Les deux se lisent sur la même ligne du relevé, et la 2047 a besoin des
+    # deux : l'un sans l'autre est une saisie à moitié faite.
+    (
+        "brut_et_retenue_ensemble",
+        "(dividend_gross_amount IS NULL) = (dividend_withholding_tax IS NULL)",
+    ),
+    ("brut_reserve_au_dividende", "transaction_type = 'DIVIDEND' OR dividend_gross_amount IS NULL"),
+    (
+        "retenue_sous_brut",
+        "dividend_withholding_tax IS NULL OR dividend_withholding_tax <= dividend_gross_amount",
+    ),
+    ("net_sous_brut", "dividend_gross_amount IS NULL OR dividend_amount <= dividend_gross_amount"),
+)
+DIVIDEND_CHECK_NAMES: tuple[str, ...] = tuple(check_name(name) for name, _ in DIVIDEND_CHECKS)
+
+# L'ordre du DDL rendu : les colonnes avant les règles qui les lisent.
+GUARD_ORDER: tuple[str, ...] = (*DIVIDEND_COLUMN_NAMES, *CONSTRAINT_NAMES, *DIVIDEND_CHECK_NAMES)
+_KNOWN_CONSTRAINTS: tuple[str, ...] = (*CONSTRAINT_NAMES, *DIVIDEND_CHECK_NAMES)
+_COLUMN_TYPES = dict(DIVIDEND_COLUMNS)
+
+_BY_NAME = {check_name(name): sql for name, sql in (*CHECKS, *DIVIDEND_CHECKS)}
 
 # Le nom de la contrainte refusée, tel que Postgres (« violates check
 # constraint "ck_…" », « violates exclusion constraint "ex_…" ») et SQLite
@@ -166,9 +214,13 @@ def violated_constraint(message: str) -> str | None:
     traduit : il reste l'erreur qu'il est.
     """
     for name in _CITED.findall(message):
-        if name in CONSTRAINT_NAMES:
+        if name in _KNOWN_CONSTRAINTS:
             return name
     return None
+
+
+def column_ddl(name: str) -> str:
+    return f"ALTER TABLE {TABLE} ADD COLUMN {name} {_COLUMN_TYPES[name]};"
 
 
 def unique_ddl() -> str:
@@ -188,21 +240,24 @@ def exclude_ddl(name: str = EXCLUDE_NAME) -> str:
     return f"ALTER TABLE {TABLE} ADD CONSTRAINT {name} EXCLUDE USING gist ({elements});"
 
 
-def required_ddl(missing: tuple[str, ...] | list[str] = CONSTRAINT_NAMES) -> str:
-    """Le DDL des contraintes `missing`, dans une seule transaction.
+def required_ddl(missing: tuple[str, ...] | list[str] = GUARD_ORDER) -> str:
+    """Le DDL des colonnes et contraintes `missing`, dans une seule transaction.
 
     Postgres n'a pas d'`ADD CONSTRAINT IF NOT EXISTS` : le DDL ne porte donc
     que ce qui manque, et c'est le script qui lit la base pour le savoir. Une
     contrainte posée valide toute la table sous verrou exclusif — 46 lignes,
-    rien à attendre. L'extension de l'exclusion n'est créée que si l'exclusion
-    est à poser, une seule fois pour les deux ; `CREATE EXTENSION` est
-    transactionnel, un échec ne laisse rien.
+    rien à attendre. Un `ADD COLUMN` nullable sans défaut ne réécrit pas la
+    table (Postgres ≥ 11). L'extension de l'exclusion n'est créée que si
+    l'exclusion est à poser, une seule fois pour les deux ; `CREATE EXTENSION`
+    est transactionnel, un échec ne laisse rien.
     """
     lines = ["BEGIN;"]
-    for name in CONSTRAINT_NAMES:
+    for name in GUARD_ORDER:
         if name not in missing:
             continue
-        if name == UNIQUE_NAME:
+        if name in DIVIDEND_COLUMN_NAMES:
+            lines.append(column_ddl(name))
+        elif name == UNIQUE_NAME:
             lines.append(unique_ddl())
         elif name in EXCLUDE_NAMES:
             if EXTENSION_DDL not in lines:
@@ -249,6 +304,7 @@ def check_state(
     server_version_num: int,
     table_exists: bool,
     present: set[str] | list[str],
+    columns_present: set[str] | list[str],
     violations: dict[str, list[int]],
     duplicates: list[list[int]],
     extension_available: bool,
@@ -256,6 +312,10 @@ def check_state(
     several_tickers: list[tuple[str, list[int]]],
 ) -> tuple[str, list[str], list[str]]:
     """Verdict sur la base lue : (`ok` | `ddl` | `refused`, raisons, à poser).
+
+    `to_add` suit `GUARD_ORDER` : une colonne de 22-3a manquante passe avant
+    les règles qui la lisent. Ces règles ne peuvent pas être violées tant que
+    leurs colonnes n'existent pas (elles naissent vides).
 
     - `refused` quand rien ne peut être posé sans faute : table absente, ou une
       ligne qui viole une règle manquante — le DDL échouerait en entier, et la
@@ -273,7 +333,11 @@ def check_state(
     reasons: list[str] = []
     to_add: list[str] = []
     blocked = False
-    for name in CHECK_NAMES:
+    for column in DIVIDEND_COLUMN_NAMES:
+        if column not in set(columns_present):
+            reasons.append(f"colonne {column} : absente")
+            to_add.append(column)
+    for name in (*CHECK_NAMES, *DIVIDEND_CHECK_NAMES):
         if name in present:
             continue
         ids = violations.get(name, [])
@@ -316,7 +380,7 @@ def check_state(
     if blocked:
         return "refused", reasons, []
     if to_add:
-        return "ddl", reasons, to_add
+        return "ddl", reasons, [name for name in GUARD_ORDER if name in to_add]
     if reasons:
         # Ne manquent que des contraintes non posables sur ce serveur.
         return "refused", reasons, []

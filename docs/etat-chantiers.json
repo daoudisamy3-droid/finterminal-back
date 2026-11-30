@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01 00:10 UTC",
-      "reveil_precedent": "Lot 24-1b : chaque donnée citée par un rapport se retrouve dans le journal des consultations, sans rien changer à la base (#760).",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon 24-2 (les modèles de rapport matin, semaine, mois).",
+      "mis_a_jour": "2026-12-01 00:55 UTC",
+      "reveil_precedent": "Lot 25-0 : mesuré comment vérifier les chiffres d'un rapport ; un petit chiffre se « retrouve » même faux, le tampon les comptera à part (#762).",
+      "reveil_prochain": "Une ligne écran si une est prête, sinon 25-1 (le vérificateur et son tampon) ; 24-2 attend ta réponse au ticket #761.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 367 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 410 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 368 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 413 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -120,9 +120,12 @@
     { "ref": "24-0", "type": "lot", "titre": "Équipe : des rapports — la mesure : le dossier et sa trace", "etat": "LIVRÉ", "pr": "#758", "note": "Le modèle de note du matin d'Anthropic (licence libre) est déposé. Mesuré : celui qui rédige ne voit pas le numéro de chaque donnée consultée, mais il retrouve son empreinte 267 fois sur 267 ; le dossier citera chaque donnée par elle." },
     { "ref": "24-1", "type": "lot", "titre": "Équipe : des rapports — l'assembleur du dossier", "etat": "LIVRÉ", "pr": "#759", "note": "Chaque rapport aura son dossier figé sur le poste : toutes les données lues, telles que reçues. Découvert en vérifiant : le canal vers l'assistant réécrit les nombres (2200.0 → 2200) ; l'ancienne empreinte ne se retrouvait qu'une fois sur deux (131 sur 267), la nouvelle 267 fois sur 267." },
     { "ref": "24-1b", "type": "lot", "titre": "Équipe : des rapports — retrouver chaque donnée citée dans le journal", "etat": "LIVRÉ", "pr": "#760", "note": "Une donnée citée par un rapport se retrouve dans le journal des consultations, sans rien modifier à la base. Pas encore essayé sur la vraie base : il faut son accès, que seul ton poste a." },
-    { "ref": "24-2", "type": "lot", "titre": "Équipe : des rapports — les modèles matin, semaine, mois", "etat": "PRÊT", "pr": "—", "note": "Les trois modèles de rapport, sans avis d'achat ni idée d'achat ou de vente, avec un bloc « rien de notable ». Le texte des « vetos » te sera demandé d'abord." },
+    { "ref": "24-2", "type": "lot", "titre": "Équipe : des rapports — les modèles matin, semaine, mois", "etat": "BLOQUÉ", "pr": "—", "note": "Les trois modèles de rapport, sans avis d'achat ni idée d'achat ou de vente, avec un bloc « rien de notable ». J'attends ta réponse au ticket #761 : le texte des « vetos », ou « aucun »." },
     { "ref": "24-3", "type": "lot", "titre": "Équipe : des rapports — la sortie", "etat": "PRÊT", "pr": "—", "note": "Le rapport en fichier, puis par le Telegram du pilote, sans clé à poser sur le serveur." },
-    { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "PRÊT", "pr": "—", "note": "Ton texte entier est reçu (#749). Le dossier du lot 24 existe (#759) : la vérification peut commencer." },
+    { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "BLOQUÉ", "pr": "—", "note": "Découpé en trois : la mesure (25-0), le vérificateur et son tampon (25-1), puis la relecture des données (25-2)." },
+    { "ref": "25-0", "type": "lot", "titre": "Équipe : vérifier les chiffres — la mesure", "etat": "LIVRÉ", "pr": "#762", "note": "Sur 447 exemples chiffrés déjà écrits pour toi, 68 % des chiffres se retrouvent dans les données lues ; plus de la moitié des autres viennent d'ailleurs. Et un petit chiffre (1 ou 2 chiffres) se « retrouve » même faux une fois sur deux : le tampon les comptera à part." },
+    { "ref": "25-1", "type": "lot", "titre": "Équipe : vérifier les chiffres — le vérificateur et le tampon", "etat": "PRÊT", "pr": "—", "note": "Chaque rapport recevra un tampon : combien de chiffres, combien retrouvés dans les données, combien seulement probables, combien d'écarts, avec la liste." },
+    { "ref": "25-2", "type": "lot", "titre": "Équipe : vérifier les chiffres — la relecture des données", "etat": "PRÊT", "pr": "—", "note": "Les données d'un rapport sont relues plus tard et comparées : un écart dira qu'une donnée a bougé depuis, pas que le rapport s'est trompé." },
     { "ref": "26", "type": "lot", "titre": "Équipe : savoir si la saisie est à jour", "etat": "LIVRÉ", "pr": "#754", "note": "L'alerte de saisie en retard, le contrôle du surveillant et la liste des dividendes oubliés sont livrés. Reste à toi : créer le service du contrôle de midi." },
     { "ref": "26-0", "type": "lot", "titre": "Savoir si la saisie est à jour — la mesure", "etat": "LIVRÉ", "pr": "#750", "note": "Rien saisi depuis le 13 septembre ; deux dividendes versés et non entrés (Rio Tinto, EOG). Seuil retenu : 21 jours sans opération. Le surveillant est rouge chaque matin sans laisser de trace." },
     { "ref": "26-1", "type": "lot", "titre": "Savoir si la saisie est à jour — l'alerte de saisie en retard", "etat": "LIVRÉ", "pr": "#751", "note": "La page d'état dit depuis combien de jours aucune opération n'a été saisie, et alerte au-delà de 21." },
@@ -528,6 +531,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-12-01 00:55 UTC", "etape": "Pilote local (Opus) : lot 25-0, vérifier les chiffres, la mesure", "resultat": "#762 : sur 447 exemples chiffrés déjà écrits pour toi, 68 % des chiffres se retrouvent dans les données lues ; plus de la moitié des autres viennent d'ailleurs. Un chiffre faussé de 10 % se « retrouve » encore une fois sur deux s'il n'a qu'un ou deux chiffres : le tampon les comptera à part.", "suite": "Toi : répondre au ticket #761 (les « vetos ») pour débloquer les modèles de rapport. Moi : 25-1, le vérificateur et son tampon." },
     { "date": "2026-11-30 22:45 UTC", "etape": "Pilote local (Opus) : lot 24-0, les rapports, la mesure", "resultat": "#758 : ton texte des lots 24 et 25 est recopié et appliqué. Le modèle de note du matin d'Anthropic est déposé, ses passages « avis tranché » et « idées d'achat ou de vente » retirés. Mesuré : chaque donnée d'un rapport pourra être citée par son empreinte, 267 fois sur 267.", "suite": "Toi : rien pour l'instant ; le mot « vetos » de ton texte te sera demandé avant les modèles. Moi : 24-1, l'assembleur du dossier." },
     { "date": "2026-11-30 21:50 UTC", "etape": "Pilote local (Opus) : lot 28-0, les dividendes par pays, les sources", "resultat": "#757 : la notice officielle de la 2047 est déposée avec ses taux par pays. Mesuré : le code de Rio Tinto et Novo Nordisk dit « États-Unis » alors que leur dividende est britannique et danois ; et la différence brut moins reçu n'est pas forcément un impôt (frais du certificat chez Rio Tinto).", "suite": "Toi : rien de neuf (passer les colonnes brut et retenue de 22-3a reste utile ici). Moi : 28-1, les dividendes par pays servis." },
     { "date": "2026-11-30 20:50 UTC", "etape": "Pilote local (Sonnet) : lot 27-1, la fiche fiscale servie", "resultat": "FinTerminal sert maintenant la fiche fiscale du compte : chaque règle avec sa source, ce que tes dividendes montrent, et la date de déclaration de chacun. Aucun impôt n'est calculé. Rien à l'écran.", "suite": "Toi : vérifier dans ton contrat XTB qui tient ton compte. Moi : lot 28, les dividendes par pays." },

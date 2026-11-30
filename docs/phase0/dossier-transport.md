@@ -63,11 +63,14 @@ plafond, exclus et nommés), passé par `relay_get`, le SDK, puis Node :
   de la RFC (annexe B et §3.2.3). Aucune dépendance ajoutée.
 - L'empreinte des octets servis **n'est plus citée** par le dossier : elle
   serait fausse une fois sur deux, sans erreur.
-- **Le journal ne garde pas encore cette empreinte** : `mcp_call_log.sha256`
-  reste celle des octets (23-1). Pour qu'un appel cité s'y relise
-  (`WHERE canonical_sha256 = …`), le journal doit calculer la même empreinte à
-  l'écriture : c'est **24-1b**, une colonne nullable ajoutée à une table déjà
-  créée, donc un `ALTER TABLE` passé à la main par Daoudi.
+- **Le journal ne garde pas cette empreinte** : `mcp_call_log.sha256` reste
+  celle des octets (23-1). **24-1b a tranché contre la colonne** : le corps est
+  déjà gardé en texte exact, et l'empreinte canonique se recalcule à la
+  relecture (`python -m scripts.find_dossier_calls <dossier.json>`, avec
+  `DATABASE_URL`, lecture seule). Une colonne déclarée au modèle avant son
+  `ALTER TABLE` passé à la main ferait échouer chaque insertion du journal, sans
+  bruit côté client (`record` ne lève jamais). Prix : pas de recherche en `psql`
+  seul. L'essai sur la base de production reste à faire.
 - Le lot 25 (rappel d'un appel et comparaison au corps du dossier) compare les
   empreintes canoniques ; il n'a pas besoin du journal pour cela.
 

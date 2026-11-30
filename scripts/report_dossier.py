@@ -10,8 +10,8 @@ Forme : `docs/phase0/dossier-rapports.md` §3. Une différence, mesurée en
 chaque réponse (`2200.0` servi, `2200` reçu), donc l'empreinte des octets
 servis ne se recalcule pas ici — la règle de 24-0 ne la retrouvait que pour
 131 corps sur 267. Le dossier porte l'empreinte **canonique** (RFC 8785) du
-corps reçu, `body_canonical_sha256`, retrouvée 267 fois sur 267 : c'est elle
-que le journal devra garder aussi (24-1b) pour qu'un appel cité s'y relise.
+corps reçu, `body_canonical_sha256`, retrouvée 267 fois sur 267 : un appel cité
+se relit au journal par `scripts.find_dossier_calls` (24-1b).
 
 Une réponse au-dessus du plafond du client est sur disque
 (`tool-results/…`) : on lit le fichier. Un fichier disparu, une réponse

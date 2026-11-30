@@ -21,6 +21,7 @@ import hashlib
 import pathlib
 import warnings
 import zlib
+from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -34,6 +35,8 @@ from app.db.models import McpCallLog
 from app.mcp_server import relay_get
 from app.services import audit_trail as at
 from app.services import mcp_call_log as log
+from app.services.canonical_json import canonical_sha256
+from scripts.find_dossier_calls import match, read_rows
 from tests.db_guard import make_engine
 
 SCHEMA = "mcp_call_log_test"
@@ -203,6 +206,23 @@ def test_le_relais_ecrit_sa_ligne_et_rend_la_meme_reponse(engine, factory, monke
     assert row.body == content.decode("utf-8")
     assert row.params == '{"years":2}'
     assert row.sha256 == hashlib.sha256(content).hexdigest()
+
+
+def test_un_appel_cite_par_un_dossier_se_retrouve_dans_la_fenetre(engine, factory):
+    """Lot 24-1b : `2200.0` écrit au journal, `2200` cité par le dossier."""
+    content = b'{"source":"computed","data":{"future_value_eur":2200.0}}'
+    run(log.record("/api/v1/dossier", None, 200, content, transported=True, session_factory=factory))
+    (row,) = run(_rows(engine, McpCallLog.path == "/api/v1/dossier"))
+    cited = [{"sha256": canonical_sha256({"data": {"future_value_eur": 2200}, "source": "computed"})}]
+
+    async def _read(start, end):
+        async with engine.connect() as conn:
+            return await read_rows(conn, start, end)
+
+    margin = timedelta(minutes=5)
+    rows = run(_read(row.called_at - margin, row.called_at + margin))
+    assert row.id in match(cited, rows)[0]["journal_ids"]
+    assert run(_read(row.called_at + margin, row.called_at + margin * 2)) == []
 
 
 def _refused(engine, statement) -> str:

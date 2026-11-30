@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 23:00 UTC",
-      "reveil_precedent": "Lot 24-1 : le dossier figé des rapports est assemblé ; découvert que le canal entre FinTerminal et l'assistant réécrit les chiffres (2200.0 devient 2200), donc chaque donnée est citée par une empreinte qui y résiste, 267 fois sur 267 (#759).",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon 24-1b (le journal garde la même empreinte que le dossier).",
+      "mis_a_jour": "2026-12-01 00:10 UTC",
+      "reveil_precedent": "Lot 24-1b : chaque donnée citée par un rapport se retrouve dans le journal des consultations, sans rien changer à la base (#760).",
+      "reveil_prochain": "Une ligne écran si une est prête, sinon 24-2 (les modèles de rapport matin, semaine, mois).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 366 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 367 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 410 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -119,7 +119,7 @@
     { "ref": "24", "type": "lot", "titre": "Équipe : des rapports matin, semaine et mois", "etat": "BLOQUÉ", "pr": "—", "note": "Ton texte entier est reçu (#749, fermé). Découpé en quatre : la mesure, l'assembleur du dossier, les modèles de rapport, la sortie en fichier ou Telegram." },
     { "ref": "24-0", "type": "lot", "titre": "Équipe : des rapports — la mesure : le dossier et sa trace", "etat": "LIVRÉ", "pr": "#758", "note": "Le modèle de note du matin d'Anthropic (licence libre) est déposé. Mesuré : celui qui rédige ne voit pas le numéro de chaque donnée consultée, mais il retrouve son empreinte 267 fois sur 267 ; le dossier citera chaque donnée par elle." },
     { "ref": "24-1", "type": "lot", "titre": "Équipe : des rapports — l'assembleur du dossier", "etat": "LIVRÉ", "pr": "#759", "note": "Chaque rapport aura son dossier figé sur le poste : toutes les données lues, telles que reçues. Découvert en vérifiant : le canal vers l'assistant réécrit les nombres (2200.0 → 2200) ; l'ancienne empreinte ne se retrouvait qu'une fois sur deux (131 sur 267), la nouvelle 267 fois sur 267." },
-    { "ref": "24-1b", "type": "lot", "titre": "Équipe : des rapports — le journal garde aussi la nouvelle empreinte", "etat": "PRÊT", "pr": "—", "note": "Pour qu'une donnée citée par un rapport se retrouve dans le journal des consultations. Peut demander une commande à passer à la main sur la base." },
+    { "ref": "24-1b", "type": "lot", "titre": "Équipe : des rapports — retrouver chaque donnée citée dans le journal", "etat": "LIVRÉ", "pr": "#760", "note": "Une donnée citée par un rapport se retrouve dans le journal des consultations, sans rien modifier à la base. Pas encore essayé sur la vraie base : il faut son accès, que seul ton poste a." },
     { "ref": "24-2", "type": "lot", "titre": "Équipe : des rapports — les modèles matin, semaine, mois", "etat": "PRÊT", "pr": "—", "note": "Les trois modèles de rapport, sans avis d'achat ni idée d'achat ou de vente, avec un bloc « rien de notable ». Le texte des « vetos » te sera demandé d'abord." },
     { "ref": "24-3", "type": "lot", "titre": "Équipe : des rapports — la sortie", "etat": "PRÊT", "pr": "—", "note": "Le rapport en fichier, puis par le Telegram du pilote, sans clé à poser sur le serveur." },
     { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "PRÊT", "pr": "—", "note": "Ton texte entier est reçu (#749). Le dossier du lot 24 existe (#759) : la vérification peut commencer." },

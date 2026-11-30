@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 00:10 UTC — pilote local (Sonnet) : lot 24-1b, retrouver les appels d'un dossier (`#760`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:59 UTC. `#759` ouverte, CI verte (à fusionner par le pilote) ; `#760` part de sa branche. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `F…` `PRÊT`.
+- **Tranché** : pas de colonne. Le corps est déjà au journal en texte exact ; une colonne déclarée avant son `ALTER TABLE` ferait échouer chaque insertion sans bruit.
+- **Livré** : `scripts.find_dossier_calls` (lecture seule, fenêtre du dossier ± 5 min), 8 tests hors base sur le témoin de 24-1, 1 test Postgres pour la CI.
+- **Pas vérifié** : jamais lancé sur la base de production (le pilote n'a pas `DATABASE_URL`).
+- **Suite** : 24-2 (Opus) ; « vetos recopiés tels quels » à demander à Daoudi par un ticket.
+
 ## 2026-11-30 23:00 UTC — pilote local (Opus) : lot 24-1, l'assembleur du dossier (`#759`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:36 UTC. `#758` fusionnée, aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → 24-1.

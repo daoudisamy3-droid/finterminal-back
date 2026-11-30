@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 09:55 UTC",
+      "mis_a_jour": "2026-11-30 08:50 UTC",
       "reveil_precedent": "Lot 22-1b : une action, un seul code ISIN, règle posée dans la base (#740), mise à jour à passer par toi.",
       "reveil_prochain": "Aucune ligne front prête : le lot 22-3 (dividende brut et retenue).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -505,7 +505,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
-    { "date": "2026-11-30 09:55 UTC", "etape": "Pilote local (Opus) : lot 22-1b, une action, un seul code ISIN", "resultat": "Règle posée dans la base (#740) : une action déjà saisie avec un code ISIN refuse un second code. Tes 46 opérations la respectent. Choix fait une fois pour la règle inverse (Aixtron, question #736).", "suite": "Le lot 22-3." },
+    { "date": "2026-11-30 08:50 UTC", "etape": "Pilote local (Opus) : lot 22-1b, une action, un seul code ISIN", "resultat": "Règle posée dans la base (#740) : une action déjà saisie avec un code ISIN refuse un second code. Tes 46 opérations la respectent. Choix fait une fois pour la règle inverse (Aixtron, question #736).", "suite": "Le lot 22-3." },
     { "date": "2026-11-30 08:45 UTC", "etape": "Pilote local (Opus) : lot 22-1, les garde-fous de tes opérations dans la base", "resultat": "16 règles et une protection contre les doublons (#739). Trouvé : sans un réglage précis, la protection contre les doublons n'en aurait attrapé aucun, car chaque opération a une case vide. Reste à toi : lancer une fois la commande fournie.", "suite": "Une ligne front (alternance), puis 22-1b ou 22-3." },
     { "date": "2026-11-30 08:05 UTC", "etape": "Pilote local : F48 close, le taux sous le MIRR porte son nom", "resultat": "Portefeuille, onglet Performance : sous le MIRR, on lit « €STR » au lieu du code « estr ».", "suite": "Le lot 22-1." },
     { "date": "2026-11-30 07:50 UTC", "etape": "Pilote local (Opus) : lot 22-0, ce que tes opérations respectent déjà", "resultat": "16 règles de saisie passent sur tes 46 opérations, aucun doublon. Aixtron est saisi sous deux noms (AIXA et AIXA.DE) : question posée (#736). Les dividendes saisis sont nets de retenue, et deux semblent manquer : EOG (octobre) et RIO (août).", "suite": "F48, puis le lot 22-1." },

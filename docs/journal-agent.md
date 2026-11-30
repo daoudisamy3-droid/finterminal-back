@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-30 09:55 UTC — pilote local (Opus) : lot 22-1b, un ticker = un ISIN (`#740`)
+## 2026-11-30 08:50 UTC — pilote local (Opus) : lot 22-1b, un ticker = un ISIN (`#740`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:33 UTC. Aucune PR ouverte (back, front) ; `#736` sans réponse. Dernière ligne livrée : 22-1 (back), aucune ligne `F…` `PRÊT` → 22-1b.
 - **Tranché** pour 22-1b et 22-2 : contrainte d'exclusion `EXCLUDE USING gist` plutôt que trigger (exacte en concurrence, lue dans `pg_constraint` par le script de 22-1). Phase 0 §6.

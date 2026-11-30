@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 05:25 UTC — pilote local (Sonnet) : F45 close (`front#188`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:20 UTC. `#730` et `front#188` fusionnées ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **F45** : en ligne depuis 05:15 UTC (déploiement Railway `success`). Rendu non vérifié dans un navigateur ici (le pilote le fait).
+- **19-1 vérifié au MCP** (05:19 UTC) : v4, écart 18,7739, TTAN +11,8057, AIXA +0,8270 (Menchero +1,8366), RIO −3,39, AIXA + AIXA.DE −2,47. F46 débloquée.
+- **Ajouté** : F47, trois autres textes de la carte Performance recopient des noms de champs.
+- **Suite** : lot 20 (alternance, ligne back), puis F46.
+
 ## 2026-11-30 04:45 UTC — pilote local (Opus) : lot 19-1, la contribution à l'écart avec ISDW servie (`#730`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:16 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F44 (front), donc la ligne back suivante, 19-1.

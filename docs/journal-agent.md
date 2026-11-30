@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 06:45 UTC — pilote local (Opus) : lot 20-1, le livre fictif recalculé au centime (`#734`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:30 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière ligne livrée : F46 (front), donc la ligne back suivante, 20-1.
+- **Livré** : `python -m scripts.fund_valuation_check`, lecture `REPEATABLE READ READ ONLY`, sortie 0 / 4 / 3 / 1. Valeur, coût et P&L refaits depuis les termes de la valorisation et de sa position (arithmétique de `_append_valuation`) ; le P&L depuis les termes, pas depuis les colonnes écrites ; `null` exigé quand un terme manque ; séance hors exposition signalée.
+- **Mesuré au MCP** (06:3x UTC) : `fund_book` 0 ligne, rien à rapprocher en production.
+- **Tests** : 9 hors base verts en local ; 2 sur le Postgres de la CI (ligne faussée de 0,02 € nommée seule, `DELETE` refusé), skippés en local.
+- **Suite** : F47 (alternance), puis le lot 22.
+
 ## 2026-11-30 06:25 UTC — pilote local (Sonnet) : F46 close (`front#189`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:16 UTC. `front#189` fusionnée à 06:12 sans que la file ait suivi ; aucune PR ouverte (back, front), aucun ticket `arbitrage`.

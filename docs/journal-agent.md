@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 23:00 UTC — pilote local (Opus) : lot 24-1, l'assembleur du dossier (`#759`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:36 UTC. `#758` fusionnée, aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → 24-1.
+- **Démenti en vérifiant d'abord** : le connecteur claude.ai réécrit chaque réponse. 3 121 réponses du poste, toutes compactes, 0 des 339 401 décimaux écrit `N.0` ; témoin `goal_simulator` : `2200.0` servi, `2200` reçu, empreinte de 24-0 ratée.
+- **Mesuré** (panel de 24-0, connecteur simulé par Node, fidèle à l'octet sur le témoin) : règle de 24-0 131 / 267, forme canonique RFC 8785 267 / 267.
+- **Livré** : `canonical_json` (JCS, vecteurs de la RFC), `scripts.report_dossier` (dossier sur le poste, essayé sur la vraie session), sonde `measure_dossier_transport`.
+- **Ouvert** : le journal ne garde pas l'empreinte canonique → 24-1b (colonne + DDL, ou recalcul depuis `body` : à trancher). Lot 25 passe `PRÊT`.
+- **Suite** : 24-1b.
+
 ## 2026-11-30 22:45 UTC — pilote local (Opus) : lot 24-0, le dossier des rapports et le journal (`#758`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:13 UTC. `#757` fusionnée, aucune PR ouverte (back, front). **`#749` a sa réponse** (Daoudi, 21:55) : lots 24 et 25 en entier, recopiés dans `docs/lots-14-29.md`, ticket fermé ; le lot 24 redevient la priorité, découpé en 24-0 / 24-1 / 24-2 / 24-3.

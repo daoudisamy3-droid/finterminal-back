@@ -183,7 +183,13 @@ from app.models.universe import (
     withdrawn_from_upstream_clause,
 )
 from app.services.fred import FredClient
-from app.services.scheduled_refresh import WATCHDOG, schedule_view, scheduled_view
+from app.services.scheduled_refresh import (
+    WATCHDOG,
+    WITNESS,
+    Job,
+    schedule_view,
+    scheduled_view,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -1270,8 +1276,12 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
     return out
 
 
-async def _watchdog(*, now: datetime | None = None) -> dict[str, Any]:
+async def _watchdog(
+    *, now: datetime | None = None, job: Job = WATCHDOG
+) -> dict[str, Any]:
     """Le dernier passage du surveillant, et celui qu'on attendait. Ne lève jamais.
+
+    `job=WITNESS` rend le même bloc pour son témoin (lot 26-2b).
 
     **Lot 26-2a** (`docs/phase0/saisie-fraicheur.md` §3). Mesuré le
     2026-11-30 : le service du surveillant sort en 1 chaque matin depuis au
@@ -1290,7 +1300,7 @@ async def _watchdog(*, now: datetime | None = None) -> dict[str, Any]:
     jamais un `false` fabriqué.
     """
     now = now or datetime.now(timezone.utc)
-    view = dict(scheduled_view(WATCHDOG, now))
+    view = dict(scheduled_view(job, now))
     last_runs: dict[str, dict[str, Any]] = {}
     recording_since: datetime | None = None
     if engine is not None:
@@ -1299,7 +1309,7 @@ async def _watchdog(*, now: datetime | None = None) -> dict[str, Any]:
                 last_runs, recording_since = await _last_scheduler_runs(conn)
         except Exception as e:  # noqa: BLE001
             logger.info("health watchdog : base injoignable (%s)", e)
-    last_run = last_runs.get(WATCHDOG.dataset)
+    last_run = last_runs.get(job.dataset)
     view["last_run"] = last_run
     view["expected_run_observed"] = _expected_run_observed(
         view, last_run, recording_since
@@ -1400,6 +1410,7 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         # Le surveillant de `freshness`, servi à côté et non dedans : cf.
         # `_watchdog`.
         "watchdog": await _watchdog(),
+        "watchdog_witness": await _watchdog(job=WITNESS),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 

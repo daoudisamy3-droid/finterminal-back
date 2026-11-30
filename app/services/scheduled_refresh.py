@@ -1021,6 +1021,27 @@ WATCHDOG = Job(
 )
 
 
+# Le témoin du surveillant (lot 26-2b, `docs/phase0/saisie-fraicheur.md` §4).
+# Depuis 26-2a le silence du surveillant se LIT ; ce second cron, à une autre
+# heure, le CRIE. Hors de `JOBS` comme lui. La régression s'arrête ici : il
+# laisse sa ligne, et le surveillant du matin la lit à son tour.
+WITNESS = Job(
+    name="watchdog_witness",
+    dataset="watchdog_witness",
+    steps=(("scripts.check_watchdog",),),
+    min_interval_days=1,
+    where="railway",
+    cron="0 12 * * *",
+    declared_on=date(2026, 11, 30),
+    # Réservée comme celle du surveillant : il ne prend aucun verrou.
+    lock_key=_LOCK_BASE + 20,
+    purpose=(
+        "Le témoin du surveillant : lit le bloc `watchdog` de `/health` et "
+        "sort en 1 si le passage de 06:00 manque ou a échoué."
+    ),
+)
+
+
 def job_for_dataset(dataset: str) -> Job | None:
     """Le job qui alimente ce jeu, ou `None` s'il est alimenté à la main."""
     for job in JOBS.values():

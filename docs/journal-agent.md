@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 17:36 UTC — pilote local (Sonnet) : facturation réglée, `#746` relancée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:36 UTC. Daoudi a répondu sur `#747` (« je viens de payer », 17:33) → ticket fermé.
+- **Relancée** la CI de `#746` par ce commit. Aucune étape neuve : 23-1 (seule suite `PRÊT` avant 24) part de `main` une fois `#746` fusionnée.
+- **Suite** : 23-1 (table, triggers, CI Postgres : plusieurs modules, à prendre en Opus). Aucune ligne `F…` ni dette `PRÊT`.
+
 ## 2026-11-30 14:50 UTC — pilote local (Sonnet) : CI toujours arrêtée (facturation, `#747`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48 UTC. `#746` ouverte, `#747` sans réponse.

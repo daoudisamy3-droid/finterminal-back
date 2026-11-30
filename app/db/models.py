@@ -57,6 +57,9 @@ from app.services.halal_status import DEFAULT_VALID_FOR_DAYS
 # (`#716`), les CHECK de la base les recopient sans en faire une seconde vérité.
 from app.services.compliance_override import APPROVED_BY, GATES, REQUESTED_BY
 
+# Lot 22-1 : les garde-fous de `transactions`, même import à sens unique.
+from app.services import transactions_contract as tx_contract
+
 
 def _in(column: str, values: tuple[str, ...]) -> str:
     return f"{column} IN ({', '.join(repr(v) for v in values)})"
@@ -70,6 +73,21 @@ class Transaction(Base):
     """Une transaction : achat, vente ou dividende (devise native)."""
 
     __tablename__ = "transactions"
+    # Lot 22-1 : seize CHECK et une clé naturelle, déclarés ici pour une base
+    # NEUVE. La base peuplée ne les reçoit pas de `create_all` (la table existe
+    # déjà) : `python -m scripts.transactions_contract_ddl` rend le DDL, et
+    # Daoudi le passe. `NULLS NOT DISTINCT` est ignoré par SQLite (tests).
+    __table_args__ = (
+        *(
+            CheckConstraint(sql, name=tx_contract.check_name(name))
+            for name, sql in tx_contract.CHECKS
+        ),
+        UniqueConstraint(
+            *tx_contract.NATURAL_KEY,
+            name=tx_contract.UNIQUE_NAME,
+            postgresql_nulls_not_distinct=True,
+        ),
+    )
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     date = Column(Date, nullable=False)

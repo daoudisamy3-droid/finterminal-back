@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, ClassVar
 
@@ -14,6 +16,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Upl
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import delete, func, select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cache import Cache
@@ -30,6 +33,7 @@ from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services import dca_projection
 from app.services import dividend_calendar
 from app.services import mirr
+from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
@@ -617,6 +621,36 @@ async def _resolved_fields(
     }
 
 
+@asynccontextmanager
+async def _refused_by_the_base(db: AsyncSession) -> AsyncIterator[None]:
+    """Un refus d'un garde-fou de la base (lot 22-1) devient un 422 ou un 409.
+
+    La base est plus stricte que `TransactionIn` sur quelques points (un
+    dividende porte un montant égal à son flux, un versement est sur `CASH`),
+    et le sera à chaque garde-fou ajouté. Sans cette traduction, la saisie qui
+    les heurte sortirait en 500 sans dire laquelle. Le nom de la contrainte est
+    le message : il dit la règle en français. Une autre erreur d'intégrité
+    (clé primaire, NOT NULL) n'est pas traduite.
+    """
+    try:
+        yield
+    except IntegrityError as e:
+        await db.rollback()
+        name = transactions_contract.violated_constraint(str(e.orig))
+        if name is None:
+            raise
+        if name == transactions_contract.UNIQUE_NAME:
+            raise HTTPException(
+                409,
+                "Opération déjà saisie : une ligne porte la même date, le même "
+                "type, le même titre, la même devise et les mêmes montants "
+                f"({name}). Rien n'a été écrit.",
+            ) from e
+        raise HTTPException(
+            422, f"Refusée par la base : règle {name}. Rien n'a été écrit."
+        ) from e
+
+
 @router.post("/transactions")
 async def create_transaction(
     payload: TransactionIn,
@@ -632,7 +666,8 @@ async def create_transaction(
     """
     tx = Transaction(**await _resolved_fields(payload, fx))
     db.add(tx)
-    await db.commit()
+    async with _refused_by_the_base(db):
+        await db.commit()
     await db.refresh(tx)
     return tx.to_dict()
 
@@ -730,7 +765,8 @@ async def restore_transactions(
     explicit_ids = [f["id"] for f in rows if "id" in f]
     sequence_reset_to: int | None = None
     if explicit_ids:
-        await db.flush()
+        async with _refused_by_the_base(db):
+            await db.flush()
         sequence_reset_to = max(explicit_ids)
         try:
             await db.execute(
@@ -747,7 +783,10 @@ async def restore_transactions(
             logger.warning("Séquence non recalée (%s)", e)
             sequence_reset_to = None
 
-    await db.commit()
+    # Un refus de la base annule TOUT, purge comprise : même tout ou rien que
+    # le 422 de validation.
+    async with _refused_by_the_base(db):
+        await db.commit()
     logger.info(
         "Restauration : %d lignes, %d écrasées, séquence recalée à %s",
         len(rows),
@@ -817,7 +856,8 @@ async def update_transaction(
     for field, value in fields.items():
         setattr(tx, field, value)
 
-    await db.commit()
+    async with _refused_by_the_base(db):
+        await db.commit()
     await db.refresh(tx)
     return tx.to_dict()
 
@@ -1260,7 +1300,10 @@ async def import_excel(
     """
     content = await file.read()
     try:
-        return await import_from_excel(content, db, fx, replace=replace)
+        # Une ligne du classeur que la base refuse annule l'import entier,
+        # purge comprise (lot 22-1) : 422 nommé, jamais un 500.
+        async with _refused_by_the_base(db):
+            return await import_from_excel(content, db, fx, replace=replace)
     except ImportAbortedError as e:
         # `JSONResponse` et non `HTTPException` : FastAPI imbriquerait le corps
         # sous `detail`, alors que le dépôt sert des corps PLATS sur ses

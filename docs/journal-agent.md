@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 00:50 UTC — pilote local (Sonnet) : lot 16-1c, le vérificateur de chaîne (`#721`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:38 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.
+- **Livré** : `python -m scripts.audit_trail_verify` (lecture seule) : maillons, ligne hachée comparée typée, lignes hors chaîne ; sorties 0 / 4 / 2 / 3.
+- **Non vérifié sur le poste** : les tests Postgres (aucun Postgres local) ; la CI de `#721` tranche.
+- **Limite** : le retrait des derniers maillons ne se voit qu'avec la tête notée ailleurs.
+- **Suite** : 16-2 (dérogation), puis 17.
+
 ## 2026-11-30 00:45 UTC — pilote local (Opus) : lot 15-1, la porte de limites (`#720`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:59 UTC. Aucune PR ouverte (back, front). **Daoudi a répondu à `#714` (23:40) et `#716` (23:41)** : tickets fermés, 15-1 pris en priorité. Aucune ligne `F…` `PRÊT`.

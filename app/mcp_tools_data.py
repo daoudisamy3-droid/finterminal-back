@@ -992,7 +992,7 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dividends/calendar")
 
     @server.tool()
-    async def portfolio_unrecorded_dividends() -> dict[str, Any]:
+    async def portfolio_missing_dividends() -> dict[str, Any]:
         """Dividendes sûrement VERSÉS et jamais SAISIS dans le carnet.
 
         Objet métier nu. LECTURE SEULE : rien n'est saisi à la place de

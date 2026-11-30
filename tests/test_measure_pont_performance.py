@@ -65,7 +65,8 @@ def test_les_frais_rendus_sont_les_frais_observes():
          "unit_price": None, "currency": "USD", "fees": 0, "net_cash_flow": 0.2,
          "fx_rate_to_eur": 0.5, "dividend_amount": 0.2},
     ]
-    flows, fees = m.gross_flows(txs)
+    # Depuis 18-1, la sonde lit `gross_flows` dans le module servi.
+    flows, fees = m.PB.gross_flows(txs)
     assert fees == pytest.approx(1.0)
     assert flows == [
         (date(2026, 3, 3), pytest.approx(-5.0), "BUY"),

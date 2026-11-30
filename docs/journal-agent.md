@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 03:20 UTC — pilote local (Opus) : lot 18-1, le pont de performance servi (`#727`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:37 UTC. `#726` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 18-1.
+- **Livré** : bloc `bridge` de `/portfolio/performance` (module pur `performance_bridge.py`, que la sonde 18-0 importe) ; entrées relues par `_history_inputs`, extrait de `/portfolio/history`. `PERFORMANCE_SHAPE_VERSION` v3, description MCP.
+- **Mesuré** : rejeu du gel 18-0 par le module servi : 35,0080 + 1,2560 + 6,9972 − 12,2539 = 31,0074, écart 0 ; BCE −0,3367 ; `pont-performance.json` redonné (une somme bouge au 16ᵉ chiffre).
+- **Garde** : le pont se refuse s'il ne redonne pas la courbe (1e-6 €) ou le TWR servi (1e-6 pp) ; un test épinglé (« un seul appel yfinance ») réécrit : le pont relit les séries des lignes, même période, en cache.
+- **Non vérifié** : le payload MCP après déploiement. Rien à l'écran : une ligne `F…` est à ouvrir.
+- **Suite** : une ligne `F…` si une est prête, sinon le lot 19.
+
 ## 2026-11-30 02:50 UTC — pilote local (Opus) : lot 18-0, le pont de performance mesuré (`#726`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:19 UTC. `#725` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 18.

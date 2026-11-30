@@ -42,13 +42,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from app.services import performance_bridge as PB
+from app.services.performance_bridge import cumulative as _cum
 from app.services.portfolio_engine import typed_portfolio_cash_flows
-from app.services.portfolio_history import (
-    _carry,
-    _held_on,
-    build_history,
-    quantities_by_day,
-)
+from app.services.portfolio_history import build_history
 from app.services.portfolio_performance import flows_on_calendar, twr_chain
 
 PHASE0 = Path(__file__).resolve().parents[1] / "docs" / "phase0"
@@ -60,7 +57,9 @@ RESULTS = PHASE0 / "pont-performance.json"
 # clôtures de la source bougent au 7e chiffre d'un appel à l'autre (mesuré au
 # lot 17-0) ; une séance décalée ou un flux perdu coûte des dixièmes de point.
 TOLERANCE_PP = 1e-3
-ORDERS = ("BUY", "SELL")
+ORDERS = PB.ORDERS
+# Les noms des marches dans le JSON du gel 18-0, dans l'ordre de `PB.STEP_ORDER`.
+STEP_KEYS = ("A_price_local_gross", "B_plus_dividends", "C_plus_fx", "D_minus_fees")
 
 
 # --- Gel ---------------------------------------------------------------------
@@ -162,113 +161,6 @@ def reproduce(spec: Mapping[str, Any], frozen: Mapping[str, Any]) -> dict[str, A
     return {"twr_pct": twr, "gap_pp": gap, "sessions": len(points), "ok": ok}
 
 
-def line_values(
-    inp: Mapping[str, Any], calendar: Sequence[date], fx: Mapping[date, float]
-) -> dict[date, dict[str, tuple[float, float]]]:
-    """Par séance et par ligne : (valeur au change du jour, au change de la veille).
-
-    Même quantité, même clôture reportée et même change reporté que
-    `build_history` : la somme des lignes au change du jour redonne la courbe.
-    """
-    steps = quantities_by_day(inp["orders"], inp["splits"])
-    out: dict[date, dict[str, tuple[float, float]]] = {}
-    previous_rate: float | None = None
-    for day in calendar:
-        rate, _ = _carry(fx, day)
-        prior = previous_rate if previous_rate is not None else rate
-        lines: dict[str, tuple[float, float]] = {}
-        for ticker in sorted(steps):
-            qty = _held_on(steps[ticker], day)
-            if abs(qty) <= 1e-9:
-                continue
-            close, _ = _carry(inp["closes"][ticker], day)
-            native = qty * close
-            if inp["currencies"][ticker] == "EUR":
-                lines[ticker] = (native, native)
-            else:
-                lines[ticker] = (native / rate, native / prior)
-        out[day] = lines
-        previous_rate = rate
-    return out
-
-
-def gross_flows(txs: Sequence[Mapping[str, Any]]) -> tuple[list[tuple[date, float, str]], float]:
-    """Les flux servis, frais observés rendus : (flux bruts, frais en EUR)."""
-    flows, _, _ = typed_portfolio_cash_flows(list(txs))
-    fees_by_key: dict[tuple[date, str], float] = {}
-    total = 0.0
-    for tx in txs:
-        if tx["transaction_type"] not in ORDERS:
-            continue
-        fee = float(tx.get("fees") or 0) * float(tx["fx_rate_to_eur"])
-        key = (date.fromisoformat(tx["date"]), tx["transaction_type"])
-        fees_by_key[key] = fees_by_key.get(key, 0.0) + fee
-        total += fee
-    out: list[tuple[date, float, str]] = []
-    seen: set[tuple[date, str]] = set()
-    for when, amount, kind in flows:
-        key = (when, kind)
-        if kind in ORDERS and key not in seen:
-            # Les frais du jour et du type, rendus une fois : un achat coûte
-            # moins, une vente rapporte plus. Le jour reste le même, donc le
-            # placement dans la séance aussi.
-            amount += fees_by_key.get(key, 0.0)
-            seen.add(key)
-        out.append((when, amount, kind))
-    return out, total
-
-
-def chain(
-    calendar: Sequence[date],
-    end_values: Mapping[date, float],
-    prev_values: Mapping[date, float],
-    flows: Sequence[tuple[date, float, str]],
-) -> list[tuple[date, float]]:
-    """La formule servie, avec une valeur de fin de séance au choix.
-
-    r_t = (Vfin_t + S_t) / (V_{t-1} + B_t) − 1, où `V_{t-1}` est TOUJOURS la
-    valeur EUR de la veille (au change de la veille) et `Vfin_t` la valeur du
-    jour au change choisi.
-    """
-    buys, ends, _, _ = flows_on_calendar(flows, calendar)
-    out: list[tuple[date, float]] = []
-    previous = 0.0
-    for day in calendar:
-        base = previous + buys.get(day, 0.0)
-        gain = end_values[day] + ends.get(day, 0.0)
-        if base <= 0:
-            previous = prev_values[day]
-            continue
-        out.append((day, gain / base - 1.0))
-        previous = prev_values[day]
-    return out
-
-
-def _cum(c: Sequence[tuple[date, float]]) -> float:
-    return math.prod(1 + r for _, r in c) - 1
-
-
-def carino_lines(
-    contributions: Mapping[date, Mapping[str, float]],
-    with_effect: Sequence[tuple[date, float]],
-    without: Sequence[tuple[date, float]],
-) -> dict[str, float]:
-    """Contributions quotidiennes par ligne, liées par Carino sur l'écart des deux chaînes."""
-    rp, rb = _cum(with_effect), _cum(without)
-
-    def k(a: float, b: float) -> float:
-        return 1.0 / (1 + a) if abs(a - b) < 1e-15 else (math.log1p(a) - math.log1p(b)) / (a - b)
-
-    big_k = k(rp, rb)
-    b_by_day = dict(without)
-    out: dict[str, float] = {}
-    for day, r in with_effect:
-        kt = k(r, b_by_day[day])
-        for ticker, c in contributions.get(day, {}).items():
-            out[ticker] = out.get(ticker, 0.0) + c * kt / big_k
-    return out
-
-
 def bridge(spec: Mapping[str, Any], frozen: Mapping[str, Any], fx_key: str) -> dict[str, Any]:
     inp = _inputs(spec, frozen)
     fx = _dates(frozen[fx_key])
@@ -276,56 +168,19 @@ def bridge(spec: Mapping[str, Any], frozen: Mapping[str, Any], fx_key: str) -> d
     points = [p for p in hist["points"] if date.fromisoformat(p["date"]) <= inp["cutoff"]]
     calendar = [date.fromisoformat(p["date"]) for p in points]
     curve = {date.fromisoformat(p["date"]): p["value_eur"] for p in points}
-    lines = line_values(inp, calendar, fx)
-    v_eur = {d: sum(v for v, _ in lines[d].values()) for d in calendar}
-    v_loc = {d: sum(v for _, v in lines[d].values()) for d in calendar}
+    m = PB.measure(
+        inp["txs"], inp["closes"], fx, splits=inp["splits"],
+        currencies=inp["currencies"], calendar=calendar,
+    )
+    if isinstance(m, str):
+        raise SystemExit(f"pont refuse : {m}")
+    v_eur, chains, cum = m["v_eur"], m["chains"], m["cum"]
     worst_gap = max(abs(v_eur[d] - curve[d]) for d in calendar)
 
-    net, _, _ = typed_portfolio_cash_flows(inp["txs"])
-    gross, fees_eur = gross_flows(inp["txs"])
-    variants = {"net": net, "gross": gross}
-    chains: dict[str, list[tuple[date, float]]] = {}
-    for fees in ("gross", "net"):
-        for div in ("div", "nodiv"):
-            flows = [f for f in variants[fees] if div == "div" or f[2] != "DIVIDEND"]
-            for cur in ("local", "eur"):
-                end = v_loc if cur == "local" else v_eur
-                chains[f"{cur}_{div}_{fees}"] = chain(calendar, end, v_eur, flows)
-    cum = {name: _cum(c) * 100 for name, c in chains.items()}
-
     # Contrôle : la chaîne EUR, dividendes, nette, est la chaîne servie.
+    net, _, _ = typed_portfolio_cash_flows(inp["txs"])
     served_chain, _ = twr_chain(curve, *flows_on_calendar(net, calendar)[:2])
     served_gap = abs(_cum(served_chain) * 100 - cum["eur_div_net"])
-
-    def spread(effect: str) -> dict[str, float]:
-        """L'effet d'un facteur mesuré dans chacun des quatre états des deux autres."""
-        out: dict[str, float] = {}
-        for a in ("local", "eur"):
-            for b in ("div", "nodiv"):
-                for c in ("gross", "net"):
-                    if effect == "fx" and a == "eur":
-                        out[f"{b}_{c}"] = cum[f"eur_{b}_{c}"] - cum[f"local_{b}_{c}"]
-                    if effect == "dividends" and b == "div":
-                        out[f"{a}_{c}"] = cum[f"{a}_div_{c}"] - cum[f"{a}_nodiv_{c}"]
-                    if effect == "fees" and c == "net":
-                        out[f"{a}_{b}"] = cum[f"{a}_{b}_net"] - cum[f"{a}_{b}_gross"]
-        return out
-
-    # Effet de change par ligne : écart des valeurs de fin de séance rapporté
-    # au capital exposé du jour, puis lié par Carino sur l'écart des chaînes
-    # avec et sans change de la marche C (brutes de frais, dividendes compris) :
-    # la somme des lignes redonne alors la marche C elle-même.
-    buys, _, _, _ = flows_on_calendar(gross, calendar)
-    contributions: dict[date, dict[str, float]] = {}
-    previous = 0.0
-    for day in calendar:
-        base = previous + buys.get(day, 0.0)
-        if base > 0:
-            contributions[day] = {
-                t: (eur - loc) / base for t, (eur, loc) in lines[day].items()
-            }
-        previous = v_eur[day]
-    fx_lines = carino_lines(contributions, chains["eur_div_gross"], chains["local_div_gross"])
 
     # Le même pont, marche par marche CHAQUE JOUR puis lié par Carino : les
     # marches quotidiennes s'additionnent exactement au rendement du jour, et
@@ -353,28 +208,24 @@ def bridge(spec: Mapping[str, Any], frozen: Mapping[str, Any], fx_key: str) -> d
         "days_in_net_chain": len(chains["eur_div_net"]),
     }
 
-    dividends_eur = sum(a for _, a, k in net if k == "DIVIDEND")
     return {
         "fx_source": fx_key,
         "sessions": len(calendar),
         "curve_rebuilt_worst_gap_eur": worst_gap,
         "served_chain_gap_pp": served_gap,
-        "fees_eur": fees_eur,
-        "orders_with_fees": sum(1 for t in inp["orders"] if float(t.get("fees") or 0) > 0),
-        "orders": len(inp["orders"]),
-        "dividends_eur": dividends_eur,
+        "fees_eur": m["fees_eur"],
+        "orders_with_fees": m["orders_with_fees"],
+        "orders": m["orders"],
+        "dividends_eur": m["dividends_eur"],
         "twr_cumulative_pct": cum,
         "bridge_pp": {
-            "A_price_local_gross": cum["local_nodiv_gross"],
-            "B_plus_dividends": cum["local_div_gross"] - cum["local_nodiv_gross"],
-            "C_plus_fx": cum["eur_div_gross"] - cum["local_div_gross"],
-            "D_minus_fees": cum["eur_div_net"] - cum["eur_div_gross"],
+            **dict(zip(STEP_KEYS, PB.steps_pp(cum).values())),
             "total_net": cum["eur_div_net"],
         },
         "bridge_carino_daily_pp": carino_bridge,
-        "effect_by_state_pp": {e: spread(e) for e in ("dividends", "fx", "fees")},
-        "fx_by_line_pp": {t: v * 100 for t, v in sorted(fx_lines.items())},
-        "fx_by_line_sum_pp": sum(fx_lines.values()) * 100,
+        "effect_by_state_pp": PB.effect_by_state(cum),
+        "fx_by_line_pp": m["fx_by_line_pp"],
+        "fx_by_line_sum_pp": sum(m["fx_by_line_pp"].values()),
     }
 
 

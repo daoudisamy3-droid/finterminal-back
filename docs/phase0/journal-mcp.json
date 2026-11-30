@@ -1,0 +1,92 @@
+{
+ "transcripts": 1322,
+ "calls": 2058,
+ "calls_undated": 1,
+ "results": {
+  "inline": 1949,
+  "file": 108,
+  "file_missing": 1,
+  "absent": 0
+ },
+ "first_day": "2026-10-25",
+ "last_day": "2026-11-30",
+ "active_days": 21,
+ "relay_calls_per_active_day": {
+  "median": 37,
+  "max": 476,
+  "max_day": "2026-11-27"
+ },
+ "batch_calls": 37,
+ "bytes": {
+  "n": 2037,
+  "median": 6461,
+  "p90": 22802,
+  "p99": 156971,
+  "max": 194066,
+  "mean": 13610,
+  "total": 27722919
+ },
+ "client_over_served": 1.0,
+ "zlib6_ratio": 4.79,
+ "over_limit_served": 0,
+ "too_large_refusals": 1,
+ "non_json": 20,
+ "with_nul": 0,
+ "http_status": {
+  "200": 1959,
+  "404": 33,
+  "422": 5,
+  "503": 4,
+  "None": 56
+ },
+ "top_tools": [
+  [
+   "health",
+   169
+  ],
+  [
+   "portfolio_summary",
+   94
+  ],
+  [
+   "ticker_ohlcv",
+   92
+  ],
+  [
+   "ticker_peers",
+   85
+  ],
+  [
+   "ticker_tear_sheet",
+   81
+  ],
+  [
+   "screener",
+   70
+  ],
+  [
+   "ticker_profile",
+   65
+  ],
+  [
+   "watchlist",
+   63
+  ],
+  [
+   "ticker_dividends_splits",
+   49
+  ],
+  [
+   "ticker_quote",
+   44
+  ]
+ ],
+ "year_raw_mb": {
+  "median_day": 184,
+  "max_day": 2365
+ },
+ "year_zlib_mb": {
+  "median_day": 38,
+  "max_day": 494
+ }
+}

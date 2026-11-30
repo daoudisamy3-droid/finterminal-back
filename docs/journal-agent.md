@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 11:40 UTC — pilote local (Opus) : lot 23-0, le journal des appels MCP mesuré (`#746`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:12 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : 22-3a (back) ; aucune ligne `F…` `PRÊT` → lot 23.
+- **Découpé** : 23-0 (mesure), 23-1 (table et écriture, `PRÊT`).
+- **Mesuré** sur les sessions Claude Code du poste (borne basse, claude.ai n'y laisse rien) : 2 058 appels sur 21 jours actifs, médiane 37 par jour, pic 476 ; réponse servie médiane 6 461 o, max 194 066 ; zlib ×4,79 ; 0 `\u0000`. Un an : 38 Mo compressé au rythme médian, 494 Mo au pic chaque jour.
+- **Tranché** : empreinte sur les octets servis ; corps en `text` et non `jsonb` (clés réordonnées = empreinte invérifiable) — écart au texte du lot, nommé ; ajout seul SANS la chaîne (`audit_chain_append` doublerait le stockage et sérialiserait chaque appel).
+- **Ordre de lecture** : un comptage brut lu avant le protocole, dit dans la Phase 0 ; aucune décision n'est un seuil sur ces nombres.
+- **Suite** : 23-1.
+
 ## 2026-11-30 11:30 UTC — pilote local (Opus) : lot 22-3a, brut et retenue d'un dividende (`#745`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:53 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Dernière livrée : F49 (front) → back : 22-3 (aucune dette ouverte `PRÊT`).

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 02:50 UTC — pilote local (Opus) : lot 18-0, le pont de performance mesuré (`#726`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:19 UTC. `#725` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 18.
+- **Découpé** : 18 en 18-0 (mesure) et 18-1 (servi dans `/portfolio/performance`).
+- **Mesuré** : gel refait par les fonctions servies, TWR servi redonné à 0 près (31,0074 %, 193 séances). Pont : cours 35,01 + dividendes 1,26 + change 7,00 − frais 12,25 (13,99 € sur 14 ordres sur 19). Change ligne par ligne lié par Carino, somme = la marche.
+- **Piège nommé** : l'ordre des marches bouge les frais de 0,70 pp et le change de 0,65 pp ; Carino quotidien donne une autre répartition (frais −10,29) pour la même somme.
+- **Fixing BCE** : TWR 30,67 %, −0,34 pp, tout sur le change. Tranché : pont fermé au change de la chaîne servie, change BCE servi à côté avec son écart.
+- **Suite** : une ligne `F…` si une est prête, sinon 18-1.
+
 ## 2026-11-30 02:20 UTC — pilote local (Opus) : lot 17-1, le contrôle après coup de la VaR servi (`#725`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:51 UTC. `#724` fusionnée ; aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : la ligne back suivante, 17-1.

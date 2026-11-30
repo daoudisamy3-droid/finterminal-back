@@ -1,0 +1,154 @@
+{
+ "frozen_for": "2026-11-29",
+ "served_twr_pct": 31.007408836420836,
+ "reproduced": {
+  "twr_pct": 31.007408836420836,
+  "gap_pp": 0.0,
+  "sessions": 193,
+  "ok": true
+ },
+ "yfinance_end_of_day": {
+  "fx_source": "fx_yfinance",
+  "sessions": 193,
+  "curve_rebuilt_worst_gap_eur": 5.684341886080802e-14,
+  "served_chain_gap_pp": 1.1368683772161603e-13,
+  "fees_eur": 13.98582291481804,
+  "orders_with_fees": 14,
+  "orders": 19,
+  "dividends_eur": 1.0336180293610597,
+  "twr_cumulative_pct": {
+   "local_div_gross": 36.264079317843965,
+   "eur_div_gross": 43.26126556819043,
+   "local_nodiv_gross": 35.008048783107085,
+   "eur_nodiv_gross": 41.942453413731464,
+   "local_div_net": 24.605902937116177,
+   "eur_div_net": 31.007408836420723,
+   "local_nodiv_net": 23.45733304488209,
+   "eur_nodiv_net": 29.801401319926946
+  },
+  "bridge_pp": {
+   "A_price_local_gross": 35.008048783107085,
+   "B_plus_dividends": 1.2560305347368796,
+   "C_plus_fx": 6.997186250346466,
+   "D_minus_fees": -12.253856731769709,
+   "total_net": 31.007408836420723
+  },
+  "bridge_carino_daily_pp": {
+   "A_price_local_gross": 34.532124265849006,
+   "B_plus_dividends": 1.0580461061516548,
+   "C_plus_fx": 5.705091327500067,
+   "D_minus_fees": -10.287852863079994,
+   "sum": 31.007408836420737,
+   "days_aligned": 193,
+   "days_in_net_chain": 193
+  },
+  "effect_by_state_pp": {
+   "dividends": {
+    "local_gross": 1.2560305347368796,
+    "local_net": 1.148569892234086,
+    "eur_gross": 1.3188121544589677,
+    "eur_net": 1.2060075164937771
+   },
+   "fx": {
+    "div_gross": 6.997186250346466,
+    "div_net": 6.401505899304546,
+    "nodiv_gross": 6.934404630624378,
+    "nodiv_net": 6.3440682750448545
+   },
+   "fees": {
+    "local_div": -11.658176380727788,
+    "local_nodiv": -11.550715738224994,
+    "eur_div": -12.253856731769709,
+    "eur_nodiv": -12.141052093804518
+   }
+  },
+  "fx_by_line_pp": {
+   "AIXA": 0.0,
+   "AIXA.DE": 0.0,
+   "CRWD": -0.08822701716863841,
+   "EOG": 1.6722069821668735,
+   "NVO": 1.145800723592886,
+   "RIO": 0.3078212200463043,
+   "TMDX": 1.70589623973015,
+   "TTAN": 1.9841232637860398,
+   "VOXR": 0.26956483819287486
+  },
+  "fx_by_line_sum_pp": 6.99718625034649
+ },
+ "ecb_fixing": {
+  "fx_source": "fx_ecb",
+  "sessions": 193,
+  "curve_rebuilt_worst_gap_eur": 5.684341886080802e-14,
+  "served_chain_gap_pp": 1.3500311979441904e-13,
+  "fees_eur": 13.98582291481804,
+  "orders_with_fees": 14,
+  "orders": 19,
+  "dividends_eur": 1.0336180293610597,
+  "twr_cumulative_pct": {
+   "local_div_gross": 36.23775041818607,
+   "eur_div_gross": 42.896641821170455,
+   "local_nodiv_gross": 34.98399402042433,
+   "eur_nodiv_gross": 41.58088169813301,
+   "local_div_net": 24.57875599100121,
+   "eur_div_net": 30.670719038101304,
+   "local_nodiv_net": 23.432293928397385,
+   "eur_nodiv_net": 29.46753246095204
+  },
+  "bridge_pp": {
+   "A_price_local_gross": 34.98399402042433,
+   "B_plus_dividends": 1.2537563977617339,
+   "C_plus_fx": 6.658891402984388,
+   "D_minus_fees": -12.225922783069151,
+   "total_net": 30.670719038101304
+  },
+  "bridge_carino_daily_pp": {
+   "A_price_local_gross": 34.488693726018255,
+   "B_plus_dividends": 1.055893889954419,
+   "C_plus_fx": 5.40231680597553,
+   "D_minus_fees": -10.27618538384688,
+   "sum": 30.670719038101325,
+   "days_aligned": 193,
+   "days_in_net_chain": 193
+  },
+  "effect_by_state_pp": {
+   "dividends": {
+    "local_gross": 1.2537563977617339,
+    "local_net": 1.146462062603824,
+    "eur_gross": 1.3157601230374425,
+    "eur_net": 1.203186577149264
+   },
+   "fx": {
+    "div_gross": 6.658891402984388,
+    "div_net": 6.091963047100094,
+    "nodiv_gross": 6.596887677708679,
+    "nodiv_net": 6.035238532554654
+   },
+   "fees": {
+    "local_div": -11.658994427184858,
+    "local_nodiv": -11.551700092026948,
+    "eur_div": -12.225922783069151,
+    "eur_nodiv": -12.113349237180973
+   }
+  },
+  "fx_by_line_pp": {
+   "AIXA": 0.0,
+   "AIXA.DE": 0.0,
+   "CRWD": -0.15573485204419987,
+   "EOG": 1.8980395573696658,
+   "NVO": 0.8903246171548732,
+   "RIO": 0.22733647492209041,
+   "TMDX": 1.618229137546259,
+   "TTAN": 1.8633864448747435,
+   "VOXR": 0.31731002316051043
+  },
+  "fx_by_line_sum_pp": 6.658891402983942
+ },
+ "ecb_vs_yfinance": {
+  "twr_net_gap_pp": -0.33668979831941925,
+  "fx_effect_gap_pp": -0.3382948473620786,
+  "rate_days_compared": 201,
+  "rate_gap_median_pct": 0.14798480556883487,
+  "rate_gap_max_pct": 1.1545954974369943,
+  "ecb_days_missing_in_window": 3
+ }
+}

@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-30 02:20 UTC",
-      "reveil_precedent": "Le contrôle après coup de la perte maximale est servi avec le risque du portefeuille (lot 17-1, #725).",
-      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 18 (d'où vient l'écart entre performance brute et nette).",
+      "mis_a_jour": "2026-11-30 02:50 UTC",
+      "reveil_precedent": "Le pont de performance mesuré : cours, dividendes, change et frais, sur ta vraie performance (lot 18-0, #726).",
+      "reveil_prochain": "Une ligne front si une est prête, sinon le lot 18-1 (le pont servi avec la performance).",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 330 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 369 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 331 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 371 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -90,7 +90,9 @@
     { "ref": "17-0", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — la mesure rejouée", "etat": "LIVRÉ", "pr": "#724", "note": "Rejouée jour par jour sur 291 séances, ta perte maximale « 95 % » a été dépassée 15 fois pour 14,5 attendues : elle tient. Limite dite : sur si peu de jours, une erreur fine passerait inaperçue une fois sur deux." },
     { "ref": "17-1", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup — affichée avec le risque", "etat": "LIVRÉ", "pr": "#725", "note": "Servi avec le risque du portefeuille : 15 dépassements en dollars, 16 en euros, sur 291 jours, pour 14,5 attendus, feu vert. Rien à l'écran pour l'instant." },
     { "ref": "17", "type": "lot", "titre": "Équipe : vérifier la mesure du risque de perte après coup", "etat": "LIVRÉ", "pr": "#724, #725", "note": "Découpée le 2026-11-30 en 17-0 (mesure), 17-1 (servi)." },
-    { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "PRÊT", "pr": "—", "note": "Frais, dividendes et change séparés." },
+    { "ref": "18-0", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette — la mesure", "etat": "LIVRÉ", "pr": "#726", "note": "Tes 31,0 % de performance se décomposent en 35,0 points de cours, +1,3 de dividendes, +7,0 de change et −12,3 de frais (14 € sur 14 ordres). Au taux officiel de la BCE, la performance serait 0,34 point plus basse." },
+    { "ref": "18-1", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette — servi avec la performance", "etat": "PRÊT", "pr": "—", "note": "Le pont servi avec la performance, change ligne par ligne compris." },
+    { "ref": "18", "type": "lot", "titre": "Équipe : d'où vient l'écart entre performance brute et nette", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-30 en 18-0 (mesure), 18-1 (servi)." },
     { "ref": "19", "type": "lot", "titre": "Équipe : la contribution de chaque ligne à l'écart avec l'indice", "etat": "PRÊT", "pr": "—", "note": "Quelle ligne fait gagner ou perdre contre la référence." },
     { "ref": "20", "type": "lot", "titre": "Équipe : un contrôle indépendant des chiffres", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont recalculés par un second chemin." },
     { "ref": "21", "type": "lot", "titre": "Équipe : comparer l'export XTB aux opérations saisies", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ton export XTB « Cash Operations »." },
@@ -487,6 +489,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-11-30 02:50 UTC", "etape": "Pilote local (Opus) : lot 18-0, le pont de performance mesuré", "resultat": "Lot 18 découpé en deux. Tes 31,0 % de performance se décomposent en 35,0 points de cours, +1,3 de dividendes, +7,0 de change et −12,3 de frais : les frais d'environ 1 € par ordre pèsent plus que le change. Au taux officiel de la BCE, 0,34 point de moins.", "suite": "Une ligne front si une est prête, sinon le lot 18-1." },
     { "date": "2026-11-30 02:20 UTC", "etape": "Pilote local (Opus) : lot 17-1, le contrôle après coup de la perte maximale servi", "resultat": "Le risque du portefeuille dit maintenant combien de fois sa perte maximale à 95 % aurait été dépassée sur l'historique : 15 fois en dollars, 16 en euros, pour 14,5 attendues, feu vert ; et ce que ce test est capable de voir.", "suite": "Une ligne front si une est prête, sinon le lot 18." },
     { "date": "2026-11-30 01:30 UTC", "etape": "Pilote local (Opus) : lot 16-2b, la dérogation consommée par la porte de limites", "resultat": "Un achat du fonds fictif refusé parce qu'une ligne ou un secteur dépasserait sa limite passe désormais avec une dérogation que tu as approuvée, tant que le total levé reste sous son montant et avant sa date de fin. Le manque de liquidités n'est jamais levé. Après déploiement : relancer la commande du verrou (3 nouveaux).", "suite": "Une ligne front si une est prête, sinon le lot 17." },
     { "date": "2026-11-30 01:40 UTC", "etape": "Pilote local (Opus) : lot 16-2a, la dérogation demandée et approuvée", "resultat": "Lot 16-2 découpé en deux. Une dérogation à une limite du fonds fictif se demande avec un symbole, un montant maximal, une raison et une date de fin ; seul toi l'approuves, en retapant symbole et montant, et après 24 h si la demande vient de toi. Tout est scellé dans le journal du fonds.", "suite": "Lot 16-2b : la porte de limites tient compte d'une dérogation approuvée." },

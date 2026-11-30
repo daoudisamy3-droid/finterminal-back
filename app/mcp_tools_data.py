@@ -338,6 +338,19 @@ def register(server: FastMCP) -> None:
         pas le TWR. Le pont se refuse (`unavailable_reason`) s'il ne redonne
         pas la courbe et le TWR servis. Mesures : docs/phase0/pont-performance.md.
 
+        LA CONTRIBUTION À L'ÉCART (`active_contribution`) répartit
+        `active_gap_pp` = TWR du portefeuille − TWR de l'indice (points) entre
+        les lignes : `active_carino_pp` (lien de Carino, la somme redonne
+        l'écart). LE CHOIX DU LIEN DÉPLACE UNE LIGNE D'UN POINT : Menchero est
+        servi à côté (`active_menchero_pp`, `carino_minus_menchero_pp`, le pire
+        dans `worst_link_gap` — AIXA +0,83 contre +1,84 au 2026-11-29).
+        `absolute_carino_pp` = ce que la ligne a rapporté au TWR : une AUTRE
+        grandeur, jamais à additionner à l'écart (RIO : +2,72 au TWR, −3,39 à
+        l'écart). Lignes telles que saisies ; `by_isin.merged` additionne à
+        côté les lignes d'un même ISIN. Se refuse (`unavailable_reason`) s'il
+        ne redonne pas les deux TWR servis. Brinson par secteur : non servi.
+        Mesures : docs/phase0/contribution-ecart.md.
+
         CHAQUE RATIO A SON SEUIL D'OBSERVATIONS, mesuré : sous le seuil,
         `value: null` et `unavailable_reason: insufficient_history`, avec les
         deux comptes. Sur un historique court, la plupart des ratios sont

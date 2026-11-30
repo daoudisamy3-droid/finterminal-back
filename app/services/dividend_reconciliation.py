@@ -162,6 +162,90 @@ DETACHMENT_STATUS_VALUES: dict[str, str] = {
 }
 
 
+# Lot 26-3 : plus long délai de versement observé sur les quatre dividendes reçus
+# (5, 15, 17, 41 j — `docs/phase0/saisie-fraicheur.md` §1). Au-delà, le versement
+# est tenu pour fait. Plus court que `PAYMENT_WINDOW_DAYS`, qui reste la fenêtre
+# de RAPPROCHEMENT : une saisie datée à +45 j répond encore à son détachement.
+PAID_WITHIN_DAYS = 41
+
+
+def unrecorded_payments(
+    txs: list[dict[str, Any]],
+    dividend_plan: dict[str, list[tuple[date, float]] | None],
+    *,
+    as_of: date,
+    splits: dict[str, list[tuple[date, float]]] | None = None,
+) -> dict[str, Any]:
+    """Les dividendes sûrement versés et jamais saisis, tout le carnet.
+
+    Rapproché par ISIN et non par ticker : Aixtron vit sous `AIXA` et `AIXA.DE`,
+    et un dividende saisi sous l'un répond au détachement de l'autre.
+    """
+    rows = [
+        t
+        for t in txs
+        if str(t.get("transaction_type", "")).upper() in ("BUY", "SELL", "DIVIDEND")
+    ]
+    isin_of = {t["ticker"]: t["isin"] for t in rows if t.get("isin")}
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for tx in rows:
+        key = tx.get("isin") or isin_of.get(tx["ticker"]) or tx["ticker"]
+        groups.setdefault(key, []).append(tx)
+
+    missing: list[dict[str, Any]] = []
+    awaiting: list[dict[str, Any]] = []
+    unavailable: list[dict[str, Any]] = []
+    for group in groups.values():
+        tickers = sorted({t["ticker"] for t in group})
+        isin = next((isin_of[t] for t in tickers if t in isin_of), None)
+        answered = [t for t in tickers if dividend_plan.get(t) is not None]
+        if not answered:
+            unavailable.append({"tickers": tickers, "isin": isin})
+            continue
+        ticker = next((t for t in answered if dividend_plan[t]), answered[0])
+        currencies = {
+            t["currency"]
+            for t in group
+            if str(t.get("transaction_type", "")).upper() != "DIVIDEND"
+        }
+        result = reconcile_ticker(
+            group,
+            dividend_plan[ticker],
+            as_of=as_of,
+            splits=(splits or {}).get(ticker),
+        )
+        for row in result["detachments"]:
+            if row["status"] == DETACHMENT_MATCHED:
+                continue
+            paid_by = date.fromisoformat(row["ex_date"]) + timedelta(
+                days=PAID_WITHIN_DAYS
+            )
+            line = {
+                "ticker": ticker,
+                "isin": isin,
+                "ex_date": row["ex_date"],
+                "paid_by": paid_by.isoformat(),
+                "amount_per_share": row["amount_per_share"],
+                "quantity_held": row["quantity_held"],
+                "gross_expected": row["gross_due_native"],
+                # Celle des ordres de la ligne ; deux devises = on ne choisit pas.
+                "currency": next(iter(currencies)) if len(currencies) == 1 else None,
+            }
+            (missing if as_of > paid_by else awaiting).append(line)
+
+    for lines in (missing, awaiting):
+        lines.sort(key=lambda r: (r["ex_date"], r["ticker"]))
+    return {
+        "as_of": as_of.isoformat(),
+        "source": "yfinance",
+        "paid_within_days": PAID_WITHIN_DAYS,
+        "missing": missing,
+        "missing_count": len(missing),
+        "awaiting": awaiting,
+        "unavailable": unavailable,
+    }
+
+
 def parse_dividends(raw: dict[str, Any] | None) -> list[tuple[date, float]]:
     """`{"2026-07-17 00:00:00-04:00": 1.02}` -> `[(date(2026,7,17), 1.02)]`.
 

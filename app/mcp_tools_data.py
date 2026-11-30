@@ -992,6 +992,31 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dividends/calendar")
 
     @server.tool()
+    async def portfolio_unrecorded_dividends() -> dict[str, Any]:
+        """Dividendes sûrement VERSÉS et jamais SAISIS dans le carnet.
+
+        Objet métier nu. LECTURE SEULE : rien n'est saisi à la place de
+        l'utilisateur.
+
+        `missing` : détachement sur une quantité détenue la veille, sans
+        transaction DIVIDEND, et `as_of` postérieur à `paid_by` (détachement +
+        `paid_within_days`, plus long délai de versement observé sur quatre
+        dividendes reçus seulement). `awaiting` : pas saisi mais pas encore en
+        retard — ne pas le présenter comme un oubli.
+
+        `gross_expected` est le BRUT AVANT retenue à la source, en `currency` :
+        le net reçu sera plus faible et ne s'en déduit pas. `currency: null` =
+        ordres passés en deux devises.
+
+        `unavailable` nomme les lignes dont la source n'a pas répondu : on ne
+        sait rien d'elles, `missing_count: 0` ne les blanchit pas.
+
+        Montants par action : Yahoo. Rapproché par ISIN, lignes soldées
+        comprises. 200 toujours, y compris sur un carnet vide.
+        """
+        return await relay_get("/api/v1/portfolio/dividends/unrecorded")
+
+    @server.tool()
     async def watchlist_calendar() -> dict[str, Any]:
         """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
 

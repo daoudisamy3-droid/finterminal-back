@@ -36,8 +36,9 @@ from app.services import isin_ticker
 from app.services import mirr
 from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
+from app.services.dividend_reconciliation import unrecorded_payments
 from app.services.portfolio_dca import compute_dca
-from app.services.portfolio_engine import compute_positions
+from app.services.portfolio_engine import SECURITY_TYPES, compute_positions
 from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
 from app.services.order_ticket import compute_order_ticket
 from app.services.spread_edge import estimate_spread
@@ -45,6 +46,7 @@ from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import (
     PortfolioService,
+    load_dividend_map,
     load_sector_map,
     load_split_map,
 )
@@ -1693,6 +1695,34 @@ async def get_historical_stress(
     except SourceUnavailableError as e:
         logger.warning("stress : sources indisponibles (%s)", e.reason)
         raise HTTPException(503, "Sources de prix indisponibles")
+
+
+@router.get("/dividends/unrecorded")
+async def get_unrecorded_dividends(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Dividendes sûrement versés et jamais saisis (lot 26-3).
+
+    `docs/phase0/saisie-fraicheur.md` §1 et §4. Lit une source externe (montants
+    par action), donc ici et pas dans `/health`. Lignes soldées comprises : un
+    dividende détaché avant la vente reste dû. 200 toujours.
+    """
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    tickers = [
+        tx["ticker"]
+        for tx in transactions
+        if str(tx["transaction_type"]).upper() in SECURITY_TYPES
+    ]
+    yfinance = request.app.state.yfinance
+    splits, plan = await asyncio.gather(
+        load_split_map(yfinance, tickers), load_dividend_map(yfinance, tickers)
+    )
+    return unrecorded_payments(
+        transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
+    )
 
 
 @router.get("/dividends/calendar")

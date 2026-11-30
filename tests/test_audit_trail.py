@@ -66,10 +66,12 @@ def test_transactions_et_halal_status_ne_sont_jamais_touchees():
 # 32 au lot 16-1b ; +6 au lot 16-2a (trois par registre de la dérogation :
 # refus d'UPDATE/DELETE, refus de TRUNCATE, maillon de chaîne).
 # +3 au lot 16-2b, les mêmes trois pour la liaison proposition ↔ dérogation.
-TRIGGERS = 41
+# +2 au lot 23-1 : le journal des appels MCP refuse UPDATE/DELETE et TRUNCATE,
+# SANS maillon de chaîne (`docs/phase0/journal-mcp.md` §2.3).
+TRIGGERS = 43
 
 
-def test_quarante_et_un_triggers_tous_crees_par_le_ddl():
+def test_quarante_trois_triggers_tous_crees_par_le_ddl():
     expected = at.expected_triggers()
     assert len(expected) == TRIGGERS
     created = set(
@@ -90,6 +92,29 @@ def test_la_chaine_est_verrouillee_elle_aussi():
     assert expected[(at.CHAIN_TABLE, at.TRG_APPEND_ONLY)] == at.FN_APPEND_ONLY
     assert expected[(at.CHAIN_TABLE, at.TRG_APPEND_ONLY_TRUNCATE)] == at.FN_APPEND_ONLY
     assert (at.CHAIN_TABLE, at.TRG_CHAIN_APPEND) not in expected
+
+
+def test_le_journal_mcp_est_en_ajout_seul_hors_de_la_chaine():
+    """23-0 §2.3 : le maillon recopierait chaque corps et verrouillerait la chaîne."""
+    expected = at.expected_triggers()
+    assert at.APPEND_ONLY_TABLES == ("mcp_call_log",)
+    assert "mcp_call_log" in Base.metadata.tables
+    assert "mcp_call_log" not in at.CHAINED_TABLES
+    assert expected[("mcp_call_log", at.TRG_APPEND_ONLY)] == at.FN_APPEND_ONLY
+    assert expected[("mcp_call_log", at.TRG_APPEND_ONLY_TRUNCATE)] == at.FN_APPEND_ONLY
+    assert ("mcp_call_log", at.TRG_CHAIN_APPEND) not in expected
+    assert "BEFORE UPDATE OR DELETE ON mcp_call_log" in at.required_ddl()
+
+
+def test_sans_journal_mcp_il_faut_deployer_d_abord():
+    """Le script de 23-1 lancé avant le déploiement : `CREATE TRIGGER` échouerait."""
+    state = {**_complete_state(), "missing_tables": ["mcp_call_log"]}
+    verdict, reasons = at.check_state(**state)
+    assert verdict == "refused"
+    assert reasons == [
+        "table mcp_call_log absente : elle naît du create_all du démarrage, "
+        "déployer la version qui la porte avant de passer le DDL"
+    ]
 
 
 def test_fund_position_a_sa_regle_par_colonne_et_pas_le_refus_d_update():
@@ -170,8 +195,9 @@ def test_le_script_refuse_sans_ddl(capsys):
     assert "CREATE TRIGGER" not in capsys.readouterr().out
 
 
-def test_le_script_sort_en_0_quand_tout_est_pose():
+def test_le_script_sort_en_0_quand_tout_est_pose(capsys):
     assert audit_trail_ddl.report("ok", []) == 0
+    assert f"{TRIGGERS} triggers" in capsys.readouterr().out
 
 
 def test_print_rend_le_ddl_sans_base(capsys):

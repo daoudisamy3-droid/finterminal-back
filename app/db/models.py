@@ -2073,6 +2073,49 @@ class AuditChain(Base):
         }
 
 
+class McpCallLog(Base):
+    """Le journal des appels MCP (lot 23-1, nommé D4-MCP) : une ligne par `relay_get`.
+
+    Écrite par `app.services.mcp_call_log.record`, après chaque réponse de
+    l'API à un outil MCP — un `tickers_batch` en écrit une par symbole, chacun
+    passant par son propre `relay_get`. Décisions de la Phase 0
+    (`docs/phase0/journal-mcp.md` §2) :
+
+    - `sha256` se prend sur les OCTETS SERVIS (`response.content`), la règle
+      même du plafond de transport ;
+    - `body` est du `text`, pas du `jsonb` : `jsonb` réordonne les clés, et
+      l'empreinte ne se recalculerait plus depuis la ligne
+      (`sha256(convert_to(body, 'UTF8'))` la redonne en SQL). `NULL` quand la
+      réponse est refusée au-dessus du plafond : on garde taille et empreinte,
+      pas les octets qu'on n'a pas transportés ;
+    - en ajout seul (triggers `audit_append_only`, rendus par
+      `scripts.audit_trail_ddl`), mais HORS de `audit_chain` : le trigger de
+      chaîne recopierait le corps et verrouillerait la chaîne à chaque appel.
+
+    Une table neuve : `create_all` la crée, aucun `ALTER`.
+    """
+
+    __tablename__ = "mcp_call_log"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, comme la piste d'audit du fonds.
+    called_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    path = Column(String, nullable=False, index=True)
+    # Les paramètres tels qu'envoyés, en JSON compact ; `NULL` sans paramètre.
+    params = Column(Text, nullable=True)
+    http_status = Column(Integer, nullable=False)
+    bytes = Column(Integer, nullable=False)
+    sha256 = Column(String(64), nullable=False)
+    body = Column(Text, nullable=True)
+
+    __table_args__ = (
+        CheckConstraint("bytes >= 0", name="ck_mcp_call_log_bytes"),
+        CheckConstraint("length(sha256) = 64", name="ck_mcp_call_log_sha256"),
+    )
+
+
 class ComplianceOverride(Base):
     """Une DEMANDE de dérogation à la porte de limites (lot 16-2a, `#716`).
 

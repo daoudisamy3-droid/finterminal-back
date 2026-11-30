@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 18:40 UTC — pilote local (Opus) : lot 23-1, le journal des appels MCP (`#748`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:48 UTC. `#746` fusionnée, aucune PR ouverte, aucun ticket `arbitrage`. Dernière livrée : 23-0 (back) ; aucune ligne `F…` `PRÊT` → 23-1.
+- **Livré** : `mcp_call_log` (table neuve), une ligne par `relay_get` : empreinte des octets servis, corps `text` exact (`NULL` au-dessus du plafond ou si Postgres le refuserait). Écriture ratée = `logger.error`, réponse inchangée. Ajout seul hors chaîne : 41 → 43 triggers.
+- **Trouvé en relisant** : `audit_trail_ddl` annonçait encore « 32 triggers » à la sortie 0 (lu dans le code désormais), et aurait rendu un DDL voué à l'échec contre une base sans la table neuve (refus nommé ajouté).
+- **Vérifié** : 429 tests MCP / piste d'audit / fonds en local ; CI verte (7 746 tests, Postgres compris) : empreinte recalculée en SQL, refus UPDATE/DELETE/TRUNCATE. **Mesuré** : pglz ×2,3 à ×4,0 contre zlib ×3,1 à ×7,5 sur les mêmes corps → 50 à 85 Mo par an au rythme médian (Phase 0 §3).
+- **Reste à Daoudi** : après déploiement, `python -m scripts.audit_trail_ddl`, coller le DDL, relancer → 0.
+- **Suite** : ligne `F…` `PRÊT` s'il y en a, sinon lot 24.
+
 ## 2026-11-30 17:36 UTC — pilote local (Sonnet) : facturation réglée, `#746` relancée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:36 UTC. Daoudi a répondu sur `#747` (« je viens de payer », 17:33) → ticket fermé.

@@ -8,7 +8,8 @@ Deux garanties, posées DANS POSTGRES et non dans le code qui écrit :
    `halal_status_history` (16-1a) s'y ajoute, les deux registres de la
    dérogation (16-2a, `compliance_override` et son approbation), sa
    consommation (16-2b, `compliance_override_use`), et `audit_chain`
-   elle-même.
+   elle-même. Le journal des appels MCP (23-1, `mcp_call_log`) aussi, mais
+   sans entrer dans la chaîne (`APPEND_ONLY_TABLES`).
    `fund_position` est écrite UNE FOIS PAR COLONNE : chaque UPDATE du code
    porte `entry_price IS NULL`, `exit_price IS NULL` ou `exit_proposal_id IS
    NULL` dans son `WHERE` ; son trigger refuse qu'une colonne déjà posée
@@ -58,6 +59,13 @@ CHAINED_TABLES: tuple[str, ...] = (
 )
 CHAIN_TABLE = "audit_chain"
 WRITE_ONCE_TABLE = "fund_position"
+
+# En ajout seul SANS entrer dans la chaîne (lot 23-1, `docs/phase0/journal-mcp.md`
+# §2.3) : `audit_chain_append` recopierait chaque corps de réponse dans
+# `audit_chain.row_json` (stockage doublé) et prendrait le verrou de la chaîne
+# à chaque appel MCP (appels sérialisés avec les écritures du fonds). La ligne
+# porte sa propre empreinte ; le refus d'UPDATE, DELETE et TRUNCATE suffit.
+APPEND_ONLY_TABLES: tuple[str, ...] = ("mcp_call_log",)
 
 # `sha256()` est native depuis Postgres 11 ; `EXECUTE FUNCTION` dans
 # `CREATE TRIGGER` aussi. En dessous, le script refuse au lieu de rendre un
@@ -147,9 +155,9 @@ def _trigger_ddl(table: str, trigger: str, timing: str, level: str, function: st
 
 
 def expected_triggers() -> dict[tuple[str, str], str]:
-    """(table, trigger) → la fonction qu'il doit appeler. Quarante et un triggers."""
+    """(table, trigger) → la fonction qu'il doit appeler. Quarante-trois triggers."""
     expected: dict[tuple[str, str], str] = {}
-    for table in (*CHAINED_TABLES, CHAIN_TABLE):
+    for table in (*CHAINED_TABLES, CHAIN_TABLE, *APPEND_ONLY_TABLES):
         expected[(table, TRG_APPEND_ONLY)] = FN_APPEND_ONLY
         expected[(table, TRG_APPEND_ONLY_TRUNCATE)] = FN_APPEND_ONLY
     for table in CHAINED_TABLES:
@@ -163,7 +171,7 @@ def expected_triggers() -> dict[tuple[str, str], str]:
 def ddl_statements() -> tuple[str, ...]:
     """Les instructions, une par élément, sans `;` : exécutables une à une."""
     statements: list[str] = [_function_ddl(name) for name in FUNCTION_BODIES]
-    for table in (*CHAINED_TABLES, CHAIN_TABLE):
+    for table in (*CHAINED_TABLES, CHAIN_TABLE, *APPEND_ONLY_TABLES):
         statements += _trigger_ddl(
             table, TRG_APPEND_ONLY, "BEFORE UPDATE OR DELETE", "ROW", FN_APPEND_ONLY
         )
@@ -236,14 +244,17 @@ def check_state(
     chain_table_exists: bool,
     triggers: Iterable[tuple[str, str, str]],
     function_sources: Mapping[str, str],
+    missing_tables: Iterable[str] = (),
 ) -> tuple[str, list[str]]:
     """Ce qu'il manque à la base pour porter la piste. Pur, testé sans base.
 
     `triggers` : (table, trigger, fonction appelée) des triggers ACTIFS du
-    schéma ; `function_sources` : nom → `prosrc`. Rend `(état, raisons)` :
+    schéma ; `function_sources` : nom → `prosrc` ; `missing_tables` : les
+    tables de `APPEND_ONLY_TABLES` absentes. Rend `(état, raisons)` :
 
-    - `refused` : Postgres trop ancien, ou `audit_chain` absente (elle naît du
-      `create_all` du démarrage : déployer d'abord). Aucun DDL ne s'y passe ;
+    - `refused` : Postgres trop ancien, ou `audit_chain` ou un registre en
+      ajout seul absent (ils naissent du `create_all` du démarrage : déployer
+      d'abord). Aucun DDL ne s'y passe ;
     - `ddl_required` : une fonction absente ou périmée, un trigger absent ou
       branché sur une autre fonction — le DDL entier se repasse, il est
       idempotent ;
@@ -258,6 +269,16 @@ def check_state(
         return "refused", [
             f"table {CHAIN_TABLE} absente : elle naît du create_all du démarrage, "
             "déployer la version qui la porte avant de passer le DDL"
+        ]
+    # Un registre absent ferait échouer son `CREATE TRIGGER`, donc le DDL
+    # entier (une transaction). Cas réel : le script de 23-1 lancé contre une
+    # base où la version qui crée `mcp_call_log` n'est pas encore déployée.
+    missing = sorted(missing_tables)
+    if missing:
+        return "refused", [
+            f"table {table} absente : elle naît du create_all du démarrage, "
+            "déployer la version qui la porte avant de passer le DDL"
+            for table in missing
         ]
 
     reasons: list[str] = []

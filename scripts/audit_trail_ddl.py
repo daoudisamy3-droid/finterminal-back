@@ -4,12 +4,13 @@ Les triggers qui verrouillent les registres et remplissent `audit_chain` sont
 du DDL : ils se passent À LA MAIN, une fois, par le product owner
 (`docs/no-nominal-ddl.md`). Ce script lit la base et :
 
-- sort en **0** si les 3 fonctions et les 32 triggers sont posés, à jour ;
+- sort en **0** si les 3 fonctions et les 43 triggers sont posés, à jour
+  (le nombre affiché se lit dans `expected_triggers`, jamais écrit à la main) ;
 - sort en **2** et rend le DDL exact s'il en manque un (le DDL est idempotent,
   il se repasse en entier) ;
 - sort en **2** SANS DDL si Postgres est antérieur à 11, ou si `audit_chain`
-  n'existe pas encore (elle naît du `create_all` du démarrage : déployer
-  d'abord) ;
+  ou `mcp_call_log` n'existe pas encore (elles naissent du `create_all` du
+  démarrage : déployer d'abord) ;
 - sort en **3** sans base, en **1** sur toute autre erreur.
 
 Il ne passe jamais le DDL lui-même : il n'a aucun chemin d'écriture.
@@ -36,9 +37,11 @@ from sqlalchemy import text
 from app import config  # noqa: F401
 from app.db import database as db_module
 from app.services.audit_trail import (
+    APPEND_ONLY_TABLES,
     CHAIN_TABLE,
     FUNCTION_BODIES,
     check_state,
+    expected_triggers,
     required_ddl,
 )
 
@@ -74,6 +77,16 @@ async def read_state(conn: Any) -> dict[str, Any]:
             {"t": CHAIN_TABLE},
         )
     ).scalar_one()
+    missing = [
+        table
+        for table in APPEND_ONLY_TABLES
+        if not (
+            await conn.execute(
+                text("SELECT to_regclass(quote_ident(current_schema()) || '.' || :t) IS NOT NULL"),
+                {"t": table},
+            )
+        ).scalar_one()
+    ]
     triggers = [tuple(row) for row in (await conn.execute(_TRIGGERS_SQL)).all()]
     functions = {
         name: src
@@ -86,13 +99,17 @@ async def read_state(conn: Any) -> dict[str, Any]:
         "chain_table_exists": bool(chain_exists),
         "triggers": triggers,
         "function_sources": functions,
+        "missing_tables": missing,
     }
 
 
 def report(state: str, reasons: list[str]) -> int:
     """Affiche le verdict de `check_state` et rend le code de sortie."""
     if state == "ok":
-        print("Piste d'audit posée : 3 fonctions et 32 triggers, à jour.")
+        print(
+            f"Piste d'audit posée : {len(FUNCTION_BODIES)} fonctions et "
+            f"{len(expected_triggers())} triggers, à jour."
+        )
         return 0
     for reason in reasons:
         print(f"  - {reason}")

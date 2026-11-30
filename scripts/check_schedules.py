@@ -82,11 +82,10 @@ observe.
 
 ## Ce que ce script ne sait PAS faire
 
-**Si lui-même ne tourne pas, rien ne le CRIE encore.** Depuis 26-2a son
-silence se LIT (`/health`, bloc `watchdog`, `expected_run_observed: false`),
-mais il faut ouvrir la page. Le second cron qui lit cette ligne et rougit à sa
-place est le lot 26-2b. Ce qui restera commun aux deux : Railway ou la base
-tombés ensemble.
+**Il ne peut pas crier son propre silence.** Depuis le lot 26-2b c'est
+`scripts.check_watchdog` (12:00 UTC) qui rougit à sa place, et ce script lit
+en retour la ligne du témoin (alerte s'il s'est tu après avoir parlé). Ce qui
+reste commun aux deux : Railway ou la base tombés ensemble.
 """
 
 from __future__ import annotations
@@ -104,8 +103,8 @@ from app import config  # noqa: F401
 from app.db import database as db_module
 from app.db.models import SchedulerRun
 from app.log_redaction import install_secret_redaction
-from app.routes.health import _freshness
-from app.services.scheduled_refresh import WATCHDOG
+from app.routes.health import _freshness, _watchdog
+from app.services.scheduled_refresh import WATCHDOG, WITNESS, Job
 
 logger = logging.getLogger("check_schedules")
 
@@ -312,8 +311,34 @@ def _verdict(
     return alerts, undecided, healthy, arriere
 
 
+def watcher_state(block: dict[str, Any]) -> tuple[bool | None, str]:
+    """Juge le bloc d'un veilleur : `(True, …)` muet ou en échec, `(False, …)`
+    passé, `(None, …)` indécidable.
+
+    Partagée avec `scripts.check_watchdog` (lot 26-2b) : le surveillant et son
+    témoin se lisent par la même règle. Un code 1 n'est pas un échec : celui
+    qui sort en 1 sur ses alertes a parlé.
+    """
+    observed = block.get("expected_run_observed")
+    last = block.get("last_run") or {}
+    expected = block.get("last_expected_run_at")
+    if observed is False:
+        seen = last.get("started_at") or "aucune exécution enregistrée"
+        return True, f"PASSAGE MANQUÉ | attendu {expected} | dernier {seen}"
+    if observed is True and (failed := _failed_run(block)):
+        return True, f"PASSAGE EN ÉCHEC | {failed}"
+    if observed is True:
+        return False, f"ok | dernier passage {last.get('started_at')}"
+    return None, f"INDÉCIDABLE | attendu {expected} | pas encore jugeable"
+
+
 async def _record(
-    *, outcome: str, reason: str, exit_code: int, started_at: datetime
+    *,
+    outcome: str,
+    reason: str,
+    exit_code: int,
+    started_at: datetime,
+    job: Job = WATCHDOG,
 ) -> None:
     """Écrit la ligne du passage. **Ne change jamais le code de sortie.**
 
@@ -329,8 +354,8 @@ async def _record(
         async with factory() as session:
             session.add(
                 SchedulerRun(
-                    job=WATCHDOG.name,
-                    dataset=WATCHDOG.dataset,
+                    job=job.name,
+                    dataset=job.dataset,
                     started_at=started_at,
                     finished_at=finished_at,
                     duration_seconds=(finished_at - started_at).total_seconds(),
@@ -392,6 +417,16 @@ async def _watch(*, as_json: bool, started_at: datetime) -> int:
         print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
 
     alerts, undecided, healthy, arriere = _verdict(payload)
+    # Le témoin (lot 26-2b). Jamais vu : son service Railway se crée à la main,
+    # et crier avant qu'il existe ajouterait chaque matin une alerte que seul ce
+    # geste éteint. C'est une fois qu'il a parlé que son silence alerte.
+    witness = await _watchdog(job=WITNESS)
+    silent, line = watcher_state(witness)
+    if witness.get("last_run") is None:
+        undecided.append("watchdog_witness | INDÉCIDABLE | témoin jamais vu")
+    else:
+        bucket = {True: alerts, False: healthy, None: undecided}[silent]
+        bucket.append(f"watchdog_witness | {line}")
     for line in alerts:
         logger.error("SURVEILLANCE | %s", line)
     for line in arriere:

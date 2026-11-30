@@ -932,7 +932,7 @@ alarme qu'on subit.
 
 ### Ce qu'il ne sait pas faire, et ça se dit
 
-**Si lui-même ne tourne pas, rien ne le CRIE encore.** Mesuré le 2026-11-30
+**Il ne peut pas crier son propre silence.** Mesuré le 2026-11-30
 (`docs/phase0/saisie-fraicheur.md` §3) : il sortait en 1 chaque matin depuis au
 moins le 25/11 sans laisser de trace, et un surveillant mort aurait eu le même
 rouge. **Depuis le lot 26-2a**, chaque passage écrit sa ligne dans
@@ -940,8 +940,28 @@ rouge. **Depuis le lot 26-2a**, chaque passage écrit sa ligne dans
 décompte en raison, `failed` en code 3), et `/health` la sert dans un bloc
 `watchdog` à part de `freshness` — dedans, il se jugerait avant d'avoir écrit la
 ligne du passage en cours. `expected_run_observed: false` y dit qu'il s'est tu.
-Le second cron qui lira ce bloc et rougira à sa place est le lot 26-2b ; Railway
-ou la base tombés ensemble resteront hors de portée des deux.
+
+### Le témoin — `cron-watchdog-witness` (lot 26-2b)
+
+`python -m scripts.check_watchdog` lit le bloc `watchdog` par la même fonction
+que `/health`, et sort en **1** si le passage de 06:00 manque ou a échoué, **3**
+si la base est indisponible, **0** sinon. Il ne juge que la présence du
+surveillant, pas ses alertes. **À créer après la fusion**, même procédure que
+**c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-watchdog-witness` | `python -m scripts.check_watchdog` | `0 12 * * *` |
+
+**Variable du service** : `DATABASE_URL=${{Postgres.DATABASE_URL}}`. Aucun
+`ALTER TABLE`.
+
+Le témoin écrit sa ligne (`job` et `dataset` `watchdog_witness`), `/health` la
+sert dans `watchdog_witness`, et le surveillant du matin la lit à son tour :
+**alerte si le témoin s'est tu ou a échoué après avoir parlé une fois**. Tant
+qu'il n'a jamais écrit, c'est un indécidable : un service jamais créé ne se lit
+que là (`watchdog_witness.last_run: null`). Railway ou la base tombés ensemble
+restent hors de portée des deux.
 
 ## 9 bis. Les motifs de surveillance — POSÉS, RELUS, et pourtant SANS EFFET
 

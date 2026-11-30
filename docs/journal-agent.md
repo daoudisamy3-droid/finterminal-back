@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-30 19:30 UTC — pilote local (Sonnet) : lot 26-2b, le témoin du surveillant (`#753`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:19 UTC. `#752` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Aucune ligne `F…` `PRÊT` → 26-2b.
+- **Vérifié au MCP `health`** (19:22 UTC) : 26-2a est en ligne, bloc `watchdog` servi, `last_run` encore `null` (premier passage le 01/12 06:00).
+- **Livré** : `scripts.check_watchdog` (12:00 UTC) sort en 1 si le surveillant manque ou échoue, 3 sans base ; sa ligne est lue en retour par `check_schedules` ; `/health` sert `watchdog_witness`.
+- **Tranché** : un témoin jamais vu reste indécidable (son service se crée à la main) ; il alerte dès qu'il se tait après avoir parlé.
+- **Reste à Daoudi** : service `cron-watchdog-witness` (`python -m scripts.check_watchdog`, `0 12 * * *`).
+- **Suite** : relire au MCP les deux blocs après le 01/12 06:00, puis 26-3.
+
 ## 2026-11-30 19:20 UTC — pilote local (Opus) : lot 26-2a, la trace du surveillant (`#752`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:00 UTC. `#751` fusionnée, aucune PR ouverte (back, front) ; `#749` sans réponse. Dernière livrée : 26-1 (back), aucune ligne `F…` `PRÊT` → 26-2, découpée en 26-2a / 26-2b.

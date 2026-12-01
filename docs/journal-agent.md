@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 20:15 UTC — pilote local (Sonnet) : F58 déjà codée (`front#203`), rien à recoder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:06 UTC. Aucun ticket `arbitrage`. `front#203` (branche `fix/f58-signe-variation`) ouverte à 20:05 UTC, CI en cours à 20:07 : elle porte F58 (`+$ 3,33` / `-$ 4,82`, helper unique). **Ne pas la recoder** ; F58 passe à `LIVRÉ` après sa fusion (PR back).
+- **Pas pris** : D85, à relire à partir de 21:05 UTC. Aucune autre ligne `PRÊT` : aucun code ce réveil.
+- **Suite** : fusion de `front#203` par le pilote, F58 `LIVRÉ`, puis D85 après 21:05 UTC.
+
 ## 2026-12-01 20:00 UTC — pilote local (Sonnet) : file complétée (F58)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:46 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D85, à relire à partir de 21:05 UTC.

@@ -1,0 +1,39 @@
+{
+  "read_at": "2026-12-01T09:22:49+00:00",
+  "since": "2000-01-01",
+  "series": {
+    "PAYEMS": {
+      "sha256": "968f9252d00246e2b6cf40307e01eef7a413ec936fcc45c7498347a509a2dc32",
+      "last_date": "2026-10-01",
+      "last_value": 159293.0,
+      "months": 322,
+      "skipped_for_gap": 0,
+      "monthly_reading_agrees_with_screen_pct": 100.0,
+      "monthly_momentum_positive_pct": 44.1,
+      "level_avg_3m_above_12m_pct": 80.75,
+      "level_minority_sign_pct": 19.25
+    },
+    "INDPRO": {
+      "sha256": "a21151ab655b27472b4f1d0a0ff5d6f72d85f99334ca2b9527cc4d6629465554",
+      "last_date": "2026-10-01",
+      "last_value": 102.2421,
+      "months": 322,
+      "skipped_for_gap": 0,
+      "monthly_reading_agrees_with_screen_pct": 100.0,
+      "monthly_momentum_positive_pct": 46.58,
+      "level_avg_3m_above_12m_pct": 68.63,
+      "level_minority_sign_pct": 31.37
+    },
+    "RSAFS": {
+      "sha256": "11a3814ee337c3a62451392eae730c95a2318905d6d35c940500f504db76041c",
+      "last_date": "2026-10-01",
+      "last_value": 748220.0,
+      "months": 322,
+      "skipped_for_gap": 0,
+      "monthly_reading_agrees_with_screen_pct": 99.38,
+      "monthly_momentum_positive_pct": 49.38,
+      "level_avg_3m_above_12m_pct": 92.86,
+      "level_minority_sign_pct": 7.14
+    }
+  }
+}

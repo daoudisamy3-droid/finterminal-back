@@ -5,7 +5,7 @@
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:21 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.
 - **Mesuré** : GDPNow déjà affiché en entier ; élan sur 322 mois, le niveau moyen 3 mois contre 12 apporte du neuf (emploi, production), peu sur les ventes (7,14 %).
 - **Règle écrite avant la mesure** : le lot ne se ferme pas ; `10b-1` code la seule comparaison manquante.
-- **PR** : `#PR` (Phase 0 seule, rien dans `app/`), non fusionnée : le pilote fusionne.
+- **PR** : `#779` (Phase 0 seule, rien dans `app/`), non fusionnée : le pilote fusionne.
 - **Suite** : 24-3 ou 10b-1. D54-1 attend toujours une séance XETRA.
 
 ## 2026-12-01 09:25 UTC — pilote local (Opus) : 24-2 livrée, tes deux réponses appliquées

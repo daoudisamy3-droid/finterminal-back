@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 02:30 UTC — pilote local (Sonnet) : file complétée, R35-2 repasse `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:20 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `PRÊT`.
+- **File** : les feuilles « À faire » de l'arborescence sont toutes déjà dans la file (livrées, bloquées ou écartées) : rien de neuf à y ajouter.
+- **Débloqué** : R35-2, `revenue_segments` écrit le 30/11 ; relu au MCP (`EOG` servi, `TTAN` `covered: false`).
+- **Toujours sans données** (`health`) : `fails_to_deliver` (R40-2), `proxy_contests` (R42-3), `foreign_reports` (R45-2) en `no_rows` : services à créer (`docs/scheduled-refreshes.md`).
+- **Attendent Daoudi** : ces services, `cron-insiders` (jeu du 18/09), `#761` (24-2), export XTB (21), DDL de 22-3a (22-3b), logo (F19), accessibilité (F5).
+- **Suite** : R35-2 (front) ; après elle, la file n'a plus d'étape sans une de ces actions.
+
 ## 2026-12-01 02:20 UTC — pilote local (Opus) : lot 14-0, styles de marché, fusion avec R49 et covariance factorielle (`#768`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:03 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT`, seule ligne `PRÊT` : 14.

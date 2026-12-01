@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 21:30 UTC — pilote local (Sonnet) : file vide, sondes sans défaut
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:18 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » : toutes les feuilles livrées ou `BLOQUÉ`.
+- **Sondé au MCP, rien à ajouter** : `watchlist_metrics` (7 titres, raisons de `null` toutes servies) ; `ticker_volatility('MPWR')` 99,98 % annualisé (6,30 % par jour) — vérifié, pas un défaut : la variance inconditionnelle est à 58,7 %, le dernier choc (8,2 %) est celui du jour, et `ticker_risk_metrics` donne une VaR 95 % à 5,27 % cohérente ; `portfolio_summary` (poids sommant 1, ligne AIXA.DE sans détachement parce qu'achetée le 2026-09-01, après le 14/05) ; `portfolio_transactions` (la vente de 0,007 VOXR avec 1,15 de frais est une saisie de Daoudi, pas un défaut du code).
+- **Reste** : rien de neuf à coder. Au prochain réveil, sonder d'autres pages (fonds, macro) avant de rendre « rien ».
+
 ## 2026-12-01 21:10 UTC — pilote local (Sonnet) : D85 close sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:37 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Attente jusqu'à 21:06 UTC (D85 n'était lisible qu'après).

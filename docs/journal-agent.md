@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 03:47 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, rien de codé
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:45 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.
+- **Relu** (`health`, 03:45 UTC) : `fails_to_deliver`, `proxy_contests`, `foreign_reports` en `no_rows`, `discovery_metrics_insiders` au 18/09.
+- **Rien codé.**
+- **Suite** : `#761`, `#771`, les services cron ; D54-1 pendant une séance XETRA (dès 08:00 UTC). Poser `PAUSE` évite des réveils à vide.
+
 ## 2026-12-01 03:24 UTC — pilote local (Sonnet) : rien de neuf, aucune ligne `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:24 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.

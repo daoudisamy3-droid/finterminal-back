@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T10:05:00Z",
-      "reveil_precedent": "10b-1 : la comparaison 3 mois contre 12 mois servie pour l'emploi, la production et les ventes",
-      "reveil_prochain": "F50 (l'affichage de cette comparaison) une fois en ligne, sinon 24-3",
+      "mis_a_jour": "2026-12-01T11:10:00Z",
+      "reveil_precedent": "24-3 : chaque rapport sort contrôlé, en fichier et en messages prêts pour Telegram ; F50 passée livrée",
+      "reveil_prochain": "Plus aucune ligne prête : compléter la file depuis « Reste à faire »",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 383 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 386 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 418 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -117,12 +117,12 @@
     { "ref": "23", "type": "lot", "titre": "Équipe : garder la trace de chaque donnée consultée", "etat": "LIVRÉ", "pr": "#748", "note": "Découpé en deux : la mesure du volume et de la forme (23-0), puis le journal lui-même (23-1)." },
     { "ref": "23-0", "type": "lot", "titre": "Garder la trace de chaque donnée consultée — combien et sous quelle forme", "etat": "LIVRÉ", "pr": "#746", "note": "2 058 consultations relevées en 21 jours (jusqu'à 476 en une journée), 6 Ko la réponse typique : environ 38 Mo par an une fois compressé au rythme habituel." },
     { "ref": "23-1", "type": "lot", "titre": "Garder la trace de chaque donnée consultée — le journal", "etat": "LIVRÉ", "pr": "#748", "note": "Chaque réponse servie à l'équipe est gardée telle quelle, avec son empreinte. Une commande reste à passer dans la base pour qu'elle ne puisse plus être modifiée." },
-    { "ref": "24", "type": "lot", "titre": "Équipe : des rapports matin, semaine et mois", "etat": "BLOQUÉ", "pr": "—", "note": "Ton texte entier est reçu (#749, fermé). Découpé en quatre : la mesure, l'assembleur du dossier, les modèles de rapport, la sortie en fichier ou Telegram." },
+    { "ref": "24", "type": "lot", "titre": "Équipe : des rapports matin, semaine et mois", "etat": "LIVRÉ", "pr": "#PR", "note": "Les cinq morceaux sont livrés : la mesure, l'assembleur du dossier, sa relecture au journal, les modèles de rapport et la sortie. Reste au pilote : lancer la chaîne à heure fixe et envoyer les messages." },
     { "ref": "24-0", "type": "lot", "titre": "Équipe : des rapports — la mesure : le dossier et sa trace", "etat": "LIVRÉ", "pr": "#758", "note": "Le modèle de note du matin d'Anthropic (licence libre) est déposé. Mesuré : celui qui rédige ne voit pas le numéro de chaque donnée consultée, mais il retrouve son empreinte 267 fois sur 267 ; le dossier citera chaque donnée par elle." },
     { "ref": "24-1", "type": "lot", "titre": "Équipe : des rapports — l'assembleur du dossier", "etat": "LIVRÉ", "pr": "#759", "note": "Chaque rapport aura son dossier figé sur le poste : toutes les données lues, telles que reçues. Découvert en vérifiant : le canal vers l'assistant réécrit les nombres (2200.0 → 2200) ; l'ancienne empreinte ne se retrouvait qu'une fois sur deux (131 sur 267), la nouvelle 267 fois sur 267." },
     { "ref": "24-1b", "type": "lot", "titre": "Équipe : des rapports — retrouver chaque donnée citée dans le journal", "etat": "LIVRÉ", "pr": "#760", "note": "Une donnée citée par un rapport se retrouve dans le journal des consultations, sans rien modifier à la base. Pas encore essayé sur la vraie base : il faut son accès, que seul ton poste a." },
     { "ref": "24-2", "type": "lot", "titre": "Équipe : des rapports — les modèles matin, semaine, mois", "etat": "LIVRÉ", "pr": "#778", "note": "Les trois modèles de rapport (matin, semaine, mois), sans avis ni idée d'achat ou de vente, avec un bloc « rien de notable » et la ligne « non vérifié ». Tes vetos (#761) y sont recopiés mot pour mot, avec la mention qu'aucun code ne les applique encore." },
-    { "ref": "24-3", "type": "lot", "titre": "Équipe : des rapports — la sortie", "etat": "PRÊT", "pr": "—", "note": "Les modèles de rapport (24-2) sont livrés : reste la sortie, fichier d'abord, puis Telegram par le canal du pilote." },
+    { "ref": "24-3", "type": "lot", "titre": "Équipe : des rapports — la sortie", "etat": "LIVRÉ", "pr": "#PR", "note": "Chaque rapport reçoit le tampon du contrôleur à la place de sa ligne de statut, puis sort en fichier et en messages prêts pour Telegram. Un chiffre faux ou un dossier manquant ne le retient pas : il part marqué « non vérifié », avec la raison." },
     { "ref": "25", "type": "lot", "titre": "Équipe : vérifier les chiffres écrits dans les rapports", "etat": "LIVRÉ", "pr": "#764", "note": "Les trois morceaux sont en place : la mesure, le tampon sur chaque rapport, et la relecture des données." },
     { "ref": "25-0", "type": "lot", "titre": "Équipe : vérifier les chiffres — la mesure", "etat": "LIVRÉ", "pr": "#762", "note": "Sur 447 exemples chiffrés déjà écrits pour toi, 68 % des chiffres se retrouvent dans les données lues ; plus de la moitié des autres viennent d'ailleurs. Et un petit chiffre (1 ou 2 chiffres) se « retrouve » même faux une fois sur deux : le tampon les comptera à part." },
     { "ref": "25-1", "type": "lot", "titre": "Équipe : vérifier les chiffres — le vérificateur et le tampon", "etat": "LIVRÉ", "pr": "#763", "note": "Chaque rapport peut recevoir son tampon : combien de chiffres, combien retrouvés, combien trop courts pour prouver quoi que ce soit, combien d'écarts, avec la liste. Une fourchette « 3,75-4 % » mal lue a été corrigée." },
@@ -214,7 +214,7 @@
     { "ref": "F47", "type": "lot", "titre": "Front : d'autres mots techniques dans la carte Performance", "etat": "LIVRÉ", "pr": "front#190", "note": "Portefeuille, onglet Performance : les explications et les hypothèses de calcul sont en français clair, sans noms techniques." },
     { "ref": "F48", "type": "lot", "titre": "Front : un dernier mot technique sous le MIRR", "etat": "LIVRÉ", "pr": "front#191", "note": "Portefeuille, onglet Performance : sous le MIRR, le taux s'appelle « €STR »." },
     { "ref": "F49", "type": "lot", "titre": "Front : le nom de l'action se remplit depuis son code ISIN", "etat": "LIVRÉ", "pr": "front#192", "note": "Portefeuille, onglet Transactions : un code ISIN déjà saisi remplit le nom de l'action. Vérifié en ligne." },
-    { "ref": "F50", "type": "lot", "titre": "Front : l'élan 3 mois contre 12 mois de l'emploi, de la production et des ventes", "etat": "PRÊT", "pr": "—", "note": "Page Macro : la moyenne récente à côté de la moyenne sur un an, sans couleur ni étiquette. Après la mise en ligne de #780." },
+    { "ref": "F50", "type": "lot", "titre": "Front : l'élan 3 mois contre 12 mois de l'emploi, de la production et des ventes", "etat": "LIVRÉ", "pr": "front#195", "note": "Page Macro : la moyenne récente à côté de la moyenne sur un an, sans couleur ni étiquette. Fusionnée le 01/12 à 10:35 UTC ; l'emploi et la production l'affichent dès que leur cache de 12 h se renouvelle." },
     { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
     { "ref": "R2", "type": "lot", "titre": "Trimestriel et TTM américains (faits 10-Q + TTMCalculator)", "etat": "LIVRÉ", "pr": "front#147", "note": "Découpée le 2026-11-23 en R2-0 / R2-0b / R2-1 / R2-2 / R2-3. Option B tranchée par Daoudi sur #408 (10-Q officiels en témoin de Yahoo). Toutes les sous-lignes livrées : le lot se clôt (relevé du 2026-11-24)." },
@@ -536,6 +536,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-12-01 11:10", "etape": "24-3, la sortie des rapports", "resultat": "Le contrôleur pose son tampon, le rapport part en fichier et en messages Telegram ; un chiffre faussé (28,40 € pour 28,18 €) sort en écart à sa ligne. F50 livrée (front#195).", "suite": "Compléter la file depuis « Reste à faire » : plus aucune ligne prête" },
     { "date": "2026-12-01 10:05", "etape": "10b-1, l'élan 3 mois contre 12 mois servi", "resultat": "Production : niveau moyen +0,80 % mais rythme quasi nul sur 3 mois ; emploi et ventes accélèrent. #780, non fusionnée : le pilote fusionne.", "suite": "F50 (l'affichage) une fois en ligne, sinon 24-3" },
     { "date": "2026-12-01 09:30", "etape": "10b-0, la croissance déjà affichée ou pas", "resultat": "Estimation du PIB déjà à l'écran en entier ; comparaison 3 mois contre 12 mois utile pour l'emploi et la production.", "suite": "10b-1, puis 24-3" },
     { "date": "2026-12-01 03:47", "etape": "Aucune ligne prête", "resultat": "rien codé ; questions #761 et #771 sans réponse", "suite": "réponses de Daoudi, services cron, ou D54-1 en séance XETRA" },

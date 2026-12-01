@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 11:10 UTC — pilote local (Opus) : 24-3, la sortie des rapports
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:40 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#195` fusionnée à 10:35 → F50 à `LIVRÉ`. Dernière livrée front : 24-3 prise (alternance).
+- **Relu au MCP** (10:50 UTC) : `macro_us_extended(["cycle"])` encore en cache, sans l'élan sur l'emploi et la production ; il paraît au plus tard 12 h après le déploiement de `#780`. À relire une fois.
+- **Fait** : `scripts/report_output.py` — le tampon du lot 25 remplace la ligne « Statut : » du rédacteur ; fichier final, détail du contrôle et messages Telegram (sous 4 096 unités UTF-16, coupés aux paragraphes) écrits sur le poste. Écart ou dossier absent : le rapport part marqué « non vérifié », raison écrite. 14 tests.
+- **Essayé** sur le vrai dossier du 30/11 : 28,40 € (faux, vrai 28,18 €) sort en écart à sa ligne ; corrigé, « vérifié » ; sans dossier, code 3.
+- **Reste au code du pilote** (hors dépôt) : lancer la chaîne à heure fixe, envoyer `.telegram.json` (`docs/rapports/sortie.md`).
+- **Suite** : plus aucune ligne `PRÊT` ; le réveil suivant complète la file depuis « Reste à faire ».
+
 ## 2026-12-01 10:26 UTC — pilote local (Sonnet) : F50 codée, `front#195` verte à fusionner
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:58 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. Dernière ligne livrée back (10b-1) : F50 prise (alternance).

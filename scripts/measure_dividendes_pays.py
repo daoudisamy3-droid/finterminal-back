@@ -41,6 +41,7 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping
 
+from app.services.dividends_by_country import NET_RATES
 from scripts.measure_contrat_transactions import EXPECTED_ROWS, SERVED, dividends
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,16 +56,6 @@ DEPOSITED = {
     "impots-brochure-ir-2026-etranger.pdf": "a7448fb3fb26c70e974de3cf7df050d12edd993f9079fd3cc0f42523503552f6",
 }
 
-# Notice 2047-NOT « Revenus 2025 », taux « div. » sur le NET, transcrits ligne
-# à ligne (`impots-notice-2047-2026.md`). Seuls les pays des titres du compte.
-NOTICE = "impots-notice-2047-2026.md"
-NET_RATES: dict[str, dict[str, Any]] = {
-    "DE": {"net_rate": 0.176, "source": f"{NOTICE} page 5, ALLEMAGNE"},
-    "CA": {"net_rate": 0.176, "source": f"{NOTICE} page 5, CANADA (QUÉBEC COMPRIS)"},
-    "DK": {"net_rate": 0.176, "source": f"{NOTICE} page 5, DANEMARK"},
-    "US": {"net_rate": 0.176, "source": f"{NOTICE} page 5, ÉTATS-UNIS"},
-    "GB": {"net_rate": 0.176, "source": f"{NOTICE} page 6, ROYAUME-UNI"},
-}
 # Le seul taux sur le BRUT que les documents déposés écrivent en toutes
 # lettres : « dans la limite de 15 % du montant brut » (notice page 5, É.-U.).
 # Pour les quatre autres, le taux brut n'est pas cité : il n'est PAS déduit de

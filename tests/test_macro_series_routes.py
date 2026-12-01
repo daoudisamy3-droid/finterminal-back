@@ -408,8 +408,8 @@ def test_us_dashboard_cache_key_carries_its_version_and_labels():
         )
     )
     body = h.client.get("/api/v1/macro/us/dashboard").json()
-    assert h.cache.read == ["fred:DASHBOARD:V2"]
-    assert h.cache.written == ["fred:DASHBOARD:V2"]
+    assert h.cache.read == ["fred:DASHBOARD:V3"]
+    assert h.cache.written == ["fred:DASHBOARD:V3"]
     assert body["data"]["dxy"]["label"] == FredClient.LABELS["DXY"]
     assert body["data"]["dxy"]["series_id"] == "DTWEXBGS"
 

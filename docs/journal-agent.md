@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 10:05 UTC — pilote local (Opus) : 10b-1, l'élan 3 mois contre 12 mois servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:37 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : alternance impossible, première ligne back prise.
+- **Fait** : `momentum_3m_vs_12m` sur l'emploi et la production (groupe `cycle`) et les ventes (tableau de bord) ; calcul pur sur `history_12mo`, aucun appel FRED neuf ; mois manquant → `null` nommé. 9 tests neufs, 504 tests macro/MCP verts en local.
+- **Recalculé sur le payload servi ce matin** : production, niveau moyen +0,80 % mais rythme 0,01 %/mois sur 3 mois contre 0,14 % sur 12 ; emploi 0,09 contre 0,05 ; ventes 0,83 contre 0,55.
+- **Prix** : tableau de bord caché passé en `v3` (aucun appel FRED) ; groupes non bumpés, l'élan y paraît en 12 h au plus.
+- **PR** : `#780`, non fusionnée : le pilote fusionne. À relire au MCP après déploiement.
+- **Suite** : F50 (l'affichage) dès que le champ est servi, sinon 24-3.
+
 ## 2026-12-01 09:30 UTC — pilote local (Sonnet) : 10b-0, la croissance en partie déjà affichée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:21 UTC. Aucune PR ouverte, aucun ticket `arbitrage`.

@@ -5,7 +5,9 @@ from datetime import date
 import pytest
 
 from app.services.macro_enrichment import (
+    MOMENTUM_SERIES,
     build_enriched_indicator,
+    build_momentum,
     find_value_at_or_before,
     parse_ecb_period,
     parse_iso_date,
@@ -113,3 +115,76 @@ def test_build_enriched_indicator_missing_reference():
 
 def test_build_enriched_indicator_empty():
     assert build_enriched_indicator([], is_rate_like=True) is None
+
+
+# --- Lot 10b-1 : l'élan 3 mois contre 12 mois -------------------------------
+
+
+def _monthly(values, start=(2025, 10)):
+    y, m = start
+    out = []
+    for v in values:
+        out.append({"date": date(y, m, 1).isoformat(), "value": v})
+        m += 1
+        if m > 12:
+            m, y = 1, y + 1
+    return out
+
+
+def test_momentum_on_a_known_series():
+    # 13 niveaux, 100 à 112 : moyenne 3 mois 111, moyenne 12 mois 106,5.
+    out = build_momentum(_monthly([100.0 + k for k in range(13)]), "INDPRO")
+    assert out["unavailable_reason"] is None
+    assert out["window_start"] == "2025-10-01"
+    assert out["window_end"] == "2026-10-01"
+    assert out["level_avg_3m"] == pytest.approx(111.0)
+    assert out["level_avg_12m"] == pytest.approx(106.5)
+    assert out["level_avg_gap_pct"] == pytest.approx((111.0 / 106.5 - 1) * 100)
+    monthly = [(101.0 + k) / (100.0 + k) - 1 for k in range(12)]
+    assert out["monthly_change_avg_3m_pct"] == pytest.approx(100 * sum(monthly[-3:]) / 3)
+    assert out["monthly_change_avg_12m_pct"] == pytest.approx(100 * sum(monthly) / 12)
+    assert "note" not in out
+
+
+def test_momentum_reads_only_the_last_13_months():
+    # Un 14e point plus ancien ne change rien : la fenêtre est les 13 derniers.
+    longer = _monthly([50.0] + [100.0 + k for k in range(13)], start=(2025, 9))
+    assert build_momentum(longer, "INDPRO") == build_momentum(
+        _monthly([100.0 + k for k in range(13)]), "INDPRO"
+    )
+
+
+def test_momentum_with_a_missing_month_is_null_with_its_reason():
+    # Octobre 2025 absent du CPI (10c-0) : une moyenne sur une fenêtre trouée
+    # mélangerait des mois non consécutifs. Rien n'est servi, la raison l'est.
+    # Par le vrai chemin : `history_12mo` coupe à un an, le trou y laisse 12
+    # points, qu'il ne faut pas nommer « moins de 13 mois ».
+    raw = _monthly([100.0 + k for k in range(14)], start=(2025, 9))
+    del raw[2]
+    indicator = build_enriched_indicator(
+        [(date.fromisoformat(p["date"]), p["value"]) for p in raw], is_rate_like=False
+    )
+    assert len(indicator["history_12mo"]) == 12
+    out = build_momentum(indicator["history_12mo"], "PAYEMS")
+    assert out["unavailable_reason"] == "month_missing_in_window"
+    for key in (
+        "level_avg_3m", "level_avg_12m", "level_avg_gap_pct",
+        "monthly_change_avg_3m_pct", "monthly_change_avg_12m_pct",
+    ):
+        assert out[key] is None
+
+
+def test_momentum_with_fewer_than_13_months_is_null():
+    out = build_momentum(_monthly([100.0 + k for k in range(12)]), "PAYEMS")
+    assert out["unavailable_reason"] == "fewer_than_13_months"
+    assert out["level_avg_3m"] is None
+
+
+def test_momentum_on_retail_sales_says_current_dollars():
+    out = build_momentum(_monthly([100.0 + k for k in range(13)]), "RSAFS")
+    assert "dollars courants" in out["note"]
+    assert "92,86 %" in out["note"]
+
+
+def test_momentum_is_reserved_to_the_three_measured_series():
+    assert MOMENTUM_SERIES == frozenset({"PAYEMS", "INDPRO", "RSAFS"})

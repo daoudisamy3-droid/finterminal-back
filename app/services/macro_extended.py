@@ -44,7 +44,9 @@ from datetime import date, timedelta
 from typing import Any, Iterable
 
 from app.services.macro_enrichment import (
+    MOMENTUM_SERIES,
     build_enriched_indicator,
+    build_momentum,
     find_value_at_or_before,
     shift_months,
 )
@@ -322,6 +324,10 @@ def build_group_indicator(
             {"date": d.isoformat(), "value": v}
             for d, v in sample_weekly_last(sorted(recent))
         ]
+    if spec.series_id in MOMENTUM_SERIES:
+        indicator["momentum_3m_vs_12m"] = build_momentum(
+            indicator["history_12mo"], spec.series_id
+        )
     indicator["series_id"] = spec.series_id
     indicator["unit"] = spec.unit
     indicator["frequency"] = spec.frequency

@@ -209,7 +209,10 @@ def test_group_ttl_is_the_fastest_member():
 
 
 def test_the_historical_dashboard_still_reads_only_its_14_series():
-    """Le registre grossit, le payload historique non : pas de bump."""
+    """Le registre grossit, le payload historique non : pas de bump pour ça.
+
+    `v3` vient d'ailleurs : `retail_sales` gagne `momentum_3m_vs_12m` (10b-1).
+    """
     replay = FredReplay()
     client = make_client(replay)
     # Les 14 séries historiques ne sont pas toutes dans la fixture : peu
@@ -217,7 +220,7 @@ def test_the_historical_dashboard_still_reads_only_its_14_series():
     data = run(client.get_macro_dashboard())
     assert set(data) == {k.lower() for k in FredClient.CORE_SERIES}
     assert len(replay.requests) == 14
-    assert fred_module.DASHBOARD_CACHE_VERSION == "v2"
+    assert fred_module.DASHBOARD_CACHE_VERSION == "v3"
 
 
 # --- Groupes --------------------------------------------------------------------
@@ -230,6 +233,23 @@ def test_every_group_is_served_ok_from_the_real_fixtures():
         payload = run(client.get_extended_group(group))
         assert payload["status"] == "ok", (group, [k for k, v in payload["indicators"].items() if v is None])
         assert payload["label"] == mx.GROUP_LABELS[group]
+
+
+def test_cycle_serves_the_momentum_of_payrolls_and_production_only():
+    """10b-1 : l'élan se calcule sur le `history_12mo` servi, rien d'autre."""
+    client = make_client(FredReplay())
+    ind = run(client.get_extended_group("cycle"))["indicators"]
+    payrolls = ind["nonfarm_payrolls"]["momentum_3m_vs_12m"]
+    assert payrolls["unavailable_reason"] is None
+    assert payrolls["window_end"] == ind["nonfarm_payrolls"]["date"]
+    levels = [p["value"] for p in ind["nonfarm_payrolls"]["history_12mo"]]
+    assert len(levels) == 13
+    assert payrolls["level_avg_3m"] == pytest.approx(sum(levels[-3:]) / 3)
+    assert payrolls["level_avg_12m"] == pytest.approx(sum(levels[-12:]) / 12)
+    assert ind["industrial_production"]["momentum_3m_vs_12m"]["unavailable_reason"] is None
+    # Une série mensuelle hors des trois mesurées ne le porte pas.
+    assert "momentum_3m_vs_12m" not in ind["job_openings"]
+    assert "momentum_3m_vs_12m" not in ind["sahm_rule"]
 
 
 def test_a_cold_full_load_costs_66_calls_and_a_warm_one_none():

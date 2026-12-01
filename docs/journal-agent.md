@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 14:40 UTC — pilote local (Sonnet) : D84, un dividende en attente n'est plus « rien à toucher »
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:21 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.
+- **Fait** : `#789`, non fusionnée (le pilote fusionne) : état `pending_detachment`, `dividends_native` null au lieu de 0.0, `/summary` v14. Test d'abord. Aucun seuil changé.
+- **Prix** : le « P&L total € » de la ligne affiche « — » tant que rien n'est saisi, comme pour un oubli.
+- **Non observé** : aucune ligne du portefeuille n'est dans ce cas aujourd'hui.
+- **Relu au MCP** (14:22 UTC, déploiement de `#788` encore en cours) : `pending` disait encore « PAS un manque » ; à relire. `missing` = RIO et EOG.
+- **Suite** : plus aucune ligne `PRÊT` : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-01 14:25 UTC — pilote local (Sonnet) : D83, « en attente » ne dit plus « pas un manque »
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:05 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#196` fusionnée à 14:00 UTC : F51 passée à `LIVRÉ`.

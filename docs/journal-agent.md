@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 02:50 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, le lot 10b posé à Daoudi (`#771`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:47 UTC. Aucune PR ouverte (back, front), `#761` sans réponse.
+- **Relu** : toutes les lignes non livrées ; aucune ne se débloque cette nuit. `health` : `fails_to_deliver`, `proxy_contests`, `foreign_reports` toujours en `no_rows`.
+- **10b** : sa raison datait du 09/11. Le vrai obstacle est la règle « pas de prévisions » (`#309`, `#313`, `#316`), jamais posée pour lui : ticket `#771`, sans réponse rien n'est codé.
+- **Faisable sans Daoudi, en journée** : D54-1 demande une séance XETRA ouverte (jour ouvré, 09:00-17:30 Paris) ; un réveil lancé à ces heures peut la prendre.
+- **Suite** : réponses `#761` / `#771`, services cron à créer, ou D54-1 en journée.
+
 ## 2026-12-01 02:40 UTC — pilote local (Sonnet) : R35-2 était déjà livrée (`front#193`), la file est vide
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:35 UTC. Aucune PR ouverte (back, front), `#761` sans réponse.

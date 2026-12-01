@@ -501,7 +501,7 @@ def test_the_shape_version_moved_because_the_shape_did():
     # c'est le propos du bump : deux formes différentes ne portent pas le même
     # numéro. Le test suit, il ne fige pas — v13 depuis que `cash_diagnostics`
     # porte les jambes de change (D65-2a).
-    assert _summary()["shape_version"] == "v13"
+    assert _summary()["shape_version"] == "v14"
 
 
 def test_the_sector_exposure_rides_the_same_payload_as_the_two_others():

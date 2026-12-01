@@ -145,7 +145,10 @@ logger = logging.getLogger(__name__)
 # `cash_eur` et `computed_eur` gardent leur règle et leur valeur tant qu'aucune
 # ligne n'est requalifiée, et la gardent APRÈS (mesuré au millième sur la paire
 # du 3 mars, `docs/phase0/type-change.md` §3). Bump documentaire.
-SUMMARY_SHAPE_VERSION = "v13"
+# v14 : `dividends_status` gagne `pending_detachment` (D84), où `dividends_native`
+# et le total de la ligne valent `null` au lieu de 0.0. Changement de contrat,
+# bump documentaire comme les précédents.
+SUMMARY_SHAPE_VERSION = "v14"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -1537,7 +1540,7 @@ class PortfolioService:
                     "dividends_native": dividends_native,
                     # `null` seul est muet : le lecteur ne sait pas s'il doit
                     # saisir un dividende oublié, ou si l'émetteur n'en verse
-                    # simplement pas. Le statut nomme lequel des quatre cas
+                    # simplement pas. Le statut nomme lequel des cas
                     # c'est, et le bloc de rapprochement le documente.
                     "dividends_status": dividends_status,
                     "dividends_reconciliation": reconciliation or None,

@@ -34,6 +34,7 @@ from app.services.dividend_reconciliation import (
     PAID_WITHIN_DAYS,
     PAYMENT_WINDOW_DAYS,
     STATUS_NONE_DETACHED,
+    STATUS_PENDING,
     STATUS_RECORDED,
     STATUS_UNKNOWN,
     STATUS_UNRECORDED,
@@ -292,6 +293,35 @@ def test_a_recent_detachment_is_pending_rather_than_missing():
     ] == "missing"
 
 
+def test_a_line_with_only_a_pending_detachment_serves_neither_zero_nor_none_detached():
+    """D84 : détenue, détachement de moins de 60 jours, aucune saisie.
+
+    Elle sortait `none_detached` et 0.0, dont la définition servie dit « aucun
+    détachement » : faux. Le montant touché est inconnu, donc `null`.
+    """
+    txs = [
+        {
+            "id": 1, "date": "2026-01-05", "transaction_type": "BUY",
+            "ticker": "X", "quantity": 10.0, "unit_price": 100.0,
+            "currency": "USD", "fees": 0.0, "fx_rate_to_eur": 0.9,
+        },
+    ]
+    rec = reconcile_ticker(txs, [(date(2026, 5, 1), 0.5)], as_of=date(2026, 6, 1))
+    assert rec["status"] == STATUS_PENDING
+    assert rec["dividends_native"] is None
+    assert rec["pending_count"] == 1
+    assert rec["missing_count"] == 0
+
+    # Un manque échu passe devant l'attente.
+    both = reconcile_ticker(
+        txs,
+        [(date(2026, 2, 1), 0.5), (date(2026, 5, 1), 0.5)],
+        as_of=date(2026, 6, 1),
+    )
+    assert both["status"] == STATUS_UNRECORDED
+    assert both["dividends_native"] is None
+
+
 def test_a_payment_is_consumed_once_and_never_matches_two_detachments():
     """Deux détachements, un seul paiement : le second ne se rapproche pas.
 
@@ -502,7 +532,7 @@ def test_every_real_line_serves_a_number_and_none_serves_null_today():
     assert all(line["dividends_native"] is not None for line in lines)
 
 
-def test_the_four_states_are_enumerated_in_the_payload_not_inferred():
+def test_the_five_states_are_enumerated_in_the_payload_not_inferred():
     """Les états sont SERVIS, pas déduits de `null` / `0.0`.
 
     Un consommateur qui inférerait l'état depuis la valeur referait le
@@ -519,9 +549,12 @@ def test_the_four_states_are_enumerated_in_the_payload_not_inferred():
         "recorded",
         "none_detached",
         "unrecorded_detachment",
+        # D84 : cinquième état, un détachement encore en attente sans saisie.
+        "pending_detachment",
         "unknown",
     }
     assert set(enumeration) == set(DIVIDENDS_STATUS_VALUES)
+    assert "null" in enumeration["pending_detachment"]
     # Chaque état porte sa définition, et elle dit ce que vaut le champ.
     assert "0.0" in enumeration["none_detached"]
     assert "null" in enumeration["unrecorded_detachment"]

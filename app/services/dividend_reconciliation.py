@@ -18,13 +18,14 @@ connu, on sait souvent : TMDX n'a détaché **aucun** dividende depuis son achat
 et `0` est alors un **fait mesuré**, pas une ignorance. Servir `null` là serait
 la même faute, dans l'autre sens.
 
-D'où trois états, et non deux :
+D'où des états nommés, et non un chiffre seul :
 
 | `dividends_status` | `dividends_native` | ce que ça dit |
 |---|---|---|
 | `recorded` | le montant saisi | au moins une transaction `DIVIDEND` existe |
 | `none_detached` | `0.0` | le calendrier prouve qu'il n'y avait rien à toucher |
 | `unrecorded_detachment` | `null` | un dividende est tombé sur une position détenue, rien n'est saisi |
+| `pending_detachment` | `null` | détaché, rien de saisi, la fenêtre court encore |
 | `unknown` | `null` | le calendrier n'a pas répondu : ni fait, ni absence de fait |
 
 ## Quatre pièges, tous mesurés sur le portefeuille réel
@@ -113,6 +114,8 @@ STATUS_RECORDED = "recorded"
 STATUS_NONE_DETACHED = "none_detached"
 STATUS_UNRECORDED = "unrecorded_detachment"
 STATUS_UNKNOWN = "unknown"
+# D84 : sans cet état, la ligne sortait `none_detached` et 0.0.
+STATUS_PENDING = "pending_detachment"
 
 DETACHMENT_MATCHED = "matched"
 DETACHMENT_MISSING = "missing"
@@ -122,7 +125,7 @@ DETACHMENT_MISSING = "missing"
 # servi à côté pour qu'elle soit actionnable.
 DETACHMENT_PENDING = "pending"
 
-# Les quatre états de `dividends_native`, ÉNUMÉRÉS et non déduits. Servis dans
+# Les états de `dividends_native`, ÉNUMÉRÉS et non déduits. Servis dans
 # le payload : un consommateur qui devrait inférer l'état depuis la valeur
 # (`null` ? `0.0` ?) referait exactement le raisonnement que ce chantier
 # supprime — et le referait faux, puisque `null` couvre DEUX cas très
@@ -143,6 +146,12 @@ DIVIDENDS_STATUS_VALUES: dict[str, str] = {
         "transaction ne lui répond, au-delà de la fenêtre de règlement. "
         "`dividends_native` vaut null : le montant touché est inconnu, il "
         "n'est pas nul."
+    ),
+    STATUS_PENDING: (
+        "Un dividende a été détaché sur une position détenue, aucune "
+        "transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de "
+        "rapprochement (`payment_window_days`) court encore. "
+        "`dividends_native` vaut null : rien ne dit s'il a été touché."
     ),
     STATUS_UNKNOWN: (
         "Le calendrier de détachements n'a pas répondu. `dividends_native` "
@@ -437,8 +446,11 @@ def reconcile_ticker(
         status = STATUS_RECORDED
     elif any(row["status"] == DETACHMENT_MISSING for row in rows):
         status = STATUS_UNRECORDED
+    elif rows:
+        # Sans saisie ni manque échu, une ligne restante est forcément `pending`.
+        status = STATUS_PENDING
     else:
-        # Aucune transaction saisie ET aucun détachement échu non rapproché :
+        # Aucune transaction saisie ET aucun détachement sur la détention :
         # zéro est un FAIT, mesuré contre le calendrier de l'émetteur.
         status = STATUS_NONE_DETACHED
 

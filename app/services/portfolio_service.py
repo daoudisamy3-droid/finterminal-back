@@ -183,7 +183,9 @@ _PRICING: dict[str, Any] = {
 
 
 async def load_split_map(
-    yfinance: YFinanceService, tickers: Iterable[str]
+    yfinance: YFinanceService,
+    tickers: Iterable[str],
+    failed: set[str] | None = None,
 ) -> SplitMap:
     """Plan de splits par ticker PORTEFEUILLE, pour `compute_positions`.
 
@@ -200,7 +202,8 @@ async def load_split_map(
     Ne lève jamais. Une source muette rend une liste vide, donc un facteur de
     1,0, donc le comportement d'avant la correction — jamais une valorisation
     refusée. Un plan absent dégrade vers l'ancien défaut ; une exception
-    emporterait toute la page.
+    emporterait toute la page. `failed`, quand il est fourni, reçoit les tickers
+    dont la source a levé, pour qui doit le dire.
     """
     ordered = sorted(set(tickers))
     if not ordered:
@@ -224,11 +227,15 @@ async def load_split_map(
             "base d'origine",
             e,
         )
+        if failed is not None:
+            failed.update(ordered)
         return {}
 
     plan: SplitMap = {}
     for ticker, result in zip(ordered, raw):
         if isinstance(result, BaseException):
+            if failed is not None:
+                failed.add(ticker)
             logger.warning(
                 "Splits indisponibles pour %s : %s — quantités laissées dans "
                 "leur base d'origine",

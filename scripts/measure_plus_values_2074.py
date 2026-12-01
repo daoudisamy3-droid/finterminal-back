@@ -46,8 +46,9 @@ import sys
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping
+from typing import Any, Callable, Mapping
 
+from app.services.capital_gains import D, cessions_2074
 from scripts.measure_contrat_transactions import EXPECTED_ROWS, SERVED
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,84 +68,31 @@ CENT = Decimal("0.01")
 UNIT = Decimal("0.0001")
 
 
-class SaleWithoutStock(ValueError):
-    """Une vente porte sur plus de titres que la série n'en détient."""
-
-
-def D(value: Any) -> Decimal:
-    """Un nombre servi en JSON vers `Decimal`, par son écriture décimale."""
-    return value if isinstance(value, Decimal) else Decimal(str(value))
-
-
-def cessions_2074(
-    operations: Iterable[Mapping[str, Any]],
-    rate_to_eur: Callable[[Mapping[str, Any]], Decimal],
-) -> list[dict[str, Any]]:
-    """Les lignes 512 à 524 du cadre 510 de la 2074, une par vente.
-
-    `operations` : achats et ventes (`transaction_type` BUY / SELL), avec
-    `date`, `isin`, `quantity`, `unit_price`, `fees` en devise de l'opération.
-    `rate_to_eur(op)` : le change de CETTE opération (1 pour l'euro).
-
-    La série est l'ISIN (« titres de même nature »). Montants non arrondis ;
-    l'arrondi est celui de l'affichage.
-    """
-    series: dict[str, dict[str, Decimal]] = defaultdict(
-        lambda: {"qty": Decimal(0), "cost": Decimal(0), "fees": Decimal(0)}
-    )
-    out = []
-    for op in sorted(operations, key=lambda o: (o["date"], 0 if o["transaction_type"] == "BUY" else 1)):
-        kind = op["transaction_type"]
-        if kind not in ("BUY", "SELL"):
-            continue
-        s = series[op["isin"]]
-        q, price, fees = D(op["quantity"]), D(op["unit_price"]), D(op["fees"])
-        rate = rate_to_eur(op)
-        if kind == "BUY":
-            s["qty"] += q
-            s["cost"] += q * price * rate
-            s["fees"] += fees * rate
-            continue
-        if q > s["qty"]:
-            raise SaleWithoutStock(f"{op['isin']} {op['date']} : {q} vendus, {s['qty']} détenus")
-        pmp = s["cost"] / s["qty"]
-        fees_per_share = s["fees"] / s["qty"]
-        l514 = price * rate
-        l516 = l514 * q
-        l517 = fees * rate
-        l518 = l516 - l517
-        l521 = pmp * q
-        l522 = fees_per_share * q
-        l523 = l521 + l522
-        # § 50 : le PMP des titres restants est inchangé par la vente.
-        s["qty"] -= q
-        s["cost"] -= l521
-        s["fees"] -= l522
-        out.append(
-            {
-                "isin": op["isin"],
-                "l512_date": op["date"],
-                "l514_unit_sale_price": l514,
-                "l515_quantity": q,
-                "l516_gross_sale": l516,
-                "l517_sale_fees": l517,
-                "l518_net_sale": l518,
-                "l520_pmp": pmp,
-                "l521_acquisition_price": l521,
-                "l522_acquisition_fees": l522,
-                "l523_cost": l523,
-                "l524_result": l518 - l523,
-                "rate_to_eur": rate,
-            }
-        )
-    return out
+# Les colonnes du gel de la Phase 0 ; le calcul vit dans
+# `app/services/capital_gains.py` depuis 29-1.
+KEYS = (
+    "isin",
+    "l512_date",
+    "l514_unit_sale_price",
+    "l515_quantity",
+    "l516_gross_sale",
+    "l517_sale_fees",
+    "l518_net_sale",
+    "l520_pmp",
+    "l521_acquisition_price",
+    "l522_acquisition_fees",
+    "l523_cost",
+    "l524_result",
+    "rate_to_eur",
+)
 
 
 def display(row: Mapping[str, Any]) -> dict[str, Any]:
     """Une ligne de `cessions_2074` en nombres affichables (centimes, 4 décimales pour l'unitaire)."""
     unit = {"l514_unit_sale_price", "l520_pmp", "l515_quantity", "rate_to_eur"}
     out = {}
-    for k, v in row.items():
+    for k in KEYS:
+        v = row[k]
         if isinstance(v, Decimal):
             out[k] = float(v.quantize(Decimal("0.00000001") if k in ("l515_quantity", "rate_to_eur") else UNIT if k in unit else CENT))
         else:

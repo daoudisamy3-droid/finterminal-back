@@ -96,8 +96,11 @@ def test_the_series_is_the_isin_not_the_ticker():
 
 
 def test_a_sale_beyond_the_stock_is_refused():
-    with pytest.raises(m.SaleWithoutStock):
-        m.cessions_2074([_op("1", "BUY", 1, 10), _op("2", "SELL", 2, 10)], m.stored_rate)
+    (row,) = m.cessions_2074(
+        [_op("1", "BUY", 1, 10), _op("2", "SELL", 2, 10)], m.stored_rate
+    )
+    assert row["unavailable_reason"] == "sale_exceeds_stock"
+    assert row["l524_result"] is None
 
 
 def test_deposited_sources_are_unchanged():

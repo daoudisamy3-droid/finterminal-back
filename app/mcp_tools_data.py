@@ -1072,6 +1072,29 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dividends/by-country")
 
     @server.tool()
+    async def portfolio_capital_gains() -> dict[str, Any]:
+        """Plus-values RÉALISÉES au format de la 2074 (France), une ligne par vente.
+
+        Objet métier nu. LECTURE SEULE. Reproduit les lignes 512 à 524 du cadre
+        510 : AUCUN impôt dû n'est calculé, ne pas en calculer un. Pas un
+        conseil fiscal.
+
+        Prix moyen pondéré par ISIN (jamais premier entré, premier sorti),
+        `l520_pmp_eur` HORS frais d'achat (ils sont en `l522_*`), chaque montant
+        au fixing BCE du jour de SON opération. `l524_result_eur` = résultat de
+        la vente, négatif = perte. `year` : année de la date d'ordre.
+
+        Ce n'est PAS le `realized_pnl_eur` de `portfolio_summary`, qui peut même
+        avoir le signe opposé : voir `realized_pnl_note`, et ne pas les mêler.
+
+        Une valeur null a sa raison dans `unavailable_reason` : ne pas la
+        remplacer, et ne pas additionner un total d'année qui en contient une
+        sans le dire. `to_verify` (réponse et lignes) : points qu'aucune source
+        ne tranche, à dire tels quels. 200 toujours, y compris sans aucune vente.
+        """
+        return await relay_get("/api/v1/portfolio/capital-gains")
+
+    @server.tool()
     async def watchlist_calendar() -> dict[str, Any]:
         """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
 

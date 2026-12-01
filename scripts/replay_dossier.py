@@ -47,7 +47,10 @@ SHOWN = 20  # différences listées par appel dans le texte ; le JSON les porte 
 
 # Masqués par NOM de clé, à toute profondeur : les trois que le lot nomme
 # (cours, `as_of`, `fetched_at`) et ce que la mesure y a ajouté.
-VOLATILE_KEYS = frozenset({"as_of", "fetched_at", "price", "priced_at"})
+VOLATILE_KEYS = frozenset({
+    "as_of", "fetched_at", "price",  # le texte du lot
+    "timestamp", "cached", "computed_at", "age_days", "price_time",  # heure et état de la lecture
+})
 
 
 def differences(before: Any, after: Any, mask: Iterable[str] = VOLATILE_KEYS) -> tuple[list[dict[str, Any]], int]:

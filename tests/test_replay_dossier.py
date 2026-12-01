@@ -44,8 +44,8 @@ def test_meme_corps_meme_empreinte(tmp_path):
 def test_seuls_des_champs_volatils_changent(tmp_path):
     row = _one(
         tmp_path,
-        _envelope({"data": [{"price": 40.1, "priced_at": "06:00", "name": "Novo"}], "fetched_at": "a"}),
-        _envelope({"data": [{"price": 41.0, "priced_at": "07:00", "name": "Novo"}], "fetched_at": "b"}),
+        _envelope({"data": [{"price": 40.1, "computed_at": "06:00", "name": "Novo"}], "fetched_at": "a"}),
+        _envelope({"data": [{"price": 41.0, "computed_at": "07:00", "name": "Novo"}], "fetched_at": "b"}),
     )
     assert row["status"] == "volatil_seul"
     assert row["moved"] == []

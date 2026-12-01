@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T14:40:00Z",
-      "reveil_precedent": "D84 : un dividende en attente sans saisie n'est plus compté « rien à toucher »",
-      "reveil_prochain": "compléter la file depuis « Reste à faire »",
+      "mis_a_jour": "2026-12-01T14:50:00Z",
+      "reveil_precedent": "File complétée : F52 à F54, ta déclaration d'impôts à l'écran",
+      "reveil_prochain": "F52, les plus-values à l'écran",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 387 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 419 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 422 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -537,9 +537,13 @@
     { "ref": "D82", "type": "dette", "titre": "Rendement du dividende : la source sert 0 là où le dépôt promet null", "etat": "LIVRÉ", "pr": "#784", "note": "22 titres : 9 à 0 sans aucun versement sur douze mois, 13 payeurs sur 13 servis. Le 0 reste servi, notice corrigée." },
     { "ref": "F51", "type": "lot", "titre": "Front : dire les dividendes versés mais pas saisis", "etat": "LIVRÉ", "pr": "front#196", "note": "Les dividendes versés mais pas saisis s'affichent sous « Dividendes perçus ». Fusionnée le 01/12 à 14:00 UTC." },
     { "ref": "D83", "type": "dette", "titre": "Dividende non saisi : deux réponses se contredisent", "etat": "LIVRÉ", "pr": "#788", "note": "La réponse « en attente » ne dit plus « pas un manque » et renvoie à la liste des oublis. Aucun seuil changé." },
-    { "ref": "D84", "type": "dette", "titre": "Dividende en attente sur une ligne sans saisie : affiché comme « rien à toucher »", "etat": "LIVRÉ", "pr": "#789", "note": "Le serveur répond « inconnu » au lieu de 0 tant que le dividende n'est pas saisi. Aucun seuil changé." }
+    { "ref": "D84", "type": "dette", "titre": "Dividende en attente sur une ligne sans saisie : affiché comme « rien à toucher »", "etat": "LIVRÉ", "pr": "#789", "note": "Le serveur répond « inconnu » au lieu de 0 tant que le dividende n'est pas saisi. Aucun seuil changé." },
+    { "ref": "F52", "type": "lot", "titre": "Front : tes plus-values au format de la déclaration", "etat": "PRÊT", "pr": "—", "note": "Le calcul tourne (29-1) mais aucun écran ne le montre." },
+    { "ref": "F53", "type": "lot", "titre": "Front : tes dividendes par pays pour la déclaration", "etat": "PRÊT", "pr": "—", "note": "Le calcul tourne (28-1) mais aucun écran ne le montre." },
+    { "ref": "F54", "type": "lot", "titre": "Front : la fiche fiscale de ton compte et ses échéances", "etat": "PRÊT", "pr": "—", "note": "La fiche tourne (27-1) mais aucun écran ne la montre." }
   ],
   "journal": [
+    { "date": "2026-12-01 14:50", "etape": "Compléter la file", "resultat": "Trois écrans ajoutés : tes plus-values, tes dividendes par pays et la fiche fiscale du compte, déjà calculés mais invisibles.", "suite": "F52" },
     { "date": "2026-12-01 14:40", "etape": "D84, le dividende en attente sans saisie", "resultat": "Il n'est plus compté « rien à toucher, 0 » : la ligne affiche « — » jusqu'à la saisie. Aucun chiffre ne bouge aujourd'hui.", "suite": "Compléter la file : plus aucune ligne prête" },
     { "date": "2026-12-01 14:25", "etape": "D83, le dividende « en attente »", "resultat": "Les deux réponses du serveur sur EOG (46 jours) ne se contredisent plus. F51 est livrée (front#196). Un défaut voisin noté : D84.", "suite": "D84" },
     { "date": "2026-12-01 13:25", "etape": "File complétée : F51 et D83, les dividendes non saisis", "resultat": "Deux dividendes versés mais pas saisis (RIO 1,14 $, EOG 0,39 $ bruts) ne se voient sur aucun écran. Aucun code.", "suite": "F51 (l'affichage), puis D83" },

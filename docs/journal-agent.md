@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 14:50 UTC — pilote local (Sonnet) : file complétée, F52 à F54 (déclaration d'impôts à l'écran)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:44 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Mesuré** (14:45 UTC, MCP) : les routes des lots 27-1, 28-1, 29-1 servent des données réelles (4 ventes, 4 dividendes, fiche et échéancier) ; le front (`23ee352`) les écarte faute de ligne d'écran. F52, F53, F54 ajoutées en `PRÊT`. Aucun code.
+- **Relu au MCP** : `#789` (D84) en ligne, `/summary` v14. `exclusions` en échec le 28/11 : connu (`#622`).
+- **Suite** : F52 (le panneau « Fiscalité » et les plus-values), puis F53, F54.
+
 ## 2026-12-01 14:40 UTC — pilote local (Sonnet) : D84, un dividende en attente n'est plus « rien à toucher »
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:21 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.

@@ -6,6 +6,7 @@
 - **Livré** : `scripts.verify_report_figures` (rappelé / sans preuve / calcul nommé / écart), rien dans `app/`.
 - **Défaut trouvé** dans la sonde : « 3,75-4 % » lu « 3 », « 55-60 $ » non lu. Corrigé ; rejouée avant/après, aucune décision de 25-0 ne bouge.
 - **Essai réel** (2 `ticker_quote`) : 9 chiffres, le seul écart est celui inventé exprès.
+- **Poste** : suite hors réseau en 24 min, 7 713 réussis, 2 échecs dans `tests/test_governance.py` (aussi seuls ; fichiers non touchés, CI verte sur `#763`), cause non cherchée.
 - **Suite** : 25-2 ; 24-2 attend `#761`.
 
 ## 2026-12-01 00:55 UTC — pilote local (Opus) : lot 25-0, vérifier les chiffres, la mesure (`#762`)

@@ -27,9 +27,11 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from app.mcp_server import build_server
 from app.services.dividend_reconciliation import (
     DETACHMENT_STATUS_VALUES,
     DIVIDENDS_STATUS_VALUES,
+    PAID_WITHIN_DAYS,
     PAYMENT_WINDOW_DAYS,
     STATUS_NONE_DETACHED,
     STATUS_RECORDED,
@@ -542,7 +544,14 @@ def test_the_three_detachment_states_are_enumerated_too():
     enumeration = reconciliation["detachment_status_values"]
     assert set(enumeration) == {"matched", "pending", "missing"}
     assert set(enumeration) == set(DETACHMENT_STATUS_VALUES)
-    assert "PAS un manque" in enumeration["pending"]
+    # D83 : la définition affirmait « Ce n'est PAS un manque » alors que
+    # `portfolio_missing_dividends` rendait la même ligne `missing` (EOG, 46 j).
+    # `pending` dit sa fenêtre et renvoie à qui juge l'oubli, il ne le juge pas.
+    pending = enumeration["pending"]
+    assert "PAS un manque" not in pending
+    assert "fenêtre de rapprochement" in pending
+    assert "portfolio_missing_dividends" in pending
+    assert f"{PAID_WITHIN_DAYS} jours" in pending
 
     served = {
         row["status"]
@@ -551,6 +560,18 @@ def test_the_three_detachment_states_are_enumerated_too():
         for row in (line["dividends_reconciliation"]["detachments"] or [])
     }
     assert served <= set(enumeration)
+
+
+def test_the_mcp_summary_says_pending_does_not_clear_a_dividend():
+    """D83 : un client MCP lit la description avant le payload."""
+    server = build_server()
+    tools = {t.name: t.description for t in asyncio.run(server.list_tools())}
+    description = " ".join(tools["portfolio_summary"].split())
+
+    assert "`pending`" in description
+    assert f"{PAYMENT_WINDOW_DAYS} jours" in description
+    assert "portfolio_missing_dividends" in description
+    assert f"{PAID_WITHIN_DAYS} jours" in description
 
 
 def test_RIO_ex_2026_08_14_is_pending_with_1_1430_dollars_due():

@@ -74,10 +74,11 @@ post-split × 1 $/action, et le montant dû est le même.
 ## Le prix de l'honnêteté : « non échu » dure 60 jours
 
 Un détachement de moins de 60 jours sans transaction correspondante est
-`pending`, pas `missing`. C'est délibéré et ça coûte : un dividende réellement
-oublié reste invisible pendant deux mois. L'alternative — crier « manquant »
+`pending`, pas `missing`. C'est délibéré et ça coûte : ce rapprochement ne
+nomme un oubli réel qu'au bout de deux mois. L'alternative — crier « manquant »
 au bout d'une semaine — produirait une alerte fausse sur chaque dividende en
 cours de règlement, et une alerte qui crie faux n'est plus lue.
+`unrecorded_payments` (lot 26-3) répond plus tôt, à `PAID_WITHIN_DAYS`.
 """
 
 from __future__ import annotations
@@ -95,6 +96,12 @@ logger = logging.getLogger(__name__)
 # sous la cadence trimestrielle (~92 j) qui ferait rapprocher un paiement du
 # détachement SUIVANT.
 PAYMENT_WINDOW_DAYS = 60
+
+# Lot 26-3 : plus long délai de versement observé sur les quatre dividendes reçus
+# (5, 15, 17, 41 j — `docs/phase0/saisie-fraicheur.md` §1). Au-delà, le versement
+# est tenu pour fait. Plus court que `PAYMENT_WINDOW_DAYS`, qui reste la fenêtre
+# de RAPPROCHEMENT : une saisie datée à +45 j répond encore à son détachement.
+PAID_WITHIN_DAYS = 41
 
 # Une position est « détenue » au sens du dividende si sa quantité la veille du
 # détachement dépasse ce seuil. Le portefeuille porte des fractions à huit
@@ -150,23 +157,20 @@ DETACHMENT_STATUS_VALUES: dict[str, str] = {
         "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la "
         "fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut."
     ),
+    # D83 : « Ce n'est PAS un manque » contredisait `portfolio_missing_dividends`
+    # entre le 42e et le 60e jour (EOG, 46 j). Ce statut ne juge pas l'oubli.
     DETACHMENT_PENDING: (
-        "Détaché il y a moins de `payment_window_days` et pas encore rapproché. "
-        "Ce n'est PAS un manque : le pire décalage réel mesuré est de 41 jours. "
-        "`gross_due_native` dit combien est attendu."
+        "Pas encore rapproché, et la fenêtre de rapprochement "
+        "(`payment_window_days`) court encore. Ne dit pas si le versement est "
+        "en retard : `portfolio_missing_dividends` tient un dividende non saisi "
+        f"pour oublié au-delà de {PAID_WITHIN_DAYS} jours (`paid_within_days`). "
+        "`gross_due_native` dit le brut dû."
     ),
     DETACHMENT_MISSING: (
         "Détaché au-delà de la fenêtre de règlement, sur une position détenue, "
         "et toujours aucune saisie. `gross_due_native` dit combien manque."
     ),
 }
-
-
-# Lot 26-3 : plus long délai de versement observé sur les quatre dividendes reçus
-# (5, 15, 17, 41 j — `docs/phase0/saisie-fraicheur.md` §1). Au-delà, le versement
-# est tenu pour fait. Plus court que `PAYMENT_WINDOW_DAYS`, qui reste la fenêtre
-# de RAPPROCHEMENT : une saisie datée à +45 j répond encore à son détachement.
-PAID_WITHIN_DAYS = 41
 
 
 def reconcile_by_isin(

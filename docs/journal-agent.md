@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 18:08 UTC — pilote local (Sonnet) : F55 livrée, file complétée (F56, D85)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:02 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#200` fusionnée à 17:57 UTC : F55 passée à `LIVRÉ`. Aucune ligne `PRÊT`.
+- **Mesuré** (MCP, 18:02-18:04 UTC) : `ticker_ohlcv(6525.T)` sert la ligne du 01/12 sans aucun prix, et le code du front en tire « — » sur toute la performance par période (F56). `watchlist` y sert la clôture du 27/11 quand celle du 30/11 existe (D85, cause non mesurée). Aucun code.
+- **Attend Daoudi (Railway)** : toujours aucun passage pour `fails_to_deliver`, `proxy_contests`, `discovery_insiders`, `watchdog_witness`.
+- **Suite** : F56 (front). D85 se relit après 21:05 UTC.
+
 ## 2026-12-01 17:50 UTC — pilote local (Sonnet) : F55 codée, `front#200` verte, à fusionner
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:26 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. F55 était la seule ligne `PRÊT`.

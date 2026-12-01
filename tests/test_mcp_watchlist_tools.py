@@ -332,8 +332,17 @@ def test_claim_the_yield_is_already_a_percentage(descriptions):
 
 
 def test_claim_a_null_yield_is_not_a_zero(descriptions):
-    """« Un rendement `null` veut dire "cet émetteur ne distribue rien". »"""
-    assert "ne distribue rien" in descriptions["watchlist_metrics"]
+    """« la source rend `0` pour un émetteur sans versement » et « un rendement
+    `null` ne dit rien de la distribution ».
+
+    Épinglait « `null` = cet émetteur ne distribue rien » : démenti par D82-0
+    (`docs/phase0/rendement-zero.md`, 2026-12-01), la source rend désormais 0.0
+    aux non-payeurs. La garde qui reste : `null` n'est jamais écrit 0.
+    """
+    aide = " ".join(descriptions["watchlist_metrics"].split())
+    assert "ne distribue rien" not in aide
+    assert "la source rend `0` pour un émetteur sans versement" in aide
+    assert "Un rendement `null` ne dit rien de la distribution" in aide
 
     row = metrics_row("CRWD")
     assert row["dividend_yield_pct"] is None

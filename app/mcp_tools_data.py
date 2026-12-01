@@ -901,17 +901,21 @@ def register(server: FastMCP) -> None:
         `volatility_unavailable_reason`) :
 
         - `not_published` — la source a RÉPONDU, sans ce champ. Un résultat
-          négatif n'a pas de PER ; un émetteur qui ne distribue rien n'a pas
-          de rendement. Rappeler l'outil ne changera rien.
+          négatif n'a pas de PER, par exemple. Rappeler l'outil ne changera
+          rien.
         - `insufficient_history` — l'historique est trop court pour estimer un
           GARCH(1,1) : moins de 1 000 séances. Mesuré sur `TTAN`, 436. Rien ne
           changera avant des années de cotation.
         - `source_unavailable` — la source est muette. Celle-ci, et elle
           seule, peut valoir une nouvelle tentative plus tard.
 
-        AUCUNE DE CES ABSENCES N'EST UN ZÉRO. Un rendement `null` veut dire
-        « cet émetteur ne distribue rien », pas « son rendement vaut zéro pour
-        cent ». Un `0.0` servi serait une mesure.
+        AUCUNE DE CES ABSENCES N'EST UN ZÉRO. Pour le rendement, la source rend
+        `0` pour un émetteur sans versement, et ce `0` est servi tel quel :
+        mesuré le 2026-12-01, 9 titres à `0` sur 22, aucun n'avait détaché de
+        dividende sur douze mois. `0` ne veut pas dire « n'a jamais versé »
+        (`KEX` a versé en 1989) : l'historique se lit dans
+        `ticker_dividends_splits`. Un rendement `null` ne dit rien de la
+        distribution.
 
         `dividend_yield_pct` EST DÉJÀ EN POURCENTAGE : la source rend 2,77 pour
         EOG, pas 0,0277. Le multiplier par 100 afficherait 277 %.

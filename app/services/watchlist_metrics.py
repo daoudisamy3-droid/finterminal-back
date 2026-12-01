@@ -57,9 +57,11 @@ mémoire des clés mortes.
 
 ## `null` ≠ 0, dans les deux sens, sur chacune des trois
 
-- **Rendement à `null`** = l'émetteur ne verse rien, ou la source ne le dit pas.
-  Mesuré le 2026-09-13 : **5 titres sur 25** n'ont pas de `dividendYield`. Zéro
-  serait un rendement de zéro pour cent, ce qui n'est pas la même chose.
+- **Rendement à `0`** = la source rend `0.0` pour un émetteur sans versement, et
+  il passe tel quel. Mesuré le 2026-12-01 (D82-0,
+  `docs/phase0/rendement-zero.md`) : 9 titres à 0 sur 22, aucun détachement sur
+  douze mois chez ces 9. **À `null`** = la source n'a pas porté le champ (5
+  titres sur 25 le 2026-09-13) ; cela ne dit rien de la distribution.
 - **PER à `null`** = résultat négatif, ou source muette. Mesuré : 1 sur 25.
 - **Volatilité à `null`** = historique trop court. Mesuré sur `TTAN` :
   **436 séances exploitables contre 1 000 requises**. Servir un GARCH là-dessus

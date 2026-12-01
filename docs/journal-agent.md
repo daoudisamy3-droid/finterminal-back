@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 13:50 UTC — pilote local (Sonnet) : F51 codée, `front#196` à fusionner
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:22 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Fait** : `front#196` : les dividendes versés mais pas saisis sous « Dividendes perçus » (Synthèse et DCA). Fixture de la vraie route. **Ne pas la recoder.**
+- **Relu au MCP** (13:30 UTC) : `missing` = RIO (14/08, 1,14 USD brut) et EOG (16/10, 0,39 USD brut), rien en attente.
+- **Vérifié** : build 0, 103 `check:*` à 0, smoke 98/98. Rendu avec données non regardé à l'écran.
+- **Au passage** : le gel des routes du front passe à 148 ; les trois routes fiscales (27-1, 28-1, 29-1) n'ont aucune ligne d'écran dans la file, exclues avec leur motif.
+- **Suite** : après la fusion de `front#196`, passer F51 à `LIVRÉ` (PR back), puis D83.
+
 ## 2026-12-01 13:25 UTC — pilote local (Sonnet) : file complétée, F51 et D83
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:10 UTC. `#785` fusionnée, aucune PR (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

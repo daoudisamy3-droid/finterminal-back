@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 17:50 UTC — pilote local (Sonnet) : F55 codée, `front#200` verte, à fusionner
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:26 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. F55 était la seule ligne `PRÊT`.
+- **Fait** : `front#200` : un libellé pour chacun des 19 jeux de la barre d'état ; la saisie à la main dite comme telle. **Ne pas la recoder.**
+- **Relu au MCP** (`health`, 17:25 UTC) : 19 clés ; périmés : `universe`, `discovery_metrics_insiders`, `transactions_entry` (83 j pour 21).
+- **Vérifié** : build 0, 106 `check:*` à 0, smoke 0, CI verte. Infobulle native : non regardée à l'écran.
+- **Attend Daoudi (Railway)** : inchangé depuis 17:20 (aucun passage pour `fails_to_deliver`, `proxy_contests`, `discovery_insiders`).
+- **Suite** : après la fusion de `front#200`, passer F55 à `LIVRÉ` (PR back), puis compléter la file depuis « Reste à faire ».
+
 ## 2026-12-01 17:20 UTC — pilote local (Sonnet) : F54 livrée, file complétée (F55)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:11 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#199` fusionnée à 17:06 UTC : F54 passée à `LIVRÉ`. Aucune ligne `PRÊT`.

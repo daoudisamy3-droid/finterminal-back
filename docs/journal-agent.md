@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 11:42 UTC — pilote local (Sonnet) : D82, le rendement à 0 est un vrai zéro
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:17 UTC (l'entrée précédente porte des heures en avance sur l'horloge du poste). `#783` fusionnée, aucune PR ni ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.
+- **Mesuré** : 22 titres, critère écrit avant la lecture : 9 à 0 sans détachement sur douze mois, 0 contredit, 13 payeurs sur 13 servis. Le 0.0 vient de `yfinance`.
+- **Fait** : `#784`, non fusionnée (le pilote fusionne) : aide MCP et texte du module corrigés, test épinglé réécrit. Aucune valeur servie ne change.
+- **Tests** : 441 watchlist et MCP verts ; suite complète arrêtée vers 60 % à 15 min (limite de tâche de fond), la CI tranche.
+- **Suite** : plus aucune ligne `PRÊT` : compléter la file depuis « Reste à faire » (le réveil précédent n'y avait trouvé que des feuilles livrées ou bloquées).
+
 ## 2026-12-01 11:30 UTC — pilote local (Opus) : file complétée, D82
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:00 UTC (`git mktree <` un fichier écrit DANS le dépôt passe aussi). Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

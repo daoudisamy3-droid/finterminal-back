@@ -10,7 +10,7 @@ pas en peuplant une watchlist pour se relire.
 |---|---|---|---|---|
 | `EOG` | 11,47 | 2,77 | 28,33 % | les trois servies |
 | `AIXA.DE` | 72,19 | 0,40 | 55,91 % | place non US, devise EUR |
-| `CRWD` | 5 168,50 | **`null`** | 63,32 % | **aucun dividende versé** — jamais 0 |
+| `CRWD` | 5 168,50 | **`null`** | 63,32 % | champ **absent** du blob — jamais 0 |
 | `TTAN` | `null` | `null` | **`null`** | **436 séances contre 1 000** |
 | `BCTXL` | `null` | `null` | `null` | quasi aucun historique |
 | `SBBP` | `null` | `null` | `null` | source muette de bout en bout |
@@ -157,12 +157,11 @@ def test_the_dividend_yield_is_already_a_percentage():
 # ---------------------------------------------------------------------------
 
 
-def test_a_company_paying_no_dividend_serves_null_and_never_zero():
-    """CRWD ne verse aucun dividende. `null`, pas `0.0`.
+def test_a_field_the_source_does_not_carry_serves_null_and_never_zero():
+    """CRWD au 2026-09-13 : pas de `dividendYield` dans le blob. `null`, pas `0.0`.
 
-    Zéro serait « un rendement de zéro pour cent », ce qui n'est pas la même
-    chose que « cet émetteur ne distribue rien ». Et la raison distingue les
-    deux causes possibles de l'absence.
+    Le dépôt n'écrit pas le zéro à la place de la source. Et la raison distingue
+    les deux causes possibles de l'absence.
     """
     row = row_of("CRWD")
 
@@ -178,9 +177,9 @@ def test_a_company_paying_no_dividend_serves_null_and_never_zero():
 def test_a_zero_would_be_kept_as_a_measurement():
     """Le pendant : un 0 servi par la source RESTE un 0.
 
-    Aucun titre réel ne rend un rendement de 0 aujourd'hui, donc le contrôle se
-    fait sur la fonction — c'est elle qui déciderait, et `if not value` y aurait
-    transformé la mesure en absence.
+    D82-0 (`docs/phase0/rendement-zero.md`) : le 2026-12-01 la source rend 0.0
+    pour 9 titres sur 22, tous sans versement sur douze mois. `if not value` en
+    aurait fait une absence.
     """
     metrics = M.build_quote_metrics(
         {"trailingPE": 0.0, "dividendYield": 0.0, "currency": "USD"}, "yfinance"

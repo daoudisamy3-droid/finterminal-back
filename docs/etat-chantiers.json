@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T20:00:00Z",
-      "reveil_precedent": "File complétée : F58, le signe dans le tableau de performance",
-      "reveil_prochain": "F58 ; D85 après 22 h (heure de Paris)",
+      "mis_a_jour": "2026-12-01T20:35:00Z",
+      "reveil_precedent": "F58 livrée : le signe dans le tableau de performance",
+      "reveil_prochain": "D85 après 22 h (heure de Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 393 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 394 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 426 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -544,10 +544,11 @@
     { "ref": "F55", "type": "lot", "titre": "Front : des noms clairs pour chaque jeu de données dans la barre d'état", "etat": "LIVRÉ", "pr": "front#200", "note": "La barre d'état nomme en clair chacun des 19 jeux de données." },
     { "ref": "F56", "type": "lot", "titre": "Front : la performance par période ne se vide plus quand la ligne du jour n'a pas de cours", "etat": "LIVRÉ", "pr": "front#201", "note": "Sur Kokusai, le tableau de performance reste chiffré et dit la date du dernier cours connu." },
     { "ref": "F57", "type": "lot", "titre": "Front : la performance sur 1 jour doit comparer deux séances", "etat": "LIVRÉ", "pr": "front#202", "note": "La ligne « 1 jour » compare la clôture de la veille à la dernière et écrit les deux dates." },
-    { "ref": "F58", "type": "lot", "titre": "Front : une seule écriture du signe dans la colonne Variation de la performance par période", "etat": "PRÊT", "pr": "—", "note": "Le tableau écrit « +$ 3,33 » pour une hausse mais « $ -4,82 » pour une baisse : deux façons d'écrire dans la même colonne." },
+    { "ref": "F58", "type": "lot", "titre": "Front : une seule écriture du signe dans la colonne Variation de la performance par période", "etat": "LIVRÉ", "pr": "front#203", "note": "Le tableau écrit « +$ 3,33 » pour une hausse mais « $ -4,82 » pour une baisse : maintenant une seule écriture, « -$ 4,82 »." },
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "PRÊT", "pr": "—", "note": "La liste montrait le cours du 27/11 alors que celui du 30/11 existe. À relire le soir avant de conclure." }
   ],
   "journal": [
+    { "date": "2026-12-01 20:35", "etape": "F58, le signe dans le tableau de performance", "resultat": "La colonne Variation écrit maintenant hausse et baisse de la même façon, le signe avant le symbole. Elle est en ligne.", "suite": "D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 20:00", "etape": "File complétée : le signe dans le tableau de performance", "resultat": "Toutes les feuilles de « Reste à faire » sont livrées ou attendent un geste de ta part. Un défaut d'affichage relevé dans le code : hausse écrite « +$ 3,33 », baisse écrite « $ -4,82 ». Aucun code.", "suite": "F58, puis D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 19:40", "etape": "F57, la performance sur 1 jour", "resultat": "La ligne « 1 jour » compare maintenant la veille à la dernière séance, dates écrites. Elle est en ligne.", "suite": "D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 19:15", "etape": "F57, la performance sur 1 jour", "resultat": "La performance quand le cours manque (F56) est en ligne. La ligne « 1 jour » est corrigée et attend sa fusion.", "suite": "D85 après 22 h (heure de Paris)" },

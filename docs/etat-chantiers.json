@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T18:46:00Z",
-      "reveil_precedent": "F56 codée, front#201 verte, à fusionner ; F57 ajoutée (la ligne « 1 jour »)",
-      "reveil_prochain": "Passer F56 à livrée après sa fusion, puis D85 (après 22 h, heure de Paris)",
+      "mis_a_jour": "2026-12-01T19:15:00Z",
+      "reveil_precedent": "F56 en ligne ; F57 codée (la ligne « 1 jour »), en attente de fusion",
+      "reveil_prochain": "D85 (après 22 h, heure de Paris) ; F57 à passer livrée après sa fusion",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 391 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 392 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 425 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -542,11 +542,12 @@
     { "ref": "F53", "type": "lot", "titre": "Front : tes dividendes par pays pour la déclaration", "etat": "LIVRÉ", "pr": "front#198", "note": "Portefeuille › Fiscalité montre tes dividendes par pays (formulaire 2047)." },
     { "ref": "F54", "type": "lot", "titre": "Front : la fiche fiscale de ton compte et ses échéances", "etat": "LIVRÉ", "pr": "front#199", "note": "Portefeuille › Fiscalité montre les règles de ton compte avec leur source et les dates possibles." },
     { "ref": "F55", "type": "lot", "titre": "Front : des noms clairs pour chaque jeu de données dans la barre d'état", "etat": "LIVRÉ", "pr": "front#200", "note": "La barre d'état nomme en clair chacun des 19 jeux de données." },
-    { "ref": "F56", "type": "lot", "titre": "Front : la performance par période ne se vide plus quand la ligne du jour n'a pas de cours", "etat": "PRÊT", "pr": "—", "note": "Sur Kokusai, la ligne du jour arrive sans cours : le tableau n'affiche plus que des tirets." },
+    { "ref": "F56", "type": "lot", "titre": "Front : la performance par période ne se vide plus quand la ligne du jour n'a pas de cours", "etat": "LIVRÉ", "pr": "front#201", "note": "Sur Kokusai, le tableau de performance reste chiffré et dit la date du dernier cours connu." },
     { "ref": "F57", "type": "lot", "titre": "Front : la performance sur 1 jour doit comparer deux séances", "etat": "PRÊT", "pr": "—", "note": "La ligne « 1 jour » compare un cours à lui-même : elle ne peut afficher que 0 % ou des tirets." },
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "PRÊT", "pr": "—", "note": "La liste montrait le cours du 27/11 alors que celui du 30/11 existe. À relire le soir avant de conclure." }
   ],
   "journal": [
+    { "date": "2026-12-01 19:15", "etape": "F57, la performance sur 1 jour", "resultat": "La performance quand le cours manque (F56) est en ligne. La ligne « 1 jour » est corrigée et attend sa fusion.", "suite": "D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 18:46", "etape": "F56, la performance quand le cours du jour manque", "resultat": "Écran corrigé, en attente de fusion. Un second défaut noté : la ligne « 1 jour » ne mesure rien (F57).", "suite": "D85 après 22 h (heure de Paris), puis F57" },
     { "date": "2026-12-01 18:08", "etape": "File complétée : deux défauts sur Kokusai", "resultat": "La barre d'état (F55) est livrée. Deux défauts mesurés : le tableau de performance de la fiche Kokusai se vide, et la liste de suivi y affiche un cours en retard d'une séance. Aucun code.", "suite": "F56, puis D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 17:20", "etape": "File complétée après la dernière étape", "resultat": "La fiche fiscale (F54) est en ligne. Une nouvelle étape ajoutée : la barre d'état affiche des noms techniques pour huit jeux de données.", "suite": "F55, des noms clairs" },

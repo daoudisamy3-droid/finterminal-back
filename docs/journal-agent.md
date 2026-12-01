@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 19:20 UTC — pilote local (Sonnet) : F56 livrée, F57 codée (`front#202`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:57 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. `front#201` fusionnée à 18:52 UTC : F56 passée à `LIVRÉ`, vue en production.
+- **Mesuré** (production, vers 18:58 UTC) : « 1 jour » = 77,91 → 77,91, 0,00 % sur `RIO` ; quatre « — » sur `6525.T`.
+- **Fait** : `front#202` : clôture précédente → dernière, les deux dates écrites, « séance en cours » dite. **Ne pas la recoder** ; F57 passe à `LIVRÉ` après sa fusion.
+- **Vérifié** : build 0, `check:*` à 0, smoke 0. `check:unit` a échoué une fois (lecture disque `UNKNOWN`), puis 804/804 rejoué seul. Rendu après correctif non regardé à l'écran.
+- **Vu, non traité** : le tableau écrit « +$ 3,33 » mais « $ -4,82 ». D85 : la liste affiche toujours +7,64 % sur `6525.T`.
+- **Suite** : D85 après 21:05 UTC.
+
 ## 2026-12-01 18:46 UTC — pilote local (Sonnet) : F56 codée, `front#201` verte, à fusionner
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:15 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

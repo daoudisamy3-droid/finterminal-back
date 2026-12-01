@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 09:35 UTC — pilote local (Sonnet) : R45-2 codée, `front#194` verte à fusionner
+
+- **Débloqué** : `foreign_reports` écrit en production le 01/12 à 05:01 UTC (`health`) ; MCP : RIO `total` 25 (vérification due par R45-1b, faite), NVO `not_in_dataset`.
+- **Fait** : carte des 6-K dans Événements › Calendrier (`front#194`) ; build, 101 `check:*`, smoke 98/98, CI verte. Rien fusionné.
+- **À faire au réveil suivant**, une fois `front#194` fusionnée : R45-2 à `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json`.
+- **Ensuite** : D54-1 tant que XETRA est ouverte (jusqu'à 16:30 UTC), à prendre en Opus (mesure délicate).
+- **Toujours sans réponse** : `#761`, `#771`. `fails_to_deliver`, `proxy_contests` en `no_rows`.
+
 ## 2026-12-01 03:47 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, rien de codé
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:45 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.

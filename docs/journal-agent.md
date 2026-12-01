@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 03:08 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, rien de codé
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:01 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.
+- **File** : les feuilles « À faire » de la copie de l'Arborescence ont déjà leur ligne ; rien à ajouter.
+- **Relu** (`health`, 03:01 UTC) : `fails_to_deliver`, `proxy_contests`, `foreign_reports` en `no_rows` ; `b3_universe` et `cvm_bresil` passés cette nuit ; `exclusions` en échec le 28/11 (connu, `#622`).
+- **Déblocage à une commande** (R27-0, recherche de séries FRED), sur un poste dont `.env` porte la clé : `.venv/Scripts/python -m scripts.measure_recherche_fred --fetch`, puis committer les deux `.json`.
+- **Suite** : rien à prendre sans Daoudi, sauf D54-1 pendant une séance XETRA ; poser `PAUSE` évite des réveils à vide.
+
 ## 2026-12-01 02:50 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, le lot 10b posé à Daoudi (`#771`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:47 UTC. Aucune PR ouverte (back, front), `#761` sans réponse.

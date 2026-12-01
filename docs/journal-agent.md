@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 11:30 UTC — pilote local (Opus) : file complétée, D82
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:00 UTC (`git mktree <` un fichier écrit DANS le dépôt passe aussi). Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **File** : aucune ligne `PRÊT`. Toutes les feuilles de « Reste à faire » ont leur ligne, livrée ou bloquée. Relu au MCP : R40-2 et R42-3 attendent toujours leur jeu (`ticker_fails_to_deliver("EOG")` et `proxy_contests` d'EOG en `not_in_dataset`) : services `cron-fails-to-deliver` et `cron-proxy-contests` à créer par Daoudi.
+- **Mesuré** (11:20 UTC) : `dividend_yield_pct` à 0 sans raison sur 4 titres suivis sur 7, et dans `ticker_ratios` / `ticker_tear_sheet` ; l'aide promet `null`. Ligne D82 ajoutée en `PRÊT`. Aucun code.
+- **Suite** : D82-0, la mesure (12 mois de dividendes contre le 0 servi).
+
 ## 2026-12-01 11:10 UTC — pilote local (Opus) : 24-3, la sortie des rapports
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:40 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#195` fusionnée à 10:35 → F50 à `LIVRÉ`. Dernière livrée front : 24-3 prise (alternance).

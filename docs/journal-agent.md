@@ -4,7 +4,7 @@
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:02 UTC. Aucune PR ouverte ; `front#194` fusionnée à 08:56 → R45-2 (et R45) à `LIVRÉ`.
 - **Tes réponses** : `#761` (option 1, texte des vetos) et `#771` (pas d'indicateur maison) appliquées, tickets fermés.
-- **Fait** : 24-2 — `docs/rapports/matin.md`, `hebdo.md`, `mensuel.md` ; vetos recopiés à l'identique (source : `docs/sources/daoudi-vetos-2026-12-01.md`), suivis de « aucun code ne les applique encore (lot 15 non fait) » ; 16 tests (vetos à l'octet, notice Apache, passages retirés absents, chaque outil cité existe parmi les 128).
+- **Fait** : 24-2 (`#778`, non fusionnée : le pilote fusionne) — `docs/rapports/matin.md`, `hebdo.md`, `mensuel.md` ; vetos recopiés à l'identique (source : `docs/sources/daoudi-vetos-2026-12-01.md`), suivis de « aucun code ne les applique encore (lot 15 non fait) » ; 16 tests (vetos à l'octet, notice Apache, passages retirés absents, chaque outil cité existe parmi les 128).
 - **Réécrit** : 10b en lecture descriptive, `PRÊT`, Phase 0 d'abord (si ça recoupe trop l'existant, le lot se ferme).
 - **Suite** : 24-3 (la sortie des rapports), puis 10b-0.
 

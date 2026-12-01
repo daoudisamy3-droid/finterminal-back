@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-12-01 02:15 UTC — pilote local (Sonnet) : lot 29-1, les plus-values au format 2074 (`#767`)
+## 2026-12-01 01:52 UTC — pilote local (Sonnet) : lot 29-1, les plus-values au format 2074 (`#767`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#766` fusionnée, aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 29-1.
 - **Livré** : route `/portfolio/capital-gains` et outil `portfolio_capital_gains` (128 outils). Lot 29 clos.

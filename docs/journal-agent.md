@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 02:40 UTC — pilote local (Sonnet) : R35-2 était déjà livrée (`front#193`), la file est vide
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:35 UTC. Aucune PR ouverte (back, front), `#761` sans réponse.
+- **Trouvé** : R35-2 fusionnée le 30/11 à 21:38 UTC, `#769` l'avait remise `PRÊT` sans regarder le front. Avant de coder une ligne `F…` ou front, lire `git log origin/main` du front.
+- **Vérifié** : CI de `main` du front verte ; `TMDX` relu au MCP (584,7 / 16,7 / 601,4 M$). Écran non revu en production.
+- **File** : plus aucune ligne `PRÊT` ; les feuilles « À faire » de la copie de l'Arborescence ont déjà leur ligne.
+- **Attendent Daoudi** : services `cron-fails-to-deliver`, `cron-proxy-contests`, `cron-foreign-reports` (`docs/scheduled-refreshes.md`), `cron-insiders` (jeu du 18/09), `#761` (24-2), export XTB (21), DDL de 22-3a, logo (F19), accessibilité (F5).
+- **Suite** : rien à prendre sans une de ces actions ; poser `PAUSE` évite des réveils à vide.
+
 ## 2026-12-01 02:30 UTC — pilote local (Sonnet) : file complétée, R35-2 repasse `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:20 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `PRÊT`.

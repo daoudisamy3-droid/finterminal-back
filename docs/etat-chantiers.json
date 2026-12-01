@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T13:00:00Z",
-      "reveil_precedent": "D54-1 : un relevé de prix incomplet est relu toutes les 10 minutes au lieu d'être gardé 24 h (#785)",
-      "reveil_prochain": "Plus aucune ligne prête : compléter la file depuis « Reste à faire »",
+      "mis_a_jour": "2026-12-01T13:25:00Z",
+      "reveil_precedent": "File complétée : F51 (dividendes versés mais pas saisis) et D83",
+      "reveil_prochain": "F51, puis D83",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 386 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 418 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 419 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -534,9 +534,12 @@
     { "ref": "F43", "type": "lot", "titre": "Front : afficher la monnaie des comptes publiés", "etat": "LIVRÉ", "pr": "front#186", "note": "L'écran dit la monnaie des comptes et signale les lignes par action. Visible après la relecture du 6 décembre." },
     { "ref": "D80", "type": "dette", "titre": "Gains réalisés faux pour une ligne vendue en livres ou en couronnes", "etat": "LIVRÉ", "pr": "#712", "note": "Sans taux connu, le montant affiche « — » au lieu d'un chiffre faux. Tes lignes, en euros et en dollars, étaient justes." },
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." },
-    { "ref": "D82", "type": "dette", "titre": "Rendement du dividende : la source sert 0 là où le dépôt promet null", "etat": "LIVRÉ", "pr": "#784", "note": "22 titres : 9 à 0 sans aucun versement sur douze mois, 13 payeurs sur 13 servis. Le 0 reste servi, notice corrigée." }
+    { "ref": "D82", "type": "dette", "titre": "Rendement du dividende : la source sert 0 là où le dépôt promet null", "etat": "LIVRÉ", "pr": "#784", "note": "22 titres : 9 à 0 sans aucun versement sur douze mois, 13 payeurs sur 13 servis. Le 0 reste servi, notice corrigée." },
+    { "ref": "F51", "type": "lot", "titre": "Front : dire les dividendes versés mais pas saisis", "etat": "PRÊT", "pr": "—", "note": "Deux oublis détectés par le serveur (RIO et EOG), qu'aucun écran ne montre." },
+    { "ref": "D83", "type": "dette", "titre": "Dividende non saisi : deux réponses se contredisent", "etat": "PRÊT", "pr": "—", "note": "Entre 41 et 60 jours, l'une dit « pas un manque », l'autre « oublié » (EOG, 46 jours)." }
   ],
   "journal": [
+    { "date": "2026-12-01 13:25", "etape": "File complétée : F51 et D83, les dividendes non saisis", "resultat": "Deux dividendes versés mais pas saisis (RIO 1,14 $, EOG 0,39 $ bruts) ne se voient sur aucun écran. Aucun code.", "suite": "F51 (l'affichage), puis D83" },
     { "date": "2026-12-01 11:42", "etape": "D82, le rendement du dividende à 0", "resultat": "Vérifié sur 22 titres : les 9 à 0 % n'ont rien versé depuis un an, aucun contredit. Les chiffres ne changent pas, la notice qui disait l'inverse est corrigée (#784).", "suite": "Compléter la file depuis « Reste à faire » : plus aucune ligne prête" },
     { "date": "2026-12-01 11:30", "etape": "File complétée : D82, le rendement du dividende à 0", "resultat": "Toutes les feuilles de « Reste à faire » sont livrées ou bloquées par un geste de ta part (deux services cron à créer, un export XTB, des DDL). Un défaut neuf mesuré : 4 titres suivis sur 7 sortent à 0 % de rendement sans raison. Aucun code.", "suite": "D82-0 (la mesure), puis la suite de la file" },
     { "date": "2026-12-01 11:10", "etape": "24-3, la sortie des rapports", "resultat": "Le contrôleur pose son tampon, le rapport part en fichier et en messages Telegram ; un chiffre faussé (28,40 € pour 28,18 €) sort en écart à sa ligne. F50 livrée (front#195).", "suite": "Compléter la file depuis « Reste à faire » : plus aucune ligne prête" },

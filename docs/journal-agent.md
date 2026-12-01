@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 03:15 UTC — pilote local (Sonnet) : toujours aucune ligne `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:13 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.
+- **Relu** (`health`, 03:13 UTC) : `fails_to_deliver`, `proxy_contests`, `foreign_reports` en `no_rows` ; `foreign_reports` est attendu ce jour à 05:00 UTC, à relire après (R45-2).
+- **Rien codé** : aucune action de Daoudi depuis le réveil de 03:08.
+- **Suite** : `#761`, `#771`, la commande de R27-0 ou les services cron ; D54-1 en séance XETRA. Poser `PAUSE` évite des réveils à vide.
+
 ## 2026-12-01 03:08 UTC — pilote local (Sonnet) : aucune ligne `PRÊT`, rien de codé
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:01 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.

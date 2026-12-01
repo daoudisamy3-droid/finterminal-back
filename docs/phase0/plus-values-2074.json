@@ -1,0 +1,169 @@
+{
+ "read_at": "2026-11-30T07:25:00Z",
+ "served_read_at": "2026-12-01T01:13:01Z",
+ "cessions_stored_rate": [
+  {
+   "isin": "US22788C1053",
+   "l512_date": "2026-03-05",
+   "l514_unit_sale_price": 360.8403,
+   "l515_quantity": 0.06466465,
+   "l516_gross_sale": 23.33,
+   "l517_sale_fees": 1.01,
+   "l518_net_sale": 22.33,
+   "l520_pmp": 330.5129,
+   "l521_acquisition_price": 21.37,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 21.37,
+   "l524_result": 0.96,
+   "rate_to_eur": 0.85943006
+  },
+  {
+   "isin": "US6701002056",
+   "l512_date": "2026-03-16",
+   "l514_unit_sale_price": 33.2835,
+   "l515_quantity": 2.60755315,
+   "l516_gross_sale": 86.79,
+   "l517_sale_fees": 1.01,
+   "l518_net_sale": 85.77,
+   "l520_pmp": 32.0811,
+   "l521_acquisition_price": 83.65,
+   "l522_acquisition_fees": 1.99,
+   "l523_cost": 85.64,
+   "l524_result": 0.13,
+   "rate_to_eur": 0.8745
+  },
+  {
+   "isin": "CA92919F1036",
+   "l512_date": "2026-08-06",
+   "l514_unit_sale_price": 4.2224,
+   "l515_quantity": 9.2024156,
+   "l516_gross_sale": 38.86,
+   "l517_sale_fees": 1.0,
+   "l518_net_sale": 37.86,
+   "l520_pmp": 4.6652,
+   "l521_acquisition_price": 42.93,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 42.93,
+   "l524_result": -5.07,
+   "rate_to_eur": 0.86524997
+  },
+  {
+   "isin": "CA92919F1036",
+   "l512_date": "2026-08-06",
+   "l514_unit_sale_price": 3.7119,
+   "l515_quantity": 0.007,
+   "l516_gross_sale": 0.03,
+   "l517_sale_fees": 1.0,
+   "l518_net_sale": -0.97,
+   "l520_pmp": 4.6652,
+   "l521_acquisition_price": 0.03,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 0.03,
+   "l524_result": -1.0,
+   "rate_to_eur": 0.86524997
+  }
+ ],
+ "cessions_ecb_rate": [
+  {
+   "isin": "US22788C1053",
+   "l512_date": "2026-03-05",
+   "l514_unit_sale_price": 361.3875,
+   "l515_quantity": 0.06466465,
+   "l516_gross_sale": 23.37,
+   "l517_sale_fees": 1.01,
+   "l518_net_sale": 22.36,
+   "l520_pmp": 333.1122,
+   "l521_acquisition_price": 21.54,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 21.54,
+   "l524_result": 0.82,
+   "rate_to_eur": 0.86073334
+  },
+  {
+   "isin": "US6701002056",
+   "l512_date": "2026-03-16",
+   "l514_unit_sale_price": 33.1591,
+   "l515_quantity": 2.60755315,
+   "l516_gross_sale": 86.46,
+   "l517_sale_fees": 1.01,
+   "l518_net_sale": 85.45,
+   "l520_pmp": 32.2499,
+   "l521_acquisition_price": 84.09,
+   "l522_acquisition_fees": 2.0,
+   "l523_cost": 86.09,
+   "l524_result": -0.64,
+   "rate_to_eur": 0.87123192
+  },
+  {
+   "isin": "CA92919F1036",
+   "l512_date": "2026-08-06",
+   "l514_unit_sale_price": 4.228,
+   "l515_quantity": 9.2024156,
+   "l516_gross_sale": 38.91,
+   "l517_sale_fees": 1.0,
+   "l518_net_sale": 37.91,
+   "l520_pmp": 4.6514,
+   "l521_acquisition_price": 42.8,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 42.8,
+   "l524_result": -4.89,
+   "rate_to_eur": 0.86640097
+  },
+  {
+   "isin": "CA92919F1036",
+   "l512_date": "2026-08-06",
+   "l514_unit_sale_price": 3.7169,
+   "l515_quantity": 0.007,
+   "l516_gross_sale": 0.03,
+   "l517_sale_fees": 1.0,
+   "l518_net_sale": -0.97,
+   "l520_pmp": 4.6514,
+   "l521_acquisition_price": 0.03,
+   "l522_acquisition_fees": 0.0,
+   "l523_cost": 0.03,
+   "l524_result": -1.0,
+   "rate_to_eur": 0.86640097
+  }
+ ],
+ "per_isin": [
+  {
+   "isin": "CA92919F1036",
+   "served_realized_pnl_eur": -6.76,
+   "l524_stored_rate": -6.07,
+   "l524_ecb_rate": -5.9,
+   "served_minus_stored": -0.69,
+   "ecb_minus_stored": 0.18
+  },
+  {
+   "isin": "US22788C1053",
+   "served_realized_pnl_eur": 0.9,
+   "l524_stored_rate": 0.96,
+   "l524_ecb_rate": 0.82,
+   "served_minus_stored": -0.06,
+   "ecb_minus_stored": -0.13
+  },
+  {
+   "isin": "US6701002056",
+   "served_realized_pnl_eur": -1.72,
+   "l524_stored_rate": 0.13,
+   "l524_ecb_rate": -0.64,
+   "served_minus_stored": -1.86,
+   "ecb_minus_stored": -0.77
+  }
+ ],
+ "totals": {
+  "served_realized_pnl_eur": -7.58,
+  "l524_stored_rate": -4.98,
+  "l524_ecb_rate": -5.71
+ },
+ "same_nature": [
+  {
+   "isin": "DE000A0WMPJ6",
+   "pmp_by_ticker": {
+    "AIXA": 31.4472,
+    "AIXA.DE": 35.6
+   },
+   "pmp_by_isin": 33.5222
+  }
+ ]
+}

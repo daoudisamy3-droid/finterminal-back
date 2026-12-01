@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T09:25:00Z",
-      "reveil_precedent": "24-2 : les trois modèles de rapport, avec tes vetos recopiés ; R45-2 passée livrée",
-      "reveil_prochain": "24-3 (la sortie des rapports), puis 10b-0 (mesure de recoupement de l'axe croissance)",
+      "mis_a_jour": "2026-12-01T09:30:00Z",
+      "reveil_precedent": "10b-0 : la croissance mesurée contre ce qui est déjà affiché ; reste la comparaison 3 mois contre 12 mois",
+      "reveil_prochain": "24-3 (la sortie des rapports) en alternance, puis 10b-1",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 381 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 416 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 382 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 417 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -43,7 +43,8 @@
     { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "#206", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
     { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "LIVRÉ", "pr": "#212 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Service `cron-regime` CRÉÉ le 2026-11-15 (commande, cron `0 5 * * 5`, `DATABASE_URL` et `FRED_API_KEY` posées EN RÉFÉRENCE, source connectée après la commande). Il n'a pas encore tourné : un cron ne s'exécute qu'à son horaire, donc premier passage vendredi 2026-11-20 05:00 UTC ; cron-regime reste à créer par Daoudi" },
     { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "LIVRÉ", "pr": "#213 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "route /api/v1/macro/us/regime/stress et outil macro_regime_stress (91 outils) ; lit la table, jamais FRED ; deux âges servis (calcul et donnée) ; 52 octets par point, la série entière tient sous 200 Ko jusqu'à ~2045 ; no_rows tant que cron-regime n'a pas tourné" },
-    { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "PRÊT", "pr": "—", "note": "Réécrit par Daoudi le 01/12 (#771) : pas d'indicateur maison. Lecture descriptive : trajectoire des estimations GDPNow du trimestre, élan 3 mois contre 12 mois de l'emploi, de la production industrielle et des ventes au détail. Phase 0 d'abord : si ça recoupe trop l'existant, le lot se ferme." },
+    { "ref": "10b-0", "type": "lot", "titre": "Régime macro — la croissance : déjà affichée ou pas", "etat": "LIVRÉ", "pr": "#779", "note": "L'estimation du PIB et son évolution sont déjà à l'écran. La comparaison 3 mois contre 12 mois de l'emploi et de la production apporte du neuf : on la code." },
+    { "ref": "10b-1", "type": "lot", "titre": "Régime macro — l'élan 3 mois contre 12 mois", "etat": "PRÊT", "pr": "—", "note": "Emploi, production industrielle, ventes au détail : moyenne récente contre moyenne sur un an, sans seuil ni prévision." },
     { "ref": "10c-0", "type": "lot", "titre": "Régime macro — Phase 0 : inflation et liquidité, sans seuil", "etat": "LIVRÉ", "pr": "#239", "note": "Protocole commité avant toute lecture (e43640b). Règle : fenêtre commune de l'axe si chaque série y compte au moins 10 franchissements montants de la médiane. Inflation : base commune depuis 2003-01-02 (CORE_CPI à 10 tout juste). Liquidité : toute l'histoire, sans base partagée (M2 : 2 épisodes depuis 2015). La base déplace le même chiffre de 30 points (sous-jacente de septembre 2026 : 76e depuis 2003, 45e depuis 1958). Octobre 2025 absent du CPI. Recoupé au MCP : 27/27" },
     { "ref": "10c-1a", "type": "lot", "titre": "Régime macro — inflation et liquidité : le module pur", "etat": "LIVRÉ", "pr": "#240", "note": "describe_axes : valeur, date, percentile, base, first_date, n, épisodes par série ; shared_base par axe. Base FIGÉE par axe (inflation depuis 2003-01-02, liquidité sur toute l'histoire), non rejouée à la requête. Variation annuelle absente nommée (CPI d'octobre 2026). Vérifié sur les séries réelles : 10/10 identiques à la Phase 0. 3,6 Ko. Aucune route, aucun outil (93)" },
     { "ref": "10c-1b", "type": "lot", "titre": "Régime macro — inflation et liquidité : le coût de lecture", "etat": "LIVRÉ", "pr": "#241", "note": "À la requête : règle écrite avant le script (froid ≤ 10 s, chaud ≤ 0,3 s, entrée ≤ 1 Mo). Froid ≤ 2,7 s en production par le MCP (borne haute), chaud 120 ms, plus grosse entrée de cache 641 Ko (T5YIE), 3,3 Mo pour les onze. Aucun jeu reconstruit, aucun cron à créer. Les deux sondes MCP ont précédé le commit du protocole, et c'est écrit" },
@@ -534,6 +535,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-12-01 09:30", "etape": "10b-0, la croissance déjà affichée ou pas", "resultat": "Estimation du PIB déjà à l'écran en entier ; comparaison 3 mois contre 12 mois utile pour l'emploi et la production.", "suite": "10b-1, puis 24-3" },
     { "date": "2026-12-01 03:47", "etape": "Aucune ligne prête", "resultat": "rien codé ; questions #761 et #771 sans réponse", "suite": "réponses de Daoudi, services cron, ou D54-1 en séance XETRA" },
     { "date": "2026-12-01 02:40", "etape": "R35-2, clôture dans la file", "resultat": "Déjà livrée par front#193 ; plus aucune ligne PRÊT, rien de neuf à ajouter depuis « Reste à faire ».", "suite": "Attend Daoudi : services à créer, #761, export XTB, DDL 22-3a." },
     { "date": "2026-12-01", "etape": "Compléter la file", "resultat": "Aucune ligne PRÊT. Les feuilles de « Reste à faire » sont déjà toutes dans la file ; R35-2 débloquée, ses données sont en production.", "suite": "R35-2 ; ensuite la file n'a plus rien sans une action de Daoudi" },

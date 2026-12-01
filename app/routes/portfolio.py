@@ -45,6 +45,7 @@ from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.dividend_reconciliation import unrecorded_payments
 from app.services.tax_sheet import tax_sheet
+from app.services.capital_gains import capital_gains
 from app.services.dividends_by_country import (
     FX_LOOKBACK_DAYS,
     dividends_by_country,
@@ -1824,6 +1825,47 @@ async def get_dividends_by_country(
 
     return dividends_by_country(
         transactions, adr=adr, sec_states=sec_states, fx=fx, as_of=today
+    )
+
+
+@router.get("/capital-gains")
+async def get_capital_gains(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Plus-values par vente, lignes 512 à 524 du cadre 510 de la 2074 (lot 29-1).
+
+    `docs/phase0/plus-values-2074.md` §5. Montants en euros au fixing BCE du jour
+    de chaque opération, aucun impôt dû. 200 toujours.
+    """
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    orders = [
+        t for t in transactions if str(t["transaction_type"]).upper() in ("BUY", "SELL")
+    ]
+    sold = {t.get("isin") for t in orders if str(t["transaction_type"]).upper() == "SELL"}
+    # Seules les séries vendues demandent des splits et des cours de change.
+    needed = [t for t in orders if t.get("isin") in sold]
+    today = datetime.now(timezone.utc).date()
+
+    failed: set[str] = set()
+    splits = await load_split_map(
+        request.app.state.yfinance, [t["ticker"] for t in needed], failed
+    )
+    fx: dict[str, dict[str, float] | None] = {}
+    # La saisie n'accepte que EUR et USD : un seul cours à lire.
+    days = [date.fromisoformat(t["date"][:10]) for t in needed if t["currency"] == "USD"]
+    if days:
+        end = min(max(days), today)
+        fx["USD"] = await request.app.state.ecb.get_eurusd_reference_rates(
+            min(days),
+            end,
+            ttl=3600 if end == today else None,
+        )
+
+    return capital_gains(
+        transactions, fx=fx, splits=splits, as_of=today, split_failures=failed
     )
 
 

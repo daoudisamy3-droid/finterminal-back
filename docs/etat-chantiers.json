@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01 01:55 UTC",
-      "reveil_precedent": "Lot 29-0 : tes plus-values se calculent comme le formulaire des impôts le demande ; sur NVO, l'écran dit −1,72 €, la déclaration +0,13 € (#766).",
-      "reveil_prochain": "Une ligne écran si une est prête, sinon 29-1 (le calcul des plus-values servi) ; 24-2 attend ta réponse au ticket #761.",
+      "mis_a_jour": "2026-12-01T01:52:00Z",
+      "reveil_precedent": "Lot 29-1 : les plus-values au format de la 2074 (#767)",
+      "reveil_prochain": "Lot 14 : expositions factorielles",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 374 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 376 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 415 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -139,9 +139,9 @@
     { "ref": "28", "type": "lot", "titre": "Équipe : les dividendes par pays pour la déclaration", "etat": "LIVRÉ", "pr": "#757, #765", "note": "Chaque dividende reçu est rangé par pays, en euros, pour la déclaration. Le crédit d'impôt attend la saisie de la retenue étrangère." },
     { "ref": "28-0", "type": "lot", "titre": "Équipe : les dividendes par pays — les sources et ce que le résumé ne tient pas", "etat": "LIVRÉ", "pr": "#757", "note": "Les taux officiels par pays sont déposés. Mesuré : le code d'un titre se trompe de pays pour Rio Tinto et Novo Nordisk, et le formulaire calcule le crédit sur le montant reçu, pas sur le montant avant impôt." },
     { "ref": "28-1", "type": "lot", "titre": "Équipe : les dividendes par pays — la route et l'outil", "etat": "LIVRÉ", "pr": "#765", "note": "Chaque dividende avec son pays, son montant en euros et le plafond du crédit. Le crédit lui-même reste vide tant que la retenue n'est pas saisie." },
-    { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "BLOQUÉ", "pr": "#766", "note": "Découpé en deux : les sources et la mesure (29-0), puis le calcul servi (29-1)." },
+    { "ref": "29", "type": "lot", "titre": "Équipe : les plus-values au format de la déclaration", "etat": "LIVRÉ", "pr": "#766, #767", "note": "Livré en deux morceaux : 29-0 (sources), 29-1 (route et outil)." },
     { "ref": "29-0", "type": "lot", "titre": "Équipe : les plus-values — les sources et le compte", "etat": "LIVRÉ", "pr": "#766", "note": "Le calcul suit le formulaire et l'exemple officiel (103 €). Mesuré : le gain ou la perte affiché pour une vente n'est pas celui à déclarer, car l'écran convertit au change du jour ; sur Novo Nordisk, le signe s'inverse." },
-    { "ref": "29-1", "type": "lot", "titre": "Équipe : les plus-values — la route et l'outil", "etat": "PRÊT", "pr": "—", "note": "Chaque vente avec les lignes du formulaire des plus-values, en euros au change de chaque opération." },
+    { "ref": "29-1", "type": "lot", "titre": "Équipe : les plus-values — la route et l'outil", "etat": "LIVRÉ", "pr": "#767", "note": "Route et outil des plus-values 2074 : quatre ventes, -5,71 € contre -7,58 € à l'écran. Rien à l'écran." },
     { "ref": "14", "type": "lot", "titre": "Équipe : à quels grands styles de marché le portefeuille est exposé", "etat": "PRÊT", "pr": "—", "note": "Seule la partie non couverte par R49 peut avancer." },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
     { "ref": "F1-a", "type": "lot", "titre": "Front — lot 1 du labo, socle : Vitest et palette en variables", "etat": "LIVRÉ", "pr": "front#119", "note": "Fusionnée le 2026-11-20 à 23:04 UTC. Vitest + jsdom + Testing Library par check:unit (donc la CI), src/theme/tokens.css lu par Tailwind, markets/colors.js aligné. Build 0, 68 check:* à 0, smoke 22/22. Le socle shadcn n'est pas porté (src/components/ui/ intouchable, il ira en F1-d)." },
@@ -533,6 +533,7 @@
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." }
   ],
   "journal": [
+    { "date": "2026-12-01 01:52 UTC", "etape": "Lot 29-1 : les plus-values au format de la 2074", "resultat": "#767 : route et outil ; quatre ventes, -5,71 € contre -7,58 € à l'écran", "suite": "14 (trancher d'abord avec R49) ; 24-2 attend #761" },
     { "date": "2026-12-01 01:55 UTC", "etape": "29-0", "resultat": "Les plus-values se calculent comme le formulaire 2074 le demande, vérifié sur l'exemple officiel ; l'écran ne montre pas le résultat à déclarer (#766).", "suite": "29-1, le calcul des plus-values servi." },
     { "date": "2026-12-01 01:15 UTC", "etape": "28-1", "resultat": "Les dividendes reçus sont rangés par pays, en euros, sans crédit d'impôt inventé (#765).", "suite": "29, les plus-values au format de la déclaration." },
     { "date": "2026-12-01 00:35 UTC", "etape": "25-2", "resultat": "Les données d'un rapport se relisent plus tard : ce qui a bougé est listé, avant et après (#764).", "suite": "28-1, les dividendes par pays." },

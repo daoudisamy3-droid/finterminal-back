@@ -109,3 +109,19 @@ par titre. Rien de vendu : le défaut attend, il ne mord pas encore.
   du foyer. Rien à l'écran de la page Portefeuille ne change à 29-1 : l'écart
   entre le P&L affiché et le résultat fiscal se dit dans la réponse de la
   route, il ne se corrige pas en silence dans le servi existant.
+
+## 6. 29-1 : ce qui est servi, et ses limites
+
+`GET /api/v1/portfolio/capital-gains`, outil `portfolio_capital_gains`, calcul
+dans `app/services/capital_gains.py` (la sonde 29-0 l'importe, son JSON ne
+bouge pas). Essai du 2026-12-01 sur le carnet figé, BCE et Yahoo en direct :
+quatre lignes, 0,82 / −0,64 / −4,89 / −1,00 €, total −5,71 € (§3), 3 Ko.
+
+- **Un achat sans fixing** rend `null` toutes les ventes de sa série jusqu'à ce
+  que le stock retombe à zéro : son coût entre dans chaque PMP suivant.
+- **Après une vente au-delà du stock**, les ventes suivantes de la série sont
+  refusées aussi : le carnet est incomplet.
+- **Une opération sans ISIN** rend incalculables les séries de son ticker.
+- **Une source de splits qui lève** est nommée (`splits_unavailable`). Une
+  source qui répond vide à tort ne se distingue pas d'une absence de split.
+- **Pas de total par année** : il se lit ligne à ligne.

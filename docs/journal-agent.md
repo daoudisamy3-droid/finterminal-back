@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 13:00 UTC — pilote local (Opus) : D54-1, la courbe ne garde plus 24 h un relevé incomplet
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:53 UTC, rafraîchi à 12:57. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` : D54-1, `BLOQUÉ` faute de séance XETRA, prise parce que la séance était ouverte (relais du réveil Sonnet).
+- **Mesuré** (11:55-12:55 UTC, sonde de la file) : 52 lectures, 0 `NaN`, 0 erreur ; Yahoo sert la séance en cours en VALEUR PARTIELLE (AIXA.DE 28,61 à 28,80). Le remède « TTL court si `NaN` » seul aurait figé cette bougie : écarté.
+- **Fait** : `#785`, non fusionnée (le pilote fusionne). Une série quotidienne dont la dernière ligne est en `NaN` ou datée après la séance de la clé vit 600 s, sinon 24 h. Vérifié sur les séries réelles à 11:58 UTC : AIXA.DE et ISDW.L « ouvertes », 4 lignes US « closes ».
+- **Tests** : 6 neufs ; suite complète 7 818 verts, 3 rouges hors sujet (2 délais SEC sur le poste, compteurs d'état refaits depuis).
+- **Limite** : une ligne européenne ABSENTE à la rotation n'est pas attrapée (jamais observée, 0 sur 120 lectures).
+- **Suite** : plus aucune ligne `PRÊT` : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-01 11:42 UTC — pilote local (Sonnet) : D82, le rendement à 0 est un vrai zéro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:17 UTC (l'entrée précédente porte des heures en avance sur l'horloge du poste). `#783` fusionnée, aucune PR ni ticket `arbitrage`. Aucune ligne `F…` `PRÊT`.

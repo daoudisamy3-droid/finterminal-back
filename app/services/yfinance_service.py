@@ -165,6 +165,31 @@ def _df_to_records(df: Any) -> list[dict[str, Any]]:
         return []
 
 
+def last_row_is_closed(rows: list[dict[str, Any]], session: date) -> bool:
+    """La dernière ligne d'une série quotidienne est-elle une séance close ?
+
+    Close = datée au plus tard de `session` (la séance de la clé de cache) ET
+    portant une clôture. Mesuré à D54 : le 26/11/2026, la série lue juste après
+    la rotation ne portait pas la clôture européenne du jour, et l'entrée l'a
+    servie 24 h ; le 2026-12-01 pendant XETRA, Yahoo servait la séance en cours
+    en valeur partielle, donc datée après la séance de la clé. Les deux cas
+    rendent `False`, et l'appelant garde alors l'entrée dix minutes au lieu de
+    24 h. Une date illisible rend `False` aussi : relire coûte un fetch, garder
+    une série douteuse coûte une journée.
+    """
+    if not rows:
+        return False
+    last = rows[-1]
+    close = last.get("Close")
+    if close is None or close != close:
+        return False
+    try:
+        day = date.fromisoformat(str(last.get("Date"))[:10])
+    except ValueError:
+        return False
+    return day <= session
+
+
 def _df_to_dict(df: Any) -> dict[str, Any]:
     """DataFrame → dict (orient='index') avec dates stringifiées."""
     if df is None:
@@ -467,12 +492,16 @@ class YFinanceService:
         namespace: str,
         ttl_key: str,
         fetch_callable: Callable[[], Any],
+        *,
+        ttl_key_of: Callable[[Any], str] | None = None,
     ) -> Any:
         cache_key = Cache.build_key("yfinance", namespace, symbol)
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
         data = await self._safe_call(fetch_callable)
+        if ttl_key_of is not None:
+            ttl_key = ttl_key_of(data)
         await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
 
@@ -610,17 +639,29 @@ class YFinanceService:
                 return daily
             return aggregate_records(daily, interval)
 
+        session = last_closed_session_date()
         namespace = self.history_namespace(
             period,
             interval,
             auto_adjust=auto_adjust,
-            session=last_closed_session_date(),
+            session=session,
             now=datetime.now(timezone.utc),
         )
         ttl = _HISTORY_TTL_KEY.get(interval) or (
             "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
         )
-        return await self._get_or_fetch(symbol, namespace, ttl, _fetch)
+        if interval != "1d":
+            return await self._get_or_fetch(symbol, namespace, ttl, _fetch)
+        # D54-1 : seule une série dont la dernière ligne est close vit 24 h.
+        return await self._get_or_fetch(
+            symbol,
+            namespace,
+            ttl,
+            _fetch,
+            ttl_key_of=lambda rows: (
+                "ohlcv_daily" if last_row_is_closed(rows, session) else "ohlcv_daily_open"
+            ),
+        )
 
     @staticmethod
     def history_namespace(

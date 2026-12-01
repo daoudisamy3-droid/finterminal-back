@@ -223,7 +223,12 @@ def test_get_history_keys_on_the_last_closed_session_not_on_the_wall_clock(
 
 
 def test_two_reads_in_the_same_session_share_one_entry_and_one_fetch(monkeypatch):
-    """Le coût réseau ne monte pas DANS une séance : la clé ne bouge pas."""
+    """Le coût réseau ne monte pas DANS une séance : la clé ne bouge pas.
+
+    Depuis D54-1, une entrée dont la dernière ligne est une séance encore
+    ouverte vit 600 s et non 24 h (`tests/test_courbe_derniere_seance.py`) ;
+    ce cache-ci ignore le TTL, il ne teste que la CLÉ.
+    """
     instants = [
         datetime(2026, 10, 9, 10, 0, tzinfo=ZoneInfo("America/New_York")),
         datetime(2026, 10, 9, 15, 59, tzinfo=ZoneInfo("America/New_York")),

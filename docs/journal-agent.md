@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 20:00 UTC — pilote local (Sonnet) : file complétée (F58)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:46 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Seule ligne `PRÊT` : D85, à relire à partir de 21:05 UTC.
+- **Mesuré** : chaque feuille de « Reste à faire » est `LIVRÉ` ou `BLOQUÉ` dans la file. `health` (19:47 UTC) : toujours aucun passage pour `fails_to_deliver`, `proxy_contests`, `watchdog_witness`, `discovery_insiders` : R40-2 et R42-3 restent bloquées.
+- **Lu dans le code** (`PerformanceTable.jsx`) : colonne « Variation », `'+'` posé avant `formatCurrency` : « +$ 3,33 » contre « $ -4,82 ». F58 ajoutée. Aucun code.
+- **Suite** : F58 (front), D85 après 21:05 UTC.
+
 ## 2026-12-01 19:40 UTC — pilote local (Sonnet) : F57 livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:34 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#202` fusionnée à 19:29 UTC.

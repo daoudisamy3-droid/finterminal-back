@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 19:40 UTC — pilote local (Sonnet) : F57 livrée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:34 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#202` fusionnée à 19:29 UTC.
+- **Fait** : F57 passée à `LIVRÉ` (PR back de documentation seulement). Aucun code.
+- **Pas relu** : le rendu en production après fusion ; le pilote capture `/actions/RIO/cours`.
+- **Reste** : D85 seulement, à relire à partir de 21:05 UTC. Plus aucune autre ligne `PRÊT` : la prochaine étape sera de compléter la file depuis « Reste à faire ».
+
 ## 2026-12-01 19:20 UTC — pilote local (Sonnet) : F56 livrée, F57 codée (`front#202`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:57 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. `front#201` fusionnée à 18:52 UTC : F56 passée à `LIVRÉ`, vue en production.

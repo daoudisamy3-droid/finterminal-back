@@ -1,0 +1,139 @@
+{
+ "protocole": "docs/phase0/covariance-factorielle.md",
+ "seuils": {
+  "K1_kupiec_p_min": 0.05,
+  "K2_ecart_familles_max": 0.1,
+  "K3_ecart_empirique_min": 0.1
+ },
+ "lot5": {
+  "as_of": "2026-11-30",
+  "var95_historique_pct": 2.5372989438620133,
+  "var95_parametrique_pct": 3.063001044787627,
+  "controle_exceptions": 15,
+  "controle_jours": 292
+ },
+ "fetched_at": "2026-12-01T02:06:06+00:00",
+ "weights_as_of": "2026-11-30",
+ "tickers": [
+  "TMDX",
+  "TTAN",
+  "AIXA.DE",
+  "EOG",
+  "RIO"
+ ],
+ "window": 189,
+ "sources": {
+  "us_ff5": {
+   "file": "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+   "sha256": "e58577223032aa45071a46686f7068900c371b516c9eb04e28e974c34264f84f",
+   "first_date": "1963-07-01",
+   "last_date": "2026-09-30",
+   "lag_days": 62
+  },
+  "us_mom": {
+   "file": "F-F_Momentum_Factor_daily_CSV.zip",
+   "sha256": "e56d5bc845544e2993e77353b12c611cfce3149ef754f9b59fc67904ddadd369",
+   "first_date": "1926-11-03",
+   "last_date": "2026-09-30",
+   "lag_days": 62
+  },
+  "dev_ff5": {
+   "file": "Developed_5_Factors_Daily_CSV.zip",
+   "sha256": "b0ebd928ebd72f8f9b054dd87ad171c6998eb799d18e8ca5db657c5c2ef33959",
+   "first_date": "1990-07-02",
+   "last_date": "2026-10-30",
+   "lag_days": 32
+  },
+  "dev_mom": {
+   "file": "Developed_Mom_Factor_Daily_CSV.zip",
+   "sha256": "6a521624fae74a2cfa7384ab7b713463d813b6c08e4561c52bdeb6f44f0a4627",
+   "first_date": "1990-11-01",
+   "last_date": "2026-10-30",
+   "lag_days": 32
+  }
+ },
+ "families": {
+  "us": {
+   "momentum_column": "Mom",
+   "derniere_date": {
+    "sessions": 439,
+    "first": "2024-12-13",
+    "last": "2026-09-30",
+    "sigma_factoriel_pct": 1.8151,
+    "sigma_empirique_pct": 1.8187,
+    "ratio_factoriel_sur_empirique": 0.998,
+    "var95_factorielle_pct": 2.9856,
+    "var95_empirique_normale_pct": 2.9915,
+    "var95_historique_pct": 2.4967,
+    "part_variance_residus_hors_diagonale": 0.0131,
+    "r2_par_titre": {
+     "TMDX": 0.144,
+     "TTAN": 0.235,
+     "AIXA.DE": 0.147,
+     "EOG": 0.173,
+     "RIO": 0.273
+    }
+   },
+   "controle": {
+    "tested_days": 250,
+    "first_tested": "2025-09-25",
+    "expected": 12.5,
+    "exceptions": {
+     "factorielle": 7,
+     "empirique_normale": 7,
+     "historique": 12
+    },
+    "kupiec_p": {
+     "factorielle": 0.0828,
+     "empirique_normale": 0.0828,
+     "historique": 0.8839
+    }
+   }
+  },
+  "dev": {
+   "momentum_column": "WML",
+   "derniere_date": {
+    "sessions": 461,
+    "first": "2024-12-13",
+    "last": "2026-10-30",
+    "sigma_factoriel_pct": 1.7754,
+    "sigma_empirique_pct": 1.7934,
+    "ratio_factoriel_sur_empirique": 0.99,
+    "var95_factorielle_pct": 2.9202,
+    "var95_empirique_normale_pct": 2.9498,
+    "var95_historique_pct": 2.4422,
+    "part_variance_residus_hors_diagonale": 0.0288,
+    "r2_par_titre": {
+     "TMDX": 0.117,
+     "TTAN": 0.232,
+     "AIXA.DE": 0.184,
+     "EOG": 0.258,
+     "RIO": 0.401
+    }
+   },
+   "controle": {
+    "tested_days": 272,
+    "first_tested": "2025-09-25",
+    "expected": 13.6,
+    "exceptions": {
+     "factorielle": 7,
+     "empirique_normale": 7,
+     "historique": 12
+    },
+    "kupiec_p": {
+     "factorielle": 0.0437,
+     "empirique_normale": 0.0437,
+     "historique": 0.6499
+    }
+   }
+  }
+ },
+ "criteres": {
+  "K1": false,
+  "K2_ecart_familles": 0.0219,
+  "K2": true,
+  "K3_ecart_empirique_max": 0.01,
+  "K3": false
+ },
+ "decision": "BLOQUE (K1 ou K2)"
+}

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 02:20 UTC — pilote local (Opus) : lot 14-0, styles de marché, fusion avec R49 et covariance factorielle (`#768`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:03 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT`, seule ligne `PRÊT` : 14.
+- **Tranché** : les expositions du lot 14 sont R49 (même régression, `#416`) et s'y livrent ; seule la covariance B·F·Bᵀ + D est propre au lot. linearmodels écarté.
+- **Mesuré** : σ factoriel / σ empirique 0,998 (US) et 0,990 (Dév.) ; 7 exceptions au contrôle, comme la VaR normale empirique (historique : 12). K1 non (Kupiec 0,044 en Dév.), K2 oui, K3 non. Rien dans `app/`, 14 `BLOQUÉ`.
+- **Vu** : French a publié octobre pour Développés, pas pour US ; R49 attend les deux.
+- **Suite** : plus aucune ligne `PRÊT` dans la file → la compléter depuis « Reste à faire » ; 24-2 attend `#761`.
+
 ## 2026-12-01 01:52 UTC — pilote local (Sonnet) : lot 29-1, les plus-values au format 2074 (`#767`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#766` fusionnée, aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 29-1.

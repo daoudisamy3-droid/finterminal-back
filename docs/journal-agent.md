@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 16:15 UTC — pilote local (Sonnet) : F52 livrée, F53 codée (`front#198`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#197` fusionnée à 15:49 UTC : F52 passée à `LIVRÉ`.
+- **Fait** : `front#198` : les dividendes par pays (lignes 203 à 207 de la 2047) sous les plus-values, 205 dite plafond, retenue absente en « — ». **Ne pas la recoder.** Aucune ligne back `PRÊT`, donc pas d'alternance.
+- **Relu au MCP** : `portfolio_dividends_by_country` sert 4 dividendes (GB, DE, CA, US), 206 et 207 `null`.
+- **Vérifié** : build 0, 105 `check:*` à 0, smoke 0 ; rendu avec la fixture regardé sur capture, aucune erreur.
+- **Limite** : la table n'a pas de colonne de retenue (22-3) : 206 et 207 restent vides en production.
+- **Suite** : après la fusion de `front#198`, passer F53 à `LIVRÉ` (PR back), puis F54.
+
 ## 2026-12-01 15:40 UTC — pilote local (Sonnet) : F52 codée, `front#197` verte, à fusionner
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:57 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

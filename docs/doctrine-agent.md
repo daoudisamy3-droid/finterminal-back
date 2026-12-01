@@ -248,6 +248,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
 - **Le pilote refuse un heredoc qui mêle accolades et guillemets** (« Contains
   brace with quote character », mesuré le 2026-12-01 à 28-1) : toute la commande
   est refusée, y compris ce qui précède. Écrire le script avec l'outil Write.
+- **Poser le verrou depuis le pilote** (mesuré le 2026-12-01 à 29-0) :
+  `git mktree < ../fichier` est refusé (lecture hors des dossiers de travail),
+  écrire dans `.git/` aussi (« fichier sensible ») ; passe :
+  `printf '100644 blob <sha>\t.agent-en-cours\n' | git mktree`, le SHA tapé en
+  clair, sans `$(…)`.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

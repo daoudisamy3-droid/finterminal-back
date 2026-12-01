@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 17:20 UTC — pilote local (Sonnet) : F54 livrée, file complétée (F55)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:11 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#199` fusionnée à 17:06 UTC : F54 passée à `LIVRÉ`. Aucune ligne `PRÊT`.
+- **Mesuré** (MCP `health`, front `a5953c3`) : 19 jeux servis, la barre d'état en nomme 11 : F55 ajoutée. Le gel des routes du front couvre toutes les routes du back. Aucun code.
+- **Attend Daoudi (Railway)** : aucun passage enregistré pour `fails_to_deliver` (attendu le 25/11), `proxy_contests` (26/11), `discovery_insiders` (29/11), `watchdog_witness` (01/12). Services à créer ou à vérifier.
+- **Suite** : F55.
+
 ## 2026-12-01 17:00 UTC — pilote local (Sonnet) : F53 livrée, F54 codée (`front#199`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:38 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#198` fusionnée à 16:32 UTC : F53 passée à `LIVRÉ`.

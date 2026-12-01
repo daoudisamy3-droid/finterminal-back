@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T17:00:00Z",
-      "reveil_precedent": "F54 codée (front#199) : la fiche fiscale de ton compte et les dates 2778-DIV",
-      "reveil_prochain": "Après la fusion de front#199 : F54 livrée, puis compléter la file",
+      "mis_a_jour": "2026-12-01T17:20:00Z",
+      "reveil_precedent": "F54 livrée ; file complétée avec F55 (noms techniques dans la barre d'état)",
+      "reveil_prochain": "F55 : des noms clairs pour chaque jeu de données dans la barre d'état",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 389 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 422 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 390 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 423 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -540,9 +540,11 @@
     { "ref": "D84", "type": "dette", "titre": "Dividende en attente sur une ligne sans saisie : affiché comme « rien à toucher »", "etat": "LIVRÉ", "pr": "#789", "note": "Le serveur répond « inconnu » au lieu de 0 tant que le dividende n'est pas saisi. Aucun seuil changé." },
     { "ref": "F52", "type": "lot", "titre": "Front : tes plus-values au format de la déclaration", "etat": "LIVRÉ", "pr": "front#197", "note": "Tes ventes s'affichent dans Portefeuille › Fiscalité, au format 2074. Fusionnée le 01/12 à 15:49 UTC." },
     { "ref": "F53", "type": "lot", "titre": "Front : tes dividendes par pays pour la déclaration", "etat": "LIVRÉ", "pr": "front#198", "note": "Portefeuille › Fiscalité montre tes dividendes par pays (formulaire 2047)." },
-    { "ref": "F54", "type": "lot", "titre": "Front : la fiche fiscale de ton compte et ses échéances", "etat": "PRÊT", "pr": "—", "note": "La fiche tourne (27-1) mais aucun écran ne la montre." }
+    { "ref": "F54", "type": "lot", "titre": "Front : la fiche fiscale de ton compte et ses échéances", "etat": "LIVRÉ", "pr": "front#199", "note": "Portefeuille › Fiscalité montre les règles de ton compte avec leur source et les dates possibles." },
+    { "ref": "F55", "type": "lot", "titre": "Front : des noms clairs pour chaque jeu de données dans la barre d'état", "etat": "PRÊT", "pr": "—", "note": "Huit jeux sur 19 s'affichent aujourd'hui sous leur nom technique." }
   ],
   "journal": [
+    { "date": "2026-12-01 17:20", "etape": "File complétée après la dernière étape", "resultat": "La fiche fiscale (F54) est en ligne. Une nouvelle étape ajoutée : la barre d'état affiche des noms techniques pour huit jeux de données.", "suite": "F55, des noms clairs" },
     { "date": "2026-12-01 17:00", "etape": "F54, la fiche fiscale de ton compte à l'écran", "resultat": "Écran prêt, en attente de fusion. Les dividendes par pays (F53) sont en ligne.", "suite": "Compléter la file : plus aucune ligne prête après F54" },
     { "date": "2026-12-01 16:15", "etape": "F53, tes dividendes par pays à l'écran", "resultat": "Écran prêt, en attente de fusion. Les plus-values (F52) sont en ligne.", "suite": "F54, la fiche fiscale et les échéances" },
     { "date": "2026-12-01 14:50", "etape": "Compléter la file", "resultat": "Trois écrans ajoutés : tes plus-values, tes dividendes par pays et la fiche fiscale du compte, déjà calculés mais invisibles.", "suite": "F52" },

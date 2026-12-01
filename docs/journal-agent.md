@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 10:26 UTC — pilote local (Sonnet) : F50 codée, `front#195` verte à fusionner
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:58 UTC. Aucune PR ouverte, aucun ticket `arbitrage`. Dernière ligne livrée back (10b-1) : F50 prise (alternance).
+- **Fait** : élan 3 mois contre 12 sur Macro › Inflation et activité (emploi, production, ventes) ; build, 101 `check:*`, smoke et CI au vert. Rien fusionné.
+- **Lu au MCP** (10:01 UTC) : `retail_sales` porte l'élan (+2,84 %) ; le groupe `cycle` sort encore de son cache sans le champ (12 h au plus).
+- **À faire au réveil suivant**, une fois `front#195` fusionnée : F50 à `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json`, et relire `macro_us_extended(["cycle"])`. Ne pas recoder F50.
+- **Ensuite** : 24-3 (la sortie des rapports).
+
 ## 2026-12-01 10:05 UTC — pilote local (Opus) : 10b-1, l'élan 3 mois contre 12 mois servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:37 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` : alternance impossible, première ligne back prise.

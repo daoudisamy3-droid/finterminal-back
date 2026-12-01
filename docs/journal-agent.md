@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 15:40 UTC — pilote local (Sonnet) : F52 codée, `front#197` verte, à fusionner
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:57 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Fait** : `front#197` : sous-onglet Portefeuille › Fiscalité, les plus-values lignes 512 à 524, sans total ni impôt. Fixture de la vraie route. **Ne pas la recoder.**
+- **Relu au MCP** : `portfolio_capital_gains` sert 4 ventes (CRWD +0,82 €, NVO −0,64 €, VOXR −4,89 € et −1,00 €).
+- **Vérifié** : build 0, 104 `check:*` à 0, smoke 99/99. `check:unit` : 2 tests en dépassement de délai sous charge au premier passage, 784/784 ensuite. Rendu avec données non regardé à l'écran.
+- **Suite** : après la fusion de `front#197`, passer F52 à `LIVRÉ` (PR back), puis F53 et F54 dans le même sous-onglet.
+
 ## 2026-12-01 14:50 UTC — pilote local (Sonnet) : file complétée, F52 à F54 (déclaration d'impôts à l'écran)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:44 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

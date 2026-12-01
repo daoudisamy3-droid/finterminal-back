@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 02:15 UTC — pilote local (Sonnet) : lot 29-1, les plus-values au format 2074 (`#767`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:41 UTC. `#766` fusionnée, aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 29-1.
+- **Livré** : route `/portfolio/capital-gains` et outil `portfolio_capital_gains` (128 outils). Lot 29 clos.
+- **Vérifié** : carnet figé, BCE et Yahoo en direct : quatre ventes, −5,71 € comme en 29-0 (écran : −7,58 €).
+- **Pas fait** : aucun total par année, rien à l'écran, pas relu au MCP (après déploiement).
+- **Suite** : 14 (trancher d'abord fusion ou non avec R49) ; 24-2 attend `#761`.
+
 ## 2026-12-01 01:55 UTC — pilote local (Opus) : lot 29-0, les plus-values au format 2074, les sources (`#766`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:08 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → lot 29, découpé en 29-0 / 29-1.

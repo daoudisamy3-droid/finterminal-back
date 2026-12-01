@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 03:24 UTC — pilote local (Sonnet) : rien de neuf, aucune ligne `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:24 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.
+- **Relu** (`health`, 03:24 UTC) : les trois mêmes jeux en `no_rows` ; `foreign_reports` attendu à 05:00 UTC.
+- **Rien codé.**
+- **Suite** : poser `PAUSE` jusqu'à ta réponse à `#761` / `#771`, la commande de R27-0 ou les services cron ; chaque journal fusionné redéploie les onze services.
+
 ## 2026-12-01 03:15 UTC — pilote local (Sonnet) : toujours aucune ligne `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:13 UTC. Aucune PR ouverte (back, front) ; `#761` et `#771` sans réponse.

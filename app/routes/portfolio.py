@@ -29,15 +29,27 @@ from app.config_portfolio import (
 )
 from app.db.database import get_db
 from app.db.models import PortfolioSettings, Transaction
-from app.exceptions import ImportAbortedError, SourceUnavailableError
+from app.exceptions import (
+    DataIncompleteError,
+    ImportAbortedError,
+    RateLimitError,
+    SourceUnavailableError,
+    TickerNotFoundError,
+)
 from app.services import dca_projection
 from app.services import dividend_calendar
 from app.services import isin_ticker
 from app.services import mirr
+from app.services import sec_entity
 from app.services import transactions_contract
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.dividend_reconciliation import unrecorded_payments
 from app.services.tax_sheet import tax_sheet
+from app.services.dividends_by_country import (
+    FX_LOOKBACK_DAYS,
+    dividends_by_country,
+    needs_profile,
+)
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import SECURITY_TYPES, compute_positions
 from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
@@ -1746,6 +1758,72 @@ async def get_tax_sheet(
     transactions, splits, plan = await _dividend_inputs(request, db)
     return tax_sheet(
         transactions, plan, as_of=datetime.now(timezone.utc).date(), splits=splits
+    )
+
+
+async def _adr_profile(fmp: Any, ticker: str) -> dict[str, Any] | None:
+    """`{is_adr, country}` selon FMP, seule source qui dise « ADR ». `None` si muette."""
+    symbol = resolve_quote_ticker(ticker)
+    try:
+        data = await fmp.get_profile(symbol)
+    except (
+        TickerNotFoundError,
+        RateLimitError,
+        SourceUnavailableError,
+        DataIncompleteError,
+    ) as e:
+        logger.warning("dividendes par pays : profil %s indisponible (%s)", symbol, e)
+        return None
+    row = data[0] if isinstance(data, list) and data else {}
+    is_adr = row.get("isAdr")
+    return {
+        "is_adr": is_adr if isinstance(is_adr, bool) else None,
+        "country": row.get("country") or None,
+    }
+
+
+@router.get("/dividends/by-country")
+async def get_dividends_by_country(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Dividendes reçus par pays d'origine, lignes 203 à 207 de la 2047 (lot 28-1).
+
+    `docs/phase0/dividendes-pays.md` §5. Montants en euros au fixing BCE du jour
+    d'encaissement, aucun impôt dû. 200 toujours.
+    """
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    paid = [
+        t for t in transactions if str(t["transaction_type"]).upper() == "DIVIDEND"
+    ]
+    today = datetime.now(timezone.utc).date()
+
+    adr: dict[str, dict[str, Any] | None] = {}
+    sec_states: dict[str, str | None] = {}
+    for ticker in sorted({t["ticker"] for t in paid if needs_profile(t.get("isin"))}):
+        adr[ticker] = await _adr_profile(request.app.state.fmp, ticker)
+        if adr[ticker] and adr[ticker]["is_adr"]:
+            block, _reason = await sec_entity.read_sec_entity(
+                resolve_quote_ticker(ticker), request.app.state.edgar
+            )
+            sec_states[ticker] = (block or {}).get("state_of_incorporation")
+
+    fx: dict[str, dict[str, float] | None] = {}
+    # La saisie n'accepte que EUR et USD : un seul cours à lire.
+    if any(t["currency"] == "USD" for t in paid):
+        days = [date.fromisoformat(t["date"][:10]) for t in paid]
+        end = min(max(days), today)
+        fx["USD"] = await request.app.state.ecb.get_eurusd_reference_rates(
+            min(days) - timedelta(days=FX_LOOKBACK_DAYS),
+            end,
+            # Le fixing du jour paraît vers 16:00 CET : pas de cache de 24 h.
+            ttl=3600 if end == today else None,
+        )
+
+    return dividends_by_country(
+        transactions, adr=adr, sec_states=sec_states, fx=fx, as_of=today
     )
 
 

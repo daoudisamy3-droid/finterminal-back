@@ -245,6 +245,9 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `claude` depuis un script : ce qui en dépend se teste sans le lancer, et le
   dit. Un petit dépôt de référence se lit par
   `gh api repos/<o>/<r>/contents/<chemin>`.
+- **Le pilote refuse un heredoc qui mêle accolades et guillemets** (« Contains
+  brace with quote character », mesuré le 2026-12-01 à 28-1) : toute la commande
+  est refusée, y compris ce qui précède. Écrire le script avec l'outil Write.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

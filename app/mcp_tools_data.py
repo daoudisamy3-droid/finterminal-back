@@ -1047,6 +1047,31 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/tax-sheet")
 
     @server.tool()
+    async def portfolio_dividends_by_country() -> dict[str, Any]:
+        """Dividendes REÇUS par pays d'origine, lignes de la 2047 (France).
+
+        Objet métier nu. LECTURE SEULE. Une ligne par dividende saisi.
+        Reproduit le formulaire : AUCUN impôt dû n'est calculé, ne pas en
+        calculer un. Pas un conseil fiscal.
+
+        `country` : pays de l'ISIN, sauf certificat américain (ADR) → pays du
+        profil (`country_basis`). `line_203_net_eur` : net encaissé, en euros
+        au fixing BCE `fx_date`. `line_204_net_rate` : taux de la notice sur le
+        NET (`rate_source`), notice des revenus `notice_revenue_year`.
+        `line_205_eur` = 203 × 204 : c'est un PLAFOND, pas le crédit.
+
+        `line_206_withholding_eur`, `line_207_credit_eur`, `excess_eur` : sur la
+        retenue étrangère SAISIE seulement. null avec
+        `withholding_not_entered` : ne jamais la déduire du brut moins le net,
+        ni présenter la ligne 205 comme le crédit acquis.
+
+        `to_verify` (réponse et lignes) : points qu'aucune source ne tranche, à
+        dire tels quels. Tout champ null a sa raison dans un
+        `*_unavailable_reason`. 200 toujours, y compris sur un carnet vide.
+        """
+        return await relay_get("/api/v1/portfolio/dividends/by-country")
+
+    @server.tool()
     async def watchlist_calendar() -> dict[str, Any]:
         """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
 

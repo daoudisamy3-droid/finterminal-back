@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 01:15 UTC — pilote local (Sonnet) : lot 28-1, les dividendes par pays (`#765`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:52 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 28-1.
+- **Livré** : route `/portfolio/dividends/by-country` et outil `portfolio_dividends_by_country` (127 outils). Lot 28 clos.
+- **Vérifié** : sur les quatre dividendes réels avec les fixings BCE lus en direct ; RIO 0,66 $ → 0,5602 €, ligne 205 = 0,0986 €.
+- **Pas fait** : lignes 206/207 vides tant que le DDL de 22-3a et 22-3b ne sont pas passés. Pas relu au MCP (après déploiement).
+- **Suite** : 29 ; 24-2 attend `#761`.
+
 ## 2026-12-01 00:35 UTC — pilote local (Sonnet) : lot 25-2, le rappel d'un dossier (`#764`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:18 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 25-2 (24-3 attend 24-2).

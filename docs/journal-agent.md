@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 00:35 UTC — pilote local (Sonnet) : lot 25-2, le rappel d'un dossier (`#764`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:18 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 25-2 (24-3 attend 24-2).
+- **Livré** : `scripts.replay_dossier`, rien dans `app/`. Lot 25 clos.
+- **Mesuré** (protocole poussé avant) : 2 228 paires du même appel ; à ≤ 10 min, 1 063 / 1 077 stables avec le masque retenu, 1 054 avec les trois champs du lot.
+- **Pas fait** : la relance `claude -p` (le mode refuse `claude`) ; Gitingest refusé aussi, GitDiagram en 404 : mcp-replay lu par l'API GitHub.
+- **Suite** : 28-1 ; 24-2 attend `#761`.
+
 ## 2026-11-30 23:45 UTC — pilote local (Sonnet) : lot 25-1, le vérificateur et son tampon (`#763`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:37 UTC. `#762` fusionnée, aucune PR ouverte (back, front). `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 25-1.

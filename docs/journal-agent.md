@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 17:00 UTC — pilote local (Sonnet) : F53 livrée, F54 codée (`front#199`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:38 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#198` fusionnée à 16:32 UTC : F53 passée à `LIVRÉ`.
+- **Fait** : `front#199` : troisième bloc de Portefeuille › Fiscalité, les règles avec leur source, les dates 2778-DIV sous conditions, le constat sur le prélèvement français. **Ne pas la recoder.** Aucune ligne back `PRÊT`, donc pas d'alternance.
+- **Relu au MCP** : `portfolio_tax_sheet` sert 8 points établis, 6 à vérifier, 6 dates dont 2 sans saisie (RIO, EOG), 4 versements jugés.
+- **Vérifié** : build 0, 106 `check:*` à 0, smoke 99/99 ; rendu avec la fixture regardé sur capture, aucune erreur.
+- **Suite** : après la fusion de `front#199`, passer F54 à `LIVRÉ` (PR back), puis compléter la file depuis « Reste à faire ».
+
 ## 2026-12-01 16:15 UTC — pilote local (Sonnet) : F52 livrée, F53 codée (`front#198`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#197` fusionnée à 15:49 UTC : F52 passée à `LIVRÉ`.

@@ -128,3 +128,72 @@ def build_enriched_indicator(
         if d >= one_year_ago
     ]
     return out
+
+
+# Lot 10b-1 : l'élan 3 mois contre 12 mois, sur ces trois séries seulement.
+# Mesuré à 10b-0 sur 322 mois (`docs/phase0/regime-croissance.md`) : le niveau
+# moyen 3 mois contre 12 dit autre chose que les variations déjà affichées sur
+# l'emploi (sens minoritaire 19,25 % des mois) et la production (31,37 %) ; le
+# rythme mensuel moyen, lui, se déduit de l'écran à 99-100 %, il est servi à
+# côté parce que les ventes n'affichent pas leur variation 3 mois.
+MOMENTUM_SERIES: frozenset[str] = frozenset({"PAYEMS", "INDPRO", "RSAFS"})
+MOMENTUM_NOTES: dict[str, str] = {
+    "RSAFS": (
+        "Ventes en dollars courants : la hausse des prix pousse leur niveau. "
+        "De 2000-01 à 2026-10, la moyenne 3 mois a dépassé celle de 12 mois "
+        "sur 92,86 % des mois (mesuré le 2026-12-01, lot 10b-0)."
+    ),
+}
+_MOMENTUM_MONTHS = 13  # 12 variations mensuelles = 13 niveaux consécutifs
+
+
+def _month_index(d: date) -> int:
+    return d.year * 12 + d.month
+
+
+def build_momentum(history_12mo: list[dict], series_id: str) -> dict:
+    """Moyenne des niveaux 3 mois contre 12, et rythme mensuel moyen 3 contre 12.
+
+    Lit les 13 derniers points de `history_12mo` (déjà servi). Un mois manquant
+    dans la fenêtre rend tout `null` avec sa raison : une moyenne sur des mois
+    non consécutifs ne serait plus « les 3 derniers mois ». Ni seuil ni
+    étiquette.
+    """
+    window = history_12mo[-_MOMENTUM_MONTHS:]
+    out: dict = {
+        "window_start": window[0]["date"] if window else None,
+        "window_end": window[-1]["date"] if window else None,
+        "level_avg_3m": None,
+        "level_avg_12m": None,
+        "level_avg_gap_pct": None,
+        "monthly_change_avg_3m_pct": None,
+        "monthly_change_avg_12m_pct": None,
+        "unavailable_reason": None,
+    }
+    if series_id in MOMENTUM_NOTES:
+        out["note"] = MOMENTUM_NOTES[series_id]
+    dates = [parse_iso_date(p["date"]) for p in window]
+    levels = [p["value"] for p in window]
+    if not window or None in dates:
+        out["unavailable_reason"] = "fewer_than_13_months"
+        return out
+    # `history_12mo` coupe à un an : un mois manquant y laisse 12 points, pas 13.
+    span = _month_index(dates[-1]) - _month_index(dates[0])  # type: ignore[arg-type]
+    if span != len(window) - 1:
+        out["unavailable_reason"] = "month_missing_in_window"
+        return out
+    if len(window) < _MOMENTUM_MONTHS:
+        out["unavailable_reason"] = "fewer_than_13_months"
+        return out
+    if any(v is None or v <= 0 for v in levels):
+        out["unavailable_reason"] = "non_positive_level"
+        return out
+    avg3 = sum(levels[-3:]) / 3
+    avg12 = sum(levels[-12:]) / 12
+    monthly = [levels[k] / levels[k - 1] - 1 for k in range(1, _MOMENTUM_MONTHS)]
+    out["level_avg_3m"] = avg3
+    out["level_avg_12m"] = avg12
+    out["level_avg_gap_pct"] = (avg3 / avg12 - 1) * 100.0
+    out["monthly_change_avg_3m_pct"] = sum(monthly[-3:]) / 3 * 100.0
+    out["monthly_change_avg_12m_pct"] = sum(monthly) / 12 * 100.0
+    return out

@@ -36,7 +36,9 @@ from app.config import (
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.services import macro_extended as mx
 from app.services.macro_enrichment import (
+    MOMENTUM_SERIES,
     build_enriched_indicator,
+    build_momentum,
     parse_iso_date,
     shift_months,
 )
@@ -55,8 +57,12 @@ _OBSERVATIONS_CACHE_VERSION = "v2"
 
 # Version du tableau de bord caché par la route (`/macro/us/dashboard`). `v2` :
 # chaque indicateur porte `series_id` et `label` (dont celui de `dxy`, qui
-# n'est pas l'ICE DXY).
-DASHBOARD_CACHE_VERSION = "v2"
+# n'est pas l'ICE DXY). `v3` : `retail_sales` porte `momentum_3m_vs_12m`
+# (10b-1). Le bump ne coûte aucun appel FRED : les observations ont leur
+# propre clé. Les groupes de `/extended` ne sont PAS bumpés pour l'élan de
+# `cycle` : leur version est partagée avec le calendrier et les millésimes,
+# qu'un bump ferait relire chez FRED ; le champ y paraît en 12 h au plus.
+DASHBOARD_CACHE_VERSION = "v3"
 
 # Valeurs admises par `series/observations` (documentation FRED). Une valeur
 # hors liste est refusée en 422 par la route, AVANT l'appel : FRED rendrait 400,
@@ -467,6 +473,10 @@ class FredClient:
             if indicator is not None:
                 indicator["series_id"] = self.SERIES[key]
                 indicator["label"] = self.LABELS[key]
+                if self.SERIES[key] in MOMENTUM_SERIES:
+                    indicator["momentum_3m_vs_12m"] = build_momentum(
+                        indicator["history_12mo"], self.SERIES[key]
+                    )
             dashboard[key.lower()] = indicator
         return dashboard
 

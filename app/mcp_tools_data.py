@@ -1197,6 +1197,9 @@ def register(server: FastMCP) -> None:
         Enveloppe `{source, data, cached}` — PAS celle des endpoints ticker.
         Aucune donnée disponible -> `source: "none"`, jamais une source nommée
         sur un tableau vide.
+
+        `retail_sales` porte `momentum_3m_vs_12m` (voir `macro_us_extended`),
+        avec une `note` : ventes en dollars courants.
         """
         return await relay_get("/api/v1/macro/us/dashboard")
 
@@ -1344,6 +1347,13 @@ def register(server: FastMCP) -> None:
         semaine (dernier point), celui des autres est natif.
         `change_*_pct` est `null` sur les taux et spreads : leur variation se
         lit en points (`change_*_abs`).
+
+        Emploi (`nonfarm_payrolls`) et production (`industrial_production`)
+        portent `momentum_3m_vs_12m`, calculé sur les 13 points de
+        `history_12mo` : moyenne des niveaux 3 mois contre 12
+        (`level_avg_gap_pct`) et variation mensuelle moyenne 3 mois contre 12.
+        Un mois manquant : tout `null` et `unavailable_reason`. Ni seuil ni
+        étiquette.
 
         `net_liquidity` = bilan (WALCL) - TGA (WDTGAL, niveau du mercredi) -
         ON RRP (converti de milliards en millions), en MILLIONS de dollars,

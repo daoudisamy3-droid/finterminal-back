@@ -316,5 +316,27 @@ def test_dashboard_entries_carry_label_and_series_id():
 
 
 def test_the_dashboard_cache_version_was_bumped():
-    """Chaque indicateur a gagné `label` et `series_id` : forme changée."""
-    assert DASHBOARD_CACHE_VERSION == "v2"
+    """`v2` : chaque indicateur a gagné `label` et `series_id`. `v3` :
+    `retail_sales` gagne `momentum_3m_vs_12m` (10b-1) ; sans bump, le tableau
+    caché le servirait sans l'élan jusqu'à six heures après le déploiement."""
+    assert DASHBOARD_CACHE_VERSION == "v3"
+
+
+def test_dashboard_serves_the_momentum_of_retail_sales_only():
+    """10b-1 : `RSAFS` est la seule des trois séries de l'élan au tableau de bord."""
+    levels = [700_000.0 + 1_000 * k for k in range(13)]
+    payload = {
+        "observations": [
+            {"date": date(2025 + (9 + k) // 12, (9 + k) % 12 + 1, 1).isoformat(), "value": str(v)}
+            for k, v in enumerate(levels)
+        ]
+    }
+    c = _client(lambda r: httpx.Response(200, json=payload))
+    dash = _run(c.get_macro_dashboard())
+    momentum = dash["retail_sales"]["momentum_3m_vs_12m"]
+    assert momentum["window_start"] == "2025-10-01"
+    assert momentum["window_end"] == "2026-10-01"
+    assert momentum["level_avg_3m"] == pytest.approx(sum(levels[-3:]) / 3)
+    assert "dollars courants" in momentum["note"]
+    assert "momentum_3m_vs_12m" not in dash["cpi"]
+    assert "momentum_3m_vs_12m" not in dash["m2"]

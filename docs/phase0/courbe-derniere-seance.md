@@ -73,3 +73,38 @@ une hypothèse, celle du `NaN` étant la seule déjà mesurée.
    la sonde de séance montre des lignes absentes, la règle doit porter sur la
    date de la dernière ligne, pas sur sa valeur.
 4. `transactions` n'est pas touchée ; aucune valeur n'est fabriquée.
+
+## 6. La sonde de séance (D54-1, 2026-12-01) : valeur partielle, jamais `NaN`
+
+Même sonde, depuis le poste, pendant XETRA, toutes les 5 min de 11:55 à
+12:55 UTC (`courbe-derniere-seance.jsonl`, lignes du 2026-12-01) :
+**52 lectures, 0 `NaN`, 0 erreur.**
+
+| symbole | dernière ligne servie | clôture servie (min – max) |
+|---|---|---|
+| AIXA.DE | 2026-12-01 (séance en cours) | 28,61 – 28,80, bouge d'une lecture à l'autre |
+| ISDW.L | 2026-12-01 (séance en cours) | 64,21 – 64,30, bouge |
+| EOG | 2026-11-30 (close) | 151,52, fixe |
+| TMDX | 2026-11-30 (close) | 95,97, fixe |
+
+**Tranché.** Yahoo sert la séance européenne en cours en VALEUR PARTIELLE.
+Le remède « TTL court si la dernière ligne est `NaN` » seul est donc faux :
+relue en séance sous la même clé, la série porterait une bougie partielle
+(sans `NaN`) et la garderait 24 h, jusqu'après la clôture.
+
+**Règle retenue** (`yfinance_service.last_row_is_closed`) : une série
+quotidienne ne vit 24 h (`ohlcv_daily`) que si sa dernière ligne est datée au
+plus tard de la séance de la clé ET porte une clôture. Sinon — `NaN` (cas du
+26/11) ou séance encore ouverte (cas de ce jour) — elle vit 600 s
+(`ohlcv_daily_open`). Appliquée aux séries servies à 11:58 UTC : AIXA.DE et
+ISDW.L « ouvertes », EOG, TMDX, RIO et NVO « closes ».
+
+**Prix.** Une série écrite à la rotation (cas ordinaire, séance close) ne
+coûte aucun fetch de plus. Une série relue en séance coûte un fetch par
+tranche de dix minutes de consultation, à la demande seulement ; une ligne de
+Tokyo, close à 06:00 UTC mais datée après la clé jusqu'à 21:00 UTC, aussi.
+
+**Ce que la règle n'attrape pas.** Une ligne européenne ABSENTE à la rotation
+(ni `NaN` ni valeur) : la dernière ligne serait celle de la veille, close, et
+garderait 24 h. Jamais observée (0 sur 120 lectures, D54-0 et D54-1) ; §5.3
+reste l'hypothèse à mesurer si le défaut revient.

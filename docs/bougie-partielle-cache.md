@@ -233,6 +233,17 @@ referme.** Les deux leviers sont complémentaires, pas interchangeables —
 et c'est un raisonnement de mécanisme, pas un compteur, parce que le compteur
 de fetchs ne distingue pas les TTL sur une grille de lecture journalière.
 
+**Amendé par D54-1 (2026-12-01), sans contredire ce qui précède.** Le TTL
+de 86 400 s reste celui de toute série **close** — celle qu'on écrit à l'heure
+calme et qui doit vivre jusqu'à la rotation. Une série quotidienne dont la
+DERNIÈRE ligne n'est pas une séance close à l'horloge de la clé (clôture en
+`NaN`, ou séance datée après celle de la clé, donc encore ouverte) vit
+`ohlcv_daily_open`, 600 s. Ce n'est pas le TTL court que ce paragraphe
+interdit : celui-là expirait aussi les séries closes et les relisait en
+séance ; celui-ci ne touche que les entrées qui portent DÉJÀ une bougie ouverte
+ou un trou, et les remplace par plus frais. Mesures :
+`docs/phase0/courbe-derniere-seance.md` §6.
+
 Empreinte mesurée : le pic d'entrées simultanées passe de **1 à 2** et jamais
 plus (la séance ne prend qu'une valeur nouvelle par jour civil, le TTL vaut
 exactement 24 h). Sur les onze symboles servis : **577,8 Kio → 1 155,5 Kio au

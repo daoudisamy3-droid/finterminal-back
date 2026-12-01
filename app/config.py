@@ -335,6 +335,15 @@ CACHE_TTL: dict[str, int] = {
     # second sur la cadence du premier.
     "quote": 60,
     "ohlcv_daily": 86400,
+    # Série quotidienne yfinance dont la DERNIÈRE ligne n'est pas une séance
+    # close à l'horloge de la clé : clôture en `NaN`, ou séance du jour encore
+    # ouverte (D54-1, `docs/phase0/courbe-derniere-seance.md` §6). Mesuré le
+    # 2026-12-01 pendant XETRA : Yahoo sert la séance en cours en VALEUR
+    # PARTIELLE, jamais en `NaN`. Gardée 24 h, la série lue juste après la
+    # rotation sans la clôture européenne du 26/11 a arrêté la courbe au 25 ;
+    # 600 s borne l'âge d'une bougie ouverte ou d'un trou de Yahoo à dix
+    # minutes. Une série close garde `ohlcv_daily` : aucun fetch de plus.
+    "ohlcv_daily_open": 600,
     # Chemin FMP de `/ohlcv?timeframe=1hour|4hour` (`fmp.get_historical_chart`).
     # Sa clé ne porte NI date NI heure (`fmp:INTRADAY_1HOUR:MPWR`), donc ces
     # 300 s sont tout ce qui borne le figeage d'une barre : jusqu'à 8,3 % de la

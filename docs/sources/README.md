@@ -44,6 +44,9 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 | `impots-notice-2047-2026.pdf` | impots.gouv.fr, notice 2047-NOT « Revenus 2025 » (n° 50545#28) | lot 28, la table des taux par pays, exprimés sur le NET (`impots-notice-2047-2026.md`) |
 | `impots-formulaire-2047-2026.pdf` | impots.gouv.fr, formulaire 2047 « Revenus 2025 » (cerfa 11226*28) | lot 28, les lignes 202 à 208 : crédit = min(net × taux, impôt étranger) (`impots-formulaire-2047-2026.md`) |
 | `impots-brochure-ir-2026-etranger.pdf` | impots.gouv.fr, brochure IR 2026, revenus encaissés à l'étranger (folios 365-368) | lot 28, 8VL / 8PL et la conversion au cours du jour de l'encaissement (`impots-brochure-ir-2026-etranger.md`) |
+| `bofip-plus-values-pmp-2026-12-01.md` (pages web, empreintes citées) | BOFiP BOI-RPPM-PVBMI-20-10-20-40, 20-10-20-20, 20-10-20-10, 20-10-10-10 | lot 29, le PMP et son exemple (= 103 €), le change de chaque opération, les frais |
+| `impots-formulaire-2074-2026.pdf` | impots.gouv.fr, formulaire 2074 « réalisées en 2025 » (n° 11905*26) | lot 29, les lignes 512 à 524 du cadre 510 (`impots-formulaire-2074-2026.md`) |
+| `impots-notice-2074-2026.pdf` | impots.gouv.fr, notice 2074-NOT « revenus 2025 » (n° 50789*26) | lot 29, la dispense, la date de règlement-livraison, le PMP obligatoire (`impots-notice-2074-2026.md`) |
 
 ## Ce qui manque encore, et pourquoi
 

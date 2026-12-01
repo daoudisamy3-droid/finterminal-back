@@ -1,0 +1,14 @@
+{
+ "read_at": "2026-12-01T01:13:01Z",
+ "source": "MCP FinTerminal : portfolio_summary, closed_positions (champs recopiés) ; portfolio_transactions relu au même moment : 46 lignes, les mêmes 4 ventes que le gel 22-0",
+ "closed_positions": [
+  {"ticker": "CRWD", "isin": "US22788C1053", "realized_pnl_native": 0.9800996124999983, "realized_pnl_eur": 0.8998294285011269},
+  {"ticker": "NVO", "isin": "US6701002056", "realized_pnl_native": -1.876526697899962, "realized_pnl_eur": -1.7228391120687567},
+  {"ticker": "VOXR", "isin": "CA92919F1036", "realized_pnl_native": -7.362181835300001, "realized_pnl_eur": -6.75921894967527}
+ ],
+ "realized_pnl_eur_total": -7.5822286332429,
+ "open_same_isin": [
+  {"ticker": "AIXA", "isin": "DE000A0WMPJ6", "quantity": 1.00136051, "pru_native": 34.44313898627777},
+  {"ticker": "AIXA.DE", "isin": "DE000A0WMPJ6", "quantity": 1, "pru_native": 36.6}
+ ]
+}

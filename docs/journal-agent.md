@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 01:55 UTC — pilote local (Opus) : lot 29-0, les plus-values au format 2074, les sources (`#766`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:08 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → lot 29, découpé en 29-0 / 29-1.
+- **Déposé** : formulaire 2074 et notice 2074-NOT « revenus 2025 » (`2074_5500.pdf` est la notice, pas la 2074-I) ; quatre pages BOFiP citées (PMP, change, frais).
+- **Tenu** : 103 / 1 050 puis 105 / 600 (BOFiP), 105 / 2 250 (notice) ; FIFO refusé. Ligne 520 = PMP hors frais ; change de chaque opération ; série = ISIN.
+- **Mesuré** : P&L réalisé servi −7,58 € contre −4,98 € (change enregistré) ou −5,71 € (BCE) ; le servi convertit au change du jour de lecture, NVO change de signe. AIXA / AIXA.DE : deux PRU pour un ISIN.
+- **Suite** : 29-1 (route + outil) ; 24-2 attend `#761`.
+
 ## 2026-12-01 01:15 UTC — pilote local (Sonnet) : lot 28-1, les dividendes par pays (`#765`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:52 UTC. Aucune PR ouverte (back, front), `#761` sans réponse. Aucune ligne `F…` `PRÊT` → 28-1.

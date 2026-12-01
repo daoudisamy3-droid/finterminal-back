@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 13:25 UTC — pilote local (Sonnet) : file complétée, F51 et D83
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:10 UTC. `#785` fusionnée, aucune PR (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Mesuré** (13:10 UTC, MCP) : 2 dividendes versés mais pas saisis (RIO 14/08, EOG 16/10) ; le front n'appelle pas la route du lot 26-3. F51 ajoutée en `PRÊT`.
+- **Mesuré aussi** : `EOG` à 46 jours est `pending` (« pas un manque ») dans `portfolio_summary` et `missing` dans `portfolio_missing_dividends` : D83.
+- **Relu** (`health`) : `fails_to_deliver`, `proxy_contests` sans ligne ; `discovery_insiders` au 18/09 (74 j) : services Railway à créer, R40-2 et R42-3 restent bloquées.
+- **Suite** : F51 (dernière livrée back : D54-1), puis D83.
+
 ## 2026-12-01 13:00 UTC — pilote local (Opus) : D54-1, la courbe ne garde plus 24 h un relevé incomplet
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:53 UTC, rafraîchi à 12:57. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` : D54-1, `BLOQUÉ` faute de séance XETRA, prise parce que la séance était ouverte (relais du réveil Sonnet).

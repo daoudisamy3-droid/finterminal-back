@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 21:10 UTC — pilote local (Sonnet) : D85 close sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:37 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Attente jusqu'à 21:06 UTC (D85 n'était lisible qu'après).
+- **Mesuré** (MCP `watchlist`, 21:07 UTC) : `6525.T` `last_close` 5 232 au 30/11, `previous_close` 5 143 au 27/11, « 1 jour » +1,73 %. Les sept titres suivis portent `last_close_date` 2026-11-30.
+- **Fait** : D85 `LIVRÉ`, clos sans code (règle écrite dans la ligne). Cause non mesurée, une seule lecture : à rouvrir si le retard reparaît.
+- **Reste** : plus aucune ligne `PRÊT`. Prochain réveil : compléter la file (« Reste à faire » : feuilles toutes livrées ou bloquées, chercher un défaut au MCP).
+
 ## 2026-12-01 20:35 UTC — pilote local (Sonnet) : F58 livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:26 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#203` fusionnée à 20:19 UTC.

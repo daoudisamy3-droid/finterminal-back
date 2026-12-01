@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T18:08:00Z",
-      "reveil_precedent": "F55 livrée ; file complétée avec F56 et D85 (deux défauts sur Kokusai)",
-      "reveil_prochain": "F56 : la performance par période ne doit plus se vider quand la ligne du jour n'a pas de cours",
+      "mis_a_jour": "2026-12-01T18:46:00Z",
+      "reveil_precedent": "F56 codée, front#201 verte, à fusionner ; F57 ajoutée (la ligne « 1 jour »)",
+      "reveil_prochain": "Passer F56 à livrée après sa fusion, puis D85 (après 22 h, heure de Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 391 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 424 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 425 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -543,9 +543,11 @@
     { "ref": "F54", "type": "lot", "titre": "Front : la fiche fiscale de ton compte et ses échéances", "etat": "LIVRÉ", "pr": "front#199", "note": "Portefeuille › Fiscalité montre les règles de ton compte avec leur source et les dates possibles." },
     { "ref": "F55", "type": "lot", "titre": "Front : des noms clairs pour chaque jeu de données dans la barre d'état", "etat": "LIVRÉ", "pr": "front#200", "note": "La barre d'état nomme en clair chacun des 19 jeux de données." },
     { "ref": "F56", "type": "lot", "titre": "Front : la performance par période ne se vide plus quand la ligne du jour n'a pas de cours", "etat": "PRÊT", "pr": "—", "note": "Sur Kokusai, la ligne du jour arrive sans cours : le tableau n'affiche plus que des tirets." },
+    { "ref": "F57", "type": "lot", "titre": "Front : la performance sur 1 jour doit comparer deux séances", "etat": "PRÊT", "pr": "—", "note": "La ligne « 1 jour » compare un cours à lui-même : elle ne peut afficher que 0 % ou des tirets." },
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "PRÊT", "pr": "—", "note": "La liste montrait le cours du 27/11 alors que celui du 30/11 existe. À relire le soir avant de conclure." }
   ],
   "journal": [
+    { "date": "2026-12-01 18:46", "etape": "F56, la performance quand le cours du jour manque", "resultat": "Écran corrigé, en attente de fusion. Un second défaut noté : la ligne « 1 jour » ne mesure rien (F57).", "suite": "D85 après 22 h (heure de Paris), puis F57" },
     { "date": "2026-12-01 18:08", "etape": "File complétée : deux défauts sur Kokusai", "resultat": "La barre d'état (F55) est livrée. Deux défauts mesurés : le tableau de performance de la fiche Kokusai se vide, et la liste de suivi y affiche un cours en retard d'une séance. Aucun code.", "suite": "F56, puis D85 après 22 h (heure de Paris)" },
     { "date": "2026-12-01 17:20", "etape": "File complétée après la dernière étape", "resultat": "La fiche fiscale (F54) est en ligne. Une nouvelle étape ajoutée : la barre d'état affiche des noms techniques pour huit jeux de données.", "suite": "F55, des noms clairs" },
     { "date": "2026-12-01 17:00", "etape": "F54, la fiche fiscale de ton compte à l'écran", "resultat": "Écran prêt, en attente de fusion. Les dividendes par pays (F53) sont en ligne.", "suite": "Compléter la file : plus aucune ligne prête après F54" },

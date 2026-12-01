@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 18:46 UTC — pilote local (Sonnet) : F56 codée, `front#201` verte, à fusionner
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:15 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Fait** : `front#201` : performance par période et couleur de la courbe partent de la dernière ligne avec clôture, date dite à l'écran. **Ne pas la recoder.** D85 pas relue (avant 21:05 UTC).
+- **Relu au MCP** (`ticker_ohlcv(6525.T)`) : la ligne du 01/12 est toujours sans prix.
+- **Vérifié** : fixture de la vraie route, build 0, 106 `check:*` à 0, smoke 99/99, CI verte. Rendu avec ces données non regardé à l'écran.
+- **Trouvé** : la ligne « 1 jour » compare une ligne à elle-même (F57, ajoutée).
+- **Suite** : après la fusion de `front#201`, passer F56 à `LIVRÉ` (PR back) ; D85 après 21:05 UTC, F57 sinon.
+
 ## 2026-12-01 18:08 UTC — pilote local (Sonnet) : F55 livrée, file complétée (F56, D85)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:02 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#200` fusionnée à 17:57 UTC : F55 passée à `LIVRÉ`. Aucune ligne `PRÊT`.

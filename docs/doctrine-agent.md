@@ -240,6 +240,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `gh run list` demande une approbation, comme `cd … && git …` et une commande
   portant `$VAR`. Ce qui passe : un script Python dans `mesures/` qui relit les
   check-runs, lancé en arrière-plan ; `git -C <clone>` et `npm --prefix <clone>`.
+- **Le pilote local refuse `claude` et `python -m gitingest`** (demande une
+  approbation, mesuré le 2026-12-01 à 25-2). Ne pas contourner en lançant
+  `claude` depuis un script : ce qui en dépend se teste sans le lancer, et le
+  dit. Un petit dépôt de référence se lit par
+  `gh api repos/<o>/<r>/contents/<chemin>`.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 23:00 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (posé 22:42 UTC). Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** : « Reste à faire » n'est pas vide, mais chaque feuille y est `LIVRÉ` ou `BLOQUÉ` (attente de Daoudi, de la production ou d'une mesure) ; aucune cause levée, rien à ajouter sans inventer. `fund_book` : livre vide ; `macro_us_dashboard` répond, non épluché.
+- **Reste** : rien à coder. Piste : sonder d'autres pages au MCP pour trouver un défaut daté.
+
 ## 2026-12-01 21:30 UTC — pilote local (Sonnet) : file vide, sondes sans défaut
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:18 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » : toutes les feuilles livrées ou `BLOQUÉ`.

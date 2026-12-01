@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-01 14:25 UTC — pilote local (Sonnet) : D83, « en attente » ne dit plus « pas un manque »
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:05 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. `front#196` fusionnée à 14:00 UTC : F51 passée à `LIVRÉ`.
+- **Relu au MCP** : `EOG` (46 j) `pending` « Ce n'est PAS un manque » dans `portfolio_summary`, `missing` dans `portfolio_missing_dividends`.
+- **Fait** : `#788`, non fusionnée (le pilote fusionne) : définition servie de `pending` et description MCP réécrites ; test épinglé « PAS un manque » inversé, avec sa raison. Aucun seuil ni statut changé.
+- **Trouvé, pas corrigé** : D84, un détachement `pending` sur une ligne sans saisie sort `none_detached` et 0.0 (lu dans le code, non observé).
+- **Suite** : D84 (aucune ligne `F…` `PRÊT`).
+
 ## 2026-12-01 13:50 UTC — pilote local (Sonnet) : F51 codée, `front#196` à fusionner
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:22 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.

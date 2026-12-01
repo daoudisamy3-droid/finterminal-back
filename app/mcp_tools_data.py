@@ -182,6 +182,11 @@ def register(server: FastMCP) -> None:
         et `concentration.by_isin`, qui les regroupe par ISIN (`merged` dit
         lesquelles ; `lines_without_isin` nomme celles qu'aucun ISIN ne permet
         de rapprocher). Mesuré : 5,12 lignes effectives, 4,67 titres effectifs.
+
+        DIVIDENDES : dans `dividends_reconciliation`, un détachement `pending`
+        n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)
+        court encore. Cela NE DIT PAS que rien ne manque : l'oubli se lit dans
+        `portfolio_missing_dividends`, au-delà de 41 jours.
         """
         return await relay_get("/api/v1/portfolio/summary")
 

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-01T13:25:00Z",
-      "reveil_precedent": "File complétée : F51 (dividendes versés mais pas saisis) et D83",
-      "reveil_prochain": "F51, puis D83",
+      "mis_a_jour": "2026-12-01T14:25:00Z",
+      "reveil_precedent": "D83 : « en attente » ne dit plus qu'aucun dividende ne manque ; F51 livrée",
+      "reveil_prochain": "D84",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 386 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 387 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 419 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -535,10 +535,12 @@
     { "ref": "D80", "type": "dette", "titre": "Gains réalisés faux pour une ligne vendue en livres ou en couronnes", "etat": "LIVRÉ", "pr": "#712", "note": "Sans taux connu, le montant affiche « — » au lieu d'un chiffre faux. Tes lignes, en euros et en dollars, étaient justes." },
     { "ref": "D81", "type": "dette", "titre": "Le portefeuille fictif est comparé à une référence dans une autre monnaie", "etat": "LIVRÉ", "pr": "#713", "note": "L'indice de référence est converti en euros, comme le portefeuille fictif. Ce portefeuille est vide : rien n'avait encore été mal comparé." },
     { "ref": "D82", "type": "dette", "titre": "Rendement du dividende : la source sert 0 là où le dépôt promet null", "etat": "LIVRÉ", "pr": "#784", "note": "22 titres : 9 à 0 sans aucun versement sur douze mois, 13 payeurs sur 13 servis. Le 0 reste servi, notice corrigée." },
-    { "ref": "F51", "type": "lot", "titre": "Front : dire les dividendes versés mais pas saisis", "etat": "PRÊT", "pr": "—", "note": "Deux oublis détectés par le serveur (RIO et EOG), qu'aucun écran ne montre." },
-    { "ref": "D83", "type": "dette", "titre": "Dividende non saisi : deux réponses se contredisent", "etat": "PRÊT", "pr": "—", "note": "Entre 41 et 60 jours, l'une dit « pas un manque », l'autre « oublié » (EOG, 46 jours)." }
+    { "ref": "F51", "type": "lot", "titre": "Front : dire les dividendes versés mais pas saisis", "etat": "LIVRÉ", "pr": "front#196", "note": "Les dividendes versés mais pas saisis s'affichent sous « Dividendes perçus ». Fusionnée le 01/12 à 14:00 UTC." },
+    { "ref": "D83", "type": "dette", "titre": "Dividende non saisi : deux réponses se contredisent", "etat": "LIVRÉ", "pr": "#788", "note": "La réponse « en attente » ne dit plus « pas un manque » et renvoie à la liste des oublis. Aucun seuil changé." },
+    { "ref": "D84", "type": "dette", "titre": "Dividende en attente sur une ligne sans saisie : affiché comme « rien à toucher »", "etat": "PRÊT", "pr": "—", "note": "Lu dans le code, pas observé sur ton portefeuille : le serveur répondrait 0 au lieu de « inconnu »." }
   ],
   "journal": [
+    { "date": "2026-12-01 14:25", "etape": "D83, le dividende « en attente »", "resultat": "Les deux réponses du serveur sur EOG (46 jours) ne se contredisent plus. F51 est livrée (front#196). Un défaut voisin noté : D84.", "suite": "D84" },
     { "date": "2026-12-01 13:25", "etape": "File complétée : F51 et D83, les dividendes non saisis", "resultat": "Deux dividendes versés mais pas saisis (RIO 1,14 $, EOG 0,39 $ bruts) ne se voient sur aucun écran. Aucun code.", "suite": "F51 (l'affichage), puis D83" },
     { "date": "2026-12-01 11:42", "etape": "D82, le rendement du dividende à 0", "resultat": "Vérifié sur 22 titres : les 9 à 0 % n'ont rien versé depuis un an, aucun contredit. Les chiffres ne changent pas, la notice qui disait l'inverse est corrigée (#784).", "suite": "Compléter la file depuis « Reste à faire » : plus aucune ligne prête" },
     { "date": "2026-12-01 11:30", "etape": "File complétée : D82, le rendement du dividende à 0", "resultat": "Toutes les feuilles de « Reste à faire » sont livrées ou bloquées par un geste de ta part (deux services cron à créer, un export XTB, des DDL). Un défaut neuf mesuré : 4 titres suivis sur 7 sortent à 0 % de rendement sans raison. Aucun code.", "suite": "D82-0 (la mesure), puis la suite de la file" },

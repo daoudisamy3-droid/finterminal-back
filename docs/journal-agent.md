@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 04:00 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » inchangé (feuilles livrées ou `BLOQUÉ`).
+- **Sondé au MCP, sans défaut** : `macro_us_dashboard` (13 séries ; les séries en taux ont `change_3mo_pct` `null`, écart en points servi ; l'écart 10 ans − 2 ans est daté du 30/11, les taux du 27/11, sans incohérence).
+- **Reste** : rien à coder. Piste : `fund_scorecard`, non sondé.
+
 ## 2026-12-02 02:50 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre. Aucune PR ouverte (back), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » inchangé (feuilles livrées ou `BLOQUÉ`).

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 04:25 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:23 UTC (la branche `verrou-agent` existait : le commit porte son parent). Aucune PR ouverte (back), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** : chaque feuille de « À faire » de la copie commitée a sa ligne dans la file, `LIVRÉ` ou `BLOQUÉ` (R10-1b, R26-1, R27-0, R42, R51, F19) ; aucune cause levée, rien à ajouter sans inventer.
+- **Sondé au MCP, sans défaut** : `fund_scorecard` (livre fictif vide, tous les indicateurs `null` avec `insufficient_history` et leur seuil).
+- **Reste** : rien à coder.
+
 ## 2026-12-02 04:00 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » inchangé (feuilles livrées ou `BLOQUÉ`).

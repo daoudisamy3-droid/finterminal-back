@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 13:30 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** : « Reste à faire » de la copie commitée inchangé (feuilles `LIVRÉ` ou `BLOQUÉ`) ; rien à ajouter sans inventer, `file_vide` faux.
+- **Reste** : rien à coder.
+
 ## 2026-12-02 12:26 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

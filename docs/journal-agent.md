@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 21:20 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ni `EN COURS`.
+- **Relu** : les feuilles de « Reste à faire » (P3 : DDM, multiples justifiés, 8-K 5.07, 6-K, politique de trading, ETF halal, corrections d'affichage) sont `LIVRÉ` dans la file ; Brinson, Fama-French, R42-3 et le logo (F19) sont `BLOQUÉ`. Rien à ajouter sans inventer, `file_vide` faux.
+- **Reste** : rien à coder.
+
 ## 2026-12-02 pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ni `EN COURS`.

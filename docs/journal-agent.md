@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 00:45 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:39 locale la veille), posé à 00:42 UTC. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** : « Reste à faire » inchangé depuis le réveil de 23:00 : feuilles livrées ou `BLOQUÉ`, aucune cause levée. Rien à ajouter sans inventer.
+- **Reste** : rien à coder. Piste : sonder fonds et macro au MCP pour trouver un défaut daté.
+
 ## 2026-12-01 23:00 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (posé 22:42 UTC). Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

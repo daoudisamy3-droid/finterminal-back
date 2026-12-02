@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 02:50 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre. Aucune PR ouverte (back), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; « Reste à faire » inchangé (feuilles livrées ou `BLOQUÉ`).
+- **Sondé au MCP, sans défaut** : `macro_eu_dashboard` (taux BCE 2,50 %, IPCH 3,7 % en novembre, €STR 2,445 % au 30/11 ; les `change_*_pct` des séries en taux sont bien `null`, écart en points servi).
+- **Reste** : rien à coder. Piste : sonder `fund_scorecard` et les routes macro US.
+
 ## 2026-12-02 01:50 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

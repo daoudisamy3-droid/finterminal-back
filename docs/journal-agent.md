@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-02 11:09 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** : « Reste à faire » de la copie commitée inchangé (feuilles `LIVRÉ` ou `BLOQUÉ`, relevé du 2026-11-20) ; rien à ajouter sans inventer, `file_vide` faux.
+- **Reste** : rien à coder. Piste : sonder `macro_us_curve` ou `portfolio_summary` au MCP.
+
 ## 2026-12-02 09:40 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:36 UTC (la branche `verrou-agent` existait : le commit porte son parent). Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

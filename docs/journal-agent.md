@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 00:27 Paris (2026-12-02 23:27 UTC) — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré (arbre vide). Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Relu** : les 24 feuilles de « À faire » (P1 à P3) recoupées avec la file : toutes y figurent, `LIVRÉ` ou `BLOQUÉ` (F19 logo attend Daoudi, R10-1b non servable). Rien à ajouter sans inventer, `file_vide` faux.
+- **Reste** : rien à coder.
+
 ## 2026-12-02 17:06 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Seule PR ouverte : `#821` (journal du réveil de 17:05, `clean`). Aucun ticket `arbitrage`. Aucune ligne `PRÊT` ni `EN COURS`.

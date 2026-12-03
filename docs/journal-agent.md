@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 06:45 UTC — pilote local (Sonnet) : R42-3 débloquée, PR `front#205`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `PRÊT` à 04:53.
+- **Trouvé** : `proxy_contests` écrit à 05:04 UTC (attendu jusqu'à 05:10). Au MCP : EOG et RS `total: 0`, relus le jour même. La ligne R42-1c attendait PSX à 51 : PSX n'est pas suivi, il sort `not_in_dataset`.
+- **Fait** : bloc « Courses aux procurations » dans Gouvernance, `front#205`, CI verte, non fusionnée. Fixture de la vraie route sur la vraie SEC (PSX 51) ; build, 108 `check:*`, smoke 99/99 à 0.
+- **Après fusion** : PR back qui passe R42-3 et R42 en `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json`.
+- **Attend Daoudi** : `discovery_insiders` (passage du 29/11 absent), `watchdog_witness` sans passage, DDL de 22-3a ; `exclusions` en échec (`#622`).
+- **File** : aucune ligne `PRÊT` hors ce lot ; « Reste à faire » sans feuille nouvelle ; `file_vide` faux.
+
 ## 2026-12-03 04:09 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

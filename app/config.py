@@ -504,6 +504,10 @@ CACHE_TTL: dict[str, int] = {
     "macro_weekly": 43200,
     "macro_monthly": 86400,
     "macro_calendar": 43200,
+    # Recherche libre de séries FRED (R27-1) : 5 min. Médiane mesurée 0,403 s
+    # par appel (C7, R27-0), donc rien à protéger longtemps ; court pour qu'une
+    # série neuve chez FRED se trouve dans la séance.
+    "macro_search": 300,
     # Positionnement CFTC : publié le vendredi 15:30 ET (données du mardi).
     # 6 h et pas 7 jours : même raisonnement que `short_interest`, un TTL
     # hebdomadaire écrit le jeudi servirait la semaine périmée jusqu'au jeudi

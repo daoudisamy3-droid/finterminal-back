@@ -1,0 +1,227 @@
+{
+ "frozen_read_at": "2026-12-03T17:36:07Z",
+ "calls": 26,
+ "rows_projected": 494,
+ "rows_raw": 494,
+ "row_bytes_max": 466,
+ "row_bytes_median": 293,
+ "title_chars_max": 229,
+ "worst_served_page_20_bytes": 7124,
+ "served_page_100_bytes": 28893,
+ "raw_page_100_bytes": 89629,
+ "pessimistic_page_bytes_at_bound": 24795,
+ "limit_bound": 69,
+ "limit_retained": 50,
+ "pessimistic_page_bytes_at_retained": 18428,
+ "servable_rows": 56,
+ "pages": [
+  {
+   "query": "unemployment rate",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 18064,
+   "served_bytes": 5900,
+   "returned": 20
+  },
+  {
+   "query": "unemployment rate",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 22983,
+   "served_bytes": 6409,
+   "returned": 20
+  },
+  {
+   "query": "consumer price index",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 22170,
+   "served_bytes": 7091,
+   "returned": 20
+  },
+  {
+   "query": "consumer price index",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 25758,
+   "served_bytes": 7100,
+   "returned": 20
+  },
+  {
+   "query": "10-year treasury constant maturity",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 22764,
+   "served_bytes": 7090,
+   "returned": 20
+  },
+  {
+   "query": "10-year treasury constant maturity",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 21785,
+   "served_bytes": 6985,
+   "returned": 20
+  },
+  {
+   "query": "effective federal funds rate",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 42115,
+   "served_bytes": 6186,
+   "returned": 20
+  },
+  {
+   "query": "effective federal funds rate",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 46311,
+   "served_bytes": 6061,
+   "returned": 20
+  },
+  {
+   "query": "real gross domestic product",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 12674,
+   "served_bytes": 6525,
+   "returned": 20
+  },
+  {
+   "query": "real gross domestic product",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 14307,
+   "served_bytes": 6728,
+   "returned": 20
+  },
+  {
+   "query": "M2 money stock",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 28218,
+   "served_bytes": 5874,
+   "returned": 20
+  },
+  {
+   "query": "M2 money stock",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 27681,
+   "served_bytes": 5890,
+   "returned": 20
+  },
+  {
+   "query": "initial jobless claims",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 13384,
+   "served_bytes": 6155,
+   "returned": 20
+  },
+  {
+   "query": "initial jobless claims",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 13383,
+   "served_bytes": 6154,
+   "returned": 20
+  },
+  {
+   "query": "high yield option-adjusted spread",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 58208,
+   "served_bytes": 4287,
+   "returned": 12
+  },
+  {
+   "query": "high yield option-adjusted spread",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 58207,
+   "served_bytes": 4286,
+   "returned": 12
+  },
+  {
+   "query": "10-year breakeven inflation rate",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 2379,
+   "served_bytes": 1013,
+   "returned": 2
+  },
+  {
+   "query": "10-year breakeven inflation rate",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 2378,
+   "served_bytes": 1012,
+   "returned": 2
+  },
+  {
+   "query": "broad trade weighted dollar index",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 14047,
+   "served_bytes": 4775,
+   "returned": 14
+  },
+  {
+   "query": "broad trade weighted dollar index",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 14046,
+   "served_bytes": 4774,
+   "returned": 14
+  },
+  {
+   "query": "WTI crude oil price",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 6564,
+   "served_bytes": 3203,
+   "returned": 9
+  },
+  {
+   "query": "WTI crude oil price",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 6563,
+   "served_bytes": 3202,
+   "returned": 9
+  },
+  {
+   "query": "total assets of the federal reserve",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 21805,
+   "served_bytes": 6893,
+   "returned": 20
+  },
+  {
+   "query": "total assets of the federal reserve",
+   "order_by": "popularity",
+   "limit": 20,
+   "raw_bytes": 22784,
+   "served_bytes": 7124,
+   "returned": 20
+  },
+  {
+   "query": "zzqxjwv",
+   "order_by": "search_rank",
+   "limit": 20,
+   "raw_bytes": 149,
+   "served_bytes": 437,
+   "returned": 0
+  },
+  {
+   "query": "unemployment rate",
+   "order_by": "search_rank",
+   "limit": 100,
+   "raw_bytes": 89629,
+   "served_bytes": 28893,
+   "returned": 100
+  }
+ ]
+}

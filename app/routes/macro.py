@@ -67,6 +67,7 @@ from app.services import ecb as ecb_module
 from app.services import euro_curve
 from app.services import eia_energy
 from app.services import fred as fred_module
+from app.services import fred_search
 from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
 from app.services import macro_inflation_liquidity as mil
@@ -200,6 +201,76 @@ async def macro_dashboard(request: Request) -> dict[str, Any]:
         await cache.set(cache_key, data, CACHE_TTL["macro"])
         return {"source": "fred", "data": data, "cached": False}
     return {"source": "none", "data": data}
+
+
+# Déclarée AVANT `/us/series/{series_key}` : sinon « search » y serait lu comme
+# une clé et rendrait 400 « Série inconnue ».
+@router.get("/us/series/search")
+async def macro_series_search(
+    request: Request,
+    q: str = Query(..., min_length=1, max_length=200, description="Texte cherché chez FRED."),
+    order_by: Literal["search_rank", "popularity"] = Query(
+        "search_rank",
+        description="`search_rank` (pertinence, défaut de FRED) ou `popularity`.",
+    ),
+    limit: int = Query(
+        fred_search.DEFAULT_LIMIT,
+        ge=1,
+        le=fred_search.MAX_LIMIT,
+        description=f"Lignes servies, {fred_search.MAX_LIMIT} au plus (borne mesurée).",
+    ),
+) -> dict[str, Any]:
+    """Recherche libre de séries FRED (R27-1) : métadonnées, aucune observation.
+
+    `series_key` de chaque ligne : la clé sous laquelle `/us/series/{clé}` la
+    sert, `null` si le terminal ne la sert pas. Décision et mesures :
+    `docs/phase0/recherche-fred.md`.
+    """
+    text = " ".join(q.split())
+    if not text:
+        raise HTTPException(422, "q est vide")
+    envelope: dict[str, Any] = {
+        "query": {"q": text, "order_by": order_by, "limit": limit},
+        "read_at": None,
+        "count": None,
+        "returned": 0,
+        "observation_end_over_2y": None,
+        "note": fred_search.NOTE,
+        "data": [],
+    }
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {"source": "none", **envelope}
+
+    cache = request.app.state.cache
+    cache_key = Cache.build_key(
+        "fred", "series_search", "v1", order_by, limit, text.lower()
+    )
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return {"source": "fred", **cached, "query": envelope["query"], "cached": True}
+
+    try:
+        body = await fred.search_series(text, limit=limit, order_by=order_by)  # type: ignore[union-attr]
+    except FredParameterError as e:
+        raise HTTPException(422, f"FRED refuse la requête : {e.message}")
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fred series/search failed: %s: %s", type(e).__name__, e)
+        return {"source": "none", **envelope}
+    if not isinstance(body, dict):
+        return {"source": "none", **envelope}
+
+    payload = fred_search.build_payload(
+        q=text,
+        order_by=order_by,
+        limit=limit,
+        body=body,
+        keys_by_id=fred_search.servable_keys(FredClient.SERIES),
+        today=today_local(),
+        read_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    )
+    await cache.set(cache_key, payload, CACHE_TTL["macro_search"])
+    return {"source": "fred", **payload, "cached": False}
 
 
 @router.get("/us/series/{series_key}")

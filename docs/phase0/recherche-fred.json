@@ -1,0 +1,287 @@
+{
+ "calls": 26,
+ "C1": true,
+ "relevance_hits": {
+  "search_rank": 12,
+  "popularity": 12
+ },
+ "relevance": {
+  "search_rank": [
+   {
+    "query": "unemployment rate",
+    "top": [
+     "UNRATE",
+     "UNRATENSA",
+     "NROU",
+     "LNS14024887",
+     "LNS14000006"
+    ],
+    "hit": true
+   },
+   {
+    "query": "consumer price index",
+    "top": [
+     "CPIAUCSL",
+     "CPIAUCNS",
+     "CUUS0000SA0",
+     "FPCPITOTLZGUSA",
+     "CPILFESL"
+    ],
+    "hit": true
+   },
+   {
+    "query": "10-year treasury constant maturity",
+    "top": [
+     "DGS10",
+     "GS10",
+     "WGS10YR",
+     "RIFLGFCY10NA",
+     "T10Y2Y"
+    ],
+    "hit": true
+   },
+   {
+    "query": "effective federal funds rate",
+    "top": [
+     "FEDFUNDS",
+     "DFF",
+     "FF",
+     "RIFSPFFNB",
+     "RIFSPFFNA"
+    ],
+    "hit": true
+   },
+   {
+    "query": "real gross domestic product",
+    "top": [
+     "GDPC1",
+     "A191RL1Q225SBEA",
+     "GDPCA",
+     "A191RL1A225NBEA",
+     "A191RO1Q156NBEA"
+    ],
+    "hit": true
+   },
+   {
+    "query": "M2 money stock",
+    "top": [
+     "M2SL",
+     "WM2NS",
+     "M2NS",
+     "M2V",
+     "M2REAL"
+    ],
+    "hit": true
+   },
+   {
+    "query": "initial jobless claims",
+    "top": [
+     "ICSA",
+     "ICNSA",
+     "IC4WSA",
+     "CAICLAIMS",
+     "PAICLAIMS"
+    ],
+    "hit": true
+   },
+   {
+    "query": "high yield option-adjusted spread",
+    "top": [
+     "BAMLH0A0HYM2",
+     "BAMLH0A3HYC",
+     "BAMLH0A1HYBB",
+     "BAMLHE00EHYIOAS",
+     "BAMLH0A2HYB"
+    ],
+    "hit": true
+   },
+   {
+    "query": "10-year breakeven inflation rate",
+    "top": [
+     "T10YIE",
+     "T10YIEM"
+    ],
+    "hit": true
+   },
+   {
+    "query": "broad trade weighted dollar index",
+    "top": [
+     "DTWEXBGS",
+     "TWEXBGSMTH",
+     "TWEXBGSANL",
+     "RTWEXBGS",
+     "DTWEXB"
+    ],
+    "hit": true
+   },
+   {
+    "query": "WTI crude oil price",
+    "top": [
+     "DCOILWTICO",
+     "MCOILWTICO",
+     "WCOILWTICO",
+     "ACOILWTICO",
+     "WTISPLC"
+    ],
+    "hit": true
+   },
+   {
+    "query": "total assets of the federal reserve",
+    "top": [
+     "WALCL",
+     "MMMFFAQ027S",
+     "MMMFFAA027N",
+     "RESPPANWW",
+     "TLAACBW027SBOG"
+    ],
+    "hit": true
+   }
+  ],
+  "popularity": [
+   {
+    "query": "unemployment rate",
+    "top": [
+     "CPIAUCSL",
+     "UNRATE",
+     "SAHMREALTIME",
+     "PAYEMS",
+     "ICSA"
+    ],
+    "hit": true
+   },
+   {
+    "query": "consumer price index",
+    "top": [
+     "CPIAUCSL",
+     "FPCPITOTLZGUSA",
+     "CPILFESL",
+     "CPIAUCNS",
+     "PCEPI"
+    ],
+    "hit": true
+   },
+   {
+    "query": "10-year treasury constant maturity",
+    "top": [
+     "DGS10",
+     "T10Y2Y",
+     "DFII10",
+     "T10YIE",
+     "T10Y3M"
+    ],
+    "hit": true
+   },
+   {
+    "query": "effective federal funds rate",
+    "top": [
+     "FEDFUNDS",
+     "DFF",
+     "DFEDTARU",
+     "EFFR",
+     "DFEDTARL"
+    ],
+    "hit": true
+   },
+   {
+    "query": "real gross domestic product",
+    "top": [
+     "GDPC1",
+     "A191RL1Q225SBEA",
+     "A939RX0Q048SBEA",
+     "GDPPOT",
+     "STLENI"
+    ],
+    "hit": true
+   },
+   {
+    "query": "M2 money stock",
+    "top": [
+     "M2SL",
+     "WM2NS",
+     "M2V",
+     "M2REAL",
+     "M1V"
+    ],
+    "hit": true
+   },
+   {
+    "query": "initial jobless claims",
+    "top": [
+     "ICSA",
+     "IC4WSA",
+     "ICNSA",
+     "CAICLAIMS",
+     "PAICLAIMS"
+    ],
+    "hit": true
+   },
+   {
+    "query": "high yield option-adjusted spread",
+    "top": [
+     "BAMLH0A0HYM2",
+     "BAMLH0A3HYC",
+     "BAMLH0A1HYBB",
+     "BAMLHE00EHYIOAS",
+     "BAMLH0A2HYB"
+    ],
+    "hit": true
+   },
+   {
+    "query": "10-year breakeven inflation rate",
+    "top": [
+     "T10YIE",
+     "T10YIEM"
+    ],
+    "hit": true
+   },
+   {
+    "query": "broad trade weighted dollar index",
+    "top": [
+     "DTWEXBGS",
+     "RTWEXBGS",
+     "TWEXBGSMTH",
+     "TWEXB",
+     "TWEXBGSANL"
+    ],
+    "hit": true
+   },
+   {
+    "query": "WTI crude oil price",
+    "top": [
+     "DCOILWTICO",
+     "WTISPLC",
+     "MCOILWTICO",
+     "POILWTIUSDM",
+     "WCOILWTICO"
+    ],
+    "hit": true
+   },
+   {
+    "query": "total assets of the federal reserve",
+    "top": [
+     "WALCL",
+     "MMMFFAQ027S",
+     "RESPPANWW",
+     "TLAACBW027SBOG",
+     "BOGZ1FL153064476Q"
+    ],
+    "hit": true
+   }
+  ]
+ },
+ "C2": true,
+ "C3_order": "search_rank",
+ "C4_worst_bytes": 58060,
+ "C4": false,
+ "C5": true,
+ "C6_share": 1.0,
+ "C6": true,
+ "C7_median_s": 0.403,
+ "C7": true,
+ "stale_rows_share": 0.132,
+ "bytes_at_100": 89477,
+ "rows_at_100": 100,
+ "limit_within_mcp_cap": 228,
+ "popularity_min": 1,
+ "popularity_max": 100
+}

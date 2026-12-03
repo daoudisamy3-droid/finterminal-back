@@ -1,11 +1,7 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-12-03 09:26 UTC — pilote local (Sonnet) : rien à prendre, question posée sur la pause (`#838`)
-
-- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage` avant ce réveil.
-- **Relu** : `health` à 09:24 UTC, aucun jeu écrit depuis `watchdog` à 06:04 ; copie de l'arborescence inchangée depuis le 25/11. `file_vide` faux.
-- **Fait** : ticket `#838`, pause (A), vérifier sans journal (B) ou rien changer (C, appliqué sans réponse). Ne pas le rouvrir.
-- **Suite** : mêmes attentes que l'entrée de 07:15 ; prochain passage : `watchdog_witness` à 12:00 UTC.
+> **Archive gelée depuis le 2026-12-03 (`#838`).** Le journal s'écrit sur la branche
+> `journal-agent` (`docs/doctrine-agent.md`, section « Le journal »).
 
 ## 2026-12-03 09:03 UTC — pilote local (Sonnet) : rien à prendre
 

@@ -17,12 +17,25 @@ d'une heure. C'est le seul entretien calendaire de ce dispositif.
 Daoudi peut aussi lancer un réveil à la main, depuis la page des routines, sans
 attendre la nuit.
 
+## Un réveil sans rien à faire ne commite RIEN
+
+Décision de Daoudi, ticket `#838`, 2026-12-03 : douze réveils à vide en deux
+heures avaient chacun fusionné une PR de journal, donc redéployé les onze crons.
+
+« Rien à faire » : aucune PR à fusionner ou réparer, aucune réponse neuve de
+Daoudi à appliquer, aucune ligne à prendre ou à débloquer, aucune question neuve
+à poser. Ce réveil-là **ne pose pas le verrou, n'écrit aucun fichier d'état ni de
+journal, ne fait aucun commit sur aucune branche, n'ouvre ni PR ni ticket**. Il
+rend sa réponse finale, et c'est tout. Les étapes 0 à 3 se lisent donc sans rien
+écrire.
+
 ## 0. Les deux vérifications d'entrée
 
 Elles sont décrites dans `docs/doctrine-agent.md`, section « Les deux
 vérifications d'entrée », et rien ne se fait avant elles : le fichier **`PAUSE`**
 (on s'arrête), puis le verrou **`.agent-en-cours`** (on s'arrête si un autre
-réveil travaille, on reprend s'il est périmé, on le pose sinon).
+réveil travaille). Le verrou **se pose seulement quand il y a quelque chose à
+faire**, avant la première écriture, après l'avoir relu.
 
 **Le verrou vit sur la branche `verrou-agent`, et surtout PAS sur `main`** :
 mesuré le 2026-11-09, un commit sur `main` redéploie les onze services cron, un
@@ -32,7 +45,8 @@ la plomberie git, sans toucher l'arbre de travail — sont dans la doctrine.
 ## 1. Lire la doctrine
 
 En entier, dans cet ordre : `docs/doctrine-agent.md`, `docs/chantiers.md`,
-`docs/vue-chantiers.md`, puis la première entrée de `docs/journal-agent.md`.
+`docs/vue-chantiers.md`, puis la première entrée du journal, qui vit sur la
+branche `journal-agent` (doctrine, section « Le journal »).
 `CLAUDE.md` est gitignoré et n'existe pas dans le clone : toute la doctrine qui
 lie un réveil est dans ces fichiers. Ce qui les contredit ne se fait pas, et se
 dit dans le rapport.
@@ -143,9 +157,13 @@ Puis CI verte → **on fusionne**.
    dans la même passe. Puis pousser le fichier dans la page.
 2. **Retirer le verrou `.agent-en-cours`**, quoi qu'il arrive — échec, abandon ou
    blocage compris.
-3. En tête de `docs/journal-agent.md`, une entrée datée de dix lignes au plus :
-   l'étape prise, ce qui a été fusionné, ce qui a été mesuré, ce qui est bloqué et
-   pourquoi, ce qu'on prendrait au réveil suivant. **C'est ce que Daoudi lira.**
+3. En tête du journal, sur la branche `journal-agent` et **jamais dans une PR**,
+   une entrée datée de dix lignes au plus : l'étape prise, ce qui a été fusionné,
+   ce qui a été mesuré, ce qui est bloqué et pourquoi, ce qu'on prendrait au
+   réveil suivant. **C'est ce que Daoudi lira.**
+
+On n'ouvre jamais une PR dont le seul contenu serait le journal ou l'horodatage
+de la routine dans `docs/etat-chantiers.json`.
 
 Un obstacle d'environnement que la doctrine ne connaissait pas s'écrit dans
 `docs/doctrine-agent.md`, pour que le réveil suivant ne le repaie pas.

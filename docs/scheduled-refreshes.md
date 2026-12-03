@@ -1152,12 +1152,23 @@ ajouterait un état par répertoire que le pilote ne possède pas. Jeton lu dans
 `~/.railway/config.json` → `user.token`. Les identifiants de projet et
 d'environnement sont des **arguments**, jamais des constantes de ce dépôt.
 
-**Le jeton TOURNE, et le code 2 est souvent transitoire.** Mesuré le 03/12/2026
-à 15:48 : un appel a répondu `Not Authorized`, le fichier de configuration a été
-réécrit dans la même minute, et l'appel suivant a rendu `OK | 19 jobs
-planifiés, 23 services lus, aucun écart`. Un code 2 isolé n'est donc pas une
-panne — ce qui compte est qu'il **ne se confonde jamais avec 0**. Celui qui
-relaie ce contrôle doit réessayer une fois avant de parler.
+**Le jeton TOURNE, et seul le CLI le rafraîchit : il faut l'appeler AVANT de
+lire le fichier.** Mesuré deux fois le 03/12/2026, en déployant. À **15:48** un
+appel a rendu `Not Authorized` ; `railway whoami` a réécrit
+`~/.railway/config.json` dans la minute, et l'appel suivant a rendu `OK | 19
+jobs planifiés, 23 services lus, aucun écart`. À **17:08**, une heure plus tard,
+exactement la même séquence. Le jeton vit donc de l'ordre de l'heure, et rien
+d'autre qu'un appel au CLI ne le renouvelle.
+
+**La conséquence a invalidé un choix de conception.** Il avait d'abord été écrit
+que « celui qui relaie ce contrôle doit réessayer une fois avant de parler » :
+c'était inutile, puisque le réessai relit le même jeton périmé. Un contrôle
+quotidien aurait donc presque toujours sorti en 2. Le relais appelle maintenant
+`railway whoami` avant la lecture, et **n'en relaie jamais la sortie** : elle
+contient l'adresse e-mail du compte.
+
+Un code 2 isolé n'est pas une panne pour autant — ce qui compte est qu'il **ne se
+confonde jamais avec 0**.
 
 **Ce qu'il ne fait pas.** Il ne tourne pas dans le nuage : il tournerait alors
 sur un service cron, c'est-à-dire l'objet même qu'on oublie de créer, et il

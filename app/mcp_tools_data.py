@@ -1279,6 +1279,52 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def macro_us_search(
+        q: Annotated[str, Field(min_length=1, max_length=200)],
+        order_by: Literal["search_rank", "popularity"] | None = None,
+        limit: Annotated[int, Field(ge=1, le=50)] | None = None,
+    ) -> dict[str, Any]:
+        """Cherche une série FRED par mots (en anglais) : métadonnées, AUCUNE valeur.
+
+        Sert à trouver l'identifiant FRED d'une série qu'on ne connaît pas
+        (« youth unemployment rate », « commercial and industrial loans »).
+        Chaque ligne porte `id`, `title`, `frequency`, `units`,
+        `seasonal_adjustment_short` (SA / NSA — deux séries de même titre ne
+        diffèrent souvent que par lui), `observation_start`,
+        `observation_end`, `last_updated`, `popularity` (0-100) et
+        `series_key`.
+
+        `series_key` non nul : la série se lit par
+        `macro_us_series(series_key=…)`. **Nul : trouvée chez FRED mais NON
+        servie par le terminal** — aucun outil n'en donne les valeurs.
+
+        `order_by` : `search_rank` (défaut, pertinence) ou `popularity`. Mesuré
+        sur 12 requêtes (R27-0) : la série attendue est dans les 5 premières
+        lignes 12 fois sur 12, dans les deux ordres.
+
+        `limit` 20 par défaut, **50 au plus** — borne mesurée : la page la plus
+        lourde possible du panel tient sous 25 Ko jusqu'à 69 lignes.
+
+        FRED rend aussi des séries ARRÊTÉES (13,2 % des lignes du panel ont une
+        dernière observation de plus de deux ans) : elles sont servies telles
+        quelles, `observation_end` le dit, et `observation_end_over_2y` les
+        compte. `count` est le nombre total de séries trouvées chez FRED,
+        `returned` celui des lignes servies.
+
+        Enveloppe `{source, query, read_at, count, returned,
+        observation_end_over_2y, note, data, cached}`. Panne FRED -> `source:
+        "none"`, `data: []`, jamais une erreur. Aucun résultat -> `source:
+        "fred"`, `count: 0`. Paramètre invalide -> 422.
+        """
+        optional = {"order_by": order_by, "limit": limit}
+        params = {"q": q, **{k: v for k, v in optional.items() if v is not None}}
+        return await relay_get(
+            "/api/v1/macro/us/series/search",
+            params,
+            narrow_with="un `limit` plus petit",
+        )
+
+    @server.tool()
     async def macro_eu_dashboard() -> dict[str, Any]:
         """Tableau de bord macro zone euro : dernières valeurs des séries BCE.
 

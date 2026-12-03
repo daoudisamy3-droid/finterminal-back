@@ -209,14 +209,20 @@ class FredClient:
         cache_namespace: str,
         cache_id: str,
         ttl_key: str,
+        *,
+        use_cache: bool = True,
     ) -> Any:
+        """`use_cache=False` : l'appelant cache lui-même sa réponse PROJETÉE
+        (`series/search`, dont le corps brut pèse jusqu'à 89 Ko pour 100
+        lignes et ne dirait pas son heure de lecture)."""
         if self.api_key is None:
             raise SourceUnavailableError("fred", "clé absente")
 
         cache_key = Cache.build_key("fred", cache_namespace, cache_id)
-        cached = await self.cache.get(cache_key)
-        if cached is not None:
-            return cached
+        if use_cache:
+            cached = await self.cache.get(cache_key)
+            if cached is not None:
+                return cached
 
         full_params = {**params, "api_key": self.api_key, "file_type": "json"}
         url = f"{FRED_BASE_URL}{endpoint}"
@@ -254,7 +260,8 @@ class FredClient:
         except Exception:
             raise SourceUnavailableError("fred", "réponse non JSON")
 
-        await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
+        if use_cache:
+            await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
 
     @staticmethod
@@ -373,6 +380,23 @@ class FredClient:
         rows = payload.get("seriess") if isinstance(payload, dict) else None
         first = rows[0] if isinstance(rows, list) and rows else None
         return first if isinstance(first, dict) else None
+
+    async def search_series(self, q: str, *, limit: int, order_by: str) -> Any:
+        """Corps brut de `series/search` (R27-1), SANS cache : la route cache
+        la réponse projetée. Exactement la requête mesurée par R27-0
+        (`search_text`, `order_by`, `limit`, rien d'autre).
+
+        Lève `SourceUnavailableError`, `RateLimitError` ou `FredParameterError`
+        — la route les traduit, elle seule sait ce qu'elle sert à la place.
+        """
+        return await self._get(
+            "/series/search",
+            {"search_text": q, "order_by": order_by, "limit": limit},
+            "series_search",
+            "-",
+            "macro_search",
+            use_cache=False,
+        )
 
     @staticmethod
     def _parse_value(raw: Any) -> float | None:

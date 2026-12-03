@@ -114,4 +114,43 @@ a plus de deux ans (séries arrêtées) ; la taille à `limit=100` et la borne
 
 ## 5. Résultats
 
-*À remplir par le réveil qui suit la lecture `--fetch`.*
+Lecture `--fetch` du 2026-12-03 à 17:36 UTC, depuis le poste (`#843`), gel
+`recherche-fred-brut.json`, analyse `recherche-fred.json`. 26 appels (la
+requête vide n'est lue qu'une fois).
+
+| | mesuré | verdict |
+|---|---|---|
+| C1 | 26 appels en 200, forme complète | passe |
+| C2 | série attendue dans les 5 premières : **12/12** en `search_rank`, **12/12** en `popularity` | passe |
+| C3 | égalité → `search_rank`, le défaut de FRED | — |
+| C4 | pire page de 20 : **58 060 o** (25 000 autorisés) ; 89 477 o à 100 lignes | **échoue** |
+| C5 | `zzqxjwv` : 200, `count` 0, liste vide | passe |
+| C6 | dates non vides : 100 % | passe |
+| C7 | médiane 0,403 s | passe |
+
+Relevés sans critère : 13,2 % des lignes de `limit=20` ont un
+`observation_end` de plus de deux ans ; `popularity` de 1 à 100.
+
+**Application de §4 (R27-1).** C4 échoue seul, donc « `limit` borné plus bas,
+la borne tirée de la mesure ». La charge brute vient des `notes` de FRED :
+relayée telle quelle, la borne serait de 8 lignes. La route **projette** donc
+neuf champs (`id`, `title`, `frequency`, `units`,
+`seasonal_adjustment_short`, `observation_start`, `observation_end`,
+`last_updated`, `popularity`) plus `series_key`. `seasonal_adjustment_short`
+est gardé parce que `UNRATE` et `UNRATENSA` ont le même titre dans le gel.
+
+Remesure sur la projection, `python -m scripts.measure_recherche_fred_projection`
+(sans réseau, relit le gel et passe chaque ligne par la fonction même que la
+route appelle) → `recherche-fred-projection.json` :
+
+- page réelle de 20 la plus lourde : **7 124 o** servis (58 060 en brut) ; page
+  de 100 : 28 893 o (89 477 en brut) ;
+- page PESSIMISTE (les N lignes projetées les plus lourdes de tout le gel, dans
+  l'enveloppe de la requête la plus longue) : sous 25 000 o jusqu'à
+  **N = 69** ;
+- **borne retenue : 50** (18 428 o au pire). La marge couvre un titre plus long
+  que les 229 caractères du panel, qui n'est pas le pire cas de FRED ;
+- 56 lignes sur 494 sont lisibles par `/macro/us/series` (`series_key` non nul).
+
+Les séries arrêtées sont servies et comptées (`observation_end_over_2y`),
+jamais filtrées ni qualifiées.

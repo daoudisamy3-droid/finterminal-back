@@ -901,22 +901,54 @@ fonction privée est le prix de cette garantie ;
 `test_the_watchdog_reads_the_SAME_function_that_health_serves` tombe si quelqu'un
 réécrit la lecture dans le script.
 
-### Deux motifs d'alerte, et ils ne disent pas la même chose
+### Trois motifs d'alerte, et ils ne disent pas la même chose
 
-| motif | quand | pourquoi les deux |
+| motif | quand | pourquoi les trois |
 |---|---|---|
+| **jamais lancé** | `expected_run_observed` vaut `false`, `last_run` est `null`, et `declared_on` est servi | le job n'a **jamais** tourné, pas une fois : il n'est ni périmé ni en échec, et **rien ne le lance** |
 | **passage manqué** | `expected_run_observed` vaut `false` | signal **précoce** : il prévient AVANT que la donnée vieillisse — le cas du 18/09, où la donnée était encore fraîche |
 | **jeu périmé** | `stale` vaut `true` | signal **tardif**, mais vrai même quand la cause n'est pas un cron : source muette, job manuel oublié |
 
-Les fondre perdrait la précocité du premier ; n'en garder qu'un laisserait passer
-l'autre moitié des pannes.
+Les fondre perdrait la précocité du second ; n'en garder qu'un laisserait passer
+les autres tiers des pannes.
+
+#### Pourquoi « jamais lancé » a fallu être séparé de « passage manqué »
+
+Mesuré deux fois. Le **26/11/2026**, six jobs étaient enregistrés avec leur
+cadence, leurs scripts fusionnés, et **aucun service Railway ne les lançait** ;
+six écrans front attendaient « un jeu écrit en production », dont un annonçant
+un passage sur un service inexistant. Le **02/12/2026**, la même chose sur deux
+de plus : `discovery_insiders` (déclaré le 27/11) et `watchdog_witness` (le
+30/11) — soit **19 choses planifiées dans le code contre 17 services**. Coût
+mesuré : `discovery_metrics_insiders` périmé de 76 jours pour un seuil de 10.
+
+**L'information était déjà servie, et c'est le point.** Ce surveillant disait
+`PASSAGE MANQUÉ | … | dernier aucune exécution enregistrée` — mais dans les
+**mêmes mots** qu'un cron vivant ratant une occurrence, et au milieu de quatre
+alertes quotidiennes. Ce qui manquait était le **motif**, pas la donnée.
+
+**Et il ne dit pas « aucun service », parce que la base ne le sait pas.**
+`proxy_contests` avait un service depuis le 26/11 à 23:25 UTC et n'avait jamais
+tourné, uniquement parce qu'il a été créé **après** son heure du jeudi.
+Affirmer l'absence l'aurait accusé à tort. La ligne compte donc les échéances
+écoulées depuis `declared_on` — une est un soupçon, deux une quasi-certitude —
+et nomme qui tranche.
+
+**Ce que ce motif ne couvre pas, et il faut le dire :** `_verdict` boucle sur le
+bloc `freshness`, où **les deux veilleurs ne figurent pas**. `WATCHDOG` et
+`WITNESS` vivent hors du registre `JOBS` et sont jugés par une branche séparée
+qui les classe `INDÉCIDABLE` quand `last_run` est `null`, avec sa raison écrite
+dans le code : leur service se crée à la main, et crier avant qu'il existe
+ajouterait chaque matin une alerte que seul ce geste éteint. **Cette décision
+est conservée** — c'est `scripts.check_services`, qui lit la liste réelle des
+services au lieu de la déduire, qui a la charge des deux veilleurs.
 
 ### Codes de sortie, et pourquoi `null` sort en 0
 
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable |
-| **1** | au moins un passage manqué, ou au moins un jeu périmé |
+| **1** | au moins un job jamais lancé, un passage manqué, un passage en échec, ou un jeu périmé |
 | **3** | base indisponible |
 
 **3 et pas 1 quand la base est morte** : deux pannes différentes, et les
@@ -1034,3 +1066,100 @@ redéploiements inutiles, pas ceux d'un commit de code : une fusion qui touche
 `app/` ou `scripts/` redéploie toujours les onze, donc on continue de ne pas
 fusionner dans les dix minutes qui **précèdent** une minute de cron.
 
+
+---
+
+## 10. Le contrôle des services — `scripts/check_services.py`
+
+**Pourquoi il existe.** §6 explique qu'un service cron ne peut pas être
+versionné : `cronSchedule` ne se lit que dans le `railway.json` du service, et
+tous les services partagent un dépôt donc un fichier. Conséquence : **la seule
+partie de la chaîne qui ne passe par aucune revue de code est celle qui décide
+si le code tourne.** Le trou a été mesuré trois fois — six jobs sans service le
+26/11/2026, deux de plus le 02/12 (quatre jours après avoir été bouché, et après
+qu'il ait été écrit qu'il restait à bâtir ce contrôle), et le même jour un
+service dont la commande ne correspondait à aucun job.
+
+**Ce qu'il compare.** Les jobs à cadence de `JOBS` **plus** `WATCHDOG` et
+`WITNESS`, contre la liste réelle des services du projet. L'appariement se fait
+sur la **commande de démarrage**, jamais sur le nom du service : le doc
+§6.c-terdecies prescrivait `cron-insiders`, le service réel s'appelle
+`cron-discovery-insiders`, et les deux sont justes.
+
+Deux modes, dans cet ordre — le second parce que les veilleurs ne portent pas
+de `--job` : `--job <nom>` connu, sinon `python -m <module>` apparié au premier
+pas du job (`steps[0][0]`).
+
+**Six verdicts.**
+
+| verdict | condition | le geste |
+|---|---|---|
+| `MANQUANT` | aucun service ne lance ce job **à une heure** | créer le service ; la ligne donne la commande, la cadence et les variables en références |
+| `SANS HORAIRE` | un service porte la bonne commande, `cronSchedule` vide | poser le champ — rien à créer |
+| `EN DOUBLE` | deux services lancent le même job à une heure | en supprimer un : deux passages écrivent deux fois |
+| `CADENCE DIVERGENTE` | le `cronSchedule` du service diffère du `cron` du code | aligner Railway sur le code |
+| `CADENCE ILLISIBLE` | `cron_fields` ne lit pas la cadence servie | aller regarder : cinq champs numériques, pas de nom de jour |
+| `COMMANDE NON RÉSOLUE` | un service lance `--job X` où `X` existe mais vit **hors** du registre `JOBS` | corriger la commande en `python -m <module du job>` |
+| `ORPHELIN` | un service à cadence dont la commande n'apparie aucun job | il tourne en échec à chaque passage |
+
+**`COMMANDE NON RÉSOLUE` est le verdict de l'erreur du 02/12**, et il a fallu
+une relecture pour s'apercevoir que le contrôle ne l'attrapait pas. `--job` est
+résolu par `JOBS.get()` dans `scripts/scheduled_refresh.py`, et `JOBS` ne
+contient ni `watchdog` ni `watchdog_witness`. Comme le périmètre du contrôle,
+lui, les contient, la commande fautive s'appariait et le contrôle rendait
+« aucun écart » : **il ne voyait pas la panne qui l'a motivé.** L'appariement
+par `--job` se fait donc contre `JOBS` — ce que le CLI résout réellement — et un
+nom connu du périmètre mais absent de `JOBS` sort en `COMMANDE NON RÉSOLUE`.
+
+**L'appariement par module compare le pas COMPLET**, arguments inclus, et refuse
+quand deux jobs restent candidats : `scripts.refresh_discovery_metrics` est le
+premier pas de `discovery_market` (`--stage market`) **et** de
+`discovery_insiders` (`--stage insiders`). Sur le module seul, le verdict
+dépendait de l'ordre de déclaration du dictionnaire.
+
+**« Lu, mais vide » n'est pas « tout est manquant ».** Si aucun service n'est lu,
+ou si aucun service lu n'est apparié, le contrôle sort en **2** et non en 1 avec
+dix-neuf `MANQUANT` : un `RAILWAY_ENV` périmé après recréation de
+l'environnement, ou une faute de frappe que personne ne relit, aurait produit la
+pire alarme que ce contrôle puisse émettre.
+
+**Le code est la référence, Railway l'écart** : le code est relu, le champ
+Railway ne l'est par personne. Les cadences se comparent sur les champs
+**normalisés** (`cron_fields`), donc `0 23 * * 1-5` et `0 23 * * 1,2,3,4,5` sont
+la même cadence ; les noms de jours ne sont pas acceptés, volontairement.
+
+**Le garde-fou contre l'alarme permanente.** Un service n'est candidat à
+`ORPHELIN` que s'il porte une cadence ou une commande appariée. Le projet compte
+quatre services qui ne sont pas des crons — `finterminal-back`,
+`finterminal-front`, `Postgres`, `Redis` — et une règle naïve les signalerait
+tous les quatre, chaque jour, ce qui détruirait la valeur des autres alertes.
+
+**Codes de sortie.**
+
+| code | sens |
+|---|---|
+| **0** | rien à signaler |
+| **1** | au moins un écart |
+| **2** | Railway illisible — **jamais confondu avec « tout va bien »** |
+
+**Il signale, il ne répare pas.** Aucune création, modification ou suppression
+de service : §7 pose le principe, et une absence non expliquée se lit comme un
+oubli que quelqu'un finit par « réparer ».
+
+**L'API et pas le CLI**, pour une raison mesurée : le `depot/` du pilote n'est
+pas lié au projet (`railway status` → « No linked project found »), et le lier
+ajouterait un état par répertoire que le pilote ne possède pas. Jeton lu dans
+`~/.railway/config.json` → `user.token`. Les identifiants de projet et
+d'environnement sont des **arguments**, jamais des constantes de ce dépôt.
+
+**Le jeton TOURNE, et le code 2 est souvent transitoire.** Mesuré le 03/12/2026
+à 15:48 : un appel a répondu `Not Authorized`, le fichier de configuration a été
+réécrit dans la même minute, et l'appel suivant a rendu `OK | 19 jobs
+planifiés, 23 services lus, aucun écart`. Un code 2 isolé n'est donc pas une
+panne — ce qui compte est qu'il **ne se confonde jamais avec 0**. Celui qui
+relaie ce contrôle doit réessayer une fois avant de parler.
+
+**Ce qu'il ne fait pas.** Il ne tourne pas dans le nuage : il tournerait alors
+sur un service cron, c'est-à-dire l'objet même qu'on oublie de créer, et il
+faudrait déposer un jeton à portée d'écriture sur le projet. Il ne tourne pas en
+CI non plus : le workflow du dépôt n'a aucun secret, par décision écrite.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 18:30 UTC — pilote local (Opus) : R27-1 livrée en `#845`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:56 puis retiré. `#843` fusionnée ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.
+- **Étape** : R27-1, seule ligne `PRÊT` (l'état la disait `PRÊT`, `chantiers.md` encore `BLOQUÉ` : réaligné dans `#845`).
+- **Mesuré** : projection de neuf champs + `series_key` ; pire page de 20 servie 7 124 o (58 060 en brut) ; page pessimiste du gel sous 25 000 o jusqu'à 69 lignes → `limit` 50 au plus. 56 lignes sur 494 lisibles par `macro_us_series`.
+- **Outils MCP** : 128 → 129 (module data 75 → 76), huit assertions.
+- **Local** : 360 tests ciblés verts ; la suite complète s'est figée au démarrage sur le poste (rien en 15 min), arrêtée : la CI fait foi.
+- **Suite** : vérifier `macro_us_search(q="WTI crude oil price")` au MCP après déploiement ; ensuite la file n'a plus de `PRÊT` → la compléter depuis « Reste à faire ».
+
 ## 2026-12-03 17:55 UTC — pilote local (Sonnet) : `#843` prête, F5 (`front#206`) en question `#844`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Deux PR ouvertes à 17:34 et 17:38 par une session hors pilote.

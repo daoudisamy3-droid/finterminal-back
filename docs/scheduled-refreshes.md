@@ -1066,3 +1066,78 @@ redéploiements inutiles, pas ceux d'un commit de code : une fusion qui touche
 `app/` ou `scripts/` redéploie toujours les onze, donc on continue de ne pas
 fusionner dans les dix minutes qui **précèdent** une minute de cron.
 
+
+---
+
+## 10. Le contrôle des services — `scripts/check_services.py`
+
+**Pourquoi il existe.** §6 explique qu'un service cron ne peut pas être
+versionné : `cronSchedule` ne se lit que dans le `railway.json` du service, et
+tous les services partagent un dépôt donc un fichier. Conséquence : **la seule
+partie de la chaîne qui ne passe par aucune revue de code est celle qui décide
+si le code tourne.** Le trou a été mesuré trois fois — six jobs sans service le
+26/11/2026, deux de plus le 02/12 (quatre jours après avoir été bouché, et après
+qu'il ait été écrit qu'il restait à bâtir ce contrôle), et le même jour un
+service dont la commande ne correspondait à aucun job.
+
+**Ce qu'il compare.** Les jobs à cadence de `JOBS` **plus** `WATCHDOG` et
+`WITNESS`, contre la liste réelle des services du projet. L'appariement se fait
+sur la **commande de démarrage**, jamais sur le nom du service : le doc
+§6.c-terdecies prescrivait `cron-insiders`, le service réel s'appelle
+`cron-discovery-insiders`, et les deux sont justes.
+
+Deux modes, dans cet ordre — le second parce que les veilleurs ne portent pas
+de `--job` : `--job <nom>` connu, sinon `python -m <module>` apparié au premier
+pas du job (`steps[0][0]`).
+
+**Six verdicts.**
+
+| verdict | condition | le geste |
+|---|---|---|
+| `MANQUANT` | aucun service ne lance ce job **à une heure** | créer le service ; la ligne donne la commande, la cadence et les variables en références |
+| `SANS HORAIRE` | un service porte la bonne commande, `cronSchedule` vide | poser le champ — rien à créer |
+| `EN DOUBLE` | deux services lancent le même job à une heure | en supprimer un : deux passages écrivent deux fois |
+| `CADENCE DIVERGENTE` | le `cronSchedule` du service diffère du `cron` du code | aligner Railway sur le code |
+| `CADENCE ILLISIBLE` | `cron_fields` ne lit pas la cadence servie | aller regarder : cinq champs numériques, pas de nom de jour |
+| `ORPHELIN` | un service à cadence dont la commande n'apparie aucun job | il tourne en échec à chaque passage |
+
+**Le code est la référence, Railway l'écart** : le code est relu, le champ
+Railway ne l'est par personne. Les cadences se comparent sur les champs
+**normalisés** (`cron_fields`), donc `0 23 * * 1-5` et `0 23 * * 1,2,3,4,5` sont
+la même cadence ; les noms de jours ne sont pas acceptés, volontairement.
+
+**Le garde-fou contre l'alarme permanente.** Un service n'est candidat à
+`ORPHELIN` que s'il porte une cadence ou une commande appariée. Le projet compte
+quatre services qui ne sont pas des crons — `finterminal-back`,
+`finterminal-front`, `Postgres`, `Redis` — et une règle naïve les signalerait
+tous les quatre, chaque jour, ce qui détruirait la valeur des autres alertes.
+
+**Codes de sortie.**
+
+| code | sens |
+|---|---|
+| **0** | rien à signaler |
+| **1** | au moins un écart |
+| **2** | Railway illisible — **jamais confondu avec « tout va bien »** |
+
+**Il signale, il ne répare pas.** Aucune création, modification ou suppression
+de service : §7 pose le principe, et une absence non expliquée se lit comme un
+oubli que quelqu'un finit par « réparer ».
+
+**L'API et pas le CLI**, pour une raison mesurée : le `depot/` du pilote n'est
+pas lié au projet (`railway status` → « No linked project found »), et le lier
+ajouterait un état par répertoire que le pilote ne possède pas. Jeton lu dans
+`~/.railway/config.json` → `user.token`. Les identifiants de projet et
+d'environnement sont des **arguments**, jamais des constantes de ce dépôt.
+
+**Le jeton TOURNE, et le code 2 est souvent transitoire.** Mesuré le 03/12/2026
+à 15:48 : un appel a répondu `Not Authorized`, le fichier de configuration a été
+réécrit dans la même minute, et l'appel suivant a rendu `OK | 19 jobs
+planifiés, 23 services lus, aucun écart`. Un code 2 isolé n'est donc pas une
+panne — ce qui compte est qu'il **ne se confonde jamais avec 0**. Celui qui
+relaie ce contrôle doit réessayer une fois avant de parler.
+
+**Ce qu'il ne fait pas.** Il ne tourne pas dans le nuage : il tournerait alors
+sur un service cron, c'est-à-dire l'objet même qu'on oublie de créer, et il
+faudrait déposer un jeton à portée d'écriture sur le projet. Il ne tourne pas en
+CI non plus : le workflow du dépôt n'a aucun secret, par décision écrite.

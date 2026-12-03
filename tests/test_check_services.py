@@ -240,3 +240,153 @@ def test_an_Ecart_is_hashable_and_carries_four_fields():
         "détail",
     )
     assert e == Ecart("MANQUANT", "tenk_sections", None, "détail")
+
+
+# ---------------------------------------------------------------------------
+# La lecture de Railway et la sortie en ligne de commande
+#
+# Cette moitié n'est pas testable en CI : elle a besoin d'un jeton, et le dépôt
+# interdit tout secret dans son workflow par décision écrite. Elle est donc
+# séparée du jugement, et ce qu'on teste ici est tout ce qui peut l'être sans
+# réseau — le filtrage d'environnement, les codes de sortie, et le fait que le
+# jeton ne sorte jamais.
+# ---------------------------------------------------------------------------
+
+
+def _reponse(*instances: dict) -> dict:
+    return {
+        "project": {
+            "services": {
+                "edges": [
+                    {
+                        "node": {
+                            "id": "1",
+                            "name": "cron-x",
+                            "serviceInstances": {"edges": [{"node": i} for i in instances]},
+                        }
+                    }
+                ]
+            }
+        }
+    }
+
+
+def test_only_the_asked_environment_is_read(monkeypatch):
+    """Un service d'un AUTRE environnement ferait passer un cron de
+    pré-production pour le vrai, et le contrôle dirait « tout va bien »."""
+    from scripts import check_services
+
+    monkeypatch.setattr(
+        check_services,
+        "_appel",
+        lambda requete, variables, jeton: _reponse(
+            {"environmentId": "PROD", "startCommand": "a", "cronSchedule": "0 5 * * 6"},
+            {"environmentId": "AUTRE", "startCommand": "b", "cronSchedule": "0 9 * * 6"},
+        ),
+    )
+    services = check_services.lire_services(
+        projet="p", environnement="PROD", jeton="t"
+    )
+    assert services == [("cron-x", "a", "0 5 * * 6")]
+
+
+def test_an_unreachable_railway_is_code_2_never_code_0(monkeypatch):
+    """« Illisible » ne doit jamais se confondre avec « rien à signaler » : un
+    contrôle aveugle qui sort en 0 est pire que pas de contrôle."""
+    from scripts import check_services
+
+    def _boum(**_):
+        raise OSError("réseau coupé")
+
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(check_services, "lire_services", _boum)
+    assert check_services.main(["--projet", "p", "--environnement", "e"]) == 2
+
+
+def test_the_token_never_reaches_the_output(monkeypatch, caplog):
+    """Un message d'erreur de l'API peut contenir le jeton : il est retiré avant
+    toute sortie. `install_secret_redaction()` protège les journaux du dépôt,
+    pas une chaîne qu'on formate soi-même."""
+    import logging
+
+    from scripts import check_services
+
+    def _boum(**_):
+        raise RuntimeError("401 pour le jeton SECRET-XYZ")
+
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "SECRET-XYZ")
+    monkeypatch.setattr(check_services, "lire_services", _boum)
+    with caplog.at_level(logging.INFO):
+        assert check_services.main(["--projet", "p", "--environnement", "e"]) == 2
+    tout = "\n".join(r.getMessage() for r in caplog.records)
+    assert "SECRET-XYZ" not in tout
+    assert "***" in tout
+
+
+def test_a_MANQUANT_names_the_exact_command_and_only_variable_REFERENCES():
+    """Le geste de réparation ne contient que des EXPRESSIONS DE RÉFÉRENCE :
+    une valeur lue chez Railway finirait dans un message Telegram puis sur le
+    disque dans `etat-pilote.json`."""
+    from scripts.check_services import geste
+
+    detail = geste("tenk_sections", "0 5 * * 6")
+    assert "python -m scripts.scheduled_refresh --job tenk_sections" in detail
+    assert "0 5 * * 6" in detail
+    assert "${{Postgres.DATABASE_URL}}" in detail
+    assert "postgres://" not in detail
+    assert "RAILPACK" in detail and "NEVER" in detail
+
+
+def test_main_is_quiet_and_returns_0_when_the_two_lists_agree(monkeypatch, caplog):
+    import logging
+
+    from scripts import check_services
+
+    bons = [
+        (f"cron-{j.name}", f"python -m scripts.scheduled_refresh --job {j.name}", j.cron)
+        for j in check_services.references().values()
+        if j.name not in ("watchdog", "watchdog_witness")
+    ] + [
+        ("cron-watchdog", "python -m scripts.check_schedules", "0 6 * * *"),
+        ("cron-watchdog-witness", "python -m scripts.check_watchdog", "0 12 * * *"),
+    ]
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(check_services, "lire_services", lambda **k: bons)
+    with caplog.at_level(logging.INFO):
+        assert check_services.main(["--projet", "p", "--environnement", "e"]) == 0
+    assert "aucun écart" in "\n".join(r.getMessage() for r in caplog.records)
+
+
+def test_main_returns_1_and_names_the_missing_job(monkeypatch, caplog):
+    import logging
+
+    from scripts import check_services
+
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(check_services, "lire_services", lambda **k: [])
+    with caplog.at_level(logging.INFO):
+        assert check_services.main(["--projet", "p", "--environnement", "e"]) == 1
+    tout = "\n".join(r.getMessage() for r in caplog.records)
+    assert "MANQUANT" in tout
+    assert "tenk_sections" in tout and "watchdog_witness" in tout
+
+
+def test_the_token_is_read_from_the_railway_config(tmp_path):
+    from scripts.check_services import jeton_du_poste
+
+    conf = tmp_path / "config.json"
+    conf.write_text('{"user": {"token": "abc123"}}', encoding="utf-8")
+    assert jeton_du_poste(conf) == "abc123"
+
+
+def test_a_config_without_a_token_raises_rather_than_returning_empty(tmp_path):
+    """Rendre une chaîne vide enverrait un appel non authentifié, dont le 401
+    ressemblerait à une panne de Railway."""
+    import pytest
+
+    from scripts.check_services import jeton_du_poste
+
+    conf = tmp_path / "config.json"
+    conf.write_text('{"user": {}}', encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        jeton_du_poste(conf)

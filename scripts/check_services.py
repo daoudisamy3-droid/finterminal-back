@@ -56,9 +56,15 @@ Chaque `MANQUANT` nomme la commande exacte à poser.
 
 from __future__ import annotations
 
+import argparse
+import json
+import logging
 import re
+import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
 
+from app.log_redaction import install_secret_redaction
 from app.services.scheduled_refresh import (
     WATCHDOG,
     WITNESS,
@@ -71,6 +77,8 @@ from app.services.scheduled_refresh import (
 #: `None` compris. Les VALEURS de variables n'y sont pas, et c'est voulu : elles
 #: finiraient dans un message Telegram puis sur le disque.
 Service = tuple[str, str | None, str | None]
+
+logger = logging.getLogger("check_services")
 
 
 @dataclass(frozen=True)
@@ -298,3 +306,151 @@ def geste(nom: str, cron: str) -> str:
         f"{', '.join(_VARIABLES['sec'])}. Le profil exact se copie du service "
         "voisin qui lance le même code (cf. §6.c-* du doc des refresh)."
     )
+
+
+# ---------------------------------------------------------------------------
+# La lecture de Railway — l'API GraphQL, pas le CLI
+#
+# Raison mesurée : le `depot/` du pilote n'est PAS lié au projet
+# (`railway status` → « No linked project found »), et le lier ajouterait un
+# état par répertoire que le pilote ne possède pas. L'API ne demande qu'un
+# jeton, déjà présent sur le poste.
+#
+# Les identifiants de projet et d'environnement sont des ARGUMENTS, jamais des
+# constantes de ce dépôt : `check_services` n'a pas à savoir quel projet Railway
+# l'héberge, sinon il devient intestable ailleurs.
+# ---------------------------------------------------------------------------
+
+API = "https://backboard.railway.com/graphql/v2"
+
+REQUETE = """
+query($id: String!) {
+  project(id: $id) {
+    services { edges { node {
+      id name
+      serviceInstances { edges { node {
+        environmentId startCommand cronSchedule
+      } } }
+    } } }
+  }
+}
+"""
+
+EXIT_OK = 0
+EXIT_ECART = 1
+EXIT_RAILWAY = 2
+
+
+def jeton_du_poste(chemin: Path | None = None) -> str:
+    """Le jeton de la configuration Railway du poste. Aucun secret neuf.
+
+    Lève plutôt que de rendre une chaîne vide : un appel non authentifié
+    répondrait 401, et ce 401 ressemblerait à une panne de Railway — donc à un
+    code 2 pour une cause qui n'est pas celle-là.
+    """
+    chemin = chemin or Path.home() / ".railway" / "config.json"
+    try:
+        conf = json.loads(Path(chemin).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"configuration Railway illisible ({chemin}) : {exc}") from None
+    utilisateur = conf.get("user") or {}
+    for cle in ("token", "accessToken"):
+        if utilisateur.get(cle):
+            return str(utilisateur[cle])
+    raise RuntimeError(f"aucun jeton dans {chemin} (clé `user.token` absente)")
+
+
+def _appel(requete: str, variables: dict, jeton: str) -> dict:
+    """Un appel GraphQL. Lève sur erreur réseau comme sur erreur GraphQL."""
+    corps = json.dumps({"query": requete, "variables": variables}).encode()
+    req = urllib.request.Request(
+        API,
+        data=corps,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + jeton,
+            "User-Agent": "finterminal-check-services",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as reponse:
+        charge = json.loads(reponse.read().decode())
+    if charge.get("errors"):
+        raise RuntimeError(f"GraphQL : {json.dumps(charge['errors'], ensure_ascii=False)}")
+    return charge["data"]
+
+
+def lire_services(*, projet: str, environnement: str, jeton: str) -> list[Service]:
+    """Les services du projet, **filtrés sur un seul environnement**.
+
+    Le filtre n'est pas un détail : un service de pré-production non filtré
+    ferait passer son cron pour celui de la production, et le contrôle dirait
+    « tout va bien ».
+
+    Les VALEURS de variables ne sont pas lues, et c'est volontaire — cf. l'en-tête
+    de `_VARIABLES`.
+    """
+    data = _appel(REQUETE, {"id": projet}, jeton)
+    sortie: list[Service] = []
+    projet_lu = data.get("project") or {}
+    for arete in ((projet_lu.get("services") or {}).get("edges") or []):
+        noeud = arete.get("node") or {}
+        nom = noeud.get("name") or ""
+        for arete_i in ((noeud.get("serviceInstances") or {}).get("edges") or []):
+            instance = arete_i.get("node") or {}
+            if instance.get("environmentId") != environnement:
+                continue
+            sortie.append((nom, instance.get("startCommand"), instance.get("cronSchedule")))
+    return sortie
+
+
+def _sans_jeton(texte: str, jeton: str | None) -> str:
+    """Le jeton ne doit jamais sortir. `install_secret_redaction()` protège les
+    journaux du dépôt, pas une chaîne qu'on formate soi-même."""
+    return texte.replace(jeton, "***") if jeton else texte
+
+
+def main(argv: list[str] | None = None) -> int:
+    install_secret_redaction()
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+    )
+    parser = argparse.ArgumentParser(
+        description="Compare les jobs à cadence déclarés aux services Railway qui les lancent."
+    )
+    parser.add_argument("--projet", required=True, help="identifiant du projet Railway")
+    parser.add_argument(
+        "--environnement", required=True, help="identifiant de l'environnement à lire"
+    )
+    args = parser.parse_args(argv)
+
+    jeton: str | None = None
+    try:
+        jeton = jeton_du_poste()
+        services = lire_services(
+            projet=args.projet, environnement=args.environnement, jeton=jeton
+        )
+    except Exception as exc:  # noqa: BLE001 — toute cause rend le même verdict : illisible
+        logger.error("RAILWAY ILLISIBLE | %s", _sans_jeton(str(exc), jeton))
+        return EXIT_RAILWAY
+
+    jobs = references()
+    ecarts = comparer(jobs, services)
+    if not ecarts:
+        logger.info(
+            "OK | %d jobs planifiés, %d services lus, aucun écart", len(jobs), len(services)
+        )
+        return EXIT_OK
+
+    logger.error(
+        "ALERTE | %d écart(s) sur %d jobs planifiés et %d services lus",
+        len(ecarts),
+        len(jobs),
+        len(services),
+    )
+    for ecart in ecarts:
+        logger.error("%s | %s | %s", ecart.verdict, ecart.job or ecart.service, ecart.detail)
+    return EXIT_ECART
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

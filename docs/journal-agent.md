@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 07:05 UTC — pilote local (Sonnet) : R42-3 passe `LIVRÉ`, le lot R42 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Fait** : `front#205` fusionnée à 06:53 UTC ; R42-3 et R42 passent `LIVRÉ`. Relu au MCP : EOG, `proxy_contests.total` 0, `checked_on` 2026-12-03. La page en production n'est pas relue ici : c'est le contrôle du pilote.
+- **Relu** (`health`, 06:59 UTC) : aucun jeu neuf ne débloque une autre ligne ; `TWELVEDATA_API_KEY` (20-0) et `FRED_API_KEY` (R27-0) toujours absentes du poste.
+- **Attend Daoudi** : `discovery_insiders` (76 j, passage du 29/11 absent), `watchdog_witness` sans passage, saisie des opérations (85 j) ; DDL de 22-3a ; `exclusions` en échec le 28/11 (`#622`).
+- **File** : « Reste à faire » inchangé depuis le dernier relevé, aucune feuille neuve à ajouter ; `file_vide` faux.
+- **Suite** : relire les conditions de déblocage ; `health` après le passage de `discovery_insiders` du 06/12.
+
 ## 2026-12-03 06:45 UTC — pilote local (Sonnet) : R42-3 débloquée, PR `front#205`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `PRÊT` à 04:53.

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 03:48 UTC — pilote local (Sonnet) : rien à prendre avant 05:00 UTC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** (`health`, 03:48 UTC) : `proxy_contests` toujours `no_rows`, passage attendu à 05:00 UTC ; R42-3 reste `BLOQUÉ`. « Reste à faire » inchangé, `file_vide` faux.
+- **Suite** : après 05:00 UTC, relire `proxy_contests` ; écrit, R42-3 passe `PRÊT`.
+
 ## 2026-12-03 03:45 UTC — pilote local (Sonnet) : R40-2 passe `LIVRÉ`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`.

@@ -38,16 +38,107 @@ name: tests
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  # `push: [main]` a été RETIRÉ le 03/12/2026, et c'est la moitié de la facture.
+  #
+  # Mesuré sur les 100 derniers passages : **49 sur 100 étaient des `push` sur
+  # `main`**, déclenchés juste après la fusion, sur l'arbre que le passage de la
+  # PR venait de valider. L'historique est linéaire, les fusions sont des squash
+  # immédiats, et le verdict qui compte est celui de la PR : c'est lui que le
+  # pilote lit pour fusionner (`pilote/fusion.py:peut_fusionner`). Le second
+  # passage ne protégeait donc d'aucun cas réel et coûtait exactement autant.
 
 concurrency:
   # Une PR poussée trois fois de suite n'a pas besoin de trois exécutions.
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+# ## Pourquoi deux jobs depuis le 03/12/2026
+#
+# Mesuré : **33 passages par jour, 10 minutes chacun**, soit ~10 000 minutes par
+# mois sur un dépôt privé — là où l'enveloppe gratuite se compte en milliers.
+#
+# Et mesuré aussi : **54 des 60 derniers commits de `main` ne touchent QUE de la
+# documentation** (92 sur 150 sur une fenêtre plus large). Le pilote écrit des
+# journaux 24 h/24, et chacun faisait tourner 8 070 tests. Les fichiers
+# concernés sont `docs/journal-agent.md` (91 fois sur 150),
+# `docs/etat-chantiers.json` (60) et `docs/chantiers.md` (33).
+#
+# **Mais `docs/` n'est pas inerte dans ce dépôt**, et c'est pourquoi un
+# `paths-ignore` global aurait été faux : 26 tests lisent
+# `docs/quality-scores.md`, et `tests/test_etat_chantiers.py` existe pour
+# « garder honnête » `docs/etat-chantiers.json` — trois défauts du 2026-11-09
+# que lui seul empêche de revenir. D'où le découpage : ce test-là tourne
+# TOUJOURS, la suite complète seulement quand autre chose que de la
+# documentation a changé.
+#
+# **Et pourquoi un job sauté et pas un `paths-ignore` :** `paths-ignore` ne
+# produit AUCUN check-run, et `pilote/fusion.py` refuse alors de fusionner
+# (« aucun check-run » — vu dans son journal). Un job sauté par `if:` produit un
+# check-run de conclusion `skipped`, que `VERTS` accepte, et ne consomme aucune
+# minute.
 jobs:
+  etat:
+    # Deux rôles. Il garde `docs/etat-chantiers.json` honnête à CHAQUE passage —
+    # cinq tests, sept secondes — et il dit à la suite complète si elle a
+    # quelque chose à faire.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      code: ${{ steps.quoi.outputs.code }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Il faut l'ancêtre commun pour comparer : la profondeur 1 ne suffit pas.
+          fetch-depth: 0
+
+      - name: Ce qui a changé
+        id: quoi
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          fichiers=$(git diff --name-only "$BASE" HEAD)
+          echo "Fichiers de la PR :"
+          echo "$fichiers" | sed 's/^/  /'
+          # LISTE BLANCHE, et la polarité est le point : tout ce qui n'y est pas
+          # déclenche la suite complète. Un fichier de documentation que
+          # personne n'a prévu fait donc tourner les tests, au lieu d'être
+          # sauté en silence. Ces cinq-là sont les seuls que le pilote réécrit
+          # en boucle, et aucun test ne les lit — sauf `etat-chantiers.json`,
+          # dont le test tourne juste en dessous, toujours.
+          if echo "$fichiers" | grep -qvE '^(docs/journal-agent\.md|docs/chantiers\.md|docs/etat-chantiers\.json|docs/doctrine-agent\.md|docs/reveil-agent\.md)$'; then
+            echo "Autre chose que les journaux a changé : suite complète."
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Journaux seuls : la suite complète est sautée."
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: L'état des chantiers reste honnête
+        # `tests/test_etat_chantiers.py` existe pour trois défauts du 2026-11-09
+        # qui n'avaient PAS cassé le fichier : un compteur faux, un reformatage
+        # qui a fait passer un diff de trois lignes à cinq cents, et une dette
+        # rangée dans le mauvais tableau. Il tourne donc même quand la suite
+        # complète est sautée, puisque ce fichier change presque à chaque PR.
+        run: python -m pytest tests/test_etat_chantiers.py -q
+
   pytest:
+    # Sauté quand la PR ne touche que les journaux du pilote — son check-run
+    # sort alors en `skipped`, que `pilote/fusion.py:VERTS` accepte.
+    needs: etat
+    if: needs.etat.outputs.code == 'true'
     # ÉPINGLÉE, et pas `ubuntu-latest`. Le journal du runner annonce, daté :
     # « The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19,
     # 2026 ». Cette suite dépend de la mémoire de la machine — c'est la raison

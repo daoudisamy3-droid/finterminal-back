@@ -1,0 +1,242 @@
+"""Le contrôle qui compare les jobs déclarés aux services qui les lancent.
+
+Un service cron Railway ne se versionne pas (`docs/scheduled-refreshes.md` §6) :
+la seule partie de la chaîne qui ne passe par aucune revue de code est celle qui
+décide si le code tourne. Mesuré deux fois — le 2026-11-26 sur six jobs, le
+2026-12-02 sur deux de plus — et la seconde fois quatre jours après que le trou
+ait été bouché.
+
+Ici on teste la partie qui JUGE, pas celle qui parle à Railway : cette suite
+tourne en CI, où le dépôt interdit tout secret par décision écrite
+(`.github/workflows/tests.yml`).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+from app.services.scheduled_refresh import WATCHDOG, WITNESS, iter_scheduled
+from scripts.check_services import Ecart, comparer, job_de_commande, references
+
+
+def _job(nom: str, *, cron: str | None, steps: tuple[tuple[str, ...], ...] | None = None):
+    """Un `Job` réel, pas un double : la comparaison lit `cron` et `steps`."""
+    from app.services.scheduled_refresh import Job
+
+    return Job(
+        name=nom,
+        dataset=nom,
+        steps=steps or ((f"scripts.refresh_{nom}",),),
+        min_interval_days=1,
+        where="railway",
+        cron=cron,
+        lock_key=1,
+        purpose="test",
+        declared_on=date(2026, 11, 24),
+    )
+
+
+def _cmd(nom: str) -> str:
+    return f"python -m scripts.scheduled_refresh --job {nom}"
+
+
+# --------------------------------------------------------------- l'appariement
+
+
+def test_a_declared_job_with_no_service_is_MANQUANT():
+    ecarts = comparer({"tenk_sections": _job("tenk_sections", cron="0 5 * * 6")}, [])
+    assert [e.verdict for e in ecarts] == ["MANQUANT"]
+    assert ecarts[0].job == "tenk_sections"
+    assert ecarts[0].service is None
+
+
+def test_the_match_is_on_the_JOB_name_never_the_service_name():
+    """Le doc §6.c-terdecies prescrivait `cron-insiders` ; le service réellement
+    créé s'appelle `cron-discovery-insiders`. Les deux sont justes, et comparer
+    les noms de services aurait crié sur un service sain."""
+    jobs = {"discovery_insiders": _job("discovery_insiders", cron="0 5 * * 0")}
+    services = [("cron-discovery-insiders", _cmd("discovery_insiders"), "0 5 * * 0")]
+    assert comparer(jobs, services) == []
+
+
+def test_a_watcher_is_matched_by_its_MODULE_since_it_carries_no_job_flag():
+    """`cron-watchdog` lance `python -m scripts.check_schedules`, sans `--job` :
+    les deux veilleurs vivent hors du registre `JOBS`. Sans ce second mode
+    d'appariement ils seraient ORPHELINS tous les deux."""
+    jobs = {"watchdog": WATCHDOG}
+    services = [("cron-watchdog", "python -m scripts.check_schedules", "0 6 * * *")]
+    assert comparer(jobs, services) == []
+
+
+def test_a_command_matching_nothing_is_ORPHELIN():
+    """L'erreur réelle du 2026-12-02 : le service du témoin a été créé avec
+    `--job watchdog_witness`, un nom que `JOBS.get()` ne résout pas puisque
+    WITNESS est déclaré hors du registre. Il aurait échoué à son premier
+    passage."""
+    services = [("cron-watchdog-witness", _cmd("watchdog_witness"), "0 12 * * *")]
+    ecarts = comparer({}, services)
+    assert [e.verdict for e in ecarts] == ["ORPHELIN"]
+    assert ecarts[0].service == "cron-watchdog-witness"
+    assert ecarts[0].job is None
+
+
+def test_job_de_commande_reads_the_flag_then_the_module_then_gives_up():
+    jobs = {"tenk_sections": _job("tenk_sections", cron="0 5 * * 6"), "watchdog": WATCHDOG}
+    assert job_de_commande(_cmd("tenk_sections"), jobs) == "tenk_sections"
+    assert job_de_commande("python -m scripts.check_schedules", jobs) == "watchdog"
+    assert job_de_commande("uvicorn app.main:app", jobs) is None
+    assert job_de_commande(None, jobs) is None
+    assert job_de_commande("", jobs) is None
+
+
+# ------------------------------------------------- le piège des non-crons
+
+
+def test_the_FOUR_non_cron_services_are_never_reported():
+    """`finterminal-back`, `finterminal-front`, `Postgres` et `Redis` n'ont pas
+    de cadence. Les signaler ORPHELINS serait l'alarme permanente que la spec
+    pose en contre-but — et elle partirait chaque jour, sur quatre lignes."""
+    services = [
+        ("finterminal-back", "uvicorn app.main:app", None),
+        ("finterminal-front", None, None),
+        ("Postgres", None, None),
+        ("Redis", None, None),
+    ]
+    assert comparer({}, services) == []
+
+
+# ------------------------------------------------------------- les verdicts
+
+
+def test_a_service_carrying_the_command_without_a_schedule_is_SANS_HORAIRE():
+    """Le §6.c-ter documente l'ordre payé le 2026-10-02 — `startCommand` puis
+    `cronSchedule` — qui laisse une fenêtre où le service existe sans heure. Il
+    lance la bonne commande et ne se déclenchera jamais."""
+    jobs = {"tenk_sections": _job("tenk_sections", cron="0 5 * * 6")}
+    services = [("cron-tenk-sections", _cmd("tenk_sections"), None)]
+    ecarts = comparer(jobs, services)
+    assert [e.verdict for e in ecarts] == ["SANS HORAIRE"]
+    assert ecarts[0].job == "tenk_sections"
+    assert ecarts[0].service == "cron-tenk-sections"
+
+
+def test_a_differing_cadence_is_reported_and_the_CODE_is_the_reference():
+    """Le code est relu, le champ Railway ne l'est par personne : rien
+    aujourd'hui ne garantit que les deux coïncident."""
+    jobs = {"tenk_sections": _job("tenk_sections", cron="0 5 * * 6")}
+    services = [("cron-tenk-sections", _cmd("tenk_sections"), "0 4 * * 6")]
+    ecarts = comparer(jobs, services)
+    assert [e.verdict for e in ecarts] == ["CADENCE DIVERGENTE"]
+    assert "0 5 * * 6" in ecarts[0].detail
+
+
+def test_the_SAME_cadence_written_differently_is_not_a_divergence():
+    """Comparaison sur les champs normalisés (`cron_fields`), pas sur la chaîne :
+    une plage et la liste équivalente sont la même cadence.
+
+    Les noms de jours (`SUN`) ne sont PAS acceptés par le parseur du dépôt, et
+    c'est volontaire — `cron_fields` ne lit que du numérique. Posés côté
+    Railway ils sortent en `CADENCE ILLISIBLE`, ce qui est le bon signal : il
+    faut aller regarder, pas supposer une équivalence."""
+    jobs = {"discovery_market": _job("discovery_market", cron="0 23 * * 1-5")}
+    services = [("cron-discovery-market", _cmd("discovery_market"), "0 23 * * 1,2,3,4,5")]
+    assert comparer(jobs, services) == []
+
+
+def test_TWO_services_launching_the_same_job_is_EN_DOUBLE():
+    """Personne n'y avait pensé, et l'effet est un double passage qui écrit
+    deux fois dans la même table."""
+    jobs = {"estimates": _job("estimates", cron="0 22 * * *")}
+    ecarts = comparer(
+        jobs,
+        [
+            ("cron-estimates", _cmd("estimates"), "0 22 * * *"),
+            ("cron-estimates-bis", _cmd("estimates"), "0 22 * * *"),
+        ],
+    )
+    assert [e.verdict for e in ecarts] == ["EN DOUBLE"]
+    assert "cron-estimates-bis" in ecarts[0].detail
+
+
+def test_an_UNREADABLE_cadence_reports_that_service_and_does_not_sink_the_run():
+    """`cron_fields` lève sur un champ saisi à la main. Le contrôle entier ne
+    doit pas tomber : le service fautif est signalé, et le service sain qui
+    suit est jugé normalement."""
+    jobs = {
+        "estimates": _job("estimates", cron="0 22 * * *"),
+        "tenk_sections": _job("tenk_sections", cron="0 5 * * 6"),
+    }
+    services = [
+        ("cron-estimates", _cmd("estimates"), "n'importe quoi"),
+        ("cron-tenk-sections", _cmd("tenk_sections"), "0 5 * * 6"),
+    ]
+    ecarts = comparer(jobs, services)  # ne lève pas
+    assert [e.verdict for e in ecarts] == ["CADENCE ILLISIBLE"]
+    assert ecarts[0].service == "cron-estimates"
+
+
+# --------------------------------------------------------------- le périmètre
+
+
+def test_references_covers_the_seventeen_scheduled_jobs_PLUS_the_two_watchers():
+    """Le périmètre est l'endroit où ce chantier avait DÉJÀ tort une fois : la
+    première version du design oubliait les deux veilleurs, donc la moitié de
+    sa propre preuve. L'égalité est exacte et littérale pour qu'ajouter un job
+    à cadence sans toucher ce test soit impossible."""
+    assert set(references()) == {
+        "b3_market_cap",
+        "b3_universe",
+        "cvm_bresil",
+        "discovery_insiders",
+        "discovery_market",
+        "estimates",
+        "exclusions",
+        "fails_to_deliver",
+        "foreign_reports",
+        "fund_valuation",
+        "macro_regime_stress",
+        "presented_statements",
+        "proxy_contests",
+        "revenue_segments",
+        "tenk_sections",
+        "thirteenf",
+        "universe",
+        "watchdog",
+        "watchdog_witness",
+    }
+    assert len(references()) == len(list(iter_scheduled())) + 2
+    assert references()["watchdog"] is WATCHDOG
+    assert references()["watchdog_witness"] is WITNESS
+
+
+def test_a_job_without_a_cadence_is_out_of_scope():
+    """`quarterly_bulk` est manuel par décision écrite (§7) : lui reprocher
+    l'absence de service serait réparer une décision."""
+    assert "quarterly_bulk" not in references()
+
+
+def test_the_real_registry_against_the_real_services_is_clean():
+    """Le constat du 2026-12-03 : les 19 choses planifiées ont leur service.
+    Les cadences viennent du code, les commandes du patron réel."""
+    services = [
+        (f"cron-{job.name.replace('_', '-')}", _cmd(job.name), job.cron)
+        for job in references().values()
+        if job.name not in ("watchdog", "watchdog_witness")
+    ] + [
+        ("cron-watchdog", "python -m scripts.check_schedules", WATCHDOG.cron),
+        ("cron-watchdog-witness", "python -m scripts.check_watchdog", WITNESS.cron),
+        ("finterminal-back", "uvicorn app.main:app", None),
+        ("Postgres", None, None),
+    ]
+    assert comparer(references(), services) == []
+
+
+def test_an_Ecart_is_hashable_and_carries_four_fields():
+    e = Ecart("MANQUANT", "tenk_sections", None, "détail")
+    assert (e.verdict, e.job, e.service, e.detail) == (
+        "MANQUANT",
+        "tenk_sections",
+        None,
+        "détail",
+    )
+    assert e == Ecart("MANQUANT", "tenk_sections", None, "détail")

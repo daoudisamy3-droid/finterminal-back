@@ -339,6 +339,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   et des réveils l'ont laissée `BLOQUÉ`. Avant de conclure, relire les lignes
   bloquées sur un jeu, une commande ou un service, et vérifier leur condition
   au MCP (`health`, bloc `freshness`, puis l'outil de la donnée).
+- **Lire des en-têtes SEC en nombre dépasse les dix minutes d'une commande** —
+  mesuré le 2026-12-03 à R42-3 : 0 à 35 s par en-tête, 51 en environ 8 min
+  (R42-0 en lisait 122 en 84 s), puis `/governance` en 503 à froid sur le
+  plafond de 18 s. Un générateur de fixture qui rejoue un job SEC se lance en
+  arrière-plan, garde son jeu sur disque et relance la route
+  (`gen_governance_contestations_2026_12_03.py` du front).
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

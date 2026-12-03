@@ -1099,7 +1099,29 @@ pas du job (`steps[0][0]`).
 | `EN DOUBLE` | deux services lancent le même job à une heure | en supprimer un : deux passages écrivent deux fois |
 | `CADENCE DIVERGENTE` | le `cronSchedule` du service diffère du `cron` du code | aligner Railway sur le code |
 | `CADENCE ILLISIBLE` | `cron_fields` ne lit pas la cadence servie | aller regarder : cinq champs numériques, pas de nom de jour |
+| `COMMANDE NON RÉSOLUE` | un service lance `--job X` où `X` existe mais vit **hors** du registre `JOBS` | corriger la commande en `python -m <module du job>` |
 | `ORPHELIN` | un service à cadence dont la commande n'apparie aucun job | il tourne en échec à chaque passage |
+
+**`COMMANDE NON RÉSOLUE` est le verdict de l'erreur du 02/12**, et il a fallu
+une relecture pour s'apercevoir que le contrôle ne l'attrapait pas. `--job` est
+résolu par `JOBS.get()` dans `scripts/scheduled_refresh.py`, et `JOBS` ne
+contient ni `watchdog` ni `watchdog_witness`. Comme le périmètre du contrôle,
+lui, les contient, la commande fautive s'appariait et le contrôle rendait
+« aucun écart » : **il ne voyait pas la panne qui l'a motivé.** L'appariement
+par `--job` se fait donc contre `JOBS` — ce que le CLI résout réellement — et un
+nom connu du périmètre mais absent de `JOBS` sort en `COMMANDE NON RÉSOLUE`.
+
+**L'appariement par module compare le pas COMPLET**, arguments inclus, et refuse
+quand deux jobs restent candidats : `scripts.refresh_discovery_metrics` est le
+premier pas de `discovery_market` (`--stage market`) **et** de
+`discovery_insiders` (`--stage insiders`). Sur le module seul, le verdict
+dépendait de l'ordre de déclaration du dictionnaire.
+
+**« Lu, mais vide » n'est pas « tout est manquant ».** Si aucun service n'est lu,
+ou si aucun service lu n'est apparié, le contrôle sort en **2** et non en 1 avec
+dix-neuf `MANQUANT` : un `RAILWAY_ENV` périmé après recréation de
+l'environnement, ou une faute de frappe que personne ne relit, aurait produit la
+pire alarme que ce contrôle puisse émettre.
 
 **Le code est la référence, Railway l'écart** : le code est relu, le champ
 Railway ne l'est par personne. Les cadences se comparent sur les champs

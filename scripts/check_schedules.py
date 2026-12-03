@@ -288,6 +288,12 @@ def _never_ran(name: str, schedule: dict[str, Any]) -> str | None:
         butoir = datetime.fromisoformat(expected)
     except ValueError:
         return None
+    # Une date sans fuseau rendrait la comparaison `suivant > butoir` impossible
+    # (`TypeError`), et ferait tomber TOUT `_verdict`, donc le surveillant
+    # entier. `scheduled_view` sert toujours de l'UTC conscient, mais le
+    # garde-fou coûte une ligne et le surveillant ne doit pas mourir d'un champ.
+    if butoir.tzinfo is None:
+        return None
 
     compte, curseur = 0, depart
     while compte < _ECHEANCES_MAX:

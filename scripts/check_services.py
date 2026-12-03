@@ -66,6 +66,7 @@ from pathlib import Path
 
 from app.log_redaction import install_secret_redaction
 from app.services.scheduled_refresh import (
+    JOBS,
     WATCHDOG,
     WITNESS,
     Job,
@@ -104,6 +105,7 @@ ORDRE = (
     "EN DOUBLE",
     "CADENCE DIVERGENTE",
     "CADENCE ILLISIBLE",
+    "COMMANDE NON RÉSOLUE",
     "ORPHELIN",
 )
 
@@ -136,19 +138,44 @@ def job_de_commande(commande: str | None, jobs: dict[str, Job]) -> str | None:
     2. `python -m <module>`, apparié au job dont le **premier pas**
        (`steps[0][0]`) est ce module.
 
-    Un `--job` présent mais inconnu ne retombe pas sur le mode 2 par hasard :
-    `scripts.scheduled_refresh` n'est le premier pas d'aucun job, donc la
-    commande fautive du 2026-12-02 rend bien `None`.
+    **Le mode 1 résout contre `JOBS`, pas contre `jobs`**, et c'est le correctif
+    du défaut central : `scripts/scheduled_refresh.py` résout `--job` par
+    `JOBS.get()`, et `JOBS` ne contient NI `watchdog` NI `watchdog_witness`. Un
+    nom présent dans `references()` mais absent de `JOBS` n'est donc PAS
+    apparié — il est signalé par `comparer` en `COMMANDE NON RÉSOLUE`. Sans
+    cela, le service fautif du 2026-12-02 passait pour sain, et ce contrôle ne
+    détectait pas la panne qui l'a motivé.
+
+    **Le mode 2 compare le pas COMPLET**, module et arguments, et refuse
+    d'apparier quand deux jobs restent candidats :
+    `scripts.refresh_discovery_metrics` est le premier pas de `discovery_market`
+    (`--stage market`) ET de `discovery_insiders` (`--stage insiders`).
+    Apparier sur le module seul rendait le premier des deux dans l'ordre du
+    dictionnaire — un job déclaré sain, l'autre `MANQUANT`, pour un seul
+    service, et le verdict dépendait de l'ordre de déclaration.
     """
     if not commande:
         return None
-    if (m := _DRAPEAU_JOB.search(commande)) and m.group(1) in jobs:
-        return m.group(1)
+    if m := _DRAPEAU_JOB.search(commande):
+        nom = m.group(1)
+        return nom if (nom in jobs and nom in JOBS) else None
     if m := _MODULE.search(commande):
         module = m.group(1)
-        for nom, job in jobs.items():
-            if job.steps and job.steps[0] and job.steps[0][0] == module:
-                return nom
+        reste = commande[m.end():].split()
+        candidats = [
+            nom
+            for nom, job in jobs.items()
+            if job.steps and job.steps[0] and job.steps[0][0] == module
+        ]
+        if len(candidats) == 1:
+            return candidats[0]
+        exacts = [
+            nom
+            for nom in candidats
+            if jobs[nom].steps[0][1:]
+            and all(arg in reste for arg in jobs[nom].steps[0][1:])
+        ]
+        return exacts[0] if len(exacts) == 1 else None
     return None
 
 
@@ -186,6 +213,26 @@ def comparer(jobs: dict[str, Job], services: list[Service]) -> list[Ecart]:
         nom_service, commande, cadence = service
         if (nom_job := job_de_commande(commande, jobs)) is not None:
             par_job[nom_job].append(service)
+            continue
+        # Le défaut du 2026-12-02 : un `--job` qui nomme un job RÉEL que le CLI
+        # ne sait pas résoudre, parce qu'il vit hors du registre `JOBS`.
+        drapeau = _DRAPEAU_JOB.search(commande or "")
+        if drapeau and drapeau.group(1) in jobs and drapeau.group(1) not in JOBS:
+            hors = drapeau.group(1)
+            pas = jobs[hors].steps
+            attendu = pas[0][0] if pas and pas[0] else "(premier pas inconnu)"
+            ecarts.append(
+                Ecart(
+                    "COMMANDE NON RÉSOLUE",
+                    hors,
+                    nom_service,
+                    f"le service « {nom_service} » lance `--job {hors}`, mais "
+                    "`scripts/scheduled_refresh.py` résout ce drapeau par "
+                    f"`JOBS.get()` et « {hors} » est déclaré HORS du registre "
+                    "`JOBS` : le passage échoue à chaque fois. La bonne commande "
+                    f"est `python -m {attendu}`, comme son voisin.",
+                )
+            )
             continue
         if cadence:  # un cron qui ne lance rien de connu
             ecarts.append(
@@ -434,6 +481,31 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_RAILWAY
 
     jobs = references()
+
+    # « Lu, mais vide » n'est PAS « tout est manquant ». Sans ce garde-fou, un
+    # `RAILWAY_ENV` périmé — ou une faute de frappe que personne ne relit —
+    # produisait 19 MANQUANT, soit la pire alarme que ce contrôle puisse
+    # émettre. La spec exige que « illisible » ne se confonde jamais avec
+    # « tout va bien » ; la symétrie manquait.
+    if not services:
+        logger.error(
+            "RAILWAY ILLISIBLE | aucun service lu dans l'environnement « %s » du projet "
+            "« %s » : identifiant périmé ou erroné plutôt que %d jobs sans service.",
+            args.environnement,
+            args.projet,
+            len(jobs),
+        )
+        return EXIT_RAILWAY
+    apparies = sum(1 for (_, commande, _) in services if job_de_commande(commande, jobs))
+    if not apparies:
+        logger.error(
+            "RAILWAY ILLISIBLE | %d services lus et AUCUN n'est apparié à un job : "
+            "l'environnement lu n'est probablement pas celui qui héberge ces %d jobs.",
+            len(services),
+            len(jobs),
+        )
+        return EXIT_RAILWAY
+
     ecarts = comparer(jobs, services)
     if not ecarts:
         logger.info(

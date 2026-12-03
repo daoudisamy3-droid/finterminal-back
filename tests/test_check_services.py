@@ -357,20 +357,6 @@ def test_main_is_quiet_and_returns_0_when_the_two_lists_agree(monkeypatch, caplo
     assert "aucun écart" in "\n".join(r.getMessage() for r in caplog.records)
 
 
-def test_main_returns_1_and_names_the_missing_job(monkeypatch, caplog):
-    import logging
-
-    from scripts import check_services
-
-    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
-    monkeypatch.setattr(check_services, "lire_services", lambda **k: [])
-    with caplog.at_level(logging.INFO):
-        assert check_services.main(["--projet", "p", "--environnement", "e"]) == 1
-    tout = "\n".join(r.getMessage() for r in caplog.records)
-    assert "MANQUANT" in tout
-    assert "tenk_sections" in tout and "watchdog_witness" in tout
-
-
 def test_the_token_is_read_from_the_railway_config(tmp_path):
     from scripts.check_services import jeton_du_poste
 
@@ -390,3 +376,115 @@ def test_a_config_without_a_token_raises_rather_than_returning_empty(tmp_path):
     conf.write_text('{"user": {}}', encoding="utf-8")
     with pytest.raises(RuntimeError):
         jeton_du_poste(conf)
+
+
+# ---------------------------------------------------------------------------
+# Revue finale — les trous que les tests de la première passe ne voyaient pas
+# ---------------------------------------------------------------------------
+
+
+def test_the_REAL_registry_catches_the_command_the_CLI_CANNOT_resolve():
+    """**L'erreur réelle du 2026-12-02, avec le VRAI registre.**
+
+    Le premier test de ce défaut passait `comparer({}, …)` — un dictionnaire
+    vide, qui n'est jamais l'appel de production. Avec `references()`, qui
+    contient `watchdog_witness`, la commande fautive s'appariait et le contrôle
+    rendait « aucun écart » : il ne détectait pas la panne qui l'a motivé.
+
+    `scripts/scheduled_refresh.py` résout `--job` par `JOBS.get()`, et `JOBS`
+    ne contient NI `watchdog` NI `watchdog_witness`. Un service qui les nomme
+    par `--job` échoue donc à chaque passage.
+    """
+    ecarts = comparer(
+        references(),
+        [
+            (
+                "cron-watchdog-witness",
+                "python -m scripts.scheduled_refresh --job watchdog_witness",
+                "0 12 * * *",
+            )
+        ],
+    )
+    verdicts = [e.verdict for e in ecarts]
+    assert "COMMANDE NON RÉSOLUE" in verdicts
+    faute = next(e for e in ecarts if e.verdict == "COMMANDE NON RÉSOLUE")
+    assert faute.service == "cron-watchdog-witness"
+    assert "scripts.check_watchdog" in faute.detail
+    # et le job reste sans service qui le lance vraiment
+    assert "MANQUANT" in verdicts
+
+
+def test_the_same_trap_on_the_other_watcher():
+    ecarts = comparer(
+        references(),
+        [("cron-watchdog", "python -m scripts.scheduled_refresh --job watchdog", "0 6 * * *")],
+    )
+    faute = next(e for e in ecarts if e.verdict == "COMMANDE NON RÉSOLUE")
+    assert "scripts.check_schedules" in faute.detail
+
+
+def test_two_jobs_sharing_a_first_MODULE_need_their_arguments():
+    """`scripts.refresh_discovery_metrics` est le premier pas de DEUX jobs à
+    cadence — `discovery_market` (`--stage market`) et `discovery_insiders`
+    (`--stage insiders`). Apparier sur le module seul donnait le premier des
+    deux dans l'ordre du dictionnaire : un job déclaré sain et l'autre
+    MANQUANT, pour un seul service, et le résultat dépendait de l'ordre de
+    déclaration."""
+    jobs = references()
+    assert (
+        job_de_commande("python -m scripts.refresh_discovery_metrics --stage insiders", jobs)
+        == "discovery_insiders"
+    )
+    assert (
+        job_de_commande("python -m scripts.refresh_discovery_metrics --stage market", jobs)
+        == "discovery_market"
+    )
+    # ambigu : deux candidats, aucun argument pour trancher → on n'apparie pas
+    assert job_de_commande("python -m scripts.refresh_discovery_metrics", jobs) is None
+
+
+def test_reading_ZERO_services_is_code_2_never_nineteen_MANQUANT(monkeypatch):
+    """La pire alarme que ce contrôle puisse produire. Déclencheur réaliste :
+    `RAILWAY_ENV` périmé après recréation de l'environnement, ou une faute de
+    frappe — personne ne relit ce fichier. « Lu, mais vide » n'est pas « tout
+    est manquant »."""
+    from scripts import check_services
+
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(check_services, "lire_services", lambda **k: [])
+    assert check_services.main(["--projet", "p", "--environnement", "e"]) == 2
+
+
+def test_services_that_match_NOTHING_at_all_is_also_code_2(monkeypatch):
+    from scripts import check_services
+
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(
+        check_services,
+        "lire_services",
+        lambda **k: [("truc", "uvicorn app.main:app", None), ("bidule", None, None)],
+    )
+    assert check_services.main(["--projet", "p", "--environnement", "e"]) == 2
+
+
+def test_ONE_missing_job_among_matched_ones_is_still_code_1(monkeypatch, caplog):
+    """Le garde-fou ci-dessus ne doit pas avaler un vrai MANQUANT."""
+    import logging
+
+    from scripts import check_services
+
+    jobs = check_services.references()
+    bons = [
+        (f"cron-{j.name}", f"python -m scripts.scheduled_refresh --job {j.name}", j.cron)
+        for j in jobs.values()
+        if j.name not in ("watchdog", "watchdog_witness", "tenk_sections")
+    ] + [
+        ("cron-watchdog", "python -m scripts.check_schedules", "0 6 * * *"),
+        ("cron-watchdog-witness", "python -m scripts.check_watchdog", "0 12 * * *"),
+    ]
+    monkeypatch.setattr(check_services, "jeton_du_poste", lambda *a, **k: "t")
+    monkeypatch.setattr(check_services, "lire_services", lambda **k: bons)
+    with caplog.at_level(logging.INFO):
+        assert check_services.main(["--projet", "p", "--environnement", "e"]) == 1
+    tout = "\n".join(r.getMessage() for r in caplog.records)
+    assert "MANQUANT" in tout and "tenk_sections" in tout

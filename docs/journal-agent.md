@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 03:45 UTC — pilote local (Sonnet) : R40-2 passe `LIVRÉ`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **Fait** : `front#204` fusionnée à 03:31 UTC ; R40-2 et R40 passent `LIVRÉ`. Relu au MCP : EOG, 71 dates avec une ligne sur 248, vérifié le 02/12.
+- **Bloqué** : R42-3 (`proxy_contests` sans ligne à 03:37 UTC, passage prévu à 05:00) ; 20-0 (clé TwelveData absente du poste) ; R27-0 (clé FRED absente).
+- **Attend Daoudi (Railway)** : `discovery_insiders` (76 j, passage du 29/11 absent), `watchdog_witness` sans passage ; DDL de 22-3a.
+- **File** : aucune ligne `PRÊT`, « Reste à faire » sans feuille nouvelle ; `file_vide` faux.
+- **Suite** : relire `proxy_contests` après 05:00 UTC ; s'il est écrit, R42-3.
+
 ## 2026-12-03 02:41 UTC — pilote local (Sonnet) : R40-2 débloquée, PR `front#204`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 02:41 UTC — pilote local (Sonnet) : R40-2 débloquée, PR `front#204`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte, aucun ticket `arbitrage`.
+- **Trouvé** : R40-2 restait `BLOQUÉ` alors que `/health` montre le jeu `fails_to_deliver` écrit le 02/12 (RS : 38 dates avec une ligne sur 248, MCP). Les réveils « rien à prendre » ne relisaient pas les conditions de déblocage.
+- **Fait** : carte « Défauts de livraison » sous Vente à découvert, `front#204`, CI verte, non fusionnée. Fixture de la vraie route sur la vraie SEC (PSQH : deux codes le 13/07, jamais additionnés).
+- **Après fusion** : PR back qui passe R40-2 en `LIVRÉ` dans `chantiers.md` et `etat-chantiers.json`.
+- **À relire** : R42-3 (`proxy_contests` sans ligne à 02:41 UTC, passage prévu à 05:00 ; celui du 26/11 n'a pas eu lieu, service à créer ?). 22-3b toujours bloquée (cases absentes des opérations).
+- **Vu à `/health`** : rafraîchissement des exclusions du 28/11 en échec ; `discovery_insiders` périmé (76 j, passage du 29/11 absent).
+
 ## 2026-12-03 réveil suivant (pilote local, Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT` ni `EN COURS`.

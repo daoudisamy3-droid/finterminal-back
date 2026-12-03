@@ -334,6 +334,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   ou une taille d'octets prise côté client ne vaut donc rien pour le serveur :
   comparer des valeurs, ou la forme canonique RFC 8785
   (`app/services/canonical_json.py`).
+- **« Aucune ligne `PRÊT` » ne suffit pas à conclure « rien à prendre »** —
+  mesuré le 2026-12-03 : R40-2 attendait un jeu de production, écrit le 02/12,
+  et des réveils l'ont laissée `BLOQUÉ`. Avant de conclure, relire les lignes
+  bloquées sur un jeu, une commande ou un service, et vérifier leur condition
+  au MCP (`health`, bloc `freshness`, puis l'outil de la donnée).
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

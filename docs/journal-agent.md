@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 08:08 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Relu** : `health` à 08:08 UTC, aucun jeu écrit depuis le réveil de 07:48 ; clés TwelveData et FRED toujours absentes du poste ; copie de l'arborescence inchangée depuis le 25/11. `file_vide` faux.
+- **Suite** : mêmes attentes que l'entrée de 07:15. Prochain passage utile : `watchdog_witness` à 12:00 UTC ; d'ici là, poser `PAUSE` évite les réveils à vide.
+
 ## 2026-12-03 07:48 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

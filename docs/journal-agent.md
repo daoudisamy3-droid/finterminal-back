@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 07:25 UTC — pilote local (Sonnet) : rien à prendre, dix minutes après le précédent
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`.
+- **Relu** : `health` à 07:24 UTC, aucun jeu écrit depuis le réveil de 07:15 ; aucune ligne `PRÊT` dans la file.
+- **Suite** : rien à coder avant un geste de Daoudi (liste de l'entrée de 07:15) ou un passage planifié (`watchdog_witness` à 12:00 ce jour). Poser `PAUSE` évite ces réveils à vide, dont chaque PR de journal redéploie les services cron.
+
 ## 2026-12-03 07:15 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

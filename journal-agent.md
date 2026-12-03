@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 16:23 UTC — pilote local (Sonnet) : `#841` prête, aucune ligne à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre. Aucun ticket `arbitrage` ouvert, aucune PR front. `#840` fusionnée à 16:08.
+- **PR** : `#841` (documentation seule, jeton Railway) : `pytest` vert, `clean` ; laissée au pilote pour la fusion.
+- **File** : aucune ligne `PRÊT` ; chaque feuille « À faire » de l'Arborescence a déjà sa ligne `R…`, livrée ou bloquée.
+- **Relu** : clés TwelveData et FRED absentes du poste ; Aixtron encore sous `AIXA` et `AIXA.DE`, donc DDL de 22-3a pas passé.
+- **`health` 16:13** : `discovery_metrics_insiders` périmé (76 j), service rétabli selon `#840` : à relire après le passage du 06/12 05:00.
+- **Suite** : mêmes attentes que l'entrée de 07:15 ; `file_vide` faux.
+
 ## 2026-12-03 09:45 UTC — pilote local (Sonnet) : réponse à `#838` appliquée (D86, `#839`)
 
 - **Entrée** : pas de `PAUSE` ; Daoudi répond sur `#838` pendant le réveil de 09:26 (option A, plus deux demandes).

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 17:55 UTC — pilote local (Sonnet) : `#843` prête, F5 (`front#206`) en question `#844`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Deux PR ouvertes à 17:34 et 17:38 par une session hors pilote.
+- **`#843` (R27-0)** : `pytest` et `etat` verts, `clean` ; gels sans `api_key` ; description « Pour Daoudi » réécrite en trois lignes. Fusion au pilote.
+- **`front#206` (F5)** : rouge (`src/index.css:51 Unexpected }`, accolade en trop ligne 33 ; fins de ligne réécrites). **Non réparée** : verte, elle partirait en ligne, et la file note un refus de Daoudi le 15/11. Question `#844`, défaut : rien.
+- **Suite** : R27-1 une fois `#843` fusionnée ; sa PR remet `chantiers.md` (R27-0 `LIVRÉ` `#843`, R27-1) et `recherche-fred.md` à jour. F5 attend `#844`.
+
 ## 2026-12-03 16:56 UTC — pilote local (Sonnet) : `#842` (CI moins chère) relue, prête
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `PRÊT`.

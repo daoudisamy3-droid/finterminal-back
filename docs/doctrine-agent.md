@@ -371,6 +371,30 @@ chaque merge et de chaque action importante dans la discussion.
 - fusionner une PR dont la CI est rouge, ou dont les tests ont été désactivés
   pour la faire passer.
 
+## Le journal — sur la branche `journal-agent`, hors de `main`
+
+Depuis le 2026-12-03 (`#838`), le journal est `journal-agent.md` à la racine de
+la branche **`journal-agent`** : un push hors de `main` ne redéploie aucun cron
+(mesure du 2026-11-09, plus bas). `docs/journal-agent.md` sur `main` est une
+archive gelée, on n'y écrit plus. Un réveil sans rien à faire n'écrit pas
+d'entrée. Les commandes, une par une, sans toucher l'arbre de travail :
+
+```bash
+git fetch -q origin journal-agent
+git ls-tree origin/journal-agent                      # rend <sha du blob>
+git cat-file blob <sha du blob> > mesures/journal-agent.md
+# ajouter l'entrée en tête avec l'outil Edit, puis :
+git hash-object -w mesures/journal-agent.md           # rend <blob neuf>
+printf '100644 blob <blob neuf>\tjournal-agent.md\n' | git mktree
+git rev-parse origin/journal-agent                    # rend <parent>
+git commit-tree <arbre> -p <parent> -m "journal AAAA-MM-JJ HH:MM"
+git push -q origin <commit>:refs/heads/journal-agent
+```
+
+Un push refusé (non fast-forward) : un autre réveil a écrit, on relit et on
+recommence. Les PR qui changent la file (`chantiers.md`, `etat-chantiers.json`)
+restent des commits sur `main` et redéploient : la dette D8 reste ouverte.
+
 ## Les deux vérifications d'entrée — avant toute autre chose
 
 ### 1. `PAUSE` — le frein de Daoudi
@@ -380,6 +404,9 @@ immédiatement** sans rien lire d'autre, sans ouvrir de branche et sans écrire 
 ligne. Il le pose et le retire depuis son téléphone, en un commit.
 
 ### 2. `.agent-en-cours` — le verrou, et il n'est pas optionnel
+
+Il se lit à chaque réveil et **se pose avant la première écriture** ; un réveil
+sans rien à faire ne le pose pas (`#838`).
 
 Les réveils sont **horaires** pendant la fenêtre de nuit, et un chantier dure
 souvent plus d'une heure : sans verrou, deux exécutions prennent la même ligne de

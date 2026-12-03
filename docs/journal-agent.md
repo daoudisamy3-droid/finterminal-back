@@ -1,5 +1,8 @@
 # Journal de la routine — le plus récent en tête
 
+> **Archive gelée depuis le 2026-12-03 (`#838`).** Le journal s'écrit sur la branche
+> `journal-agent` (`docs/doctrine-agent.md`, section « Le journal »).
+
 ## 2026-12-03 09:03 UTC — pilote local (Sonnet) : rien à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back), aucun ticket ouvert, aucun commentaire depuis 08:40.

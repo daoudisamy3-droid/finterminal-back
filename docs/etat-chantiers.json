@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-03T09:03:00Z",
-      "reveil_precedent": "Rien à prendre : toutes les lignes restantes sont bloquées",
-      "reveil_prochain": "Après un geste de ta part ou le passage hebdomadaire du 06/12",
+      "mis_a_jour": "2026-12-03T09:45:00Z",
+      "reveil_precedent": "Les réveils à vide n'écrivent plus rien",
+      "reveil_prochain": "Quand tu auras retiré la pause",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -545,9 +545,11 @@
     { "ref": "F56", "type": "lot", "titre": "Front : la performance par période ne se vide plus quand la ligne du jour n'a pas de cours", "etat": "LIVRÉ", "pr": "front#201", "note": "Sur Kokusai, le tableau de performance reste chiffré et dit la date du dernier cours connu." },
     { "ref": "F57", "type": "lot", "titre": "Front : la performance sur 1 jour doit comparer deux séances", "etat": "LIVRÉ", "pr": "front#202", "note": "La ligne « 1 jour » compare la clôture de la veille à la dernière et écrit les deux dates." },
     { "ref": "F58", "type": "lot", "titre": "Front : une seule écriture du signe dans la colonne Variation de la performance par période", "etat": "LIVRÉ", "pr": "front#203", "note": "Le tableau écrit « +$ 3,33 » pour une hausse mais « $ -4,82 » pour une baisse : maintenant une seule écriture, « -$ 4,82 »." },
-    { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." }
+    { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." },
+    { "ref": "D86", "type": "dette", "titre": "Réveils à vide : ils redémarraient les tâches automatiques", "etat": "LIVRÉ", "pr": "#839", "note": "Un réveil sans rien à faire n'écrit plus rien, et le journal est rangé à part." }
   ],
   "journal": [
+    { "date": "2026-12-03 09:45", "etape": "Réveils à vide (ta réponse à la question 838)", "resultat": "Un réveil sans rien à faire n'écrit plus rien, et le journal ne redémarre plus les tâches automatiques.", "suite": "Pause posée par toi ; la retirer quand tu auras débloqué quelque chose" },
     { "date": "2026-12-03 07:15", "etape": "Relecture des lignes bloquées", "resultat": "Aucune ne peut repartir : il manque deux clés d'accès sur ton poste, ton export du courtier et quelques réglages en ligne.", "suite": "Le pilote peut être mis en pause en attendant" },
     { "date": "2026-12-03 07:05", "etape": "R42-3, les courses aux procurations à l'écran", "resultat": "La page d'une action dit si quelqu'un a lancé une bataille de votes contre la société, d'après les documents déposés au gendarme boursier américain.", "suite": "Plus aucune ligne prête : les suivantes attendent un geste de ta part" },
     { "date": "2026-12-03 03:45", "etape": "R40-2, les défauts de livraison à l'écran", "resultat": "La page d'une action montre les titres vendus mais pas livrés à temps, relevés par le gendarme boursier américain.", "suite": "R42-3 après la relecture de 05:00 UTC" },

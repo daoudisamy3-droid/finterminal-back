@@ -998,7 +998,17 @@ def _entry(
     mode: str = "scheduled",
     started: str | None = "2026-09-19T00:00:00+00:00",
     reason: str | None = None,
+    cron: str | None = None,
+    declared_on: str | None = None,
+    expected: str = "2026-09-18T23:00:00+00:00",
 ) -> dict[str, Any]:
+    """`started=None` est l'état « aucune ligne dans `scheduler_runs` ».
+
+    `cron` et `declared_on` sont servis par `/health` pour tout job planifié
+    (un test l'exige côté `scheduled_refresh`) ; ils restent à `None` par
+    défaut ici pour que les payloads des tests antérieurs ne changent pas d'un
+    mot.
+    """
     return {
         "age_days": age,
         "max_age_days": cap,
@@ -1007,7 +1017,9 @@ def _entry(
         "schedule": {
             "mode": mode,
             "expected_run_observed": observed,
-            "last_expected_run_at": "2026-09-18T23:00:00+00:00",
+            "last_expected_run_at": expected,
+            "declared_on": declared_on,
+            "cron": cron,
             "last_run": {"started_at": started} if started else None,
         },
     }
@@ -1405,3 +1417,112 @@ def test_a_failed_MANUAL_run_is_not_read_and_that_is_the_named_limit():
     entry = _failed(_entry(observed=None, mode="manual"))
     alerts, _, healthy, _ = watchdog._verdict({"financial_metrics": entry})
     assert alerts == [] and len(healthy) == 1
+
+
+# ---------------------------------------------------------------------------
+# Un job qui n'a JAMAIS tourné n'est pas un passage manqué
+#
+# Mesuré deux fois en production, le 2026-11-26 sur six jobs puis le 2026-12-02
+# sur deux de plus : un job peut être enregistré avec sa cadence, son script
+# fusionné, et n'avoir AUCUN service Railway qui le lance. Le surveillant le
+# disait déjà — `PASSAGE MANQUÉ | … | dernier aucune exécution enregistrée` —
+# mais dans les mêmes mots qu'un cron vivant qui rate une occurrence, et noyé
+# dans quatre alertes quotidiennes. C'est le motif qui manquait, pas
+# l'information.
+# ---------------------------------------------------------------------------
+
+
+def test_a_job_that_NEVER_ran_is_named_JAMAIS_LANCE_not_a_missed_run():
+    import scripts.check_schedules as watchdog
+
+    alerts, _, _, _ = watchdog._verdict(
+        {
+            "discovery_metrics_insiders": _entry(
+                stale=True,
+                observed=False,
+                started=None,
+                cron="0 5 * * 0",
+                declared_on="2026-11-27",
+                expected="2026-11-29T05:00:00+00:00",
+            )
+        }
+    )
+    assert len(alerts) == 1
+    assert "JAMAIS LANCÉ" in alerts[0]
+    assert "déclaré le 2026-11-27" in alerts[0]
+    assert "PASSAGE MANQUÉ" not in alerts[0]
+
+
+def test_a_job_that_ran_ONCE_keeps_PASSAGE_MANQUE():
+    """Un service supprimé APRÈS avoir tourné est un vrai passage manqué, et
+    doit garder son verdict : la différence mesurable entre les deux pannes et
+    un raté ordinaire est « ce job a-t-il jamais tourné »."""
+    import scripts.check_schedules as watchdog
+
+    alerts, _, _, _ = watchdog._verdict(
+        {
+            "estimates": _entry(
+                observed=False,
+                started="2026-11-30T22:03:49+00:00",
+                cron="0 22 * * *",
+                declared_on="2026-09-18",
+            )
+        }
+    )
+    assert len(alerts) == 1
+    assert "PASSAGE MANQUÉ" in alerts[0]
+    assert "JAMAIS LANCÉ" not in alerts[0]
+
+
+def test_ONE_elapsed_hour_says_suspicion_and_names_who_settles_it():
+    """`proxy_contests` AVAIT un service depuis le 2026-11-26 à 23:25 UTC et
+    n'avait jamais tourné, parce qu'il a été créé après son heure du jeudi. Le
+    verdict ne doit donc pas affirmer « aucun service » : la base ne le sait
+    pas. Il compte les heures écoulées et nomme qui tranche."""
+    import scripts.check_schedules as watchdog
+
+    alerts, _, _, _ = watchdog._verdict(
+        {
+            "proxy_contests": _entry(
+                observed=False,
+                started=None,
+                cron="0 5 * * 4",
+                declared_on="2026-11-24",
+                expected="2026-11-26T05:00:00+00:00",
+            )
+        }
+    )
+    assert len(alerts) == 1
+    assert "JAMAIS LANCÉ" in alerts[0]
+    assert "aucun service" not in alerts[0].lower()
+    assert "check_services" in alerts[0]
+    assert "1 heure attendue écoulée" in alerts[0]
+
+
+def test_a_job_whose_DECLARATION_DATE_is_not_served_keeps_the_old_verdict():
+    """Le verdict nomme la date de déclaration et compte depuis elle : sans
+    `declared_on` il n'a rien à dire, et la ligne retombe sur `PASSAGE MANQUÉ`
+    au lieu d'inventer un décompte."""
+    import scripts.check_schedules as watchdog
+
+    alerts, _, _, _ = watchdog._verdict(
+        {"discovery_metrics_market": _entry(observed=False, started=None)}
+    )
+    assert len(alerts) == 1
+    assert "PASSAGE MANQUÉ" in alerts[0]
+
+
+def test_the_NEVER_ran_verdict_still_wakes_the_service():
+    """Même code de sortie que `PASSAGE MANQUÉ` : c'est une alerte, elle change
+    seulement de nom."""
+    payload = _watchdog_payload(
+        discovery_metrics_insiders=_entry(
+            stale=True,
+            observed=False,
+            started=None,
+            cron="0 5 * * 0",
+            declared_on="2026-11-27",
+            expected="2026-11-29T05:00:00+00:00",
+        )
+    )
+    assert _run_watchdog(payload) == 1

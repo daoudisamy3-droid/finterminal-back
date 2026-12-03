@@ -901,22 +901,54 @@ fonction privée est le prix de cette garantie ;
 `test_the_watchdog_reads_the_SAME_function_that_health_serves` tombe si quelqu'un
 réécrit la lecture dans le script.
 
-### Deux motifs d'alerte, et ils ne disent pas la même chose
+### Trois motifs d'alerte, et ils ne disent pas la même chose
 
-| motif | quand | pourquoi les deux |
+| motif | quand | pourquoi les trois |
 |---|---|---|
+| **jamais lancé** | `expected_run_observed` vaut `false`, `last_run` est `null`, et `declared_on` est servi | le job n'a **jamais** tourné, pas une fois : il n'est ni périmé ni en échec, et **rien ne le lance** |
 | **passage manqué** | `expected_run_observed` vaut `false` | signal **précoce** : il prévient AVANT que la donnée vieillisse — le cas du 18/09, où la donnée était encore fraîche |
 | **jeu périmé** | `stale` vaut `true` | signal **tardif**, mais vrai même quand la cause n'est pas un cron : source muette, job manuel oublié |
 
-Les fondre perdrait la précocité du premier ; n'en garder qu'un laisserait passer
-l'autre moitié des pannes.
+Les fondre perdrait la précocité du second ; n'en garder qu'un laisserait passer
+les autres tiers des pannes.
+
+#### Pourquoi « jamais lancé » a fallu être séparé de « passage manqué »
+
+Mesuré deux fois. Le **26/11/2026**, six jobs étaient enregistrés avec leur
+cadence, leurs scripts fusionnés, et **aucun service Railway ne les lançait** ;
+six écrans front attendaient « un jeu écrit en production », dont un annonçant
+un passage sur un service inexistant. Le **02/12/2026**, la même chose sur deux
+de plus : `discovery_insiders` (déclaré le 27/11) et `watchdog_witness` (le
+30/11) — soit **19 choses planifiées dans le code contre 17 services**. Coût
+mesuré : `discovery_metrics_insiders` périmé de 76 jours pour un seuil de 10.
+
+**L'information était déjà servie, et c'est le point.** Ce surveillant disait
+`PASSAGE MANQUÉ | … | dernier aucune exécution enregistrée` — mais dans les
+**mêmes mots** qu'un cron vivant ratant une occurrence, et au milieu de quatre
+alertes quotidiennes. Ce qui manquait était le **motif**, pas la donnée.
+
+**Et il ne dit pas « aucun service », parce que la base ne le sait pas.**
+`proxy_contests` avait un service depuis le 26/11 à 23:25 UTC et n'avait jamais
+tourné, uniquement parce qu'il a été créé **après** son heure du jeudi.
+Affirmer l'absence l'aurait accusé à tort. La ligne compte donc les échéances
+écoulées depuis `declared_on` — une est un soupçon, deux une quasi-certitude —
+et nomme qui tranche.
+
+**Ce que ce motif ne couvre pas, et il faut le dire :** `_verdict` boucle sur le
+bloc `freshness`, où **les deux veilleurs ne figurent pas**. `WATCHDOG` et
+`WITNESS` vivent hors du registre `JOBS` et sont jugés par une branche séparée
+qui les classe `INDÉCIDABLE` quand `last_run` est `null`, avec sa raison écrite
+dans le code : leur service se crée à la main, et crier avant qu'il existe
+ajouterait chaque matin une alerte que seul ce geste éteint. **Cette décision
+est conservée** — c'est `scripts.check_services`, qui lit la liste réelle des
+services au lieu de la déduire, qui a la charge des deux veilleurs.
 
 ### Codes de sortie, et pourquoi `null` sort en 0
 
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable |
-| **1** | au moins un passage manqué, ou au moins un jeu périmé |
+| **1** | au moins un job jamais lancé, un passage manqué, un passage en échec, ou un jeu périmé |
 | **3** | base indisponible |
 
 **3 et pas 1 quand la base est morte** : deux pannes différentes, et les

@@ -32,7 +32,7 @@ deux sorties pour que le lien ne se défasse pas en silence.
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable (`expected_run_observed` à `null`) |
-| **1** | au moins un passage attendu non constaté ou en échec, ou au moins un jeu périmé |
+| **1** | au moins un job jamais lancé, un passage attendu non constaté ou en échec, ou un jeu périmé |
 | **3** | base indisponible — on ne peut même pas lire l'état |
 
 ## L'arriéré amont n'est pas un retard — troisième verdict, et il sort en 0
@@ -104,7 +104,7 @@ from app.db import database as db_module
 from app.db.models import SchedulerRun
 from app.log_redaction import install_secret_redaction
 from app.routes.health import _freshness, _watchdog
-from app.services.scheduled_refresh import WATCHDOG, WITNESS, Job
+from app.services.scheduled_refresh import WATCHDOG, WITNESS, Job, next_run_after
 
 logger = logging.getLogger("check_schedules")
 
@@ -230,13 +230,101 @@ def _failed_run(schedule: dict[str, Any]) -> str | None:
     )
 
 
+_ECHEANCES_MAX = 400
+"""Garde-fou de boucle : une cadence absurde ne doit pas faire tourner le
+surveillant sans fin. 400 échéances couvrent plus d'un an de cron quotidien."""
+
+
+def _never_ran(name: str, schedule: dict[str, Any]) -> str | None:
+    """Ce job n'a JAMAIS tourné — le motif qui manquait. Rend la ligne, ou `None`.
+
+    **Ne pas confondre avec `_never_written`**, qui juge un JEU vide. Celle-ci
+    juge le JOB : aucune ligne dans `scheduler_runs`, jamais, pas une.
+
+    **Le trou, mesuré deux fois.** Le 2026-11-26 sur six jobs, puis le
+    2026-12-02 sur deux de plus (`discovery_insiders` déclaré le 27/11,
+    `watchdog_witness` le 30/11) : un job peut porter sa cadence, voir son
+    script fusionné, et n'avoir **aucun service Railway qui le lance**. Un
+    service cron ne se versionne pas (`docs/scheduled-refreshes.md` §6), donc
+    la seule partie de la chaîne qui ne passe par aucune revue de code est
+    celle qui décide si le code tourne.
+
+    **Ce que ce verdict n'était pas.** L'information était déjà servie : la
+    branche `observed is False` disait `PASSAGE MANQUÉ | … | dernier aucune
+    exécution enregistrée`. Mais dans les **mêmes mots** qu'un cron vivant
+    ratant une occurrence, et au milieu de quatre alertes quotidiennes. Ce qui
+    manquait était le motif, pas la donnée.
+
+    **Et il ne dit PAS « aucun service », parce que la base ne le sait pas.**
+    Mesuré sur le cas réel : `proxy_contests` avait un service depuis le
+    2026-11-26 à 23:25 UTC et n'avait jamais tourné, simplement parce qu'il a
+    été créé **après** son heure du jeudi. Affirmer l'absence de service
+    l'aurait accusé à tort. La ligne compte donc les échéances écoulées depuis
+    la déclaration — une est un soupçon, deux une quasi-certitude — et nomme
+    qui tranche : `scripts.check_services`, seul à lire la liste réelle.
+
+    **`declared_on` est exigé**, et ce n'est pas une commodité : le verdict
+    nomme la date de déclaration et compte depuis elle. Sans elle il n'a rien
+    à dire, et la ligne retombe sur `PASSAGE MANQUÉ` plutôt que d'inventer un
+    décompte. `/health` la sert pour tout job planifié (`Job.declared_on`, un
+    test l'exige).
+
+    Code de sortie inchangé : la ligne part dans `alerts`, donc 1. C'est une
+    alerte qui change de nom, pas un motif neuf.
+    """
+    if schedule.get("last_run"):
+        return None
+    cron = schedule.get("cron")
+    declared = schedule.get("declared_on")
+    expected = schedule.get("last_expected_run_at")
+    if not (isinstance(cron, str) and isinstance(declared, str) and isinstance(expected, str)):
+        return None
+    try:
+        # Le jour de la déclaration n'est jamais jugé (dette D4-a) : on part de
+        # sa toute fin, donc la première échéance comptée est postérieure.
+        depart = datetime.fromisoformat(declared).replace(
+            hour=23, minute=59, second=59, tzinfo=timezone.utc
+        )
+        butoir = datetime.fromisoformat(expected)
+    except ValueError:
+        return None
+
+    compte, curseur = 0, depart
+    while compte < _ECHEANCES_MAX:
+        try:
+            suivant = next_run_after(cron, curseur)
+        except Exception:  # noqa: BLE001 — une cadence illisible ne tombe pas ici
+            return None
+        if suivant is None or suivant > butoir:
+            break
+        compte += 1
+        curseur = suivant
+    if compte <= 0:
+        return None
+
+    echues = (
+        "1 heure attendue écoulée" if compte == 1
+        else f"{compte} heures attendues écoulées"
+    )
+    return (
+        f"{name} | JAMAIS LANCÉ | déclaré le {declared}, cadence « {cron} » | "
+        f"{echues}, aucune ligne | si son service existe, il a été créé après "
+        "sa première heure — `scripts.check_services` tranche"
+    )
+
+
 def _verdict(
     payload: dict[str, Any],
 ) -> tuple[list[str], list[str], list[str], list[str]]:
     """Trie les jeux en quatre listes : à signaler, indécidables, sains, arriéré.
 
-    Deux motifs d'alerte, et ils ne disent pas la même chose :
+    Trois motifs d'alerte, et ils ne disent pas la même chose :
 
+    - **jamais lancé** — le job n'a jamais exécuté une seule fois, pas une.
+      Ni périmé ni en échec : **rien ne le lance**. C'est le cas mesuré le
+      2026-11-26 sur six jobs et le 2026-12-02 sur deux de plus, où le code
+      était livré et aucun service Railway ne le lançait. Cf. `_never_ran`,
+      qui dit aussi pourquoi cette ligne n'affirme pas « aucun service ».
     - **passage manqué** — le cron n'a rien exécuté à l'heure attendue. La
       donnée peut être encore fraîche : c'est le signal PRÉCOCE, celui qui
       prévient avant que le jeu vieillisse.
@@ -272,7 +360,9 @@ def _verdict(
         cap = (entry or {}).get("max_age_days")
         reason = (entry or {}).get("unavailable_reason")
 
-        if observed is False:
+        if observed is False and (jamais := _never_ran(name, schedule)):
+            alerts.append(jamais)
+        elif observed is False:
             last = schedule.get("last_run") or {}
             seen = last.get("started_at") or "aucune exécution enregistrée"
             alerts.append(

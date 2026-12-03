@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 07:15 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.
+- **Relu** : notes de toutes les lignes non livrées, `health` à 07:12 UTC, « Reste à faire » : aucune condition remplie, aucune feuille hors file ; `file_vide` faux.
+- **Attend Daoudi** : clés TwelveData (20-0) et FRED (R27-0) sur le poste ; export XTB (21, 20-3) ; DDL de 22-3a ; `discovery_insiders` et `watchdog_witness` sur Railway ; F5, F19, 3 (PDF S&P) ; Watch Paths (D8).
+- **Suite** : sans geste de sa part, rien à coder ; poser `PAUSE` évite les réveils à vide. Prochaines échéances : `macro_regime_stress` le 04/12, `exclusions` le 05/12, `discovery_insiders` le 06/12.
+
 ## 2026-12-03 07:05 UTC — pilote local (Sonnet) : R42-3 passe `LIVRÉ`, le lot R42 se clôt
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR ouverte (back, front), aucun ticket `arbitrage`, aucune ligne `PRÊT`.

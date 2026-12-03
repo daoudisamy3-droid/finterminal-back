@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-03T07:05:00Z",
-      "reveil_precedent": "R42-3 livrée : les courses aux procurations à l'écran",
-      "reveil_prochain": "Relire les lignes bloquées : aucune ligne prête",
+      "mis_a_jour": "2026-12-03T07:15:00Z",
+      "reveil_precedent": "Rien à prendre : toutes les lignes restantes sont bloquées",
+      "reveil_prochain": "Après un geste de ta part ou le passage hebdomadaire du 06/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -548,6 +548,7 @@
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." }
   ],
   "journal": [
+    { "date": "2026-12-03 07:15", "etape": "Relecture des lignes bloquées", "resultat": "Aucune ne peut repartir : il manque deux clés d'accès sur ton poste, ton export du courtier et quelques réglages en ligne.", "suite": "Le pilote peut être mis en pause en attendant" },
     { "date": "2026-12-03 07:05", "etape": "R42-3, les courses aux procurations à l'écran", "resultat": "La page d'une action dit si quelqu'un a lancé une bataille de votes contre la société, d'après les documents déposés au gendarme boursier américain.", "suite": "Plus aucune ligne prête : les suivantes attendent un geste de ta part" },
     { "date": "2026-12-03 03:45", "etape": "R40-2, les défauts de livraison à l'écran", "resultat": "La page d'une action montre les titres vendus mais pas livrés à temps, relevés par le gendarme boursier américain.", "suite": "R42-3 après la relecture de 05:00 UTC" },
     { "date": "2026-12-01 21:10", "etape": "D85, le cours de Kokusai dans la liste de suivi", "resultat": "Relu ce soir : la liste montre le cours du 30/11 (5 232, +1,73 %), comme la fiche. Elle s'est recalée seule ; aucun code.", "suite": "Compléter la file : plus aucune ligne prête" },

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 04:09 UTC — pilote local (Sonnet) : rien à prendre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.
+- **Relu** (`health`) : `proxy_contests` toujours `no_rows`, passage à 05:00 UTC ; R42-3 reste `BLOQUÉ`. `exclusions` du 28/11 : échec connu (`#622`). `file_vide` faux.
+- **Suite** : après 05:00 UTC, relire `proxy_contests` ; toujours vide, le service `cron-proxy-contests` reste à créer sur Railway (Daoudi).
+
 ## 2026-12-03 03:48 UTC — pilote local (Sonnet) : rien à prendre avant 05:00 UTC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`), non posé : aucun travail pris. Aucune PR ouverte (back, front), aucun ticket `arbitrage`. Aucune ligne `PRÊT`.

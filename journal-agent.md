@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-03 16:56 UTC — pilote local (Sonnet) : `#842` (CI moins chère) relue, prête
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucun ticket `arbitrage`, aucune PR front, aucune ligne `PRÊT`.
+- **PR** : `#842` verte et `clean` (`pytest` 9 min 24 s, `etat` 55 s) ; fusion laissée au pilote.
+- **Notées en commentaire** : fenêtre d'environ 3 s entre `etat` et `pytest` pour `pilote/fusion.py` (non vérifiée) ; plus de passage sur `main`, donc deux PR vertes réunies non testées.
+- **`health` 16:46** : `discovery_metrics_insiders` toujours périmé (76 j), à relire après le 06/12 05:00 UTC.
+- **Suite** : mêmes attentes que l'entrée de 07:15 ; `file_vide` faux.
+
 ## 2026-12-03 16:23 UTC — pilote local (Sonnet) : `#841` prête, aucune ligne à prendre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre. Aucun ticket `arbitrage` ouvert, aucune PR front. `#840` fusionnée à 16:08.

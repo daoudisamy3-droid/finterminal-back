@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 05:30 UTC — pilote local (Sonnet) : F59 codée, `front#207` verte
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:57 puis retiré. `#846` (file, F59 `PRÊT`) verte, `clean`, laissée au pilote ; `#844` (F5) sans réponse.
+- **Étape** : F59, recherche de séries FRED dans Macro › Séries ; `front#207`, `verifier` vert.
+- **Mesuré** : « WTI crude oil price » 9 séries, 1 lisible, comme la production à 04:58 ; smoke 99/99 ; 0 débordement à 1440 et 400 px.
+- **Trouvé** : `measure-route-coverage.mjs` appariait `/series/search` au gabarit `/series/{clé}` ; corrigé dans la même PR.
+- **Suite** : après fusion de `front#207`, PR back : F59 `LIVRÉ` `front#207` dans `chantiers.md` et l'état (partir de `main` avec `#846` fusionnée) ; puis première ligne back `PRÊT`, sinon compléter la file.
+
 ## 2026-12-04 04:55 UTC — pilote local (Sonnet) : file complétée, F59 `PRÊT` (`#846`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR back ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.

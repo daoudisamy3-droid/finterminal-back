@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-04T04:56:00Z",
-      "reveil_precedent": "File complétée : la recherche de séries à l'écran (F59)",
+      "mis_a_jour": "2026-12-04T05:35:00Z",
+      "reveil_precedent": "F59 livrée : chercher une série économique par mots à l'écran",
       "reveil_prochain": "Prochain passage du pilote",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 400 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 401 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 427 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -547,9 +547,10 @@
     { "ref": "F58", "type": "lot", "titre": "Front : une seule écriture du signe dans la colonne Variation de la performance par période", "etat": "LIVRÉ", "pr": "front#203", "note": "Le tableau écrit « +$ 3,33 » pour une hausse mais « $ -4,82 » pour une baisse : maintenant une seule écriture, « -$ 4,82 »." },
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." },
     { "ref": "D86", "type": "dette", "titre": "Réveils à vide : ils redémarraient les tâches automatiques", "etat": "LIVRÉ", "pr": "#839", "note": "Un réveil sans rien à faire n'écrit plus rien, et le journal est rangé à part." },
-    { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "PRÊT", "pr": "—", "note": "Le serveur sait chercher depuis R27-1, l'écran ne propose encore qu'une liste fermée de 75 séries." }
+    { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-04 05:35", "etape": "F59, chercher une série économique par mots", "resultat": "La page Macro, onglet Séries, a maintenant un champ de recherche en anglais ; les séries que le terminal sait lire s'ouvrent d'un clic.", "suite": "Plus aucune ligne prête : relire les tâches automatiques du 05/12 et du 06/12" },
     { "date": "2026-12-04 04:55", "etape": "File complétée", "resultat": "Nouvelle ligne prête : chercher une série économique par mots à l'écran. La recherche côté serveur répond bien en ligne.", "suite": "F59 au prochain réveil" },
     { "date": "2026-12-03 09:45", "etape": "Réveils à vide (ta réponse à la question 838)", "resultat": "Un réveil sans rien à faire n'écrit plus rien, et le journal ne redémarre plus les tâches automatiques.", "suite": "Pause posée par toi ; la retirer quand tu auras débloqué quelque chose" },
     { "date": "2026-12-03 07:15", "etape": "Relecture des lignes bloquées", "resultat": "Aucune ne peut repartir : il manque deux clés d'accès sur ton poste, ton export du courtier et quelques réglages en ligne.", "suite": "Le pilote peut être mis en pause en attendant" },

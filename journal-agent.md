@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 05:40 UTC — pilote local (Sonnet) : F59 marquée `LIVRÉ` (`#847`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:33 puis retiré. `front#207` fusionnée à 05:27 ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.
+- **Fait** : `#847` (file et état), `etat` vert, `pytest` sauté, `clean`, laissée au pilote. `verifier` du commit de fusion de `front#207` encore en cours à 05:39.
+- **`health` 05:33** : `exclusions` en échec au passage du 28/11, `discovery_metrics_insiders` périmé (77 j) ; `transactions_entry` 86 j.
+- **Suite** : plus de `PRÊT`, rien à ajouter depuis `#846` ; relire `exclusions` après le 05/12 04:00 et les initiés après le 06/12 05:00.
+
 ## 2026-12-04 05:30 UTC — pilote local (Sonnet) : F59 codée, `front#207` verte
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:57 puis retiré. `#846` (file, F59 `PRÊT`) verte, `clean`, laissée au pilote ; `#844` (F5) sans réponse.

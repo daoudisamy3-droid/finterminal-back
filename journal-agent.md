@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 16:50 UTC — pilote local (Sonnet) : D89 prête (`#853`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 16:17 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` inchangée. **D88 relue au MCP** : le 2.02 de `TTAN` du 03/12 est dans `item_202_after_last_report`.
+- **Mesuré** : 34 émetteurs, 15 rubriques 8-K observées et tues ; après, 0. Pire payload au défaut 33 Ko, donc `tickers_batch` sur les alertes 10 → 6 titres.
+- **PR** : `#853`, `pytest` et `etat` verts sur `0af6ee9`, `clean`, laissée au pilote. En local : 7 896 verts, 2 délais de `test_governance.py` (connus). Le pilote refuse aussi un préfixe `PYTHONIOENCODING=…` : `python -X utf8` passe.
+- **Suite** : après déploiement, relire `ticker_filing_alerts("ARDX", months=3)` (attendu : le 2.05 du 03/12) ; puis F60. `exclusions` à relire après le 05/12 04:00, initiés après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-04 16:15 UTC — pilote local (Sonnet) : D88 prête (`#852`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 15:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge. Aucune ligne `F…` `PRÊT`.

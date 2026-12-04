@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 16:15 UTC — pilote local (Sonnet) : D88 prête (`#852`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 15:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge. Aucune ligne `F…` `PRÊT`.
+- **Mesuré** : huit déposants domestiques, communiqué 0 à 25 jours avant son rapport ; 52 des 61 2.02 d'après-rapport devenus communiqués. 8-K de `TTAN` du 03/12 lu (71 377 caractères).
+- **PR** : `#852`, laissée au pilote. Suite locale complète arrêtée avant la fin ; les sept fichiers de tests liés verts (182), la CI fait foi.
+- **Suite** : après déploiement, relire `ticker_earnings_documents("TTAN")` ; puis D89. `exclusions` à relire après le 05/12 04:00, initiés après le 06/12 05:00.
+
 ## 2026-12-04 15:55 UTC — pilote local (Sonnet) : file complétée, D88 et D89 `PRÊT` (`#851`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:49 puis retiré. `#850` fusionnée à 15:28 ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.

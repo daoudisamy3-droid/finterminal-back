@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 15:30 UTC — pilote local (Sonnet) : D87 prête (`#850`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 14:51 puis retiré. Aucune PR back avant, aucun ticket `arbitrage`.
+- **Mesuré** : hors réseau, 2 scénarios sur 7 servaient une réponse « aucune date » en panne ; 0 après. La route de la fiche change aussi (`source: finnhub`, `data: []`).
+- **PR** : `#850`, `pytest` et `etat` verts sur `34fd0ab`, laissée au pilote. Un premier passage rouge : la phrase partagée des descriptions MCP, corrigée.
+- **Local** : deux tests de `test_governance.py` sortent en délai sur le poste, verts en CI.
+- **Suite** : après déploiement, relire `ARDX` dans `watchlist_calendar` (attendu `other_route_not_published`) ; file sans ligne `PRÊT` : la compléter. `exclusions` à relire après le 05/12 04:00.
+
 ## 2026-12-04 15:00 UTC — pilote local (Sonnet) : file complétée, D87 `PRÊT` (`#849`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.

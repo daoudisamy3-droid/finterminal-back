@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 15:55 UTC — pilote local (Sonnet) : file complétée, D88 et D89 `PRÊT` (`#851`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:49 puis retiré. `#850` fusionnée à 15:28 ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.
+- **D87 relue au MCP (15:43)** : `ARDX` en `other_route_not_published`.
+- **Mesuré** : le 8-K 2.02 de `TTAN` du 03/12 n'est dans aucune liste de `ticker_earnings_documents` (borne `hi_all` de `pair_reports`) ; le 8-K 2.05 d'`ARDX` du 03/12 donne 0 alerte, item ni servi ni écarté.
+- **PR** : `#851` (file seule), `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Suite** : D88 puis D89 ; relire `exclusions` après le 05/12 04:00 et les initiés après le 06/12 05:00 ; résultats de `NAVN` le 08/12.
+
 ## 2026-12-04 15:30 UTC — pilote local (Sonnet) : D87 prête (`#850`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 14:51 puis retiré. Aucune PR back avant, aucun ticket `arbitrage`.

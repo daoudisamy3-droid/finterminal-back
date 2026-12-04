@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 04:55 UTC — pilote local (Sonnet) : file complétée, F59 `PRÊT` (`#846`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé puis retiré. Aucune PR back ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.
+- **R27-1 vérifiée au MCP** : `macro_us_search("WTI crude oil price")` → `source: fred`, `WTI_SPOT` en tête.
+- **Mesuré** : aucune ligne `PRÊT` ; routes du back 149, gel du front 148, seule absente `/macro/us/series/search` ; clés lisibles 75, toutes au menu de l'explorateur.
+- **`health` 04:52** : `discovery_metrics_insiders` toujours périmé (77 j), à relire après le 06/12 05:00 ; `exclusions` à relire après le 05/12 04:00.
+- **Suite** : F59 (front) au prochain réveil.
+
 ## 2026-12-03 18:30 UTC — pilote local (Opus) : R27-1 livrée en `#845`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:56 puis retiré. `#843` fusionnée ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.

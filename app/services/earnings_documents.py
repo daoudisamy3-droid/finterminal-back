@@ -31,6 +31,17 @@ audité) ; TMDX un complément trois jours après son 10-K. `has_item_901` est
 servi tel que l'index le porte : sans `9.01`, aucune pièce n'est jointe.
 
 --------------------------------------------------------------------------
+LE COMMUNIQUÉ PRÉCÈDE SOUVENT SON RAPPORT
+--------------------------------------------------------------------------
+Les 2.02 déposés après le rapport le plus récent sont servis à part, dans
+`item_202_after_last_report`, et lisibles par `document=release`. Mesuré en
+D88 (`docs/phase0/communique-sans-rapport.md`, huit déposants domestiques) :
+le communiqué précède son rapport de 0 à 25 jours, et sur 61 2.02 déposés
+après un rapport, 52 sont devenus le communiqué du suivant et 9 non (7 d'EOG
+sans `9.01`, un TMDX et un ARDX avec). Rien ne permet donc de l'AFFIRMER
+communiqué avant le rapport.
+
+--------------------------------------------------------------------------
 PAS DE 10-Q, PAS D'APPARIEMENT
 --------------------------------------------------------------------------
 Un déposant étranger (RIO : 52 `6-K`, 2 `20-F`) n'a aucun communiqué
@@ -118,6 +129,7 @@ def pair_reports(recent: dict[str, Any], limit: int = DEFAULT_LIMIT) -> dict[str
             "profile": "foreign" if foreign else "no_periodic_report",
             "reports": [],
             "other_item_202": [],
+            "item_202_after_last_report": [],
             "unavailable_reason": REASON_NOT_IN_INDEX,
         }
 
@@ -156,10 +168,18 @@ def pair_reports(recent: dict[str, Any], limit: int = DEFAULT_LIMIT) -> dict[str
         key=lambda k: k["filing_date"],
         reverse=True,
     )
+    # D88 : ce qui suit le rapport le plus récent attend encore le sien. Le
+    # 8-K de TTAN du 2026-12-03 n'entrait dans aucune liste.
+    after = sorted(
+        (_release(k) for k in releases if k["filing_date"] > hi_all),
+        key=lambda k: k["filing_date"],
+        reverse=True,
+    )
     return {
         "profile": "domestic",
         "reports": out_reports,
         "other_item_202": others,
+        "item_202_after_last_report": after,
         "unavailable_reason": None,
     }
 
@@ -291,6 +311,19 @@ def find_report(pairs: dict[str, Any], accession: str) -> dict[str, Any] | None:
     return None
 
 
+def find_pending_release(pairs: dict[str, Any], accession: str) -> dict[str, Any] | None:
+    """Un 2.02 d'après le dernier rapport, sous la forme que lit `release`.
+
+    Aucun rapport ne l'accompagne : `form` est absent, et `document_payload`
+    en fait `report: null`. `accession_number` ne sert qu'à la clé de cache.
+    """
+    wanted = (accession or "").strip()
+    for entry in pairs.get("item_202_after_last_report") or []:
+        if entry.get("accession_number") == wanted:
+            return {"accession_number": wanted, "release": entry}
+    return None
+
+
 def document_payload(
     report: dict[str, Any],
     document: str,
@@ -323,7 +356,7 @@ def document_payload(
     payload = {
         "report": {
             k: report.get(k) for k in ("form", "report_date", "filing_date", "accession_number")
-        },
+        } if report.get("form") else None,
         "document": document,
         "source_document": source_document,
         "text": parts[part - 1] if unavailable_reason is None and parts else None,

@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-04T16:20:00Z",
+      "mis_a_jour": "2026-12-04T16:03:00Z",
       "reveil_precedent": "Le communiqué de résultats se lit dès sa publication",
       "reveil_prochain": "Faire remonter les restructurations annoncées",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -553,7 +553,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-04 16:20", "etape": "Communiqué de résultats sans rapport", "resultat": "L'annonce de résultats d'une société se lit dès sa publication, sans attendre le rapport complet.", "suite": "Relire ServiceTitan après la mise en ligne, puis les restructurations" },
+    { "date": "2026-12-04 16:03", "etape": "Communiqué de résultats sans rapport", "resultat": "L'annonce de résultats d'une société se lit dès sa publication, sans attendre le rapport complet.", "suite": "Relire ServiceTitan après la mise en ligne, puis les restructurations" },
     { "date": "2026-12-04 15:55", "etape": "File complétée", "resultat": "Deux lignes prêtes : le communiqué de résultats du jour est introuvable, et une restructuration annoncée ne remonte dans aucune alerte.", "suite": "Mesurer puis corriger le communiqué au prochain réveil" },
     { "date": "2026-12-04 15:15", "etape": "Calendrier des résultats : réponse sans date", "resultat": "Une source qui répond « aucune date » n'est plus comptée comme en panne.", "suite": "Relire ARDX après mise en ligne, puis compléter la file" },
     { "date": "2026-12-04 14:55", "etape": "File complétée", "resultat": "Nouvelle ligne prête : sur la liste suivie, une date de résultats pas encore annoncée par une source est affichée comme une panne.", "suite": "Mesurer puis corriger au prochain réveil" },

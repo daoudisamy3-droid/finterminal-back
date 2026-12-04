@@ -76,8 +76,10 @@ mesurées, toutes servies dans `coverage` :
 2. **Tous les émetteurs ne déposent pas de 8-K.** RIO (déposant étranger,
    20-F) en a **zéro** sur 1 001 dépôts : il publie des 6-K, hors périmètre.
    Zéro alerte y signifie « rien de cette forme-là », pas « rien à signaler ».
-3. **Le périmètre est fermé, par construction.** Sept types, listés. Un
-   émetteur peut aller très mal sans jamais déposer aucun des sept.
+3. **Le périmètre est fermé, par construction.** Les types sont listés dans
+   `ALERT_TYPES`, et les rubriques 8-K écartées dans `EXCLUDED_ITEMS` avec leur
+   motif : aucune rubrique du formulaire n'est tue (D89). Un émetteur peut
+   aller très mal sans jamais en déposer une.
 """
 
 from __future__ import annotations
@@ -120,7 +122,7 @@ MAX_ALERTS_EXTRACTED = 3000
 _DAYS_PER_MONTH = 30.44
 
 # --------------------------------------------------------------------------
-# Le périmètre : neuf types, chacun adossé à un champ de l'index
+# Le périmètre : chaque type est adossé à un champ de l'index
 # --------------------------------------------------------------------------
 #
 # L'ordre est un ordre de LECTURE, fixé à l'avance et identique pour tous les
@@ -182,6 +184,105 @@ ALERT_TYPES: tuple[dict[str, str], ...] = (
         "matched_on": "8-K item 5.02",
         "reference": "Item 5.02 — Departure/Election of Directors or Certain Officers",
     },
+    # D89 : le reste des événements du formulaire, titres recopiés de
+    # `docs/sources/sec-form-8-k.md`. Lus APRÈS les neuf premiers, dans l'ordre
+    # des numéros : aucun classement neuf par importance.
+    {
+        "type": "material_agreement_terminated",
+        "label": "fin d'un accord déclaré significatif",
+        "matched_on": "8-K item 1.02",
+        "reference": "Item 1.02 — Termination of a Material Definitive Agreement",
+    },
+    {
+        "type": "bankruptcy_or_receivership",
+        "label": "procédure de faillite ou de mise sous administration judiciaire déclarée",
+        "matched_on": "8-K item 1.03",
+        "reference": "Item 1.03 — Bankruptcy or Receivership",
+    },
+    {
+        "type": "mine_safety_report",
+        "label": "sécurité minière : arrêt ou manquements répétés déclarés",
+        "matched_on": "8-K item 1.04",
+        "reference": "Item 1.04 — Mine Safety – Reporting of Shutdowns and Patterns of Violations",
+    },
+    {
+        "type": "financial_obligation_created",
+        "label": "obligation financière créée, au bilan ou hors bilan",
+        "matched_on": "8-K item 2.03",
+        "reference": "Item 2.03 — Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant",
+    },
+    {
+        "type": "obligation_acceleration_trigger",
+        "label": "événement qui avance ou augmente une obligation financière",
+        "matched_on": "8-K item 2.04",
+        "reference": "Item 2.04 — Triggering Events That Accelerate or Increase a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement",
+    },
+    {
+        "type": "exit_or_disposal_costs",
+        "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+        "matched_on": "8-K item 2.05",
+        "reference": "Item 2.05 — Costs Associated with Exit or Disposal Activities",
+    },
+    {
+        "type": "material_impairment",
+        "label": "dépréciation d'actifs déclarée significative",
+        "matched_on": "8-K item 2.06",
+        "reference": "Item 2.06 — Material Impairments",
+    },
+    {
+        "type": "listing_notice",
+        "label": "avis de radiation, manquement à une règle de cotation ou changement de place",
+        "matched_on": "8-K item 3.01",
+        "reference": "Item 3.01 — Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing",
+    },
+    {
+        "type": "unregistered_equity_sale",
+        "label": "vente de titres de capital non enregistrés",
+        "matched_on": "8-K item 3.02",
+        "reference": "Item 3.02 — Unregistered Sales of Equity Securities",
+    },
+    {
+        "type": "holder_rights_modified",
+        "label": "droits des porteurs de titres modifiés de façon significative",
+        "matched_on": "8-K item 3.03",
+        "reference": "Item 3.03 — Material Modification to Rights of Security Holders",
+    },
+    {
+        "type": "control_change",
+        "label": "changement de contrôle de la société",
+        "matched_on": "8-K item 5.01",
+        "reference": "Item 5.01 — Changes in Control of Registrant",
+    },
+    {
+        "type": "charter_or_bylaw_amendment",
+        "label": "statuts modifiés ou changement d'exercice comptable",
+        "matched_on": "8-K item 5.03",
+        "reference": "Item 5.03 — Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year",
+    },
+    {
+        "type": "benefit_plan_trading_suspension",
+        "label": "transactions suspendues temporairement dans les plans des salariés",
+        "matched_on": "8-K item 5.04",
+        "reference": "Item 5.04 — Temporary Suspension of Trading Under Registrant’s Employee Benefit Plans",
+    },
+    {
+        "type": "ethics_code_change",
+        "label": "code d'éthique modifié ou dérogation accordée",
+        "matched_on": "8-K item 5.05",
+        "reference": "Item 5.05 — Amendments to the Registrant’s Code of Ethics, or Waiver of a Provision of the Code of Ethics",
+    },
+    {
+        "type": "shell_status_change",
+        "label": "changement du statut de société sans activité",
+        "matched_on": "8-K item 5.06",
+        "reference": "Item 5.06 — Change in Shell Company Status",
+    },
+    {
+        "type": "shareholder_director_nominations",
+        "label": "candidatures d'administrateurs par les actionnaires",
+        "matched_on": "8-K item 5.08",
+        "reference": "Item 5.08 — Shareholder Director Nominations",
+    },
 )
 
 _TYPE_ORDER = {spec["type"]: index for index, spec in enumerate(ALERT_TYPES)}
@@ -210,6 +311,22 @@ ITEM_TO_TYPE: dict[str, str] = {
     "2.01": "asset_acquisition_or_disposition",
     "1.01": "material_agreement",
     "5.02": "officer_or_director_change",
+    "1.02": "material_agreement_terminated",
+    "1.03": "bankruptcy_or_receivership",
+    "1.04": "mine_safety_report",
+    "2.03": "financial_obligation_created",
+    "2.04": "obligation_acceleration_trigger",
+    "2.05": "exit_or_disposal_costs",
+    "2.06": "material_impairment",
+    "3.01": "listing_notice",
+    "3.02": "unregistered_equity_sale",
+    "3.03": "holder_rights_modified",
+    "5.01": "control_change",
+    "5.03": "charter_or_bylaw_amendment",
+    "5.04": "benefit_plan_trading_suspension",
+    "5.05": "ethics_code_change",
+    "5.06": "shell_status_change",
+    "5.08": "shareholder_director_nominations",
 }
 
 # Formes NT retenues : celles qui annoncent un retard sur un rapport
@@ -254,6 +371,14 @@ EXCLUDED_ITEMS: tuple[dict[str, str], ...] = (
         "reason": "« autres événements » — fourre-tout dont le sens n'est pas "
         "défini par la SEC ; le servir reviendrait à qualifier nous-mêmes",
     },
+    *(
+        {
+            "item": f"6.0{n}",
+            "reason": "section 6 du formulaire : titres adossés à des actifs "
+            "seulement",
+        }
+        for n in range(1, 7)
+    ),
 )
 
 # --------------------------------------------------------------------------

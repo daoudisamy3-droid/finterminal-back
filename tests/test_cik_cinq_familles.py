@@ -305,10 +305,14 @@ def test_select_proxy_falls_back_to_the_header_on_an_unmerged_index():
 
 
 @pytest.mark.parametrize(
-    "ticker,before,after", [("XOM", 3, 30), ("CLBK", 6, 19), ("DMRC", 6, 58)]
+    "ticker,before,after", [("XOM", 6, 42), ("CLBK", 7, 22), ("DMRC", 9, 76)]
 )
 def test_filing_alerts_stop_hiding_real_alerts(ticker, before, after):
-    """55 alertes réelles sur `DMRC` que l'API cachait — sans un appel de plus."""
+    """Les alertes que la holding cachait, sans un appel de plus.
+
+    Comptes relevés au périmètre D89 (toutes les rubriques d'événement) ; au
+    périmètre à neuf types : 3→30, 6→19, 6→58.
+    """
     assert len(filing_alerts.extract_alerts(table_index(ticker))["alerts"]) == before
     index, _ = merged(ticker)
     assert len(filing_alerts.extract_alerts(index)["alerts"]) == after

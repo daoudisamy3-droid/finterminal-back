@@ -2903,7 +2903,7 @@ async def get_filing_alerts(
     """Les dépôts SEC qui signalent quelque chose — sans jamais rien juger.
 
     Lit l'index `submissions` déjà téléchargé et caché par `/filings` : dans le
-    cas nominal, **aucun appel réseau supplémentaire**. Neuf types, tous
+    cas nominal, **aucun appel réseau supplémentaire**. Des types fermés, tous
     adossés à un champ de l'index et à rien d'autre :
 
     - **NT 10-K / NT 10-Q** — l'émetteur prévient qu'il ne tiendra pas le délai
@@ -2911,8 +2911,9 @@ async def get_filing_alerts(
     - **8-K item 4.02** — des comptes déjà publiés ne doivent plus être
       utilisés ;
     - **10-K/A, 10-Q/A** — un rapport déjà publié a été modifié ;
-    - **8-K items 4.01, 5.02, 1.05, 2.01, 1.01** — auditeur, dirigeants,
-      incident de cybersécurité, acquisition ou cession, accord significatif.
+    - **les autres rubriques d'événement du 8-K** (auditeur, dirigeants,
+      cybersécurité, accords, restructuration, cotation…), 22 en tout avec la
+      4.02 ; les onze restantes sont dans `excluded_items` avec leur motif.
 
     **Aucun item n'est deviné.** Mesuré sur 3 631 8-K de 33 émetteurs, la
     colonne `items` de l'index est renseignée à 100 % ; un 8-K sans item

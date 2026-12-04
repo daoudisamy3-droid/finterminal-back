@@ -106,6 +106,21 @@ fonds) n'annoncent pas un retard sur les **comptes de l'émetteur**.
 
 ---
 
+### Amendement D89 (2026-12-04) : plus aucune rubrique tue
+
+Le tableau et la liste des cinq écarts ci-dessus datent du 18/09 : 22 rubriques
+sur 33 n'y étaient ni servies ni écartées, et le 8-K 2.05 d'`ARDX` du
+2026-12-03 donnait **0 alerte**. La règle de tri est désormais celle du
+formulaire (`docs/sources/sec-form-8-k.md`) : **les 22 rubriques d'événement
+sont servies**, les 11 autres écartées avec leur motif (2.02 et 5.07 servies
+ailleurs, 7.01, 8.01, 9.01, section 6). Seize types neufs, soit **25**, lus
+après les neuf premiers dans l'ordre des numéros ; titres officiels dans
+`reference`. La rubrique 1.03 est servie sous son titre, qui contient
+« Bankruptcy » : citation, pas avis. Cache `v3`. Mesures :
+`docs/phase0/rubriques-8k.md`.
+
+---
+
 ## 3. Gravité, jamais verdict — cinquième vocabulaire du dépôt
 
 Après `ACCUMULATION`/`DISTRIBUTION` (insiders), `BREADTH_*` (13F), la position

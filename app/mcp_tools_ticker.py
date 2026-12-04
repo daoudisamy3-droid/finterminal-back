@@ -1833,12 +1833,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
     ) -> dict[str, Any]:
         """Dépôts SEC qui signalent un événement — AUCUN VERDICT, AUCUN SCORE.
 
-        Neuf types, chacun adossé à un champ de l'index `submissions` et à
-        rien d'autre : NT 10-K / NT 10-Q (comptes déposés en retard), 8-K item
-        4.02 (comptes publiés déclarés non utilisables par l'émetteur), 10-K/A
-        et 10-Q/A, puis les 8-K items 4.01 (auditeur), 5.02 (dirigeant ou
-        administrateur), 1.05 (incident de cybersécurité), 2.01 (acquisition
-        ou cession) et 1.01 (accord significatif).
+        25 types, chacun adossé à un champ de l'index `submissions` et à rien
+        d'autre : NT 10-K / NT 10-Q (comptes déposés en retard), 10-K/A et
+        10-Q/A, et les 22 rubriques d'événement du formulaire 8-K — 1.01 à 1.05,
+        2.01, 2.03 à 2.06 (dont 2.05, coûts de retrait ou d'abandon
+        d'activité), 3.01 à 3.03, 4.01, 4.02, 5.01 à 5.06 et 5.08. Les onze
+        autres rubriques sont dans `excluded_items` avec leur motif : 2.02 et
+        5.07 (servies ailleurs), 7.01, 8.01, 9.01 et la section 6. Aucune
+        rubrique n'est tue.
 
         Chaque alerte porte SON TYPE, SA DATE, SON LIEN EDGAR et une étiquette
         factuelle. Rien d'autre : pas de note, pas de gravité chiffrée, pas
@@ -1864,16 +1866,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         chez un gros déposant `recent` est une fenêtre glissante de 12 mois
         (JPM : 26 173 dépôts, 70 pages laissées de côté). Un déposant étranger
         ne dépose aucun 8-K (RIO : 0 sur 1 001 dépôts). Et le périmètre est
-        fermé à neuf types, listés dans `definitions`.
+        fermé à ces types, listés dans `definitions`.
 
         L'index lu est l'UNION des deux CIK quand `company_tickers.json` pointe
         une entité qui ne dépose aucun rapport annuel, et `cik_source` le dit.
-        Mesuré : `XOM` passe de 3 à 30 alertes, `CLBK` de 6 à 19, `DMRC` de 6 à
-        58 — 55 alertes réelles que la holding cachait, sans un appel de plus.
+        Mesuré au périmètre d'alors (9 types) : `XOM` passait de 3 à 30
+        alertes, `CLBK` de 6 à 19, `DMRC` de 6 à 58, sans un appel de plus.
 
         `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut,
         appliqué APRÈS la fenêtre ; `window.alerts_hidden` dit ce qu'il cache.
-        Pire cas mesuré : 50,1 Ko sur 120 mois (RIOT, 139 alertes).
+        Pire cas mesuré sur 34 émetteurs : 33 Ko aux paramètres par défaut
+        (SPWR) ; 73 Ko à 120 mois et `limit` 400 (MARA).
 
         US uniquement -> 404 `out_of_coverage` ; classe à tiret de la table
         SEC (`BRK-B`) servie.

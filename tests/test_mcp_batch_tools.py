@@ -83,7 +83,10 @@ def test_the_caps_are_the_heaviest_known_case():
     # `ticker_ownership_filings` à 26 Ko, donc 7 titres et non plus 10.
     # 22 → 21 : la circulaire (R42-1a) porte le pire cas de
     # `ticker_governance` à 26 Ko par borne calculée, donc 7 titres et non 10.
-    assert sum(1 for cap in BATCHABLE.values() if cap == 10) == 21
+    # 21 → 20 : D89 sert 22 rubriques 8-K au lieu de 6, `ticker_filing_alerts`
+    # pèse jusqu'à 33 Ko au défaut, donc 6 titres et non 10.
+    assert sum(1 for cap in BATCHABLE.values() if cap == 10) == 20
+    assert BATCHABLE["ticker_filing_alerts"] == 6
     assert BATCHABLE["ticker_ownership_filings"] == 7
     # 7 → 3 : les votes en assemblée (R43-1, borne calculée 24 Ko) et les
     # courses aux procurations (R42-1c, ≈ 5 Ko) portent le pire cas à 55 Ko.
@@ -227,7 +230,7 @@ def test_the_tool_is_served_with_its_description():
     tools = {t.name: t for t in run(build_server().list_tools())}
     batch = tools["tickers_batch"]
     assert set(batch.inputSchema["required"]) == {"tool", "symbols"}
-    for phrase in ("INCHANGÉE", "PARAMÈTRES PAR DÉFAUT", "10 pour 21 outils",
+    for phrase in ("INCHANGÉE", "PARAMÈTRES PAR DÉFAUT", "10 pour 20 outils",
                    "too_many_symbols", "tool_not_batchable", "L'UN APRÈS L'AUTRE"):
         assert phrase in batch.description, phrase
     # Chaque plafond annoncé dans la description est le plafond du code.

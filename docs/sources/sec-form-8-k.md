@@ -86,6 +86,7 @@ Restent **24 rubriques**, les sections 1 à 5.
   titre de presse. Cette règle-là reste à écrire et à mesurer (12-2).
 - **Elle n'est pas le périmètre des alertes de dépôts.** `filing_alerts` écarte
   en plus 2.02 et 5.07 parce qu'ils sont attendus : ici ils restent, un article
-  sur des résultats est un événement. Ses six rubriques sont dans les 24.
+  sur des résultats est un événement. Depuis D89 elles servent 22 des 24
+  (`docs/phase0/rubriques-8k.md`).
 - **Elle est américaine** : le fil rattaché de 12-0 l'est aussi (aucun article
   hors US).

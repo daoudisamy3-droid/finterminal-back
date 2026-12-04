@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -176,21 +177,27 @@ def test_an_index_that_is_not_one_yields_nothing_rather_than_raising():
 # ---------------------------------------------------------------------------
 
 
-def test_quantum_carries_six_of_the_nine_types_over_twenty_four_months():
+def test_quantum_carries_twelve_types_over_twenty_four_months():
     """L'émetteur complet : retard, retraitement annoncé, auditeur, dirigeants."""
     data = payload("QMCO")
-    assert data["counts_by_type"] == {
+    # D89 : six types de plus sur la même fixture (15 alertes que le périmètre à
+    # neuf taisait), recomptés sur la colonne `items` brute.
+    assert {k: v for k, v in data["counts_by_type"].items() if v} == {
         "accounts_declared_unreliable": 1,
         "late_financial_report": 3,
-        "annual_report_amended": 0,
         "quarterly_report_amended": 1,
         "auditor_change": 1,
-        "cybersecurity_incident": 0,
-        "asset_acquisition_or_disposition": 0,
         "material_agreement": 4,
         "officer_or_director_change": 10,
+        "material_agreement_terminated": 2,
+        "financial_obligation_created": 3,
+        "listing_notice": 3,
+        "unregistered_equity_sale": 4,
+        "charter_or_bylaw_amendment": 1,
+        "shareholder_director_nominations": 2,
     }
-    assert data["window"]["alerts_in_window"] == 20
+    assert list(data["counts_by_type"]) == [s["type"] for s in fa.ALERT_TYPES]
+    assert data["window"]["alerts_in_window"] == 35
     unreliable = [
         a for a in data["alerts"] if a["type"] == "accounts_declared_unreliable"
     ]
@@ -228,14 +235,16 @@ def test_an_amendment_and_a_non_reliance_notice_are_two_different_events():
 def test_one_eight_k_can_raise_several_alerts_and_keeps_its_accession():
     """XOM : un seul 8-K porte 1.01, 2.01, 2.03, 3.03, 5.02, 5.03, 9.01.
 
-    Trois de ces items sont dans le périmètre, quatre n'y sont pas. Le dépôt
-    produit donc trois alertes qui partagent date, forme et accession — c'est
+    Six de ces items sont dans le périmètre, `9.01` n'y est pas. Le dépôt
+    produit donc six alertes qui partagent date, forme et accession — c'est
     la forme honnête : un item est un événement, pas un dépôt.
     """
     data = payload("XOM")
-    assert data["window"]["alerts_in_window"] == 3
+    assert data["window"]["alerts_in_window"] == 6
     assert len({a["accession_number"] for a in data["alerts"]}) == 1
-    assert {a["item"] for a in data["alerts"]} == {"1.01", "2.01", "5.02"}
+    assert {a["item"] for a in data["alerts"]} == {
+        "1.01", "2.01", "2.03", "3.03", "5.02", "5.03"
+    }
     assert {a["filed_date"] for a in data["alerts"]} == {"2026-07-01"}
 
 
@@ -243,13 +252,77 @@ def test_excluded_items_are_named_in_the_payload_not_merely_absent():
     """Un périmètre fermé doit dire ce qu'il ferme."""
     data = payload("KO" if (FIXTURES / "submissions_KO.json").exists() else "QMCO")
     excluded = {row["item"] for row in data["excluded_items"]}
-    assert excluded == {"2.02", "9.01", "5.07", "7.01", "8.01"}
+    assert excluded == {"2.02", "9.01", "5.07", "7.01", "8.01"} | {
+        f"6.0{n}" for n in range(1, 7)
+    }
     assert excluded.isdisjoint(fa.ITEM_TO_TYPE)
     assert all(row["reason"] for row in data["excluded_items"])
     # Aucun item écarté ne ressort comme alerte, sur tout le panel.
     for symbol in PANEL:
         served = {a["item"] for a in fa.extract_alerts(submissions(symbol))["alerts"]}
         assert served.isdisjoint(excluded), symbol
+
+
+FORM_ROWS = re.findall(
+    r"^\| (\d\.\d\d) \| (.+?) \| \d+ \| (événement|écartée[^|]*) \|$",
+    (Path(__file__).parents[1] / "docs" / "sources" / "sec-form-8-k.md").read_text(
+        encoding="utf-8"
+    ),
+    re.M,
+)
+
+
+def test_every_item_of_the_form_is_served_or_excluded_and_never_both():
+    """D89 : le 8-K 2.05 d'ARDX ne donnait ni alerte ni motif d'écart.
+
+    La règle de tri est celle du formulaire (`docs/sources/sec-form-8-k.md`) :
+    tout événement est servi, sauf 2.02 et 5.07, servis par d'autres routes.
+    """
+    served = set(fa.ITEM_TO_TYPE)
+    excluded = {row["item"] for row in fa.EXCLUDED_ITEMS}
+    assert len(FORM_ROWS) == 33
+    assert served | excluded == {item for item, _, _ in FORM_ROWS}
+    assert not served & excluded
+    events = {item for item, _, status in FORM_ROWS if status == "événement"}
+    assert served == events - {"2.02", "5.07"}
+
+
+def test_each_eight_k_type_carries_the_official_title_of_its_item():
+    titles = {item: title for item, title, _ in FORM_ROWS}
+    specs = {spec["type"]: spec for spec in fa.ALERT_TYPES}
+    for item, alert_type in fa.ITEM_TO_TYPE.items():
+        reference = specs[alert_type]["reference"].replace("'", "’")
+        # 5.02 porte depuis l'origine un titre abrégé.
+        if item != "5.02":
+            assert reference == f"Item {item} — {titles[item]}".replace("'", "’"), item
+
+
+def test_a_restructuring_filing_raises_an_alert():
+    raw = {
+        "cik": 1437402,
+        "name": "ARDELYX, INC.",
+        "filings": {
+            "recent": {
+                "form": ["8-K"],
+                "filingDate": ["2026-12-03"],
+                "reportDate": ["2026-12-03"],
+                "accessionNumber": ["0000000000-26-000001"],
+                "items": ["2.05,7.01,9.01"],
+            }
+        },
+    }
+    alerts = fa.extract_alerts(raw)["alerts"]
+    assert [(a["type"], a["item"]) for a in alerts] == [("exit_or_disposal_costs", "2.05")]
+
+
+def test_the_sixteen_new_types_are_read_after_the_nine_first_in_form_order():
+    order = [spec["type"] for spec in fa.ALERT_TYPES]
+    assert order[0] == "accounts_declared_unreliable"
+    assert order[8] == "officer_or_director_change"
+    items = {alert_type: item for item, alert_type in fa.ITEM_TO_TYPE.items()}
+    later = [items[alert_type] for alert_type in order[9:]]
+    assert len(later) == 16
+    assert later == sorted(later)
 
 
 def test_alerts_are_sorted_by_date_then_by_the_fixed_reading_order():
@@ -346,14 +419,14 @@ def test_a_window_the_index_covers_is_reported_as_covered():
 
 def test_the_window_is_applied_and_the_payload_says_what_it_hides():
     full = payload("SPWR", months=120, limit=fa.MAX_LIMIT)
-    assert full["window"]["alerts_in_window"] == 102
+    assert full["window"]["alerts_in_window"] == 169
     assert full["window"]["truncated"] is False
     assert full["window"]["alerts_hidden"] == 0
 
     capped = payload("SPWR", months=120, limit=10)
     assert capped["window"]["alerts_served"] == 10
-    assert capped["window"]["alerts_in_window"] == 102
-    assert capped["window"]["alerts_hidden"] == 92
+    assert capped["window"]["alerts_in_window"] == 169
+    assert capped["window"]["alerts_hidden"] == 159
     assert capped["window"]["truncated"] is True
     # Ce sont les plus RÉCENTES qui sont servies.
     assert capped["alerts"] == full["alerts"][:10]
@@ -389,7 +462,7 @@ def test_the_worst_real_payload_and_the_worst_possible_one_fit_under_200_kb():
             ).encode()
         )
 
-    assert envelope(payload("SPWR", months=120, limit=fa.MAX_LIMIT)) < 40_000
+    assert envelope(payload("SPWR", months=120, limit=fa.MAX_LIMIT)) < 70_000
 
     longest = max(fa.ALERT_TYPES, key=lambda s: len(s["label"]))
     one = {
@@ -452,6 +525,13 @@ def test_no_judgement_word_is_ever_served():
     text = json.dumps(
         [payload(s, months=120, limit=fa.MAX_LIMIT) for s in PANEL], ensure_ascii=False
     ).lower()
+    # D89 : la rubrique 1.03 s'intitule « Bankruptcy or Receivership ». Servir un
+    # événement sous son titre publié est une citation, pas un avis : seuls ses
+    # trois libellés exacts sortent du texte relu, les mots restent interdits
+    # partout ailleurs.
+    spec = next(s for s in fa.ALERT_TYPES if s["type"] == "bankruptcy_or_receivership")
+    for quoted in (spec["reference"], spec["label"], spec["type"]):
+        text = text.replace(quoted.lower(), "")
     for word in (
         "danger",
         "fraud",
@@ -485,8 +565,8 @@ def test_the_module_source_itself_carries_no_judgement_label():
     labels = " ".join(spec["label"] for spec in fa.ALERT_TYPES).lower()
     for word in ("danger", "grave", "alarm", "suspect", "frauduleux", "anormal"):
         assert word not in labels, word
-    assert len(fa.ALERT_TYPES) == 9
-    assert len({spec["type"] for spec in fa.ALERT_TYPES}) == 9
+    assert len(fa.ALERT_TYPES) == 25
+    assert len({spec["type"] for spec in fa.ALERT_TYPES}) == 25
 
 
 def test_definitions_name_the_field_each_type_is_read_from():
@@ -575,7 +655,7 @@ def test_the_nominal_path_costs_no_extra_network_call():
     service.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
     extracted = _run(service.get_filing_alerts("QMCO"))
-    assert len(extracted["alerts"]) == 112
+    assert len(extracted["alerts"]) == 158
 
     key = next(k for k in cache.written if "FILING_ALERTS" in k)
     value, ttl = cache.written[key]
@@ -701,9 +781,9 @@ def test_the_route_applies_the_window_after_the_cache(client):
     narrow = client.get("/api/v1/ticker/SPWR/filing-alerts?months=120&limit=5").json()
 
     assert stub.calls == 2  # deux requêtes, mais le même jeu extrait
-    assert wide["data"]["window"]["alerts_in_window"] == 102
+    assert wide["data"]["window"]["alerts_in_window"] == 169
     assert narrow["data"]["window"]["alerts_served"] == 5
-    assert narrow["data"]["window"]["alerts_hidden"] == 97
+    assert narrow["data"]["window"]["alerts_hidden"] == 164
     assert narrow["data"]["alerts"] == wide["data"]["alerts"][:5]
 
 

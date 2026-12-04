@@ -1443,7 +1443,9 @@ class EDGARService:
     # à **58**. Sans bump, ces 55 alertes réelles seraient restées invisibles
     # pendant les 6 h du TTL, et l'appelant aurait lu « aucune alerte » là où il
     # faut lire « aucune alerte sous la holding ».
-    _FILING_ALERTS_CACHE_VERSION = "v2"
+    #
+    # v3 (D89) : seize types 8-K de plus (2.05 chez `ARDX` donnait 0 alerte).
+    _FILING_ALERTS_CACHE_VERSION = "v3"
 
     async def get_filing_alerts(self, symbol: str) -> dict[str, Any]:
         """Jeu COMPLET d'alertes de dépôt, sans fenêtre. Zéro appel de plus.

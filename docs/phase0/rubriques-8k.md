@@ -39,3 +39,41 @@ titres US du portefeuille et de la liste suivie, relevés au MCP le 2026-12-04.
 Mesuré en plus, sans seuil : le nombre d'alertes par rubrique neuve, et les
 émetteurs que le plafond par défaut (200) coupe à 24 mois avant et après — la
 coupe est déjà dite par `window.alerts_hidden`.
+
+## 2. Mesure (gel du 2026-12-04)
+
+34 émetteurs, 2 413 8-K sur 120 mois, 687 sur 24.
+
+**Avant** (6 rubriques servies, 5 écartées) : **15 rubriques observées et tues**
+— 1.02, 1.03, 2.03, 2.04, 2.05, 2.06, 3.01, 3.02, 3.03, 5.01, 5.03, 5.04, 5.05,
+5.06, 5.08. `ARDX` sur 3 mois : aucune alerte. 269 alertes à 24 mois au défaut.
+
+**Après** (22 servies, 11 écartées) :
+
+| | mesure | tenu |
+|---|---|---|
+| K1 | 0 rubrique observée et tue | oui |
+| K2 | pire payload réel, 120 mois et `limit` 400 : 72 370 o (`MARA`) | oui |
+| K3 | pire payload possible : 152 653 o | oui |
+
+`ARDX` sur 3 mois : le 2.05 du 2026-12-03. 422 alertes à 24 mois au défaut,
+aucun émetteur coupé à 200. Pire payload réel aux paramètres par défaut :
+**33 225 o** (`SPWR`).
+
+| rubrique neuve | 8-K sur 24 mois | émetteurs |
+|---|---:|---:|
+| 2.03 obligation financière créée | 41 | 14 |
+| 5.03 statuts ou exercice modifiés | 36 | 19 |
+| 3.02 titres non enregistrés vendus | 32 | 6 |
+| 1.02 fin d'un accord | 13 | 7 |
+| 3.01 cotation | 12 | 4 |
+| 3.03 droits des porteurs | 9 | 9 |
+| 5.08 candidatures d'administrateurs | 6 | 3 |
+| 2.05 retrait ou abandon d'activité | 3 | 3 |
+| 5.05 code d'éthique | 1 | 1 |
+| 1.03, 2.04, 2.06, 5.01, 5.04, 5.06 | 0 (15 en tout sur 120 mois) | — |
+
+**Prix.** `tickers_batch("ticker_filing_alerts", …)` passe de 10 à **6 titres**
+(pire cas 33 Ko par titre). Le front compte encore « neuf » types dans deux
+phrases et n'a pas de titre court pour les seize neufs (il retombe sur
+l'étiquette complète) : ligne F60.

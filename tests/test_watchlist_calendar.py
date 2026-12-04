@@ -28,6 +28,7 @@ from fastapi.testclient import TestClient
 from app.config import CACHE_TTL
 from app.db.database import get_db
 from app.exceptions import SourceUnavailableError, TickerNotFoundError
+from app.routes import ticker
 from app.services import earnings_routes as E
 from app.services import normalize
 from app.services import watchlist_calendar as C
@@ -418,6 +419,76 @@ def test_the_loader_survives_missing_services():
     for row in loaded.values():
         assert row["status"] is None
         assert row["unavailable_reason"] == "source_unavailable"
+
+
+# ---------------------------------------------------------------------------
+# D87 — une réponse VIDE est une réponse, pas une panne
+# ---------------------------------------------------------------------------
+
+
+class AnsweringFinnhub:
+    """Rend l'enveloppe donnée ; `None` est ce que `_safe` rend sur une erreur."""
+
+    def __init__(self, payload: Any) -> None:
+        self.payload = payload
+
+    async def get_earnings_calendar(self, from_date: str, to_date: str, symbol: str | None = None):
+        return self.payload
+
+
+class FixedFMP:
+    def __init__(self, rows: list | None = None) -> None:
+        self.rows = rows
+
+    async def get_earnings_surprises(self, symbol: str):
+        if self.rows is None:
+            raise SourceUnavailableError("fmp", "refus")
+        return self.rows
+
+
+class DatedYFinance:
+    async def get_earnings_dates(self, symbol: str):
+        return [{"Earnings Date": "2027-02-18T16:00:00-05:00"}]
+
+
+EMPTY_ENVELOPE = {"earningsCalendar": []}
+
+
+@pytest.mark.parametrize("fmp", [FixedFMP(), None])
+def test_an_empty_finnhub_answer_is_not_published(fmp):
+    row = run(C.load_calendar(AnsweringFinnhub(EMPTY_ENVELOPE), fmp, DatedYFinance(), ["ARDX"], AS_OF))["ARDX"]
+
+    calendar = row["routes"]["earnings_calendar"]
+    assert calendar["source"] == "finnhub"
+    assert calendar["unavailable_reason"] == "not_published"
+    assert row["single_source_cause"] == "other_route_not_published"
+
+
+@pytest.mark.parametrize("payload", [None, {}])
+def test_a_finnhub_failure_stays_source_unavailable(payload):
+    row = run(C.load_calendar(AnsweringFinnhub(payload), FixedFMP(), DatedYFinance(), ["ARDX"], AS_OF))["ARDX"]
+
+    assert row["routes"]["earnings_calendar"]["source"] == "none"
+    assert row["single_source_cause"] == "other_route_unavailable"
+
+
+def test_an_empty_finnhub_answer_still_falls_back_to_fmp():
+    rows = [{"date": "2027-02-19"}]
+    row = run(C.load_calendar(AnsweringFinnhub(EMPTY_ENVELOPE), FixedFMP(rows), DatedYFinance(), ["ARDX"], AS_OF))["ARDX"]
+
+    assert row["routes"]["earnings_calendar"]["source"] == "fmp"
+    assert row["routes"]["earnings_calendar"]["next_date"] == "2027-02-19"
+
+
+def test_the_ticker_route_names_the_source_that_answered_empty():
+    app = FastAPI()
+    app.include_router(ticker.router)
+    app.dependency_overrides[ticker.get_services] = lambda: (FixedFMP(), None, None)
+    app.state.finnhub = AnsweringFinnhub(EMPTY_ENVELOPE)
+
+    body = TestClient(app).get(f"{ticker.router.prefix}/ARDX/earnings-calendar").json()
+
+    assert body == {"source": "finnhub", "data": [], "symbol": "ARDX", "family": "earnings_calendar"}
 
 
 def test_the_two_ticker_routes_and_the_panel_share_one_chain():

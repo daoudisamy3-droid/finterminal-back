@@ -24,7 +24,7 @@ from datetime import date, timedelta
 from typing import Any, Awaitable, Callable
 
 from app.config_routing import ROUTING_POLICY
-from app.routing import ChainSource, get_data_sources
+from app.routing import ChainSource, EmptyAnswer, get_data_sources
 from app.services import normalize
 from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 
@@ -67,7 +67,11 @@ def calendar_route_sources(
         )
         if payload is None:
             return None
-        return normalize.finnhub_earnings_to_fmp(payload) or None
+        rows = normalize.finnhub_earnings_to_fmp(payload)
+        if rows:
+            return rows
+        # Seule une liste vide ÉCRITE est une réponse : un corps sans elle ne dit rien.
+        return EmptyAnswer([]) if payload.get("earningsCalendar") == [] else None
 
     async def _fmp() -> Any:
         if fmp is None:

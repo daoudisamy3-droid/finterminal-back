@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from dataclasses import dataclass
 from typing import Any, Awaitable, Callable
 
 from app.exceptions import (
@@ -413,6 +414,18 @@ async def try_sources(
 ChainSource = tuple[str, Callable[[], Awaitable[Any]]]
 
 
+@dataclass(frozen=True)
+class EmptyAnswer:
+    """Une source JOINTE qui n'a rien à servir : la chaîne essaie la suivante,
+    et ne rend cette réponse que si aucune ne fait mieux.
+
+    D87 : rendre `None` perdait la réponse, et « aucune date annoncée » sortait
+    en `source_unavailable` (2 scénarios sur 7, `docs/phase0/calendrier-reponse-vide.md`).
+    """
+
+    data: Any
+
+
 async def try_sources_chain(
     sources: list[ChainSource], symbol: str | None = None
 ) -> tuple[str, Any]:
@@ -420,9 +433,11 @@ async def try_sources_chain(
 
     Chaque source est un tuple (nom, callable async sans argument). Un succès =
     résultat non None. Si une source lève ou renvoie None, on passe à la suivante.
-    Si toutes échouent, retourne ("none", None) — jamais d'exception remontée.
+    Si toutes échouent, retourne ("none", None) — jamais d'exception remontée —
+    sauf si une source a rendu `EmptyAnswer` : la première l'emporte alors.
     Chaque tentative est loggée en INFO (source, timing ms, succès/échec).
     """
+    answered_empty: tuple[str, Any] | None = None
     for name, fetch in sources:
         started = time.monotonic()
         try:
@@ -445,7 +460,9 @@ async def try_sources_chain(
             continue
 
         elapsed = (time.monotonic() - started) * 1000
-        if result is not None:
+        if isinstance(result, EmptyAnswer):
+            answered_empty = answered_empty or (name, result.data)
+        elif result is not None:
             logger.info(
                 "routing %s/%s succès en %.0fms", name, symbol, elapsed
             )
@@ -454,5 +471,7 @@ async def try_sources_chain(
             "routing %s/%s vide en %.0fms, fallback", name, symbol, elapsed
         )
 
+    if answered_empty is not None:
+        return answered_empty
     logger.info("routing %s : toutes les sources ont échoué", symbol)
     return "none", None

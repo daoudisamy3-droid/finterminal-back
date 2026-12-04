@@ -1148,6 +1148,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
+
+        `data` vide a deux sens que `source` sépare : `"none"`, aucune source
+        n'a répondu ; une source NOMMÉE, elle a répondu sans aucune date.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/earnings-calendar")
 

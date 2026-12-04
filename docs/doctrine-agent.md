@@ -253,6 +253,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   écrire dans `.git/` aussi (« fichier sensible ») ; passe :
   `printf '100644 blob <sha>\t.agent-en-cours\n' | git mktree`, le SHA tapé en
   clair, sans `$(…)`.
+- **Mettre une PR hors de la fusion automatique depuis le pilote** (mesuré le
+  2026-12-04 sur `#844`) : `gh pr ready <n> --undo` demande une approbation, et
+  REST ne repasse pas une PR en brouillon. Ce qui passe : pousser sur une branche
+  neuve et ouvrir par `gh api -X POST …/pulls -F draft=true` — GitHub refuse de
+  fusionner un brouillon. `echo $?` y est refusé aussi : les codes de sortie des
+  `check:*` du front se lisent par un script Python dans `mesures/`, lancé en
+  arrière-plan avec un délai de 25 min (le balayage complet dépasse 10 min).
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

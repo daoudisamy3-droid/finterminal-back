@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 09:30 UTC — pilote local (Sonnet) : F5 réparée en brouillon (`front#208`), `#844` fermé
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:43 puis retiré. Réponse de Daoudi sur `#844` : réparer `front#206` sans la mettre en ligne, preview, mettre la file à jour.
+- **Fait** : `front#208` (brouillon), `verifier` vert ; `front#206` laissée rouge. File et état dans `#848` (`etat` vert, `clean`), laissée au pilote. Fusion : aucune par le réveil.
+- **Trouvé** : sous mouvement réduit l'enfoncement des boutons restait (spécificité), corrigé ; `shell.test.jsx` a échoué 2 fois sur un passage local, vert seul et en CI.
+- **Manque** : aucun aperçu en ligne (0 déploiement sur la PR). Base de `front#208` = `main` : fusionner met en ligne.
+- **Suite** : attendre la validation de Daoudi ; relire `exclusions` après le 05/12 04:00 et les initiés après le 06/12 05:00.
+
 ## 2026-12-04 05:40 UTC — pilote local (Sonnet) : F59 marquée `LIVRÉ` (`#847`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:33 puis retiré. `front#207` fusionnée à 05:27 ; `#844` (F5) sans réponse, `front#206` laissée telle quelle.

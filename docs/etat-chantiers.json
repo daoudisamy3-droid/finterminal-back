@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-04T09:35:00Z",
-      "reveil_precedent": "F5 réparée en brouillon, ta validation à l'écran est attendue",
+      "mis_a_jour": "2026-12-04T14:55:00Z",
+      "reveil_precedent": "File complétée : un défaut du calendrier des résultats est prêt à corriger",
       "reveil_prochain": "Prochain passage du pilote",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 401 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 427 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -547,9 +547,11 @@
     { "ref": "F58", "type": "lot", "titre": "Front : une seule écriture du signe dans la colonne Variation de la performance par période", "etat": "LIVRÉ", "pr": "front#203", "note": "Le tableau écrit « +$ 3,33 » pour une hausse mais « $ -4,82 » pour une baisse : maintenant une seule écriture, « -$ 4,82 »." },
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." },
     { "ref": "D86", "type": "dette", "titre": "Réveils à vide : ils redémarraient les tâches automatiques", "etat": "LIVRÉ", "pr": "#839", "note": "Un réveil sans rien à faire n'écrit plus rien, et le journal est rangé à part." },
+    { "ref": "D87", "type": "dette", "titre": "Calendrier des résultats : « aucune date annoncée » affiché comme une panne", "etat": "PRÊT", "pr": "—", "note": "Sur la liste suivie, ARDX est marqué « source indisponible » ; le code confond une réponse sans date avec une panne." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-04 14:55", "etape": "File complétée", "resultat": "Nouvelle ligne prête : sur la liste suivie, une date de résultats pas encore annoncée par une source est affichée comme une panne.", "suite": "Mesurer puis corriger au prochain réveil" },
     { "date": "2026-12-04 09:35", "etape": "F5, plancher d'accessibilité (ta réponse à la question 844)", "resultat": "La version plus lisible compile à nouveau et ses contrôles sont verts. Elle est en brouillon : rien n'est en ligne. Aucun aperçu en ligne n'existe.", "suite": "Ta validation à l'écran, puis c'est toi qui décides de la mettre en ligne" },
     { "date": "2026-12-04 05:35", "etape": "F59, chercher une série économique par mots", "resultat": "La page Macro, onglet Séries, a maintenant un champ de recherche en anglais ; les séries que le terminal sait lire s'ouvrent d'un clic.", "suite": "Plus aucune ligne prête : relire les tâches automatiques du 05/12 et du 06/12" },
     { "date": "2026-12-04 04:55", "etape": "File complétée", "resultat": "Nouvelle ligne prête : chercher une série économique par mots à l'écran. La recherche côté serveur répond bien en ligne.", "suite": "F59 au prochain réveil" },

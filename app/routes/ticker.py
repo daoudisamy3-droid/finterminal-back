@@ -3027,7 +3027,10 @@ async def get_earnings_documents(
     au 8-K 2.02 qui porte son communiqué (`earnings_documents.pair_reports`,
     56 sur 56 rejoués sur la Phase 0) ; lu dans l'index RÉSOLU déjà caché par
     `/filings`, aucun appel de plus. Un déposant étranger sort `profile:
-    "foreign"` et une raison nommée, jamais un `6-K` pris au hasard.
+    "foreign"` et une raison nommée, jamais un `6-K` pris au hasard. Les 2.02
+    déposés après le rapport le plus récent sortent à part
+    (`item_202_after_last_report`, D88) ; leur accession se lit avec
+    `document=release` (`report: null`), `mdna` → 422.
 
     **Avec `accession` (un rapport de la liste) et `document`** : le texte
     d'un seul document — `release`, la pièce de communiqué du 8-K apparié, ou
@@ -3075,10 +3078,16 @@ async def get_earnings_documents(
             return pairs
         report = earnings_documents.find_report(pairs, accession)
         if report is None:
+            report = earnings_documents.find_pending_release(pairs, accession)
+            if report is not None and document == "mdna":
+                raise HTTPException(
+                    422, f"{accession} n'a pas encore de rapport : seul `release` se lit"
+                )
+        if report is None:
             raise HTTPException(
                 404,
-                f"{accession} n'est pas un des rapports servis par "
-                f"/ticker/{s}/earnings-documents",
+                f"{accession} n'est ni un rapport ni un 2.02 d'après le dernier "
+                f"rapport servis par /ticker/{s}/earnings-documents",
             )
         payload = await edgar.get_earnings_document(
             s, report, document, index.get("cik"), part or 1

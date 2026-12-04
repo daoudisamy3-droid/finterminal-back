@@ -111,6 +111,56 @@ def test_the_merged_index_cik_is_carried():
     assert out["reports"][0]["release"]["cik"] == "0000000001"
 
 
+# ------------------------------------- D88 : les 2.02 d'après le dernier rapport
+
+
+def _pending_rows():
+    return _recent([
+        _row("8-K", "2025-08-20", items="7.01,9.01", acc="autre"),
+        _row("8-K", "2025-08-05", items="2.02,9.01", acc="attente-2"),
+        _row("8-K", "2025-07-10", items="2.02", acc="attente-1"),
+        _row("10-Q", "2025-05-08", report="2025-03-31", acc="rapport"),
+        _row("8-K", "2025-05-01", items="2.02,9.01", acc="communique"),
+    ])
+
+
+def test_a_202_filed_after_the_latest_report_is_served_apart():
+    out = ed.pair_reports(_pending_rows())
+    after = out["item_202_after_last_report"]
+    assert [k["accession_number"] for k in after] == ["attente-2", "attente-1"]
+    assert [k["has_item_901"] for k in after] == [True, False]
+    # Jamais présenté comme le communiqué d'un rapport, ni mêlé aux autres.
+    assert out["reports"][0]["release"]["accession_number"] == "communique"
+    assert out["other_item_202"] == []
+
+
+def test_the_limit_does_not_move_what_follows_the_latest_report():
+    assert ed.pair_reports(_pending_rows(), limit=1)["item_202_after_last_report"] == (
+        ed.pair_reports(_pending_rows())["item_202_after_last_report"]
+    )
+
+
+def test_a_filer_without_a_report_serves_an_empty_list():
+    assert ed.pair_reports(_recent([]))["item_202_after_last_report"] == []
+
+
+def test_a_pending_202_is_readable_as_a_release():
+    pairs = ed.pair_reports(_pending_rows())
+    pending = ed.find_pending_release(pairs, "attente-2")
+    assert pending["release"]["accession_number"] == "attente-2"
+    out = ed.document_payload(pending, "release", source_document=None, text="Résultats")
+    assert out["text"] == "Résultats"
+    # Aucun rapport : le payload ne fait pas passer le 8-K pour un rapport.
+    assert out["report"] is None
+
+
+def test_only_the_pending_list_is_found_there():
+    pairs = ed.pair_reports(_pending_rows())
+    for accession in ("rapport", "communique", "autre", ""):
+        assert ed.find_pending_release(pairs, accession) is None
+    assert ed.find_report(pairs, "attente-2") is None
+
+
 # ------------------------------------------------- rejeu sur l'index de 13-0
 
 FROZEN = json.loads((PHASE0 / "resultats-index.json").read_text(encoding="utf-8"))

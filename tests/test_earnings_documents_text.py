@@ -476,6 +476,43 @@ def test_an_accession_outside_the_served_reports_is_404(client):
     assert response.status_code == 404
 
 
+def _with_a_pending_202():
+    """L'index de KEX, plus un 2.02 déposé après le dernier rapport (D88)."""
+    stub = _EdgarStub()
+    recent = stub._index["filings"]["recent"]
+    for column, value in (("form", "8-K"), ("filingDate", "2026-12-03"), ("reportDate", ""),
+                          ("items", "2.02,9.01"), ("accessionNumber", "0000056047-26-999999")):
+        recent[column] = [value, *recent[column]]
+    return stub
+
+
+def test_the_route_reads_the_release_filed_after_the_latest_report(client):
+    import app.main as main_module
+
+    stub = _with_a_pending_202()
+    main_module.app.state.edgar = stub
+    listed = client.get("/api/v1/ticker/KEX/earnings-documents").json()["data"]
+    acc = listed["item_202_after_last_report"][0]["accession_number"]
+    assert acc == "0000056047-26-999999"
+    response = client.get(f"/api/v1/ticker/KEX/earnings-documents?accession={acc}&document=release")
+    assert response.status_code == 200
+    assert response.json()["data"]["report"] is None
+    assert response.json()["data"]["text"] == "m" * 3_000
+    assert stub.read == [("KEX", acc, "release", "0000056047")]
+
+
+def test_a_pending_202_has_no_mdna(client):
+    import app.main as main_module
+
+    stub = _with_a_pending_202()
+    main_module.app.state.edgar = stub
+    response = client.get(
+        "/api/v1/ticker/KEX/earnings-documents?accession=0000056047-26-999999&document=mdna"
+    )
+    assert response.status_code == 422
+    assert stub.read == []
+
+
 @pytest.mark.parametrize("query", ["accession=x", "document=mdna", "accession=x&document=pdf", "part=2"])
 def test_half_a_document_request_is_422(client, query):
     import app.main as main_module

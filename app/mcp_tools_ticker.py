@@ -1930,6 +1930,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         chiffre d'affaires non audité chez ARDX. Aucun appel SEC de plus que
         `ticker_filings`.
 
+        LE DERNIER TRIMESTRE PEUT ÊTRE ICI : `item_202_after_last_report`
+        porte les 2.02 déposés APRÈS le rapport le plus récent (TTAN le
+        2026-12-03, avant son 10-Q). Ne pas les affirmer « communiqué » : 52
+        sur 61 le sont devenus, 9 non. Leur accession se lit avec `document` =
+        `release` (`report: null`) ; `mdna` -> 422.
+
         Puis `accession` = l'accession d'un rapport de cette liste, et
         `document` = `release` (la pièce de communiqué du 8-K apparié) ou
         `mdna` (Partie I rubrique 2 d'un 10-Q, rubrique 7 d'un 10-K) : le

@@ -1,0 +1,199 @@
+{
+ "read_at": "2026-12-04T15:48Z",
+ "symbols": {
+  "RIO": {
+   "profile": "foreign"
+  },
+  "EOG": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-11-05"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "past_202_after_a_report": 14,
+   "past_became_release": 7,
+   "past_never_release": [
+    {
+     "filing_date": "2026-10-08",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2026-07-09",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2026-04-09",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2026-01-12",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2025-10-08",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2025-07-09",
+     "items": "2.02"
+    },
+    {
+     "filing_date": "2025-04-10",
+     "items": "2.02"
+    }
+   ],
+   "since_last_report": []
+  },
+  "TMDX": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-11-05"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "past_202_after_a_report": 8,
+   "past_became_release": 7,
+   "past_never_release": [
+    {
+     "filing_date": "2026-02-27",
+     "items": "2.02,9.01"
+    }
+   ],
+   "since_last_report": []
+  },
+  "TTAN": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-09-08"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 5.5,
+    "min": 0,
+    "max": 20
+   },
+   "past_202_after_a_report": 7,
+   "past_became_release": 7,
+   "past_never_release": [],
+   "since_last_report": [
+    {
+     "filing_date": "2026-12-03",
+     "items": "2.02,9.01",
+     "accession_number": "0001638826-26-000122",
+     "age_days": 1,
+     "in_a_served_list": false
+    }
+   ]
+  },
+  "NAVN": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-09-10"
+   },
+   "release_to_report_days": {
+    "n": 4,
+    "median": 1.0,
+    "min": 0,
+    "max": 8
+   },
+   "past_202_after_a_report": 3,
+   "past_became_release": 3,
+   "past_never_release": [],
+   "since_last_report": []
+  },
+  "RS": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-10-27"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 7.0,
+    "min": 6,
+    "max": 8
+   },
+   "past_202_after_a_report": 7,
+   "past_became_release": 7,
+   "past_never_release": [],
+   "since_last_report": []
+  },
+  "MPWR": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-11-03"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 5.5,
+    "min": 4,
+    "max": 25
+   },
+   "past_202_after_a_report": 7,
+   "past_became_release": 7,
+   "past_never_release": [],
+   "since_last_report": []
+  },
+  "KEX": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-11-06"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 11.0,
+    "min": 7,
+    "max": 19
+   },
+   "past_202_after_a_report": 7,
+   "past_became_release": 7,
+   "past_never_release": [],
+   "since_last_report": []
+  },
+  "ARDX": {
+   "profile": "domestic",
+   "last_report": {
+    "form": "10-Q",
+    "filing_date": "2026-11-03"
+   },
+   "release_to_report_days": {
+    "n": 8,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "past_202_after_a_report": 8,
+   "past_became_release": 7,
+   "past_never_release": [
+    {
+     "filing_date": "2026-01-08",
+     "items": "2.02,8.01,9.01"
+    }
+   ],
+   "since_last_report": []
+  }
+ },
+ "panel": {
+  "domestic": 8,
+  "release_to_report_days_min": 0,
+  "release_to_report_days_max": 25,
+  "past_202_after_a_report": 61,
+  "past_became_release": 52,
+  "since_last_report": 1
+ }
+}

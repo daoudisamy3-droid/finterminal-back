@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-04T15:55:00Z",
-      "reveil_precedent": "File complétée : deux défauts trouvés sur tes titres suivis",
-      "reveil_prochain": "Rendre visible le dernier communiqué de résultats",
+      "mis_a_jour": "2026-12-04T16:20:00Z",
+      "reveil_precedent": "Le communiqué de résultats se lit dès sa publication",
+      "reveil_prochain": "Faire remonter les restructurations annoncées",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 401 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 427 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -548,11 +548,12 @@
     { "ref": "D85", "type": "dette", "titre": "Liste de suivi : le cours de Kokusai resté une séance en arrière", "etat": "LIVRÉ", "pr": "#803", "note": "Relu le soir : la liste montre maintenant le cours du 30/11 (5 232, +1,73 %). Elle s'est recalée seule, aucun code." },
     { "ref": "D86", "type": "dette", "titre": "Réveils à vide : ils redémarraient les tâches automatiques", "etat": "LIVRÉ", "pr": "#839", "note": "Un réveil sans rien à faire n'écrit plus rien, et le journal est rangé à part." },
     { "ref": "D87", "type": "dette", "titre": "Calendrier des résultats : « aucune date annoncée » affiché comme une panne", "etat": "LIVRÉ", "pr": "#850", "note": "Une réponse « aucune date » n'est plus affichée comme une panne. Vérifié en ligne sur ARDX le 04/12." },
-    { "ref": "D88", "type": "dette", "titre": "Résultats : le dernier communiqué est introuvable tant que le rapport complet n'est pas déposé", "etat": "PRÊT", "pr": "—", "note": "Vu le 04/12 : le communiqué de ServiceTitan publié la veille au soir n'est pas dans les documents de résultats." },
+    { "ref": "D88", "type": "dette", "titre": "Résultats : le dernier communiqué est introuvable tant que le rapport complet n'est pas déposé", "etat": "LIVRÉ", "pr": "#852", "note": "Le communiqué se lit dès sa publication, à part, sans attendre le rapport. À relire sur ServiceTitan après la mise en ligne." },
     { "ref": "D89", "type": "dette", "titre": "Alertes officielles : une restructuration annoncée ne remonte pas", "etat": "PRÊT", "pr": "—", "note": "Vu le 04/12 : Ardelyx a déclaré une restructuration le 03/12 et aucune alerte n'apparaît." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-04 16:20", "etape": "Communiqué de résultats sans rapport", "resultat": "L'annonce de résultats d'une société se lit dès sa publication, sans attendre le rapport complet.", "suite": "Relire ServiceTitan après la mise en ligne, puis les restructurations" },
     { "date": "2026-12-04 15:55", "etape": "File complétée", "resultat": "Deux lignes prêtes : le communiqué de résultats du jour est introuvable, et une restructuration annoncée ne remonte dans aucune alerte.", "suite": "Mesurer puis corriger le communiqué au prochain réveil" },
     { "date": "2026-12-04 15:15", "etape": "Calendrier des résultats : réponse sans date", "resultat": "Une source qui répond « aucune date » n'est plus comptée comme en panne.", "suite": "Relire ARDX après mise en ligne, puis compléter la file" },
     { "date": "2026-12-04 14:55", "etape": "File complétée", "resultat": "Nouvelle ligne prête : sur la liste suivie, une date de résultats pas encore annoncée par une source est affichée comme une panne.", "suite": "Mesurer puis corriger au prochain réveil" },

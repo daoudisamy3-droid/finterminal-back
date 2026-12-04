@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 17:35 UTC — pilote local (Sonnet) : F60 marquée `LIVRÉ` (`#854`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:25 puis retiré. `#853` et `front#209` fusionnées ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.
+- **D89 relue au MCP (17:23)** : `ARDX` sert son 2.05 du 03/12, 25 types.
+- **Cherché** : aucune feuille neuve dans « Reste à faire » (F19, le logo, t'attend) ; portefeuille et liste suivie relus au MCP, aucun défaut neuf retenu (dette de `TMDX` : D34 / D35). Balayage non exhaustif.
+- **`health` 17:23** : `exclusions` en échec au 28/11, `discovery_metrics_insiders` périmé, `transactions_entry` 86 j ; dividendes `RIO` et `EOG` non saisis (`portfolio_missing_dividends`).
+- **Suite** : file sans ligne `PRÊT` ; relire `exclusions` après le 05/12 04:00 et les initiés après le 06/12 05:00, résultats de `NAVN` le 08/12.
+
 ## 2026-12-04 17:20 UTC — pilote local (Sonnet) : F60 prête (`front#209`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 16:51 puis retiré. Aucune PR back, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. **D89 relue au MCP** : `ARDX` sert son 2.05 du 03/12, 25 types.

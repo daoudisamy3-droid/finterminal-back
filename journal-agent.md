@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 17:20 UTC — pilote local (Sonnet) : F60 prête (`front#209`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 16:51 puis retiré. Aucune PR back, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. **D89 relue au MCP** : `ARDX` sert son 2.05 du 03/12, 25 types.
+- **Mesuré** (vraie route) : sur `ARDX` et `CORZ`, le dépôt le plus récent restait hors des quatre lignes du bandeau ; il est montré à part. Front : build, `check:*`, smoke, 111 commandes à 0 ; CI `verifier` verte, laissée au pilote.
+- **Suite** : après la fusion de `front#209`, PR back (F60 `LIVRÉ`, état), puis compléter la file depuis `docs/arborescence-sources.md` (plus aucune ligne `PRÊT`). `exclusions` à relire après le 05/12 04:00, initiés après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-04 16:50 UTC — pilote local (Sonnet) : D89 prête (`#853`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 16:17 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` inchangée. **D88 relue au MCP** : le 2.02 de `TTAN` du 03/12 est dans `item_202_after_last_report`.

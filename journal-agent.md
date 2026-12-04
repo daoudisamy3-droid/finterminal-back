@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-04 15:00 UTC — pilote local (Sonnet) : file complétée, D87 `PRÊT` (`#849`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.
+- **Mesuré** : `ARDX` en `other_route_unavailable` au MCP ; une réponse Finnhub vide devient une panne dans le code. Non mesuré : que ce soit le cas d'`ARDX`.
+- **PR** : `#849` (file seule), `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **`health` 14:46** : `exclusions` en échec au 28/11, `discovery_metrics_insiders` périmé (77 j).
+- **Suite** : D87 une fois `#849` fusionnée ; relire `exclusions` après le 05/12 04:00 et les initiés après le 06/12 05:00.
+
 ## 2026-12-04 09:30 UTC — pilote local (Sonnet) : F5 réparée en brouillon (`front#208`), `#844` fermé
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:43 puis retiré. Réponse de Daoudi sur `#844` : réparer `front#206` sans la mettre en ligne, preview, mettre la file à jour.

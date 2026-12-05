@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 15:42 UTC — pilote local (Sonnet) : D99 prête (`#879`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 15:27. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F70 → D99.
+- **Phase 0** (`docs/phase0/consensus-suivis.md`, protocole commité avant lecture) : 6 titres suivis non détenus sur 6 servis par Yahoo (`6525.T` compris), identités justes, 4,9 s.
+- **`#879`** : le job `estimates` prend positions puis titres suivis ; doublon sur le symbole de cotation ; D99 `LIVRÉ` dans la même PR ; laissée au pilote.
+- **Suite** : après fusion et le passage de 22:00 UTC, relire `ticker_estimate_revisions("MPWR")` (`series: []` avant) et la durée du job au `/health` (18 s avant) ; puis F72.
+
 ## 2026-12-05 15:30 UTC — pilote local (Sonnet) : F70 notée livrée, D99 et F72 ajoutées (`#878`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 15:21. `front#220` fusionnée à 15:17 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

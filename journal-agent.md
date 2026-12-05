@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 15:30 UTC — pilote local (Sonnet) : F70 notée livrée, D99 et F72 ajoutées (`#878`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 15:21. `front#220` fusionnée à 15:17 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#878`** : file et état seuls, laissée au pilote.
+- **Mesuré (MCP, ~15:23)** : aucun consensus capturé sur `NAVN`, `ARDX`, `MPWR` (le job ne prend que les positions ouvertes) ; `ticker_valuation_bands("NAVN")` pèse 2,907 Md$ contre 7,742 à la cotation — déjà nommé par D31/D32, bloquées, non rouvertes.
+- **Vu au `/health`, non repris** : `discovery_metrics_insiders` à 78 jours (service `cron-insiders`, D57) ; `exclusions` en code 1 le 05/12, OHCHR en 403 et liste servie du 08/11 au-delà du seuil de 10 j ; `universe` périmé (125 j).
+- **Suite** : D99 (ligne back, Phase 0 d'abord) ; puis F72. `NAVN` publie le 08/12.
+
 ## 2026-12-05 15:15 UTC — pilote local (Sonnet) : F70 prête (`front#220`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 14:51. `#877` fusionnée à 14:49 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D98 → F70.

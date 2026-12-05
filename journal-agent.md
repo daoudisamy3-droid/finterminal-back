@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 15:59 UTC — pilote local (Sonnet) : F72 prête (`front#221`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 15:43. `#879` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D99 → F72.
+- **`front#221`** : vue Bandes, la capitalisation de `/quote` à côté de celle des multiples quand la base est `shares_outstanding_diluted` (NAVN 2,91 contre 7,74 Md $ ; AAPL, sur les actions à la clôture, sans bloc). Test rouge puis 10 verts ; `build`, les `check:*` et `smoke` à 0 (112 sur 112). Fixture des vraies routes. Laissée au pilote.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` (`ticker_estimate_revisions`) et la durée du job au `/health`, après le passage de 22:00 UTC.
+- **Suite** : après fusion de `front#221`, PR back `F72` `LIVRÉ` (`front#221`) ; plus aucune ligne `PRÊT` ensuite : compléter la file depuis `docs/arborescence-sources.md`.
+
 ## 2026-12-05 15:42 UTC — pilote local (Sonnet) : D99 prête (`#879`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 15:27. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F70 → D99.

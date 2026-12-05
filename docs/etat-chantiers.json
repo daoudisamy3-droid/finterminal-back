@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T09:05:00Z",
-      "reveil_precedent": "La page Risque du portefeuille dit quelle ligne attend son cours de clôture (F64)",
-      "reveil_prochain": "F65 : la même indication sur la page risque de chaque action",
+      "mis_a_jour": "2026-12-05T09:40:00Z",
+      "reveil_precedent": "La page risque de chaque action dit quand un cours de clôture manque (F65) ; deux manques trouvés sur ServiceTitan et ajoutés à la file",
+      "reveil_prochain": "D93 : ne plus afficher un multiple négatif sur la fiche synthèse",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 406 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 433 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 407 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 434 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -558,13 +558,17 @@
     { "ref": "D92", "type": "dette", "titre": "Analyse des dirigeants : un document parfois dit illisible alors qu'il existe", "etat": "LIVRÉ", "pr": "#866", "note": "Quand la SEC ne livre pas un rapport, l'application réessaie puis dit « réessaie plus tard » au lieu de « illisible »." },
     { "ref": "F63", "type": "lot", "titre": "Front : lire les communiqués de résultats des sociétés américaines", "etat": "LIVRÉ", "pr": "front#212", "note": "Sur une action américaine, les rapports et communiqués de résultats se lisent dans le terminal." },
     { "ref": "F64", "type": "lot", "titre": "Front : dire quel cours manque dans le risque du portefeuille", "etat": "LIVRÉ", "pr": "front#213", "note": "Les écrans de risque diront quand une ligne est calculée avec le cours de la veille." },
-    { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "PRÊT", "pr": "", "note": "La même indication sur la page risque de chaque action." },
+    { "ref": "D93", "type": "dette", "titre": "Fiche synthèse : un multiple de valorisation négatif affiché sur TTAN", "etat": "PRÊT", "pr": "", "note": "La fiche synthèse montre un multiple négatif, qui ne veut rien dire, là où l'onglet Valorisation l'écarte déjà." },
+    { "ref": "D94", "type": "dette", "titre": "Comparaison aux concurrents : des cases vides sans explication", "etat": "PRÊT", "pr": "", "note": "Quand le titre n'a pas de multiple (société en perte par exemple), l'application doit dire pourquoi." },
+    { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "BLOQUÉ", "pr": "", "note": "Attend la correction précédente : ensuite la raison s'affichera sous la case vide." },
+    { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },
     { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "LIVRÉ", "pr": "front#211", "note": "Sous la performance, l'écran dit à quel jour elle est arrêtée et quelle clôture manque." },
     { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "LIVRÉ", "pr": "front#210", "note": "Sous la comparaison avec l'indice, l'écran dit de quel jour date son cours." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 09:40", "etape": "F65 livré, file complétée", "resultat": "La page risque d'une action dit quand un cours manque. Sur ServiceTitan : un multiple négatif sur la fiche synthèse, et des cases vides sans raison face aux concurrents.", "suite": "D93 : la fiche synthèse." },
     { "date": "2026-12-05 09:05", "etape": "F64 livré", "resultat": "La page Risque du portefeuille dit quelle ligne est calculée avec un cours de clôture plus ancien que la date affichée.", "suite": "F65 : la même indication sur la page risque de chaque action." },
     { "date": "2026-12-05 08:15", "etape": "D92", "resultat": "63 lectures de 21 rapports : la SEC a tout servi, et les 3 analyses « non découpées » le sont vraiment. Un raté de la SEC est maintenant relu une fois, puis annoncé comme passager, jamais « illisible ».", "suite": "F64 : le cours manquant sur le risque du portefeuille." },
     { "date": "2026-12-05 08:06", "etape": "F63 livré, D92 inscrite", "resultat": "Les communiqués de résultats américains se lisent dans le terminal. La lecture de l'analyse des dirigeants échoue par moments.", "suite": "D92 : fiabiliser cette lecture, puis F64." },

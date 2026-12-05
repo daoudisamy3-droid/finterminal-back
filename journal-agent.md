@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 23:58 UTC — pilote local (Sonnet) : F80 prête (`front#229`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 23:18. `#891` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Seule ligne `PRÊT` : F80.
+- **`front#229`** : les bandeaux Indices et Matières premières écrivent « N hausses · N baisses », sans qualificatif, seuil ni fond coloré ; « Meilleur du jour » prend la couleur du signe. Recalculé au MCP (04/12) : 3 hausses / 9 baisses sur 12 indices, 1 / 8 sur les matières premières.
+- **Local** : build, `check:*` et smoke à 0, sauf `check:unit` au balayage (un test de défauts de livraison au-delà de 5 s) ; rejoué seul : 85 fichiers sur 85. CI `verifier` verte. Écran non relu avec données réelles.
+- **Pas encore vérifié** : `discovery_insiders` à 23:20, périmé (78 j), passage attendu le 06/12 à 05:00 UTC.
+- **Suite** : après fusion de `front#229`, PR back `F80` `LIVRÉ` (`front#229`) ; relire `discovery_insiders` après 05:00 UTC ; plus de ligne `PRÊT` ensuite : compléter la file.
+
 ## 2026-12-05 23:30 UTC — pilote local (Sonnet) : file complétée (`#891`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 23:13. `front#228` fusionnée à 23:08 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.

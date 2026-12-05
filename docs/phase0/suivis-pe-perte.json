@@ -1,0 +1,214 @@
+{
+ "measured_at": "2026-12-05T12:33Z",
+ "source": "yfinance Ticker.info, poste local",
+ "panel_rule": "panel de docs/phase0/fiche-pe-perte.json (D95)",
+ "rows": [
+  {
+   "symbol": "TTAN",
+   "group": "suivi",
+   "trailingPE": null,
+   "trailingEps": -1.39,
+   "profitMargins": -0.1108,
+   "netIncomeToCommon": -123157000,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  },
+  {
+   "symbol": "TMDX",
+   "group": "suivi",
+   "trailingPE": 26.803816,
+   "trailingEps": 3.67,
+   "profitMargins": 0.19851999,
+   "netIncomeToCommon": 144452992,
+   "absent_keys": []
+  },
+  {
+   "symbol": "RIO",
+   "group": "suivi",
+   "trailingPE": 10.876693,
+   "trailingEps": 7.38,
+   "profitMargins": 0.19584998,
+   "netIncomeToCommon": 12101999616,
+   "absent_keys": []
+  },
+  {
+   "symbol": "AIXA.DE",
+   "group": "suivi",
+   "trailingPE": 39.833332,
+   "trailingEps": 0.72,
+   "profitMargins": 0.14767,
+   "netIncomeToCommon": 80500000,
+   "absent_keys": []
+  },
+  {
+   "symbol": "EOG",
+   "group": "suivi",
+   "trailingPE": 9.677857,
+   "trailingEps": 15.49,
+   "profitMargins": 0.28059,
+   "netIncomeToCommon": 8185999872,
+   "absent_keys": []
+  },
+  {
+   "symbol": "NAVN",
+   "group": "suivi",
+   "trailingPE": null,
+   "trailingEps": -1.44,
+   "profitMargins": -0.42110002,
+   "netIncomeToCommon": -347772992,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  },
+  {
+   "symbol": "6525.T",
+   "group": "suivi",
+   "trailingPE": 29.617409,
+   "trailingEps": 172.77,
+   "profitMargins": 0.14345,
+   "netIncomeToCommon": 40441999360,
+   "absent_keys": []
+  },
+  {
+   "symbol": "RS",
+   "group": "suivi",
+   "trailingPE": 20.037294,
+   "trailingEps": 21.45,
+   "profitMargins": 0.06375,
+   "netIncomeToCommon": 1107200000,
+   "absent_keys": []
+  },
+  {
+   "symbol": "MPWR",
+   "group": "suivi",
+   "trailingPE": 73.45066,
+   "trailingEps": 18.24,
+   "profitMargins": 0.23893999,
+   "netIncomeToCommon": 893246976,
+   "absent_keys": []
+  },
+  {
+   "symbol": "KEX",
+   "group": "suivi",
+   "trailingPE": 19.706476,
+   "trailingEps": 6.95,
+   "profitMargins": 0.10389,
+   "netIncomeToCommon": 373505984,
+   "absent_keys": []
+  },
+  {
+   "symbol": "ARDX",
+   "group": "suivi",
+   "trailingPE": null,
+   "trailingEps": -0.23,
+   "profitMargins": -0.11847,
+   "netIncomeToCommon": -55470000,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  },
+  {
+   "symbol": "ACIW",
+   "group": "pair",
+   "trailingPE": 29.374233,
+   "trailingEps": 1.63,
+   "profitMargins": 0.09462,
+   "netIncomeToCommon": 166968992,
+   "absent_keys": []
+  },
+  {
+   "symbol": "AXGN",
+   "group": "pair",
+   "trailingPE": null,
+   "trailingEps": -0.63,
+   "profitMargins": -0.11959,
+   "netIncomeToCommon": -31922000,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  },
+  {
+   "symbol": "BGL",
+   "group": "pair",
+   "trailingPE": null,
+   "trailingEps": -1.18,
+   "profitMargins": 0.0,
+   "netIncomeToCommon": -22849270,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  },
+  {
+   "symbol": "ELG.DE",
+   "group": "pair",
+   "trailingPE": 17.053572,
+   "trailingEps": 6.72,
+   "profitMargins": 0.17747,
+   "netIncomeToCommon": 115432000,
+   "absent_keys": []
+  },
+  {
+   "symbol": "OXY",
+   "group": "pair",
+   "trailingPE": 12.151448,
+   "trailingEps": 4.49,
+   "profitMargins": 0.32953998,
+   "netIncomeToCommon": 4525000192,
+   "absent_keys": []
+  },
+  {
+   "symbol": "285A.T",
+   "group": "pair",
+   "trailingPE": 13.8963375,
+   "trailingEps": 701.12,
+   "profitMargins": 0.46488997,
+   "netIncomeToCommon": 2693415043072,
+   "absent_keys": []
+  },
+  {
+   "symbol": "RGLD",
+   "group": "pair",
+   "trailingPE": 27.31563,
+   "trailingEps": 9.79,
+   "profitMargins": 0.47991002,
+   "netIncomeToCommon": 838553984,
+   "absent_keys": []
+  },
+  {
+   "symbol": "ADI",
+   "group": "pair",
+   "trailingPE": 34.288933,
+   "trailingEps": 10.21,
+   "profitMargins": 0.32923,
+   "netIncomeToCommon": 4997425152,
+   "absent_keys": []
+  },
+  {
+   "symbol": "MATX",
+   "group": "pair",
+   "trailingPE": 11.653363,
+   "trailingEps": 17.54,
+   "profitMargins": 0.14583,
+   "netIncomeToCommon": 538499968,
+   "absent_keys": []
+  },
+  {
+   "symbol": "OLMA",
+   "group": "pair",
+   "trailingPE": null,
+   "trailingEps": -2.4,
+   "profitMargins": 0.0,
+   "netIncomeToCommon": -235948992,
+   "absent_keys": [
+    "trailingPE"
+   ]
+  }
+ ],
+ "unread": [
+  {
+   "symbol": "AIXA",
+   "error": "AttributeError"
+  }
+ ]
+}

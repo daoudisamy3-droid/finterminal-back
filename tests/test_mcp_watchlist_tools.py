@@ -580,3 +580,10 @@ def test_claim_the_calendar_is_read_only(descriptions):
 
 def test_the_calendar_description_reaches_the_mcp_listing(tools):
     assert "single_source" in tools["watchlist_calendar"].description
+
+
+def test_claim_the_loss_reason_is_described_with_its_proof(descriptions):
+    """D96 : la raison du PER d'une société en perte, et le champ qui l'établit."""
+    aide = " ".join(descriptions["watchlist_metrics"].split())
+    assert "`non_positive_earnings`" in aide
+    assert "trailingEps" in aide

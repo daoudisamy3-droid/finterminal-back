@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 09:45 UTC — pilote local (Sonnet) : F65 notée livrée, D93 et D94 ajoutées (`#868`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 09:31. `front#214` fusionnée à 09:26 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#868`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Mesuré (MCP 09:35, `TTAN`)** : fiche synthèse `ev_ebitda` −121,06 pour un EBITDA de −57,9 M $ (D93) ; valorisation relative `pe.target` vide avec `reason: null` (D94). F66 attend D94.
+- **Vu, non repris** : `discovery_metrics_insiders` au 18/09, passage jamais constaté (service `cron-insiders` à créer par Daoudi, ligne D57).
+- **Suite** : après fusion de `#868`, D93 (aucune ligne `F…` `PRÊT`), puis D94 et F66.
+
 ## 2026-12-05 09:20 UTC — pilote local (Sonnet) : F64 notée livrée (`#867`), F65 prête (`front#214`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 08:59. `front#213` fusionnée à 08:55 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

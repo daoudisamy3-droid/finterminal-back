@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 11:50 UTC — pilote local (Sonnet) : F66 notée livrée, D95, D96 et F68 ajoutées (`#871`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 11:36. `front#216` fusionnée à 11:31 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#871`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Mesuré (MCP 11:35-11:45)** : P/E vide sur `TTAN`, `NAVN`, `ARDX` (marge nette négative) sans que la fiche synthèse (D95) ni la liste suivie (D96) disent la perte.
+- **Vu, non repris** : `exclusions` en échec le 05/12 04:03, comportement choisi (`#622`, OHCHR muette) ; `markets_ipo_calendar` vide sur 30 jours, sans second témoin, non inscrit ; pairs de `6525.T` par ordre alphabétique, capitalisation inconnue.
+- **Suite** : D95 (Phase 0 d'abord) ; F68 passe `PRÊT` quand D95 est en production. `NAVN` publie le 08/12, initiés à relire après le 06/12 05:00.
+
 ## 2026-12-05 11:26 UTC — pilote local (Sonnet) : F66 prête (`front#216`), D94 vue en production
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 11:00. `#870` fusionnée à 10:58 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

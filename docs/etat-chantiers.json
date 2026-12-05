@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T08:15:00Z",
-      "reveil_precedent": "La lecture de l'analyse des dirigeants ne dit plus « illisible » pour un raté de la SEC (D92)",
-      "reveil_prochain": "F64 : dire quel cours manque dans le risque du portefeuille",
+      "mis_a_jour": "2026-12-05T09:05:00Z",
+      "reveil_precedent": "La page Risque du portefeuille dit quelle ligne attend son cours de clôture (F64)",
+      "reveil_prochain": "F65 : la même indication sur la page risque de chaque action",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 405 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 406 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 433 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -557,7 +557,7 @@
     { "ref": "D91-2", "type": "dette", "titre": "Performance du portefeuille : le vendredi comparé à un indice resté à jeudi", "etat": "LIVRÉ", "pr": "#863", "note": "Quand ton portefeuille ou l'indice attend encore une clôture, la performance s'arrête au dernier jour où les deux sont connus, et le dit, au lieu de comparer ton vendredi à un indice resté à jeudi." },
     { "ref": "D92", "type": "dette", "titre": "Analyse des dirigeants : un document parfois dit illisible alors qu'il existe", "etat": "LIVRÉ", "pr": "#866", "note": "Quand la SEC ne livre pas un rapport, l'application réessaie puis dit « réessaie plus tard » au lieu de « illisible »." },
     { "ref": "F63", "type": "lot", "titre": "Front : lire les communiqués de résultats des sociétés américaines", "etat": "LIVRÉ", "pr": "front#212", "note": "Sur une action américaine, les rapports et communiqués de résultats se lisent dans le terminal." },
-    { "ref": "F64", "type": "lot", "titre": "Front : dire quel cours manque dans le risque du portefeuille", "etat": "PRÊT", "pr": "", "note": "Les écrans de risque diront quand une ligne est calculée avec le cours de la veille." },
+    { "ref": "F64", "type": "lot", "titre": "Front : dire quel cours manque dans le risque du portefeuille", "etat": "LIVRÉ", "pr": "front#213", "note": "Les écrans de risque diront quand une ligne est calculée avec le cours de la veille." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "PRÊT", "pr": "", "note": "La même indication sur la page risque de chaque action." },
     { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "LIVRÉ", "pr": "front#211", "note": "Sous la performance, l'écran dit à quel jour elle est arrêtée et quelle clôture manque." },
     { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "LIVRÉ", "pr": "front#210", "note": "Sous la comparaison avec l'indice, l'écran dit de quel jour date son cours." },
@@ -565,6 +565,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 09:05", "etape": "F64 livré", "resultat": "La page Risque du portefeuille dit quelle ligne est calculée avec un cours de clôture plus ancien que la date affichée.", "suite": "F65 : la même indication sur la page risque de chaque action." },
     { "date": "2026-12-05 08:15", "etape": "D92", "resultat": "63 lectures de 21 rapports : la SEC a tout servi, et les 3 analyses « non découpées » le sont vraiment. Un raté de la SEC est maintenant relu une fois, puis annoncé comme passager, jamais « illisible ».", "suite": "F64 : le cours manquant sur le risque du portefeuille." },
     { "date": "2026-12-05 08:06", "etape": "F63 livré, D92 inscrite", "resultat": "Les communiqués de résultats américains se lisent dans le terminal. La lecture de l'analyse des dirigeants échoue par moments.", "suite": "D92 : fiabiliser cette lecture, puis F64." },
     { "date": "2026-12-05 07:20", "etape": "F62 livré, file complétée", "resultat": "La performance dit à quel jour elle s'arrête. Deux manques trouvés : les communiqués de résultats des sociétés américaines et le cours manquant sur les écrans de risque.", "suite": "F63 : les communiqués de résultats." },

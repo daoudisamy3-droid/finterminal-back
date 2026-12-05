@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 09:20 UTC — pilote local (Sonnet) : F64 notée livrée (`#867`), F65 prête (`front#214`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 08:59. `front#213` fusionnée à 08:55 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#867`** : file et état seuls (F64 `LIVRÉ`), `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **F65** : `front#214`, `verifier` vert ; en local `build`, chaque `check:*` et `smoke` à 0 (112 commandes). Fixture des trois vraies routes, variantes simulées et dites telles.
+- **Mesuré (MCP 09:00)** : la clôture d'`AIXA.DE` du 04 est publiée (`complete: true`) ; son GARCH sort `degenerate_fit`.
+- **Suite** : après fusion de `front#214`, PR back `F65` `LIVRÉ` (`front#214`) ; plus aucune ligne `PRÊT` ensuite : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-05 08:55 UTC — pilote local (Sonnet) : F64 prête (`front#213`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 08:27. `#866` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée D92 (back) → F64.

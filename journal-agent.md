@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 03:20 UTC — pilote local (Sonnet) : D90-3 prête (`#859`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 02:46 puis retiré. `#858` fusionnée à 02:44 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D90-2 relue au MCP (02:48)** : stress `v3`, `session_check` nomme `AIXA` et `AIXA.DE` au 03/12, 600 s.
+- **Mesuré (02:45)** : volatilité, cônes et mesures de risque d'`AIXA.DE` au 03/12, rangés 7 jours sous la séance du 04. `#859` : `session_check`, 600 s, formes `v4` / `v2` / `v2` ; l'indice se juge à la dernière séance que sa place a pu clore.
+- **CI** : `pytest` et `etat` verts sur `db1059b`, `clean`, laissée au pilote. Local : 7 922 verts, 1 version épinglée corrigée (relancée, verte), 2 échecs de `test_governance.py` (connus).
+- **Suite** : après déploiement, relire `ticker_volatility("AIXA.DE")` (`v4`). Plus aucune ligne `PRÊT` : compléter la file depuis `docs/arborescence-sources.md` ou par relecture au MCP. `exclusions` à relire après le 05/12 04:00, initiés après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-05 02:43 UTC — pilote local (Sonnet) : D90-2 prête (`#858`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 02:27 puis retiré. `#856` fusionnée à 02:25 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

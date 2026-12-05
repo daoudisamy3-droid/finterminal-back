@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 06:09 UTC — pilote local (Sonnet) : F61 prête (`front#210`)
+
+- **Entrée** : pas de `PAUSE` ; verrou de 04:18 périmé (92 min, dernier fichier écrit à 04:39, `smoke` tué en route), reposé à 05:51 puis retiré. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D91-1 relue au MCP (05:49)** : `portfolio_benchmark` `v4`, `official_quote` 64,23 à 16:35:17 UTC le 04, `close_behind: false`, écart 16,95 €.
+- **Repris** : F61, codée par le réveil mort et restée non commitée dans `depot-front`.
+- **`front#210`** : `build`, `check:*` et `smoke` (99/99) à 0 ; `check:unit` d'abord rouge sur un test de `transactionImport` (5,3 s), vert au second passage (75/75) ; CI `verifier` verte.
+- **Suite** : après fusion de `front#210`, PR back qui passe F61 `LIVRÉ` (`front#210`) ; puis D91-2.
+
 ## 2026-12-05 04:00 UTC — pilote local (Opus) : D91-1 prête (`#861`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 03:51 puis retiré. `#860` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T14:50:00Z",
-      "reveil_precedent": "Le libellé « Détenu par les initiés » est en ligne (F71) ; l'origine des deux parts d'actionnaires est corrigée sur la fiche résumé (D98)",
-      "reveil_prochain": "La phrase sous la volatilité vide d'Aixtron (F70)",
+      "mis_a_jour": "2026-12-05T15:30:00Z",
+      "reveil_precedent": "La phrase sous la volatilité vide d'Aixtron est en ligne (F70) ; deux manques relevés sur les titres suivis (D99, F72)",
+      "reveil_prochain": "Garder l'historique de l'avis des analystes pour les titres suivis (D99)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 412 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 439 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 413 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 440 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -567,7 +567,9 @@
     { "ref": "F68", "type": "lot", "titre": "Front : la phrase sous le multiple vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#217", "note": "Sous la case vide de la fiche résumé, l'écran dit que la société est en perte." },
     { "ref": "F69", "type": "lot", "titre": "Front : la phrase sous le multiple vide des titres suivis", "etat": "LIVRÉ", "pr": "front#218", "note": "Sous la case vide des titres suivis, l'écran dit que la société est en perte." },
     { "ref": "F71", "type": "lot", "titre": "Front : « Détenu par les initiés » au lieu de « dirigeants »", "etat": "LIVRÉ", "pr": "front#219", "note": "Sur Occidental, le chiffre compte surtout Berkshire : l'écran doit le dire au lieu de parler des dirigeants." },
-    { "ref": "F70", "type": "lot", "titre": "Front : une phrase sous la volatilité vide d'Aixtron", "etat": "PRÊT", "pr": "", "note": "La fiche résumé d'Aixtron affiche un code technique à la place d'une explication." },
+    { "ref": "F70", "type": "lot", "titre": "Front : une phrase sous la volatilité vide d'Aixtron", "etat": "LIVRÉ", "pr": "front#220", "note": "Sur la fiche résumé d'Aixtron, une phrase remplace le code technique sous la volatilité vide." },
+    { "ref": "D99", "type": "dette", "titre": "Avis des analystes : aucun historique gardé pour les titres suivis", "etat": "PRÊT", "pr": "", "note": "Le relevé quotidien de l'avis des analystes ne prend que tes titres détenus : sur Navan, Ardelyx et Monolithic Power, rien n'est gardé." },
+    { "ref": "F72", "type": "lot", "titre": "Front : montrer les deux tailles en bourse quand elles s'écartent", "etat": "PRÊT", "pr": "", "note": "Sur Navan, l'onglet Valorisation calcule avec une taille en bourse d'environ 2,9 milliards de dollars, contre 7,7 à la cotation : les deux seront montrées côte à côte." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },
@@ -577,6 +579,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 15:30", "etape": "F70 notée livrée, D99 et F72 ajoutées", "resultat": "La file était vide. Deux manques relevés sur Navan, un titre suivi : aucun historique de l'avis des analystes, et une taille en bourse très différente entre deux écrans.", "suite": "D99 : mesurer puis étendre le relevé quotidien aux titres suivis." },
     { "date": "2026-12-05 14:50", "etape": "F71 livré, D98 : origine des parts d'actionnaires", "resultat": "La fiche résumé parle désormais des initiés. Sur les actions américaines, elle donnait la mauvaise origine pour deux parts : corrigé.", "suite": "F70 : la phrase sous la volatilité vide d'Aixtron." },
     { "date": "2026-12-05 13:40", "etape": "F69 notée livrée, D97 et F70 ajoutées", "resultat": "La file était vide. Deux manques relevés sur la fiche résumé : part des dirigeants vide sur les actions américaines, code technique sous la volatilité d'Aixtron.", "suite": "D97 : mesurer puis servir la part des dirigeants." },
     { "date": "2026-12-05 12:55", "etape": "D96 : multiple vide dans les titres suivis", "resultat": "Sur 21 sociétés relevées, les 6 cases vides correspondaient toutes à une perte par action ; la raison est maintenant fournie.", "suite": "F69 : la phrase à l'écran." },

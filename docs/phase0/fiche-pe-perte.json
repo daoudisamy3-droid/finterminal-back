@@ -1,0 +1,29 @@
+{
+  "measured_at": "2026-12-05T11:45Z",
+  "tool": "ticker_ratios (MCP, tickers_batch), source yfinance sur les 22",
+  "panel_rule": "positions ouvertes et watchlist, puis le premier pair de ticker_peers de chacun (doublons retires)",
+  "rows": [
+    {"symbol": "TTAN", "group": "suivi", "pe": null, "margin": -0.1108, "ebitda": -67045000},
+    {"symbol": "TMDX", "group": "suivi", "pe": 26.803816, "margin": 0.19851999, "ebitda": 130079000},
+    {"symbol": "RIO", "group": "suivi", "pe": 10.876693, "margin": 0.19584998, "ebitda": 22911000576},
+    {"symbol": "AIXA", "group": "suivi", "pe": 39.833332, "margin": 0.14767, "ebitda": 128178000},
+    {"symbol": "AIXA.DE", "group": "suivi", "pe": 39.833332, "margin": 0.14767, "ebitda": 128178000},
+    {"symbol": "EOG", "group": "suivi", "pe": 9.665378, "margin": 0.28059, "ebitda": 16060999680},
+    {"symbol": "NAVN", "group": "suivi", "pe": null, "margin": -0.42110002, "ebitda": -161020000},
+    {"symbol": "6525.T", "group": "suivi", "pe": 29.617409, "margin": 0.14345, "ebitda": 71137001472},
+    {"symbol": "RS", "group": "suivi", "pe": 20.037294, "margin": 0.06375, "ebitda": 1843000064},
+    {"symbol": "MPWR", "group": "suivi", "pe": 73.45066, "margin": 0.23893999, "ebitda": 1167911936},
+    {"symbol": "KEX", "group": "suivi", "pe": 19.706476, "margin": 0.10389, "ebitda": 810068992},
+    {"symbol": "ARDX", "group": "suivi", "pe": null, "margin": -0.11847, "ebitda": -33035000},
+    {"symbol": "ACIW", "group": "pair", "pe": 29.374233, "margin": 0.09462, "ebitda": 307695008},
+    {"symbol": "AXGN", "group": "pair", "pe": null, "margin": -0.11959, "ebitda": -6962000},
+    {"symbol": "BGL", "group": "pair", "pe": null, "margin": 0, "ebitda": -18127124},
+    {"symbol": "ELG.DE", "group": "pair", "pe": 17.053572, "margin": 0.17747, "ebitda": 183620000},
+    {"symbol": "OXY", "group": "pair", "pe": 12.151448, "margin": 0.32953998, "ebitda": 14704000000},
+    {"symbol": "285A.T", "group": "pair", "pe": 13.8963375, "margin": 0.46488997, "ebitda": 4276093976576},
+    {"symbol": "RGLD", "group": "pair", "pe": 27.31563, "margin": 0.47991002, "ebitda": 1451869056},
+    {"symbol": "ADI", "group": "pair", "pe": 34.288933, "margin": 0.32923, "ebitda": 7871700992},
+    {"symbol": "MATX", "group": "pair", "pe": 11.653363, "margin": 0.14583, "ebitda": 770899968},
+    {"symbol": "OLMA", "group": "pair", "pe": null, "margin": 0, "ebitda": -252272000}
+  ]
+}

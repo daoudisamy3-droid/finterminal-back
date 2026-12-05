@@ -153,7 +153,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         un jour annualisé (`nature`), PAS une volatilité réalisée sur un an.
         `ev_ebitda` sort `null` / `non_positive_ebitda` quand l'EBITDA servi
         par `ticker_ratios` (`amounts.ebitda`) est nul ou négatif, même si
-        cet outil sert un multiple.
+        cet outil sert un multiple. `pe_trailing` absent sort
+        `non_positive_earnings` quand la marge nette servie
+        (`profitMargins`) est nulle ou négative.
 
         LIRE `unavailable_reason` AVANT `value` : `null` n'est jamais zéro. La
         raison est celle de l'outil d'origine, relayée (`quote_and_financial_

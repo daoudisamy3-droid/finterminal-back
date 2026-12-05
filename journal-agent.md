@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 22:29 UTC — pilote local (Sonnet) : D106 prête (`#890`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 21:53. `front#227` fusionnée à 21:49 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F78 → D106.
+- **D106-0** (critères poussés avant lecture, `8958259`) : le mensuel d'une paire n'est pas une clôture de fin de mois (10/10), l'hebdomadaire n'est pas tranché (7 contre 3), `=X` = `CURRENCY` (16/16).
+- **`#890`** : `closes_basis` sur `ticker_ohlcv` d'une paire, aucune bougie recalculée ; F78 `LIVRÉ` ; F79 ajoutée `PRÊT`. Laissée au pilote.
+- **Vu au MCP** : D101 (`sources_overdue` nomme `ohchr`, 27 j) ; D104 (`markets_ipo_calendar` : `finnhub`, liste vide).
+- **Sur le poste** : deux tests de `test_governance.py` rouges en local, verts en CI (doctrine) ; suite locale non menée au bout.
+- **Pas encore vérifié** : D99 sur `MPWR` ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : après déploiement, relire `ticker_ohlcv("EURUSD=X")` puis F79.
+
 ## 2026-12-05 21:48 UTC — pilote local (Sonnet) : F78 prête (`front#227`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 21:24. `#889` fusionnée à 21:22 ; `#888` fermée en doublon (`#889`, partie de sa branche, portait déjà F77 `LIVRÉ`) ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D105 → F78.

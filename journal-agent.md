@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 20:55 UTC — pilote local (Sonnet) : F77 prête (`front#226`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 20:29. `#887` fusionnée à 20:27 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D104 → F77.
+- **`front#226`** : liste vide = « Finnhub n'en liste aucune », pas la preuve qu'aucune n'est prévue ; une phrase par raison servie. Fixture de la vraie route, transport Finnhub simulé. Laissée au pilote.
+- **Tests** : build, `check:*`, smoke : 112 sorties à 0 ; CI `verifier` verte.
+- **Pas encore vérifié** : `markets_ipo_calendar` au MCP à 20:30 sert encore une réponse cachée (`cached: true`), à relire après 21:30 UTC ; D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : après fusion de `front#226`, PR back `F77` `LIVRÉ` (`front#226`) ; puis D105.
+
 ## 2026-12-05 20:27 UTC — pilote local (Sonnet) : D104 prête (`#887`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 20:11. `front#225` fusionnée à 20:07 (notée `LIVRÉ` dans `#887`) ; aucune PR back ouverte, aucun ticket `arbitrage`.

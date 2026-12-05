@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-04T17:30:00Z",
-      "reveil_precedent": "L'écran des alertes officielles suit les nouveaux types",
-      "reveil_prochain": "Chercher la prochaine chose à construire",
+      "mis_a_jour": "2026-12-05T01:49:00Z",
+      "reveil_precedent": "File complétée : le calcul de risque peut rester en retard d'une séance",
+      "reveil_prochain": "Corriger le retard d'une séance du calcul de risque",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 402 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 428 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -550,10 +550,12 @@
     { "ref": "D87", "type": "dette", "titre": "Calendrier des résultats : « aucune date annoncée » affiché comme une panne", "etat": "LIVRÉ", "pr": "#850", "note": "Une réponse « aucune date » n'est plus affichée comme une panne. Vérifié en ligne sur ARDX le 04/12." },
     { "ref": "D88", "type": "dette", "titre": "Résultats : le dernier communiqué est introuvable tant que le rapport complet n'est pas déposé", "etat": "LIVRÉ", "pr": "#852", "note": "Le communiqué se lit dès sa publication, à part, sans attendre le rapport. À relire sur ServiceTitan après la mise en ligne." },
     { "ref": "D89", "type": "dette", "titre": "Alertes officielles : une restructuration annoncée ne remonte pas", "etat": "LIVRÉ", "pr": "#853", "note": "Tous les types d'annonces officielles remontent ou sont écartés avec leur motif. À relire sur Ardelyx après la mise en ligne." },
+    { "ref": "D90", "type": "dette", "titre": "Risque du portefeuille : il peut rester bloqué sur la clôture de la veille tout le week-end", "etat": "PRÊT", "pr": "—", "note": "Dans la nuit du 4 au 5 décembre, cinq lignes sur six étaient valorisées à la clôture du 3, sous une date du 4." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 01:49", "etape": "File complétée", "resultat": "Défaut trouvé : le risque du portefeuille s'annonce à la date de vendredi avec des cours de jeudi, et peut le rester jusqu'à lundi soir.", "suite": "Le corriger" },
     { "date": "2026-12-04 17:30", "etape": "Écran des alertes officielles", "resultat": "L'écran suit tous les types d'annonces officielles et montre la plus récente, même quand elle était cachée derrière des plus anciennes.", "suite": "Aucune étape prête dans la file : en chercher de nouvelles" },
     { "date": "2026-12-04 16:30", "etape": "Alertes officielles : restructurations", "resultat": "Quinze sortes d'annonces officielles vues sur 34 sociétés étaient tues ; elles remontent désormais, ou sont écartées avec leur motif.", "suite": "Adapter l'écran des alertes" },
     { "date": "2026-12-04 16:03", "etape": "Communiqué de résultats sans rapport", "resultat": "L'annonce de résultats d'une société se lit dès sa publication, sans attendre le rapport complet.", "suite": "Relire ServiceTitan après la mise en ligne, puis les restructurations" },

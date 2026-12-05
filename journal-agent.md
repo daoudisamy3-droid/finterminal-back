@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 08:09 UTC — pilote local (Sonnet) : F63 notée livrée, D92 inscrite (`#865`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 08:01 puis retiré. `front#212` fusionnée à 07:57 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Relu au MCP (08:03)** : le défaut MD&A est intermittent (10-Q `TMDX` et 10-K `TTAN` lus ; 10-Q `TTAN` `000094` en `mdna_not_extracted`, `chars: null`, raison cachée 30 j, cause non établie).
+- **`#865`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Suite** : après sa fusion, D92 (Phase 0 d'abord ; alternance : dernière livrée = front), puis F64.
+
 ## 2026-12-05 08:00 UTC — pilote local (Sonnet) : F63 prête (`front#212`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 07:17 puis retiré. `#864` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

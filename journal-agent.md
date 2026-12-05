@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 19:02 UTC — pilote local (Sonnet) : F75 prête (`front#224`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 18:33. `#884` fusionnée à 18:31 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D102 → F75.
+- **D102 vérifiée au MCP après déploiement** : `ticker_insiders("NAVN")` `market_cap_source` `fmp_profile`, `market_cap_as_of` `null` (`source_gives_no_date`).
+- **`front#224`** : sous « Ventes / capitalisation » (en « points de base »), montant servi, source et date ; fixtures vraie route (repli yfinance daté) et bloc de production. Laissée au pilote.
+- **Tests** : build, 110 `check:*`, smoke à 0 ; `check:unit` sorti en 1 au balayage (`halalEtfCosts`, délai de 5 s sous charge), rejoué entier à 0 ; CI `verifier` verte.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : après fusion de `front#224`, PR back `F75` `LIVRÉ` (`front#224`) ; la file n'aura plus de ligne `PRÊT` : la compléter depuis `docs/arborescence-sources.md`.
+
 ## 2026-12-05 18:31 UTC — pilote local (Sonnet) : D102 prête (`#884`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 18:09. `#883` fusionnée à 18:07 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

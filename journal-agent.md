@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 13:22 UTC — pilote local (Sonnet) : F69 prête (`front#218`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 12:59. `#874` fusionnée à 12:56 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D96 au MCP après déploiement** : `watchlist_metrics` sert `v3`, NAVN, ARDX et TTAN en `non_positive_earnings`.
+- **F69** : `front#218`, `verifier` vert, laissée au pilote. `check:watchlist-metrics` échoue avant le code, 88 vérifications après ; `build`, les `check:*` et `smoke` à 0 (112 sur 112).
+- **Suite** : après fusion de `front#218`, PR back `F69` `LIVRÉ` (`front#218`) ; puis la première ligne back `PRÊT` (alternance).
+
 ## 2026-12-05 12:50 UTC — pilote local (Sonnet) : D96 prête (`#874`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 12:33. `front#217` fusionnée à 12:28 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

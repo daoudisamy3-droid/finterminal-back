@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T06:50:00Z",
-      "reveil_precedent": "La performance compare ton portefeuille et l'indice au même jour",
-      "reveil_prochain": "L'afficher sous la carte Performance (F62)",
+      "mis_a_jour": "2026-12-05T07:20:00Z",
+      "reveil_precedent": "Le jour d'arrêt de la performance est à l'écran ; trois nouveaux chantiers ajoutés",
+      "reveil_prochain": "Montrer les communiqués de résultats des sociétés américaines (F63)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 403 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 430 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 404 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 433 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -555,12 +555,16 @@
     { "ref": "D90-3", "type": "dette", "titre": "Volatilité et mesures de risque d'un titre : même retard d'un jour possible", "etat": "LIVRÉ", "pr": "#859", "note": "La volatilité et le risque d'un titre disent quand le cours du jour manque, et se recalculent toutes les dix minutes tant qu'il manque. Les places hors New York et Francfort ne sont pas contrôlées." },
     { "ref": "D91", "type": "dette", "titre": "Comparaison à l'indice : ton portefeuille de vendredi est comparé à l'indice de jeudi", "etat": "LIVRÉ", "pr": "#861", "note": "La comparaison avec l'indice prend le cours officiel du jour quand Londres n'a pas encore publié sa clôture : le 04/12, ton avance passe de 12,04 € à 16,95 €. Un jour férié à Londres n'est plus confondu avec un retard." },
     { "ref": "D91-2", "type": "dette", "titre": "Performance du portefeuille : le vendredi comparé à un indice resté à jeudi", "etat": "LIVRÉ", "pr": "#863", "note": "Quand ton portefeuille ou l'indice attend encore une clôture, la performance s'arrête au dernier jour où les deux sont connus, et le dit, au lieu de comparer ton vendredi à un indice resté à jeudi." },
-    { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "PRÊT", "pr": "", "note": "Sous la carte Performance, l'écran dira à quel jour elle est arrêtée et quelle clôture manque." },
+    { "ref": "F63", "type": "lot", "titre": "Front : lire les communiqués de résultats des sociétés américaines", "etat": "PRÊT", "pr": "", "note": "ServiceTitan a publié le 03/12 : le terminal le sait, aucun écran ne le montre encore." },
+    { "ref": "F64", "type": "lot", "titre": "Front : dire quel cours manque dans le risque du portefeuille", "etat": "PRÊT", "pr": "", "note": "Les écrans de risque diront quand une ligne est calculée avec le cours de la veille." },
+    { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "PRÊT", "pr": "", "note": "La même indication sur la page risque de chaque action." },
+    { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "LIVRÉ", "pr": "front#211", "note": "Sous la performance, l'écran dit à quel jour elle est arrêtée et quelle clôture manque." },
     { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "LIVRÉ", "pr": "front#210", "note": "Sous la comparaison avec l'indice, l'écran dit de quel jour date son cours." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 07:20", "etape": "F62 livré, file complétée", "resultat": "La performance dit à quel jour elle s'arrête. Deux manques trouvés : les communiqués de résultats des sociétés américaines et le cours manquant sur les écrans de risque.", "suite": "F63 : les communiqués de résultats." },
     { "date": "2026-12-05 06:50", "etape": "D91-2", "resultat": "La performance compare ton portefeuille et l'indice au même jour : le 04/12, AIXA et l'indice attendaient leur clôture, la comparaison s'arrête au 03/12 et le dit.", "suite": "F62 : l'afficher sous la carte Performance." },
     { "date": "2026-12-05 06:16", "etape": "F61", "resultat": "La date du cours de l'indice est à l'écran (front#210).", "suite": "D91-2 : la performance du portefeuille face à l'indice." },
     { "date": "2026-12-05 03:50", "etape": "File complétée", "resultat": "Défaut trouvé : la comparaison à l'indice datée de vendredi prend le cours de l'indice de jeudi.", "suite": "Corriger la comparaison à l'indice" },

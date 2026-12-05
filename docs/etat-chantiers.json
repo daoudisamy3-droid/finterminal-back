@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 402 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 428 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 429 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -553,7 +553,9 @@
     { "ref": "D90", "type": "dette", "titre": "Risque du portefeuille : il peut rester bloqué un jour sur la clôture de la veille", "etat": "LIVRÉ", "pr": "#856", "note": "Le risque dit maintenant quelles lignes n'ont pas encore leur clôture du jour, et se recalcule toutes les dix minutes tant qu'elles manquent. Le retard durait au plus 24 h, pas tout le week-end." },
     { "ref": "D90-2", "type": "dette", "titre": "Stress historique du portefeuille : même retard d'un jour possible", "etat": "LIVRÉ", "pr": "#858", "note": "Le test de résistance dit quelles lignes n'ont pas encore leur cours du jour, et se recalcule toutes les dix minutes tant qu'il en manque." },
     { "ref": "D90-3", "type": "dette", "titre": "Volatilité et mesures de risque d'un titre : même retard d'un jour possible", "etat": "LIVRÉ", "pr": "#859", "note": "La volatilité et le risque d'un titre disent quand le cours du jour manque, et se recalculent toutes les dix minutes tant qu'il manque. Les places hors New York et Francfort ne sont pas contrôlées." },
-    { "ref": "D91", "type": "dette", "titre": "Comparaison à l'indice : ton portefeuille de vendredi est comparé à l'indice de jeudi", "etat": "PRÊT", "pr": "", "note": "Le 05/12, l'écart affiché avec l'indice (12,04 €) utilisait le cours de l'indice du 03/12 ; il a perdu 1,58 % le 04/12." },
+    { "ref": "D91", "type": "dette", "titre": "Comparaison à l'indice : ton portefeuille de vendredi est comparé à l'indice de jeudi", "etat": "LIVRÉ", "pr": "#861", "note": "La comparaison avec l'indice prend le cours officiel du jour quand Londres n'a pas encore publié sa clôture : le 04/12, ton avance passe de 12,04 € à 16,95 €. Un jour férié à Londres n'est plus confondu avec un retard." },
+    { "ref": "D91-2", "type": "dette", "titre": "Performance du portefeuille : le vendredi comparé à un indice resté à jeudi", "etat": "PRÊT", "pr": "", "note": "La performance hors versements compte ton vendredi mais pas celui de l'indice : même correction à faire." },
+    { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "PRÊT", "pr": "", "note": "Sous la comparaison avec l'indice, la date de son cours, et pourquoi quand ce n'est pas la clôture du jour." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],

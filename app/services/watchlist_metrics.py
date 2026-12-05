@@ -41,7 +41,7 @@ seule donnée.
 | PER (`trailingPE`) | `yfinance.get_quote_snapshot` | `yfinance:QUOTE:{SYM}` | `quote`, **60 s** |
 | Rendement (`dividendYield`) | le MÊME blob | la même clé | `quote`, **60 s** |
 | Devise (`currency`) | le MÊME blob | la même clé | `quote`, **60 s** |
-| Volatilité GARCH | `RiskService.compute_ticker_volatility` | `ticker:VOLATILITY:V1:{SYM}:{as_of}` | `risk`, **7 j** |
+| Volatilité GARCH | `RiskService.compute_ticker_volatility` | `ticker:VOLATILITY:{VERSION}:{SYM}:{as_of}` | `risk`, **7 j** (`risk_open` en retard) |
 
 **60 s sur le PER et le rendement, et ce n'est pas de la prudence.** Les deux se
 calculent à partir du PRIX : `trailingPE` et `dividendYield` bougent à chaque

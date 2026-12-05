@@ -87,6 +87,27 @@ Francfort. D90-2 applique `session_check_block` aux dernières clôtures des
 lignes (les épisodes, passés, n'en dépendent pas ; `^GSPC` n'est pas jugé),
 avec `portfolio_stress` pour durée pleine. Forme `v3`.
 
+## M6 — les trois payloads d'un titre, au MCP (D90-3)
+
+2026-12-05 à 02:45 UTC, sur `AIXA.DE` : `ticker_volatility` (`v3`),
+`ticker_volatility_cones` (`v1`) et `ticker_risk_metrics` (`v1`) servent tous
+trois `as_of` **2026-12-03** (calculés à 02:45:42-43), quand `ticker_ohlcv` sert
+la ligne du 04 avec `Close` `null` et un volume de 730 082. Chacun est rangé
+7 jours sous la séance du 04. `EOG`, New York, est à jour au 04 à la même
+minute.
+
+La règle de D90-1 s'applique au titre, et à l'indice pour les mesures de
+risque, avec une précaution : l'indice se juge à la dernière séance que SA
+place a pu clore, jamais à celle de la clé (à 19:00 à Francfort, New York
+cote encore). Formes : volatilité `v4`, cônes `v2`, mesures de risque `v2`.
+Une place non tabulée (Tokyo, `6525.T`) n'est pas jugée : `lines_not_checked`,
+`complete: null`, durée de 7 jours inchangée.
+
+**Non fermé** : un indice dont la place clôt après celle du titre entre dans le
+payload à sa veille et y reste jusqu'à la rotation de la clé, sans que ce soit
+un retard de la source (comportement inchangé, `session_check` ne le compte
+pas).
+
 ## Ce que la mesure tranche pour le code (D90-1)
 
 1. Calendrier publié par fuseau, pour les deux places de `_MARKET_CLOSE_LOCAL`

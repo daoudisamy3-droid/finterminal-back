@@ -243,4 +243,4 @@ def test_the_payload_says_which_dividend_adjustment_applies():
         "rebuilt_from_close_and_dividends"
     )
     # v3 : D36-1, la garde de demi-vie change ce qui est servi.
-    assert pence["shape_version"] == TICKER_VOLATILITY_SHAPE_VERSION == "v3"
+    assert pence["shape_version"] == TICKER_VOLATILITY_SHAPE_VERSION == "v4"

@@ -109,7 +109,8 @@ from app.services.total_return import adjustment_rule, adjustment_rule_block
 #: un ticker déjà chaud servirait l'ancienne forme jusqu'à expiration du TTL.
 #: Une version par payload, jamais une pour deux — bumper celle de
 #: `/volatility` prétendrait que le GARCH a changé.
-CONE_SHAPE_VERSION = "v1"
+#: **v2** : `session_check` (D90-3).
+CONE_SHAPE_VERSION = "v2"
 
 #: Tout l'historique servi par la source. Ce n'est PAS le `5y` de `/volatility`
 #: ni le `10y` de `/risk-metrics`, et l'écart est le cœur de la case : un cône

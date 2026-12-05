@@ -243,6 +243,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         dessous, la persistance du modèle n'est pas estimée mais bruitée.
         Une garde de paramètre qui tombe -> 200 avec le bloc `garch`
         entièrement `null` et un `degraded_reason`.
+
+        LE CALCUL PEUT S'ARRÊTER À LA VEILLE : `session_check.lines_behind`
+        nomme le titre quand sa place a coté sans que la source serve encore
+        la clôture ; le payload vit alors 600 s au lieu de 7 jours. Une place
+        non tabulée (hors New York et Francfort) n'est PAS jugée :
+        `lines_not_checked`, `complete: null`, 7 jours.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/volatility")
 
@@ -334,6 +340,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         des séances de RIO.L portent `High == Low`, donc une fourchette nulle
         qu'aucun estimateur de Parkinson ou Garman-Klass n'accepte.
 
+        `session_check` : même règle que `ticker_volatility` (titre en retard
+        sur sa place nommé, 600 s ; place non tabulée non jugée).
+
         Aucune fenêtre servable -> 404 `out_of_coverage`. Chaque chiffre de
         cette description est refait par
         `python -m scripts.measure_volatility_cones all` et écrit dans
@@ -391,6 +400,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         pence (RIO.L). Bêta, alpha et force relative portent sur le PRIX
         seul, l'indice étant un indice de prix. L'alpha est une ordonnée à
         l'origine sur rendements bruts, pas un alpha de Jensen.
+
+        `session_check` : le titre ET l'indice. `lines_behind` nomme celui
+        dont la place a coté sans que la source serve la clôture (600 s au
+        lieu de 7 jours) ; place non tabulée non jugée (`complete: null`).
 
         Symbole introuvable -> 404 nu. Indice muet -> 200, régression `null`
         avec `benchmark_unavailable`.

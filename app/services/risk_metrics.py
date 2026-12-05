@@ -86,7 +86,8 @@ from app.services.total_return import (  # noqa: F401 — réexport
 
 # Entre dans la clé de cache (`build_risk_metrics_cache_key`) : la bumper est
 # OBLIGATOIRE à tout changement de forme ou de contenu servi.
-TICKER_RISK_METRICS_SHAPE_VERSION = "v1"
+# v2 : `session_check` (D90-3).
+TICKER_RISK_METRICS_SHAPE_VERSION = "v2"
 
 ANNUALIZATION_FACTOR = 252
 WEEKS_PER_YEAR = 52

@@ -3518,6 +3518,12 @@ def register_discovery(server: FastMCP) -> None:
         sources n'est pas un « non » : c'est un trou d'ingestion, et le prendre
         pour un feu vert est le seul vrai danger de cet outil.
 
+        **Lue ne veut pas dire relue.** `coverage.sources_not_reverified` nomme
+        les sources dont la dernière liste est toujours servie mais que nous
+        n'avons plus pu retélécharger depuis plus de
+        `reverification_max_age_days` jours (`checked_on`, `age_days`) : à dire
+        avec le verdict, même quand `verdict_is_complete` vaut `true`.
+
         Trois limites, toutes mesurées, à dire quand on cite ce résultat :
 
         - **un nom non rapproché reste une exclusion.** L'essentiel des listes

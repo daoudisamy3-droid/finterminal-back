@@ -182,6 +182,8 @@ from app.models.universe import (
     upstream_reference_select,
     withdrawn_from_upstream_clause,
 )
+from app.services.exclusion_sources import SOURCE_KEYS
+from app.services.exclusions import not_reverified
 from app.services.fred import FredClient
 from app.services.scheduled_refresh import (
     WATCHDOG,
@@ -259,6 +261,8 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # public d'AFSC n'a pas bougé depuis 16 mois : un seuil sur
     # `snapshot_date` crierait sur une source en parfait état. L'âge de
     # chaque liste est servi à part par `/api/v1/exclusions/sources`.
+    # La date est celle de la source la MOINS récemment vérifiée :
+    # cf. `_exclusions_entry`.
     "exclusions": ExclusionSourceState.last_checked_on,
     # Régime macro, axe stress : le JOUR DU CALCUL, jamais la dernière
     # observation de `NFCI`, livrée par FRED chaque jeudi pour la semaine close
@@ -526,6 +530,44 @@ async def _entry_ages(
         "last_written_on": written.isoformat() if written else None,
         "last_written_age_days": (today - written).days if written else None,
     }
+
+
+async def _exclusions_entry(conn: Any, today: date) -> dict[str, Any]:
+    """La ligne `exclusions` : l'âge de la source la MOINS récemment vérifiée.
+
+    D101, mesuré le 2026-12-05 : `max(last_checked_on)` servait 0 j et
+    `stale: false` alors qu'`ohchr` n'était plus revérifiée depuis 27 jours.
+    Seules les sources du code comptent : l'état d'une source retirée resterait
+    en base et daterait le bloc pour toujours. Une source jamais vérifiée n'a
+    pas d'âge, donc le bloc ne se dit pas frais.
+    """
+    rows = (
+        await conn.execute(
+            select(
+                ExclusionSourceState.source, ExclusionSourceState.last_checked_on
+            ).where(ExclusionSourceState.source.in_(SOURCE_KEYS))
+        )
+    ).all()
+    checked = {source: day for source, day in rows if day is not None}
+    entry = _freshness_entry("exclusions", min(checked.values(), default=None), today)
+    if not checked:
+        return entry
+    entry["sources_overdue"] = not_reverified(
+        checked,
+        [key for key in SOURCE_KEYS if key in checked],
+        today,
+        entry["max_age_days"],
+    )
+    never = [key for key in SOURCE_KEYS if key not in checked]
+    entry["sources_never_checked"] = never
+    if never and not entry["stale"]:
+        entry.update(
+            snapshot_date=None,
+            age_days=None,
+            stale=None,
+            unavailable_reason="source_never_checked",
+        )
+    return entry
 
 
 async def _abandoned_slices(
@@ -1219,7 +1261,11 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                 if condition is not None:
                     query = query.where(condition)
                 try:
-                    dates_it = (await conn.execute(query)).scalar_one_or_none()
+                    if name == "exclusions":
+                        dates_it, entry = None, await _exclusions_entry(conn, today)
+                    else:
+                        dates_it = (await conn.execute(query)).scalar_one_or_none()
+                        entry = _freshness_entry(name, dates_it, today)
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)
                     out[name] = _with_schedule(
@@ -1230,7 +1276,6 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                         recording_since,
                     )
                     continue
-                entry = _freshness_entry(name, dates_it, today)
                 if name == _ENTRY_DATASET:
                     entry.update(await _entry_ages(conn, dates_it, today))
                 if oldest_wins:

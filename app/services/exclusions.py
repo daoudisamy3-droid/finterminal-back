@@ -50,6 +50,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Iterable, Mapping, Sequence
 
+from app import config
 from app.services.exclusion_sources import BY_KEY, REFUSED_SOURCES, SOURCE_KEYS, clean_name
 from app.utils.isin import is_valid_isin
 
@@ -302,12 +303,35 @@ def _source_label(key: str) -> str:
     return source.label if source else key
 
 
+def not_reverified(
+    checked: Mapping[str, date | None],
+    keys: Iterable[str],
+    today: date,
+    max_age_days: int,
+) -> list[dict[str, Any]]:
+    """Les sources de `keys` non revérifiées depuis plus de `max_age_days`.
+
+    Sans date, la source sort aussi, âge `null`. D101 : `/health` annonçait 0 j
+    alors qu'`ohchr` n'était plus revérifiée depuis 27 (403 depuis le 14/11).
+    """
+    late: list[dict[str, Any]] = []
+    for key in keys:
+        day = checked.get(key)
+        age = (today - day).days if day else None
+        if age is None or age > max_age_days:
+            late.append(
+                {"source": key, "checked_on": day.isoformat() if day else None, "age_days": age}
+            )
+    return late
+
+
 def build_check_payload(
     symbols: Sequence[str],
     memberships: Mapping[str, Sequence[Mapping[str, Any]]],
     *,
     as_of: date | None = None,
     sources_ready: Sequence[str] = (),
+    checked_on: Mapping[str, date | None] | None = None,
 ) -> dict[str, Any]:
     """« Ces titres sont-ils sur une liste d'exclusion ? », et ce que vaut la réponse.
 
@@ -338,6 +362,19 @@ def build_check_payload(
             "sources_checked": sorted(sources_ready),
             "sources_missing": manquantes,
             "verdict_is_complete": not manquantes,
+            # Lue ne veut pas dire relue : la dernière liste d'une source muette
+            # reste servie. `null` = dates de vérification non fournies.
+            "sources_not_reverified": (
+                None
+                if checked_on is None or as_of is None
+                else not_reverified(
+                    checked_on,
+                    sorted(sources_ready),
+                    as_of,
+                    config.FRESHNESS_MAX_AGE_DAYS[FAMILY],
+                )
+            ),
+            "reverification_max_age_days": config.FRESHNESS_MAX_AGE_DAYS[FAMILY],
         },
         "convention": {
             "what_an_exclusion_is": (

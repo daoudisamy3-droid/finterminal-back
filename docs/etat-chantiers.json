@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T08:30:00Z",
+      "mis_a_jour": "2026-12-05T08:15:00Z",
       "reveil_precedent": "La lecture de l'analyse des dirigeants ne dit plus « illisible » pour un raté de la SEC (D92)",
       "reveil_prochain": "F64 : dire quel cours manque dans le risque du portefeuille",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -565,7 +565,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-05 08:30", "etape": "D92", "resultat": "63 lectures de 21 rapports : la SEC a tout servi, et les 3 analyses « non découpées » le sont vraiment. Un raté de la SEC est maintenant relu une fois, puis annoncé comme passager, jamais « illisible ».", "suite": "F64 : le cours manquant sur le risque du portefeuille." },
+    { "date": "2026-12-05 08:15", "etape": "D92", "resultat": "63 lectures de 21 rapports : la SEC a tout servi, et les 3 analyses « non découpées » le sont vraiment. Un raté de la SEC est maintenant relu une fois, puis annoncé comme passager, jamais « illisible ».", "suite": "F64 : le cours manquant sur le risque du portefeuille." },
     { "date": "2026-12-05 08:06", "etape": "F63 livré, D92 inscrite", "resultat": "Les communiqués de résultats américains se lisent dans le terminal. La lecture de l'analyse des dirigeants échoue par moments.", "suite": "D92 : fiabiliser cette lecture, puis F64." },
     { "date": "2026-12-05 07:20", "etape": "F62 livré, file complétée", "resultat": "La performance dit à quel jour elle s'arrête. Deux manques trouvés : les communiqués de résultats des sociétés américaines et le cours manquant sur les écrans de risque.", "suite": "F63 : les communiqués de résultats." },
     { "date": "2026-12-05 06:50", "etape": "D91-2", "resultat": "La performance compare ton portefeuille et l'indice au même jour : le 04/12, AIXA et l'indice attendaient leur clôture, la comparaison s'arrête au 03/12 et le dit.", "suite": "F62 : l'afficher sous la carte Performance." },

@@ -81,6 +81,8 @@ SUBMISSION_READS = 2
 
 class SubmissionNotServedError(Exception):
     """La SEC n'a pas servi la soumission `.txt` d'un dépôt (D92) : passager."""
+
+
 # Ce qui est une PANNE et non un document illisible : `httpx` (refus SEC,
 # délai) et `OSError` (DNS du poste, connexion coupée — mesuré en 13-1, où
 # `getaddrinfo failed` avait été figé en 120 documents illisibles).

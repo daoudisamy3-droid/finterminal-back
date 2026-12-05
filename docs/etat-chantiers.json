@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T03:20:00Z",
-      "reveil_precedent": "Volatilité et mesures de risque d'un titre : un calcul fait avec un cours de la veille ne reste plus jusqu'au lendemain",
-      "reveil_prochain": "Chercher de nouvelles étapes pour la file",
+      "mis_a_jour": "2026-12-05T03:50:00Z",
+      "reveil_precedent": "File complétée : la comparaison à l'indice prend le cours de la veille",
+      "reveil_prochain": "Corriger la comparaison à l'indice",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 402 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 428 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -553,10 +553,12 @@
     { "ref": "D90", "type": "dette", "titre": "Risque du portefeuille : il peut rester bloqué un jour sur la clôture de la veille", "etat": "LIVRÉ", "pr": "#856", "note": "Le risque dit maintenant quelles lignes n'ont pas encore leur clôture du jour, et se recalcule toutes les dix minutes tant qu'elles manquent. Le retard durait au plus 24 h, pas tout le week-end." },
     { "ref": "D90-2", "type": "dette", "titre": "Stress historique du portefeuille : même retard d'un jour possible", "etat": "LIVRÉ", "pr": "#858", "note": "Le test de résistance dit quelles lignes n'ont pas encore leur cours du jour, et se recalcule toutes les dix minutes tant qu'il en manque." },
     { "ref": "D90-3", "type": "dette", "titre": "Volatilité et mesures de risque d'un titre : même retard d'un jour possible", "etat": "LIVRÉ", "pr": "#859", "note": "La volatilité et le risque d'un titre disent quand le cours du jour manque, et se recalculent toutes les dix minutes tant qu'il manque. Les places hors New York et Francfort ne sont pas contrôlées." },
+    { "ref": "D91", "type": "dette", "titre": "Comparaison à l'indice : ton portefeuille de vendredi est comparé à l'indice de jeudi", "etat": "PRÊT", "pr": "", "note": "Le 05/12, l'écart affiché avec l'indice (12,04 €) utilisait le cours de l'indice du 03/12 ; il a perdu 1,58 % le 04/12." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 03:50", "etape": "File complétée", "resultat": "Défaut trouvé : la comparaison à l'indice datée de vendredi prend le cours de l'indice de jeudi.", "suite": "Corriger la comparaison à l'indice" },
     { "date": "2026-12-05 03:20", "etape": "Volatilité et risque d'un titre", "resultat": "Ils ne gardent plus jusqu'au lendemain un calcul fait avec un cours de la veille : le retard est nommé et le calcul se refait toutes les dix minutes.", "suite": "Chercher de nouvelles étapes" },
     { "date": "2026-12-05 02:45", "etape": "Test de résistance du portefeuille", "resultat": "Il ne garde plus jusqu'au lendemain un calcul fait avec un cours de la veille : il nomme les lignes en retard et se refait toutes les dix minutes.", "suite": "Même règle pour la volatilité d'un titre" },
     { "date": "2026-12-05 01:49", "etape": "File complétée", "resultat": "Défaut trouvé : le risque du portefeuille s'annonce à la date de vendredi avec des cours de jeudi, et peut le rester jusqu'à lundi soir.", "suite": "Le corriger" },

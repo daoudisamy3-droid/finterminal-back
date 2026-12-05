@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 04:00 UTC — pilote local (Opus) : D91-1 prête (`#861`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 03:51 puis retiré. `#860` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré (03:54, `docs/phase0/benchmark-seance.md`)** : ligne du 04/12 d'`ISDW.L` toujours sans clôture ; 4 des 5 points reportés sont des fériés XLON, 1 un retard ; cotation officielle (16:35:17) = clôture écrite ensuite sur 4 titres sur 4 (écart 0). Écart portefeuille − indice : 12,04 € servi, 16,95 € au cours du 04.
+- **`#861`** : cotation officielle retenue si horodatée, du jour, après la clôture publiée XLON ; sinon `session_check.close_behind`. Forme v4. File : D91 `LIVRÉ`, D91-2 (performance) et F61 (écran) `PRÊT`.
+- **CI** : `pytest` et `etat` verts sur `627bde6`, `clean`, laissée au pilote. Local : 7 932 verts, 2 échecs de `test_governance.py` (connus).
+- **Suite** : après déploiement, relire `portfolio_benchmark` (v4) ; puis F61 (alternance : dernière livrée = back), puis D91-2.
+
 ## 2026-12-05 03:50 UTC — pilote local (Sonnet) : file complétée, D91 `PRÊT` (`#860`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 03:47 puis retiré. `#859` fusionnée à 03:20 ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` inchangée.

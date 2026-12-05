@@ -376,6 +376,14 @@ def register(server: FastMCP) -> None:
         hypothèses sont dans `assumptions`. Arrêté à la dernière séance CLOSE
         (`as_of`). 200 avec `unavailable_reason` quand il n'y a rien à
         mesurer — jamais 404, jamais 503.
+
+        LES DEUX TWR À LA MÊME SÉANCE (`session_check`). Quand une ligne ou
+        l'indice n'a pas encore sa clôture alors que sa place a coté (mesuré
+        le 2026-12-05 : AIXA et ISDW.L sans clôture du 04 onze heures après
+        la cloche), `as_of` recule à la dernière séance commune et
+        `sessions_excluded` nomme la séance et qui l'attendait
+        (`requested_session` = la séance visée). Un férié n'est pas un
+        retard ; une place non jugée est nommée et ne retire rien.
         """
         return await relay_get("/api/v1/portfolio/performance")
 

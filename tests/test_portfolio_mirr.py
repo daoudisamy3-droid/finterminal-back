@@ -453,10 +453,12 @@ def test_the_shape_version_was_bumped_for_the_additive_block():
     """Un bloc ajouté change le contrat, donc la version DOCUMENTAIRE bouge.
 
     v2 au bloc `mirr_*`, v3 au bloc `bridge` du lot 18-1 (le pont du TWR),
-    v4 au bloc `active_contribution` du lot 19-1 (l'écart réparti par ligne).
+    v4 au bloc `active_contribution` du lot 19-1 (l'écart réparti par ligne),
+    v5 au bloc `session_check` de D91-2 (`as_of` recule quand une ligne ou
+    l'indice attend sa clôture).
     """
-    assert pp.PERFORMANCE_SHAPE_VERSION == "v4"
-    assert _build()["shape_version"] == "v4"
+    assert pp.PERFORMANCE_SHAPE_VERSION == "v5"
+    assert _build()["shape_version"] == "v5"
 
 
 def test_a_refusing_payload_still_carries_the_mirr_structure():

@@ -70,7 +70,49 @@ recevable, la clôture de la veille reste reportée et le payload le dit :
 ## Ce que ça ne fait pas
 
 - `portfolio_performance` compare toujours un TWR au 04 à un indice plat ce
-  jour-là (`coverage.pending_tail_sessions: 1`) : ligne D91-2 de la file.
+  jour-là (`coverage.pending_tail_sessions: 1`) : ligne D91-2 de la file,
+  traitée ci-dessous.
+
+## D91-2 — la performance, relue le 2026-12-05 à 06:16 UTC
+
+Au MCP (`portfolio_performance` v4, `portfolio_history`, `ticker_ohlcv`,
+`ticker_quote`), samedi, toutes places fermées :
+
+| | servi |
+|---|---|
+| `as_of` | 2026-12-04 |
+| TWR du portefeuille | 35,48 % |
+| TWR de l'indice | 17,42 % (`carried_forward_sessions` 5) |
+| `active_gap_pp` | **18,06** |
+| `coverage.pending_tail_sessions` / `relative.pending_tail_sessions` | 1 / 1 |
+| point du 04/12 de la courbe | `stale_lines: ["AIXA", "AIXA.DE"]` |
+| ligne du 04/12, `AIXA.DE` / `ISDW.L` | `Close: null`, volume 730 107 / 17 076 |
+| cotation officielle, `AIXA.DE` / `ISDW.L` | 28,68 (−2,81 %) à 16:35:11 / 64,23 (−1,58 %) à 16:35:17 |
+
+**Le retard est des deux côtés.** Contrairement à `/benchmark`, dont le côté
+portefeuille est la valeur de `/summary` aux cotations du jour, la performance
+compose des CLÔTURES des deux côtés : le 04, elle prenait la séance des lignes
+américaines, Xetra reporté (AIXA et AIXA.DE, environ un quart du portefeuille),
+contre un indice entièrement reporté.
+
+Prendre la cotation officielle pour l'indice seul ôterait le −1,58 % de
+l'indice et garderait le report d'AIXA (−2,81 %) : le biais changerait de
+côté sans disparaître. Pour la porter des deux côtés, il faudrait la porter
+dans la courbe de `/history`, que le pont et la contribution relisent et
+vérifient : un autre chantier.
+
+**Décision** : la comparaison entière (TWR, indice, pont, contribution)
+s'arrête à la dernière séance où ni une ligne ni l'indice n'attend sa
+clôture, au calendrier publié de sa place (`settled_session`). Le 04/12 en
+sort ; il revient de lui-même dès que la source l'écrit. Un férié n'est pas
+un retard ; un trou au milieu de la série de l'indice (une clôture
+postérieure existe) non plus ; une place que le dépôt ne tabule pas
+(Londres pour une ligne) est nommée dans `lines_not_checked` et ne retire
+rien. Forme v5 : `session_check`, et `as_of` qui peut reculer.
+
+Ce que ça coûte : pendant le retard, la performance ne montre pas la séance
+des lignes américaines du 04 (déjà écrite). C'est le prix de deux TWR
+comparables ; le XIRR de `money_weighted`, lui, reste aux cotations du jour.
 - La règle C4 est mesurée sur quatre titres américains et une séance ; la
   cotation de Londres elle-même n'a pas pu être recoupée à sa clôture écrite
   (la ligne était vide). À relire quand Yahoo l'aura écrite :

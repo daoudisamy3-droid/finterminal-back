@@ -72,8 +72,8 @@ from app.services.active_contribution import (
     contribution_unavailable,
 )
 from app.services.performance_bridge import bridge_unavailable, build_bridge
-from app.services.portfolio_performance import build_performance
-from app.services.risk import last_closed_session_date
+from app.services.portfolio_performance import build_performance, settled_session
+from app.services.risk import last_closed_session_date, load_quote_metadata, missed_sessions
 from app.services.xirr import (
     REASON_NO_CASH_FLOW,
     REASON_NO_VALUATION,
@@ -341,6 +341,26 @@ def benchmark_session(mic: str, day: date) -> tuple[bool | None, datetime | None
     if not calendar.is_session(stamp):
         return False, None
     return True, calendar.session_close(stamp).to_pydatetime()
+
+
+def exchange_missed(mic: str, last_close: date, day: date) -> bool | None:
+    """La place `mic` a-t-elle coté après `last_close`, au plus tard à `day` ?
+
+    `risk.missed_sessions` pour une place désignée par son MIC et non par le
+    fuseau d'une ligne (Londres n'est pas tabulée là-bas). `None` hors des
+    bornes du calendrier ou sur une place inconnue — non jugé, pas « non ».
+    """
+    start, end = pd.Timestamp(last_close + timedelta(days=1)), pd.Timestamp(day)
+    if start > end:
+        return False
+    try:
+        calendar = xcals.get_calendar(mic)
+    except Exception as e:  # noqa: BLE001 — place inconnue : non jugée, nommée
+        logger.warning("Calendrier %s indisponible : %s", mic, e)
+        return None
+    if start < calendar.first_session or end > calendar.last_session:
+        return None
+    return len(calendar.sessions_in_range(start, end)) > 0
 
 
 def official_benchmark_close(
@@ -1194,6 +1214,10 @@ class PortfolioService:
             payload["active_contribution"] = contribution_unavailable(
                 payload["unavailable_reason"]
             )
+            payload["session_check"] = settled_session(
+                [], cutoff, benchmark_closes={},
+                line_missed=lambda *_: None, benchmark_missed=lambda *_: None,
+            )
             return payload
 
         first = date.fromisoformat(points[0]["date"])
@@ -1207,6 +1231,23 @@ class PortfolioService:
         estr = await _load_estr(ecb, first - timedelta(days=14))
         benchmark_closes = parse_closes(rows)
         fx_series = {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()}
+
+        # D91-2 : les deux TWR à la MÊME séance. Les deux côtés sont des
+        # clôtures ; une séance où une ligne ou l'indice attend la sienne alors
+        # que sa place a coté sort de toute la comparaison (TWR, pont,
+        # contribution), au lieu de composer l'une contre un report de l'autre.
+        zones = await self._stale_tail_zones(points)
+        mic = PORTFOLIO_BENCHMARK["exchange_calendar"]
+        check = await asyncio.to_thread(
+            settled_session,
+            points,
+            cutoff,
+            benchmark_closes=benchmark_closes,
+            line_missed=lambda ticker, last, day: missed_sessions(last, day, zones.get(ticker)),
+            benchmark_missed=lambda last, day: exchange_missed(mic, last, day),
+        )
+        if check["settled_session"] is not None:
+            cutoff = date.fromisoformat(check["settled_session"])
 
         payload = await asyncio.to_thread(
             build_performance,
@@ -1230,7 +1271,22 @@ class PortfolioService:
             payload, points, transactions, cutoff=cutoff,
             benchmark_closes=benchmark_closes, benchmark_fx=fx_series,
         )
+        payload["session_check"] = check
         return payload
+
+    async def _stale_tail_zones(
+        self, points: Sequence[Mapping[str, Any]], depth: int = MAX_CARRY_FORWARD_DAYS
+    ) -> dict[str, str | None]:
+        """Fuseau de la place de chaque ligne reportée en fin de courbe.
+
+        `get_info`, caché 7 jours : un appel au plus par ligne reportée sur les
+        `depth` derniers points, et aucun quand la fin de courbe est fraîche.
+        """
+        tickers = sorted({t for p in points[-depth:] for t in (p.get("stale_lines") or [])})
+        infos = await asyncio.gather(
+            *(load_quote_metadata(self.yfinance, resolve_quote_ticker(t)) for t in tickers)
+        )
+        return {t: info.get("exchangeTimezoneName") for t, info in zip(tickers, infos)}
 
     async def _bridge_block(
         self,

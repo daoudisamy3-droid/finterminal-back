@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 16:15 UTC — pilote local (Sonnet) : F72 notée livrée, D100, F73 et D101 ajoutées (`#880`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 16:09. `front#221` fusionnée à 16:06 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#880`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Mesuré (MCP, ~16:11)** : `NAVN` `0y.stock_trend` 78,12 sur une base de −0,0034 $ (`ARDX` `+1y` 1,89 sur −0,213) ; `/health` `exclusions` à 0 j alors qu'`ohchr` n'est plus revérifiée depuis le 08/11 (agrégat `max`).
+- **Vu, non repris** : `/insiders` sert `market_cap_usd` (profil FMP, `NAVN` 7,29 contre 7,74 Md $ à la cotation) sans nommer sa source.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : D100 (ligne back, Phase 0 d'abord), puis F73, puis D101.
+
 ## 2026-12-05 15:59 UTC — pilote local (Sonnet) : F72 prête (`front#221`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 15:43. `#879` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D99 → F72.

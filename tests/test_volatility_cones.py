@@ -814,7 +814,7 @@ def test_the_route_serves_the_standard_envelope_and_the_data_is_at_DATA():
     assert body["family"] == "volatility_cones"
     assert body["source"] == "yfinance"
     assert body.get("shape_version") is None
-    assert body["data"]["shape_version"] == cones.CONE_SHAPE_VERSION == "v1"
+    assert body["data"]["shape_version"] == cones.CONE_SHAPE_VERSION == "v2"
     assert body["data"]["coverage"]["windows_served"] == 8
 
 
@@ -953,9 +953,9 @@ def test_the_cone_key_and_the_garch_key_can_never_COLLIDE():
     )
     from app.services.risk import TICKER_VOLATILITY_SHAPE_VERSION
 
-    assert cones.CONE_SHAPE_VERSION == "v1"
+    assert cones.CONE_SHAPE_VERSION == "v2"
     # v3 : D36-1 (garde du GARCH) ; les cônes, sans GARCH, restent en v1.
-    assert TICKER_VOLATILITY_SHAPE_VERSION == "v3"
+    assert TICKER_VOLATILITY_SHAPE_VERSION == "v4"
 
 
 def test_the_cone_key_rotates_on_the_symbol_and_on_the_session():

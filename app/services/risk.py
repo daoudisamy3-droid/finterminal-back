@@ -163,7 +163,8 @@ PORTFOLIO_SHAPE_VERSION = "v12"
 # volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
 # plus `params.dividend_adjustment`. Une version par payload, chacune bumpée
 # pour sa propre raison (cf. commentaire ci-dessus).
-TICKER_VOLATILITY_SHAPE_VERSION = "v3"
+# **v4** : `session_check` (D90-3). La forme change, et le payload est caché 7 j.
+TICKER_VOLATILITY_SHAPE_VERSION = "v4"
 
 # Source de change de CE module. `/portfolio/summary` sert
 # `FX_SOURCE_YFINANCE` sous le même nom de champ — deux endpoints, deux
@@ -426,6 +427,7 @@ def session_check_block(
     lines: Sequence[tuple[str, str, date | None, str | None]],
     *,
     full_ttl_key: str = "risk",
+    line_sessions: Mapping[str, date] | None = None,
 ) -> dict[str, Any]:
     """Les lignes arrêtées avant la séance de la clé alors que leur place a coté.
 
@@ -439,6 +441,9 @@ def session_check_block(
     juger est nommée à part et ne raccourcit rien — elle n'est pas un retard
     constaté. Aucune clôture n'est reportée ni inventée : la ligne garde sa
     propre dernière séance (`positions[].last_session`).
+
+    `line_sessions` : la séance à laquelle juger une ligne dont la place n'a
+    pas la même horloge que la clé (l'indice d'un titre).
     """
     behind: list[dict[str, Any]] = []
     unchecked: list[dict[str, Any]] = []
@@ -451,7 +456,8 @@ def session_check_block(
         elif timezone_name not in _SESSION_CALENDAR:
             reason = "exchange_not_tabulated"
         else:
-            missed = missed_sessions(last_close, session, timezone_name)
+            judged = (line_sessions or {}).get(ticker, session)
+            missed = missed_sessions(last_close, judged, timezone_name)
             if missed is None:
                 reason = "outside_calendar_bounds"
             elif missed:
@@ -1546,7 +1552,9 @@ class RiskService:
         )
         return quote_tickers, list(histories), eurusd
 
-    async def compute_ticker_volatility(self, symbol: str) -> dict[str, Any]:
+    async def compute_ticker_volatility(
+        self, symbol: str, *, now: datetime | None = None
+    ) -> dict[str, Any]:
         """Volatilité GARCH(1,1) d'un ticker isolé, dans SA devise de cotation.
 
         Hors contexte portefeuille, **aucune conversion de change** : la mesure
@@ -1563,9 +1571,7 @@ class RiskService:
         symbol = symbol.upper()
         info = await self._load_quote_metadata(symbol)
         currency = info.get("currency")
-        cutoff = last_closed_session_date(
-            timezone_name=info.get("exchangeTimezoneName")
-        )
+        cutoff = last_closed_session_date(now, info.get("exchangeTimezoneName"))
 
         cache_key = build_ticker_volatility_cache_key(symbol, cutoff)
         cached = await self.cache.get(cache_key)
@@ -1586,7 +1592,14 @@ class RiskService:
             currency,
             info.get("exchangeTimezoneName"),
         )
-        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        # D90-3 : même règle que `/portfolio/risk`, sur la seule ligne du titre.
+        check = await asyncio.to_thread(
+            session_check_block,
+            cutoff,
+            [(symbol, symbol, max(closes, default=None), info.get("exchangeTimezoneName"))],
+        )
+        payload["session_check"] = check
+        await self.cache.set(cache_key, payload, check["cache_ttl_seconds"])
         return payload
 
     async def compute_implied_volatility(
@@ -1796,11 +1809,21 @@ class RiskService:
                 f"observations glissantes et n'en a que "
                 f"{shortest['observations']}",
             )
-        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        check = await asyncio.to_thread(
+            session_check_block,
+            cutoff,
+            [(symbol, symbol, max(closes), timezone_name)],
+        )
+        payload["session_check"] = check
+        await self.cache.set(cache_key, payload, check["cache_ttl_seconds"])
         return payload
 
     async def compute_ticker_risk_metrics(
-        self, symbol: str, benchmark_override: str | None = None
+        self,
+        symbol: str,
+        benchmark_override: str | None = None,
+        *,
+        now: datetime | None = None,
     ) -> dict[str, Any]:
         """Drawdown, VaR/CVaR, bêta et rendements glissants d'un titre.
 
@@ -1814,9 +1837,8 @@ class RiskService:
         """
         symbol = symbol.upper()
         info = await self._load_quote_metadata(symbol)
-        cutoff = last_closed_session_date(
-            timezone_name=info.get("exchangeTimezoneName")
-        )
+        instant = now or datetime.now(tz=timezone.utc)
+        cutoff = last_closed_session_date(instant, info.get("exchangeTimezoneName"))
         benchmark = select_benchmark(symbol, info.get("market"), benchmark_override)
         bench_symbol = benchmark["symbol"] if benchmark["unavailable_reason"] is None else None
 
@@ -1888,12 +1910,34 @@ class RiskService:
             benchmark=benchmark,
             benchmark_closes=bench_closes if benchmark["unavailable_reason"] is None else None,
         )
+        # D90-3 : le titre et son indice. L'indice se juge à la dernière séance
+        # que SA place a pu clore : à 19:00 à Francfort, New York cote encore.
+        lines = [(symbol, symbol, max(price), own_tz)]
+        line_sessions: dict[str, date] = {}
+        if bench_symbol:
+            lines.append(
+                (bench_symbol, bench_symbol, max(bench_closes or {}, default=None), bench_tz)
+            )
+            if bench_symbol != symbol:
+                line_sessions[bench_symbol] = min(
+                    cutoff, last_closed_session_date(instant, bench_tz)
+                )
+        check = await asyncio.to_thread(
+            session_check_block,
+            cutoff,
+            lines,
+            full_ttl_key="risk_metrics",
+            line_sessions=line_sessions,
+        )
+        payload["session_check"] = check
         # Un indice MUET est une panne passagère, pas un fait de la séance : la
         # clé porte le symbole de l'indice, donc un payload dégradé écrit ici
         # serait resservi jusqu'à la séance suivante alors que l'indice aura
         # répondu entre-temps. Il n'est pas mis en cache.
-        if benchmark["unavailable_reason"] != REASON_BENCHMARK_UNAVAILABLE:
-            await self.cache.set(cache_key, payload, CACHE_TTL["risk_metrics"])
+        if benchmark["unavailable_reason"] == REASON_BENCHMARK_UNAVAILABLE:
+            check["cache_ttl_seconds"] = None
+        else:
+            await self.cache.set(cache_key, payload, check["cache_ttl_seconds"])
         return payload
 
     async def _load_quote_metadata(self, symbol: str) -> dict[str, Any]:

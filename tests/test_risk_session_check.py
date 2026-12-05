@@ -15,10 +15,14 @@ import asyncio
 from datetime import date, datetime, timezone
 from typing import Any
 
+import pytest
+
 from app.config import CACHE_TTL
 from app.services import risk as risk_mod
 from app.services.portfolio_stress import STRESS_SHAPE_VERSION, PortfolioStressService
 from app.services.risk import RiskService, missed_sessions, session_check_block
+from app.services.risk_metrics import TICKER_RISK_METRICS_SHAPE_VERSION
+from app.services.volatility_cones import CONE_SHAPE_VERSION
 from tests.test_risk import _closes, _rates, _rows
 
 NY, BERLIN = "America/New_York", "Europe/Berlin"
@@ -242,3 +246,105 @@ def test_stress_without_a_timezone_says_so_instead_of_claiming_complete():
 
 def test_the_stress_shape_version_moved_with_the_block():
     assert int(STRESS_SHAPE_VERSION.removeprefix("v")) >= 3
+
+
+# --- Les trois payloads d'un titre (D90-3) ------------------------------------------
+
+
+class _TickerYf:
+    """`symbole -> (fixture, fuseau)`. Mêmes séries que le portefeuille."""
+
+    def __init__(self, book: dict[str, tuple[str, str]]) -> None:
+        self.book = book
+
+    async def get_history(
+        self, symbol: str, period: str, interval: str, *, auto_adjust: bool = True
+    ) -> list[dict]:
+        return _rows(self.book[symbol][0])
+
+    async def get_info(self, symbol: str) -> dict[str, Any]:
+        return {"exchangeTimezoneName": self.book[symbol][1], "currency": "USD"}
+
+
+def _ticker(method: str, yfinance: _TickerYf, *args: str, day: date, hour: int = 23):
+    cache = _RecordingCache()
+    service = RiskService(cache=cache, yfinance=yfinance, ecb=_Ecb())
+    clock = datetime(day.year, day.month, day.day, hour, 0, tzinfo=timezone.utc)
+    payload = asyncio.run(getattr(service, method)(*args, now=clock))
+    return payload, cache.ttls
+
+
+METRICS = "compute_ticker_risk_metrics"
+SINGLE = ["compute_ticker_volatility", "compute_ticker_volatility_cones"]
+
+
+@pytest.mark.parametrize("method", SINGLE)
+def test_a_ticker_payload_behind_its_session_lives_ten_minutes(method):
+    yf = _TickerYf({"EOG": ("closes_EOG.json", NY)})
+    late, ttls = _ticker(method, yf, "EOG", day=date(2026, 8, 20))
+    assert late["as_of"] == "2026-08-19"
+    assert [row["last_close"] for row in late["session_check"]["lines_behind"]] == ["2026-08-19"]
+    assert ttls == [CACHE_TTL["risk_open"]]
+
+    full, ttls = _ticker(method, yf, "EOG", day=LAST)
+    assert full["session_check"]["complete"] is True
+    assert ttls == [CACHE_TTL["risk"]]
+
+
+@pytest.mark.parametrize("method", [*SINGLE, METRICS])
+def test_an_untabulated_place_says_it_is_not_judged(method):
+    tokyo = ("closes_EOG.json", "Asia/Tokyo")
+    yf = _TickerYf({"6525.T": tokyo, "^N225": tokyo})
+    args = ("6525.T", "^N225") if method == METRICS else ("6525.T",)
+    payload, ttls = _ticker(method, yf, *args, day=date(2026, 8, 21))
+    check = payload["session_check"]
+    assert {row["reason"] for row in check["lines_not_checked"]} == {"exchange_not_tabulated"}
+    assert check["complete"] is None
+    assert ttls == [CACHE_TTL["risk_metrics" if method == METRICS else "risk"]]
+
+
+def test_risk_metrics_name_a_late_benchmark():
+    yf = _TickerYf({"EOG": ("closes_EOG.json", NY), "^GSPC": ("closes_AIXA_DE.json", NY)})
+    payload, ttls = _ticker(METRICS, yf, "EOG", "^GSPC", day=LAST)
+    assert [row["ticker"] for row in payload["session_check"]["lines_behind"]] == ["^GSPC"]
+    assert ttls == [CACHE_TTL["risk_open"]]
+
+
+def test_risk_metrics_keep_a_complete_session_for_their_own_duration(monkeypatch):
+    monkeypatch.setitem(CACHE_TTL, "risk_metrics", 4321)
+    yf = _TickerYf({"EOG": ("closes_EOG.json", NY), "^GSPC": ("closes_EOG.json", NY)})
+    payload, ttls = _ticker(METRICS, yf, "EOG", "^GSPC", day=LAST)
+    assert payload["session_check"]["complete"] is True
+    assert ttls == [4321]
+
+
+def test_a_new_york_index_is_not_late_while_new_york_is_still_open():
+    # 17:00 UTC le 19 : Francfort a clos (19:00), New York non (13:00). La clé
+    # porte le 19 ; l'indice arrêté au 18 n'a rien manqué.
+    yf = _TickerYf(
+        {"AIXA.DE": ("closes_EOG.json", BERLIN), "^GSPC": ("closes_AIXA_DE.json", NY)}
+    )
+    payload, ttls = _ticker(METRICS, yf, "AIXA.DE", "^GSPC", day=LAST, hour=17)
+    assert payload["session_check"]["session"] == "2026-08-19"
+    assert payload["session_check"]["lines_behind"] == []
+    assert ttls == [CACHE_TTL["risk_metrics"]]
+
+
+def test_a_silent_benchmark_is_still_not_cached_and_the_block_says_so():
+    class _Silent(_TickerYf):
+        async def get_history(self, symbol, period, interval, *, auto_adjust=True):
+            if symbol == "^GSPC":
+                raise RuntimeError("indice muet")
+            return await super().get_history(symbol, period, interval)
+
+    both = ("closes_EOG.json", NY)
+    payload, ttls = _ticker(METRICS, _Silent({"EOG": both, "^GSPC": both}), "EOG", "^GSPC", day=LAST)
+    check = payload["session_check"]
+    assert check["complete"] is None and check["cache_ttl_seconds"] is None
+    assert ttls == []
+
+
+def test_the_three_ticker_shape_versions_moved_with_the_block():
+    assert int(risk_mod.TICKER_VOLATILITY_SHAPE_VERSION.removeprefix("v")) >= 4
+    assert int(CONE_SHAPE_VERSION.removeprefix("v")) >= 2
+    assert int(TICKER_RISK_METRICS_SHAPE_VERSION.removeprefix("v")) >= 2

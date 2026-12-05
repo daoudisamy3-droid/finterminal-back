@@ -454,7 +454,7 @@ def test_the_service_makes_one_unadjusted_call_per_symbol_and_caches_under_its_k
     assert payload["benchmark"]["currency"] == "EUR"
     assert payload["benchmark"]["currency_mismatch"] is False
     assert payload["benchmark"]["close_time_mismatch"] is False
-    assert cache.keys and cache.keys[0].startswith("ticker:RISK_METRICS:V1:AIXA.DE:^GDAXI:")
+    assert cache.keys and cache.keys[0].startswith("ticker:RISK_METRICS:V2:AIXA.DE:^GDAXI:")
 
 
 def test_a_different_currency_and_clock_are_flagged():
@@ -477,7 +477,7 @@ def test_a_silent_benchmark_degrades_to_200_and_is_not_cached():
 
 def test_cache_key_carries_version_benchmark_and_session():
     a = rm.build_risk_metrics_cache_key("aapl", "^gspc", date(2026, 9, 16))
-    assert a == "ticker:RISK_METRICS:V1:AAPL:^GSPC:2026-09-16"
+    assert a == "ticker:RISK_METRICS:V2:AAPL:^GSPC:2026-09-16"
     assert a != rm.build_risk_metrics_cache_key("AAPL", "^IXIC", date(2026, 9, 16))
     assert a != rm.build_risk_metrics_cache_key("AAPL", "^GSPC", date(2026, 9, 17))
     assert rm.TICKER_RISK_METRICS_SHAPE_VERSION.upper() in a

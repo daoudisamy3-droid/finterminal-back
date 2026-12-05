@@ -366,6 +366,21 @@ def last_closed_session_date(
     return now_local.date() - timedelta(days=1)
 
 
+async def load_quote_metadata(yfinance: Any, symbol: str) -> dict[str, Any]:
+    """Devise et fuseau de la place. Jamais bloquant : `{}` si la source tombe.
+
+    Ce sont deux métadonnées **stables** — une action ne change ni de devise
+    ni de fuseau — d'où la lecture depuis `get_info`, caché 7 jours. Ce qui
+    doit être frais, c'est l'heure courante, pas la place.
+    """
+    try:
+        info = await yfinance.get_info(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("risk : métadonnées %s indisponibles (%s)", symbol, e)
+        return {}
+    return info if isinstance(info, dict) else {}
+
+
 def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
     """Empreinte stable de la composition du portefeuille (ticker/devise/qté).
 
@@ -409,6 +424,8 @@ def missed_sessions(
 def session_check_block(
     session: date,
     lines: Sequence[tuple[str, str, date | None, str | None]],
+    *,
+    full_ttl_key: str = "risk",
 ) -> dict[str, Any]:
     """Les lignes arrêtées avant la séance de la clé alors que leur place a coté.
 
@@ -453,7 +470,7 @@ def session_check_block(
         "lines_not_checked": unchecked,
         # `null` et non `true` quand une ligne n'a pas pu être jugée.
         "complete": False if behind else (None if unchecked else True),
-        "cache_ttl_seconds": CACHE_TTL["risk_open" if behind else "risk"],
+        "cache_ttl_seconds": CACHE_TTL["risk_open" if behind else full_ttl_key],
     }
 
 
@@ -1880,18 +1897,8 @@ class RiskService:
         return payload
 
     async def _load_quote_metadata(self, symbol: str) -> dict[str, Any]:
-        """Devise et fuseau de la place. Jamais bloquant : `{}` si la source tombe.
-
-        Ce sont deux métadonnées **stables** — une action ne change ni de devise
-        ni de fuseau — d'où la lecture depuis `get_info`, caché 7 jours. Ce qui
-        doit être frais, c'est l'heure courante, pas la place.
-        """
-        try:
-            info = await self.yfinance.get_info(symbol)
-        except Exception as e:  # noqa: BLE001
-            logger.warning("risk : métadonnées %s indisponibles (%s)", symbol, e)
-            return {}
-        return info if isinstance(info, dict) else {}
+        """`load_quote_metadata` sur la source de ce service."""
+        return await load_quote_metadata(self.yfinance, symbol)
 
     def _series(
         self,

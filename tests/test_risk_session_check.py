@@ -12,11 +12,12 @@ dix minutes et la nomme ; un férié de la place n'est pas un retard.
 from __future__ import annotations
 
 import asyncio
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any
 
 from app.config import CACHE_TTL
 from app.services import risk as risk_mod
+from app.services.portfolio_stress import STRESS_SHAPE_VERSION, PortfolioStressService
 from app.services.risk import RiskService, missed_sessions, session_check_block
 from tests.test_risk import _closes, _rates, _rows
 
@@ -178,3 +179,66 @@ def test_compute_names_the_late_lines_and_lives_ten_minutes(monkeypatch):
 
 def test_the_shape_version_moved_with_the_block():
     assert int(risk_mod.PORTFOLIO_SHAPE_VERSION.removeprefix("v")) >= 12
+
+
+# --- Le stress historique (D90-2) ---------------------------------------------------
+
+
+class _StressYf(_Yf):
+    async def get_history(
+        self, symbol: str, period: str, interval: str, *, auto_adjust: bool = True
+    ) -> list[dict]:
+        # La référence ne date que des épisodes passés : elle n'est pas jugée.
+        return await super().get_history("EOG" if symbol == "^GSPC" else symbol, period, interval)
+
+
+class _StressEcb:
+    async def get_eurusd_reference_rates(self, start: date, end: date) -> dict[str, float]:
+        return _rates()
+
+
+def _stress(day: date, yfinance=None) -> tuple[dict, list[int]]:
+    cache = _RecordingCache()
+    service = PortfolioStressService(cache=cache, yfinance=yfinance or _StressYf(), ecb=_StressEcb())
+    # 23:00 UTC : après 16:00 New York, la clé porte `day`.
+    clock = datetime(day.year, day.month, day.day, 23, 0, tzinfo=timezone.utc)
+    return asyncio.run(service.compute(POSITIONS, now=clock)), cache.ttls
+
+
+def test_stress_names_the_late_lines_and_lives_ten_minutes():
+    payload, ttls = _stress(date(2026, 8, 20))
+    check = payload["session_check"]
+    assert [row["ticker"] for row in check["lines_behind"]] == ["EOG", "AIXA"]
+    assert check["cache_ttl_seconds"] == CACHE_TTL["risk_open"]
+    assert ttls == [CACHE_TTL["risk_open"]]
+    # Chaque ligne garde la séance qui l'a réellement valorisée.
+    assert payload["as_of"] == "2026-08-20"
+    assert payload["weights"]["per_line_sessions"] == {"EOG": "2026-08-19", "AIXA": "2026-08-18"}
+
+
+def test_stress_keeps_a_complete_session_for_its_own_duration(monkeypatch):
+    class _OnTime(_StressYf):
+        async def get_history(self, symbol, period, interval, *, auto_adjust=True):
+            return await super().get_history("EOG", period, interval)
+
+    monkeypatch.setitem(CACHE_TTL, "portfolio_stress", 1234)
+    payload, ttls = _stress(LAST, _OnTime())
+    assert payload["session_check"]["complete"] is True
+    assert payload["session_check"]["cache_ttl_seconds"] == 1234
+    assert ttls == [1234]
+
+
+def test_stress_without_a_timezone_says_so_instead_of_claiming_complete():
+    class _NoInfo(_StressYf):
+        async def get_info(self, symbol):
+            raise RuntimeError("source muette")
+
+    payload, ttls = _stress(date(2026, 8, 20), _NoInfo())
+    check = payload["session_check"]
+    assert {row["reason"] for row in check["lines_not_checked"]} == {"timezone_unavailable"}
+    assert check["complete"] is None
+    assert ttls == [CACHE_TTL["portfolio_stress"]]
+
+
+def test_the_stress_shape_version_moved_with_the_block():
+    assert int(STRESS_SHAPE_VERSION.removeprefix("v")) >= 3

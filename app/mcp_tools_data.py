@@ -502,6 +502,13 @@ def register(server: FastMCP) -> None:
         que de le rendre amputé. L'écart entre les deux blocs n'est pas une
         erreur : c'est le change.
 
+        LES POIDS PEUVENT DATER DE LA VEILLE SUR UNE LIGNE :
+        `session_check.lines_behind` nomme celles dont la place a coté sans que
+        la source serve encore leur clôture (mesuré le 2026-12-05, `AIXA.DE`
+        au 03/12 sous la séance du 04/12). Même règle que `portfolio_risk` : le
+        payload vit alors 600 s au lieu de 7 jours. Les épisodes, passés, n'en
+        dépendent pas.
+
         AUCUNE DATE D'ÉPISODE N'EST ÉCRITE EN DUR. Seule la fenêtre calendaire
         de recherche est une constante ; le pic et le creux sont MESURÉS sur
         les clôtures quotidiennes de `^GSPC`, dont le nom et le drawdown de

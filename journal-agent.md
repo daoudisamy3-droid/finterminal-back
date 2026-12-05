@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 07:07 UTC — pilote local (Sonnet) : F62 prête (`front#211`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 06:41 puis retiré. Aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#862`** : en conflit, doublon de `#863` (qui portait déjà F61 `LIVRÉ`) : commentée et fermée.
+- **D91-2 relue en production (06:47)** : v5, `as_of` 03/12, séance du 04 exclue (`AIXA`, `AIXA.DE`, indice), TWR 32,04 % contre 17,60 %, écart 14,43 (18,06 en v4).
+- **F62** : `front#211` ouverte, `verifier` vert ; en local `build`, chaque `check:*` et `smoke` à 0. Fixture de la vraie route, variantes simulées et dites telles.
+- **Suite** : après sa fusion, PR back `F62` `LIVRÉ` (`front#211`). Plus aucune ligne `PRÊT` ensuite : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-05 06:50 UTC — pilote local (Opus) : D91-2 prête (`#863`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 06:16 puis retiré. `#862` ouverte (verte, laissée au pilote) ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

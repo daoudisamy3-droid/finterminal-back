@@ -132,6 +132,10 @@ def growth_payload(raw: dict | None) -> dict[str, Any] | None:
     `null` pour `LTG` et quand la source ne le donne pas), puis les quatre
     croissances, **en fraction** (0,1831 = +18,31 %), telles que publiées.
 
+    À côté de `stock_trend`, la base dont il part (`_base_fields`) : sur une
+    perte, le pourcentage publié n'est pas une croissance (D100, `NAVN` `0y`
+    +7 812 % sur −0,0034 $).
+
     Rien n'est ancré ni recalculé :
 
     - les trimestres ne sont pas datés au jour — leur ancrage n'est pas mesuré ;
@@ -160,6 +164,7 @@ def growth_payload(raw: dict | None) -> dict[str, Any] | None:
         }
         for source_key, key in _GROWTH_COLUMNS:
             row[key] = _fraction(values.get(source_key))
+        row.update(_base_fields(raw.get("eps_bases"), label))
         periods.append(row)
     comparisons = [
         key.removesuffix("_trend")
@@ -170,6 +175,31 @@ def growth_payload(raw: dict | None) -> dict[str, Any] | None:
         "periods": periods,
         "index_symbol": raw.get("index_symbol"),
         "comparisons_available": comparisons,
+    }
+
+
+def _base_fields(bases: Any, label: str) -> dict[str, Any]:
+    """Base, prévision et devise du BPA d'une période, telles que publiées.
+
+    Aucun seuil sur une base « petite » : seul le signe est dit. Base non lue :
+    `base_not_positive` reste `None`, jamais `False`.
+    """
+    line = bases.get(label) if isinstance(bases, dict) else None
+    base = _fraction((line or {}).get("base"))
+    if not isinstance(bases, dict):
+        reason = "eps_table_unreadable"
+    elif not line:
+        reason = "period_without_eps_line"
+    elif base is None:
+        reason = "base_not_published"
+    else:
+        reason = None
+    return {
+        "stock_base_eps": base,
+        "stock_estimate_eps": _fraction((line or {}).get("estimate")),
+        "eps_currency": (line or {}).get("currency"),
+        "base_not_positive": None if base is None else base <= 0,
+        "base_unavailable_reason": reason,
     }
 
 

@@ -1,0 +1,60 @@
+{
+ "_meta": {
+  "symbol": "ARDX",
+  "captured_at": "2026-12-05T16:17:41+00:00",
+  "how": "YFinanceService.get_growth_estimates('ARDX'), cache no-op"
+ },
+ "payload": {
+  "periods": {
+   "0q": {
+    "stockTrend": 0.0,
+    "indexTrend": 0.3051
+   },
+   "+1q": {
+    "stockTrend": 0.7,
+    "indexTrend": 0.2738
+   },
+   "0y": {
+    "stockTrend": 0.18,
+    "indexTrend": 0.3369
+   },
+   "+1y": {
+    "stockTrend": 1.8886,
+    "indexTrend": 0.1683
+   },
+   "LTG": {
+    "stockTrend": null,
+    "indexTrend": 0.122
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-12-31",
+   "+1q": "2027-03-31",
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  },
+  "index_symbol": "SP5",
+  "eps_bases": {
+   "0q": {
+    "base": 0.0,
+    "estimate": 0.01082,
+    "currency": "USD"
+   },
+   "+1q": {
+    "base": -0.15,
+    "estimate": -0.045,
+    "currency": "USD"
+   },
+   "0y": {
+    "base": -0.26,
+    "estimate": -0.21319,
+    "currency": "USD"
+   },
+   "+1y": {
+    "base": -0.21319,
+    "estimate": 0.18944,
+    "currency": "USD"
+   }
+  }
+ }
+}

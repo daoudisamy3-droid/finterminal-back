@@ -55,8 +55,15 @@ def read(service: YFinanceService, symbol: str) -> dict:
         earnings = _frame_by_period(ticker.earnings_estimate)
     finally:
         service.session.request = original
+    # Releve ajoute apres C2, sans seuil : la devise n'est pas une colonne du
+    # tableau, elle ne se lit que dans le brut `earningsEstimate`.
+    currencies = {
+        item["period"]: (item.get("earningsEstimate") or {}).get("earningsCurrency")
+        for item in ticker._analysis._earnings_trend or []  # noqa: SLF001
+        if item.get("period")
+    }
     return {"symbol": symbol, "growth": growth, "earnings": earnings,
-            "added_requests": len(calls)}
+            "currencies": currencies, "added_requests": len(calls)}
 
 
 async def fetch() -> int:
@@ -101,7 +108,7 @@ def judge() -> int:
             published += 1
             row = line["earnings"].get(period) or {}
             base, avg = row.get("yearAgoEps"), row.get("avg")
-            currencies.add(row.get("currency"))
+            currencies.add((line.get("currencies") or {}).get(period))
             tag = f"{line['symbol']} {period}"
             if base is None:
                 unread.append(tag)

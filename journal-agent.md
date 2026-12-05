@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 06:16 UTC — pilote local (Sonnet) : F61 notée livrée (`#862`), D91-2 renvoyée à Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 06:13 puis retiré. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`front#210`** : fusionnée à 06:09:17 ; page en ligne non recontrôlée par ce réveil.
+- **`#862`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **D91-2** : non commencée. Choix de méthode (cotation officielle dans la série du TWR, ou dernière séance commune, des lignes du portefeuille étant reportées au 04) : escalade Opus.
+- **Suite** : D91-2 en Opus, après fusion de `#862` (sinon partir de sa branche `file/f61-livree`).
+
 ## 2026-12-05 06:09 UTC — pilote local (Sonnet) : F61 prête (`front#210`)
 
 - **Entrée** : pas de `PAUSE` ; verrou de 04:18 périmé (92 min, dernier fichier écrit à 04:39, `smoke` tué en route), reposé à 05:51 puis retiré. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

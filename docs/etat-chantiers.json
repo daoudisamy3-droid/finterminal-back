@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T13:40:00Z",
-      "reveil_precedent": "La phrase sous le multiple vide des titres suivis est livrée (F69) ; deux manques trouvés sur la fiche résumé et ajoutés à la file",
-      "reveil_prochain": "La part détenue par les dirigeants sur les actions américaines (D97)",
+      "mis_a_jour": "2026-12-05T14:50:00Z",
+      "reveil_precedent": "Le libellé « Détenu par les initiés » est en ligne (F71) ; l'origine des deux parts d'actionnaires est corrigée sur la fiche résumé (D98)",
+      "reveil_prochain": "La phrase sous la volatilité vide d'Aixtron (F70)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 411 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 412 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 439 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -563,9 +563,10 @@
     { "ref": "D95", "type": "dette", "titre": "Fiche résumé : le multiple vide d'une société en perte dit à tort que la source ne le donne pas", "etat": "LIVRÉ", "pr": "#872", "note": "La fiche résumé sait maintenant dire qu'une société est en perte quand ce multiple est vide. La phrase à l'écran vient au chantier suivant." },
     { "ref": "D96", "type": "dette", "titre": "Titres suivis : même explication manquante sur le multiple vide", "etat": "LIVRÉ", "pr": "#874", "note": "La liste des titres suivis sait maintenant dire qu'une société est en perte. La phrase à l'écran vient au chantier suivant." },
     { "ref": "D97", "type": "dette", "titre": "Fiche résumé : la part détenue par les dirigeants est vide sur les actions américaines", "etat": "LIVRÉ", "pr": "#876", "note": "La fiche résumé montre la part détenue par les initiés sur les actions américaines. Elle compte aussi les gros actionnaires : le libellé de l'écran se corrige au chantier suivant." },
+    { "ref": "D98", "type": "dette", "titre": "Fiche résumé : la mauvaise origine affichée pour deux chiffres d'actionnaires", "etat": "LIVRÉ", "pr": "", "note": "Sur les actions américaines, la fiche attribuait à l'autorité boursière américaine deux parts qui viennent de Yahoo. L'origine affichée est maintenant la bonne." },
     { "ref": "F68", "type": "lot", "titre": "Front : la phrase sous le multiple vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#217", "note": "Sous la case vide de la fiche résumé, l'écran dit que la société est en perte." },
     { "ref": "F69", "type": "lot", "titre": "Front : la phrase sous le multiple vide des titres suivis", "etat": "LIVRÉ", "pr": "front#218", "note": "Sous la case vide des titres suivis, l'écran dit que la société est en perte." },
-    { "ref": "F71", "type": "lot", "titre": "Front : « Détenu par les initiés » au lieu de « dirigeants »", "etat": "PRÊT", "pr": "", "note": "Sur Occidental, le chiffre compte surtout Berkshire : l'écran doit le dire au lieu de parler des dirigeants." },
+    { "ref": "F71", "type": "lot", "titre": "Front : « Détenu par les initiés » au lieu de « dirigeants »", "etat": "LIVRÉ", "pr": "front#219", "note": "Sur Occidental, le chiffre compte surtout Berkshire : l'écran doit le dire au lieu de parler des dirigeants." },
     { "ref": "F70", "type": "lot", "titre": "Front : une phrase sous la volatilité vide d'Aixtron", "etat": "PRÊT", "pr": "", "note": "La fiche résumé d'Aixtron affiche un code technique à la place d'une explication." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
@@ -576,6 +577,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 14:50", "etape": "F71 livré, D98 : origine des parts d'actionnaires", "resultat": "La fiche résumé parle désormais des initiés. Sur les actions américaines, elle donnait la mauvaise origine pour deux parts : corrigé.", "suite": "F70 : la phrase sous la volatilité vide d'Aixtron." },
     { "date": "2026-12-05 13:40", "etape": "F69 notée livrée, D97 et F70 ajoutées", "resultat": "La file était vide. Deux manques relevés sur la fiche résumé : part des dirigeants vide sur les actions américaines, code technique sous la volatilité d'Aixtron.", "suite": "D97 : mesurer puis servir la part des dirigeants." },
     { "date": "2026-12-05 12:55", "etape": "D96 : multiple vide dans les titres suivis", "resultat": "Sur 21 sociétés relevées, les 6 cases vides correspondaient toutes à une perte par action ; la raison est maintenant fournie.", "suite": "F69 : la phrase à l'écran." },
     { "date": "2026-12-05 12:00", "etape": "D95 : multiple vide d'une société en perte", "resultat": "Sur 22 sociétés relevées, les 6 cases vides correspondaient toutes à une société en perte ; la raison est maintenant fournie.", "suite": "F68 : la phrase à l'écran." },

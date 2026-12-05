@@ -1,0 +1,27 @@
+{
+  "read_on": "2026-12-05",
+  "read_by": "MCP FinTerminal (ticker_tear_sheet v5, ticker_holders), champs recopiés des réponses en ligne",
+  "titles": {
+    "EOG": {
+      "holders_envelope_source": "sec_bulk",
+      "fields": {
+        "institutions_pct": {"holders_field": "institutional_ownership_pct", "value": 97.296, "sheet_source": "sec_bulk", "holders_field_source": "yfinance"},
+        "insiders_pct": {"holders_field": "insiders_ownership_pct", "value": 0.28500000000000003, "sheet_source": "sec_bulk", "holders_field_source": "yfinance"}
+      }
+    },
+    "TTAN": {
+      "holders_envelope_source": "sec_bulk",
+      "fields": {
+        "institutions_pct": {"holders_field": "institutional_ownership_pct", "value": 105.179, "sheet_source": "sec_bulk", "holders_field_source": "yfinance"},
+        "insiders_pct": {"holders_field": "insiders_ownership_pct", "value": 7.439, "sheet_source": "sec_bulk", "holders_field_source": "yfinance"}
+      }
+    },
+    "AIXA.DE": {
+      "holders_envelope_source": "yfinance",
+      "fields": {
+        "institutions_pct": {"holders_field": "institutional_ownership_pct", "value": 62.273999999999994, "sheet_source": "yfinance", "holders_field_source": "yfinance"},
+        "insiders_pct": {"holders_field": "insiders_ownership_pct", "value": 1.598, "sheet_source": "yfinance", "holders_field_source": "yfinance"}
+      }
+    }
+  }
+}

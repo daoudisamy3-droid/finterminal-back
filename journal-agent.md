@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 21:10 UTC — pilote local (Opus) : F77 notée `LIVRÉ` (`#888`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 20:59. `front#226` fusionnée à 20:54 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` et `front#206` inchangées.
+- **`#888`** : F77 `LIVRÉ` (`front#226`) dans la file et l'état, compteurs redérivés (lots 419/445), `--check` vert. Laissée au pilote.
+- **Pas encore vérifié** : `markets_ipo_calendar` à 21:05 sert encore `cached: true` (`data: []`, notice D104 bien déployée) : à relire plus tard ; D99 sur `MPWR` après 22:00 UTC ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : D105 (clôture quotidienne des paires de change), seule ligne `PRÊT`.
+
 ## 2026-12-05 20:55 UTC — pilote local (Sonnet) : F77 prête (`front#226`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 20:29. `#887` fusionnée à 20:27 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D104 → F77.

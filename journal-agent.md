@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 19:12 UTC — pilote local (Sonnet) : F75 notée livrée, D103 et D104 ajoutées (`#885`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 19:06. `front#224` fusionnée à 19:02 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT`.
+- **`#885`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **D103** (MCP, samedi ~19:10) : cinq paires de devises datées du 05/12 ; `EUR/JPY` 173,25 contre 174,04 au croisement ; `EUR/JPY`, `AUD/USD`, `NZD/USD` en font leur plus bas d'un an.
+- **D104** : `markets_ipo_calendar` vide au nom de Finnhub ; cause non mesurée.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : D103 (Phase 0 d'abord).
+
 ## 2026-12-05 19:02 UTC — pilote local (Sonnet) : F75 prête (`front#224`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 18:33. `#884` fusionnée à 18:31 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D102 → F75.

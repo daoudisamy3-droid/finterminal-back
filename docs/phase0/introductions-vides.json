@@ -1,0 +1,26 @@
+{
+ "source": "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/form.idx",
+ "lu_le": "2026-12-05",
+ "semaine": [
+  "2026-11-30",
+  "2026-12-04"
+ ],
+ "controle_8k": 993,
+ "424B4_de_la_semaine": 7,
+ "temoins": [
+  {
+   "nom": "Research Alliance Corp V",
+   "cik": "2137779",
+   "424B4": "2026-12-02",
+   "8-A12B": "2026-12-01",
+   "depot": "edgar/data/2137779/0001193125-26-485374.txt"
+  },
+  {
+   "nom": "Guerrilla RF, Inc.",
+   "cik": "1832487",
+   "424B4": "2026-12-04",
+   "8-A12B": "2026-11-17",
+   "depot": "edgar/data/1832487/0001437749-26-038931.txt"
+  }
+ ]
+}

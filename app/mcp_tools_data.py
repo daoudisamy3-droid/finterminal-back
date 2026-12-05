@@ -2115,7 +2115,13 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def markets_ipo_calendar() -> dict[str, Any]:
-        """Introductions en bourse des 30 prochains jours (Finnhub)."""
+        """Introductions en bourse des 30 prochains jours (Finnhub).
+
+        `data: []` sous `source: "finnhub"` : Finnhub n'en liste aucune, ce
+        n'est PAS la preuve qu'aucune n'est prévue. `source: "none"` : rien de
+        lisible, `unavailable_reason` (`client_missing`, `source_unavailable`,
+        `unexpected_shape` avec les clés reçues).
+        """
         return await relay_get("/api/v1/markets/ipo-calendar")
 
     @server.tool()

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 15:15 UTC — pilote local (Sonnet) : F70 prête (`front#220`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 14:51. `#877` fusionnée à 14:49 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D98 → F70.
+- **D98 au MCP après déploiement** : `ticker_tear_sheet("EOG")` donne `yfinance` pour `institutions_pct` et `insiders_pct` (à 14:49, avant la fin du déploiement : encore `sec_bulk`).
+- **F70** : `front#220`, phrase sous la volatilité vide d'`AIXA.DE` (`degenerate_fit`) ; `check:tear-sheet` 99/101 avant, 101/101 après ; `build`, les `check:*` et `smoke` à 0 (112 sur 112). Fixture par la vraie route. Laissée au pilote.
+- **Vu au `/health`, non repris** : `discovery_metrics_insiders` à 78 jours (service `cron-insiders` de D57 à créer) ; passage `exclusions` du 05/12 à 04:03 en code 1, liste servie datée du jour ; `universe` périmé (125 j, tranches retirées).
+- **Suite** : après fusion de `front#220`, PR back `F70` `LIVRÉ` ; plus aucune ligne `PRÊT` ensuite : compléter la file depuis `docs/arborescence-sources.md`.
+
 ## 2026-12-05 14:50 UTC — pilote local (Sonnet) : D98 prête (`#877`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 14:36. `front#219` fusionnée à 14:32 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F71 → ligne back D98.

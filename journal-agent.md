@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 21:48 UTC — pilote local (Sonnet) : F78 prête (`front#227`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 21:24. `#889` fusionnée à 21:22 ; `#888` fermée en doublon (`#889`, partie de sa branche, portait déjà F77 `LIVRÉ`) ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D105 → F78.
+- **D105 vu au MCP après déploiement** : `closes_basis` sur 10 paires sur 10, EUR/USD sur un mois −3,58 % (−3,37 % à 21:23, avant le nouveau code), AUD/USD −6,03 %.
+- **`front#227`** : la page Devises dit sur quelle clôture reposent performances et plage d'un an ; repli en avertissement. Fixture de la vraie route. Build, `check:*`, smoke : 112 sorties à 0 ; CI `verifier` verte. Laissée au pilote.
+- **Pas encore vérifié** : `markets_ipo_calendar` non relu à ce réveil ; D99 sur `MPWR` ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : après fusion de `front#227`, PR back `F78` `LIVRÉ` (`front#227`) avec la relecture MCP de D105 ; puis D106.
+
 ## 2026-12-05 21:35 UTC — pilote local (Opus) : D105 ouverte (`#889`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 21:03. `#888` (F77) verte, `clean`, laissée au pilote ; aucun ticket `arbitrage`. Alternance : F77 → D105, seule ligne `PRÊT`.

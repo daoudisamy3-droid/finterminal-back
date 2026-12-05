@@ -1,0 +1,951 @@
+{
+ "edgartools": "5.49.0",
+ "cache": "disabled",
+ "passes": 3,
+ "documents": [
+  {
+   "symbol": "EOG",
+   "cik": 821189,
+   "form": "10-Q",
+   "filing_date": "2026-11-05",
+   "accession_number": "0000821189-26-000227",
+   "reference_chars": 59166
+  },
+  {
+   "symbol": "EOG",
+   "cik": 821189,
+   "form": "10-Q",
+   "filing_date": "2026-08-04",
+   "accession_number": "0000821189-26-000149",
+   "reference_chars": 59483
+  },
+  {
+   "symbol": "EOG",
+   "cik": 821189,
+   "form": "10-Q",
+   "filing_date": "2026-05-05",
+   "accession_number": "0000821189-26-000104",
+   "reference_chars": 46269
+  },
+  {
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "form": "10-Q",
+   "filing_date": "2026-11-05",
+   "accession_number": "0001193125-26-449827",
+   "reference_chars": 57883
+  },
+  {
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "form": "10-Q",
+   "filing_date": "2026-08-04",
+   "accession_number": "0001193125-26-332843",
+   "reference_chars": 56593
+  },
+  {
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "form": "10-Q",
+   "filing_date": "2026-05-05",
+   "accession_number": "0001193125-26-206453",
+   "reference_chars": 45843
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826,
+   "form": "10-Q",
+   "filing_date": "2026-09-08",
+   "accession_number": "0001638826-26-000094",
+   "reference_chars": null
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826,
+   "form": "10-Q",
+   "filing_date": "2026-06-05",
+   "accession_number": "0001638826-26-000047",
+   "reference_chars": null
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826,
+   "form": "10-K",
+   "filing_date": "2026-03-25",
+   "accession_number": "0001638826-26-000028",
+   "reference_chars": 64429
+  },
+  {
+   "symbol": "RS",
+   "cik": 861884,
+   "form": "10-Q",
+   "filing_date": "2026-10-27",
+   "accession_number": "0001104659-26-119157",
+   "reference_chars": 31011
+  },
+  {
+   "symbol": "RS",
+   "cik": 861884,
+   "form": "10-Q",
+   "filing_date": "2026-07-28",
+   "accession_number": "0001104659-26-087528",
+   "reference_chars": 29992
+  },
+  {
+   "symbol": "RS",
+   "cik": 861884,
+   "form": "10-Q",
+   "filing_date": "2026-04-29",
+   "accession_number": "0001104659-26-051524",
+   "reference_chars": 25941
+  },
+  {
+   "symbol": "MPWR",
+   "cik": 1280452,
+   "form": "10-Q",
+   "filing_date": "2026-11-03",
+   "accession_number": "0001628280-26-069440",
+   "reference_chars": 26975
+  },
+  {
+   "symbol": "MPWR",
+   "cik": 1280452,
+   "form": "10-Q",
+   "filing_date": "2026-08-05",
+   "accession_number": "0001628280-26-053275",
+   "reference_chars": 27331
+  },
+  {
+   "symbol": "MPWR",
+   "cik": 1280452,
+   "form": "10-Q",
+   "filing_date": "2026-05-04",
+   "accession_number": "0001437749-26-014647",
+   "reference_chars": null
+  },
+  {
+   "symbol": "KEX",
+   "cik": 56047,
+   "form": "10-Q",
+   "filing_date": "2026-11-06",
+   "accession_number": "0001193125-26-451723",
+   "reference_chars": 68340
+  },
+  {
+   "symbol": "KEX",
+   "cik": 56047,
+   "form": "10-Q",
+   "filing_date": "2026-08-05",
+   "accession_number": "0001193125-26-334946",
+   "reference_chars": 65719
+  },
+  {
+   "symbol": "KEX",
+   "cik": 56047,
+   "form": "10-Q",
+   "filing_date": "2026-05-08",
+   "accession_number": "0001193125-26-214839",
+   "reference_chars": 56980
+  },
+  {
+   "symbol": "ARDX",
+   "cik": 1437402,
+   "form": "10-Q",
+   "filing_date": "2026-11-03",
+   "accession_number": "0001437402-26-000059",
+   "reference_chars": 24437
+  },
+  {
+   "symbol": "ARDX",
+   "cik": 1437402,
+   "form": "10-Q",
+   "filing_date": "2026-08-06",
+   "accession_number": "0001437402-26-000044",
+   "reference_chars": 23776
+  },
+  {
+   "symbol": "ARDX",
+   "cik": 1437402,
+   "form": "10-Q",
+   "filing_date": "2026-04-30",
+   "accession_number": "0001437402-26-000022",
+   "reference_chars": 20670
+  }
+ ],
+ "reads": [
+  {
+   "origin": "txt",
+   "html_chars": 1523383,
+   "outcome": "text",
+   "chars": 59166,
+   "served_origin": "txt",
+   "seconds": 8.5,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0000821189-26-000227",
+   "read_at": "2026-12-05T08:09:05Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1503384,
+   "outcome": "text",
+   "chars": 59483,
+   "served_origin": "txt",
+   "seconds": 2.7,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0000821189-26-000149",
+   "read_at": "2026-12-05T08:09:08Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1108127,
+   "outcome": "text",
+   "chars": 46269,
+   "served_origin": "txt",
+   "seconds": 1.7,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0000821189-26-000104",
+   "read_at": "2026-12-05T08:09:09Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3159327,
+   "outcome": "text",
+   "chars": 57883,
+   "served_origin": "txt",
+   "seconds": 2.0,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-449827",
+   "read_at": "2026-12-05T08:09:11Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2775548,
+   "outcome": "text",
+   "chars": 56593,
+   "served_origin": "txt",
+   "seconds": 2.7,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-332843",
+   "read_at": "2026-12-05T08:09:14Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2049014,
+   "outcome": "text",
+   "chars": 45843,
+   "served_origin": "txt",
+   "seconds": 6.7,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-206453",
+   "read_at": "2026-12-05T08:09:21Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 4168831,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 3.8,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000094). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 1,
+   "accession_number": "0001638826-26-000094",
+   "read_at": "2026-12-05T08:09:25Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2998416,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 5.1,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000047). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 1,
+   "accession_number": "0001638826-26-000047",
+   "read_at": "2026-12-05T08:09:30Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 5326157,
+   "outcome": "text",
+   "chars": 64429,
+   "served_origin": "txt",
+   "seconds": 3.5,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001638826-26-000028",
+   "read_at": "2026-12-05T08:09:33Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1464837,
+   "outcome": "text",
+   "chars": 31011,
+   "served_origin": "txt",
+   "seconds": 3.9,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001104659-26-119157",
+   "read_at": "2026-12-05T08:09:37Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1409357,
+   "outcome": "text",
+   "chars": 29992,
+   "served_origin": "txt",
+   "seconds": 5.4,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001104659-26-087528",
+   "read_at": "2026-12-05T08:09:43Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1062126,
+   "outcome": "text",
+   "chars": 25941,
+   "served_origin": "txt",
+   "seconds": 3.4,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001104659-26-051524",
+   "read_at": "2026-12-05T08:09:46Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1029504,
+   "outcome": "text",
+   "chars": 26975,
+   "served_origin": "txt",
+   "seconds": 4.8,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001628280-26-069440",
+   "read_at": "2026-12-05T08:09:51Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1016775,
+   "outcome": "text",
+   "chars": 27331,
+   "served_origin": "txt",
+   "seconds": 2.2,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001628280-26-053275",
+   "read_at": "2026-12-05T08:09:53Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 907215,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 3.5,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001437749-26-014647). New parser sections available: ['part_ii_item_1a', 'part_i_item_3', 'part_i_item_4', 'part_ii_item_2', 'part_ii_"
+   ],
+   "pass": 1,
+   "accession_number": "0001437749-26-014647",
+   "read_at": "2026-12-05T08:09:56Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3521759,
+   "outcome": "text",
+   "chars": 68340,
+   "served_origin": "txt",
+   "seconds": 3.5,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-451723",
+   "read_at": "2026-12-05T08:10:00Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3386915,
+   "outcome": "text",
+   "chars": 65719,
+   "served_origin": "txt",
+   "seconds": 3.6,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-334946",
+   "read_at": "2026-12-05T08:10:03Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2288339,
+   "outcome": "text",
+   "chars": 56980,
+   "served_origin": "txt",
+   "seconds": 4.4,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001193125-26-214839",
+   "read_at": "2026-12-05T08:10:08Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1777427,
+   "outcome": "text",
+   "chars": 24437,
+   "served_origin": "txt",
+   "seconds": 2.9,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001437402-26-000059",
+   "read_at": "2026-12-05T08:10:11Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1780057,
+   "outcome": "text",
+   "chars": 23776,
+   "served_origin": "txt",
+   "seconds": 3.6,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001437402-26-000044",
+   "read_at": "2026-12-05T08:10:14Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1474245,
+   "outcome": "text",
+   "chars": 20670,
+   "served_origin": "txt",
+   "seconds": 2.7,
+   "edgar_warnings": [],
+   "pass": 1,
+   "accession_number": "0001437402-26-000022",
+   "read_at": "2026-12-05T08:10:17Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1523383,
+   "outcome": "text",
+   "chars": 59166,
+   "served_origin": "txt",
+   "seconds": 1.4,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0000821189-26-000227",
+   "read_at": "2026-12-05T08:10:18Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1503384,
+   "outcome": "text",
+   "chars": 59483,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0000821189-26-000149",
+   "read_at": "2026-12-05T08:10:20Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1108127,
+   "outcome": "text",
+   "chars": 46269,
+   "served_origin": "txt",
+   "seconds": 1.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0000821189-26-000104",
+   "read_at": "2026-12-05T08:10:21Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3159327,
+   "outcome": "text",
+   "chars": 57883,
+   "served_origin": "txt",
+   "seconds": 2.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-449827",
+   "read_at": "2026-12-05T08:10:23Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2775548,
+   "outcome": "text",
+   "chars": 56593,
+   "served_origin": "txt",
+   "seconds": 1.7,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-332843",
+   "read_at": "2026-12-05T08:10:24Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2049014,
+   "outcome": "text",
+   "chars": 45843,
+   "served_origin": "txt",
+   "seconds": 1.3,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-206453",
+   "read_at": "2026-12-05T08:10:26Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 4168831,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 3.7,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000094). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 2,
+   "accession_number": "0001638826-26-000094",
+   "read_at": "2026-12-05T08:10:29Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2998416,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 2.7,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000047). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 2,
+   "accession_number": "0001638826-26-000047",
+   "read_at": "2026-12-05T08:10:32Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 5326157,
+   "outcome": "text",
+   "chars": 64429,
+   "served_origin": "txt",
+   "seconds": 3.2,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001638826-26-000028",
+   "read_at": "2026-12-05T08:10:35Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1464837,
+   "outcome": "text",
+   "chars": 31011,
+   "served_origin": "txt",
+   "seconds": 1.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001104659-26-119157",
+   "read_at": "2026-12-05T08:10:36Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1409357,
+   "outcome": "text",
+   "chars": 29992,
+   "served_origin": "txt",
+   "seconds": 1.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001104659-26-087528",
+   "read_at": "2026-12-05T08:10:37Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1062126,
+   "outcome": "text",
+   "chars": 25941,
+   "served_origin": "txt",
+   "seconds": 0.8,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001104659-26-051524",
+   "read_at": "2026-12-05T08:10:38Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1029504,
+   "outcome": "text",
+   "chars": 26975,
+   "served_origin": "txt",
+   "seconds": 0.9,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001628280-26-069440",
+   "read_at": "2026-12-05T08:10:39Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1016775,
+   "outcome": "text",
+   "chars": 27331,
+   "served_origin": "txt",
+   "seconds": 0.9,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001628280-26-053275",
+   "read_at": "2026-12-05T08:10:40Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 907215,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 1.4,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001437749-26-014647). New parser sections available: ['part_ii_item_1a', 'part_i_item_3', 'part_i_item_4', 'part_ii_item_2', 'part_ii_"
+   ],
+   "pass": 2,
+   "accession_number": "0001437749-26-014647",
+   "read_at": "2026-12-05T08:10:41Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3521759,
+   "outcome": "text",
+   "chars": 68340,
+   "served_origin": "txt",
+   "seconds": 2.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-451723",
+   "read_at": "2026-12-05T08:10:43Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3386915,
+   "outcome": "text",
+   "chars": 65719,
+   "served_origin": "txt",
+   "seconds": 2.0,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-334946",
+   "read_at": "2026-12-05T08:10:45Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2288339,
+   "outcome": "text",
+   "chars": 56980,
+   "served_origin": "txt",
+   "seconds": 1.4,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001193125-26-214839",
+   "read_at": "2026-12-05T08:10:47Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1777427,
+   "outcome": "text",
+   "chars": 24437,
+   "served_origin": "txt",
+   "seconds": 1.3,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001437402-26-000059",
+   "read_at": "2026-12-05T08:10:48Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1780057,
+   "outcome": "text",
+   "chars": 23776,
+   "served_origin": "txt",
+   "seconds": 1.5,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001437402-26-000044",
+   "read_at": "2026-12-05T08:10:49Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1474245,
+   "outcome": "text",
+   "chars": 20670,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [],
+   "pass": 2,
+   "accession_number": "0001437402-26-000022",
+   "read_at": "2026-12-05T08:10:51Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1523383,
+   "outcome": "text",
+   "chars": 59166,
+   "served_origin": "txt",
+   "seconds": 1.1,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0000821189-26-000227",
+   "read_at": "2026-12-05T08:10:52Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1503384,
+   "outcome": "text",
+   "chars": 59483,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0000821189-26-000149",
+   "read_at": "2026-12-05T08:10:53Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1108127,
+   "outcome": "text",
+   "chars": 46269,
+   "served_origin": "txt",
+   "seconds": 1.0,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0000821189-26-000104",
+   "read_at": "2026-12-05T08:10:54Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3159327,
+   "outcome": "text",
+   "chars": 57883,
+   "served_origin": "txt",
+   "seconds": 1.5,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-449827",
+   "read_at": "2026-12-05T08:10:55Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2775548,
+   "outcome": "text",
+   "chars": 56593,
+   "served_origin": "txt",
+   "seconds": 1.4,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-332843",
+   "read_at": "2026-12-05T08:10:57Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2049014,
+   "outcome": "text",
+   "chars": 45843,
+   "served_origin": "txt",
+   "seconds": 1.1,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-206453",
+   "read_at": "2026-12-05T08:10:58Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 4168831,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 3.3,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000094). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 3,
+   "accession_number": "0001638826-26-000094",
+   "read_at": "2026-12-05T08:11:01Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2998416,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 2.3,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001638826-26-000047). New parser sections available: ['part_i_item_1', 'part_i_item_1a', 'part_ii_item_1a', 'part_ii_item_2', 'part_ii"
+   ],
+   "pass": 3,
+   "accession_number": "0001638826-26-000047",
+   "read_at": "2026-12-05T08:11:04Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 5326157,
+   "outcome": "text",
+   "chars": 64429,
+   "served_origin": "txt",
+   "seconds": 2.8,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001638826-26-000028",
+   "read_at": "2026-12-05T08:11:06Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1464837,
+   "outcome": "text",
+   "chars": 31011,
+   "served_origin": "txt",
+   "seconds": 0.9,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001104659-26-119157",
+   "read_at": "2026-12-05T08:11:07Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1409357,
+   "outcome": "text",
+   "chars": 29992,
+   "served_origin": "txt",
+   "seconds": 0.9,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001104659-26-087528",
+   "read_at": "2026-12-05T08:11:08Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1062126,
+   "outcome": "text",
+   "chars": 25941,
+   "served_origin": "txt",
+   "seconds": 0.7,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001104659-26-051524",
+   "read_at": "2026-12-05T08:11:09Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1029504,
+   "outcome": "text",
+   "chars": 26975,
+   "served_origin": "txt",
+   "seconds": 0.8,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001628280-26-069440",
+   "read_at": "2026-12-05T08:11:10Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1016775,
+   "outcome": "text",
+   "chars": 27331,
+   "served_origin": "txt",
+   "seconds": 1.0,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001628280-26-053275",
+   "read_at": "2026-12-05T08:11:11Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 907215,
+   "outcome": "none",
+   "chars": null,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [
+    "TenQ falling back to legacy parser for 'Part I, Item 2' (filing: 0001437749-26-014647). New parser sections available: ['part_ii_item_1a', 'part_i_item_3', 'part_i_item_4', 'part_ii_item_2', 'part_ii_"
+   ],
+   "pass": 3,
+   "accession_number": "0001437749-26-014647",
+   "read_at": "2026-12-05T08:11:12Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3521759,
+   "outcome": "text",
+   "chars": 68340,
+   "served_origin": "txt",
+   "seconds": 1.8,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-451723",
+   "read_at": "2026-12-05T08:11:14Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 3386915,
+   "outcome": "text",
+   "chars": 65719,
+   "served_origin": "txt",
+   "seconds": 1.8,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-334946",
+   "read_at": "2026-12-05T08:11:16Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 2288339,
+   "outcome": "text",
+   "chars": 56980,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001193125-26-214839",
+   "read_at": "2026-12-05T08:11:17Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1777427,
+   "outcome": "text",
+   "chars": 24437,
+   "served_origin": "txt",
+   "seconds": 1.4,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001437402-26-000059",
+   "read_at": "2026-12-05T08:11:18Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1780057,
+   "outcome": "text",
+   "chars": 23776,
+   "served_origin": "txt",
+   "seconds": 1.3,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001437402-26-000044",
+   "read_at": "2026-12-05T08:11:19Z"
+  },
+  {
+   "origin": "txt",
+   "html_chars": 1474245,
+   "outcome": "text",
+   "chars": 20670,
+   "served_origin": "txt",
+   "seconds": 1.2,
+   "edgar_warnings": [],
+   "pass": 3,
+   "accession_number": "0001437402-26-000022",
+   "read_at": "2026-12-05T08:11:21Z"
+  }
+ ]
+}

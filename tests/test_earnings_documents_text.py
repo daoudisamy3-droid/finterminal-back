@@ -24,7 +24,7 @@ from fastapi.testclient import TestClient
 from app.exceptions import SourceUnavailableError
 from app.services import earnings_documents as ed
 from app.services import governance
-from app.services.edgar import EDGARService, _fetch_earnings_document_sync
+from app.services.edgar import EDGARService, SubmissionNotServedError, _fetch_earnings_document_sync
 from tests.conftest import FakeCache
 
 PHASE0 = Path(__file__).resolve().parents[1] / "docs" / "phase0"
@@ -235,11 +235,18 @@ class _Obj:
 
 @pytest.fixture
 def fake_edgar(monkeypatch):
-    state: dict[str, Any] = {"obj": None, "filings": [], "raise": None}
+    # `headers` : l'en-tête SGML rendu à chaque `Filing` neuf, dans l'ordre ;
+    # vide = la soumission `.txt` n'est pas venue, edgartools s'est rabattu
+    # sur la page d'index (D92). Par défaut, la soumission est lue.
+    state: dict[str, Any] = {"obj": None, "filings": [], "raise": None, "headers": []}
 
     class Filing:
         def __init__(self, **kwargs):
             state["filings"].append(kwargs)
+
+        def sgml(self):
+            text = state["headers"].pop(0) if state["headers"] else "<SEC-HEADER>"
+            return types.SimpleNamespace(header=types.SimpleNamespace(text=text))
 
         def obj(self):
             if state["raise"] is not None:
@@ -306,6 +313,45 @@ def test_an_edgartools_failure_is_named_a_network_failure_is_raised(fake_edgar):
         fake_edgar["raise"] = exc
         with pytest.raises(type(exc)):
             _fetch_earnings_document_sync("EOG", TENQ, "mdna", "0000821189", _Limiter())
+
+
+def test_d92_a_submission_not_served_is_reread_once_on_a_fresh_filing(fake_edgar):
+    # D92 : la soumission `.txt` refusée, edgartools se rabat sur la page
+    # d'index (en-tête vide) ; la relecture sur un `Filing` neuf la retrouve.
+    fake_edgar["headers"] = ["", "<SEC-HEADER>"]
+    fake_edgar["obj"] = _Obj(sections={"Part I, Item 2": "m" * 3_000})
+    out = _fetch_earnings_document_sync("TMDX", TENQ, "mdna", "0001756262", _Limiter())
+    assert out["text"] == "m" * 3_000
+    assert len(fake_edgar["filings"]) == 2
+
+
+def test_d92_a_submission_still_not_served_is_passing_never_a_cached_reason(fake_edgar):
+    # Deux fois sans soumission : rien n'est découpé (une section « absente »
+    # d'une page non venue se serait cachée 30 jours en `mdna_not_extracted`).
+    fake_edgar["headers"] = ["", ""]
+    fake_edgar["obj"] = _Obj(sections={})
+    with pytest.raises(SubmissionNotServedError):
+        _fetch_earnings_document_sync("TTAN", TENQ, "mdna", "0001638826", _Limiter())
+    assert fake_edgar["obj"].asked == []
+
+
+def test_d92_the_homepage_fallback_of_edgartools_has_an_empty_header():
+    # Le signal que lit la lecture, sur le VRAI edgartools 5.49 (épinglé) :
+    # `Filing.sgml()` se rabat sur `FilingSGML.from_homepage` quand la
+    # soumission `.txt` ne vient pas, et cet objet porte un en-tête vide.
+    from edgar.sgml.sgml_common import FilingSGML
+
+    fallback = FilingSGML.from_homepage(types.SimpleNamespace(attachments=None))
+    assert fallback.header.text == ""
+
+
+def test_d92_a_section_not_cut_on_a_served_submission_stays_mdna_not_extracted(fake_edgar):
+    # 13-1 et D92 : le 10-Q TTAN 0001638826-26-000094 se lit, sa Partie I
+    # rubrique 2 n'est pas découpée — stable, un seul `Filing`.
+    fake_edgar["obj"] = _Obj(sections={"Part I, Item 2": None})
+    out = _fetch_earnings_document_sync("TTAN", TENQ, "mdna", "0001638826", _Limiter())
+    assert out["text"] is None and "unavailable_reason" not in out
+    assert len(fake_edgar["filings"]) == 1
 
 
 # ------------------------------------------------------------- le service
@@ -386,6 +432,28 @@ def test_a_network_failure_is_a_503_not_a_document(monkeypatch):
     monkeypatch.setattr("app.services.edgar._fetch_earnings_document_sync", boom)
     with pytest.raises(SourceUnavailableError):
         asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
+
+
+def test_d92_a_submission_not_served_is_a_503_and_nothing_is_cached(monkeypatch):
+    service = _service(monkeypatch)
+    stored: list[str] = []
+
+    async def fake_get(key):
+        return None
+
+    async def fake_set(key, value, ttl):
+        stored.append(key)
+
+    monkeypatch.setattr(service.cache, "get", fake_get)
+    monkeypatch.setattr(service.cache, "set", fake_set)
+
+    def not_served(*a):
+        raise SubmissionNotServedError("0001638826-26-000094")
+
+    monkeypatch.setattr("app.services.edgar._fetch_earnings_document_sync", not_served)
+    with pytest.raises(SourceUnavailableError, match="submission not served"):
+        asyncio.run(service.get_earnings_document("TTAN", TENQ, "mdna", "0001638826"))
+    assert stored == []
 
 
 # ---------------------------------------------------------------- la route

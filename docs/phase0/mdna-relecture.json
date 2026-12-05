@@ -1,0 +1,15 @@
+{
+ "reads": 63,
+ "documents": 21,
+ "origin_counts": {
+  "txt": 63
+ },
+ "differing_from_13_1": [],
+ "C1_differing_with_txt_origin": 0,
+ "C1": "tenu",
+ "C2_homepage_reads": 0,
+ "C2_homepage_cached_as_not_extracted": 0,
+ "C3_none_docs": 3,
+ "C3_none_docs_read_otherwise_on_txt": 0,
+ "C3": "tenu"
+}

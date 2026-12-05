@@ -72,6 +72,15 @@ GOVERNANCE_HARD_TIMEOUT_SECONDS = 18.0
 # documents lus en 13 minutes depuis le poste, soit 6,4 s en moyenne par
 # document sous le débit SEC partagé. Au-delà : 503, rien de caché.
 EARNINGS_DOCUMENT_HARD_TIMEOUT_SECONDS = 18.0
+
+# D92 : une lecture dont la soumission `.txt` n'est pas venue se refait une
+# fois sur un `Filing` neuf, sous le même plafond ; deux fois sans elle, c'est
+# un 503 et rien ne se cache (`docs/phase0/mdna-relecture.md`).
+SUBMISSION_READS = 2
+
+
+class SubmissionNotServedError(Exception):
+    """La SEC n'a pas servi la soumission `.txt` d'un dépôt (D92) : passager."""
 # Ce qui est une PANNE et non un document illisible : `httpx` (refus SEC,
 # délai) et `OSError` (DNS du poste, connexion coupée — mesuré en 13-1, où
 # `getaddrinfo failed` avait été figé en 120 documents illisibles).
@@ -1373,6 +1382,12 @@ class EDGARService:
             raise SourceUnavailableError(
                 "edgar", f"earnings_document failed: {type(e).__name__}"
             )
+        except SubmissionNotServedError:
+            # D92 : même famille — la SEC n'a pas servi la soumission, rien
+            # n'est caché, la relecture suivante la retrouve.
+            raise SourceUnavailableError(
+                "edgar", "earnings_document: submission not served"
+            )
 
         if read.get("unavailable_reason") in earnings_documents.CACHEABLE_REASONS:
             await self.cache.set(cache_key, read, CACHE_TTL["earnings_document"])
@@ -1591,14 +1606,25 @@ def _fetch_earnings_document_sync(
         "edgar_url": governance.edgar_index_url(cik, source["accession_number"]),
     }
     try:
-        limiter.acquire_sync()
-        filing = Filing(
-            cik=int(str(cik)),
-            company=symbol,
-            form=source["form"],
-            filing_date=source["filing_date"],
-            accession_no=source["accession_number"],
-        )
+        filing = None
+        for _ in range(SUBMISSION_READS):
+            limiter.acquire_sync()
+            candidate = Filing(
+                cik=int(str(cik)),
+                company=symbol,
+                form=source["form"],
+                filing_date=source["filing_date"],
+                accession_no=source["accession_number"],
+            )
+            # D92 : un en-tête SGML vide dit que la soumission `.txt` n'est
+            # pas venue et qu'edgartools 5.49 s'est rabattu sur la page
+            # d'index (`FilingSGML.from_homepage`) ; ce qui s'y découpe ou
+            # non ne dit rien du document.
+            if candidate.sgml().header.text:
+                filing = candidate
+                break
+        if filing is None:
+            raise SubmissionNotServedError(source["accession_number"])
         limiter.acquire_sync()
         obj = filing.obj()
         if document == "mdna":
@@ -1623,7 +1649,7 @@ def _fetch_earnings_document_sync(
         source_document["exhibit"] = exhibit.document
         source_document["document_type"] = exhibit.attachment.document_type
         return {"source_document": source_document, "text": text}
-    except EARNINGS_NETWORK_ERRORS:
+    except (*EARNINGS_NETWORK_ERRORS, SubmissionNotServedError):
         raise
     except Exception as e:  # noqa: BLE001 — nommée dans le payload, jamais avalée
         logger.warning(

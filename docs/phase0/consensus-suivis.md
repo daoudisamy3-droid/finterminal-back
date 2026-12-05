@@ -31,3 +31,16 @@ capturé qu'une fois ; un `AIXA` suivi pendant qu'`AIXA.DE` est détenu, aucune.
 
 C1 ou C2 manqué : pas de code, la ligne passe `BLOQUÉ`. C3 manqué : le coût est
 écrit et la ligne se redécoupe.
+
+## Résultat (lu le 2026-12-05 à 15:27 UTC, `scripts/measure_consensus_suivis.py`, gel `consensus-suivis.json`)
+
+Ajoutés : `6525.T`, `ARDX`, `KEX`, `MPWR`, `NAVN`, `RS`.
+
+- C1 : **6 sur 6 servis**, deux exercices chacun (7 à 15 analystes).
+- C2 : aucune identité fausse.
+- C3 : **4,9 s** lues depuis le poste, sur un passage de 18 s en production.
+- C4 : la jambe FMP reçoit la même liste (test hors réseau).
+
+Ce que la mesure ne dit pas : le coût d une liste suivie pleine (100 titres,
+plafond de la route). Au rythme mesuré (0,4 à 2,5 s par titre) il se compte en
+minutes, dans les 2 h qui séparent 22:00 de minuit UTC.

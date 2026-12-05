@@ -246,12 +246,12 @@ async def watchlist_metrics(
     **200 avec `items: []` quand la watchlist est vide**, jamais 404 — même
     règle que l'endpoint voisin.
 
-    Une colonne absente porte SA RAISON : `not_published` quand la source a
-    répondu sans le champ (résultat négatif, pas de dividende versé),
-    `insufficient_history` quand le GARCH n'a pas ses 1 000 séances (mesuré sur
-    `TTAN` : 436), `source_unavailable` quand la source est muette. Les trois
-    appellent des réactions différentes, et `null` seul ne les distinguerait
-    pas.
+    Une colonne absente porte SA RAISON : `non_positive_earnings` pour un PER
+    dont le BPA servi est nul ou négatif, `not_published` quand la source a
+    répondu sans le champ, `insufficient_history` quand le GARCH n'a pas ses
+    1 000 séances (mesuré sur `TTAN` : 436), `source_unavailable` quand la
+    source est muette. Elles appellent des réactions différentes, et `null`
+    seul ne les distinguerait pas.
 
     Coût mesuré le 2026-09-13, les deux paniers en parallèle :
     **2,86 s à froid pour 10 titres, 4,51 s pour 25, ~0 s à chaud.**

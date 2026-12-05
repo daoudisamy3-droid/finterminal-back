@@ -837,7 +837,7 @@ def register(server: FastMCP) -> None:
     #
     # `watchlist` promet six colonnes TOUJOURS servies, pour 0,56 s à froid sur
     # 10 titres. `watchlist_metrics` promet trois colonnes dont chacune peut
-    # manquer pour trois raisons distinctes, et coûte 4,11 s à froid sur 25.
+    # manquer pour des raisons distinctes, et coûte 4,11 s à froid sur 25.
     # Les fondre obligerait à écrire une description qui promet neuf colonnes
     # dont trois « parfois, et parfois pas » — un agent lisant `null` ne
     # saurait plus s'il lit un fait sur le titre ou un échec de l'outil.
@@ -932,14 +932,17 @@ def register(server: FastMCP) -> None:
 
         LECTURE SEULE, comme son voisin.
 
-        LES TROIS RAISONS DE `null` NE DISENT PAS LA MÊME CHOSE, et chaque
+        LES RAISONS DE `null` NE DISENT PAS LA MÊME CHOSE, et chaque
         colonne porte la sienne dans son propre champ
         (`pe_ratio_unavailable_reason`, `dividend_yield_unavailable_reason`,
         `volatility_unavailable_reason`) :
 
-        - `not_published` — la source a RÉPONDU, sans ce champ. Un résultat
-          négatif n'a pas de PER, par exemple. Rappeler l'outil ne changera
-          rien.
+        - `non_positive_earnings` — PER seulement : le bénéfice par action du
+          même relevé (`trailingEps`) est nul ou négatif, le rapport n'est pas
+          défini. Mesuré le 2026-12-05 : 6 PER absents sur 21 titres, les 6
+          dans ce cas.
+        - `not_published` — la source a RÉPONDU, sans ce champ, et rien
+          n'établit une perte. Rappeler l'outil ne changera rien.
         - `insufficient_history` — l'historique est trop court pour estimer un
           GARCH(1,1) : moins de 1 000 séances. Mesuré sur `TTAN`, 436. Rien ne
           changera avant des années de cotation.

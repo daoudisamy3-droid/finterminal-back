@@ -62,7 +62,8 @@ mémoire des clés mortes.
   `docs/phase0/rendement-zero.md`) : 9 titres à 0 sur 22, aucun détachement sur
   douze mois chez ces 9. **À `null`** = la source n'a pas porté le champ (5
   titres sur 25 le 2026-09-13) ; cela ne dit rien de la distribution.
-- **PER à `null`** = résultat négatif, ou source muette. Mesuré : 1 sur 25.
+- **PER à `null`** = résultat négatif (`non_positive_earnings` quand le BPA
+  servi l'établit, D96), champ non publié, ou source muette.
 - **Volatilité à `null`** = historique trop court. Mesuré sur `TTAN` :
   **436 séances exploitables contre 1 000 requises**. Servir un GARCH là-dessus
   servirait du bruit avec un intervalle de confiance implicite.
@@ -86,7 +87,9 @@ logger = logging.getLogger(__name__)
 
 # v2 (R21-1) : `market_state` et `market_state_at`, avec leurs raisons. Clés
 # AJOUTÉES, aucune retirée ni renommée : un front d'avant lit la même chose.
-METRICS_SHAPE_VERSION = "v2"
+# v3 (D96) : `pe_ratio_unavailable_reason` gagne `non_positive_earnings`. Pas de
+# clé de cache à relever : la raison se déduit du blob brut à chaque requête.
+METRICS_SHAPE_VERSION = "v3"
 
 FAMILY = "watchlist_metrics"
 
@@ -98,6 +101,7 @@ FAMILY = "watchlist_metrics"
 REASON_SOURCE_SILENT = "source_unavailable"
 REASON_INSUFFICIENT_HISTORY = "insufficient_history"
 REASON_NOT_PUBLISHED = "not_published"
+REASON_NON_POSITIVE_EARNINGS = "non_positive_earnings"
 
 
 def empty_metrics() -> dict[str, Any]:
@@ -166,9 +170,19 @@ def build_quote_metrics(info: Mapping[str, Any] | None, source: str) -> dict[str
     pe = _number(info.get("trailingPE"))
     metrics["pe_ratio"] = pe
     # `not_published` et non `source_unavailable` : la source a RÉPONDU, elle
-    # ne porte simplement pas ce champ — résultat négatif, le plus souvent. Les
-    # confondre ferait retenter un appel qui ne rendra jamais rien.
-    metrics["pe_ratio_unavailable_reason"] = None if pe is not None else REASON_NOT_PUBLISHED
+    # ne porte simplement pas ce champ. Les confondre ferait retenter un appel
+    # qui ne rendra jamais rien.
+    if pe is None:
+        # D96 (`docs/phase0/suivis-pe-perte.md`) : 6 P/E absents sur 21 titres,
+        # les 6 à BPA négatif, aucun P/E servi avec. Le BPA et non la marge de
+        # la fiche (D95) : c'est le dénominateur du ratio, et la marge vaut 0
+        # sur les 2 titres sans revenu.
+        eps = _number(info.get("trailingEps"))
+        metrics["pe_ratio_unavailable_reason"] = (
+            REASON_NON_POSITIVE_EARNINGS
+            if eps is not None and eps <= 0
+            else REASON_NOT_PUBLISHED
+        )
 
     yield_pct = _number(info.get("dividendYield"))
     metrics["dividend_yield_pct"] = yield_pct
@@ -374,7 +388,9 @@ def build_payload(
             "`market_state_at` l'instant UTC de la dernière cotation : aucune "
             "traduction en ouvert ou fermé. `dividend_yield_pct` est DÉJÀ en "
             "pourcentage. Une "
-            "colonne à `null` porte sa raison : `not_published` pour un champ "
+            "colonne à `null` porte sa raison : `non_positive_earnings` pour "
+            "un PER sans bénéfice (BPA servi nul ou négatif), "
+            "`not_published` pour un champ "
             "que la source ne publie pas, `insufficient_history` pour un "
             "historique trop court, `source_unavailable` pour une source "
             "muette. `null` n'est jamais 0."

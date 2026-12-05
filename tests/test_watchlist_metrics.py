@@ -489,3 +489,71 @@ def test_truncation_is_visible_from_the_response():
 
     assert payload["count"] == 1
     assert payload["total"] == 42
+
+
+# ---------------------------------------------------------------------------
+# D96 : un PER vide sur une société en perte le dit
+# ---------------------------------------------------------------------------
+
+GEL_D96 = Path(__file__).resolve().parents[1] / "docs/phase0/suivis-pe-perte.json"
+
+
+def quote_of(symbol: str) -> dict[str, Any]:
+    """Les champs RÉELS du relevé, clés absentes retirées comme chez Yahoo."""
+    rows = json.loads(GEL_D96.read_text(encoding="utf-8"))["rows"]
+    row = next(r for r in rows if r["symbol"] == symbol)
+    return {
+        key: value
+        for key, value in row.items()
+        if key not in ("symbol", "group", "absent_keys") and key not in row["absent_keys"]
+    }
+
+
+@pytest.mark.parametrize("symbol", ["TTAN", "NAVN", "ARDX", "BGL", "OLMA"])
+def test_a_missing_pe_with_a_negative_eps_names_the_loss(symbol):
+    """`BGL` et `OLMA` sont à une marge de 0 (aucun revenu) : le BPA tranche."""
+    metrics = M.build_quote_metrics(quote_of(symbol), "yfinance")
+
+    assert metrics["pe_ratio"] is None
+    assert metrics["pe_ratio_unavailable_reason"] == "non_positive_earnings"
+
+
+def test_a_zero_eps_leaves_the_ratio_undefined():
+    metrics = M.build_quote_metrics({"trailingEps": 0.0}, "yfinance")
+
+    assert metrics["pe_ratio_unavailable_reason"] == "non_positive_earnings"
+
+
+@pytest.mark.parametrize(
+    "info",
+    [
+        {"currency": "USD"},
+        {"trailingEps": None, "profitMargins": -0.4},
+        {"trailingEps": 2.5, "profitMargins": -0.4},
+        {"trailingEps": False},
+    ],
+)
+def test_without_an_established_loss_the_reason_stays_not_published(info):
+    metrics = M.build_quote_metrics(info, "yfinance")
+
+    assert metrics["pe_ratio_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+def test_a_served_pe_keeps_its_value_and_no_reason():
+    metrics = M.build_quote_metrics(quote_of("EOG"), "yfinance")
+
+    assert metrics["pe_ratio"] == pytest.approx(quote_of("EOG")["trailingPE"])
+    assert metrics["pe_ratio_unavailable_reason"] is None
+
+
+def test_the_loss_says_nothing_about_the_dividend_column():
+    metrics = M.build_quote_metrics({"trailingEps": -1.39}, "yfinance")
+
+    assert metrics["dividend_yield_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+def test_the_shape_version_moved_with_the_new_reason():
+    payload = M.build_payload([], total=0)
+
+    assert payload["shape_version"] == "v3"
+    assert "non_positive_earnings" in payload["note"]

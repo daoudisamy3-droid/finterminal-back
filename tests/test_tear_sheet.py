@@ -86,7 +86,10 @@ def eog() -> dict:
             "targetConsensus": 168.17241, "numberOfAnalystOpinions": 29,
         }]}),
         "ticker_holders": ok({"source": "sec_bulk", "data": {
-            "aggregate": {"institutional_ownership_pct": 97.773004},
+            "aggregate": {"institutional_ownership_pct": 97.773004,
+                          # D97 : relevé Yahoo du 2026-12-05.
+                          "insiders_ownership_pct": 0.285,
+                          "insiders_ownership_unavailable_reason": None},
         }}),
     }
 
@@ -102,7 +105,7 @@ def test_the_sheet_has_six_rubrics_and_the_26_concepts_of_the_protocol():
     sheet = compose("EOG", eog())
     assert list(sheet["rubrics"]) == list(RUBRICS)
     assert sum(len(r) for r in sheet["rubrics"].values()) == 26
-    assert sheet["coverage"] == {"concepts": 26, "served": 24, "null": 2}
+    assert sheet["coverage"] == {"concepts": 26, "served": 25, "null": 1}
 
 
 def test_eog_values_are_the_frozen_phase0_values_with_their_paths():
@@ -112,6 +115,11 @@ def test_eog_values_are_the_frozen_phase0_values_with_their_paths():
     renamed = {"volatility": "volatility_1y"}
     for rubric in sheet["rubrics"].values():
         for name, entry in rubric.items():
+            if name == "insiders_pct":
+                # D97 : le gel de R31-0 le lisait dans le profil, où FMP ne le
+                # sert pas (null sur 9 titres américains sur 9). Il vient
+                # désormais de `ticker_holders` : décision, pas un compteur.
+                continue
             frozen = gel[renamed.get(name, name)]
             assert entry["value"] == frozen["value"], name
             assert entry["tool"] == frozen["tool"], name
@@ -199,7 +207,7 @@ def test_d93_a_multiple_on_a_non_positive_ebitda_is_withheld(ebitda):
     entry = concept(sheet, "ev_ebitda")
     assert entry["value"] is None
     assert entry["unavailable_reason"] == "non_positive_ebitda"
-    assert sheet["shape_version"] == 4
+    assert sheet["shape_version"] == 5  # D97 a déplacé insiders_pct
     # La réponse relayée n'est pas réécrite.
     assert data["enterpriseToEbitda"] == -121.06
 
@@ -293,7 +301,7 @@ def test_a_named_404_is_an_answer_not_a_silent_tool():
         assert sheet["tools_unavailable"] == []
         assert sheet["tools"]["ticker_volatility"]["detail"] == row["detail"]
         assert concept(sheet, "beta")["value"] is not None
-        assert sheet["coverage"]["served"] == 23
+        assert sheet["coverage"]["served"] == 24  # D97 : insiders_pct servi par ticker_holders
 
 
 @pytest.mark.parametrize("failure", [
@@ -312,7 +320,7 @@ def test_a_failing_tool_only_drops_its_own_concepts_and_is_named(failure):
     assert vol["unavailable_reason"] == "tool_unavailable"
     assert sheet["tools_unavailable"] == ["ticker_volatility"]
     assert concept(sheet, "beta")["value"] is not None
-    assert sheet["coverage"]["served"] == 23
+    assert sheet["coverage"]["served"] == 24
 
 
 def test_an_empty_200_is_no_source_answered_never_a_value():
@@ -325,7 +333,7 @@ def test_an_empty_200_is_no_source_answered_never_a_value():
     assert sheet["tools_unavailable"] == []
 
 
-def test_yfinance_profile_reads_info_keys_and_insiders_as_a_fraction():
+def test_yfinance_profile_reads_info_keys():
     relayed = eog()
     relayed["ticker_profile"] = ok({"source": "yfinance", "data": {
         "longName": "AIXTRON SE", "sector": "Technology", "country": "Germany",
@@ -335,14 +343,41 @@ def test_yfinance_profile_reads_info_keys_and_insiders_as_a_fraction():
     sheet = compose("AIXA.DE", relayed)
     assert concept(sheet, "name")["path"] == "data.longName"
     assert concept(sheet, "exchange")["value"] == "XETRA"
-    insiders = concept(sheet, "insiders_pct")
-    assert (insiders["value"], insiders["unit"]) == (0.01598, "fraction")
+    # Le profil Yahoo porte encore le chiffre : la fiche ne le lit plus là.
+    assert concept(sheet, "insiders_pct")["tool"] == "ticker_holders"
 
 
-def test_fmp_profile_does_not_serve_insiders_and_says_so():
+def test_insiders_come_from_holders_whatever_source_served_the_profile():
+    """D97 : FMP sert le profil des titres américains et n'a pas ce chiffre
+    (`null` sur 9 sur 9 au 2026-12-05) ; `ticker_holders` le sert sur les 21
+    titres du panel, dans la même unité que les institutions."""
     insiders = concept(compose("EOG", eog()), "insiders_pct")
+    assert insiders["value"] == 0.285
+    assert insiders["unit"] == "percent"
+    assert (insiders["tool"], insiders["source"]) == ("ticker_holders", "sec_bulk")
+    assert insiders["path"] == "data.aggregate.insiders_ownership_pct"
+    assert insiders["unavailable_reason"] is None
+
+
+def test_insiders_nature_says_large_holders_can_be_counted():
+    """Contre-témoin OXY : 26,8 % servis, 4 926 491 actions pour tout le groupe
+    des dirigeants (≈ 0,5 %) et 32,43 % à Berkshire dans le même proxy. Le
+    chiffre n'est donc pas « les dirigeants » seuls, et la fiche le dit."""
+    insiders = concept(compose("EOG", eog()), "insiders_pct")
+    assert insiders["nature"] == "insiders_incl_large_holders"
+
+
+def test_insiders_reason_from_holders_is_relayed():
+    relayed = eog()
+    relayed["ticker_holders"]["body"]["data"]["aggregate"].update(
+        insiders_ownership_pct=None, insiders_ownership_unavailable_reason="out_of_bounds")
+    insiders = concept(compose("EOG", relayed), "insiders_pct")
     assert insiders["value"] is None
-    assert insiders["unavailable_reason"] == "not_served_by_source"
+    assert insiders["unavailable_reason"] == "out_of_bounds"
+
+
+def test_shape_version_moved_with_the_insiders_tool():
+    assert tear_sheet.TEAR_SHEET_SHAPE_VERSION == 5
 
 
 def test_fmp_annual_ratios_are_not_read_as_current_ratios():
@@ -400,7 +435,7 @@ def test_the_route_reads_the_eight_routes_once_each(client):
     assert sorted(p for p, _ in client.calls) == sorted(
         f"/api/v1/ticker/EOG/{route}" for route, _ in tear_sheet.TOOLS.values())
     assert ("/api/v1/ticker/EOG/quality", {"years": 1}) in client.calls
-    assert body["data"]["coverage"]["served"] == 24
+    assert body["data"]["coverage"]["served"] == 25
 
 
 def test_the_route_is_a_404_when_the_profile_does_not_know_the_symbol(client):

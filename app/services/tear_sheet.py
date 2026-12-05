@@ -29,7 +29,8 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-TEAR_SHEET_SHAPE_VERSION = 4
+# 5 : `insiders_pct` lu dans `ticker_holders`, en pourcentage (D97).
+TEAR_SHEET_SHAPE_VERSION = 5
 
 #: Les huit outils lus, dans l'ordre du §5.5, avec la route qu'ils relaient.
 #: `ticker_quality` borné à UN exercice : la fiche n'en lit qu'un.
@@ -65,6 +66,10 @@ REASON_SHAPE_NOT_MAPPED = "source_shape_not_mapped"
 REASON_NO_FISCAL_YEAR = "no_fiscal_year_served"
 REASON_NON_POSITIVE_EBITDA = "non_positive_ebitda"
 REASON_NON_POSITIVE_EARNINGS = "non_positive_earnings"
+
+#: Ce que `insiders_pct` compte : dirigeants, administrateurs ET gros
+#: actionnaires, au sens de Yahoo — pas les seuls dirigeants (contre-témoin OXY).
+INSIDERS_NATURE = "insiders_incl_large_holders"
 
 NOTICE = (
     "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : "
@@ -128,23 +133,15 @@ def _profile(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]
     row, prefix = _first_row(body.get("data"))
     if src == "fmp":
         keys = {"name": "companyName", "sector": "sector", "country": "country",
-                "currency": "currency", "exchange": "exchange", "insiders_pct": None}
+                "currency": "currency", "exchange": "exchange"}
     elif src == "yfinance":
         keys = {"name": "longName", "sector": "sector", "country": "country",
-                "currency": "currency", "exchange": "fullExchangeName",
-                "insiders_pct": "heldPercentInsiders"}
+                "currency": "currency", "exchange": "fullExchangeName"}
     else:
         return {c: _concept(tool, src, None, None, REASON_SHAPE_NOT_MAPPED)
-                for c in ("name", "sector", "country", "currency", "exchange", "insiders_pct")}
-    out = {}
-    for concept, key in keys.items():
-        extra = {"unit": "fraction"} if concept == "insiders_pct" else {}
-        if key is None:
-            out[concept] = _concept(tool, src, None, None, REASON_NOT_SERVED_BY_SOURCE, **extra)
-        else:
-            value = row.get(key) if row else None
-            out[concept] = _concept(tool, src, f"{prefix}.{key}", value, **extra)
-    return out
+                for c in ("name", "sector", "country", "currency", "exchange")}
+    return {concept: _concept(tool, src, f"{prefix}.{key}", row.get(key) if row else None)
+            for concept, key in keys.items()}
 
 
 def _quote(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
@@ -292,11 +289,24 @@ def _price_target(body: dict[str, Any], src: str | None) -> dict[str, dict[str, 
 
 
 def _holders(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
-    # Servi tel quel, jamais borné : TTAN à 106,6 % (Phase 0 §5.6).
-    return {"institutions_pct": _concept(
-        "ticker_holders", src, "data.aggregate.institutional_ownership_pct",
-        _dig(body, "data", "aggregate", "institutional_ownership_pct"), unit="percent",
-    )}
+    aggregate = _dig(body, "data", "aggregate") or {}
+    return {
+        # Servi tel quel, jamais borné : TTAN à 106,6 % (Phase 0 §5.6).
+        "institutions_pct": _concept(
+            "ticker_holders", src, "data.aggregate.institutional_ownership_pct",
+            aggregate.get("institutional_ownership_pct"), unit="percent",
+        ),
+        # D97 : le profil FMP des titres américains ne le porte pas (null sur 9
+        # sur 9 au 2026-12-05) ; `/holders` le sert sur 21 titres sur 21. Yahoo
+        # y compte les gros actionnaires : OXY 26,8 %, quand son proxy donne
+        # ≈ 0,5 % aux dirigeants et 32,43 % à Berkshire (`part-dirigeants.md`).
+        "insiders_pct": _concept(
+            "ticker_holders", src, "data.aggregate.insiders_ownership_pct",
+            aggregate.get("insiders_ownership_pct"),
+            aggregate.get("insiders_ownership_unavailable_reason"),
+            unit="percent", nature=INSIDERS_NATURE,
+        ),
+    }
 
 
 _EXTRACTORS: dict[str, Callable[[dict[str, Any], str | None], dict[str, dict[str, Any]]]] = {
@@ -312,7 +322,7 @@ _EXTRACTORS: dict[str, Callable[[dict[str, Any], str | None], dict[str, dict[str
 
 #: Le concept et l'outil qui le porte (règles du §5.4 comprises).
 CONCEPT_TOOL: dict[str, str] = {
-    **{c: "ticker_profile" for c in ("name", "sector", "country", "currency", "exchange", "insiders_pct")},
+    **{c: "ticker_profile" for c in ("name", "sector", "country", "currency", "exchange")},
     **{c: "ticker_quote" for c in ("price", "market_cap", "high_52w", "low_52w")},
     **{c: "ticker_ratios" for c in ("pe_trailing", "pe_forward", "pb", "ev_ebitda", "dividend_yield")},
     **{c: "ticker_quality" for c in ("roic", "interest_coverage", "net_debt_to_ebitda", "piotroski", "altman_z")},
@@ -322,6 +332,7 @@ CONCEPT_TOOL: dict[str, str] = {
     "target_mean": "ticker_price_target",
     "analyst_count": "ticker_price_target",
     "institutions_pct": "ticker_holders",
+    "insiders_pct": "ticker_holders",
 }
 
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -54,7 +55,15 @@ TOP_MUTUALFUND_LIMIT = 10
 # v4 : `data.breadth_unavailable_reason` entre dans la forme (ouverture de
 # l'endpoint hors US, lot 7b). Sans bump, tout ticker déjà chaud servirait
 # l'ancienne forme pendant les 7 jours du TTL — le cas de la PR #18.
-_CACHE_KEY_VERSION = "v4"
+# v5 : `aggregate.insiders_ownership_pct` et sa raison (D97).
+_CACHE_KEY_VERSION = "v5"
+
+#: D97 — la part des initiés, absente ou refusée. Hors de [0, 1], la fraction
+#: n'est pas bornée : elle sort `null` (0 cas sur 21 au panel du 2026-12-05).
+INSIDERS_NOT_PUBLISHED = "not_published_by_source"
+INSIDERS_OUT_OF_BOUNDS = "out_of_bounds"
+#: Le relevé `info` a levé : on ne sait pas si Yahoo publie le chiffre.
+INSIDERS_SOURCE_FAILED = "source_unavailable"
 
 
 # ---------------------------------------------------------------------------
@@ -88,6 +97,26 @@ def _money_to_float(value: Any) -> float | None:
         return float(Decimal(str(value)))
     except Exception:  # noqa: BLE001
         return None
+
+
+def insiders_pct(held: Any) -> tuple[float | None, str | None]:
+    """`heldPercentInsiders` (fraction) -> (pourcentage, raison d'absence).
+
+    Yahoo y compte aussi les gros actionnaires : OXY à 26,8 % le 2026-12-05,
+    quand son proxy donne ≈ 0,5 % à tout le groupe des dirigeants et 32,43 %
+    à Berkshire (`docs/phase0/part-dirigeants.md`). Servi tel quel, jamais
+    retraité : c'est la nature du chiffre, dite par les consommateurs.
+    """
+    if held is None:
+        return None, INSIDERS_NOT_PUBLISHED
+    if (
+        isinstance(held, bool)
+        or not isinstance(held, (int, float))
+        or not math.isfinite(held)
+        or not 0 <= held <= 1
+    ):
+        return None, INSIDERS_OUT_OF_BOUNDS
+    return float(held) * 100.0, None
 
 
 def _stringify_date(value: Any) -> str | None:
@@ -138,15 +167,17 @@ async def _fetch_yfinance_block(
     """
     failed: list[str] = []
 
-    async def _info_pct() -> float | None:
+    async def _info_pct() -> tuple[float | None, tuple[float | None, str | None]]:
+        # Un seul relevé pour les deux parts : institutions et initiés.
         try:
             info = await yfinance.get_info(symbol)
             held = info.get("heldPercentInstitutions") if info else None
-            return _to_float(held) * 100.0 if held is not None else None
+            pct = _to_float(held) * 100.0 if held is not None else None
+            return pct, insiders_pct(info.get("heldPercentInsiders") if info else None)
         except Exception as e:  # noqa: BLE001
             logger.info("holders yfinance info %s indispo : %s", symbol, e)
             failed.append("info")
-            return None
+            return None, (None, INSIDERS_SOURCE_FAILED)
 
     async def _top_inst() -> list[dict[str, Any]]:
         try:
@@ -166,9 +197,13 @@ async def _fetch_yfinance_block(
             return []
         return _normalize_yf_holders(rows, TOP_MUTUALFUND_LIMIT)
 
-    pct, inst, mf = await asyncio.gather(_info_pct(), _top_inst(), _top_mf())
+    (pct, (insiders, insiders_reason)), inst, mf = await asyncio.gather(
+        _info_pct(), _top_inst(), _top_mf()
+    )
     return {
         "institutional_ownership_pct": pct,
+        "insiders_ownership_pct": insiders,
+        "insiders_ownership_unavailable_reason": insiders_reason,
         "top_institutional": inst,
         "top_mutualfund": mf,
         "leg_failed": bool(failed),
@@ -245,9 +280,12 @@ def build_payload(
     )
 
     pct = yf_block["institutional_ownership_pct"]
+    insiders = yf_block["insiders_ownership_pct"]
     breadth_source = SOURCE_SEC_BULK if breadth else None
     aggregate = {
         "institutional_ownership_pct": pct,
+        "insiders_ownership_pct": insiders,
+        "insiders_ownership_unavailable_reason": yf_block["insiders_ownership_unavailable_reason"],
         "investors_holding": investors_holding,
         "previous_investors_holding": previous_holding,
         "investors_holding_change_qoq": change_qoq,
@@ -256,6 +294,7 @@ def build_payload(
         # fourni (invariant PR-A).
         "sources": {
             "institutional_ownership_pct": SOURCE_YFINANCE if pct is not None else None,
+            "insiders_ownership_pct": SOURCE_YFINANCE if insiders is not None else None,
             "investors_holding": breadth_source if investors_holding is not None else None,
             "previous_investors_holding": breadth_source if previous_holding is not None else None,
             "investors_holding_change_qoq": breadth_source if change_qoq is not None else None,

@@ -168,8 +168,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Les autres raisons de la fiche : `no_source_answered`,
         `not_served_by_source`, `source_shape_not_mapped`. Un outil muet ne
         fait tomber que ses concepts. Unités telles que servies : `unit` les
-        dit là où elles ne vont pas de soi (`insiders_pct` en fraction,
-        `institutions_pct` en pourcentage, jamais borné à 100).
+        dit là où elles ne vont pas de soi (`insiders_pct` et
+        `institutions_pct` en pourcentage, tous deux lus dans
+        `ticker_holders` ; le second jamais borné à 100). `insiders_pct`
+        porte `nature: insiders_incl_large_holders` : Yahoo y compte les gros
+        actionnaires (OXY 26,8 % contre ≈ 0,5 % aux dirigeants), ce n'est
+        pas la part des seuls dirigeants.
 
         Pas de note globale, pas de jugement, pas d'avis d'achat. Symbole
         introuvable -> 404.
@@ -1265,6 +1269,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         pourcentage `null`, même sur un symbole inexistant. Une liste vide ne
         dit donc pas « aucun détenteur » : vérifier le ticker par
         `ticker_profile`.
+
+        PART DES INITIÉS (`aggregate.insiders_ownership_pct`), en
+        POURCENTAGE comme sa voisine, du même relevé Yahoo. Ce n'est PAS la
+        part des seuls dirigeants : Yahoo y compte les gros actionnaires.
+        Mesuré le 2026-12-05 : OXY à 26,8 %, quand son proxy donne ≈ 0,5 %
+        à tout le groupe des dirigeants et 32,43 % à Berkshire ; EOG, RS et
+        KEX concordent avec la ligne « directors and executive officers as a
+        group » de leur proxy (0,29 %, 0,42 %, 0,77 %). Absente :
+        `insiders_ownership_unavailable_reason` (`not_published_by_source`,
+        `out_of_bounds` pour une fraction hors de [0, 1], jamais bornée,
+        `source_unavailable`).
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/holders")
 

@@ -1,0 +1,116 @@
+{
+ "read_at": "2026-12-05T13:40:52+00:00",
+ "values": {
+  "RIO": 0.00017999999,
+  "AIXA.DE": 0.01598,
+  "EOG": 0.00285,
+  "TMDX": 0.03698,
+  "TTAN": 0.07367,
+  "NAVN": 0.20222999,
+  "6525.T": 0.04993,
+  "RS": 0.00418,
+  "MPWR": 0.03573,
+  "KEX": 0.0077,
+  "ARDX": 0.029860001,
+  "BGL": 0.35234,
+  "ELG.DE": 0.47926,
+  "OXY": 0.26806998,
+  "AXGN": 0.01942,
+  "ACIW": 0.01272,
+  "285A.T": 0.10446,
+  "RGLD": 0.00265,
+  "ADI": 0.00257,
+  "MATX": 0.01768,
+  "OLMA": 0.01762
+ },
+ "institutions": {
+  "RIO": 0.10533,
+  "AIXA.DE": 0.62239,
+  "EOG": 0.9728,
+  "TMDX": 1.06399,
+  "TTAN": 1.04139,
+  "NAVN": 0.72589,
+  "6525.T": 0.73703,
+  "RS": 0.85379,
+  "MPWR": 0.98791003,
+  "KEX": 1.04002,
+  "ARDX": 0.77202004,
+  "BGL": 0.109239995,
+  "ELG.DE": 0.33171,
+  "OXY": 0.60105,
+  "AXGN": 1.05237,
+  "ACIW": 1.07363,
+  "285A.T": 0.46666,
+  "RGLD": 0.86638,
+  "ADI": 0.93846,
+  "MATX": 0.92657995,
+  "OLMA": 1.19284
+ },
+ "P1": {
+  "published": 21,
+  "panel": 21,
+  "published_us": 15,
+  "us": 15,
+  "missing": [],
+  "pass": true
+ },
+ "P2": {
+  "out_of_bounds": [],
+  "count": 0
+ },
+ "P3": {
+  "witnesses": {
+   "EOG": {
+    "yahoo_pct": 0.285,
+    "proxy_pct": 0.2,
+    "proxy_below_one": false,
+    "proxy_filing_date": "2026-03-27",
+    "accession": "0001104659-26-036125",
+    "quote": "had total ownership of approximately 0.2% of the shares",
+    "quote_in_freeze": true,
+    "error": null,
+    "agrees": true
+   },
+   "RS": {
+    "yahoo_pct": 0.418,
+    "proxy_pct": null,
+    "proxy_below_one": true,
+    "proxy_filing_date": "2026-04-02",
+    "accession": "0001104659-26-039140",
+    "quote": "directors and executive officers as a group (12 persons) 204,474(13) * * Less than 1%.",
+    "quote_in_freeze": true,
+    "error": null,
+    "agrees": true
+   },
+   "KEX": {
+    "yahoo_pct": 0.77,
+    "proxy_pct": null,
+    "proxy_below_one": true,
+    "proxy_filing_date": "2026-03-06",
+    "accession": "0001193125-26-096979",
+    "quote": "(3) No percent of class is shown for holdings of less than 1%.",
+    "quote_in_freeze": true,
+    "error": null,
+    "agrees": true
+   }
+  },
+  "agree": 3,
+  "pass": true
+ },
+ "counter_witness": {
+  "symbol": "OXY",
+  "yahoo_pct": 26.807,
+  "proxy_filing_date": "2026-03-19",
+  "accession": "0001628280-26-019816",
+  "quotes": {
+   "group": {
+    "quote": "executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491",
+    "in_freeze": true
+   },
+   "largest_holder": {
+    "quote": "Warren E. Buffett and affiliated entities(1) 348,853,373 32.43%",
+    "in_freeze": true
+   }
+  }
+ }
+}

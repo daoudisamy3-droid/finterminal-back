@@ -1,0 +1,176 @@
+{
+ "read_at": "2026-12-05T13:40:52+00:00",
+ "yfinance": "0.2.66",
+ "edgartools": "5.49.0",
+ "yahoo": {
+  "RIO": {
+   "heldPercentInsiders": 0.00017999999,
+   "heldPercentInstitutions": 0.10533,
+   "quoteType": "EQUITY",
+   "country": "United Kingdom"
+  },
+  "AIXA.DE": {
+   "heldPercentInsiders": 0.01598,
+   "heldPercentInstitutions": 0.62239,
+   "quoteType": "EQUITY",
+   "country": "Germany"
+  },
+  "EOG": {
+   "heldPercentInsiders": 0.00285,
+   "heldPercentInstitutions": 0.9728,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "TMDX": {
+   "heldPercentInsiders": 0.03698,
+   "heldPercentInstitutions": 1.06399,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "TTAN": {
+   "heldPercentInsiders": 0.07367,
+   "heldPercentInstitutions": 1.04139,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "NAVN": {
+   "heldPercentInsiders": 0.20222999,
+   "heldPercentInstitutions": 0.72589,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "6525.T": {
+   "heldPercentInsiders": 0.04993,
+   "heldPercentInstitutions": 0.73703,
+   "quoteType": "EQUITY",
+   "country": "Japan"
+  },
+  "RS": {
+   "heldPercentInsiders": 0.00418,
+   "heldPercentInstitutions": 0.85379,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "MPWR": {
+   "heldPercentInsiders": 0.03573,
+   "heldPercentInstitutions": 0.98791003,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "KEX": {
+   "heldPercentInsiders": 0.0077,
+   "heldPercentInstitutions": 1.04002,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "ARDX": {
+   "heldPercentInsiders": 0.029860001,
+   "heldPercentInstitutions": 0.77202004,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "BGL": {
+   "heldPercentInsiders": 0.35234,
+   "heldPercentInstitutions": 0.109239995,
+   "quoteType": "EQUITY",
+   "country": "Cayman Islands"
+  },
+  "ELG.DE": {
+   "heldPercentInsiders": 0.47926,
+   "heldPercentInstitutions": 0.33171,
+   "quoteType": "EQUITY",
+   "country": "Germany"
+  },
+  "OXY": {
+   "heldPercentInsiders": 0.26806998,
+   "heldPercentInstitutions": 0.60105,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "AXGN": {
+   "heldPercentInsiders": 0.01942,
+   "heldPercentInstitutions": 1.05237,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "ACIW": {
+   "heldPercentInsiders": 0.01272,
+   "heldPercentInstitutions": 1.07363,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "285A.T": {
+   "heldPercentInsiders": 0.10446,
+   "heldPercentInstitutions": 0.46666,
+   "quoteType": "EQUITY",
+   "country": "Japan"
+  },
+  "RGLD": {
+   "heldPercentInsiders": 0.00265,
+   "heldPercentInstitutions": 0.86638,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "ADI": {
+   "heldPercentInsiders": 0.00257,
+   "heldPercentInstitutions": 0.93846,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "MATX": {
+   "heldPercentInsiders": 0.01768,
+   "heldPercentInstitutions": 0.92657995,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  },
+  "OLMA": {
+   "heldPercentInsiders": 0.01762,
+   "heldPercentInstitutions": 1.19284,
+   "quoteType": "EQUITY",
+   "country": "United States"
+  }
+ },
+ "proxies": {
+  "EOG": {
+   "form": "DEF 14A",
+   "filing_date": "2026-03-27",
+   "accession": "0001104659-26-036125",
+   "group_excerpts": [
+    "directors and executive officers of EOG as a group, in each case as of March 15, 2026. Under Rule 13d-3 under the Exchange Act, a person shall be deemed to be the beneficial owner of a security if that person has the right to acquire beneficial ownership of such security within 60 days. May 14, 2026 is the date 60 days from March 15, 2026, the date as of which ownership is reported in this table. Stock-Settled Restricted Stock Stock Units, Apprec",
+    "directors and executive officers as a group (12 in number) 731,217 11,555 742,772 553,641 1,296,413 (a) Includes (1) shares for which the person directly or indirectly has sole or shared voting or investment power and (2) shares of restricted stock held under the 2021 Stock Plan for which the participant has sole voting power and no investment power until such shares vest in accordance with the provisions of the 2021 Stock Plan. (b) The sh",
+    "directors and executive officers as a group (12 in number) beneficially owned approximately 0.1% of the shares of our Common Stock outstanding as of March 15, 2026 and had total ownership of approximately 0.2% of the shares of... 22 | EOG Resources, Inc. 2026 Proxy Statement Related Party Transactions We have adopted a written policy relating to the review and approval of “related party transactions”. Generally, under this policy and relat"
+   ]
+  },
+  "RS": {
+   "form": "DEF 14A",
+   "filing_date": "2026-04-02",
+   "accession": "0001104659-26-039140",
+   "group_excerpts": [
+    "directors and executive officers as a group: Names and Address of Beneficial Owner(1) The Vanguard Group 6,975,859(3) 13.65% 100 Vanguard Blvd. Malvern, PA 19355 BlackRock, Inc. 6,284,722(4) 12.30% 50 Hudson Yards New York, NY 10001 State Street Corporation 2,717,304(5) 5.32% One Congress Street, Suite 1 Boston, MA 02114 Arthur Ajemyan 19,398(6) * Lisa L. Baldwin 4,659 * Karen W. Colonias 9,314(7) * Frank J. Dellaquila 2,455 * James K. Kam",
+    "directors and executive officers as a group (12 persons) 204,474(13) * * Less than 1%. (1) Unless otherwise indicated, the address of each beneficial owner is 735 N. 19th Avenue, Phoenix, AZ 85009. (2) Reliance has been advised that the named stockholders have the sole power to vote and to dispose of the shares set forth after their names, except as noted. (3) The Vanguard Group filed an amended Schedule 13G on February 13, 2024 in which i"
+   ]
+  },
+  "KEX": {
+   "form": "DEF 14A",
+   "filing_date": "2026-03-06",
+   "accession": "0001193125-26-096979",
+   "group_excerpts": [
+    "directors and executive officers of the Company as a group as of March 2, 2026. Under rules of the SEC, “beneficial ownership” is deemed to include shares for which the individual, directly or indirectly, has or shares voting or investment power, whether or not they are held for the individual’s benefit. Except as otherwise indicated, the persons named have sole voting and investment power over the shares shown. ──────────────────────────────────────────",
+    "Directors and Executive Officers as a 339,160 92,449 431,609 group (18 in number) (1) Shares owned as of March 2, 2026, and held individually or jointly with others, or in the name of a bank, broker or nominee for the individual’s account. Also includes any shares held under the Company’s 401(k) Plan. (2) Shares with respect to which a director or executive officer has the right to acquire beneficial ownership within 60 days after March 2, 2026. (3) No percent o",
+    "within 60 days after March 2, 2026. (3) No percent of class is shown for holdings of less than 1%. (4) Mr. Grzebinski is both a director a"
+   ]
+  },
+  "OXY": {
+   "form": "DEF 14A",
+   "filing_date": "2026-03-19",
+   "accession": "0001628280-26-019816",
+   "group_excerpts": [
+    "executive officers and directors as a group. The address for each person is c/o Occidental Petroleum Corporation, 5 Greenway Plaza, Suite 110, Houston, Texas 77046. BENEFICIAL OWNERSHIP OF DIRECTORS AND EXECUTIVE OFFICERS BENEFICIAL OWNERSHIP OF DIRECTORS AND EXECUTIVE OFFICERS BENEFICIAL OWNERSHIP OF DIRECTORS AND EXECUTIVE OFFICERS Name Options Percent of Name Name Exercisable Outstanding within 60 Days Common Options Stock(2) Exercisabl",
+    "executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 All executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 All executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 (1)For executive officers, includes shares held through the Occidental Petroleum Corporation Savings Plan as of February 27, 2026. For non-employee di",
+    "executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 All executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 (1)For executive officers, includes shares held through the Occidental Petroleum Corporation Savings Plan as of February 27, 2026. For non-employee directors, includes deferred stock units and/or common stock awards that are subject to restrictions ",
+    "executive officers and directors as a group (17 persons) 3,089,269 1,708,415 128,807 4,926,491 (1)For executive officers, includes shares held through the Occidental Petroleum Corporation Savings Plan as of February 27, 2026. For non-employee directors, includes deferred stock units and/or common stock awards that are subject to restrictions on sale and transfer in the following amounts: Ms. Bailey - 10,971; Mr. Gould - 22,851; Secretary G",
+    "Warren E. Buffett and affiliated entities(1) 348,853,373 32.43%"
+   ]
+  }
+ }
+}

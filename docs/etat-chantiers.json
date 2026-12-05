@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T20:25:00Z",
-      "reveil_precedent": "Une réponse mal formée sur les introductions en bourse n’est plus affichée comme « aucune introduction » (D104)",
-      "reveil_prochain": "Préciser la phrase affichée quand la liste des introductions est vide (F77)",
+      "mis_a_jour": "2026-12-05T21:10:00Z",
+      "reveil_precedent": "Sur une liste d’introductions vide, la page Marchés ne dit plus « aucune introduction » (F77)",
+      "reveil_prochain": "Mesurer si la clôture quotidienne des taux de change est la bonne (D105)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 418 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 419 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 445 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -578,7 +578,7 @@
     { "ref": "F75", "type": "lot", "titre": "Front : dire à quelle valeur de la société les ventes des dirigeants sont comparées", "etat": "LIVRÉ", "pr": "front#224", "note": "Sous les ventes des dirigeants, l’écran dit à quelle valeur de la société elles sont comparées, d’où elle vient et sa date." },
     { "ref": "D103", "type": "dette", "titre": "Devises : le samedi, un cours isolé devient le plus bas d’un an", "etat": "LIVRÉ", "pr": "#886", "note": "Le week-end, les devises montrent le dernier échange du vendredi, daté ; le point isolé du samedi est écarté et nommé." },
     { "ref": "F76", "type": "lot", "titre": "Front : dire en français pourquoi la variation des devises manque le samedi", "etat": "LIVRÉ", "pr": "front#225", "note": "La page Marchés dit en français pourquoi la variation manque le samedi." },
-    { "ref": "F77", "type": "lot", "titre": "Front : une liste d’introductions vide ne veut pas dire « aucune »", "etat": "PRÊT", "pr": "", "note": "Reformuler la phrase et dire pourquoi la liste est indisponible." },
+    { "ref": "F77", "type": "lot", "titre": "Front : une liste d’introductions vide ne veut pas dire « aucune »", "etat": "LIVRÉ", "pr": "front#226", "note": "Sur une liste vide, la page Marchés dit que le fournisseur n’en liste aucune, pas qu’il n’y en a aucune." },
     { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "PRÊT", "pr": "", "note": "Elle sert aux performances sur 5 jours, 1 mois et 1 an des taux de change : à mesurer." },
     { "ref": "D104", "type": "dette", "titre": "Introductions en bourse : la liste sort toujours vide", "etat": "LIVRÉ", "pr": "#887", "note": "Une réponse mal formée du fournisseur n’est plus lue comme une liste vide. La liste vide elle-même n’est pas établie comme fausse." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },

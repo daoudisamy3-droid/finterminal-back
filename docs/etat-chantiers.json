@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T21:10:00Z",
-      "reveil_precedent": "Sur une liste d’introductions vide, la page Marchés ne dit plus « aucune introduction » (F77)",
-      "reveil_prochain": "Mesurer si la clôture quotidienne des taux de change est la bonne (D105)",
+      "mis_a_jour": "2026-12-05T21:30:00Z",
+      "reveil_precedent": "Les performances des devises partent maintenant de la vraie clôture de New York (D105)",
+      "reveil_prochain": "Dire à l’écran sur quoi reposent les performances des devises (F78)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 419 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 445 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 446 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -579,7 +579,9 @@
     { "ref": "D103", "type": "dette", "titre": "Devises : le samedi, un cours isolé devient le plus bas d’un an", "etat": "LIVRÉ", "pr": "#886", "note": "Le week-end, les devises montrent le dernier échange du vendredi, daté ; le point isolé du samedi est écarté et nommé." },
     { "ref": "F76", "type": "lot", "titre": "Front : dire en français pourquoi la variation des devises manque le samedi", "etat": "LIVRÉ", "pr": "front#225", "note": "La page Marchés dit en français pourquoi la variation manque le samedi." },
     { "ref": "F77", "type": "lot", "titre": "Front : une liste d’introductions vide ne veut pas dire « aucune »", "etat": "LIVRÉ", "pr": "front#226", "note": "Sur une liste vide, la page Marchés dit que le fournisseur n’en liste aucune, pas qu’il n’y en a aucune." },
-    { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "PRÊT", "pr": "", "note": "Elle sert aux performances sur 5 jours, 1 mois et 1 an des taux de change : à mesurer." },
+    { "ref": "D106", "type": "dette", "titre": "Change : les bougies quotidiennes d’une paire ont une clôture qui est l’ouverture", "etat": "PRÊT", "pr": "", "note": "Le graphique d’une paire de change doit dire que sa clôture quotidienne n’en est pas une." },
+    { "ref": "F78", "type": "lot", "titre": "Front : dire sur quoi reposent les performances des devises", "etat": "PRÊT", "pr": "", "note": "La page Marchés dira si les performances des devises partent de la clôture de New York ou d’un cours d’ouverture." },
+    { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "LIVRÉ", "pr": "(cette PR)", "note": "Les performances des dix paires de devises partent maintenant de la vraie clôture de New York, à l’heure près ; l’écart allait jusqu’à un demi-point sur un mois." },
     { "ref": "D104", "type": "dette", "titre": "Introductions en bourse : la liste sort toujours vide", "etat": "LIVRÉ", "pr": "#887", "note": "Une réponse mal formée du fournisseur n’est plus lue comme une liste vide. La liste vide elle-même n’est pas établie comme fausse." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
@@ -590,6 +592,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 21:30", "etape": "D105 : clôture quotidienne des devises", "resultat": "Sur les dix paires, la « clôture » de Yahoo était un cours d’ouverture ; les performances partent maintenant de la clôture de New York (jusqu’à un demi-point d’écart sur un mois).", "suite": "F78 à l’écran, puis D106." },
     { "date": "2026-12-05 20:25", "etape": "D104 : introductions en bourse vides", "resultat": "Une réponse mal formée n’est plus affichée comme « aucune introduction ». F76 notée livrée.", "suite": "F77, puis D105." },
     { "date": "2026-12-05 19:40", "etape": "D103 : devises le week-end", "resultat": "Le samedi, l’euro contre le yen ne montre plus un faux plus bas d’un an ; les cinq paires touchées sont datées du vendredi.", "suite": "F76 à l’écran." },
     { "date": "2026-12-05 18:30", "etape": "D102 : valeur de la société chez les dirigeants", "resultat": "La valeur utilisée dit maintenant d’où elle vient ; sur huit titres, aucune alerte ne changerait avec celle de la bourse.", "suite": "F75 à l’écran." },

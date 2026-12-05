@@ -2102,6 +2102,12 @@ def register(server: FastMCP) -> None:
         d'une heure dans `price_time`), ou à défaut la dernière barre
         quotidienne de semaine (`price_time` nul) ; la variation est `null`,
         `change_unavailable_reason: "weekend_quote_discarded"`.
+
+        `closes_basis` dit sur quoi reposent performances, plus haut / bas
+        d'un an et courbe : `last_hourly_bar_before_17h_new_york` (la clôture
+        d'usage du change), ou `fx_daily_bar_near_open` quand les barres d'une
+        heure manquent — la barre quotidienne de Yahoo porte alors un cours
+        proche de l'OUVERTURE du jour, pas sa clôture.
         """
         return await relay_get("/api/v1/markets/forex")
 

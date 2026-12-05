@@ -6,7 +6,7 @@ Format de sortie de `build_enriched_quote` :
      change_unavailable_reason, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct,
-     sparkline_30d, previous_close, discarded_quote}
+     sparkline_30d, closes_basis, previous_close, discarded_quote}
 """
 
 from __future__ import annotations
@@ -112,11 +112,34 @@ def last_bar_before_weekly_close(
     return max(kept) if kept else None
 
 
+def fx_daily_closes(bars: Sequence[tuple[datetime, float]]) -> list[tuple[str, float]]:
+    """Clôture de change du jour J : dernière barre d'une heure commencée avant
+    17:00 à New York ce jour-là, du lundi au vendredi.
+
+    D105, mesuré le 2026-12-05 sur les 10 paires et un an
+    (`docs/phase0/devises-cloture.md`) : la « clôture » de la barre quotidienne
+    est à 0,11 à 0,33 % (médianes) de cette lecture, et 70 à 95 % des barres
+    ont une clôture à moins de 0,02 % de leur ouverture ; l'ouverture de la
+    barre suivante (règle du portefeuille) dépasse 0,05 % sur 4 paires. Cette
+    lecture-ci est à 0,015-0,040 % du fixing BCE à l'heure du fixing.
+    """
+    out: dict[str, tuple[datetime, float]] = {}
+    for start, close in bars:
+        local = start.astimezone(_NEW_YORK)
+        if local.hour >= 17 or local.weekday() >= 5:
+            continue
+        day = local.date().isoformat()
+        if day not in out or out[day][0] < start:
+            out[day] = (start, close)
+    return [(day, out[day][1]) for day in sorted(out)]
+
+
 def build_enriched_quote(
     symbol: str,
     closes: list[tuple[str, float]],
     currency: str | None,
     quote: dict | None = None,
+    closes_basis: str = "daily_bar",
 ) -> dict | None:
     """Construit la quote enrichie à partir d'une liste (date_iso, close) triée ASC.
 
@@ -138,6 +161,10 @@ def build_enriched_quote(
     `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
     barre d'une heure du vendredi), à défaut de la dernière ligne de semaine,
     sans variation (`docs/phase0/devises-weekend.md`).
+
+    `closes_basis` nomme ce que sont les lignes de `closes` (D105) : `daily_bar`,
+    `last_hourly_bar_before_17h_new_york` (change), ou
+    `fx_daily_bar_near_open` (change dont les barres d'une heure manquent).
     """
     if not closes:
         return None
@@ -201,6 +228,7 @@ def build_enriched_quote(
         "low_52w": low_52w,
         "position_in_52w_pct": pos,
         "sparkline_30d": sparkline,
+        "closes_basis": closes_basis,
         "previous_close": prev,
         "discarded_quote": discarded,
     }

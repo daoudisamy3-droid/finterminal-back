@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 12:10 UTC — pilote local (Sonnet) : D95 prête (`#872`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 11:40. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré (MCP, 22 titres)** : 6 P/E absents, les 6 à marge nette <= 0 ; aucun P/E servi avec une telle marge. `BGL`, `OLMA` à marge 0 exactement (EBITDA négatif).
+- **`#872`** : `pe_trailing` en `non_positive_earnings`, fiche v4 ; `pytest` et `etat` verts, laissée au pilote. File : D95 `LIVRÉ`, F68 `PRÊT`.
+- **À relire au MCP après déploiement** : `ticker_tear_sheet("TTAN")`.
+- **Suite** : F68 (après le déploiement de `#872`), puis D96.
+
 ## 2026-12-05 11:50 UTC — pilote local (Sonnet) : F66 notée livrée, D95, D96 et F68 ajoutées (`#871`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 11:36. `front#216` fusionnée à 11:31 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

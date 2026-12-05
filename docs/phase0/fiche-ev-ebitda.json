@@ -1,0 +1,18 @@
+{
+  "releve": "MCP FinTerminal ticker_ratios, 2026-12-05 vers 09:40 UTC",
+  "panel": "positions ouvertes de portfolio_summary et titres de watchlist (AIXA relaie AIXA.DE)",
+  "rows": [
+    {"symbol": "TTAN", "ev_ebitda": -121.06, "ebitda": -57892000},
+    {"symbol": "NAVN", "ev_ebitda": -44.045, "ebitda": -161020000},
+    {"symbol": "ARDX", "ev_ebitda": -26.122, "ebitda": -33035000},
+    {"symbol": "RIO", "ev_ebitda": 6.551, "ebitda": 22911000576},
+    {"symbol": "AIXA", "ev_ebitda": 20.962, "ebitda": 128178000},
+    {"symbol": "AIXA.DE", "ev_ebitda": 20.962, "ebitda": 128178000},
+    {"symbol": "EOG", "ev_ebitda": 4.996, "ebitda": 16060999680},
+    {"symbol": "TMDX", "ev_ebitda": 29.142, "ebitda": 130079000},
+    {"symbol": "6525.T", "ev_ebitda": 16.433, "ebitda": 71137001472},
+    {"symbol": "RS", "ev_ebitda": 12.819, "ebitda": 1843000064},
+    {"symbol": "MPWR", "ev_ebitda": 55.027, "ebitda": 1167911936},
+    {"symbol": "KEX", "ev_ebitda": 10.293, "ebitda": 810068992}
+  ]
+}

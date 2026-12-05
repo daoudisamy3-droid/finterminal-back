@@ -188,6 +188,43 @@ def test_nvo_ratios_withheld_by_the_currency_guard_say_why():
         assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
 
 
+@pytest.mark.parametrize("ebitda", [-57_892_000, 0])
+def test_d93_a_multiple_on_a_non_positive_ebitda_is_withheld(ebitda):
+    """TTAN au 05/12 : -121,06 servi pour un EBITDA de -57,9 M $."""
+    relayed = eog()
+    data = relayed["ticker_ratios"]["body"]["data"]
+    data["enterpriseToEbitda"] = -121.06
+    data["amounts"] = {"ebitda": ebitda}
+    sheet = compose("TTAN", relayed)
+    entry = concept(sheet, "ev_ebitda")
+    assert entry["value"] is None
+    assert entry["unavailable_reason"] == "non_positive_ebitda"
+    assert sheet["shape_version"] == 3
+    # La réponse relayée n'est pas réécrite.
+    assert data["enterpriseToEbitda"] == -121.06
+
+
+@pytest.mark.parametrize("amounts", [None, {"ebitda": None}, {"ebitda": 5_000}])
+def test_d93_without_a_served_negative_ebitda_the_multiple_stays(amounts):
+    relayed = eog()
+    data = relayed["ticker_ratios"]["body"]["data"]
+    data["enterpriseToEbitda"] = -3.2
+    if amounts is not None:
+        data["amounts"] = amounts
+    assert concept(compose("EOG", relayed), "ev_ebitda")["value"] == -3.2
+
+
+def test_d93_the_currency_guard_keeps_its_own_reason():
+    relayed = eog()
+    data = relayed["ticker_ratios"]["body"]["data"]
+    data["enterpriseToEbitda"] = None
+    data["amounts"] = {"ebitda": -1}
+    data["currency_check"] = {"withheld": ["enterpriseToEbitda"],
+                              "reason": "quote_and_financial_currency_differ"}
+    entry = concept(compose("X", relayed), "ev_ebitda")
+    assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
+
+
 def test_a_named_404_is_an_answer_not_a_silent_tool():
     """D40 : les trois refus du panel (§9) sont des 404 étiquetés et durables."""
     frozen = json.loads(

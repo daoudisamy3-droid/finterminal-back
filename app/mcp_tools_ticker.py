@@ -151,6 +151,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `benchmark` et `frequency` (hebdomadaire quand titre et indice ne
         clôturent pas dans le même fuseau) ; `volatility` est un GARCH(1,1) à
         un jour annualisé (`nature`), PAS une volatilité réalisée sur un an.
+        `ev_ebitda` sort `null` / `non_positive_ebitda` quand l'EBITDA servi
+        par `ticker_ratios` (`amounts.ebitda`) est nul ou négatif, même si
+        cet outil sert un multiple.
 
         LIRE `unavailable_reason` AVANT `value` : `null` n'est jamais zéro. La
         raison est celle de l'outil d'origine, relayée (`quote_and_financial_

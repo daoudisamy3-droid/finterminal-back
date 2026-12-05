@@ -1561,6 +1561,18 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
     ) -> dict[str, Any]:
         """Historique de prix OHLCV.
 
+        SUR UNE PAIRE DE CHANGE (symbole en `=X`), `Close` N'EST PAS UNE
+        CLÔTURE, et `closes_basis` le dit en `1day`, `1week`, `1month` :
+        `fx_daily_bar_near_open` (la barre quotidienne de Yahoo porte un cours
+        proche de l'OUVERTURE du jour), `fx_month_bar_not_period_close` (la
+        clôture mensuelle n'est pas celle de la fin du mois), ou `null` avec
+        `closes_basis_unavailable_reason` : `fx_weekly_close_not_established`
+        (hebdomadaire mesurée sans verdict), `fx_close_unmeasured_for_source`
+        (repli hors yfinance). Aucune bougie n'est recalculée. Pour des
+        performances sur la clôture d'usage du change : `markets_forex`.
+        Mesures : docs/phase0/devises-cloture.md et
+        docs/phase0/devises-bougies.md.
+
         `period` : `1mo`, `6mo`, `1y`, `5y`, `max`… `timeframe` : `1day`
         (défaut), `1hour`, `4hour`, `1week`, `1month`.
 

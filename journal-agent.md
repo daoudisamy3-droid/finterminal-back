@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 12:50 UTC — pilote local (Sonnet) : D96 prête (`#874`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 12:33. `front#217` fusionnée à 12:28 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré (poste, yfinance, 21 titres)** : 6 P/E absents, les 6 à BPA <= 0 ; `BGL`, `OLMA` à marge 0, d'où le BPA comme preuve.
+- **`#874`** : `watchlist_metrics` sert `non_positive_earnings`, `v3` ; `pytest` et `etat` verts en CI, `clean`, laissée au pilote. File : F68 et D96 `LIVRÉ`, F69 `PRÊT`.
+- **Erreur** : `#873` ouverte en brouillon par erreur, fermée, remplacée par `#874`.
+- **Limite** : jusqu'à F69, le survol de ces cases dit « raison non servie ».
+- **Suite** : F69 après le déploiement de `#874` (`watchlist_metrics` en `v3`).
+
 ## 2026-12-05 12:28 UTC — pilote local (Sonnet) : F68 prête (`front#217`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 11:55. `#872` fusionnée à 11:54 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

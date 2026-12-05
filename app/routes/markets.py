@@ -143,11 +143,15 @@ async def volatility(request: Request) -> dict[str, Any]:
 
 @router.get("/ipo-calendar")
 async def ipo_calendar(request: Request) -> dict[str, Any]:
-    """Calendrier des IPO à venir (30 prochains jours, Finnhub)."""
+    """Calendrier des IPO à venir (30 prochains jours, Finnhub).
+
+    `source: "finnhub"` avec `data: []` : Finnhub n'en liste aucune, rien de
+    plus. `source: "none"` porte `unavailable_reason` (D104).
+    """
     finnhub = getattr(request.app.state, "finnhub", None)
     cache = request.app.state.cache
     if finnhub is None:
-        return {"source": "none", "data": []}
+        return {"source": "none", "data": [], "unavailable_reason": "client_missing"}
 
     from_date = date.today()
     to_date = from_date + timedelta(days=30)
@@ -160,8 +164,19 @@ async def ipo_calendar(request: Request) -> dict[str, Any]:
 
     payload = await finnhub.get_ipo_calendar(from_date.isoformat(), to_date.isoformat())
     if payload is None:
-        return {"source": "none", "data": []}
-    ipos = payload.get("ipoCalendar", []) if isinstance(payload, dict) else []
+        return {"source": "none", "data": [], "unavailable_reason": "source_unavailable"}
+    ipos = payload.get("ipoCalendar") if isinstance(payload, dict) else None
+    if not isinstance(ipos, list):
+        # Servies et cachées comme une liste vide jusqu'à D104. Les clés seules,
+        # pour diagnostiquer sans journal ; jamais les valeurs.
+        keys = sorted(payload) if isinstance(payload, dict) else None
+        logger.warning("finnhub ipo-calendar : forme inattendue, clés %s", keys)
+        return {
+            "source": "none",
+            "data": [],
+            "unavailable_reason": "unexpected_shape",
+            "received_keys": keys,
+        }
     await cache.set(cache_key, ipos, CACHE_TTL["ipo_calendar"])
     return {"source": "finnhub", "data": ipos, "cached": False}
 

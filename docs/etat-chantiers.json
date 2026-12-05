@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T15:45:00Z",
-      "reveil_precedent": "L'avis des analystes sera gardé chaque soir pour les titres suivis aussi (D99)",
-      "reveil_prochain": "Montrer les deux tailles en bourse quand elles s'écartent (F72), après vérification du relevé du soir",
+      "mis_a_jour": "2026-12-05T16:20:00Z",
+      "reveil_precedent": "La vue Bandes montre les deux tailles en bourse (F72) ; trois nouvelles réparations ajoutées à la liste",
+      "reveil_prochain": "Corriger la croissance attendue affichée à partir d'une perte (D100)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 413 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 440 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 414 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 441 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -569,7 +569,10 @@
     { "ref": "F71", "type": "lot", "titre": "Front : « Détenu par les initiés » au lieu de « dirigeants »", "etat": "LIVRÉ", "pr": "front#219", "note": "Sur Occidental, le chiffre compte surtout Berkshire : l'écran doit le dire au lieu de parler des dirigeants." },
     { "ref": "F70", "type": "lot", "titre": "Front : une phrase sous la volatilité vide d'Aixtron", "etat": "LIVRÉ", "pr": "front#220", "note": "Sur la fiche résumé d'Aixtron, une phrase remplace le code technique sous la volatilité vide." },
     { "ref": "D99", "type": "dette", "titre": "Avis des analystes : aucun historique gardé pour les titres suivis", "etat": "LIVRÉ", "pr": "#879", "note": "Le relevé du soir prend maintenant aussi les titres suivis ; leur historique commence au premier passage après la mise en ligne." },
-    { "ref": "F72", "type": "lot", "titre": "Front : montrer les deux tailles en bourse quand elles s'écartent", "etat": "PRÊT", "pr": "", "note": "Sur Navan, l'onglet Valorisation calcule avec une taille en bourse d'environ 2,9 milliards de dollars, contre 7,7 à la cotation : les deux seront montrées côte à côte." },
+    { "ref": "F72", "type": "lot", "titre": "Front : montrer les deux tailles en bourse quand elles s'écartent", "etat": "LIVRÉ", "pr": "front#221", "note": "Sur Navan, l'onglet Valorisation calcule avec une taille en bourse d'environ 2,9 milliards de dollars, contre 7,7 à la cotation : les deux seront montrées côte à côte." },
+    { "ref": "D100", "type": "dette", "titre": "Croissance attendue : un pourcentage affiché alors que l'an passé était une perte", "etat": "PRÊT", "pr": "", "note": "Sur Navan, le terminal annonce environ +7 812 % de bénéfice attendu, parce que l'année précédente était une perte de quelques millièmes de dollar." },
+    { "ref": "F73", "type": "lot", "titre": "Front : ne plus afficher ce pourcentage, montrer les deux montants", "etat": "PRÊT", "pr": "", "note": "L'écran montrera la perte de départ et le bénéfice attendu au lieu d'un pourcentage qui ne veut rien dire." },
+    { "ref": "D101", "type": "dette", "titre": "Listes d'exclusion : le voyant dit « à jour » alors qu'une liste n'est plus relue", "etat": "PRÊT", "pr": "", "note": "La liste de l'ONU sur les colonies n'a pas pu être relue depuis le 8 novembre ; le voyant doit le dire." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },
@@ -579,6 +582,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 16:20", "etape": "File : F72 livré, D100, F73 et D101 ajoutés", "resultat": "Deux défauts mesurés dans FinTerminal : un pourcentage de croissance sans sens sur Navan et un voyant d'exclusion trop optimiste.", "suite": "D100, puis F73." },
     { "date": "2026-12-05 15:45", "etape": "D99 : avis des analystes gardé pour les titres suivis", "resultat": "Les six titres suivis que tu ne détiens pas ont tous un avis disponible ; le relevé du soir les prend désormais.", "suite": "F72 à l'écran ; relire le relevé du soir sur Monolithic Power." },
     { "date": "2026-12-05 15:30", "etape": "F70 notée livrée, D99 et F72 ajoutées", "resultat": "La file était vide. Deux manques relevés sur Navan, un titre suivi : aucun historique de l'avis des analystes, et une taille en bourse très différente entre deux écrans.", "suite": "D99 : mesurer puis étendre le relevé quotidien aux titres suivis." },
     { "date": "2026-12-05 14:50", "etape": "F71 livré, D98 : origine des parts d'actionnaires", "resultat": "La fiche résumé parle désormais des initiés. Sur les actions américaines, elle donnait la mauvaise origine pour deux parts : corrigé.", "suite": "F70 : la phrase sous la volatilité vide d'Aixtron." },

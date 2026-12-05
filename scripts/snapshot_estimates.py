@@ -2,8 +2,10 @@
 
 Deux séries, JAMAIS mélangées (arbitrage Phase 0 §8) :
 
-- **yfinance**, sur les titres du portefeuille. Aucun quota, aucun euro. C'est
-  la seule source qui couvre les quatre, FMP Basic les refusant tous.
+- **yfinance**, sur les positions ouvertes et les titres suivis. Aucun quota,
+  aucun euro. C'est la seule source qui couvre les quatre positions de la
+  mesure d'origine, FMP Basic les refusant toutes. Les titres suivis depuis D99
+  (`docs/phase0/consensus-suivis.md` : 6 sur 6 servis, 4,9 s).
 - **FMP**, sur son univers couvert. L'ensemble servi est une LISTE et non un
   critère dérivable — 12 servis sur 30 mesurés, sans que la capitalisation, le
   S&P 100, le DJIA ou le secteur ne les séparent. Il ne se déduit pas : il se
@@ -15,7 +17,7 @@ commande :
     python -m scripts.snapshot_estimates                     # aujourd'hui
     python -m scripts.snapshot_estimates --date 2026-09-07   # rattrapage
     python -m scripts.snapshot_estimates --dry-run           # sans écrire
-    python -m scripts.snapshot_estimates --skip-fmp          # portefeuille seul
+    python -m scripts.snapshot_estimates --skip-fmp          # yfinance seul
     python -m scripts.snapshot_estimates --probe-limit 0     # sans sondage
 
 **Une fenêtre manquée se rattrape avec `--date`**, et c'est la propriété qui a
@@ -59,6 +61,7 @@ from app.services.estimates_snapshot import (
     STATUS_ERROR,
     STATUS_OK,
     capture_row,
+    capture_symbols,
     next_probe_batch,
     open_symbols,
     refusal,
@@ -203,6 +206,21 @@ async def portfolio_symbols() -> list[str]:
         transactions = [tx.to_dict() for tx in result.scalars().all()]
 
     return open_symbols(compute_positions(transactions), cash_ticker=CASH_TICKER)
+
+
+async def watchlist_symbols() -> list[str]:
+    """Les titres suivis (D99) : sans capture, leur série n'existe pas et un
+    jour manqué ne se rattrape pas à l'identique."""
+    from sqlalchemy import select
+
+    from app.db.database import AsyncSessionLocal
+    from app.db.models import WatchlistItem
+
+    if AsyncSessionLocal is None:
+        return []
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(WatchlistItem.symbol))
+        return list(result.scalars().all())
 
 
 async def fmp_known_and_seen(
@@ -381,9 +399,17 @@ async def snapshot(
         "fmp": {"symbols": 0, "rows": 0, "ok": 0, "refused": 0, "empty": 0, "probed": 0},
     }
 
-    # --- série portefeuille, yfinance -------------------------------------
+    # --- série positions et titres suivis, yfinance -----------------------
     if not skip_yfinance:
-        symbols = yf_symbols if yf_symbols is not None else await portfolio_symbols()
+        if yf_symbols is not None:
+            symbols = yf_symbols
+        else:
+            held = await portfolio_symbols()
+            # Les positions d'abord : un passage interrompu les a déjà lues.
+            symbols = capture_symbols(
+                held, await watchlist_symbols(), cash_ticker=CASH_TICKER
+            )
+            report["yfinance"]["watched_added"] = len(symbols) - len(held)
         report["yfinance"]["symbols"] = len(symbols)
         for symbol in symbols:
             quote_symbol = resolve_quote_ticker(symbol)

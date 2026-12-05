@@ -127,9 +127,9 @@ async def get_estimate_revisions(
     `unavailable_reason: "store_unreachable"`.
 
     Pas de gate US : le snapshot yfinance couvre justement les lignes non US
-    du portefeuille. Le périmètre est celui du job (positions ouvertes pour
-    yfinance, univers servi pour FMP), pas celui de la route : un titre hors
-    périmètre répond vide, avec sa raison.
+    du portefeuille. Le périmètre est celui du job (positions ouvertes et
+    titres suivis pour yfinance, univers servi pour FMP), pas celui de la
+    route : un titre hors périmètre répond vide, avec sa raison.
     """
     symbol_u = symbol.upper()
     since = today_local() - timedelta(days=days - 1)

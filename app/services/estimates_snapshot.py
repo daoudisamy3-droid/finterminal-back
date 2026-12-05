@@ -19,6 +19,8 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+from app.services.ticker_mapping import resolve_quote_ticker
+
 SOURCE_YFINANCE = "yfinance"
 SOURCE_FMP = "fmp"
 
@@ -535,6 +537,29 @@ def open_symbols(computed: dict[str, Any], *, cash_ticker: str = "CASH") -> list
         if position.get("ticker")
     }
     return sorted(s for s in out if s != cash_ticker.upper())
+
+
+def capture_symbols(
+    held: list[str], watched: list[str], *, cash_ticker: str = "CASH"
+) -> list[str]:
+    """La série yfinance : les positions telles quelles, puis les titres suivis
+    que leur symbole de COTATION ne couvre pas déjà (D99).
+
+    La comparaison porte sur la cotation parce qu'un même instrument a deux
+    formes stockables (`AIXA` / `AIXA.DE`) : un `AIXA` suivi pendant
+    qu'`AIXA.DE` est détenu ne doit pas ajouter une capture du même cours. La
+    double capture que les POSITIONS portent déjà n'est pas touchée : leur
+    série est écrite sous les deux formes depuis septembre.
+    """
+    out = list(held)
+    covered = {resolve_quote_ticker(symbol).upper() for symbol in held}
+    for symbol in sorted({w.strip().upper() for w in watched}):
+        quote = resolve_quote_ticker(symbol).upper()
+        if not symbol or symbol == cash_ticker.upper() or quote in covered:
+            continue
+        covered.add(quote)
+        out.append(symbol)
+    return out
 
 
 def next_probe_batch(

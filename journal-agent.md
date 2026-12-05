@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 09:52 UTC — pilote local (Sonnet) : D93 prête (`#869`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 09:35. `#868` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Phase 0 (MCP 09:40, positions et watchlist)** : 12 titres, 3 à EBITDA négatif (`TTAN`, `NAVN`, `ARDX`), les 3 servaient un multiple négatif ; 0 négatif sur EBITDA positif.
+- **`#869`** : fiche v3, `ev_ebitda` retenu avec `non_positive_ebitda` ; `pytest` et `etat` verts, `clean`, laissée au pilote. File : D93 `LIVRÉ`, F67 ajoutée.
+- **À relire au MCP après déploiement** : `ticker_tear_sheet("TTAN")` (`ev_ebitda` `null`, `shape_version` 3).
+- **Suite** : F67 (phrase du front sous la case vide), puis D94 et F66.
+
 ## 2026-12-05 09:45 UTC — pilote local (Sonnet) : F65 notée livrée, D93 et D94 ajoutées (`#868`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 09:31. `front#214` fusionnée à 09:26 ; aucune PR back ouverte à l'entrée, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

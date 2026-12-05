@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 08:30 UTC — pilote local (Opus) : D92 prête (`#866`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 08:05. `#865` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée F63 (front) → D92.
+- **Phase 0 (08:09-08:11, `scripts/measure_mdna_relecture.py`, cache edgartools coupé)** : 63 lectures, 21 documents du panel 13-1 ; 63 soumissions servies, 0 issue différente de 13-1 ; les 3 MD&A `none` (dont `TTAN` `000094`) le restent page lue → leur raison cachée est juste (MCP identique). Intermittence non reproduite, fréquence non mesurée.
+- **Cause tranchée dans le code d'edgartools 5.49** : soumission `.txt` absente → repli silencieux sur la page d'index (en-tête SGML vide) → `AttributeError`. Correctif : relecture une fois sur un `Filing` neuf, puis 503 `submission not served`, rien de caché.
+- **`#866`** : code, tests (5 `d92`), Phase 0, file et état dans la même PR.
+- **Suite** : F64 (front, cours manquant sur le risque du portefeuille).
+
 ## 2026-12-05 08:09 UTC — pilote local (Sonnet) : F63 notée livrée, D92 inscrite (`#865`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 08:01 puis retiré. `front#212` fusionnée à 07:57 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -1957,7 +1957,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `mdna` (Partie I rubrique 2 d'un 10-Q, rubrique 7 d'un 10-K) : le
         texte d'un seul document, tel qu'`edgartools` le rend. Lent : un
         document lu à la SEC, 6 s en moyenne mesurées, plafond dur à 18 s
-        (503) ; caché 30 jours ensuite.
+        (503) ; caché 30 jours ensuite. Soumission non servie par la SEC :
+        503 passager, rien de caché — rappeler, ce n'est pas un document
+        illisible.
 
         UN TEXTE TROP LOURD VIENT EN PARTIES : lire `parts`. S'il vaut plus
         que 1, rappeler avec `part` = 2, 3… (même `accession`, même

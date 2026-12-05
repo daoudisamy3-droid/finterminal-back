@@ -3043,7 +3043,8 @@ async def get_earnings_documents(
     reste en 1. Sinon `text: null` et `unavailable_reason` :
     `mdna_not_extracted` (EOG, TTAN, MPWR en 13-1, jamais remplacé par
     « Item 2 »), `no_press_release_exhibit`, `document_unreadable` avec
-    `error_class`.
+    `error_class`. Une soumission que la SEC n'a pas servie, deux fois de
+    suite, sort en 503 sans rien cacher (D92).
 
     **Les communiqués 6-K (R45-1b)**, sans paramètre seulement, à côté de
     `data` dans `foreign_reports` : lus dans le jeu du mardi, jamais à la SEC

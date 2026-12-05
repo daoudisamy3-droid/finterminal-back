@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 03:50 UTC — pilote local (Sonnet) : file complétée, D91 `PRÊT` (`#860`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 03:47 puis retiré. `#859` fusionnée à 03:20 ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` inchangée.
+- **D90-3 relue au MCP (03:46)** : volatilité d'`AIXA.DE` en `v4`, `session_check` nomme le 03/12, 600 s (`degenerate_fit` : voulu, D36).
+- **Mesuré (03:47)** : `portfolio_benchmark` au 04/12 prend `ISDW.L` du 03 (65,26) ; la cotation dit 64,23 le 04 (-1,58 %) ; Yahoo sert la ligne du 04 sans clôture. Écart affiché 12,04 €.
+- **PR** : `#860` (file seule), laissée au pilote.
+- **`health` 03:46** : `discovery_metrics_insiders` périmé (78 j), `universe` périmé (`#203`), `transactions_entry` 87 j.
+- **Suite** : D91 une fois `#860` fusionnée ; `exclusions` après le 05/12 04:00, initiés après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-05 03:20 UTC — pilote local (Sonnet) : D90-3 prête (`#859`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 02:46 puis retiré. `#858` fusionnée à 02:44 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

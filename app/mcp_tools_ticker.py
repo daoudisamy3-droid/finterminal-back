@@ -1236,6 +1236,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         = case explicitement décochée. Les seaux programmé et discrétionnaire
         ne somment donc pas au total des ventes quand il reste des inconnus.
 
+        LA CAPITALISATION DU RAPPORT DE VENTES (`signal.market_cap_usd`) n'est
+        PAS celle de `ticker_quote`. `market_cap_source` vaut `fmp_profile`
+        (cachée jusqu'à 7 jours, aucune date : `market_cap_as_of` `null`,
+        raison `source_gives_no_date`) ou `yfinance_info` (datée par le cours
+        de la même réponse). Mesuré le 2026-12-05 sur 8 titres : écart avec la
+        cotation de -5,9 % à +6,4 %, aucun verdict changé — mais un titre à
+        9,9 points de base pour un seuil de 10 tient à 1,0 % près.
+
         `window_days` : fenêtre d'observation, 180 par défaut.
 
         US uniquement -> 404 `out_of_coverage`. Endpoint LENT : mesuré

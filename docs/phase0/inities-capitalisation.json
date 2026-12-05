@@ -1,0 +1,147 @@
+{
+ "releve": "MCP FinTerminal, 2026-12-05 entre 18:05 et 18:20 UTC (ticker_insiders, ticker_quote, ticker_profile) ; valeurs recopiees",
+ "seuil_bps": 10,
+ "titres": {
+  "NAVN": {
+   "signal_market_cap": 7293684595,
+   "value_disposed": 65993640.7993,
+   "verdict": "DISTRIBUTION",
+   "quote_market_cap": 7742003712,
+   "quote_price": 29.73,
+   "profile_source": "fmp",
+   "profile_market_cap": 7293684595,
+   "profile_price": 29.73
+  },
+  "RS": {
+   "signal_market_cap": 21743026026,
+   "value_disposed": 10121864.8,
+   "verdict": "NEUTRE",
+   "quote_market_cap": 21894834176,
+   "quote_price": 429.8,
+   "profile_source": "fmp",
+   "profile_market_cap": 21743026026,
+   "profile_price": 426.82
+  },
+  "MPWR": {
+   "signal_market_cap": 65336440320,
+   "value_disposed": 64693338.69,
+   "verdict": "NEUTRE",
+   "quote_market_cap": 65336438784,
+   "quote_price": 1339.74,
+   "profile_source": "fmp",
+   "profile_market_cap": 65336440320,
+   "profile_price": 1339.74
+  },
+  "KEX": {
+   "signal_market_cap": 7121920000,
+   "value_disposed": 2587569.2,
+   "verdict": "NEUTRE",
+   "quote_market_cap": 7121920512,
+   "quote_price": 136.96,
+   "profile_source": "fmp",
+   "profile_market_cap": 7121920000,
+   "profile_price": 136.96
+  },
+  "ARDX": {
+   "signal_market_cap": 919269426,
+   "value_disposed": 1423953.7135,
+   "verdict": "DISTRIBUTION",
+   "quote_market_cap": 864721600,
+   "quote_price": 3.44,
+   "profile_source": "fmp",
+   "profile_market_cap": 919269426,
+   "profile_price": 3.657
+  },
+  "TTAN": {
+   "signal_market_cap": 7046015124,
+   "value_disposed": 46035976.4934,
+   "verdict": "DISTRIBUTION",
+   "quote_market_cap": 7499379712,
+   "quote_price": 77.08,
+   "profile_source": "fmp",
+   "profile_market_cap": 7046015124,
+   "profile_price": 73.04
+  },
+  "TMDX": {
+   "signal_market_cap": 3421287476,
+   "value_disposed": 1107841.08,
+   "verdict": "NEUTRE",
+   "quote_market_cap": 3416772352,
+   "quote_price": 98.37,
+   "profile_source": "fmp",
+   "profile_market_cap": 3421287476,
+   "profile_price": 98.5
+  },
+  "EOG": {
+   "signal_market_cap": 77098604109,
+   "value_disposed": 7823372.164,
+   "verdict": "NEUTRE",
+   "quote_market_cap": 77725974528,
+   "quote_price": 149.91,
+   "profile_source": "fmp",
+   "profile_market_cap": 77098604109,
+   "profile_price": 148.7
+  }
+ },
+ "yfinance_info": {
+  "lu_le": "2026-12-05T18:10:25.158218+00:00",
+  "titres": {
+   "NAVN": {
+    "marketCap": 7742003712,
+    "regularMarketPrice": 29.73,
+    "regularMarketTime": "2026-12-04T21:00:00+00:00",
+    "sharesOutstanding": 245330797,
+    "impliedSharesOutstanding": 260410493
+   },
+   "RS": {
+    "marketCap": 21894834176,
+    "regularMarketPrice": 429.8,
+    "regularMarketTime": "2026-12-04T21:00:02+00:00",
+    "sharesOutstanding": 50941910,
+    "impliedSharesOutstanding": 50941910
+   },
+   "MPWR": {
+    "marketCap": 65336438784,
+    "regularMarketPrice": 1339.74,
+    "regularMarketTime": "2026-12-04T21:00:01+00:00",
+    "sharesOutstanding": 48768000,
+    "impliedSharesOutstanding": 48768000
+   },
+   "KEX": {
+    "marketCap": 7121920512,
+    "regularMarketPrice": 136.96,
+    "regularMarketTime": "2026-12-04T21:00:02+00:00",
+    "sharesOutstanding": 52000000,
+    "impliedSharesOutstanding": 52000000
+   },
+   "ARDX": {
+    "marketCap": 864721600,
+    "regularMarketPrice": 3.44,
+    "regularMarketTime": "2026-12-04T21:00:00+00:00",
+    "sharesOutstanding": 251372553,
+    "impliedSharesOutstanding": 251372553
+   },
+   "TTAN": {
+    "marketCap": 7499379712,
+    "regularMarketPrice": 77.08,
+    "regularMarketTime": "2026-12-04T21:00:00+00:00",
+    "sharesOutstanding": 84901860,
+    "impliedSharesOutstanding": 97293459
+   },
+   "TMDX": {
+    "marketCap": 3416772352,
+    "regularMarketPrice": 98.37,
+    "regularMarketTime": "2026-12-04T21:00:00+00:00",
+    "sharesOutstanding": 34733883,
+    "impliedSharesOutstanding": 34733883
+   },
+   "EOG": {
+    "marketCap": 77725974528,
+    "regularMarketPrice": 149.91,
+    "regularMarketTime": "2026-12-04T21:00:02+00:00",
+    "sharesOutstanding": 518484224,
+    "impliedSharesOutstanding": 518484224
+   }
+  }
+ }
+}

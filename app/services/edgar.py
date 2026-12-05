@@ -960,17 +960,20 @@ class EDGARService:
     # v6 = transaction déclarée par deux dépôts comptée une fois
     # (`n_duplicate_excluded`, D43-1).
     # v7 = deux prix vides se rapprochent comme deux prix égaux (D45).
+    # v8 = le signal porte la source et la date de sa capitalisation (D102).
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
-    # très inférieure au TTL de 6 h.
-    _SMART_MONEY_CACHE_VERSION = "v7"
+    # très inférieure au TTL de 6 h. Sa provenance est cachée AVEC lui, sinon
+    # elle décrirait un autre montant que celui du signal.
+    _SMART_MONEY_CACHE_VERSION = "v8"
 
     async def get_smart_money(
         self,
         symbol: str,
         window_days: int = 180,
         market_cap: float | None = None,
+        market_cap_provenance: dict[str, str | None] | None = None,
     ) -> dict[str, Any]:
         """Form 4 dans la fenêtre `window_days` (par défaut 180j) → signal Smart Money.
 
@@ -1025,6 +1028,7 @@ class EDGARService:
                 "edgar", f"smart_money failed: {type(e).__name__}"
             )
 
+        result["signal"].update(market_cap_provenance or {})
         await self.cache.set(cache_key, result, CACHE_TTL["smart_money"])
         return result
 

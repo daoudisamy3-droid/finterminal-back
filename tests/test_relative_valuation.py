@@ -19,6 +19,7 @@ Les valeurs de référence sont RECALCULÉES À LA MAIN, depuis les montants des
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 from datetime import date
 from functools import lru_cache
@@ -684,6 +685,82 @@ def test_the_peer_median_needs_three_comparable_peers():
     for name in ("pfcf", "pb", "ev_ebitda"):
         assert out[name]["peer_median"] is None, name
         assert out[name]["reason"] == "fewer_than_three_comparable_peers", name
+
+
+def _aapl_with(**latest: float | None) -> dict[str, Any]:
+    """AAPL, dont le DERNIER exercice de certains concepts est récrit ou retiré."""
+    fundamentals = copy.deepcopy(_fundamentals(PATHS["AAPL"]))
+    year = max(p["year"] for p in fundamentals["concepts"]["net_income"]["series"])
+    for concept, value in latest.items():
+        block = fundamentals["concepts"][concept]
+        if value is None:
+            block["series"] = [p for p in block["series"] if p["year"] != year]
+        else:
+            for point in block["series"]:
+                if point["year"] == year:
+                    point["value"] = value
+    return fundamentals
+
+
+def test_an_empty_target_multiple_says_why():
+    """`TTAN` servait `pe.target: null` avec `reason: null` (MCP, 2026-12-05).
+
+    La raison était calculée puis jetée par `current_multiples`. Elle se sert à
+    côté de la valeur : base négative nommée, base absente dite absente.
+    """
+    blocks = rv.current_multiple_blocks(
+        _aapl_with(net_income=-1.0, long_term_debt=None), market("AAPL")
+    )
+    assert blocks["pe"] == {"value": None, "reason": "non_positive_earnings"}
+    assert blocks["ev_ebitda"] == {"value": None, "reason": "missing_inputs"}
+    assert blocks["pb"]["value"] is not None
+    assert blocks["pb"]["reason"] is None
+
+
+def test_an_unusable_price_basis_is_the_reason_of_all_four_multiples():
+    blocks = rv.current_multiple_blocks(_fundamentals(PATHS["RIO"]), no_market())
+    assert blocks == {
+        name: {"value": None, "reason": rv.ADR_BASIS_UNKNOWN}
+        for name in rv.MULTIPLE_DEFINITIONS
+    }
+
+
+def test_the_comparison_serves_the_target_reason_beside_the_peer_reason():
+    """Deux questions distinctes : pourquoi la cible, pourquoi les pairs."""
+    target = {"pe": None, "pfcf": 30.0, "pb": None, "ev_ebitda": None}
+    peers = {s: {"pe": 10.0, "pfcf": 10.0, "pb": 10.0, "ev_ebitda": None}
+             for s in "ABC"}
+    out = rv.peer_comparison(target, peers, {
+        "pe": "non_positive_earnings", "ev_ebitda": "non_positive_ebitda",
+    })
+    assert out["pe"]["target_reason"] == "non_positive_earnings"
+    assert out["pe"]["reason"] is None
+    assert out["ev_ebitda"]["target_reason"] == "non_positive_ebitda"
+    assert out["ev_ebitda"]["reason"] == "fewer_than_three_comparable_peers"
+    assert out["pfcf"]["target_reason"] is None
+    # Aucune raison fournie : on ne l'invente pas.
+    assert out["pb"]["target_reason"] is None
+
+
+@pytest.mark.parametrize(("loaded", "expected"), [
+    (True, "non_positive_earnings"),
+    (False, "issuer_data_unavailable"),
+])
+def test_the_peer_block_carries_the_reason_of_the_target(monkeypatch, loaded, expected):
+    async def fake(symbol, edgar, yfsvc):
+        if not loaded:
+            raise RuntimeError("SEC muette")
+        return _aapl_with(net_income=-1.0), market("AAPL")
+
+    monkeypatch.setattr(relative_value, "_load_inputs", fake)
+    block = run(relative_value.load_peer_block("AAPL", [], _FrameEdgar({}), None))
+    assert block["multiples"]["pe"]["target"] is None
+    assert block["multiples"]["pe"]["target_reason"] == expected
+
+
+def test_the_peer_cache_was_bumped_for_the_target_reason():
+    """Une entrée chaude `v3` n'a pas de `target_reason` : 24 h de silence."""
+    assert int(relative_value.PEERS_CACHE_VERSION[1:]) >= 4
 
 
 def test_the_sector_percentile_needs_twenty_issuers():

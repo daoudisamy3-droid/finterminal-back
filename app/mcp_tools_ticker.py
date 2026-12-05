@@ -2275,6 +2275,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         exemple). Un multiple dont moins de trois pairs sont calculables n'est
         pas servi.
 
+        `target` VIDE : LIRE `target_reason` (la cible), distinct de `reason`
+        (les pairs) — `non_positive_earnings`, `non_positive_free_cash_flow`,
+        `non_positive_equity`, `non_positive_ebitda`,
+        `non_positive_enterprise_value`, `missing_inputs` (montant non publié
+        ou non lu), ou la raison de la base de prix.
+
         AUCUNE PRIME N'EST ÉCRÊTÉE, et une prime énorme reste possible. Ce qui
         a changé le 2026-09-19 est la SÉLECTION, pas le résultat : la liste
         était alphabétique, donc le P/B d'AAPL se mesurait contre des

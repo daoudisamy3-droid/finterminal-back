@@ -1,0 +1,16 @@
+{
+  "source": "MCP ticker_relative_valuation, peers.multiples, 2026-12-05 vers 10:30 UTC, avant D94",
+  "panel": "titres détenus et suivis servis par la route (AIXA et 6525.T hors couverture US)",
+  "columns": ["target", "reason", "peers_used_count"],
+  "titles": {
+    "TTAN": {"pe": [null, null, 6], "pfcf": [67.54010156857778, null, 8], "pb": [4.668496957234398, null, 8], "ev_ebitda": [null, "fewer_than_three_comparable_peers", 2]},
+    "NAVN": {"pe": [null, null, 6], "pfcf": [88.76675231796666, null, 8], "pb": [2.4067213538245835, null, 8], "ev_ebitda": [null, "fewer_than_three_comparable_peers", 2]},
+    "ARDX": {"pe": [null, null, 3], "pfcf": [null, "fewer_than_three_comparable_peers", 2], "pb": [5.0348859677021425, null, 9], "ev_ebitda": [null, "fewer_than_three_comparable_peers", 1]},
+    "RIO": {"pe": [null, "fewer_than_three_comparable_peers", 0], "pfcf": [null, "fewer_than_three_comparable_peers", 0], "pb": [null, "fewer_than_three_comparable_peers", 0], "ev_ebitda": [null, "fewer_than_three_comparable_peers", 0]},
+    "TMDX": {"pe": [17.714572821937605, "fewer_than_three_comparable_peers", 1], "pfcf": [25.23354300772765, "fewer_than_three_comparable_peers", 1], "pb": [7.125182364953137, null, 4], "ev_ebitda": [null, "fewer_than_three_comparable_peers", 0]},
+    "EOG": {"pe": [16.43591606415898, null, 10], "pfcf": [20.83249223708621, null, 9], "pb": [2.743634967972102, null, 10], "ev_ebitda": [7.965227918081479, null, 6]},
+    "KEX": {"pe": [21.64860316688342, null, 5], "pfcf": [18.91875054230189, null, 3], "pb": [2.270639351754612, null, 5], "ev_ebitda": [11.190111356082491, null, 4]},
+    "RS": {"pe": [30.07262965711285, null, 8], "pfcf": [44.25015396710297, null, 6], "pb": [3.1011704674229423, null, 9], "ev_ebitda": [18.15787618597044, null, 4]},
+    "MPWR": {"pe": [105.00270350810267, null, 8], "pfcf": [97.95627844999868, null, 8], "pb": [18.47867779140862, null, 8], "ev_ebitda": [null, null, 3]}
+  }
+}

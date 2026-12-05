@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 17:34 UTC — pilote local (Sonnet) : D101 prête (`#882`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 17:19. `front#222` fusionnée à 17:14 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F73 → D101.
+- **Phase 0** (`docs/phase0/exclusions-fraicheur.md`) : `/health` servait 0 j par `max`, 27 j par `min` (`ohchr` seule) ; aucune source retirée du code. Critères écrits après la première lecture.
+- **`#882`** : âge par la source la moins récemment relue, retards nommés ; `coverage.sources_not_reverified` ; D101 et F73 (`front#222`) `LIVRÉ`, F74 ajoutée. Laissée au pilote.
+- **Tests** : 443/444 ciblés puis 50/50 après correction d'une donnée de test ; 117 MCP verts ; CI `pytest` et `etat` vertes.
+- **Pas encore vérifié** : au MCP après déploiement, `health.freshness.exclusions` et `exclusions_check("RIO,NVO")` ; le relevé D99 sur `MPWR` après 22:00 UTC.
+- **Suite** : F74 (après D101 déployée).
+
 ## 2026-12-05 17:14 UTC — pilote local (Sonnet) : F73 prête (`front#222`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 16:48. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D100 → F73.

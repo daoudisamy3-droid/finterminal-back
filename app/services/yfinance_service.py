@@ -1516,8 +1516,32 @@ class YFinanceService:
             "previous_close": meta.get("previousClose"),
             "time": meta.get("regularMarketTime"),
             "timezone": meta.get("exchangeTimezoneName"),
+            "instrument_type": meta.get("instrumentType"),
         }
+        # D103 : une requête de plus, seulement quand la cotation est datée d'un
+        # samedi (5 paires sur 32 symboles le 2026-12-05).
+        saturday = markets_enrichment.saturday_quote_day(quote)
+        if saturday is not None:
+            quote["last_traded"] = self._last_traded_before_weekend(ticker, saturday)
         return {"closes": closes, "currency": meta.get("currency"), "quote": quote}
+
+    @staticmethod
+    def _last_traded_before_weekend(ticker: Any, saturday: date) -> dict | None:
+        """Cours et heure du dernier échange du vendredi, lus en barres d'une heure."""
+        try:
+            df = ticker.history(period="5d", interval="1h")
+            bars = [
+                (ts.to_pydatetime(), float(close))
+                for ts, close in zip(df.index, df["Close"])
+                if close == close  # NaN écarté
+            ]
+        except Exception as e:  # noqa: BLE001 — repli nommé dans `discarded_quote`
+            logger.warning("yfinance barres d'une heure : %s", e)
+            return None
+        bar = markets_enrichment.last_bar_before_weekly_close(bars, saturday)
+        if bar is None:
+            return None
+        return {"price": bar[1], "time": int(bar[0].timestamp())}
 
     async def get_yahoo_quote_enriched(
         self, yahoo_ticker: str

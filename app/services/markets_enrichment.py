@@ -6,12 +6,12 @@ Format de sortie de `build_enriched_quote` :
      change_unavailable_reason, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct,
-     sparkline_30d, previous_close}
+     sparkline_30d, previous_close, discarded_quote}
 """
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Sequence
 from zoneinfo import ZoneInfo
 
@@ -75,6 +75,43 @@ def _quote_moment(quote: dict) -> tuple[str, str] | None:
     return local.date().isoformat(), moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+_NEW_YORK = ZoneInfo("America/New_York")
+
+
+def saturday_quote_day(quote: dict) -> date | None:
+    """Le samedi dont la cotation officielle est datée, sinon `None`.
+
+    D103 : aucune des places servies (change, contrats à terme, indices) ne
+    tient séance un samedi. Un instrument coté en continu n'est pas visé ; le
+    dimanche non plus, le change y rouvre le soir.
+    """
+    if quote.get("price") is None or quote.get("instrument_type") == "CRYPTOCURRENCY":
+        return None
+    moment = _quote_moment(quote)
+    if moment is None:
+        return None
+    day = date.fromisoformat(moment[0])
+    return day if day.weekday() == 5 else None
+
+
+def last_bar_before_weekly_close(
+    bars: Sequence[tuple[datetime, float]], saturday: date
+) -> tuple[datetime, float] | None:
+    """Dernière barre d'une heure commencée le vendredi avant 17:00 à New York.
+
+    17:00 est la clôture hebdomadaire du change. Mesuré le 2026-12-05 : Yahoo
+    pose encore des points à 22:00 et 23:00 UTC ; la barre de 21:00 s'accorde à
+    la cotation officielle à 0,007 % sur les cinq paires datées du vendredi.
+    """
+    friday = saturday - timedelta(days=1)
+    close_at = datetime(friday.year, friday.month, friday.day, 17, tzinfo=_NEW_YORK)
+    kept = [
+        bar for bar in bars
+        if bar[0] < close_at and bar[0].astimezone(_NEW_YORK).date() == friday
+    ]
+    return max(kept) if kept else None
+
+
 def build_enriched_quote(
     symbol: str,
     closes: list[tuple[str, float]],
@@ -96,10 +133,30 @@ def build_enriched_quote(
     l'historique ne l'a pas encore. La variation se calcule contre la veille
     officielle seulement ; sans elle, `null` avec sa raison — jamais contre
     l'avant-dernière ligne, qui peut être deux séances plus tôt.
+
+    D103 : une cotation datée d'un samedi est écartée et nommée dans
+    `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
+    barre d'une heure du vendredi), à défaut de la dernière ligne de semaine,
+    sans variation (`docs/phase0/devises-weekend.md`).
     """
     if not closes:
         return None
     official = quote or {}
+    discarded: dict | None = None
+    saturday = saturday_quote_day(official)
+    if saturday is not None:
+        closes = [row for row in closes if row[0][:10] < saturday.isoformat()]
+        if not closes:
+            return None
+        traded = official.get("last_traded")
+        discarded = {
+            "price_date": saturday.isoformat(),
+            "price": float(official["price"]),
+            "replaced_by": (
+                "last_hourly_bar_before_weekly_close" if traded else "last_weekday_daily_bar"
+            ),
+        }
+        official = {**official, **traded} if traded else {}
     moment = _quote_moment(official) if official.get("price") is not None else None
     reason: str | None = None
     if moment is None:
@@ -111,6 +168,11 @@ def build_enriched_quote(
             closes = closes[:-1]
         closes = [*closes, (price_date, float(official["price"]))]
     last = closes[-1][1]
+    # La veille portée par une cotation de samedi n'est pas établie (K2 : 8
+    # paires sur 10 à 0,05 %), et la barre quotidienne du change n'en est pas
+    # une (0 témoin sur 5) : pas de variation.
+    if discarded is not None:
+        reason = "weekend_quote_discarded"
     prev = official.get("previous_close") if reason is None else None
     if reason is None and not prev:
         reason = "previous_close_unavailable"
@@ -140,4 +202,5 @@ def build_enriched_quote(
         "position_in_52w_pct": pos,
         "sparkline_30d": sparkline,
         "previous_close": prev,
+        "discarded_quote": discarded,
     }

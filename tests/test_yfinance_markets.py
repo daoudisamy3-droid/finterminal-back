@@ -108,6 +108,60 @@ def test_enriched_quote_reads_official_quote_from_fetch():
     assert out["price_date"] == "2026-11-27"
 
 
+class _SaturdayTicker:
+    """`yf.Ticker` d'un samedi : métadonnées datées du 05/12, barres d'une heure."""
+
+    calls: list[dict] = []
+    hourly_fails = False
+    history_metadata = {
+        "regularMarketPrice": 173.25,
+        "previousClose": 173.985,
+        "regularMarketTime": 1796479607,
+        "exchangeTimezoneName": "Europe/London",
+        "currency": "JPY",
+        "instrumentType": "CURRENCY",
+    }
+
+    def __init__(self, *_args, **_kwargs):
+        pass
+
+    def history(self, **kwargs):
+        import pandas as pd
+
+        type(self).calls.append(kwargs)
+        if kwargs.get("interval") == "1h":
+            if self.hourly_fails:
+                raise RuntimeError("simulated failure")
+            index = ["2026-12-04 21:00+00:00", "2026-12-04 22:00+00:00"]
+            values = [173.951, 173.996]
+        else:
+            index = ["2026-12-04 00:00+00:00", "2026-12-05 00:00+00:00"]
+            values = [174.017, 173.25]
+        return pd.DataFrame({"Close": values}, index=pd.to_datetime(index))
+
+
+def test_saturday_quote_reads_hourly_bars(monkeypatch):
+    """D103 : une cotation datée du samedi fait relire le dernier échange du vendredi."""
+    from app.services import yfinance_service
+
+    _SaturdayTicker.calls, _SaturdayTicker.hourly_fails = [], False
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _SaturdayTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("EURJPY=X"))
+    assert out["price"] == 173.951
+    assert out["price_time"] == "2026-12-04T21:00:00Z"
+    assert [c.get("interval") for c in _SaturdayTicker.calls] == [None, "1h"]
+
+
+def test_saturday_quote_with_unreadable_hourly_bars_still_serves(monkeypatch):
+    from app.services import yfinance_service
+
+    _SaturdayTicker.calls, _SaturdayTicker.hourly_fails = [], True
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _SaturdayTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("EURJPY=X"))
+    assert out["price"] == 174.017
+    assert out["discarded_quote"]["replaced_by"] == "last_weekday_daily_bar"
+
+
 def test_get_yahoo_quote_enriched_returns_none_on_no_data():
     def fake(_):
         return None

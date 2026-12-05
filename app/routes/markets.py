@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/markets", tags=["markets"])
 
-_SNAPSHOT_CACHE_VERSION = "v2"
+_SNAPSHOT_CACHE_VERSION = "v3"
 
 
 def _has_data(snapshot: dict | None) -> bool:
@@ -48,6 +48,7 @@ async def _resolve_snapshot(
 
     # `v2` (D59) : chaque entrée porte désormais `price_date`, `price_time` et
     # `change_unavailable_reason` ; une entrée v1 servirait l'ancienne variation.
+    # `v3` (D103) : `discarded_quote` ; une entrée v2 servirait le cours du samedi.
     cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
     cached = await cache.get(cache_key)
     if cached is not None:

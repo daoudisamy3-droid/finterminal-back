@@ -1,5 +1,7 @@
 """Tests des helpers purs d'enrichissement marchés."""
 
+from datetime import date, datetime, timezone
+
 import pytest
 
 from app.services.markets_enrichment import (
@@ -7,6 +9,7 @@ from app.services.markets_enrichment import (
     compute_52w_position,
     compute_perf_n_back,
     compute_perf_ytd,
+    last_bar_before_weekly_close,
 )
 
 
@@ -164,6 +167,97 @@ def test_missing_official_previous_close_yields_null_with_reason():
     assert out["percent_change"] is None
     assert out["previous_close"] is None
     assert out["change_unavailable_reason"] == "previous_close_unavailable"
+
+
+# D103 — cas figés le samedi 2026-12-05 vers 19:12 UTC
+# (`docs/phase0/devises-weekend.json`).
+
+_EURJPY_CLOSES = [
+    ("2026-12-02T00:00:00+00:00", 174.49899),
+    ("2026-12-03T00:00:00+00:00", 174.14900),
+    ("2026-12-04T00:00:00+00:00", 174.01700),
+    ("2026-12-05T00:00:00+00:00", 173.25),
+]
+# Cotation officielle datée du samedi 05/12 à 14:06:47 UTC.
+_EURJPY_SATURDAY = {
+    "price": 173.25,
+    "previous_close": 173.985,
+    "time": 1796479607,
+    "timezone": "Europe/London",
+}
+
+
+def test_saturday_quote_is_discarded_for_the_last_hourly_bar_before_the_close():
+    quote = {
+        **_EURJPY_SATURDAY,
+        # Barre commencée le vendredi à 21:00 UTC (16:00 à New York).
+        "last_traded": {"price": 173.951, "time": 1796418000},
+    }
+    out = build_enriched_quote("EURJPY=X", _EURJPY_CLOSES, "JPY", quote)
+    assert out["price"] == 173.951
+    assert out["price_date"] == "2026-12-04"
+    assert out["price_time"] == "2026-12-04T21:00:00Z"
+    # La barre quotidienne du vendredi est remplacée, celle du samedi retirée.
+    assert out["sparkline_30d"] == [174.49899, 174.14900, 173.951]
+    assert out["low_52w"] == 173.951  # 173,25 servi avant D103
+    # La veille portée par la cotation de samedi n'est pas établie (K2) : null.
+    assert out["previous_close"] is None
+    assert out["change"] is None
+    assert out["percent_change"] is None
+    assert out["change_unavailable_reason"] == "weekend_quote_discarded"
+    assert out["discarded_quote"] == {
+        "price_date": "2026-12-05",
+        "price": 173.25,
+        "replaced_by": "last_hourly_bar_before_weekly_close",
+    }
+
+
+def test_saturday_quote_without_hourly_bar_falls_back_to_the_last_weekday_bar():
+    out = build_enriched_quote("EURJPY=X", _EURJPY_CLOSES, "JPY", _EURJPY_SATURDAY)
+    assert out["price"] == 174.01700
+    assert out["price_date"] == "2026-12-04"
+    assert out["price_time"] is None
+    assert out["percent_change"] is None
+    assert out["change_unavailable_reason"] == "weekend_quote_discarded"
+    assert out["discarded_quote"]["replaced_by"] == "last_weekday_daily_bar"
+
+
+def test_weekday_and_sunday_quotes_discard_nothing():
+    """Le change rouvre le dimanche soir : seul le samedi n'a aucune séance."""
+    closes = [("2026-12-04T00:00:00+00:00", 1.0813)]
+    sunday = {
+        "price": 1.0840,
+        "previous_close": 1.0830,
+        "time": 1796594400,  # 2026-12-06 22:00 UTC
+        "timezone": "Europe/London",
+    }
+    out = build_enriched_quote("EURUSD=X", closes, "USD", sunday)
+    assert out["price"] == 1.0840
+    assert out["price_date"] == "2026-12-06"
+    assert out["percent_change"] is not None
+    assert out["discarded_quote"] is None
+
+
+def test_round_the_clock_instrument_keeps_its_saturday_quote():
+    quote = {**_EURJPY_SATURDAY, "instrument_type": "CRYPTOCURRENCY"}
+    out = build_enriched_quote("BTC-USD", _EURJPY_CLOSES, "USD", quote)
+    assert out["price"] == 173.25
+    assert out["price_date"] == "2026-12-05"
+    assert out["discarded_quote"] is None
+
+
+def test_last_bar_before_weekly_close_skips_points_posted_after_17h_new_york():
+    utc = timezone.utc
+    bars = [
+        (datetime(2026, 12, 4, 20, tzinfo=utc), 173.999),
+        (datetime(2026, 12, 4, 21, tzinfo=utc), 173.951),
+        (datetime(2026, 12, 4, 22, tzinfo=utc), 173.996),  # posé après la clôture
+        (datetime(2026, 12, 5, 14, tzinfo=utc), 173.25),
+    ]
+    assert last_bar_before_weekly_close(bars, date(2026, 12, 5)) == bars[1]
+    # Aucune barre du vendredi : rien, jamais celle du jeudi.
+    thursday = [(datetime(2026, 12, 3, 20, tzinfo=utc), 174.0)]
+    assert last_bar_before_weekly_close(thursday, date(2026, 12, 5)) is None
 
 
 def test_build_enriched_quote_sparkline_capped_to_30():

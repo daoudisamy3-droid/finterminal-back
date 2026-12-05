@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 20:27 UTC — pilote local (Sonnet) : D104 prête (`#887`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 20:11. `front#225` fusionnée à 20:07 (notée `LIVRÉ` dans `#887`) ; aucune PR back ouverte, aucun ticket `arbitrage`.
+- **D104-0** : témoin SEC du 30/11 au 04/12, 2 introductions pour 3 exigées : la liste vide n'est **pas** établie comme fausse. Quatre réponses mal formées sur quatre servies au nom de Finnhub et cachées.
+- **`#887`** : `source: "none"`, `unexpected_shape`, clés reçues ; tests rouges avant, verts après ; CI `pytest` et `etat` vertes. Laissée au pilote. F77 ajoutée.
+- **Vu au `health` à 20:11** : `exclusions` en échec ce matin (`ohchr` non relu depuis 27 j) ; `universe` au-delà du seuil ; `discovery_insiders` toujours au 18/09, attendu le 06/12 à 05:00.
+- **Pas encore vérifié** : `markets_ipo_calendar` au MCP après déploiement (au plus 1 h après) ; D99 sur `MPWR` après 22:00 UTC.
+- **Suite** : F77, puis D105.
+
 ## 2026-12-05 20:08 UTC — pilote local (Sonnet) : F76 prête (`front#225`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 19:38. `#886` fusionnée à 19:36 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D103 → F76.

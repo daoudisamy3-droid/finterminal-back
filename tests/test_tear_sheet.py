@@ -199,7 +199,7 @@ def test_d93_a_multiple_on_a_non_positive_ebitda_is_withheld(ebitda):
     entry = concept(sheet, "ev_ebitda")
     assert entry["value"] is None
     assert entry["unavailable_reason"] == "non_positive_ebitda"
-    assert sheet["shape_version"] == 3
+    assert sheet["shape_version"] == 4
     # La réponse relayée n'est pas réécrite.
     assert data["enterpriseToEbitda"] == -121.06
 
@@ -223,6 +223,58 @@ def test_d93_the_currency_guard_keeps_its_own_reason():
                               "reason": "quote_and_financial_currency_differ"}
     entry = concept(compose("X", relayed), "ev_ebitda")
     assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
+
+
+def _without_pe(**fields):
+    relayed = eog()
+    data = relayed["ticker_ratios"]["body"]["data"]
+    del data["trailingPE"]  # yfinance n'envoie pas la clé (TTAN au 05/12)
+    data.update(fields)
+    return concept(compose("TTAN", relayed), "pe_trailing")
+
+
+@pytest.mark.parametrize("margin", [-0.1108, 0])
+def test_d95_an_absent_pe_on_a_non_positive_margin_says_so(margin):
+    entry = _without_pe(profitMargins=margin)
+    assert entry["value"] is None
+    assert entry["unavailable_reason"] == "non_positive_earnings"
+
+
+@pytest.mark.parametrize("fields", [{}, {"profitMargins": None}, {"profitMargins": 0.2}])
+def test_d95_without_a_proven_loss_the_reason_does_not_change(fields):
+    assert _without_pe(**fields)["unavailable_reason"] == "not_served_by_source"
+
+
+def test_d95_a_served_pe_stays_and_the_other_multiples_are_not_explained_by_it():
+    relayed = eog()
+    data = relayed["ticker_ratios"]["body"]["data"]
+    data["profitMargins"] = -0.1
+    del data["forwardPE"]
+    sheet = compose("EOG", relayed)
+    assert concept(sheet, "pe_trailing")["value"] == 10.221565
+    assert concept(sheet, "pe_forward")["unavailable_reason"] == "not_served_by_source"
+
+
+def test_d95_the_currency_guard_keeps_its_own_reason():
+    entry = _without_pe(profitMargins=-0.1, currency_check={
+        "withheld": ["trailingPE"], "reason": "quote_and_financial_currency_differ"})
+    assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
+
+
+def test_d95_on_the_frozen_panel_every_absent_pe_is_a_loss():
+    rows = json.loads(
+        (Path(__file__).resolve().parents[1] / "docs/phase0/fiche-pe-perte.json")
+        .read_text(encoding="utf-8")
+    )["rows"]
+    assert len(rows) == 22
+    for row in rows:
+        relayed = eog()
+        relayed["ticker_ratios"] = ok({"source": "yfinance", "data": {
+            "trailingPE": row["pe"], "profitMargins": row["margin"]}})
+        entry = concept(compose(row["symbol"], relayed), "pe_trailing")
+        assert entry["value"] == row["pe"], row["symbol"]
+        expected = None if row["pe"] is not None else "non_positive_earnings"
+        assert entry["unavailable_reason"] == expected, row["symbol"]
 
 
 def test_a_named_404_is_an_answer_not_a_silent_tool():

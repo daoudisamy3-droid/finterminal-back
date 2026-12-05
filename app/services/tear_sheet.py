@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-TEAR_SHEET_SHAPE_VERSION = 3
+TEAR_SHEET_SHAPE_VERSION = 4
 
 #: Les huit outils lus, dans l'ordre du §5.5, avec la route qu'ils relaient.
 #: `ticker_quality` borné à UN exercice : la fiche n'en lit qu'un.
@@ -64,6 +64,7 @@ REASON_NOT_SERVED_BY_SOURCE = "not_served_by_source"
 REASON_SHAPE_NOT_MAPPED = "source_shape_not_mapped"
 REASON_NO_FISCAL_YEAR = "no_fiscal_year_served"
 REASON_NON_POSITIVE_EBITDA = "non_positive_ebitda"
+REASON_NON_POSITIVE_EARNINGS = "non_positive_earnings"
 
 NOTICE = (
     "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : "
@@ -180,6 +181,10 @@ def _ratios(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
     # au 05/12, TTAN -121,06) ; un EBITDA non servi ne retient rien.
     ebitda = _dig(data, "amounts", "ebitda")
     loss = ebitda is not None and ebitda <= 0
+    # D95 : sans bénéfice Yahoo n'envoie pas `trailingPE`. Au 05/12, 6 P/E
+    # absents sur 22 titres, les 6 à marge nette <= 0, aucun P/E servi avec.
+    margin = data.get("profitMargins")
+    unprofitable = margin is not None and margin <= 0
     out = {}
     for concept, key in keys.items():
         # D13 : cotation et comptes en deux devises -> la raison de la garde.
@@ -188,6 +193,8 @@ def _ratios(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
         value = data.get(key)
         if concept == "ev_ebitda" and loss and reason is None:
             value, reason = None, REASON_NON_POSITIVE_EBITDA
+        if concept == "pe_trailing" and value is None and reason is None and unprofitable:
+            reason = REASON_NON_POSITIVE_EARNINGS
         out[concept] = _concept(tool, src, f"data.{key}", value, reason, **extra)
     return out
 

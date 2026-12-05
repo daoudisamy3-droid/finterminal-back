@@ -2095,6 +2095,13 @@ def register(server: FastMCP) -> None:
         """Instantané des principales paires de change.
 
         Enveloppe `{source, data, cached}`.
+
+        Aucune séance le samedi : une cotation Yahoo datée d'un samedi est
+        écartée et nommée dans `discarded_quote` (date, cours, `replaced_by`).
+        Le cours est alors le dernier échange du vendredi (début de la barre
+        d'une heure dans `price_time`), ou à défaut la dernière barre
+        quotidienne de semaine (`price_time` nul) ; la variation est `null`,
+        `change_unavailable_reason: "weekend_quote_discarded"`.
         """
         return await relay_get("/api/v1/markets/forex")
 

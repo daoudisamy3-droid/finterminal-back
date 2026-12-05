@@ -34,6 +34,24 @@ Critères fixés AVANT la lecture. « Week-end » = date locale de la place (cel
 
 Sortie 3, rien d'écrit, si un symbole ne se lit pas au premier passage ET à la
 reprise.
+
+AMENDEMENT, écrit APRÈS la première lecture (et non avant, c'est dit) : le
+témoin T était contaminé. Les barres d'une heure de 22:00 et 23:00 UTC le
+vendredi sont des points posés après la clôture hebdomadaire du change (17:00 à
+New York), et A et B échouaient contre lui. A, le repli prévu, s'est avéré être
+un cours proche de l'OUVERTURE du vendredi (barre quotidienne du change).
+Critères de l'amendement, fixés avant leur calcul sur les dix paires :
+
+- T' : clôture de la dernière barre d'une heure COMMENCÉE avant le vendredi
+  17:00 à New York.
+- K1 : T' est une lecture du dernier échange s'il s'accorde à 0,05 % à la
+  cotation officielle sur chaque paire dont la cotation est datée du vendredi.
+- K2 : le `previousClose` d'une cotation de samedi reste la veille de la séance
+  du vendredi s'il s'accorde à 0,05 % à la même lecture faite le jeudi, sur
+  chaque paire (les cinq témoins du vendredi disent si 0,05 % est tenable).
+- Retenu : cotation datée du samedi écartée ; cours = T', daté de sa barre ;
+  veille = `previousClose` si K2 passe, sinon `null`. Barres illisibles : A, sans
+  variation.
 """
 
 from __future__ import annotations
@@ -277,6 +295,44 @@ def effect(frozen: dict) -> list[str]:
     return lines
 
 
+def amendment(frozen: dict) -> list[dict]:
+    """T', K1 et K2 sur les paires de change."""
+    new_york = ZoneInfo("America/New_York")
+
+    def last_before_close(bars: list, day: date) -> list | None:
+        close_at = datetime(day.year, day.month, day.day, 17, tzinfo=new_york)
+        kept = [
+            b for b in bars
+            if b[4] is not None
+            and datetime.fromisoformat(b[0]) < close_at
+            and datetime.fromisoformat(b[0]).astimezone(new_york).date() == day
+        ]
+        return kept[-1] if kept else None
+
+    friday, thursday = date(2026, 12, 4), date(2026, 12, 3)
+    rows = []
+    for symbol, rec in frozen["symbols"].items():
+        if rec["kind"] != "forex":
+            continue
+        meta = rec["metadata"]
+        tz = ZoneInfo(meta["exchangeTimezoneName"])
+        quote_day = datetime.fromtimestamp(meta["regularMarketTime"], tz).date()
+        t = last_before_close(rec["hourly"], friday)
+        eve = last_before_close(rec["hourly"], thursday)
+        rows.append(
+            {
+                "symbol": symbol,
+                "saturday": quote_day.weekday() == 5,
+                "t_at": t and t[0],
+                "t": t and t[4],
+                "quote_gap_pct": _gap(meta["regularMarketPrice"], t and t[4]),
+                "k2_gap_pct": _gap(meta["previousClose"], eve and eve[4]),
+                "change_pct": _gap(t and t[4], meta["previousClose"]),
+            }
+        )
+    return rows
+
+
 def _fmt(v: float | None) -> str:
     return "-" if v is None else f"{v:+.3f}"
 
@@ -317,6 +373,11 @@ def main() -> int:
         )
     for line in effect(frozen):
         sys.stdout.write(f"E {line}\n")
+    for r in amendment(frozen):
+        sys.stdout.write(
+            f"T' {r['symbol']:<9} {'sam' if r['saturday'] else 'ven'} T'={r['t']} ({r['t_at']}) "
+            f"cote {_fmt(r['quote_gap_pct'])} K2 {_fmt(r['k2_gap_pct'])} variation {_fmt(r['change_pct'])}\n"
+        )
     summary = {k: v for k, v in result.items() if k not in ("rows", "crosses")}
     sys.stdout.write(json.dumps(summary) + "\n")
     return 0

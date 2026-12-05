@@ -89,7 +89,9 @@ def eog() -> dict:
             "aggregate": {"institutional_ownership_pct": 97.773004,
                           # D97 : relevé Yahoo du 2026-12-05.
                           "insiders_ownership_pct": 0.285,
-                          "insiders_ownership_unavailable_reason": None},
+                          "insiders_ownership_unavailable_reason": None,
+                          "sources": {"institutional_ownership_pct": "yfinance",
+                                      "insiders_ownership_pct": "yfinance"}},
         }}),
     }
 
@@ -354,9 +356,29 @@ def test_insiders_come_from_holders_whatever_source_served_the_profile():
     insiders = concept(compose("EOG", eog()), "insiders_pct")
     assert insiders["value"] == 0.285
     assert insiders["unit"] == "percent"
-    assert (insiders["tool"], insiders["source"]) == ("ticker_holders", "sec_bulk")
+    assert (insiders["tool"], insiders["source"]) == ("ticker_holders", "yfinance")
     assert insiders["path"] == "data.aggregate.insiders_ownership_pct"
     assert insiders["unavailable_reason"] is None
+
+
+@pytest.mark.parametrize("name", ["institutions_pct", "insiders_pct"])
+def test_d98_an_ownership_share_carries_the_source_of_its_field(name):
+    """L'enveloppe `sec_bulk` est celle du signal 13F, pas des deux parts
+    (4 cases fausses sur 6, `docs/phase0/source-actionnaires.md`)."""
+    sheet = compose("EOG", eog())
+    assert concept(sheet, name)["source"] == "yfinance"
+    assert sheet["tools"]["ticker_holders"]["source"] == "sec_bulk"
+
+
+@pytest.mark.parametrize("name", ["institutions_pct", "insiders_pct"])
+def test_d98_an_absent_share_has_no_source(name):
+    relayed = eog()
+    relayed["ticker_holders"]["body"]["data"]["aggregate"] = {
+        "institutional_ownership_pct": None, "insiders_ownership_pct": None,
+        "insiders_ownership_unavailable_reason": "not_published_by_source",
+        "sources": {"institutional_ownership_pct": None, "insiders_ownership_pct": None},
+    }
+    assert concept(compose("EOG", relayed), name)["source"] is None
 
 
 def test_insiders_nature_says_large_holders_can_be_counted():

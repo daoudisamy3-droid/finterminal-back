@@ -290,10 +290,14 @@ def _price_target(body: dict[str, Any], src: str | None) -> dict[str, dict[str, 
 
 def _holders(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
     aggregate = _dig(body, "data", "aggregate") or {}
+    # D98 : `src` est l'enveloppe, la source du SIGNAL 13F. Les deux parts ont la
+    # leur, par champ (4 cases fausses sur 6 au 2026-12-05, EOG et TTAN).
+    sources = aggregate.get("sources") or {}
     return {
         # Servi tel quel, jamais borné : TTAN à 106,6 % (Phase 0 §5.6).
         "institutions_pct": _concept(
-            "ticker_holders", src, "data.aggregate.institutional_ownership_pct",
+            "ticker_holders", sources.get("institutional_ownership_pct"),
+            "data.aggregate.institutional_ownership_pct",
             aggregate.get("institutional_ownership_pct"), unit="percent",
         ),
         # D97 : le profil FMP des titres américains ne le porte pas (null sur 9
@@ -301,7 +305,8 @@ def _holders(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]
         # y compte les gros actionnaires : OXY 26,8 %, quand son proxy donne
         # ≈ 0,5 % aux dirigeants et 32,43 % à Berkshire (`part-dirigeants.md`).
         "insiders_pct": _concept(
-            "ticker_holders", src, "data.aggregate.insiders_ownership_pct",
+            "ticker_holders", sources.get("insiders_ownership_pct"),
+            "data.aggregate.insiders_ownership_pct",
             aggregate.get("insiders_ownership_pct"),
             aggregate.get("insiders_ownership_unavailable_reason"),
             unit="percent", nature=INSIDERS_NATURE,

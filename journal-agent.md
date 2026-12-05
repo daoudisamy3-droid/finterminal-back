@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 19:36 UTC — pilote local (Sonnet) : D103 prête (`#886`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 19:11. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F75 → D103.
+- **Mesuré (samedi)** : 5 paires sur 32 symboles datées du samedi ; `EUR/JPY` faux de −0,40 %, les quatre autres à 0,03 % près. Critères d'origine sans candidat : amendement écrit **après** lecture, dit dans la note.
+- **`#886`** : cours = dernier échange du vendredi, daté ; `discarded_quote` ; variation `null` (veille établie sur 8 paires sur 10 seulement). Vérifié en direct par le service. Laissée au pilote.
+- **Tests** : CI `pytest` et `etat` vertes ; en local la suite entière coupée à 10 min (59 %, sans échec), fichiers touchés verts.
+- **Ajouté** : D105 (la clôture quotidienne du change chez Yahoo ressemble à l'ouverture), F76 (phrase à l'écran).
+- **Pas encore vérifié** : `markets_forex` au MCP après déploiement (avant dimanche soir) ; D99 sur `MPWR` après 22:00 UTC ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : F76 après le déploiement de `#886`, sinon D104.
+
 ## 2026-12-05 19:12 UTC — pilote local (Sonnet) : F75 notée livrée, D103 et D104 ajoutées (`#885`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 19:06. `front#224` fusionnée à 19:02 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT`.

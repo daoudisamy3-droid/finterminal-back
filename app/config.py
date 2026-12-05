@@ -1020,6 +1020,7 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # état. Ce qu'on surveille ici est donc « a-t-on regardé récemment », et
     # l'âge de chaque LISTE est servi à part par `/api/v1/exclusions/sources`.
     #
+    # `/health` date le bloc par la source la MOINS récemment vérifiée (D101).
     # Ordre invariant : `min_interval_days` 5 < cadence 7 (samedi) < 10.
     "exclusions": 10,
     # Régime macro, axe stress (lot 10a-2) : job HEBDOMADAIRE (`0 5 * * 5`),

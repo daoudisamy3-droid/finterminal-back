@@ -1,0 +1,15 @@
+{
+  "source": "MCP FinTerminal : exclusions_sources, exclusions_check(\"RIO,NVO\") et health, lus le 2026-12-05 vers 17:20 UTC ; champs recopies, reponses recues en ligne",
+  "read_on": "2026-12-05",
+  "health_exclusions": {"snapshot_date": "2026-12-05", "age_days": 0, "max_age_days": 10, "stale": false, "last_run_outcome": "failed", "last_run_exit_code": 1},
+  "coverage": {"sources_total": 7, "sources_missing": [], "verdict_is_complete": true},
+  "sources": [
+    {"source": "afsc", "checked_on": "2026-12-05", "snapshot_date": "2026-11-08", "last_outcome": "unchanged"},
+    {"source": "ohchr", "checked_on": "2026-11-08", "snapshot_date": "2026-11-08", "last_outcome": "unreachable"},
+    {"source": "klp", "checked_on": "2026-12-05", "snapshot_date": "2026-12-05", "last_outcome": "written"},
+    {"source": "ofac_ns_cmic", "checked_on": "2026-12-05", "snapshot_date": "2026-11-08", "last_outcome": "unchanged"},
+    {"source": "un_sc", "checked_on": "2026-12-05", "snapshot_date": "2026-12-05", "last_outcome": "written"},
+    {"source": "eu_fsf", "checked_on": "2026-12-05", "snapshot_date": "2026-11-28", "last_outcome": "unchanged"},
+    {"source": "uk_fcdo", "checked_on": "2026-12-05", "snapshot_date": "2026-12-05", "last_outcome": "written"}
+  ]
+}

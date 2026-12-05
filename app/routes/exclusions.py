@@ -159,11 +159,15 @@ async def check_exclusions(
                     }
                 )
 
+            checked = await session.execute(
+                select(ExclusionSourceState.source, ExclusionSourceState.last_checked_on)
+            )
             payload = build_check_payload(
                 demandes,
                 memberships,
                 as_of=datetime.now(timezone.utc).date(),
                 sources_ready=sorted(snapshots),
+                checked_on={row[0]: row[1] for row in checked.all()},
             )
             return {"source": "database", "data": payload, "family": FAMILY}
     except Exception as exc:  # noqa: BLE001

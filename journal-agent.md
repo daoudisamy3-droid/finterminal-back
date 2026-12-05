@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 11:26 UTC — pilote local (Sonnet) : F66 prête (`front#216`), D94 vue en production
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 11:00. `#870` fusionnée à 10:58 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D94 au MCP après déploiement** : `ticker_relative_valuation("TTAN")` sert `pe.target_reason` `non_positive_earnings`, `ev_ebitda.target_reason` `non_positive_ebitda`.
+- **F66** : `front#216`, `verifier` vert, `clean`, laissée au pilote. `check:valuation` 291/310 avant le code, 310/310 après ; 112 commandes locales à 0. Fixture de la vraie route (liste des pairs recopiée du MCP, poste sans base).
+- **Vu, non repris** : `exclusions` `failed` au passage du 05/12 04:03 (`health`) ; `ohchr` en `unreachable` 403 (`exclusions_sources`, refus noté depuis le 14/11), lien avec le code de sortie non vérifié dans les journaux.
+- **Suite** : après fusion de `front#216`, PR back `F66` `LIVRÉ` (`front#216`) ; plus aucune ligne `PRÊT` ensuite : compléter la file depuis « Reste à faire ».
+
 ## 2026-12-05 10:58 UTC — pilote local (Sonnet) : D94 prête (`#870`), F67 notée livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 10:25. `front#215` fusionnée à 10:20 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 06:50 UTC — pilote local (Opus) : D91-2 prête (`#863`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 06:16 puis retiré. `#862` ouverte (verte, laissée au pilote) ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré au MCP (06:16)** : `portfolio_performance` v4, `as_of` 04/12, TWR 35,48 % contre 17,42 %, écart 18,06 ; la courbe reporte AUSSI `AIXA`/`AIXA.DE` au 04 (Xetra a coté, −2,81 %), `ISDW.L` sans clôture (−1,58 %).
+- **Décision** : retard des deux côtés, donc pas de cotation pour l'indice seul ; toute la comparaison s'arrête à la dernière séance où ni une ligne ni l'indice n'attend sa clôture (calendrier publié ; férié, trou de série, place non tabulée ne retirent rien). Forme v5, `session_check`.
+- **`#863`** : tirée de `file/f61-livree`, fusionner `#862` d'abord. Sept tests neufs. File : D91-2 `LIVRÉ`, F62 (écran) `PRÊT`.
+- **Suite** : après déploiement, relire `portfolio_performance` (`sessions_excluded` sur le 04 tant que Yahoo n'a pas écrit) ; puis F62 (alternance : dernière livrée = back).
+
 ## 2026-12-05 06:16 UTC — pilote local (Sonnet) : F61 notée livrée (`#862`), D91-2 renvoyée à Opus
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 06:13 puis retiré. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

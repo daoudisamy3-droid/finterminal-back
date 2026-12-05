@@ -392,6 +392,13 @@ def register(server: FastMCP) -> None:
         (`weights_priced_at: "as_of_close"`), pas d'un prix live : c'est ce qui
         rend la réponse reproductible.
 
+        UNE LIGNE PEUT S'ARRÊTER AVANT LA SÉANCE : `session_check.session` est
+        la séance de la clé, `lines_behind` nomme les lignes dont la place a
+        coté (calendrier publié, un férié n'est pas un trou) sans que la
+        source serve encore leur clôture — mesuré le 2026-12-05, cinq lignes
+        sur six au 03/12 sous la séance du 04/12. Le payload vit alors 600 s
+        au lieu de 7 jours ; aucune clôture n'est reportée ni inventée.
+
         CONTRIBUTION DE CHAQUE LIGNE AU RISQUE : `risk_contribution`, dans
         chacun des deux blocs de covariance, est une décomposition d'Euler du
         bloc EMPIRIQUE seul — `garch` est univarié, aucune covariance GARCH

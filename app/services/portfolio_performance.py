@@ -79,7 +79,7 @@ from __future__ import annotations
 
 import math
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 
@@ -120,7 +120,11 @@ from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 #
 # v4 (lot 19-1) : bloc `active_contribution`, l'écart avec l'indice réparti
 # ligne par ligne (`active_contribution.py`). Additif, posé par le service.
-PERFORMANCE_SHAPE_VERSION = "v4"
+#
+# v5 (D91-2) : bloc `session_check`, et `as_of` recule à la dernière séance où
+# ni une ligne ni l'indice n'attend sa clôture (`settled_session`). Le SENS de
+# `as_of` change un jour de retard : d'où le bump, pas seulement l'ajout.
+PERFORMANCE_SHAPE_VERSION = "v5"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"
@@ -274,6 +278,89 @@ def merge_stale(
         growth = 1.0
         pending = 0
     return merged, folded, pending
+
+
+# --- La séance commune --------------------------------------------------------------
+
+
+def settled_session(
+    points: Sequence[Mapping[str, Any]],
+    as_of: date,
+    *,
+    benchmark_closes: Mapping[date, float],
+    line_missed: Callable[[str, date, date], bool | None],
+    benchmark_missed: Callable[[date, date], bool | None],
+) -> dict[str, Any]:
+    """La dernière séance où ni une ligne ni l'indice n'attend sa clôture.
+
+    D91-2, mesuré le 2026-12-05 à 06:16 UTC : au 04/12, la courbe reportait
+    AIXA et AIXA.DE (Xetra avait coté, −2,81 %) et ISDW.L n'avait pas sa
+    clôture (Londres avait coté, −1,58 %). Le TWR composait le 04 des lignes
+    américaines contre un indice plat. Les deux côtés sont des CLÔTURES : on
+    n'en prend pas une à la cotation pour l'indice seul, ce qui déplacerait le
+    biais sans l'ôter. La séance en retard sort de TOUTE la comparaison, et
+    revient dès que la source l'a écrite.
+
+    Un report un jour où la place n'a pas coté (férié) est une valeur juste,
+    pas un retard. Une clôture POSTÉRIEURE dans la série de l'indice fait de
+    la séance manquante un trou de la source, pas un retard. Une place qu'on
+    ne sait pas juger (`None`) est nommée et ne retire rien.
+
+    `line_missed(ticker, dernière clôture fraîche, séance)` et
+    `benchmark_missed(dernière clôture, séance)` : la place a-t-elle coté
+    entre les deux, au calendrier publié.
+    """
+    window = [p for p in points if p.get("date") and date.fromisoformat(p["date"]) <= as_of]
+    excluded: list[dict[str, Any]] = []
+    not_checked: list[dict[str, Any]] = []
+    bench_last = max(benchmark_closes) if benchmark_closes else None
+    settled: date | None = None
+    for index in range(len(window) - 1, -1, -1):
+        day = date.fromisoformat(window[index]["date"])
+        behind: list[str] = []
+        for ticker in window[index].get("stale_lines") or []:
+            last_fresh = next(
+                (
+                    date.fromisoformat(p["date"])
+                    for p in reversed(window[:index])
+                    if ticker not in (p.get("stale_lines") or [])
+                ),
+                None,
+            )
+            missed = None if last_fresh is None else line_missed(ticker, last_fresh, day)
+            if missed is None:
+                not_checked.append(
+                    {"date": day.isoformat(), "ticker": ticker, "reason": "exchange_not_judged"}
+                )
+            elif missed:
+                behind.append(ticker)
+        bench_behind = False
+        if bench_last is not None and bench_last < day:
+            missed = benchmark_missed(bench_last, day)
+            if missed is None:
+                not_checked.append(
+                    {"date": day.isoformat(), "ticker": None, "reason": "exchange_not_judged"}
+                )
+            bench_behind = bool(missed)
+        if behind or bench_behind:
+            excluded.append(
+                {"date": day.isoformat(), "lines_behind": behind, "benchmark_behind": bench_behind}
+            )
+            continue
+        settled = day
+        break
+    bench_unchecked = "no_series" if bench_last is None else None
+    unchecked = bool(not_checked) or bench_unchecked is not None
+    return {
+        "requested_session": window[-1]["date"] if window else None,
+        "settled_session": settled.isoformat() if settled else None,
+        "rule": "published_exchange_calendar",
+        "sessions_excluded": excluded,
+        "lines_not_checked": not_checked,
+        "benchmark_not_checked": bench_unchecked,
+        # `null` et non `true` quand une place n'a pas pu être jugée (D90).
+        "complete": False if excluded else (None if unchecked else True),
+    }
 
 
 # --- Taux sans risque ---------------------------------------------------------------

@@ -512,6 +512,163 @@ def test_the_service_with_no_transaction_is_a_200_reason():
     assert out["bridge"]["unavailable_reason"] == "no_transaction"
 
 
+# --- D91-2 : les deux TWR arrêtés à la même séance -----------------------------------
+#
+# Mesuré le 2026-12-05 à 06:16 UTC au MCP : `as_of` 2026-12-04, la courbe porte
+# AIXA et AIXA.DE reportées (Xetra a coté, −2,81 % à la cotation officielle) et
+# ISDW.L n'a pas de clôture du 04 (Londres a coté, −1,58 %). Le TWR composait le
+# 04 des lignes américaines contre un indice plat : `active_gap_pp` 18,06.
+
+
+def _tail(stale_last: list[str]) -> list[dict]:
+    days = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
+    return [
+        {"date": d, "value_eur": 100.0, "complete": True,
+         "stale_lines": stale_last if d == days[-1] else []}
+        for d in days
+    ]
+
+
+def _closes(*days: str) -> dict[date, float]:
+    return {date.fromisoformat(d): 64.0 for d in days}
+
+
+def _always(*_: Any) -> bool:
+    return True
+
+
+def _never(*_: Any) -> bool:
+    return False
+
+
+def test_a_line_and_the_index_behind_move_the_comparison_to_the_last_common_session():
+    seen: list[tuple] = []
+
+    def line_missed(ticker: str, last: date, day: date) -> bool:
+        seen.append((ticker, last, day))
+        return True
+
+    out = pp.settled_session(
+        _tail(["AIXA", "AIXA.DE"]), date(2026, 12, 4),
+        benchmark_closes=_closes("2026-12-02", "2026-12-03"),
+        line_missed=line_missed, benchmark_missed=_always,
+    )
+    assert out["requested_session"] == "2026-12-04"
+    assert out["settled_session"] == "2026-12-03"
+    assert out["sessions_excluded"] == [
+        {"date": "2026-12-04", "lines_behind": ["AIXA", "AIXA.DE"], "benchmark_behind": True}
+    ]
+    assert out["complete"] is False
+    # Jugée depuis SA dernière clôture fraîche, pas depuis la veille supposée.
+    assert seen == [("AIXA", date(2026, 12, 3), date(2026, 12, 4)),
+                    ("AIXA.DE", date(2026, 12, 3), date(2026, 12, 4))]
+
+
+def test_the_index_alone_behind_is_enough():
+    out = pp.settled_session(
+        _tail([]), date(2026, 12, 4),
+        benchmark_closes=_closes("2026-12-03"),
+        line_missed=_always, benchmark_missed=_always,
+    )
+    assert out["settled_session"] == "2026-12-03"
+    assert out["sessions_excluded"][0]["lines_behind"] == []
+
+
+def test_a_holiday_is_not_a_late_close():
+    # Férié de Londres et de Francfort : les reports sont des valeurs justes.
+    out = pp.settled_session(
+        _tail(["AIXA"]), date(2026, 12, 4),
+        benchmark_closes=_closes("2026-12-03"),
+        line_missed=_never, benchmark_missed=_never,
+    )
+    assert out["settled_session"] == "2026-12-04"
+    assert out["sessions_excluded"] == []
+    assert out["complete"] is True
+
+
+def test_a_hole_inside_the_index_series_is_not_a_late_close():
+    # Une clôture POSTÉRIEURE existe : la séance manquante est un trou de la
+    # source (fixture du 2026-09-17), pas une clôture pas encore écrite.
+    out = pp.settled_session(
+        _tail([]), date(2026, 12, 4),
+        benchmark_closes=_closes("2026-12-03", "2026-12-07"),
+        line_missed=_always, benchmark_missed=_always,
+    )
+    assert out["settled_session"] == "2026-12-04"
+
+
+def test_an_exchange_that_cannot_be_judged_is_named_and_cuts_nothing():
+    out = pp.settled_session(
+        _tail(["RIO.L"]), date(2026, 12, 4),
+        benchmark_closes=_closes("2026-12-04"),
+        line_missed=lambda *_: None, benchmark_missed=_always,
+    )
+    assert out["settled_session"] == "2026-12-04"
+    assert out["lines_not_checked"] == [
+        {"date": "2026-12-04", "ticker": "RIO.L", "reason": "exchange_not_judged"}
+    ]
+    assert out["complete"] is None
+
+
+def test_a_silent_index_is_not_judged_and_cuts_nothing():
+    out = pp.settled_session(
+        _tail([]), date(2026, 12, 4), benchmark_closes={},
+        line_missed=_always, benchmark_missed=_always,
+    )
+    assert out["settled_session"] == "2026-12-04"
+    assert out["benchmark_not_checked"] == "no_series"
+    assert out["complete"] is None
+
+
+def test_the_service_compares_both_twr_at_the_last_common_session():
+    # Le dernier point de la fixture (16/09) porte AIXA reportée, et la série
+    # de l'indice s'arrête au 15/09 : la comparaison entière recule au 15/09.
+    history = copy.deepcopy(FIXTURE["history"])
+    history["points"] = [p for p in history["points"] if p["date"] <= AS_OF.isoformat()]
+    history["points"][-1]["stale_lines"] = ["AIXA"]
+    closes = {d: c for d, c in FIXTURE["benchmark"]["closes"].items() if d < AS_OF.isoformat()}
+
+    class Late(_Service):
+        def __init__(self) -> None:
+            super().__init__()
+
+            class YF(_FakeYF):
+                async def get_history(self, symbol: str, period: str = "max", interval: str = "1d", **_: Any):
+                    rows = await super().get_history(symbol, period, interval)
+                    return [r for r in rows if r["Date"] in closes] if symbol == "ISDW.L" else rows
+
+                async def get_info(self, symbol: str) -> dict[str, Any]:
+                    return {"exchangeTimezoneName": "Europe/Berlin"}
+
+            self.yfinance = YF()
+
+        async def get_portfolio_history(self, db: Any, *, until: date | None = None):
+            return history
+
+    out = run(Late().get_portfolio_performance(None, None, as_of=AS_OF))
+    previous = date(2026, 9, 15)
+    assert out["as_of"] == previous.isoformat()
+    assert out["session_check"]["requested_session"] == AS_OF.isoformat()
+    assert out["session_check"]["sessions_excluded"] == [
+        {"date": AS_OF.isoformat(), "lines_behind": ["AIXA"], "benchmark_behind": True}
+    ]
+    expected = _build(history["points"], as_of=previous, benchmark_closes=parse_closes(
+        [{"Date": d, "Close": c} for d, c in closes.items()]), estr=None)
+    assert out["twr"]["cumulative_pct"] == pytest.approx(expected["twr"]["cumulative_pct"], rel=1e-12)
+    assert out["benchmark"]["twr_cumulative_pct"] == pytest.approx(
+        expected["benchmark"]["twr_cumulative_pct"], rel=1e-12)
+    assert out["coverage"]["pending_tail_sessions"] == 0
+    assert out["shape_version"] == "v5"
+
+
+def test_the_service_on_a_settled_session_names_it_complete():
+    out = run(_Service().get_portfolio_performance(None, None, as_of=AS_OF))
+    # Fixture : la série de l'indice saute le 16/09 mais porte le 17/09.
+    assert out["session_check"]["settled_session"] == AS_OF.isoformat()
+    assert out["session_check"]["sessions_excluded"] == []
+    assert out["as_of"] == AS_OF.isoformat()
+
+
 def test_the_route_is_registered():
     from app.routes.portfolio import router
 

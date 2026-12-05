@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 10:20 UTC — pilote local (Sonnet) : F67 prête (`front#215`), D93 vérifiée
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 09:53. `#869` fusionnée à 09:51 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée D93 (back) → F67.
+- **D93 au MCP après déploiement** : `ticker_tear_sheet("TTAN")` en `shape_version` 3, `ev_ebitda` `null` / `non_positive_ebitda`.
+- **F67** : `front#215`, `verifier` vert, `clean`, laissée au pilote. Test d'abord (86/87 puis 87/87), fixture de la vraie route. `build`, `smoke` et `check:*` à 0 ; `check:unit` sorti 1 une fois (`textesPerformance.test.jsx`, `UNKNOWN: unknown error, open` dans `node_modules`, lecture sur le poste), 79/79 à la relance.
+- **Suite** : après fusion de `front#215`, PR back `F67` `LIVRÉ` (`front#215`) ; puis D94 (`PRÊT`), et F66 après elle.
+
 ## 2026-12-05 09:52 UTC — pilote local (Sonnet) : D93 prête (`#869`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 09:35. `#868` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

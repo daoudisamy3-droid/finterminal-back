@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 14:33 UTC — pilote local (Sonnet) : F71 prête (`front#219`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 14:07. `#876` fusionnée à 14:06 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D97 → F71.
+- **D97 au MCP après déploiement** : `ticker_tear_sheet("EOG")` sert `shape_version` 5, `insiders_pct` 0,285 %.
+- **F71** : `front#219`, `verifier` vert, laissée au pilote. `check:tear-sheet` 94/98 avant le code ; `build`, les `check:*` et `smoke` à 0. Fixture EOG et OXY par la vraie route.
+- **À inscrire dans la file avec F71 `LIVRÉ` (D98, ligne back)** : la fiche attribue `insiders_pct` et `institutions_pct` à `sec_bulk` (source de l'enveloppe), alors que `ticker_holders("EOG")` dit `yfinance` pour les deux dans `aggregate.sources` ; lu au MCP vers 14:15 UTC.
+- **Suite** : après fusion de `front#219`, PR back `F71` `LIVRÉ` (`front#219`) et D98 ; puis la première ligne back `PRÊT` (alternance).
+
 ## 2026-12-05 14:05 UTC — pilote local (Opus) : D97 prête (`#876`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, posé à 13:31. `#875` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` et `front#206` inchangées. Alternance : F69 dernière livrée → D97.

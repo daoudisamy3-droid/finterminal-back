@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T18:30:00Z",
-      "reveil_precedent": "La valeur de la société utilisée pour les ventes des dirigeants dit d’où elle vient (D102)",
-      "reveil_prochain": "L’afficher à l’écran (F75)",
+      "mis_a_jour": "2026-12-05T19:15:00Z",
+      "reveil_precedent": "File complétée : cours des devises du samedi (D103) et introductions en bourse (D104)",
+      "reveil_prochain": "Corriger les cours des devises du week-end (D103)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 416 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 417 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 443 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -575,7 +575,9 @@
     { "ref": "D101", "type": "dette", "titre": "Listes d'exclusion : le voyant dit « à jour » alors qu'une liste n'est plus relue", "etat": "LIVRÉ", "pr": "#882", "note": "Le voyant ne dit plus « à jour » quand une liste n'a pas été relue, et la nomme avec sa date ; l'écran suit (F74)." },
     { "ref": "D102", "type": "dette", "titre": "Initiés : la valeur de la société utilisée n’a ni source ni date", "etat": "LIVRÉ", "pr": "#884", "note": "Le terminal sait dire d’où vient la valeur de la société, et sa date quand elle est connue." },
     { "ref": "F74", "type": "lot", "titre": "Front : dire sur la page des exclusions quelle liste n'a pas été relue", "etat": "LIVRÉ", "pr": "front#223", "note": "La page Exclusions dit quelle liste n’a pas été relue, et depuis quand." },
-    { "ref": "F75", "type": "lot", "titre": "Front : dire à quelle valeur de la société les ventes des dirigeants sont comparées", "etat": "PRÊT", "pr": "", "note": "À prendre : la source et la date sont maintenant servies." },
+    { "ref": "F75", "type": "lot", "titre": "Front : dire à quelle valeur de la société les ventes des dirigeants sont comparées", "etat": "LIVRÉ", "pr": "front#224", "note": "Sous les ventes des dirigeants, l’écran dit à quelle valeur de la société elles sont comparées, d’où elle vient et sa date." },
+    { "ref": "D103", "type": "dette", "titre": "Devises : le samedi, un cours isolé devient le plus bas d’un an", "etat": "PRÊT", "pr": "", "note": "Ce samedi, l’euro contre le yen affiche 173,25 alors que les deux autres paires donnent environ 174,04." },
+    { "ref": "D104", "type": "dette", "titre": "Introductions en bourse : la liste sort toujours vide", "etat": "PRÊT", "pr": "", "note": "À vérifier : aucune introduction annoncée, ou une réponse mal lue." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },

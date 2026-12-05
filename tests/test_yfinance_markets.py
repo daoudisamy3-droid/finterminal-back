@@ -162,6 +162,88 @@ def test_saturday_quote_with_unreadable_hourly_bars_still_serves(monkeypatch):
     assert out["discarded_quote"]["replaced_by"] == "last_weekday_daily_bar"
 
 
+def test_saturday_quote_reuses_the_year_of_hourly_bars(monkeypatch):
+    """D105 : une seule requête d'une heure (un an) sert la courbe ET le samedi."""
+    from app.services import yfinance_service
+
+    _SaturdayTicker.calls, _SaturdayTicker.hourly_fails = [], False
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _SaturdayTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("EURJPY=X"))
+    assert [(c.get("interval"), c.get("period")) for c in _SaturdayTicker.calls] == [
+        (None, "1y"),
+        ("1h", "1y"),
+    ]
+    assert out["closes_basis"] == "last_hourly_bar_before_17h_new_york"
+
+
+def test_fx_with_unreadable_hourly_bars_names_its_daily_basis(monkeypatch):
+    from app.services import yfinance_service
+
+    _SaturdayTicker.calls, _SaturdayTicker.hourly_fails = [], True
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _SaturdayTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("EURJPY=X"))
+    assert out["closes_basis"] == "fx_daily_bar_near_open"
+
+
+class _WeekdayFxTicker(_SaturdayTicker):
+    """Paire datée d'un jeudi : la barre quotidienne porte l'ouverture du jour."""
+
+    history_metadata = {
+        **_SaturdayTicker.history_metadata,
+        "regularMarketPrice": 1.0870,
+        "previousClose": 1.0850,
+        "regularMarketTime": 1796328000,  # jeudi 2026-12-03 20:00 UTC
+    }
+
+    def history(self, **kwargs):
+        import pandas as pd
+
+        type(self).calls.append(kwargs)
+        if kwargs.get("interval") == "1h":
+            # Mardi et mercredi : barres de 16:00 (retenue) et 17:00 à New York.
+            index = [
+                "2026-12-01 21:00+00:00", "2026-12-01 22:00+00:00",
+                "2026-12-02 21:00+00:00", "2026-12-02 22:00+00:00",
+            ]
+            values = [1.0810, 1.0899, 1.0850, 1.0899]
+        else:
+            index = ["2026-12-01 00:00+00:00", "2026-12-02 00:00+00:00", "2026-12-03 00:00+00:00"]
+            values = [1.0700, 1.0790, 1.0840]
+        return pd.DataFrame({"Close": values}, index=pd.to_datetime(index))
+
+
+def test_fx_closes_come_from_the_hourly_bar_before_17h_new_york(monkeypatch):
+    """D105 : la « clôture » quotidienne du change est une ouverture (K1, 10/10)."""
+    from app.services import yfinance_service
+
+    _WeekdayFxTicker.calls = []
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _WeekdayFxTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("EURUSD=X"))
+    assert out["sparkline_30d"] == [1.0810, 1.0850, 1.0870]
+    assert out["low_52w"] == 1.0810  # 1,0700 : la barre quotidienne du mardi
+    assert out["previous_close"] == 1.0850
+    assert out["closes_basis"] == "last_hourly_bar_before_17h_new_york"
+
+
+class _IndexTicker(_WeekdayFxTicker):
+    history_metadata = {
+        **_WeekdayFxTicker.history_metadata,
+        "instrumentType": "INDEX",
+        "exchangeTimezoneName": "America/New_York",
+    }
+
+
+def test_non_fx_symbols_keep_their_daily_bars_without_extra_request(monkeypatch):
+    from app.services import yfinance_service
+
+    _IndexTicker.calls = []
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _IndexTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("^GSPC"))
+    assert [c.get("interval") for c in _IndexTicker.calls] == [None]
+    assert out["sparkline_30d"] == [1.0700, 1.0790, 1.0870]
+    assert out["closes_basis"] == "daily_bar"
+
+
 def test_get_yahoo_quote_enriched_returns_none_on_no_data():
     def fake(_):
         return None

@@ -1518,27 +1518,51 @@ class YFinanceService:
             "timezone": meta.get("exchangeTimezoneName"),
             "instrument_type": meta.get("instrumentType"),
         }
+        # D105 : la « clôture » quotidienne du change est une ouverture ; ses
+        # lignes viennent des barres d'une heure d'un an (une requête de plus
+        # par paire, ~0,15 s et ~6 200 barres mesurées le 2026-12-05).
+        basis, hourly = "daily_bar", None
+        if quote["instrument_type"] == "CURRENCY":
+            hourly = self._hourly_bars(ticker, "1y")
+            fx_closes = markets_enrichment.fx_daily_closes(hourly or [])
+            if fx_closes:
+                closes, basis = fx_closes, "last_hourly_bar_before_17h_new_york"
+            else:
+                basis = "fx_daily_bar_near_open"
         # D103 : une requête de plus, seulement quand la cotation est datée d'un
-        # samedi (5 paires sur 32 symboles le 2026-12-05).
+        # samedi (5 paires sur 32 symboles le 2026-12-05) ; aucune pour une
+        # paire dont l'année d'heures est déjà lue.
         saturday = markets_enrichment.saturday_quote_day(quote)
         if saturday is not None:
-            quote["last_traded"] = self._last_traded_before_weekend(ticker, saturday)
-        return {"closes": closes, "currency": meta.get("currency"), "quote": quote}
+            bars = hourly if hourly is not None else self._hourly_bars(ticker, "5d")
+            quote["last_traded"] = self._last_traded_before_weekend(bars, saturday)
+        return {
+            "closes": closes,
+            "currency": meta.get("currency"),
+            "quote": quote,
+            "closes_basis": basis,
+        }
 
     @staticmethod
-    def _last_traded_before_weekend(ticker: Any, saturday: date) -> dict | None:
-        """Cours et heure du dernier échange du vendredi, lus en barres d'une heure."""
+    def _hourly_bars(ticker: Any, period: str) -> list[tuple[datetime, float]] | None:
+        """Barres d'une heure `(début, clôture)`, `None` si la source ne répond pas."""
         try:
-            df = ticker.history(period="5d", interval="1h")
-            bars = [
+            df = ticker.history(period=period, interval="1h")
+            return [
                 (ts.to_pydatetime(), float(close))
                 for ts, close in zip(df.index, df["Close"])
                 if close == close  # NaN écarté
             ]
-        except Exception as e:  # noqa: BLE001 — repli nommé dans `discarded_quote`
+        except Exception as e:  # noqa: BLE001 — repli nommé (`closes_basis`, `discarded_quote`)
             logger.warning("yfinance barres d'une heure : %s", e)
             return None
-        bar = markets_enrichment.last_bar_before_weekly_close(bars, saturday)
+
+    @staticmethod
+    def _last_traded_before_weekend(
+        bars: list[tuple[datetime, float]] | None, saturday: date
+    ) -> dict | None:
+        """Cours et heure du dernier échange du vendredi, lus en barres d'une heure."""
+        bar = markets_enrichment.last_bar_before_weekly_close(bars or [], saturday)
         if bar is None:
             return None
         return {"price": bar[1], "time": int(bar[0].timestamp())}
@@ -1565,7 +1589,11 @@ class YFinanceService:
                 len(raw["closes"]),
             )
         return markets_enrichment.build_enriched_quote(
-            yahoo_ticker, raw["closes"], raw["currency"], raw.get("quote")
+            yahoo_ticker,
+            raw["closes"],
+            raw["currency"],
+            raw.get("quote"),
+            raw.get("closes_basis", "daily_bar"),
         )
 
     async def _market_snapshot(

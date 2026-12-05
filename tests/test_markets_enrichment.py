@@ -9,6 +9,7 @@ from app.services.markets_enrichment import (
     compute_52w_position,
     compute_perf_n_back,
     compute_perf_ytd,
+    fx_daily_closes,
     last_bar_before_weekly_close,
 )
 
@@ -258,6 +259,30 @@ def test_last_bar_before_weekly_close_skips_points_posted_after_17h_new_york():
     # Aucune barre du vendredi : rien, jamais celle du jeudi.
     thursday = [(datetime(2026, 12, 3, 20, tzinfo=utc), 174.0)]
     assert last_bar_before_weekly_close(thursday, date(2026, 12, 5)) is None
+
+
+def test_fx_daily_closes_take_the_last_hourly_bar_started_before_17h_new_york():
+    """D105 : 17:00 à New York, heure d'hiver (21:00 UTC) comme d'été (20:00 UTC)."""
+    utc = timezone.utc
+    bars = [
+        (datetime(2026, 7, 1, 19, tzinfo=utc), 1.1700),
+        (datetime(2026, 7, 1, 20, tzinfo=utc), 1.1710),  # 16:00 NY (été) : retenue
+        (datetime(2026, 7, 1, 21, tzinfo=utc), 1.1790),  # 17:00 NY : séance suivante
+        (datetime(2026, 12, 4, 20, tzinfo=utc), 1.0800),
+        (datetime(2026, 12, 4, 21, tzinfo=utc), 1.0810),  # 16:00 NY (hiver) : retenue
+        (datetime(2026, 12, 4, 22, tzinfo=utc), 1.0899),  # posé après la clôture
+        (datetime(2026, 12, 5, 14, tzinfo=utc), 1.0500),  # samedi
+        (datetime(2026, 12, 6, 23, tzinfo=utc), 1.0820),  # dimanche soir : réouverture
+    ]
+    assert fx_daily_closes(bars) == [("2026-07-01", 1.1710), ("2026-12-04", 1.0810)]
+    assert fx_daily_closes([]) == []
+
+
+def test_closes_basis_is_served_as_given():
+    closes = [("2026-12-03", 1.0), ("2026-12-04", 1.1)]
+    assert build_enriched_quote("X", closes, "USD")["closes_basis"] == "daily_bar"
+    out = build_enriched_quote("X", closes, "USD", closes_basis="fx_daily_bar_near_open")
+    assert out["closes_basis"] == "fx_daily_bar_near_open"
 
 
 def test_build_enriched_quote_sparkline_capped_to_30():

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 12:28 UTC — pilote local (Sonnet) : F68 prête (`front#217`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 11:55. `#872` fusionnée à 11:54 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D95 au MCP après déploiement** : `ticker_tear_sheet("TTAN")` sert `shape_version` 4, `pe_trailing` `non_positive_earnings`.
+- **F68** : `front#217`, `verifier` vert, `clean`, laissée au pilote. `check:tear-sheet` 87/89 avant le code, tout passe après ; `build`, `smoke` et les autres `check:*` à 0.
+- **Vu, non repris** : sur le poste, `check:unit` a échoué deux fois sur un test différent (délai du bandeau dans `shell.test.jsx`, puis lecture disque `UNKNOWN` dans `themeColors.test.jsx`), à 0 au troisième passage ; CI verte.
+- **Suite** : après fusion de `front#217`, PR back `F68` `LIVRÉ` (`front#217`) ; puis D96 (ligne back, `PRÊT`).
+
 ## 2026-12-05 12:10 UTC — pilote local (Sonnet) : D95 prête (`#872`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 11:40. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

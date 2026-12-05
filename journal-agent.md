@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 18:00 UTC — pilote local (Sonnet) : F74 prête (`front#223`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 17:36. `#882` fusionnée à 17:34 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D101 vérifiée au MCP après déploiement** : `exclusions_check` sert `ohchr` non revérifiée (08/11, 27 j) ; `/health` `exclusions` à 27 j, `stale: true`, `sources_overdue`. Le passage `exclusions` du 05/12 04:03 reste `failed`.
+- **`front#223`** : sous la couverture de la page Exclusions, une phrase par liste non relue ; `build`, `check:*` et `smoke` (112 commandes) à 0 ; CI `verifier` verte. Laissée au pilote.
+- **Consignes du front** : `CLAUDE.md` (127 000 jetons) lu en grande partie, pas en entier (lignes 1727 à 1959 non lues).
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : après fusion de `front#223`, PR back `F74` `LIVRÉ` (`front#223`) ; la file n'aura plus de ligne `PRÊT` : la compléter depuis `docs/arborescence-sources.md`.
+
 ## 2026-12-05 17:34 UTC — pilote local (Sonnet) : D101 prête (`#882`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 17:19. `front#222` fusionnée à 17:14 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F73 → D101.

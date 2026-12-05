@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 20:08 UTC — pilote local (Sonnet) : F76 prête (`front#225`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 19:38. `#886` fusionnée à 19:36 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D103 → F76.
+- **D103 vérifiée au MCP après déploiement (samedi 20:07)** : 5 paires datées du 04/12, `discarded_quote` nommé ; `EUR/JPY` 173,95 au lieu de 173,25, variation `null`.
+- **`front#225`** : raison en français, points écartés et leur remplacement ; le tableau des devises écrivait le code Yahoo (`EURJPY=X`), corrigé. Fixture : vraie route lancée ce samedi. Laissée au pilote.
+- **Tests** : build, `check:*`, smoke à 0 ; `check:unit` sorti en 1 au balayage (`alertesTypesServis`, délai de 5 s sous charge), rejoué entier à 0 (901 tests) ; CI `verifier` verte.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC ; `discovery_insiders` le 06/12 à 05:00 UTC.
+- **Suite** : après fusion de `front#225`, PR back `F76` `LIVRÉ` (`front#225`) ; puis D104.
+
 ## 2026-12-05 19:36 UTC — pilote local (Sonnet) : D103 prête (`#886`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 19:11. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F75 → D103.

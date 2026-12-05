@@ -1021,8 +1021,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         jamais fusionnées. `captures` liste chaque tentative, REFUS compris
         (ex. FMP `refused` 402 sur EOG).
 
-        Périmètre : celui du job (positions ouvertes du portefeuille en
-        yfinance, univers servi par FMP), pas celui du marché. Un titre hors
+        Périmètre : celui du job (positions ouvertes et titres suivis en
+        yfinance, ces derniers depuis le 2026-12-05 seulement ; univers servi
+        par FMP), pas celui du marché. Un titre hors
         périmètre rend 200 avec `series: []` et `unavailable_reason`
         (`no_capture_in_window`, `nothing_written_in_window`) ; base
         injoignable -> `unavailable_reason: "store_unreachable"`, ce qui

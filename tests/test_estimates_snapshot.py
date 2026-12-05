@@ -29,6 +29,7 @@ from app.services.estimates_snapshot import (
     STATUS_EMPTY,
     STATUS_OK,
     STATUS_REFUSED,
+    capture_symbols,
     coerce_count,
     coerce_estimate,
     next_probe_batch,
@@ -744,6 +745,74 @@ def test_a_partially_sold_position_stays_in_scope():
 def test_the_cash_ticker_is_never_a_position():
     assert open_symbols({"open_positions": [{"ticker": "CASH"}]}) == []
     assert open_symbols({}) == []
+
+
+# ---------------------------------------------------------------------------
+# D99 — les titres suivis entrent dans la série yfinance, sans doublon
+# ---------------------------------------------------------------------------
+
+# Relevés au MCP le 2026-12-05.
+HELD_D99 = ["AIXA", "AIXA.DE", "EOG", "RIO", "TMDX", "TTAN"]
+WATCHED_D99 = ["NAVN", "6525.T", "RS", "MPWR", "KEX", "ARDX", "TTAN"]
+
+
+def test_watched_symbols_follow_the_positions_and_none_is_captured_twice():
+    """`TTAN` détenu ET suivi : une seule capture. La double capture `AIXA` /
+    `AIXA.DE` des positions préexiste et n'est pas touchée."""
+    assert capture_symbols(HELD_D99, WATCHED_D99) == HELD_D99 + [
+        "6525.T", "ARDX", "KEX", "MPWR", "NAVN", "RS",
+    ]
+
+
+@pytest.mark.parametrize(
+    "held, watched, expected",
+    [
+        (["AIXA.DE"], ["AIXA"], ["AIXA.DE"]),
+        (["AIXA"], ["aixa.de"], ["AIXA"]),
+        ([], ["AIXA.DE", "AIXA"], ["AIXA"]),
+        ([], ["CASH", " "], []),
+        (["EOG"], [], ["EOG"]),
+    ],
+)
+def test_a_quote_symbol_already_covered_is_not_added(held, watched, expected):
+    assert capture_symbols(held, watched) == expected
+
+
+def test_the_job_reads_watched_symbols_on_yfinance_only(monkeypatch):
+    import scripts.snapshot_estimates as job
+    from app.services.fmp import FMPService
+
+    asked: list[str] = []
+    fmp_asked: list[str] = []
+
+    async def held():
+        return ["EOG", "TTAN"]
+
+    async def watched():
+        return ["NAVN", "TTAN"]
+
+    def payload(quote):
+        asked.append(quote)
+        return {"info": {"symbol": quote}}
+
+    async def fmp(self, symbol, **kwargs):
+        fmp_asked.append(symbol)
+        return []
+
+    monkeypatch.setattr(job, "portfolio_symbols", held)
+    monkeypatch.setattr(job, "watchlist_symbols", watched)
+    monkeypatch.setattr(job, "fetch_yfinance_payload", payload)
+    monkeypatch.setattr(FMPService, "get_analyst_estimates", fmp)
+
+    report = run(job.snapshot(
+        snapshot_day=SNAPSHOT_DAY, yf_symbols=None, fmp_symbols=["KO"],
+        probe_limit=0, skip_yfinance=False, skip_fmp=False, dry_run=True,
+    ))
+
+    assert asked == ["EOG", "TTAN", "NAVN"]
+    assert fmp_asked == ["KO"]
+    assert report["yfinance"]["symbols"] == 3
+    assert report["yfinance"]["watched_added"] == 1
 
 
 # ---------------------------------------------------------------------------

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 18:20 UTC — pilote local (Sonnet) : F74 notée livrée, D102 et F75 ajoutées (`#883`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 18:04. `front#223` fusionnée à 18:00 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#883`** : file et état seuls, `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **Mesuré (MCP, ~18:05)** : `NAVN` `/insiders` `market_cap_usd` 7 293 684 595 sans source ni date, cotation 7 742 003 712 (+5,8 %) ; verdict inchangé. `/health` `exclusions` à 27 j, `ohchr` nommée (D101).
+- **Vu, non repris** : `/health` `discovery_metrics_insiders` à 78 j, `last_run` `null`, passage du 29/11 non observé ; premier à surveiller le 06/12 à 05:00 UTC (`cron-insiders`, D57).
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : D102 (Phase 0 d'abord), puis F75 après son déploiement.
+
 ## 2026-12-05 18:00 UTC — pilote local (Sonnet) : F74 prête (`front#223`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 17:36. `#882` fusionnée à 17:34 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 411 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 438 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 439 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -562,9 +562,10 @@
     { "ref": "D94", "type": "dette", "titre": "Comparaison aux concurrents : des cases vides sans explication", "etat": "LIVRÉ", "pr": "#870", "note": "Dans la comparaison aux concurrents, chaque case vide du titre dit maintenant pourquoi (perte, chiffre non publié). L'écran l'affichera au chantier suivant." },
     { "ref": "D95", "type": "dette", "titre": "Fiche résumé : le multiple vide d'une société en perte dit à tort que la source ne le donne pas", "etat": "LIVRÉ", "pr": "#872", "note": "La fiche résumé sait maintenant dire qu'une société est en perte quand ce multiple est vide. La phrase à l'écran vient au chantier suivant." },
     { "ref": "D96", "type": "dette", "titre": "Titres suivis : même explication manquante sur le multiple vide", "etat": "LIVRÉ", "pr": "#874", "note": "La liste des titres suivis sait maintenant dire qu'une société est en perte. La phrase à l'écran vient au chantier suivant." },
-    { "ref": "D97", "type": "dette", "titre": "Fiche résumé : la part détenue par les dirigeants est vide sur les actions américaines", "etat": "PRÊT", "pr": "", "note": "La source gratuite publie ce chiffre sur les 9 actions américaines contrôlées, la fiche ne le lit pas." },
+    { "ref": "D97", "type": "dette", "titre": "Fiche résumé : la part détenue par les dirigeants est vide sur les actions américaines", "etat": "LIVRÉ", "pr": "#876", "note": "La fiche résumé montre la part détenue par les initiés sur les actions américaines. Elle compte aussi les gros actionnaires : le libellé de l'écran se corrige au chantier suivant." },
     { "ref": "F68", "type": "lot", "titre": "Front : la phrase sous le multiple vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#217", "note": "Sous la case vide de la fiche résumé, l'écran dit que la société est en perte." },
     { "ref": "F69", "type": "lot", "titre": "Front : la phrase sous le multiple vide des titres suivis", "etat": "LIVRÉ", "pr": "front#218", "note": "Sous la case vide des titres suivis, l'écran dit que la société est en perte." },
+    { "ref": "F71", "type": "lot", "titre": "Front : « Détenu par les initiés » au lieu de « dirigeants »", "etat": "PRÊT", "pr": "", "note": "Sur Occidental, le chiffre compte surtout Berkshire : l'écran doit le dire au lieu de parler des dirigeants." },
     { "ref": "F70", "type": "lot", "titre": "Front : une phrase sous la volatilité vide d'Aixtron", "etat": "PRÊT", "pr": "", "note": "La fiche résumé d'Aixtron affiche un code technique à la place d'une explication." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },

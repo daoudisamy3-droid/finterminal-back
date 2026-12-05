@@ -54,6 +54,8 @@ BREADTH_CRWD = {
 
 YF_BLOCK = {
     "institutional_ownership_pct": 98.022,
+    "insiders_ownership_pct": 0.285,
+    "insiders_ownership_unavailable_reason": None,
     "top_institutional": [
         {
             "holder": "Capital World Investors",
@@ -78,6 +80,8 @@ YF_BLOCK = {
 
 YF_BLOCK_EMPTY = {
     "institutional_ownership_pct": None,
+    "insiders_ownership_pct": None,
+    "insiders_ownership_unavailable_reason": "not_published_by_source",
     "top_institutional": [],
     "top_mutualfund": [],
 }
@@ -124,6 +128,46 @@ def test_absent_field_has_no_source():
     assert agg["institutional_ownership_pct"] is None
     assert agg["sources"]["institutional_ownership_pct"] is None
     assert agg["sources"]["investors_holding"] is None
+
+
+def test_insiders_share_is_served_beside_the_institutions_with_its_source():
+    """D97 : la part des initiés sort du MÊME relevé `info` que celle des
+    institutions, dans la même unité (pourcentage). Publiée sur 21 titres sur
+    21 au panel du 2026-12-05 (`docs/phase0/part-dirigeants.md`)."""
+    agg = build_payload("EOG", BREADTH_EOG, YF_BLOCK)["data"]["aggregate"]
+    assert agg["insiders_ownership_pct"] == 0.285
+    assert agg["insiders_ownership_unavailable_reason"] is None
+    assert agg["sources"]["insiders_ownership_pct"] == SOURCE_YFINANCE
+
+
+def test_absent_insiders_share_has_a_reason_and_no_source():
+    agg = build_payload("EOG", None, YF_BLOCK_EMPTY)["data"]["aggregate"]
+    assert agg["insiders_ownership_pct"] is None
+    assert agg["insiders_ownership_unavailable_reason"] == "not_published_by_source"
+    assert agg["sources"]["insiders_ownership_pct"] is None
+
+
+@pytest.mark.parametrize(
+    ("held", "expected"),
+    [
+        (0.20222999, (20.222999, None)),  # NAVN au 2026-12-05
+        (0.0, (0.0, None)),  # 0 est une mesure
+        (1.0, (100.0, None)),
+        (None, (None, "not_published_by_source")),
+        (1.2, (None, "out_of_bounds")),
+        (-0.01, (None, "out_of_bounds")),
+        (float("nan"), (None, "out_of_bounds")),
+        ("0.1", (None, "out_of_bounds")),
+    ],
+)
+def test_insiders_fraction_outside_zero_one_is_refused_not_clamped(held, expected):
+    """§2 P2 : une fraction hors de [0, 1] sort `null` avec sa raison, jamais
+    bornée. 0 hors bornes sur 21 au panel : la garde n'a encore rien refusé."""
+    from app.services.holders import insiders_pct
+
+    value, reason = insiders_pct(held)
+    assert reason == expected[1]
+    assert value == pytest.approx(expected[0]) if expected[0] is not None else value is None
 
 
 def test_signal_verdict_on_real_measurements():
@@ -175,7 +219,7 @@ def test_top_holders_are_passed_through_with_their_source():
 
 class _YfMock:
     async def get_info(self, symbol):
-        return {"heldPercentInstitutions": 0.98022}
+        return {"heldPercentInstitutions": 0.98022, "heldPercentInsiders": 0.00285}
 
     async def get_institutional_holders(self, symbol):
         return [
@@ -273,6 +317,20 @@ def test_holders_without_database_degrades_to_yfinance(client_with_mocks):
         98.022, abs=0.01
     )
     assert len(body["data"]["top_holders"]) == 1
+
+
+def test_holders_endpoint_serves_the_insiders_share_in_percent(client_with_mocks):
+    agg = client_with_mocks.get("/api/v1/ticker/EOG/holders").json()["data"]["aggregate"]
+    assert agg["insiders_ownership_pct"] == pytest.approx(0.285, abs=1e-9)
+    assert agg["sources"]["insiders_ownership_pct"] == SOURCE_YFINANCE
+
+
+def test_holders_cache_key_moved_with_the_insiders_share():
+    """La forme de l'agrégat change : sans bump, un titre déjà chaud servirait
+    sept jours l'agrégat sans la part des initiés (le cas de la PR #18)."""
+    from app.services.holders import _CACHE_KEY_VERSION
+
+    assert _CACHE_KEY_VERSION == "v5"
 
 
 def test_holders_endpoint_never_reports_sec_bulk_without_data(client_with_mocks):

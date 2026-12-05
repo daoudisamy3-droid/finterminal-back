@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 18:31 UTC — pilote local (Sonnet) : D102 prête (`#884`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 18:09. `#883` fusionnée à 18:07 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Phase 0** (`docs/phase0/inities-capitalisation.md`) : FMP répond sur 8 titres sur 8, écart avec la cotation de -5,9 % à +6,4 %, aucun verdict changé : dénominateur gardé. `MPWR` à 9,90 points de base pour un seuil de 10.
+- **`#884`** : `signal.market_cap_source`, `market_cap_as_of` et sa raison, cache `v8` ; D102 `LIVRÉ`, F75 `PRÊT`. Laissée au pilote.
+- **Tests** : CI `pytest` et `etat` vertes ; en local 8 026 verts et 2 échecs `tests/test_governance.py`, identiques sur `origin/main` (verts en CI ; cause non cherchée).
+- **Pas encore vérifié** : `ticker_insiders` au MCP après déploiement ; le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : F75 (après `#884` déployée), fixture `NAVN` par la vraie route.
+
 ## 2026-12-05 18:20 UTC — pilote local (Sonnet) : F74 notée livrée, D102 et F75 ajoutées (`#883`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 18:04. `front#223` fusionnée à 18:00 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

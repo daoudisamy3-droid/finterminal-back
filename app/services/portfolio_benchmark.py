@@ -102,7 +102,11 @@ logger = logging.getLogger(__name__)
 # DOCUMENTAIRE : cette version n'entre dans aucune clé de cache, le payload
 # étant reconstruit à chaque appel. Elle existe pour que deux formes
 # différentes ne portent pas le même numéro.
-BENCHMARK_SHAPE_VERSION = "v3"
+# v4 : `session_check` et la datation du dernier cours (`last_price_date`,
+# `last_price_source`, `last_price_priced_at`) — D91. Ajout pur ; seul
+# `last_price_native` peut changer de valeur, quand la cotation officielle
+# clôt une séance que la série n'a pas encore écrite.
+BENCHMARK_SHAPE_VERSION = "v4"
 PRICE_SERIES = "close_total_return"
 
 # Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
@@ -265,6 +269,10 @@ def simulate(
     }
 
 
+LAST_PRICE_FROM_SERIES = "daily_series"
+LAST_PRICE_FROM_QUOTE = "official_quote"
+
+
 def compare(
     flows: Sequence[tuple[date, float]],
     closes: Mapping[date, float],
@@ -280,13 +288,38 @@ def compare(
     fees_eur: float | None = None,
     gross_invested_eur: float | None = None,
     fees_pct_of_gross: float | None = None,
+    official_close: Mapping[str, Any] | None = None,
+    exchange_had_session: bool | None = None,
+    exchange_calendar: str | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
 
     **L'écart est servi en POINTS annualisés, jamais en pourcentage d'un
     pourcentage.** « 30 % de mieux » sur deux taux de 36,40 % et 47,70 % serait
     lisible de trois façons ; « +11,31 point » n'en a qu'une.
+
+    `official_close` (`date`, `price`, `priced_at`) : la cotation officielle du
+    benchmark, que l'appelant ne passe qu'APRÈS la clôture publiée de sa place.
+    Elle clôt la séance de valorisation quand la série ne l'a pas encore
+    écrite, jamais une séance écrite. D91, mesuré le 2026-12-05
+    (`docs/phase0/benchmark-seance.md`) : Yahoo servait la ligne du 04/12 sans
+    clôture onze heures après la cloche, et le portefeuille, valorisé aux
+    cotations du 04, était comparé à l'indice du 03 (écart 12,04 € au lieu de
+    16,95 €). La cotation est la clôture que la série écrit ensuite : 4 titres
+    sur 4 dont la ligne était arrêtée, écart 0.
+
+    `exchange_had_session` : la place du benchmark a-t-elle coté le jour de
+    valorisation, au calendrier publié (`None` : non jugé). C'est ce qui
+    sépare un férié de Londres, report légitime, d'une clôture en retard.
     """
+    from_quote = (
+        official_close is not None
+        and official_close.get("date") == valuation_date
+        and valuation_date not in closes
+        and (official_close.get("price") or 0) > 0
+    )
+    if from_quote:
+        closes = {**closes, valuation_date: float(official_close["price"])}
     simulated = simulate(
         flows,
         closes,
@@ -327,6 +360,17 @@ def compare(
         )
     else:
         benchmark_block = {"xirr": None, "xirr_unavailable_reason": simulated["unavailable_reason"]}
+
+    last_day: date | None = None
+    if simulated["unavailable_reason"] is None:
+        _, last_day = _close_at(closes, valuation_date, with_date=True)
+    # `None` et non `False` quand la séance n'a pas été jugée : « pas de
+    # retard » serait une affirmation que rien n'a vérifiée.
+    close_behind = (
+        None
+        if exchange_had_session is None or last_day is None
+        else bool(exchange_had_session and last_day < valuation_date)
+    )
 
     portfolio_rate = portfolio_block.get("xirr")
     benchmark_rate = benchmark_block.get("xirr")
@@ -376,6 +420,25 @@ def compare(
             "units": simulated["units"],
             "first_price_native": simulated["first_price_native"],
             "last_price_native": simulated["last_price_native"],
+            "last_price_date": last_day.isoformat() if last_day else None,
+            "last_price_source": (
+                None
+                if last_day is None
+                else LAST_PRICE_FROM_QUOTE if from_quote else LAST_PRICE_FROM_SERIES
+            ),
+            "last_price_priced_at": (
+                official_close["priced_at"] if from_quote and last_day else None
+            ),
+        },
+        # D91 : le cours terminal est-il celui de la séance de valorisation ?
+        # `close_behind: true` = la place a coté ce jour-là et le cours servi
+        # est plus ancien ; un férié de la place n'est pas un retard.
+        "session_check": {
+            "session": valuation_date.isoformat(),
+            "exchange_calendar": exchange_calendar,
+            "rule": "published_exchange_calendar",
+            "exchange_had_session": exchange_had_session,
+            "close_behind": close_behind,
         },
         # LA SÉRIE, et la datation qui la rend lisible. Les quatre champs de
         # datation sont TOUJOURS présents, y compris quand la courbe est vide —

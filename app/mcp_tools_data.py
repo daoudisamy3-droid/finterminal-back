@@ -256,6 +256,16 @@ def register(server: FastMCP) -> None:
         (cours de Londres reporté un jour où le portefeuille cote encore).
         Le dernier point vaut exactement `benchmark.final_value_eur`.
 
+        LE COURS TERMINAL EST DATÉ (`benchmark.last_price_date`,
+        `last_price_source`). Le portefeuille est valorisé aux cotations du
+        jour ; quand la série de l'indice n'a pas encore écrit la clôture de la
+        séance (mesuré le 2026-12-05 : onze heures après la cloche), la
+        cotation officielle prise APRÈS la clôture publiée de Londres la
+        remplace (`official_quote`, `last_price_priced_at`). Sinon le cours de
+        la veille est reporté et `session_check.close_behind: true` le dit —
+        un férié de Londres (`exchange_had_session: false`) n'est pas un
+        retard ; `null` = non jugé.
+
         200 avec `unavailable_reason` quand il n'y a rien à comparer ou que le
         symbole de référence est muet — jamais 404, jamais 503.
         """

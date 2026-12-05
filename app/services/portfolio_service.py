@@ -17,6 +17,8 @@ from collections.abc import Iterable, Sequence
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Mapping
 
+import exchange_calendars as xcals
+import pandas as pd
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -317,6 +319,53 @@ def _epoch_to_iso(value: Any) -> str | None:
     except (TypeError, ValueError, OSError, OverflowError):
         return None
     return moment.isoformat().replace("+00:00", "Z")
+
+
+def benchmark_session(mic: str, day: date) -> tuple[bool | None, datetime | None]:
+    """(la place a-t-elle coté `day`, heure UTC de sa clôture publiée).
+
+    Au calendrier PUBLIÉ (exchange_calendars), jamais à l'horloge : un férié
+    de Londres où le portefeuille cote n'est pas un retard (D91 : 4 des 5
+    points reportés du 05/12 étaient des fériés XLON). `(None, None)` hors des
+    bornes du calendrier ou sur une place inconnue — non jugé, pas « non ».
+    Les séances écourtées (24 et 31/12 à Londres) ont leur propre heure.
+    """
+    try:
+        calendar = xcals.get_calendar(mic)
+    except Exception as e:  # noqa: BLE001 — place inconnue : non jugée, nommée
+        logger.warning("Benchmark : calendrier %s indisponible : %s", mic, e)
+        return None, None
+    stamp = pd.Timestamp(day)
+    if stamp < calendar.first_session or stamp > calendar.last_session:
+        return None, None
+    if not calendar.is_session(stamp):
+        return False, None
+    return True, calendar.session_close(stamp).to_pydatetime()
+
+
+def official_benchmark_close(
+    quote: Mapping[str, Any], day: date, session_close: datetime | None
+) -> dict[str, Any] | None:
+    """La cotation officielle, si elle CLÔT la séance `day`. Sinon `None`.
+
+    Trois conditions, toutes mesurées le 2026-12-05 : un prix de marché
+    horodaté (jamais le repli `previousClose`, qui date la veille), daté du
+    jour même, et postérieur à la clôture publiée — ISDW.L à 16:35:17 UTC pour
+    une clôture XLON à 16:30. Avant la cloche, c'est un cours de séance.
+    La date UTC est celle de Londres à cette heure-là : la cloche tombe à
+    16:30 locale, jamais à cheval sur minuit.
+    """
+    if session_close is None or not quote.get("price") or not quote.get("priced_at"):
+        return None
+    if quote.get("price_source") not in _LIVE_PRICE_KEYS:
+        return None
+    try:
+        at = datetime.fromisoformat(str(quote["priced_at"]).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if at.date() != day or at < session_close:
+        return None
+    return {"date": day, "price": float(quote["price"]), "priced_at": quote["priced_at"]}
 
 
 def _history_source(history: Mapping[str, Any]) -> dict[str, Any]:
@@ -930,6 +979,16 @@ class PortfolioService:
             rows = []
         fx_raw = await self.fx.get_eurusd_daily_series(period)
 
+        # D91 : la séance de valorisation au calendrier publié de Londres, et
+        # la cotation officielle qui la clôt quand la série ne l'a pas encore
+        # écrite. Même lecture que les lignes du portefeuille (`_get_quote`,
+        # qui ne lève jamais) : les deux côtés sont alors au prix du même jour.
+        mic = PORTFOLIO_BENCHMARK["exchange_calendar"]
+        had_session, session_close = benchmark_session(mic, priced_day)
+        official = official_benchmark_close(
+            await self._get_quote(symbol), priced_day, session_close
+        )
+
         # LE CALENDRIER VIENT DE `/portfolio/history`, IL N'EST PAS REFAIT ICI.
         #
         # Les deux courbes sont destinées à se superposer sur un même axe. Deux
@@ -964,6 +1023,9 @@ class PortfolioService:
             fees_eur=summary["totals"]["fees_eur"],
             gross_invested_eur=summary["totals"]["gross_invested_eur"],
             fees_pct_of_gross=summary["totals"]["fees_pct_of_gross_invested"],
+            official_close=official,
+            exchange_had_session=had_session,
+            exchange_calendar=mic,
         )
         # Même nom de champ que `/summary`, `/risk` et `/history` : la source
         # du change se nomme partout pareil, sinon la comparer d'un endpoint à

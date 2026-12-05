@@ -923,7 +923,10 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
     la courbe aurait changé ce qu'elle est censée seulement décrire.
     """
     payload, _ = _run_service()
-    assert payload["shape_version"] == "v3"
+    # v4 (D91) est un ajout pur lui aussi : `session_check` et la datation du
+    # dernier cours. Sans cotation de l'indice (le double n'en sert pas), aucun
+    # chiffre ci-dessous ne bouge — c'est ce que ce contrôle vérifie encore.
+    assert payload["shape_version"] == "v4"
     assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
     assert payload["valuation_date"] == "2026-08-21"
     assert payload["cash_flows"] == 21
@@ -939,3 +942,167 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
     assert payload["delta_value_eur"] == 5.929599690159108
     assert len(payload["caveats"]) == 4
     assert payload["price_series"] == "close_total_return"
+
+
+# --- D91 : le portefeuille de vendredi comparé à l'indice de jeudi ------------
+#
+# Mesuré le 2026-12-05 à 03:54 UTC (`docs/phase0/benchmark-seance.md`) : Yahoo
+# servait la ligne du 04/12 d'ISDW.L sans clôture, onze heures après la cloche
+# de Londres, alors que le portefeuille était valorisé aux cotations du 04. Le
+# benchmark reportait la clôture du 03 (65,26) : écart servi 12,04 €. La
+# cotation officielle, 64,23 à 16:35 UTC, est la clôture que la série écrit
+# ensuite (4 titres sur 4 dont la ligne était arrêtée, écart 0) : 16,95 €.
+
+FRIDAY = date(2026, 12, 4)
+THURSDAY = date(2026, 12, 3)
+QUOTE_AFTER_CLOSE = {"date": FRIDAY, "price": 64.23, "priced_at": "2026-12-04T16:35:17Z"}
+
+
+def _late_index(**kwargs: Any) -> dict[str, Any]:
+    return compare(
+        [(date(2026, 3, 3), -100.0)],
+        {date(2026, 3, 3): 50.0, THURSDAY: 65.26},
+        {date(2026, 3, 3): 1.0, FRIDAY: 1.0},
+        portfolio_value_eur=140.0,
+        symbol="ISDW.L",
+        currency="USD",
+        name="test",
+        valuation_date=FRIDAY,
+        calendar=[date(2026, 3, 3), THURSDAY, FRIDAY],
+        **kwargs,
+    )
+
+
+def test_a_missing_close_on_a_session_is_named_and_not_hidden():
+    """Sans cotation officielle, le report reste, mais il est NOMMÉ retard.
+
+    `carried_forward` seul ne distingue pas un férié de Londres d'une clôture
+    que la source n'a pas encore écrite : la réponse du 05/12 portait les deux
+    sous le même drapeau (4 fériés et 1 retard sur 5 points).
+    """
+    out = _late_index(exchange_had_session=True, exchange_calendar="XLON")
+    assert out["benchmark"]["last_price_native"] == 65.26
+    assert out["benchmark"]["last_price_date"] == "2026-12-03"
+    assert out["benchmark"]["last_price_source"] == "daily_series"
+    assert out["benchmark"]["last_price_priced_at"] is None
+    check = out["session_check"]
+    assert check["session"] == "2026-12-04"
+    assert check["exchange_calendar"] == "XLON"
+    assert check["close_behind"] is True
+    assert out["points"][-1]["carried_forward"] is True
+
+
+def test_a_london_holiday_is_not_a_delay():
+    out = _late_index(exchange_had_session=False, exchange_calendar="XLON")
+    assert out["session_check"]["close_behind"] is False
+    assert out["benchmark"]["last_price_date"] == "2026-12-03"
+
+
+def test_an_unjudged_session_says_null_and_never_false():
+    out = _late_index()
+    assert out["session_check"]["close_behind"] is None
+    assert out["session_check"]["exchange_had_session"] is None
+
+
+def test_the_official_quote_after_the_bell_closes_the_session():
+    """La cotation datée de la séance remplace le report, et le dit.
+
+    C'est le même prix que celui du côté portefeuille : `/summary` valorise
+    chaque ligne par sa cotation officielle du 04 (`price_priced_at`).
+    """
+    out = _late_index(
+        exchange_had_session=True, exchange_calendar="XLON", official_close=QUOTE_AFTER_CLOSE
+    )
+    bench = out["benchmark"]
+    assert bench["last_price_native"] == 64.23
+    assert bench["last_price_date"] == "2026-12-04"
+    assert bench["last_price_source"] == "official_quote"
+    assert bench["last_price_priced_at"] == "2026-12-04T16:35:17Z"
+    assert out["session_check"]["close_behind"] is False
+    last = out["points"][-1]
+    assert last["carried_forward"] is False
+    # L'invariant de la courbe tient avec la cotation : même prix des deux côtés.
+    assert last["value_eur"] == bench["final_value_eur"]
+    assert bench["final_value_eur"] == bench["units"] * 64.23
+
+
+def test_the_official_quote_never_overrides_a_written_close():
+    closes_with_friday = {date(2026, 3, 3): 50.0, THURSDAY: 65.26, FRIDAY: 64.20}
+    out = compare(
+        [(date(2026, 3, 3), -100.0)],
+        closes_with_friday,
+        {},
+        portfolio_value_eur=140.0,
+        symbol="X",
+        currency="EUR",
+        name="test",
+        valuation_date=FRIDAY,
+        official_close=QUOTE_AFTER_CLOSE,
+        exchange_had_session=True,
+    )
+    assert out["benchmark"]["last_price_native"] == 64.20
+    assert out["benchmark"]["last_price_source"] == "daily_series"
+
+
+def test_a_quote_of_another_day_is_ignored():
+    stale = {**QUOTE_AFTER_CLOSE, "date": THURSDAY}
+    out = _late_index(exchange_had_session=True, official_close=stale)
+    assert out["benchmark"]["last_price_native"] == 65.26
+    assert out["session_check"]["close_behind"] is True
+
+
+class _LateIndexYFinance(_FakeYFinance):
+    """La cotation d'ISDW.L. Le gel du 21/08 n'a PAS la ligne de la séance de
+    valorisation (il finit au 20) : c'est déjà le cas D91."""
+
+    def __init__(self, *, quote_time: int | None) -> None:
+        super().__init__()
+        self._quote_time = quote_time
+
+    async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
+        if symbol == "ISDW.L":
+            if self._quote_time is None:
+                raise RuntimeError("cotation muette")
+            return {
+                "regularMarketPrice": 69.5,
+                "regularMarketTime": self._quote_time,
+                "marketState": "CLOSED",
+            }
+        return await super().get_quote_snapshot(symbol)
+
+
+def _run_late(quote_time: int | None) -> dict[str, Any]:
+    service = PortfolioService(
+        cache=None, fx=_FakeFX(), yfinance=_LateIndexYFinance(quote_time=quote_time)
+    )
+    return run(service.get_portfolio_benchmark(_FakeDB(TRANSACTIONS), valuation_date=UNTIL))
+
+
+# 2026-08-21 : Londres en heure d'été, clôture publiée XLON 16:30 locale = 15:30 UTC.
+AFTER_BELL = 1787326520  # 2026-08-21T15:35:20Z
+BEFORE_BELL = 1787322600  # 2026-08-21T14:30:00Z
+
+
+def test_the_service_closes_the_session_with_the_quote_after_the_bell():
+    payload = _run_late(AFTER_BELL)
+    assert payload["shape_version"] == "v4"
+    assert payload["benchmark"]["last_price_native"] == 69.5
+    assert payload["benchmark"]["last_price_source"] == "official_quote"
+    assert payload["benchmark"]["last_price_priced_at"] == "2026-08-21T15:35:20Z"
+    assert payload["session_check"]["exchange_calendar"] == "XLON"
+    assert payload["session_check"]["close_behind"] is False
+
+
+def test_the_service_refuses_a_quote_taken_before_the_bell():
+    """Avant la clôture PUBLIÉE de la place, la cotation n'est pas une clôture."""
+    payload = _run_late(BEFORE_BELL)
+    assert payload["benchmark"]["last_price_source"] == "daily_series"
+    assert payload["benchmark"]["last_price_date"] == "2026-08-20"
+    assert payload["session_check"]["close_behind"] is True
+
+
+def test_the_service_names_the_delay_when_the_quote_is_silent():
+    payload = _run_late(None)
+    assert payload["benchmark"]["last_price_date"] == "2026-08-20"
+    assert payload["session_check"]["close_behind"] is True
+    assert payload["delta_value_eur"] is not None

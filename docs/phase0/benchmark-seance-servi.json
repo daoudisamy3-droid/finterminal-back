@@ -1,0 +1,28 @@
+{
+ "read_at": "2026-12-05T03:56:00Z",
+ "source": "MCP FinTerminal portfolio_benchmark (v3) et ticker_quote(ISDW.L), champs recopies",
+ "benchmark": {
+  "valuation_date": "2026-12-04",
+  "units": 5.156181779476279,
+  "last_price_native": 65.26000213623047,
+  "final_value_eur": 310.71711331070446,
+  "portfolio_final_value_eur": 322.76015850801514,
+  "delta_value_eur": 12.043045197310676,
+  "fx_max_staleness_days": 0,
+  "carried_forward_dates": ["2026-04-06", "2026-05-04", "2026-05-25", "2026-08-31", "2026-12-04"]
+ },
+ "quote_isdw": {
+  "price": 64.23,
+  "priced_at": "2026-12-04T16:35:17+00:00",
+  "market_state": "CLOSED",
+  "previous_close": 65.26
+ },
+ "summary_lines_priced_at": {
+  "RIO": ["2026-12-04T21:00:02Z", "POSTPOST"],
+  "AIXA": ["2026-12-04T16:35:11Z", "CLOSED"],
+  "EOG": ["2026-12-04T21:00:02Z", "POSTPOST"],
+  "TMDX": ["2026-12-04T21:00:00Z", "POSTPOST"],
+  "AIXA.DE": ["2026-12-04T16:35:11Z", "CLOSED"],
+  "TTAN": ["2026-12-04T21:00:00Z", "POSTPOST"]
+ }
+}

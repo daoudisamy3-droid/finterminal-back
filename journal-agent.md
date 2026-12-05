@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 16:46 UTC — pilote local (Sonnet) : D100 prête (`#881`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 16:15. `#880` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F72 → D100.
+- **Phase 0** (`docs/phase0/croissance-base-perte.md`, protocole commité avant lecture) : 11 titres, base lue 38/38, cohérente 37/38, 0 requête ajoutée ; 6 périodes sur 38 partent d'une perte ou de zéro (`NAVN`, `ARDX`, `AIXA.DE`).
+- **`#881`** : `stock_trend` inchangé, base, prévision, devise et drapeau servis à côté ; cache v2 ; D100 `LIVRÉ` dans la même PR ; laissée au pilote.
+- **Tests** : suite complète locale arrêtée à la limite de 15 min, sans résultat ; 414 tests ciblés verts ; CI `pytest` et `etat` vertes.
+- **Pas encore vérifié** : au MCP après déploiement, `ticker_growth_estimates("NAVN")` `0y.base_not_positive` ; le relevé D99 sur `MPWR` après 22:00 UTC.
+- **Suite** : F73 (après D100 déployée), puis D101.
+
 ## 2026-12-05 16:15 UTC — pilote local (Sonnet) : F72 notée livrée, D100, F73 et D101 ajoutées (`#880`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 16:09. `front#221` fusionnée à 16:06 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -99,6 +99,7 @@ et 7,73 sur EOG.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import date, datetime, timezone
 from typing import Any, Mapping, NamedTuple, Sequence
@@ -111,8 +112,10 @@ from app.services.risk import (
     convert_to_eur,
     convert_to_usd,
     last_closed_session_date,
+    load_quote_metadata,
     parse_closes,
     positions_fingerprint,
+    session_check_block,
 )
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.total_return import (
@@ -128,7 +131,9 @@ logger = logging.getLogger(__name__)
 #: v1 : première forme. Elle entre dans la clé de cache, donc tout changement
 #: de forme OU de contenu servi la bumpe — règle du dépôt, et ici le payload
 #: est caché 7 jours comme celui de `/portfolio/risk`.
-STRESS_SHAPE_VERSION = "v2"
+#: **v3** : `session_check` (D90-2) ; l'entrée v2 chaude du 04/12 portait
+#: AIXA au 03/12 sans le dire.
+STRESS_SHAPE_VERSION = "v3"
 
 #: Le document de MESURE, servi dans le payload et cité par chaque texte qui
 #: porte un chiffre. Un chiffre servi sans sa mesure commitée est exactement ce
@@ -987,5 +992,27 @@ class PortfolioStressService:
             as_of=as_of,
             computed_at=clock,
         )
-        await self.cache.set(cache_key, payload, CACHE_TTL["portfolio_stress"])
+        # D90-2 : même règle que `/portfolio/risk`. Les épisodes sont passés,
+        # mais les POIDS se lisent sur la dernière clôture de chaque ligne.
+        distinct = list(dict.fromkeys(line.quote_ticker for line in lines))
+        infos = await asyncio.gather(
+            *(load_quote_metadata(self.yfinance, q) for q in distinct)
+        )
+        zone_of = dict(zip(distinct, (i.get("exchangeTimezoneName") for i in infos)))
+        check = await asyncio.to_thread(
+            session_check_block,
+            as_of,
+            [
+                (
+                    line.ticker,
+                    line.quote_ticker,
+                    max(line.raw_closes) if line.raw_closes else None,
+                    zone_of[line.quote_ticker],
+                )
+                for line in lines
+            ],
+            full_ttl_key="portfolio_stress",
+        )
+        payload["session_check"] = check
+        await self.cache.set(cache_key, payload, check["cache_ttl_seconds"])
         return payload

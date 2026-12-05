@@ -77,6 +77,16 @@ Les fixtures du dépôt portent déjà le défaut : `closes_AIXA_DE.json` s'arr�
 au 18/08/2026 et `closes_EOG.json` au 19/08 ; sous la clé du 19, la règle nomme
 `AIXA` (`tests/test_risk_session_check.py`).
 
+## M5 — le stress historique, au MCP (D90-2)
+
+2026-12-05 à 02:26:58 UTC, `portfolio_historical_stress` (forme `v2`) : `as_of`
+2026-12-04, `weights.per_line_sessions` rend `RIO`, `EOG`, `TMDX`, `TTAN` au 04
+et `AIXA`, `AIXA.DE` au **03**, payload rangé 7 jours. La source a donc comblé
+les quatre lignes de New York entre 02:05 (§M4) et 02:26, pas celle de
+Francfort. D90-2 applique `session_check_block` aux dernières clôtures des
+lignes (les épisodes, passés, n'en dépendent pas ; `^GSPC` n'est pas jugé),
+avec `portfolio_stress` pour durée pleine. Forme `v3`.
+
 ## Ce que la mesure tranche pour le code (D90-1)
 
 1. Calendrier publié par fuseau, pour les deux places de `_MARKET_CLOSE_LOCAL`

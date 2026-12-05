@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 17:14 UTC — pilote local (Sonnet) : F73 prête (`front#222`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 16:48. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D100 → F73.
+- **D100 vérifiée au MCP après déploiement** : `ticker_growth_estimates("NAVN")` `0y` `base_not_positive: true`, base −0,0034 $, prévision 0,26221.
+- **`front#222`** : la cellule du titre montre `—`, la raison et la base → prévision ; sur `+1y` la base est la prévision de l'exercice en cours. `build`, `check:*` et `smoke` (99 sur 99) : 112 commandes à 0 ; CI `verifier` verte. Laissée au pilote.
+- **Pas encore vérifié** : le relevé D99 sur `MPWR` et la durée du job au `/health`, après 22:00 UTC.
+- **Suite** : après fusion de `front#222`, PR back `F73` `LIVRÉ` (`front#222`), puis D101.
+
 ## 2026-12-05 16:46 UTC — pilote local (Sonnet) : D100 prête (`#881`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 16:15. `#880` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F72 → D100.

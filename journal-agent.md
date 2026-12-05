@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 14:50 UTC — pilote local (Sonnet) : D98 prête (`#877`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 14:36. `front#219` fusionnée à 14:32 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F71 → ligne back D98.
+- **Mesuré (MCP)** : sur `EOG` et `TTAN`, la fiche attribuait `institutions_pct` et `insiders_pct` à `sec_bulk` (4 cases sur 6, `AIXA.DE` juste). La fiche lit désormais `aggregate.sources` ; champ absent, source `null`.
+- **`#877`** : F71 `LIVRÉ` et D98 dans la même PR ; `pytest` et `etat` verts, `clean`, laissée au pilote. `tests/test_tear_sheet.py` : 5 rouges avant le code, 45 verts après.
+- **Suite** : après fusion, relire `ticker_tear_sheet("EOG")` (source `yfinance`) ; puis F70 (front, phrase sous la volatilité vide d'`AIXA.DE`), seule ligne `PRÊT`.
+
 ## 2026-12-05 14:33 UTC — pilote local (Sonnet) : F71 prête (`front#219`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 14:07. `#876` fusionnée à 14:06 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D97 → F71.

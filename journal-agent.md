@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 02:43 UTC — pilote local (Sonnet) : D90-2 prête (`#858`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 02:27 puis retiré. `#856` fusionnée à 02:25 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **D90-1 relue au MCP (02:30)** : `portfolio_risk` `v12`, `session_check` nomme `AIXA` et `AIXA.DE` au 03/12, 600 s ; les lignes de New York sont comblées au 04.
+- **Mesuré (02:26)** : le stress (`v2`) rangeait `AIXA` et `AIXA.DE` au 03/12 sous la séance du 04. `#858` : `session_check`, 600 s, forme `v3`.
+- **CI** : `pytest` et `etat` verts sur `cf87376`, `clean`, laissée au pilote. Local : 561 tests liés verts ; suite complète arrêtée à 6 210 / 8 136, 2 échecs de `test_governance.py` (connus).
+- **Raté** : `#857` ouverte en brouillon, impossible à repasser en prête (approbation) : fermée, remplacée par `#858`. Ouvrir la PR non brouillon.
+- **Suite** : relire `portfolio_historical_stress` après déploiement ; puis D90-3.
+
 ## 2026-12-05 02:15 UTC — pilote local (Opus) : D90-1 prête (`#856`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 01:51 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

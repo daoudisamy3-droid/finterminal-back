@@ -628,6 +628,14 @@ CACHE_TTL: dict[str, int] = {
     # neuve. Le TTL ne fait que récupérer la mémoire des clés mortes, d'où
     # 7 jours : long à dessein, aucune fenêtre de péremption silencieuse.
     "risk": 604800,
+    # D90 : le même payload quand une ligne s'arrête avant la séance de sa clé
+    # alors que sa place a coté (`risk.session_check_block`). Mesuré le
+    # 2026-12-05 : Yahoo servait la séance du 04/12 sans clôture sur cinq
+    # lignes, plus de cinq heures après la cloche, et le payload rangé sous la
+    # clé du 04 l'aurait gardé jusqu'à 24 h. 600 s, la valeur d'une série
+    # ouverte (`ohlcv_daily_open`) : le payload ne vit pas plus que la série
+    # qu'il lit.
+    "risk_open": 600,
     # Stress tests historiques (`/portfolio/stress/historical`). Même mécanique
     # d'invalidation que `risk` — la clé porte `as_of` et l'empreinte des
     # positions — donc le même 7 jours, et une clé PROPRE : une nouvelle

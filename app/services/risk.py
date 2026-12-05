@@ -76,7 +76,9 @@ from statistics import NormalDist
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
 
+import exchange_calendars as xcals
 import numpy as np
+import pandas as pd
 
 from app.cache import Cache
 from app.config import CACHE_TTL
@@ -151,7 +153,9 @@ logger = logging.getLogger(__name__)
 # **v9** : `value_at_risk` dans `portfolio` et `portfolio_eur` (lot 5b). Même
 # raison que v7 : la forme change, et le payload est caché 7 jours.
 # **v11** : `value_at_risk.backtest` (lot 17-1). Même raison que v9.
-PORTFOLIO_SHAPE_VERSION = "v11"
+# **v12** : `session_check` (D90). Même raison, et une de plus : l'entrée v11
+# chaude du 04/12 portait cinq lignes au 03/12 sans le dire.
+PORTFOLIO_SHAPE_VERSION = "v12"
 # **v10 / v3** (D36-1) : garde de demi-vie sur le GARCH. La forme ne change pas,
 # mais un ajustement collé à sa borne part en `degenerate_fit` : sans bump,
 # l'entrée chaude continuerait de servir ses 160 412 %.
@@ -295,6 +299,16 @@ _MARKET_CLOSE_LOCAL: dict[str, time] = {
     "Europe/Berlin": time(18, 0),
 }
 
+# D90 : le calendrier PUBLIÉ de la place, par le même fuseau que la table
+# ci-dessus et pour les deux mêmes places. La source donne un fuseau, pas une
+# place : New York peut être XNYS ou XNAS, et c'est sans effet ici — mesuré,
+# 5 281 séances chacun de 2006-12-05 à 2027-12-03, écart 0
+# (`docs/phase0/risque-cloture.md` §M3).
+_SESSION_CALENDAR: dict[str, str] = {
+    "America/New_York": "XNYS",
+    "Europe/Berlin": "XETR",
+}
+
 
 # --- Horloge : quelle est la dernière séance close ? -------------------------
 
@@ -368,6 +382,79 @@ def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
     )
     raw = json.dumps(material, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def missed_sessions(
+    last_close: date, session: date, timezone_name: str | None
+) -> bool | None:
+    """La place a-t-elle coté après `last_close`, au plus tard à `session` ?
+
+    Lu au calendrier PUBLIÉ de la place, jamais à l'horloge : un férié de
+    Francfort où New York cote n'est pas un trou (neuf jours en 2025-2026,
+    Phase 0 §M3). `None` quand la question n'a pas de réponse ici — place non
+    tabulée, ou jour hors des bornes du calendrier, que « non » affirmerait.
+    """
+    mic = _SESSION_CALENDAR.get(timezone_name or "")
+    if mic is None:
+        return None
+    start, end = pd.Timestamp(last_close + timedelta(days=1)), pd.Timestamp(session)
+    if start > end:
+        return False
+    calendar = xcals.get_calendar(mic)
+    if start < calendar.first_session or end > calendar.last_session:
+        return None
+    return len(calendar.sessions_in_range(start, end)) > 0
+
+
+def session_check_block(
+    session: date,
+    lines: Sequence[tuple[str, str, date | None, str | None]],
+) -> dict[str, Any]:
+    """Les lignes arrêtées avant la séance de la clé alors que leur place a coté.
+
+    `lines` : (ticker, symbole de cotation, dernière clôture lue, fuseau).
+
+    D90, mesuré le 2026-12-05 : Yahoo servait la séance du 04/12 sans clôture
+    sur cinq lignes du portefeuille plus de cinq heures après la cloche, et le
+    payload, rangé sous la clé du 04, aurait gardé la veille jusqu'à la
+    rotation de la clé (24 h au plus, §M2). Un payload qui a une ligne en
+    retard vit donc `risk_open` et la nomme ; une ligne qu'on ne peut pas
+    juger est nommée à part et ne raccourcit rien — elle n'est pas un retard
+    constaté. Aucune clôture n'est reportée ni inventée : la ligne garde sa
+    propre dernière séance (`positions[].last_session`).
+    """
+    behind: list[dict[str, Any]] = []
+    unchecked: list[dict[str, Any]] = []
+    for ticker, quote, last_close, timezone_name in lines:
+        reason = None
+        if last_close is None:
+            reason = "no_series"
+        elif timezone_name is None:
+            reason = "timezone_unavailable"
+        elif timezone_name not in _SESSION_CALENDAR:
+            reason = "exchange_not_tabulated"
+        else:
+            missed = missed_sessions(last_close, session, timezone_name)
+            if missed is None:
+                reason = "outside_calendar_bounds"
+            elif missed:
+                behind.append({
+                    "ticker": ticker,
+                    "quote_ticker": quote,
+                    "last_close": last_close.isoformat(),
+                    "exchange_calendar": _SESSION_CALENDAR[timezone_name],
+                })
+        if reason is not None:
+            unchecked.append({"ticker": ticker, "quote_ticker": quote, "reason": reason})
+    return {
+        "session": session.isoformat(),
+        "rule": "published_exchange_calendar",
+        "lines_behind": behind,
+        "lines_not_checked": unchecked,
+        # `null` et non `true` quand une ligne n'a pas pu être jugée.
+        "complete": False if behind else (None if unchecked else True),
+        "cache_ttl_seconds": CACHE_TTL["risk_open" if behind else "risk"],
+    }
 
 
 def _last_fixing_on_or_before(
@@ -1363,7 +1450,18 @@ class RiskService:
         payload = await asyncio.to_thread(
             self._assemble, positions, quote_tickers, histories, eurusd, cutoff
         )
-        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        # D90 : le fuseau de chaque place, `get_info` caché 7 jours — un appel
+        # au plus par symbole de cotation, et seulement hors du cache.
+        distinct = list(dict.fromkeys(quote_tickers))
+        infos = await asyncio.gather(*(self._load_quote_metadata(q) for q in distinct))
+        zone_of = dict(zip(distinct, (i.get("exchangeTimezoneName") for i in infos)))
+        lines = [
+            (str(p["ticker"]).upper(), q, max(h) if h else None, zone_of[q])
+            for p, q, h in zip(positions, quote_tickers, histories)
+        ]
+        check = await asyncio.to_thread(session_check_block, cutoff, lines)
+        payload["session_check"] = check
+        await self.cache.set(cache_key, payload, check["cache_ttl_seconds"])
         return payload
 
     async def compute_eur_series(

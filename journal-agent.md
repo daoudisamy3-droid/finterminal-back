@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 21:35 UTC — pilote local (Opus) : D105 ouverte (`#889`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 21:03. `#888` (F77) verte, `clean`, laissée au pilote ; aucun ticket `arbitrage`. Alternance : F77 → D105, seule ligne `PRÊT`.
+- **D105-0** (protocole `442bbb1` poussé avant lecture) : la « clôture » quotidienne de Yahoo est à 0,115-0,329 % de la clôture de New York sur 10 paires sur 10 ; l'heure est à 0,015-0,040 % du fixing BCE ; l'ouverture suivante (règle du portefeuille) tombe sur 4 paires ; effet ≥ 0,10 point sur 10/10.
+- **D105-1** : lignes des paires lues en barres d'une heure (une requête de plus, ~0,15 s), `closes_basis` servi, cache `markets` `v4`. `#889` part de la branche de `#888` : à fusionner après elle.
+- **Ajoutées** : D106 (`ticker_ohlcv` d'une paire), F78 (dire `closes_basis` à l'écran). Vu en passant : platine `PL=F` à 69 % de barres plates, non mesuré.
+- **Pas encore vérifié** : `markets_forex` au MCP après déploiement (`closes_basis` sur 10 paires, EUR/USD 1 mois ≈ −3,58 %).
+- **Suite** : F78 (après déploiement de D105), puis D106.
+
 ## 2026-12-05 21:10 UTC — pilote local (Opus) : F77 notée `LIVRÉ` (`#888`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 20:59. `front#226` fusionnée à 20:54 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` et `front#206` inchangées.

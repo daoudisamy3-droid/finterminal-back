@@ -202,10 +202,20 @@ async def _require_sec_cik_coverage(
     return sec_cik_plan(family)
 
 
+def _market_cap_provenance(
+    source: str | None, as_of: str | None, reason: str | None
+) -> dict[str, str | None]:
+    return {
+        "market_cap_source": source,
+        "market_cap_as_of": as_of,
+        "market_cap_as_of_unavailable_reason": reason,
+    }
+
+
 async def _resolve_market_cap(
     symbol: str, fmp: FMPService, yfsvc: YFinanceService
-) -> float | None:
-    """Capitalisation, pour normaliser les ventes d'initiés. None si introuvable.
+) -> tuple[float | None, dict[str, str | None]]:
+    """Capitalisation, pour normaliser les ventes d'initiés, avec sa provenance.
 
     Sert uniquement de dénominateur : sans elle le critère de montant du signal
     insiders est simplement inopérant, jamais faussé. Ne lève donc jamais —
@@ -213,6 +223,10 @@ async def _resolve_market_cap(
 
     FMP d'abord : `/stable/profile` répond en prod et son cache est de 7 jours,
     donc le surcoût est nul après le premier appel. yfinance en repli.
+
+    La date n'est servie que si la source la porte dans la même réponse : FMP
+    n'en donne aucune, yfinance date le cours dont la capitalisation sort
+    (`docs/phase0/inities-capitalisation.md`).
     """
     try:
         profile = await fmp.get_profile(symbol)
@@ -220,7 +234,9 @@ async def _resolve_market_cap(
         if isinstance(entry, dict):
             value = entry.get("marketCap") or entry.get("mktCap")
             if value:
-                return float(value)
+                return float(value), _market_cap_provenance(
+                    "fmp_profile", None, "source_gives_no_date"
+                )
     except Exception as e:  # noqa: BLE001
         logger.info("market cap FMP %s indisponible : %s", symbol, e)
 
@@ -228,10 +244,18 @@ async def _resolve_market_cap(
         info = await yfsvc.get_info(symbol)
         value = (info or {}).get("marketCap")
         if value:
-            return float(value)
+            heure = info.get("regularMarketTime")
+            as_of = (
+                datetime.fromtimestamp(heure, timezone.utc).isoformat()
+                if isinstance(heure, (int, float))
+                else None
+            )
+            return float(value), _market_cap_provenance(
+                "yfinance_info", as_of, None if as_of else "source_gives_no_date"
+            )
     except Exception as e:  # noqa: BLE001
         logger.info("market cap yfinance %s indisponible : %s", symbol, e)
-    return None
+    return None, _market_cap_provenance(None, None, "market_cap_unavailable")
 
 
 def get_services(request: Request) -> tuple[FMPService, EDGARService, YFinanceService]:
@@ -1180,16 +1204,25 @@ async def get_insiders(
     verdict** : mesuré, l'y faire entrer déplacerait 8 verdicts sur 16
     (cf. `docs/smart-money-10b5-1.md`).
 
+    **La capitalisation dit d'où elle vient.** `signal.market_cap_source`
+    (`fmp_profile` ou `yfinance_info`) et `signal.market_cap_as_of`, `null`
+    avec `market_cap_as_of_unavailable_reason` quand la source ne date pas.
+    Ce n'est pas la capitalisation de la cotation : elle est cachée jusqu'à
+    7 jours (`docs/phase0/inities-capitalisation.md`).
+
     Non-US → 404 `out_of_coverage`."""
     _require_us_coverage(symbol, "Signal insiders (Form 4)")
     fmp, edgar, yfsvc = services
-    market_cap = await _resolve_market_cap(symbol.upper(), fmp, yfsvc)
+    market_cap, provenance = await _resolve_market_cap(symbol.upper(), fmp, yfsvc)
     return await _route(
         symbol,
         "insiders",
         fmp_func=lambda s: fmp.get_insider_trading(s),
         edgar_func=lambda s: edgar.get_smart_money(
-            s, window_days=window_days, market_cap=market_cap
+            s,
+            window_days=window_days,
+            market_cap=market_cap,
+            market_cap_provenance=provenance,
         ),
         yf_func=lambda s: yfsvc.get_insider_transactions(s),
     )

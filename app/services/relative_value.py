@@ -86,7 +86,9 @@ RELATIVE_VALUATION_CACHE_VERSION = "v5"
 # chaque pair, les médianes et les primes en % changent tous.
 # Pas de bump pour D72 : un multiple courant lit le DERNIER exercice, et un
 # redépôt est toujours postérieur à l'exercice qu'il redépose.
-PEERS_CACHE_VERSION = "v3"
+# `v4` : chaque multiple porte `target_reason` (D94) ; une entrée chaude `v3`
+# serait restée muette 24 h.
+PEERS_CACHE_VERSION = "v4"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -238,14 +240,17 @@ async def get_valuation_bands(
 # ---------------------------------------------------------------------------
 
 
-async def _peer_multiples(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, float | None]:
-    """Multiples courants d'un pair. Ne lève jamais : quatre `null` sur échec."""
+async def _current_blocks(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, dict[str, Any]]:
+    """Multiples courants d'un émetteur. Ne lève jamais : quatre `null` sur échec."""
     try:
         fundamentals, market = await _load_inputs(symbol, edgar, yfsvc)
     except Exception as e:  # noqa: BLE001
         logger.info("Pair %s non chargeable : %s", symbol, e)
-        return {name: None for name in relative_valuation.MULTIPLE_DEFINITIONS}
-    return relative_valuation.current_multiples(fundamentals, market)
+        return {
+            name: {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
+            for name in relative_valuation.MULTIPLE_DEFINITIONS
+        }
+    return relative_valuation.current_multiple_blocks(fundamentals, market)
 
 
 async def load_peer_block(
@@ -276,12 +281,15 @@ async def load_peer_block(
         return cached
 
     selected = peers[:PEERS_MAX_LOADED]
-    target_task = _peer_multiples(symbol, edgar, yfsvc)
-    peer_tasks = [_peer_multiples(p, edgar, yfsvc) for p in selected]
-    results = await asyncio.gather(target_task, *peer_tasks)
-    target, peer_values = results[0], dict(zip(selected, results[1:]))
+    results = await asyncio.gather(
+        *(_current_blocks(s, edgar, yfsvc) for s in (symbol, *selected))
+    )
+    values = [{name: b["value"] for name, b in r.items()} for r in results]
+    target, peer_values = values[0], dict(zip(selected, values[1:]))
 
-    comparison = relative_valuation.peer_comparison(target, peer_values)
+    comparison = relative_valuation.peer_comparison(
+        target, peer_values, {name: b["reason"] for name, b in results[0].items()}
+    )
     served = sum(1 for b in comparison.values() if b["peer_median"] is not None)
     block = {
         "status": (

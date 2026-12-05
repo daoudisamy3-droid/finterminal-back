@@ -140,6 +140,7 @@ NO_SHARE_COUNT = "no_period_end_share_count"
 NO_PRICE = "no_close_near_fiscal_year_end"
 MARKET_NOT_LOADED = "market_data_not_loaded"
 NO_CLOSED_SESSION = "no_close_at_or_before_the_last_closed_session"
+ISSUER_DATA_UNAVAILABLE = "issuer_data_unavailable"
 
 # --- LA BORDURE DU PRIX COURANT, servie dans `price_basis` -------------------
 #
@@ -983,7 +984,21 @@ def current_multiples(
     market: dict[str, Any] | None,
     until: date | None = None,
 ) -> dict[str, float | None]:
-    """Les quatre multiples COURANTS d'un émetteur, ou `null` chacun.
+    """Les quatre multiples COURANTS d'un émetteur, ou `null` chacun."""
+    blocks = current_multiple_blocks(fundamentals, market, until)
+    return {name: block["value"] for name, block in blocks.items()}
+
+
+def current_multiple_blocks(
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Les mêmes, chacun avec la RAISON de son absence (`None` s'il est servi).
+
+    La raison était calculée puis jetée : `TTAN` servait `pe.target: null` sans
+    un mot (MCP, 2026-12-05) ; sur neuf titres suivis, 13 cibles vides sur 36
+    (`docs/phase0/raison-cible-vide.md`).
 
     Utilisée pour la cible ET pour chaque pair : un pair dont la devise de
     cotation diffère de sa devise de présentation, ou qui dépose un 20-F, rend
@@ -999,25 +1014,40 @@ def current_multiples(
     currency = (fundamentals or {}).get("currency")
     market = normalise_market(market)
     bound = price_cutoff() if until is None else until
-    if not price_basis(fundamentals, market, bound)["usable"]:
-        return {name: None for name in MULTIPLE_DEFINITIONS}
+
+    def absent(reason: str) -> dict[str, dict[str, Any]]:
+        return {name: {"value": None, "reason": reason} for name in MULTIPLE_DEFINITIONS}
+
+    basis = price_basis(fundamentals, market, bound)
+    if not basis["usable"]:
+        return absent(basis["reason"])
     years = sorted(
         {y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})},
         reverse=True,
     )
     if not years:
-        return {name: None for name in MULTIPLE_DEFINITIONS}
+        return absent(MISSING_INPUTS)
     cap_concept, _ = share_count_concept(series)
     spot, reason = capitalisation(
         series, years[0], cap_concept, market, currency, at="latest", until=bound
     )
     value = Decimal(str(spot["value"])) if spot else None
     computed = _multiples_for(series, years[0], value, reason)
-    return {name: computed[name]["value"] for name in MULTIPLE_DEFINITIONS}
+    # Un montant non publié ne porte pas de `reason`, seulement son statut.
+    return {
+        name: {
+            "value": block["value"],
+            "reason": None if block["value"] is not None
+            else block["reason"] or block["status"],
+        }
+        for name, block in computed.items()
+    }
 
 
 def peer_comparison(
-    target: dict[str, float | None], peers: dict[str, dict[str, float | None]]
+    target: dict[str, float | None],
+    peers: dict[str, dict[str, float | None]],
+    target_reasons: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
     """Médiane des pairs par multiple, et prime ou décote de la cible en %.
 
@@ -1038,6 +1068,8 @@ def peer_comparison(
         out[name] = {
             "definition": MULTIPLE_DEFINITIONS[name],
             "target": own,
+            "target_reason": None if own is not None
+            else (target_reasons or {}).get(name),
             "peer_median": median,
             "peer_q1": _quantile(values, 0.25) if len(values) >= 3 else None,
             "peer_q3": _quantile(values, 0.75) if len(values) >= 3 else None,

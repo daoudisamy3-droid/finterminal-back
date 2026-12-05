@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T09:50:00Z",
-      "reveil_precedent": "La fiche résumé n'affiche plus de chiffre négatif sans signification quand l'entreprise est en perte d'exploitation (D93)",
-      "reveil_prochain": "F67 : réécrire la phrase sous la case vide ; puis D94 : dire pourquoi la case est vide face aux concurrents",
+      "mis_a_jour": "2026-12-05T10:45:00Z",
+      "reveil_precedent": "Chaque case vide du titre face à ses concurrents dit maintenant pourquoi (D94)",
+      "reveil_prochain": "F66 : afficher cette raison à l'écran",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 407 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 408 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 435 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -559,9 +559,9 @@
     { "ref": "F63", "type": "lot", "titre": "Front : lire les communiqués de résultats des sociétés américaines", "etat": "LIVRÉ", "pr": "front#212", "note": "Sur une action américaine, les rapports et communiqués de résultats se lisent dans le terminal." },
     { "ref": "F64", "type": "lot", "titre": "Front : dire quel cours manque dans le risque du portefeuille", "etat": "LIVRÉ", "pr": "front#213", "note": "Les écrans de risque diront quand une ligne est calculée avec le cours de la veille." },
     { "ref": "D93", "type": "dette", "titre": "Fiche synthèse : un multiple de valorisation négatif affiché sur TTAN", "etat": "LIVRÉ", "pr": "#869", "note": "La fiche résumé laisse la case vide au lieu d'un chiffre négatif quand l'entreprise est en perte d'exploitation (ServiceTitan, Navan, Ardelyx)." },
-    { "ref": "D94", "type": "dette", "titre": "Comparaison aux concurrents : des cases vides sans explication", "etat": "PRÊT", "pr": "", "note": "Quand le titre n'a pas de multiple (société en perte par exemple), l'application doit dire pourquoi." },
-    { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "BLOQUÉ", "pr": "", "note": "Attend la correction précédente : ensuite la raison s'affichera sous la case vide." },
-    { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "PRÊT", "pr": "", "note": "La phrase actuelle parle de dette alors que la case porte sur la valeur de l'entreprise." },
+    { "ref": "D94", "type": "dette", "titre": "Comparaison aux concurrents : des cases vides sans explication", "etat": "LIVRÉ", "pr": "", "note": "Dans la comparaison aux concurrents, chaque case vide du titre dit maintenant pourquoi (perte, chiffre non publié). L'écran l'affichera au chantier suivant." },
+    { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "PRÊT", "pr": "", "note": "La raison fournie par la correction précédente s'affichera sous la case vide." },
+    { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },
     { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "LIVRÉ", "pr": "front#211", "note": "Sous la performance, l'écran dit à quel jour elle est arrêtée et quelle clôture manque." },
     { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "LIVRÉ", "pr": "front#210", "note": "Sous la comparaison avec l'indice, l'écran dit de quel jour date son cours." },
@@ -569,6 +569,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 10:45", "etape": "D94 : cases vides face aux concurrents", "resultat": "Sur neuf titres suivis, 13 cases du titre étaient vides sans explication ; la raison est maintenant fournie.", "suite": "F66 : l'afficher à l'écran." },
     { "date": "2026-12-05 09:50", "etape": "D93 : fiche synthèse", "resultat": "Sur ServiceTitan, Navan et Ardelyx, un chiffre négatif sans signification n'est plus affiché.", "suite": "F67 : la phrase affichée à la place." },
     { "date": "2026-12-05 09:40", "etape": "F65 livré, file complétée", "resultat": "La page risque d'une action dit quand un cours manque. Sur ServiceTitan : un multiple négatif sur la fiche synthèse, et des cases vides sans raison face aux concurrents.", "suite": "D93 : la fiche synthèse." },
     { "date": "2026-12-05 09:05", "etape": "F64 livré", "resultat": "La page Risque du portefeuille dit quelle ligne est calculée avec un cours de clôture plus ancien que la date affichée.", "suite": "F65 : la même indication sur la page risque de chaque action." },

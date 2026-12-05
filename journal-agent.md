@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 08:55 UTC — pilote local (Sonnet) : F64 prête (`front#213`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 08:27. `#866` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée D92 (back) → F64.
+- **F64** : `front#213`, `verifier` vert (08:54). En local `build`, `smoke` et chaque `check:*` à 0 ; `check:unit` sorti 1 une fois (`proxyCircular.test.jsx`, `UNKNOWN: unknown error, read`, lecture de fichier sur le poste), 78/78 à la relance.
+- **Mesuré (MCP 08:30)** : stress daté du 04/12, `AIXA` et `AIXA.DE` au 03/12 (18,2 % des poids).
+- **Écart dit** : la phrase ne nomme pas la clôture du 04 comme manquante (la séance est celle de la clé).
+- **Guide du front** (286 Ko, au-delà de la limite de lecture) : lu hors lignes ~1655-1785 et 1806-1968.
+- **Suite** : après fusion de `front#213`, PR back `F64` `LIVRÉ` (`front#213`) ; puis D8 mise à part, aucune ligne back `PRÊT` : F65 ensuite.
+
 ## 2026-12-05 08:30 UTC — pilote local (Opus) : D92 prête (`#866`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 08:05. `#865` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée F63 (front) → D92.

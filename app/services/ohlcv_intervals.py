@@ -594,6 +594,36 @@ def aggregate_records(
     return out
 
 
+#: Ce qu'est `Close` sur une paire de change, par intervalle : (base, raison).
+#: D105-0 (`docs/phase0/devises-cloture.md`) : la « clôture » quotidienne est
+#: proche de l'ouverture du jour, 10 paires sur 10. D106-0
+#: (`docs/phase0/devises-bougies.md`) : la mensuelle est loin de la dernière
+#: heure du mois sur 10 sur 10 ; l'hebdomadaire sur 7 seulement, donc rien
+#: n'en est affirmé.
+_FX_CLOSES: dict[str, tuple[str | None, str | None]] = {
+    "1d": ("fx_daily_bar_near_open", None),
+    "1wk": (None, "fx_weekly_close_not_established"),
+    "1mo": ("fx_month_bar_not_period_close", None),
+}
+
+
+def fx_closes_block(symbol: str, interval: str, source: str | None) -> dict[str, Any]:
+    """Champs à étaler sur la réponse d'une paire de change ; `{}` sinon.
+
+    Le suffixe `=X` vaut `instrumentType: CURRENCY` sur 10 paires et six
+    témoins (D106-0) : aucune requête de plus. Les mesures portent sur yfinance
+    seul. Les barres intrajournalières ne sont pas visées.
+    """
+    if not symbol.upper().endswith("=X") or interval not in _FX_CLOSES:
+        return {}
+    basis, reason = (
+        _FX_CLOSES[interval]
+        if source == "yfinance"
+        else (None, "fx_close_unmeasured_for_source")
+    )
+    return {"closes_basis": basis, "closes_basis_unavailable_reason": reason}
+
+
 def partial_candles(
     bars: Sequence[Mapping[str, Any]],
     interval: str,

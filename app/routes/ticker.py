@@ -82,6 +82,7 @@ from app.services import (
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.ohlcv_intervals import (
     TIMEFRAME_TO_INTERVAL,
+    fx_closes_block,
     partial_candles,
     relative_window_start,
 )
@@ -585,6 +586,7 @@ async def get_ohlcv(
             # Cette branche est yfinance-SEUL, sans repli : la source est donc
             # connue sans la lire, et c'est celle dont la règle est mesurée.
             "adjustment_rule": adjustment_rule_block(interval, "yfinance"),
+            **fx_closes_block(symbol_u, interval, "yfinance"),
         }
 
     if timeframe == "1day":
@@ -640,6 +642,8 @@ async def get_ohlcv(
             # yfinance parce que le timeframe vaut `1day` serait un mensonge
             # sur le chemin dégradé.
             "adjustment_rule": adjustment_rule_block("1d", reponse.get("source")),
+            # D106 : sur une paire de change, `Close` n'est pas une clôture.
+            **fx_closes_block(symbol_u, "1d", reponse.get("source")),
         }
 
     # --- `1hour` / `4hour` : chaîne ORDONNÉE yfinance puis FMP ----------------

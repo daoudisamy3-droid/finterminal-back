@@ -260,6 +260,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   fusionner un brouillon. `echo $?` y est refusé aussi : les codes de sortie des
   `check:*` du front se lisent par un script Python dans `mesures/`, lancé en
   arrière-plan avec un délai de 25 min (le balayage complet dépasse 10 min).
+- **La suite complète sur le pilote dépasse les dix minutes** par défaut d'une
+  commande en arrière-plan (mesuré le 2026-12-05 à D106, tuée à 59 %) : donner
+  `timeout` 3600000. Deux tests de `tests/test_governance.py`
+  (`..._carries_a_shape_version`, `..._without_proxy_short_circuits...`) y
+  échouent ce jour-là, sur une branche qui ne touche pas `edgar.py`, et passent
+  en CI ; cause non cherchée.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

@@ -161,6 +161,9 @@ PORTFOLIO_BENCHMARK: dict[str, str] = {
     "symbol": "ISDW.L",
     "currency": "USD",
     "name": "iShares MSCI World Islamic UCITS ETF USD",
+    # Le calendrier PUBLIÉ de sa place (exchange_calendars), pour séparer un
+    # férié de Londres d'une clôture en retard (D91).
+    "exchange_calendar": "XLON",
     "rationale": (
         "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial "
         "comme le portefeuille, et trois régimes de marché traversés. SPUS "

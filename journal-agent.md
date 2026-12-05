@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 14:05 UTC — pilote local (Opus) : D97 prête (`#876`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, posé à 13:31. `#875` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` et `front#206` inchangées. Alternance : F69 dernière livrée → D97.
+- **Phase 0** (`docs/phase0/part-dirigeants.md`, protocole poussé avant lecture) : `heldPercentInsiders` 21/21 publiés, 0 hors bornes, 3 proxys témoins sur 3 concordants. P4 échoue à la lettre (0,01–0,02 point entre deux lectures), le code prouve le même champ.
+- **Hors protocole** : OXY 26,8 % chez Yahoo contre ≈ 0,5 % au groupe des dirigeants et 32,43 % à Berkshire dans le proxy — Yahoo compte les gros actionnaires. Servi avec `nature: insiders_incl_large_holders` ; libellé écran → F71, mise devant F70.
+- **`#876`** : `/holders` sert `insiders_ownership_pct` (cache `v5`), la fiche le lit là (`shape_version` 5). CI verte (`pytest`, `etat`) ; en local 7 994 passés, 2 rouges dans `test_governance.py` (module non touché, verts en CI sur le même commit : propre au poste). Laissée au pilote.
+- **Suite** : après fusion, vérifier au MCP `ticker_tear_sheet("EOG")` → 0,285 ; puis F71 (front, alternance).
+
 ## 2026-12-05 13:45 UTC — pilote local (Sonnet) : F69 notée livrée, D97 et F70 ajoutées (`#875`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 13:26. `front#218` fusionnée à 13:22 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

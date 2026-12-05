@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 07:15 UTC — pilote local (Sonnet) : F62 notée livrée, file complétée (`#864`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 07:11 puis retiré. `front#211` fusionnée à 07:08 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré (07:10-07:13, MCP)** : performance `v5`, séance du 04 exclue ; 8-K 2.02 de `TTAN` du 03/12 servi par le back, lu par aucun écran ; stress `v3`, `AIXA` et `AIXA.DE` au 03/12, bloc lu par la seule performance côté front.
+- **File** : F63 (communiqués de résultats US), F64 (clôture manquante, risque du portefeuille), F65 (même chose sur la fiche) `PRÊT`.
+- **PR** : `#864` (file seule), `etat` vert, `pytest` sauté, `clean`, laissée au pilote.
+- **`health` 07:12** : `exclusions` en échec le 05/12 (OHCHR 403, décision `#622` : option A) ; `discovery_metrics_insiders` périmé (78 j) ; `transactions_entry` 87 j ; dividende `RIO` du 14/08 non saisi.
+- **Suite** : F63 une fois `#864` fusionnée ; initiés à relire après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-05 07:07 UTC — pilote local (Sonnet) : F62 prête (`front#211`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 06:41 puis retiré. Aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

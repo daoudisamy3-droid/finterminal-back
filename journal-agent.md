@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 02:15 UTC — pilote local (Opus) : D90-1 prête (`#856`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 01:51 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré** (`docs/phase0/risque-cloture.md`) : à 01:55 Yahoo sert le 04/12 sans clôture sur les cinq symboles ; la clé du risque tourne chaque jour à 16:00 New York, week-end compris, donc 24 h de retard au plus (la file disait « jusqu'au lundi » : faux). XNYS = XNAS (5 281 séances) ; 9 fériés de Francfort, 0 pris pour un retard. TTAN valorisée 77,08 $ au 04 à 01:47, sans clôture à 01:55 : cas non fermé.
+- **PR** : `#856`, `pytest` et `etat` verts, `clean`, laissée au pilote. Local : 351 tests liés verts ; suite complète arrêtée sur un délai EDGAR de `test_governance.py` (connu), relancée sans lui.
+- **File** : D90-2 (stress) et D90-3 (volatilité, cônes, mesures de risque d'un titre) ajoutées `PRÊT`.
+- **Suite** : après déploiement, relire `portfolio_risk` (bloc `session_check`) ; puis la première ligne `F…` `PRÊT` s'il y en a une, sinon D90-2.
+
 ## 2026-12-05 01:50 UTC — pilote local (Sonnet) : file complétée, D90 `PRÊT` (`#855`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.

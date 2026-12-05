@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-TEAR_SHEET_SHAPE_VERSION = 2
+TEAR_SHEET_SHAPE_VERSION = 3
 
 #: Les huit outils lus, dans l'ordre du §5.5, avec la route qu'ils relaient.
 #: `ticker_quality` borné à UN exercice : la fiche n'en lit qu'un.
@@ -63,6 +63,7 @@ REASON_NO_SOURCE_ANSWERED = "no_source_answered"
 REASON_NOT_SERVED_BY_SOURCE = "not_served_by_source"
 REASON_SHAPE_NOT_MAPPED = "source_shape_not_mapped"
 REASON_NO_FISCAL_YEAR = "no_fiscal_year_served"
+REASON_NON_POSITIVE_EBITDA = "non_positive_ebitda"
 
 NOTICE = (
     "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : "
@@ -175,12 +176,19 @@ def _ratios(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
     data = body.get("data") or {}
     check = data.get("currency_check") or {}
     withheld = set(check.get("withheld") or ())
+    # D93 : Yahoo sert le multiple même sur une base négative (3 titres sur 12
+    # au 05/12, TTAN -121,06) ; un EBITDA non servi ne retient rien.
+    ebitda = _dig(data, "amounts", "ebitda")
+    loss = ebitda is not None and ebitda <= 0
     out = {}
     for concept, key in keys.items():
         # D13 : cotation et comptes en deux devises -> la raison de la garde.
         reason = check.get("reason") if key in withheld else None
         extra = {"unit": "percent"} if concept == "dividend_yield" else {}
-        out[concept] = _concept(tool, src, f"data.{key}", data.get(key), reason, **extra)
+        value = data.get(key)
+        if concept == "ev_ebitda" and loss and reason is None:
+            value, reason = None, REASON_NON_POSITIVE_EBITDA
+        out[concept] = _concept(tool, src, f"data.{key}", value, reason, **extra)
     return out
 
 

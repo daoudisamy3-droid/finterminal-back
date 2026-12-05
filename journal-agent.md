@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 13:45 UTC — pilote local (Sonnet) : F69 notée livrée, D97 et F70 ajoutées (`#875`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 13:26. `front#218` fusionnée à 13:22 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`#875`** : file et état seuls, `etat` vert, `pytest` sauté, laissée au pilote.
+- **Mesuré (MCP et yfinance, ~13:30)** : `insiders_pct` vide sur la fiche des titres américains (profil FMP 9 sur 9, valeur publiée par yfinance 9 sur 9) ; `AIXA.DE` en `degenerate_fit` sans phrase sur la fiche (lu dans le code).
+- **Vu, non repris** : `discovery_metrics_insiders` à 78 jours, `last_run` nul — le service `cron-insiders` de D57 (`#631`) reste à créer par Daoudi ; dividende `RIO` détaché le 14/08 (1,14 $ brut) non saisi.
+- **Suite** : D97 (ligne back, Phase 0 d'abord), puis F70.
+
 ## 2026-12-05 13:22 UTC — pilote local (Sonnet) : F69 prête (`front#218`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 12:59. `#874` fusionnée à 12:56 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

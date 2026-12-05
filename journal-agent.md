@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 10:58 UTC — pilote local (Sonnet) : D94 prête (`#870`), F67 notée livrée
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 10:25. `front#215` fusionnée à 10:20 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **Mesuré (MCP, 9 titres suivis)** : 13 cibles vides sur 36 face aux pairs, aucune expliquée (4 sans un mot).
+- **`#870`** : `target_reason` par multiple, cache des pairs `v4` ; `pytest` et `etat` verts, `clean`, laissée au pilote. Suite locale arrêtée vers 89 % (limite de 15 min) sans échec, 193 tests voisins verts. File : D94 et F67 `LIVRÉ`, F66 `PRÊT`.
+- **À relire au MCP après déploiement** : `ticker_relative_valuation("TTAN")` (`pe.target_reason` = `non_positive_earnings`).
+- **Suite** : F66, après le déploiement de `#870` ; c'est la dernière ligne `PRÊT`, la file sera à compléter ensuite.
+
 ## 2026-12-05 10:20 UTC — pilote local (Sonnet) : F67 prête (`front#215`), D93 vérifiée
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 09:53. `#869` fusionnée à 09:51 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : dernière livrée D93 (back) → F67.

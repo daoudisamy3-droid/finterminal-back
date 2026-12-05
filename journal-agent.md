@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 23:00 UTC — pilote local (Sonnet) : F79 prête (`front#228`), CI verte
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 22:31. `#890` fusionnée à 22:29 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D106 → F79.
+- **D106 vu au MCP après déploiement** : `ticker_ohlcv("EURUSD=X")` sert `closes_basis: fx_daily_bar_near_open` (juste après la fusion, l'ancien code répondait encore).
+- **`front#228`** : la fiche d'une paire le dit en avertissement sous les deux courbes et la table des performances. Fixture de la vraie route. Build, `check:*`, smoke : 112 sorties à 0 ; CI `verifier` verte. Laissée au pilote.
+- **Piège** : un mock de `useTickerOHLCV` qui rend des lignes neuves à chaque rendu fait boucler `PricesChart` (suite tuée après 10 min).
+- **Non visé** : moyennes et indicateurs de `/technicals` sur une paire.
+- **Suite** : après fusion de `front#228`, PR back `F79` `LIVRÉ` (`front#228`) avec la relecture de D106 ; plus de ligne `PRÊT` ensuite : compléter la file.
+
 ## 2026-12-05 22:29 UTC — pilote local (Sonnet) : D106 prête (`#890`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 21:53. `front#227` fusionnée à 21:49 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : F78 → D106.

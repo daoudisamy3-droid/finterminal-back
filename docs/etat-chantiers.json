@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-05T17:45:00Z",
-      "reveil_precedent": "Les listes d'exclusion disent désormais quand l'une n'a pas été relue (D101)",
-      "reveil_prochain": "Le montrer sur la page des exclusions (F74)",
+      "mis_a_jour": "2026-12-05T18:20:00Z",
+      "reveil_precedent": "La page Exclusions notée livrée (F74) et la file complétée (D102, F75)",
+      "reveil_prochain": "Dire d’où vient la valeur de la société dans le bloc des initiés (D102)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 415 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 442 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 416 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 443 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -573,7 +573,9 @@
     { "ref": "D100", "type": "dette", "titre": "Croissance attendue : un pourcentage affiché alors que l'an passé était une perte", "etat": "LIVRÉ", "pr": "#881", "note": "Sur Navan, le terminal annonce environ +7 812 % de bénéfice attendu, parce que l'année précédente était une perte de quelques millièmes de dollar. Le terminal sait désormais quand ce chiffre de départ est une perte ; l'écran suit (F73)." },
     { "ref": "F73", "type": "lot", "titre": "Front : ne plus afficher ce pourcentage, montrer les deux montants", "etat": "LIVRÉ", "pr": "front#222", "note": "L’écran montre la perte de départ et le bénéfice attendu au lieu d’un pourcentage qui ne veut rien dire." },
     { "ref": "D101", "type": "dette", "titre": "Listes d'exclusion : le voyant dit « à jour » alors qu'une liste n'est plus relue", "etat": "LIVRÉ", "pr": "#882", "note": "Le voyant ne dit plus « à jour » quand une liste n'a pas été relue, et la nomme avec sa date ; l'écran suit (F74)." },
-    { "ref": "F74", "type": "lot", "titre": "Front : dire sur la page des exclusions quelle liste n'a pas été relue", "etat": "PRÊT", "pr": "", "note": "La page dira quelle liste date de sa dernière lecture, au lieu d'annoncer les sept comme lues." },
+    { "ref": "D102", "type": "dette", "titre": "Initiés : la valeur de la société utilisée n’a ni source ni date", "etat": "PRÊT", "pr": "", "note": "Sur Navan, elle diffère de 5,8 % de celle de la cotation. À mesurer avant de corriger." },
+    { "ref": "F74", "type": "lot", "titre": "Front : dire sur la page des exclusions quelle liste n'a pas été relue", "etat": "LIVRÉ", "pr": "front#223", "note": "La page Exclusions dit quelle liste n’a pas été relue, et depuis quand." },
+    { "ref": "F75", "type": "lot", "titre": "Front : dire à quelle valeur de la société les ventes des dirigeants sont comparées", "etat": "BLOQUÉ", "pr": "", "note": "Attend D102." },
     { "ref": "F66", "type": "lot", "titre": "Front : dire pourquoi la case du titre est vide face aux concurrents", "etat": "LIVRÉ", "pr": "front#216", "note": "Face aux concurrents, la case vide de ton titre dit maintenant pourquoi." },
     { "ref": "F67", "type": "lot", "titre": "Front : une phrase juste sous la case vide de la fiche résumé", "etat": "LIVRÉ", "pr": "front#215", "note": "La phrase sous la case vide de la fiche résumé parle maintenant de la bonne grandeur." },
     { "ref": "F65", "type": "lot", "titre": "Front : dire quel cours manque dans le risque d'une action", "etat": "LIVRÉ", "pr": "front#214", "note": "La page risque d'une action dit quand elle est calculée sans le dernier cours de clôture." },
@@ -583,6 +585,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-05 18:20", "etape": "File complétée", "resultat": "La page Exclusions est en ligne avec la liste non relue ; un nouveau défaut mesuré sur Navan, dans le bloc des initiés.", "suite": "D102, puis F75 à l’écran." },
     { "date": "2026-12-05 17:45", "etape": "D101 : voyant des listes d'exclusion", "resultat": "Une des sept listes (ONU, colonies) n'a plus été relue depuis le 8 novembre alors que le voyant disait à jour : c'est maintenant dit et daté.", "suite": "F74 à l'écran." },
     { "date": "2026-12-05 16:34", "etape": "D100 : croissance attendue partie d'une perte", "resultat": "Sur 11 de tes titres, 6 chiffres de croissance partent d'une perte ou de zéro (Navan, Ardelyx, Aixtron) : ils sont désormais signalés.", "suite": "F73 à l'écran, puis D101." },
     { "date": "2026-12-05 16:20", "etape": "File : F72 livré, D100, F73 et D101 ajoutés", "resultat": "Deux défauts mesurés dans FinTerminal : un pourcentage de croissance sans sens sur Navan et un voyant d'exclusion trop optimiste.", "suite": "D100, puis F73." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 23:30 UTC — pilote local (Sonnet) : file complétée (`#891`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 23:13. `front#228` fusionnée à 23:08 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.
+- **`#891`** : F79 `LIVRÉ` ; F80 `PRÊT` — « Risk-On / Risk-Off » et « Demande forte / faible » sur Marchés sortent de la seule part de hausses (60 / 40 %) ; recalculé au MCP : 3/12 indices, 1/9 matière première. Écran non relu. Laissée au pilote.
+- **Vu au MCP** : D98 (`EOG`), D99 (capture `MPWR` du 05/12), D100 (`NAVN`), D103 (samedi, 6 paires écartées et nommées).
+- **Conditions bloquantes relues** : clé TwelveData toujours absente du poste (20-0).
+- **Pas encore vérifié** : `discovery_insiders`, `/health` périmé (78 j), passage attendu le 06/12 à 05:00 UTC, aucun passage enregistré à celui du 29/11 ; D102 non relu. Job `exclusions` du 05/12 en échec (403 OHCHR, attendu : `#622`).
+- **Suite** : F80 ; relire `discovery_insiders` après 05:00 UTC (s'il reste muet : le service `cron-insiders` de D57 est à créer).
+
 ## 2026-12-05 23:00 UTC — pilote local (Sonnet) : F79 prête (`front#228`), CI verte
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 22:31. `#890` fusionnée à 22:29 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Alternance : D106 → F79.

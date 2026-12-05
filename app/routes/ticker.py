@@ -997,7 +997,8 @@ async def get_growth_estimates(
     Forme propre (aucun équivalent FMP), documentée dans
     `app/services/analysts.growth_payload` : `periods` (`0q`, `+1q`, `0y`,
     `+1y`, `LTG`), chacune avec `stock_trend`, `index_trend`,
-    `industry_trend`, `sector_trend` en FRACTION, plus `index_symbol`.
+    `industry_trend`, `sector_trend` en FRACTION, plus `index_symbol`, et la
+    base du BPA (`stock_base_eps`, `base_not_positive`).
 
     **La référence n'est pas celle qu'on croit.** Mesuré le 2026-09-16 : Yahoo
     compare AAPL et EOG, mais aussi RIO.L et AIXA.DE, au même `SP5`

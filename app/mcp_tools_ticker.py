@@ -1062,6 +1062,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         peut différer de quelques dixièmes de celle qu'on recalculerait
         depuis `ticker_analyst_estimates`. `LTG` du titre est souvent `null`.
 
+        UN POURCENTAGE PARTI D'UNE PERTE N'EST PAS UNE CROISSANCE : lire
+        `base_not_positive` avant `stock_trend`. Mesuré le 2026-12-05 : `NAVN`
+        `0y` publie 78,12 (+7 812 %) sur une base de −0,0034 $, et une base
+        nulle publie 0,0. Chaque période porte `stock_base_eps` (BPA de l'an
+        passé), `stock_estimate_eps` (prévision moyenne) et `eps_currency`
+        (`null` si la source ne la dit pas). Base non lue :
+        `base_not_positive` est `null` et `base_unavailable_reason` dit
+        pourquoi. La valeur publiée n'est jamais corrigée.
+
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.

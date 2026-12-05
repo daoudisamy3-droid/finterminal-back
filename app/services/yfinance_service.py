@@ -314,6 +314,33 @@ def _trend_end_dates(ticker: Any) -> dict[str, str | None]:
     return out
 
 
+def _eps_bases(ticker: Any) -> dict[str, dict[str, Any]]:
+    """`{période: {base, estimate, currency}}` d'`earnings_estimate`.
+
+    Aucun appel réseau après `growth_estimates` (0 requête ajoutée sur 11
+    titres, D100). La devise n'est pas une colonne du tableau : elle se lit
+    dans le même brut privé que `_trend_end_dates`, `None` quand il manque.
+    """
+    frame = _frame_by_period(ticker.earnings_estimate)
+    try:
+        trend = ticker._analysis._earnings_trend  # noqa: SLF001
+    except AttributeError:
+        trend = None
+    currencies = {
+        str(item["period"]): (item.get("earningsEstimate") or {}).get("earningsCurrency")
+        for item in (trend if isinstance(trend, list) else [])
+        if isinstance(item, dict) and item.get("period")
+    }
+    return {
+        label: {
+            "base": row.get("yearAgoEps"),
+            "estimate": row.get("avg"),
+            "currency": currencies.get(label) or None,
+        }
+        for label, row in frame.items()
+    }
+
+
 class YFinanceService:
     """Wrapper async pour yfinance."""
 
@@ -333,7 +360,7 @@ class YFinanceService:
     # forme inchangée : bump quand même, sinon l'entrée fausse vit 24 h.
     # L'absence de version (v1) était l'ancien `history_{period}_{interval}`.
     _ADJUSTED_HISTORY_CACHE_VERSION = "v2"
-    _GROWTH_ESTIMATES_CACHE_VERSION = "v1"
+    _GROWTH_ESTIMATES_CACHE_VERSION = "v2"
     # Dates de `Ticker.calendar`. Famille neuve : elle expose sa version dès
     # l'écriture, comme l'invariant du dépôt l'exige.
     _CALENDAR_CACHE_VERSION = "v1"
@@ -1363,7 +1390,8 @@ class YFinanceService:
         """Croissance attendue du titre contre sa référence, par période.
 
         Payload caché : `{"periods": {période: {stockTrend, indexTrend, …}},
-        "period_end_dates": {…}, "index_symbol": "SP5" | None}`.
+        "period_end_dates": {…}, "index_symbol": "SP5" | None,
+        "eps_bases": {période: {base, estimate, currency}} | None}`.
 
         `index_symbol` vient d'un second appel `quoteSummary` (0,16 s mesuré) :
         l'accesseur public jette le symbole de l'indice de comparaison, et
@@ -1385,10 +1413,17 @@ class YFinanceService:
                     index_symbol = value if isinstance(value, str) and value else None
                 except Exception as e:  # noqa: BLE001
                     logger.info("growth %s : symbole d'indice illisible (%s)", symbol, e)
+            eps_bases = None
+            if periods:
+                try:
+                    eps_bases = _eps_bases(ticker)
+                except Exception as e:  # noqa: BLE001
+                    logger.info("growth %s : base du BPA illisible (%s)", symbol, e)
             return {
                 "periods": periods,
                 "period_end_dates": _trend_end_dates(ticker),
                 "index_symbol": index_symbol,
+                "eps_bases": eps_bases,
             }
 
         return await self._get_or_fetch(

@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,6 +39,7 @@ FIXTURES_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "ana
 
 SYMBOLS = ("AAPL", "RIO.L", "AIXA.DE", "EOG", "RIO")
 HEAD_ROWS = 300
+LOSS_BASE_SYMBOLS = ("NAVN", "ARDX")
 
 
 def _slug(symbol: str) -> str:
@@ -93,5 +95,21 @@ async def extract() -> None:
         await service.close()
 
 
+async def extract_loss_base() -> None:
+    """D100 : les deux croissances à base négative ou nulle, sans ré-extraire le reste."""
+    stamp = datetime.now(tz=timezone.utc).isoformat(timespec="seconds")
+    service = YFinanceService(cache=Cache())
+    try:
+        for symbol in LOSS_BASE_SYMBOLS:
+            meta = {
+                "symbol": symbol,
+                "captured_at": stamp,
+                "how": f"YFinanceService.get_growth_estimates('{symbol}'), cache no-op",
+            }
+            _write(f"growth_{_slug(symbol)}", meta, await service.get_growth_estimates(symbol))
+    finally:
+        await service.close()
+
+
 if __name__ == "__main__":
-    asyncio.run(extract())
+    asyncio.run(extract_loss_base() if "--base-perte" in sys.argv else extract())

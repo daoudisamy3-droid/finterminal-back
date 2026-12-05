@@ -245,6 +245,56 @@ def test_the_published_growth_is_relayed_even_when_it_differs_from_a_recomputati
     assert round(eps["avg"] / eps["yearAgoEps"] - 1, 4) == 0.1816
 
 
+def test_a_growth_starting_from_a_loss_is_served_with_its_base_and_a_flag():
+    """D100 : `NAVN` `0y` publie +7 812 % sur une base de −0,0034 $. La valeur
+    publiée ne change pas ; la base, la prévision et le drapeau l'accompagnent."""
+    year = {p["period"]: p for p in analysts.growth_payload(_payload("growth_navn"))["periods"]}["0y"]
+
+    assert year["stock_trend"] == 78.1206
+    assert year["stock_base_eps"] == -0.0034
+    assert year["stock_estimate_eps"] == 0.26221
+    assert year["eps_currency"] == "USD"
+    assert year["base_not_positive"] is True
+    assert year["base_unavailable_reason"] is None
+
+
+def test_a_zero_base_is_flagged_and_a_positive_one_is_not():
+    """`ARDX` `0q` : base nulle, la source publie 0,0 qui n'est pas une croissance."""
+    ardx = {p["period"]: p for p in analysts.growth_payload(_payload("growth_ardx"))["periods"]}
+    navn = {p["period"]: p for p in analysts.growth_payload(_payload("growth_navn"))["periods"]}
+
+    assert ardx["0q"]["stock_base_eps"] == 0.0
+    assert ardx["0q"]["base_not_positive"] is True
+    assert navn["+1y"]["stock_base_eps"] > 0
+    assert navn["+1y"]["base_not_positive"] is False
+
+
+def test_a_period_without_an_eps_line_says_so_instead_of_a_flag():
+    ltg = analysts.growth_payload(_payload("growth_navn"))["periods"][-1]
+
+    assert ltg["period"] == "LTG"
+    assert ltg["stock_base_eps"] is None and ltg["base_not_positive"] is None
+    assert ltg["base_unavailable_reason"] == "period_without_eps_line"
+
+
+@pytest.mark.parametrize(
+    ("bases", "reason"),
+    [
+        (None, "eps_table_unreadable"),
+        ({}, "period_without_eps_line"),
+        ({"0y": {"base": None, "estimate": 1.0, "currency": "USD"}}, "base_not_published"),
+    ],
+)
+def test_an_unread_base_is_null_with_its_reason_never_a_false_flag(bases, reason):
+    raw = {"periods": {"0y": {"stockTrend": 0.5}}, "eps_bases": bases}
+    row = analysts.growth_payload(raw)["periods"][0]
+
+    assert row["stock_trend"] == 0.5
+    assert row["stock_base_eps"] is None
+    assert row["base_not_positive"] is None
+    assert row["base_unavailable_reason"] == reason
+
+
 @pytest.mark.parametrize("raw", [None, {}, {"periods": {}}, {"periods": "junk"}])
 def test_an_empty_growth_payload_is_none_so_the_chain_says_none(raw):
     assert analysts.growth_payload(raw) is None
@@ -578,7 +628,44 @@ def test_the_growth_fetcher_reads_the_index_symbol(monkeypatch):
 
     assert raw["index_symbol"] == "SP5"
     assert raw["periods"]["LTG"]["stockTrend"] is None
-    assert cache.keys == [("yfinance:GROWTH_ESTIMATES_V1:AAPL", 43200)]
+    assert cache.keys == [("yfinance:GROWTH_ESTIMATES_V2:AAPL", 43200)]
+    # Le double n'a pas d'`earnings_estimate` : la croissance sort quand même.
+    assert raw["eps_bases"] is None
+
+
+def test_the_growth_fetcher_reads_the_eps_base_and_its_currency(monkeypatch):
+    import asyncio
+
+    import pandas as pd
+
+    analysis = _FakeAnalysis([
+        {"period": "0y", "endDate": "2027-01-31",
+         "earningsEstimate": {"earningsCurrency": "USD"}},
+    ])
+
+    class _Ticker:
+        growth_estimates = pd.DataFrame(
+            {"stockTrend": [78.1206]}, index=pd.Index(["0y"], name="period"),
+        )
+        earnings_estimate = pd.DataFrame(
+            {"avg": [0.26221], "yearAgoEps": [-0.0034]},
+            index=pd.Index(["0y"], name="period"),
+        )
+        _analysis = analysis
+
+    service, _ = _service_with(monkeypatch, _Ticker())
+    raw = asyncio.run(service.get_growth_estimates("NAVN"))
+
+    assert raw["eps_bases"] == {
+        "0y": {"base": -0.0034, "estimate": 0.26221, "currency": "USD"}
+    }
+
+
+def test_the_growth_tool_says_a_percentage_from_a_loss_is_flagged(tools):
+    text = " ".join(tools["ticker_growth_estimates"].split())
+    for needle in ("`base_not_positive`", "`stock_base_eps`", "`stock_estimate_eps`",
+                   "`eps_currency`", "`base_unavailable_reason`", "NAVN"):
+        assert needle in text, needle
 
 
 def test_an_empty_yahoo_grade_history_is_an_empty_list_not_an_outage(monkeypatch):

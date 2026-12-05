@@ -1,0 +1,748 @@
+{
+ "read_at": "2026-12-05T16:16:45+00:00",
+ "held": [
+  "RIO",
+  "AIXA",
+  "EOG",
+  "TMDX",
+  "AIXA.DE",
+  "TTAN"
+ ],
+ "watched": [
+  "NAVN",
+  "6525.T",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "TTAN"
+ ],
+ "lines": [
+  {
+   "symbol": "RIO",
+   "growth": {
+    "0q": {
+     "stockTrend": null,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": null,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.2352,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": -0.0345,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": null,
+     "low": null,
+     "high": null,
+     "yearAgoEps": null,
+     "numberOfAnalysts": null,
+     "growth": null
+    },
+    "+1q": {
+     "avg": null,
+     "low": null,
+     "high": null,
+     "yearAgoEps": null,
+     "numberOfAnalysts": null,
+     "growth": null
+    },
+    "0y": {
+     "avg": 8.26578,
+     "low": 7.52469,
+     "high": 8.67,
+     "yearAgoEps": 6.692,
+     "numberOfAnalysts": 6.0,
+     "growth": 0.2352
+    },
+    "+1y": {
+     "avg": 7.98058,
+     "low": 6.88351,
+     "high": 9.4,
+     "yearAgoEps": 8.26578,
+     "numberOfAnalysts": 6.0,
+     "growth": -0.0345
+    }
+   },
+   "currencies": {
+    "0q": null,
+    "+1q": null,
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "AIXA.DE",
+   "growth": {
+    "0q": {
+     "stockTrend": -0.159,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 2.7020998,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": -0.0836,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 1.2626001,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 0.36162,
+     "low": 0.33969,
+     "high": 0.40317,
+     "yearAgoEps": 0.43,
+     "numberOfAnalysts": 3,
+     "growth": -0.159
+    },
+    "+1q": {
+     "avg": 0.3234,
+     "low": 0.28244,
+     "high": 0.36436,
+     "yearAgoEps": -0.19,
+     "numberOfAnalysts": 2,
+     "growth": 2.7020998
+    },
+    "0y": {
+     "avg": 0.69648,
+     "low": 0.62969,
+     "high": 0.8,
+     "yearAgoEps": 0.76,
+     "numberOfAnalysts": 15,
+     "growth": -0.0836
+    },
+    "+1y": {
+     "avg": 1.57588,
+     "low": 1.39,
+     "high": 1.74566,
+     "yearAgoEps": 0.69648,
+     "numberOfAnalysts": 15,
+     "growth": 1.2626001
+    }
+   },
+   "currencies": {
+    "0q": "EUR",
+    "+1q": "EUR",
+    "0y": "EUR",
+    "+1y": "EUR"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "EOG",
+   "growth": {
+    "0q": {
+     "stockTrend": 1.397,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.3039,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.8517,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": -0.0958,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 5.44114,
+     "low": 3.48797,
+     "high": 6.60793,
+     "yearAgoEps": 2.27,
+     "numberOfAnalysts": 26,
+     "growth": 1.397
+    },
+    "+1q": {
+     "avg": 4.44639,
+     "low": 2.71713,
+     "high": 5.74,
+     "yearAgoEps": 3.41,
+     "numberOfAnalysts": 22,
+     "growth": 0.3039
+    },
+    "0y": {
+     "avg": 18.81283,
+     "low": 16.83247,
+     "high": 19.87133,
+     "yearAgoEps": 10.16,
+     "numberOfAnalysts": 27,
+     "growth": 0.8517
+    },
+    "+1y": {
+     "avg": 17.0108,
+     "low": 10.11473,
+     "high": 22.05,
+     "yearAgoEps": 18.81283,
+     "numberOfAnalysts": 29,
+     "growth": -0.0958
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "TMDX",
+   "growth": {
+    "0q": {
+     "stockTrend": -0.14479999,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.5483,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": -0.3643,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.488,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 0.4507,
+     "low": 0.34,
+     "high": 0.529,
+     "yearAgoEps": 0.527,
+     "numberOfAnalysts": 9,
+     "growth": -0.14479999
+    },
+    "+1q": {
+     "avg": 0.4645,
+     "low": 0.35,
+     "high": 0.53,
+     "yearAgoEps": 0.3,
+     "numberOfAnalysts": 4,
+     "growth": 0.5483
+    },
+    "0y": {
+     "avg": 1.66991,
+     "low": 1.51,
+     "high": 1.784,
+     "yearAgoEps": 2.627,
+     "numberOfAnalysts": 10,
+     "growth": -0.3643
+    },
+    "+1y": {
+     "avg": 2.48484,
+     "low": 1.99944,
+     "high": 3.11,
+     "yearAgoEps": 1.66991,
+     "numberOfAnalysts": 10,
+     "growth": 0.488
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "TTAN",
+   "growth": {
+    "0q": {
+     "stockTrend": 0.2542,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.1356,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.42810002,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.21219999,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 0.33863,
+     "low": 0.3,
+     "high": 0.37,
+     "yearAgoEps": 0.27,
+     "numberOfAnalysts": 18,
+     "growth": 0.2542
+    },
+    "+1q": {
+     "avg": 0.42017,
+     "low": 0.36,
+     "high": 0.46282,
+     "yearAgoEps": 0.37,
+     "numberOfAnalysts": 17,
+     "growth": 0.1356
+    },
+    "0y": {
+     "avg": 1.45671,
+     "low": 1.4,
+     "high": 1.49,
+     "yearAgoEps": 1.02,
+     "numberOfAnalysts": 17,
+     "growth": 0.42810002
+    },
+    "+1y": {
+     "avg": 1.76576,
+     "low": 1.58,
+     "high": 1.91,
+     "yearAgoEps": 1.45671,
+     "numberOfAnalysts": 18,
+     "growth": 0.21219999
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "NAVN",
+   "growth": {
+    "0q": {
+     "stockTrend": -0.1765,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": -0.39099997,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 78.1206,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.536,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 0.11529,
+     "low": 0.09288,
+     "high": 0.14,
+     "yearAgoEps": 0.14,
+     "numberOfAnalysts": 10,
+     "growth": -0.1765
+    },
+    "+1q": {
+     "avg": 0.01218,
+     "low": -0.01,
+     "high": 0.04,
+     "yearAgoEps": 0.02,
+     "numberOfAnalysts": 10,
+     "growth": -0.39099997
+    },
+    "0y": {
+     "avg": 0.26221,
+     "low": 0.23,
+     "high": 0.32,
+     "yearAgoEps": -0.0034,
+     "numberOfAnalysts": 12,
+     "growth": 78.1206
+    },
+    "+1y": {
+     "avg": 0.40276,
+     "low": 0.31312,
+     "high": 0.57,
+     "yearAgoEps": 0.26221,
+     "numberOfAnalysts": 12,
+     "growth": 0.536
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "6525.T",
+   "growth": {
+    "0q": {
+     "stockTrend": null,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": null,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": null,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": null,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 66.75882,
+     "low": 56.0,
+     "high": 73.37412,
+     "yearAgoEps": 31.12,
+     "numberOfAnalysts": 5,
+     "growth": 1.1452
+    },
+    "+1q": {
+     "avg": 79.63477,
+     "low": 77.50908,
+     "high": 82.8,
+     "yearAgoEps": 31.16,
+     "numberOfAnalysts": 4,
+     "growth": 1.5557001
+    },
+    "0y": {
+     "avg": 254.80008,
+     "low": 244.9,
+     "high": 263.72,
+     "yearAgoEps": 129.0,
+     "numberOfAnalysts": 13,
+     "growth": 0.97519994
+    },
+    "+1y": {
+     "avg": 423.1282,
+     "low": 376.01447,
+     "high": 462.3,
+     "yearAgoEps": 254.80008,
+     "numberOfAnalysts": 13,
+     "growth": 0.66059995
+    }
+   },
+   "currencies": {
+    "0q": "JPY",
+    "+1q": "JPY",
+    "0y": "JPY",
+    "+1y": "JPY"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "RS",
+   "growth": {
+    "0q": {
+     "stockTrend": 2.2139,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.3747,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.90389997,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.028299998,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 7.71337,
+     "low": 7.50798,
+     "high": 8.04,
+     "yearAgoEps": 2.4,
+     "numberOfAnalysts": 8,
+     "growth": 2.2139
+    },
+    "+1q": {
+     "avg": 7.09329,
+     "low": 6.63315,
+     "high": 7.43,
+     "yearAgoEps": 5.16,
+     "numberOfAnalysts": 4,
+     "growth": 0.3747
+    },
+    "0y": {
+     "avg": 27.15004,
+     "low": 26.98428,
+     "high": 27.47,
+     "yearAgoEps": 14.26,
+     "numberOfAnalysts": 8,
+     "growth": 0.90389997
+    },
+    "+1y": {
+     "avg": 27.91831,
+     "low": 25.3,
+     "high": 31.51,
+     "yearAgoEps": 27.15004,
+     "numberOfAnalysts": 9,
+     "growth": 0.028299998
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "MPWR",
+   "growth": {
+    "0q": {
+     "stockTrend": 0.96650004,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.9493,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.6454,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.59540004,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 9.41935,
+     "low": 9.37,
+     "high": 9.56,
+     "yearAgoEps": 4.79,
+     "numberOfAnalysts": 13,
+     "growth": 0.96650004
+    },
+    "+1q": {
+     "avg": 9.9415,
+     "low": 9.27,
+     "high": 10.41,
+     "yearAgoEps": 5.1,
+     "numberOfAnalysts": 13,
+     "growth": 0.9493
+    },
+    "0y": {
+     "avg": 29.23958,
+     "low": 29.15,
+     "high": 29.71,
+     "yearAgoEps": 17.77,
+     "numberOfAnalysts": 15,
+     "growth": 0.6454
+    },
+    "+1y": {
+     "avg": 46.64835,
+     "low": 42.22,
+     "high": 50.9,
+     "yearAgoEps": 29.23958,
+     "numberOfAnalysts": 15,
+     "growth": 0.59540004
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "KEX",
+   "growth": {
+    "0q": {
+     "stockTrend": 0.17,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.2001,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.14109999,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 0.18620001,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 1.96556,
+     "low": 1.91,
+     "high": 2.02854,
+     "yearAgoEps": 1.68,
+     "numberOfAnalysts": 7,
+     "growth": 0.17
+    },
+    "+1q": {
+     "avg": 1.80014,
+     "low": 1.67,
+     "high": 1.92084,
+     "yearAgoEps": 1.5,
+     "numberOfAnalysts": 6,
+     "growth": 0.2001
+    },
+    "0y": {
+     "avg": 7.22341,
+     "low": 7.17,
+     "high": 7.27907,
+     "yearAgoEps": 6.33,
+     "numberOfAnalysts": 7,
+     "growth": 0.14109999
+    },
+    "+1y": {
+     "avg": 8.56863,
+     "low": 8.0,
+     "high": 8.97732,
+     "yearAgoEps": 7.22341,
+     "numberOfAnalysts": 7,
+     "growth": 0.18620001
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  },
+  {
+   "symbol": "ARDX",
+   "growth": {
+    "0q": {
+     "stockTrend": 0.0,
+     "indexTrend": 0.3051
+    },
+    "+1q": {
+     "stockTrend": 0.7,
+     "indexTrend": 0.2738
+    },
+    "0y": {
+     "stockTrend": 0.18,
+     "indexTrend": 0.3369
+    },
+    "+1y": {
+     "stockTrend": 1.8886,
+     "indexTrend": 0.1683
+    },
+    "LTG": {
+     "stockTrend": null,
+     "indexTrend": 0.122
+    }
+   },
+   "earnings": {
+    "0q": {
+     "avg": 0.01082,
+     "low": -0.03,
+     "high": 0.04,
+     "yearAgoEps": 0.0,
+     "numberOfAnalysts": 7,
+     "growth": 0.0
+    },
+    "+1q": {
+     "avg": -0.045,
+     "low": -0.08,
+     "high": 0.01,
+     "yearAgoEps": -0.15,
+     "numberOfAnalysts": 4,
+     "growth": 0.7
+    },
+    "0y": {
+     "avg": -0.21319,
+     "low": -0.25,
+     "high": -0.18,
+     "yearAgoEps": -0.26,
+     "numberOfAnalysts": 7,
+     "growth": 0.18
+    },
+    "+1y": {
+     "avg": 0.18944,
+     "low": 0.04,
+     "high": 0.48608,
+     "yearAgoEps": -0.21319,
+     "numberOfAnalysts": 7,
+     "growth": 1.8886
+    }
+   },
+   "currencies": {
+    "0q": "USD",
+    "+1q": "USD",
+    "0y": "USD",
+    "+1y": "USD"
+   },
+   "added_requests": 0
+  }
+ ]
+}

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 08:00 UTC — pilote local (Sonnet) : F63 prête (`front#212`)
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 07:17 puis retiré. `#864` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **F63** : `front#212` ouverte, `verifier` vert ; en local `build`, chaque `check:*` et `smoke` (99 pages) à 0. Fixture de la vraie route.
+- **Défaut du back mesuré (MCP + local)** : MD&A de `TTAN` et `TMDX` en `document_unreadable` / `AttributeError` (edgartools : `filing.html()` sur une page principale `None`, `scripts` à écrire). Les communiqués se lisent. À inscrire en dette (D92) dans la file.
+- **Suite** : après fusion de `front#212`, PR back `F63` `LIVRÉ` (`front#212`) + ligne D92 `PRÊT` ; puis D92 (aucune ligne back `PRÊT` autrement), ensuite F64.
+
 ## 2026-12-05 07:15 UTC — pilote local (Sonnet) : F62 notée livrée, file complétée (`#864`)
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 07:11 puis retiré. `front#211` fusionnée à 07:08 ; aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

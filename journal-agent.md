@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-05 01:50 UTC — pilote local (Sonnet) : file complétée, D90 `PRÊT` (`#855`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:48 puis retiré. Aucune PR back avant, aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.
+- **Mesuré (01:47)** : `portfolio_risk` `as_of` 04/12 avec cinq lignes sur six au 03/12 ; Yahoo sert la ligne du 04 sans clôture sur `RIO` et `AIXA.DE`. Lu dans le code : payload rangé 7 jours sous la séance.
+- **PR** : `#855` (file seule), `etat` vert, `pytest` sauté, laissée au pilote.
+- **`health` 01:46** : `exclusions` en échec au 28/11 (OHCHR, décision `#622`) ; `discovery_metrics_insiders` périmé (78 j) ; `transactions_entry` 87 j.
+- **Suite** : D90 une fois `#855` fusionnée ; relire `portfolio_risk` à ce moment (le 04 comblé chez la source ?), les initiés après le 06/12 05:00, `NAVN` le 08/12.
+
 ## 2026-12-04 17:35 UTC — pilote local (Sonnet) : F60 marquée `LIVRÉ` (`#854`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:25 puis retiré. `#853` et `front#209` fusionnées ; aucun ticket `arbitrage` ; `front#208` (brouillon) attend ta validation, `front#206` laissée rouge.

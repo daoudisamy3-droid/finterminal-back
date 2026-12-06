@@ -663,6 +663,92 @@ def test_primary_ticker_ties_are_broken_alphabetically_so_the_run_is_reproducibl
     assert dm.primary_tickers([("AAA", 1), ("BBB", 1)]) == {"AAA"}
 
 
+# D108 — `docs/phase0/capitalisation-symbole.md`. Rangs relevés dans
+# `company_tickers.json` le 2026-12-06 (`capitalisation-symbole-gel.json`).
+PRU_SCOPE = [("PFH", 1137774), ("PRH", 1137774), ("PRS", 1137774), ("PRU", 1137774)]
+SEC_ORDER = {
+    "PFH": 9779, "PRH": 9780, "PRS": 9781, "PRU": 395,
+    "CRBD": 9476, "CRBG": 748, "GOOG": 7385, "GOOGL": 2,
+}
+
+
+def test_the_market_cap_goes_to_the_symbol_the_sec_lists_first():
+    """`PRH`, une obligation à 20,42 $, sortait à 7,00 Md$ et `PRU` à `null`.
+
+    Le plus court puis l'alphabet donnait `PFH` (une dette). L'ordre de
+    `company_tickers.json` rend une action pour 517 émetteurs sur 520 dont la
+    page de garde nomme les titres, et s'accorde avec les initiés sur 234 / 234
+    sur quatre trimestres jamais lus avant (C6).
+    """
+    scope = PRU_SCOPE + [("CRBD", 1889539), ("CRBG", 1889539), ("AAPL", 320193)]
+    primary, undetermined = dm.listed_first_tickers(scope, SEC_ORDER)
+    assert primary == {"PRU", "CRBG", "AAPL"}
+    assert undetermined == set()
+
+
+def test_two_common_classes_give_the_market_cap_to_one_of_them_only():
+    """`GOOGL` vient avant `GOOG` à la SEC : l'une ou l'autre, jamais les deux."""
+    primary, _ = dm.listed_first_tickers([("GOOG", 1), ("GOOGL", 1)], SEC_ORDER)
+    assert primary == {"GOOGL"}
+
+
+def test_without_the_sec_order_a_multi_symbol_issuer_is_undetermined():
+    """Fichier SEC illisible : on ne retombe pas sur le plus court.
+
+    Retomber sur l'ancienne règle remettrait la capitalisation de Prudential
+    sur une obligation. Un émetteur à un seul symbole n'a rien à départager.
+    """
+    primary, undetermined = dm.listed_first_tickers(PRU_SCOPE + [("AAPL", 320193)], None)
+    assert primary == {"AAPL"}
+    assert undetermined == {1137774}
+
+
+def test_an_issuer_whose_symbols_the_sec_no_longer_lists_is_undetermined():
+    primary, undetermined = dm.listed_first_tickers([("OLDA", 7), ("OLDB", 7)], SEC_ORDER)
+    assert primary == set()
+    assert undetermined == {7}
+
+
+def _prudential_rows(order):
+    from scripts import refresh_discovery_metrics as rdm
+
+    cover = {1137774: {"val": 343_000_000, "end": "2026-09-30"}}
+    prices = {
+        "PRU": {"close": 105.0, "close_date": date(2026, 12, 4)},
+        "PRH": {"close": 20.42, "close_date": date(2026, 12, 4)},
+    }
+    forms = {s: "10-K" for s, _ in PRU_SCOPE}
+    rows, _ = rdm.build_market_rows(
+        PRU_SCOPE, cover, prices, {}, forms, date(2026, 12, 6), None, order
+    )
+    return {r["symbol"]: r for r in rows}
+
+
+def test_the_market_stage_puts_prudential_on_pru_and_not_on_its_bond():
+    rows = _prudential_rows(SEC_ORDER)
+    assert rows["PRU"]["market_cap_status"] == dm.MARKET_CAP_COMPUTED
+    assert rows["PRU"]["market_cap"] == pytest.approx(105.0 * 343_000_000)
+    assert rows["PRH"]["market_cap_status"] == dm.MARKET_CAP_SECONDARY
+    assert rows["PRH"]["market_cap"] is None
+
+
+def test_the_market_stage_without_the_sec_order_serves_no_market_cap():
+    rows = _prudential_rows(None)
+    assert {r["market_cap_status"] for r in rows.values()} == {
+        dm.MARKET_CAP_PRIMARY_UNDETERMINED
+    }
+    assert all(r["market_cap"] is None for r in rows.values())
+
+
+def test_an_undetermined_primary_symbol_has_its_own_status():
+    """Ni `computed`, ni « ligne secondaire » : on ne sait pas laquelle porte."""
+    assert dm.qualify_market_cap(
+        "PRU", has_price=True, has_shares=True, filer_form="10-K",
+        is_primary_ticker=None, verified=True,
+    ) == dm.MARKET_CAP_PRIMARY_UNDETERMINED
+    assert dm.MARKET_CAP_PRIMARY_UNDETERMINED == "primary_ticker_undetermined"
+
+
 def test_an_unverified_share_basis_gets_no_market_cap():
     """Sans la forme du dépôt, on ne sait pas si le produit a un sens.
 

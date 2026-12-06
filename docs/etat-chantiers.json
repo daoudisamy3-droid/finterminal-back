@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T02:28:46Z",
-      "reveil_precedent": "Ventes à découvert : plus de couleur de jugement (F85)",
-      "reveil_prochain": "La valeur en Bourse mal placée sur les obligations (D108)",
+      "mis_a_jour": "2026-12-06T03:41:09Z",
+      "reveil_precedent": "La valeur en Bourse va à l’action de la société, plus à une obligation (D108)",
+      "reveil_prochain": "La phrase qui explique la nouvelle raison à l’écran (F86), puis les sociétés sans action cotée (D109)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 427 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 453 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 454 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -587,7 +587,9 @@
     { "ref": "F83", "type": "lot", "titre": "Front : retirer les couleurs tirées de seuils sans source (fiche Valorisation, barres de position)", "etat": "LIVRÉ", "pr": "front#232", "note": "Les chiffres de valorisation et les barres de position ne sont plus peints selon des bornes que rien n’établit." },
     { "ref": "F84", "type": "lot", "titre": "Front : remplir la carte Dividendes de la fiche Valorisation", "etat": "LIVRÉ", "pr": "front#233", "note": "La carte Dividendes montre le dernier versement, sa date, la régularité et la progression sur 5 ans." },
     { "ref": "D107", "type": "dette", "titre": "Achats groupés d’initiés : des bons de souscription et des actions de préférence à la place de la société", "etat": "LIVRÉ", "pr": "#897", "note": "Les achats de dirigeants désigneront l’action de la société ; visible à la prochaine relecture des données." },
-    { "ref": "D108", "type": "dette", "titre": "Taille des sociétés : une obligation reçoit la valeur en Bourse de la société à la place de son action", "etat": "PRÊT", "pr": "", "note": "Prudential n’a aucune valeur en Bourse affichée, et l’une de ses obligations en porte une, fausse." },
+    { "ref": "D108", "type": "dette", "titre": "Taille des sociétés : une obligation reçoit la valeur en Bourse de la société à la place de son action", "etat": "LIVRÉ", "pr": "#899", "note": "La valeur en Bourse va à l’action de la société, plus à une obligation ; visible après le prochain calcul quotidien." },
+    { "ref": "D109", "type": "dette", "titre": "Taille des sociétés : une société sans action cotée reçoit une valeur en Bourse sur une préférence ou une obligation", "etat": "PRÊT", "pr": "", "note": "CHS ne cote que des actions de préférence, et l’une d’elles reçoit le nombre d’actions de la société." },
+    { "ref": "F86", "type": "lot", "titre": "Front : expliquer la nouvelle raison d’une valeur en Bourse absente", "etat": "PRÊT", "pr": "", "note": "Le back peut dire « ligne principale non déterminée » ; l’écran n’a pas encore de phrase pour ça." },
     { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "LIVRÉ", "pr": "front#234", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },
     { "ref": "F78", "type": "lot", "titre": "Front : dire sur quoi reposent les performances des devises", "etat": "LIVRÉ", "pr": "front#227", "note": "La page Marchés dit si les performances des devises partent de la clôture de New York ou d’un cours d’ouverture." },
     { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "LIVRÉ", "pr": "#889", "note": "Les performances des dix paires de devises partent maintenant de la vraie clôture de New York, à l’heure près ; l’écart allait jusqu’à un demi-point sur un mois." },
@@ -601,6 +603,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 03:41", "etape": "D108 corrigé : la valeur en Bourse sur l’action, pas sur une obligation", "resultat": "Mesuré sur 621 sociétés à plusieurs titres : la nouvelle règle trouve l’action 517 fois sur 520, l’ancienne 499. Deux critères ont échoué tels qu’écrits, c’est dit.", "suite": "F86, puis D109." },
     { "date": "2026-12-06 02:28", "etape": "D107 corrigé : les achats de dirigeants sur la bonne valeur", "resultat": "Mesuré sur deux trimestres avant de coder. Trouvé au passage : des obligations portent la valeur en Bourse de leur société.", "suite": "F85, puis D108." },
     { "date": "2026-12-06 02:35", "etape": "File épuisée : F84 notée livrée, D107 et F85 ajoutées", "resultat": "Trouvé : le classement des achats de dirigeants montre des bons de souscription à la place de sociétés, et la variation des ventes à découvert est colorée comme un jugement.", "suite": "D107." },
     { "date": "2026-12-06 02:15", "etape": "F83 notée livrée, F84 corrigée", "resultat": "La carte Dividendes lit l’historique reçu et compare deux années terminées ; l’ancien calcul aurait annoncé un recul à tort.", "suite": "F84 à fusionner, puis compléter la file." },

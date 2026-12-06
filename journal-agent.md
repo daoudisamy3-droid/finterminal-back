@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 06:10 UTC — pilote local (Opus) : D110 livrée en PR (`#902`), D111 et F87 ajoutées
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 05:57. `#901` (F86 `LIVRÉ`) verte et `clean`, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F86 (front) : ligne back, D110.
+- **D110-0** (`docs/phase0/capitalisation-perimee.md`, critères poussés avant lecture `198fa29`) : les 3 039 montants `computed` relevés au MCP `screener` (17 pages ; 200 lignes dépassent le plafond). Cours > 7 j : 14 (0,46 %), dont 13 symboles que la SEC ne liste plus. Actions > 200 j : 41, dont 39 / 3 022 déposants (1,29 % ≤ 2 %). C0, C1, C2 passent.
+- **D110-1** : `price_stale` puis `share_count_stale`, montant `null`. Prix nommé : 38 déposants à jour (`NEE`, `SO`, `DUK`, `PLD`…) ont une page de garde plus récente non lue et perdent leur montant → **D111** `PRÊT`. Libellés écran → **F87** `PRÊT`.
+- `#902` part de `agent/f86-livre` : à fusionner après `#901`. À vérifier après le prochain passage `market` : `SWKHL` `price_stale`.
+- **Suite** : F87 (ligne front, alternance), puis D111.
+
 ## 2026-12-06 07:30 UTC — pilote local (Sonnet) : F86 passe LIVRÉ dans la file (`#901`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:20. Aucune PR back ouverte, aucun ticket `arbitrage`. Lignes `PRÊT` : F86 (déjà livrée côté front) et D110.

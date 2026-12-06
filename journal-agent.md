@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 18:25 UTC — pilote local (Opus) : D117 ajoutée (`#918`), D107 vue en production
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 18:15. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : D116, hors fenêtre un dimanche.
+- **Relu au MCP** : `markets_forex` conforme à D115 ; `presented_statements` toujours manqué (D114, stale le 10/12) ; `discovery_insiders` passé à 05:04 (jeu `2026q3`), donc D107 vue : `SPG` et `KMPR` portent leurs acheteurs.
+- **Trouvé** : `TSM` en tête des achats groupés (29 acheteurs) ; le 06/11, 21 dirigeants achètent 6 à 155 titres, tous à 70,50 $. Plan d'achat des salariés : hypothèse, notes des dépôts non lues → D117 `PRÊT`.
+- **Écarté** : devise des achats de `TSM` (70,50 $ × 5 = 352,50 $, cohérent avec l'ADR).
+- **`#918`** : file et état seuls ; `etat` vert, `pytest` sauté. Au pilote.
+- **Suite** : D117, Phase 0 d'abord, critères poussés avant lecture ; D116 lundi à partir de 22:00 UTC.
+
 ## 2026-12-06 14:30 UTC — pilote local (Sonnet) : F91 passée LIVRÉ (`#917`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; posé à 14:10, retiré à 14:30. Aucun ticket `arbitrage`, aucune PR back ouverte.

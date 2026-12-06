@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 23:05 UTC — pilote local (Sonnet) : file complétée, D123 (`#929`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:56. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → compléter la file.
+- **Vérifié au MCP** : D122 déployée à 22:56, `AIXA.DE` `1week` sert `last.bucket_end` 2026-12-06 ; D121 sur `^KS11` `period="1mo"` : plus bas 5 012,87, `corrected_fields` (la clé `1y` garde son 0 en cache, un jour au plus).
+- **Relevé (D123)** : la limite « non tranchée » de D121-0 a une forme : `6525.T`, semaine du 04/05 (Golden Week), `Open` = `Low` = 6 477,31, clôture du 01/05, contre 6 727,44 au plus bas des deux séances ; même forme le 21/09 et en janvier (mensuel). Volume juste. Hypothèse non mesurée : jours fériés remplis au cours de la veille.
+- **`#929`** : file seule, au pilote.
+- **Suite** : D123 (Phase 0 d'abord) ; D116 lundi dès 22:00 UTC ; D120 à relire en séance ouverte.
+
 ## 2026-12-06 22:45 UTC — pilote local (Sonnet) : D122, la bougie du dernier jour du seau (`#928`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:30. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D122.

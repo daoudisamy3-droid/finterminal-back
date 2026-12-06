@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 14:20 UTC — pilote local (Opus) : F91 ajoutée (`#916`) et livrée en PR (`front#241`)
+
+- **Entrée** : pas de `PAUSE`, verrou retiré à 13:15 ; posé à 13:31. Aucune PR back ouverte, aucun ticket `arbitrage`. Entrée précédente non lue avant de choisir (faute) : même conclusion sur D116, aucun doublon.
+- **D115 revérifiée au MCP** à 13:28 : `EUR/USD` et `EUR/GBP` écartées, cours de 21:00 UTC.
+- **D116 hors fenêtre** (dimanche) ; sa ligne dit maintenant la fenêtre (lundi-jeudi 22:00-24:00 UTC) et renvoie à `d116-ligne-du-jour-devises` (`30ca8b0`).
+- **F91 relevée au MCP** : 8 paires écartées sur 10, dont 2 du vendredi 04/12 et 1 du dimanche 06/12, toutes dites « datée d'un samedi » par le front. `#916` l'ajoute à la file (CI verte).
+- **`front#241`** : raison = fenêtre de fermeture, note « publié marché fermé » ; fixture de la vraie route lue ce dimanche ; build, 114 `check:*`, smoke à 0 (`check:unit` 1 délai sur `routes.test.jsx`, relancé 951/951).
+- **Suite** : après fusion de `front#241`, PR back F91 → `LIVRÉ`. D116 au réveil de lundi 23:00 UTC.
+
 ## 2026-12-06 13:30 UTC — pilote local (Opus) : D115 vérifiée en production, D116-0 critères poussés
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 13:25. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → D116, seule `PRÊT`.

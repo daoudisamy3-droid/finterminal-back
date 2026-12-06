@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 00:40 UTC — pilote local (Sonnet) : file complétée (`#893`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 00:34. `front#230` fusionnée à 00:29 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.
+- **`#893`** : F81 `LIVRÉ` (`front#230`) ; F82 `PRÊT` — fiche Valorisation, dette / fonds propres : `debtToEquity` est en pourcentage et l'écran ne divise par 100 qu'au-dessus de 5. Au MCP, `TTAN` 2,877 (vrai 0,029) et `MPWR` 0,572 (vrai 0,0057), 8 autres titres justes. F83 `PRÊT` — couleurs à seuils sans source. Écran non relu. Laissée au pilote.
+- **`/health` à 00:33** : job `exclusions` du 05/12 en échec (403 OHCHR, attendu : `#622`) ; `universe` périmé (126 j).
+- **Pas encore vérifié** : `discovery_insiders`, périmé (79 j), passage attendu à 05:00 UTC.
+- **Suite** : F82 (front) ; relire `discovery_insiders` après 05:00 UTC (s'il reste muet : le service `cron-insiders` de D57 est à créer).
+
 ## 2026-12-06 00:30 UTC — pilote local (Sonnet) : F81 prête (`front#230`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 00:07. `#892` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Seule ligne `PRÊT` : F81.

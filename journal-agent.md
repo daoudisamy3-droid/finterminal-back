@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 13:30 UTC — pilote local (Opus) : D115 vérifiée en production, D116-0 critères poussés
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 13:25. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `F…` `PRÊT` → D116, seule `PRÊT`.
+- **D115 vérifiée au MCP** `markets_forex` à 13:20 UTC (après déploiement de `#915`) : `EUR/USD` 1,0830716 daté du 04/12 à 21:00 UTC, variation `null`, `discarded_quote` 1,083 ; `EUR/GBP` 0,83358 de même. (À 13:12, juste après la fusion, l'ancienne version servait encore 22:29:10Z.)
+- **D116 non mesurable un dimanche** : la situation (cotation de semaine après 17:00 New York, avant minuit Londres) n'existe que du lundi au jeudi de 22:00 à 00:00 UTC.
+- **Critères fixés avant lecture**, branche `d116-ligne-du-jour-devises` (`30ca8b0`, sans PR) : sonde `scripts/measure_devises_ligne_du_jour.py` (sort en 3 hors fenêtre), 4 tests verts. R : `previousClose` a-t-il roulé sur la clôture de 17:00 du jour ? oui ≥ 5/10 → option N (séance suivante), sinon B (lignes bornées à 17:00).
+- **Suite** : réveil du lundi 07/12 à 23:00 UTC (00h Paris, le SEUL de la nuit dans la fenêtre) : repartir de cette branche, `--fetch`, relever `markets_forex` au MCP dans la même minute, puis coder. Après 00:00 UTC la fenêtre est passée : attendre le soir suivant.
+
 ## 2026-12-06 13:30 UTC — pilote local (Opus) : D115 livrée en PR (`#915`), D116 ajoutée
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 12:48. Aucune PR back ouverte, aucun ticket `arbitrage`. Dernière livrée F90 (front) → ligne back : D115, seule `PRÊT`.

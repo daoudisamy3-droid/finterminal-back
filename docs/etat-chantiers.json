@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T05:15:00Z",
-      "reveil_precedent": "Les sociétés sans action cotée ne reçoivent aucune taille en Bourse fausse : rien à corriger (D109)",
-      "reveil_prochain": "Une obligation dont la société ne publie plus garde une taille en Bourse (D110)",
+      "mis_a_jour": "2026-12-06T07:35:00Z",
+      "reveil_precedent": "File épuisée complétée : un cours de devise du dimanche matin, marché fermé, est affiché comme le cours du jour (D112 ajoutée)",
+      "reveil_prochain": "Écarter les cours de devise pris le dimanche avant la réouverture du marché (D112)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 429 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 455 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -591,6 +591,7 @@
     { "ref": "D109", "type": "dette", "titre": "Taille des sociétés : une société sans action cotée reçoit une valeur en Bourse sur une préférence ou une obligation", "etat": "LIVRÉ", "pr": "#900", "note": "Vérifié sur toutes les sociétés : neuf ne cotent qu’une obligation ou une préférence, mais aucune ne reçoit de taille en Bourse à l’écran. Rien à corriger." },
     { "ref": "D110", "type": "dette", "titre": "Taille des sociétés : l’obligation d’une société qui ne publie plus garde une taille en Bourse", "etat": "LIVRÉ", "pr": "#902", "note": "Plus aucune taille en Bourse calculée sur un cours vieux de plus d’une semaine ou sur un nombre d’actions vieux de plus de 200 jours : 54 lignes sur 3 039 passent à « — » avec leur raison, dont SWKHL (305 M$ sur un cours du 2 novembre). Prix : NEE, SO ou DUK perdent aussi leur taille jusqu’à D111." },
     { "ref": "D111", "type": "dette", "titre": "Taille des sociétés : lire le nombre d’actions à jour de 38 sociétés qui publient pourtant", "etat": "LIVRÉ", "pr": "#903", "note": "Mesuré, rien à coder : la SEC n’a pas versé dans sa base les comptes de juillet et d’octobre de NEE, SO, DUK, PLD ou DLR, qui publient pourtant. Ils gardent « — » avec la raison, plutôt qu’une taille calculée sur des actions d’avril. À rouvrir quand la SEC aura rattrapé." },
+    { "ref": "D112", "type": "dette", "titre": "Devises : un cours du dimanche matin, marché fermé, devient le cours et la variation du jour", "etat": "PRÊT", "pr": "", "note": "La livre sterling est affichée ce dimanche à 1,2988, en hausse de 0,12 %, sur un cours pris à 03h48 à Paris alors que le marché des changes est fermé jusqu’au soir." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },
     { "ref": "F86", "type": "lot", "titre": "Front : expliquer la nouvelle raison d’une valeur en Bourse absente", "etat": "LIVRÉ", "pr": "front#235, front#236", "note": "Le back peut dire « ligne principale non déterminée » ; l’écran n’a pas encore de phrase pour ça." },
     { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "LIVRÉ", "pr": "front#234", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },
@@ -606,6 +607,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 07:35", "etape": "File épuisée : D112 ajoutée", "resultat": "Trouvé ce dimanche : la livre sterling est affichée sur un cours pris à 03h48 à Paris, marché des changes fermé, avec une variation du jour. Les cours du samedi sont déjà écartés, pas ceux du dimanche matin.", "suite": "D112." },
     { "date": "2026-12-06 05:15", "etape": "D109 vérifié : pas de taille en Bourse sur une obligation quand la société n’a pas d’action", "resultat": "Pages de garde de 4 621 sociétés lues : neuf ne cotent qu’une obligation ou une préférence, aucune n’a de taille servie. Un autre cas trouvé : SWKHL.", "suite": "F86 (front), puis D110." },
     { "date": "2026-12-06 03:41", "etape": "D108 corrigé : la valeur en Bourse sur l’action, pas sur une obligation", "resultat": "Mesuré sur 621 sociétés à plusieurs titres : la nouvelle règle trouve l’action 517 fois sur 520, l’ancienne 499. Deux critères ont échoué tels qu’écrits, c’est dit.", "suite": "F86, puis D109." },
     { "date": "2026-12-06 02:28", "etape": "D107 corrigé : les achats de dirigeants sur la bonne valeur", "resultat": "Mesuré sur deux trimestres avant de coder. Trouvé au passage : des obligations portent la valeur en Bourse de leur société.", "suite": "F85, puis D108." },

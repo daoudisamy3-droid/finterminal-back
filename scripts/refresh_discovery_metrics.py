@@ -445,6 +445,10 @@ def build_market_rows(
             is_primary_ticker=None if cik in undetermined else symbol in primary,
             verified=form is not None,
         )
+        if status == dm.MARKET_CAP_COMPUTED:
+            status = dm.stale_market_cap_reason(
+                quote.get("close_date"), shares["as_of"] if shares else None, today
+            ) or status
         cap = (
             dm.market_capitalization(close, shares, factor)
             if status == dm.MARKET_CAP_COMPUTED

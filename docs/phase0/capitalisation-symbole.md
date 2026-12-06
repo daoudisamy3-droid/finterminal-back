@@ -105,6 +105,36 @@ il ne vaut que confirmé par une source que la première lecture n'a pas lue.
   eux ; chaque désaccord est lu. R1 est mesurée de la même façon, comme
   repère.
 - Si C0' ou C5 échoue : aucune règle n'est retenue, la ligne passe `BLOQUÉ`.
+### Seconde lecture (03:45 UTC) : C0' passe, C5 échoue
+
+- **C0'** : 520 / 537 (96,8 %), passe.
+- **C5** : R4 = R3 sur **78 / 82** (95,1 %, `2025q4`) et **76 / 82**
+  (92,7 %, `2026q1`), sous 97 % : **échoue**. R1, repère : 72 / 82 et 74 / 82.
+- Les désaccords R4 / R3, lus : `UA`/`UAA`, `FOX`/`FOXA`, `BATRK`/`BATRA`,
+  `GLIBK`/`GLIBA`, `DGICA`/`DGICB` (les deux symboles sont des actions
+  ordinaires de la même société : la capitalisation compte toutes les
+  actions, l'une vaut l'autre), et `ELRY` contre `IPXG` (ancien symbole d'un
+  SPAC renommé, seule vraie erreur, que R1 fait aussi). Ceux de R1 :
+  `HCXY`, `CCID`, `PFLA`, `SPMA`, `PFH`, `AOMD`, `KMPB`, `DCBG`, `CHAD`
+  (dettes, préférences, ancien symbole), plus les mêmes doubles catégories.
+
+C5 comptait comme une erreur un choix qui est une action ordinaire, mais pas
+celle que nomment les initiés. C'est un défaut du critère, vu APRÈS lecture :
+la doctrine (R10-1b) ne permet alors qu'une règle réécrite, mesurée sur un
+panel NEUF.
+
+## 5. C6 — critère réécrit, panel neuf (écrit avant sa lecture)
+
+Panel : les jeux Form 345 `2024q4`, `2025q1`, `2025q2`, `2025q3`, déjà
+téléchargés, jamais comparés à R4. Même population que C5.
+
+- **C6** : sur chaque jeu, R4 est **en accord** pour au moins 97 % des CIK
+  comparés. Accord : R4 = R3, OU les deux symboles sont dans `A` (intitulés
+  d'action sur la page de garde du gel). Seuil inchangé.
+- Chaque désaccord restant est lu.
+- C6 échoue : aucune règle retenue, la ligne passe `BLOQUÉ`, sans nouvel
+  amendement sur ces données.
+
 - Hors de cette ligne quel que soit le résultat : les émetteurs dont aucun
   titre coté n'est une action (CHS, filiales d'Entergy) reçoivent une
   capitalisation sur une préférence ou une obligation, et un seul symbole ne

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 03:12 UTC — pilote local (Sonnet) : F85 prête (`front#234`), CI verte
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 02:40. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Dernière livrée (D107) : ligne back, donc F85.
+- **`front#234`** : la variation des positions courtes garde la couleur du texte (TMDX +6,89 % au 13/11, identique au MCP, sortait en rouge ; EOG -0,62 % en vert) ; la rupture de série du graphique (GORO) devient un avertissement. Fixture de la vraie route FINRA ; contrôle et test rouges avant le code. Build, 116 sorties lues, smoke : tout à 0 après correction d'un test ; CI `verifier` verte. Écran non relu avec données réelles.
+- **`front/CLAUDE.md`** (306 Ko) lu en entier.
+- **Suite** : après fusion de `front#234`, PR back `F85` `LIVRÉ` (`front#234`) ; puis D108. `discovery_insiders` (05:00 UTC) pas encore relu.
+
 ## 2026-12-06 02:39 UTC — pilote local (Sonnet) : D107 prête (`#897`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 02:24. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Dernière livrée côté front (F84) : ligne back, D107.

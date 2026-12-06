@@ -1497,6 +1497,7 @@ class YFinanceService:
         quote = {
             "price": meta.get("regularMarketPrice"),
             "previous_close": meta.get("previousClose"),
+            "change_percent": meta.get("regularMarketChangePercent"),
             "time": meta.get("regularMarketTime"),
             "timezone": meta.get("exchangeTimezoneName"),
             "instrument_type": meta.get("instrumentType"),

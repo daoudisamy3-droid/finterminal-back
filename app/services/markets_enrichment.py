@@ -3,7 +3,7 @@
 Fonctions stdlib uniquement, donc testables sans dépendance externe.
 Format de sortie de `build_enriched_quote` :
     {symbol, name, price, price_date, price_time, change, percent_change,
-     change_unavailable_reason, currency,
+     change_unavailable_reason, change_basis, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct,
      sparkline_30d, closes_basis, futures_contract, previous_close,
@@ -12,6 +12,7 @@ Format de sortie de `build_enriched_quote` :
 
 from __future__ import annotations
 
+import math
 from datetime import date, datetime, timedelta, timezone
 from typing import Sequence
 from zoneinfo import ZoneInfo
@@ -172,7 +173,7 @@ def build_enriched_quote(
     """Construit la quote enrichie à partir d'une liste (date_iso, close) triée ASC.
 
     `quote` est la cotation officielle de Yahoo (`price`, `previous_close`,
-    `time`, `timezone`), lue dans les métadonnées de l'historique. D59, mesuré
+    `change_percent`, `time`, `timezone`), lue dans les métadonnées de l'historique. D59, mesuré
     le 2026-11-28 sur les 32 symboles (`docs/phase0/marches-variation.md`) :
     l'historique quotidien n'avait pas la séance du 27 sur 7 indices hors
     États-Unis (^GDAXI servi au 26), et sa ligne précédente n'était pas la
@@ -200,6 +201,13 @@ def build_enriched_quote(
     il ne se lit pas. `closes` est alors la série continue, qui mêle deux
     échéances (blé à +3,18 % sur cinq séances, son contrat à -1,10 %) : cours
     et variation servis, ni performance, ni plage d'un an, ni courbe.
+
+    D120, mesuré le dimanche 2026-12-06 (`docs/phase0/variation-dimanche.md`) :
+    avant la réouverture, `previousClose` devient le cours lui-même sur les neuf
+    contrats à terme, et la variation sortait à 0 % partout. Le pourcentage des
+    mêmes métadonnées (`change_percent`) reste juste, 9 / 9 contre la ligne de
+    la veille du contrat : il sert alors la variation, et `previous_close` s'en
+    déduit. `change_basis` dit laquelle des deux bases a servi.
     """
     if not closes:
         return None
@@ -240,8 +248,17 @@ def build_enriched_quote(
     if reason is None and not prev:
         reason = "previous_close_unavailable"
         prev = None
+    change_basis = "previous_close" if prev else None
+    percent_change = (last - prev) / prev * 100.0 if prev else None
+    if prev and math.isclose(last, prev, rel_tol=1e-6):
+        # Un pourcentage nul est une mesure : 0 reste servi.
+        percent_change = official.get("change_percent")
+        if percent_change is None:
+            prev, change_basis, reason = None, None, "previous_close_unavailable"
+        else:
+            prev = last / (1 + percent_change / 100.0)
+            change_basis = "yahoo_change_percent"
     change = last - prev if prev else None
-    percent_change = change / prev * 100.0 if prev else None
     values = [v for _, v in closes]
     high_52w = max(values)
     low_52w = min(values)
@@ -256,6 +273,7 @@ def build_enriched_quote(
         "change": change,
         "percent_change": percent_change,
         "change_unavailable_reason": reason,
+        "change_basis": change_basis,
         "currency": currency,
         "perf_5d_pct": compute_perf_n_back(values, 5),
         "perf_1mo_pct": compute_perf_n_back(values, 22),

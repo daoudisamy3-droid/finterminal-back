@@ -1,0 +1,1166 @@
+{
+ "measured_at": "2026-12-06T21:16:26Z",
+ "symbols": {
+  "GC=F": {
+   "read_at": "2026-12-06T21:16:32Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 3783.3,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.329,
+    "previousClose": 3783.3,
+    "chartPreviousClose": 3627.7
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 3783.3,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": 12.4001465,
+    "regularMarketChangePercent": 0.32883784,
+    "regularMarketPreviousClose": 3783.3,
+    "previousClose": 3783.3,
+    "underlyingExchangeSymbol": "GCG27.CMX"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     3544.10009765625
+    ],
+    [
+     "2026-11-23",
+     3681.699951171875
+    ],
+    [
+     "2026-11-24",
+     3591.10009765625
+    ],
+    [
+     "2026-11-25",
+     3564.60009765625
+    ],
+    [
+     "2026-11-27",
+     3668.5
+    ],
+    [
+     "2026-11-30",
+     3665.800048828125
+    ],
+    [
+     "2026-12-01",
+     3627.699951171875
+    ],
+    [
+     "2026-12-02",
+     3679.5
+    ],
+    [
+     "2026-12-03",
+     3770.89990234375
+    ],
+    [
+     "2026-12-04",
+     3783.300048828125
+    ]
+   ]
+  },
+  "SI=F": {
+   "read_at": "2026-12-06T21:16:32Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 46.123,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.561,
+    "previousClose": 46.123,
+    "chartPreviousClose": 42.798
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 46.123,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": -0.25999832,
+    "regularMarketChangePercent": -0.5605466,
+    "regularMarketPreviousClose": 46.123,
+    "previousClose": 46.123,
+    "underlyingExchangeSymbol": "SIH27.CMX"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     41.558998107910156
+    ],
+    [
+     "2026-11-23",
+     43.70899963378906
+    ],
+    [
+     "2026-11-24",
+     41.25199890136719
+    ],
+    [
+     "2026-11-25",
+     40.53799819946289
+    ],
+    [
+     "2026-11-27",
+     43.70199966430664
+    ],
+    [
+     "2026-11-30",
+     43.42100143432617
+    ],
+    [
+     "2026-12-01",
+     43.27299880981445
+    ],
+    [
+     "2026-12-02",
+     44.724998474121094
+    ],
+    [
+     "2026-12-03",
+     46.382999420166016
+    ],
+    [
+     "2026-12-04",
+     46.12300109863281
+    ]
+   ]
+  },
+  "CL=F": {
+   "read_at": "2026-12-06T21:16:32Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 83.15,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -1.434,
+    "previousClose": 83.15,
+    "chartPreviousClose": 86.41
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 83.15,
+    "regularMarketTime": 1796421598,
+    "regularMarketChange": -1.2099991,
+    "regularMarketChangePercent": -1.434328,
+    "regularMarketPreviousClose": 83.15,
+    "previousClose": 83.15,
+    "underlyingExchangeSymbol": "CLF27.NYM"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     83.41000366210938
+    ],
+    [
+     "2026-11-23",
+     80.16999816894531
+    ],
+    [
+     "2026-11-24",
+     82.05000305175781
+    ],
+    [
+     "2026-11-25",
+     83.68000030517578
+    ],
+    [
+     "2026-11-27",
+     83.08000183105469
+    ],
+    [
+     "2026-11-30",
+     82.4000015258789
+    ],
+    [
+     "2026-12-01",
+     86.41000366210938
+    ],
+    [
+     "2026-12-02",
+     86.98999786376953
+    ],
+    [
+     "2026-12-03",
+     84.36000061035156
+    ],
+    [
+     "2026-12-04",
+     83.1500015258789
+    ]
+   ]
+  },
+  "BZ=F": {
+   "read_at": "2026-12-06T21:16:33Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 91.63,
+    "regularMarketTime": 1796421570,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -1.41,
+    "previousClose": 91.63,
+    "chartPreviousClose": 94.79
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 91.63,
+    "regularMarketTime": 1796421570,
+    "regularMarketChange": -1.3100052,
+    "regularMarketChangePercent": -1.409517,
+    "regularMarketPreviousClose": 91.63,
+    "previousClose": 91.63,
+    "underlyingExchangeSymbol": "BZG27.NYM"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     89.94999694824219
+    ],
+    [
+     "2026-11-23",
+     86.68000030517578
+    ],
+    [
+     "2026-11-24",
+     88.77999877929688
+    ],
+    [
+     "2026-11-25",
+     90.63999938964844
+    ],
+    [
+     "2026-11-27",
+     90.83999633789062
+    ],
+    [
+     "2026-11-30",
+     90.44000244140625
+    ],
+    [
+     "2026-12-01",
+     94.79000091552734
+    ],
+    [
+     "2026-12-02",
+     95.33000183105469
+    ],
+    [
+     "2026-12-03",
+     92.94000244140625
+    ],
+    [
+     "2026-12-04",
+     91.62999725341797
+    ]
+   ]
+  },
+  "NG=F": {
+   "read_at": "2026-12-06T21:16:33Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 3.584,
+    "regularMarketTime": 1796421597,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -2.05,
+    "previousClose": 3.584,
+    "chartPreviousClose": 3.485
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 3.584,
+    "regularMarketTime": 1796421597,
+    "regularMarketChange": -0.07499981,
+    "regularMarketChangePercent": -2.049735,
+    "regularMarketPreviousClose": 3.584,
+    "previousClose": 3.584,
+    "underlyingExchangeSymbol": "NGF27.NYM"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     3.747999906539917
+    ],
+    [
+     "2026-11-23",
+     3.5230000019073486
+    ],
+    [
+     "2026-11-24",
+     3.6630001068115234
+    ],
+    [
+     "2026-11-25",
+     3.6579999923706055
+    ],
+    [
+     "2026-11-27",
+     3.490999937057495
+    ],
+    [
+     "2026-11-30",
+     3.382999897003174
+    ],
+    [
+     "2026-12-01",
+     3.484999895095825
+    ],
+    [
+     "2026-12-02",
+     3.552000045776367
+    ],
+    [
+     "2026-12-03",
+     3.6589999198913574
+    ],
+    [
+     "2026-12-04",
+     3.5840001106262207
+    ]
+   ]
+  },
+  "HG=F": {
+   "read_at": "2026-12-06T21:16:33Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 5.6555,
+    "regularMarketTime": 1796421581,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.7023,
+    "previousClose": 5.6555,
+    "chartPreviousClose": 5.504
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 5.6555,
+    "regularMarketTime": 1796421581,
+    "regularMarketChange": -0.03999996,
+    "regularMarketChangePercent": -0.7023082,
+    "regularMarketPreviousClose": 5.6555,
+    "previousClose": 5.6555,
+    "underlyingExchangeSymbol": "HGH27.CMX"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     5.572500228881836
+    ],
+    [
+     "2026-11-23",
+     5.7220001220703125
+    ],
+    [
+     "2026-11-24",
+     5.453000068664551
+    ],
+    [
+     "2026-11-25",
+     5.421500205993652
+    ],
+    [
+     "2026-11-27",
+     5.600500106811523
+    ],
+    [
+     "2026-11-30",
+     5.545499801635742
+    ],
+    [
+     "2026-12-01",
+     5.586999893188477
+    ],
+    [
+     "2026-12-02",
+     5.670499801635742
+    ],
+    [
+     "2026-12-03",
+     5.695499897003174
+    ],
+    [
+     "2026-12-04",
+     5.6554999351501465
+    ]
+   ]
+  },
+  "ZW=F": {
+   "read_at": "2026-12-06T21:16:33Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 584.5,
+    "regularMarketTime": 1796411998,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.848,
+    "previousClose": 584.5,
+    "chartPreviousClose": 564.5
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 584.5,
+    "regularMarketTime": 1796411998,
+    "regularMarketChange": -5.0,
+    "regularMarketChangePercent": -0.8481764,
+    "regularMarketPreviousClose": 584.5,
+    "previousClose": 584.5,
+    "underlyingExchangeSymbol": "ZWH27.CBT"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     592.0
+    ],
+    [
+     "2026-11-23",
+     595.5
+    ],
+    [
+     "2026-11-24",
+     589.25
+    ],
+    [
+     "2026-11-25",
+     587.5
+    ],
+    [
+     "2026-11-27",
+     591.0
+    ],
+    [
+     "2026-11-30",
+     589.0
+    ],
+    [
+     "2026-12-01",
+     591.75
+    ],
+    [
+     "2026-12-02",
+     593.0
+    ],
+    [
+     "2026-12-03",
+     589.5
+    ],
+    [
+     "2026-12-04",
+     584.5
+    ]
+   ]
+  },
+  "ZC=F": {
+   "read_at": "2026-12-06T21:16:34Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 460.25,
+    "regularMarketTime": 1796411999,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -1.022,
+    "previousClose": 460.25,
+    "chartPreviousClose": 446.0
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 460.25,
+    "regularMarketTime": 1796411999,
+    "regularMarketChange": -4.75,
+    "regularMarketChangePercent": -1.0215054,
+    "regularMarketPreviousClose": 460.25,
+    "previousClose": 460.25,
+    "underlyingExchangeSymbol": "ZCH27.CBT"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     448.75
+    ],
+    [
+     "2026-11-23",
+     449.75
+    ],
+    [
+     "2026-11-24",
+     450.25
+    ],
+    [
+     "2026-11-25",
+     456.5
+    ],
+    [
+     "2026-11-27",
+     463.0
+    ],
+    [
+     "2026-11-30",
+     456.75
+    ],
+    [
+     "2026-12-01",
+     460.5
+    ],
+    [
+     "2026-12-02",
+     464.75
+    ],
+    [
+     "2026-12-03",
+     465.0
+    ],
+    [
+     "2026-12-04",
+     460.25
+    ]
+   ]
+  },
+  "PL=F": {
+   "read_at": "2026-12-06T21:16:34Z",
+   "metadata": {
+    "instrumentType": "FUTURE",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 1349.6,
+    "regularMarketTime": 1796421594,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.273,
+    "previousClose": 1349.6,
+    "chartPreviousClose": 1294.8
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 1349.6,
+    "regularMarketTime": 1796421594,
+    "regularMarketChange": -3.7000732,
+    "regularMarketChangePercent": -0.27341115,
+    "regularMarketPreviousClose": 1349.6,
+    "previousClose": 1349.6,
+    "underlyingExchangeSymbol": "PLF27.NYM"
+   },
+   "contract": [
+    [
+     "2026-11-20",
+     1289.5999755859375
+    ],
+    [
+     "2026-11-23",
+     1324.199951171875
+    ],
+    [
+     "2026-11-24",
+     1257.800048828125
+    ],
+    [
+     "2026-11-25",
+     1242.4000244140625
+    ],
+    [
+     "2026-11-27",
+     1312.4000244140625
+    ],
+    [
+     "2026-11-30",
+     1298.5999755859375
+    ],
+    [
+     "2026-12-01",
+     1293.300048828125
+    ],
+    [
+     "2026-12-02",
+     1321.0
+    ],
+    [
+     "2026-12-03",
+     1353.300048828125
+    ],
+    [
+     "2026-12-04",
+     1349.5999755859375
+    ]
+   ]
+  },
+  "^GSPC": {
+   "read_at": "2026-12-06T21:16:34Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 7297.07,
+    "regularMarketTime": 1796420725,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -1.471,
+    "previousClose": 7405.98,
+    "chartPreviousClose": 7297.49
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 7297.07,
+    "regularMarketTime": 1796420725,
+    "regularMarketChange": -108.91016,
+    "regularMarketChangePercent": -1.4705704,
+    "regularMarketPreviousClose": 7405.98,
+    "previousClose": 7405.98,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^IXIC": {
+   "read_at": "2026-12-06T21:16:34Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 24186.78,
+    "regularMarketTime": 1796422559,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -2.366,
+    "previousClose": 24773.0,
+    "chartPreviousClose": 24129.5
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 24186.78,
+    "regularMarketTime": 1796422559,
+    "regularMarketChange": -586.2207,
+    "regularMarketChangePercent": -2.3663695,
+    "regularMarketPreviousClose": 24773.0,
+    "previousClose": 24773.0,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^DJI": {
+   "read_at": "2026-12-06T21:16:35Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 50760.79,
+    "regularMarketTime": 1796420914,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.774,
+    "previousClose": 51156.9,
+    "chartPreviousClose": 50774.94
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 50760.79,
+    "regularMarketTime": 1796420914,
+    "regularMarketChange": -396.10938,
+    "regularMarketChangePercent": -0.77430296,
+    "regularMarketPreviousClose": 51156.9,
+    "previousClose": 51156.9,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^RUT": {
+   "read_at": "2026-12-06T21:16:35Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "America/New_York",
+    "regularMarketPrice": 2772.905,
+    "regularMarketTime": 1796419812,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.209,
+    "previousClose": 2778.7,
+    "chartPreviousClose": 2750.3
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 2772.9048,
+    "regularMarketTime": 1796419812,
+    "regularMarketChange": -5.795166,
+    "regularMarketChangePercent": -0.20855674,
+    "regularMarketPreviousClose": 2778.7,
+    "previousClose": 2778.7,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^VIX": {
+   "read_at": "2026-12-06T21:16:35Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "America/Chicago",
+    "regularMarketPrice": 21.67,
+    "regularMarketTime": 1796418901,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 17.389,
+    "previousClose": 18.46,
+    "chartPreviousClose": 21.96
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 21.67,
+    "regularMarketTime": 1796418901,
+    "regularMarketChange": 3.210001,
+    "regularMarketChangePercent": 17.388954,
+    "regularMarketPreviousClose": 18.46,
+    "previousClose": 18.46,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^FCHI": {
+   "read_at": "2026-12-06T21:16:35Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Europe/Paris",
+    "regularMarketPrice": 8347.4,
+    "regularMarketTime": 1796403902,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.217,
+    "previousClose": 8365.59,
+    "chartPreviousClose": 8150.11
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 8347.4,
+    "regularMarketTime": 1796403902,
+    "regularMarketChange": -18.189453,
+    "regularMarketChangePercent": -0.21743181,
+    "regularMarketPreviousClose": 8365.59,
+    "previousClose": 8365.59,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^GDAXI": {
+   "read_at": "2026-12-06T21:16:36Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Europe/Berlin",
+    "regularMarketPrice": 25917.05,
+    "regularMarketTime": 1796403600,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.404,
+    "previousClose": 25812.7,
+    "chartPreviousClose": 25441.24
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 25917.05,
+    "regularMarketTime": 1796403600,
+    "regularMarketChange": 104.35156,
+    "regularMarketChangePercent": 0.40426442,
+    "regularMarketPreviousClose": 25812.7,
+    "previousClose": 25812.7,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^FTSE": {
+   "read_at": "2026-12-06T21:16:36Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 10976.26,
+    "regularMarketTime": 1796402129,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.455,
+    "previousClose": 10926.5,
+    "chartPreviousClose": 10698.8
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 10976.26,
+    "regularMarketTime": 1796402129,
+    "regularMarketChange": 49.759766,
+    "regularMarketChangePercent": 0.45540443,
+    "regularMarketPreviousClose": 10926.5,
+    "previousClose": 10926.5,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^STOXX50E": {
+   "read_at": "2026-12-06T21:16:36Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Europe/Zurich",
+    "regularMarketPrice": 6201.54,
+    "regularMarketTime": 1796403600,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.313,
+    "previousClose": 6221.01,
+    "chartPreviousClose": 6092.09
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 6201.54,
+    "regularMarketTime": 1796403600,
+    "regularMarketChange": -19.469727,
+    "regularMarketChangePercent": -0.3129673,
+    "regularMarketPreviousClose": 6221.01,
+    "previousClose": 6221.01,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^N225": {
+   "read_at": "2026-12-06T21:16:36Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Asia/Tokyo",
+    "regularMarketPrice": 59944.73,
+    "regularMarketTime": 1796366703,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -2.703,
+    "previousClose": 61609.9,
+    "chartPreviousClose": 60070.75
+   },
+   "info": {
+    "marketState": "PREPRE",
+    "regularMarketPrice": 59944.73,
+    "regularMarketTime": 1796366703,
+    "regularMarketChange": -1665.168,
+    "regularMarketChangePercent": -2.7027605,
+    "regularMarketPreviousClose": 61609.9,
+    "previousClose": 61609.9,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^HSI": {
+   "read_at": "2026-12-06T21:16:36Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Asia/Hong_Kong",
+    "regularMarketPrice": 22272.52,
+    "regularMarketTime": 1796371714,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -1.172,
+    "previousClose": 22536.6,
+    "chartPreviousClose": 22694.77
+   },
+   "info": {
+    "marketState": "PREPRE",
+    "regularMarketPrice": 22272.52,
+    "regularMarketTime": 1796371714,
+    "regularMarketChange": -264.08008,
+    "regularMarketChangePercent": -1.1717832,
+    "regularMarketPreviousClose": 22536.6,
+    "previousClose": 22536.6,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^KS11": {
+   "read_at": "2026-12-06T21:16:37Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Asia/Seoul",
+    "regularMarketPrice": 5241.55,
+    "regularMarketTime": 1796382340,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -5.015,
+    "previousClose": 5518.27,
+    "chartPreviousClose": 4915.68
+   },
+   "info": {
+    "marketState": "PREPRE",
+    "regularMarketPrice": 5241.55,
+    "regularMarketTime": 1796382340,
+    "regularMarketChange": -276.7202,
+    "regularMarketChangePercent": -5.014619,
+    "regularMarketPreviousClose": 5518.27,
+    "previousClose": 5518.27,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^AXJO": {
+   "read_at": "2026-12-06T21:16:37Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Australia/Sydney",
+    "regularMarketPrice": 9161.9,
+    "regularMarketTime": 1796366265,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.442,
+    "previousClose": 9121.6,
+    "chartPreviousClose": 8833.6
+   },
+   "info": {
+    "marketState": "PRE",
+    "regularMarketPrice": 9161.9,
+    "regularMarketTime": 1796366265,
+    "regularMarketChange": 40.30078,
+    "regularMarketChangePercent": 0.44181705,
+    "regularMarketPreviousClose": 9121.6,
+    "previousClose": 9121.6,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "EURUSD=X": {
+   "read_at": "2026-12-06T21:16:37Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 1.0824,
+    "regularMarketTime": 1796586488,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.0216,
+    "previousClose": 1.0821,
+    "chartPreviousClose": 1.0933
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 1.0823683,
+    "regularMarketTime": 1796586488,
+    "regularMarketChange": 0.00023424625,
+    "regularMarketChangePercent": 0.021644505,
+    "regularMarketPreviousClose": 1.082134,
+    "previousClose": 1.082134,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "GBPUSD=X": {
+   "read_at": "2026-12-06T21:16:37Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 1.2984,
+    "regularMarketTime": 1796586488,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.0805,
+    "previousClose": 1.2973,
+    "chartPreviousClose": 1.3096
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 1.298381,
+    "regularMarketTime": 1796586488,
+    "regularMarketChange": 0.0010443926,
+    "regularMarketChangePercent": 0.080500595,
+    "regularMarketPreviousClose": 1.2973366,
+    "previousClose": 1.2973366,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "USDJPY=X": {
+   "read_at": "2026-12-06T21:16:38Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 160.706,
+    "regularMarketTime": 1796421585,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.0728,
+    "previousClose": 160.823,
+    "chartPreviousClose": 159.561
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 160.706,
+    "regularMarketTime": 1796421585,
+    "regularMarketChange": -0.117004395,
+    "regularMarketChangePercent": -0.07275352,
+    "regularMarketPreviousClose": 160.823,
+    "previousClose": 160.823,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "USDCHF=X": {
+   "read_at": "2026-12-06T21:16:38Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 0.8522,
+    "regularMarketTime": 1796421592,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.1151,
+    "previousClose": 0.8512,
+    "chartPreviousClose": 0.8366
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 0.8522,
+    "regularMarketTime": 1796421592,
+    "regularMarketChange": 0.00097996,
+    "regularMarketChangePercent": 0.11512417,
+    "regularMarketPreviousClose": 0.85122,
+    "previousClose": 0.85122,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "USDCAD=X": {
+   "read_at": "2026-12-06T21:16:38Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 1.4222,
+    "regularMarketTime": 1796590049,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.2896,
+    "previousClose": 1.4263,
+    "chartPreviousClose": 1.4253
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 1.4222,
+    "regularMarketTime": 1796590049,
+    "regularMarketChange": -0.004130006,
+    "regularMarketChangePercent": -0.28955474,
+    "regularMarketPreviousClose": 1.42633,
+    "previousClose": 1.42633,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "AUDUSD=X": {
+   "read_at": "2026-12-06T21:16:38Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 0.6586,
+    "regularMarketTime": 1796591770,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.5796,
+    "previousClose": 0.6625,
+    "chartPreviousClose": 0.6648
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 0.6586313,
+    "regularMarketTime": 1796591770,
+    "regularMarketChange": -0.0038396716,
+    "regularMarketChangePercent": -0.57959753,
+    "regularMarketPreviousClose": 0.662471,
+    "previousClose": 0.662471,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "NZDUSD=X": {
+   "read_at": "2026-12-06T21:16:38Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 0.538,
+    "regularMarketTime": 1796585648,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.269,
+    "previousClose": 0.5395,
+    "chartPreviousClose": 0.5462
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 0.5380394,
+    "regularMarketTime": 1796585648,
+    "regularMarketChange": -0.0014513135,
+    "regularMarketChangePercent": -0.26901945,
+    "regularMarketPreviousClose": 0.5394907,
+    "previousClose": 0.5394907,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "EURGBP=X": {
+   "read_at": "2026-12-06T21:16:39Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 0.8332,
+    "regularMarketTime": 1796587689,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.0815,
+    "previousClose": 0.8339,
+    "chartPreviousClose": 0.8348
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 0.83325,
+    "regularMarketTime": 1796587689,
+    "regularMarketChange": -0.0006800294,
+    "regularMarketChangePercent": -0.08154514,
+    "regularMarketPreviousClose": 0.83393,
+    "previousClose": 0.83393,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "EURJPY=X": {
+   "read_at": "2026-12-06T21:16:39Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 173.718,
+    "regularMarketTime": 1796591792,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": -0.1535,
+    "previousClose": 173.985,
+    "chartPreviousClose": 174.452
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 173.718,
+    "regularMarketTime": 1796591792,
+    "regularMarketChange": -0.2669983,
+    "regularMarketChangePercent": -0.15346053,
+    "regularMarketPreviousClose": 173.985,
+    "previousClose": 173.985,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "EURCHF=X": {
+   "read_at": "2026-12-06T21:16:39Z",
+   "metadata": {
+    "instrumentType": "CURRENCY",
+    "exchangeTimezoneName": "Europe/London",
+    "regularMarketPrice": 0.9231,
+    "regularMarketTime": 1796565799,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.1975,
+    "previousClose": 0.9213,
+    "chartPreviousClose": 0.9146
+   },
+   "info": {
+    "marketState": "CLOSED",
+    "regularMarketPrice": 0.9231,
+    "regularMarketTime": 1796565799,
+    "regularMarketChange": 0.0018199682,
+    "regularMarketChangePercent": 0.19754776,
+    "regularMarketPreviousClose": 0.92128,
+    "previousClose": 0.92128,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  },
+  "^NZ50": {
+   "read_at": "2026-12-06T21:16:39Z",
+   "metadata": {
+    "instrumentType": "INDEX",
+    "exchangeTimezoneName": "Pacific/Auckland",
+    "regularMarketPrice": 14125.04,
+    "regularMarketTime": 1796360468,
+    "regularMarketChange": null,
+    "regularMarketChangePercent": 0.281,
+    "previousClose": 14085.5,
+    "chartPreviousClose": 13946.68
+   },
+   "info": {
+    "marketState": "REGULAR",
+    "regularMarketPrice": 14125.04,
+    "regularMarketTime": 1796360468,
+    "regularMarketChange": 39.54004,
+    "regularMarketChangePercent": 0.28071448,
+    "regularMarketPreviousClose": 14085.5,
+    "previousClose": 14085.5,
+    "underlyingExchangeSymbol": null
+   },
+   "contract": []
+  }
+ }
+}

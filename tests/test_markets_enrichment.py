@@ -412,3 +412,55 @@ def test_build_enriched_quote_sparkline_capped_to_30():
     # 30 dernières valeurs
     assert out["sparkline_30d"][0] == 10.0
     assert out["sparkline_30d"][-1] == 39.0
+
+
+# D120 — cas figés le dimanche 2026-12-06 à 21:16 UTC
+# (`docs/phase0/variation-dimanche.json`).
+
+_NATGAS_CLOSES = [("2026-12-03", 3.6589999198913574), ("2026-12-04", 3.584)]
+
+
+def _natgas(**overrides):
+    quote = {
+        "price": 3.584,
+        "previous_close": 3.584,
+        "change_percent": -2.05,
+        "time": 1796421597,  # vendredi 2026-12-04 21:59:57 UTC
+        "timezone": "America/New_York",
+        "instrument_type": "FUTURE",
+        **overrides,
+    }
+    return build_enriched_quote("NG=F", _NATGAS_CLOSES, "USD", quote)
+
+
+def test_previous_close_merged_with_the_price_uses_yahoo_change_percent():
+    """NG=F servi à 0 % le dimanche, quand il a perdu 2,05 % le vendredi."""
+    out = _natgas()
+    assert out["percent_change"] == -2.05
+    assert out["previous_close"] == pytest.approx(3.659, rel=2e-4)
+    assert out["change"] == pytest.approx(-0.075, abs=1e-3)
+    assert out["change_basis"] == "yahoo_change_percent"
+    assert out["change_unavailable_reason"] is None
+
+
+def test_truly_unchanged_price_stays_zero():
+    out = _natgas(change_percent=0.0)
+    assert (out["change"], out["percent_change"], out["previous_close"]) == (0.0, 0.0, 3.584)
+    assert out["change_unavailable_reason"] is None
+
+
+def test_merged_previous_close_without_change_percent_is_null_not_zero():
+    out = _natgas(change_percent=None)
+    assert out["change"] is None
+    assert out["percent_change"] is None
+    assert out["previous_close"] is None
+    assert out["change_basis"] is None
+    assert out["change_unavailable_reason"] == "previous_close_unavailable"
+
+
+def test_distinct_previous_close_ignores_yahoo_change_percent():
+    """Une veille distincte du cours reste la seule base : rien n'y change."""
+    out = _natgas(previous_close=3.659, change_percent=12.0)
+    assert out["percent_change"] == pytest.approx(-2.0497, abs=1e-3)
+    assert out["previous_close"] == 3.659
+    assert out["change_basis"] == "previous_close"

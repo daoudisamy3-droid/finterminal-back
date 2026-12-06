@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 21:00 UTC — pilote local (Opus) : D118, matières premières et échéances (`#923`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 20:34. Aucune PR back ouverte, aucun ticket. Aucune ligne front `PRÊT`, D116 hors fenêtre → D118.
+- **Mesuré** (critères poussés avant, `9ce80390`) : la série continue de Yahoo s'écarte du contrat coté sur les neuf symboles ; gaz naturel sur un mois +23,80 % contre +5,66 %, Brent sur cinq séances −3,99 % contre +0,87 %.
+- **Codé** : performances, plage d'un an et courbe lues sur le contrat que la source nomme ; contrat illisible = `null`, jamais la série continue.
+- **Limite** : un seul relevé, un dimanche ; `ticker_ohlcv` garde la série continue.
+- **Trouvé au passage** : ce dimanche, la variation du jour sort à 0 % sur les neuf symboles, à tort → D120.
+- **À vérifier** après déploiement : `markets_commodities` sert `closes_basis: listed_contract`.
+- **Suite** : F93 (nommer le contrat à l'écran) après déploiement, puis D120 ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 20:30 UTC — pilote local (Opus) : D119, change du portefeuille le week-end (`#922`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 19:37. Aucune PR back ouverte, aucun ticket. D119 prise avant D118 : sa fenêtre de mesure fermait ce soir à 22:00 UTC.

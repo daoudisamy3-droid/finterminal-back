@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 19:35 UTC — pilote local (Opus) : file complétée, D118 et D119 (`#921`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 19:32. Aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT` : D116, hors fenêtre un dimanche.
+- **D117 vue au MCP** : `ticker_insiders("TSM")` écarte 48 achats de plan, 4 acheteurs. Classement à relire après le 13/12 à 05:00 UTC.
+- **D118 trouvée** : blé +3,18 % et maïs +3,02 % sur 5 séances servis, −1,10 % et −0,59 % sur les contrats mars 2027 ; la série Yahoo change d'échéance le 04/12.
+- **D119 trouvée** : portefeuille converti à un cours du dimanche 14:12 à New York, −0,108 % du dernier cours du vendredi (D115 avait lu −0,0108 %).
+- **Non cherché** : `WTI` `null` dans `markets_commodities`, alors que `ticker_quote("CL=F")` répond ; noté dans D118.
+- **`#921`** : file et état seuls, au pilote.
+- **Suite** : D118, Phase 0 d'abord ; D116 lundi dès 22:00 UTC ; D119 seulement du vendredi 22:00 au dimanche 22:00 UTC.
+
 ## 2026-12-06 19:50 UTC — pilote local (Sonnet) : F92, front#242 ouverte
 
 - **Entrée** : pas de `PAUSE`, verrou posé à 18:42 ; aucune PR back, aucun ticket. Dernière livrée D117 (back) → ligne front F92.

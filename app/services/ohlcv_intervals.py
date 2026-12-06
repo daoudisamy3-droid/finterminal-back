@@ -594,6 +594,17 @@ def aggregate_records(
     return out
 
 
+def _sessions_by_bucket(
+    daily: Sequence[Mapping[str, Any]], interval: str
+) -> dict[date, list[Mapping[str, Any]]]:
+    buckets: dict[date, list[Mapping[str, Any]]] = {}
+    for row in daily:
+        day = _row_day(row)
+        if day is not None:
+            buckets.setdefault(bucket_start(day, interval), []).append(row)
+    return buckets
+
+
 def zero_price_fields(row: Mapping[str, Any]) -> list[str]:
     """Les prix servis à 0 par la source : une absence, jamais une cotation.
 
@@ -618,12 +629,7 @@ def correct_zero_prices(
     division. Tout autre cas rend `null`. Le champ touché est nommé dans
     `corrected_fields`, sur la seule bougie concernée.
     """
-    buckets: dict[date, list[Mapping[str, Any]]] = {}
-    for row in daily:
-        day = _row_day(row)
-        if day is not None:
-            buckets.setdefault(bucket_start(day, interval), []).append(row)
-
+    buckets = _sessions_by_bucket(daily, interval)
     out: list[dict[str, Any]] = []
     for row in rows:
         record = dict(row)
@@ -644,6 +650,91 @@ def correct_zero_prices(
                 record[key] = pick(float(s[key]) for s in sessions)
         record["corrected_fields"] = {
             key: "unavailable" if record[key] is None else "daily_sessions" for key in zeros
+        }
+    return out
+
+
+#: Seuils de D123-0, fixés avant lecture : deux prix « égaux » malgré l'arrondi de
+#: l'ajustement, deux prix qui s'écartent, deux volumes égaux.
+_SAME_PRICE, _PRICE_GAP, _SAME_VOLUME = 1e-5, 1e-4, 1e-3
+
+
+def _apart(a: Any, b: Any, tolerance: float) -> bool:
+    """Vrai si `a` s'écarte de `b`. Un prix absent ou nul ne s'égale à rien."""
+    x, y = _finite(a), _finite(b)
+    return not x or not y or abs(x / y - 1) > tolerance
+
+
+def sessions_window_start(rows: Sequence[Mapping[str, Any]]) -> str | None:
+    """Depuis quand lire le quotidien : un mois avant la première bougie.
+
+    Sans la clôture d'avant, la première bougie ne se juge pas : `6525.T`, janvier
+    2026, première bougie mensuelle d'une fenêtre d'un an, gardait un plus bas faux.
+    """
+    day = _row_day(rows[0]) if rows else None
+    return (day - timedelta(days=31)).isoformat() if day else None
+
+
+def correct_holiday_opens(
+    rows: Sequence[Mapping[str, Any]],
+    daily: Sequence[Mapping[str, Any]],
+    interval: str,
+) -> list[dict[str, Any]]:
+    """Bougies `1wk` / `1mo` ouvertes à la veille parce que le seau commence férié.
+
+    D123 (`docs/phase0/bougies-feries.md`) : hors des États-Unis, la bougie
+    de Yahoo compte le férié comme une ligne plate au cours de la veille. `6525.T`,
+    semaine du 2026-05-04, sortait avec un plus bas de 6 477 quand ses séances ne passent pas sous 6 727.
+
+    Le cas : premier jour ouvré sans séance, `Open` égal à la dernière clôture
+    d'avant, et différent de l'ouverture de la première séance. Sont fictifs
+    `Open`, et l'extrême qui sort des séances EN VALANT cette ouverture. Ils sont
+    repris des séances si leur volume fait celui de la bougie ; sinon une séance
+    manque au quotidien et ils sortent `null`. Seau à dividende ou division : non
+    mesuré, servi tel quel.
+    """
+    buckets = _sessions_by_bucket(daily, interval)
+    starts = sorted(buckets)
+    previous = {start: buckets[before][-1] for before, start in zip(starts, starts[1:])}
+
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        record = dict(row)
+        out.append(record)
+        day = _row_day(row)
+        start = bucket_start(day, interval) if day else None
+        if start not in previous:
+            continue
+        sessions = buckets[start]
+        # Un mois peut commencer un samedi ou un dimanche : ce n'est pas un férié.
+        first_weekday = start + timedelta(days=(0, 0, 0, 0, 0, 2, 1)[start.weekday()])
+        if (
+            _row_day(sessions[0]) <= first_weekday
+            or _apart(row.get("Open"), previous[start].get("Close"), _SAME_PRICE)
+            or any(_finite(r.get(k)) for r in (row, *sessions) for k in ("Dividends", _SPLITS))
+            or not all(_finite(s.get(k)) for s in sessions for k in ("Open", "High", "Low"))
+        ):
+            continue
+        real = {
+            "Open": float(sessions[0]["Open"]),
+            "High": max(float(s["High"]) for s in sessions),
+            "Low": min(float(s["Low"]) for s in sessions),
+        }
+        fictitious = [
+            key for key, value in real.items()
+            if not _apart(row.get(key), row["Open"], _SAME_PRICE)
+            and _apart(row[key], value, _PRICE_GAP)
+        ]
+        if "Open" not in fictitious:
+            continue
+        volume = _finite(row.get("Volume")) or 0.0
+        traded = sum(_finite(s.get("Volume")) or 0.0 for s in sessions)
+        complete = abs(volume - traded) <= _SAME_VOLUME * traded
+        for key in fictitious:
+            record[key] = real[key] if complete else None
+        record["corrected_fields"] = {
+            **(row.get("corrected_fields") or {}),
+            **dict.fromkeys(fictitious, "daily_sessions" if complete else "unavailable"),
         }
     return out
 

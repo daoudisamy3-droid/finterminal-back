@@ -30,8 +30,9 @@ from app.services.ohlcv_intervals import (
     INTRADAY_BUCKET_MINUTES,
     REBUILT_INTERVALS,
     aggregate_records,
+    correct_holiday_opens,
     correct_zero_prices,
-    zero_price_fields,
+    sessions_window_start,
 )
 # `last_closed_session_date` est une fonction d'HORLOGE, sans dépendance au
 # reste du module risque. L'import est à sens UNIQUE et mesuré : `risk` ne
@@ -639,22 +640,32 @@ class YFinanceService:
         """
 
         def _source_records(ticker: Any, df: Any) -> list[dict[str, Any]]:
-            """La série de la source ; D121 : ses prix à 0 corrigés.
+            """La série de la source ; D121 : ses prix à 0 corrigés ; D123 : ses
+            ouvertures fictives de seau à férié aussi.
 
-            L'appel quotidien n'a lieu que si une bougie hebdomadaire ou
-            mensuelle porte un prix à 0. S'il échoue, le champ sort `null`, nommé.
+            En hebdomadaire et en mensuel, les séances sont lues à chaque fois :
+            mesuré, 0,1 à 0,5 s de plus sur un à dix ans, 1,3 s sur toute la
+            profondeur, une fois par entrée de cache. Si cet appel échoue, un prix
+            à 0 sort `null`, nommé ; l'ouverture reste servie, rien ne prouvant
+            alors qu'elle est fictive.
             """
             records = _df_to_records(df)
-            if interval not in BUCKET_RULES or not any(map(zero_price_fields, records)):
+            if interval not in BUCKET_RULES:
                 return records
             try:
                 daily = _df_to_records(
-                    ticker.history(period=period, interval="1d", auto_adjust=auto_adjust)
+                    ticker.history(
+                        start=sessions_window_start(records),
+                        interval="1d",
+                        auto_adjust=auto_adjust,
+                    )
                 )
-            except Exception as e:  # noqa: BLE001 — le champ sort `null`, nommé
+            except Exception as e:  # noqa: BLE001 — cf. docstring
                 logger.warning("yfinance %s : séances illisibles (%s)", symbol, e)
                 daily = []
-            return correct_zero_prices(records, daily, interval)
+            return correct_holiday_opens(
+                correct_zero_prices(records, daily, interval), daily, interval
+            )
 
         def _fetch() -> list[dict[str, Any]]:
             ticker = yf.Ticker(symbol, session=self.session)

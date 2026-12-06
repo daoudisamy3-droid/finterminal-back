@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -58,8 +59,8 @@ class _Ticker:
     def __init__(self, symbol: str, calls: list, daily_error: Exception | None) -> None:
         self._symbol, self._calls, self._daily_error = symbol, calls, daily_error
 
-    def history(self, period, interval, auto_adjust):
-        self._calls.append((period, interval, auto_adjust))
+    def history(self, interval, auto_adjust, period=None, start=None):
+        self._calls.append((period or start, interval, auto_adjust))
         if interval == "1d" and self._daily_error:
             raise self._daily_error
         frame = pd.DataFrame(_rows(self._symbol, interval))
@@ -91,12 +92,17 @@ def test_the_zero_low_of_the_kospi_is_the_low_of_its_sessions(monkeypatch, inter
     }
     assert not any("corrected_fields" in r for r in rows[:-1])
     assert len(rows) == len(source)
-    assert calls == [("1y", interval, True), ("1y", "1d", True)]
+    first = date.fromisoformat(source[0]["Date"][:10])
+    assert calls == [
+        ("1y", interval, True), ((first - timedelta(days=31)).isoformat(), "1d", True),
+    ]
 
 
-def test_a_healthy_series_costs_no_call_and_is_not_marked(monkeypatch):
+def test_a_healthy_series_is_not_marked(monkeypatch):
+    """D123 a levé « une série saine ne coûte aucun appel » : une ouverture fictive
+    ne se voit qu'en lisant les séances."""
     rows, calls = _served(monkeypatch, "RIO", "1wk")
-    assert calls == [("1y", "1wk", True)]
+    assert [interval for _, interval, _ in calls] == ["1wk", "1d"]
     assert [r["Low"] for r in rows] == [r["Low"] for r in _rows("RIO", "1wk")]
     assert not any("corrected_fields" in r for r in rows)
 

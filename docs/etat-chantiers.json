@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T00:15:00Z",
-      "reveil_precedent": "La page Marchés sans jugements inventés est notée livrée (F80) ; la file est complétée (F81)",
-      "reveil_prochain": "Retirer les qualificatifs sans source en tête de la page Macro (F81)",
+      "mis_a_jour": "2026-12-06T00:37:00Z",
+      "reveil_precedent": "La page Macro sans qualificatifs est notée livrée (F81) ; la file est complétée (F82, F83)",
+      "reveil_prochain": "Corriger le ratio dette sur fonds propres de la fiche Valorisation (F82)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 422 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 449 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 423 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 451 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -582,7 +582,9 @@
     { "ref": "D106", "type": "dette", "titre": "Change : les bougies quotidiennes d’une paire ont une clôture qui est l’ouverture", "etat": "LIVRÉ", "pr": "#890", "note": "FinTerminal dit maintenant que la clôture d’une journée ou d’un mois, sur une paire de devises, n’en est pas vraiment une." },
     { "ref": "F79", "type": "lot", "titre": "Front : dire sur la fiche d’une paire de devises que sa clôture n’en est pas une", "etat": "LIVRÉ", "pr": "front#228", "note": "La fiche d’une paire de devises dit sous les courbes que son prix de fin de journée n’en est pas un." },
     { "ref": "F80", "type": "lot", "titre": "Front : retirer les jugements inventés de la page Marchés (indices, matières premières)", "etat": "LIVRÉ", "pr": "front#229", "note": "La page Marchés ne dit plus « Demande faible » ni « Risk-Off » : elle donne le nombre de hausses et de baisses." },
-    { "ref": "F81", "type": "lot", "titre": "Front : retirer les qualificatifs sans source en tête de la page Macro", "etat": "PRÊT", "pr": "", "note": "La page Macro dit « Neutre » ou « Spread normal » d’après des seuils sans source : elle donnera les chiffres et leurs écarts." },
+    { "ref": "F81", "type": "lot", "titre": "Front : retirer les qualificatifs sans source en tête de la page Macro", "etat": "LIVRÉ", "pr": "front#230", "note": "En haut de la page Macro, plus de « Neutre » ni de « Spread normal » : les taux, leurs dates et leurs écarts." },
+    { "ref": "F82", "type": "lot", "titre": "Front : corriger le ratio dette sur fonds propres, faux de 100 fois sur les titres peu endettés", "etat": "PRÊT", "pr": "", "note": "Sur la fiche Valorisation, ServiceTitan et Monolithic Power paraîtraient 100 fois plus endettées qu'elles ne le sont." },
+    { "ref": "F83", "type": "lot", "titre": "Front : retirer les couleurs tirées de seuils sans source (fiche Valorisation, barres de position)", "etat": "PRÊT", "pr": "", "note": "Des chiffres sont peints en vert ou en rouge selon des bornes que rien n'établit." },
     { "ref": "F78", "type": "lot", "titre": "Front : dire sur quoi reposent les performances des devises", "etat": "LIVRÉ", "pr": "front#227", "note": "La page Marchés dit si les performances des devises partent de la clôture de New York ou d’un cours d’ouverture." },
     { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "LIVRÉ", "pr": "#889", "note": "Les performances des dix paires de devises partent maintenant de la vraie clôture de New York, à l’heure près ; l’écart allait jusqu’à un demi-point sur un mois." },
     { "ref": "D104", "type": "dette", "titre": "Introductions en bourse : la liste sort toujours vide", "etat": "LIVRÉ", "pr": "#887", "note": "Une réponse mal formée du fournisseur n’est plus lue comme une liste vide. La liste vide elle-même n’est pas établie comme fausse." },
@@ -595,6 +597,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 00:37", "etape": "File épuisée : F81 notée livrée, F82 et F83 ajoutées", "resultat": "Trouvé sur la fiche Valorisation un ratio d'endettement faux de 100 fois pour deux valeurs suivies, et des couleurs tirées de bornes sans source.", "suite": "F82 à l'écran." },
     { "date": "2026-12-06 00:15", "etape": "File épuisée : F80 notée livrée, F81 ajoutée", "resultat": "Trouvé en tête de la page Macro des qualificatifs tirés de seuils sans source : la banque centrale européenne et la banque centrale américaine sortent toutes deux « Neutre ».", "suite": "F81 à l’écran." },
     { "date": "2026-12-05 23:25", "etape": "File épuisée : F79 notée livrée, F80 ajoutée", "resultat": "Corrections récentes relues en ligne ; trouvé deux bandeaux de la page Marchés qui affichent un jugement tiré du seul nombre de hausses.", "suite": "F80 à l’écran." },
     { "date": "2026-12-05", "etape": "D106 : la clôture des bougies d’une paire de devises", "resultat": "Mesuré sur dix paires : ni la journée ni le mois ne donnent une vraie clôture, la semaine reste indécise ; FinTerminal le dit désormais.", "suite": "L’afficher sur la fiche d’une paire (F79)." },

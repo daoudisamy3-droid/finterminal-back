@@ -1,8 +1,9 @@
 """D123 — bougies `1wk` / `1mo` ouvertes au cours de la veille quand le seau
 commence par un jour férié.
 
-    python -m scripts.measure_bougies_feries --fetch   # lit Yahoo, fige le JSON
-    python -m scripts.measure_bougies_feries           # relit les gels, rend le verdict
+    python -m scripts.measure_bougies_feries --fetch B   # lit Yahoo, fige le panel
+    python -m scripts.measure_bougies_feries --fetch C
+    python -m scripts.measure_bougies_feries             # relit les gels, rend le verdict
 
 Deux panels. A : le gel de D121-0 (`bougies-aberrantes.json`), déjà lu en partie.
 B, neuf, choisi par une règle : les quatre plus grosses capitalisations que le
@@ -54,12 +55,35 @@ lisibles parmi ses douze premiers. Amendé AVANT toute lecture de B : le premier
 passage s'est arrêté sur `RELIANCE.BO`, que yfinance refuse (dividende hors de la
 série) ; un titre illisible en deux essais cède sa place au suivant de sa région
 et reste nommé dans `skipped`.
+
+SECONDE RÈGLE, écrite après lecture de B et AVANT celle de C. Sur B, C1 à C4
+passent et C5 échoue : 55 cas sur 56. Le cas fautif (`RELIANCE.NS`, semaine du
+2026-01-26) a un volume supérieur de 14 % à ses séances : une séance manque au
+quotidien (la bourse indienne a ouvert le dimanche 01/02), et la bougie a raison
+sur ses extrêmes. Même forme sur `^STOXX50E` au panel A. La règle exige donc le
+volume, bougie par bougie. Sur un cas :
+
+- les champs fictifs sont `Open`, et `High` ou `Low` s'il s'écarte des séances EN
+  VALANT cette ouverture (à 0,001 %) ; un autre extrême n'est pas touché ;
+- volume de la bougie à 0,1 % de la somme des séances : repris des séances ;
+- sinon : `null`, nommé.
+
+Panel C : quatre titres par région de `REGIONS_C`, par la même règle, ceux de B
+exclus. Critères sur C seul :
+
+- C1, C2 et C4 inchangés ;
+- C5 bis : au moins 20 cas à volume égal, et 100 % d'entre eux « étroits » (tout
+  extrême qui s'écarte vaut l'ouverture fictive).
+
+Si tout passe, cette règle est retenue. Sinon, la décision écrite plus haut
+s'applique : `null` sur l'ouverture seule, si C2 passe sur C.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -67,8 +91,9 @@ from datetime import date, datetime, timedelta, timezone
 from scripts.measure_bougies_aberrantes import OUT as PANEL_A
 from scripts.measure_bougies_aberrantes import _rows
 
-OUT = "docs/phase0/bougies-feries.json"
+OUT = {"B": "docs/phase0/bougies-feries.json", "C": "docs/phase0/bougies-feries-c.json"}
 REGIONS = ("jp", "kr", "hk", "cn", "tw", "in", "de", "fr", "ch", "us", "br")
+REGIONS_C = ("jp", "kr", "hk", "in", "ca", "au", "it", "se", "id", "th", "mx")
 PER_REGION = 4
 CANDIDATES = 12
 GAP = 1e-4
@@ -86,7 +111,20 @@ def _twice(label: str, call):
     return None
 
 
-def fetch() -> int:
+def _compact(record: dict) -> dict:
+    """Neuf chiffres significatifs, et le quotidien depuis un mois avant la 1re bougie."""
+    first = date.fromisoformat(min(record["1wk"][0][0], record["1mo"][0][0]))
+    since = (first - timedelta(days=31)).isoformat()
+    return {
+        interval: [
+            [v if isinstance(v, (str, bool)) or v is None else float(f"{v:.9g}") for v in r]
+            for r in rows if interval != "1d" or r[0] >= since
+        ]
+        for interval, rows in record.items()
+    }
+
+
+def fetch(panel: str) -> int:
     import yfinance as yf
     from curl_cffi import requests as curl_requests
 
@@ -114,7 +152,11 @@ def fetch() -> int:
         "measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "regions": {}, "skipped": [], "symbols": {},
     }
-    for region in REGIONS:
+    read: set = set()
+    if panel == "C":
+        with open(OUT["B"], encoding="utf-8") as fh:
+            read = set(json.load(fh)["symbols"])
+    for region in REGIONS if panel == "B" else REGIONS_C:
         symbols = _twice(region, lambda: top(region))
         if symbols is None:
             return 3
@@ -122,16 +164,18 @@ def fetch() -> int:
         for symbol in symbols:
             if len(kept) == PER_REGION:
                 break
+            if symbol in read:
+                continue
             record = _twice(symbol, lambda: series(symbol))
             if record is None:
                 out["skipped"].append(symbol)
                 continue
             kept.append(symbol)
-            out["symbols"][symbol] = record
+            out["symbols"][symbol] = _compact(record)
         if len(kept) < PER_REGION:
             sys.stdout.write(f"{region} : {len(kept)} titres lisibles\n")
             return 3
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(OUT[panel], "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     return 0
@@ -221,6 +265,10 @@ def analyse(symbols: dict) -> dict:
         "c3": [volume_ok, n, bool(n) and volume_ok / n >= 0.95],
         "c4": [within, healthy, bool(healthy) and within / healthy >= 0.99],
         "c5": [narrow, n, bool(n) and narrow == n],
+        "c5_bis": [
+            sum(c["narrow"] for c in cases if c["volume_ok"]), volume_ok,
+            volume_ok >= 20 and all(c["narrow"] for c in cases if c["volume_ok"]),
+        ],
         "trigger_series": [len(triggered), 2 * len(symbols)],
         "trigger_missed": missed,
         "event_gaps": len(event_gaps),
@@ -234,13 +282,16 @@ def analyse(symbols: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fetch", action="store_true")
-    if parser.parse_args().fetch:
-        code = fetch()
+    parser.add_argument("--fetch", choices=sorted(OUT))
+    panel = parser.parse_args().fetch
+    if panel:
+        code = fetch(panel)
         if code:
             sys.stdout.write("illisible -- rien d'ecrit\n")
             return code
-    for panel, path in (("A", PANEL_A), ("B", OUT)):
+    for panel, path in (("A", PANEL_A), *OUT.items()):
+        if not os.path.exists(path):
+            continue
         with open(path, encoding="utf-8") as fh:
             frozen = json.load(fh)
         result = analyse(frozen["symbols"])

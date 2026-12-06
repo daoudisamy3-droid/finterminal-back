@@ -2097,8 +2097,8 @@ def register(server: FastMCP) -> None:
         Enveloppe `{source, data, cached}`.
 
         Le change ferme du vendredi 17:00 au dimanche 17:00 à New York : une
-        cotation Yahoo datée d'un samedi, ou d'un dimanche avant 17:00 à New
-        York, est écartée et nommée dans `discarded_quote` (date, cours,
+        cotation Yahoo datée d'un samedi, d'un dimanche avant 17:00 à New
+        York, ou d'un vendredi à partir de 17:00 à New York, est écartée et nommée dans `discarded_quote` (date, cours,
         `replaced_by`).
         Le cours est alors le dernier échange du vendredi (début de la barre
         d'une heure dans `price_time`), ou à défaut la dernière barre

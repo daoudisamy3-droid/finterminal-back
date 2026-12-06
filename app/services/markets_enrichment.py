@@ -87,6 +87,11 @@ def weekend_quote_day(quote: dict) -> date | None:
     week-ends, Yahoo ne pose aucune barre d'une heure datée d'un samedi ou d'un
     dimanche (`docs/phase0/devises-dimanche.md`). Un instrument coté en continu
     n'est pas visé.
+
+    D115 : le change, pas avant non plus, dès le vendredi 17:00 à New York ;
+    mesuré le 2026-12-06 (`docs/phase0/devises-apres-cloture.md`), 19 des 40
+    points que Yahoo publie après cette clôture s'écartent de T' d'au moins
+    0,02 % (jusqu'à 0,0875 %). Seules les paires ont été mesurées.
     """
     if quote.get("price") is None or quote.get("instrument_type") == "CRYPTOCURRENCY":
         return None
@@ -95,6 +100,13 @@ def weekend_quote_day(quote: dict) -> date | None:
         return None
     day = date.fromisoformat(moment[0])
     if day.weekday() == 5:
+        return day
+    close_at = datetime(day.year, day.month, day.day, 17, tzinfo=_NEW_YORK)
+    if (
+        day.weekday() == 4
+        and quote.get("instrument_type") == "CURRENCY"
+        and quote["time"] >= close_at.timestamp()
+    ):
         return day
     reopen_at = datetime(day.year, day.month, day.day, 17, tzinfo=_NEW_YORK)
     if day.weekday() == 6 and quote["time"] < reopen_at.timestamp():
@@ -170,7 +182,8 @@ def build_enriched_quote(
     l'avant-dernière ligne, qui peut être deux séances plus tôt.
 
     D103 : une cotation datée d'un samedi (D112 : ou d'un dimanche avant 17:00
-    à New York) est écartée et nommée dans `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
+    à New York ; D115 : ou, pour le change, d'un vendredi à partir de 17:00 à
+    New York) est écartée et nommée dans `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
     barre d'une heure du vendredi), à défaut de la dernière ligne de semaine,
     sans variation (`docs/phase0/devises-weekend.md`).
 

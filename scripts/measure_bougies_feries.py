@@ -49,7 +49,11 @@ se déclenche-t-il ; les bougies fausses sans être un cas ; les bougies sans
 aucune séance ; les séances quotidiennes plates au cours de la veille et sans
 volume ; les bougies à trou dans un seau à dividende.
 
-Sortie 3, rien d'écrit, si une région ou un symbole ne se lit pas en deux essais.
+Sortie 3, rien d'écrit, si une région ne se lit pas, ou n'a pas quatre titres
+lisibles parmi ses douze premiers. Amendé AVANT toute lecture de B : le premier
+passage s'est arrêté sur `RELIANCE.BO`, que yfinance refuse (dividende hors de la
+série) ; un titre illisible en deux essais cède sa place au suivant de sa région
+et reste nommé dans `skipped`.
 """
 
 from __future__ import annotations
@@ -66,6 +70,7 @@ from scripts.measure_bougies_aberrantes import _rows
 OUT = "docs/phase0/bougies-feries.json"
 REGIONS = ("jp", "kr", "hk", "cn", "tw", "in", "de", "fr", "ch", "us", "br")
 PER_REGION = 4
+CANDIDATES = 12
 GAP = 1e-4
 SAME = 1e-5
 VOLUME = 1e-3
@@ -90,12 +95,9 @@ def fetch() -> int:
     def top(region: str) -> list[str]:
         raw = yf.screen(
             yf.EquityQuery("eq", ["region", region]),
-            sortField="intradaymarketcap", sortAsc=False, size=PER_REGION, session=session,
+            sortField="intradaymarketcap", sortAsc=False, size=CANDIDATES, session=session,
         )
-        symbols = [q["symbol"] for q in raw["quotes"]]
-        if len(symbols) != PER_REGION:
-            raise RuntimeError(f"{len(symbols)} titres")
-        return symbols
+        return [q["symbol"] for q in raw["quotes"]]
 
     def series(symbol: str) -> dict:
         record = {}
@@ -110,18 +112,25 @@ def fetch() -> int:
 
     out: dict = {
         "measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "regions": {}, "symbols": {},
+        "regions": {}, "skipped": [], "symbols": {},
     }
     for region in REGIONS:
         symbols = _twice(region, lambda: top(region))
         if symbols is None:
             return 3
-        out["regions"][region] = symbols
+        kept = out["regions"][region] = []
         for symbol in symbols:
+            if len(kept) == PER_REGION:
+                break
             record = _twice(symbol, lambda: series(symbol))
             if record is None:
-                return 3
+                out["skipped"].append(symbol)
+                continue
+            kept.append(symbol)
             out["symbols"][symbol] = record
+        if len(kept) < PER_REGION:
+            sys.stdout.write(f"{region} : {len(kept)} titres lisibles\n")
+            return 3
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")

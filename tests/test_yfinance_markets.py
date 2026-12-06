@@ -244,6 +244,106 @@ def test_non_fx_symbols_keep_their_daily_bars_without_extra_request(monkeypatch)
     assert out["closes_basis"] == "daily_bar"
 
 
+class _WheatTicker:
+    """D118, relevé le 2026-12-06 : `ZW=F` rejoint `ZWH27.CBT` le 04/12 seulement."""
+
+    days = ["2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
+    rows = {
+        "ZW=F": [566.5, 560.5, 564.5, 564.5, 561.5, 584.5],
+        "ZWH27.CBT": [591.0, 589.0, 591.75, 593.0, 589.5, 584.5],
+    }
+    contract: str | None = "ZWH27.CBT"
+    contract_days = days
+    calls: list[str] = []
+    history_metadata = {
+        "regularMarketPrice": 584.5,
+        "previousClose": 589.5,
+        "regularMarketTime": 1796411998,  # vendredi 2026-12-04 19:19:58 UTC
+        "exchangeTimezoneName": "America/New_York",
+        "currency": "USX",
+        "instrumentType": "FUTURE",
+    }
+
+    def __init__(self, symbol, **_kwargs):
+        self.symbol = symbol
+
+    @property
+    def info(self):
+        return {"underlyingExchangeSymbol": self.contract, "expireIsoDate": "2027-03-12T00:00:00Z"}
+
+    def history(self, **_kwargs):
+        import pandas as pd
+
+        type(self).calls.append(self.symbol)
+        days = self.days if self.symbol == "ZW=F" else self.contract_days
+        values = self.rows[self.symbol][-len(days):] if days else []
+        index = pd.to_datetime(days).tz_localize("America/New_York")
+        return pd.DataFrame({"Close": values}, index=index)
+
+
+def _wheat(monkeypatch, **overrides):
+    from app.services import yfinance_service
+
+    fake = type("_Wheat", (_WheatTicker,), {"calls": [], **overrides})
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", fake)
+    return _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("ZW=F")), fake
+
+
+def test_future_history_comes_from_the_listed_contract(monkeypatch):
+    """D118 : la série continue disait +3,18 % sur cinq séances, le contrat -1,10 %."""
+    out, fake = _wheat(monkeypatch)
+    assert out["symbol"] == "ZW=F"
+    assert round(out["perf_5d_pct"], 2) == -1.10
+    assert out["sparkline_30d"] == _WheatTicker.rows["ZWH27.CBT"]
+    assert (out["high_52w"], out["low_52w"]) == (593.0, 584.5)
+    assert out["closes_basis"] == "listed_contract"
+    assert out["futures_contract"] == {"symbol": "ZWH27.CBT", "expires": "2027-03-12"}
+    # Cours et variation restent ceux de la cotation officielle.
+    assert (out["price"], out["previous_close"]) == (584.5, 589.5)
+    assert fake.calls == ["ZW=F", "ZWH27.CBT"]
+
+
+def _assert_no_history(out):
+    assert out["price"] == 584.5
+    assert round(out["percent_change"], 2) == -0.85
+    for key in (
+        "perf_5d_pct", "perf_1mo_pct", "perf_ytd_pct",
+        "high_52w", "low_52w", "position_in_52w_pct", "futures_contract",
+    ):
+        assert out[key] is None, key
+    assert out["sparkline_30d"] == []
+    assert out["closes_basis"] == "futures_contract_unavailable"
+
+
+def test_future_without_named_contract_serves_no_history(monkeypatch):
+    """Jamais de repli sur la série continue : elle mêle deux échéances."""
+    out, _ = _wheat(monkeypatch, contract=None)
+    _assert_no_history(out)
+
+
+def test_future_with_unreadable_contract_serves_no_history(monkeypatch):
+    out, _ = _wheat(monkeypatch, contract_days=[])
+    _assert_no_history(out)
+
+
+def test_future_whose_contract_starts_late_serves_no_history(monkeypatch):
+    """Un contrat plus court que la série ferait passer sa première ligne pour janvier."""
+    out, _ = _wheat(
+        monkeypatch,
+        days=["2026-11-20", *_WheatTicker.days[1:]],
+        contract_days=_WheatTicker.days[1:],
+    )
+    _assert_no_history(out)
+
+
+def test_non_future_carries_no_contract(monkeypatch):
+    from app.services import yfinance_service
+
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _IndexTicker)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("^GSPC"))
+    assert out["futures_contract"] is None
+
+
 def test_get_yahoo_quote_enriched_returns_none_on_no_data():
     def fake(_):
         return None

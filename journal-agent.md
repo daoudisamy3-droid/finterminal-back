@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 02:39 UTC — pilote local (Sonnet) : D107 prête (`#897`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 02:24. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Dernière livrée côté front (F84) : ligne back, D107.
+- **D107-0** : la déclaration du Form 4 seule échoue (4 unités de SPAC) ; règle amendée écrite avant la lecture de `2025q4` : 129/129 et 137/137 résolus. 130 lignes de `2026q1` changent de symbole, aucune perdue.
+- **Effet en production** : seulement à la prochaine relecture du jeu (D57).
+- **D108 ajoutée, `PRÊT`** : au MCP, `PRU` sans capitalisation et `PRH` (obligation) à 7,00 Md$ ; `CRBD` à 8,60 Md$, `CRBG` à `null`.
+- **Pas encore vérifié** : `discovery_insiders`, passage attendu à 05:00 UTC. Suite complète non lancée en local (CI : `pytest` et `etat` verts).
+- **Suite** : F85, puis D108.
+
 ## 2026-12-06 02:35 UTC — pilote local (Sonnet) : file complétée (`#896`), F84 notée livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 02:18. `front#233` fusionnée à 02:14 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.

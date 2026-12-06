@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 05:15 UTC — pilote local (Opus) : D109 tranchée sans code (`#900`), D110 ajoutée
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 04:37. Aucune PR back ouverte, `front#235` (F86) en CI, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F85 (front) : ligne back, D109.
+- **D109-0** (`docs/phase0/capitalisation-intitule.md`, critères poussés avant lecture `495d4a1`) : vérité = pages de garde des jeux SEC « Financial Statement and Notes » 2026_08 à 2026_11 (793 Mo, 10 s), établie sur 4 493 / 4 621 (C0). Annuaire Nasdaq : C2 échoue (9 / 15), lit le nom de la société (`BKD` « Senior Living »).
+- **Trois défauts de la vérité** vus à la première lecture (`MSFT`, `B`, `CAT` en « autre papier ») et corrigés avant la dernière, écrits au §4, épinglés par 4 tests hors réseau.
+- **Relu au MCP** : les neuf émetteurs dont le symbole retenu est une obligation ou une préférence n'ont aucune capitalisation servie (`CHSCL`, `NRUC` déjà `share_count_unavailable`, sept hors périmètre). Rien à coder.
+- **Trouvé** : `SWKHL` (obligation de SWK Holdings) à 305 M$ `computed`, cours du 02/11 — ligne D110 `PRÊT`. Au passage, `DTB` (dette de DTE) à 3,1 Md$ : attendu corrigé par D108 au prochain passage `market`.
+- **Suite** : F86 (front, `front#235`), puis D110.
+
 ## 2026-12-06 04:05 UTC — pilote local (Opus) : D108 prête (`#899`), F86 et D109 ajoutées
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 03:19. `#898` (F85 livré) verte, `clean`, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F85 (front) : ligne back, D108.

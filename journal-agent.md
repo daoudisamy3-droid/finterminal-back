@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 02:15 UTC — pilote local (Sonnet) : F84 prête (`front#233`), F83 notée livrée (`#895`), CI vertes
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 01:46. `front#232` fusionnée à 01:41 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`front#233`** : la carte Dividendes lit la forme Yahoo. `EOG` : +22,8 %/an de 2020 (1,413 $) à 2025 (3,945 $) ; l'ancien calcul sur la même liste rendait -14,2 %. Fixture des vraies routes (clé FMP absente : repli yfinance). Build, `check:*`, smoke : un échec (`check:couleurs-sans-source`, ancien nom de champ), gardes déplacées, relu 17/17 ; CI `verifier` verte. Écran non relu avec données réelles.
+- **`#895`** : F83 `LIVRÉ` (`front#232`).
+- **Lecture** : `front/CLAUDE.md` (130k jetons) dépasse ce qu'un tour lit : conventions et sections voisines lues, pas le fichier entier.
+- **Pas encore vérifié** : `discovery_insiders`, passage attendu à 05:00 UTC.
+- **Suite** : après fusion de `front#233`, PR back `F84` `LIVRÉ` ; la file n'a alors plus de ligne `PRÊT` : la compléter ; relire `discovery_insiders` après 05:00 UTC.
+
 ## 2026-12-06 01:41 UTC — pilote local (Sonnet) : F83 prête (`front#232`), F82 notée livrée (`#894`), CI vertes
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 01:16. `front#231` fusionnée à 01:11 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

@@ -851,3 +851,77 @@ def test_a_real_liquidating_distribution_is_not_clipped():
     """
     total = dm.dividends_in_current_basis([("2026-02-01", 14.67)], None)
     assert dm.dividend_yield(float(total), 1.64) == pytest.approx(894.5, abs=0.5)
+
+
+# ---------------------------------------------------------------------------
+# D110 : aucune capitalisation sur un cours ou des actions périmés
+# ---------------------------------------------------------------------------
+
+
+def test_a_price_older_than_a_week_has_its_own_status():
+    """`SWKHL` : cours du 2026-11-02 pour un passage du 2026-12-04 (32 jours).
+
+    D110-0 (`docs/phase0/capitalisation-perimee.md`) : 14 lignes sur 3 039,
+    dont 13 symboles que `company_tickers.json` ne porte plus.
+    """
+    today = date(2026, 12, 4)
+    fresh_shares = date(2026, 10, 31)
+    assert dm.stale_market_cap_reason(date(2026, 11, 27), fresh_shares, today) is None
+    assert (
+        dm.stale_market_cap_reason(date(2026, 11, 26), fresh_shares, today)
+        == dm.MARKET_CAP_PRICE_STALE
+    )
+    assert dm.MARKET_CAP_PRICE_STALE == "price_stale"
+
+
+def test_a_share_count_older_than_two_hundred_days_has_its_own_status():
+    """`CTNT` : actions du 2026-03-19 (260 jours), capitalisation servie 1 700 $."""
+    today = date(2026, 12, 4)
+    fresh_price = date(2026, 12, 4)
+    assert dm.stale_market_cap_reason(fresh_price, date(2026, 5, 18), today) is None
+    assert (
+        dm.stale_market_cap_reason(fresh_price, date(2026, 5, 17), today)
+        == dm.MARKET_CAP_SHARES_STALE
+    )
+    assert dm.MARKET_CAP_SHARES_STALE == "share_count_stale"
+
+
+def test_the_stale_price_is_named_first():
+    """Les deux périmés : le cours d'abord, c'est lui qui dit « ne cote plus »."""
+    assert (
+        dm.stale_market_cap_reason(date(2026, 11, 2), date(2026, 3, 16), date(2026, 12, 4))
+        == dm.MARKET_CAP_PRICE_STALE
+    )
+
+
+def test_the_market_stage_serves_no_market_cap_on_a_stale_price_or_share_count():
+    from scripts import refresh_discovery_metrics as rdm
+
+    scope = [("SWKHL", 1089907), ("CTNT", 1951667), ("PRU", 1137774)]
+    cover = {
+        1089907: {"val": 12_095_979, "end": "2026-03-16"},
+        1951667: {"val": 36_177_712, "end": "2026-03-19"},
+        1137774: {"val": 343_000_000, "end": "2026-09-30"},
+    }
+    prices = {
+        "SWKHL": {"close": 25.21, "close_date": date(2026, 11, 2)},
+        "CTNT": {"close": 1.41, "close_date": date(2026, 12, 4)},
+        "PRU": {"close": 105.0, "close_date": date(2026, 12, 4)},
+    }
+    forms = {s: "10-K" for s, _ in scope}
+    order = {"SWKHL": 0, "CTNT": 1, "PRU": 2}
+    rows, counters = rdm.build_market_rows(
+        scope, cover, prices, {}, forms, date(2026, 12, 4), None, order
+    )
+    by = {r["symbol"]: r for r in rows}
+    assert by["SWKHL"]["market_cap_status"] == dm.MARKET_CAP_PRICE_STALE
+    assert by["CTNT"]["market_cap_status"] == dm.MARKET_CAP_SHARES_STALE
+    assert by["SWKHL"]["market_cap"] is None
+    assert by["CTNT"]["market_cap"] is None
+    # Cours et actions restent servis, datés : c'est le montant qui est refusé.
+    assert by["SWKHL"]["price"] == 25.21
+    assert by["CTNT"]["shares_as_of"] == date(2026, 3, 19)
+    assert by["PRU"]["market_cap_status"] == dm.MARKET_CAP_COMPUTED
+    assert counters["avec_capitalisation"] == 1
+    assert counters["statut_price_stale"] == 1
+    assert counters["statut_share_count_stale"] == 1

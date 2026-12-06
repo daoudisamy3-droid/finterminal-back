@@ -297,6 +297,18 @@ MARKET_CAP_UNVERIFIED = "share_basis_unverified"
 # l'action n'a pas pu être lu. Retomber sur le plus court remettrait la
 # capitalisation de Prudential sur une obligation (`PRH`, 7,00 Md$).
 MARKET_CAP_PRIMARY_UNDETERMINED = "primary_ticker_undetermined"
+# D110 : un montant sur un cours ou des actions périmés. Mesuré sur les 3 039
+# capitalisations servies du 2026-12-04 (`docs/phase0/capitalisation-perimee.md`) :
+# 14 cours de plus de 7 jours, dont 13 symboles que la SEC ne liste plus
+# (`SWKHL`, une obligation, à 305 M$ sur un cours du 2026-11-02) ; 41 comptes
+# d'actions de plus de 200 jours (`CTNT` à 1 700 $ sur des actions de mars).
+MARKET_CAP_PRICE_STALE = "price_stale"
+MARKET_CAP_SHARES_STALE = "share_count_stale"
+# Sept jours civils : un week-end, un jour férié et un passage manqué. Deux
+# cents jours : un déposant à jour sort une page de garde au plus tous les
+# ~105 jours, et les cadres SEC clos ajoutent au plus un trimestre.
+PRICE_MAX_AGE_DAYS = 7
+SHARES_MAX_AGE_DAYS = 200
 
 # --- Les cinq refus de la place BVMF ---------------------------------------
 #
@@ -410,6 +422,22 @@ def qualify_market_cap(
     if filer_form is None:
         return MARKET_CAP_UNVERIFIED
     return MARKET_CAP_COMPUTED
+
+
+def stale_market_cap_reason(
+    price_date: date | None, shares_as_of: date | None, today: date
+) -> str | None:
+    """La raison de refuser un montant `computed` sur des données périmées, ou `None`.
+
+    Le cours d'abord : vieux de plus d'une semaine, il dit que le symbole ne
+    cote plus (13 des 14 cas de D110-0), et le nombre d'actions n'y change rien.
+    Une date absente ne décide rien : `qualify_market_cap` a déjà refusé.
+    """
+    if price_date is not None and (today - price_date).days > PRICE_MAX_AGE_DAYS:
+        return MARKET_CAP_PRICE_STALE
+    if shares_as_of is not None and (today - shares_as_of).days > SHARES_MAX_AGE_DAYS:
+        return MARKET_CAP_SHARES_STALE
+    return None
 
 
 def primary_tickers(scope: Sequence[tuple[str, int]]) -> set[str]:

@@ -441,6 +441,8 @@ class UniverseItem(BaseModel):
     # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
     # `secondary_ticker_of_the_same_cik`, `primary_ticker_undetermined`,
     # `share_basis_unverified`, `price_unavailable`, `share_count_unavailable`.
+    # `price_stale` et `share_count_stale` (D110 : cours de plus de 7 jours,
+    # actions de plus de 200 jours).
     # Une absence muette
     # enverrait chercher la panne au mauvais endroit.
     market_cap_status: str | None = None
@@ -705,6 +707,8 @@ class InsiderClusterItem(BaseModel):
     # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
     # `secondary_ticker_of_the_same_cik`, `primary_ticker_undetermined`,
     # `share_basis_unverified`, `price_unavailable`, `share_count_unavailable`.
+    # `price_stale` et `share_count_stale` (D110 : cours de plus de 7 jours,
+    # actions de plus de 200 jours).
     # Une absence muette
     # enverrait chercher la panne au mauvais endroit.
     market_cap_status: str | None = None

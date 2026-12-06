@@ -35,3 +35,33 @@ Critères :
   `-W…`, `-U…`, `-R…` ; ou cinquième lettre `W`, `P`, `R`, `U` ajoutée à un
   autre symbole du même CIK).
 - Les désaccords R1 / R2 sont tous listés et lus.
+
+## 3. Résultat sur `2026q1`, et la règle amendée
+
+`symbole-inities.json` : 969 émetteurs à achats dans le périmètre approché, dont
+136 à plusieurs symboles.
+
+| critère | résultat |
+|---|---|
+| K0 | 49 servis présents, 49 reproduits par R0 (`SRZNW` n'est plus dans le fichier SEC) |
+| K1 | 133 / 136 résolus (97,8 %) |
+| K2 | cinq sur six ; `SRZN` n'a qu'un symbole dans le périmètre approché, faute de `SRZNW` |
+| K3 | **échoue** : `XSLLU`, `ACAAU`, `AACOU`, `WLIIU` (unités de SPAC, que les déclarants écrivent) |
+
+R2 échoue donc telle quelle. Règle amendée **R3** (D107-1), écrite avant la
+lecture de `2025q4` :
+
+1. des symboles du CIK, écarter ceux qui ont la forme d'un autre papier (K3) ;
+   si tous l'ont, les garder tous ;
+2. s'il en reste un seul, c'est lui ;
+3. sinon, le plus nommé par les déclarants, égalité départagée par R1 ;
+4. aucun nommé : aucune ligne écrite.
+
+Critères, `SRZNW` (CIK 1824893, servi) remis dans le périmètre :
+
+- **L1** : R3 désigne un symbole pour au moins 95 % des émetteurs à plusieurs
+  symboles de `2025q4`.
+- **L2** : aucun choix n'a la forme d'un autre papier quand le CIK en a un autre.
+- **L3** : les désaccords R1 / R3 de `2025q4` sont lus un à un ; aucun ne doit
+  désigner une préférence, une dette cotée, un bon ou une unité.
+- **L4** : sur `2026q1`, R3 rend les six témoins de K2.

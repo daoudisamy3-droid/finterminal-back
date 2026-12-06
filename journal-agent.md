@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 21:10 UTC — pilote local (Sonnet) : F93, le contrat suivi à l'écran (`front#243`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 20:53. Aucune PR back ouverte, aucun ticket. Dernière livrée D118 (back) → F93.
+- **Vérifié** : D118 déployé, `markets_commodities` au MCP à 20:55 UTC sert `listed_contract` sur 9 / 9 (le « à vérifier » de D118 est fait).
+- **Codé** : chaque carte nomme son contrat et son échéance, note sous les cartes, « YTD » → « Depuis janvier ». Fixture de la vraie route (contrat lisible et illisible).
+- **Contrôles** : `check:markets-session` 20 / 159 rouges avant, 159 / 159 après ; build, 114 `check:*` et smoke à 0.
+- **`front#243`** : au pilote. La ligne F93 de la file passe `LIVRÉ` dans une PR back après sa fusion.
+- **Suite** : PR back de la file pour F93, puis D120 (lecture en séance, lundi) ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 21:00 UTC — pilote local (Opus) : D118, matières premières et échéances (`#923`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 20:34. Aucune PR back ouverte, aucun ticket. Aucune ligne front `PRÊT`, D116 hors fenêtre → D118.

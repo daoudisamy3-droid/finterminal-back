@@ -1,16 +1,17 @@
 """D117 — un achat fait par un plan (salariés, dividendes réinvestis) en code `P`.
 
-    python -m scripts.measure_achats_plan [--quarter 2026q3] [--zip <f>]
+    python -m scripts.measure_achats_plan [--quarter 2026q3] [--zip <f>] [--rule d117-1]
 
 LECTURE SEULE du jeu trimestriel SEC (`SEC_EDGAR_USER_AGENT` requise, jamais
-imprimée ; `--quarter` garde le jeu dans `mesures/`, `--zip` le relit). Règle et
-critères P1 à P5 : `docs/phase0/achats-plan.md` §2 et §3, poussés avant la
-lecture. Sortie 3, rien d'écrit, si le jeu ne se lit pas.
+imprimée ; `--quarter` garde le jeu dans `mesures/`, `--zip` le relit). Règles et
+critères : `docs/phase0/achats-plan.md` §2 et §3, puis §5 et §6, poussés avant
+chaque lecture. Sortie 3, rien d'écrit, si le jeu ne se lit pas.
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import csv
 import io
 import json
@@ -23,7 +24,6 @@ from collections import defaultdict
 from app.services import discovery_metrics as dm
 from scripts import refresh_discovery_metrics as rdm
 from scripts.measure_papier_ordinaire import _rows
-from scripts.measure_prix_aberrants import download_quarter
 
 OUT = "docs/phase0/achats-plan-%s.json"
 TSM_CIK = 1046179
@@ -39,11 +39,34 @@ PLAN = re.compile(
     rf"|\b(?:dividend|distribution)s?{GAP}reinvest\w*"
     rf"|\breinvest\w*{GAP}(?:dividend|distribution)s?\b"
 )
+# D117-1 (§5, poussé avant la lecture de `2026q2`).
+EMPLOYEE_PLAN = re.compile(
+    rf"\bespp\b|(?<!\bnon )\bemployees?{GAP}(?:plan|program|programme|scheme)s?\b"
+)
+REINVESTED = re.compile(
+    r"(?:^(?:\w+ ){0,3}|\b(?:through|to|under|via|from|by|of|with|as) (?:\w+ ){0,6})"
+    rf"(?:drip\b|(?:dividend|distribution)s?{GAP}reinvest"
+    rf"|reinvest\w*{GAP}(?:dividend|distribution)s?\b)"
+)
+DECIDED = re.compile(r"\b(?:optional|voluntary|ocp|(?:stock|share) purchase)\b")
+PARTIAL = re.compile(r"^(?:\w+ ){0,5}includ")
 TO_READ = re.compile(r"\b(?:plans?|programs?|programmes?|schemes?|reinvest\w*|payroll|espp|drip)\b")
 
 
 def normalized(text: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.casefold()).split())
+
+
+def names_plan(text: str, rule: str) -> bool:
+    words = normalized(text)
+    if rule == "d117-0":
+        return bool(PLAN.search(words))
+    if PARTIAL.search(words):
+        return False
+    return bool(
+        EMPLOYEE_PLAN.search(words)
+        or (REINVESTED.search(words) and not DECIDED.search(words))
+    )
 
 
 def note_ids(row: dict, columns=TRANSACTION_NOTE_COLUMNS) -> list[str]:
@@ -80,6 +103,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip")
     parser.add_argument("--quarter")
+    parser.add_argument("--rule", default="d117-1", choices=("d117-0", "d117-1"))
     args = parser.parse_args()
     if args.zip:
         with open(args.zip, "rb") as handle:
@@ -90,10 +114,14 @@ def main() -> int:
             sys.stdout.write("SEC_EDGAR_USER_AGENT absente, rien de mesure.\n")
             return 3
         try:
-            quarter, payload = args.quarter, download_quarter(args.quarter)
+            quarter, response = args.quarter, asyncio.run(rdm.fetch_form345(args.quarter))
         except Exception as e:  # noqa: BLE001
             sys.stdout.write(f"jeu illisible ({type(e).__name__}), rien d'ecrit.\n")
             return 3
+        if response is None:
+            sys.stdout.write("jeu non publie, rien d'ecrit.\n")
+            return 3
+        payload = response.content
         with open(f"mesures/form345-{quarter}.zip", "wb") as handle:
             handle.write(payload)
     else:
@@ -140,7 +168,7 @@ def main() -> int:
         filing = notes[r["ACCESSION_NUMBER"]]
         called = note_ids(r)
         own = [filing.get(i, "") for i in called]
-        hits = [t for t in own if PLAN.search(normalized(t))]
+        hits = [t for t in own if names_plan(t, args.rule)]
         remarks = submissions[r["ACCESSION_NUMBER"]].get("REMARKS") or ""
         if issuer(r) == TSM_CIK:
             for origin, text in (
@@ -206,6 +234,7 @@ def main() -> int:
 
     result = {
         "jeu": quarter,
+        "regle": args.rule,
         "fenetre_depots": [str(window[0]), str(window[1])],
         "achats_P": len(buys),
         "lignes_ecartees": len(dropped),
@@ -238,7 +267,7 @@ def main() -> int:
         "P2_textes_gardes_a_relire": dump(to_read),
         "emetteurs_changes": changed,
     }
-    with open(OUT % quarter, "w", encoding="utf-8", newline="\n") as handle:
+    with open(OUT % f"{quarter}-{args.rule}", "w", encoding="utf-8", newline="\n") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
     sys.stdout.write(

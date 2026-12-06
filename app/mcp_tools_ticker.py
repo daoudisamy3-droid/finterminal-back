@@ -1617,6 +1617,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         perd des chiffres de volume en séance, et cela suffit à franchir le
         plafond dans un sens ou dans l'autre.
 
+        UN PRIX À 0 DANS UNE BOUGIE `1week` OU `1month` EST CORRIGÉ ET NOMMÉ :
+        la source n'y a pas coté 0. Cette bougie seule porte
+        `corrected_fields` : `daily_sessions` = plus haut ou plus bas repris des
+        séances quotidiennes, `unavailable` = champ servi `null`. Cas mesuré :
+        `^KS11`, plus bas à 0. Mesures : docs/phase0/bougies-aberrantes.md.
+
         TROIS RÉSERVES MESURÉES, et aucune n'est un détail :
 
         1. **La dernière bougie est la période EN COURS.** La source la sert

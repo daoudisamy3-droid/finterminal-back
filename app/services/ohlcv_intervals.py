@@ -594,6 +594,60 @@ def aggregate_records(
     return out
 
 
+def zero_price_fields(row: Mapping[str, Any]) -> list[str]:
+    """Les prix servis à 0 par la source : une absence, jamais une cotation.
+
+    Rien d'autre n'est jugé. Un prix négatif se sert (pétrole, avril 2020), et
+    une clôture au-dessus du plus haut aussi : `ISDW.L`, semaine du 2025-01-13,
+    la porte à l'identique dans sa séance du 17.
+    """
+    return [k for k in ("Open", "High", "Low", "Close") if _finite(row.get(k)) == 0]
+
+
+def correct_zero_prices(
+    rows: Sequence[Mapping[str, Any]],
+    daily: Sequence[Mapping[str, Any]],
+    interval: str,
+) -> list[dict[str, Any]]:
+    """Bougies `1wk` / `1mo` dont un prix à 0 est repris des séances, ou `null`.
+
+    D121 (`docs/phase0/bougies-aberrantes.md`) : marché fermé, Yahoo peut ajouter
+    une ligne « en direct » à 0, et yfinance en prend le minimum ; `^KS11`
+    sortait avec un plus bas de 0. Plus haut et plus bas des séances redonnent
+    ceux de la bougie sur 1 472 bougies saines sur 1 478, hors dividende et
+    division. Tout autre cas rend `null`. Le champ touché est nommé dans
+    `corrected_fields`, sur la seule bougie concernée.
+    """
+    buckets: dict[date, list[Mapping[str, Any]]] = {}
+    for row in daily:
+        day = _row_day(row)
+        if day is not None:
+            buckets.setdefault(bucket_start(day, interval), []).append(row)
+
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        record = dict(row)
+        out.append(record)
+        zeros = zero_price_fields(row)
+        if not zeros:
+            continue
+        day = _row_day(row)
+        sessions = buckets.get(bucket_start(day, interval), []) if day else []
+        usable = bool(sessions) and not any(
+            zero_price_fields(s) or _finite(s.get("Dividends")) or _finite(s.get(_SPLITS))
+            for s in sessions
+        )
+        for key in zeros:
+            record[key] = None
+            if usable and key in ("High", "Low"):
+                pick = max if key == "High" else min
+                record[key] = pick(float(s[key]) for s in sessions)
+        record["corrected_fields"] = {
+            key: "unavailable" if record[key] is None else "daily_sessions" for key in zeros
+        }
+    return out
+
+
 #: Ce qu'est `Close` sur une paire de change, par intervalle : (base, raison).
 #: D105-0 (`docs/phase0/devises-cloture.md`) : la « clôture » quotidienne est
 #: proche de l'ouverture du jour, 10 paires sur 10. D106-0

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 09:50 UTC — pilote local (Opus) : file complétée, F88 et F89 en `PRÊT` (`#909`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 09:41. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; lignes bloquées relues, aucune condition levée (D114 reste une opération de production).
+- **Relevé dans le code du front, chiffré au MCP** : `InflationCard.jsx` peint l'IPCH (3,7 %) en orange sur des bornes 1 / 2 points sans source, et chaque variation sur un an en rouge si elle monte (CPI +4,08 %, PCE +3,84 %) → F88. `EarningsSurprisesTable.jsx` : « Beat Rate » vert > 75 %, rouge < 50 %, libellés anglais ; EOG 35 / 49 = 71,4 % rejoué à la main → F89.
+- **Suite** : `#909` au pilote ; réveil suivant : F88 dans `../depot-front` (alternance, dernière livrée D113 back).
+
 ## 2026-12-06 08:35 UTC — pilote local (Opus) : D113 close sans code, D114 ouverte (`#908`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 08:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : D113 (aucune `F…` `PRÊT`).

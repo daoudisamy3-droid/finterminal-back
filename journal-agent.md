@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 21:30 UTC — pilote local (Opus) : D120, variation des matières premières le dimanche (`#924`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 21:15. Aucune PR back ouverte, aucun ticket. `front#243` (F93) encore ouverte → D120, dont la fenêtre fermait à 23:00 UTC.
+- **Mesuré** (critères poussés avant, `cb389c53`) : la veille de Yahoo est le cours lui-même sur 9 matières premières sur 9, aucun indice, aucune paire. Son pourcentage est juste 9 / 9 contre la veille du contrat coté, 16 / 16 ailleurs.
+- **Codé** : dans ce seul cas, la variation est ce pourcentage (`change_basis`) ; absent, `null` ; nul, 0.
+- **Limite** : aucune lecture en séance, un seul dimanche.
+- **À vérifier** au MCP `markets_commodities` : `change_basis` à `previous_close` après la réouverture de 23:00 UTC.
+- **`front#243`** : CI verte à 21:29, au pilote.
+- **Suite** : PR back qui passe F93 `LIVRÉ` après la fusion de `front#243` ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 21:10 UTC — pilote local (Sonnet) : F93, le contrat suivi à l'écran (`front#243`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 20:53. Aucune PR back ouverte, aucun ticket. Dernière livrée D118 (back) → F93.

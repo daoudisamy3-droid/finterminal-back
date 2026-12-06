@@ -78,12 +78,15 @@ def _quote_moment(quote: dict) -> tuple[str, str] | None:
 _NEW_YORK = ZoneInfo("America/New_York")
 
 
-def saturday_quote_day(quote: dict) -> date | None:
-    """Le samedi dont la cotation officielle est datée, sinon `None`.
+def weekend_quote_day(quote: dict) -> date | None:
+    """Le jour de week-end, marché fermé, dont la cotation officielle est datée.
 
     D103 : aucune des places servies (change, contrats à terme, indices) ne
-    tient séance un samedi. Un instrument coté en continu n'est pas visé ; le
-    dimanche non plus, le change y rouvre le soir.
+    tient séance un samedi. D112 : le dimanche non plus avant 17:00 à New York,
+    réouverture du change ; mesuré le 2026-12-06 sur dix paires et quatre
+    week-ends, Yahoo ne pose aucune barre d'une heure datée d'un samedi ou d'un
+    dimanche (`docs/phase0/devises-dimanche.md`). Un instrument coté en continu
+    n'est pas visé.
     """
     if quote.get("price") is None or quote.get("instrument_type") == "CRYPTOCURRENCY":
         return None
@@ -91,11 +94,20 @@ def saturday_quote_day(quote: dict) -> date | None:
     if moment is None:
         return None
     day = date.fromisoformat(moment[0])
-    return day if day.weekday() == 5 else None
+    if day.weekday() == 5:
+        return day
+    reopen_at = datetime(day.year, day.month, day.day, 17, tzinfo=_NEW_YORK)
+    if day.weekday() == 6 and quote["time"] < reopen_at.timestamp():
+        return day
+    return None
+
+
+def _friday_before(day: date) -> date:
+    return day - timedelta(days=day.weekday() - 4)
 
 
 def last_bar_before_weekly_close(
-    bars: Sequence[tuple[datetime, float]], saturday: date
+    bars: Sequence[tuple[datetime, float]], weekend_day: date
 ) -> tuple[datetime, float] | None:
     """Dernière barre d'une heure commencée le vendredi avant 17:00 à New York.
 
@@ -103,7 +115,7 @@ def last_bar_before_weekly_close(
     pose encore des points à 22:00 et 23:00 UTC ; la barre de 21:00 s'accorde à
     la cotation officielle à 0,007 % sur les cinq paires datées du vendredi.
     """
-    friday = saturday - timedelta(days=1)
+    friday = _friday_before(weekend_day)
     close_at = datetime(friday.year, friday.month, friday.day, 17, tzinfo=_NEW_YORK)
     kept = [
         bar for bar in bars
@@ -157,8 +169,8 @@ def build_enriched_quote(
     officielle seulement ; sans elle, `null` avec sa raison — jamais contre
     l'avant-dernière ligne, qui peut être deux séances plus tôt.
 
-    D103 : une cotation datée d'un samedi est écartée et nommée dans
-    `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
+    D103 : une cotation datée d'un samedi (D112 : ou d'un dimanche avant 17:00
+    à New York) est écartée et nommée dans `discarded_quote`. Le cours vient alors de `quote["last_traded"]` (dernière
     barre d'une heure du vendredi), à défaut de la dernière ligne de semaine,
     sans variation (`docs/phase0/devises-weekend.md`).
 
@@ -170,14 +182,15 @@ def build_enriched_quote(
         return None
     official = quote or {}
     discarded: dict | None = None
-    saturday = saturday_quote_day(official)
-    if saturday is not None:
+    weekend_day = weekend_quote_day(official)
+    if weekend_day is not None:
+        saturday = _friday_before(weekend_day) + timedelta(days=1)
         closes = [row for row in closes if row[0][:10] < saturday.isoformat()]
         if not closes:
             return None
         traded = official.get("last_traded")
         discarded = {
-            "price_date": saturday.isoformat(),
+            "price_date": weekend_day.isoformat(),
             "price": float(official["price"]),
             "replaced_by": (
                 "last_hourly_bar_before_weekly_close" if traded else "last_weekday_daily_bar"
@@ -195,7 +208,7 @@ def build_enriched_quote(
             closes = closes[:-1]
         closes = [*closes, (price_date, float(official["price"]))]
     last = closes[-1][1]
-    # La veille portée par une cotation de samedi n'est pas établie (K2 : 8
+    # La veille portée par une cotation de week-end n'est pas établie (K2 : 8
     # paires sur 10 à 0,05 %), et la barre quotidienne du change n'en est pas
     # une (0 témoin sur 5) : pas de variation.
     if discarded is not None:

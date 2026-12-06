@@ -1530,12 +1530,13 @@ class YFinanceService:
             else:
                 basis = "fx_daily_bar_near_open"
         # D103 : une requête de plus, seulement quand la cotation est datée d'un
-        # samedi (5 paires sur 32 symboles le 2026-12-05) ; aucune pour une
+        # samedi (5 paires sur 32 symboles le 2026-12-05) ou d'un dimanche avant
+        # la réouverture (D112 : 1 sur 10 le 2026-12-06) ; aucune pour une
         # paire dont l'année d'heures est déjà lue.
-        saturday = markets_enrichment.saturday_quote_day(quote)
-        if saturday is not None:
+        weekend_day = markets_enrichment.weekend_quote_day(quote)
+        if weekend_day is not None:
             bars = hourly if hourly is not None else self._hourly_bars(ticker, "5d")
-            quote["last_traded"] = self._last_traded_before_weekend(bars, saturday)
+            quote["last_traded"] = self._last_traded_before_weekend(bars, weekend_day)
         return {
             "closes": closes,
             "currency": meta.get("currency"),
@@ -1559,10 +1560,10 @@ class YFinanceService:
 
     @staticmethod
     def _last_traded_before_weekend(
-        bars: list[tuple[datetime, float]] | None, saturday: date
+        bars: list[tuple[datetime, float]] | None, weekend_day: date
     ) -> dict | None:
         """Cours et heure du dernier échange du vendredi, lus en barres d'une heure."""
-        bar = markets_enrichment.last_bar_before_weekly_close(bars or [], saturday)
+        bar = markets_enrichment.last_bar_before_weekly_close(bars or [], weekend_day)
         if bar is None:
             return None
         return {"price": bar[1], "time": int(bar[0].timestamp())}

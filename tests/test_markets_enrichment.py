@@ -11,6 +11,7 @@ from app.services.markets_enrichment import (
     compute_perf_ytd,
     fx_daily_closes,
     last_bar_before_weekly_close,
+    weekend_quote_day,
 )
 
 
@@ -223,8 +224,8 @@ def test_saturday_quote_without_hourly_bar_falls_back_to_the_last_weekday_bar():
     assert out["discarded_quote"]["replaced_by"] == "last_weekday_daily_bar"
 
 
-def test_weekday_and_sunday_quotes_discard_nothing():
-    """Le change rouvre le dimanche soir : seul le samedi n'a aucune séance."""
+def test_weekday_and_sunday_evening_quotes_discard_nothing():
+    """Le change rouvre le dimanche à 17:00 à New York : après, rien n'est écarté."""
     closes = [("2026-12-04T00:00:00+00:00", 1.0813)]
     sunday = {
         "price": 1.0840,
@@ -237,6 +238,63 @@ def test_weekday_and_sunday_quotes_discard_nothing():
     assert out["price_date"] == "2026-12-06"
     assert out["percent_change"] is not None
     assert out["discarded_quote"] is None
+
+
+# D112 — cas figé le dimanche 2026-12-06 à 07:27 UTC
+# (`docs/phase0/devises-dimanche.json`) : cotation officielle de `GBPUSD=X`
+# datée du dimanche 06/12 à 02:48:12 UTC, 21:48 le samedi à New York.
+
+_GBPUSD_CLOSES = [
+    ("2026-12-02", 1.3012869358062744),
+    ("2026-12-03", 1.297117829322815),
+    ("2026-12-04", 1.2987350225448608),
+]
+_GBPUSD_SUNDAY_MORNING = {
+    "price": 1.2988,
+    "previous_close": 1.2973,
+    "time": 1796525292,
+    "timezone": "Europe/London",
+}
+
+
+def test_sunday_quote_before_the_reopening_is_discarded_like_saturday():
+    quote = {
+        **_GBPUSD_SUNDAY_MORNING,
+        # T' : barre commencée le vendredi à 21:00 UTC (16:00 à New York).
+        "last_traded": {"price": 1.2987350225448608, "time": 1796418000},
+    }
+    out = build_enriched_quote("GBPUSD=X", _GBPUSD_CLOSES, "USD", quote)
+    assert out["price"] == 1.2987350225448608
+    assert out["price_date"] == "2026-12-04"
+    assert out["price_time"] == "2026-12-04T21:00:00Z"
+    # Le dimanche ne compte plus comme une séance dans la courbe (1,2988 servi avant).
+    assert out["sparkline_30d"] == [1.3012869358062744, 1.297117829322815, 1.2987350225448608]
+    assert out["change"] is None
+    assert out["previous_close"] is None
+    assert out["change_unavailable_reason"] == "weekend_quote_discarded"
+    assert out["discarded_quote"] == {
+        "price_date": "2026-12-06",
+        "price": 1.2988,
+        "replaced_by": "last_hourly_bar_before_weekly_close",
+    }
+
+
+def test_weekend_quote_day_turns_at_17h_new_york_on_sunday():
+    sunday = {"price": 1.0, "timezone": "Europe/London"}
+    # 21:59:59 UTC = 16:59:59 à New York : marché fermé.
+    assert weekend_quote_day({**sunday, "time": 1796594399}) == date(2026, 12, 6)
+    # 22:00:00 UTC = 17:00 à New York : réouverture, rien n'est écarté.
+    assert weekend_quote_day({**sunday, "time": 1796594400}) is None
+    assert weekend_quote_day({**_EURJPY_SATURDAY}) == date(2026, 12, 5)
+
+
+def test_last_bar_before_weekly_close_reads_friday_from_a_sunday():
+    utc = timezone.utc
+    bars = [
+        (datetime(2026, 12, 4, 21, tzinfo=utc), 1.29874),
+        (datetime(2026, 12, 4, 22, tzinfo=utc), 1.29880),  # posé après la clôture
+    ]
+    assert last_bar_before_weekly_close(bars, date(2026, 12, 6)) == bars[0]
 
 
 def test_round_the_clock_instrument_keeps_its_saturday_quote():

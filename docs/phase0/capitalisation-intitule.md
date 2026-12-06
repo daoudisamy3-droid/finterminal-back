@@ -136,8 +136,8 @@ relue ligne par ligne (§5) plutôt que crue sur son total.
 
 Les 15 « autre papier » de la vérité, lus un à un :
 
-- **neuf émetteurs reçoivent aujourd'hui une capitalisation sur une
-  obligation ou une préférence**, tous vus par N : `CHSCL` (CHS, cinq
+- **neuf émetteurs dont le symbole retenu est une obligation ou une
+  préférence**, tous vus par N : `CHSCL` (CHS, cinq
   préférences), `ENO`, `EAI`, `ELC`, `EMP` (obligations hypothécaires des
   filiales d'Entergy), `GPJA` (Georgia Power, dette subordonnée), `ATHS`
   (Athene, dette subordonnée), `NRUC` (National Rural Utilities, dette
@@ -167,15 +167,46 @@ Sans critère : 93 intitulés non rangés (fonds indiciels et crypto-actifs —
 « Registered Shares » de `GRMN` et `BG`, « CommonStock » collé) ; 35
 symboles de P sans intitulé dans la fenêtre.
 
+### Ce que la production sert pour ces neuf (MCP `screener`, 05:10 UTC)
+
+La sonde mesure un symbole RETENU, pas une capitalisation SERVIE : il faut
+encore un nombre d'actions, et que l'émetteur soit dans `financial_metrics`.
+Relu au MCP par code SIC (cours du 2026-12-04), chaque code lu en entier :
+
+| symbole | SIC | servi ? | statut servi |
+|---|---|---|---|
+| `CHSCL` | 5150 | oui | `share_count_unavailable` — CHS n'a pas d'actions ordinaires |
+| `NRUC` | 6159 | oui | `share_count_unavailable` — une coopérative |
+| `EAI`, `ELC`, `EMP`, `ENO`, `GPJA` | 4911 | non (51 lignes) | — |
+| `ATHS` | 6311 | non (29 lignes) | — |
+| `TPTS` | 6798 | non (279 lignes) | — |
+
+**Aucune des neuf ne reçoit aujourd'hui une capitalisation servie.** Un
+émetteur dont aucun titre coté n'est une action n'a, en pratique, pas
+d'actions ordinaires à compter : `resolve_shares` ne trouve rien, et le
+refus existant le couvre déjà.
+
+En revanche, la même lecture montre un cas que la sonde ne pouvait pas
+voir : **`SWKHL`** (SWK Holdings, « 9.00% Senior Notes due 2027 », SIC
+6159) sort à **305 M$ `computed`**, cours du **2026-11-02**, actions au
+**2026-03-16**. SWK n'a rien déposé d'août à novembre, donc il est hors de
+P : ce n'est pas un défaut d'intitulé lisible, c'est un émetteur qui a
+cessé de déposer et dont seule l'obligation cote encore. Ligne à part
+(D110).
+
 ## 6. Décision
 
-**D109-0 conclut : T.** La page de garde de la SEC, lue dans les jeux
-mensuels « Financial Statement and Notes », dit pour tout le périmètre quel
-symbole est une action, sans une requête par émetteur. Le statut servi est
-celui qui existe déjà, `non_common_share_ticker`, montant `null` (C4).
+**D109-0 tranche : rien à coder pour cette ligne aujourd'hui.** Si un code
+était écrit, la règle serait T (la page de garde, C3) ; N échoue à C2. Mais
+le défaut décrit par D109 ne produit aucune capitalisation servie : les deux
+émetteurs du périmètre sont déjà `null`, faute d'actions ordinaires. Écrire
+un stockage d'intitulés mensuel pour zéro ligne servie serait un coût sans
+mesure qui le justifie.
 
-**Le code n'est pas dans cette PR** (D109-1, ligne à part dans la file).
-Ce qu'il doit trancher, nommé ici pour qu'il ne le découvre pas :
+**À rouvrir** si une capitalisation `computed` apparaît sur un symbole dont
+la page de garde dit « autre papier » : la sonde se rejoue
+(`python -m scripts.measure_capitalisation_intitule --fetch`), et ce
+paragraphe dit ce que le code devra trancher, pour qu'il ne le découvre pas :
 
 - **où vit l'intitulé entre deux passages** : l'étape `market` est
   quotidienne, les jeux sont mensuels (56 à 333 Mo). Lire 793 Mo chaque jour
@@ -200,4 +231,6 @@ Ce qu'il doit trancher, nommé ici pour qu'il ne le découvre pas :
   leur capitalisation est le cours d'un certificat multiplié par des actions
   ordinaires, faux d'un facteur inconnu — le défaut que `qualify_market_cap`
   refuse déjà chez un déposant 20-F. T les écarterait aussi ; ce n'est pas
-  l'objet de la ligne, c'est écrit pour D109-1.
+  l'objet de la ligne. Servis ou non : non relu ici.
+- Le relevé de production est fait par code SIC : un émetteur classé sous un
+  autre code que celui de son dernier dépôt échapperait à la lecture.

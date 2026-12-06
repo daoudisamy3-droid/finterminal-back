@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 432 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 458 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 459 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -597,6 +597,7 @@
     { "ref": "D115", "type": "dette", "titre": "Devises : un cours du vendredi soir, marché déjà fermé, sert de cours du change et du portefeuille", "etat": "LIVRÉ", "pr": "#915", "note": "Le week-end, l'euro-dollar et l'euro-livre s'affichent maintenant au cours de clôture du vendredi (23h à Paris), comme les huit autres devises, et plus sur un cours glané après la fermeture. Mesuré : 19 des 40 cours publiés après la fermeture sur un mois s'en écartent d'au moins 0,02 %. Le portefeuille n'est pas touché (écart de 0,011 %)." },
     { "ref": "D116", "type": "dette", "titre": "Devises : en semaine, après 23h à Paris, le dernier point de la courbe d'une devise n'est plus pris à la même heure que les autres", "etat": "PRÊT", "pr": null, "note": "Chaque jour de la courbe est pris à 23h à Paris, sauf le jour même entre 23h et 1h, où c'est le cours du moment : sur un mois, l'écart médian est de 0,02 à 0,06 % sur les dix devises. Le marché est ouvert : le cours affiché doit rester celui du moment, seule la courbe est en cause." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
+    { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "PRÊT", "pr": null, "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F88", "type": "lot", "titre": "Front : ne plus peindre l’inflation en vert, orange ou rouge sur des bornes inventées", "etat": "LIVRÉ", "pr": "front#238", "note": "L’inflation zone euro à 3,7 % sort en orange, et toute hausse des prix sur un an sort en rouge : des bornes sans source, donc un jugement." },
     { "ref": "F89", "type": "lot", "titre": "Front : le taux de résultats au-dessus de l’attendu sans couleur de jugement, en français", "etat": "LIVRÉ", "pr": "front#239", "note": "Le taux garde la couleur du texte et dit sur combien de publications il repose ; libellés en français." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },

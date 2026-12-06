@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 13:30 UTC — pilote local (Opus) : D115 livrée en PR (`#915`), D116 ajoutée
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 12:48. Aucune PR back ouverte, aucun ticket `arbitrage`. Dernière livrée F90 (front) → ligne back : D115, seule `PRÊT`.
+- **Phase 0** (`docs/phase0/devises-apres-cloture.md`, critères poussés avant lecture `5c5e7a6`, aucun amendement) : A1 19 / 40 points publiés après le vendredi 17:00 New York à ≥ 0,02 % de T' (max 0,0875 %) ; A2 `EURUSD`, `EURGBP` ; P échoue (portefeuille −0,0108 %, non touché) ; B passe 10 / 10 → D116 `PRÊT`.
+- **Code** : une paire (`CURRENCY`) datée d'un vendredi à partir de 17:00 New York suit la règle du samedi ; cache `markets` `v6`. Test rouge puis vert ; service relancé en direct : `EUR/USD` 1,0830716 à 21:00 UTC, variation `null`.
+- **CI** `#915` verte (pytest, état). À fusionner par le pilote hors fenêtre D8 ; vérifier ensuite au MCP `markets_forex` avant dimanche 22:00 UTC.
+- **Suite** : alternance → première ligne `F…` `PRÊT`, sinon D116.
+
 ## 2026-12-06 12:50 UTC — pilote local (Opus) : file complétée, D115 en `PRÊT` (`#914`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 12:44. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; lignes bloquées relues, aucune condition levée. Dernière livrée F90 (front), donc une ligne back.

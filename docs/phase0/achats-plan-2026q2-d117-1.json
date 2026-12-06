@@ -1,0 +1,3210 @@
+{
+ "jeu": "2026q2",
+ "regle": "d117-1",
+ "fenetre_depots": [
+  "2026-04-01",
+  "2026-06-30"
+ ],
+ "achats_P": 5326,
+ "lignes_ecartees": 167,
+ "emetteurs_touches": 22,
+ "au_moins_2_acheteurs_avant": 417,
+ "au_moins_2_acheteurs_apres": 409,
+ "passent_sous_deux": [
+  {
+   "cik": 763907,
+   "symbole": "FUNC",
+   "avant": {
+    "acheteurs": 4,
+    "achats": 5,
+    "valeur": "12353.073",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 919864,
+   "symbole": "FNWD",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 3,
+    "valeur": "3437.935",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1063761,
+   "symbole": "SPG",
+   "avant": {
+    "acheteurs": 10,
+    "achats": 10,
+    "valeur": "412998.60",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1072627,
+   "symbole": "KFS",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 11,
+    "valeur": "63387.090",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "44623.000",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1352010,
+   "symbole": "EPAM",
+   "avant": {
+    "acheteurs": 6,
+    "achats": 6,
+    "valeur": "44999.1630",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1361538,
+   "symbole": "PRIM",
+   "avant": {
+    "acheteurs": 2,
+    "achats": 2,
+    "valeur": "1001674.416",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "1000007.400",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1710482,
+   "symbole": "JMSB",
+   "avant": {
+    "acheteurs": 2,
+    "achats": 3,
+    "valeur": "52133.370",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1839799,
+   "symbole": "GAMB",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 3,
+    "valeur": "27403.920",
+    "doublons": 0
+   },
+   "apres": null
+  }
+ ],
+ "P3_changes_sans_ligne_ecartee": [],
+ "groupes_meme_jour_meme_prix": {
+  "au_moins_3_depots": 95,
+  "dont_plan_declare": 8,
+  "dont_sans_aucune_note": 42,
+  "sans_note_les_plus_gros": [
+   [
+    "QNT",
+    "05-JUN-2026",
+    "60.0",
+    11
+   ],
+   [
+    "PCSA",
+    "31-MAR-2026",
+    "2.54",
+    10
+   ],
+   [
+    "MOBI",
+    "11-MAY-2026",
+    "15.0",
+    9
+   ],
+   [
+    "FMBM",
+    "18-JUN-2026",
+    "36.1",
+    8
+   ],
+   [
+    "PCSA",
+    "15-APR-2026",
+    "2.97",
+    8
+   ],
+   [
+    "UBCP",
+    "27-MAY-2026",
+    "14.93",
+    7
+   ],
+   [
+    "YORW",
+    "16-APR-2026",
+    "29.13",
+    7
+   ],
+   [
+    "EMYB",
+    "15-JUN-2026",
+    "21.45",
+    6
+   ],
+   [
+    "PCSA",
+    "30-APR-2026",
+    "2.69",
+    6
+   ],
+   [
+    "0001925309",
+    "23-JUN-2026",
+    "28.81",
+    5
+   ],
+   [
+    "PCSA",
+    "15-JUN-2026",
+    "2.22",
+    5
+   ],
+   [
+    "BWFG",
+    "05-JUN-2026",
+    "53.7",
+    5
+   ],
+   [
+    "SSMR",
+    "05-JUN-2026",
+    "13.5",
+    5
+   ],
+   [
+    "PCSA",
+    "29-MAY-2026",
+    "2.57",
+    5
+   ],
+   [
+    "PCSA",
+    "15-MAY-2026",
+    "2.97",
+    5
+   ]
+  ]
+ },
+ "TSM": {
+  "avant": {
+   "acheteurs": 29,
+   "achats": 78,
+   "valeur": "1042656.900",
+   "doublons": 24
+  },
+  "apres": {
+   "acheteurs": 3,
+   "achats": 12,
+   "valeur": "783128.100",
+   "doublons": 0
+  },
+  "textes": {
+   "remarques | ": 102,
+   "autre note | Common Shares purchased and held under the issuer's Employee Stock Purchase Plan (\"ESPP\").": 101,
+   "transaction | Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer pursuant to terms predetermined by the issuer.": 87,
+   "autre note | Represents Common Shares purchased by a trust with cash received under the issuer's Long-Term Incentive (\"LTI\") Bonus Plan, over which the filer has obtained investment control.": 69,
+   "transaction | The price was translated from the average purchase price of NT$2,392.5207 in New Taiwan dollars, at the rate of NT$31.475 to US$1.": 32,
+   "autre note | Each American Depositary Share represents five (5) Common Shares.": 31,
+   "transaction | The price was translated from the average purchase price of NT$2,257.1777 in New Taiwan dollars, at the rate of NT$31.429 to US$1.": 29,
+   "transaction | The price was translated from the average purchase price of NT$1,837.2789 in New Taiwan dollars, at the rate of NT$31.748 to US$1.": 29,
+   "transaction | Each American Depositary Share represents five (5) Common Shares.": 6,
+   "autre note | [Continued from footnote 6] In addition, the notes may be redeemed for cash, (i) if, during the observation period prior to the Exercisable Date, the closing price of each basket component has reached its initial reference level at least once, or (ii) if the notes are not redeemed early and the closing price of the worst-performing basket component is at or above its strike price on the Exercisable Date.": 3,
+   "autre note | Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer's Immediate Family Member, who is a TSMC employee, pursuant to terms predetermined by the issuer.": 3,
+   "transaction | Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer's Immediate Family Member, who is a TSMC employee, pursuant to terms predetermined by the issuer.": 3,
+   "autre note | Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer pursuant to terms predetermined by the issuer.": 3,
+   "autre note | Represents American Depositary Shares held in a joint account with the reporting person's spouse.": 3,
+   "autre note | [Continued from footnote 8] In addition, the notes may be redeemed for cash, (i) if, during the observation period prior to the Exercisable Date, the closing price of each basket component has reached its initial reference level at least once, or (ii) if the notes are not redeemed early and the closing price of the worst-performing basket component is at or above its strike price on the Exercisable Date.": 2,
+   "autre note | The Equity Linked Notes are issued by UBS AG that reference a basket of equity securities that includes the issuer's American Depositary Shares. The principal amount of the notes is US$150,000. The notes are exercisable and expire on March 4, 2027 (the \"Exercisable Date\"). Under the terms of the notes, if the notes are not redeemed early and the closing price of the worst-performing basket component is below its strike price on the Exercisable Date, the notes may be settled by delivery of shares or American Depositary Shares of that worst-performing basket component plus cash in lieu of any fractional share. The strike price for each basket component equals 55% of its initial reference level. If the issuer's American Depositary Shares are determined to be the worst-performing basket component, settlement may result in delivery of up to 703 American Depositary Shares of the issuer at a strike price of 213.2515 per American Depositary Share. [Continued in footnote 9]": 2,
+   "autre note | The Equity Linked Notes are issued by UBS AG that reference a basket of equity securities that includes the issuer's American Depositary Shares. The principal amount of the notes is US$150,000. The notes are exercisable and expire on September 21, 2026 (the \"Exercisable Date\"). Under the terms of the notes, if the notes are not redeemed early and the closing price of the worst-performing basket component is below its strike price on the Exercisable Date, the notes may be settled by delivery of shares or American Depositary Shares of that worst-performing basket component plus cash in lieu of any fractional share. The strike price for each basket component equals 70% of its initial reference level. If the issuer's American Depositary Shares are determined to be the worst-performing basket component, settlement may result in delivery of up to 636 American Depositary Shares of the issuer at a strike price of 235.697 per American Depositary Share. [Continued in footnote 7]": 2,
+   "autre note | [Continued from footnote 6] The strike price for each basket component equals 72.30% of its initial reference level. If the issuer's American Depositary Shares are determined to be the worst-performing basket component, settlement may result in delivery of up to 71 American Depositary Shares of the issuer at a strike price of US$278.8973 per American Depositary Share. In addition, the notes may be redeemed for cash, (i) if, during the observation period prior to the Exercisable Date, the closing price of each basket component has reached its initial reference level at least once, or (ii) if the notes are not redeemed early and the closing price of the worst-performing basket component is at or above its strike price on the Exercisable Date.": 2,
+   "autre note | The Equity Linked Notes are issued by Goldman Sachs International that reference a basket of equity securities that includes the issuer's American Depositary Shares. The principal amount of the notes is US$20,000. The notes are exercisable and expire on June 3, 2026 (the \"Exercisable Date\"). Under the terms of the notes, if the notes are not redeemed early and the closing price of the worst-performing basket component is below its strike price on the Exercisable Date, the notes may be settled by delivery of shares or American Depositary Shares of that worst-performing basket component plus cash in lieu of any fractional share. [Continued in footnote 7]": 2,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,410, at the rate of NT$31.837 to US$1.": 1,
+   "autre note | The price was translated from New Taiwan dollars, NT$2,440, at the rate of NT$31.837 to US$1.": 1,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,440, at the rate of NT$31.837 to US$1.": 1,
+   "autre note | The price was translated from New Taiwan dollars, NT$2,410, at the rate of NT$31.837 to US$1.": 1,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,505, at the rate of NT$31.631 to US$1.": 1,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,375, at the rate of NT$31.559 to US$1.": 1,
+   "autre note | The Equity Linked Notes are issued by UBS AG that reference a basket of equity securities that includes the issuer's American Depositary Shares. The principal amount of the notes is US$150,000. The notes are exercisable and expire on March 4, 2027 (the \"Exercisable Date\"). Under the terms of the notes, if the notes are not redeemed early and the closing price of the worst-performing basket component is below its strike price on the Exercisable Date, the notes may be settled by delivery of shares or American Depositary Shares of that worst-performing basket component plus cash in lieu of any fractional share. The strike price for each basket component equals 55% of its initial reference level. If the issuer's American Depositary Shares are determined to be the worst-performing basket component, settlement may result in delivery of up to 703 American Depositary Shares of the issuer at a strike price of 213.2515 per American Depositary Share. [Continued in footnote 7]": 1,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,210, at the rate of NT$31.650 to US$1.": 1,
+   "autre note | The price was translated from New Taiwan dollars, NT$2,215, at the rate of NT$31.650 to US$1.": 1,
+   "transaction | The price was translated from New Taiwan dollars, NT$2,215, at the rate of NT$31.650 to US$1.": 1,
+   "autre note | The price was translated from New Taiwan dollars, NT$2,210, at the rate of NT$31.650 to US$1.": 1,
+   "autre note | The shares reported are owned by the Malcolm Bean Irrevocable Trust, for which the reporting person serves as investment advisor and exercises investing authority over such shares.": 1
+  }
+ },
+ "P1_notes_qui_ecartent": [
+  {
+   "cle": "transaction",
+   "lignes": 87,
+   "emetteurs": [
+    "TSM"
+   ],
+   "texte": "Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer pursuant to terms predetermined by the issuer.",
+   "depot": "0001046179-26-000365"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 12,
+   "emetteurs": [
+    "EQH"
+   ],
+   "texte": "Reflects shares acquired through a dividend reinvestment plan inadvertently administered by the reporting person's broker dealer and not previously reported.  Late disclosure of these shares resulted from the reporting person's initial understanding the automatic dividend reinvestment plan was not active.",
+   "depot": "0001628280-26-037383"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 10,
+   "emetteurs": [
+    "SPG"
+   ],
+   "texte": "Represents shares of common stock acquired through the reinvestment of dividends received on restricted stock awarded to the Reporting Person as non-cash compensation under the Simon Property Group, L.P. 2019 Stock Incentive Plan.",
+   "depot": "0001272064-26-000006"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 7,
+   "emetteurs": [
+    "RC"
+   ],
+   "texte": "Reflects transactions pursuant to a dividend reinvestment election with respect to certain of the reporting person's holdings.",
+   "depot": "0001628280-26-039790"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 6,
+   "emetteurs": [
+    "EPAM"
+   ],
+   "texte": "The reporting person is voluntarily reporting the acquisition of the Issuer's Common Stock pursuant to the EPAM Systems, Inc. 2021 Employee Stock Purchase Plan (the \"ESPP\"), for the ESPP purchase period of November 1, 2025 through April 30, 2026 (the \"Purchase Period\"). This transaction is also exempt from Rule 16b-3(c). In accordance with the ESPP, these shares were purchased at the lesser of (i) 85% of the fair market value of such shares of Common Stock on the first trading day of the Purchase Period and (ii) 85% of the fair market value of such shares of Common Stock on the last day of the Purchase Period.",
+   "depot": "0001538408-26-000004"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 5,
+   "emetteurs": [
+    "KFS",
+    "KWY"
+   ],
+   "texte": "The shares of Common Stock were acquired pursuant to the Kingsway America Inc. Employee Share Purchase Plan, as amended and restated effective May 29, 2014 (the \"ESPP\"). Pursuant to the ESPP, eligible employees may contribute an amount up to 5% of adjusted salary for each regular payroll period and, to the extent such employee has been employed by Kingsway America Inc. and its subsidiaries for 12 months, the company will make a matching contribution equal to 100% of such employee's contribution. The employee contributions and company contributions are used to purchase, as soon as administratively practicable after the date of such contributions, shares of Kingsway Financial Services Inc. The shares are acquired by the administrator of the ESPP on the open market through the services of a duly registered stockbroker.",
+   "depot": "0001072627-26-000032"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 5,
+   "emetteurs": [
+    "FUNC"
+   ],
+   "texte": "The shares were purchased pursuant to a dividend reinvestment program offered through a brokerage account maintained by the reporting person.",
+   "depot": "0001014100-26-000004"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "KWY"
+   ],
+   "texte": "The shares of Common Stock were acquired pursuant to the Kingsway America Inc. Employee Share Purchase Plan, as amended and restated effective May 29, 2014 (the \"ESPP\"). Pursuant to the ESPP, eligible employees may contribute an amount up to 5% of adjusted salary for each regular payroll period and, to the extent such employee has been employed by Kingsway America Inc. and its subsidiaries for 12 months, the company will make a matching contribution equal to 100% of such employee's contribution. The employee contributions and company contributions are used to purchase, as soon as administratively practicable after the date of such contributions, shares of Kingsway Corporation The shares are acquired by the administrator of the ESPP on the open market through the services of a duly registered stockbroker.",
+   "depot": "0001072627-26-000041"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "TSM"
+   ],
+   "texte": "Common Shares purchased by the administrator of the issuer's Employee Stock Purchase Plan (\"ESPP\") on behalf of the filer's Immediate Family Member, who is a TSMC employee, pursuant to terms predetermined by the issuer.",
+   "depot": "0001046179-26-000356"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "JMSB"
+   ],
+   "texte": "Reinvestment of cash dividends.",
+   "depot": "0001898828-26-000002"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "BX"
+   ],
+   "texte": "These shares were purchased in connection with a dividend reinvestment through brokerage accounts.",
+   "depot": "0001193125-26-221785"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "GAMB"
+   ],
+   "texte": "Ordinary shares purchased pursuant to the Company's 2023 Employee Share Purchase Plan.",
+   "depot": "0001839799-26-000084"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "FNWD"
+   ],
+   "texte": "Shares acquired from the Dividend Reinvestment Plan",
+   "depot": "0001628280-26-022743"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "CME"
+   ],
+   "texte": "Represents shares acquired pursuant to a broker-administered dividend reinvestment plan.",
+   "depot": "0001212852-26-000003"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "PPG"
+   ],
+   "texte": "Shares acquired by the reporting person under the PPG Industries dividend reinvestment program.",
+   "depot": "0000079879-26-000214"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "CWBC"
+   ],
+   "texte": "Shares were purchased as part of the Company's ESPP plan.",
+   "depot": "0001628280-26-039397"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "AHRT"
+   ],
+   "texte": "Shares purchased pursuant to a broker-sponsored dividend reinvestment program.",
+   "depot": "0001569187-26-000051"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "GRNT"
+   ],
+   "texte": "Shares acquired through automatic dividend reinvestment pursuant to the terms of a brokerage account.",
+   "depot": "0001628280-26-043504"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "DAKT"
+   ],
+   "texte": "98 shares purchased under the Daktronics, Inc. Employee Stock Purchase Plan for the period ended April 30, 2026.",
+   "depot": "0001628280-26-030967"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "HAYW"
+   ],
+   "texte": "Shares purchased pursuant to the Issuer's qualified employee stock purchase plan under Section 423 of the Internal Revenue Code.",
+   "depot": "0001752466-26-000009"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "UPBD"
+   ],
+   "texte": "The shares were purchased pursuant to a dividend reinvestment feature of a brokerage account maintained by the Jeffrey J Brown Living Trust, of which the reporting person is the sole trustee and sole beneficiary.",
+   "depot": "0001628280-26-028996"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "UPBD"
+   ],
+   "texte": "The shares were purchased pursuant to a dividend reinvestment feature of a brokerage account maintained by Brown Equity Partners, LLC, which is owned by the reporting person.",
+   "depot": "0001628280-26-028996"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "PRIM"
+   ],
+   "texte": "These transactions were the result of the automatic reinvestment of dividends received on shares of issuer common stock pursuant to a broker-sponsored dividend reinvestment plan.",
+   "depot": "0001216725-26-000006"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "RM"
+   ],
+   "texte": "Represents shares acquired in a one-time transaction made pursuant to the inadvertent automatic enrollment in a dividend reinvestment program within the personal brokerage account of the Reporting Person.",
+   "depot": "0001193125-26-147724"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "GBLI"
+   ],
+   "texte": "Represents an acquisition of Class A Common Shares (\"A Common Shares\") through a reinvestment of dividends.",
+   "depot": "0001193125-26-140605"
+  }
+ ],
+ "P2_textes_gardes_a_relire": [
+  {
+   "cle": "transaction",
+   "lignes": 79,
+   "emetteurs": [
+    "COE"
+   ],
+   "texte": "These transactions were effected pursuant to a Rule 10b5-1 trading plan previously adopted by the reporting person on December 25, 2025.",
+   "depot": "0001104659-26-079099"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 63,
+   "emetteurs": [
+    "NMM"
+   ],
+   "texte": "The number of common units beneficially owned by Ms. Frangou includes (i) 3,183,199 common units owned indirectly through N Shipmanagement Acquisition Corp., an entity affiliated with her; (ii) 1,489,115 common units in the aggregate owned indirectly through three other entities affiliated with her and (iii) 86,304 common units owned through Raymar Investments S.A., an entity affiliated with Ms. Frangou, pursuant to a Rule 10b5-1 trading plan with UBS Financial Services Inc as of June 30, 2026.",
+   "depot": "0001193125-26-291189"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 62,
+   "emetteurs": [
+    "NMM"
+   ],
+   "texte": "The transactions reported herein were made pursuant to a Rule 10b5-1 trading plan between Raymar Investments S.A., an entity affiliated with Ms. Frangou, and UBS Financial Services Inc. adopted on December 9, 2025.",
+   "depot": "0001193125-26-291189"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 61,
+   "emetteurs": [
+    "NMM"
+   ],
+   "texte": "The number of common units beneficially owned by Ms. Frangou includes (i) 3,183,199 common units owned indirectly through N Shipmanagement Acquisition Corp., an entity affiliated with her; (ii) 1,489,115 common units in the aggregate owned indirectly through three other entities affiliated with her and (iii) 39,026 common units owned through Raymar Investments S.A., an entity affiliated with Ms. Frangou, pursuant to a Rule 10b5-1 trading plan with UBS Financial Services Inc as of April 30, 2026.",
+   "depot": "0001193125-26-204725"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 60,
+   "emetteurs": [
+    "NMM"
+   ],
+   "texte": "The number of common units beneficially owned by Ms. Frangou includes (i) 3,183,199 common units owned indirectly through N Shipmanagement Acquisition Corp., an entity affiliated with her; (ii) 1,489,115 common units in the aggregate owned indirectly through three other entities affiliated with her and (iii) 61,905 common units owned through Raymar Investments S.A., an entity affiliated with Ms. Frangou, pursuant to a Rule 10b5-1 trading plan with UBS Financial Services Inc as of May 29, 2026.",
+   "depot": "0001193125-26-249222"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 33,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes (i) 21,125 shares of restricted stock credited to the Reporting Person's account under the Issuer's 2009 Incentive Plan; (ii) 6,750 RSUs; and (iii) 1,075,955 shares of common stock. Excludes 2,000 shares indirectly owned in contributory 401(k) and IRA accounts. Each share of restricted stock and each RSU represents the right to receive, at settlement, one share of common stock.",
+   "depot": "0001548312-26-000029"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 23,
+   "emetteurs": [
+    "GLP"
+   ],
+   "texte": "Global GP LLC is purchasing common units for the purpose of satisfying obligations pursuant to awards previously granted to directors and officers under the Global Partners LP Long-Term Incentive Plan (\"LTIP\"). The reporting person disclaims any pecuniary interest in these securities, and this report shall not be deemed an admission that the reporting person is the beneficial owner of the securities for the purpose of Section 16.",
+   "depot": "0001339396-26-000081"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 22,
+   "emetteurs": [
+    "FCBM"
+   ],
+   "texte": "Reflects shares purchased pursuant to a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-277894"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 20,
+   "emetteurs": [
+    "COE"
+   ],
+   "texte": "Represents restricted share units (\"RSUs\") granted to the reporting person pursuant to the issuer's share incentive plans. Each RSU represents the contingent right to receive one (1) Class A ordinary share of the issuer upon vesting.",
+   "depot": "0001104659-26-079099"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 19,
+   "emetteurs": [
+    "BWFG"
+   ],
+   "texte": "1,455 shares of restricted stock granted on February 9, 2026, pursuant to the 2022 Bankwell Financial Group, Inc. Stock Plan with 485 to vest on February 7, 2027. 485 will vest on February 7, 2028 and 485 will vest on February 7, 2029.",
+   "depot": "0001505732-26-000091"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 19,
+   "emetteurs": [
+    "BWFG"
+   ],
+   "texte": "1,800 shares of restricted stock granted on February 7, 2025, pursuant to the 2022 Bankwell Financial Group, Inc. Stock Plan with 600 to vest on February 7, 2026. 600 will vest on February 7, 2027 and 600 will vest on February 7, 2028. As of the filing date, 600 shares have vested.",
+   "depot": "0001505732-26-000091"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 19,
+   "emetteurs": [
+    "BWFG"
+   ],
+   "texte": "1,600 shares of restricted stock granted on December 29, 2023, pursuant to the 2022 Bankwell Financial Group, Inc. Stock Plan with 533 vested on February 7, 2025, 533 will vest on February 7, 2026 and 534 will vest on February 7, 2027. As of the filing date, 1,066 shares have vested.",
+   "depot": "0001505732-26-000091"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 15,
+   "emetteurs": [
+    "CBKM"
+   ],
+   "texte": "Includes shares acquired through dividend reinvestment plan",
+   "depot": "0001437749-26-020959"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 15,
+   "emetteurs": [
+    "BWFG"
+   ],
+   "texte": "1,600 shares of restricted stock granted on December 30, 2022, pursuant to the 2012 Bankwell Financial Group, Inc. Stock Plan and will vest in four equal annual installments of 25%, with the first installment vesting on January 2, 2024 and an additional 25% to vest on each annual anniversary of the vesting date thereafter. As of the filing date, 1,200 shares have vested.",
+   "depot": "0001505732-26-000091"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 14,
+   "emetteurs": [
+    "0001937073"
+   ],
+   "texte": "The amount of securities beneficially owned following the reported transaction includes shares acquired by Calamos Investments LLC through the fund's dividend reinvestment plan between February 19, 2026 and the transfer date. The reporting person disclaims beneficial ownership of any such securities, except to the extent of his pecuniary interest therein.",
+   "depot": "0001248580-26-000009"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 13,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes (i) 21,125 shares of restricted stock credited to the Reporting Person's account under the Issuer's 2009 Incentive Stock and Awards Plan, as amended and restated; (ii) 6,750 RSUs; and (iii) 1,097,839 shares of common stock. Excludes 2,000 shares indirectly owned in contributory 401(k) and IRA accounts. Each share of restricted stock and each RSU represents the right to receive, at settlement, one share of common stock.",
+   "depot": "0001548312-26-000038"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 12,
+   "emetteurs": [
+    "YORW"
+   ],
+   "texte": "Includes shares acquired under The York Water Company dividend reinvestment plan.",
+   "depot": "0000108985-26-000059"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 12,
+   "emetteurs": [
+    "ARXS",
+    "HMH"
+   ],
+   "texte": "Represents shares of Class A Common Stock purchased by the Reporting Person through the directed share program conducted in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-164694"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 11,
+   "emetteurs": [
+    "TSM"
+   ],
+   "texte": "Common Shares purchased and held under the issuer's Employee Stock Purchase Plan (\"ESPP\").",
+   "depot": "0001046179-26-000379"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 10,
+   "emetteurs": [
+    "COE"
+   ],
+   "texte": "Represents RSUs granted to the reporting person pursuant to the issuer's share incentive plans. Each RSU represents the contingent right to receive one (1) class A ordinary share of issuer upon vesting.",
+   "depot": "0001104659-26-042369"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 9,
+   "emetteurs": [
+    "PAX"
+   ],
+   "texte": "Consists of 71,340 unvested restricted share units, 69,675 unvested share units pursuant to the Issuer's matching share program, and 284,709 Class A Comon Shares owned by the Reporting Person.",
+   "depot": "0000950103-26-008630"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 9,
+   "emetteurs": [
+    "MPB"
+   ],
+   "texte": "Balance includes shares acquired through the Dividend Reinvestment Plan.",
+   "depot": "0001422493-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 8,
+   "emetteurs": [
+    "SWZ"
+   ],
+   "texte": "Amount includes shares acquired through the Issuer's dividend reinvestment plan.",
+   "depot": "0001398344-26-011448"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 8,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects share options granted pursuant to the Equity Incentive Plan in connection with the closing of the Issuer's initial public offering (the \"IPO Grants\").",
+   "depot": "0001104659-26-078260"
+  },
+  {
+   "cle": "remarques",
+   "lignes": 8,
+   "emetteurs": [
+    "AUBN"
+   ],
+   "texte": "DRIP/OCP",
+   "depot": "0001393391-26-000002"
+  },
+  {
+   "cle": "remarques",
+   "lignes": 7,
+   "emetteurs": [
+    "FUND"
+   ],
+   "texte": "Mr. George disclaims beneficial ownership of the reported securities except to the extent of his pecuniary interest therein, and this report shall not be deemed an admission that Mr. George is the beneficial owner of the securities for purposes of Section 16 of the Securities Exchange Act of 1934, as amended (\"1934 Act\"), or for any other purpose. The purchases of shares of Sprott Focus Trust, Inc. were made pursuant to a dividend reinvestment plan that satisfies requirements of Rule 16a-11 under the 1934 Act. Rule 16a-11 exempts such transactions from Section 16 of the 1934 Act.",
+   "depot": "0001193125-26-290860"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 7,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects share options granted pursuant to the Equity Incentive Plan in connection with the closing of the Issuer's initial public offering and an amendment to the Issuer's MIP (the \"MIP Recognition Grants\").",
+   "depot": "0001104659-26-078260"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 7,
+   "emetteurs": [
+    "0001937073"
+   ],
+   "texte": "The amount of securities beneficially owned following the reported transaction includes shares acquired by Calamos Advisors LLC through the fund's dividend reinvestment plan between March 3, 2026 and the transaction date. The reporting person disclaims beneficial ownership of any such securities, except to the extent of his pecuniary interest therein.",
+   "depot": "0001248580-26-000009"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 7,
+   "emetteurs": [
+    "BXDC"
+   ],
+   "texte": "Shares were acquired in a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-230884"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 6,
+   "emetteurs": [
+    "LNBIX",
+    "STPEX",
+    "STRUX"
+   ],
+   "texte": "Includes shares received pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0001193125-26-277221"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 6,
+   "emetteurs": [
+    "MTDR"
+   ],
+   "texte": "Includes shares acquired pursuant to the Issuer's Employee Stock Purchase Plan.  Such acquisitions are exempt under Rule 16b-3.",
+   "depot": "0002020289-26-000006"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 6,
+   "emetteurs": [
+    "CZNC"
+   ],
+   "texte": "This transaction was made pursuant to a written plan that became effective 5/1/26.",
+   "depot": "0001870473-26-000020"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 6,
+   "emetteurs": [
+    "RGCO"
+   ],
+   "texte": "Purchases made with optional cash contribution pursuant to the RGC Resources, Inc. Dividend Reinvestment and Stock Purchase Plan.",
+   "depot": "0001437749-26-019312"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 6,
+   "emetteurs": [
+    "OLED"
+   ],
+   "texte": "Includes 132 shares acquired under the Universal Display Corporation Employee Stock Purchase Plan on March 31, 2026.",
+   "depot": "0001193125-26-216690"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 6,
+   "emetteurs": [
+    "MPB"
+   ],
+   "texte": "Shares purchased through the Director Stock Purchase Plan.",
+   "depot": "0001749279-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects fully vested ordinary shares granted pursuant to the Equity Incentive Plan as a matching grant related to shares purchased under the Director Share Program as described in footnote 1.",
+   "depot": "0001104659-26-078254"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "Includes 69.351 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from March 14, 2026 through the date of this report.",
+   "depot": "0001797062-26-000006"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "0002006100",
+    "STPEX",
+    "STRUX"
+   ],
+   "texte": "Includes Class I Common Shares of Beneficial Interest, par value $0.001 received pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0001193125-26-272666"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "PEB"
+   ],
+   "texte": "Represents restricted units of limited partnership interest (\"LTIP Class B Units\") in Pebblebrook Hotel, L.P. (the \"Operating Partnership\"), of which the Issuer is the general partner. Vested LTIP Class B Units, upon achieving parity with the Operating Partnership's common units pursuant to the terms of the partnership agreement, may be exchanged at any time, at the election of the holder, for Operating Partnership units on a one-for-one basis or, at the Operating Partnership's option, an equivalent amount of cash.  The LTIP Class B Units were issued pursuant to the Issuer's 2009 Equity Incentive Plan as amended and restated.",
+   "depot": "0001229310-26-000010"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 5,
+   "emetteurs": [
+    "DMLP"
+   ],
+   "texte": "Adoption date of referenced 10b5-1 plan is: 11-12-2025",
+   "depot": "0001437749-26-019186"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "On May 19, 2025, the Reporting Person was granted Restricted Stock Units by Star Operating Companies, Inc. (\"SOC\"), each of which represented the right to receive, at settlement, one share of SOC Series A Preferred Stock (\"SOC RSUs\"). Pursuant to the Agreement and Plan of Merger, dated as of May 21, 2025, by and among SOC, the Issuer and HSON Merger Sub, Inc., a wholly owned subsidiary of the Issuer, the Reporting Person's SOC RSUs were exchanged for 860 Restricted Stock Units. As to this grant, one hundred percent (100%) of the Restricted Stock Units vested on May 19, 2026.",
+   "depot": "0001548312-26-000019"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 5,
+   "emetteurs": [
+    "GAM"
+   ],
+   "texte": "By Issuer's Employees' Thrift Plan Trust. The undersigned disclaims any beneficial interest in these shares.",
+   "depot": "0000040417-26-000041"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects ordinary shares acquired through a directed share program conducted in connection with the Issuer's initial public offering and consists of shares purchased under the Director Share Program pursuant to the DPC Holdings Limited 2026 Equity Incentive Plan (the \"Equity Incentive Plan\").",
+   "depot": "0001104659-26-078256"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "0001901037"
+   ],
+   "texte": "The number of shares includes shares acquired pursuant to the Stellus Private Credit BDC automatic dividend reinvestment plan (\"DRIP\"), exempt under Rule 16a-11.",
+   "depot": "0001104659-26-075874"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "VIA"
+   ],
+   "texte": "These shares were purchased pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on March 13, 2026.",
+   "depot": "0001628280-26-043681"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "NRDY"
+   ],
+   "texte": "Represents Restricted Stock Units (\"RSUs\") issued under the Nerdy Inc. 2021 Equity Incentive Plan. Each RSU represents the contingent right to receive one share of the Issuer's Class A Common Stock. The RSUs shall vest in seven equal tranches upon the Issuer achieving each of seven share price target milestones that occur at $18.00, $22.00, $26.00, $30.00, $34.00, $38.00, and $42.00 per share, measured, based on the average of our stock price over a consecutive 90 calendar-day period during the performance period. Any unvested RSUs shall expire on September 20, 2028.",
+   "depot": "0001628280-26-043434"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "FBIN"
+   ],
+   "texte": "Reflects a prior grant of stock under the issuer's Long-Term Incentive Plan.",
+   "depot": "0001213900-26-067812"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "AADX"
+   ],
+   "texte": "The reported securities represent shares of common stock purchased by the reporting person under the directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-257860"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "GLIBK"
+   ],
+   "texte": "The amount beneficially owned by the Reporting Person increased by 557 shares of Series C GCI Group Common Stock due to a distribution of such shares to the Reporting Person from the GCI 401(k) Plan.",
+   "depot": "0001225208-26-005796"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "RLI"
+   ],
+   "texte": "Ownership reflects dividend reinvestment.",
+   "depot": "0001388737-26-000012"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "ROCK"
+   ],
+   "texte": "Restricted stock units are forfeited if Reporting Person's service as an officer of the Company is terminated prior to the fifth (5th) anniversary of the Reporting Person's vesting commencement date.  If service as an officer continues beyond the fifth (5th) anniversary of the Reporting Person's vesting commencement date, restricted stock units are payable solely in cash in one lump sum payment or in five (5) or ten (10) consecutive, substantially equal annual installments, whichever distribution form is elected by the Reporting Person, beginning six (6) months following termination of service.  Each restricted stock unit is converted to cash in an amount equal to the fair market value of one share of the Company's common stock, as defined in the Company's 2018 Management Stock Purchase Plan, on the date of termination of the Reporting Person's service as an officer of the Company.",
+   "depot": "0000912562-26-000122"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "ROCK"
+   ],
+   "texte": "Represents matching restricted stock units allocated to the Reporting Person with respect to the Reporting Person's deferral of a portion of their annual base salary and annual cash incentive compensation pursuant to the Company's 2018 Management Stock Purchase Plan.",
+   "depot": "0000912562-26-000122"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "TXTM"
+   ],
+   "texte": "Common Stock rows reflect the open-ended discretionary stock purchase program previously disclosed for Dr. Ahmed Jamaloodeen. Actual purchases were made over time at prevailing market prices on OTC Markets and/or through private purchases from other shareholders. The 05/20/2026 row is not intended to identify a single purchase made only on 05/20/2026; it reports, in aggregate, the cumulative additional shares acquired after the 04/07/2026 ownership report and through 05/20/2026. The aggregate amount reported for that period is 520,905,768 shares, calculated as current total beneficial ownership of 775,655,004 shares less the 254,749,236 shares shown as owned following the 04/07/2026 row. The Shares Owned Following Transaction column states the total beneficial ownership as of the ending date shown.",
+   "depot": "0001140361-26-022907"
+  },
+  {
+   "cle": "remarques",
+   "lignes": 4,
+   "emetteurs": [
+    "TXTM"
+   ],
+   "texte": "Voluntary Filing. This Form 4 is being filed voluntarily in the interest of transparency, good corporate governance, and as part of the Company's ongoing efforts to align its disclosure practices with SEC reporting standards. ProText Mobility, Inc. (TXTM) currently trades on OTC Markets under the Alternative Reporting Standard. This filing reports additional Common Stock acquired over time under the Reporting Person's open-ended discretionary stock purchase program after April 7, 2026 and through May 20, 2026. The Table I 05/20/2026 row is presented as an aggregate period update and updates the Reporting Person's common-stock beneficial ownership to 775,655,004 shares as of May 20, 2026.",
+   "depot": "0001140361-26-022907"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "PLSE"
+   ],
+   "texte": "The shares reported herein were acquired through the Company's at-the-market equity offering program established pursuant to that certain Equity Distribution Agreement, dated February 19, 2026, by and between the Company and TD Securities (USA) LLC, as sales agent. The shares were purchased during an open trading window under the Company's Insider Trading Policy and in accordance with applicable securities laws.",
+   "depot": "0001437749-26-017478"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "NXG"
+   ],
+   "texte": "Includes 30.0538 shares of common stock acquired through an Automatic Dividend Reinvestment Plan (DRIP).",
+   "depot": "0001777679-26-000005"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "XE"
+   ],
+   "texte": "Shares acquired pursuant to a Directed Share Program in connection with the initial public offering of X-Energy, Inc.",
+   "depot": "0001164695-26-000005"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "FTLF"
+   ],
+   "texte": "The reported purchase was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person.",
+   "depot": "0001318798-26-000004"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "CHCO"
+   ],
+   "texte": "Purchase made pursuant to a Rule 10b5-1 Plan.",
+   "depot": "0000726854-26-000101"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 4,
+   "emetteurs": [
+    "NKE"
+   ],
+   "texte": "Pursuant to Company policy, market transactions in Company stock by officers and directors are permitted only after the first full trading day after the release of quarterly earnings and ending on the fourteenth day of the third month of the following fiscal quarter, except pursuant to approved 10b5-1 trading plans.",
+   "depot": "0000320187-26-000051"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "MMM"
+   ],
+   "texte": "Includes shares acquired under 3M's General Employee Stock Purchase Plan.",
+   "depot": "0000066740-26-000164"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 4,
+   "emetteurs": [
+    "HMH"
+   ],
+   "texte": "Represents restricted stock units granted to the reporting person under the HMH Holding Inc. 2026 Long-Term Incentive Plan on April 2, 2026. Each restricted stock unit represents a contingent right to receive one share of Class A common stock, par value $0.01 per share (\"Class A Common Stock\"), of HMH Holding Inc. (the \"Issuer\"). The restricted stock units include 46,695 restricted stock units that vested immediately upon grant, 3,018 restricted stock units that vest on September 1, 2026, 4,225 restricted stock units that vest in two equal annual installments on September 1, 2026 and September 1, 2027 and 6,338 restricted stock units that vest in three equal annual installments on September 1, 2026, September 1, 2027 and September 1, 2028.",
+   "depot": "0001193125-26-143538"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects fully vested ordinary shares granted pursuant to the Equity Incentive Planas as a matching grant related to shares purchased under the Director Share Program as described in footnote 1.",
+   "depot": "0001104659-26-078260"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects ordinary shares acquired through a directed share program conducted in connection with the Issuer's initial public offering and consists of shares acquired to reinvest in the Issuer using after-tax proceeds from the Management Incentive Plan (the \"MIP\").",
+   "depot": "0001104659-26-078258"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects share options granted pursuant to the DPC Holdings Limited 2026 Equity Incentive Plan (the \"Equity Incentive Plan\") in connection with the closing of the Issuer's initial public offering (the \"IPO Grants\").",
+   "depot": "0001104659-26-078258"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "IX"
+   ],
+   "texte": "The reported derivative securities represent share-based compensation granted under ORIX Corporation's share-based compensation program, which entitles the Reporting Person to receive the stated amount of Common Stock upon retirement.",
+   "depot": "0001193125-26-281791"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "KROS"
+   ],
+   "texte": "Shares were purchased pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on December 5, 2025.",
+   "depot": "0001221590-26-000021"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "EML"
+   ],
+   "texte": "1,310 Shares issued under The Eastern Company Director's Fee Program pursuant to rule 16b-3(d). The price used to determine the number of shares is the price of the shares on June 15, 2026.",
+   "depot": "0001654954-26-006053"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "GABC"
+   ],
+   "texte": "Includes shares acquired pursuant to the Dividend Reinvestment Plan.",
+   "depot": "0001746448-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "EMYB"
+   ],
+   "texte": "Includes 323.9301 shares acquired pursuant to the dividend reinvestment plan.",
+   "depot": "0001962038-26-000001"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes 12,516 Restricted Stock Units credited to the Reporting Person's account under the Issuer's 2009 Incentive Stock and Awards Plan, as amended and restated. Each Restricted Stock Unit represents the right to receive, at settlement, one share of common stock payable upon the first anniversary of the respective dates of grant of each award of Restricted Stock Units.",
+   "depot": "0002029470-26-000012"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "0002052250"
+   ],
+   "texte": "Includes 33,908.90 shares acquired by accounts managed by GoldenTree Asset Management LP pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0001493152-26-028286"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "CLST"
+   ],
+   "texte": "Includes 847 shares granted pursuant to the Issuer's 2022 Recognition and Retention Plan and Trust Agreement that reflect the unvested portion of a grant amount originally covering 1,058 shares that commenced vesting 20% per year on June 10, 2026.",
+   "depot": "0001885818-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "CLST"
+   ],
+   "texte": "Represents the grant of shares pursuant to the Issuer's 2022 Recognition and Retention Plan and Trust Agreement that vest at 20% per year commencing on June 10, 2027.",
+   "depot": "0001885818-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "CLST"
+   ],
+   "texte": "Includes 3,388 shares granted pursuant to the Issuer's 2022 Recognition and Retention Plan and Trust Agreement that reflect the unvested portion of a grant amount originally covering 8,464 shares that commenced vesting 20% per year on September 1, 2023.",
+   "depot": "0001885818-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "0000885275"
+   ],
+   "texte": "Includes shares issued pursuant to the dividend reinvestment plan.",
+   "depot": "0002071271-26-000014"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "BWFG"
+   ],
+   "texte": "1,600 shares of restricted stock granted on December 30, 2022, pursuant to the 2022 Bankwell Financial Group, Inc. Stock Plan and will vest in four equal annual installments of 25%, with the first installment vested on January 2, 2024 and an additional 25% to vest on each annual anniversary of the vesting date thereafter. As of the filing date, 1,200 shares have vested.",
+   "depot": "0001505732-26-000090"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "ERIE"
+   ],
+   "texte": "Conversion price is not applicable to shares granted under the Erie Indemnity Company Deferred Compensation Plan for Outside Directors (the \"Plan\").",
+   "depot": "0001628280-26-040653"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "ERIE"
+   ],
+   "texte": "The shares subject to this reporting are Share Credits which are periodically credited to the accounts of certain Directors of Erie Indemnity Company pursuant to its Outside Directors' Stock Plan. These Share Credits represent the right to receive an equivalent number of shares of Erie Indemnity Company Class A common stock when the reporting individual's service as a Director of the Company ends.  There are no exercisable or expiration dates for these securities.",
+   "depot": "0001628280-26-040653"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "IBKR"
+   ],
+   "texte": "This amount includes (a) securities acquired by the Reporting Person; (b) Class A common stock attributable to vested restricted stock units that were awarded under the 2007 Stock Incentive Plan as amended (\"Plan\"); and (c) unvested restricted stock units that were awarded under the Plan.",
+   "depot": "0001381197-26-000111"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "CURI"
+   ],
+   "texte": "On July 15, 2025, the Company granted Mr. Stinchcomb 2,400,000 restricted stock units (RSUs) with tandem dividend equivalent rights under the 2020 Omnibus Incentive Plan. Each RSU represents the right to receive one share of common stock and will be settled upon vesting (or within 30 days thereafter). All vesting events are subject to continued employment on each applicable vesting date.  The RSUs granted are performance-based, subject to the Company achieving certain stock price or financial performance goals.",
+   "depot": "0001628280-26-039455"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "PAX"
+   ],
+   "texte": "Consists of 71,340 unvested restricted share units, 69,675 unvested share units pursuant to the Issuer's matching share program, and 284,709 Class A Common Shares owned by the Reporting Person.",
+   "depot": "0000950103-26-007679"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "ADC"
+   ],
+   "texte": "Includes 2,003.480 shares acquired under a dividend reinvestment plan since the last Statement of Changes in Beneficial Ownership filed by the Reporting Person.",
+   "depot": "0001528153-26-000007"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "VIDA"
+   ],
+   "texte": "Represents restricted stock awards issued under the Issuer's 2022 Equity Incentive Plan effective as of January 1, 2026 (the \"Grant Date\") that vest in twelve (12) equal quarterly installments over three (3) years with each installment vesting on each quarterly anniversary of the Grant Date, subject to the Reporting Person's continued service as a director. These securities represent equity securities previously reported on the Reporting Person's Form 3, which was acquired through an exempt transaction with the Issuer. The grant of these securities occurred prior to the Issuer's registration of a class of equity securities under Section 12 of the Exchange Act in connection with the Issuer's initial public offering, and the transaction is reported herein pursuant to Rule 16a-2(a).",
+   "depot": "0001493152-26-024296"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "GABC"
+   ],
+   "texte": "The reported transaction was effected pursuant to a prior election made by the Reporting Person to use a portion of his director compensation to purchase shares of common stock through participation in the Issuer's Dividend Reinvestment and Stock Purchase Plan.",
+   "depot": "0002081604-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "0001844684"
+   ],
+   "texte": "These Shares of the Issuer are owned directly by the UAW Ford Retirees Medical Benefits Plan, as established and maintained by the UAW Ford Retirees Employees' Beneficiary Association, an employee organization within the meaning of Section 3(4) of ERISA under the UAW RMBT.",
+   "depot": "0001104659-26-060997"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "0001844684"
+   ],
+   "texte": "These Shares of the Issuer are owned directly by the UAW GM Retirees Medical Benefits Plan, as established and maintained by the UAW GM Retirees Employees' Beneficiary Association, an employee organization within the meaning of Section 3(4) of ERISA under the UAW RMBT.",
+   "depot": "0001104659-26-060997"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "0001844684"
+   ],
+   "texte": "These shares of common stock (the \"Shares\") of NC SLF Inc. (the \"Issuer\") are owned directly by the UAW Chrysler Retirees Medical Benefits Plan, as established and maintained by the UAW Chrysler Retirees Employees' Beneficiary Association, an employee organization within the meaning of Section 3(4) of the Employee Retirement Income Security Act of 1974, as amended (\"ERISA\") under the UAW Retiree Medical Benefits Trust, organized as a 501(c)(9) Voluntary Employee Beneficiary Association (the \"UAW RMBT\").",
+   "depot": "0001104659-26-060997"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "MMSI"
+   ],
+   "texte": "Represents plan holdings as of 05/11/2026.",
+   "depot": "0002072266-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "INFU"
+   ],
+   "texte": "This total includes an additional 2,949 shares acquired recently through the Company's Employee Stock Purchase Plan",
+   "depot": "0001628280-26-033910"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 3,
+   "emetteurs": [
+    "CBAN"
+   ],
+   "texte": "Includes shares acquired through reinvested dividends and salary deferral.",
+   "depot": "0002051327-26-000010"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 3,
+   "emetteurs": [
+    "TXTM"
+   ],
+   "texte": "Open-Ended Discretionary Stock Purchase Program. Dr. Ahmed Jamaloodeen (Chairman and President), in his private capacity and with consent of additional shareholders, has implemented an open-ended, discretionary stock purchase program. All shares reported in Table I represent open-market purchases under this ongoing program. Transaction dates reflect reporting period end dates. Actual purchases were made at prevailing market prices on the OTC Markets throughout each period. Cumulative totals: 89,866,874 shares as of 12/31/2024; 97,036,949 shares as of 09/30/2025; 142,249,236 shares as of 04/07/2026. The program is ongoing. The \"Shares Owned Following Transaction\" column reflects total beneficial ownership of Common Stock, including 112,500,000 shares acquired in a separate private sale transaction during 2024 which is not the subject of this filing.",
+   "depot": "0001140361-26-018438"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "NYC"
+   ],
+   "texte": "Fully-vested shares of Class A common stock of American Strategic Investment Co. (the \"Issuer\") issued pursuant to the 2020 AdvisorOmnibus Incentive Compensation Plan of the Issuer to, and in connection with fees earned by, New York City Advisors, LLC, the external advisorof the Issuer (the \"Advisor\").",
+   "depot": "0000950142-26-001910"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects ordinary shares acquired through a directed share program conducted in connection with the Issuer's initial public offering and consists of (i) shares purchased under the Director Share Program pursuant to the DPC Holdings Limited 2026 Equity Incentive Plan (the \"Equity Incentive Plan\"), and (ii) shares acquired to reinvest in the Issuer using after-tax proceeds from the Management Incentive Plan (the \"MIP\").",
+   "depot": "0001104659-26-078260"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects ordinary shares acquired through a directed share program conducted in connection with the Issuer's initial public offering and consists of (i) shares purchased under the Director Share Program pursuant to the DPC Holdings Limited 2026 Equity Incentive Plan (the \"Equity Incentive Plan\"), and (ii) shares acquired to reinvest in the Issuer using after-tax proceeds from the Management Incentive Plan (the \"MIP\").",
+   "depot": "0001104659-26-078260"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001925309"
+   ],
+   "texte": "Includes common shares of beneficial interest received pursuant to a dividend reinvestment plan.",
+   "depot": "0001193125-26-282743"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "Includes 4,071.312 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from March 14, 2026 through the date of this report.",
+   "depot": "0002064774-26-000006"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "GABC"
+   ],
+   "texte": "The reported transaction was effected pursuant to a prior election made by the Reporting Person to use a portion of his director compensation to purchase shares of common stock through participation in the Issuer's Dividend Reinvestment and Stock Purchase Plan (the \"Dividend Reinvestment Plan\").",
+   "depot": "0001746448-26-000005"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "GABC"
+   ],
+   "texte": "The reported transaction was effected pursuant to a prior election made by the Reporting Person to use a portion of her director compensation to purchase shares of common stock through participation in the Issuer's Dividend Reinvestment and Stock Purchase Plan (the \"Dividend Reinvestment Plan\").",
+   "depot": "0001791771-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "CTSO"
+   ],
+   "texte": "Includes: (i) the following restricted stock units (\"RSUs\") that will be settled into shares of Common Stock upon vesting upon a \"Change In Control\" of the Company as defined in the Amended and Restated CytoSorbents Corporation 2014 Long-Term Incentive Plan (the \"Plan\"): (a) 10,300 RSUs granted on March 15, 2018, (b) 18,700 RSUs granted on February 24, 2017, (c) 57,000 RSUs granted on June 7, 2016 and (d) 130,000 RSUs granted on April 8, 2015;",
+   "depot": "0001104659-26-074164"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0002000645"
+   ],
+   "texte": "Shares beneficially owned reflect 556.88 received through the OCTIX Dividend Reinvestment Plan.",
+   "depot": "0001718133-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "USPH"
+   ],
+   "texte": "Includes 2,306 shares which were granted as restricted stock pursuant to the Company Amended and Restated 2003 Stock Incentive Plan. Restrictions lapse as to 1,153 shares on August 20, 2026, 576 shares on November 20, 2026 and 577 shares on March 6, 2027, if he is a director of the Company on those dates.",
+   "depot": "0001193125-26-266197"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "MTDR"
+   ],
+   "texte": "Includes shares acquired pursuant to the Issuer's Employee Stock Purchase Plan.  Such acquisitions are exempt under Rule 16-b3.",
+   "depot": "0001540655-26-000010"
+  },
+  {
+   "cle": "remarques",
+   "lignes": 2,
+   "emetteurs": [
+    "TRST"
+   ],
+   "texte": "ADDITONAL SHARES ACQUIRED BY REPORTING PERSON'S PARTICIPATION IN DIVIDEND REINVESTMENT AND/OR EMPLOYEE BENEFIT PLAN WITH DIVIDEND REINVESTMENT FEATURE.",
+   "depot": "0000357301-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001662972"
+   ],
+   "texte": "Includes shares acquired through the Issuer's Distribution Reinvestment Plan.",
+   "depot": "0001662972-26-000075"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "GOOD"
+   ],
+   "texte": "Transaction made in accordance with previously adopted 10b5-1 plan.",
+   "depot": "0002127924-26-000008"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "STRUX"
+   ],
+   "texte": "Reflects Share ownership as of the date of this Form 4 filing and includes Shares recieved pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0001193125-26-245064"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "ENPH"
+   ],
+   "texte": "Balance includes a non-reportable acquisition of 872 shares purchased through the Company's 2011 Employee Stock Purchase Plan on May 15, 2026.",
+   "depot": "0001543777-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "FUN"
+   ],
+   "texte": "Represents deferred stock units acquired by the reporting person (in an exempt transaction) as deferred compensation pursuant to the Company's omnibus plan. Each deferred stock unit is the economic equivalent of one share of common stock.",
+   "depot": "0001999001-26-000065"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001876255"
+   ],
+   "texte": "Includes: (i) 205.904 limited liability company units of AB Commercial Real Estate Private Debt Fund, LLC (\"Units\") acquired on November 19, 2025, (ii) 141.115 Units acquired on January 29, 2026 and (iii) 189.793 Units acquired on May 20, 2026 under the Fund's dividend reinvestment plan.",
+   "depot": "0001193125-26-237376"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "CSAN3"
+   ],
+   "texte": "Right to receive shares resulting from Long-Term Incentive Programs - The Program designates eligible individuals of the Cosan Group who are granted shares, subject to continued service with the Group for a specified period (vesting), and which may also be linked to the achievement of certain performance targets. As of this date, the amount reported represents the number of shares granted to the reporting person. Such amount may increase or decrease as of the actual delivery date, depending on the level of achievement of the applicable targets and the applicable tax effects. All amounts are shown in gross terms.",
+   "depot": "0001292814-26-003161"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes 7,012 Restricted Stock Units credited to the Reporting Person's account under the Issuer's 2009 Incentive Stock and Awards Plan, as amended and restated. Each Restricted Stock Unit represents the right to receive, at settlement, one share of Common Stock payable upon the first anniversary of the Grant Date.",
+   "depot": "0002029470-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "AHNRF"
+   ],
+   "texte": "The Common Stock Options were issued to the reporting pursuant to the Company's 2020 Equity Incentive Plan (the \"Plan\").",
+   "depot": "0001683168-26-004161"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "EROK"
+   ],
+   "texte": "Reflects Class A shares representing limited liability company interests in EagleRock Land, LLC (the \"Issuer\") purchased through the directed share program in the Issuer's initial public offering.",
+   "depot": "0001193125-26-231265"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "VITL"
+   ],
+   "texte": "These shares were acquired under the Issuer's 2020 Employee Stock Purchase Plan (the \"ESPP\") in a transaction that was exempt under both Rule 16b-3(d) and Rule 16b-3(c). In accordance with the ESPP, these shares were purchased at a price equal to 85% of the closing price of Issuer's common stock on the purchase date.",
+   "depot": "0001193125-26-231005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "ELAN"
+   ],
+   "texte": "Deferred stock units settle in cash or shares of Company common stock following termination of employment or during a specified future year in accordance with Executive Deferral and Stock Match Plan.",
+   "depot": "0001916473-26-000024"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "GOVB"
+   ],
+   "texte": "Stock Options granted pursuant to the Gouverneur Bancorp, Inc. 2025 Equity Incentive Plan vest in five approximately annual installments commencing on March 2, 2027.",
+   "depot": "0001225208-26-005474"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "NOMD"
+   ],
+   "texte": "Subject to (i) the Reporting Person satisfying the share purchase component under the Issuer's Co-Investment and Share Option Matching Sub Plan (the \"Sub Plan\") between May 5, 2025 and June 5, 2027 and (ii) the Issuer's achievement of certain share price performance targets during the period beginning May 7, 2026 and ending on May 7, 2031 (the \"Performance Period\"), the Options will vest and become exercisable, if at all, on the later of (x) May 7, 2029 and (y) the achievement of the specified share price performance targets during the Performance Period.",
+   "depot": "0002111999-26-000007"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "PLSE"
+   ],
+   "texte": "The shares reported herein were acquired through the Company's at-the-market equity offering program at the prevailing market bid price or better at the time of sale.",
+   "depot": "0001437749-26-017478"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "SLRC"
+   ],
+   "texte": "(Continued from Footnote (4)) Mr. Gross may be deemed to directly beneficially own these shares as the sole participant in the Profit Sharing Plan and as trustee and immediate family member of the Family Trusts. Mr. Gross disclaims beneficial ownership of any of the Issuer's securities directly held by the SCP Plan, Solar Capital I, Solar Capital II, Solar Senior Investors, SLR Management or the Family Trusts except to the extent of his pecuniary interest therein, and this report shall not be deemed an admission that Mr. Gross is the beneficial owner of such securities for purposes of Section 16 or any other purpose.",
+   "depot": "0001193125-26-223972"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "SLRC"
+   ],
+   "texte": "The total includes 1,030,293 shares of SLR Investment Corp. (the \"Issuer\") held by the Solar Capital Partners Employee Stock Plan, LLC (the \"SCP Plan\"). The SCP Plan is controlled by SLR Capital Partners, LLC (\"SLR Capital Partners\"). Messrs. Michael S. Gross and Bruce J. Spohler may be deemed to indirectly beneficially own a portion of the shares held by the SCP Plan by virtue of their collective ownership interest in SLR Capital Partners. In addition, the total includes 207,618 shares of the Issuer directly held by Mr. Gross' profit sharing plan (the \"Profit Sharing Plan\") following the transactions reported herein.",
+   "depot": "0001193125-26-223972"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "Includes 5.022 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from February 21, 2026 through the date of this report.",
+   "depot": "0002074666-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "NOMD"
+   ],
+   "texte": "Subject to (i) the Reporting Person satisfying the share purchase component under the Issuer's Co-Investment and Share Option Matching Sub Plan (the \"Sub Plan\") between May 5, 2025 and June 5, 2027 and (ii) the Issuer's achievement of the share price performance target during the period beginning May 7, 2026 and ending on May 7, 2031 (the \"Performance Period\"), the Options will vest and become exercisable, if at all, on the later of (x) May 7, 2029 and (y) the achievement of the specified share price performance target during the Performance Period.",
+   "depot": "0001416192-26-000007"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "NSPR"
+   ],
+   "texte": "This Form 4/A is being filed solely to reflect that the reported transactions were not effected pursuant to a Rule 10b5-1(c) trading plan. The Form 4 filed on May 12, 2026 (the \"Original Filing\") inadvertently checked the box that the transactions were effected pursuant to a Rule 10b5-1(c) trading plan. The Reporting Person does not currently maintain any Rule 10b5-1 trading plans. The transaction details otherwise reported in the Original Filing remain accurate and unchanged.",
+   "depot": "0001493152-26-022763"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "ANNX"
+   ],
+   "texte": "The transactions reported herein were effected pursuant to the Reporting Person's Rule 10b5-1 trading plan, adopted December 8, 2025.",
+   "depot": "0001824280-26-000004"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "OVBC"
+   ],
+   "texte": "Voluntary Cash for DRIP.",
+   "depot": "0000894671-26-000034"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "PLSE"
+   ],
+   "texte": "The shares reported herein were acquired in a negotiated through the Company's at-the-market equity offering program at the prevailing market bid price or better at the time of sale.",
+   "depot": "0001437749-26-016208"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "RVSB"
+   ],
+   "texte": "Includes 8,740 shares owned in the Riverview 401(k) Plan.",
+   "depot": "0001991703-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "RGCO"
+   ],
+   "texte": "Includes 125.382 shares purchased 05/01/2026 through dividends reinvested in the RGC Resources, Inc. Dividend Reinvestment and Stock Purchase Plan and 113.391 restricted shares purchased 05/01/2026 through dividends reinvested in the RGC Resources, Inc. Restricted Stock Plan.",
+   "depot": "0001437749-26-014846"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "AUBN"
+   ],
+   "texte": "Includes DRIP shares",
+   "depot": "0002091876-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "CBAN"
+   ],
+   "texte": "Includes shares acquired through 401k company match, reinvested dividends and salary deferral.",
+   "depot": "0002051327-26-000008"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "WASH"
+   ],
+   "texte": "Balance reflects acquisitions pursuant to dividend reinvestments exempt from Form 4 reporting under Rule 16a-11",
+   "depot": "0000737468-26-000072"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "EFOR"
+   ],
+   "texte": "Includes 204 shares acquired under the Issuer's Second Amended and Restated 2010 Employee Stock Purchase Plan, as amended on March 31, 2026.",
+   "depot": "0001418423-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "HEPA"
+   ],
+   "texte": "Mr. LoPriore is the trustee and beneficiary of the Pension Plan and in such capacity has the right to vote and dispose of the securities held by such entity.",
+   "depot": "0001493152-26-019029"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "ELMT"
+   ],
+   "texte": "Represents shares of common stock purchased by the Reporting Person through the directed share program conducted in connection with the Issuer's initial public offering.",
+   "depot": "0001213900-26-047520"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "SSSS"
+   ],
+   "texte": "This total includes (i) 811,646 shares of the Company's common stock owned by Mr. Klein's spouse, which may be deemed to be beneficially owned by Mr. Klein; (ii) restricted shares granted under the SuRo Capital Corp. Amended and Restated 2019 Equity Incentive Plan on December 15, 2023, December 10, 2024 and May 16, 2025, which are subject to certain vesting schedules; and (iii) restricted shares granted under the SuRo Capital Corp. Second Amended and Restated 2019 Equity Incentive Plan on November 21, 2025, which are subject to certain vesting schedules.",
+   "depot": "0001493152-26-018557"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "OKTA"
+   ],
+   "texte": "This transaction was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on January 15, 2026.",
+   "depot": "0001294735-26-000001"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "0001412502"
+   ],
+   "texte": "Includes shares acquired on April 15, 2026 under the dividend reinvestment plan.",
+   "depot": "0001519822-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001412502"
+   ],
+   "texte": "The units are subject to exchange or redemption pursuant to the terms of the LLLP Agreement and the applicable redemption plan.",
+   "depot": "0001519822-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "LW"
+   ],
+   "texte": "Includes 106.7 additional shares acquired since the date of the reporting person's last report through a dividend reinvestment feature.",
+   "depot": "0002039277-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "0001803498"
+   ],
+   "texte": "Includes Class I Common Shares acquired through the Issuer's distribution reinvestment plan.",
+   "depot": "0001193125-26-147655"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 2,
+   "emetteurs": [
+    "AWF"
+   ],
+   "texte": "The amount of securities beneficially owned by the reporting person following this reported transaction includes 2,657.6027 shares acquired by the reporting person pursuant to the issuer's dividend reinvestment plan since the Form 4 filing made by the reporting person in respect of the issuer on January 17, 2025.",
+   "depot": "0000919574-26-002084"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 2,
+   "emetteurs": [
+    "GTLB"
+   ],
+   "texte": "This transaction was executed pursuant to a trading purchase plan entered into by the reporting person on September 25, 2025 in accordance with Rule 10b5-1 of the Securities Exchange Act of 1934, as amended.",
+   "depot": "0001653482-26-000044"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CASY"
+   ],
+   "texte": "Non-employee director equity compensation pursuant to terms and conditions of 2025 Stock Incentive Plan. This award will vest in full on the date of Casey's 2026 annual shareholder's meeting.",
+   "depot": "0001719998-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CASY"
+   ],
+   "texte": "Includes 3 shares acquired under Casey's General Stores, Inc. Dividend Reinvestment Plan.",
+   "depot": "0001719998-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "DPC"
+   ],
+   "texte": "Reflects share options granted pursuant to the UK sub-plan of the Equity Incentive Plan, which is intended to qualify as a company share option plan, in connection with the closing of the Issuer's initial public offering (the \"CSOP IPO Grants\").",
+   "depot": "0001104659-26-078242"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "UTG"
+   ],
+   "texte": "Reaves Utility Income Fund cash reinvestment.",
+   "depot": "0001717520-26-000001"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "OXY"
+   ],
+   "texte": "Based on a plan statement dated June 23, 2026.",
+   "depot": "0001628280-26-045313"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NCDL"
+   ],
+   "texte": "The total shares held directly includes 315 shares of common stock acquired pursuant to the Company's Dividend Reinvestment Plan (\"DRIP\").",
+   "depot": "0001225208-26-006154"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "F"
+   ],
+   "texte": "The balance shown includes additional shares of Common Stock resulting from reinvestment of dividends.",
+   "depot": "0000037996-26-000149"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001837532"
+   ],
+   "texte": "Includes Class I Common Shares of Beneficial Interest received pursuant to a dividend reinvestment plan.",
+   "depot": "0001193125-26-279907"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "FCBM"
+   ],
+   "texte": "Reflects shares purchased pursuant to a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-277879"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BORR"
+   ],
+   "texte": "Includes (a) 500,000 restricted stock units (RSUs) that vested in full on December 31, 2025, (b) 250,000 RSUs that vest in full on December 31, 2026 conditional upon continuing to serve as a Director of the Issuer at the date of vesting. Each RSU represents a contingent right to receive one common share and (c) full exercise of 2021 Plan Options",
+   "depot": "0001628280-26-044543"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BORR"
+   ],
+   "texte": "Includes (a) 183,276 restricted stock units (RSUs) that vest in full on September 1, 2026, (b) 183,276 RSUs that vest in full on September 1, 2027, (c) 183,276 RSUs that vest in full on September 1, 2028, each conditional upon continuous employment with the Issuer at the date of vesting. Each RSU represents a contingent right to receive one common share and (d) full exercise of 2021 Plan Options",
+   "depot": "0001628280-26-044540"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "EML"
+   ],
+   "texte": "1068 Shares issued under The Eastern Company Director's Fee Program pursuant to rule 16b-3(d). The price used to determine the number of shares is the price of the shares on June 15, 2026.",
+   "depot": "0001498290-26-000008"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "Includes 2,361.826 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from April 18, 2026 through the date of this report.",
+   "depot": "0001797834-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "Includes 131.64 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from April 18, 2026 through the date of this report.",
+   "depot": "0001797834-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001788420"
+   ],
+   "texte": "5. Includes 309.567 Class Z Shares acquired pursuant to the Issuer's dividend reinvestment plan from April 18, 2026 through the date of this report.",
+   "depot": "0001797834-26-000010"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "EML"
+   ],
+   "texte": "940 Shares issued under The Eastern Company Director's Fee Program pursuant to rule 16b-3(d). The price used to determine the number of shares is the price of the shares on June 15, 2026.",
+   "depot": "0001654954-26-006047"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "TPL"
+   ],
+   "texte": "Automatic investment as part of a dividend reinvestment.",
+   "depot": "0001437749-26-020924"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "TTC"
+   ],
+   "texte": "Includes the following shares of common stock acquired by the reporting person since the date of her last report: 111.189 net shares acquired through regular individual and issuer matching contributions to The Toro Company Retirement Plan less quarterly non-discretionary administrative fees.",
+   "depot": "0001628280-26-043797"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "TTC"
+   ],
+   "texte": "Includes 3.048 performance share units acquired by the reporting person since the date of her last report under the dividend reinvestment feature of The Toro Company Deferred Compensation Plan for Officers.",
+   "depot": "0001628280-26-043797"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "UMH"
+   ],
+   "texte": "Purchase of shares through the Dividend Reinvestment and Stock Purchase Plan on 6/15/2026.",
+   "depot": "0000752642-26-000072"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "GABC"
+   ],
+   "texte": "Includes additional shares acquired pursuant to the Dividend Reinvestment Plan.",
+   "depot": "0001872989-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ED"
+   ],
+   "texte": "Includes 11.940, 1.993 and 2.104 shares acquired under the Consolidated Edison, Inc. Employee Stock Purchase Plan on 3/31/2026, 4/30/2026, and 5/29/2026, respectively.",
+   "depot": "0001047862-26-000120"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ED"
+   ],
+   "texte": "Between 2/27/2026 and 5/29/2026, the reporting person's shares of Company common stock under the TRASOP increased by 0.992 shares. The information in this report is based on a TRASOP plan statement dated as of 5/29/2026.",
+   "depot": "0001047862-26-000120"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ED"
+   ],
+   "texte": "Includes 23.38 deferred stock units (\"DSUs\") acquired on March 15, 2026 pursuant to the Company's Long Term Incentive Plan's dividend reinvestment provision.  Each DSU represents one share of the Company's common stock.",
+   "depot": "0001047862-26-000120"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ENPH"
+   ],
+   "texte": "Restricted stock units (\"RSUs\") issued pursuant to the 2021 Equity Incentive Plan (the \"2021 Plan\"). RSUs vest in four equal quarterly installments on August 15, 2026, November 15, 2026, February 15, 2027 and May 15, 2027; provided that the total RSUs are fully vested on the earlier of (i) the one-year anniversary of the date of grant or (ii) the date of the Issuer's next annual meeting of stockholders, subject to the Reporting Person's Continuous Service (as defined in the 2021 Plan) through each applicable vesting date.",
+   "depot": "0001337887-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "FDP"
+   ],
+   "texte": "Includes 38.7053 Ordinary Shares acquired through a dividend reinvestment plan.",
+   "depot": "0001739536-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HLNE"
+   ],
+   "texte": "Includes unvested restricted stock granted under the Issuer's 2017 Equity Incentive Plan.",
+   "depot": "0001433642-26-000023"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes 12,516 Restricted Stock Units and 1,674 deferred shares credited to the Reporting Person's account under the Issuer's 2009 Incentive Stock and Awards Plan, as amended and restated. Each Restricted Stock Unit and deferred share represents the right to receive, at settlement, one share of common stock payable upon the first anniversary of the respective dates of grant of each award of Restricted Stock Units.",
+   "depot": "0001767481-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "SRI"
+   ],
+   "texte": "23,478 of this total are Restricted Common Shares granted to the Reporting Person pursuant to the 2025 Long-Term Incentive Plan on March 16, 2026 and remain subject to substantial risk of forefeiture until March 16, 2027.",
+   "depot": "0001197369-26-000006"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HRZN"
+   ],
+   "texte": "Includes shares of Common Stock received pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0000945621-26-000819"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HRZN"
+   ],
+   "texte": "Previously, it was reported that the Reporting Person beneficially owned 55,926 shares of Common Stock following the Reporting Person's purchase of 6,000 shares of Common Stock on June 9, 2026 (the \"Reported Transaction\"). However, the 55,926 figure omitted shares of Common Stock the Reporting Person had previously acquired pursuant to the Issuer's dividend reinvestment plan. After correction, the number of shares of Common Stock beneficially owned by the Reporting Person following the Reported Transaction was 56,617 shares.",
+   "depot": "0000945621-26-000819"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "GUTS"
+   ],
+   "texte": "Includes 13,812 shares of common stock purchased pursuant to the Issuer's 2024 Employee Stock Purchase Plan (ESPP) on January 30, 2026, at a purchase price of $0.391 per share.",
+   "depot": "0001193125-26-267833"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HRZN"
+   ],
+   "texte": "Acquired upon the completion of, and pursuant to, the transactions contemplated by the Agreement and Plan of Merger, dated as of August 7, 2025, by and among Horizon Technology Finance Corporation (\"HRZN\"), a Delaware corporation, Monroe Capital Corporation (\"MRCC\"), a Maryland corporation, HMMS, Inc., a Maryland corporation, Monroe Capital BDC Advisors, LLC, a Delaware limited liability company, and Horizon Technology Finance Management LLC, a Delaware limited liability company (the \"Merger Agreement\"). Pursuant to the Merger Agreement, each share of MRCC common stock, par value $0.001 per share, was converted into the right to receive 0.9402 shares of HRZN common stock, par value $0.001 per share. The market price of HRZN common stock at the close of trading on April 13, 2026, the last trading day prior to closing of the merger, was $4.57.",
+   "depot": "0001437749-26-020103"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PSQH"
+   ],
+   "texte": "Certain of the securities reported in Column 5 of Table I are restricted stock units (\"RSU\"). Each RSU represents a contingent right to receive one share of Class A common stock, par value $0.0001 per share, subject to the applicable vesting schedule and conditions of the applicable RSU award and the issuer's 2023 Stock Incentive Plan. 71,429 RSUs included in Column 5 of Table I vest in full on June 18, 2026, subject to the reporting person's continuous service to the issuer.",
+   "depot": "0002047821-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes 12,516 Restricted Stock Units and 1,497 deferred shares credited to the Reporting Person's account under the Issuer's 2009 Incentive Stock and Awards Plan, as amended and restated.  Each Restricted Stock Unit and deferred share represents the right to receive, at settlement, one share of common stock payable upon the first anniversary of the respective dates of grant of each award.",
+   "depot": "0001580399-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "MBC"
+   ],
+   "texte": "Includes a total of 31,893 RSUs that have not vested and 26,435 shares, the receipt of which has been deferred under the issuer's deferred compensation plan.",
+   "depot": "0001628280-26-041887"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ITW"
+   ],
+   "texte": "Includes 846 shares of deferred stock credited under the ITW Directors' Deferred Fee Plan as of June 2, 2026.",
+   "depot": "0001426641-26-000007"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HOOD"
+   ],
+   "texte": "This RSU award represents the Reporting Person's annual grant pursuant to Robinhood's Non-Employee Director Compensation Program and was granted automatically on the date of Robinhood's annual meeting of stockholders.",
+   "depot": "0001104659-26-070232"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HOOD"
+   ],
+   "texte": "On June 25, 2025, the Reporting Person was granted 3,202 RSUs under the Robinhood Markets, Inc. (\"Robinhood\") 2021 Omnibus Incentive Plan (the \"2021 Plan\"). One-fourth (1/4) of these RSUs vested on October 1, 2025, with the remainder vesting in three (3) equal quarterly installments thereafter (except the final installment vested no later than the day before Robinhood's 2026 annual meeting of stockholders), in each case subject to the Reporting Person's continued service with Robinhood through the applicable vesting date and subject to accelerated vesting in certain circumstances.",
+   "depot": "0001104659-26-070232"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HOOD"
+   ],
+   "texte": "On June 2, 2026, the Reporting Person was granted 3,289 RSUs under the 2021 Plan. One-fourth (1/4) of these RSUs are scheduled to vest on October 1, 2026, with the remainder scheduled to vest in three (3) equal quarterly installments thereafter (except the final installment will vest no later than the day before Robinhood's next annual meeting of stockholders), in each case subject to the Reporting Person's continued service with Robinhood through the applicable vesting date and subject to accelerated vesting in certain circumstances.",
+   "depot": "0001104659-26-070232"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001543188"
+   ],
+   "texte": "The amount of securities beneficially owned by the reporting person following this reported transaction includes 3,636.283 Shares of Beneficial Interest acquired by the reporting person pursuant to the issuer's dividend reinvestment plan.",
+   "depot": "0000919574-26-003804"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "MBC"
+   ],
+   "texte": "Includes 576,339 restricted stock units that have not yet vested and 446,819 shares, the receipt of which has been deferred under the issuer's deferred compensation plan.",
+   "depot": "0001193125-26-254050"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PAHC"
+   ],
+   "texte": "Includes 1,459 shares acquired under a dividend reinvestment plan sponsored by the Reporting Person's broker.",
+   "depot": "0001104659-26-069604"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "MRAI"
+   ],
+   "texte": "The restricted stock units were granted pursuant to Marpai Inc.'s 2024 Global Stock Incentive Plan and are deemed fully vested on the issuance date.",
+   "depot": "0001213900-26-064257"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0002075109"
+   ],
+   "texte": "Received in connection with the Issuer's merger (the \"Merger\") with Matternet, Inc. (\"Legacy Matternet\") in accordance with the terms of the Agreement and Plan of Merger and Reorganization dated as of May 22, 2026, by and among the Issuer (f/k/a Los Altos Ventures Corp.), Matternet Acquisition Co. and Legacy Matternet (the \"Merger Agreement\"), in exchange for shares of Legacy Matternet common stock. Pursuant to the terms of the Merger Agreement, at the effective time of the Merger, each issued and outstanding share of Legacy Matternet common stock was converted into the right to receive 2.0801 shares of the Issuer's common stock, rounded to the nearest whole share.",
+   "depot": "0002136901-26-000003"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "QNTO"
+   ],
+   "texte": "Includes 400 shares granted pursuant to the Issuer's 2023 Stock Incentive Plan which reflect the unvested portion of a grant amount originally covering 1,000 shares that commenced vesting ratably over five years at 20% per year on May 10, 2024 and includes 36,150 shares held jointly with the reporting person's spouse.",
+   "depot": "0001437749-26-018599"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "UTHR"
+   ],
+   "texte": "This exercise of stock options and sale of the resulting shares of common stock was pursuant to a pre-arranged 10b5-1 trading plan adopted by the reporting person on November 7, 2025. This plan will continue until the earlier of: (a) the exercise of 1,734,410 stock options, all of which expire on March 17, 2027; or (b) December 31, 2026.",
+   "depot": "0001106578-26-000062"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ILPT"
+   ],
+   "texte": "Includes 1,325.207 shares acquired under the Industrial Logistics Properties Trust Dividend Reinvestment Plan since the last Section 16 filing by Mr. Phelan.",
+   "depot": "0001104659-26-066962"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ROCK"
+   ],
+   "texte": "Represents restricted stock units allocated to the Reporting Person with respect to the Reporting Person's deferral of a portion of their annual base salary and annual cash incentive compensation pursuant to the Company's 2018 Management Stock Purchase Plan.",
+   "depot": "0000912562-26-000122"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ROCK"
+   ],
+   "texte": "Restricted stock units are payable solely in cash in one lump sum payment or in five (5) or ten (10) consecutive, substantially equal annual installments, whichever distribution form is elected by the Reporting Person, beginning six (6) months following termination of service.  Each restricted stock unit is converted to cash in an amount equal to the fair market value of one share of the Company's common stock, as defined in the Company's 2018 Management Stock Purchase Plan, on the date of termination of the Reporting Person's service as an officer of the Company.",
+   "depot": "0000912562-26-000122"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "SHBI"
+   ],
+   "texte": "Reflects an increase in beneficial ownership resulting from an exempt acquisition of common stock under Shore Bancshares Dividend Reinvestment Plan pursuant to Rule 16a-11.",
+   "depot": "0001832670-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "EEFT"
+   ],
+   "texte": "The common shares were acquired pursuant to a grant of common stock under the Euronet Worldwide, Inc. 2006 Stock Incentive Plan. The stock award vested immediately at the time of grant.",
+   "depot": "0001554855-26-001152"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "TMP"
+   ],
+   "texte": "Optional cash purchase through Tompkins Financial Dividend Reinvestment and Stock Puchase and Sale Plan.",
+   "depot": "0001005817-26-000064"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "LTC"
+   ],
+   "texte": "Includes 664 shares acquired under LTC Properties, Inc's dividend reinvestment plan.",
+   "depot": "0001987058-26-000002"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "CCAP"
+   ],
+   "texte": "Includes 945 shares acquired through dividend reinvestment in 2026 and not previously reported pursuant to Rule 16a-11 under the Securities Act of 1934.",
+   "depot": "0001193125-26-236953"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "TG"
+   ],
+   "texte": "Shares as reported by the Tredegar Corporation Retirement Savings Plan trustee.",
+   "depot": "0001628280-26-037550"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "KBR"
+   ],
+   "texte": "The total number reported includes 192.81 additional shares resulting from an automatic broker-administered dividend reinvestment plan.",
+   "depot": "0001357615-26-000155"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CCAP"
+   ],
+   "texte": "1. Includes 2,088 shares acquired through dividend reinvestment in 2026 and not previously reported pursuant to Rule 16a-11 under the Securities Act of 1934.",
+   "depot": "0001193125-26-232627"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "UTGN"
+   ],
+   "texte": "These options were granted on September 4, 2025, pursuant to the terms of a stock option agreement under the 2025 Stock Option Plan.  The options vest in 5 equal installments on each of the first five anniversaries of the date of grant, subject to the Reporting Person's continuing service through each such date.",
+   "depot": "0000832480-26-000018"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "RLI"
+   ],
+   "texte": "Balance reflects dividend reinvestment.",
+   "depot": "0001666279-26-000008"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BXDC"
+   ],
+   "texte": "Reflects shares of common stock, par value $0.01 (\"Common Stock\") acquired in a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-230882"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "BXDC"
+   ],
+   "texte": "Reflects shares of common stock, par value $0.01 (\"Common Stock\") acquired in a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001193125-26-230882"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BXDC"
+   ],
+   "texte": "Represents shares of restricted common stock of the Issuer (the \"Restricted Shares\") granted pursuant to the Issuer's Stock Incentive Plan. The Restricted Shares will vest on the first anniversary of the grant date.",
+   "depot": "0001193125-26-230881"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PDX"
+   ],
+   "texte": "Includes shares acquired through a qualified dividend reinvestment plan since the date of the Reporting Person's last filing.",
+   "depot": "0001104659-26-063331"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "SKYH"
+   ],
+   "texte": "Represents stock options granted under the Sky Harbour Group Corporation 2022 Incentive Award Plan. The stock options vest in installments in accordance with the terms of the applicable stock option agreement, provided the reporting person remains in service through the applicable vesting date.",
+   "depot": "0001437749-26-017654"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "MWA"
+   ],
+   "texte": "The purchase reported in this Form 4 was effected pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on February 11, 2026.",
+   "depot": "0001225208-26-005467"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "DINO"
+   ],
+   "texte": "Restricted stock units granted under the HF Sinclair Corporation Amended and Restated 2020 Long Term Incentive Plan. The restricted stock units vest on December 1, 2026, provided that the reporting person continues to provide services to the Issuer through such vesting date. The vested restricted stock units will be paid on May 1, 2028 in the form of the Issuer's common stock equal to the number of vested restricted stock units.",
+   "depot": "0001193125-26-229159"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ADC"
+   ],
+   "texte": "Under Agree Realty Corporation's compensation plan for its Board of Directors, the Board member elected to receive a portion of their annual fee in RSUs in lieu of cash.",
+   "depot": "0001748303-26-000006"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "GMRS"
+   ],
+   "texte": "These shares of Class A Common Stock were acquired in a directed share program in connection with the Issuer's initial public offering.",
+   "depot": "0001104659-26-062683"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "FLS"
+   ],
+   "texte": "Represents the annual restricted stock grant for the director under the Flowserve Equity and Incentive Compensation Plan. The shares vest on the earlier of May 14, 2027 or the date of Flowserve's 2027 annual meeting of shareholders.",
+   "depot": "0001628280-26-035630"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NCDL"
+   ],
+   "texte": "The total shares held directly includes 385.777 sahres of common stock acquired pursuant to the Company's Dividend Reinvestment Plan (\"DRIP\") on April 27, 2026, at a price of $14.18 per share.",
+   "depot": "0001225208-26-005326"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NCDL"
+   ],
+   "texte": "The total shares held indirectly by trust includes 705.259 shares of common stock acquired pursuant to the Company's Dividend Reinvestment Plan (\"DRIP\") on April 27, 2026, at a price of $14.18 per share.",
+   "depot": "0001225208-26-005326"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "VVV"
+   ],
+   "texte": "Represents the approximate number of shares of Valvoline common stock held by the Reporting Person in the Valvoline 401(k) Plan based on the closing price of Valvoline common stock on the earliest Transaction Date.",
+   "depot": "0001575329-26-000006"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NAIFX"
+   ],
+   "texte": "The total number of shares held following this transaction includes 147.29 shares acquired on 3/31/2026 as part of the Issuer's dividend reinvestment plan.",
+   "depot": "0001580642-26-003178"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "UPST"
+   ],
+   "texte": "Includes 390 shares acquired on February 13, 2026 under the Issuer's 2020 Employee Stock Purchase Plan.",
+   "depot": "0001832812-26-000006"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NWN"
+   ],
+   "texte": "Shares have been credited to reporting person's account under Northwest Natural Gas Company's Deferred Compensation Plan for Directors and Executives.",
+   "depot": "0001733998-26-000099"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BXSL"
+   ],
+   "texte": "Includes common shares acquired through the Issuer's distribution reinvestment plan.",
+   "depot": "0001213900-26-055848"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "APLE"
+   ],
+   "texte": "Includes 1,174 shares acquired under the Apple Hospitality REIT, Inc. Employee Stock Purchase Plan on March 31, 2026.",
+   "depot": "0001193125-26-221666"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "KHC"
+   ],
+   "texte": "Includes an additional 7,524 shares acquired through a dividend reinvestment program.",
+   "depot": "0001416390-26-000012"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "PCT"
+   ],
+   "texte": "(3)  The shares of Common Stock of the Issuer are subject to restricted stock units which represent a contingent right to receive one share of Common Stock of the Issuer. The restricted stock units were granted to Gibson pursuant to the 2021 long-term incentive plan of the Issuer and will vest on the earlier of (a) the one-year anniversary of the date of grant and (b) the date of the regular annual meeting of stockholders of the Issuer which occurs in the calendar year following the calendar year in which the date of grant occurs.",
+   "depot": "0002003074-26-000006"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NWFL"
+   ],
+   "texte": "Director Retainer Shares issued under the 2024 Equity Incentive Plan.",
+   "depot": "0001193125-26-221143"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "LILA"
+   ],
+   "texte": "The Reporting Person received 2,777 shares contributed by Issuer under its 401(k) Plan as of May 8, 2026.",
+   "depot": "0001398905-26-000012"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "IRTC"
+   ],
+   "texte": "All transactions reported on this Form 4 were effected pursuant to a Rule 10b5-1 trading plan established by Mr. Talwalkar on May 12, 2025.",
+   "depot": "0001316065-26-000007"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "IRTC"
+   ],
+   "texte": "The option, originally granted on May 23, 2016 for 21,248 shares, vested in thirty-six equal monthly installments. This option has an expiration date of May 23, 2026. The Rule 10b5-1 trading plan of Mr. Talwalkar solely covers shares subject to options expiring in 2026 and 2027.",
+   "depot": "0001316065-26-000007"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "DMLP"
+   ],
+   "texte": "These common units are held by Mr. Ehrman in his individual name, IRA or Keogh Plan.",
+   "depot": "0001437749-26-016382"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "OVBC"
+   ],
+   "texte": "The ending balance differs from amounts previously reported due to shares acquired under a dividend reinvestment plan.",
+   "depot": "0000894671-26-000034"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "OVBC"
+   ],
+   "texte": "Acquisition under Ohio Valley Banc Corp. Dividend Reinvestment Plan.",
+   "depot": "0000894671-26-000032"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PLSE"
+   ],
+   "texte": "Includes shares purchased through the Company's Employee Stock Purchase Plan in March 2026.",
+   "depot": "0001437749-26-016208"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "GEHC"
+   ],
+   "texte": "Award of restricted stock units with respect to GE HealthCare Technologies Inc. (\"GE HealthCare\") common stock, of which 100% will vest on the earlier of: (i) the date of GE HealthCare's next annual meeting of stockholders and (ii) May 7, 2027. Settlement of vested restricted stock units may be deferred by the director, in which case, settlement will occur pursuant to the reporting person's applicable deferral election in accordance with GE HealthCare's Non-Employee Director Compensation and Benefits Plan.",
+   "depot": "0001940538-26-000002"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "ADP"
+   ],
+   "texte": "The transactions reported in this Form 4 were effected pursuant to a Rule 10b5-1 trading plan adopted by the reporting person in January 2026.",
+   "depot": "0001225208-26-005087"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "OFIX"
+   ],
+   "texte": "Includes 48,347 previously reported deferred stock units and an aggregate of 2,103 shares acquired under Orthofix's Stock Purchase Plan (\"Orthofix's SPP\") on 10/31/2025 and 4/30/2026. Orthofix's SPP is a \"Stock Purchase Plan\" as defined in Rule 16b-3(b)(5), and share acquisitions under the plan are exempt from Section 16(b).",
+   "depot": "0001193125-26-214850"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NWN"
+   ],
+   "texte": "Shares have been credited to the reporting persons account under the Northwest Natural Gas Company Deferred Compensation Plan for Directors and Executives.",
+   "depot": "0001733998-26-000089"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "AMRZ"
+   ],
+   "texte": "Includes 258 shares acquired under the Amrize Ltd 2025 Employee Stock Purchase Plan on December 31, 2025.",
+   "depot": "0001632531-26-000001"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "CXDO"
+   ],
+   "texte": "This sale was made pursuant to a plan intended to comply with Rule 10b5-1(c), previously entered into on December 11, 2024, at which time Mr. Gaylor was not aware of material nonpublic information.",
+   "depot": "0001654954-26-004431"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CXDO"
+   ],
+   "texte": "The Company withheld 77 shares of common stock for payment of the associated payroll taxes, using the closing stock price on May 4, 2026 of $8.17. This transaction does not represent a sale by the reporting person.",
+   "depot": "0001654954-26-004431"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "TSQ"
+   ],
+   "texte": "The shares reported herein represent shares acquired in a dividend reinvestment transaction.",
+   "depot": "0001614340-26-000008"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "MSBI"
+   ],
+   "texte": "Represents common share equivalents held pursuant to Directors Deferred Compensation Plan as of the date of this form.  Each common share equivalent is the economic equivalent of one share of common stock.  Common stock equivalents become payable upon the reporting persons termination of service as a director.",
+   "depot": "0001466026-26-000053"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "ASRV"
+   ],
+   "texte": "Shares purchased through 401(k) plan.",
+   "depot": "0000707605-26-000017"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "BUSE"
+   ],
+   "texte": "Shares were acquired under the First Busey Corporation Employee Stock Purchase Plan in transactions that were exempt under both Rule 16b-3(c) and Rule 16b-3(d).",
+   "depot": "0001968192-26-000011"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CSBB"
+   ],
+   "texte": "Allocated to the reporting person's account pursuant to a dividend reinvestment feature of the CSB Bancorp, Inc. Dividend Reinvestment Plan",
+   "depot": "0001193125-26-203127"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CBK"
+   ],
+   "texte": "Includes an award of 1,119 restricted stock units (collectively, the \"RSUs\" and each, an \"RSU\") granted pursuant to the Commercial Bancgroup, Inc. 2025 Omnibus Incentive Plan. Each RSU represents a contingent right to receive one share of the issuer's common stock. The RSUs vest in three equal annual installments on each of January 1, 2027, January 1, 2028 and January 1, 2029.",
+   "depot": "0000898432-26-000306"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001875084"
+   ],
+   "texte": "Includes shares issued pursuant to the Issuer's dividend reinvestment plan.",
+   "depot": "0001104659-26-054029"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "SNES"
+   ],
+   "texte": "The securities to which this filing relates are held directly by PFS Trust (\"PFS Trust\"), Glenbrook Capital Management Inc. Employee Profit-Sharing Plan (\"GCM EPSP\") and various funds and accounts managed by Glenbrook Capital Management (the \"Reporting Person\"), which also serves as the investment manager to each of PFS Trust and GCM EPSP. The Reporting Person disclaims beneficial ownership of the securities to which this filing relates for purposes of Section 16 of the Securities and Exchange Act of 1934, as amended, except to the extent of its pecuniary interest therein, if any.",
+   "depot": "0000902664-26-002222"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "OVLY"
+   ],
+   "texte": "Transactions executed in accordance with 10b5-1 purchase plan",
+   "depot": "0001437749-26-014110"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "OVLY"
+   ],
+   "texte": "Adoption date of referenced 10b5-1(c) plan is: 04-28-2026",
+   "depot": "0001437749-26-014110"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ABT"
+   ],
+   "texte": "Stock option granted under the Program, in a transaction exempt from Section 16 under Rule 16b-3.",
+   "depot": "0000902132-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "ABT"
+   ],
+   "texte": "Restricted stock unit award granted under the Abbott Laboratories 2026 Incentive Stock Program (the \"Program\"). The award will be paid, on a one-to-one basis, in Abbott common shares on the earlier of the date of the director's separation from service, death, or the occurrence of a change in control (as defined in the Program).",
+   "depot": "0000902132-26-000005"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CCNE"
+   ],
+   "texte": "The amount of securities beneficially owned have been adjusted to reflect the latest 401K plan statement.",
+   "depot": "0001409722-26-000010"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001920453"
+   ],
+   "texte": "Includes Shares of the Issuer acquired through the Issuer's dividend reinvestment plan.",
+   "depot": "0001193125-26-181562"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "GAME"
+   ],
+   "texte": "Reflects the one-time grant under the Issuer's Amended and Restated Omnibus Equity Incentive Plan (\"Omnibus Plan\") on December 4, 2025 of 100,000 RSUs, which vest on the grant date and will convert into one share of Issuer's common stock.",
+   "depot": "0001493152-26-018976"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CHCO"
+   ],
+   "texte": "Includes 235.66833 shares acquired during the year through the reporting person's participation in the dividend reinvestment plan based upon the most recent plan statement.",
+   "depot": "0000726854-26-000098"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HOMB"
+   ],
+   "texte": "Includes 73.7429 shares acquired through the Home BancShares, Inc. 401(k) Plan since the last filing.",
+   "depot": "0001191010-26-000005"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "FIS"
+   ],
+   "texte": "Reporting person elected to purchase FIS stock in lieu of the quarterly cash retainer paid to him as Independent Chairman of the Board of Directors. This purchase was transacted under a 10b5-1 plan.",
+   "depot": "0001628280-26-025718"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001412502"
+   ],
+   "texte": "Includes shares acquired on January 15, 2026 under the dividend reinvestment plan.",
+   "depot": "0001519822-26-000005"
+  },
+  {
+   "cle": "transaction",
+   "lignes": 1,
+   "emetteurs": [
+    "0001412502"
+   ],
+   "texte": "Includes shares acquired on 4/15/26 under the dividend investment plan",
+   "depot": "0001709430-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "CAG"
+   ],
+   "texte": "Includes 1,530.56 shares acquired through a dividend equivalent reinvestment feature under the Issuer's Directors' Deferred Compensation Plan since the date of the Reporting Person's last report.",
+   "depot": "0001139497-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NTHI"
+   ],
+   "texte": "Performance based restricted common stock granted pursuant to the Plan. Vesting of such shares is based on achievement of certain performance criteria (other than the price of Issuer's common stock), as set forth in Reporting Person's Restricted Stock Award Agreement. Reporting Person may acquire shares of Issuer's common stock to the extent that the performance criteria are satisfied. See also footnote 2.",
+   "depot": "0001213900-26-043112"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NTHI"
+   ],
+   "texte": "Reporting Person was granted an aggregate 170,000 shares of restricted common stock (the \"Shares\") pursuant to the Plan on March 1, 2026. Of such Shares, 53,333 shares vested on March 1, 2026, and 58,333 shares will vest on the one-year anniversary of the grant. The balance of the Shares are performance based. See footnote 4.",
+   "depot": "0001213900-26-043112"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NTHI"
+   ],
+   "texte": "Shares granted pursuant to Issuer's 2023 Equity Incentive Plan (the \"Plan\").",
+   "depot": "0001213900-26-043112"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PRPO"
+   ],
+   "texte": "These shares are being purchased pursuant to 10b5-1 plan adopted by the Reporting Person.",
+   "depot": "0001104659-26-041954"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001803498"
+   ],
+   "texte": "Reflects ownership as of the date of this filing based on available records of the Reporting Person's transactions and other information provided to the Issuer.  Includes Class I Common Shares acquired through the Issuer's distribution reinvestment plan.",
+   "depot": "0001193125-26-147656"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "FUL"
+   ],
+   "texte": "Amount includes restricted stock units acquired pursuant to a dividend equivalent reinvestment feature.",
+   "depot": "0001225208-26-004429"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "HMH"
+   ],
+   "texte": "Represents restricted stock units granted to the reporting person under the HMH Holding Inc. 2026 Long-Term Incentive Plan on April 2, 2026. Each restricted stock unit represents a contingent right to receive one share of Class A common stock, par value $0.01 per share (\"Class A Common Stock\"), of HMH Holding Inc. (the \"Issuer\"). The restricted stock units vest on the day prior to the Issuer's first annual meeting of stockholders following the grant date.",
+   "depot": "0001193125-26-143527"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "0001976927"
+   ],
+   "texte": "Includes 48.471 shares of Class E Common Stock acquired by the reporting person through the issuer's distribution reinvestment plan since the reporting person's last beneficial ownership report filed on Form 5 on February 4, 2026.",
+   "depot": "0001991304-26-000004"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "NASDAQ:SVC"
+   ],
+   "texte": "Includes 818.551 shares acquired under a dividend reinvestment plan since the last Section 16 filing by the Reporting Person.",
+   "depot": "0001104659-26-039052"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "SCYX"
+   ],
+   "texte": "Includes 4,000 shares of common stock acquired under the 2014 Employee Stock Purchase Plan of the Issuer on March 5, 2026.",
+   "depot": "0001644071-26-000002"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "STRR"
+   ],
+   "texte": "Includes (i) 135,456 RSUs credited to the Reporting Person's account under the 2009 Plan; and (ii) 45,407 shares of common stock.",
+   "depot": "0001995211-26-000002"
+  },
+  {
+   "cle": "remarques",
+   "lignes": 1,
+   "emetteurs": [
+    "LODE"
+   ],
+   "texte": "This Common Stock payment was granted for annual director services for the period from January 1, 2022, to March 31, 2026, pursuant to the shareholder approved Comstock Inc. 2020 and 2022 Equity Incentive Plans, for services rendered. Mr. Drozdoff elected to take all of his accrued compensation for these previous year's services in common shares. These services will be paid quarterly going forward.",
+   "depot": "0001437749-26-010884"
+  },
+  {
+   "cle": "autre note",
+   "lignes": 1,
+   "emetteurs": [
+    "PGC"
+   ],
+   "texte": "Held indirectly through a rabbi trust pursuant to a non-qualified deferred compensation plan.",
+   "depot": "0001193125-26-137207"
+  }
+ ],
+ "emetteurs_changes": [
+  {
+   "cik": 79879,
+   "symbole": "PPG",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "1343.8277",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 763907,
+   "symbole": "FUNC",
+   "avant": {
+    "acheteurs": 4,
+    "achats": 5,
+    "valeur": "12353.073",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 915779,
+   "symbole": "DAKT",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "1565.060",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 919864,
+   "symbole": "FNWD",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 3,
+    "valeur": "3437.935",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 933036,
+   "symbole": "UPBD",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "45205.890",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1046179,
+   "symbole": "TSM",
+   "avant": {
+    "acheteurs": 29,
+    "achats": 78,
+    "valeur": "1042656.900",
+    "doublons": 24
+   },
+   "apres": {
+    "acheteurs": 3,
+    "achats": 12,
+    "valeur": "783128.100",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1063761,
+   "symbole": "SPG",
+   "avant": {
+    "acheteurs": 10,
+    "achats": 10,
+    "valeur": "412998.60",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1072627,
+   "symbole": "KFS",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 11,
+    "valeur": "63387.090",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "44623.000",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1127371,
+   "symbole": "CWBC",
+   "avant": {
+    "acheteurs": 4,
+    "achats": 5,
+    "valeur": "15471.100",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 2,
+    "achats": 3,
+    "valeur": "10034.500",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1156375,
+   "symbole": "CME",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "78186.2870",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1333986,
+   "symbole": "EQH",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 12,
+    "valeur": "45850.7967",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1352010,
+   "symbole": "EPAM",
+   "avant": {
+    "acheteurs": 6,
+    "achats": 6,
+    "valeur": "44999.1630",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1361538,
+   "symbole": "PRIM",
+   "avant": {
+    "acheteurs": 2,
+    "achats": 2,
+    "valeur": "1001674.416",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "1000007.400",
+    "doublons": 0
+   }
+  },
+  {
+   "cik": 1393818,
+   "symbole": "BX",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 3,
+    "valeur": "53974.0045",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1494904,
+   "symbole": "GBLI",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "16500.4686",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1519401,
+   "symbole": "RM",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "30562.710",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1527590,
+   "symbole": "RC",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 7,
+    "valeur": "9810.7213",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1569187,
+   "symbole": "AHRT",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 2,
+    "valeur": "5748.4337",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1710482,
+   "symbole": "JMSB",
+   "avant": {
+    "acheteurs": 2,
+    "achats": 3,
+    "valeur": "52133.370",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1834622,
+   "symbole": "HAYW",
+   "avant": {
+    "acheteurs": 1,
+    "achats": 1,
+    "valeur": "28607.920",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1839799,
+   "symbole": "GAMB",
+   "avant": {
+    "acheteurs": 3,
+    "achats": 3,
+    "valeur": "27403.920",
+    "doublons": 0
+   },
+   "apres": null
+  },
+  {
+   "cik": 1928446,
+   "symbole": "GRNT",
+   "avant": {
+    "acheteurs": 6,
+    "achats": 10,
+    "valeur": "844216.920",
+    "doublons": 0
+   },
+   "apres": {
+    "acheteurs": 6,
+    "achats": 9,
+    "valeur": "840757.800",
+    "doublons": 0
+   }
+  }
+ ]
+}

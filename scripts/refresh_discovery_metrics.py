@@ -852,9 +852,10 @@ def read_form345(
     « plusieurs initiés ont acheté récemment » sans dater la fenêtre serait la
     seule vraie façon de mentir dans cette famille.
 
-    `counters`, s'il est passé, reçoit `other_paper_excluded` : toutes les
-    lignes d'un autre papier (D47-2), y compris celles des émetteurs qui en
-    sortent. `exclude_other_paper=False` rend le calcul d'avant, pour la sonde.
+    `counters`, s'il est passé, reçoit `other_paper_excluded` et
+    `plan_excluded` : toutes les lignes d'un autre papier (D47-2) et tous les
+    achats par un plan (D117), y compris ceux des émetteurs qui en sortent.
+    `exclude_other_paper=False` rend le calcul d'avant, pour la sonde.
     `declared`, s'il est passé, reçoit par CIK les symboles écrits par chaque
     dépôt (D107).
     """
@@ -917,6 +918,7 @@ def read_form345(
                             (row["ACCESSION_NUMBER"], (row.get("FOOTNOTE_ID") or "").strip())
                         ] = row.get("FOOTNOTE_TXT") or ""
         other_paper: dict[int, int] = {}
+        planned: dict[int, int] = {}
         aggregates = dm.aggregate_insider_buys(
             submissions,
             owners,
@@ -925,9 +927,11 @@ def read_form345(
             footnotes=footnotes,
             exclude_other_paper=exclude_other_paper,
             other_paper_counts=other_paper,
+            plan_counts=planned,
         )
         if counters is not None:
             counters["other_paper_excluded"] = sum(other_paper.values())
+            counters["plan_excluded"] = sum(planned.values())
 
     window = (min(filed) if filed else None, max(filed) if filed else None)
     return aggregates, window
@@ -977,6 +981,7 @@ def merge_predecessor_insiders(
             + filer.get("aberrant_prices_excluded", 0),
             "other_paper_excluded": own.get("other_paper_excluded", 0)
             + filer.get("other_paper_excluded", 0),
+            "plan_excluded": own.get("plan_excluded", 0) + filer.get("plan_excluded", 0),
         }
     return merged
 
@@ -1054,6 +1059,7 @@ async def stage_insiders(
                         a.get("aberrant_prices_excluded", 0) for a in aggregates.values()
                     ),
                     "autre_papier_ecarte": counters.get("other_paper_excluded", 0),
+                    "achats_par_un_plan_ecartes": counters.get("plan_excluded", 0),
                 },
                 ensure_ascii=False,
             ),

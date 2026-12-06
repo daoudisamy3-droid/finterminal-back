@@ -36,6 +36,7 @@ from app.services.edgar_smart_money import (
     extract_market_transactions,
     form4_declarations,
     split_duplicate_transactions,
+    split_plan_purchases,
     split_zero_share_transactions,
 )
 from app.services import (
@@ -961,12 +962,13 @@ class EDGARService:
     # (`n_duplicate_excluded`, D43-1).
     # v7 = deux prix vides se rapprochent comme deux prix égaux (D45).
     # v8 = le signal porte la source et la date de sa capitalisation (D102).
+    # v9 = achats par un plan écartés et comptés (`n_plan_purchase_excluded`, D117).
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
     # très inférieure au TTL de 6 h. Sa provenance est cachée AVEC lui, sinon
     # elle décrirait un autre montant que celui du signal.
-    _SMART_MONEY_CACHE_VERSION = "v8"
+    _SMART_MONEY_CACHE_VERSION = "v9"
 
     async def get_smart_money(
         self,
@@ -1822,11 +1824,13 @@ def _fetch_smart_money_sync(
         )
 
     transactions, zero_share_excluded = split_zero_share_transactions(transactions)
+    transactions, plan_excluded = split_plan_purchases(transactions)
     transactions, duplicates_excluded = split_duplicate_transactions(transactions)
     signal = compute_smart_money_signal(
         transactions,
         zero_share_excluded=zero_share_excluded,
         duplicates_excluded=duplicates_excluded,
+        plan_purchases_excluded=plan_excluded,
         filings_count=len(filings_list),
         filings_failed=failed,
         window_truncated=window_truncated,

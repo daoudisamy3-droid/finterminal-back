@@ -99,6 +99,16 @@ def without_lines(payload: bytes, dropped: set[tuple[str, str]]) -> bytes:
     return out.getvalue()
 
 
+def without_rule(payload: bytes):
+    """`read_form345` sans la règle que D117 a mise dans `app/` : le calcul d'avant."""
+    served = dm.split_plan_purchases
+    dm.split_plan_purchases = lambda transactions: (transactions, 0)
+    try:
+        return rdm.read_form345(payload)
+    finally:
+        dm.split_plan_purchases = served
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip")
@@ -192,8 +202,8 @@ def main() -> int:
             if TO_READ.search(normalized(text)):
                 add(to_read, origin, text, r)
 
-    before, window = rdm.read_form345(payload)
-    after, _ = rdm.read_form345(without_lines(payload, dropped))
+    before, window = without_rule(payload)
+    after, _ = without_rule(without_lines(payload, dropped))
 
     def view(b: dict | None) -> dict | None:
         if b is None:

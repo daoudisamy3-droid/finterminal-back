@@ -76,17 +76,18 @@ achats décidés existent, par cinq personnes.
   dans une ligne de 2 000 achetés. Un plan « Dividend Reinvestment **and Stock
   Purchase** » (`UMH`, `GABC`) ne dit pas lequel des deux a eu lieu. Et la clause (a)
   a pris « Non-**Employee** Director Compensation **Plan** » (`QNBC`).
-- **P2 tient** : 247 textes relus ; les manqués sont `DAVEY TREE` (13 lignes, la
-  note du plan est appelée sur le solde ; titre non coté), `CIA` (2) et `TPL` (1) :
-  au moins 213 sur 229, 93 %. Les autres notes de plan décrivent le solde
-  (« Includes shares acquired… ») ou ne sont pas appelées par la ligne : ne pas lire
-  les renvois de la détention était le bon choix.
+- **P2 tombe aussi, vu après coup** : 247 textes relus ; manqués : `DAVEY TREE`
+  (13 lignes, la note du plan est appelée sur le solde ; titre non coté), `CIA` (2),
+  `TPL` (1), soit 93 % au premier compte. Le contrôle du code servi (§7) a ajouté 17
+  lignes de `SPG`, probablement des réinvestissements elles aussi, qui n'appellent
+  aucune note : environ 87 %. Les autres notes de plan décrivent le solde
+  (« Includes shares acquired… ») ou une autre ligne : ne pas lire les renvois de la
+  détention reste le bon choix.
 - **P3, P4 et P5 tiennent.**
 
 Groupes d'au moins trois dépôts de même jour et même prix : 87, dont 13 à plan
 déclaré et **36 sans aucune note** (`BBD`, 21 dépôts à 17,98 $ ; `CLBK`, 16 à 10 $).
-Même jour et même prix ne prouvent donc rien : ils restent
-comptés.
+Même jour et même prix ne prouvent donc rien : ils restent comptés.
 
 ## 5. D117-1 : la règle réécrite, AVANT la lecture de `2026q2`
 
@@ -111,3 +112,44 @@ Dans le doute la ligne reste comptée : `GABC`, `UMH`, `RGCO`, `OVBC` le restent
 `QNBC` gardés ; P1 et P3 tiennent.
 
 Rejouer : `python -m scripts.measure_achats_plan --quarter 2026q2 --rule d117-1`.
+
+## 7. Mesure (2026-12-06) : D117-1 est ACCEPTÉE sur `2026q2`
+
+Règle poussée avant le téléchargement. Gels : `achats-plan-<jeu>-<règle>.json`.
+
+**`2026q2`** : 5 326 achats `P`, **167 lignes écartées** chez 22 émetteurs ; 417
+émetteurs à deux acheteurs ou plus deviennent 409 (`SPG` passe de 10 à aucun, `EPAM`
+de 6 à aucun, `FUNC` de 4 à aucun…). `TSM` : **29 acheteurs deviennent 3**.
+
+- **P1 tient** : 25 notes distinctes, toutes un plan de salariés ou un
+  réinvestissement de dividendes.
+- **P2 tient** : 272 textes relus ; 5 lignes manquées (`TSQ` « in a dividend
+  reinvestment transaction », `TPL`, et 3 d'un fonds non coté dont la note commence
+  par « Includes »), soit 167 sur 172, **97 %**.
+- **P3 tient**, **P4 tient** (167 lignes).
+
+**Contrôle `2026q3`** : 194 lignes écartées chez 31 émetteurs, 388 émetteurs à deux
+acheteurs ou plus deviennent 378 ; `TSM` à 5 ; `OVBC`, `RGCO`, `FDBC`, `CCAP` et `QNBC`
+gardés ; les 35 notes nomment toutes un plan.
+
+**Le code servi rend exactement la sonde** sur les deux jeux (acheteurs, achats, valeur
+et doublons de chaque émetteur changé). Par le vrai chemin de `ticker_insiders`, relu
+le 2026-12-06 sur `TSM` : 48 achats du plan écartés, **4 acheteurs** (Lu, Burns,
+Splinter, Yuan) pour 1,17 M$ ; le verdict reste `ACCUMULATION`, porté cette fois par
+des achats décidés.
+
+**Les « doublons » de `TSM`** (32 lignes en `2026q3`) n'en étaient pas : des dirigeants
+différents, même quantité, même nature « By ESPP Trust », que la règle D43 fondait en
+un. Le plan est écarté avant elle : il n'en reste aucun.
+
+**Ce que la règle ne fait pas** :
+
+- `SPG` garde 11 acheteurs en `2026q3` : 17 petites lignes du même jour que le
+  réinvestissement n'appellent aucune note. Sans déclaration, elles restent comptées.
+- Un plan « Dividend Reinvestment and Stock Purchase » (`GABC`, `UMH`), un plan réservé
+  aux administrateurs (`MPB`) ou un 401(k) (`ASRV`, `CULP`) restent comptés.
+- Les offres réservées à une introduction en bourse (« directed share program »)
+  restent comptées : l'initié y décide d'acheter.
+
+**En production** : `ticker_insiders` au déploiement (cache `v9`) ; le classement au
+passage `discovery_insiders` suivant, le dimanche 2026-12-13 à 05:00 UTC.

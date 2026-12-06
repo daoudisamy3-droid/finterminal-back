@@ -50,6 +50,7 @@ from app.services import quality_scores
 from app.services.edgar_smart_money import (
     form345_declaration,
     split_duplicate_transactions,
+    split_plan_purchases,
 )
 
 logger = logging.getLogger(__name__)
@@ -725,6 +726,15 @@ def flatten_quality(quality: Mapping[str, Any] | None) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
+# Les renvois de note qui décrivent la détention après coup, pas l'achat (D117).
+HOLDING_NOTE_COLUMNS = frozenset(
+    {
+        "SHRS_OWND_FOLWNG_TRANS_FN", "VALU_OWND_FOLWNG_TRANS_FN",
+        "DIRECT_INDIRECT_OWNERSHIP_FN", "NATURE_OF_OWNERSHIP_FN",
+    }
+)
+
+
 def clean_issuer_symbol(raw: Any) -> str | None:
     """Le symbole de l'émetteur d'un dépôt Form 4, ou `None`.
 
@@ -750,6 +760,7 @@ def aggregate_insider_buys(
     footnotes: Mapping[tuple[str, str], str] | None = None,
     exclude_other_paper: bool = True,
     other_paper_counts: dict[int, int] | None = None,
+    plan_counts: dict[int, int] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """`{cik émetteur: agrégat}` des achats de marché d'un jeu trimestriel.
 
@@ -804,6 +815,11 @@ def aggregate_insider_buys(
     agrégats (14 en `2025q2`). `exclude_other_paper=False` rend le calcul
     d'avant, pour la sonde. Sans `footnotes`, la clause (c) ne peut rien
     écarter.
+
+    **Un achat fait par un plan n'est ni un achat ni un acheteur** (D117, cf.
+    `split_plan_purchases`) : plan des salariés ou dividendes réinvestis, dit
+    par une note que la ligne appelle hors de la détention. Compté dans
+    `plan_excluded`, et dans `plan_counts` (par CIK) si l'appelant en passe un.
     """
     names = owner_names or {}
     notes = footnotes or {}
@@ -851,6 +867,13 @@ def aggregate_insider_buys(
                 if i.strip()
             }
         )
+        trade_note_ids = {
+            i.strip()
+            for column, value in row.items()
+            if column.endswith("_FN") and column not in HOLDING_NOTE_COLUMNS and value
+            for i in str(value).split(",")
+            if i.strip()
+        }
         candidates.setdefault(cik, []).append(
             {
                 # La clé de `split_duplicate_transactions` : date, sens,
@@ -869,12 +892,18 @@ def aggregate_insider_buys(
                     row.get("DIRECT_INDIRECT_OWNERSHIP"),
                     row.get("NATURE_OF_OWNERSHIP"),
                     [notes.get((accession, i)) or "" for i in note_ids],
+                    [notes.get((accession, i)) or "" for i in trade_note_ids],
                 ),
             }
         )
 
     aggregates: dict[int, dict[str, Any]] = {}
-    for cik, purchases in candidates.items():
+    for cik, declared in candidates.items():
+        purchases, planned = split_plan_purchases(declared)
+        if planned and plan_counts is not None:
+            plan_counts[cik] = planned
+        if not purchases:
+            continue
         # À égalité, `split_duplicate_transactions` garde la PREMIÈRE ligne :
         # triées par dépôt, deux dirigeants qui déclarent la même détention
         # (`TPVG`, « By TriplePoint Capital LLC ») sont crédités au même dépôt
@@ -895,6 +924,7 @@ def aggregate_insider_buys(
                 "duplicates_excluded": excluded,
                 "aberrant_prices_excluded": 0,
                 "other_paper_excluded": other_paper.get(cik, 0),
+                "plan_excluded": planned,
             },
         )
         for purchase in kept:

@@ -2094,6 +2094,9 @@ def register(server: FastMCP) -> None:
         Cours et veille officiels de Yahoo ; `price_date` (date locale de la
         place) dit de quelle séance date le cours. Sans veille officielle,
         `percent_change` est `null` et `change_unavailable_reason` le nomme.
+        `change_basis: "yahoo_change_percent"` : la veille servie par Yahoo
+        était le cours lui-même (matières premières le dimanche) ; la variation
+        est son pourcentage publié, `previous_close` s'en déduit (arrondi).
         Même forme pour `markets_forex` et `markets_commodities`.
         """
         return await relay_get("/api/v1/markets/indices")

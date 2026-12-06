@@ -2,6 +2,8 @@
 
 import asyncio
 
+import pytest
+
 from app.services.yfinance_service import YFinanceService
 from tests.conftest import FakeCache
 
@@ -301,6 +303,17 @@ def test_future_history_comes_from_the_listed_contract(monkeypatch):
     # Cours et variation restent ceux de la cotation officielle.
     assert (out["price"], out["previous_close"]) == (584.5, 589.5)
     assert fake.calls == ["ZW=F", "ZWH27.CBT"]
+
+
+def test_merged_previous_close_reads_change_percent_from_metadata(monkeypatch):
+    """D120 : le dimanche, `previousClose` est le cours ; le blé sortait à 0 %."""
+    out, _ = _wheat(monkeypatch, history_metadata={
+        **_WheatTicker.history_metadata,
+        "previousClose": 584.5,
+        "regularMarketChangePercent": -0.848,
+    })
+    assert out["percent_change"] == -0.848
+    assert out["previous_close"] == pytest.approx(589.5, rel=2e-4)
 
 
 def _assert_no_history(out):

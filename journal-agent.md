@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 10:25 UTC — pilote local (Sonnet) : F88 notée livrée (`#910`)
+
+- **Entrée** : pas de `PAUSE`, verrou posé à 10:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Seules lignes `PRÊT` : F88 et F89 ; dernière livrée D113 (back), donc F88.
+- **Trouvé** : front#238 (F88) était déjà fusionnée à 10:12 UTC (branche d'un réveil précédent), mais la ligne restait `PRÊT`.
+- **Fait** : `#910` passe F88 à `LIVRÉ` (`front#238`), compteur 430/457 ; CI verte (pytest ignoré, docs seules).
+- **Suite** : F89 (front) au réveil suivant, ou la première ligne back `PRÊT` s'il y en a.
+
 ## 2026-12-06 09:50 UTC — pilote local (Opus) : file complétée, F88 et F89 en `PRÊT` (`#909`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 09:41. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; lignes bloquées relues, aucune condition levée (D114 reste une opération de production).

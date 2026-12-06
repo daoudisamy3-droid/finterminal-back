@@ -83,7 +83,7 @@ et Open=326.87 sur une fenêtre ouverte le mercredi suivant.
 
 `partial_candles` nomme les deux bords. La règle est CALENDAIRE et non
 boursière : un seau est déclaré incomplet tant que sa date de fin n'est pas
-passée. Un samedi, la semaine n'a plus de séance à recevoir mais son seau n'est
+passée, ce dernier jour compris (D122). Un samedi ou un dimanche, la semaine n'a plus de séance à recevoir mais son seau n'est
 pas clos — la bougie est alors signalée incomplète **par excès**. C'est le sens
 du refus dans ce dépôt : un faux rouge se vérifie, un faux vert se propage.
 
@@ -737,8 +737,9 @@ def partial_candles(
         bucket = BUCKET_RULES[interval]
         rule = (
             "un seau est declare incomplet tant que sa date de fin n'est pas "
-            "passee ; la regle est calendaire et non boursiere, donc un samedi "
-            "la bougie de la semaine est signalee incomplete par exces"
+            "passee, ce dernier jour compris ; la regle est calendaire et non "
+            "boursiere, donc un samedi ou un dimanche la bougie de la semaine "
+            "est signalee incomplete par exces"
         )
     block: dict[str, Any] = {
         "interval": interval,
@@ -768,7 +769,10 @@ def partial_candles(
     last_day = _row_day(bars[-1])
     if last_day is not None:
         end = bucket_end(last_day, interval)
-        if end > clock:
+        # `>=` (D122) : `end` est le DERNIER jour du seau, pas le lendemain.
+        # Par `>`, le 31/12 à New York la bougie de décembre était dite close
+        # de l'ouverture à la clôture.
+        if end >= clock:
             block["last"] = {
                 "date": str(bars[-1].get("Date")),
                 "bucket_start": bucket_start(last_day, interval).isoformat(),

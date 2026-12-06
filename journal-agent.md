@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 00:30 UTC — pilote local (Sonnet) : F81 prête (`front#230`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 00:07. `#892` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Seule ligne `PRÊT` : F81.
+- **`front#230`** : le bandeau « Situation macro globale » sert taux, date et écart sur un an (BCE, Fed), inflation et écart à 2 %, écart 10 ans - 2 ans et son signe ; ni qualificatif, ni borne, ni teinte. Au MCP : BCE 2,50 % (+0,50), Fed 3,88 % (0), inflation 3,70 %, écart +0,22.
+- **Local** : build, `check:*` et smoke, 113 sorties à 0 ; CI `verifier` verte. Écran non relu avec données réelles.
+- **`/health` à 00:08** : `discovery_insiders` périmé (79 j), passage attendu à 05:00 UTC ; `universe` périmé (126 j, tranche la plus ancienne), prochain passage 01/01 ; job `exclusions` en échec (`#622`).
+- **Suite** : après fusion de `front#230`, PR back `F81` `LIVRÉ` (`front#230`) ; relire `discovery_insiders` après 05:00 UTC ; plus de ligne `PRÊT` ensuite : compléter la file.
+
 ## 2026-12-06 00:20 UTC — pilote local (Sonnet) : file complétée (`#892`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 00:02. `front#229` fusionnée à 23:57 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.

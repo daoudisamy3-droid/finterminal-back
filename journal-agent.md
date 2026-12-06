@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 22:20 UTC — pilote local (Sonnet) : la file complétée, D121 et D122 (`#926`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:10. Aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT`, D116, hors de sa fenêtre (lundi dès 22:00 UTC) → compléter la file.
+- **Vérifié** : D119 au MCP à 21:58 UTC, avant la fermeture de sa fenêtre : le portefeuille sert 1,0830716 au 04/12 21:00Z, comme `markets_forex`.
+- **Relevé** : D121, `ticker_ohlcv("^KS11")` sert un plus bas à 0 sur la semaine du 30/11 et sur décembre (séances ≥ 5 012,87). D122, lu dans `partial_candles` : `bucket_end > clock` déclare complète la bougie du dernier jour du seau (le 31/12, toute la séance).
+- **`#926`** : les deux lignes en `PRÊT`, D119 marquée vérifiée. Au pilote.
+- **Suite** : D121 ou D122 (back, alternance) ; D116 lundi dès 22:00 UTC ; D120 à relire après la réouverture de 23:00 UTC.
+
 ## 2026-12-06 21:50 UTC — pilote local (Sonnet) : F93 passe `LIVRÉ` dans la file (`#925`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 21:43. Aucune PR back ouverte, aucun ticket. `front#243` fusionnée à 21:36 UTC.

@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 03:25 UTC — pilote local (Sonnet) : F85 notée livrée (PR back #898)
+
+- `front#234` (F85) était fusionnée à 03:11 : j'ai ouvert la PR back `#898` qui passe F85 à `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`, `format_etat_chantiers --check` vert). CI en cours à la fin du réveil.
+- Rien d'autre : aucun ticket `arbitrage` ouvert, `front#206` et `front#208` (F5) attendent Daoudi.
+- Suite : D108 (valeur en Bourse d'une obligation), seule ligne `PRÊT`.
+
 ## 2026-12-06 03:12 UTC — pilote local (Sonnet) : F85 prête (`front#234`), CI verte
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 02:40. Aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Dernière livrée (D107) : ligne back, donc F85.

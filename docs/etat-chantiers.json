@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T02:35:00Z",
-      "reveil_precedent": "La carte Dividendes est notée livrée (F84) ; deux défauts ajoutés à la file (D107, F85)",
-      "reveil_prochain": "Corriger le classement des achats groupés d’initiés (D107)",
+      "mis_a_jour": "2026-12-06T02:28:46Z",
+      "reveil_precedent": "Le classement des achats de dirigeants désignera l’action de la société (D107)",
+      "reveil_prochain": "Ventes à découvert : retirer la couleur de jugement (F85), puis la valeur en Bourse mal placée (D108)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -586,7 +586,8 @@
     { "ref": "F82", "type": "lot", "titre": "Front : corriger le ratio dette sur fonds propres, faux de 100 fois sur les titres peu endettés", "etat": "LIVRÉ", "pr": "front#231", "note": "La dette comparée aux fonds propres est maintenant juste pour les sociétés très peu endettées." },
     { "ref": "F83", "type": "lot", "titre": "Front : retirer les couleurs tirées de seuils sans source (fiche Valorisation, barres de position)", "etat": "LIVRÉ", "pr": "front#232", "note": "Les chiffres de valorisation et les barres de position ne sont plus peints selon des bornes que rien n’établit." },
     { "ref": "F84", "type": "lot", "titre": "Front : remplir la carte Dividendes de la fiche Valorisation", "etat": "LIVRÉ", "pr": "front#233", "note": "La carte Dividendes montre le dernier versement, sa date, la régularité et la progression sur 5 ans." },
-    { "ref": "D107", "type": "dette", "titre": "Achats groupés d’initiés : des bons de souscription et des actions de préférence à la place de la société", "etat": "PRÊT", "pr": "", "note": "Dans le classement des achats de dirigeants, 5 lignes sur les 50 premières ne désignent pas la bonne valeur." },
+    { "ref": "D107", "type": "dette", "titre": "Achats groupés d’initiés : des bons de souscription et des actions de préférence à la place de la société", "etat": "LIVRÉ", "pr": "#897", "note": "Les achats de dirigeants désigneront l’action de la société ; visible à la prochaine relecture des données." },
+    { "ref": "D108", "type": "dette", "titre": "Taille des sociétés : une obligation reçoit la valeur en Bourse de la société à la place de son action", "etat": "PRÊT", "pr": "", "note": "Prudential n’a aucune valeur en Bourse affichée, et l’une de ses obligations en porte une, fausse." },
     { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "PRÊT", "pr": "", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },
     { "ref": "F78", "type": "lot", "titre": "Front : dire sur quoi reposent les performances des devises", "etat": "LIVRÉ", "pr": "front#227", "note": "La page Marchés dit si les performances des devises partent de la clôture de New York ou d’un cours d’ouverture." },
     { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "LIVRÉ", "pr": "#889", "note": "Les performances des dix paires de devises partent maintenant de la vraie clôture de New York, à l’heure près ; l’écart allait jusqu’à un demi-point sur un mois." },
@@ -600,6 +601,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 02:28", "etape": "D107 corrigé : les achats de dirigeants sur la bonne valeur", "resultat": "Mesuré sur deux trimestres avant de coder. Trouvé au passage : des obligations portent la valeur en Bourse de leur société.", "suite": "F85, puis D108." },
     { "date": "2026-12-06 02:35", "etape": "File épuisée : F84 notée livrée, D107 et F85 ajoutées", "resultat": "Trouvé : le classement des achats de dirigeants montre des bons de souscription à la place de sociétés, et la variation des ventes à découvert est colorée comme un jugement.", "suite": "D107." },
     { "date": "2026-12-06 02:15", "etape": "F83 notée livrée, F84 corrigée", "resultat": "La carte Dividendes lit l’historique reçu et compare deux années terminées ; l’ancien calcul aurait annoncé un recul à tort.", "suite": "F84 à fusionner, puis compléter la file." },
     { "date": "2026-12-06 01:30", "etape": "F82 notée livrée, F83 à l’écran, F84 ajoutée", "resultat": "Le ratio d’endettement est corrigé. Trouvé au passage : la carte Dividendes de la fiche Valorisation reste vide.", "suite": "F84." },

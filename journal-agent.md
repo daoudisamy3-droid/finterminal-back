@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 08:35 UTC — pilote local (Opus) : D113 close sans code, D114 ouverte (`#908`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 08:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : D113 (aucune `F…` `PRÊT`).
+- **Relu au MCP `health`** (08:15) : `slices` et `withdrawn_slices` à 3 048 lignes au-delà du seuil, plus vieille ligne confirmée à 61 j sous 100 → le surveillant range déjà `universe` en `ARRIÉRÉ AMONT` (« 1 arriéré amont »). Prémisse de D113 fausse ; c'est D1, tranchée par `#203` (option A). Rouvrir après le passage `universe` du 2027-01-01.
+- **Trouvé** : `presented_statements` a manqué son passage du dimanche 04:00 UTC ; `#899` fusionnée à 04:00:38 (fenêtre D8). Stale le 10/12 → D114 `BLOQUÉ` : `python -m scripts.scheduled_refresh --job presented_statements --force` sur le service cron.
+- **Suite** : #908 au pilote ; file sans `PRÊT` → le réveil suivant la complète.
+
 ## 2026-12-06 08:10 UTC — pilote local (Opus) : D112 livrée en PR (`#906`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:27. Aucune PR back ouverte, aucun ticket `arbitrage`. Dernière livrée F87 (front) → ligne back : D112, seule `PRÊT`.

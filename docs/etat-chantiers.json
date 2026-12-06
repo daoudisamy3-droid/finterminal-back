@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 435 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 461 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -604,6 +604,7 @@
     { "ref": "D122", "type": "dette", "titre": "Graphiques : le dernier jour d'une semaine ou d'un mois, la bougie en cours est dite terminée", "etat": "LIVRÉ", "pr": "#928", "note": "Le dernier jour d'une semaine ou d'un mois, la bougie en cours reste signalée en cours : le 31 décembre, celle de décembre ne sera plus annoncée complète pendant la séance." },
     { "ref": "D123", "type": "dette", "titre": "Graphiques : une semaine avec des jours fériés ouvre et touche son plus bas au cours de la semaine d'avant", "etat": "LIVRÉ", "pr": "#930", "note": "Une semaine ou un mois qui commence par un jour férié prend son ouverture et son creux dans ses vraies séances, ou les laisse vides. Sur Kokusai Electric, la semaine du 04/05 descend à 6 727 yens et non à 6 477." },
     { "ref": "D124", "type": "dette", "titre": "Graphiques : même défaut quand la semaine ou le mois contient aussi un dividende", "etat": "LIVRÉ", "pr": "#931", "note": "Ces bougies prennent aussi leur ouverture et leurs extrêmes dans leurs vraies séances. Sur Aixtron, mai 2026 s'ouvre à 48,00 € et non à 46,98 €, le cours de la veille du 1er mai." },
+    { "ref": "D125", "type": "dette", "titre": "Croissance américaine estimée en direct (GDPNow) : les deux dernières estimations manquent à l'historique", "etat": "PRÊT", "pr": null, "note": "L'historique du trimestre s'arrête au 25 novembre (2,90 %) ; il manque le 27 novembre (1,89 %) et le 1er décembre (3,10 %), le chiffre affiché en tête." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },

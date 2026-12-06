@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 08:10 UTC — pilote local (Opus) : D112 livrée en PR (`#906`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:27. Aucune PR back ouverte, aucun ticket `arbitrage`. Dernière livrée F87 (front) → ligne back : D112, seule `PRÊT`.
+- **Phase 0** (`docs/phase0/devises-dimanche.md`, critères commités avant lecture `6029ea1`) : 1 / 10 paire datée du dimanche (`GBPUSD`, 21:48 samedi à New York, +0,005 % de T') ; S2 (barre dans l'heure de la réouverture) **échoue 0 / 40** — Yahoo ne reprend qu'au lundi 00:00 UTC ; amendement S2' écrit après lecture : 0 barre datée samedi / dimanche sur 40, passe.
+- **Code** : `saturday_quote_day` → `weekend_quote_day` (dimanche avant 17:00 New York inclus) ; caches `markets` et `macro_context` en v5. Service relancé en direct : `GBP/USD` 1,29874 du vendredi 21:00 UTC, variation `null` ; neuf paires inchangées.
+- **Non mesuré** : fenêtre du dimanche 22:00-00:00 UTC, à relever un dimanche soir (`measure_devises_dimanche --fetch`).
+- **Suite** : #906 au pilote ; file de nouveau sans ligne `PRÊT` → le réveil suivant la complète (ligne front attendue par l'alternance).
+
 ## 2026-12-06 07:35 UTC — pilote local (Opus) : file épuisée, D112 ajoutée (`#905`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:22. Aucune PR back ouverte, aucun ticket `arbitrage`, aucune réponse neuve de Daoudi. `front#206` / `front#208` (F5) attendent Daoudi.

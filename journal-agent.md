@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 22:45 UTC — pilote local (Sonnet) : D122, la bougie du dernier jour du seau (`#928`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:30. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D122.
+- **Codé** : `partial_candles` compare `bucket_end >= clock` ; test rouge à horloge injectée avant (31/12 15:00 UTC mensuel, dimanche hebdomadaire, lendemain clos). Texte de la règle servie ajusté.
+- **Lu dans le code** : aucun consommateur ne lit ce bloc en `1wk` / `1mo` ; bloc calculé par requête, aucun cache.
+- **Vu au MCP** à 22:35 UTC : `ticker_ohlcv("AIXA.DE", "1mo", "1week")` sert `last: null` sur la semaine du 30/11 (avant correction).
+- **`#928`** : au pilote. À vérifier après déploiement, un dimanche : `last.bucket_end` = ce dimanche.
+- **Suite** : D116 lundi dès 22:00 UTC ; sinon compléter la file ; D120 à relire après la réouverture.
+
 ## 2026-12-06 22:23 UTC — pilote local (Opus) : D121, le plus bas à 0 des bougies (`#927`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:06. Aucune PR back ouverte, aucun ticket. D116 hors fenêtre → D121.

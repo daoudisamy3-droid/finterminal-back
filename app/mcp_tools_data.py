@@ -2096,8 +2096,10 @@ def register(server: FastMCP) -> None:
 
         Enveloppe `{source, data, cached}`.
 
-        Aucune séance le samedi : une cotation Yahoo datée d'un samedi est
-        écartée et nommée dans `discarded_quote` (date, cours, `replaced_by`).
+        Le change ferme du vendredi 17:00 au dimanche 17:00 à New York : une
+        cotation Yahoo datée d'un samedi, ou d'un dimanche avant 17:00 à New
+        York, est écartée et nommée dans `discarded_quote` (date, cours,
+        `replaced_by`).
         Le cours est alors le dernier échange du vendredi (début de la barre
         d'une heure dans `price_time`), ou à défaut la dernière barre
         quotidienne de semaine (`price_time` nul) ; la variation est `null`,

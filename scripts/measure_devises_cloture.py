@@ -285,9 +285,9 @@ def effect(symbol: str, rec: dict, chosen: str) -> dict:
 
     s = series(rec)
     quote = _official(rec["metadata"])
-    saturday = me.saturday_quote_day(quote)
-    if saturday is not None:
-        friday = (saturday - timedelta(days=1)).isoformat()
+    weekend_day = me.weekend_quote_day(quote)
+    if weekend_day is not None:
+        friday = (weekend_day - timedelta(days=weekend_day.weekday() - 4)).isoformat()
         reading = rec["r"].get(friday)
         if reading:
             quote["last_traded"] = {

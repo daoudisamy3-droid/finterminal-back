@@ -1956,7 +1956,8 @@ async def macro_context(
     yfinance = request.app.state.yfinance
 
     # `v4` (D103) : une entrée v3 porterait encore une cotation datée du samedi.
-    cache_key = Cache.build_key("portfolio", "macro_context", "v4")
+    # `v5` (D112) : une entrée v4, une cotation du dimanche matin.
+    cache_key = Cache.build_key("portfolio", "macro_context", "v5")
     cached = await cache.get(cache_key)
     if cached is not None:
         return cached

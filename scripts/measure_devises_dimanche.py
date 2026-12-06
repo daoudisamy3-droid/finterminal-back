@@ -28,6 +28,22 @@ Critères fixés AVANT la lecture. « Réouverture » = dimanche 17:00 à New Yo
 
 Sortie 3, rien d'écrit, si une paire ne se lit pas au premier passage ET à la
 reprise.
+
+AMENDEMENT, écrit APRÈS la première lecture (et non avant, c'est dit) : S2
+échoue sur 40 week-ends sur 40, parce que Yahoo ne pose AUCUNE barre d'une
+heure entre la réouverture et le lundi 00:00 UTC (dimanche 19:00 à New York) :
+la première barre de la semaine est celle de 00:00 UTC. S2 ne dit donc rien de
+l'heure de réouverture ; il dit que la source ne la montre pas. Critère de
+l'amendement, fixé avant son calcul :
+
+- S2' : barres d'une heure datées d'un samedi ou d'un dimanche à Londres
+  (fuseau de la place servi par Yahoo pour les dix paires). Zéro sur chaque
+  week-end et chaque paire : une cotation datée du dimanche matin n'appartient
+  à aucune séance que la source publie.
+- Retenu si S2' passe : la règle de la ligne (cotation de dimanche avant 17:00
+  à New York écartée). La fenêtre 22:00-00:00 UTC du dimanche n'est pas
+  mesurable par les barres et reste à relever un dimanche soir ; elle n'est pas
+  touchée.
 """
 
 from __future__ import annotations
@@ -41,6 +57,7 @@ from zoneinfo import ZoneInfo
 
 OUT = "docs/phase0/devises-dimanche.json"
 NEW_YORK = ZoneInfo("America/New_York")
+LONDON = ZoneInfo("Europe/London")
 
 
 def pairs() -> dict[str, str]:
@@ -118,9 +135,15 @@ def weekends(bars: list[tuple[datetime, float]], measured: datetime) -> list[dic
         closed = [b for b in bars if close_at <= b[0] < reopen_at]
         after = [b for b in bars if b[0] >= reopen_at]
         first_after = after[0][0] if after else None
+        saturday = friday + timedelta(days=1)
+        weekend_local = [
+            b for b in bars
+            if b[0].astimezone(LONDON).date() in (saturday, saturday + timedelta(days=1))
+        ]
         out.append(
             {
                 "friday": friday.isoformat(),
+                "weekend_local_bars": len(weekend_local),
                 "closed_bars": [[b[0].isoformat(), b[1]] for b in closed],
                 "first_bar_after_reopen": first_after and first_after.isoformat(),
                 "reopen_within_1h": bool(first_after and first_after < reopen_at + timedelta(hours=1)),
@@ -173,6 +196,8 @@ def analyse(frozen: dict) -> dict:
         "max_closed_bars": max((len(w["closed_bars"]) for w in full), default=None),
         "s2_pass": bool(full)
         and all(w["reopen_within_1h"] and len(w["closed_bars"]) < 3 for w in full),
+        "weekend_local_bars": sum(w["weekend_local_bars"] for w in full),
+        "s2_prime_pass": bool(full) and all(w["weekend_local_bars"] == 0 for w in full),
         "rows": rows,
     }
 

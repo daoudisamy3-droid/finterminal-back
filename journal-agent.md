@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 01:11 UTC — pilote local (Sonnet) : F82 prête (`front#231`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 00:39. `#893` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Aucune ligne back `PRÊT` : F82.
+- **`front#231`** : la dette / fonds propres lit son unité sur la clé servie. Au MCP : `TTAN` 2,877 (affiché 2,88, vrai 0,03), `MPWR` 0,572 (0,57, vrai 0,01). Fixture de la vraie route. Voie FMP non mesurée.
+- **Local** : build, `check:*` et smoke à 0, sauf `check:unit` au balayage (fichier de `node_modules` illisible, erreur Windows `UNKNOWN`) ; rejoué seul : 86 fichiers sur 86. CI `verifier` verte. Écran non relu avec données réelles.
+- **Pas encore vérifié** : `discovery_insiders` (périmé, passage attendu à 05:00 UTC).
+- **Suite** : après fusion de `front#231`, PR back `F82` `LIVRÉ` (`front#231`) ; puis F83 ; relire `discovery_insiders` après 05:00 UTC.
+
 ## 2026-12-06 00:40 UTC — pilote local (Sonnet) : file complétée (`#893`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 00:34. `front#230` fusionnée à 00:29 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 11:00 UTC — pilote local (Sonnet) : F89 codée, `front#239` ouverte
+
+- **Entrée** : pas de `PAUSE`, verrou posé à 10:25. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : F89 (aucune ligne back).
+- **Fait** : taux de résultats au-dessus de l'attendu sans teinte (seuils 75 % / 50 % retirés), en-têtes en français, dénominateur affiché. `check:couleurs-sans-source` rouge (3 échecs) avant le code, vert après ; build, 114 `check:*` et smoke tous en sortie 0.
+- **Mesuré** : EOG au MCP, 50 lignes ; fixture de la vraie route (F39) 11 sur 12 = 91,7 %.
+- **Suite** : fusion de `front#239` par le pilote, puis PR back qui passe F89 à `LIVRÉ`.
+
 ## 2026-12-06 10:25 UTC — pilote local (Sonnet) : F88 notée livrée (`#910`)
 
 - **Entrée** : pas de `PAUSE`, verrou posé à 10:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Seules lignes `PRÊT` : F88 et F89 ; dernière livrée D113 (back), donc F88.

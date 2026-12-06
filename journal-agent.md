@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 00:10 UTC — pilote local (Sonnet) : D125, l'évolution GDPNow perdait ses deux derniers points (`#932`, `#933`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:51. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → compléter la file.
+- **D124 relue après déploiement** : mai 2026 d'`AIXA.DE` encore à 46,98 sans marque (cache d'un jour) ; janvier porte `corrected_fields` (D123 servi). À relire.
+- **Relevé** au MCP `macro_us_gdpnow` : FRED sert 3,1036 au 01/12, l'évolution s'arrête au 25/11, `workbook_estimate_date` `null`. Le classeur de l'Atlanta Fed aligne deux blocs de colonnes, et seul le premier était lu → D125 (`#932`).
+- **Mesuré** (critères poussés avant, `d15882b9`) : 2 blocs, 12 + 2 lignes ; C1 et C3 passent. C2 était mal choisi (les archives ne portent que les trimestres clos) ; recoupé après lecture à l'onglet `Table`, 13 / 13.
+- **Codé** (`#933`, empilée sur `#932`) : chaque bloc est lu et trié, un en-tête inattendu rend le classeur `None`, cache en `v2`. Vrai classeur : 14 points, date commune avec FRED 2026-12-01.
+- **Suite** : vérifier `macro_us_gdpnow` et `AIXA.DE` après déploiement ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 23:45 UTC — pilote local (Opus) : D124, férié et dividende dans la même bougie (`#931`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:31. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D124.

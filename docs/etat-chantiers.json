@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 433 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 434 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 460 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -599,7 +599,7 @@
     { "ref": "D117", "type": "dette", "titre": "Achats groupés d'initiés : des achats mensuels au même prix, le même jour, comptent comme autant de dirigeants qui achètent (TSM en tête)", "etat": "LIVRÉ", "pr": "#919", "note": "Les achats faits automatiquement par un plan (épargne des salariés, dividendes réinvestis) ne comptent plus comme des dirigeants qui décident d'acheter. TSMC passe de 29 acheteurs à 5 sur l'été 2026. Un achat dont la déclaration ne nomme pas de plan reste compté." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
-    { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "PRÊT", "pr": null, "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
+    { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
     { "ref": "F88", "type": "lot", "titre": "Front : ne plus peindre l’inflation en vert, orange ou rouge sur des bornes inventées", "etat": "LIVRÉ", "pr": "front#238", "note": "L’inflation zone euro à 3,7 % sort en orange, et toute hausse des prix sur un an sort en rouge : des bornes sans source, donc un jugement." },
     { "ref": "F89", "type": "lot", "titre": "Front : le taux de résultats au-dessus de l’attendu sans couleur de jugement, en français", "etat": "LIVRÉ", "pr": "front#239", "note": "Le taux garde la couleur du texte et dit sur combien de publications il repose ; libellés en français." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },

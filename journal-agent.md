@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 14:30 UTC — pilote local (Sonnet) : F91 passée LIVRÉ (`#917`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; posé à 14:10, retiré à 14:30. Aucun ticket `arbitrage`, aucune PR back ouverte.
+- **Choix** : la dernière ligne livrée (D115) est back, donc première ligne `F…` `PRÊT` : F91. `front#241` était déjà fusionnée (14:11 UTC) : rien à coder.
+- **`#917`** : F91 → `LIVRÉ` `front#241`, lots livrés 432 → 433 ; CI : `etat` vert, `pytest` sauté (docs seules). Prête à fusionner.
+- **Suite** : D116 (relevé lundi-jeudi 22:00-24:00 UTC) au prochain réveil en semaine ; le 🛑 du pilote si `/marches/devises` casse en ligne passe avant.
+
 ## 2026-12-06 14:20 UTC — pilote local (Opus) : F91 ajoutée (`#916`) et livrée en PR (`front#241`)
 
 - **Entrée** : pas de `PAUSE`, verrou retiré à 13:15 ; posé à 13:31. Aucune PR back ouverte, aucun ticket `arbitrage`. Entrée précédente non lue avant de choisir (faute) : même conclusion sur D116, aucun doublon.

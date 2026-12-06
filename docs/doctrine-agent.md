@@ -358,6 +358,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   plafond de 18 s. Un générateur de fixture qui rejoue un job SEC se lance en
   arrière-plan, garde son jeu sur disque et relance la route
   (`gen_governance_contestations_2026_12_03.py` du front).
+- **Les jeux SEC « Financial Statement and Notes » n'ont pas de colonne
+  `segments` dans `num.tsv`** — mesuré le 2026-12-06 à D111-0 : la dimension
+  y est `dimn` (nombre d'axes) et `dimh`, que `dim.tsv` traduit. Un lecteur
+  qui cherche `segments` classe tout fait « sans dimension » sans lever. Et
+  l'API XBRL de la SEC (cadres, `companyfacts`) peut manquer des dépôts que
+  ces jeux portent : 35 % seulement des 10-Q / 10-K à co-déclarant d'août à
+  novembre 2026 y sont entrés.
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

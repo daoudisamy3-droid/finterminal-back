@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T23:05:00Z",
-      "reveil_precedent": "File complétée : D123 (bougies des semaines à jours fériés)",
-      "reveil_prochain": "D123 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-06T23:20:00Z",
+      "reveil_precedent": "D123 : les semaines et les mois qui commencent par un jour férié",
+      "reveil_prochain": "D124 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -602,7 +602,8 @@
     { "ref": "D120", "type": "dette", "titre": "Matières premières : le dimanche, la variation du jour s'affiche à 0 % partout", "etat": "LIVRÉ", "pr": "#924", "note": "Le dimanche, la variation affichée est de nouveau celle de la dernière séance. Le gaz naturel sortait à 0 % alors qu'il avait perdu 2,05 % vendredi. Les neuf matières premières étaient touchées." },
     { "ref": "D121", "type": "dette", "titre": "Graphiques : une bougie de la semaine ou du mois affiche un plus bas à 0", "etat": "LIVRÉ", "pr": "#927", "note": "Un plus bas à 0 est remplacé par le vrai plus bas des séances, ou laissé vide s'il est introuvable. Sur l'indice coréen KOSPI, la semaine du 30/11 descend maintenant à 5 012,87 points et non à 0." },
     { "ref": "D122", "type": "dette", "titre": "Graphiques : le dernier jour d'une semaine ou d'un mois, la bougie en cours est dite terminée", "etat": "LIVRÉ", "pr": "#928", "note": "Le dernier jour d'une semaine ou d'un mois, la bougie en cours reste signalée en cours : le 31 décembre, celle de décembre ne sera plus annoncée complète pendant la séance." },
-    { "ref": "D123", "type": "dette", "titre": "Graphiques : une semaine avec des jours fériés ouvre et touche son plus bas au cours de la semaine d'avant", "etat": "PRÊT", "pr": "—", "note": "Sur Kokusai Electric, la semaine de la Golden Week (04/05) affiche un plus bas à 6 477 alors que ses deux séances ne sont jamais descendues sous 6 727 : 3,7 % de creux fictif. À mesurer sur tout le panel avant de corriger." },
+    { "ref": "D123", "type": "dette", "titre": "Graphiques : une semaine avec des jours fériés ouvre et touche son plus bas au cours de la semaine d'avant", "etat": "LIVRÉ", "pr": "#930", "note": "Une semaine ou un mois qui commence par un jour férié prend son ouverture et son creux dans ses vraies séances, ou les laisse vides. Sur Kokusai Electric, la semaine du 04/05 descend à 6 727 yens et non à 6 477." },
+    { "ref": "D124", "type": "dette", "titre": "Graphiques : même défaut quand la semaine ou le mois contient aussi un dividende", "etat": "PRÊT", "pr": "—", "note": "47 bougies mesurées commencent par un jour férié et contiennent un dividende : elles ne sont pas encore corrigées. Sur huit d'entre elles, l'ouverture est aussi le plus haut ou le plus bas, le signe du défaut." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
@@ -624,6 +625,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 23:20", "etape": "D123 : semaines et mois qui commencent par un jour férié", "resultat": "Hors des États-Unis, ces bougies ouvraient au cours de la veille : 68 titres touchés sur 88 lus. L'ouverture et le faux creux viennent maintenant des vraies séances. PR #930.", "suite": "D124, et D116 lundi soir." },
     { "date": "2026-12-06 23:05", "etape": "File complétée : D123 ajoutée", "resultat": "Sur Kokusai Electric, les bougies de la semaine qui contiennent des jours fériés au Japon commencent au cours de la semaine d'avant : un plus bas affiché 3,7 % sous le vrai plus bas de la Golden Week.", "suite": "D123, et D116 lundi soir." },
     { "date": "2026-12-06 21:20", "etape": "D120 : variation des matières premières le dimanche", "resultat": "Les neuf matières premières sortaient à 0 % parce que la source donnait le cours du vendredi comme cours de la veille. La variation vient maintenant du pourcentage qu'elle publie. PR #924.", "suite": "Clore F93, puis D116 lundi soir." },
     { "date": "2026-12-06 21:00", "etape": "D118 : matières premières et changement d'échéance", "resultat": "Les neuf matières premières mélangeaient deux contrats. Courbe et performances viennent maintenant du contrat coté. Trouvé au passage : le dimanche, leur variation du jour sort à 0 % à tort. PR #923.", "suite": "F93, puis D120." },

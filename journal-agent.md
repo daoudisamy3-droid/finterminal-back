@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 06:55 UTC — pilote local (Sonnet) : F86 corrigée (`front#236`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 05:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Lignes `PRÊT` : F86 et D110.
+- **Constat** : `front#235` (F86) est déjà fusionnée, avec « GOOGL la porte, GOOG non » dans le libellé de la ligne secondaire. Relu au MCP : `ticker_peers("GOOGL")` sert encore `secondary_ticker_of_the_same_cik` (D108 attend le prochain passage `market`), donc l'exemple est faux aujourd'hui, et la ligne F86 demandait « sans exemple figé ».
+- **Fait** : `front#236` retire tout symbole du libellé, `check-discovery` épingle l'absence. Build, 114 `check:*` et smoke : 116 étapes, code 0.
+- **Suite** : après fusion de `#236`, rien à faire côté file pour F86 (déjà `LIVRÉ` via `#235` ? à vérifier dans `chantiers.md`), puis D110.
+
 ## 2026-12-06 05:15 UTC — pilote local (Opus) : D109 tranchée sans code (`#900`), D110 ajoutée
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 04:37. Aucune PR back ouverte, `front#235` (F86) en CI, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F85 (front) : ligne back, D109.

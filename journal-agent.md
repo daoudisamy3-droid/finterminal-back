@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 02:35 UTC — pilote local (Sonnet) : file complétée (`#896`), F84 notée livrée
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 02:18. `front#233` fusionnée à 02:14 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.
+- **`#896`** : F84 `LIVRÉ` ; D107 `PRÊT` — achats groupés d'initiés : 5 des 50 premières lignes sont un bon de souscription ou une préférence (`SRZNW`, `SPG-PJ`, `NEWTP`, `BETRW`, `COCHW`) ; lu dans `stage_insiders` : le dernier symbole d'un CIK gagne. F85 `PRÊT` — `ShortInterestCard` peint une hausse des positions courtes en rouge (`TMDX` +6,89 %).
+- **`/health` à 02:19** : `discovery_insiders` périmé (79 j), passage attendu à 05:00 UTC, pas encore vérifiable ; `exclusions` en échec (403 OHCHR, `#622`) ; `universe` périmé (126 j) ; saisie des transactions à 88 j.
+- **Vu au MCP, pour toi** : dividendes `RIO` (14/08, 1,14 $ brut) et `EOG` (16/10, 0,39 $ brut) non saisis.
+- **Suite** : D107 (Phase 0) ; relire `discovery_insiders` après 05:00 UTC (s'il reste muet : le service `cron-insiders` de D57 est à créer).
+
 ## 2026-12-06 02:15 UTC — pilote local (Sonnet) : F84 prête (`front#233`), F83 notée livrée (`#895`), CI vertes
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 01:46. `front#232` fusionnée à 01:41 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.

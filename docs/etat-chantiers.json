@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T00:50:00Z",
+      "mis_a_jour": "2026-12-06T00:37:00Z",
       "reveil_precedent": "La page Macro sans qualificatifs est notée livrée (F81) ; la file est complétée (F82, F83)",
       "reveil_prochain": "Corriger le ratio dette sur fonds propres de la fiche Valorisation (F82)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -597,7 +597,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-06 00:50", "etape": "File épuisée : F81 notée livrée, F82 et F83 ajoutées", "resultat": "Trouvé sur la fiche Valorisation un ratio d'endettement faux de 100 fois pour deux valeurs suivies, et des couleurs tirées de bornes sans source.", "suite": "F82 à l'écran." },
+    { "date": "2026-12-06 00:37", "etape": "File épuisée : F81 notée livrée, F82 et F83 ajoutées", "resultat": "Trouvé sur la fiche Valorisation un ratio d'endettement faux de 100 fois pour deux valeurs suivies, et des couleurs tirées de bornes sans source.", "suite": "F82 à l'écran." },
     { "date": "2026-12-06 00:15", "etape": "File épuisée : F80 notée livrée, F81 ajoutée", "resultat": "Trouvé en tête de la page Macro des qualificatifs tirés de seuils sans source : la banque centrale européenne et la banque centrale américaine sortent toutes deux « Neutre ».", "suite": "F81 à l’écran." },
     { "date": "2026-12-05 23:25", "etape": "File épuisée : F79 notée livrée, F80 ajoutée", "resultat": "Corrections récentes relues en ligne ; trouvé deux bandeaux de la page Marchés qui affichent un jugement tiré du seul nombre de hausses.", "suite": "F80 à l’écran." },
     { "date": "2026-12-05", "etape": "D106 : la clôture des bougies d’une paire de devises", "resultat": "Mesuré sur dix paires : ni la journée ni le mois ne donnent une vraie clôture, la semaine reste indécise ; FinTerminal le dit désormais.", "suite": "L’afficher sur la fiche d’une paire (F79)." },

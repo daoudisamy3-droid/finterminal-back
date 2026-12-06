@@ -68,3 +68,44 @@ périmètre) :
 Mesuré aussi, sans critère : combien d'émetteurs ont aujourd'hui leur
 capitalisation sur un autre papier (R1 hors de `A`), et, sur les CIK sans
 vérité établie, combien de fois la règle retenue s'écarte de R1.
+
+## 3. Première lecture : C0 échoue
+
+Lue le 2026-12-06 à 03:32 UTC (`capitalisation-symbole.json`) : 621 CIK à
+plusieurs symboles, vérité établie sur **520 (83,7 %)**, sous les 85 % de C0.
+Telle qu'elle est écrite, la mesure n'est pas concluante.
+
+Les 101 sans vérité, lus un à un : **84 n'ont aucun 8-K, 10-Q ni 10-K** dans
+leurs dépôts récents (émetteurs étrangers à 20-F / 40-F / 6-K : `BMO`, `DB`,
+`AEG`, `BBD`, `BN`… ; billets indiciels et fonds : `VXX`, `DJP`…) ; 2 ont des
+documents sans balise ; 5 ont une page de garde qui ne nomme pas leurs
+symboles du périmètre (changement de nom : `SAIH` → `SAI`, SPAC `FDGX` →
+`KOYN`) ; 10 ont des intitulés que la règle ne range pas (fonds indiciels,
+`LILA` « Class A Shares », `DTE` sans intitulé apparié, et des émetteurs dont
+**aucun titre coté n'est une action** : `CHSCL`…`CHSCP`, cinq préférences de
+CHS ; `ENJ`, `ENO`, deux obligations d'Entergy).
+
+## 4. Amendement, écrit APRÈS la première lecture et AVANT la seconde
+
+Ce qui change, et pourquoi ce n'est pas ajuster le seuil au résultat : la
+capitalisation d'un émetteur qui ne dépose pas de 10-K est déjà refusée par
+`qualify_market_cap` (`foreign_private_issuer_adr_ratio_unknown` ou
+`share_basis_unverified`), quel que soit son symbole. La population où le
+choix du symbole change un chiffre servi est celle des émetteurs qui déposent
+des 8-K, 10-Q ou 10-K. Mais cet amendement est écrit après avoir vu 83,7 % :
+il ne vaut que confirmé par une source que la première lecture n'a pas lue.
+
+- **C0'** : sur les CIK qui ont au moins un 8-K, 10-Q ou 10-K parmi leurs
+  dépôts récents (`documents_read` > 0), vérité établie sur au moins 85 %.
+- **C5** (source indépendante, jamais comparée avant ce paragraphe) : les
+  symboles que les initiés déclarent eux-mêmes, règle R3 de D107
+  (`docs/phase0/symbole-inities.md`), sur les jeux `2025q4` et `2026q1` déjà
+  téléchargés. Sur les CIK à plusieurs symboles que R3 résout ET que la règle
+  candidate (R4) couvre, R4 rend le choix de R3 pour au moins 97 % d'entre
+  eux ; chaque désaccord est lu. R1 est mesurée de la même façon, comme
+  repère.
+- Si C0' ou C5 échoue : aucune règle n'est retenue, la ligne passe `BLOQUÉ`.
+- Hors de cette ligne quel que soit le résultat : les émetteurs dont aucun
+  titre coté n'est une action (CHS, filiales d'Entergy) reçoivent une
+  capitalisation sur une préférence ou une obligation, et un seul symbole ne
+  passe même pas par `primary_tickers`. Ligne à part.

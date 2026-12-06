@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T18:20:00Z",
-      "reveil_precedent": "File complétée : D117 (achats mensuels de dirigeants au même prix, TSMC en tête du classement) passe PRÊT",
-      "reveil_prochain": "D117, mesure d'abord ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-06T18:40:00Z",
+      "reveil_precedent": "D117 : les achats faits par un plan ne comptent plus comme des achats décidés (TSMC, 29 acheteurs deviennent 5)",
+      "reveil_prochain": "F92 (le dire à l'écran) ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 433 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 459 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 460 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -596,9 +596,10 @@
     { "ref": "D114", "type": "dette", "titre": "Comptes présentés : la mise à jour du dimanche 05h Paris a sauté, le voyant passera rouge le 10/12", "etat": "BLOQUÉ", "pr": null, "note": "Une fusion faite à 05h00 Paris a relancé les serveurs pile à l'heure de cette mise à jour. À relancer à la main avant le 10/12 (commande dans la file), ou trois jours de voyant rouge." },
     { "ref": "D115", "type": "dette", "titre": "Devises : un cours du vendredi soir, marché déjà fermé, sert de cours du change et du portefeuille", "etat": "LIVRÉ", "pr": "#915", "note": "Le week-end, l'euro-dollar et l'euro-livre s'affichent maintenant au cours de clôture du vendredi (23h à Paris), comme les huit autres devises, et plus sur un cours glané après la fermeture. Mesuré : 19 des 40 cours publiés après la fermeture sur un mois s'en écartent d'au moins 0,02 %. Le portefeuille n'est pas touché (écart de 0,011 %)." },
     { "ref": "D116", "type": "dette", "titre": "Devises : en semaine, après 23h à Paris, le dernier point de la courbe d'une devise n'est plus pris à la même heure que les autres", "etat": "PRÊT", "pr": null, "note": "Chaque jour de la courbe est pris à 23h à Paris, sauf le jour même entre 23h et 1h, où c'est le cours du moment : sur un mois, l'écart médian est de 0,02 à 0,06 % sur les dix devises. Le marché est ouvert : le cours affiché doit rester celui du moment, seule la courbe est en cause." },
-    { "ref": "D117", "type": "dette", "titre": "Achats groupés d'initiés : des achats mensuels au même prix, le même jour, comptent comme autant de dirigeants qui achètent (TSM en tête)", "etat": "PRÊT", "pr": null, "note": "Le classement des achats de dirigeants met TSMC en tête avec 29 acheteurs. En novembre, 21 d'entre eux ont acheté le même jour, au même prix, de 6 à 155 actions : cela ressemble à un plan d'épargne mensuel plus qu'à une conviction. À vérifier dans les déclarations avant de changer le compte." },
+    { "ref": "D117", "type": "dette", "titre": "Achats groupés d'initiés : des achats mensuels au même prix, le même jour, comptent comme autant de dirigeants qui achètent (TSM en tête)", "etat": "LIVRÉ", "pr": "#919", "note": "Les achats faits automatiquement par un plan (épargne des salariés, dividendes réinvestis) ne comptent plus comme des dirigeants qui décident d'acheter. TSMC passe de 29 acheteurs à 5 sur l'été 2026. Un achat dont la déclaration ne nomme pas de plan reste compté." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
+    { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "PRÊT", "pr": null, "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
     { "ref": "F88", "type": "lot", "titre": "Front : ne plus peindre l’inflation en vert, orange ou rouge sur des bornes inventées", "etat": "LIVRÉ", "pr": "front#238", "note": "L’inflation zone euro à 3,7 % sort en orange, et toute hausse des prix sur un an sort en rouge : des bornes sans source, donc un jugement." },
     { "ref": "F89", "type": "lot", "titre": "Front : le taux de résultats au-dessus de l’attendu sans couleur de jugement, en français", "etat": "LIVRÉ", "pr": "front#239", "note": "Le taux garde la couleur du texte et dit sur combien de publications il repose ; libellés en français." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },

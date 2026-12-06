@@ -1216,6 +1216,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `signal.n_duplicate_excluded` dit combien de lignes ont été écartées.
         Deux détentions directes de deux déclarants restent deux transactions.
 
+        ACHATS PAR UN PLAN : un achat que son dépôt attribue à un plan d'achat
+        des salariés ou à des dividendes réinvestis n'est pas décidé sur le
+        marché, même en code P. Il est écarté de `transactions`, des comptes et
+        du verdict ; `signal.n_plan_purchase_excluded` dit combien. Sans note
+        qui le dise, l'achat reste compté.
+
         PLANS DE CESSION 10b5-1 : chaque transaction porte
         `filing_10b5_1_plan`, et `signal.rule_10b5_1` répartit les cessions
         entre programmées, discrétionnaires et inconnues. Le drapeau vient de

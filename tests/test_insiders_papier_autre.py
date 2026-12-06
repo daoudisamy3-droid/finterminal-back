@@ -177,7 +177,8 @@ def test_read_form345_excludes_and_counts_another_paper():
     assert aggregates[42]["transactions"] == 1
     assert aggregates[42]["other_paper_excluded"] == 1
     assert 43 not in aggregates
-    assert counters == {"other_paper_excluded": 2}
+    # `plan_excluded` s'y ajoute depuis D117 : aucun plan dans ce jeu.
+    assert counters == {"other_paper_excluded": 2, "plan_excluded": 0}
 
     before, _ = rdm.read_form345(buffer.getvalue(), exclude_other_paper=False)
     assert before[42]["transactions"] == 2

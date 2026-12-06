@@ -2507,7 +2507,10 @@ def register(server: FastMCP) -> None:
         et 27 019 retenues d'actions pour l'impôt (`F`). Une attribution de
         RSU n'est pas une conviction, et la compter comme telle serait
         l'erreur la plus facile de cette famille. Un achat déclaré pour ZÉRO
-        titre n'est compté ni comme achat ni comme acheteur.
+        titre n'est compté ni comme achat ni comme acheteur, ni un achat que
+        son dépôt attribue à un plan des salariés ou à des dividendes
+        réinvestis (`TSM` en `2026q3` : 29 acheteurs avec le plan, 5 sans). Un
+        plan que le dépôt ne nomme pas reste compté.
 
         LES INITIÉS SONT COMPTÉS DISTINCTS. Un dirigeant qui achète trois fois
         dépose trois Form 4 ; `insider_buyers` le compte UNE fois, et

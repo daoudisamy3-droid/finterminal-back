@@ -111,6 +111,26 @@ ABNORMAL_SELLING_BPS = 10.0
 # pluriannuel par titre. TODO : v2 avec baseline historique par émetteur.
 ABNORMAL_SELLING_MIN_SELLERS = 9
 
+# --- Achat fait par un plan (D117) -----------------------------------------
+# `docs/phase0/achats-plan.md` §5, sur un texte en minuscules sans ponctuation.
+# Mesuré sur `2026q2`, non lu avant : 167 achats `P` écartés par 25 notes, toutes
+# un plan. Un plan 10b5-1 n'en est pas un : l'initié y décide d'acheter.
+_GAP = r"(?: \w+){0,5} "
+_EMPLOYEE_PLAN = re.compile(
+    rf"\bespp\b|(?<!\bnon )\bemployees?{_GAP}(?:plan|program|programme|scheme)s?\b"
+)
+_REINVESTED = re.compile(
+    r"(?:^(?:\w+ ){0,3}|\b(?:through|to|under|via|from|by|of|with|as) (?:\w+ ){0,6})"
+    rf"(?:drip\b|(?:dividend|distribution)s?{_GAP}reinvest"
+    rf"|reinvest\w*{_GAP}(?:dividend|distribution)s?\b)"
+)
+# Un versement volontaire dans le même plan est décidé (`OVBC`, `RGCO`).
+_DECIDED = re.compile(r"\b(?:optional|voluntary|ocp|(?:stock|share) purchase)\b")
+# « Includes 1,137 shares acquired through… » ne décrit qu'une partie de la ligne.
+_PARTIAL = re.compile(r"^(?:\w+ ){0,5}includ")
+# Les noeuds du Form 4 qui décrivent la détention après coup, pas la transaction.
+_HOLDING_NODES = ("postTransactionAmounts", "ownershipNature")
+
 
 def _coerce_shares(raw: Any) -> int | float | None:
     """Champ Shares (nombre ou chaîne) en quantité. None si absent ou illisible.
@@ -220,6 +240,34 @@ def split_zero_share_transactions(transactions: list[dict]) -> tuple[list[dict],
     return kept, len(transactions) - len(kept)
 
 
+def names_purchase_plan(note: str) -> bool:
+    """La note dit que l'achat vient d'un plan de salariés ou de dividendes réinvestis."""
+    words = " ".join(re.sub(r"[^a-z0-9]+", " ", note.casefold()).split())
+    if _PARTIAL.search(words):
+        return False
+    return bool(
+        _EMPLOYEE_PLAN.search(words)
+        or (_REINVESTED.search(words) and not _DECIDED.search(words))
+    )
+
+
+def split_plan_purchases(transactions: list[dict]) -> tuple[list[dict], int]:
+    """Écarte les achats que LEUR dépôt attribue à un plan, et les compte (D117).
+
+    Sur `TSM` (`2026q3`), 94 des 114 lignes d'achat sont celles de
+    l'administrateur du plan des salariés : 29 acheteurs servis, 5 sans elles.
+    Même jour et même prix ne prouvent rien ; sans déclaration, l'achat reste.
+    À appeler avant `split_duplicate_transactions`, qui prenait deux dirigeants
+    de même quantité « By ESPP Trust » pour une seule transaction.
+    """
+    kept = [
+        t
+        for t in transactions
+        if t.get("type") != "purchase" or not (t.get("_form4") or {}).get("plan")
+    ]
+    return kept, len(transactions) - len(kept)
+
+
 def _text(node: Any) -> str:
     return " ".join("".join(node.itertext()).split()) if node is not None else ""
 
@@ -260,6 +308,12 @@ def form4_declarations(rows: list[dict], xml: str | None, accession: str) -> lis
     for row, (_, tx) in zip(rows, lines):
         nature = (tx.findtext("ownershipNature/natureOfOwnership/value") or "").strip()
         ids = sorted({m.get("id") for m in tx.iter("footnoteId") if m.get("id")})
+        on_trade = {
+            m.get("id")
+            for node in tx
+            if node.tag not in _HOLDING_NODES
+            for m in node.iter("footnoteId")
+        }
         out.append(
             {
                 **row,
@@ -272,6 +326,7 @@ def form4_declarations(rows: list[dict], xml: str | None, accession: str) -> lis
                     ).strip(),
                     "nature": _holder_words(nature),
                     "said": _holder_words(" ".join([nature] + [notes.get(i, "") for i in ids])),
+                    "plan": any(names_purchase_plan(notes.get(i, "")) for i in on_trade),
                 },
             }
         )
@@ -285,11 +340,13 @@ def form345_declaration(
     held: str | None,
     nature: str | None,
     notes: list[str],
+    trade_notes: list[str],
 ) -> dict:
     """Ce que `form4_declarations` rattache, lu dans une ligne du jeu trimestriel.
 
     Les colonnes `DIRECT_INDIRECT_OWNERSHIP`, `NATURE_OF_OWNERSHIP` et les notes
     de `FOOTNOTES.tsv` sont celles du XML (D43-0 les a lues ainsi sur `2026q1`).
+    `trade_notes` : celles que la ligne appelle hors de la détention.
     """
     nature = (nature or "").strip()
     return {
@@ -299,6 +356,7 @@ def form345_declaration(
         "held": (held or "").strip(),
         "nature": _holder_words(nature),
         "said": _holder_words(" ".join([nature] + notes)),
+        "plan": any(names_purchase_plan(n) for n in trade_notes),
     }
 
 
@@ -461,6 +519,7 @@ def compute_smart_money_signal(
     market_cap: float | None = None,
     zero_share_excluded: int = 0,
     duplicates_excluded: int = 0,
+    plan_purchases_excluded: int = 0,
 ) -> dict:
     """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
@@ -574,6 +633,8 @@ def compute_smart_money_signal(
         "n_zero_share_excluded": zero_share_excluded,
         # Mêmes titres déclarés par un second dépôt : comptés une fois (D43-1).
         "n_duplicate_excluded": duplicates_excluded,
+        # Achats que leur dépôt attribue à un plan : ni achat ni acheteur (D117).
+        "n_plan_purchase_excluded": plan_purchases_excluded,
         # Champs additifs : rendent le seuil auditable côté front plutôt que
         # magique. `selling_intensity_bps` est None si la capitalisation manque.
         "selling_intensity_bps": intensity_bps,

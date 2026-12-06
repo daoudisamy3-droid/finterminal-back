@@ -163,7 +163,9 @@ def register(server: FastMCP) -> None:
         Le change est le SPOT yfinance (`fx_source`, `fx_as_of`), là où
         `portfolio_risk` prend le fixing ECB. Mesuré le même jour sur le même
         portefeuille : 1,1693 contre 1,1576, soit 1,01 % d'écart. Ce n'est pas
-        une incohérence, ce sont deux questions différentes.
+        une incohérence, ce sont deux questions différentes. Marché du change
+        fermé (vendredi 17:00 à dimanche 17:00 à New York), c'est le dernier
+        échange du vendredi ; `fx_as_of` est le début de sa barre d'une heure.
 
         `totals.sector_exposure` est une EXPOSITION pondérée par la VALEUR, sur
         la même base que `weight` et `concentration` — à ne pas confondre avec
@@ -812,7 +814,13 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def portfolio_fx_eurusd() -> dict[str, Any]:
-        """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance)."""
+        """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance).
+
+        Du vendredi 17:00 au dimanche 17:00 à New York, marché fermé : le
+        dernier échange du vendredi, comme `markets_forex` (`fx_as_of` = début
+        de sa barre d'une heure). Si cette barre est illisible, la cotation de
+        week-end est servie et `fx_as_of` porte son heure.
+        """
         return await relay_get("/api/v1/portfolio/fx/eurusd")
 
     @server.tool()

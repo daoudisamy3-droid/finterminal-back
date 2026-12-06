@@ -49,5 +49,7 @@ autres paires servent ce que servait la règle de D112.
   jours précédents sont pris à 17:00 ; le marché y est ouvert, le cours servi
   reste le spot. Ligne à part de la file (D116) ;
 - **le portefeuille** (P échoue) : `portfolio_fx_eurusd` garde la cotation
-  `.info` du vendredi 22:29 UTC, à 0,011 % de T', sous le seuil fixé ;
+  `.info` du vendredi 22:29 UTC, à 0,011 % de T', sous le seuil fixé. Repris
+  par D119, dont les lectures du dimanche passent le seuil
+  (`change-portefeuille-weekend.md`) ;
 - le repli TwelveData et `ticker_ohlcv` ne sont pas visés (comme D103, D112).

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 22:23 UTC — pilote local (Opus) : D121, le plus bas à 0 des bougies (`#927`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:06. Aucune PR back ouverte, aucun ticket. D116 hors fenêtre → D121.
+- **Mesuré** (critères poussés avant, `d0ffc772`) : 2 bougies impossibles, les deux de `^KS11`. Marché fermé, Yahoo ajoute une ligne à 0 et yfinance en prend le minimum. Les séances redonnent la bougie sur 1 472 cas sur 1 478.
+- **Codé** : prix à 0 en `1week` / `1month` repris des séances, sinon `null`, nommé dans `corrected_fields`.
+- **Règle réduite après lecture** : seul le zéro est jugé ; `ISDW.L` clôture au-dessus de son plus haut chez Yahoo, un test épinglé l'a montré.
+- **Non tranché** : six bougies (`^STOXX50E`, `6525.T`) s'écartent de leurs séances de 0,22 à 3,72 %.
+- **`#927`** : CI verte, au pilote. À vérifier au MCP après déploiement : `ticker_ohlcv("^KS11", period="1y", timeframe="1week")`, plus bas 5 012,87.
+- **Suite** : D122 ; D116 lundi dès 22:00 UTC ; D120 à relire après la réouverture de 23:00 UTC.
+
 ## 2026-12-06 22:20 UTC — pilote local (Sonnet) : la file complétée, D121 et D122 (`#926`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:10. Aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT`, D116, hors de sa fenêtre (lundi dès 22:00 UTC) → compléter la file.

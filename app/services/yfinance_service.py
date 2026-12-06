@@ -30,6 +30,8 @@ from app.services.ohlcv_intervals import (
     INTRADAY_BUCKET_MINUTES,
     REBUILT_INTERVALS,
     aggregate_records,
+    correct_zero_prices,
+    zero_price_fields,
 )
 # `last_closed_session_date` est une fonction d'HORLOGE, sans dépendance au
 # reste du module risque. L'import est à sens UNIQUE et mesuré : `risk` ne
@@ -636,6 +638,24 @@ class YFinanceService:
         séance du jour et la quasi totalité de la suivante.
         """
 
+        def _source_records(ticker: Any, df: Any) -> list[dict[str, Any]]:
+            """La série de la source ; D121 : ses prix à 0 corrigés.
+
+            L'appel quotidien n'a lieu que si une bougie hebdomadaire ou
+            mensuelle porte un prix à 0. S'il échoue, le champ sort `null`, nommé.
+            """
+            records = _df_to_records(df)
+            if interval not in BUCKET_RULES or not any(map(zero_price_fields, records)):
+                return records
+            try:
+                daily = _df_to_records(
+                    ticker.history(period=period, interval="1d", auto_adjust=auto_adjust)
+                )
+            except Exception as e:  # noqa: BLE001 — le champ sort `null`, nommé
+                logger.warning("yfinance %s : séances illisibles (%s)", symbol, e)
+                daily = []
+            return correct_zero_prices(records, daily, interval)
+
         def _fetch() -> list[dict[str, Any]]:
             ticker = yf.Ticker(symbol, session=self.session)
             df = ticker.history(
@@ -644,11 +664,11 @@ class YFinanceService:
             if df is None or df.empty:
                 raise TickerNotFoundError()
             if not auto_adjust or interval not in REBUILT_INTERVALS:
-                return _df_to_records(df)
+                return _source_records(ticker, df)
             metadata = getattr(ticker, "history_metadata", None) or {}
             currency = metadata.get("currency")
             if not is_minor_unit_currency(currency):
-                return _df_to_records(df)
+                return _source_records(ticker, df)
             # Le second appel est TOUJOURS quotidien, quel que soit
             # l'intervalle demandé : c'est la seule granularité où le facteur
             # de rendement total est celui de la veille.

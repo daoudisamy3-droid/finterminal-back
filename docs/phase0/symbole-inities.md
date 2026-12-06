@@ -65,3 +65,40 @@ Critères, `SRZNW` (CIK 1824893, servi) remis dans le périmètre :
 - **L3** : les désaccords R1 / R3 de `2025q4` sont lus un à un ; aucun ne doit
   désigner une préférence, une dette cotée, un bon ou une unité.
 - **L4** : sur `2026q1`, R3 rend les six témoins de K2.
+
+## 4. R3 mesurée
+
+`2025q4` (`symbole-inities-2025q4.json`, jamais lu avant §3) puis `2026q1` :
+
+| critère | `2025q4` | `2026q1` |
+|---|---|---|
+| L1 résolus / à plusieurs symboles | 129 / 129 | 137 / 137 |
+| L2 choix en forme d'autre papier | aucun | aucun |
+| L3 désaccords R1 / R3 | 10, lus | 7, lus |
+| L4 six témoins | — | les six |
+
+L3, un à un : R3 rend `CCIF`, `SPMC`, `DFDV`, `PFLT`, `AOMR`, `KMPR`, `DCOM`,
+`HTGC`, `PRU` là où R1 rend une préférence ou une dette cotée (`CCID`, `SPMA`,
+`CHAD`, `PFLA`, `AOMD`, `KMPB`, `DCBG`, `HCXY`, `PFH`) ; `BATRK` et `GLIBK`
+contre `BATRA` et `GLIBA` sont deux classes d'actions, la plus déclarée gagne.
+
+Le code livré rejoué sur les deux jeux rend les mêmes choix (0 écart) et le
+même nombre de lignes qu'avant (936, 969) : aucun acheteur n'est perdu, 121 et
+130 lignes changent de symbole.
+
+## 5. Limites
+
+- Le périmètre est approché (fichier SEC et non `financial_metrics`) ; K0 le
+  corrobore sur les 49 lignes servies présentes.
+- La forme d'un symbole ne reconnaît ni une dette cotée à quatre lettres
+  (`HCXY`) ni une préférence à cinquième lettre `O`, `M`, `N` : la déclaration
+  les écarte. Un émetteur à un seul symbole dans le périmètre le garde, quel
+  qu'il soit.
+- La production ne change qu'à la prochaine relecture du jeu (D57).
+
+## 6. Vu en passant, hors de ce lot
+
+La capitalisation suit encore R1 (`primary_tickers`). Au MCP `screener`
+(`sic=6311`, cours du 2026-12-04) : `PRU` à `null`
+(`secondary_ticker_of_the_same_cik`) et `PRH`, une obligation à 20,42 $, à
+7,00 Md$ ; `CRBG` à `null` et `CRBD` à 8,60 Md$. Ligne D108 de la file.

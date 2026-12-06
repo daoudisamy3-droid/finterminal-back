@@ -32,6 +32,8 @@ SERVED = (
     "TSLX AMRZ AUBN"
 ).split()
 CONTROLS = ("HTGC", "SPG", "NEWT", "SRZN", "BETR", "COCH")
+# Servi, mais sorti du fichier SEC depuis : remis pour L4.
+EXTRA = ((1824893, "Surrozen, Inc./DE", "SRZNW", "Nasdaq"),)
 
 
 def declared_counts(zf: zipfile.ZipFile) -> dict[int, list[set[str]]]:
@@ -64,6 +66,12 @@ def other_paper_shape(symbol: str, siblings: list[str]) -> bool:
     return len(symbol) == 5 and symbol[-1] in "WPRU" and symbol[:4] in siblings
 
 
+def r3(symbols: list[str], filings: list[set[str]]) -> str | None:
+    """§3 : la forme d'abord, la déclaration entre ce qui reste."""
+    kept = [s for s in symbols if not other_paper_shape(s, symbols)] or symbols
+    return kept[0] if len(kept) == 1 else r2(kept, filings)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -81,7 +89,7 @@ def main() -> int:
         return 3
 
     by_cik: dict[int, list[str]] = {}
-    for cik, _name, ticker, exchange in listing:
+    for cik, _name, ticker, exchange in [*listing, *EXTRA]:
         if exchange in LISTED:
             by_cik.setdefault(int(cik), []).append(str(ticker).upper())
     for symbols in by_cik.values():
@@ -105,6 +113,7 @@ def main() -> int:
                 "r0": symbols[-1],
                 "r1": next(s for s in symbols if s in primary),
                 "r2": r2(symbols, declared.get(cik, [])),
+                "r3": r3(symbols, declared.get(cik, [])),
                 "declare": Counter(
                     " ".join(sorted(t)) for t in declared.get(cik, [])
                 ).most_common(4),
@@ -130,6 +139,17 @@ def main() -> int:
         "r0_differe_de_r2": sum(1 for r in resolved if r["r0"] != r["r2"]),
         "r1_differe_de_r2": [r for r in resolved if r["r1"] != r["r2"]],
         "non_resolus": [r for r in rows if not r["r2"]],
+        "L1": {"resolus": sum(1 for r in rows if r["r3"]), "sur": len(rows)},
+        "L2": [
+            r["r3"]
+            for r in rows
+            if r["r3"]
+            and other_paper_shape(r["r3"], r["symboles"])
+            and not all(other_paper_shape(s, r["symboles"]) for s in r["symboles"])
+        ],
+        "L3_r1_differe_de_r3": [r for r in rows if r["r3"] and r["r1"] != r["r3"]],
+        "L4": {s: any(r["r3"] == s for r in rows) for s in CONTROLS},
+        "r3_non_resolus": [r for r in rows if not r["r3"]],
     }
     text = json.dumps(report, ensure_ascii=False, indent=1)
     if args.json:

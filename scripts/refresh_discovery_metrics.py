@@ -811,6 +811,7 @@ def read_form345(
     payload: bytes,
     exclude_other_paper: bool = True,
     counters: dict[str, int] | None = None,
+    declared: dict[int, list[set[str]]] | None = None,
 ) -> tuple[dict[int, dict[str, Any]], tuple[date | None, date | None]]:
     """Agrégats d'achats par CIK émetteur, et la fenêtre de DÉPÔT du jeu.
 
@@ -822,6 +823,8 @@ def read_form345(
     `counters`, s'il est passé, reçoit `other_paper_excluded` : toutes les
     lignes d'un autre papier (D47-2), y compris celles des émetteurs qui en
     sortent. `exclude_other_paper=False` rend le calcul d'avant, pour la sonde.
+    `declared`, s'il est passé, reçoit par CIK les symboles écrits par chaque
+    dépôt (D107).
     """
     with zipfile.ZipFile(io.BytesIO(payload)) as zf:
         submissions: dict[str, dict[str, Any]] = {}
@@ -834,6 +837,11 @@ def read_form345(
                 when = dm.parse_dataset_date(row.get("FILING_DATE"))
                 if when is not None:
                     filed.append(when)
+                cik = (row.get("ISSUERCIK") or "").strip()
+                if declared is not None and cik.isdigit():
+                    declared.setdefault(int(cik), []).append(
+                        dm.declared_symbols(row.get("ISSUERTRADINGSYMBOL"))
+                    )
 
         owners: dict[str, set[str]] = {}
         names: dict[str, list[str]] = {}
@@ -966,20 +974,29 @@ async def stage_insiders(
     scope: list[tuple[str, int]], today: date, predecessors: dict[str, int]
 ) -> int:
     started = time.monotonic()
-    cik_to_symbol = {cik: symbol for symbol, cik in scope}
     for quarter in calendar_quarters(today, 4):
         response = await fetch_form345(quarter)
         if response is None:
             logger.info("jeu initiés %s : 404 aux deux adresses (non publié)", quarter)
             continue
         counters: dict[str, int] = {}
-        aggregates, window = read_form345(response.content, counters=counters)
+        declared: dict[int, list[set[str]]] = {}
+        aggregates, window = read_form345(
+            response.content, counters=counters, declared=declared
+        )
+        # Les dépôts de l'entité qui dépose nomment le symbole de la holding.
+        for cik, filer in {(c, predecessors[s]) for s, c in scope if s in predecessors}:
+            declared[cik] = declared.get(cik, []) + declared.get(filer, [])
+        cik_to_symbol = dm.insider_symbols(scope, declared)
         merged = merge_predecessor_insiders(aggregates, scope, predecessors)
         rows = dm.insider_rows(merged, cik_to_symbol, window, quarter, today)
         # Le jeu se remplace entier, dans la transaction de l'écriture (D57) :
         # sans cela, 738 émetteurs acheteurs de `2026q1` sans achat dans
         # `2026q3` gardaient leur ancien compte (`docs/phase0/inities-planifies.md`).
-        written = await upsert(rows, after=build_clear_insiders(quarter, today))
+        written = await upsert(
+            rows,
+            after=build_clear_insiders(quarter, today, [r["symbol"] for r in rows]),
+        )
         logger.info(
             "COMPTEURS insiders %s",
             json.dumps(
@@ -988,6 +1005,9 @@ async def stage_insiders(
                     "poids_mo": round(len(response.content) / 1e6, 1),
                     "emetteurs_acheteurs": len(aggregates),
                     "dans_le_perimetre": written,
+                    "acheteurs_sans_symbole_designe": len(
+                        {c for _, c in scope if c in merged and c not in cik_to_symbol}
+                    ),
                     "fenetre": [str(window[0]), str(window[1])],
                     "au_moins_2_inities": sum(
                         1 for a in aggregates.values() if dm.count_buyers(a) >= 2
@@ -1050,23 +1070,28 @@ INSIDER_COLUMNS = (
 )
 
 
-def build_clear_insiders(dataset: str, today: date) -> Any:
+def build_clear_insiders(
+    dataset: str, today: date, symbols: Iterable[str] | None = None
+) -> Any:
     """Efface les colonnes d'initiés de toute ligne que ce passage n'a pas écrite.
 
     Un émetteur sans achat dans le jeu lu n'a pas « 0 acheteur » : il n'a pas
     de mesure, donc `null`, comme celui qui n'a jamais acheté. Les autres
-    colonnes de la ligne (cours, scores, SIC) ne sont pas touchées.
+    colonnes de la ligne (cours, scores, SIC) ne sont pas touchées. `symbols`
+    nomme les lignes écrites : un achat passé d'un symbole à l'autre le même
+    jour ne reste pas sur les deux (D107).
     """
     table = DiscoveryMetrics.__table__.c
+    stale = [
+        DiscoveryMetrics.insider_dataset.is_distinct_from(dataset),
+        DiscoveryMetrics.insider_snapshot_date.is_distinct_from(today),
+    ]
+    if symbols is not None:
+        stale.append(DiscoveryMetrics.symbol.not_in(list(symbols)))
     return (
         update(DiscoveryMetrics)
         .where(or_(*(table[name].is_not(None) for name in INSIDER_COLUMNS)))
-        .where(
-            or_(
-                DiscoveryMetrics.insider_dataset.is_distinct_from(dataset),
-                DiscoveryMetrics.insider_snapshot_date.is_distinct_from(today),
-            )
-        )
+        .where(or_(*stale))
         .values(dict.fromkeys(INSIDER_COLUMNS))
     )
 

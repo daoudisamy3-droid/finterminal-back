@@ -41,6 +41,7 @@ from __future__ import annotations
 import logging
 import re
 import statistics
+from collections import Counter
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping, Sequence
@@ -420,6 +421,46 @@ def primary_tickers(scope: Sequence[tuple[str, int]]) -> set[str]:
         if current is None or (len(symbol), symbol) < (len(current), current):
             best[cik] = symbol
     return set(best.values())
+
+
+def declared_symbols(text: str | None) -> set[str]:
+    """Les symboles qu'un dépôt écrit dans `ISSUERTRADINGSYMBOL` (texte libre)."""
+    return set(re.findall(r"[A-Z0-9-]+", (text or "").upper().replace(".", "-")))
+
+
+def _other_paper_symbol(symbol: str, siblings: Sequence[str]) -> bool:
+    """Préférence, bon, unité ou droit, lu à la FORME du symbole : suffixe
+    `-P…`, `-W…`, `-U…`, `-R…`, ou cinquième lettre ajoutée à un frère."""
+    if re.search(r"-[PWUR]", symbol):
+        return True
+    return len(symbol) == 5 and symbol[-1] in "WPRU" and symbol[:4] in siblings
+
+
+def insider_symbols(
+    scope: Sequence[tuple[str, int]], declared: Mapping[int, Sequence[set[str]]]
+) -> dict[int, str]:
+    """Le symbole qui porte les achats d'initiés de chaque CIK (D107).
+
+    La forme écarte d'abord les autres papiers ; entre ce qui reste, le plus
+    nommé par les déclarants, égalité au plus court. Aucun nommé : le CIK est
+    absent, rien n'est deviné. La forme passe AVANT la déclaration parce que
+    les initiés d'un SPAC écrivent le symbole de l'unité (`XSLLU`, `ACAAU` sur
+    `2026q1`) ; la déclaration tranche ce que la forme ne voit pas (`HCXY`,
+    une dette cotée, contre `HTGC`). `docs/phase0/symbole-inities.md`.
+    """
+    siblings: dict[int, list[str]] = {}
+    for symbol, cik in scope:
+        siblings.setdefault(cik, []).append(symbol)
+    chosen: dict[int, str] = {}
+    for cik, symbols in siblings.items():
+        kept = [s for s in symbols if not _other_paper_symbol(s, symbols)] or symbols
+        if len(kept) == 1:
+            chosen[cik] = kept[0]
+            continue
+        named = Counter(s for tokens in declared.get(cik, ()) for s in tokens if s in kept)
+        if named:
+            chosen[cik] = min(named, key=lambda s: (-named[s], len(s), s))
+    return chosen
 
 
 def market_capitalization(

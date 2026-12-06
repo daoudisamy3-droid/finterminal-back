@@ -4,29 +4,27 @@
   "2026-03-31"
  ],
  "perimetre_approche": {
-  "symboles": 7655,
+  "symboles": 7656,
   "cik": 6041
  },
  "emetteurs_acheteurs": 1123,
  "dans_le_perimetre": 969,
- "a_plusieurs_symboles": 136,
+ "a_plusieurs_symboles": 137,
  "K0": {
-  "servis_presents": 49,
-  "reproduits_par_r0": 49,
+  "servis_presents": 50,
+  "reproduits_par_r0": 50,
   "non_reproduits": [],
-  "absents": [
-   "SRZNW"
-  ]
+  "absents": []
  },
  "K1": {
-  "resolus": 133,
-  "sur": 136
+  "resolus": 134,
+  "sur": 137
  },
  "K2": {
   "HTGC": true,
   "SPG": true,
   "NEWT": true,
-  "SRZN": false,
+  "SRZN": true,
   "BETR": true,
   "COCH": true
  },
@@ -36,7 +34,7 @@
   "AACOU",
   "WLIIU"
  ],
- "r0_differe_de_r2": 126,
+ "r0_differe_de_r2": 127,
  "r1_differe_de_r2": [
   {
    "cik": 1280784,
@@ -48,6 +46,7 @@
    "r0": "HTGC",
    "r1": "HCXY",
    "r2": "HTGC",
+   "r3": "HTGC",
    "declare": [
     [
      "HTGC",
@@ -65,6 +64,7 @@
    "r0": "CCIF",
    "r1": "CCID",
    "r2": "CCIF",
+   "r3": "CCIF",
    "declare": [
     [
      "CCIF",
@@ -82,6 +82,7 @@
    "r0": "PFLT",
    "r1": "PFLA",
    "r2": "PFLT",
+   "r3": "PFLT",
    "declare": [
     [
      "PFLT",
@@ -99,6 +100,7 @@
    "r0": "GLIBK",
    "r1": "GLIBA",
    "r2": "GLIBK",
+   "r3": "GLIBK",
    "declare": [
     [
      "GLIBK",
@@ -117,6 +119,7 @@
    "r0": "XSLLW",
    "r1": "XSLL",
    "r2": "XSLLU",
+   "r3": "XSLL",
    "declare": [
     [
      "XSLLU",
@@ -135,6 +138,7 @@
    "r0": "ACAAW",
    "r1": "ACAA",
    "r2": "ACAAU",
+   "r3": "ACAA",
    "declare": [
     [
      "ACAAU",
@@ -152,6 +156,7 @@
    "r0": "BATRK",
    "r1": "BATRA",
    "r2": "BATRK",
+   "r3": "BATRK",
    "declare": [
     [
      "BATRK",
@@ -174,6 +179,7 @@
    "r0": "AACOW",
    "r1": "AACO",
    "r2": "AACOU",
+   "r3": "AACO",
    "declare": [
     [
      "AACOU",
@@ -192,6 +198,7 @@
    "r0": "WLIIW",
    "r1": "WLII",
    "r2": "WLIIU",
+   "r3": "WLII",
    "declare": [
     [
      "WLIIU",
@@ -210,6 +217,7 @@
    "r0": "SPME",
    "r1": "SPMA",
    "r2": "SPMC",
+   "r3": "SPMC",
    "declare": [
     [
      "SPMC",
@@ -229,6 +237,7 @@
    "r0": "PRU",
    "r1": "PFH",
    "r2": "PRU",
+   "r3": "PRU",
    "declare": [
     [
      "PRU",
@@ -248,6 +257,7 @@
    "r0": "STLNW",
    "r1": "STLN",
    "r2": null,
+   "r3": "STLN",
    "declare": [
     [
      "TOI",
@@ -266,6 +276,7 @@
    "r0": "IPXGW",
    "r1": "IPXG",
    "r2": null,
+   "r3": "IPXG",
    "declare": [
     [
      "CMIIU",
@@ -284,6 +295,7 @@
    "r0": "UAC-WT",
    "r1": "UAC",
    "r2": null,
+   "r3": "UAC",
    "declare": [
     [
      "UACU",
@@ -291,5 +303,154 @@
     ]
    ]
   }
- ]
+ ],
+ "L1": {
+  "resolus": 137,
+  "sur": 137
+ },
+ "L2": [],
+ "L3_r1_differe_de_r3": [
+  {
+   "cik": 1280784,
+   "symboles": [
+    "HCXY",
+    "HTGC"
+   ],
+   "acheteurs": 11,
+   "r0": "HTGC",
+   "r1": "HCXY",
+   "r2": "HTGC",
+   "r3": "HTGC",
+   "declare": [
+    [
+     "HTGC",
+     33
+    ]
+   ]
+  },
+  {
+   "cik": 1517767,
+   "symboles": [
+    "CCID",
+    "CCIF"
+   ],
+   "acheteurs": 1,
+   "r0": "CCIF",
+   "r1": "CCID",
+   "r2": "CCIF",
+   "r3": "CCIF",
+   "declare": [
+    [
+     "CCIF",
+     2
+    ]
+   ]
+  },
+  {
+   "cik": 1504619,
+   "symboles": [
+    "PFLA",
+    "PFLT"
+   ],
+   "acheteurs": 2,
+   "r0": "PFLT",
+   "r1": "PFLA",
+   "r2": "PFLT",
+   "r3": "PFLT",
+   "declare": [
+    [
+     "PFLT",
+     2
+    ]
+   ]
+  },
+  {
+   "cik": 2057463,
+   "symboles": [
+    "GLIBA",
+    "GLIBK"
+   ],
+   "acheteurs": 1,
+   "r0": "GLIBK",
+   "r1": "GLIBA",
+   "r2": "GLIBK",
+   "r3": "GLIBK",
+   "declare": [
+    [
+     "GLIBK",
+     3
+    ]
+   ]
+  },
+  {
+   "cik": 1958140,
+   "symboles": [
+    "BATRA",
+    "BATRK"
+   ],
+   "acheteurs": 1,
+   "r0": "BATRK",
+   "r1": "BATRA",
+   "r2": "BATRK",
+   "r3": "BATRK",
+   "declare": [
+    [
+     "BATRK",
+     3
+    ],
+    [
+     "BATRA",
+     2
+    ]
+   ]
+  },
+  {
+   "cik": 1930147,
+   "symboles": [
+    "SPMA",
+    "SPMC",
+    "SPME"
+   ],
+   "acheteurs": 2,
+   "r0": "SPME",
+   "r1": "SPMA",
+   "r2": "SPMC",
+   "r3": "SPMC",
+   "declare": [
+    [
+     "SPMC",
+     6
+    ]
+   ]
+  },
+  {
+   "cik": 1137774,
+   "symboles": [
+    "PFH",
+    "PRH",
+    "PRS",
+    "PRU"
+   ],
+   "acheteurs": 3,
+   "r0": "PRU",
+   "r1": "PFH",
+   "r2": "PRU",
+   "r3": "PRU",
+   "declare": [
+    [
+     "PRU",
+     37
+    ]
+   ]
+  }
+ ],
+ "L4": {
+  "HTGC": true,
+  "SPG": true,
+  "NEWT": true,
+  "SRZN": true,
+  "BETR": true,
+  "COCH": true
+ },
+ "r3_non_resolus": []
 }

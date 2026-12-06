@@ -4,15 +4,15 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-12-06T02:28:46Z",
-      "reveil_precedent": "Le classement des achats de dirigeants désignera l’action de la société (D107)",
-      "reveil_prochain": "Ventes à découvert : retirer la couleur de jugement (F85), puis la valeur en Bourse mal placée (D108)",
+      "reveil_precedent": "Ventes à découvert : plus de couleur de jugement (F85)",
+      "reveil_prochain": "La valeur en Bourse mal placée sur les obligations (D108)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 426 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 427 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 453 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -588,7 +588,7 @@
     { "ref": "F84", "type": "lot", "titre": "Front : remplir la carte Dividendes de la fiche Valorisation", "etat": "LIVRÉ", "pr": "front#233", "note": "La carte Dividendes montre le dernier versement, sa date, la régularité et la progression sur 5 ans." },
     { "ref": "D107", "type": "dette", "titre": "Achats groupés d’initiés : des bons de souscription et des actions de préférence à la place de la société", "etat": "LIVRÉ", "pr": "#897", "note": "Les achats de dirigeants désigneront l’action de la société ; visible à la prochaine relecture des données." },
     { "ref": "D108", "type": "dette", "titre": "Taille des sociétés : une obligation reçoit la valeur en Bourse de la société à la place de son action", "etat": "PRÊT", "pr": "", "note": "Prudential n’a aucune valeur en Bourse affichée, et l’une de ses obligations en porte une, fausse." },
-    { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "PRÊT", "pr": "", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },
+    { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "LIVRÉ", "pr": "front#234", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },
     { "ref": "F78", "type": "lot", "titre": "Front : dire sur quoi reposent les performances des devises", "etat": "LIVRÉ", "pr": "front#227", "note": "La page Marchés dit si les performances des devises partent de la clôture de New York ou d’un cours d’ouverture." },
     { "ref": "D105", "type": "dette", "titre": "Devises : la clôture quotidienne fournie par Yahoo ressemble à l’ouverture", "etat": "LIVRÉ", "pr": "#889", "note": "Les performances des dix paires de devises partent maintenant de la vraie clôture de New York, à l’heure près ; l’écart allait jusqu’à un demi-point sur un mois." },
     { "ref": "D104", "type": "dette", "titre": "Introductions en bourse : la liste sort toujours vide", "etat": "LIVRÉ", "pr": "#887", "note": "Une réponse mal formée du fournisseur n’est plus lue comme une liste vide. La liste vide elle-même n’est pas établie comme fausse." },

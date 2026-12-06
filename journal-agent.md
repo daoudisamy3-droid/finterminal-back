@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 07:00 UTC — pilote local (Opus) : D111 mesurée, rien à coder (`#903`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 06:42. Aucune PR back ouverte ; `front#237` (F87, ouverte à 06:38 par le réveil précédent, sans entrée au journal) verte, laissée au pilote. Aucun ticket `arbitrage`. F87 déjà en PR : ligne back suivante, D111.
+- **D111-0** (`docs/phase0/capitalisation-actions-entites.md`, critères poussés avant lecture `83d386a`) : C0 passe (38 / 39 retrouvés) ; Sa (cadre en cours) 0 / 39 et 41 / 182 valeurs déréglées ailleurs ; Sb (fait nu des jeux mensuels) 31 / 39 = 79,5 % pour 90 %. Rien à coder, décision écrite d'avance.
+- **Cause** : l'API XBRL de la SEC (cadres ET `companyfacts`) n'a pas versé leurs 10-Q de juillet et d'octobre ; 96,3 % des dépôts sans co-déclarant entrent dans un cadre, 35 % des autres. L'hypothèse « dimension » de D110 n'explique pas les 15 dépôts à faits nus.
+- **Défaut de lecture corrigé** : pas de colonne `segments` dans `num.tsv` des jeux « Notes » (`dimn` / `dimh` + `dim.tsv`) ; écrit au §3 et dans la doctrine.
+- **Suite** : file sans ligne `PRÊT` après F87 → le prochain réveil la complète depuis « Reste à faire ». Rouvrir D111 si `companyfacts` de `DUK` dépasse le 2026-04-30.
+
 ## 2026-12-06 06:10 UTC — pilote local (Opus) : D110 livrée en PR (`#902`), D111 et F87 ajoutées
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 05:57. `#901` (F86 `LIVRÉ`) verte et `clean`, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F86 (front) : ligne back, D110.

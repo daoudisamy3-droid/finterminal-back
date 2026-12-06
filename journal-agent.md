@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 19:50 UTC — pilote local (Sonnet) : F92, front#242 ouverte
+
+- **Entrée** : pas de `PAUSE`, verrou posé à 18:42 ; aucune PR back, aucun ticket. Dernière livrée D117 (back) → ligne front F92.
+- **Fait** : phrase « N achats faits par un plan… écartés » sous le tableau des initiés ; fixture de la vraie route (TSM 48, EOG 0), test rouge d'abord (2/4), puis vert. Build, 115 `check:*` et smoke : tous 0.
+- **Relevé** : le classement du screener garde TSM à 29 au MCP, donc le texte de `InsiderClusterView` reste inchangé.
+- **Suite** : le pilote fusionne front#242 ; ensuite PR back (F92 `LIVRÉ`, `front#242`) ; puis D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 18:40 UTC — pilote local (Opus) : D117, les achats faits par un plan ne comptent plus (`#919`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 18:19. Aucune PR back ouverte, aucun ticket `arbitrage`. D116 hors fenêtre (dimanche) → D117.

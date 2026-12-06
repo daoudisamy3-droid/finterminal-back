@@ -303,6 +303,35 @@ def test_the_week_in_progress_is_named_and_the_closed_one_is_not():
     )
 
 
+def test_the_last_day_of_the_bucket_still_names_the_candle_in_progress():
+    """D122 : le jour même de la fin du seau, la bougie n'est pas close.
+
+    `bucket_end` rend le DERNIER jour du seau ; comparé par `>` à la date UTC,
+    le 31/12 à New York déclarait complète la bougie de décembre de
+    l'ouverture à la clôture. Relevé au MCP le dimanche 2026-12-06 :
+    `partial_candles.last` à `null` sur la semaine du 30/11 (`AIXA.DE`,
+    `^KS11`).
+    """
+    month = [{"Date": "2026-12-01"}]
+    in_session = datetime.fromisoformat("2026-12-31T15:00:00+00:00")
+    block = partial_candles(month, "1mo", window_start=None, now=in_session)
+    assert block["last"]["bucket_end"] == "2026-12-31"
+    assert block["last"]["reason"] == "seau_calendaire_en_cours"
+    after = datetime.fromisoformat("2027-01-01T00:00:00+00:00")
+    assert partial_candles(month, "1mo", window_start=None, now=after)["last"] is None
+
+    week = [{"Date": "2026-11-30"}]
+    sunday = _clock("2026-12-06")
+    assert (
+        partial_candles(week, "1wk", window_start=None, now=sunday)["last"][
+            "bucket_end"
+        ]
+        == "2026-12-06"
+    )
+    monday = _clock("2026-12-07")
+    assert partial_candles(week, "1wk", window_start=None, now=monday)["last"] is None
+
+
 def test_the_first_candle_truncated_by_the_window_is_named():
     """Le bord gauche mesuré : même bougie, deux contenus.
 

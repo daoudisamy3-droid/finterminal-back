@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T22:25:00Z",
-      "reveil_precedent": "D121 : le plus bas à 0 des bougies de la semaine et du mois",
-      "reveil_prochain": "D122 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-06T22:45:00Z",
+      "reveil_precedent": "D122 : la bougie du dernier jour de la semaine ou du mois reste dite en cours",
+      "reveil_prochain": "D116 du lundi au jeudi entre 22:00 et 24:00 UTC ; sinon compléter la file",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 435 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 461 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -601,7 +601,7 @@
     { "ref": "D119", "type": "dette", "titre": "Portefeuille : le week-end, les dollars sont convertis à un cours publié marché fermé", "etat": "LIVRÉ", "pr": "#922", "note": "Le week-end, les actions en dollars sont converties au dernier cours du vendredi soir, plus à un cours relevé marché fermé. Ce dimanche, l'écart valait 0,29 € sur le portefeuille. La courbe du portefeuille avait le même défaut sur son vendredi (0,13 %), corrigé aussi." },
     { "ref": "D120", "type": "dette", "titre": "Matières premières : le dimanche, la variation du jour s'affiche à 0 % partout", "etat": "LIVRÉ", "pr": "#924", "note": "Le dimanche, la variation affichée est de nouveau celle de la dernière séance. Le gaz naturel sortait à 0 % alors qu'il avait perdu 2,05 % vendredi. Les neuf matières premières étaient touchées." },
     { "ref": "D121", "type": "dette", "titre": "Graphiques : une bougie de la semaine ou du mois affiche un plus bas à 0", "etat": "LIVRÉ", "pr": "#927", "note": "Un plus bas à 0 est remplacé par le vrai plus bas des séances, ou laissé vide s'il est introuvable. Sur l'indice coréen KOSPI, la semaine du 30/11 descend maintenant à 5 012,87 points et non à 0." },
-    { "ref": "D122", "type": "dette", "titre": "Graphiques : le dernier jour d'une semaine ou d'un mois, la bougie en cours est dite terminée", "etat": "PRÊT", "pr": null, "note": "Le 31 décembre, un jeudi de Bourse, la bougie de décembre sera annoncée complète pendant toute la séance, alors qu'elle bouge encore." },
+    { "ref": "D122", "type": "dette", "titre": "Graphiques : le dernier jour d'une semaine ou d'un mois, la bougie en cours est dite terminée", "etat": "LIVRÉ", "pr": "#928", "note": "Le dernier jour d'une semaine ou d'un mois, la bougie en cours reste signalée en cours : le 31 décembre, celle de décembre ne sera plus annoncée complète pendant la séance." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },

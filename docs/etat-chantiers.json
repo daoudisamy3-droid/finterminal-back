@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 429 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 455 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -592,6 +592,7 @@
     { "ref": "D110", "type": "dette", "titre": "Taille des sociétés : l’obligation d’une société qui ne publie plus garde une taille en Bourse", "etat": "LIVRÉ", "pr": "#902", "note": "Plus aucune taille en Bourse calculée sur un cours vieux de plus d’une semaine ou sur un nombre d’actions vieux de plus de 200 jours : 54 lignes sur 3 039 passent à « — » avec leur raison, dont SWKHL (305 M$ sur un cours du 2 novembre). Prix : NEE, SO ou DUK perdent aussi leur taille jusqu’à D111." },
     { "ref": "D111", "type": "dette", "titre": "Taille des sociétés : lire le nombre d’actions à jour de 38 sociétés qui publient pourtant", "etat": "LIVRÉ", "pr": "#903", "note": "Mesuré, rien à coder : la SEC n’a pas versé dans sa base les comptes de juillet et d’octobre de NEE, SO, DUK, PLD ou DLR, qui publient pourtant. Ils gardent « — » avec la raison, plutôt qu’une taille calculée sur des actions d’avril. À rouvrir quand la SEC aura rattrapé." },
     { "ref": "D112", "type": "dette", "titre": "Devises : un cours du dimanche matin, marché fermé, devient le cours et la variation du jour", "etat": "LIVRÉ", "pr": "#906", "note": "La livre sterling s'affichait ce dimanche à 1,2988, en hausse de 0,12 %, sur un cours pris à 03h48 à Paris, marché fermé. Elle s'affiche au dernier cours du vendredi soir (1,2987), sans variation. Mesuré : aucune heure de cotation publiée le samedi ou le dimanche sur quatre week-ends et dix paires." },
+    { "ref": "D113", "type": "dette", "titre": "Annuaire des sociétés : le voyant « périmé » de /health porte sur des lignes que la source amont a retirées", "etat": "PRÊT", "pr": null, "note": "Le voyant de fraîcheur de l'annuaire des sociétés est rouge depuis des semaines parce qu'il compte des lignes que la source a retirées, pas parce que notre mise à jour est en retard. À mesurer avant de toucher quoi que ce soit." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },
     { "ref": "F86", "type": "lot", "titre": "Front : expliquer la nouvelle raison d’une valeur en Bourse absente", "etat": "LIVRÉ", "pr": "front#235, front#236", "note": "Le back peut dire « ligne principale non déterminée » ; l’écran n’a pas encore de phrase pour ça." },
     { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "LIVRÉ", "pr": "front#234", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },

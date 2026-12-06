@@ -1622,6 +1622,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `corrected_fields` : `daily_sessions` = plus haut ou plus bas repris des
         séances quotidiennes, `unavailable` = champ servi `null`. Cas mesuré :
         `^KS11`, plus bas à 0. Mesures : docs/phase0/bougies-aberrantes.md.
+        MÊME BLOC QUAND LA SEMAINE OU LE MOIS COMMENCE PAR UN FÉRIÉ : hors des
+        États-Unis, la source y ouvre la bougie à la clôture de la veille, et en
+        fait parfois le plus bas ou le plus haut. Ces champs sont repris des
+        séances, ou `null` s'il manque une séance au quotidien. NON corrigé :
+        un seau qui porte un dividende ou une division.
+        Mesures : docs/phase0/bougies-feries.md.
 
         TROIS RÉSERVES MESURÉES, et aucune n'est un détail :
 

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 01:41 UTC — pilote local (Sonnet) : F83 prête (`front#232`), F82 notée livrée (`#894`), CI vertes
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 01:16. `front#231` fusionnée à 01:11 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées.
+- **`front#232`** : plus de teinte à seuil sur les multiples de la fiche Valorisation ni sur la barre 52 semaines ; seul le signe d'une variation colore. Build, `check:*`, smoke : 115 sorties à 0 ; CI `verifier` verte. Écran non relu avec données réelles.
+- **`#894`** : F82 `LIVRÉ` ; F84 `PRÊT` — carte Dividendes vide quand la source est Yahoo : `computeDividendStats` rejouée sur la forme servie au MCP (`EOG`) rend `null`.
+- **Pas encore vérifié** : `discovery_insiders`, passage attendu à 05:00 UTC.
+- **Suite** : après fusion de `front#232`, PR back `F83` `LIVRÉ` (`front#232`) ; puis F84 ; relire `discovery_insiders` après 05:00 UTC.
+
 ## 2026-12-06 01:11 UTC — pilote local (Sonnet) : F82 prête (`front#231`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 00:39. `#893` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Aucune ligne back `PRÊT` : F82.

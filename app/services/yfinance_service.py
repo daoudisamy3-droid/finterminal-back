@@ -1481,24 +1481,7 @@ class YFinanceService:
     ) -> dict[str, Any] | None:
         """Fetch history(1y) + currency pour l'enrichissement marchés."""
         ticker = yf.Ticker(yahoo_ticker, session=self.session)
-        df = ticker.history(period="1y")
-        if df is None or df.empty:
-            return None
-        closes: list[tuple[str, float]] = []
-        for ts, close in zip(df.index, df["Close"]):
-            if close is None:
-                continue
-            try:
-                if isinstance(close, float) and close != close:  # NaN
-                    continue
-                value = float(close)
-            except (TypeError, ValueError):
-                continue
-            try:
-                iso = ts.isoformat() if hasattr(ts, "isoformat") else str(ts)
-            except Exception:
-                iso = str(ts)
-            closes.append((iso, value))
+        closes = self._daily_closes(ticker.history(period="1y"))
         if not closes:
             return None
         # D59 : la cotation officielle vient des métadonnées, que
@@ -1529,6 +1512,16 @@ class YFinanceService:
                 closes, basis = fx_closes, "last_hourly_bar_before_17h_new_york"
             else:
                 basis = "fx_daily_bar_near_open"
+        # D118 : la série continue d'un contrat à terme change d'échéance sans
+        # raccord ; ses lignes viennent du contrat coté (deux requêtes de plus
+        # par symbole, 0,17 à 0,29 s mesurées le 2026-12-06).
+        elif quote["instrument_type"] == "FUTURE":
+            listed = self._listed_contract(ticker, closes[0][0])
+            if listed:
+                closes, quote["futures_contract"] = listed
+                basis = "listed_contract"
+            else:
+                basis = markets_enrichment.CONTRACT_UNAVAILABLE
         # D103 : une requête de plus, seulement quand la cotation est datée d'un
         # samedi (5 paires sur 32 symboles le 2026-12-05) ou d'un dimanche avant
         # la réouverture (D112 : 1 sur 10 le 2026-12-06), ou d'un vendredi
@@ -1544,6 +1537,61 @@ class YFinanceService:
             "quote": quote,
             "closes_basis": basis,
         }
+
+    @staticmethod
+    def _daily_closes(df: Any) -> list[tuple[str, float]]:
+        """`(date ISO, clôture)` d'un historique, lignes sans clôture écartées."""
+        closes: list[tuple[str, float]] = []
+        if df is None or df.empty:
+            return closes
+        for ts, close in zip(df.index, df["Close"]):
+            if close is None:
+                continue
+            try:
+                if isinstance(close, float) and close != close:  # NaN
+                    continue
+                value = float(close)
+            except (TypeError, ValueError):
+                continue
+            try:
+                iso = ts.isoformat() if hasattr(ts, "isoformat") else str(ts)
+            except Exception:
+                iso = str(ts)
+            closes.append((iso, value))
+        return closes
+
+    def _listed_contract(
+        self, ticker: Any, series_start: str
+    ) -> tuple[list[tuple[str, float]], dict[str, Any]] | None:
+        """Clôtures d'un an et identité du contrat que cote un symbole `…=F`.
+
+        Mesuré le 2026-12-06 (`docs/phase0/matieres-echeances.md`) :
+        `underlyingExchangeSymbol` nomme le contrat de la cotation officielle
+        sur 9 symboles sur 9, et son historique couvre l'année de la série.
+        Un contrat qui commence plus de 7 jours après elle (critère C3) rend
+        `None` : sa première ligne passerait pour celle de janvier.
+        """
+        try:
+            info = ticker.info or {}
+            symbol = info.get("underlyingExchangeSymbol")
+            if not symbol:
+                logger.warning("yfinance : contrat coté non nommé")
+                return None
+            closes = self._daily_closes(
+                yf.Ticker(symbol, session=self.session).history(period="1y")
+            )
+        except Exception as e:  # noqa: BLE001 — absence nommée (`closes_basis`)
+            logger.warning("yfinance contrat coté illisible : %s", e)
+            return None
+        if not closes:
+            logger.warning("yfinance contrat %s : historique vide", symbol)
+            return None
+        late = date.fromisoformat(closes[0][0][:10]) - date.fromisoformat(series_start[:10])
+        if late.days > 7:
+            logger.warning("yfinance contrat %s : %d jours de moins", symbol, late.days)
+            return None
+        expires = info.get("expireIsoDate")
+        return closes, {"symbol": symbol, "expires": expires[:10] if expires else None}
 
     @staticmethod
     def _hourly_bars(ticker: Any, period: str) -> list[tuple[datetime, float]] | None:

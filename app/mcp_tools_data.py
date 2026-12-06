@@ -2126,6 +2126,16 @@ def register(server: FastMCP) -> None:
         """Instantané des principales matières premières.
 
         Enveloppe `{source, data, cached}`.
+
+        Performances, plus haut / bas d'un an et courbe sont ceux du CONTRAT À
+        TERME COTÉ, nommé dans `futures_contract` (`symbol`, `expires`), et
+        `closes_basis` vaut `listed_contract`. Ce n'est pas la série continue
+        `…=F` de Yahoo, qui change d'échéance sans raccord : le gaz naturel y
+        gagnait 23,8 % sur un mois quand son contrat en gagnait 5,7 (mesuré le
+        2026-12-06). `ticker_ohlcv("NG=F")` sert toujours cette série-là.
+
+        Contrat illisible : `closes_basis: "futures_contract_unavailable"`,
+        ces champs sont `null` (courbe vide), cours et variation restent servis.
         """
         return await relay_get("/api/v1/markets/commodities")
 

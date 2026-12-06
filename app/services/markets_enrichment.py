@@ -6,7 +6,8 @@ Format de sortie de `build_enriched_quote` :
      change_unavailable_reason, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct,
-     sparkline_30d, closes_basis, previous_close, discarded_quote}
+     sparkline_30d, closes_basis, futures_contract, previous_close,
+     discarded_quote}
 """
 
 from __future__ import annotations
@@ -76,6 +77,9 @@ def _quote_moment(quote: dict) -> tuple[str, str] | None:
 
 
 _NEW_YORK = ZoneInfo("America/New_York")
+
+# D118 : contrat à terme dont le contrat coté ne se lit pas.
+CONTRACT_UNAVAILABLE = "futures_contract_unavailable"
 
 
 def weekend_quote_day(quote: dict) -> date | None:
@@ -190,6 +194,12 @@ def build_enriched_quote(
     `closes_basis` nomme ce que sont les lignes de `closes` (D105) : `daily_bar`,
     `last_hourly_bar_before_17h_new_york` (change), ou
     `fx_daily_bar_near_open` (change dont les barres d'une heure manquent).
+
+    D118 : `listed_contract` quand les lignes sont celles du contrat à terme
+    coté, nommé dans `futures_contract` ; `futures_contract_unavailable` quand
+    il ne se lit pas. `closes` est alors la série continue, qui mêle deux
+    échéances (blé à +3,18 % sur cinq séances, son contrat à -1,10 %) : cours
+    et variation servis, ni performance, ni plage d'un an, ni courbe.
     """
     if not closes:
         return None
@@ -237,7 +247,7 @@ def build_enriched_quote(
     low_52w = min(values)
     pos = compute_52w_position(last, high_52w, low_52w)
     sparkline = values[-30:]
-    return {
+    out = {
         "symbol": symbol,
         "name": symbol,
         "price": last,
@@ -255,6 +265,14 @@ def build_enriched_quote(
         "position_in_52w_pct": pos,
         "sparkline_30d": sparkline,
         "closes_basis": closes_basis,
+        "futures_contract": (quote or {}).get("futures_contract"),
         "previous_close": prev,
         "discarded_quote": discarded,
     }
+    if closes_basis == CONTRACT_UNAVAILABLE:
+        out.update(
+            perf_5d_pct=None, perf_1mo_pct=None, perf_ytd_pct=None,
+            high_52w=None, low_52w=None, position_in_52w_pct=None,
+            sparkline_30d=[],
+        )
+    return out

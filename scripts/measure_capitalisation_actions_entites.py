@@ -106,6 +106,11 @@ def read_fsn(ciks: set[int]) -> list[dict]:
                         "filer": filer, "aciks": sorted(co), "form": row["form"],
                         "filed": row["filed"], "period": row["period"],
                     }
+            # Les jeux « Notes » ne portent pas `segments` dans `num.tsv` : la
+            # dimension y est `dimn` (nombre d'axes) et `dimh`, dont `dim.tsv`
+            # rend le texte. Défaut de la première lecture (2026-12-06), où
+            # `segments` lu absent classait tout fait « sans dimension ».
+            month_facts: list[dict] = []
             with zf.open("num.tsv") as raw:
                 text = io.TextIOWrapper(raw, encoding="utf-8", errors="replace", newline="")
                 header = text.readline().rstrip("\r\n").split("\t")
@@ -117,12 +122,24 @@ def read_fsn(ciks: set[int]) -> list[dict]:
                     sub = subs.get(cells[idx["adsh"]])
                     if cells[idx["tag"]] != TAG or sub is None:
                         continue
-                    facts.append({
+                    month_facts.append({
                         "month": month, "adsh": cells[idx["adsh"]], **sub,
                         "ddate": cells[idx["ddate"]], "value": cells[idx["value"]],
-                        "segments": cells[idx["segments"]] if "segments" in idx else None,
-                        "coreg": cells[idx["coreg"]] if "coreg" in idx else None,
+                        "dimn": int(cells[idx["dimn"]] or 0), "dimh": cells[idx["dimh"]],
+                        "coreg": cells[idx["coreg"]],
                     })
+            wanted = {f["dimh"] for f in month_facts if f["dimn"]}
+            segments: dict[str, str] = {}
+            with zf.open("dim.tsv") as raw:
+                text = io.TextIOWrapper(raw, encoding="utf-8", errors="replace", newline="")
+                text.readline()
+                for line in text:
+                    cells = line.rstrip("\r\n").split("\t")
+                    if cells[0] in wanted:
+                        segments[cells[0]] = cells[1]
+            for f in month_facts:
+                f["segments"] = segments.get(f["dimh"], "?") if f["dimn"] else ""
+                facts.append(f)
     return facts
 
 
@@ -213,7 +230,7 @@ def analyse(gel: dict) -> dict:
             "last_filing_shapes": sorted({shape(f) for f in last_facts}),
             "last_filing_axes": sorted({
                 seg.split("=")[0] for f in last_facts if f["segments"]
-                for seg in f["segments"].split(";") if seg
+                for seg in f["segments"].rstrip(";").split(";") if seg
             }),
             "last_filing_in_frame": next(
                 (q for q in (OPEN_QUARTER, *CLOSED_QUARTERS)

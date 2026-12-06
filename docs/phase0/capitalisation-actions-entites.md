@@ -81,3 +81,72 @@ mensuel par passage) se découpe en une ligne à part, mesure à l'appui. Les
 deux échouent → rien à coder ; `share_count_stale` reste servi, à juste titre
 tant qu'aucune source ne rend l'action de la société cotée, et la cause
 mesurée s'écrit au §3.
+
+## 3. Lecture (2026-12-06, 06:44 UTC)
+
+Protocole poussé avant lecture (`83d386a`). Quatre cadres lus (`CY2026Q4I` :
+438 sociétés, `Q3I` : 4 218, `Q2I` : 4 462, `Q1I` : 4 616), jeux SEC 2026_08 à
+2026_11 relus sur disque. `capitalisation-actions-entites.json`, rejouable
+depuis le gel sans réseau.
+
+**Un défaut du lecteur, vu à la première lecture et corrigé avant la
+seconde.** Les jeux « Notes » n'ont pas de colonne `segments` dans `num.tsv` :
+la dimension y est `dimn` et `dimh`, que `dim.tsv` traduit. Lu absent, tout
+fait passait « sans dimension » (première sortie : 22 dépôts « nus »). Les
+critères n'ont pas bougé ; C0, C1 et la couverture de Sb sont identiques dans
+les deux lectures, seule la forme décrite change.
+
+| | valeur | seuil | |
+|---|---|---|---|
+| S (déposants à actions > 200 j) | 39 | | |
+| T (témoin) | 2 985 | | |
+| S avec un fait plus récent dans les jeux SEC | 38 | ≥ 35 | **C0 passe** |
+| Sa (cadre en cours en tête) : valeur ≤ 200 j | 0 / 39 | ≥ 90 % | **C1 échoue** |
+| Sa sur T : valeurs changées hors [0,8 ; 1,25] | 41 / 182 (22,5 %) | ≤ 1 % | **C2 échoue** |
+| Sb (fait nu du dernier dépôt) : valeur ≤ 200 j | 31 / 39 (79,5 %) | ≥ 90 % | **C1 échoue** |
+
+**Aucune règle retenue : rien à coder.** `share_count_stale` reste servi sur
+ces lignes, à juste titre tant qu'aucune source lue par le passage ne rend
+leurs actions à jour.
+
+**La cause mesurée : l'API XBRL de la SEC n'a pas ingéré ces dépôts.** Le
+dernier dépôt de chacun des 38 n'est dans **aucun** des quatre cadres ; pour
+tous, le seul point servi est celui du 10-Q du premier trimestre
+(`CY2026Q1I`, avril-mai). L'hypothèse de D110 (fait à dimension) n'explique
+pas tout :
+
+- **15** derniers dépôts n'ont que des faits nus (`AIV`, `CUBE`, `DLR`, `ETR`,
+  `FRT`, `HIW`, `HPP`, `HUN`, `KRC`, `MAA`, `MPT`, `PLD`, `REG`, `SRE`, `UE`)
+  et manquent quand même ;
+- **16** ont un fait nu et des faits par entité (`LegalEntityAxis` : `AEP`,
+  `CNP`, `D`, `DTB`, `DUK`, `EVRG`, `EXC`, `FE`, `LNT`, `NEE`, `OGE`, `OMF`,
+  `PPL`, `RYN`, `SO`, `TXNM`) ;
+- **7** n'ont que des faits par catégorie d'actions (`ClassOfStockAxis` :
+  `AWX`, `BXBL`, `CTNT`, `FSUN`, `JEF`, `OPHC`, `TRUG`) — deux valeurs par
+  date, aucune ne se rattache au symbole sans le deviner : Sb ne rend rien, à
+  juste titre ;
+- **1** (`EQS`) n'a aucun fait dans les jeux d'août à novembre.
+
+Les 31 premiers ont **tous** au moins un co-déclarant (`aciks`). Mesuré hors
+critère sur tout le périmètre (`scripts/measure_capitalisation_actions_entites_annexes.py`,
+dépôts 10-Q / 10-K d'août à novembre portant un fait nu) : **4 870 / 5 059 (96,3 %)** des dépôts sans
+co-déclarant sont dans un cadre, **32 / 92 (35 %)** de ceux qui en ont. Et la
+base par société (`companyfacts`, relue à 06:50 UTC pour quatre émetteurs)
+s'arrête au même point : `DUK` au 2026-04-30, `PLD` au 2026-04-28, `NEE` au
+2026-03-31, `CTNT` au 2026-03-19 (le 10-K) — alors que les jeux mensuels portent leurs
+10-Q de juillet et d'octobre. Une requête par émetteur à cette base ne rendrait
+donc rien de plus que les cadres.
+
+**Sa est en plus dangereuse sur le reste** : le cadre en cours ne couvre que
+438 sociétés, et 41 des 182 valeurs qu'il changerait sortent d'un facteur
+[0,8 ; 1,25] (`CTSO` × 0,05, `AMOD` × 12,9, `DBGI` × 12,7…). Regroupements
+d'actions et symboles de bons y sont mêlés ; rien de cela n'est lu ici.
+
+**Rouvrir seulement si** l'une de ces conditions est mesurée :
+
+1. `companyfacts` de `DUK` (CIK 1326160) sert un point
+   `dei/EntityCommonStockSharesOutstanding` postérieur au 2026-04-30 : la SEC
+   a rattrapé ces dépôts, et D110 les rend sans code au passage suivant ;
+2. une règle sur les jeux mensuels (Sb ou mieux) rend au moins 90 % de S sur
+   un AUTRE mois de lecture — son prix (un zip de 56 à 333 Mo par mois) se
+   chiffre alors dans sa propre ligne.

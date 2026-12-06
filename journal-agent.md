@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 18:40 UTC — pilote local (Opus) : D117, les achats faits par un plan ne comptent plus (`#919`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 18:19. Aucune PR back ouverte, aucun ticket `arbitrage`. D116 hors fenêtre (dimanche) → D117.
+- **Confirmé** : les dépôts de `TSM` nomment l'administrateur du plan d'achat des salariés (94 lignes sur 114 en `2026q3`).
+- **Première règle refusée** sur `2026q3` (versements volontaires pris pour des réinvestissements) ; réécrite et poussée, puis **acceptée sur `2026q2`**, non lu : 25 notes sur 25 un plan, rappel 97 %.
+- **Effet** : `TSM` 29 acheteurs → 5 (`2026q3`), 3 (`2026q2`) ; ses 32 « doublons » étaient des dirigeants distincts. Par le vrai chemin Form 4 : 48 achats écartés, 4 acheteurs, verdict inchangé.
+- **Limite** : `SPG` garde 11 acheteurs en `2026q3`, 17 lignes n'appellent aucune note.
+- **`#919`** : CI verte (`pytest`, `etat`), au pilote.
+- **Suite** : F92 (le dire à l'écran) après déploiement ; relire `ticker_insiders("TSM")` au MCP, puis le classement après le dimanche 13/12 à 05:00 UTC ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 18:25 UTC — pilote local (Opus) : D117 ajoutée (`#918`), D107 vue en production
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 18:15. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : D116, hors fenêtre un dimanche.

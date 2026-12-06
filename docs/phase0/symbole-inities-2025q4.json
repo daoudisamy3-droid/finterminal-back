@@ -1,0 +1,677 @@
+{
+ "fenetre": [
+  "2025-10-01",
+  "2025-12-31"
+ ],
+ "perimetre_approche": {
+  "symboles": 7656,
+  "cik": 6041
+ },
+ "emetteurs_acheteurs": 1110,
+ "dans_le_perimetre": 936,
+ "a_plusieurs_symboles": 129,
+ "K0": {
+  "servis_presents": 50,
+  "reproduits_par_r0": 50,
+  "non_reproduits": [],
+  "absents": []
+ },
+ "K1": {
+  "resolus": 121,
+  "sur": 129
+ },
+ "K2": {
+  "HTGC": true,
+  "SPG": true,
+  "NEWT": true,
+  "SRZN": true,
+  "BETR": false,
+  "COCH": false
+ },
+ "K3": [
+  "SVAQU",
+  "IGACU",
+  "TDWDU",
+  "LAFAU",
+  "RNGTU"
+ ],
+ "r0_differe_de_r2": 110,
+ "r1_differe_de_r2": [
+  {
+   "cik": 2085659,
+   "symboles": [
+    "SVAQ",
+    "SVAQU",
+    "SVAQW"
+   ],
+   "acheteurs": 1,
+   "r0": "SVAQW",
+   "r1": "SVAQ",
+   "r2": "SVAQU",
+   "r3": "SVAQ",
+   "declare": [
+    [
+     "SVAQU",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1517767,
+   "symboles": [
+    "CCID",
+    "CCIF"
+   ],
+   "acheteurs": 1,
+   "r0": "CCIF",
+   "r1": "CCID",
+   "r2": "CCIF",
+   "r3": "CCIF",
+   "declare": [
+    [
+     "CCIF",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 1930147,
+   "symboles": [
+    "SPMA",
+    "SPMC",
+    "SPME"
+   ],
+   "acheteurs": 3,
+   "r0": "SPME",
+   "r1": "SPMA",
+   "r2": "SPMC",
+   "r3": "SPMC",
+   "declare": [
+    [
+     "SPMC",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1805526,
+   "symboles": [
+    "CHAD",
+    "DFDV",
+    "DFDVW"
+   ],
+   "acheteurs": 2,
+   "r0": "DFDVW",
+   "r1": "CHAD",
+   "r2": "DFDV",
+   "r3": "DFDV",
+   "declare": [
+    [
+     "DFDV",
+     12
+    ]
+   ]
+  },
+  {
+   "cik": 1504619,
+   "symboles": [
+    "PFLA",
+    "PFLT"
+   ],
+   "acheteurs": 1,
+   "r0": "PFLT",
+   "r1": "PFLA",
+   "r2": "PFLT",
+   "r3": "PFLT",
+   "declare": [
+    [
+     "PFLT",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 2075068,
+   "symboles": [
+    "IGAC",
+    "IGACR",
+    "IGACU"
+   ],
+   "acheteurs": 1,
+   "r0": "IGACU",
+   "r1": "IGAC",
+   "r2": "IGACU",
+   "r3": "IGAC",
+   "declare": [
+    [
+     "IGACU",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1958140,
+   "symboles": [
+    "BATRA",
+    "BATRK"
+   ],
+   "acheteurs": 1,
+   "r0": "BATRK",
+   "r1": "BATRA",
+   "r2": "BATRK",
+   "r3": "BATRK",
+   "declare": [
+    [
+     "BATRK",
+     17
+    ],
+    [
+     "BATRA",
+     6
+    ]
+   ]
+  },
+  {
+   "cik": 1766478,
+   "symboles": [
+    "AOMD",
+    "AOMN",
+    "AOMR"
+   ],
+   "acheteurs": 1,
+   "r0": "AOMR",
+   "r1": "AOMD",
+   "r2": "AOMR",
+   "r3": "AOMR",
+   "declare": [
+    [
+     "AOMR",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 2057463,
+   "symboles": [
+    "GLIBA",
+    "GLIBK"
+   ],
+   "acheteurs": 1,
+   "r0": "GLIBK",
+   "r1": "GLIBA",
+   "r2": "GLIBK",
+   "r3": "GLIBK",
+   "declare": [
+    [
+     "GLIBK",
+     21
+    ]
+   ]
+  },
+  {
+   "cik": 860748,
+   "symboles": [
+    "KMPB",
+    "KMPR"
+   ],
+   "acheteurs": 1,
+   "r0": "KMPR",
+   "r1": "KMPB",
+   "r2": "KMPR",
+   "r3": "KMPR",
+   "declare": [
+    [
+     "KMPR",
+     9
+    ]
+   ]
+  },
+  {
+   "cik": 2076616,
+   "symboles": [
+    "TDWD",
+    "TDWDR",
+    "TDWDU"
+   ],
+   "acheteurs": 1,
+   "r0": "TDWDU",
+   "r1": "TDWD",
+   "r2": "TDWDU",
+   "r3": "TDWD",
+   "declare": [
+    [
+     "TDWDU",
+     10
+    ]
+   ]
+  },
+  {
+   "cik": 846617,
+   "symboles": [
+    "DCBG",
+    "DCOM",
+    "DCOM-P"
+   ],
+   "acheteurs": 1,
+   "r0": "DCOM-P",
+   "r1": "DCBG",
+   "r2": "DCOM",
+   "r3": "DCOM",
+   "declare": [
+    [
+     "DCOM",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1280784,
+   "symboles": [
+    "HCXY",
+    "HTGC"
+   ],
+   "acheteurs": 1,
+   "r0": "HTGC",
+   "r1": "HCXY",
+   "r2": "HTGC",
+   "r3": "HTGC",
+   "declare": [
+    [
+     "HTGC",
+     13
+    ]
+   ]
+  },
+  {
+   "cik": 2079106,
+   "symboles": [
+    "LAFA",
+    "LAFAR",
+    "LAFAU"
+   ],
+   "acheteurs": 1,
+   "r0": "LAFAU",
+   "r1": "LAFA",
+   "r2": "LAFAU",
+   "r3": "LAFA",
+   "declare": [
+    [
+     "LAFAU",
+     7
+    ]
+   ]
+  },
+  {
+   "cik": 2078653,
+   "symboles": [
+    "RNGT",
+    "RNGTU",
+    "RNGTW"
+   ],
+   "acheteurs": 1,
+   "r0": "RNGTW",
+   "r1": "RNGT",
+   "r2": "RNGTU",
+   "r3": "RNGT",
+   "declare": [
+    [
+     "RNGTU",
+     8
+    ]
+   ]
+  }
+ ],
+ "non_resolus": [
+  {
+   "cik": 1080657,
+   "symboles": [
+    "SQFT",
+    "SQFTP",
+    "SQFTW"
+   ],
+   "acheteurs": 1,
+   "r0": "SQFTW",
+   "r1": "SQFT",
+   "r2": null,
+   "r3": "SQFT",
+   "declare": [
+    [
+     "PPTINC",
+     7
+    ]
+   ]
+  },
+  {
+   "cik": 2076163,
+   "symboles": [
+    "SVIA",
+    "SVIAW"
+   ],
+   "acheteurs": 3,
+   "r0": "SVIAW",
+   "r1": "SVIA",
+   "r2": null,
+   "r3": "SVIA",
+   "declare": [
+    [
+     "BRR",
+     16
+    ]
+   ]
+  },
+  {
+   "cik": 2074973,
+   "symboles": [
+    "AGLT",
+    "AGLTW"
+   ],
+   "acheteurs": 1,
+   "r0": "AGLTW",
+   "r1": "AGLT",
+   "r2": null,
+   "r3": "AGLT",
+   "declare": [
+    [
+     "CCXIU",
+     4
+    ]
+   ]
+  },
+  {
+   "cik": 2016072,
+   "symboles": [
+    "VLOS",
+    "VLOSU",
+    "VLOSW"
+   ],
+   "acheteurs": 1,
+   "r0": "VLOSW",
+   "r1": "VLOS",
+   "r2": null,
+   "r3": "VLOS",
+   "declare": [
+    [
+     "MBAV",
+     2
+    ]
+   ]
+  },
+  {
+   "cik": 1533615,
+   "symboles": [
+    "XRN",
+    "XRN-PA",
+    "XRN-PB"
+   ],
+   "acheteurs": 2,
+   "r0": "XRN-PB",
+   "r1": "XRN",
+   "r2": null,
+   "r3": "XRN",
+   "declare": [
+    [
+     "GMRE",
+     3
+    ]
+   ]
+  },
+  {
+   "cik": 2080023,
+   "symboles": [
+    "NSTR",
+    "NSTR-WT"
+   ],
+   "acheteurs": 1,
+   "r0": "NSTR-WT",
+   "r1": "NSTR",
+   "r2": null,
+   "r3": "NSTR",
+   "declare": [
+    [
+     "VACI",
+     5
+    ]
+   ]
+  },
+  {
+   "cik": 1787518,
+   "symboles": [
+    "DFNS",
+    "DFNSW"
+   ],
+   "acheteurs": 1,
+   "r0": "DFNSW",
+   "r1": "DFNS",
+   "r2": null,
+   "r3": "DFNS",
+   "declare": [
+    [
+     "NUKK",
+     10
+    ]
+   ]
+  },
+  {
+   "cik": 1569187,
+   "symboles": [
+    "AHRT",
+    "AHRT-PA"
+   ],
+   "acheteurs": 1,
+   "r0": "AHRT-PA",
+   "r1": "AHRT",
+   "r2": null,
+   "r3": "AHRT",
+   "declare": [
+    [
+     "AHH",
+     4
+    ]
+   ]
+  }
+ ],
+ "L1": {
+  "resolus": 129,
+  "sur": 129
+ },
+ "L2": [],
+ "L3_r1_differe_de_r3": [
+  {
+   "cik": 1517767,
+   "symboles": [
+    "CCID",
+    "CCIF"
+   ],
+   "acheteurs": 1,
+   "r0": "CCIF",
+   "r1": "CCID",
+   "r2": "CCIF",
+   "r3": "CCIF",
+   "declare": [
+    [
+     "CCIF",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 1930147,
+   "symboles": [
+    "SPMA",
+    "SPMC",
+    "SPME"
+   ],
+   "acheteurs": 3,
+   "r0": "SPME",
+   "r1": "SPMA",
+   "r2": "SPMC",
+   "r3": "SPMC",
+   "declare": [
+    [
+     "SPMC",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1805526,
+   "symboles": [
+    "CHAD",
+    "DFDV",
+    "DFDVW"
+   ],
+   "acheteurs": 2,
+   "r0": "DFDVW",
+   "r1": "CHAD",
+   "r2": "DFDV",
+   "r3": "DFDV",
+   "declare": [
+    [
+     "DFDV",
+     12
+    ]
+   ]
+  },
+  {
+   "cik": 1504619,
+   "symboles": [
+    "PFLA",
+    "PFLT"
+   ],
+   "acheteurs": 1,
+   "r0": "PFLT",
+   "r1": "PFLA",
+   "r2": "PFLT",
+   "r3": "PFLT",
+   "declare": [
+    [
+     "PFLT",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 1958140,
+   "symboles": [
+    "BATRA",
+    "BATRK"
+   ],
+   "acheteurs": 1,
+   "r0": "BATRK",
+   "r1": "BATRA",
+   "r2": "BATRK",
+   "r3": "BATRK",
+   "declare": [
+    [
+     "BATRK",
+     17
+    ],
+    [
+     "BATRA",
+     6
+    ]
+   ]
+  },
+  {
+   "cik": 1766478,
+   "symboles": [
+    "AOMD",
+    "AOMN",
+    "AOMR"
+   ],
+   "acheteurs": 1,
+   "r0": "AOMR",
+   "r1": "AOMD",
+   "r2": "AOMR",
+   "r3": "AOMR",
+   "declare": [
+    [
+     "AOMR",
+     1
+    ]
+   ]
+  },
+  {
+   "cik": 2057463,
+   "symboles": [
+    "GLIBA",
+    "GLIBK"
+   ],
+   "acheteurs": 1,
+   "r0": "GLIBK",
+   "r1": "GLIBA",
+   "r2": "GLIBK",
+   "r3": "GLIBK",
+   "declare": [
+    [
+     "GLIBK",
+     21
+    ]
+   ]
+  },
+  {
+   "cik": 860748,
+   "symboles": [
+    "KMPB",
+    "KMPR"
+   ],
+   "acheteurs": 1,
+   "r0": "KMPR",
+   "r1": "KMPB",
+   "r2": "KMPR",
+   "r3": "KMPR",
+   "declare": [
+    [
+     "KMPR",
+     9
+    ]
+   ]
+  },
+  {
+   "cik": 846617,
+   "symboles": [
+    "DCBG",
+    "DCOM",
+    "DCOM-P"
+   ],
+   "acheteurs": 1,
+   "r0": "DCOM-P",
+   "r1": "DCBG",
+   "r2": "DCOM",
+   "r3": "DCOM",
+   "declare": [
+    [
+     "DCOM",
+     8
+    ]
+   ]
+  },
+  {
+   "cik": 1280784,
+   "symboles": [
+    "HCXY",
+    "HTGC"
+   ],
+   "acheteurs": 1,
+   "r0": "HTGC",
+   "r1": "HCXY",
+   "r2": "HTGC",
+   "r3": "HTGC",
+   "declare": [
+    [
+     "HTGC",
+     13
+    ]
+   ]
+  }
+ ],
+ "L4": {
+  "HTGC": true,
+  "SPG": true,
+  "NEWT": true,
+  "SRZN": true,
+  "BETR": false,
+  "COCH": false
+ },
+ "r3_non_resolus": []
+}

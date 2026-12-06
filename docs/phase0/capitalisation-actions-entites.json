@@ -1,0 +1,2118 @@
+{
+ "read_at": "2026-12-06T06:43:55Z",
+ "market_snapshot_date": "2026-12-04",
+ "S": 39,
+ "T": 2985,
+ "frame_sizes": {
+  "CY2026Q4I": 438,
+  "CY2026Q3I": 4218,
+  "CY2026Q2I": 4462,
+  "CY2026Q1I": 4616
+ },
+ "last_filing_shapes": {
+  "nu+segments": 16,
+  "nu": 15,
+  "segments": 7,
+  "aucun fait": 1
+ },
+ "last_filing_in_frame": {
+  "CY2026Q4I": 0,
+  "CY2026Q3I": 0,
+  "CY2026Q2I": 0,
+  "CY2026Q1I": 0,
+  "None": 39
+ },
+ "criteria": {
+  "C0": {
+   "value": 38,
+   "min": 35,
+   "pass": true
+  },
+  "C1_Sa": {
+   "value": 0,
+   "of": 39,
+   "pass": false
+  },
+  "C1_Sb": {
+   "value": 31,
+   "of": 39,
+   "pass": false
+  },
+  "C2_Sa": {
+   "changed": 182,
+   "outside_band": 41,
+   "share": 0.2253,
+   "pass": false
+  },
+  "C2_Sb": {
+   "note": "Sb non mesurable sur T : faits lus pour S seulement"
+  }
+ },
+ "C2_Sa_outside": [
+  {
+   "symbol": "AMOD",
+   "served": 4966818,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 63915726,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052578",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 12.8685
+  },
+  {
+   "symbol": "APUS",
+   "served": 15091177,
+   "served_as_of": "2026-05-26",
+   "new": {
+    "val": 1847626,
+    "end": "2026-11-16",
+    "accn": "0001213900-26-120578",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.1224
+  },
+  {
+   "symbol": "APVO",
+   "served": 1801970,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 3464923,
+    "end": "2026-11-16",
+    "accn": "0001193125-26-462265",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.9229
+  },
+  {
+   "symbol": "BOF",
+   "served": 15316030,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 19642060,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052363",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.2825
+  },
+  {
+   "symbol": "BOXL",
+   "served": 667393,
+   "served_as_of": "2026-08-11",
+   "new": {
+    "val": 844556,
+    "end": "2026-11-16",
+    "accn": "0001437749-26-037195",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.2655
+  },
+  {
+   "symbol": "BURU",
+   "served": 9262346,
+   "served_as_of": "2026-08-12",
+   "new": {
+    "val": 37550842,
+    "end": "2026-11-17",
+    "accn": "0001140361-26-045930",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 4.0541
+  },
+  {
+   "symbol": "CAPN",
+   "served": 5288092,
+   "served_as_of": "2026-08-07",
+   "new": {
+    "val": 3860067,
+    "end": "2026-11-19",
+    "accn": "0001493152-26-053276",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.73
+  },
+  {
+   "symbol": "CDTTW",
+   "served": 6310778,
+   "served_as_of": "2026-07-15",
+   "new": {
+    "val": 1900144,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052618",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.3011
+  },
+  {
+   "symbol": "CHGA",
+   "served": 19946803,
+   "served_as_of": "2026-08-10",
+   "new": {
+    "val": 1647385,
+    "end": "2026-11-16",
+    "accn": "0001213900-26-120706",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.0826
+  },
+  {
+   "symbol": "CTSO",
+   "served": 62842748,
+   "served_as_of": "2026-07-31",
+   "new": {
+    "val": 3152889,
+    "end": "2026-11-17",
+    "accn": "0001104659-26-129935",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.0502
+  },
+  {
+   "symbol": "DAIC",
+   "served": 2337767,
+   "served_as_of": "2026-09-24",
+   "new": {
+    "val": 5386816,
+    "end": "2026-11-20",
+    "accn": "0001213900-26-123252",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 2.3043
+  },
+  {
+   "symbol": "DBGI",
+   "served": 933509,
+   "served_as_of": "2026-08-19",
+   "new": {
+    "val": 11852012,
+    "end": "2026-11-23",
+    "accn": "0001493152-26-053807",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 12.6962
+  },
+  {
+   "symbol": "DFNSW",
+   "served": 60270525,
+   "served_as_of": "2026-05-20",
+   "new": {
+    "val": 5655334,
+    "end": "2026-11-19",
+    "accn": "0001185185-26-005592",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.0938
+  },
+  {
+   "symbol": "EDVA",
+   "served": 6412521,
+   "served_as_of": "2026-08-19",
+   "new": {
+    "val": 11138015,
+    "end": "2026-11-20",
+    "accn": "0001731122-26-001484",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.7369
+  },
+  {
+   "symbol": "FBLG",
+   "served": 6658193,
+   "served_as_of": "2026-07-31",
+   "new": {
+    "val": 8989475,
+    "end": "2026-11-16",
+    "accn": "0001193125-26-463445",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.3501
+  },
+  {
+   "symbol": "FSHP",
+   "served": 5025517,
+   "served_as_of": "2026-06-05",
+   "new": {
+    "val": 3518260,
+    "end": "2026-11-17",
+    "accn": "0001829126-26-012554",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.7001
+  },
+  {
+   "symbol": "GIPR",
+   "served": 1861303,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 7274682,
+    "end": "2026-11-16",
+    "accn": "0001193125-26-463752",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 3.9084
+  },
+  {
+   "symbol": "GRDX",
+   "served": 7131123,
+   "served_as_of": "2026-08-21",
+   "new": {
+    "val": 10265090,
+    "end": "2026-11-16",
+    "accn": "0001104659-26-128566",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.4395
+  },
+  {
+   "symbol": "GWAV",
+   "served": 829631,
+   "served_as_of": "2026-08-18",
+   "new": {
+    "val": 2982484,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052106",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 3.595
+  },
+  {
+   "symbol": "IESC",
+   "served": 19924356,
+   "served_as_of": "2026-07-27",
+   "new": {
+    "val": 39911931,
+    "end": "2026-11-16",
+    "accn": "0001048268-26-000175",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 2.0032
+  },
+  {
+   "symbol": "IPW",
+   "served": 1262584,
+   "served_as_of": "2026-10-02",
+   "new": {
+    "val": 802325,
+    "end": "2026-11-16",
+    "accn": "0001683168-26-008868",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.6355
+  },
+  {
+   "symbol": "ISPC",
+   "served": 2518590,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 5789013,
+    "end": "2026-11-16",
+    "accn": "0001213900-26-121078",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 2.2985
+  },
+  {
+   "symbol": "IVF",
+   "served": 1786035,
+   "served_as_of": "2026-06-22",
+   "new": {
+    "val": 1192860,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052076",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.6679
+  },
+  {
+   "symbol": "JUNS",
+   "served": 770081,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 1318521,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052540",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.7122
+  },
+  {
+   "symbol": "KALA",
+   "served": 19339786,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 644660,
+    "end": "2026-11-20",
+    "accn": "0001104659-26-131184",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.0333
+  },
+  {
+   "symbol": "KITT",
+   "served": 7471960,
+   "served_as_of": "2026-08-12",
+   "new": {
+    "val": 2643176,
+    "end": "2026-11-16",
+    "accn": "0001849820-26-000174",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.3537
+  },
+  {
+   "symbol": "LIMN",
+   "served": 67160362,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 1343249,
+    "end": "2026-11-20",
+    "accn": "0001104659-26-131161",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.02
+  },
+  {
+   "symbol": "NXXT",
+   "served": 168221739,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 2814340,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052593",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.0167
+  },
+  {
+   "symbol": "OLB",
+   "served": 24027930,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 31186644,
+    "end": "2026-11-19",
+    "accn": "0001185185-26-005591",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.2979
+  },
+  {
+   "symbol": "OLOX",
+   "served": 1659347,
+   "served_as_of": "2026-08-18",
+   "new": {
+    "val": 7684098,
+    "end": "2026-11-20",
+    "accn": "0001213900-26-122688",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 4.6308
+  },
+  {
+   "symbol": "ONMD",
+   "served": 59286450,
+   "served_as_of": "2026-08-11",
+   "new": {
+    "val": 6201813,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052480",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.1046
+  },
+  {
+   "symbol": "POLA",
+   "served": 3851684,
+   "served_as_of": "2026-08-17",
+   "new": {
+    "val": 8243654,
+    "end": "2026-11-23",
+    "accn": "0001493152-26-053820",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 2.1403
+  },
+  {
+   "symbol": "RENX",
+   "served": 2646209,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 3501979,
+    "end": "2026-11-16",
+    "accn": "0001437749-26-037244",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.3234
+  },
+  {
+   "symbol": "RIME",
+   "served": 16990135,
+   "served_as_of": "2026-08-11",
+   "new": {
+    "val": 40898979,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-052447",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 2.4072
+  },
+  {
+   "symbol": "SAFX",
+   "served": 410816896,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 603279837,
+    "end": "2026-11-16",
+    "accn": "0001493152-26-053061",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.4685
+  },
+  {
+   "symbol": "SSEA",
+   "served": 7635871,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 3739601,
+    "end": "2026-11-16",
+    "accn": "0001829126-26-012458",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 0.4897
+  },
+  {
+   "symbol": "SUPN",
+   "served": 58235716,
+   "served_as_of": "2026-10-27",
+   "new": {
+    "val": 118035272,
+    "end": "2026-10-09",
+    "accn": "0001628280-26-068013",
+    "quarter": "CY2026Q3I"
+   },
+   "ratio": 2.0269
+  },
+  {
+   "symbol": "SXTP",
+   "served": 3516988,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 4484622,
+    "end": "2026-11-16",
+    "accn": "0001554855-26-002390",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.2751
+  },
+  {
+   "symbol": "TCRT",
+   "served": 2540480,
+   "served_as_of": "2026-08-14",
+   "new": {
+    "val": 4208359,
+    "end": "2026-11-16",
+    "accn": "0001193125-26-463638",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 1.6565
+  },
+  {
+   "symbol": "TNON",
+   "served": 667047,
+   "served_as_of": "2026-08-13",
+   "new": {
+    "val": 2682728,
+    "end": "2026-11-16",
+    "accn": "0001213900-26-120768",
+    "quarter": "CY2026Q4I"
+   },
+   "ratio": 4.0218
+  }
+ ],
+ "detail": [
+  {
+   "symbol": "AEP",
+   "cik": 4904,
+   "served": 544104955,
+   "served_as_of": "2026-05-05",
+   "last_filing": {
+    "adsh": "0000004904-26-000072",
+    "form": "10-Q",
+    "filed": "20261028",
+    "coregistrants": 7
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 544104955,
+     "end": "2026-05-05",
+     "accn": "0000004904-26-000034"
+    }
+   },
+   "Sa": {
+    "val": 544104955,
+    "end": "2026-05-05",
+    "accn": "0000004904-26-000034",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 544526330.0,
+    "end": "20261031",
+    "adsh": "0000004904-26-000072"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "AIV",
+   "cik": 922864,
+   "served": 143870326,
+   "served_as_of": "2026-02-27",
+   "last_filing": {
+    "adsh": "0001193125-26-453646",
+    "form": "10-Q",
+    "filed": "20261109",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 143870326,
+     "end": "2026-02-27",
+     "accn": "0001193125-26-085547"
+    }
+   },
+   "Sa": {
+    "val": 143870326,
+    "end": "2026-02-27",
+    "accn": "0001193125-26-085547",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 145871230.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-453646"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "AWX",
+   "cik": 1061069,
+   "served": 3287647,
+   "served_as_of": "2026-05-05",
+   "last_filing": {
+    "adsh": "0001437749-26-035614",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 3287647,
+     "end": "2026-05-05",
+     "accn": "0001437749-26-014934"
+    }
+   },
+   "Sa": {
+    "val": 3287647,
+    "end": "2026-05-05",
+    "accn": "0001437749-26-014934",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "BXBL",
+   "cik": 1906364,
+   "served": 10295800,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0001493152-26-052442",
+    "form": "10-Q",
+    "filed": "20261116",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 10295800,
+     "end": "2026-03-31",
+     "accn": "0001104659-26-037797"
+    }
+   },
+   "Sa": {
+    "val": 10295800,
+    "end": "2026-03-31",
+    "accn": "0001104659-26-037797",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "CNP",
+   "cik": 1130310,
+   "served": 654169480,
+   "served_as_of": "2026-04-15",
+   "last_filing": {
+    "adsh": "0001130310-26-000048",
+    "form": "10-Q",
+    "filed": "20261027",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 654169480,
+     "end": "2026-04-15",
+     "accn": "0001130310-26-000028"
+    }
+   },
+   "Sa": {
+    "val": 654169480,
+    "end": "2026-04-15",
+    "accn": "0001130310-26-000028",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 662879606.0,
+    "end": "20261031",
+    "adsh": "0001130310-26-000048"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "CTNT",
+   "cik": 1951667,
+   "served": 36177712,
+   "served_as_of": "2026-03-19",
+   "last_filing": {
+    "adsh": "0001104659-26-127205",
+    "form": "10-Q",
+    "filed": "20261113",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 36177712,
+     "end": "2026-03-19",
+     "accn": "0001104659-26-032699"
+    }
+   },
+   "Sa": {
+    "val": 36177712,
+    "end": "2026-03-19",
+    "accn": "0001104659-26-032699",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "CUBE",
+   "cik": 1298675,
+   "served": 226413630,
+   "served_as_of": "2026-04-29",
+   "last_filing": {
+    "adsh": "0001298675-26-000050",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 226413630,
+     "end": "2026-04-29",
+     "accn": "0001298675-26-000018"
+    }
+   },
+   "Sa": {
+    "val": 226413630,
+    "end": "2026-04-29",
+    "accn": "0001298675-26-000018",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 223402687.0,
+    "end": "20261031",
+    "adsh": "0001298675-26-000050"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "D",
+   "cik": 715957,
+   "served": 879455403,
+   "served_as_of": "2026-04-24",
+   "last_filing": {
+    "adsh": "0001193125-26-440697",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 879455403,
+     "end": "2026-04-24",
+     "accn": "0001193125-26-200275"
+    }
+   },
+   "Sa": {
+    "val": 879455403,
+    "end": "2026-04-24",
+    "accn": "0001193125-26-200275",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 879566078.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-440697"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "DLR",
+   "cik": 1297996,
+   "served": 351406070,
+   "served_as_of": "2026-04-29",
+   "last_filing": {
+    "adsh": "0001104659-26-120710",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 351406070,
+     "end": "2026-04-29",
+     "accn": "0001104659-26-054255"
+    }
+   },
+   "Sa": {
+    "val": 351406070,
+    "end": "2026-04-29",
+    "accn": "0001104659-26-054255",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 378325814.0,
+    "end": "20261031",
+    "adsh": "0001104659-26-120710"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "DTB",
+   "cik": 936340,
+   "served": 208028313,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0000936340-26-000169",
+    "form": "10-Q",
+    "filed": "20261105",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 208028313,
+     "end": "2026-03-31",
+     "accn": "0000936340-26-000081"
+    }
+   },
+   "Sa": {
+    "val": 208028313,
+    "end": "2026-03-31",
+    "accn": "0000936340-26-000081",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 208163081.0,
+    "end": "20260930",
+    "adsh": "0000936340-26-000169"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "DUK",
+   "cik": 1326160,
+   "served": 779596217,
+   "served_as_of": "2026-04-30",
+   "last_filing": {
+    "adsh": "0001326160-26-000051",
+    "form": "10-Q",
+    "filed": "20261105",
+    "coregistrants": 7
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 779596217,
+     "end": "2026-04-30",
+     "accn": "0001326160-26-000026"
+    }
+   },
+   "Sa": {
+    "val": 779596217,
+    "end": "2026-04-30",
+    "accn": "0001326160-26-000026",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 779708297.0,
+    "end": "20261031",
+    "adsh": "0001326160-26-000051"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "EQS",
+   "cik": 878932,
+   "served": 13966696,
+   "served_as_of": "2026-04-17",
+   "last_filing": null,
+   "last_filing_shapes": [],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 13966696,
+     "end": "2026-04-17",
+     "accn": "0001096906-26-000571"
+    }
+   },
+   "Sa": {
+    "val": 13966696,
+    "end": "2026-04-17",
+    "accn": "0001096906-26-000571",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "ETR",
+   "cik": 65984,
+   "served": 457832070,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0000065984-26-000325",
+    "form": "10-Q",
+    "filed": "20261102",
+    "coregistrants": 6
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 457832070,
+     "end": "2026-03-31",
+     "accn": "0000065984-26-000222"
+    }
+   },
+   "Sa": {
+    "val": 457832070,
+    "end": "2026-03-31",
+    "accn": "0000065984-26-000222",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 477827121.0,
+    "end": "20261031",
+    "adsh": "0000065984-26-000325"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "EVRG",
+   "cik": 1711269,
+   "served": 230513025,
+   "served_as_of": "2026-04-30",
+   "last_filing": {
+    "adsh": "0001711269-26-000117",
+    "form": "10-Q",
+    "filed": "20261105",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 230513025,
+     "end": "2026-04-30",
+     "accn": "0001711269-26-000057"
+    }
+   },
+   "Sa": {
+    "val": 230513025,
+    "end": "2026-04-30",
+    "accn": "0001711269-26-000057",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 234496657.0,
+    "end": "20261031",
+    "adsh": "0001711269-26-000117"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "EXC",
+   "cik": 1109357,
+   "served": 1023208142,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0001109357-26-000095",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 7
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 1023208142,
+     "end": "2026-03-31",
+     "accn": "0001109357-26-000063"
+    }
+   },
+   "Sa": {
+    "val": 1023208142,
+    "end": "2026-03-31",
+    "accn": "0001109357-26-000063",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 1034896686.0,
+    "end": "20260930",
+    "adsh": "0001109357-26-000095"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "FE",
+   "cik": 1031296,
+   "served": 578431175,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0001031296-26-000144",
+    "form": "10-Q",
+    "filed": "20261028",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 578431175,
+     "end": "2026-03-31",
+     "accn": "0001031296-26-000085"
+    }
+   },
+   "Sa": {
+    "val": 578431175,
+    "end": "2026-03-31",
+    "accn": "0001031296-26-000085",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 578893330.0,
+    "end": "20260930",
+    "adsh": "0001031296-26-000144"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "FRT",
+   "cik": 34903,
+   "served": 86389197,
+   "served_as_of": "2026-04-28",
+   "last_filing": {
+    "adsh": "0000034903-26-000056",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 86389197,
+     "end": "2026-04-28",
+     "accn": "0000034903-26-000026"
+    }
+   },
+   "Sa": {
+    "val": 86389197,
+    "end": "2026-04-28",
+    "accn": "0000034903-26-000026",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 86021559.0,
+    "end": "20261031",
+    "adsh": "0000034903-26-000056"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "FSUN",
+   "cik": 1709442,
+   "served": 27923333,
+   "served_as_of": "2026-03-05",
+   "last_filing": {
+    "adsh": "0001709442-26-000054",
+    "form": "10-Q",
+    "filed": "20261109",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 27923333,
+     "end": "2026-03-05",
+     "accn": "0001709442-26-000017"
+    }
+   },
+   "Sa": {
+    "val": 27923333,
+    "end": "2026-03-05",
+    "accn": "0001709442-26-000017",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "HIW",
+   "cik": 921082,
+   "served": 110272697,
+   "served_as_of": "2026-04-21",
+   "last_filing": {
+    "adsh": "0000921082-26-000049",
+    "form": "10-Q",
+    "filed": "20261027",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 110272697,
+     "end": "2026-04-21",
+     "accn": "0000921082-26-000035"
+    }
+   },
+   "Sa": {
+    "val": 110272697,
+    "end": "2026-04-21",
+    "accn": "0000921082-26-000035",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 110315322.0,
+    "end": "20261031",
+    "adsh": "0000921082-26-000049"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "HPP",
+   "cik": 1482512,
+   "served": 54242024,
+   "served_as_of": "2026-05-01",
+   "last_filing": {
+    "adsh": "0001482512-26-000085",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 54242024,
+     "end": "2026-05-01",
+     "accn": "0001482512-26-000050"
+    }
+   },
+   "Sa": {
+    "val": 54242024,
+    "end": "2026-05-01",
+    "accn": "0001482512-26-000050",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 54302575.0,
+    "end": "20261031",
+    "adsh": "0001482512-26-000085"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "HUN",
+   "cik": 1307954,
+   "served": 175349112,
+   "served_as_of": "2026-04-22",
+   "last_filing": {
+    "adsh": "0001437749-26-034594",
+    "form": "10-Q",
+    "filed": "20261103",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 175349112,
+     "end": "2026-04-22",
+     "accn": "0001437749-26-014346"
+    }
+   },
+   "Sa": {
+    "val": 175349112,
+    "end": "2026-04-22",
+    "accn": "0001437749-26-014346",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 175334351.0,
+    "end": "20261031",
+    "adsh": "0001437749-26-034594"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "JEF",
+   "cik": 96223,
+   "served": 204432307,
+   "served_as_of": "2026-03-30",
+   "last_filing": {
+    "adsh": "0000096223-26-000033",
+    "form": "10-Q",
+    "filed": "20261009",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 204432307,
+     "end": "2026-03-30",
+     "accn": "0000096223-26-000017"
+    }
+   },
+   "Sa": {
+    "val": 204432307,
+    "end": "2026-03-30",
+    "accn": "0000096223-26-000017",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "KRC",
+   "cik": 1025996,
+   "served": 116278807,
+   "served_as_of": "2026-04-23",
+   "last_filing": {
+    "adsh": "0001628280-26-067051",
+    "form": "10-Q",
+    "filed": "20261023",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 116278807,
+     "end": "2026-04-23",
+     "accn": "0001628280-26-028013"
+    }
+   },
+   "Sa": {
+    "val": 116278807,
+    "end": "2026-04-23",
+    "accn": "0001628280-26-028013",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 116308988.0,
+    "end": "20261031",
+    "adsh": "0001628280-26-067051"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "LNT",
+   "cik": 352541,
+   "served": 258277037,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0000352541-26-000047",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 258277037,
+     "end": "2026-03-31",
+     "accn": "0000352541-26-000033"
+    }
+   },
+   "Sa": {
+    "val": 258277037,
+    "end": "2026-03-31",
+    "accn": "0000352541-26-000033",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 259361652.0,
+    "end": "20260930",
+    "adsh": "0000352541-26-000047"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "MAA",
+   "cik": 912595,
+   "served": 116384802,
+   "served_as_of": "2026-04-27",
+   "last_filing": {
+    "adsh": "0001193125-26-437813",
+    "form": "10-Q",
+    "filed": "20261029",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 116384802,
+     "end": "2026-04-27",
+     "accn": "0001193125-26-197331"
+    }
+   },
+   "Sa": {
+    "val": 116384802,
+    "end": "2026-04-27",
+    "accn": "0001193125-26-197331",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 115993211.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-437813"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "MPT",
+   "cik": 1287865,
+   "served": 598100000,
+   "served_as_of": "2026-05-06",
+   "last_filing": {
+    "adsh": "0001193125-26-451995",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 598100000,
+     "end": "2026-05-06",
+     "accn": "0001193125-26-214700"
+    }
+   },
+   "Sa": {
+    "val": 598100000,
+    "end": "2026-05-06",
+    "accn": "0001193125-26-214700",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 588900000.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-451995"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "NEE",
+   "cik": 753308,
+   "served": 2085341456,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0000753308-26-000081",
+    "form": "10-Q",
+    "filed": "20261021",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 2085341456,
+     "end": "2026-03-31",
+     "accn": "0000753308-26-000031"
+    }
+   },
+   "Sa": {
+    "val": 2085341456,
+    "end": "2026-03-31",
+    "accn": "0000753308-26-000031",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 2097306049.0,
+    "end": "20260930",
+    "adsh": "0000753308-26-000081"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "OGE",
+   "cik": 1021635,
+   "served": 206374321,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0001021635-26-000036",
+    "form": "10-Q",
+    "filed": "20261028",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 206374321,
+     "end": "2026-03-31",
+     "accn": "0001021635-26-000012"
+    }
+   },
+   "Sa": {
+    "val": 206374321,
+    "end": "2026-03-31",
+    "accn": "0001021635-26-000012",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 206725975.0,
+    "end": "20260930",
+    "adsh": "0001021635-26-000036"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "OMF",
+   "cik": 1584207,
+   "served": 115530952,
+   "served_as_of": "2026-04-21",
+   "last_filing": {
+    "adsh": "0001584207-26-000041",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 115530952,
+     "end": "2026-04-21",
+     "accn": "0001584207-26-000020"
+    }
+   },
+   "Sa": {
+    "val": 115530952,
+    "end": "2026-04-21",
+    "accn": "0001584207-26-000020",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 114461628.0,
+    "end": "20261031",
+    "adsh": "0001584207-26-000041"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "OPHC",
+   "cik": 1288855,
+   "served": 12166437,
+   "served_as_of": "2026-02-26",
+   "last_filing": {
+    "adsh": "0001493152-26-051703",
+    "form": "10-Q",
+    "filed": "20261113",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 12166437,
+     "end": "2026-02-26",
+     "accn": "0001493152-26-008143"
+    }
+   },
+   "Sa": {
+    "val": 12166437,
+    "end": "2026-02-26",
+    "accn": "0001493152-26-008143",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "PLD",
+   "cik": 1045609,
+   "served": 932338000,
+   "served_as_of": "2026-04-28",
+   "last_filing": {
+    "adsh": "0001193125-26-436160",
+    "form": "10-Q",
+    "filed": "20261028",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 932338000,
+     "end": "2026-04-28",
+     "accn": "0001193125-26-197850"
+    }
+   },
+   "Sa": {
+    "val": 932338000,
+    "end": "2026-04-28",
+    "accn": "0001193125-26-197850",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 950513000.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-436160"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "PPL",
+   "cik": 922224,
+   "served": 752350362,
+   "served_as_of": "2026-04-30",
+   "last_filing": {
+    "adsh": "0000922224-26-000052",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 3
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 752350362,
+     "end": "2026-04-30",
+     "accn": "0000922224-26-000026"
+    }
+   },
+   "Sa": {
+    "val": 752350362,
+    "end": "2026-04-30",
+    "accn": "0000922224-26-000026",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 752747825.0,
+    "end": "20261031",
+    "adsh": "0000922224-26-000052"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "REG",
+   "cik": 910606,
+   "served": 183096790,
+   "served_as_of": "2026-04-30",
+   "last_filing": {
+    "adsh": "0001193125-26-451423",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 183096790,
+     "end": "2026-04-30",
+     "accn": "0001193125-26-203537"
+    }
+   },
+   "Sa": {
+    "val": 183096790,
+    "end": "2026-04-30",
+    "accn": "0001193125-26-203537",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 183125078.0,
+    "end": "20261031",
+    "adsh": "0001193125-26-451423"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "RYN",
+   "cik": 52827,
+   "served": 300747223,
+   "served_as_of": "2026-05-01",
+   "last_filing": {
+    "adsh": "0000052827-26-000106",
+    "form": "10-Q",
+    "filed": "20261106",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 300747223,
+     "end": "2026-05-01",
+     "accn": "0000052827-26-000078"
+    }
+   },
+   "Sa": {
+    "val": 300747223,
+    "end": "2026-05-01",
+    "accn": "0000052827-26-000078",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 295091442.0,
+    "end": "20261031",
+    "adsh": "0000052827-26-000106"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "SO",
+   "cik": 92122,
+   "served": 1127301098,
+   "served_as_of": "2026-03-31",
+   "last_filing": {
+    "adsh": "0000092122-26-000069",
+    "form": "10-Q",
+    "filed": "20261105",
+    "coregistrants": 5
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 1127301098,
+     "end": "2026-03-31",
+     "accn": "0000092122-26-000034"
+    }
+   },
+   "Sa": {
+    "val": 1127301098,
+    "end": "2026-03-31",
+    "accn": "0000092122-26-000034",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 1164261029.0,
+    "end": "20260930",
+    "adsh": "0000092122-26-000069"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "SRE",
+   "cik": 1032208,
+   "served": 653690046,
+   "served_as_of": "2026-05-04",
+   "last_filing": {
+    "adsh": "0001032208-26-000054",
+    "form": "10-Q",
+    "filed": "20261105",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 653690046,
+     "end": "2026-05-04",
+     "accn": "0001032208-26-000030"
+    }
+   },
+   "Sa": {
+    "val": 653690046,
+    "end": "2026-05-04",
+    "accn": "0001032208-26-000030",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 654119591.0,
+    "end": "20261031",
+    "adsh": "0001032208-26-000054"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "TRUG",
+   "cik": 1857086,
+   "served": 914267,
+   "served_as_of": "2026-04-15",
+   "last_filing": {
+    "adsh": "0001493152-26-052600",
+    "form": "10-Q",
+    "filed": "20261116",
+    "coregistrants": 0
+   },
+   "last_filing_shapes": [
+    "segments"
+   ],
+   "last_filing_axes": [
+    "ClassOfStock"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 914267,
+     "end": "2026-04-15",
+     "accn": "0001493152-26-020770"
+    }
+   },
+   "Sa": {
+    "val": 914267,
+    "end": "2026-04-15",
+    "accn": "0001493152-26-020770",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": null,
+   "Sa_fresh": false,
+   "Sb_fresh": false
+  },
+  {
+   "symbol": "TXNM",
+   "cik": 1108426,
+   "served": 110707257,
+   "served_as_of": "2026-04-24",
+   "last_filing": {
+    "adsh": "0001108426-26-000070",
+    "form": "10-Q",
+    "filed": "20261030",
+    "coregistrants": 2
+   },
+   "last_filing_shapes": [
+    "nu",
+    "segments"
+   ],
+   "last_filing_axes": [
+    "LegalEntity"
+   ],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 110707257,
+     "end": "2026-04-24",
+     "accn": "0001108426-26-000026"
+    }
+   },
+   "Sa": {
+    "val": 110707257,
+    "end": "2026-04-24",
+    "accn": "0001108426-26-000026",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 110125757.0,
+    "end": "20261031",
+    "adsh": "0001108426-26-000070"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  },
+  {
+   "symbol": "UE",
+   "cik": 1611547,
+   "served": 126019994,
+   "served_as_of": "2026-04-24",
+   "last_filing": {
+    "adsh": "0001611547-26-000070",
+    "form": "10-Q",
+    "filed": "20261028",
+    "coregistrants": 1
+   },
+   "last_filing_shapes": [
+    "nu"
+   ],
+   "last_filing_axes": [],
+   "last_filing_in_frame": null,
+   "frames": {
+    "CY2026Q4I": null,
+    "CY2026Q3I": null,
+    "CY2026Q2I": null,
+    "CY2026Q1I": {
+     "val": 126019994,
+     "end": "2026-04-24",
+     "accn": "0001611547-26-000039"
+    }
+   },
+   "Sa": {
+    "val": 126019994,
+    "end": "2026-04-24",
+    "accn": "0001611547-26-000039",
+    "quarter": "CY2026Q1I"
+   },
+   "Sb": {
+    "val": 126259755.0,
+    "end": "20261031",
+    "adsh": "0001611547-26-000070"
+   },
+   "Sa_fresh": false,
+   "Sb_fresh": true
+  }
+ ]
+}

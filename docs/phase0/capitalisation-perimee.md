@@ -114,7 +114,11 @@ quatorzième, `PASG`, dépose encore (10-Q du 10/11), cours du 24/11.
   plupart, des déposants à plusieurs entités (la mère et sa filiale ou son
   partenariat d'exploitation sur un même dépôt) : hypothèse NON mesurée, le
   cadre `frames` de la SEC n'accepte que les faits sans dimension, et ces
-  pages de garde datent leurs actions par entité. `CTNT` est le cas où le
+  pages de garde datent leurs actions par entité. **Mesuré en D111-0
+  (`capitalisation-actions-entites.md` §3) : l'hypothèse n'explique pas
+  tout** — 15 de ces dépôts n'ont que des faits sans dimension ; la SEC n'a
+  versé ni dans ses cadres ni dans `companyfacts` leurs 10-Q de juillet et
+  d'octobre, et tous ont un co-déclarant. `CTNT` est le cas où le
   périmé est faux d'un facteur : 1 700 $ servis (cours 1,41 $ × 36 M
   d'actions de mars × un facteur de regroupement postérieur).
 

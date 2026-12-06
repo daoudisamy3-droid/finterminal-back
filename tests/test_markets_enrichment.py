@@ -288,6 +288,68 @@ def test_weekend_quote_day_turns_at_17h_new_york_on_sunday():
     assert weekend_quote_day({**_EURJPY_SATURDAY}) == date(2026, 12, 5)
 
 
+# D115 — cas figé le dimanche 2026-12-06 à 12:50 UTC
+# (`docs/phase0/devises-apres-cloture.json`) : cotation officielle de
+# `EURUSD=X` datée du vendredi 04/12 à 22:29:10 UTC, 17:29 à New York, après
+# la clôture hebdomadaire.
+
+_EURUSD_CLOSES = [
+    ("2026-12-02", 1.0840108394622803),
+    ("2026-12-03", 1.0821340084075928),
+    ("2026-12-04", 1.0830715894699097),
+]
+_EURUSD_FRIDAY_AFTER_CLOSE = {
+    "price": 1.083,
+    "previous_close": 1.0821,
+    "time": 1796423350,
+    "timezone": "Europe/London",
+    "instrument_type": "CURRENCY",
+}
+
+
+def test_friday_quote_after_the_weekly_close_is_discarded_like_saturday():
+    quote = {
+        **_EURUSD_FRIDAY_AFTER_CLOSE,
+        # T' : barre commencée le vendredi à 21:00 UTC (16:00 à New York).
+        "last_traded": {"price": 1.0830715894699097, "time": 1796418000},
+    }
+    out = build_enriched_quote("EURUSD=X", _EURUSD_CLOSES, "USD", quote)
+    assert out["price"] == 1.0830715894699097
+    assert out["price_date"] == "2026-12-04"
+    assert out["price_time"] == "2026-12-04T21:00:00Z"
+    assert out["sparkline_30d"] == [1.0840108394622803, 1.0821340084075928, 1.0830715894699097]
+    assert out["change"] is None
+    assert out["previous_close"] is None
+    assert out["change_unavailable_reason"] == "weekend_quote_discarded"
+    assert out["discarded_quote"] == {
+        "price_date": "2026-12-04",
+        "price": 1.083,
+        "replaced_by": "last_hourly_bar_before_weekly_close",
+    }
+
+
+def test_weekend_quote_day_turns_at_17h_new_york_on_friday_for_currencies_only():
+    friday = {**_EURUSD_FRIDAY_AFTER_CLOSE}
+    # 21:59:59 UTC = 16:59:59 à New York : avant la clôture, rien n'est écarté.
+    assert weekend_quote_day({**friday, "time": 1796421599}) is None
+    # 22:00:00 UTC = 17:00 à New York : clôture hebdomadaire.
+    assert weekend_quote_day({**friday, "time": 1796421600}) == date(2026, 12, 4)
+    # Seul le change a été mesuré (D115-0) : un autre instrument garde son vendredi.
+    assert weekend_quote_day({**friday, "instrument_type": "FUTURE"}) is None
+    assert weekend_quote_day({**friday, "instrument_type": None}) is None
+    # Un jeudi soir après 17:00 à New York : marché ouvert, rien n'est écarté.
+    assert weekend_quote_day({**friday, "time": 1796336950}) is None
+
+
+def test_last_bar_before_weekly_close_reads_friday_from_a_friday_evening():
+    utc = timezone.utc
+    bars = [
+        (datetime(2026, 12, 4, 21, tzinfo=utc), 1.0830715894699097),
+        (datetime(2026, 12, 4, 22, tzinfo=utc), 1.0829542875289917),  # après 17:00
+    ]
+    assert last_bar_before_weekly_close(bars, date(2026, 12, 4)) == bars[0]
+
+
 def test_last_bar_before_weekly_close_reads_friday_from_a_sunday():
     utc = timezone.utc
     bars = [

@@ -1531,7 +1531,8 @@ class YFinanceService:
                 basis = "fx_daily_bar_near_open"
         # D103 : une requête de plus, seulement quand la cotation est datée d'un
         # samedi (5 paires sur 32 symboles le 2026-12-05) ou d'un dimanche avant
-        # la réouverture (D112 : 1 sur 10 le 2026-12-06) ; aucune pour une
+        # la réouverture (D112 : 1 sur 10 le 2026-12-06), ou d'un vendredi
+        # après la clôture pour le change (D115 : 2 sur 10) ; aucune pour une
         # paire dont l'année d'heures est déjà lue.
         weekend_day = markets_enrichment.weekend_quote_day(quote)
         if weekend_day is not None:

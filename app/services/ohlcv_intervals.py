@@ -605,6 +605,19 @@ def _sessions_by_bucket(
     return buckets
 
 
+def _candle_factor(sessions: Sequence[Mapping[str, Any]], adjusted: bool) -> float | None:
+    """Ce qui porte les prix COTÉS des séances à ceux de leur bougie.
+
+    D124-0 (`docs/phase0/bougies-feries-dividende.md`) : la bougie ajustée de Yahoo
+    porte le facteur de sa DERNIÈRE séance, 1 452 seaux à dividende sur 1 452.
+    `None` si cette séance n'a pas de clôture ajustée.
+    """
+    if not adjusted:
+        return 1.0
+    close, adj = (_finite(sessions[-1].get(k)) for k in ("Close", "Adj Close"))
+    return adj / close if close and adj else None
+
+
 def zero_price_fields(row: Mapping[str, Any]) -> list[str]:
     """Les prix servis à 0 par la source : une absence, jamais une cotation.
 
@@ -619,6 +632,8 @@ def correct_zero_prices(
     rows: Sequence[Mapping[str, Any]],
     daily: Sequence[Mapping[str, Any]],
     interval: str,
+    *,
+    adjusted: bool = False,
 ) -> list[dict[str, Any]]:
     """Bougies `1wk` / `1mo` dont un prix à 0 est repris des séances, ou `null`.
 
@@ -628,6 +643,8 @@ def correct_zero_prices(
     ceux de la bougie sur 1 472 bougies saines sur 1 478, hors dividende et
     division. Tout autre cas rend `null`. Le champ touché est nommé dans
     `corrected_fields`, sur la seule bougie concernée.
+
+    `daily` est en prix COTÉS ; `adjusted` dit si les bougies sont ajustées.
     """
     buckets = _sessions_by_bucket(daily, interval)
     out: list[dict[str, Any]] = []
@@ -639,7 +656,8 @@ def correct_zero_prices(
             continue
         day = _row_day(row)
         sessions = buckets.get(bucket_start(day, interval), []) if day else []
-        usable = bool(sessions) and not any(
+        factor = _candle_factor(sessions, adjusted) if sessions else None
+        usable = factor is not None and not any(
             zero_price_fields(s) or _finite(s.get("Dividends")) or _finite(s.get(_SPLITS))
             for s in sessions
         )
@@ -647,7 +665,7 @@ def correct_zero_prices(
             record[key] = None
             if usable and key in ("High", "Low"):
                 pick = max if key == "High" else min
-                record[key] = pick(float(s[key]) for s in sessions)
+                record[key] = pick(float(s[key]) for s in sessions) * factor
         record["corrected_fields"] = {
             key: "unavailable" if record[key] is None else "daily_sessions" for key in zeros
         }
@@ -679,6 +697,8 @@ def correct_holiday_opens(
     rows: Sequence[Mapping[str, Any]],
     daily: Sequence[Mapping[str, Any]],
     interval: str,
+    *,
+    adjusted: bool = False,
 ) -> list[dict[str, Any]]:
     """Bougies `1wk` / `1mo` ouvertes à la veille parce que le seau commence férié.
 
@@ -690,8 +710,11 @@ def correct_holiday_opens(
     d'avant, et différent de l'ouverture de la première séance. Sont fictifs
     `Open`, et l'extrême qui sort des séances EN VALANT cette ouverture. Ils sont
     repris des séances si leur volume fait celui de la bougie ; sinon une séance
-    manque au quotidien et ils sortent `null`. Seau à dividende ou division : non
-    mesuré, servi tel quel.
+    manque au quotidien et ils sortent `null`.
+
+    `daily` est en prix COTÉS, et `adjusted` dit si les bougies sont ajustées : dans
+    un seau à dividende, la veille ajustée n'a pas le facteur de la bougie (D124).
+    Seau à division : aucun cas mesuré, servi tel quel.
     """
     buckets = _sessions_by_bucket(daily, interval)
     starts = sorted(buckets)
@@ -706,19 +729,23 @@ def correct_holiday_opens(
         if start not in previous:
             continue
         sessions = buckets[start]
+        factor = _candle_factor(sessions, adjusted)
         # Un mois peut commencer un samedi ou un dimanche : ce n'est pas un férié.
         first_weekday = start + timedelta(days=(0, 0, 0, 0, 0, 2, 1)[start.weekday()])
         if (
-            _row_day(sessions[0]) <= first_weekday
-            or _apart(row.get("Open"), previous[start].get("Close"), _SAME_PRICE)
-            or any(_finite(r.get(k)) for r in (row, *sessions) for k in ("Dividends", _SPLITS))
+            factor is None
+            or _row_day(sessions[0]) <= first_weekday
+            or _apart(
+                row.get("Open"), (_finite(previous[start].get("Close")) or 0.0) * factor, _SAME_PRICE
+            )
+            or any(_finite(r.get(_SPLITS)) for r in (row, *sessions))
             or not all(_finite(s.get(k)) for s in sessions for k in ("Open", "High", "Low"))
         ):
             continue
         real = {
-            "Open": float(sessions[0]["Open"]),
-            "High": max(float(s["High"]) for s in sessions),
-            "Low": min(float(s["Low"]) for s in sessions),
+            "Open": float(sessions[0]["Open"]) * factor,
+            "High": max(float(s["High"]) for s in sessions) * factor,
+            "Low": min(float(s["Low"]) for s in sessions) * factor,
         }
         fictitious = [
             key for key, value in real.items()

@@ -65,6 +65,8 @@ class _Ticker:
             raise self._daily_error
         frame = pd.DataFrame(_rows(self._symbol, interval))
         frame["Date"] = pd.to_datetime(frame["Date"])
+        if not auto_adjust:  # aucun dividende dans ces séries : facteur 1
+            frame["Adj Close"] = frame["Close"]
         return frame.set_index("Date")
 
 
@@ -94,7 +96,7 @@ def test_the_zero_low_of_the_kospi_is_the_low_of_its_sessions(monkeypatch, inter
     assert len(rows) == len(source)
     first = date.fromisoformat(source[0]["Date"][:10])
     assert calls == [
-        ("1y", interval, True), ((first - timedelta(days=31)).isoformat(), "1d", True),
+        ("1y", interval, True), ((first - timedelta(days=31)).isoformat(), "1d", False),
     ]
 
 
@@ -120,6 +122,13 @@ def test_a_bucket_with_a_dividend_or_a_split_is_not_recomputed(event):
     [row] = correct_zero_prices([_candle(Low=0.0)], [_candle(**event)], "1wk")
     assert row["Low"] is None
     assert row["corrected_fields"] == {"Low": "unavailable"}
+
+
+def test_the_low_is_lent_at_the_factor_of_the_candle():
+    """D124 : les séances sont lues en prix cotés, la bougie est ajustée."""
+    session = {**_candle(), "Adj Close": 5.5}
+    [row] = correct_zero_prices([_candle(Low=0.0)], [session], "1wk", adjusted=True)
+    assert row["Low"] == 4.5
 
 
 def test_an_impossible_session_lends_nothing():

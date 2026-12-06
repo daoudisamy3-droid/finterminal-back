@@ -83,8 +83,9 @@ corrige en plus est la première bougie mensuelle, que la sonde écartait.
 
 - **un seau à dividende ou division n'est pas jugé** : la bougie et la veille n'y
   portent pas le même facteur. 22 bougies à férié initial dans B, 25 dans C ; sur
-  huit d'entre elles l'ouverture est aussi un extrême, la signature du défaut
-  (ligne D124 de la file) ;
+  huit d'entre elles l'ouverture est aussi un extrême, la signature du défaut.
+  **Levé pour le dividende par D124** (`bougies-feries-dividende.md`) ; la division
+  reste non jugée ;
 - une semaine **sans aucune séance** (Nouvel An lunaire, sept bougies dans B) reste
   servie plate au cours de la veille, volume 0 ;
 - sur un titre ou un indice sans volume, l'égalité des volumes ne prouve rien ;

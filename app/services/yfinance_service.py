@@ -647,7 +647,9 @@ class YFinanceService:
             mesuré, 0,1 à 0,5 s de plus sur un à dix ans, 1,3 s sur toute la
             profondeur, une fois par entrée de cache. Si cet appel échoue, un prix
             à 0 sort `null`, nommé ; l'ouverture reste servie, rien ne prouvant
-            alors qu'elle est fictive.
+            alors qu'elle est fictive. Elles sont lues en prix COTÉS même pour une
+            série ajustée : D124, dans un seau à dividende la veille ajustée ne se
+            compare pas à la bougie.
             """
             records = _df_to_records(df)
             if interval not in BUCKET_RULES:
@@ -657,15 +659,14 @@ class YFinanceService:
                     ticker.history(
                         start=sessions_window_start(records),
                         interval="1d",
-                        auto_adjust=auto_adjust,
+                        auto_adjust=False,
                     )
                 )
             except Exception as e:  # noqa: BLE001 — cf. docstring
                 logger.warning("yfinance %s : séances illisibles (%s)", symbol, e)
                 daily = []
-            return correct_holiday_opens(
-                correct_zero_prices(records, daily, interval), daily, interval
-            )
+            records = correct_zero_prices(records, daily, interval, adjusted=auto_adjust)
+            return correct_holiday_opens(records, daily, interval, adjusted=auto_adjust)
 
         def _fetch() -> list[dict[str, Any]]:
             ticker = yf.Ticker(symbol, session=self.session)

@@ -1625,9 +1625,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         MÊME BLOC QUAND LA SEMAINE OU LE MOIS COMMENCE PAR UN FÉRIÉ : hors des
         États-Unis, la source y ouvre la bougie à la clôture de la veille, et en
         fait parfois le plus bas ou le plus haut. Ces champs sont repris des
-        séances, ou `null` s'il manque une séance au quotidien. NON corrigé :
-        un seau qui porte un dividende ou une division.
-        Mesures : docs/phase0/bougies-feries.md.
+        séances, ou `null` s'il manque une séance au quotidien, dividende dans
+        le seau compris. NON corrigé : un seau qui porte une division.
+        Mesures : docs/phase0/bougies-feries.md et
+        docs/phase0/bougies-feries-dividende.md.
 
         TROIS RÉSERVES MESURÉES, et aucune n'est un détail :
 

@@ -8,8 +8,11 @@ Séries réelles gelées par `scripts/measure_bougies_aberrantes.py` (2026-12-06
 from __future__ import annotations
 
 import asyncio
+import json
+from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 
 from app.services.ohlcv_intervals import correct_holiday_opens, sessions_window_start
@@ -108,7 +111,6 @@ def test_a_different_volume_gives_null_never_a_guess():
     "daily",
     [
         pytest.param((FRIDAY, _row("2026-05-04", 100, 110, 100, 108)), id="seance-le-lundi"),
-        pytest.param((FRIDAY, {**TUESDAY, "Dividends": 1.0}), id="dividende"),
         pytest.param((FRIDAY, {**TUESDAY, "Stock Splits": 2.0}), id="division"),
         pytest.param((FRIDAY, {**TUESDAY, "Low": 0.0}), id="seance-a-zero"),
         pytest.param((FRIDAY, {**TUESDAY, "Open": None}), id="seance-sans-ouverture"),
@@ -120,6 +122,78 @@ def test_a_different_volume_gives_null_never_a_guess():
 )
 def test_what_is_not_the_measured_case_is_served_as_is(daily):
     assert _corrected(daily=daily) == CANDLE
+
+
+# D124 — le même seau avec un dividende de 2 détaché le mardi. Cours cotés ci-dessus ;
+# un second dividende, plus tard, met la bougie et sa dernière séance au facteur 0,5.
+# La veille, d'avant le détachement, porte 0,5 x 0,98.
+EX_FRIDAY = {**FRIDAY, "Adj Close": 49.0}
+EX_TUESDAY = {**TUESDAY, "Dividends": 2.0, "Adj Close": 54.0}
+EX_CANDLE = {
+    **CANDLE, "Open": 50.0, "High": 55.0, "Low": 50.0, "Close": 54.0, "Dividends": 2.0,
+}
+
+
+def _ex(candle=EX_CANDLE, daily=(EX_FRIDAY, EX_TUESDAY), adjusted=True):
+    return correct_holiday_opens([BEFORE, candle], daily, "1wk", adjusted=adjusted)[1]
+
+
+def test_a_dividend_week_is_repaired_at_the_factor_of_the_candle():
+    row = _ex()
+    assert (row["Open"], row["High"], row["Low"], row["Close"]) == (52.5, 55.0, 51.5, 54.0)
+    assert row["corrected_fields"] == {"Open": "daily_sessions", "Low": "daily_sessions"}
+
+
+def test_a_dividend_week_in_quoted_prices_takes_no_factor():
+    row = _ex({**CANDLE, "Dividends": 2.0}, adjusted=False)
+    assert (row["Open"], row["Low"]) == (105.0, 103.0)
+
+
+def test_a_dividend_week_with_another_volume_gives_null():
+    row = _ex({**EX_CANDLE, "Volume": 12})
+    assert (row["Open"], row["High"], row["Low"]) == (None, 55.0, None)
+
+
+@pytest.mark.parametrize("missing", [None, float("nan"), 0.0])
+def test_without_an_adjusted_close_nothing_is_judged(missing):
+    assert _ex(daily=(EX_FRIDAY, {**EX_TUESDAY, "Adj Close": missing})) == EX_CANDLE
+
+
+def test_every_frozen_dividend_case_is_repaired():
+    """Les deux gels de D124-0, rejoués par la fonction servie, bougie ajustée."""
+    root = Path(__file__).resolve().parents[1] / "docs/phase0"
+    corrected = lent = 0
+    for name in ("bougies-feries-dividende.json", "bougies-feries-dividende-e.json"):
+        frozen = json.loads((root / name).read_text(encoding="utf-8"))["symbols"]
+        for bucket in (b for buckets in frozen.values() for b in buckets):
+            o, h, low, c, adj, volume = bucket["candle"]
+            so, sh, sl, sc, sadj, total = bucket["sessions"]
+            close, close_adj = bucket["veille"]
+            if not all((o, h, low, c, adj, so, sh, sl, sc, sadj, close, close_adj)):
+                continue
+            factor = adj / c
+            candle = _row(bucket["date"], o * factor, h * factor, low * factor, adj, volume)
+            # Veille : n'importe quel jour du seau d'avant.
+            day = bucket["date"][:8] + "01" if bucket["interval"] == "1mo" else bucket["date"]
+            before = (pd.Timestamp(day) - pd.Timedelta(days=3)).date().isoformat()
+            daily = [
+                {**_row(before, close, close, close, close), "Adj Close": close_adj},
+                {**_row(bucket["first_session"], so, sh, sl, sc, total), "Adj Close": sadj,
+                 "Dividends": 1.0, "Stock Splits": float(bucket["split"])},
+            ]
+            [row] = correct_holiday_opens([candle], daily, bucket["interval"], adjusted=True)
+            fields = row.get("corrected_fields", {})
+            if not fields:
+                assert row == candle
+                continue
+            assert bucket["gap"] and not bucket["split"]
+            corrected += 1
+            if fields["Open"] == "daily_sessions":
+                lent += 1
+                assert row["Open"] == pytest.approx(so * factor, rel=2e-5)
+                assert row["High"] == pytest.approx(sh * factor, rel=1.1e-4)
+                assert row["Low"] == pytest.approx(sl * factor, rel=1.1e-4)
+    assert (corrected, lent) == (90 + 19, 89 + 19)
 
 
 def test_an_open_away_from_the_previous_close_is_served_as_is():
@@ -159,4 +233,6 @@ def test_the_tool_says_it():
     from app.mcp_server import build_server
 
     tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
-    assert "docs/phase0/bougies-feries.md" in tools["ticker_ohlcv"].description
+    description = tools["ticker_ohlcv"].description
+    assert "docs/phase0/bougies-feries.md" in description
+    assert "docs/phase0/bougies-feries-dividende.md" in description

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 04:05 UTC — pilote local (Opus) : D108 prête (`#899`), F86 et D109 ajoutées
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 03:19. `#898` (F85 livré) verte, `clean`, laissée au pilote ; aucun ticket `arbitrage`. Dernière livrée F85 (front) : ligne back, D108.
+- **D108-0** (`docs/phase0/capitalisation-symbole.md`) : vérité = page de garde SEC de 621 émetteurs à plusieurs symboles. Premier symbole chez la SEC : action pour 517/520 et les six témoins ; plus court : 499/520, aucun.
+- **Deux critères échoués tels qu'écrits** : C0 (83,7 % < 85 %, 84 manquants = étrangers et fonds) et C5 (95,1 / 92,7 % < 97 %, doubles catégories `UA`/`UAA`). Amendements poussés avant chaque relecture ; C6 sur quatre trimestres jamais lus : 234/234.
+- **D108-1** : `listed_first_tickers` ; fichier SEC illisible = `primary_ticker_undetermined`, `null`. 7 tests rouges puis verts, 539 voisins verts.
+- **Effet en production** : au prochain passage `market` ; vérifier au MCP `screener` `sic=6311` (`PRU`, `CRBG`).
+- **Suite** : F86 (libellé du statut neuf, après fusion de `#899`), puis D109 (CHS, filiales d'Entergy : aucun titre coté n'est une action).
+
 ## 2026-12-06 03:25 UTC — pilote local (Sonnet) : F85 notée livrée (PR back #898)
 
 - `front#234` (F85) était fusionnée à 03:11 : j'ai ouvert la PR back `#898` qui passe F85 à `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`, `format_etat_chantiers --check` vert). CI en cours à la fin du réveil.

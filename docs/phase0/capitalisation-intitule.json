@@ -1,0 +1,1117 @@
+{
+  "read_at": "2026-12-06T04:53:51Z",
+  "population": {
+    "symbols_listed": 7102,
+    "cik_listed": 6009,
+    "chosen": 6009,
+    "cik_undetermined": 0,
+    "P": 4621,
+    "established": 4493,
+    "truth_common": 4478,
+    "truth_other": 15,
+    "truth_other_single_symbol": 13,
+    "no_cover_title": 35,
+    "cover_title_unranked": 93,
+    "nasdaq_flagged": 13,
+    "nasdaq_flagged_outside_truth": []
+  },
+  "criteria": {
+    "C0": {
+      "value": 0.9723,
+      "threshold": 0.85,
+      "pass": true
+    },
+    "C1": {
+      "value": 0.0009,
+      "threshold": 0.005,
+      "pass": true
+    },
+    "C2": {
+      "value": 0.6,
+      "threshold": 0.9,
+      "witnesses": {
+        "CHSCL": true,
+        "ENO": true
+      },
+      "pass": false
+    },
+    "T_cost": {
+      "bytes": 793349554,
+      "read_seconds": 11.2,
+      "pass": true
+    }
+  },
+  "retained": "T",
+  "truth_other": [
+    {
+      "symbol": "AMRN",
+      "cik": 897448,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares (ADS(s)), each ADS representing the right to receive twenty (20) Ordinary Shares of Amarin Corporation plc"
+      ],
+      "nasdaq_name": "Amarin Corporation plc - American Depositary Shares"
+    },
+    {
+      "symbol": "ATHS",
+      "cik": 1527469,
+      "siblings": 1,
+      "cover_titles": [
+        "7.250% Fixed-Rate Reset Junior Subordinated Debentures due 2064"
+      ],
+      "nasdaq_name": "Athene Holding Ltd. 7.250% Fixed-Rate Reset Junior Subordinated Debentures due 2064"
+    },
+    {
+      "symbol": "BHAIU",
+      "cik": 2142627,
+      "siblings": 1,
+      "cover_titles": [
+        "Units, each consisting of one Class A ordinary share, par value $0.0001 per share, and one right to acquire one-fourth of one Class A ordinary share"
+      ],
+      "nasdaq_name": "BHAV Acquisition Corp II - Units"
+    },
+    {
+      "symbol": "BYFC",
+      "cik": 1001171,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A Common Stock, par value $0.01 per share (including attached preferred stock purchase rights)"
+      ],
+      "nasdaq_name": "Broadway Financial Corporation - Class A Common Stock"
+    },
+    {
+      "symbol": "CHSCL",
+      "cik": 823277,
+      "siblings": 5,
+      "cover_titles": [
+        "Class B Cumulative Redeemable Preferred Stock, Series 4"
+      ],
+      "nasdaq_name": "CHS Inc - Class B Cumulative Redeemable Preferred Stock, Series 4"
+    },
+    {
+      "symbol": "EAI",
+      "cik": 7323,
+      "siblings": 1,
+      "cover_titles": [
+        "Mortgage Bonds, 4.875% Series due September 2066"
+      ],
+      "nasdaq_name": "Entergy Arkansas, LLC First Mortgage Bonds, 4.875% Series Due September 1, 2066"
+    },
+    {
+      "symbol": "ELC",
+      "cik": 1348952,
+      "siblings": 1,
+      "cover_titles": [
+        "Mortgage Bonds, 4.875% Series due September 2066"
+      ],
+      "nasdaq_name": "Entergy Louisiana, Inc. Collateral Trust Mortgage Bonds, 4.875 % Series due September 1, 2066"
+    },
+    {
+      "symbol": "EMP",
+      "cik": 66901,
+      "siblings": 1,
+      "cover_titles": [
+        "Mortgage Bonds, 4.90% Series due October 2066"
+      ],
+      "nasdaq_name": "Entergy Mississippi, LLC First Mortgage Bonds, 4.90% Series Due October 1, 2066"
+    },
+    {
+      "symbol": "ENO",
+      "cik": 71508,
+      "siblings": 2,
+      "cover_titles": [
+        "Mortgage Bonds, 5.50% Series due April2066"
+      ],
+      "nasdaq_name": "Entergy New Orleans, LLC First Mortgage Bonds, 5.50% Series due April 1, 2066"
+    },
+    {
+      "symbol": "FRT",
+      "cik": 34903,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Shares of Beneficial Interest $.01 par value per share, with associated Common Share Purchase Rights"
+      ],
+      "nasdaq_name": "Federal Realty Investment Trust Common Stock"
+    },
+    {
+      "symbol": "GPJA",
+      "cik": 41091,
+      "siblings": 1,
+      "cover_titles": [
+        "Series 2017A 5.00% Junior Subordinated Notes due 2077"
+      ],
+      "nasdaq_name": "Georgia Power Company Series 2017A 5.00% Junior Subordinated Notes due October 1, 2077"
+    },
+    {
+      "symbol": "NNDM",
+      "cik": 1643303,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares",
+        "Rights to Purchase American Depositary Shares"
+      ],
+      "nasdaq_name": "Nano Dimension Ltd. - American Depositary Shares"
+    },
+    {
+      "symbol": "NRUC",
+      "cik": 70502,
+      "siblings": 1,
+      "cover_titles": [
+        "5.50% Subordinated Notes, due 2064"
+      ],
+      "nasdaq_name": "National Rural Utilities Cooperative Finance Corporation 5.500% Subordinated Notes due 2064 (Subordinated Deferrable Interest Notes)"
+    },
+    {
+      "symbol": "RGS",
+      "cik": 716643,
+      "siblings": 1,
+      "cover_titles": [
+        "Rights to Purchase Series A Junior Participating Preferred Stock, $0.05 par value"
+      ],
+      "nasdaq_name": "Regis Corporation - Common Stock"
+    },
+    {
+      "symbol": "TPTS",
+      "cik": 1674356,
+      "siblings": 1,
+      "cover_titles": [
+        "7.00% Secured Notes due 2029"
+      ],
+      "nasdaq_name": "Terra Property Trust, Inc. 7.00% Senior Secured Notes due 2029"
+    }
+  ],
+  "C1_wrongly_flagged": [
+    {
+      "symbol": "BKD",
+      "cik": 1332349,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Stock, $0.01 Par Value Per Share"
+      ],
+      "nasdaq_name": "Brookdale Senior Living Inc. Common Stock"
+    },
+    {
+      "symbol": "GBAB",
+      "cik": 1495825,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Shares of Beneficial Interest, $0.01 par value"
+      ],
+      "nasdaq_name": "Guggenheim Taxable Municipal Bond & Investment Grade Debt Trust Common Shares of Beneficial Interest"
+    },
+    {
+      "symbol": "OBAI",
+      "cik": 1756064,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Stock, par value $0.0001 per share"
+      ],
+      "nasdaq_name": "Our Bond, Inc. - Common Stock"
+    },
+    {
+      "symbol": "SNDA",
+      "cik": 1043000,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Stock, par value $0.01 per share"
+      ],
+      "nasdaq_name": "Sonida Senior Living, Inc. Common Stock"
+    }
+  ],
+  "C2_missed": [
+    {
+      "symbol": "AMRN",
+      "cik": 897448,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares (ADS(s)), each ADS representing the right to receive twenty (20) Ordinary Shares of Amarin Corporation plc"
+      ],
+      "nasdaq_name": "Amarin Corporation plc - American Depositary Shares"
+    },
+    {
+      "symbol": "BHAIU",
+      "cik": 2142627,
+      "siblings": 1,
+      "cover_titles": [
+        "Units, each consisting of one Class A ordinary share, par value $0.0001 per share, and one right to acquire one-fourth of one Class A ordinary share"
+      ],
+      "nasdaq_name": "BHAV Acquisition Corp II - Units"
+    },
+    {
+      "symbol": "BYFC",
+      "cik": 1001171,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A Common Stock, par value $0.01 per share (including attached preferred stock purchase rights)"
+      ],
+      "nasdaq_name": "Broadway Financial Corporation - Class A Common Stock"
+    },
+    {
+      "symbol": "FRT",
+      "cik": 34903,
+      "siblings": 1,
+      "cover_titles": [
+        "Common Shares of Beneficial Interest $.01 par value per share, with associated Common Share Purchase Rights"
+      ],
+      "nasdaq_name": "Federal Realty Investment Trust Common Stock"
+    },
+    {
+      "symbol": "NNDM",
+      "cik": 1643303,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares",
+        "Rights to Purchase American Depositary Shares"
+      ],
+      "nasdaq_name": "Nano Dimension Ltd. - American Depositary Shares"
+    },
+    {
+      "symbol": "RGS",
+      "cik": 716643,
+      "siblings": 1,
+      "cover_titles": [
+        "Rights to Purchase Series A Junior Participating Preferred Stock, $0.05 par value"
+      ],
+      "nasdaq_name": "Regis Corporation - Common Stock"
+    }
+  ],
+  "unranked_titles": [
+    {
+      "symbol": "AAAU",
+      "cik": 1708646,
+      "siblings": 1,
+      "cover_titles": [
+        "Goldman Sachs Physical Gold ETF"
+      ],
+      "nasdaq_name": "Goldman Sachs Physical Gold ETF Shares"
+    },
+    {
+      "symbol": "AGQ",
+      "cik": 1415311,
+      "siblings": 16,
+      "cover_titles": [
+        "ProShares Ultra Silver"
+      ],
+      "nasdaq_name": "ProShares Ultra Silver"
+    },
+    {
+      "symbol": "ARQT",
+      "cik": 1787306,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock,parvalue$0.0001pershare"
+      ],
+      "nasdaq_name": "Arcutis Biotherapeutics, Inc. - Common stock"
+    },
+    {
+      "symbol": "ATHE",
+      "cik": 1131343,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares, each representing 12Ordinary Shares"
+      ],
+      "nasdaq_name": "Alterity Therapeutics Limited - American Depositary Shares"
+    },
+    {
+      "symbol": "AVBP",
+      "cik": 1868279,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock, $0.0001 par value per share"
+      ],
+      "nasdaq_name": "ArriVent BioPharma, Inc. - Common Stock"
+    },
+    {
+      "symbol": "BAM",
+      "cik": 1937926,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A Limited Voting Shares"
+      ],
+      "nasdaq_name": "Brookfield Asset Management Inc Class A Limited Voting Shares"
+    },
+    {
+      "symbol": "BAR",
+      "cik": 1690437,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "GraniteShares Gold Trust Shares of Beneficial Interest"
+    },
+    {
+      "symbol": "BAVA",
+      "cik": 2086017,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Avalanche ETF Shares"
+      ],
+      "nasdaq_name": "Common Shares of Beneficial Interest of Bitwise Avalanche ETF"
+    },
+    {
+      "symbol": "BDRY",
+      "cik": 1610940,
+      "siblings": 2,
+      "cover_titles": [
+        "Shares of Breakwave Dry Bulk Shipping ETF"
+      ],
+      "nasdaq_name": "Breakwave Dry Bulk Shipping ETF"
+    },
+    {
+      "symbol": "BG",
+      "cik": 1996862,
+      "siblings": 1,
+      "cover_titles": [
+        "Registered Shares, $0.01 par value per share"
+      ],
+      "nasdaq_name": "Bunge Limited Common Shares"
+    },
+    {
+      "symbol": "BHYP",
+      "cik": 2088139,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Hyperliquid ETF Shares"
+      ],
+      "nasdaq_name": "Common Shares of Beneficial Interest of Bitwise Hyperliquid ETF"
+    },
+    {
+      "symbol": "BITA",
+      "cik": 2089969,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Bitcoin Premium Income ETF"
+    },
+    {
+      "symbol": "BITB",
+      "cik": 1763415,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Bitcoin ETF Shares"
+      ],
+      "nasdaq_name": "Bitwise Bitcoin ETF"
+    },
+    {
+      "symbol": "BITW",
+      "cik": 1723788,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise 10 Crypto Index ETF Shares"
+      ],
+      "nasdaq_name": "Common Shares of Beneficial Interest"
+    },
+    {
+      "symbol": "BNO",
+      "cik": 1472494,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States Brent Oil Fund, LP"
+      ],
+      "nasdaq_name": "United States Brent Oil Fund, LP ETV"
+    },
+    {
+      "symbol": "BSOL",
+      "cik": 2045872,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Solana Staking ETF Shares"
+      ],
+      "nasdaq_name": "Bitwise Solana Staking ETF"
+    },
+    {
+      "symbol": "BTC",
+      "cik": 2015034,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Bitcoin Mini Trust ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Bitcoin Mini Trust (BTC)"
+    },
+    {
+      "symbol": "CHE",
+      "cik": 19584,
+      "siblings": 1,
+      "cover_titles": [
+        "Capital Stock $1 Par Value"
+      ],
+      "nasdaq_name": "Chemed Corp"
+    },
+    {
+      "symbol": "CHRS",
+      "cik": 1512762,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock,$0.0001parvaluepershare"
+      ],
+      "nasdaq_name": "Coherus Oncology, Inc. - Common Stock"
+    },
+    {
+      "symbol": "CLNK",
+      "cik": 2082889,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Chainlink ETF Shares"
+      ],
+      "nasdaq_name": "Common Shares of Beneficial Interest of Bitwise Chainlink ETF"
+    },
+    {
+      "symbol": "CPB",
+      "cik": 16732,
+      "siblings": 1,
+      "cover_titles": [
+        "Capital Stock, par value $.0375"
+      ],
+      "nasdaq_name": "The Campbell's Company - Common Stock"
+    },
+    {
+      "symbol": "CTWO",
+      "cik": 1958928,
+      "siblings": 1,
+      "cover_titles": [
+        "COtwo Advisors Physical European Carbon Allowance Trust"
+      ],
+      "nasdaq_name": "Common units"
+    },
+    {
+      "symbol": "DGXX",
+      "cik": 1854368,
+      "siblings": 1,
+      "cover_titles": [
+        "Subordinate Voting Shares"
+      ],
+      "nasdaq_name": "Digi Power X Inc. - Common Subordinate Voting Shares"
+    },
+    {
+      "symbol": "EROK",
+      "cik": 2104882,
+      "siblings": 1,
+      "cover_titles": [
+        "ClassA shares representing limited liability company interests"
+      ],
+      "nasdaq_name": "EagleRock Land, LLC Class A shares representing limited liability company interests"
+    },
+    {
+      "symbol": "ESBA",
+      "cik": 1553079,
+      "siblings": 3,
+      "cover_titles": [
+        "Series ES operating partnership units"
+      ],
+      "nasdaq_name": "Empire State Realty OP, L.P. Series ES Operating Partnership Units Representing Limited Partnership Interests"
+    },
+    {
+      "symbol": "ETH",
+      "cik": 2020455,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Ethereum Staking Mini ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Ethereum Staking Mini ETF Shares"
+    },
+    {
+      "symbol": "ETHA",
+      "cik": 2000638,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Ethereum Trust ETF"
+    },
+    {
+      "symbol": "ETHB",
+      "cik": 2099103,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Staked Ethereum Trust ETF"
+    },
+    {
+      "symbol": "ETHE",
+      "cik": 1725210,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Ethereum Staking ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Ethereum Staking ETF Shares"
+    },
+    {
+      "symbol": "ETHV",
+      "cik": 1860788,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "VanEck Ethereum ETF"
+    },
+    {
+      "symbol": "ETHW",
+      "cik": 2013744,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise Ethereum ETF Shares"
+      ],
+      "nasdaq_name": "Bitwise Ethereum ETF"
+    },
+    {
+      "symbol": "EZBC",
+      "cik": 1992870,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of Franklin Bitcoin ETF"
+      ],
+      "nasdaq_name": "Franklin Templeton Digital Holdings Trust Shares of Franklin Bitcoin ETF"
+    },
+    {
+      "symbol": "EZET",
+      "cik": 2011535,
+      "siblings": 1,
+      "cover_titles": [
+        "Franklin Ethereum ETF Shares"
+      ],
+      "nasdaq_name": "Franklin Ethereum ETF"
+    },
+    {
+      "symbol": "EZPZ",
+      "cik": 2033807,
+      "siblings": 1,
+      "cover_titles": [
+        "Franklin Crypto Index ETF Shares"
+      ],
+      "nasdaq_name": "Franklin Crypto Index ETF"
+    },
+    {
+      "symbol": "FBTC",
+      "cik": 1852317,
+      "siblings": 1,
+      "cover_titles": [
+        "Fidelity Wise Origin Bitcoin Fund Shares"
+      ],
+      "nasdaq_name": "Fidelity Wise Origin Bitcoin Fund"
+    },
+    {
+      "symbol": "FETH",
+      "cik": 2000046,
+      "siblings": 1,
+      "cover_titles": [
+        "Fidelity Ethereum Fund Shares"
+      ],
+      "nasdaq_name": "Fidelity Ethereum Fund"
+    },
+    {
+      "symbol": "FGDL",
+      "cik": 1858258,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of Franklin Responsibly Sourced Gold ETF"
+      ],
+      "nasdaq_name": "Franklin Responsibly Sourced Gold ETF"
+    },
+    {
+      "symbol": "FOCL",
+      "cik": 1041934,
+      "siblings": 1,
+      "cover_titles": [
+        "American Depositary Shares"
+      ],
+      "nasdaq_name": "EDAP TMS S.A. - American Depositary Shares, each representing One Ordinary Share"
+    },
+    {
+      "symbol": "FSOL",
+      "cik": 2063380,
+      "siblings": 1,
+      "cover_titles": [
+        "Fidelity Solana Fund Shares"
+      ],
+      "nasdaq_name": "Fidelity Solana Fund"
+    },
+    {
+      "symbol": "GAVA",
+      "cik": 2035053,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Avalanche Staking ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Avalanche Staking ETF"
+    },
+    {
+      "symbol": "GBTC",
+      "cik": 1588489,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Bitcoin Trust ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Bitcoin Trust (BTC)"
+    },
+    {
+      "symbol": "GDOG",
+      "cik": 2055510,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Dogecoin Trust ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Dogecoin Trust ETF"
+    },
+    {
+      "symbol": "GLD",
+      "cik": 1222333,
+      "siblings": 1,
+      "cover_titles": [
+        "SPDRGold Shares"
+      ],
+      "nasdaq_name": "SPDR Gold Shares"
+    },
+    {
+      "symbol": "GLDM",
+      "cik": 1618181,
+      "siblings": 1,
+      "cover_titles": [
+        "SPDRGold MiniShares"
+      ],
+      "nasdaq_name": "SPDR Gold MiniShares Trust"
+    },
+    {
+      "symbol": "GLNK",
+      "cik": 1852025,
+      "siblings": 1,
+      "cover_titles": [
+        "Grayscale Chainlink Trust ETF Shares"
+      ],
+      "nasdaq_name": "Grayscale Chainlink Trust ETF"
+    },
+    {
+      "symbol": "GLTR",
+      "cik": 1483386,
+      "siblings": 1,
+      "cover_titles": [
+        "abrdn Physical Precious Metals Basket Shares ETF"
+      ],
+      "nasdaq_name": "abrdn Physical Precious Metals Basket Shares ETF"
+    },
+    {
+      "symbol": "GRMN",
+      "cik": 1121788,
+      "siblings": 1,
+      "cover_titles": [
+        "Registered Shares, $0.10 Per Share Par Value"
+      ],
+      "nasdaq_name": "Garmin Ltd. Common Stock (Switzerland)"
+    },
+    {
+      "symbol": "GSG",
+      "cik": 1332174,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares GSCI Commodity-Indexed Trust Fund"
+    },
+    {
+      "symbol": "HODL",
+      "cik": 1838028,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "VanEck Bitcoin Trust"
+    },
+    {
+      "symbol": "IAU",
+      "cik": 1278680,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Gold Trust Shares"
+    },
+    {
+      "symbol": "IAUM",
+      "cik": 1759124,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Gold Trust Micro Shares"
+    },
+    {
+      "symbol": "IBIT",
+      "cik": 1980994,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Bitcoin Trust ETF"
+    },
+    {
+      "symbol": "IBM",
+      "cik": 51143,
+      "siblings": 1,
+      "cover_titles": [
+        "Capital stock, par value $.20 per share"
+      ],
+      "nasdaq_name": "International Business Machines Corporation Common Stock"
+    },
+    {
+      "symbol": "IDCC",
+      "cik": 1405495,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock,parvalue$0.01 pershare"
+      ],
+      "nasdaq_name": "InterDigital, Inc. - Common Stock"
+    },
+    {
+      "symbol": "KMT",
+      "cik": 55242,
+      "siblings": 1,
+      "cover_titles": [
+        "Capital Stock, par value $1.25 per share"
+      ],
+      "nasdaq_name": "Kennametal Inc. Common Stock"
+    },
+    {
+      "symbol": "LILA",
+      "cik": 1712184,
+      "siblings": 3,
+      "cover_titles": [
+        "Class A Shares, par value $0.01 per share"
+      ],
+      "nasdaq_name": "Liberty Latin America Ltd. - Class A Common Stock"
+    },
+    {
+      "symbol": "LOGI",
+      "cik": 1032975,
+      "siblings": 1,
+      "cover_titles": [
+        "Registered Shares"
+      ],
+      "nasdaq_name": "Logitech International S.A. - Registered Shares"
+    },
+    {
+      "symbol": "LRE",
+      "cik": 1888980,
+      "siblings": 1,
+      "cover_titles": [
+        "American depositary shares"
+      ],
+      "nasdaq_name": "Lead Real Estate Co., Ltd - American Depositary Shares"
+    },
+    {
+      "symbol": "NEN",
+      "cik": 746514,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A"
+      ],
+      "nasdaq_name": "New England Realty Associates Limited Partnership Class A Depositary Receipts Evidencing Units of Limited Partnership"
+    },
+    {
+      "symbol": "NRR",
+      "cik": 2067111,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise NEAR ETF Shares"
+      ],
+      "nasdaq_name": "Common Shares of Beneficial Interest of Bitwise NEAR ETF"
+    },
+    {
+      "symbol": "OUNZ",
+      "cik": 1546652,
+      "siblings": 1,
+      "cover_titles": [
+        "VanEck Merk Gold Shares"
+      ],
+      "nasdaq_name": "VanEck Merk Gold ETF"
+    },
+    {
+      "symbol": "OXSQ",
+      "cik": 1259429,
+      "siblings": 3,
+      "cover_titles": [
+        "Commonstock,parvalue$0.01pershare"
+      ],
+      "nasdaq_name": "Oxford Square Capital Corp. - Closed End Fund"
+    },
+    {
+      "symbol": "OZ",
+      "cik": 1807046,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A units"
+      ],
+      "nasdaq_name": "Belpointe PREP, LLC Class A Units"
+    },
+    {
+      "symbol": "PAGP",
+      "cik": 1581990,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A Shares"
+      ],
+      "nasdaq_name": "Plains GP Holdings, L.P. - Class A Shares representing limited partner interests"
+    },
+    {
+      "symbol": "PALL",
+      "cik": 1459862,
+      "siblings": 1,
+      "cover_titles": [
+        "abrdn Physical Palladium Shares ETF"
+      ],
+      "nasdaq_name": "abrdn Physical Palladium Shares ETF"
+    },
+    {
+      "symbol": "PLTM",
+      "cik": 1690842,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "GraniteShares Platinum Shares ETF"
+    },
+    {
+      "symbol": "PPLT",
+      "cik": 1460235,
+      "siblings": 1,
+      "cover_titles": [
+        "abrdn Physical Platinum Shares ETF"
+      ],
+      "nasdaq_name": "abrdn Physical Platinum Shares ETF"
+    },
+    {
+      "symbol": "PRAX",
+      "cik": 1689548,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock,$0.0001par valuepershare"
+      ],
+      "nasdaq_name": "Praxis Precision Medicines, Inc. - Common Stock"
+    },
+    {
+      "symbol": "RIG",
+      "cik": 1451505,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares, $0.10 par value"
+      ],
+      "nasdaq_name": "Transocean Ltd (Switzerland) Common Stock"
+    },
+    {
+      "symbol": "ROG",
+      "cik": 84748,
+      "siblings": 1,
+      "cover_titles": [
+        "Capital Stock,"
+      ],
+      "nasdaq_name": "Rogers Corporation Common Stock"
+    },
+    {
+      "symbol": "SAR",
+      "cik": 1377936,
+      "siblings": 6,
+      "cover_titles": [
+        "CommonStock,parvalue$0.001pershare"
+      ],
+      "nasdaq_name": "Saratoga Investment Corp New"
+    },
+    {
+      "symbol": "SGOL",
+      "cik": 1450923,
+      "siblings": 1,
+      "cover_titles": [
+        "abrdn Physical Gold Shares ETF"
+      ],
+      "nasdaq_name": "abrdn Physical Gold Shares ETF"
+    },
+    {
+      "symbol": "SHOP",
+      "cik": 1594805,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A Subordinate Voting Shares"
+      ],
+      "nasdaq_name": "Shopify Inc. - Class A Subordinate Voting Shares"
+    },
+    {
+      "symbol": "SIVR",
+      "cik": 1450922,
+      "siblings": 1,
+      "cover_titles": [
+        "abrdn Physical Silver Shares ETF"
+      ],
+      "nasdaq_name": "abrdn Physical Silver Shares ETF"
+    },
+    {
+      "symbol": "SLV",
+      "cik": 1330568,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "iShares Silver Trust"
+    },
+    {
+      "symbol": "SOEZ",
+      "cik": 2057388,
+      "siblings": 1,
+      "cover_titles": [
+        "Franklin Solana ETF Shares"
+      ],
+      "nasdaq_name": "Franklin Solana ETF"
+    },
+    {
+      "symbol": "SUGP",
+      "cik": 1969863,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A ordinaryshares,parvalue"
+      ],
+      "nasdaq_name": "SU Group Holdings Limited - Class A Ordinary Shares"
+    },
+    {
+      "symbol": "TKNZ",
+      "cik": 2089855,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "T. Rowe Price Active Crypto ETF"
+    },
+    {
+      "symbol": "UAL",
+      "cik": 100517,
+      "siblings": 1,
+      "cover_titles": [
+        "CommonStock,$0.01parvalue"
+      ],
+      "nasdaq_name": "United Airlines Holdings, Inc. - Common Stock"
+    },
+    {
+      "symbol": "UGA",
+      "cik": 1396878,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States Gasoline Fund, LP"
+      ],
+      "nasdaq_name": "United States Gasoline Fund LP"
+    },
+    {
+      "symbol": "UNG",
+      "cik": 1376227,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States Natural Gas Fund, LP"
+      ],
+      "nasdaq_name": "United States Natural Gas Fund LP"
+    },
+    {
+      "symbol": "UNL",
+      "cik": 1405513,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States 12 Month Natural Gas Fund, LP"
+      ],
+      "nasdaq_name": "United States 12 Month Natural Gas Fund"
+    },
+    {
+      "symbol": "USCI",
+      "cik": 1479247,
+      "siblings": 2,
+      "cover_titles": [
+        "Shares of United States Commodity Index Fund"
+      ],
+      "nasdaq_name": "United States Commodity Index Fund ETV"
+    },
+    {
+      "symbol": "USL",
+      "cik": 1405528,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States 12 Month Oil Fund, LP"
+      ],
+      "nasdaq_name": "United States 12 Month Oil"
+    },
+    {
+      "symbol": "USO",
+      "cik": 1327068,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares of United States Oil Fund, LP"
+      ],
+      "nasdaq_name": "United States Oil Fund"
+    },
+    {
+      "symbol": "UVIX",
+      "cik": 1793497,
+      "siblings": 2,
+      "cover_titles": [
+        "2x Long VIX Futures ETF"
+      ],
+      "nasdaq_name": "2x Long VIX Futures ETF"
+    },
+    {
+      "symbol": "VAVX",
+      "cik": 2060717,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "VanEck Avalanche ETF"
+    },
+    {
+      "symbol": "VBNB",
+      "cik": 2066824,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "VanEck BNB ETF"
+    },
+    {
+      "symbol": "VSOL",
+      "cik": 2028541,
+      "siblings": 1,
+      "cover_titles": [
+        "Shares"
+      ],
+      "nasdaq_name": "VanEck Solana ETF"
+    },
+    {
+      "symbol": "WBI",
+      "cik": 2064947,
+      "siblings": 1,
+      "cover_titles": [
+        "Class A shares representing limited liability company interests"
+      ],
+      "nasdaq_name": "WaterBridge Infrastructure LLC Class A Shares Representing Limited Liability Company Interests"
+    },
+    {
+      "symbol": "XRP",
+      "cik": 2039525,
+      "siblings": 1,
+      "cover_titles": [
+        "Bitwise XRP ETF Shares"
+      ],
+      "nasdaq_name": "Bitwise XRP ETF"
+    },
+    {
+      "symbol": "XRPZ",
+      "cik": 2059438,
+      "siblings": 1,
+      "cover_titles": [
+        "Franklin XRP ETF Shares"
+      ],
+      "nasdaq_name": "Franklin XRP ETF"
+    },
+    {
+      "symbol": "ZCSH",
+      "cik": 1720265,
+      "siblings": 1,
+      "cover_titles": [
+        "The Zcash ETF Shares"
+      ],
+      "nasdaq_name": "The Zcash ETF Shares"
+    }
+  ]
+}

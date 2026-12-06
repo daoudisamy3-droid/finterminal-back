@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 07:30 UTC — pilote local (Sonnet) : F86 passe LIVRÉ dans la file (`#901`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:20. Aucune PR back ouverte, aucun ticket `arbitrage`. Lignes `PRÊT` : F86 (déjà livrée côté front) et D110.
+- **Fait** : `front#235` et `front#236` sont fusionnées ; `#901` ne change que `chantiers.md` et `etat-chantiers.json` (F86 `LIVRÉ`, 428/454). Aucun code.
+- **Suite** : D110 (une ligne back : l'obligation d'un émetteur qui ne dépose plus garde une capitalisation), à prendre après fusion de `#901`.
+
 ## 2026-12-06 06:55 UTC — pilote local (Sonnet) : F86 corrigée (`front#236`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 05:16. Aucune PR back ouverte, aucun ticket `arbitrage`. Lignes `PRÊT` : F86 et D110.

@@ -32,7 +32,8 @@ from app.services import gdpnow as g
 logger = logging.getLogger(__name__)
 
 # Version des objets cachés. Entre dans la clé, avec celle de la forme servie.
-ATLANTAFED_CACHE_VERSION = "v1"
+# v2 (D125) : une évolution lue sur un seul bloc reste six heures en cache.
+ATLANTAFED_CACHE_VERSION = "v2"
 
 
 class AtlantaFedClient:

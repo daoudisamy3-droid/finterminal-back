@@ -30,6 +30,27 @@ Décision attendue : C1, C2 et C3 passent → lire tous les blocs, triés par da
 un en-tête inattendu rend le classeur `None` (panne nommée, jamais une lecture
 partielle).
 
-## Résultat
+## Résultat — mesuré le 2026-12-06 vers 23:58 UTC, `gdpnow-blocs.json`
 
-_Rempli par la sonde, voir plus bas._
+Classeur du 01/12 16:13 GMT, 10 999 804 octets (empreinte dans le JSON).
+
+| | |
+|---|---|
+| blocs | **2** : colonnes A-C, 12 lignes (2026-10-29 → 2026-11-25) ; D-F, 2 lignes (2026-11-27, 2026-12-01) |
+| C1 — en-têtes | **passe** : `Date / Major Releases / GDP*` deux fois, rien d'autre |
+| C2 — archives | **inapplicable** : `TrackingArchives` ne porte que les trimestres CLOS (dernier : fin 2026-09-30, 38 estimations). Le critère était mal choisi ; il ne juge rien ici |
+| C2b — onglet `Table`, **ajouté après lecture** | **passe** : ses 13 estimations du trimestre (« Initial GDPNow » à la première ligne vide) sont toutes dans l'union, même date, même valeur à 1e-9 ; la 14ᵉ de l'union, le 2026-11-02 (3,7383), est la ligne « Maximum forecast » que `Table` sort de la liste |
+| C3 — FRED | **passe** : dernière estimation de l'union 2026-12-01, 3,1036 = valeur FRED |
+
+C2b est posé après avoir vu le classeur : il vaut recoupement, pas critère
+aveugle. Il ne sert pas à choisir une règle — la lecture par blocs était déjà la
+décision attendue — mais à vérifier qu'elle ne fabrique ni ne perd une ligne.
+
+**Décision** : lire chaque bloc `Date / Major Releases / GDP*` de
+`CurrentQtrEvolution`, trier par date ; une cellule d'en-tête hors de ce motif
+rend le classeur `None` (panne nommée). `Table` n'est pas pris comme source :
+il retire le maximum de sa liste, ce qui ferait perdre une estimation.
+
+Ce que la lecture à un bloc perdait : le 2026-11-27 (1,8853, le minimum du
+trimestre) et le 2026-12-01 (3,1036, la valeur FRED), d'où
+`workbook_estimate_date: null`.

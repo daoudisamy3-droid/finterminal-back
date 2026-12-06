@@ -67,6 +67,28 @@ def _number(value: Any) -> float | None:
     return float(value)
 
 
+#: En-tête d'un bloc de `SHEET_EVOLUTION` ; l'onglet en aligne plusieurs (D125-0).
+EVOLUTION_BLOCK = ("Date", "Major Releases", "GDP*")
+
+
+def evolution_blocks(header: list[Any]) -> list[int] | None:
+    """Colonnes de début des blocs ; `None` si une cellule d'en-tête sort du motif.
+
+    Une cellule inattendue rend tout le classeur illisible plutôt qu'une
+    lecture partielle : c'est la forme qui aurait changé, pas une ligne.
+    """
+    starts, i = [], 0
+    while i < len(header):
+        if header[i] is None:
+            i += 1
+            continue
+        if tuple(header[i : i + 3]) != EVOLUTION_BLOCK:
+            return None
+        starts.append(i)
+        i += 3
+    return starts
+
+
 def parse_workbook(body: bytes) -> dict[str, Any] | None:
     """Les trois onglets du classeur, transcrits ; `None` si l'un manque.
 
@@ -93,12 +115,22 @@ def parse_workbook(body: bytes) -> dict[str, Any] | None:
                 {"quarter_end": _iso(row[0]), "model": model, "advance": advance, "release": _iso(row[3])}
             )
 
+        # Plein à 12 lignes, le premier bloc continue en colonnes D-F (D125-0,
+        # classeur du 01/12/2026 : le 27/11 et le 01/12, valeur FRED, y étaient).
+        rows = list(wb[SHEET_EVOLUTION].iter_rows(values_only=True))
+        starts = evolution_blocks(list(rows[0]) if rows else [])
+        if not starts:
+            return None
         evolution: list[dict[str, Any]] = []
-        for row in list(wb[SHEET_EVOLUTION].iter_rows(values_only=True))[1:]:
-            value = _number(row[2])
-            if isinstance(row[0], datetime) and value is not None:
-                releases = row[1] if isinstance(row[1], str) else None
-                evolution.append({"date": _iso(row[0]), "releases": releases, "gdp": value})
+        for s in starts:
+            for row in rows[1:]:
+                if len(row) < s + 3:
+                    continue
+                value = _number(row[s + 2])
+                if isinstance(row[s], datetime) and value is not None:
+                    releases = row[s + 1] if isinstance(row[s + 1], str) else None
+                    evolution.append({"date": _iso(row[s]), "releases": releases, "gdp": value})
+        evolution.sort(key=lambda e: e["date"])
 
         rows = list(wb[SHEET_ARCHIVES].iter_rows(values_only=True))
         head = list(rows[0]) if rows else []

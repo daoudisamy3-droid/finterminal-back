@@ -1,0 +1,2654 @@
+{
+ "read_at": "2026-12-06T03:32:48Z",
+ "population": {
+  "cik_listed": 6009,
+  "cik_several": 621
+ },
+ "C0": {
+  "etablie": 520,
+  "sur": 621,
+  "part": 0.8374,
+  "passe": false
+ },
+ "C0_prime": {
+  "etablie": 520,
+  "sur": 537,
+  "part": 0.9683,
+  "passe": true
+ },
+ "regles": {
+  "R1": {
+   "dans_A": 499,
+   "sur": 520,
+   "part": 0.9596,
+   "sans_choix": 0,
+   "temoins": {
+    "PRU": false,
+    "CRBG": false,
+    "HTGC": false,
+    "KMPR": false,
+    "DCOM": false,
+    "AOMR": false
+   },
+   "C1": false,
+   "hors_A": [
+    {
+     "cik": 846617,
+     "choix": "DCBG",
+     "A": [
+      "DCOM"
+     ],
+     "titres": {
+      "DCBG": [
+       "9.000% Subordinated Notes, $25.00 Par Value"
+      ],
+      "DCOM": [
+       "Common Stock, $0.01 Par Value",
+       "Preferred Stock, Series A, $0.01 Par Value"
+      ]
+     }
+    },
+    {
+     "cik": 860748,
+     "choix": "KMPB",
+     "A": [
+      "KMPR"
+     ],
+     "titres": {
+      "KMPB": [
+       "5.875% Fixed-Rate Reset Junior Subordinated Debentures due 2062"
+      ],
+      "KMPR": [
+       "Common Stock, par value $0.10 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1137774,
+     "choix": "PFH",
+     "A": [
+      "PRU"
+     ],
+     "titres": {
+      "PFH": [
+       "4.125% Junior Subordinated Notes"
+      ],
+      "PRH": [
+       "5.950% Junior Subordinated Notes"
+      ],
+      "PRS": [
+       "5.625% Junior Subordinated Notes"
+      ],
+      "PRU": [
+       "Common Stock, Par Value $.01"
+      ]
+     }
+    },
+    {
+     "cik": 1166691,
+     "choix": "CCZ",
+     "A": [
+      "CMCSA"
+     ],
+     "titres": {
+      "CCZ": [
+       "2.0% Exchangeable Subordinated Debentures due 2029"
+      ],
+      "CMCSA": [
+       "Class A Common Stock, $0.01 par value"
+      ]
+     }
+    },
+    {
+     "cik": 1280784,
+     "choix": "HCXY",
+     "A": [
+      "HTGC"
+     ],
+     "titres": {
+      "HCXY": [
+       "6.25% Notes due 2033"
+      ],
+      "HTGC": [
+       "Common Stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1377936,
+     "choix": "SAJ",
+     "A": [
+      "SAR"
+     ],
+     "titres": {
+      "SAJ": [
+       "8.00% Notes due 2027"
+      ],
+      "SAR": [
+       "Common Stock, par value $0.001 per share"
+      ],
+      "SAV": [
+       "7.50% Notes due 2031"
+      ],
+      "SAX": [
+       "8.00% Notes due 2031"
+      ],
+      "SAY": [
+       "8.125% Notes due 2027"
+      ],
+      "SAZ": [
+       "8.50% Notes due 2028"
+      ]
+     }
+    },
+    {
+     "cik": 1488813,
+     "choix": "CUBB",
+     "A": [
+      "CUBI"
+     ],
+     "titres": {
+      "CUBB": [
+       "5.375% Subordinated Notes due 2034"
+      ],
+      "CUBI": [
+       "Voting Common Stock, par value $1.00 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1504619,
+     "choix": "PFLA",
+     "A": [
+      "PFLT"
+     ],
+     "titres": {
+      "PFLA": [
+       "7.375% Notes due 2031"
+      ],
+      "PFLT": [
+       "Common Stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1514281,
+     "choix": "MITN",
+     "A": [
+      "MITT"
+     ],
+     "titres": {
+      "MITN": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "MITP": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "MITT": [
+       "Common Stock, $0.01 par value per share",
+       "8.25% Series A Cumulative Redeemable Preferred Stock",
+       "8.00% Series B Cumulative Redeemable Preferred Stock",
+       "8.000% Series C Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1517767,
+     "choix": "CCID",
+     "A": [
+      "CCIF"
+     ],
+     "titres": {
+      "CCID": [
+       "Preferred Shares"
+      ],
+      "CCIF": [
+       "Common Shares"
+      ]
+     }
+    },
+    {
+     "cik": 1534254,
+     "choix": "CICB",
+     "A": [
+      "CION"
+     ],
+     "titres": {
+      "CICB": [
+       "7.50% Notes due 2029"
+      ],
+      "CICC": [
+       "7.50% Notes due 2031"
+      ],
+      "CION": [
+       "Common stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1617640,
+     "choix": "Z",
+     "A": [
+      "ZG"
+     ],
+     "titres": {
+      "Z": [
+       "Class C Capital Stock, par value $0.0001 per share"
+      ],
+      "ZG": [
+       "Class A Common Stock, par value $0.0001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1652044,
+     "choix": "GOOG",
+     "A": [
+      "GOOGL"
+     ],
+     "titres": {
+      "GOOG": [
+       "Class C Capital Stock, $0.001 par value"
+      ],
+      "GOOGL": [
+       "Class A Common Stock, $0.001 par value"
+      ],
+      "GOOGM": [
+       "Depositary Shares, each representing a 1/20th interest in a share of 6.25% of Series A Mandatory Convertible Preferred Stock, par value $0.001 per"
+      ],
+      "GOOGN": [
+       "Depositary Shares, each representing a 1/20th interest in a share of 6.25% of Series B Mandatory Convertible Preferred Stock, par value $0.001 per"
+      ]
+     }
+    },
+    {
+     "cik": 1766478,
+     "choix": "AOMD",
+     "A": [
+      "AOMR"
+     ],
+     "titres": {
+      "AOMD": [
+       "9.750% Senior Notes due 2030"
+      ],
+      "AOMN": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "AOMR": [
+       "Common stock, $0.01 par value"
+      ]
+     }
+    },
+    {
+     "cik": 1787297,
+     "choix": "PASG",
+     "A": [
+      "RMTX"
+     ],
+     "titres": {
+      "PASG": null,
+      "RMTX": [
+       "Common Stock, $0.0001 par value per share"
+      ]
+     }
+    },
+    {
+     "cik": 1805526,
+     "choix": "CHAD",
+     "A": [
+      "DFDV"
+     ],
+     "titres": {
+      "CHAD": [
+       "Variable Rate Series C Perpetual Preferred Stock, par value $0.00001 per share"
+      ],
+      "DFDV": [
+       "Common Stock, par value $0.00001 per share"
+      ],
+      "DFDVW": [
+       "Warrants, each warrant exercisable for one share of Common Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1829311,
+     "choix": "BMNP",
+     "A": [
+      "BMNR"
+     ],
+     "titres": {
+      "BMNP": [
+       "9.50% Series A Perpetual Preferred Stock, par value $0.0001"
+      ],
+      "BMNR": [
+       "Common Stock, par value $0.0001"
+      ]
+     }
+    },
+    {
+     "cik": 1889539,
+     "choix": "CRBD",
+     "A": [
+      "CRBG"
+     ],
+     "titres": {
+      "CRBD": [
+       "6.375% Junior Subordinated Notes"
+      ],
+      "CRBG": [
+       "Common Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1930147,
+     "choix": "SPMA",
+     "A": [
+      "SPMC"
+     ],
+     "titres": {
+      "SPMA": [
+       "8.00% Series A Preferred Stock due 2029"
+      ],
+      "SPMC": [
+       "Common Stock, par value $0.001 per share"
+      ],
+      "SPME": [
+       "7.875% Series B Preferred Stock due 2030"
+      ]
+     }
+    },
+    {
+     "cik": 2088805,
+     "choix": "ELRY",
+     "A": [
+      "IPXG"
+     ],
+     "titres": {
+      "ELRY": null,
+      "ELRYW": null,
+      "IPXG": [
+       "Class A Ordinary Shares, par value $0.0001 per share"
+      ],
+      "IPXGU": [
+       "Units, each consisting of one Class A Ordinary Share and one-third of one Redeemable Warrant"
+      ],
+      "IPXGW": [
+       "Redeemable Warrants, each whole Warrant exercisable for one Class A Ordinary Share at an exercise price of $11.50 per share"
+      ]
+     }
+    },
+    {
+     "cik": 2152623,
+     "choix": "JSM",
+     "A": [
+      "NAVI"
+     ],
+     "titres": {
+      "JSM": null,
+      "NAVI": [
+       "Common stock, par value $.01 per share"
+      ]
+     }
+    }
+   ],
+   "ecarts_a_R1_sans_verite": 0
+  },
+  "R4": {
+   "dans_A": 517,
+   "sur": 520,
+   "part": 0.9942,
+   "sans_choix": 0,
+   "temoins": {
+    "PRU": true,
+    "CRBG": true,
+    "HTGC": true,
+    "KMPR": true,
+    "DCOM": true,
+    "AOMR": true
+   },
+   "C1": true,
+   "hors_A": [
+    {
+     "cik": 1478454,
+     "choix": "OBMT",
+     "A": [
+      "EBMT"
+     ],
+     "titres": {
+      "EBMT": [
+       "Common Stock, par value $0.01 per share"
+      ],
+      "OBMT": null
+     }
+    },
+    {
+     "cik": 1621672,
+     "choix": "SUPA",
+     "A": [
+      "SLE"
+     ],
+     "titres": {
+      "SLE": [
+       "Common Stock"
+      ],
+      "SUPA": null
+     }
+    },
+    {
+     "cik": 2088805,
+     "choix": "ELRY",
+     "A": [
+      "IPXG"
+     ],
+     "titres": {
+      "ELRY": null,
+      "ELRYW": null,
+      "IPXG": [
+       "Class A Ordinary Shares, par value $0.0001 per share"
+      ],
+      "IPXGU": [
+       "Units, each consisting of one Class A Ordinary Share and one-third of one Redeemable Warrant"
+      ],
+      "IPXGW": [
+       "Redeemable Warrants, each whole Warrant exercisable for one Class A Ordinary Share at an exercise price of $11.50 per share"
+      ]
+     }
+    }
+   ],
+   "ecarts_a_R1_sans_verite": 9
+  },
+  "R6": {
+   "dans_A": 518,
+   "sur": 520,
+   "part": 0.9962,
+   "sans_choix": 0,
+   "temoins": {
+    "PRU": true,
+    "CRBG": true,
+    "HTGC": true,
+    "KMPR": true,
+    "DCOM": true,
+    "AOMR": true
+   },
+   "C1": true,
+   "hors_A": [
+    {
+     "cik": 1478454,
+     "choix": "OBMT",
+     "A": [
+      "EBMT"
+     ],
+     "titres": {
+      "EBMT": [
+       "Common Stock, par value $0.01 per share"
+      ],
+      "OBMT": null
+     }
+    },
+    {
+     "cik": 1657853,
+     "choix": "HTZWW",
+     "A": [
+      "HTZ"
+     ],
+     "titres": {
+      "HTZ": [
+       "Common Stock"
+      ],
+      "HTZWW": [
+       "Warrants to purchase Common Stock"
+      ]
+     }
+    }
+   ],
+   "ecarts_a_R1_sans_verite": 6
+  },
+  "R7": {
+   "dans_A": 499,
+   "sur": 520,
+   "part": 0.9596,
+   "sans_choix": 0,
+   "temoins": {
+    "PRU": false,
+    "CRBG": false,
+    "HTGC": false,
+    "KMPR": false,
+    "DCOM": false,
+    "AOMR": false
+   },
+   "C1": false,
+   "hors_A": [
+    {
+     "cik": 846617,
+     "choix": "DCBG",
+     "A": [
+      "DCOM"
+     ],
+     "titres": {
+      "DCBG": [
+       "9.000% Subordinated Notes, $25.00 Par Value"
+      ],
+      "DCOM": [
+       "Common Stock, $0.01 Par Value",
+       "Preferred Stock, Series A, $0.01 Par Value"
+      ]
+     }
+    },
+    {
+     "cik": 860748,
+     "choix": "KMPB",
+     "A": [
+      "KMPR"
+     ],
+     "titres": {
+      "KMPB": [
+       "5.875% Fixed-Rate Reset Junior Subordinated Debentures due 2062"
+      ],
+      "KMPR": [
+       "Common Stock, par value $0.10 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1137774,
+     "choix": "PFH",
+     "A": [
+      "PRU"
+     ],
+     "titres": {
+      "PFH": [
+       "4.125% Junior Subordinated Notes"
+      ],
+      "PRH": [
+       "5.950% Junior Subordinated Notes"
+      ],
+      "PRS": [
+       "5.625% Junior Subordinated Notes"
+      ],
+      "PRU": [
+       "Common Stock, Par Value $.01"
+      ]
+     }
+    },
+    {
+     "cik": 1166691,
+     "choix": "CCZ",
+     "A": [
+      "CMCSA"
+     ],
+     "titres": {
+      "CCZ": [
+       "2.0% Exchangeable Subordinated Debentures due 2029"
+      ],
+      "CMCSA": [
+       "Class A Common Stock, $0.01 par value"
+      ]
+     }
+    },
+    {
+     "cik": 1280784,
+     "choix": "HCXY",
+     "A": [
+      "HTGC"
+     ],
+     "titres": {
+      "HCXY": [
+       "6.25% Notes due 2033"
+      ],
+      "HTGC": [
+       "Common Stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1377936,
+     "choix": "SAJ",
+     "A": [
+      "SAR"
+     ],
+     "titres": {
+      "SAJ": [
+       "8.00% Notes due 2027"
+      ],
+      "SAR": [
+       "Common Stock, par value $0.001 per share"
+      ],
+      "SAV": [
+       "7.50% Notes due 2031"
+      ],
+      "SAX": [
+       "8.00% Notes due 2031"
+      ],
+      "SAY": [
+       "8.125% Notes due 2027"
+      ],
+      "SAZ": [
+       "8.50% Notes due 2028"
+      ]
+     }
+    },
+    {
+     "cik": 1488813,
+     "choix": "CUBB",
+     "A": [
+      "CUBI"
+     ],
+     "titres": {
+      "CUBB": [
+       "5.375% Subordinated Notes due 2034"
+      ],
+      "CUBI": [
+       "Voting Common Stock, par value $1.00 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1504619,
+     "choix": "PFLA",
+     "A": [
+      "PFLT"
+     ],
+     "titres": {
+      "PFLA": [
+       "7.375% Notes due 2031"
+      ],
+      "PFLT": [
+       "Common Stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1514281,
+     "choix": "MITN",
+     "A": [
+      "MITT"
+     ],
+     "titres": {
+      "MITN": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "MITP": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "MITT": [
+       "Common Stock, $0.01 par value per share",
+       "8.25% Series A Cumulative Redeemable Preferred Stock",
+       "8.00% Series B Cumulative Redeemable Preferred Stock",
+       "8.000% Series C Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1517767,
+     "choix": "CCID",
+     "A": [
+      "CCIF"
+     ],
+     "titres": {
+      "CCID": [
+       "Preferred Shares"
+      ],
+      "CCIF": [
+       "Common Shares"
+      ]
+     }
+    },
+    {
+     "cik": 1534254,
+     "choix": "CICB",
+     "A": [
+      "CION"
+     ],
+     "titres": {
+      "CICB": [
+       "7.50% Notes due 2029"
+      ],
+      "CICC": [
+       "7.50% Notes due 2031"
+      ],
+      "CION": [
+       "Common stock, par value $0.001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1617640,
+     "choix": "Z",
+     "A": [
+      "ZG"
+     ],
+     "titres": {
+      "Z": [
+       "Class C Capital Stock, par value $0.0001 per share"
+      ],
+      "ZG": [
+       "Class A Common Stock, par value $0.0001 per share"
+      ]
+     }
+    },
+    {
+     "cik": 1652044,
+     "choix": "GOOG",
+     "A": [
+      "GOOGL"
+     ],
+     "titres": {
+      "GOOG": [
+       "Class C Capital Stock, $0.001 par value"
+      ],
+      "GOOGL": [
+       "Class A Common Stock, $0.001 par value"
+      ],
+      "GOOGM": [
+       "Depositary Shares, each representing a 1/20th interest in a share of 6.25% of Series A Mandatory Convertible Preferred Stock, par value $0.001 per"
+      ],
+      "GOOGN": [
+       "Depositary Shares, each representing a 1/20th interest in a share of 6.25% of Series B Mandatory Convertible Preferred Stock, par value $0.001 per"
+      ]
+     }
+    },
+    {
+     "cik": 1766478,
+     "choix": "AOMD",
+     "A": [
+      "AOMR"
+     ],
+     "titres": {
+      "AOMD": [
+       "9.750% Senior Notes due 2030"
+      ],
+      "AOMN": [
+       "9.500% Senior Notes due 2029"
+      ],
+      "AOMR": [
+       "Common stock, $0.01 par value"
+      ]
+     }
+    },
+    {
+     "cik": 1787297,
+     "choix": "PASG",
+     "A": [
+      "RMTX"
+     ],
+     "titres": {
+      "PASG": null,
+      "RMTX": [
+       "Common Stock, $0.0001 par value per share"
+      ]
+     }
+    },
+    {
+     "cik": 1805526,
+     "choix": "CHAD",
+     "A": [
+      "DFDV"
+     ],
+     "titres": {
+      "CHAD": [
+       "Variable Rate Series C Perpetual Preferred Stock, par value $0.00001 per share"
+      ],
+      "DFDV": [
+       "Common Stock, par value $0.00001 per share"
+      ],
+      "DFDVW": [
+       "Warrants, each warrant exercisable for one share of Common Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1829311,
+     "choix": "BMNP",
+     "A": [
+      "BMNR"
+     ],
+     "titres": {
+      "BMNP": [
+       "9.50% Series A Perpetual Preferred Stock, par value $0.0001"
+      ],
+      "BMNR": [
+       "Common Stock, par value $0.0001"
+      ]
+     }
+    },
+    {
+     "cik": 1889539,
+     "choix": "CRBD",
+     "A": [
+      "CRBG"
+     ],
+     "titres": {
+      "CRBD": [
+       "6.375% Junior Subordinated Notes"
+      ],
+      "CRBG": [
+       "Common Stock"
+      ]
+     }
+    },
+    {
+     "cik": 1930147,
+     "choix": "SPMA",
+     "A": [
+      "SPMC"
+     ],
+     "titres": {
+      "SPMA": [
+       "8.00% Series A Preferred Stock due 2029"
+      ],
+      "SPMC": [
+       "Common Stock, par value $0.001 per share"
+      ],
+      "SPME": [
+       "7.875% Series B Preferred Stock due 2030"
+      ]
+     }
+    },
+    {
+     "cik": 2088805,
+     "choix": "ELRY",
+     "A": [
+      "IPXG"
+     ],
+     "titres": {
+      "ELRY": null,
+      "ELRYW": null,
+      "IPXG": [
+       "Class A Ordinary Shares, par value $0.0001 per share"
+      ],
+      "IPXGU": [
+       "Units, each consisting of one Class A Ordinary Share and one-third of one Redeemable Warrant"
+      ],
+      "IPXGW": [
+       "Redeemable Warrants, each whole Warrant exercisable for one Class A Ordinary Share at an exercise price of $11.50 per share"
+      ]
+     }
+    },
+    {
+     "cik": 2152623,
+     "choix": "JSM",
+     "A": [
+      "NAVI"
+     ],
+     "titres": {
+      "JSM": null,
+      "NAVI": [
+       "Common stock, par value $.01 per share"
+      ]
+     }
+    }
+   ],
+   "ecarts_a_R1_sans_verite": 0
+  },
+  "R8": {
+   "dans_A": 517,
+   "sur": 520,
+   "part": 0.9942,
+   "sans_choix": 0,
+   "temoins": {
+    "PRU": true,
+    "CRBG": true,
+    "HTGC": true,
+    "KMPR": true,
+    "DCOM": true,
+    "AOMR": true
+   },
+   "C1": true,
+   "hors_A": [
+    {
+     "cik": 1478454,
+     "choix": "OBMT",
+     "A": [
+      "EBMT"
+     ],
+     "titres": {
+      "EBMT": [
+       "Common Stock, par value $0.01 per share"
+      ],
+      "OBMT": null
+     }
+    },
+    {
+     "cik": 1621672,
+     "choix": "SUPA",
+     "A": [
+      "SLE"
+     ],
+     "titres": {
+      "SLE": [
+       "Common Stock"
+      ],
+      "SUPA": null
+     }
+    },
+    {
+     "cik": 2088805,
+     "choix": "ELRY",
+     "A": [
+      "IPXG"
+     ],
+     "titres": {
+      "ELRY": null,
+      "ELRYW": null,
+      "IPXG": [
+       "Class A Ordinary Shares, par value $0.0001 per share"
+      ],
+      "IPXGU": [
+       "Units, each consisting of one Class A Ordinary Share and one-third of one Redeemable Warrant"
+      ],
+      "IPXGW": [
+       "Redeemable Warrants, each whole Warrant exercisable for one Class A Ordinary Share at an exercise price of $11.50 per share"
+      ]
+     }
+    }
+   ],
+   "ecarts_a_R1_sans_verite": 9
+  }
+ },
+ "sans_verite": [
+  {
+   "cik": 68622,
+   "symbols": [
+    "CTGG",
+    "CTHH"
+   ],
+   "titres": {
+    "CTGG": null,
+    "CTHH": null
+   }
+  },
+  {
+   "cik": 71508,
+   "symbols": [
+    "ENJ",
+    "ENO"
+   ],
+   "titres": {
+    "ENJ": [
+     "Mortgage Bonds, 5.0% Series due December 2052"
+    ],
+    "ENO": [
+     "Mortgage Bonds, 5.50% Series due April 2066"
+    ]
+   }
+  },
+  {
+   "cik": 312070,
+   "symbols": [
+    "ATMP",
+    "DJP",
+    "GBUG",
+    "GRN",
+    "TAPR",
+    "VXX",
+    "VXZ"
+   ],
+   "titres": {
+    "ATMP": null,
+    "DJP": null,
+    "GBUG": null,
+    "GRN": null,
+    "TAPR": null,
+    "VXX": null,
+    "VXZ": null
+   }
+  },
+  {
+   "cik": 769218,
+   "symbols": [
+    "AEFC",
+    "AEG"
+   ],
+   "titres": {
+    "AEFC": null,
+    "AEG": null
+   }
+  },
+  {
+   "cik": 823277,
+   "symbols": [
+    "CHSCL",
+    "CHSCM",
+    "CHSCN",
+    "CHSCO",
+    "CHSCP"
+   ],
+   "titres": {
+    "CHSCL": [
+     "Class B Cumulative Redeemable Preferred Stock, Series 4"
+    ],
+    "CHSCM": [
+     "Class B Reset Rate Cumulative Redeemable Preferred Stock, Series 3"
+    ],
+    "CHSCN": [
+     "Class B Reset Rate Cumulative Redeemable Preferred Stock, Series 2"
+    ],
+    "CHSCO": [
+     "Class B Cumulative Redeemable Preferred Stock, Series 1"
+    ],
+    "CHSCP": [
+     "8% Cumulative Redeemable Preferred Stock"
+    ]
+   }
+  },
+  {
+   "cik": 927971,
+   "symbols": [
+    "AIQD",
+    "AIQU",
+    "BERZ",
+    "BMO",
+    "BNKD",
+    "BNKU",
+    "BRZD",
+    "BRZL",
+    "BULZ",
+    "CARD",
+    "CARU",
+    "DULL",
+    "FLYD",
+    "FLYU",
+    "FNGD",
+    "FNGO",
+    "FNGS",
+    "FNGU",
+    "GDXD",
+    "GDXU",
+    "GLLD",
+    "HYGD",
+    "HYGU",
+    "JETD",
+    "JETU",
+    "JPND",
+    "JPNU",
+    "LQDD",
+    "LQDU",
+    "MNGU",
+    "NRGD",
+    "NRGU",
+    "OILD",
+    "OILU",
+    "SMHD",
+    "SMHU",
+    "SPYU",
+    "TAWN",
+    "TPEI",
+    "WTID",
+    "WTIU",
+    "XLCD",
+    "XLCU",
+    "XLPD",
+    "XLPU"
+   ],
+   "titres": {
+    "AIQD": null,
+    "AIQU": null,
+    "BERZ": null,
+    "BMO": null,
+    "BNKD": null,
+    "BNKU": null,
+    "BRZD": null,
+    "BRZL": null,
+    "BULZ": null,
+    "CARD": null,
+    "CARU": null,
+    "DULL": null,
+    "FLYD": null,
+    "FLYU": null,
+    "FNGD": null,
+    "FNGO": null,
+    "FNGS": null,
+    "FNGU": null,
+    "GDXD": null,
+    "GDXU": null,
+    "GLLD": null,
+    "HYGD": null,
+    "HYGU": null,
+    "JETD": null,
+    "JETU": null,
+    "JPND": null,
+    "JPNU": null,
+    "LQDD": null,
+    "LQDU": null,
+    "MNGU": null,
+    "NRGD": null,
+    "NRGU": null,
+    "OILD": null,
+    "OILU": null,
+    "SMHD": null,
+    "SMHU": null,
+    "SPYU": null,
+    "TAWN": null,
+    "TPEI": null,
+    "WTID": null,
+    "WTIU": null,
+    "XLCD": null,
+    "XLCU": null,
+    "XLPD": null,
+    "XLPU": null
+   }
+  },
+  {
+   "cik": 936340,
+   "symbols": [
+    "DTB",
+    "DTE",
+    "DTG",
+    "DTK",
+    "DTW"
+   ],
+   "titres": {
+    "DTB": [
+     null
+    ],
+    "DTE": [
+     null
+    ],
+    "DTG": [
+     null
+    ],
+    "DTK": [
+     null
+    ],
+    "DTW": [
+     null
+    ]
+   }
+  },
+  {
+   "cik": 1001085,
+   "symbols": [
+    "BNH",
+    "BNJ"
+   ],
+   "titres": {
+    "BNH": null,
+    "BNJ": null
+   }
+  },
+  {
+   "cik": 1053092,
+   "symbols": [
+    "GLDI",
+    "SLVO",
+    "USOI"
+   ],
+   "titres": {
+    "GLDI": null,
+    "SLVO": null,
+    "USOI": null
+   }
+  },
+  {
+   "cik": 1114446,
+   "symbols": [
+    "AMUB",
+    "BDCX",
+    "BDCZ",
+    "CEFD",
+    "HDLB",
+    "IFED",
+    "MLPB",
+    "MLPR",
+    "MVRL",
+    "PFFL",
+    "SMHB",
+    "UCIB"
+   ],
+   "titres": {
+    "AMUB": null,
+    "BDCX": null,
+    "BDCZ": null,
+    "CEFD": null,
+    "HDLB": null,
+    "IFED": null,
+    "MLPB": null,
+    "MLPR": null,
+    "MVRL": null,
+    "PFFL": null,
+    "SMHB": null,
+    "UCIB": null
+   }
+  },
+  {
+   "cik": 1159508,
+   "symbols": [
+    "DB",
+    "DGP",
+    "DGZ",
+    "DZZ"
+   ],
+   "titres": {
+    "DB": null,
+    "DGP": null,
+    "DGZ": null,
+    "DZZ": null
+   }
+  },
+  {
+   "cik": 1160330,
+   "symbols": [
+    "BBD",
+    "BBDO"
+   ],
+   "titres": {
+    "BBD": null,
+    "BBDO": null
+   }
+  },
+  {
+   "cik": 1174169,
+   "symbols": [
+    "AQN",
+    "AQNB"
+   ],
+   "titres": {
+    "AQN": null,
+    "AQNB": null
+   }
+  },
+  {
+   "cik": 1376986,
+   "symbols": [
+    "TVC",
+    "TVE"
+   ],
+   "titres": {
+    "TVC": null,
+    "TVE": null
+   }
+  },
+  {
+   "cik": 1406234,
+   "symbols": [
+    "BIPH",
+    "BIPI",
+    "BIPJ"
+   ],
+   "titres": {
+    "BIPH": null,
+    "BIPI": null,
+    "BIPJ": null
+   }
+  },
+  {
+   "cik": 1412100,
+   "symbols": [
+    "MHLA",
+    "MHNC"
+   ],
+   "titres": {
+    "MHLA": null,
+    "MHNC": null
+   }
+  },
+  {
+   "cik": 1415311,
+   "symbols": [
+    "AGQ",
+    "BOIL",
+    "EUO",
+    "GLL",
+    "KOLD",
+    "SCO",
+    "SVXY",
+    "UCO",
+    "UGL",
+    "ULE",
+    "UVXY",
+    "VIXM",
+    "VIXY",
+    "YCL",
+    "YCS",
+    "ZSL"
+   ],
+   "titres": {
+    "AGQ": [
+     "ProShares Ultra Silver"
+    ],
+    "BOIL": [
+     "ProShares Ultra Bloomberg Natural Gas"
+    ],
+    "EUO": [
+     "ProShares UltraShort Euro"
+    ],
+    "GLL": [
+     "ProShares UltraShort Gold"
+    ],
+    "KOLD": [
+     "ProShares UltraShort Bloomberg Natural Gas"
+    ],
+    "SCO": [
+     "ProShares UltraShort Bloomberg Crude Oil"
+    ],
+    "SVXY": [
+     "ProShares Short VIX Short-Term Futures ETF"
+    ],
+    "UCO": [
+     "ProShares Ultra Bloomberg Crude Oil"
+    ],
+    "UGL": [
+     "ProShares Ultra Gold"
+    ],
+    "ULE": [
+     "ProShares Ultra Euro"
+    ],
+    "UVXY": [
+     "ProShares Ultra VIX Short-Term Futures ETF"
+    ],
+    "VIXM": [
+     "ProShares VIX Mid-Term Futures ETF"
+    ],
+    "VIXY": [
+     "ProShares VIX Short-Term Futures ETF"
+    ],
+    "YCL": [
+     "ProShares Ultra Yen"
+    ],
+    "YCS": [
+     "ProShares UltraShort Yen"
+    ],
+    "ZSL": [
+     "ProShares UltraShort Silver"
+    ]
+   }
+  },
+  {
+   "cik": 1431852,
+   "symbols": [
+    "OGG",
+    "OGGWZ"
+   ],
+   "titres": {
+    "OGG": null,
+    "OGGWZ": null
+   }
+  },
+  {
+   "cik": 1471824,
+   "symbols": [
+    "BTCK",
+    "CANE",
+    "CORN",
+    "SOYB",
+    "TAGS",
+    "WEAT"
+   ],
+   "titres": {
+    "BTCK": [
+     "7RCC Spot Bitcoin and Carbon Credit Futures ETF"
+    ],
+    "CANE": null,
+    "CORN": null,
+    "SOYB": null,
+    "TAGS": null,
+    "WEAT": null
+   }
+  },
+  {
+   "cik": 1479247,
+   "symbols": [
+    "CPER",
+    "USCI"
+   ],
+   "titres": {
+    "CPER": [
+     "Shares of United States Copper Index Fund"
+    ],
+    "USCI": [
+     "Shares of United States Commodity Index Fund"
+    ]
+   }
+  },
+  {
+   "cik": 1533232,
+   "symbols": [
+    "BEP",
+    "BEPH",
+    "BEPI",
+    "BEPJ"
+   ],
+   "titres": {
+    "BEP": null,
+    "BEPH": null,
+    "BEPI": null,
+    "BEPJ": null
+   }
+  },
+  {
+   "cik": 1545772,
+   "symbols": [
+    "BPYPM",
+    "BPYPN",
+    "BPYPO",
+    "BPYPP"
+   ],
+   "titres": {
+    "BPYPM": null,
+    "BPYPN": null,
+    "BPYPO": null,
+    "BPYPP": null
+   }
+  },
+  {
+   "cik": 1553079,
+   "symbols": [
+    "ESBA",
+    "FISK",
+    "OGCP"
+   ],
+   "titres": {
+    "ESBA": [
+     "Series ES operating partnership units"
+    ],
+    "FISK": [
+     "Series 250 operating partnership units"
+    ],
+    "OGCP": [
+     "Series 60 operating partnership units"
+    ]
+   }
+  },
+  {
+   "cik": 1569650,
+   "symbols": [
+    "OZK",
+    "OZKAP"
+   ],
+   "titres": {
+    "OZK": null,
+    "OZKAP": null
+   }
+  },
+  {
+   "cik": 1610940,
+   "symbols": [
+    "BDRY",
+    "BWET"
+   ],
+   "titres": {
+    "BDRY": [
+     "Shares of Breakwave Dry Bulk Shipping ETF"
+    ],
+    "BWET": [
+     "Shares of Breakwave Tanker Shipping ETF"
+    ]
+   }
+  },
+  {
+   "cik": 1712184,
+   "symbols": [
+    "LILA",
+    "LILAK",
+    "LILAP"
+   ],
+   "titres": {
+    "LILA": [
+     "Class A Shares, par value $0.01 per share"
+    ],
+    "LILAK": [
+     "Class C Shares, par value $0.01 per share"
+    ],
+    "LILAP": [
+     "9.0% Fixed Rate Cumulative Perpetual Redeemable Series A Preference Shares"
+    ]
+   }
+  },
+  {
+   "cik": 1716951,
+   "symbols": [
+    "OCCI",
+    "OCCIM",
+    "OCCIN"
+   ],
+   "titres": {
+    "OCCI": null,
+    "OCCIM": null,
+    "OCCIN": null
+   }
+  },
+  {
+   "cik": 1743905,
+   "symbols": [
+    "RVSN",
+    "RVSNW"
+   ],
+   "titres": {
+    "RVSN": null,
+    "RVSNW": null
+   }
+  },
+  {
+   "cik": 1793497,
+   "symbols": [
+    "SVIX",
+    "UVIX"
+   ],
+   "titres": {
+    "SVIX": [
+     "-1x Short VIX Futures ETF"
+    ],
+    "UVIX": [
+     "2x Long VIX Futures ETF"
+    ]
+   }
+  },
+  {
+   "cik": 1847075,
+   "symbols": [
+    "SAIH",
+    "SAIHW"
+   ],
+   "titres": {
+    "SAIH": null,
+    "SAIHW": null
+   }
+  },
+  {
+   "cik": 1855612,
+   "symbols": [
+    "GRAB",
+    "GRABW"
+   ],
+   "titres": {
+    "GRAB": null,
+    "GRABW": null
+   }
+  },
+  {
+   "cik": 1861974,
+   "symbols": [
+    "ECX",
+    "ECXWW"
+   ],
+   "titres": {
+    "ECX": null,
+    "ECXWW": null
+   }
+  },
+  {
+   "cik": 1866364,
+   "symbols": [
+    "BULL",
+    "BULLW"
+   ],
+   "titres": {
+    "BULL": null,
+    "BULLW": null
+   }
+  },
+  {
+   "cik": 1866782,
+   "symbols": [
+    "CDRO",
+    "CDROW"
+   ],
+   "titres": {
+    "CDRO": null,
+    "CDROW": null
+   }
+  },
+  {
+   "cik": 1871321,
+   "symbols": [
+    "DRTS",
+    "DRTSW"
+   ],
+   "titres": {
+    "DRTS": null,
+    "DRTSW": null
+   }
+  },
+  {
+   "cik": 1871983,
+   "symbols": [
+    "ANGH",
+    "ANGHW"
+   ],
+   "titres": {
+    "ANGH": null,
+    "ANGHW": null
+   }
+  },
+  {
+   "cik": 1872964,
+   "symbols": [
+    "MTEK",
+    "MTEKW"
+   ],
+   "titres": {
+    "MTEK": null,
+    "MTEKW": null
+   }
+  },
+  {
+   "cik": 1875091,
+   "symbols": [
+    "NRSN",
+    "NRSNW"
+   ],
+   "titres": {
+    "NRSN": null,
+    "NRSNW": null
+   }
+  },
+  {
+   "cik": 1875547,
+   "symbols": [
+    "LCFY",
+    "LCFYW"
+   ],
+   "titres": {
+    "LCFY": null,
+    "LCFYW": null
+   }
+  },
+  {
+   "cik": 1875609,
+   "symbols": [
+    "SWVL",
+    "SWVLW"
+   ],
+   "titres": {
+    "SWVL": null,
+    "SWVLW": null
+   }
+  },
+  {
+   "cik": 1876431,
+   "symbols": [
+    "PRE",
+    "PRENW"
+   ],
+   "titres": {
+    "PRE": null,
+    "PRENW": null
+   }
+  },
+  {
+   "cik": 1876581,
+   "symbols": [
+    "IMPP",
+    "IMPPP"
+   ],
+   "titres": {
+    "IMPP": null,
+    "IMPPP": null
+   }
+  },
+  {
+   "cik": 1879248,
+   "symbols": [
+    "ADSE",
+    "ADSEW"
+   ],
+   "titres": {
+    "ADSE": null,
+    "ADSEW": null
+   }
+  },
+  {
+   "cik": 1884082,
+   "symbols": [
+    "PSNY",
+    "PSNYW"
+   ],
+   "titres": {
+    "PSNY": null,
+    "PSNYW": null
+   }
+  },
+  {
+   "cik": 1885408,
+   "symbols": [
+    "NEXR",
+    "NEXRW"
+   ],
+   "titres": {
+    "NEXR": null,
+    "NEXRW": null
+   }
+  },
+  {
+   "cik": 1886190,
+   "symbols": [
+    "GGR",
+    "GGROW"
+   ],
+   "titres": {
+    "GGR": null,
+    "GGROW": null
+   }
+  },
+  {
+   "cik": 1887673,
+   "symbols": [
+    "WLDS",
+    "WLDSW"
+   ],
+   "titres": {
+    "WLDS": null,
+    "WLDSW": null
+   }
+  },
+  {
+   "cik": 1889823,
+   "symbols": [
+    "DFSC",
+    "DFSCW"
+   ],
+   "titres": {
+    "DFSC": null,
+    "DFSCW": null
+   }
+  },
+  {
+   "cik": 1894693,
+   "symbols": [
+    "SVRE",
+    "SVREW"
+   ],
+   "titres": {
+    "SVRE": null,
+    "SVREW": null
+   }
+  },
+  {
+   "cik": 1898416,
+   "symbols": [
+    "ALVO",
+    "ALVOW"
+   ],
+   "titres": {
+    "ALVO": null,
+    "ALVOW": null
+   }
+  },
+  {
+   "cik": 1898643,
+   "symbols": [
+    "MOB",
+    "MOBBW"
+   ],
+   "titres": {
+    "MOB": null,
+    "MOBBW": null
+   }
+  },
+  {
+   "cik": 1903145,
+   "symbols": [
+    "GRRR",
+    "GRRRW"
+   ],
+   "titres": {
+    "GRRR": null,
+    "GRRRW": null
+   }
+  },
+  {
+   "cik": 1905660,
+   "symbols": [
+    "HUBC",
+    "HUBCW",
+    "HUBCZ"
+   ],
+   "titres": {
+    "HUBC": null,
+    "HUBCW": null,
+    "HUBCZ": null
+   }
+  },
+  {
+   "cik": 1913510,
+   "symbols": [
+    "VFS",
+    "VFSWW"
+   ],
+   "titres": {
+    "VFS": null,
+    "VFSWW": null
+   }
+  },
+  {
+   "cik": 1913847,
+   "symbols": [
+    "CNCK",
+    "CNCKW"
+   ],
+   "titres": {
+    "CNCK": null,
+    "CNCKW": null
+   }
+  },
+  {
+   "cik": 1920294,
+   "symbols": [
+    "RZLV",
+    "RZLVW"
+   ],
+   "titres": {
+    "RZLV": null,
+    "RZLVW": null
+   }
+  },
+  {
+   "cik": 1921158,
+   "symbols": [
+    "FUFU",
+    "FUFUW"
+   ],
+   "titres": {
+    "FUFU": null,
+    "FUFUW": null
+   }
+  },
+  {
+   "cik": 1927719,
+   "symbols": [
+    "CRGO",
+    "CRGOW"
+   ],
+   "titres": {
+    "CRGO": null,
+    "CRGOW": null
+   }
+  },
+  {
+   "cik": 1932737,
+   "symbols": [
+    "AIIO",
+    "AIIOW"
+   ],
+   "titres": {
+    "AIIO": null,
+    "AIIOW": null
+   }
+  },
+  {
+   "cik": 1935418,
+   "symbols": [
+    "FMST",
+    "FMSTW"
+   ],
+   "titres": {
+    "FMST": null,
+    "FMSTW": null
+   }
+  },
+  {
+   "cik": 1936804,
+   "symbols": [
+    "SDA",
+    "SDAWW"
+   ],
+   "titres": {
+    "SDA": null,
+    "SDAWW": null
+   }
+  },
+  {
+   "cik": 1940674,
+   "symbols": [
+    "SMX",
+    "SMXWW"
+   ],
+   "titres": {
+    "SMX": null,
+    "SMXWW": null
+   }
+  },
+  {
+   "cik": 1944885,
+   "symbols": [
+    "APLM",
+    "APLMW"
+   ],
+   "titres": {
+    "APLM": null,
+    "APLMW": null
+   }
+  },
+  {
+   "cik": 1951089,
+   "symbols": [
+    "CRML",
+    "CRMLW"
+   ],
+   "titres": {
+    "CRML": null,
+    "CRMLW": null
+   }
+  },
+  {
+   "cik": 1953530,
+   "symbols": [
+    "OCS",
+    "OCSAW"
+   ],
+   "titres": {
+    "OCS": null,
+    "OCSAW": null
+   }
+  },
+  {
+   "cik": 1957489,
+   "symbols": [
+    "ABLV",
+    "ABLVW"
+   ],
+   "titres": {
+    "ABLV": null,
+    "ABLVW": null
+   }
+  },
+  {
+   "cik": 1957538,
+   "symbols": [
+    "OIO",
+    "OIOWW"
+   ],
+   "titres": {
+    "OIO": null,
+    "OIOWW": null
+   }
+  },
+  {
+   "cik": 1962746,
+   "symbols": [
+    "LOT",
+    "LOTWW"
+   ],
+   "titres": {
+    "LOT": null,
+    "LOTWW": null
+   }
+  },
+  {
+   "cik": 1965473,
+   "symbols": [
+    "CCG",
+    "CCGWW"
+   ],
+   "titres": {
+    "CCG": null,
+    "CCGWW": null
+   }
+  },
+  {
+   "cik": 1974044,
+   "symbols": [
+    "MNY",
+    "MNYWW"
+   ],
+   "titres": {
+    "MNY": null,
+    "MNYWW": null
+   }
+  },
+  {
+   "cik": 1981662,
+   "symbols": [
+    "NIVF",
+    "NIVFW"
+   ],
+   "titres": {
+    "NIVF": null,
+    "NIVFW": null
+   }
+  },
+  {
+   "cik": 1982444,
+   "symbols": [
+    "BDMD",
+    "BDMDW"
+   ],
+   "titres": {
+    "BDMD": null,
+    "BDMDW": null
+   }
+  },
+  {
+   "cik": 1983324,
+   "symbols": [
+    "RMSG",
+    "RMSGW"
+   ],
+   "titres": {
+    "RMSG": null,
+    "RMSGW": null
+   }
+  },
+  {
+   "cik": 1985062,
+   "symbols": [
+    "PBM",
+    "PBMWW"
+   ],
+   "titres": {
+    "PBM": null,
+    "PBMWW": null
+   }
+  },
+  {
+   "cik": 1986694,
+   "symbols": [
+    "BBCI",
+    "BBCIW"
+   ],
+   "titres": {
+    "BBCI": null,
+    "BBCIW": null
+   }
+  },
+  {
+   "cik": 1987240,
+   "symbols": [
+    "SHMD",
+    "SHMDW"
+   ],
+   "titres": {
+    "SHMD": null,
+    "SHMDW": null
+   }
+  },
+  {
+   "cik": 1988776,
+   "symbols": [
+    "MRNO",
+    "MRNOW"
+   ],
+   "titres": {
+    "MRNO": null,
+    "MRNOW": null
+   }
+  },
+  {
+   "cik": 1991332,
+   "symbols": [
+    "MKDW",
+    "MKDWW"
+   ],
+   "titres": {
+    "MKDW": null,
+    "MKDWW": null
+   }
+  },
+  {
+   "cik": 1992818,
+   "symbols": [
+    "ZOOZ",
+    "ZOOZW"
+   ],
+   "titres": {
+    "ZOOZ": null,
+    "ZOOZW": null
+   }
+  },
+  {
+   "cik": 1999297,
+   "symbols": [
+    "DSY",
+    "DSYWW"
+   ],
+   "titres": {
+    "DSY": null,
+    "DSYWW": null
+   }
+  },
+  {
+   "cik": 2000366,
+   "symbols": [
+    "SCAG",
+    "SCAGW"
+   ],
+   "titres": {
+    "SCAG": null,
+    "SCAGW": null
+   }
+  },
+  {
+   "cik": 2000756,
+   "symbols": [
+    "NXAT",
+    "NXATW"
+   ],
+   "titres": {
+    "NXAT": null,
+    "NXATW": null
+   }
+  },
+  {
+   "cik": 2001699,
+   "symbols": [
+    "HPAI",
+    "HPAIW"
+   ],
+   "titres": {
+    "HPAI": null,
+    "HPAIW": null
+   }
+  },
+  {
+   "cik": 2002045,
+   "symbols": [
+    "GCL",
+    "GCLWW"
+   ],
+   "titres": {
+    "GCL": null,
+    "GCLWW": null
+   }
+  },
+  {
+   "cik": 2011053,
+   "symbols": [
+    "PBK",
+    "POWB"
+   ],
+   "titres": {
+    "PBK": null,
+    "POWB": null
+   }
+  },
+  {
+   "cik": 2011674,
+   "symbols": [
+    "YDES",
+    "YDESW"
+   ],
+   "titres": {
+    "YDES": null,
+    "YDESW": null
+   }
+  },
+  {
+   "cik": 2019435,
+   "symbols": [
+    "BGL",
+    "BGLWW"
+   ],
+   "titres": {
+    "BGL": null,
+    "BGLWW": null
+   }
+  },
+  {
+   "cik": 2026514,
+   "symbols": [
+    "NAMM",
+    "NAMMW"
+   ],
+   "titres": {
+    "NAMM": null,
+    "NAMMW": null
+   }
+  },
+  {
+   "cik": 2034520,
+   "symbols": [
+    "GIBO",
+    "GIBOW"
+   ],
+   "titres": {
+    "GIBO": null,
+    "GIBOW": null
+   }
+  },
+  {
+   "cik": 2062440,
+   "symbols": [
+    "KYIV",
+    "KYIVW"
+   ],
+   "titres": {
+    "KYIV": null,
+    "KYIVW": null
+   }
+  },
+  {
+   "cik": 2068454,
+   "symbols": [
+    "FDGX",
+    "FDGXU",
+    "FDGXW"
+   ],
+   "titres": {
+    "FDGX": null,
+    "FDGXU": null,
+    "FDGXW": null
+   }
+  },
+  {
+   "cik": 2072188,
+   "symbols": [
+    "BIOT",
+    "BIOTW"
+   ],
+   "titres": {
+    "BIOT": null,
+    "BIOTW": null
+   }
+  },
+  {
+   "cik": 2074123,
+   "symbols": [
+    "CCHH",
+    "FDVS"
+   ],
+   "titres": {
+    "CCHH": null,
+    "FDVS": null
+   }
+  },
+  {
+   "cik": 2074850,
+   "symbols": [
+    "GFUZ",
+    "GFUZW"
+   ],
+   "titres": {
+    "GFUZ": null,
+    "GFUZW": null
+   }
+  },
+  {
+   "cik": 2079109,
+   "symbols": [
+    "VRXA",
+    "VRXAW"
+   ],
+   "titres": {
+    "VRXA": null,
+    "VRXAW": null
+   }
+  },
+  {
+   "cik": 2087587,
+   "symbols": [
+    "CSHR",
+    "CSHRW"
+   ],
+   "titres": {
+    "CSHR": null,
+    "CSHRW": null
+   }
+  },
+  {
+   "cik": 2088256,
+   "symbols": [
+    "HQ",
+    "HQWWW"
+   ],
+   "titres": {
+    "HQ": null,
+    "HQWWW": null
+   }
+  },
+  {
+   "cik": 2095096,
+   "symbols": [
+    "ENRD",
+    "ENRDW"
+   ],
+   "titres": {
+    "ENRD": null,
+    "ENRDW": null
+   }
+  },
+  {
+   "cik": 2113060,
+   "symbols": [
+    "IQMX",
+    "IQMXW"
+   ],
+   "titres": {
+    "IQMX": null,
+    "IQMXW": null
+   }
+  },
+  {
+   "cik": 2119292,
+   "symbols": [
+    "PSQL",
+    "PSQLW"
+   ],
+   "titres": {
+    "PSQL": null,
+    "PSQLW": null
+   }
+  },
+  {
+   "cik": 2131813,
+   "symbols": [
+    "NWCL",
+    "NWCLW"
+   ],
+   "titres": {
+    "NWCL": null,
+    "NWCLW": null
+   }
+  }
+ ],
+ "documents_lus": 542,
+ "C5": {
+  "form345-2025q4.zip": {
+   "compares": 82,
+   "accord_R4": 78,
+   "accord_R1": 72,
+   "part_R4": 0.9512,
+   "desaccords": {
+    "R4": [
+     {
+      "cik": 1336917,
+      "r3": "UA",
+      "R4": "UAA"
+     },
+     {
+      "cik": 800457,
+      "r3": "DGICA",
+      "R4": "DGICB"
+     },
+     {
+      "cik": 1958140,
+      "r3": "BATRK",
+      "R4": "BATRA"
+     },
+     {
+      "cik": 2057463,
+      "r3": "GLIBK",
+      "R4": "GLIBA"
+     }
+    ],
+    "R1": [
+     {
+      "cik": 1517767,
+      "r3": "CCIF",
+      "R1": "CCID"
+     },
+     {
+      "cik": 1930147,
+      "r3": "SPMC",
+      "R1": "SPMA"
+     },
+     {
+      "cik": 1805526,
+      "r3": "DFDV",
+      "R1": "CHAD"
+     },
+     {
+      "cik": 1504619,
+      "r3": "PFLT",
+      "R1": "PFLA"
+     },
+     {
+      "cik": 1958140,
+      "r3": "BATRK",
+      "R1": "BATRA"
+     },
+     {
+      "cik": 1766478,
+      "r3": "AOMR",
+      "R1": "AOMD"
+     },
+     {
+      "cik": 2057463,
+      "r3": "GLIBK",
+      "R1": "GLIBA"
+     },
+     {
+      "cik": 860748,
+      "r3": "KMPR",
+      "R1": "KMPB"
+     },
+     {
+      "cik": 846617,
+      "r3": "DCOM",
+      "R1": "DCBG"
+     },
+     {
+      "cik": 1280784,
+      "r3": "HTGC",
+      "R1": "HCXY"
+     }
+    ]
+   }
+  },
+  "form345-2026q1.zip": {
+   "compares": 82,
+   "accord_R4": 76,
+   "accord_R1": 74,
+   "part_R4": 0.9268,
+   "desaccords": {
+    "R4": [
+     {
+      "cik": 1754301,
+      "r3": "FOX",
+      "R4": "FOXA"
+     },
+     {
+      "cik": 800457,
+      "r3": "DGICA",
+      "R4": "DGICB"
+     },
+     {
+      "cik": 2057463,
+      "r3": "GLIBK",
+      "R4": "GLIBA"
+     },
+     {
+      "cik": 1958140,
+      "r3": "BATRK",
+      "R4": "BATRA"
+     },
+     {
+      "cik": 2088805,
+      "r3": "IPXG",
+      "R4": "ELRY"
+     },
+     {
+      "cik": 1336917,
+      "r3": "UA",
+      "R4": "UAA"
+     }
+    ],
+    "R1": [
+     {
+      "cik": 1280784,
+      "r3": "HTGC",
+      "R1": "HCXY"
+     },
+     {
+      "cik": 1517767,
+      "r3": "CCIF",
+      "R1": "CCID"
+     },
+     {
+      "cik": 1504619,
+      "r3": "PFLT",
+      "R1": "PFLA"
+     },
+     {
+      "cik": 2057463,
+      "r3": "GLIBK",
+      "R1": "GLIBA"
+     },
+     {
+      "cik": 1958140,
+      "r3": "BATRK",
+      "R1": "BATRA"
+     },
+     {
+      "cik": 1930147,
+      "r3": "SPMC",
+      "R1": "SPMA"
+     },
+     {
+      "cik": 1137774,
+      "r3": "PRU",
+      "R1": "PFH"
+     },
+     {
+      "cik": 2088805,
+      "r3": "IPXG",
+      "R1": "ELRY"
+     }
+    ]
+   }
+  },
+  "passe": false
+ },
+ "C6": {
+  "form345-2024q4.zip": {
+   "compares": 64,
+   "accord_R4": 64,
+   "accord_R1": 59,
+   "part_R4": 1.0,
+   "desaccords": {
+    "R4": [],
+    "R1": [
+     {
+      "cik": 1766478,
+      "r3": "AOMR",
+      "R1": "AOMD"
+     },
+     {
+      "cik": 1517767,
+      "r3": "CCIF",
+      "R1": "CCID"
+     },
+     {
+      "cik": 1930147,
+      "r3": "SPMC",
+      "R1": "SPMA"
+     },
+     {
+      "cik": 1534254,
+      "r3": "CION",
+      "R1": "CICB"
+     },
+     {
+      "cik": 846617,
+      "r3": "DCOM",
+      "R1": "DCBG"
+     }
+    ]
+   }
+  },
+  "form345-2025q1.zip": {
+   "compares": 53,
+   "accord_R4": 53,
+   "accord_R1": 50,
+   "part_R4": 1.0,
+   "desaccords": {
+    "R4": [],
+    "R1": [
+     {
+      "cik": 1534254,
+      "r3": "CION",
+      "R1": "CICB"
+     },
+     {
+      "cik": 1137774,
+      "r3": "PRU",
+      "R1": "PFH"
+     },
+     {
+      "cik": 846617,
+      "r3": "DCOM",
+      "R1": "DCBG"
+     }
+    ]
+   }
+  },
+  "form345-2025q2.zip": {
+   "compares": 66,
+   "accord_R4": 66,
+   "accord_R1": 59,
+   "part_R4": 1.0,
+   "desaccords": {
+    "R4": [],
+    "R1": [
+     {
+      "cik": 1517767,
+      "r3": "CCIF",
+      "R1": "CCID"
+     },
+     {
+      "cik": 846617,
+      "r3": "DCOM",
+      "R1": "DCBG"
+     },
+     {
+      "cik": 860748,
+      "r3": "KMPR",
+      "R1": "KMPB"
+     },
+     {
+      "cik": 1280784,
+      "r3": "HTGC",
+      "R1": "HCXY"
+     },
+     {
+      "cik": 1534254,
+      "r3": "CION",
+      "R1": "CICB"
+     },
+     {
+      "cik": 1504619,
+      "r3": "PFLT",
+      "R1": "PFLA"
+     },
+     {
+      "cik": 1930147,
+      "r3": "SPMC",
+      "R1": "SPMA"
+     }
+    ]
+   }
+  },
+  "form345-2025q3.zip": {
+   "compares": 51,
+   "accord_R4": 51,
+   "accord_R1": 45,
+   "part_R4": 1.0,
+   "desaccords": {
+    "R4": [],
+    "R1": [
+     {
+      "cik": 1514281,
+      "r3": "MITT",
+      "R1": "MITN"
+     },
+     {
+      "cik": 1534254,
+      "r3": "CION",
+      "R1": "CICB"
+     },
+     {
+      "cik": 1766478,
+      "r3": "AOMR",
+      "R1": "AOMD"
+     },
+     {
+      "cik": 860748,
+      "r3": "KMPR",
+      "R1": "KMPB"
+     },
+     {
+      "cik": 1829311,
+      "r3": "BMNR",
+      "R1": "BMNP"
+     },
+     {
+      "cik": 1517767,
+      "r3": "CCIF",
+      "R1": "CCID"
+     }
+    ]
+   }
+  },
+  "passe": true
+ }
+}

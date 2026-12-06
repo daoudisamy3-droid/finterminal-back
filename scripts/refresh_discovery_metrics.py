@@ -226,6 +226,28 @@ async def fetch_cover_page_shares(quarters: Iterable[str]) -> dict[int, dict[str
     return out
 
 
+async def fetch_sec_order() -> dict[str, int] | None:
+    """`{symbole: rang}` dans `company_tickers.json`, ou `None` s'il ne se lit pas.
+
+    Une requête par passage. Ne lève jamais : sans l'ordre, les émetteurs à
+    plusieurs symboles sortent `primary_ticker_undetermined` (D108), les
+    autres lignes ne changent pas.
+    """
+    try:
+        response = await _sec_get(f"{SEC_FILES}/company_tickers.json", timeout=120.0)
+        if response.status_code != 200:
+            logger.warning("company_tickers.json : HTTP %d", response.status_code)
+            return None
+        order: dict[str, int] = {}
+        for rank, row in enumerate((response.json() or {}).values()):
+            order.setdefault(str(row["ticker"]).upper(), rank)
+    except Exception as exc:  # noqa: BLE001 — nommé, puis `null` servi avec sa raison
+        logger.warning("company_tickers.json illisible : %s", exc)
+        return None
+    logger.info("ordre SEC : %d symboles", len(order))
+    return order
+
+
 def quarters_before(today: date, count: int) -> list[str]:
     """Les `count` trimestres civils clos les plus récents, du plus récent au plus ancien.
 
@@ -348,8 +370,13 @@ def build_market_rows(
     known_forms: dict[str, str],
     today: date,
     predecessors: dict[str, int] | None = None,
+    order: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Une ligne de capitalisation par émetteur, et les compteurs de l'étape.
+
+    `order` : le rang de chaque symbole dans `company_tickers.json`, qui
+    désigne celui d'un CIK qui porte la capitalisation (D108). `None` : les
+    émetteurs à plusieurs symboles sortent `primary_ticker_undetermined`.
 
     Les ACTIONS restent celles de la holding (sa page de garde est la plus
     fraîche) ; seule la FORME du dépôt, qui dit 10-K ou 20-F, s'emprunte à
@@ -370,7 +397,7 @@ def build_market_rows(
         "forme_empruntee_au_predecesseur": 0,
         "forme_non_empruntee": 0,
     }
-    primary = dm.primary_tickers(scope)
+    primary, undetermined = dm.listed_first_tickers(scope, order)
     rows: list[dict[str, Any]] = []
     for symbol, cik in scope:
         quote = prices.get(symbol) or {}
@@ -415,7 +442,7 @@ def build_market_rows(
             has_price=close is not None,
             has_shares=shares is not None,
             filer_form=form,
-            is_primary_ticker=symbol in primary,
+            is_primary_ticker=None if cik in undetermined else symbol in primary,
             verified=form is not None,
         )
         cap = (
@@ -547,12 +574,13 @@ async def stage_market(
             "seules les lignes déjà qualifiées auront une capitalisation"
         )
     known_forms = await read_known_forms() if not archive_shares else {}
+    order = await fetch_sec_order()
     t = time.monotonic()
     prices = fetch_prices([symbol for symbol, _ in scope])
     logger.info("cours : %d symboles en %.0f s", len(prices), time.monotonic() - t)
 
     rows, counters = build_market_rows(
-        scope, cover_page, prices, archive_shares, known_forms, today, predecessors
+        scope, cover_page, prices, archive_shares, known_forms, today, predecessors, order
     )
     written = await upsert(rows)
     logger.info("COMPTEURS market %s", json.dumps(counters, ensure_ascii=False))

@@ -135,6 +135,54 @@ téléchargés, jamais comparés à R4. Même population que C5.
 - C6 échoue : aucune règle retenue, la ligne passe `BLOQUÉ`, sans nouvel
   amendement sur ces données.
 
+### Lecture de C6 (03:55 UTC) : passe
+
+| jeu | CIK comparés | accord R4 | accord R1 (repère) |
+|---|---|---|---|
+| `2024q4` | 64 | 64 | 59 |
+| `2025q1` | 53 | 53 | 50 |
+| `2025q2` | 66 | 66 | 59 |
+| `2025q3` | 51 | 51 | 45 |
+
+Aucun désaccord R4 à lire. Ceux de R1 : `AOMD`, `CCID`, `SPMA`, `CICB`,
+`DCBG`, `PFH`, `KMPB`, `HCXY`, `PFLA`, `MITN`, `BMNP` — des dettes et des
+préférences à la place de l'action.
+
+## 6. Décision (D108-1)
+
+R4 est retenue : **la capitalisation d'un émetteur va au premier de ses
+symboles dans `company_tickers.json`** (C1 : 517 / 520 = 99,4 %, les six
+témoins ; C6 : 234 / 234). R6 (ordre de `submissions`, 518 / 520) coûterait
+une requête par CIK pour deux émetteurs de plus : écartée par C3. R7 et R1
+(la forme seule, le plus court) : 499 / 520, aucun témoin.
+
+Aujourd'hui, avec R1, **21 des 520** émetteurs lisibles ont leur
+capitalisation sur un autre papier que l'action.
+
+Les trois choix de R4 hors de `A`, lus : `OBMT` (EBMT), `SUPA` (SLE), `ELRY`
+(IPXG) — un symbole ancien ou neuf d'un émetteur renommé, absent de la page
+de garde ; la capitalisation est alors celle de la société au cours d'un
+symbole qui n'est plus le sien.
+
+Code : `listed_first_tickers` (`app/services/discovery_metrics.py`), une
+requête de plus par passage de l'étape `market`. Le fichier SEC ne se lit
+pas : chaque émetteur à plusieurs symboles sort `primary_ticker_undetermined`,
+montant `null` — jamais un retour au plus court.
+
+## 7. Limites
+
+- Population approchée par le fichier SEC, comme en D107-0.
+- La vérité ne range pas « Class A Shares » (`LILA`) ni les intitulés de
+  fonds ; elle n'a été ni corrigée ni relue après la première lecture.
+- Le rendement du dividende reste servi sur chaque ligne avec SON cours et
+  SES coupons : sur une obligation (`PRH`), c'est le rendement de
+  l'obligation. Inchangé ici.
+- Les émetteurs dont aucun titre coté n'est une action (ci-dessous) ne sont
+  pas traités.
+- La production change au prochain passage de l'étape `market` ; à vérifier
+  alors au MCP `screener` (`sic=6311`) : `PRU` et `CRBG` `computed`, `PRH` et
+  `CRBD` en `secondary_ticker_of_the_same_cik`.
+
 - Hors de cette ligne quel que soit le résultat : les émetteurs dont aucun
   titre coté n'est une action (CHS, filiales d'Entergy) reçoivent une
   capitalisation sur une préférence ou une obligation, et un seul symbole ne

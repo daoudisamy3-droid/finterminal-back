@@ -439,8 +439,9 @@ class UniverseItem(BaseModel):
     market_cap_usd: float | None = None
     # POURQUOI le montant est absent, quand il l'est. `computed` ou une raison
     # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
-    # `secondary_ticker_of_the_same_cik`, `share_basis_unverified`,
-    # `price_unavailable`, `share_count_unavailable`. Une absence muette
+    # `secondary_ticker_of_the_same_cik`, `primary_ticker_undetermined`,
+    # `share_basis_unverified`, `price_unavailable`, `share_count_unavailable`.
+    # Une absence muette
     # enverrait chercher la panne au mauvais endroit.
     market_cap_status: str | None = None
     price: float | None = None
@@ -702,8 +703,9 @@ class InsiderClusterItem(BaseModel):
     market_cap_usd: float | None = None
     # POURQUOI le montant est absent, quand il l'est. `computed` ou une raison
     # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
-    # `secondary_ticker_of_the_same_cik`, `share_basis_unverified`,
-    # `price_unavailable`, `share_count_unavailable`. Une absence muette
+    # `secondary_ticker_of_the_same_cik`, `primary_ticker_undetermined`,
+    # `share_basis_unverified`, `price_unavailable`, `share_count_unavailable`.
+    # Une absence muette
     # enverrait chercher la panne au mauvais endroit.
     market_cap_status: str | None = None
     price: float | None = None

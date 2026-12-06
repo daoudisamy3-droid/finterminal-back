@@ -293,6 +293,10 @@ MARKET_CAP_NOT_COMMON = "non_common_share_ticker"
 MARKET_CAP_ADR = "foreign_private_issuer_adr_ratio_unknown"
 MARKET_CAP_SECONDARY = "secondary_ticker_of_the_same_cik"
 MARKET_CAP_UNVERIFIED = "share_basis_unverified"
+# D108 : l'émetteur a plusieurs symboles et l'ordre de la SEC qui désigne
+# l'action n'a pas pu être lu. Retomber sur le plus court remettrait la
+# capitalisation de Prudential sur une obligation (`PRH`, 7,00 Md$).
+MARKET_CAP_PRIMARY_UNDETERMINED = "primary_ticker_undetermined"
 
 # --- Les cinq refus de la place BVMF ---------------------------------------
 #
@@ -350,7 +354,7 @@ def qualify_market_cap(
     has_price: bool,
     has_shares: bool,
     filer_form: str | None,
-    is_primary_ticker: bool,
+    is_primary_ticker: bool | None,
     verified: bool,
 ) -> str:
     """Le statut de la capitalisation d'une ligne. `computed` ou une RAISON.
@@ -378,9 +382,9 @@ def qualify_market_cap(
     3. **Second ticker du même CIK.** `GOOG` et `GOOGL` reçoivent tous deux le
        nombre total d'actions, donc la capitalisation du groupe **en double**
        dans une liste de découverte ; `HQWWW` (un bon de souscription) hérite
-       du compte d'actions de `HQ`. Le ticker le plus court l'emporte — c'est
-       presque toujours la ligne principale, et c'est déjà le départage que la
-       recherche `q` applique.
+       du compte d'actions de `HQ`. Le premier symbole du CIK dans
+       `company_tickers.json` l'emporte (`listed_first_tickers`, D108) ;
+       `None` : cet ordre n'a pas pu être lu, aucun symbole n'est deviné.
 
     4. **Base non vérifiée.** Sans les companyfacts, la forme du dépôt est
        inconnue : on ne peut pas distinguer un 10-K d'un 20-F, donc on ne peut
@@ -391,6 +395,8 @@ def qualify_market_cap(
 
     if not is_us_ticker(symbol):
         return MARKET_CAP_NOT_COMMON
+    if is_primary_ticker is None:
+        return MARKET_CAP_PRIMARY_UNDETERMINED
     if not is_primary_ticker:
         return MARKET_CAP_SECONDARY
     if not has_price:
@@ -414,6 +420,10 @@ def primary_tickers(scope: Sequence[tuple[str, int]]) -> set[str]:
     le périmètre compte 6 985 symboles pour 5 763 CIK, donc **1 222 lignes**
     sont des secondes cotations du même émetteur, qui recevraient toutes la
     capitalisation du groupe.
+
+    Plus lu par l'étape `market` depuis D108 (`listed_first_tickers`) : il
+    rendait une dette ou une préférence sur 21 émetteurs sur 520. Gardé comme
+    repère R1 des sondes de D107 et D108.
     """
     best: dict[int, str] = {}
     for symbol, cik in scope:
@@ -421,6 +431,37 @@ def primary_tickers(scope: Sequence[tuple[str, int]]) -> set[str]:
         if current is None or (len(symbol), symbol) < (len(current), current):
             best[cik] = symbol
     return set(best.values())
+
+
+def listed_first_tickers(
+    scope: Sequence[tuple[str, int]], order: Mapping[str, int] | None
+) -> tuple[set[str], set[int]]:
+    """Le symbole qui porte la capitalisation de chaque CIK, et les CIK indécidés.
+
+    Le premier des symboles du CIK dans `company_tickers.json` (`order` :
+    symbole → rang). Mesuré en D108-0 (`docs/phase0/capitalisation-symbole.md`) :
+    une action sur 517 des 520 émetteurs à plusieurs symboles dont la page de
+    garde nomme les titres, contre 499 pour `primary_tickers` (`PFH`, une
+    dette, pour Prudential) ; d'accord avec les symboles que déclarent les
+    initiés sur 234 émetteurs sur 234, sur quatre trimestres. Un symbole seul
+    n'a rien à départager ; sans ordre, ou sans aucun symbole classé, le CIK
+    est indécidé plutôt que deviné.
+    """
+    by_cik: dict[int, list[str]] = {}
+    for symbol, cik in scope:
+        by_cik.setdefault(cik, []).append(symbol)
+    primary: set[str] = set()
+    undetermined: set[int] = set()
+    for cik, symbols in by_cik.items():
+        if len(symbols) == 1:
+            primary.add(symbols[0])
+            continue
+        ranked = [s for s in symbols if order is not None and s in order]
+        if not ranked:
+            undetermined.add(cik)
+            continue
+        primary.add(min(ranked, key=lambda s: (order[s], s)))
+    return primary, undetermined
 
 
 def declared_symbols(text: str | None) -> set[str]:

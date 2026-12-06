@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 430 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 431 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 457 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -595,7 +595,7 @@
     { "ref": "D113", "type": "dette", "titre": "Annuaire des sociétés : le voyant « périmé » de /health porte sur des lignes que la source amont a retirées", "etat": "LIVRÉ", "pr": "#908", "note": "Rien à changer : c'est la question déjà tranchée le 15/11 (on garde les sociétés que la source ne publie plus, le voyant rouge est le prix assumé). Le surveillant quotidien le range déjà à part, sans alerte. À revoir après la mise à jour trimestrielle du 1er janvier." },
     { "ref": "D114", "type": "dette", "titre": "Comptes présentés : la mise à jour du dimanche 05h Paris a sauté, le voyant passera rouge le 10/12", "etat": "BLOQUÉ", "pr": null, "note": "Une fusion faite à 05h00 Paris a relancé les serveurs pile à l'heure de cette mise à jour. À relancer à la main avant le 10/12 (commande dans la file), ou trois jours de voyant rouge." },
     { "ref": "F88", "type": "lot", "titre": "Front : ne plus peindre l’inflation en vert, orange ou rouge sur des bornes inventées", "etat": "LIVRÉ", "pr": "front#238", "note": "L’inflation zone euro à 3,7 % sort en orange, et toute hausse des prix sur un an sort en rouge : des bornes sans source, donc un jugement." },
-    { "ref": "F89", "type": "lot", "titre": "Front : le taux de résultats au-dessus de l’attendu sans couleur de jugement, en français", "etat": "PRÊT", "pr": null, "note": "Vert au-dessus de 75 %, rouge sous 50 % sans source ; libellés « Beat Rate » et « EPS Estimé » en anglais." },
+    { "ref": "F89", "type": "lot", "titre": "Front : le taux de résultats au-dessus de l’attendu sans couleur de jugement, en français", "etat": "LIVRÉ", "pr": "front#239", "note": "Le taux garde la couleur du texte et dit sur combien de publications il repose ; libellés en français." },
     { "ref": "F87", "type": "lot", "titre": "Front : expliquer les deux nouvelles raisons d’une taille en Bourse absente", "etat": "LIVRÉ", "pr": "front#237", "note": "« Cours trop ancien » et « nombre d’actions trop ancien » ont maintenant leur phrase en français au lieu d’un simple « — »." },
     { "ref": "F86", "type": "lot", "titre": "Front : expliquer la nouvelle raison d’une valeur en Bourse absente", "etat": "LIVRÉ", "pr": "front#235, front#236", "note": "Le back peut dire « ligne principale non déterminée » ; l’écran n’a pas encore de phrase pour ça." },
     { "ref": "F85", "type": "lot", "titre": "Front : ne plus colorer comme un jugement la variation des ventes à découvert", "etat": "LIVRÉ", "pr": "front#234", "note": "Une hausse des paris à la baisse s’affiche en rouge et une baisse en vert, sans source pour le dire." },

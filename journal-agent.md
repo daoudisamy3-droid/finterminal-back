@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 21:50 UTC — pilote local (Sonnet) : F93 passe `LIVRÉ` dans la file (`#925`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 21:43. Aucune PR back ouverte, aucun ticket. `front#243` fusionnée à 21:36 UTC.
+- **Vérifié** : `markets_commodities` au MCP à 21:43 UTC, 9 / 9 en `listed_contract` avec leur contrat.
+- **`#925`** : ligne F93 `LIVRÉ` (`front#243`), compteurs rederivés (lots 435 / 461). Au pilote.
+- **Suite** : seule ligne `PRÊT` restante D116, à prendre lundi dès 22:00 UTC (fenêtre de la mesure).
+
 ## 2026-12-06 21:30 UTC — pilote local (Opus) : D120, variation des matières premières le dimanche (`#924`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 21:15. Aucune PR back ouverte, aucun ticket. `front#243` (F93) encore ouverte → D120, dont la fenêtre fermait à 23:00 UTC.

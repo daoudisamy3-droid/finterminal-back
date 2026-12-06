@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 23:45 UTC — pilote local (Opus) : D124, férié et dividende dans la même bougie (`#931`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:31. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D124.
+- **Mesuré** (critères poussés avant, `787e4894`) : 88 titres neufs, cinq ans, en prix cotés. 90 bougies fausses sur 42 titres, 90 / 90 ouvertes à la clôture de la veille ; facteur de la bougie = celui de sa dernière séance, 1 452 / 1 452.
+- **Codé** : la règle de D123 se juge en prix cotés, dividende compris ; aucun appel de plus. Division : aucun cas, servie telle quelle.
+- **D123 vue en production** au MCP sur `AIXA.DE` `1month` (janvier corrigé) ; `6525.T` `1week` un an encore en cache, à relire.
+- **`#931`** : au pilote, si la CI est verte. À vérifier après déploiement : `ticker_ohlcv("AIXA.DE", timeframe="1month")`, mai 2026 à 48,00 d'ouverture.
+- **Suite** : plus de ligne `PRÊT` hors D116 (lundi dès 22:00 UTC) → compléter la file.
+
 ## 2026-12-06 23:25 UTC — pilote local (Opus) : D123, les bougies qui commencent par un férié (`#930`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:00. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D123.

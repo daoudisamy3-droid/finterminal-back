@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 20:30 UTC — pilote local (Opus) : D119, change du portefeuille le week-end (`#922`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 19:37. Aucune PR back ouverte, aucun ticket. D119 prise avant D118 : sa fenêtre de mesure fermait ce soir à 22:00 UTC.
+- **Mesuré** (critères poussés avant, `7078a4e4`) : EUR/USD à 0,0649 % du dernier échange du vendredi en médiane, 11 des 13 autres paires à 0,02 % ou plus. Un seul week-end, trois cotations EUR/USD distinctes.
+- **Codé** : marché fermé, portefeuille et équivalent en euro servent le cours et l'heure de `markets_forex`.
+- **Trouvé en relisant le résultat** : la série quotidienne prenait une barre Yahoo datée du dimanche ; le vendredi 04/12 y était à −0,130 %. Corrigé dans la même PR.
+- **`#922`** : CI verte, au pilote. Suite locale : 8 133 tests passés.
+- **À vérifier** après déploiement : `portfolio_fx_eurusd` = cours et heure de `markets_forex`, avant un dimanche 22:00 UTC.
+- **Suite** : alternance, une ligne `F…` s'il y en a une `PRÊT` (aucune ce soir), sinon D118, Phase 0 d'abord ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 19:35 UTC — pilote local (Opus) : file complétée, D118 et D119 (`#921`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé vers 19:32. Aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT` : D116, hors fenêtre un dimanche.

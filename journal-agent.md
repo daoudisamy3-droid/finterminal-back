@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 07:35 UTC — pilote local (Opus) : file épuisée, D112 ajoutée (`#905`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 07:22. Aucune PR back ouverte, aucun ticket `arbitrage`, aucune réponse neuve de Daoudi. `front#206` / `front#208` (F5) attendent Daoudi.
+- **File** : aucune ligne `PRÊT` ; « À faire » de l'Arborescence entièrement couverte (livrée ou bloquée). Dernière livrée F87 (front) → cherché un défaut back au MCP.
+- **Trouvé** (`markets_forex`, dimanche 07:20 UTC) : `GBP/USD` servi sur une cotation du **dimanche 02:48 UTC**, variation +0,116 %, `discarded_quote: null`. La règle de D103 (`saturday_quote_day`) ne vise que le samedi ; sa Phase 0 notait le dimanche « non observable un samedi ».
+- Sondés sans défaut retenu : `portfolio_dividends_calendar`, `cftc_positioning`, `ticker_valuation_bands` / `ticker_relative_valuation` (EOG), `portfolio_summary`.
+- **Suite** : D112 (Phase 0 un dimanche, avant et après 17:00 New York), puis la ligne front qui suivra.
+
 ## 2026-12-06 07:00 UTC — pilote local (Opus) : D111 mesurée, rien à coder (`#903`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 06:42. Aucune PR back ouverte ; `front#237` (F87, ouverte à 06:38 par le réveil précédent, sans entrée au journal) verte, laissée au pilote. Aucun ticket `arbitrage`. F87 déjà en PR : ligne back suivante, D111.

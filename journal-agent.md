@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 00:20 UTC — pilote local (Sonnet) : file complétée (`#892`), CI verte, `clean`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 00:02. `front#229` fusionnée à 23:57 ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Plus de ligne `PRÊT` : étape = compléter la file.
+- **`#892`** : F80 `LIVRÉ` (`front#229`) ; F81 `PRÊT` — bandeau « Situation macro globale » (`/macro`) : seuils sans source ; au MCP, BCE 2,50 % et Fed 3,88 % sortent « Neutre », inflation 3,70 % « au-dessus », écart 10-2 ans +0,22 « Spread normal ». Écran non relu. Laissée au pilote.
+- **`/health` à 00:02** : job `exclusions` du 05/12 en échec (403 OHCHR, attendu : `#622`).
+- **Pas encore vérifié** : `discovery_insiders`, périmé (79 j), passage attendu le 06/12 à 05:00 UTC ; aucun passage enregistré à celui du 29/11.
+- **Suite** : F81 (front) ; relire `discovery_insiders` après 05:00 UTC.
+
 ## 2026-12-05 23:58 UTC — pilote local (Sonnet) : F80 prête (`front#229`), CI verte, `clean`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 23:18. `#891` fusionnée ; aucune PR back ouverte, aucun ticket `arbitrage` ; `front#208` (brouillon) et `front#206` inchangées. Seule ligne `PRÊT` : F80.

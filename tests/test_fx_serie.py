@@ -103,6 +103,23 @@ def test_la_reouverture_du_dimanche_date_encore_le_vendredi(monkeypatch) -> None
     assert out["2026-11-27"] == 1.0941
 
 
+def test_une_barre_de_week_end_n_est_ni_une_seance_ni_la_fin_du_vendredi(monkeypatch) -> None:
+    # D119, barres réelles du dimanche 2026-12-06 : Yahoo pose une barre provisoire
+    # au 06/12, dont l'ouverture passait pour la fin du vendredi.
+    barres = _barres(
+        {
+            "2026-12-03": (1.084258, 1.084410),
+            "2026-12-04": (1.081291, 1.081315),
+            "2026-12-06": (1.081666, 1.082368),
+        }
+    )
+    releve = {"rate": 1.0830716, "as_of": "2026-12-04T21:00:00+00:00"}
+
+    out = _serie(monkeypatch, barres, releve)
+
+    assert out == {"2026-12-03": 1.081291, "2026-12-04": 1.0830716}
+
+
 def test_une_ouverture_suivante_absente_laisse_un_trou(monkeypatch) -> None:
     barres = _barres({**BARRES, "2026-11-26": (NAN, 1.0950)})
 

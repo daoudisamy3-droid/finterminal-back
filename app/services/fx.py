@@ -31,6 +31,8 @@ from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
 from app.services.ecb import EcbClient
+from app.services.markets_enrichment import weekend_quote_day
+from app.services.yfinance_service import YFinanceService
 
 logger = logging.getLogger(__name__)
 
@@ -53,16 +55,17 @@ _TTL_FIXING_DU_JOUR = 3600
 # Le snapshot `{rate, as_of}` a sa PROPRE clé, versionnée : l'ancienne clé
 # `fx:EURUSD:CURRENT` stocke un float nu, qui ne sert plus qu'au repli du
 # snapshot. Deux formes, deux clés — jamais un float et un objet sous le même
-# nom.
-_SNAPSHOT_CACHE_VERSION = "current_snapshot_v1"
+# nom. v2 : marché fermé, le taux est celui du vendredi (D119).
+_SNAPSHOT_CACHE_VERSION = "current_snapshot_v2"
 
 # Nom de la source servie dans les payloads. Constante plutôt que littéral :
 # `/portfolio/summary` et `/portfolio/risk` exposent le même champ, et deux
 # littéraux finiraient par diverger.
 FX_SOURCE_YFINANCE = "yfinance"
 
-# Clé versionnée : l'ancienne `series` porte des taux d'OUVERTURE du jour.
-_SERIES_CACHE_KEY = "series_fin_de_journee_v1"
+# Clé versionnée : l'ancienne `series` porte des taux d'OUVERTURE du jour, la
+# v1 un vendredi daté par une cotation de week-end (D119).
+_SERIES_CACHE_KEY = "series_fin_de_journee_v2"
 
 # Écart maximal, en jours, entre la dernière barre et le relevé courant qui la
 # date : 2, du vendredi à la réouverture du dimanche soir. Au-delà la barre est
@@ -142,6 +145,37 @@ class FXService:
             await self.cache.set(cache_key, rate, _TTL_CURRENT)
         return rate
 
+    def _fetch_quote(self, pair: str) -> dict[str, Any] | None:
+        """Cotation `.info` d'une paire, `{price, time}` (epoch). Synchrone.
+
+        D119 : publiée marché fermé (vendredi 17:00 à dimanche 17:00 à New
+        York), elle cède la place au dernier échange du vendredi, la règle de
+        `markets_forex`. Mesuré le dimanche 2026-12-06 : EUR/USD à 0,065 % de
+        lui en médiane, 11 des 13 autres paires à 0,02 % ou plus
+        (`docs/phase0/change-portefeuille-weekend.md`). Sans barre du vendredi
+        lisible, la cotation reste, avec sa vraie heure.
+        """
+        ticker = yf.Ticker(pair, session=self.session)
+        info = ticker.info or {}
+        price = info.get("regularMarketPrice")
+        if not price:
+            return None
+        quote = {"price": float(price), "time": info.get("regularMarketTime")}
+        closed_on = weekend_quote_day(
+            {
+                **quote,
+                "timezone": info.get("exchangeTimezoneName"),
+                "instrument_type": info.get("quoteType"),
+            }
+        )
+        if closed_on is None:
+            return quote
+        bars = YFinanceService._hourly_bars(ticker, "5d")
+        traded = YFinanceService._last_traded_before_weekend(bars, closed_on)
+        if traded is None:
+            logger.warning("%s : marché fermé, barre du vendredi illisible", pair)
+        return traded or quote
+
     async def get_eurusd_snapshot(self) -> dict[str, Any]:
         """Taux EUR/USD courant AVEC son horodatage. `{rate, as_of}`.
 
@@ -163,6 +197,9 @@ class FXService:
         de notre serveur n'est pas l'heure de la cotation, et les confondre
         ferait passer un taux figé pour un taux frais.
 
+        Marché fermé, le taux et son heure sont ceux du dernier échange du
+        vendredi (D119, `_fetch_quote`).
+
         Dégradation : si `.info` échoue, on retombe sur l'ancien chemin, avec
         `as_of: null`. `/summary` continue de servir un taux — c'est la
         provenance qui manque, pas la valeur.
@@ -173,14 +210,10 @@ class FXService:
             return cached
 
         def _fetch() -> dict[str, Any] | None:
-            info = yf.Ticker(_PAIR, session=self.session).info or {}
-            rate = info.get("regularMarketPrice")
-            if not rate:
+            quote = self._fetch_quote(_PAIR)
+            if quote is None:
                 return None
-            return {
-                "rate": float(rate),
-                "as_of": _iso_from_epoch(info.get("regularMarketTime")),
-            }
+            return {"rate": quote["price"], "as_of": _iso_from_epoch(quote["time"])}
 
         snapshot: dict[str, Any] | None = None
         try:
@@ -200,29 +233,23 @@ class FXService:
         return snapshot
 
     async def get_eur_cross_quote(self, currency: str) -> dict[str, Any] | None:
-        """Cotation brute `EUR<C>=X` : `{price, time}` (devise pour 1 EUR, epoch).
+        """Cotation `EUR<C>=X` : `{price, time}` (devise pour 1 EUR, epoch).
 
-        R8-1. Rendue BRUTE : c'est `eur_equivalent.build_eur_equivalent` qui
+        R8-1. Marché fermé, le dernier échange du vendredi (D119). Ni inversée
+        ni jugée sur son âge : c'est `eur_equivalent.build_eur_equivalent` qui
         juge l'âge et inverse le taux, pour que la règle se teste sans réseau.
         Le sens `EUR<C>=X` est le seul lu — mesuré le 2026-11-16 sur 14
         devises (`docs/phase0/equivalent-euro.md` §6.2). `None` si la source
         est muette ; la raison part au log, jamais un taux par défaut.
         """
         code = currency.strip().upper()
-        cache_key = Cache.build_key("fx", "eur_cross", "v1", code)
+        cache_key = Cache.build_key("fx", "eur_cross", "v2", code)
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
 
-        def _fetch() -> dict[str, Any] | None:
-            info = yf.Ticker(f"EUR{code}=X", session=self.session).info or {}
-            price = info.get("regularMarketPrice")
-            if not price:
-                return None
-            return {"price": float(price), "time": info.get("regularMarketTime")}
-
         try:
-            quote = await asyncio.to_thread(_fetch)
+            quote = await asyncio.to_thread(self._fetch_quote, f"EUR{code}=X")
         except Exception as e:  # noqa: BLE001
             logger.warning("EUR%s=X indisponible : %s", code, e)
             return None
@@ -266,6 +293,13 @@ class FXService:
             ticker = yf.Ticker(_PAIR, session=self.session)
             df = ticker.history(period=period, interval="1d", auto_adjust=False)
             if df is None or df.empty:
+                return {}, None
+            # D119 : marché fermé, Yahoo pose une barre provisoire datée du
+            # week-end (une sur 5 972 le 2026-12-06, celle du jour). Son
+            # ouverture passait pour la fin du vendredi, à 0,13 % de son
+            # dernier échange.
+            df = df[df.index.dayofweek < 5]
+            if df.empty:
                 return {}, None
             days = [index.date() for index in df.index]
             out: dict[str, float] = {}

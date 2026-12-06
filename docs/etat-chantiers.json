@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T19:31:58Z",
-      "reveil_precedent": "File complétée : D118 (matières premières, deux contrats mélangés) et D119 (change du portefeuille le week-end)",
-      "reveil_prochain": "D118 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC ; D119 le week-end",
+      "mis_a_jour": "2026-12-06T20:20:00Z",
+      "reveil_precedent": "D119 : le week-end, le portefeuille est converti au dernier cours du vendredi",
+      "reveil_prochain": "D118 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 434 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 460 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -598,7 +598,7 @@
     { "ref": "D116", "type": "dette", "titre": "Devises : en semaine, après 23h à Paris, le dernier point de la courbe d'une devise n'est plus pris à la même heure que les autres", "etat": "PRÊT", "pr": null, "note": "Chaque jour de la courbe est pris à 23h à Paris, sauf le jour même entre 23h et 1h, où c'est le cours du moment : sur un mois, l'écart médian est de 0,02 à 0,06 % sur les dix devises. Le marché est ouvert : le cours affiché doit rester celui du moment, seule la courbe est en cause." },
     { "ref": "D117", "type": "dette", "titre": "Achats groupés d'initiés : des achats mensuels au même prix, le même jour, comptent comme autant de dirigeants qui achètent (TSM en tête)", "etat": "LIVRÉ", "pr": "#919", "note": "Les achats faits automatiquement par un plan (épargne des salariés, dividendes réinvestis) ne comptent plus comme des dirigeants qui décident d'acheter. TSMC passe de 29 acheteurs à 5 sur l'été 2026. Un achat dont la déclaration ne nomme pas de plan reste compté." },
     { "ref": "D118", "type": "dette", "titre": "Matières premières : la courbe et les performances mélangent deux contrats quand l'échéance change", "etat": "PRÊT", "pr": null, "note": "Le blé est donné à +3,18 % sur cinq séances ; le contrat coté, lui, a perdu 1,10 %. Même défaut sur le maïs (+3,02 % contre −0,59 %)." },
-    { "ref": "D119", "type": "dette", "titre": "Portefeuille : le week-end, les dollars sont convertis à un cours publié marché fermé", "etat": "PRÊT", "pr": null, "note": "Ce dimanche, 0,108 % d'écart avec le dernier cours du vendredi, soit environ 0,29 € sur le portefeuille. Se mesure seulement le week-end." },
+    { "ref": "D119", "type": "dette", "titre": "Portefeuille : le week-end, les dollars sont convertis à un cours publié marché fermé", "etat": "LIVRÉ", "pr": "#922", "note": "Le week-end, les actions en dollars sont converties au dernier cours du vendredi soir, plus à un cours relevé marché fermé. Ce dimanche, l'écart valait 0,29 € sur le portefeuille. La courbe du portefeuille avait le même défaut sur son vendredi (0,13 %), corrigé aussi." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
@@ -619,6 +619,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-06 20:20", "etape": "D119 : change du portefeuille le week-end", "resultat": "Mesuré ce dimanche : l'euro-dollar servi s'écartait de 0,065 % du dernier cours du vendredi, et 11 des 13 autres devises aussi dépassaient le seuil. Trouvé au passage : la courbe du portefeuille comptait le dimanche comme un jour de change. PR #922.", "suite": "D118." },
     { "date": "2026-12-06 19:31", "etape": "File complétée : D118 et D119 ajoutées", "resultat": "Blé et maïs sont donnés en hausse de 3 % sur cinq séances alors que leurs contrats ont baissé : la série a changé d'échéance le 04/12. Le portefeuille, lui, convertit les dollars à un cours du dimanche, marché fermé.", "suite": "D118." },
     { "date": "2026-12-06 08:30", "etape": "D113 : voyant de l'annuaire des sociétés", "resultat": "Doublon d'une question tranchée le 15/11 : rien à changer, le surveillant classe déjà ce voyant à part. Trouvé en le relisant : la mise à jour des comptes présentés du dimanche a sauté à cause d'une fusion à 05h00 Paris (D114).", "suite": "Relancer à la main la mise à jour des comptes présentés avant le 10/12 ; compléter la file." },
     { "date": "2026-12-06 08:05", "etape": "D112 : cours de devise du dimanche matin écarté", "resultat": "Une paire sur dix (livre sterling) était datée du dimanche, cours pris samedi soir à New York ; elle reprend le dernier cours du vendredi, sans variation. Les neuf autres paires sont inchangées. PR #906.", "suite": "Relever un dimanche soir après 23h Paris la fenêtre de réouverture ; compléter la file." },

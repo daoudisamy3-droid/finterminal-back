@@ -538,7 +538,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         L'ÉQUIVALENT EN EURO EST UN TAUX À CÔTÉ, PAS UN MONTANT CONVERTI.
         `eur_equivalent` (hors de `data`) : `rate` = euros pour UNE unité de
         `data.currency`, au spot `EUR<C>=X` inversé (`source: "yahoo_spot"`,
-        `as_of` horodaté) ou, à défaut, au fixing BCE de moins de 5 jours
+        `as_of` horodaté ; le week-end, dernier échange du vendredi) ou, à
+        défaut, au fixing BCE de moins de 5 jours
         (`ecb_reference_rate`, `spot_unavailable_reason` dit pourquoi).
         Équivalent = valeur × `rate`, sur les seules unités de
         `applies_to_units` (jamais un nombre d'actions). Indicatif : il change

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 23:25 UTC — pilote local (Opus) : D123, les bougies qui commencent par un férié (`#930`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:00. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → D123.
+- **Mesuré** (critères poussés avant chaque lecture) : hors des États-Unis, 68 titres sur 88 ont une bougie `1week` ou `1month` ouverte à la clôture de la veille, avec parfois un extrême faux (jusqu'à 7,14 %).
+- **Première règle refusée** (55 / 56) : `RELIANCE.NS` compte une séance du dimanche absente du quotidien. Règle réécrite avec le volume, 87 / 87 sur un panel non lu. `^STOXX50E` s'explique de même.
+- **Codé** : ouverture et extrême fictifs repris des séances, sinon `null`, nommés dans `corrected_fields`. Une lecture quotidienne de plus par requête hors cache (0,1 à 1,3 s).
+- **D120 vérifiée en séance** au MCP `markets_commodities` (cours de 23:12 UTC) : `change_basis: previous_close` sur les 7 matières premières ouvertes ; blé et maïs encore fermés. À 23:02, le cours de vendredi sortait encore, daté du dimanche : passager.
+- **`#930`** : au pilote, si la CI est verte. À vérifier après déploiement : `ticker_ohlcv("6525.T", "1y", "1week")`, plus bas 6 727,44 la semaine du 04/05.
+- **Suite** : D124 (même défaut avec un dividende dans le seau) ; D116 lundi dès 22:00 UTC.
+
 ## 2026-12-06 23:05 UTC — pilote local (Sonnet) : file complétée, D123 (`#929`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 22:56. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → compléter la file.

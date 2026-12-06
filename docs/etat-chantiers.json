@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-06T20:30:00Z",
+      "mis_a_jour": "2026-12-06T20:20:00Z",
       "reveil_precedent": "D119 : le week-end, le portefeuille est converti au dernier cours du vendredi",
       "reveil_prochain": "D118 ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -619,7 +619,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-06 20:30", "etape": "D119 : change du portefeuille le week-end", "resultat": "Mesuré ce dimanche : l'euro-dollar servi s'écartait de 0,065 % du dernier cours du vendredi, et 11 des 13 autres devises aussi dépassaient le seuil. Trouvé au passage : la courbe du portefeuille comptait le dimanche comme un jour de change. PR #922.", "suite": "D118." },
+    { "date": "2026-12-06 20:20", "etape": "D119 : change du portefeuille le week-end", "resultat": "Mesuré ce dimanche : l'euro-dollar servi s'écartait de 0,065 % du dernier cours du vendredi, et 11 des 13 autres devises aussi dépassaient le seuil. Trouvé au passage : la courbe du portefeuille comptait le dimanche comme un jour de change. PR #922.", "suite": "D118." },
     { "date": "2026-12-06 19:31", "etape": "File complétée : D118 et D119 ajoutées", "resultat": "Blé et maïs sont donnés en hausse de 3 % sur cinq séances alors que leurs contrats ont baissé : la série a changé d'échéance le 04/12. Le portefeuille, lui, convertit les dollars à un cours du dimanche, marché fermé.", "suite": "D118." },
     { "date": "2026-12-06 08:30", "etape": "D113 : voyant de l'annuaire des sociétés", "resultat": "Doublon d'une question tranchée le 15/11 : rien à changer, le surveillant classe déjà ce voyant à part. Trouvé en le relisant : la mise à jour des comptes présentés du dimanche a sauté à cause d'une fusion à 05h00 Paris (D114).", "suite": "Relancer à la main la mise à jour des comptes présentés avant le 10/12 ; compléter la file." },
     { "date": "2026-12-06 08:05", "etape": "D112 : cours de devise du dimanche matin écarté", "resultat": "Une paire sur dix (livre sterling) était datée du dimanche, cours pris samedi soir à New York ; elle reprend le dernier cours du vendredi, sans variation. Les neuf autres paires sont inchangées. PR #906.", "suite": "Relever un dimanche soir après 23h Paris la fenêtre de réouverture ; compléter la file." },

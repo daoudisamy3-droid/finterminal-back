@@ -44,7 +44,7 @@ suivante, le vendredi 04/12 valait **1,0816657** au lieu de T' 1,0830716
 week-end sont maintenant écartées ; le vendredi prend le relevé, donc T'.
 Aucune barre de week-end plus ancienne : le passé de la série ne bouge pas.
 
-## Vérifié en direct par le service après le code (dimanche vers 20:20 UTC, sans cache)
+## Vérifié en direct par le service après le code (dimanche à 20:08 UTC, sans cache)
 
 Relevé 1,0830716 au 04/12 à 21:00 UTC, le cours que sert `markets_forex` ; GBP, SEK,
 KRW et SAR à T' ; série : 04/12 à 1,0830716, aucune ligne du week-end.

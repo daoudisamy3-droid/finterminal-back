@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-06 12:50 UTC — pilote local (Opus) : file complétée, D115 en `PRÊT` (`#914`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 12:44. Aucune PR back ouverte, aucun ticket `arbitrage`. Aucune ligne `PRÊT` ; lignes bloquées relues, aucune condition levée. Dernière livrée F90 (front), donc une ligne back.
+- **Relevé au MCP** : `markets_forex` sert `EUR/USD` 1,083 à 22:29:10Z vendredi (17:29 New York, après la fermeture de 17:00), `EUR/GBP` à 22:28 ; variation gardée, alors que six paires sont ramenées à 21:00. `portfolio_fx_eurusd` valorise au même instant. Cause : `weekend_quote_day` ne juge que la date → D115.
+- **Écartés après lecture** : MPWR à 95 % de volatilité (séances réelles à ±8 %), EOG `pending` contre `missing` (déjà tranché par D83).
+- **Suite** : fusion de `#914` par le pilote, puis D115 (Phase 0 d'abord) au réveil suivant.
+
 ## 2026-12-06 11:00 UTC — pilote local (Sonnet) : F89 codée, `front#239` ouverte
 
 - **Entrée** : pas de `PAUSE`, verrou posé à 10:25. Aucune PR back ouverte, aucun ticket `arbitrage`. Seule ligne `PRÊT` : F89 (aucune ligne back).

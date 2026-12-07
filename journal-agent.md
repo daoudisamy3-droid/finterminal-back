@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 11:00 UTC — pilote local (Sonnet) : F97 inscrite `LIVRÉ` (`#947`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#247` (F97) fusionnée à 10:53 UTC.
+- **Relu** au MCP `markets_movers` à 10:57 UTC : `sessions` 04/12, `PRE`, `ATRC` +23,89 % en tête.
+- **Fait** : PR de file `#947` (F97 `LIVRÉ`, `front#247`, lots livrés 438 → 439).
+- **Suite** : fusion de `#947` par le pilote ; relire les mouvements en ligne juste après 14:30 UTC (mélange veille / jour) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 10:50 UTC — pilote local (Sonnet) : F97 en PR (`front#247`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `#946` (D130) fusionnée à 10:16, déploiement en cours. Dernière livrée D130 (back) → ligne front : F97.

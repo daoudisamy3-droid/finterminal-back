@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 03:30 UTC — pilote local (Sonnet) : D126 reprise et livrée (`#935`)
+
+- **Entrée** : pas de `PAUSE` ; verrou de 01:33 périmé (95 min), le réveil Opus de 00:27 est mort après sa mesure, code écrit et non commité. Verrou reposé à 03:12. Aucune PR back ouverte, aucun ticket.
+- **Mesuré** (sonde `ee806f47`, critères poussés avant) : 00:26 → 02:24 UTC, 432 lectures, 0 erreur. État « veille = cours, 0 % » sur `^STI` (2 min) et `^HSI` (18 min) ; C1 2/2, C2 2/2, C3 19/19, C4 12/12 → variation sur la ligne quotidienne précédente.
+- **Codé** (par le réveil mort, relu et testé ici) : `change_basis: previous_daily_row` pour un indice dont le cours date d'avant sa séance ; zéro réel conservé ; D120 inchangée. Compte rendu `docs/phase0/ouverture-indices.md` écrit ici.
+- **`#935`** : au pilote, si la CI est verte. À vérifier après déploiement à l'ouverture de Tokyo (00:00 UTC) ou Hong Kong (01:30) au MCP `markets_indices`.
+- **Suite** : plus de ligne `PRÊT` hors D116 (lundi dès 22:00 UTC) → compléter la file.
+
 ## 2026-12-07 00:20 UTC — pilote local (Sonnet) : file complétée, D126 (`#934`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 00:11. `#932` fermée en doublon (son commit est dans `#933`, fusionnée). Aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (00:10 UTC) → compléter la file.

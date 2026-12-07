@@ -8,7 +8,8 @@ que rassembler ses trois entrées, toutes déjà servies ailleurs :
    de présentation, même cache parsé. Aucune série n'est recalculée ici.
 2. **`EDGARService.get_submissions`** — le code SIC, pour savoir si le Z
    d'origine (estimé sur des industriels) s'applique. Document déjà caché
-   24 h pour `/filings`. Une panne rend `sic: null`, jamais une erreur.
+   24 h pour `/filings`. Une panne rend `sic: null`, jamais une erreur, et
+   `issuer.status: "unavailable"` qui la distingue d'un émetteur sans SIC.
 3. **yfinance** — la clôture à la fin d'exercice et le plan de splits, pour la
    capitalisation du Z d'origine et le critère d'émission d'actions du
    Piotroski. Demandés SEULEMENT pour un émetteur domestique (10-K) : un 20-F
@@ -29,7 +30,7 @@ from typing import Any
 
 from app.cache import Cache
 from app.config import CACHE_TTL
-from app.exceptions import HistoryTruncatedError
+from app.exceptions import HistoryTruncatedError, OutOfCoverageError, TickerNotFoundError
 from app.services import quality_scores
 
 logger = logging.getLogger(__name__)
@@ -48,7 +49,9 @@ logger = logging.getLogger(__name__)
 # v5 : les fondamentaux lus passent en v11 (D73) : le bilan 2025 de `MPWR`
 # était celui du 31/03/2025, et sa capitalisation prise au cours de ce jour.
 # v6 : une réponse sans prix ne vit plus 24 h et nomme l'amputation (D136).
-QUALITY_CACHE_VERSION = "v6"
+# v7 : `issuer` porte `status` et `reason`, et une panne de la SEC sur le SIC
+# ne vit plus 24 h (D138).
+QUALITY_CACHE_VERSION = "v7"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
@@ -127,13 +130,16 @@ async def load_market(symbol: str, fundamentals: dict[str, Any], yfsvc: Any) -> 
     return await load_prices(symbol, yfsvc)
 
 
-def market_ttl(market: dict[str, Any], family: str) -> int:
+def market_ttl(market: dict[str, Any], family: str, issuer: dict[str, Any] | None = None) -> int:
     """Durée de cache d'une réponse bâtie sur ce bloc de marché (D136).
 
     Tout `unavailable` est tenu pour passager, « introuvable » compris : réseau
-    coupé, yfinance rend une série vide, que `get_history` lit ainsi.
+    coupé, yfinance rend une série vide, que `get_history` lit ainsi. Un code
+    SIC que la SEC n'a pas rendu l'est aussi (D138) : gardé 24 h, il privait le
+    titre de son Altman Z d'origine la SEC revenue.
     """
-    return CACHE_TTL["price_unavailable" if market["status"] == "unavailable" else family]
+    missed = market["status"] == "unavailable" or (issuer or {}).get("status") == "unavailable"
+    return CACHE_TTL["input_unavailable" if missed else family]
 
 
 async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
@@ -172,18 +178,30 @@ async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
 
 
 async def load_issuer(symbol: str, edgar: Any) -> dict[str, Any]:
-    """Code SIC depuis `submissions`. Ne lève jamais."""
+    """Code SIC depuis `submissions`. Ne lève jamais.
+
+    `status` sépare la panne de l'absence (D138) : un index lu sans SIC et un
+    émetteur hors de la table sont durables (`loaded`, `not_found`) ; toute
+    autre erreur est une panne de la SEC (`unavailable`), dont la réponse ne vit
+    que 600 s. Même partage que les comptes d'un pair dans `relative_value`.
+    """
     try:
         submissions = await edgar.get_submissions(symbol)
+    except (OutOfCoverageError, TickerNotFoundError) as e:
+        logger.info("SIC absent pour %s : %s", symbol, e)
+        return {"status": "not_found", "reason": "not_in_sec_submissions",
+                "sic": None, "sic_description": None}
     except Exception as e:  # noqa: BLE001
         logger.info("SIC indisponible pour %s : %s", symbol, e)
-        return {"sic": None, "sic_description": None}
+        return {"status": "unavailable", "reason": "sec_submissions_unavailable",
+                "sic": None, "sic_description": None}
     raw = (submissions or {}).get("sic")
     try:
         sic = int(raw) if raw not in (None, "") else None
     except (TypeError, ValueError):
         sic = None
-    return {"sic": sic, "sic_description": (submissions or {}).get("sicDescription") or None}
+    return {"status": "loaded", "reason": None, "sic": sic,
+            "sic_description": (submissions or {}).get("sicDescription") or None}
 
 
 #: Clé de cache du chemin SANS la SEC. Volontairement DISTINCTE de `quality` :
@@ -191,7 +209,8 @@ async def load_issuer(symbol: str, edgar: Any) -> dict[str, Any]:
 #: et deux sources sous une même clé feraient servir l'un pour l'autre selon
 #: qui a chauffé l'entrée le premier.
 #: v2 : le bloc `solvency` entre dans chaque exercice (R3-1).
-QUALITY_YF_CACHE_VERSION = "v2"
+#: v3 : `issuer` porte `status` et `reason` (D138), `not_requested` ici.
+QUALITY_YF_CACHE_VERSION = "v3"
 
 
 def market_block_without_sec(fundamentals: dict[str, Any]) -> dict[str, Any]:
@@ -245,7 +264,8 @@ async def get_quality_without_sec(
         payload = quality_scores.compute_quality(
             fundamentals,
             market_block_without_sec(fundamentals),
-            {"sic": None, "sic_description": None},
+            {"status": "not_requested", "reason": "no_sec_filings",
+             "sic": None, "sic_description": None},
         )
         payload["source_kind"] = fundamentals.get("source_kind")
         payload["reporting_currency"] = fundamentals.get("reporting_currency")
@@ -270,7 +290,7 @@ async def get_quality(
     yfsvc: Any,
     years: int | None = None,
 ) -> dict[str, Any]:
-    """Payload `/quality` d'un ticker, caché `quality` (24 h ; 10 min sans prix).
+    """Payload `/quality` d'un ticker, caché `quality` (24 h ; 10 min sans prix ni SIC).
 
     Le payload COMPLET est caché ; `years` ne fait que le couper à la sortie,
     pour ne pas multiplier les clés.
@@ -284,7 +304,7 @@ async def get_quality(
         issuer = await load_issuer(symbol, edgar)
         payload = quality_scores.compute_quality(fundamentals, market, issuer)
         payload["computed_at"] = date.today().isoformat()
-        await cache.set(key, payload, market_ttl(market, "quality"))
+        await cache.set(key, payload, market_ttl(market, "quality", issuer))
     if years is not None:
         served = payload["years"][: max(years, 0)]
         payload = {

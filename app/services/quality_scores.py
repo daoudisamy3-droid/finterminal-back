@@ -1230,6 +1230,10 @@ def compute_quality(
         "currency": currency,
         "balance_sheet": "classified" if classified else "unclassified",
         "issuer": {
+            # Lu, absent pour de bon, ou SEC en panne (D138) : `sic: null` seul
+            # ne dit pas lequel.
+            "status": (issuer or {}).get("status"),
+            "reason": (issuer or {}).get("reason"),
             "sic": sic,
             "sic_description": (issuer or {}).get("sic_description"),
         },

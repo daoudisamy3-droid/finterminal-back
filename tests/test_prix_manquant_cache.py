@@ -111,7 +111,7 @@ def run(coro: Any) -> Any:
 
 
 def test_the_short_ttl_is_the_one_of_an_open_daily_series():
-    assert CACHE_TTL["price_unavailable"] == CACHE_TTL["ohlcv_daily_open"] == SHORT
+    assert CACHE_TTL["input_unavailable"] == CACHE_TTL["ohlcv_daily_open"] == SHORT
 
 
 @pytest.mark.parametrize(("error", "reason"), FAILURES)

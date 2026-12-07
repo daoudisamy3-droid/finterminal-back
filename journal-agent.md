@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 10:50 UTC — pilote local (Sonnet) : F97 en PR (`front#247`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `#946` (D130) fusionnée à 10:16, déploiement en cours. Dernière livrée D130 (back) → ligne front : F97.
+- **Déploiement relu** au MCP `markets_movers` à 10:41 UTC : `sessions` [04/12 : 100 lignes], `PRE` partout, `read_at` servi. TTAN 6ᵉ des hausses à +8,08 %, du 04/12.
+- **Fait** : date de séance servie en tête de l'onglet et de chaque colonne de la bande, état traduit (F96), heure de lecture ; plusieurs séances, dates absentes, serveur d'avant D130 dits ; « du jour » → « de la séance ». Fixture de la vraie route (back `main` après `#946`, 10:18 UTC).
+- **Vérifié** : `check:markets-movers` rouge avant le code puis 124/124 (97 avant) ; build 0, 115 `check:*` à 0 (978 tests), smoke 0.
+- **Non lu** : le mélange veille / jour juste après 14:30 UTC (exercé sur une ligne dérivée).
+- **Suite** : fusion de `front#247` par le pilote, puis PR back de la file (F97 `LIVRÉ`, `front#247`) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 10:20 UTC — pilote local (Sonnet) : D130 en PR (`#946`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. Dernière livrée F96 (front) → ligne back ; D116 hors fenêtre → D130.

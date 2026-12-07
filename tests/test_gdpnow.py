@@ -132,6 +132,27 @@ def test_parse_workbook_synthetique():
     assert set(summary) == {"evolution", "track_record", "accuracy", "error_by_horizon"}
 
 
+def test_parse_workbook_lit_les_deux_blocs_de_l_evolution():
+    # D125-0 : une fois le premier bloc plein (12 lignes), l'Atlanta Fed
+    # continue l'évolution dans les colonnes D-F. Classeur du 01/12/2026.
+    d = datetime
+    sheets = _sheets()
+    sheets[g.SHEET_EVOLUTION] = [
+        ["Date", "Major Releases", "GDP*", "Date", "Major Releases", "GDP*"],
+        [d(2026, 11, 18), "Housing starts", 3.2093, d(2026, 11, 27), "Advance Economic Indicators", 1.8853],
+        [d(2026, 11, 25), "GDP Q3", 2.9019, d(2026, 12, 1), "ISM Manufact.", 3.1036],
+    ]
+    evo = g.parse_workbook(_workbook(sheets))["current_evolution"]
+    assert [e["date"] for e in evo] == ["2026-11-18", "2026-11-25", "2026-11-27", "2026-12-01"]
+    assert evo[-1] == {"date": "2026-12-01", "releases": "ISM Manufact.", "gdp": 3.1036}
+
+
+def test_parse_workbook_en_tete_d_evolution_inattendu_rend_none():
+    sheets = _sheets()
+    sheets[g.SHEET_EVOLUTION][0] = ["Date", "Major Releases", "GDP*", "Autre"]
+    assert g.parse_workbook(_workbook(sheets)) is None
+
+
 def test_parse_workbook_onglet_absent_rend_none():
     sheets = _sheets()
     del sheets[g.SHEET_ARCHIVES]

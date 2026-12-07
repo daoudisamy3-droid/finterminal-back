@@ -1,0 +1,169 @@
+{
+ "workbook_sha256": "00a5e1e48ff869ae3477db3cc2cc4aad9da9dcd09c59c585c13a915ae88f9faf",
+ "workbook_bytes": 10999804,
+ "header": [
+  "Date",
+  "Major Releases",
+  "GDP*",
+  "Date",
+  "Major Releases",
+  "GDP*"
+ ],
+ "block_starts": [
+  0,
+  3
+ ],
+ "blocks": [
+  {
+   "start_column": 0,
+   "rows": 12,
+   "first": "2026-10-29",
+   "last": "2026-11-25"
+  },
+  {
+   "start_column": 3,
+   "rows": 2,
+   "first": "2026-11-27",
+   "last": "2026-12-01"
+  }
+ ],
+ "union": [
+  {
+   "date": "2026-10-29",
+   "releases": "Initial GDPNow 26:Q4 forecast",
+   "gdp": 3.221724427605044
+  },
+  {
+   "date": "2026-11-02",
+   "releases": "ISM Manufact., Construction spending",
+   "gdp": 3.73830986280528
+  },
+  {
+   "date": "2026-11-03",
+   "releases": "M3-2 Manufacturing (Full report)",
+   "gdp": 3.7213071327735436
+  },
+  {
+   "date": "2026-11-04",
+   "releases": "International trade (Full report), ISM Services, Auto sales",
+   "gdp": 3.4408393230263457
+  },
+  {
+   "date": "2026-11-06",
+   "releases": "Employment situation",
+   "gdp": 3.5493380422460863
+  },
+  {
+   "date": "2026-11-09",
+   "releases": "Wholesale trade",
+   "gdp": 3.480964553754662
+  },
+  {
+   "date": "2026-11-10",
+   "releases": "Consumer Price Index",
+   "gdp": 3.4862415704770555
+  },
+  {
+   "date": "2026-11-12",
+   "releases": "Monthly Treasury Statement, \nExisting-home sales",
+   "gdp": 3.409813860905331
+  },
+  {
+   "date": "2026-11-13",
+   "releases": "Producer Price Index",
+   "gdp": 3.4130365636431126
+  },
+  {
+   "date": "2026-11-17",
+   "releases": "Retail sales, Import and export prices, Industrial production",
+   "gdp": 3.3841794923380686
+  },
+  {
+   "date": "2026-11-18",
+   "releases": "Housing starts",
+   "gdp": 3.2092633978726415
+  },
+  {
+   "date": "2026-11-25",
+   "releases": "GDP Q3, Pers. inc. and outlays, Adv. Census manuf. (M3-1), New-home sales, IP revision (11/24)",
+   "gdp": 2.901888724824464
+  },
+  {
+   "date": "2026-11-27",
+   "releases": "Advance Economic Indicators",
+   "gdp": 1.8853252848804125
+  },
+  {
+   "date": "2026-12-01",
+   "releases": "ISM Manufact., Construction spending",
+   "gdp": 3.103616152875399
+  }
+ ],
+ "archives_quarter_end": "2026-09-30",
+ "archives_current_quarter_count": 38,
+ "table_estimates": [
+  {
+   "date": "2026-10-29",
+   "gdp": 3.221724427605044
+  },
+  {
+   "date": "2026-11-03",
+   "gdp": 3.7213071327735436
+  },
+  {
+   "date": "2026-11-04",
+   "gdp": 3.4408393230263457
+  },
+  {
+   "date": "2026-11-06",
+   "gdp": 3.5493380422460863
+  },
+  {
+   "date": "2026-11-09",
+   "gdp": 3.480964553754662
+  },
+  {
+   "date": "2026-11-10",
+   "gdp": 3.4862415704770555
+  },
+  {
+   "date": "2026-11-12",
+   "gdp": 3.409813860905331
+  },
+  {
+   "date": "2026-11-13",
+   "gdp": 3.4130365636431126
+  },
+  {
+   "date": "2026-11-17",
+   "gdp": 3.3841794923380686
+  },
+  {
+   "date": "2026-11-18",
+   "gdp": 3.2092633978726415
+  },
+  {
+   "date": "2026-11-25",
+   "gdp": 2.901888724824464
+  },
+  {
+   "date": "2026-11-27",
+   "gdp": 1.8853252848804125
+  },
+  {
+   "date": "2026-12-01",
+   "gdp": 3.103616152875399
+  }
+ ],
+ "union_not_in_table": [
+  "2026-11-02"
+ ],
+ "first_block_last": "2026-11-25",
+ "criteria": {
+  "C1": true,
+  "C2": "inapplicable",
+  "C2b_after_reading": true,
+  "C3": true
+ },
+ "verdict": "lire tous les blocs"
+}

@@ -170,7 +170,8 @@ def rule(row: dict, today: date) -> tuple[bool, bool]:
     closes = {date.fromisoformat(d) for d in row.get("daily_1y") or []}
     start = date(today.year - 1, today.month, today.day)
     if row.get("first_trade"):
-        listed = datetime.fromtimestamp(row["first_trade"], timezone.utc).date()
+        # Pas `fromtimestamp` : il lève sous Windows avant 1970 (indices).
+        listed = date(1970, 1, 1) + timedelta(seconds=row["first_trade"])
         start = max(start, listed)
     expected = weekdays(start, today)
     if expected < MIN_WEEKDAYS or 2 * len(closes) >= expected:

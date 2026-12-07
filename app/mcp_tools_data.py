@@ -2995,6 +2995,17 @@ def register_discovery(server: FastMCP) -> None:
         classement dont on connaît le filtre est une mesure, un classement dont
         on l'ignore est une impression.
 
+        « DU JOUR » VEUT DIRE « DE LA DERNIÈRE SÉANCE COTÉE » : un lundi
+        matin, ce sont les variations du vendredi (mesuré le 2026-12-07 avant
+        l'ouverture, 400 lignes sur 400 datées du 04/12). Chaque ligne sert
+        `quoted_at` (instant UTC de la cotation), `market_state` (valeur BRUTE
+        de la source, aucun « ouvert / fermé » n'en est tiré) et
+        `session_date`, lue au fuseau de la place ; une date absente est
+        `null` avec `session_date_missing_reason`. L'écran sert `sessions`
+        (chaque date avec son nombre de lignes, plusieurs possibles juste après
+        l'ouverture), `rows_without_session_date` et `read_at`, l'heure de
+        lecture de la source que le cache sert.
+
         `most_shorted_stocks` N'A PAS de plancher de CAPITALISATION
         (`no_market_cap_floor`) et abaisse celui du prix à **1 $** contre 5 $
         ailleurs — d'où une micro-capitalisation à **+374,13 %** en tête d'un

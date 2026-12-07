@@ -1619,9 +1619,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         UN PRIX À 0 DANS UNE BOUGIE `1week` OU `1month` EST CORRIGÉ ET NOMMÉ :
         la source n'y a pas coté 0. Cette bougie seule porte
-        `corrected_fields` : `daily_sessions` = plus haut ou plus bas repris des
-        séances quotidiennes, `unavailable` = champ servi `null`. Cas mesuré :
+        `corrected_fields` : `daily_sessions` = champ repris des séances
+        quotidiennes, `unavailable` = champ servi `null`. Cas mesuré :
         `^KS11`, plus bas à 0. Mesures : docs/phase0/bougies-aberrantes.md.
+        MÊME BLOC SUR LA BOUGIE EN COURS LE LUNDI : la source l'envoie d'abord
+        sans clôture, ses quatre prix sont repris de la séance du jour. Jamais
+        sur une devise (`=X`) ni un contrat à terme (`=F`) : `unavailable`.
+        Mesures : docs/phase0/bougies-sans-prix.md.
         MÊME BLOC QUAND LA SEMAINE OU LE MOIS COMMENCE PAR UN FÉRIÉ : hors des
         États-Unis, la source y ouvre la bougie à la clôture de la veille, et en
         fait parfois le plus bas ou le plus haut. Ces champs sont repris des

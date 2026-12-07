@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T03:30:00Z",
-      "reveil_precedent": "D126 : un indice d'Asie n'affiche plus 0 % en attendant son premier cours (#935)",
-      "reveil_prochain": "Compléter la file ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-07T07:05:00Z",
+      "reveil_precedent": "D127 : le lundi, la bougie de la semaine en cours garde ses prix (#939)",
+      "reveil_prochain": "F95 (bougies par semaine et par mois à l'écran) ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 436 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 462 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 463 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -607,7 +607,9 @@
     { "ref": "D125", "type": "dette", "titre": "Croissance américaine estimée en direct (GDPNow) : les deux dernières estimations manquent à l'historique", "etat": "LIVRÉ", "pr": "#933", "note": "L'historique du trimestre va jusqu'au 1er décembre : le creux du 27 novembre (1,89 %) et la remontée à 3,10 %, le chiffre affiché en tête, y sont." },
     { "ref": "F94", "type": "lot", "titre": "Front : dire contre quoi la variation du jour est calculée quand ce n'est pas la clôture de la veille", "etat": "LIVRÉ", "pr": "front#244", "note": "Quand la variation du jour d'un indice, d'une devise ou d'une matière première n'est pas calculée contre la clôture officielle de la veille, une note sous le tableau nomme les lignes concernées : lundi 7/12 à l'aube, le dollar canadien (+0,0014 %, pourcentage publié par Yahoo)." },
     { "ref": "D126", "type": "dette", "titre": "Indices : à l'ouverture de Tokyo, le Nikkei affiche 0 % de variation sur la séance de la veille", "etat": "LIVRÉ", "pr": "#935", "note": "Mesuré lundi pendant deux heures d'ouvertures en Asie : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes en attendant leur premier cours. Un indice dans ce cas montre maintenant la vraie variation de sa dernière séance (Hang Seng −1,17 % au lieu de 0 %)." },
-    { "ref": "D127", "type": "dette", "titre": "Graphiques : la bougie de la semaine en cours sort sans aucun prix alors que la séance a eu lieu", "etat": "PRÊT", "pr": null, "note": "Ce lundi, la semaine de Kokusai Electric s'affiche sans ouverture, ni plus haut, ni plus bas, ni clôture, alors que la séance du jour a coté de 5 317 à 4 993 yens. À mesurer sur plusieurs titres avant de corriger." },
+    { "ref": "D127", "type": "dette", "titre": "Graphiques : la bougie de la semaine en cours sort sans aucun prix alors que la séance a eu lieu", "etat": "LIVRÉ", "pr": "#939", "note": "Les 55 titres et indices lus qui avaient coté ce lundi étaient touchés : semaine sans prix, ou absente comme sur le Nikkei. Elle reprend maintenant les prix de sa séance : Kokusai Electric, ouverture 5 317 yens, plus bas 4 804." },
+    { "ref": "D128", "type": "dette", "titre": "Graphiques : sur tout l'historique, la semaine en cours de certains indices n'est pas signalée comme en cours", "etat": "PRÊT", "pr": null, "note": "Sur l'historique complet, les semaines du S&P 500 commencent le dimanche et celles du Dow Jones le mercredi. À mesurer avant de corriger." },
+    { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "PRÊT", "pr": null, "note": "Le graphique ne propose que le jour, 4 h et 1 h ; les cours par semaine et par mois sont déjà prêts côté données." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 17:39 UTC — pilote local (Opus) : F102 en PR (`front#252`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D136 (back) → ligne front : F102.
+- **D136 relu** au MCP après déploiement : `SITM` en `price_history_truncated` aux bandes, et `SMTC` nomme `SITM` dans `peers_not_comparable`.
+- **Trouvé en route** : l'encadré « Aucun multiple servi » était vide pour une panne ordinaire aussi, pas seulement pour une division.
+- **Fait** : les deux causes ont leur phrase sur les bandes, le rendement, les pairs et la qualité ; les pairs sans multiple sont nommés avec leur raison.
+- **Vérifié** : fixture des vraies routes, 15 tests (13 rouges avant le code), 45 vérifications ; build, 119 `check:*` et smoke à 0 ; ouvert dans Chromium à 1440 et 390 px.
+- **Limite** : ces routes ne servent pas la division, la phrase ne l'affirme donc pas pour le titre.
+- **Suite** : fusion de `front#252` par le pilote, puis PR back de file (F102 `LIVRÉ`, `front#252`) ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC ; D137 et D138 sans fenêtre. Relire `SITM` et `RC` au MCP le 08/12. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 17:01 UTC — pilote local (Opus) : D136 en PR (`#960`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F101 (front) → ligne back : D136.

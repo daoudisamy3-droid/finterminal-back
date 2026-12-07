@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 13:25 UTC — pilote local (Sonnet) : F99 livrée, PR de file `#952`
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#249` (F99) fusionnée à 13:13 UTC ; `front#206` et `#208` (F5) toujours ouvertes.
+- **Relu au MCP** à 13:20 : `portfolio_summary` `v16`, NVO +0,13 €, réalisé −4,99 € ; `portfolio_capital_gains` NVO ligne 524 −0,64 €.
+- **Fait** : `#952`, F99 `LIVRÉ` (`front#249`), lots livrés 440 → 441, `--check` d'accord.
+- **Suite** : plus aucune ligne `PRÊT` → compléter la file depuis l'Arborescence (P1, P2, P3) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 13:30 UTC — pilote local (Sonnet) : F99 en PR (`front#249`), CI en cours
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `#951` (D132) fusionnée à 12:30. Dernière livrée D132 (back) → ligne front : F99. D116 hors fenêtre.

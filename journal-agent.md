@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 09:45 UTC — pilote local (Sonnet) : F96 `LIVRÉ` dans la file (`#944`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre (retiré à 09:18) ; aucune PR back ouverte, aucun ticket. `front#246` (F96) fusionnée à 09:40 UTC.
+- **Fait** : PR back `#944`, F96 `LIVRÉ` `front#246` dans `docs/chantiers.md` et `docs/etat-chantiers.json` (`lots_livres` 437 → 438, `--check` d'accord) ; route réelle notée `/portefeuille/watchlist`.
+- **D129 vérifiée au MCP** à 09:50 : `ticker_ohlcv("AMZN.MX", "1mo", "1week")` sert la semaine du 30/11 avec `Low` 4 990 et `corrected_fields` `Low: daily_sessions` (servi `null` ce matin).
+- **Suite** : D116 ce lundi entre 22:00 et 24:00 UTC (première ligne back `PRÊT`) ; sinon compléter la file pour la prochaine ligne `F…`.
+
 ## 2026-12-07 09:30 UTC — pilote local (Sonnet) : F96 en PR (`front#246`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:57) ; aucune PR back ouverte, aucun ticket. Dernière livrée D129 (back) → F96, première ligne `F…` `PRÊT`.

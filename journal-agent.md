@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 08:08 UTC — pilote local (Opus) : F95 en PR front (`front#245`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 07:10, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D127 (back) → F95.
+- **D127 vérifiée au MCP** vers 07:40 : `6525.T`, semaine du 07/12, quatre prix repris des séances (5 317 / 5 318 / 4 804 / 5 024). `^N225` non relu.
+- **Étape** : boutons « Semaine » (10 ans) et « Mois » (20 ans) sur l'onglet Cours ; jamais `max` (D128).
+- **Trouvé dans Chromium, aucun test ne le voyait** : RSI affiché, 1J → Semaine levait « Object is disposed » ; le volume imposait son ancien zoom (EOG, 10 ans demandés, 2022 à 2026 affichés) ; une dernière bougie sans prix perdait sa place. Corrigés dans la même PR.
+- **`front#245`** : CI verte, au pilote. En local, `check:unit` a deux tests hors du délai de 5 s, différents d'un passage à l'autre, verts seuls et en CI.
+- **Suite** : après la fusion, F95 `LIVRÉ` dans la file (PR back) ; puis ligne back : D128, ou D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 07:08 UTC — pilote local (Opus) : D127 en PR (`#939`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:16, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F94 (front) → D127.

@@ -1644,6 +1644,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
            payload la nomme ; elle n'est jamais retirée en silence. Il la
            nomme par la règle CALENDAIRE à ces deux intervalles, et par une
            règle de SÉANCE sur `1day` — cf. LA BOUGIE DU JOUR, plus bas.
+           En `1week` sur `max` (et `25y` sur `^NZ50`), la source ouvre parfois
+           ses semaines hors du lundi (`^GSPC`, `^DJI`) : `partial_candles.bucket` dit
+           lequel, et la semaine court six jours après la date de la bougie.
+           Mesures : docs/phase0/semaines-ancrage.md.
         2. **La PREMIÈRE bougie peut être tronquée par la fenêtre.** La source
            la date du lundi de son seau quoi qu'il arrive : la bougie
            `2026-08-31` sort avec Open=319,6 sur une fenêtre ouverte ce

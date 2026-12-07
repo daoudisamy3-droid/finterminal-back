@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 08:33 UTC — pilote local (Opus) : D128 en PR (`#941`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:20, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F95 (front) → D128 ; D116 hors fenêtre.
+- **Mesuré** à 08:18 (critères poussés avant, `4d923f0c`) : 6 séries sur 140 ouvrent leurs semaines hors du lundi. Les séances de [date, date + 6] redonnent la bougie 205 / 205, la semaine ISO 0 / 205.
+- **Corrigé** : la fin de la semaine se lit sur la date de la bougie, `bucket` nomme le jour d'ouverture. Vu par la vraie route : `^DJI` et `^NZ50` en cours jusqu'au 08/12, dites closes avant.
+- **`#941`** : CI verte, au pilote. À vérifier après déploiement : `ticker_ohlcv("AMZN.MX", "max", "1week")`, `bucket` dit « mardi » (`^DJI` et `^NZ50` dépassent le plafond).
+- **Trouvé** : hors lundi, un prix absent n'est pas repris des séances (`AMZN.MX`, plus bas `null`) → **D129** `PRÊT`, portée étroite.
+- **Non lu** : `^GSPC` pendant une séance de New York du lundi.
+- **Suite** : D116 ce lundi entre 22:00 et 24:00 UTC ; sinon D129. Aucune ligne `F…` `PRÊT`.
+
 ## 2026-12-07 08:25 UTC — pilote local (Sonnet) : F95 `LIVRÉ` dans la file (`#940`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:14) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.

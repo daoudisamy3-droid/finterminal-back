@@ -1958,7 +1958,8 @@ async def macro_context(
     # `v4` (D103) : une entrée v3 porterait encore une cotation datée du samedi.
     # `v5` (D112) : une entrée v4, une cotation du dimanche matin.
     # `v6` (D120) : une entrée v5, une variation à 0 % à tort le dimanche.
-    cache_key = Cache.build_key("portfolio", "macro_context", "v6")
+    # `v7` (D126) : une entrée v6, un indice à 0 % à tort à son ouverture.
+    cache_key = Cache.build_key("portfolio", "macro_context", "v7")
     cached = await cache.get(cache_key)
     if cached is not None:
         return cached

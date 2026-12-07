@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T00:20:00Z",
-      "reveil_precedent": "File complétée : D126, le Nikkei à 0 % à l'ouverture de Tokyo",
-      "reveil_prochain": "D126 (Phase 0 autour des ouvertures) ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-07T03:30:00Z",
+      "reveil_precedent": "D126 : un indice d'Asie n'affiche plus 0 % en attendant son premier cours (#935)",
+      "reveil_prochain": "Compléter la file ; D116 du lundi au jeudi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 435 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 461 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -605,7 +605,7 @@
     { "ref": "D123", "type": "dette", "titre": "Graphiques : une semaine avec des jours fériés ouvre et touche son plus bas au cours de la semaine d'avant", "etat": "LIVRÉ", "pr": "#930", "note": "Une semaine ou un mois qui commence par un jour férié prend son ouverture et son creux dans ses vraies séances, ou les laisse vides. Sur Kokusai Electric, la semaine du 04/05 descend à 6 727 yens et non à 6 477." },
     { "ref": "D124", "type": "dette", "titre": "Graphiques : même défaut quand la semaine ou le mois contient aussi un dividende", "etat": "LIVRÉ", "pr": "#931", "note": "Ces bougies prennent aussi leur ouverture et leurs extrêmes dans leurs vraies séances. Sur Aixtron, mai 2026 s'ouvre à 48,00 € et non à 46,98 €, le cours de la veille du 1er mai." },
     { "ref": "D125", "type": "dette", "titre": "Croissance américaine estimée en direct (GDPNow) : les deux dernières estimations manquent à l'historique", "etat": "LIVRÉ", "pr": "#933", "note": "L'historique du trimestre va jusqu'au 1er décembre : le creux du 27 novembre (1,89 %) et la remontée à 3,10 %, le chiffre affiché en tête, y sont." },
-    { "ref": "D126", "type": "dette", "titre": "Indices : à l'ouverture de Tokyo, le Nikkei affiche 0 % de variation sur la séance de la veille", "etat": "PRÊT", "pr": null, "note": "Lundi à 01h10 Paris, le Nikkei de vendredi s'affiche à 0 % alors qu'il a perdu 2,70 % ce jour-là : la source a déjà basculé sur la nouvelle séance sans avoir encore de cours. Mesurer combien de temps ça dure à chaque ouverture, puis ne plus servir ce zéro." },
+    { "ref": "D126", "type": "dette", "titre": "Indices : à l'ouverture de Tokyo, le Nikkei affiche 0 % de variation sur la séance de la veille", "etat": "LIVRÉ", "pr": "#935", "note": "Mesuré lundi pendant deux heures d'ouvertures en Asie : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes en attendant leur premier cours. Un indice dans ce cas montre maintenant la vraie variation de sa dernière séance (Hang Seng −1,17 % au lieu de 0 %)." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
@@ -627,6 +627,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 03:30", "etape": "D126 : indices d'Asie à 0 % à l'ouverture", "resultat": "Relevé pendant deux heures d'ouvertures : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes, en attendant leur premier cours. Ils montrent maintenant la vraie variation de leur dernière séance. PR #935.", "suite": "Compléter la file, et D116 lundi soir." },
     { "date": "2026-12-06 23:40", "etape": "D124 : jour férié et dividende dans la même bougie", "resultat": "90 bougies fausses sur 42 des 88 titres lus, toutes ouvertes au cours de la veille. Elles sont maintenant reprises des vraies séances. PR #931.", "suite": "Compléter la file, et D116 lundi soir." },
     { "date": "2026-12-06 23:20", "etape": "D123 : semaines et mois qui commencent par un jour férié", "resultat": "Hors des États-Unis, ces bougies ouvraient au cours de la veille : 68 titres touchés sur 88 lus. L'ouverture et le faux creux viennent maintenant des vraies séances. PR #930.", "suite": "D124, et D116 lundi soir." },
     { "date": "2026-12-06 23:05", "etape": "File complétée : D123 ajoutée", "resultat": "Sur Kokusai Electric, les bougies de la semaine qui contiennent des jours fériés au Japon commencent au cours de la semaine d'avant : un plus bas affiché 3,7 % sous le vrai plus bas de la Golden Week.", "suite": "D123, et D116 lundi soir." },

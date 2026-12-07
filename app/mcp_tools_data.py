@@ -2097,6 +2097,9 @@ def register(server: FastMCP) -> None:
         `change_basis: "yahoo_change_percent"` : la veille servie par Yahoo
         était le cours lui-même (matières premières le dimanche) ; la variation
         est son pourcentage publié, `previous_close` s'en déduit (arrondi).
+        `"previous_daily_row"` : l'indice attend le premier cours de sa
+        séance ; variation de la séance de `price_date`, contre la clôture
+        quotidienne précédente.
         Même forme pour `markets_forex` et `markets_commodities`.
         """
         return await relay_get("/api/v1/markets/indices")

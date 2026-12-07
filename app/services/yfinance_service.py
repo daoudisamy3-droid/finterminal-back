@@ -1526,11 +1526,13 @@ class YFinanceService:
         except Exception as e:  # noqa: BLE001 — absence nommée par la quote
             logger.warning("yfinance métadonnées %s : %s", yahoo_ticker, e)
             meta = {}
+        session = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
         quote = {
             "price": meta.get("regularMarketPrice"),
             "previous_close": meta.get("previousClose"),
             "change_percent": meta.get("regularMarketChangePercent"),
             "time": meta.get("regularMarketTime"),
+            "session_start": session.get("start"),
             "timezone": meta.get("exchangeTimezoneName"),
             "instrument_type": meta.get("instrumentType"),
         }

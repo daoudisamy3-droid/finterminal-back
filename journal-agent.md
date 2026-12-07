@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 19:10 UTC — pilote local (Sonnet) : D138 en PR (`#963`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D137 (back) → F103, mais `portfolio_summary` sert encore `v16` à 18:32 UTC : D137 pas en ligne, F103 non prise. Repli sur D138.
+- **Mesuré** (vrai `get_quality`, comptes et clôtures réels d'AAPL, seule la SEC en panne) : HTTP 503, réseau et débit gardés 86 400 s sous `sic: null`, comme un émetteur sans SIC. 8 tests rouges avant le code.
+- **Fait** : `issuer.status`/`reason` (`loaded`, `not_found` 24 h, `unavailable` 600 s, `not_requested`) ; TTL court renommé `input_unavailable` ; `/quality` `v7`, `quality_yf` `v3`. Première CI rouge sur deux tests qui épinglaient la clé `V2`, mis à jour avec leur raison.
+- **Suite** : relire `ticker_quality("TMDX")` après fusion (`issuer.status: loaded`, Altman Z 5,36). F103 dès que `portfolio_summary` sert `v17`. D116 ce soir 22:00-24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC.
+
 ## 2026-12-07 18:32 UTC — pilote local (Opus) : D137 en PR (`#962`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F102 (front) → ligne back : D137.

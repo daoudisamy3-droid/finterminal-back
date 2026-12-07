@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T14:55:00Z",
-      "reveil_precedent": "D134 : un historique effacé par une division d'actions est signalé, avec sa raison",
-      "reveil_prochain": "F101 (l'affichage) après déploiement ; D116 ce lundi entre 22:00 et 24:00 UTC ; D135 mardi avant 14:30 UTC",
+      "mis_a_jour": "2026-12-07T16:15:00Z",
+      "reveil_precedent": "F101 : les écrans disent qu'un historique manque à cause d'une division d'actions",
+      "reveil_prochain": "D116 ce lundi entre 22:00 et 24:00 UTC ; D135 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 442 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 443 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 469 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -619,7 +619,7 @@
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
-    { "ref": "F101", "type": "lot", "titre": "Front : dire qu'un historique manque à cause d'une division d'actions", "etat": "PRÊT", "pr": null, "note": "Les graphiques doivent écrire « division de 3 pour 1 datée du 07/12 » au lieu d'un simple message d'erreur." },
+    { "ref": "F101", "type": "lot", "titre": "Front : dire qu'un historique manque à cause d'une division d'actions", "etat": "LIVRÉ", "pr": "front#251", "note": "La veille et le jour d'une division d'actions, les graphiques, les performances et les mesures de risque d'un titre écrivent pourquoi les cours manquent : pour SiTime, « division d'actions de 3 pour 1 datée du 07/12/2026 », au lieu d'un message de panne." },
     { "ref": "F100", "type": "lot", "titre": "Front : dire si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance", "etat": "LIVRÉ", "pr": "front#250", "note": "Chaque écran dit maintenant si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance : pour Ardelyx, 7,99 $ dans ta liste de suivi (meilleure clôture) et 8,40 $ sur sa fiche (touché en séance)." },
     { "ref": "F99", "type": "lot", "titre": "Front : la carte Plus-values dit encore que le résultat des ventes suit le dollar du jour", "etat": "LIVRÉ", "pr": "front#249", "note": "L'écran dit maintenant que le gain d'une vente est compté au change du jour de chaque opération : sur Novo Nordisk, +0,13 € dans la Synthèse et −0,64 € pour la déclaration, l'écart venant du taux officiel retenu pour les impôts." },
     { "ref": "F98", "type": "lot", "titre": "Front : la performance depuis l'origine compte aussi les lignes vendues", "etat": "LIVRÉ", "pr": "front#248", "note": "Ta performance depuis l'origine compte maintenant aussi les titres vendus : ce lundi, +37,67 € au lieu de +42,58 €, dont −4,91 € pour CRWD, NVO et VOXR. Les dividendes d'EOG et RIO pas encore saisis sont signalés." },
@@ -644,6 +644,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 16:15", "etape": "F101 : la division d'actions dite à l'écran", "resultat": "La Synthèse, le Cours et le Risque d'un titre disent « division d'actions » quand ses cours manquent la veille et le jour d'une division, au lieu d'une panne : SiTime ce lundi, RC ce soir. PR front#251.", "suite": "D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 14:55", "etape": "D134 : historique effacé par une division d'actions", "resultat": "Sur 208 titres lus, le trou dure deux séances, la veille et le jour. Il est reconnu 14 fois sur 14, sans erreur sur 174 titres normaux, et sa raison est donnée. PR #957.", "suite": "F101 (l'affichage), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 14:25", "etape": "F100 : le plus haut et le plus bas sur un an à l'écran", "resultat": "La liste de suivi, les fiches et les marchés disent si ce sont des clôtures ou des cours de séance : 7,99 $ et 8,40 $ pour Ardelyx. PR front#250.", "suite": "Compléter la file, D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 14:00", "etape": "D133 : le plus haut et le plus bas sur un an", "resultat": "Deux définitions portaient le même nom, avec 2,3 % d'écart médian sur tes 11 titres. Chaque donnée dit maintenant la sienne. PR #954.", "suite": "F100 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC." },

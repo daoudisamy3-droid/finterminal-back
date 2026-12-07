@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 21:32 UTC — pilote local (Sonnet) : F104 `LIVRÉ` dans la file (`#967`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#966` (D141) verte (`pytest`, `etat`), `clean` : prête pour le pilote. `front#254` (F104) fusionnée à 21:22 UTC.
+- **Fait** : PR back `#967`, F104 `LIVRÉ` `front#254` dans la file et l'état (lots livrés 446). Partie de la branche de `#966` : fusionner `#966` d'abord.
+- **Suite** : D116 ce soir 22:00-24:00 UTC ; D142 ; D135 et D140 le 08/12 avant 14:30 UTC. Après fusion de `#966`, relire `portfolio_summary` en `v18`.
+
 ## 2026-12-07 21:35 UTC — pilote local (Sonnet) : D141 en PR (`#966`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#254` (F104) ouverte à 21:00, CI en cours, au pilote. D116 (fenêtre 22:00-24:00 UTC), D135 et D140 (le 08/12) hors fenêtre : D141.

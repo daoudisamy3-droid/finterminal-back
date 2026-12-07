@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 13:45 UTC — pilote local (Opus) : D133 en PR (`#954`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F99 (front) → ligne back : D133. D116 hors fenêtre.
+- **Mesuré** à 13:29 UTC, critères commités avant : Yahoo sert les extrêmes de SÉANCE (36 / 36 sur 19 titres, 25 / 25 indices) ; écart avec les clôtures médian 2,3 % sur 11 titres, ARDX 5,13 %.
+- **Fait** : `high_low_52w_basis` (`intraday` / `close`, `null` et sa raison pour FMP et TwelveData, non mesurés). Aucune valeur ne change. `watchlist` `v4`, fiche synthèse `6`, cache des marchés `v10`. CI verte (`pytest`, `etat`) ; suite locale arrêtée vers 49 %, deux échecs, les deux de `tests/test_governance.py` déjà connus sur ce poste (doctrine), verts en CI.
+- **File** : D133 `LIVRÉ`, F100 (l'affichage) en `PRÊT`, dettes ouvertes 10 → 9.
+- **Suite** : après fusion et déploiement, relire `watchlist`, `ticker_quote("ARDX")`, `markets_indices` au MCP, puis F100 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 13:40 UTC — pilote local (Sonnet) : file complétée, D133 en PR (`#953`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT` : D116, hors fenêtre (22:00-24:00 UTC). Dernière livrée F99 (front) → ligne back à ajouter.

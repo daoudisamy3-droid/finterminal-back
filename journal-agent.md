@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 14:17 UTC — pilote local (Opus) : F100 en PR (`front#250`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D133 (back) → ligne front : F100. D116 hors fenêtre.
+- **D133 relu** au MCP après déploiement : `watchlist` `v4` en `close`, `ticker_quote("ARDX")` en `intraday`, 13 indices sur 13 en `close`.
+- **Fait** : la base est lue dans `high_low_52w_basis` et écrite sur la Watchlist, les indices, les devises, les matières premières (clôtures), l'en-tête de la fiche, les Stats techniques, la fiche synthèse et la présélection mondiale (séance). `null` = « non établi » et sa raison ; clé absente = rien ; aucune valeur ne change.
+- **Vérifié** : build 0, 117 `check:*` à 0, smoke 0 ; `check:base-52-semaines` 52, `tests/base52Semaines.test.jsx` 7. Rendu avec données vu par les tests, pas dans un navigateur.
+- **Non fait** : `CLAUDE.md` du front lu en partie (conventions et sections touchées), trop long pour une session.
+- **Suite** : fusion de `front#250` par le pilote, puis PR back de file (F100 `LIVRÉ`, `front#250`) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 13:45 UTC — pilote local (Opus) : D133 en PR (`#954`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F99 (front) → ligne back : D133. D116 hors fenêtre.

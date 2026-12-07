@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 11:23 UTC — pilote local (Opus) : D131 en PR (`#949`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:06) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée F97 (front) → ligne back ; D116 hors fenêtre → D131.
+- **Mesuré** (`docs/phase0/performance-toutes-lignes.md`) : +37,76 € toutes lignes, contre +42,67 € pour les ouvertes. L'estimation de la file (+35,15 €) était fausse : elle additionnait un réalisé converti au change du jour, à 2,61 € du compte ; les flux en sont à 0,01 €. Critères écrits après la lecture du relevé, dit dans le document.
+- **Fait** : `totals.all_lines` (`v15`), `fees_pct_of_total_pnl` sur un seul périmètre (37,0 % au lieu de 32,8 %). 11 tests neufs, rouges avant le code.
+- **Local** : suite complète non menée au bout ; seuls échecs vus, les deux de `test_governance.py` déjà connus du poste. CI verte.
+- **Inscrit** : D132 (NVO vendue servie −1,73 € contre +0,13 € au change de ses opérations), F98 (l'affichage).
+- **Suite** : fusion de `#949` par le pilote, relire `totals.all_lines` au MCP, puis F98 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 11:15 UTC — pilote local (Sonnet) : file complétée, D131 (`#948`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:01) ; aucune PR back ouverte, aucun ticket ; `#947` déjà fusionnée. Dernière livrée F97 (front) → ligne back ; D116 hors fenêtre (11:00 UTC) → compléter la file.

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 00:20 UTC — pilote local (Sonnet) : file complétée, D126 (`#934`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 00:11. `#932` fermée en doublon (son commit est dans `#933`, fusionnée). Aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (00:10 UTC) → compléter la file.
+- **D125 vérifiée en production** (`macro_us_gdpnow`, lu à 00:13) : 14 points jusqu'au 2026-12-01, `workbook_estimate_date` 2026-12-01.
+- **D120 vue en séance ouverte** (`markets_commodities`, 00:02) : `previous_close` sur les 7 matières premières rouvertes ; blé et maïs fermés, en `yahoo_change_percent` à −0,85 % / −1,02 %.
+- **Relevé (D126)** : de 00:10 à 00:12, le Nikkei sert 0 % (`yahoo_change_percent`) sur la séance du 04/12, qui a perdu −2,70 % selon sa propre courbe. `^N225` est `REGULAR`, avec le cours de vendredi, la veille égale au cours, un pourcentage de 0 et un volume de 0. KOSPI, ASX et Hang Seng ne sont pas touchés.
+- **Fausse piste écartée** : `6525.T` le 31/07 (O = H = L = C, volume divisé par dix) est un plafond de hausse journalier de Tokyo (+1 000 ¥), pas une barre fausse.
+- **`#934`** : la file seule, au pilote.
+- **Suite** : D126 (Phase 0 autour des ouvertures, la prochaine à Tokyo mardi 00:00 UTC) ; D116 ce lundi dès 22:00 UTC.
+
 ## 2026-12-07 00:10 UTC — pilote local (Sonnet) : D125, l'évolution GDPNow perdait ses deux derniers points (`#932`, `#933`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 23:51. Aucune PR back ouverte, aucun ticket. Aucune ligne `F…` `PRÊT` ; D116 hors fenêtre (dimanche) → compléter la file.

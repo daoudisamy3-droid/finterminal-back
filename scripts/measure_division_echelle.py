@@ -50,6 +50,12 @@ confond avec une correction de cours.
 
 Une lecture en erreur est gardée avec le nom de l'erreur, jamais complétée. Un
 passage où aucun témoin ne répond n'est pas écrit (sortie 3).
+
+Instrument corrigé après le premier passage (23:06 UTC), critères inchangés : il
+demandait le plan par `range=1y`, qui tait les divisions à venir (`5606.KL`,
+`ATORX.ST`, `BID.VN` absentes, présentes par la requête de `get_splits`). La
+sonde prend désormais la requête de l'application ; le plan de ce premier passage
+est retiré du gel et nommé `wrong_request`, ses cotations restent.
 """
 
 from __future__ import annotations
@@ -129,6 +135,8 @@ def _now() -> str:
 def _read(session, symbol: str) -> dict:
     import yfinance as yf
 
+    from app.services.yfinance_service import CHART_MAX_SECONDS
+
     row: dict = {"read_at": _now()}
     try:
         info = yf.Ticker(symbol, session=session).info or {}
@@ -136,9 +144,15 @@ def _read(session, symbol: str) -> dict:
     except Exception as e:  # noqa: BLE001 — l'erreur est une lecture, gardée nommée
         row["quote_error"] = type(e).__name__
     try:
+        end = int(time.time())
         response = session.get(
             CHART.format(urlquote(symbol)),
-            params={"range": "1y", "interval": "1mo", "events": "splits"},
+            params={
+                "period1": end - CHART_MAX_SECONDS,
+                "period2": end,
+                "interval": "1mo",
+                "events": "splits",
+            },
             timeout=20,
         )
         response.raise_for_status()

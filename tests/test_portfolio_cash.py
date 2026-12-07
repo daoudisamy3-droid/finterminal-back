@@ -378,4 +378,4 @@ def test_the_shape_version_moves_with_the_shape():
     # `totals` a gagné `sector_exposure`, v12 avec `concentration.by_isin`, v13
     # avec les jambes de change dans `cash_diagnostics`), et un nom qui porte
     # une version oblige à renommer à chaque bump.
-    assert _summary()["shape_version"] == "v15"
+    assert _summary()["shape_version"] == "v16"

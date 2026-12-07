@@ -781,7 +781,7 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 def test_the_shape_version_keeps_moving_with_the_shape():
     # Le nom dit le contrat : ce test SUIT le numéro. v13 depuis que
     # `cash_diagnostics` porte les jambes de change (D65-2a).
-    assert _summary()["shape_version"] == "v15"
+    assert _summary()["shape_version"] == "v16"
 
 
 # --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------

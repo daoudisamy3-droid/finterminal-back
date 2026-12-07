@@ -5,7 +5,7 @@ Module stdlib pur, sans réseau. Décision et sources :
 
 La fiche reproduit les lignes 512 à 524, sans choisir à la place du déclarant et
 **sans calculer d'impôt dû**. Le `realized_pnl_eur` du portefeuille n'est pas ce
-résultat (§3) : il reste tel quel, l'écart se dit dans la réponse.
+résultat (§3) : l'écart se dit dans la réponse.
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ EPS = Decimal("0.000000001")
 
 REALIZED_PNL_NOTE = (
     "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient "
-    "le prix de revient par ticker, frais compris, et convertit au change du jour "
-    "de la lecture. L'écart peut aller jusqu'au signe "
-    "(docs/phase0/plus-values-2074.md §3)."
+    "le prix de revient par ticker, frais compris, et convertit chaque opération "
+    "au change enregistré avec elle, pas au fixing BCE. L'écart peut aller "
+    "jusqu'au signe (docs/phase0/plus-values-2074.md §3)."
 )
 
 TO_VERIFY: tuple[dict[str, str], ...] = (

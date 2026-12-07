@@ -94,12 +94,12 @@ def test_without_any_sale_it_is_the_open_total():
 
 
 def test_a_partial_sale_is_not_lost():
-    """Ni `total_pnl_eur` ni `realized_pnl_eur` ne portent le gain d'un allègement."""
+    """`total_pnl_eur` ne porte pas le gain d'un allègement ; le réalisé, si (D132)."""
     txs = [_buy("EOG", "USD", 2.0, 100.0, 0.8), _sell("EOG", "USD", 1.0, 150.0, 0.8)]
     totals = _totals(txs, _FakeYFinance(EOG=_quote(100.0)))
 
     assert totals["total_pnl_eur"] == pytest.approx(0.0)
-    assert totals["realized_pnl_eur"] == 0.0
+    assert totals["realized_pnl_eur"] == pytest.approx(40.0)
     assert totals["all_lines"]["pnl_eur"] == pytest.approx(40.0)
 
 

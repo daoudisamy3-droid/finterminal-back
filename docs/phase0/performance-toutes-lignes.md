@@ -61,3 +61,20 @@ bruts). La ligne est nommée dans `lines_with_unrecorded_dividends`, comme EOG
 dont le détachement d'octobre est encore en attente.
 
 **Non corrigé ici** : `realized_pnl_eur` lui-même (D132) et l'affichage (F98).
+
+## D132 : `realized_pnl_eur` prend les mêmes flux
+
+Chaque opération au change enregistré avec elle : CRWD +0,96 €, NVO +0,13 €,
+VOXR −6,08 €, total **−4,99 €** au lieu de −7,60 €. Avec les 0,09 € de dividende
+de VOXR, c'est la part vendue de `totals.all_lines` (−4,91 €). Rejoué sur le gel
+des 46 transactions par `tests/test_portfolio_realized.py`.
+
+**Vente partielle, décidé** (aucun cas sur le compte) : son résultat est servi sur
+la ligne restée ouverte et compté dans le total. Le coût sorti est le prix moyen
+en euros, la règle déjà suivie en devise. Le laisser dehors le perdait : il n'était
+ni dans `total_pnl_eur` ni dans `realized_pnl_eur`. Même chose pour une ligne
+soldée puis rachetée, dont le premier résultat disparaissait au rachat.
+
+**L'écart avec la 2074 reste** : elle convertit au fixing BCE et sort NVO à
+−0,64 €, contre +0,13 € ici. Deux changes du même jour suffisent à inverser un
+résultat aussi petit ; pour déclarer, c'est la 2074 qui compte.

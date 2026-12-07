@@ -319,6 +319,21 @@ def bucket_end(day: date, interval: str) -> date:
     return start.replace(day=calendar.monthrange(start.year, start.month)[1])
 
 
+_WEEKDAYS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+
+
+def _candle_span(day: date, interval: str) -> tuple[date, date]:
+    """Premier et dernier jour que couvre la bougie DATÉE `day` par la source.
+
+    D128 (`docs/phase0/semaines-ancrage.md`) : en `max`, Yahoo peut ouvrir ses
+    semaines un autre jour que le lundi. Hors lundi, les séances de [date, date + 6]
+    redonnent la bougie 205 fois sur 205, celles de la semaine ISO jamais.
+    """
+    if interval == "1wk":
+        return day, day + timedelta(days=6)
+    return bucket_start(day, interval), bucket_end(day, interval)
+
+
 #: Clés sous lesquelles la source porte son horodatage, dans l'ordre de lecture.
 #:
 #: `Date` en quotidien, hebdomadaire et mensuel ; **`Datetime` aux neuf
@@ -919,14 +934,19 @@ def partial_candles(
 
     last_day = _row_day(bars[-1])
     if last_day is not None:
-        end = bucket_end(last_day, interval)
+        start, end = _candle_span(last_day, interval)
+        if interval == "1wk" and last_day.weekday():
+            block["bucket"] = (
+                f"semaine de sept jours, ouverte le {_WEEKDAYS[last_day.weekday()]} "
+                "(ancrage de la SOURCE, lu sur la derniere bougie)"
+            )
         # `>=` (D122) : `end` est le DERNIER jour du seau, pas le lendemain.
         # Par `>`, le 31/12 à New York la bougie de décembre était dite close
         # de l'ouverture à la clôture.
         if end >= clock:
             block["last"] = {
                 "date": str(bars[-1].get("Date")),
-                "bucket_start": bucket_start(last_day, interval).isoformat(),
+                "bucket_start": start.isoformat(),
                 "bucket_end": end.isoformat(),
                 "reason": "seau_calendaire_en_cours",
             }
@@ -939,7 +959,7 @@ def partial_candles(
             "premiere bougie n'est pas mesurable ici"
         )
     elif first_day is not None:
-        start = bucket_start(first_day, interval)
+        start, _ = _candle_span(first_day, interval)
         if start < window_start:
             block["first"] = {
                 "date": str(bars[0].get("Date")),

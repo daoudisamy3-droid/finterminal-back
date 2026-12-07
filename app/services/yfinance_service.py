@@ -1663,7 +1663,7 @@ class YFinanceService:
             hourly = self._hourly_bars(ticker, "1y")
             fx_closes = markets_enrichment.fx_daily_closes(hourly or [])
             if fx_closes:
-                closes, basis = fx_closes, "last_hourly_bar_before_17h_new_york"
+                closes, basis = fx_closes, markets_enrichment.FX_17H_BASIS
             else:
                 basis = "fx_daily_bar_near_open"
         # D118 : la série continue d'un contrat à terme change d'échéance sans

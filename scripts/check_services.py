@@ -88,7 +88,9 @@ class Ecart:
 
     `job` est `None` pour un `ORPHELIN` (aucun job ne correspond), `service`
     est `None` pour un `MANQUANT` (aucun service ne le lance). `detail` est une
-    phrase prête à lire, et ne contient jamais la valeur d'une variable.
+    phrase prête à lire, et ne contient jamais la valeur d'une variable — ni
+    celle d'un `startCommand`, qui s'écrit à la main dans l'interface Railway
+    et peut donc porter une clé en clair (cf. `_module_lisible`).
     """
 
     verdict: str
@@ -111,6 +113,29 @@ ORDRE = (
 
 _DRAPEAU_JOB = re.compile(r"--job[=\s]+([A-Za-z0-9_]+)")
 _MODULE = re.compile(r"-m[=\s]+([A-Za-z0-9_.]+)")
+
+
+def _module_lisible(commande: str | None) -> str:
+    """Ce qu'on dit d'une commande ORPHELINE — **jamais la commande elle-même**.
+
+    Un `startCommand` Railway est écrit à la main dans l'interface : rien
+    n'empêche d'y poser une valeur en clair (`FRED_API_KEY=... python -m ...`).
+    Ce détail part sur Telegram, où il resterait lisible indéfiniment. On ne
+    recopie donc que le module `-m`, dont le motif n'admet que des identifiants
+    pointés — et quand il n'y en a pas, on le dit sans montrer le reste.
+
+    Le même raisonnement ne s'applique pas à `COMMANDE NON RÉSOLUE`, qui ne
+    relaie que le nom du job capturé par `--job` : un identifiant, pas une
+    valeur.
+    """
+    if not commande:
+        return "Aucune commande de démarrage n'est posée sur ce service."
+    if (trouve := _MODULE.search(commande)) is not None:
+        return f"Elle lance `python -m {trouve.group(1)}`."
+    return (
+        "Sa commande ne porte aucun module `-m` lisible ; elle n'est pas "
+        "recopiée ici, car un `startCommand` peut porter une valeur en clair."
+    )
 
 
 def references() -> dict[str, Job]:
@@ -242,8 +267,7 @@ def comparer(jobs: dict[str, Job], services: list[Service]) -> list[Ecart]:
                     nom_service,
                     f"le service « {nom_service} » a une cadence « {cadence} » et "
                     "sa commande ne correspond à aucun job déclaré : il tourne en "
-                    "échec à chaque passage. Commande servie : "
-                    f"« {commande or '(aucune)'} »",
+                    f"échec à chaque passage. {_module_lisible(commande)}",
                 )
             )
         # sans cadence et sans job apparié : ce n'est pas un cron, hors périmètre

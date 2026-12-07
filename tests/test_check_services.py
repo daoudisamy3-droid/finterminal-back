@@ -488,3 +488,29 @@ def test_ONE_missing_job_among_matched_ones_is_still_code_1(monkeypatch, caplog)
         assert check_services.main(["--projet", "p", "--environnement", "e"]) == 1
     tout = "\n".join(r.getMessage() for r in caplog.records)
     assert "MANQUANT" in tout and "tenk_sections" in tout
+
+
+def test_an_ORPHELIN_detail_NEVER_echoes_the_start_command():
+    """Un `startCommand` Railway s'écrit à la main dans l'interface, et le
+    détail d'un écart part sur Telegram. Recopier la commande y poserait en
+    clair, et pour toujours, une valeur que personne n'a relue."""
+    secret = "FRED_API_KEY=cle-en-clair-0123456789 python -m scripts.inconnu"
+    ecarts = comparer({}, [("cron-bidon", secret, "0 3 * * *")])
+    assert [e.verdict for e in ecarts] == ["ORPHELIN"]
+    detail = ecarts[0].detail
+    assert "cle-en-clair-0123456789" not in detail
+    assert "FRED_API_KEY" not in detail
+    # ce qu'on garde : le module, qui est l'information utile
+    assert "python -m scripts.inconnu" in detail
+
+
+def test_an_ORPHELIN_without_a_readable_module_says_so_rather_than_showing_it():
+    ecarts = comparer({}, [("cron-bidon", "bash -c 'curl -H x:SECRET'", "0 3 * * *")])
+    assert "SECRET" not in ecarts[0].detail
+    assert "aucun module" in ecarts[0].detail
+
+
+def test_an_ORPHELIN_with_no_command_at_all_is_still_readable():
+    ecarts = comparer({}, [("cron-bidon", None, "0 3 * * *")])
+    assert [e.verdict for e in ecarts] == ["ORPHELIN"]
+    assert "Aucune commande" in ecarts[0].detail

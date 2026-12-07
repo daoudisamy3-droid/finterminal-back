@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 445 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 472 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -621,7 +621,7 @@
     { "ref": "D138", "type": "dette", "titre": "Qualité : une panne de la SEC prive un titre d'un de ses scores pendant 24 h", "etat": "LIVRÉ", "pr": "#963", "note": "Quand le site de l'autorité boursière américaine ne répond pas, la fiche Qualité ne garde plus 24 h un score d'Altman vide : elle réessaie au bout de 10 minutes, et dit que c'est une panne et non une absence." },
     { "ref": "D139", "type": "dette", "titre": "Dividendes : une liste vide lue pendant une panne est gardée 7 jours", "etat": "LIVRÉ", "pr": "#965", "note": "Après une coupure, ou autour d'une division d'actions, FinTerminal pouvait affirmer pendant une semaine qu'un titre n'avait rien versé : Ready Capital ce lundi, 0 dividende au lieu de 57. La liste est maintenant entière, ou dite inconnue." },
     { "ref": "D140", "type": "dette", "titre": "Divisions d'actions : une liste lue juste avant une division reste gardée jusqu'à 24 h", "etat": "PRÊT", "pr": null, "note": "Le jour où un de tes titres divise ses actions, sa valeur pourrait être fausse quelques heures. À mesurer un jour de division, mardi ou vendredi." },
-    { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "PRÊT", "pr": null, "note": "Quand le cours d'un titre manque, le pourcentage compte son coût mais pas son résultat. Lu dans le code, pas encore mesuré." },
+    { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "LIVRÉ", "pr": "#966", "note": "Quand le cours d'un de tes titres manque, FinTerminal ne sert plus un pourcentage de performance faux (13,33 % au lieu de 20 % sur un exemple) : il le dit inconnu, et pourquoi." },
     { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "PRÊT", "pr": null, "note": "Sur un portefeuille d'exemple, une ligne sans cours donne −98,80 % par an face à l'indice. L'écran refuse déjà ce chiffre, le serveur le calcule encore." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },

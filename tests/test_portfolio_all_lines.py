@@ -120,6 +120,44 @@ def test_an_unpriced_open_line_gives_null_and_its_reason():
     assert totals["fees_pct_of_total_pnl"] is None
 
 
+def test_an_unpriced_open_line_leaves_no_open_lines_percentage():
+    """D141 : 16 € gagnés sur EOG (80 € investis), AIXA (40 €) sans cours.
+
+    Avant : 16 / 120 = 13,33 %, le résultat d'une ligne divisé par le coût des
+    deux — ni le 20 % d'EOG, ni le résultat du livre. Même règle qu'`all_lines`
+    et que le XIRR : une ligne ouverte non valorisée rend le total inconnu.
+    """
+    txs = [_buy("EOG", "USD", 1.0, 100.0, 0.8), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
+    totals = _totals(txs, _FakeYFinance(EOG=_quote(120.0)))
+
+    assert totals["unpriced_lines"] == 1
+    assert totals["total_pnl_eur"] is None
+    assert totals["total_pnl_pct"] is None
+    assert totals["total_pnl_unavailable_reason"] == "no_valuation"
+    # Les faits restent servis : ce qui a été investi, et ce qui est valorisé.
+    assert totals["invested_eur"] == pytest.approx(120.0)
+    assert totals["capital_pnl_eur"] == pytest.approx(16.0)
+
+
+def test_every_open_line_priced_keeps_the_open_lines_percentage():
+    txs = [_buy("EOG", "USD", 1.0, 100.0, 0.8), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
+    # AIXA se cote sous `AIXA.DE`, que la doublure range sous `AIXA_DE`.
+    totals = _totals(txs, _FakeYFinance(EOG=_quote(120.0), AIXA_DE=_quote(50.0)))
+
+    assert totals["total_pnl_eur"] == pytest.approx(26.0)
+    assert totals["total_pnl_pct"] == pytest.approx(26.0 / 120.0)
+    assert totals["total_pnl_unavailable_reason"] is None
+
+
+def test_everything_sold_keeps_a_zero_open_lines_result():
+    """Plus aucune ligne ouverte : rien n'est non valorisé, le total reste 0,00 €."""
+    txs = [_buy("VENDU", "USD", 1.0, 100.0, 0.80), _sell("VENDU", "USD", 1.0, 110.0, 0.90)]
+    totals = _totals(txs, _FakeYFinance(), None)
+    assert totals["total_pnl_eur"] == pytest.approx(0.0)
+    assert totals["total_pnl_pct"] is None
+    assert totals["total_pnl_unavailable_reason"] is None
+
+
 def test_an_order_without_a_rate_gives_null_and_its_reason():
     txs = [_buy("EOG", "USD", 1.0, 100.0, 0.8), _buy("TMDX", "USD", 1.0, 70.0, None)]
     yfinance = _FakeYFinance(EOG=_quote(120.0), TMDX=_quote(80.0))

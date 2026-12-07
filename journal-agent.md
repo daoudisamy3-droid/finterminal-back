@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 03:40 UTC — pilote local (Sonnet) : file complétée, F94 (`#936`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 03:35, retiré. `#935` déjà fusionnée. Aucun ticket. Front : `front#206` et `front#208` (F5, brouillon, attend Daoudi) inchangées.
+- **Choix** : dernière livrée D126 (back) → ligne front ; aucune `F…` `PRÊT`, D116 hors fenêtre → compléter la file.
+- **Relevé (F94)** : `change_basis` servi sur les trois instantanés de Marchés, 0 occurrence dans `src/` du front. Au MCP à 03:26 : 12/12 indices et 9/9 matières premières en `previous_close` — la fixture se lira en fenêtre (week-end avant 23:00 UTC, ou ouverture d'Asie).
+- **D126 en production** : non vérifiable à 03:26 (Tokyo et Hong Kong déjà cotés, Nikkei −0,04 % en `previous_close`) ; à relire mardi 00:00-00:30 UTC.
+- **`#936`** : la file seule, au pilote.
+- **Suite** : D116 ce lundi dès 22:00 UTC ; F94 samedi ou dimanche.
+
 ## 2026-12-07 03:30 UTC — pilote local (Sonnet) : D126 reprise et livrée (`#935`)
 
 - **Entrée** : pas de `PAUSE` ; verrou de 01:33 périmé (95 min), le réveil Opus de 00:27 est mort après sa mesure, code écrit et non commité. Verrou reposé à 03:12. Aucune PR back ouverte, aucun ticket.

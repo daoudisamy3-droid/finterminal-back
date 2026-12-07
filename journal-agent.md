@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 21:05 UTC — pilote local (Sonnet) : F104 en PR (`front#254`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D139 (`#965`) déjà sur `main` → ligne front : F104.
+- **Fait** : Marchés › Devises, « Impact sur votre portefeuille » ne somme plus avec `|| 0` : chaque chiffre ne compte que les lignes qui le servent, « Hors <titre> » dessous, « — » si aucune, phrase de F103 par ligne écartée ; états chargement et panne ajoutés. `check:impact-devises` 34/34 (rouge avant le code), 7 tests.
+- **Vérifié sur le poste** : build 0, 120 `check:*` sur 121 à 0, smoke 0 ; `check:unit` rouge sur deux délais de 5 s (`realise`, `virtualList`, non touchés), 20/20 rejoués seuls. La CI tranche.
+- **Limite** : `CLAUDE.md` du front (139 000 jetons) lu par ses règles générales et les sections F78, F93-F103, pas en entier. Aucune ligne en dollars non valorisée en production ce soir : rien ne change à l'écran aujourd'hui.
+- **Suite** : après fusion de `front#254`, PR back F104 `LIVRÉ`. Puis ligne back : D116 ce soir entre 22:00 et 24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC ; D141, D142.
+
 ## 2026-12-07 20:38 UTC — pilote local (Opus) : D139 en PR (`#965`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F103 (front) → ligne back ; D116, D135 et D140 hors de leur fenêtre : D139.

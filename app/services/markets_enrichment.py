@@ -119,6 +119,21 @@ def weekend_quote_day(quote: dict) -> date | None:
     return None
 
 
+def awaiting_first_price(quote: dict) -> bool:
+    """Le cours d'un indice date d'avant la séance que Yahoo annonce (`session_start`).
+
+    D126, mesuré le 2026-12-07 (`docs/phase0/ouverture-indices.md`) : autour de
+    l'ouverture, Yahoo remet la veille au dernier cours et le pourcentage à 0
+    avant de servir le premier cours. Cette heure sépare ce zéro-là d'une
+    variation réellement nulle. Seuls les indices ont été mesurés.
+    """
+    start, at = quote.get("session_start"), quote.get("time")
+    return (
+        quote.get("instrument_type") == "INDEX"
+        and start is not None and at is not None and at < start
+    )
+
+
 def _friday_before(day: date) -> date:
     return day - timedelta(days=day.weekday() - 4)
 
@@ -173,7 +188,7 @@ def build_enriched_quote(
     """Construit la quote enrichie à partir d'une liste (date_iso, close) triée ASC.
 
     `quote` est la cotation officielle de Yahoo (`price`, `previous_close`,
-    `change_percent`, `time`, `timezone`), lue dans les métadonnées de l'historique. D59, mesuré
+    `change_percent`, `time`, `session_start`, `timezone`), lue dans les métadonnées de l'historique. D59, mesuré
     le 2026-11-28 sur les 32 symboles (`docs/phase0/marches-variation.md`) :
     l'historique quotidien n'avait pas la séance du 27 sur 7 indices hors
     États-Unis (^GDAXI servi au 26), et sa ligne précédente n'était pas la
@@ -207,7 +222,12 @@ def build_enriched_quote(
     contrats à terme, et la variation sortait à 0 % partout. Le pourcentage des
     mêmes métadonnées (`change_percent`) reste juste, 9 / 9 contre la ligne de
     la veille du contrat : il sert alors la variation, et `previous_close` s'en
-    déduit. `change_basis` dit laquelle des deux bases a servi.
+    déduit. `change_basis` dit quelle base a servi.
+
+    D126 : un indice qui attend le premier cours de sa séance
+    (`awaiting_first_price`) a la veille confondue ET un pourcentage nul ; sa
+    variation se lit contre la ligne quotidienne précédente
+    (`change_basis: "previous_daily_row"`), `null` sans elle.
     """
     if not closes:
         return None
@@ -253,7 +273,17 @@ def build_enriched_quote(
     if prev and math.isclose(last, prev, rel_tol=1e-6):
         # Un pourcentage nul est une mesure : 0 reste servi.
         percent_change = official.get("change_percent")
-        if percent_change is None:
+        if not percent_change and awaiting_first_price(official):
+            row = closes[-2][1] if len(closes) > 1 else None
+            if not row:
+                percent_change = None
+                prev, change_basis, reason = None, None, "previous_close_unavailable"
+            else:
+                # Les lignes sont en simple précision : une séance plate reste à 0.
+                prev = last if math.isclose(last, row, rel_tol=1e-6) else row
+                percent_change = (last - prev) / prev * 100.0
+                change_basis = "previous_daily_row"
+        elif percent_change is None:
             prev, change_basis, reason = None, None, "previous_close_unavailable"
         else:
             prev = last / (1 + percent_change / 100.0)

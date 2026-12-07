@@ -464,3 +464,69 @@ def test_distinct_previous_close_ignores_yahoo_change_percent():
     assert out["percent_change"] == pytest.approx(-2.0497, abs=1e-3)
     assert out["previous_close"] == 3.659
     assert out["change_basis"] == "previous_close"
+
+
+# D126 — cas figé le lundi 2026-12-07 à 01:20 UTC, dix minutes avant
+# l'ouverture de Hong Kong (`docs/phase0/ouverture-indices.json`).
+
+_HSI_CLOSES = [
+    ("2026-12-02", 22663.349609375), ("2026-12-03", 22536.619140625),
+    ("2026-12-04", 22272.51953125),
+]
+
+
+def _hang_seng(closes=_HSI_CLOSES, **overrides):
+    quote = {
+        "price": 22272.52,
+        "previous_close": 22272.52,
+        "change_percent": 0.0,
+        "time": 1796371714,  # vendredi 2026-12-04 08:08:34 UTC
+        "session_start": 1796607000,  # lundi 2026-12-07 01:30 UTC
+        "timezone": "Asia/Hong_Kong",
+        "instrument_type": "INDEX",
+        **overrides,
+    }
+    return build_enriched_quote("^HSI", closes, "HKD", quote)
+
+
+@pytest.mark.parametrize("change_percent", [0.0, None])
+def test_index_waiting_for_its_first_price_reads_the_previous_row(change_percent):
+    """Hang Seng servi à 0 % à l'ouverture, quand sa séance de vendredi a perdu 1,17 %."""
+    out = _hang_seng(change_percent=change_percent)
+    assert out["price_date"] == "2026-12-04"
+    assert out["percent_change"] == pytest.approx(-1.1718, abs=1e-3)
+    assert out["previous_close"] == 22536.619140625
+    assert out["change"] == pytest.approx(-264.1, abs=0.01)
+    assert out["change_basis"] == "previous_daily_row"
+    assert out["change_unavailable_reason"] is None
+
+
+def test_index_truly_flat_last_session_stays_zero():
+    out = _hang_seng([("2026-12-03", 22272.51953125), ("2026-12-04", 22272.51953125)])
+    assert (out["change"], out["percent_change"]) == (0.0, 0.0)
+    assert out["change_unavailable_reason"] is None
+
+
+def test_index_flat_inside_its_session_stays_zero():
+    """Cours de la séance en cours, égal à la veille : le zéro est une mesure."""
+    out = _hang_seng(time=1796607600)
+    assert out["price_date"] == "2026-12-07"
+    assert (out["change"], out["percent_change"]) == (0.0, 0.0)
+    assert out["change_basis"] == "yahoo_change_percent"
+
+
+def test_index_without_previous_row_is_null_not_zero():
+    out = _hang_seng([("2026-12-04", 22272.51953125)])
+    assert out["percent_change"] is None
+    assert out["change"] is None
+    assert out["previous_close"] is None
+    assert out["change_basis"] is None
+    assert out["change_unavailable_reason"] == "previous_close_unavailable"
+
+
+def test_future_before_its_session_keeps_the_yahoo_percent():
+    """D120 n'est pas touchée : le contrat à terme garde le pourcentage publié."""
+    out = _natgas(session_start=1796600000)
+    assert out["percent_change"] == -2.05
+    assert out["change_basis"] == "yahoo_change_percent"
+    assert _natgas(session_start=1796600000, change_percent=0.0)["percent_change"] == 0.0

@@ -363,3 +363,36 @@ def test_get_yahoo_quote_enriched_returns_none_on_no_data():
 
     svc = _make_service(fake)
     assert _run(svc.get_yahoo_quote_enriched("^GSPC")) is None
+
+
+def test_index_session_start_is_read_from_metadata(monkeypatch):
+    """D126 : avant le premier cours de la séance, la veille de Yahoo est le cours."""
+    import pandas as pd
+
+    from app.services import yfinance_service
+
+    class _HangSeng:
+        history_metadata = {
+            "regularMarketPrice": 22272.52,
+            "previousClose": 22272.52,
+            "regularMarketChangePercent": 0.0,
+            "regularMarketTime": 1796371714,
+            "exchangeTimezoneName": "Asia/Hong_Kong",
+            "currency": "HKD",
+            "instrumentType": "INDEX",
+            "currentTradingPeriod": {"regular": {"start": 1796607000, "end": 1796630400}},
+        }
+
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def history(self, **_kwargs):
+            return pd.DataFrame(
+                {"Close": [22536.619140625, 22272.51953125]},
+                index=pd.DatetimeIndex(["2026-12-03", "2026-12-04"], tz="Asia/Hong_Kong"),
+            )
+
+    monkeypatch.setattr(yfinance_service.yf, "Ticker", _HangSeng)
+    out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("^HSI"))
+    assert out["percent_change"] == pytest.approx(-1.1718, abs=1e-3)
+    assert out["change_basis"] == "previous_daily_row"

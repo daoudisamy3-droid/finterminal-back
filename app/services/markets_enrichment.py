@@ -5,7 +5,8 @@ Format de sortie de `build_enriched_quote` :
     {symbol, name, price, price_date, price_time, change, percent_change,
      change_unavailable_reason, change_basis, currency,
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
-     high_52w, low_52w, position_in_52w_pct,
+     high_52w, low_52w, position_in_52w_pct, high_low_52w_basis,
+     high_low_52w_basis_unavailable_reason,
      sparkline_30d, closes_basis, futures_contract, previous_close,
      discarded_quote}
 """
@@ -228,6 +229,11 @@ def build_enriched_quote(
     (`awaiting_first_price`) a la veille confondue ET un pourcentage nul ; sa
     variation se lit contre la ligne quotidienne précédente
     (`change_basis: "previous_daily_row"`), `null` sans elle.
+
+    D133 : `high_52w` / `low_52w` sont les extrêmes des CLÔTURES (cours du
+    moment compris), pas ceux de séance que sert `/quote` : 2,97 % d'écart sur
+    ^KS11, 11,54 % sur ^VIX (`docs/phase0/base-52-semaines.md`).
+    `high_low_52w_basis` le dit, `null` quand les lignes n'en sont pas.
     """
     if not closes:
         return None
@@ -294,6 +300,7 @@ def build_enriched_quote(
     low_52w = min(values)
     pos = compute_52w_position(last, high_52w, low_52w)
     sparkline = values[-30:]
+    not_closes = closes_basis in ("fx_daily_bar_near_open", CONTRACT_UNAVAILABLE)
     out = {
         "symbol": symbol,
         "name": symbol,
@@ -311,6 +318,8 @@ def build_enriched_quote(
         "high_52w": high_52w,
         "low_52w": low_52w,
         "position_in_52w_pct": pos,
+        "high_low_52w_basis": None if not_closes else "close",
+        "high_low_52w_basis_unavailable_reason": closes_basis if not_closes else None,
         "sparkline_30d": sparkline,
         "closes_basis": closes_basis,
         "futures_contract": (quote or {}).get("futures_contract"),

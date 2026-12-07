@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T13:25:00Z",
-      "reveil_precedent": "F99 : l'écran dit que le gain d'une vente est au change de ses opérations",
-      "reveil_prochain": "compléter la file ; D116 ce lundi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-07T14:00:00Z",
+      "reveil_precedent": "D133 : le plus haut et le plus bas sur un an disent leur base",
+      "reveil_prochain": "F100 ; D116 ce lundi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 441 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 467 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 468 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -613,10 +613,11 @@
     { "ref": "D130", "type": "dette", "titre": "Mouvements du jour : le classement ne dit pas de quelle séance il parle", "etat": "LIVRÉ", "pr": "#946", "note": "Chaque ligne des hausses et baisses porte maintenant sa date de séance : ServiceTitan, à +8,08 % ce lundi matin, est datée du vendredi 4 décembre. L'affichage suit avec F97." },
     { "ref": "D131", "type": "dette", "titre": "Portefeuille : la « performance totale depuis l'origine » oublie les lignes vendues", "etat": "LIVRÉ", "pr": "#949", "note": "Toutes lignes comptées, ton portefeuille a gagné +37,76 € depuis l'origine, pas +42,67 € : les lignes vendues ont coûté 4,91 €. Le calcul retombe sur le compte à un centime près. L'affichage suit avec F98." },
     { "ref": "D132", "type": "dette", "titre": "Portefeuille : le gain d'une ligne vendue change chaque jour avec le dollar", "etat": "LIVRÉ", "pr": "#951", "note": "Le résultat d'une vente est figé au dollar du jour de l'achat et de la vente : Novo Nordisk +0,13 € au lieu de −1,73 €, et −4,99 € pour les trois lignes vendues au lieu de −7,60 €." },
-    { "ref": "D133", "type": "dette", "titre": "Plus haut et plus bas sur 52 semaines : deux définitions sous le même nom, selon l'écran", "etat": "PRÊT", "pr": null, "note": "Pour Monolithic Power, ta liste de suivi affiche un plus haut sur un an de 1 689,89 $ (meilleure clôture) et la fiche synthèse 1 714,09 $ (plus haut touché en séance), sous le même libellé ; pour Ardelyx, 7,99 $ contre 8,40 $." },
+    { "ref": "D133", "type": "dette", "titre": "Plus haut et plus bas sur 52 semaines : deux définitions sous le même nom, selon l'écran", "etat": "LIVRÉ", "pr": "#954", "note": "Les données disent maintenant si le plus haut sur un an est une clôture ou un cours touché en séance : pour Ardelyx, 7,99 $ en clôture et 8,40 $ en séance. L'affichage suit avec F100." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
+    { "ref": "F100", "type": "lot", "titre": "Front : dire si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance", "etat": "PRÊT", "pr": null, "note": "Ta liste de suivi montre la meilleure clôture, la fiche d'un titre le plus haut touché en séance, sans le dire : 7,99 $ et 8,40 $ pour Ardelyx." },
     { "ref": "F99", "type": "lot", "titre": "Front : la carte Plus-values dit encore que le résultat des ventes suit le dollar du jour", "etat": "LIVRÉ", "pr": "front#249", "note": "L'écran dit maintenant que le gain d'une vente est compté au change du jour de chaque opération : sur Novo Nordisk, +0,13 € dans la Synthèse et −0,64 € pour la déclaration, l'écart venant du taux officiel retenu pour les impôts." },
     { "ref": "F98", "type": "lot", "titre": "Front : la performance depuis l'origine compte aussi les lignes vendues", "etat": "LIVRÉ", "pr": "front#248", "note": "Ta performance depuis l'origine compte maintenant aussi les titres vendus : ce lundi, +37,67 € au lieu de +42,58 €, dont −4,91 € pour CRWD, NVO et VOXR. Les dividendes d'EOG et RIO pas encore saisis sont signalés." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
@@ -640,6 +641,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 14:00", "etape": "D133 : le plus haut et le plus bas sur un an", "resultat": "Deux définitions portaient le même nom, avec 2,3 % d'écart médian sur tes 11 titres. Chaque donnée dit maintenant la sienne. PR #954.", "suite": "F100 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 13:25", "etape": "F99 : le gain des ventes à l'écran", "resultat": "Portefeuille › Synthèse et Fiscalité disent que le gain d'une vente est au change de chaque opération : NVO +0,13 € en Synthèse, −0,64 € pour la déclaration. PR front#249.", "suite": "Compléter la file (plus aucune ligne PRÊT), D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 12:45", "etape": "D132 : le résultat d'une vente", "resultat": "Chaque vente est comptée au dollar de ses propres jours : −4,99 € au total au lieu de −7,60 €, et Novo Nordisk passe de −1,73 € à +0,13 €. PR #951.", "suite": "F99 (la phrase de la fiche 2074), D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 12:15", "etape": "F98 : la performance depuis l'origine à l'écran", "resultat": "L'accueil et Portefeuille › Synthèse affichent +37,67 € toutes lignes au lieu de +42,58 € pour les seules lignes détenues. PR front#248.", "suite": "D132 (le gain d'une ligne vendue au change de ses opérations), D116 ce lundi entre 22:00 et 24:00 UTC." },

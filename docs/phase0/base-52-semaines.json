@@ -1,0 +1,1050 @@
+{
+ "read_at": "2026-12-07T13:29:04Z",
+ "rows": [
+  {
+   "symbol": "RIO",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 112.04000091552734,
+   "close_low": 72.7300033569336,
+   "session_high": 112.58000183105469,
+   "session_low": 72.12999725341797,
+   "zero_rows": 0,
+   "yahoo": [
+    112.58,
+    72.13
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 112.58,
+    "yearLow": 72.13
+   }
+  },
+  {
+   "symbol": "AIXA.DE",
+   "group": "title",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 60.41999816894531,
+   "close_low": 16.469999313354492,
+   "session_high": 62.65999984741211,
+   "session_low": 16.315000534057617,
+   "zero_rows": 0,
+   "yahoo": [
+    62.66,
+    16.315
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 62.66,
+    "yearLow": 16.315
+   }
+  },
+  {
+   "symbol": "EOG",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 165.5399932861328,
+   "close_low": 101.77999877929688,
+   "session_high": 165.92999267578125,
+   "session_low": 101.58999633789062,
+   "zero_rows": 0,
+   "yahoo": [
+    165.93,
+    101.59
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 165.93,
+    "yearLow": 101.59
+   }
+  },
+  {
+   "symbol": "TMDX",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 148.0,
+   "close_low": 62.040000915527344,
+   "session_high": 151.85000610351562,
+   "session_low": 60.10499954223633,
+   "zero_rows": 0,
+   "yahoo": [
+    151.85,
+    60.105
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 151.85,
+    "yearLow": 60.105
+   }
+  },
+  {
+   "symbol": "TTAN",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 110.30999755859375,
+   "close_low": 54.25,
+   "session_high": 111.36000061035156,
+   "session_low": 53.0,
+   "zero_rows": 0,
+   "yahoo": [
+    111.36,
+    53.0
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 111.36,
+    "yearLow": 53
+   }
+  },
+  {
+   "symbol": "NAVN",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 30.579999923706055,
+   "close_low": 8.510000228881836,
+   "session_high": 30.8799991607666,
+   "session_low": 8.104999542236328,
+   "zero_rows": 0,
+   "yahoo": [
+    30.88,
+    8.105
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 30.88,
+    "yearLow": 8.105
+   }
+  },
+  {
+   "symbol": "MPWR",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 1689.8900146484375,
+   "close_low": 906.3599853515625,
+   "session_high": 1714.0899658203125,
+   "session_low": 906.3300170898438,
+   "zero_rows": 0,
+   "yahoo": [
+    1714.09,
+    906.33
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 1714.09,
+    "yearLow": 906.33
+   }
+  },
+  {
+   "symbol": "KEX",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 152.58999633789062,
+   "close_low": 109.05000305175781,
+   "session_high": 157.69000244140625,
+   "session_low": 108.47000122070312,
+   "zero_rows": 0,
+   "yahoo": [
+    157.69,
+    108.47
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 157.69,
+    "yearLow": 108.47
+   }
+  },
+  {
+   "symbol": "ARDX",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 7.989999771118164,
+   "close_low": 2.880000114440918,
+   "session_high": 8.399999618530273,
+   "session_low": 2.799999952316284,
+   "zero_rows": 0,
+   "yahoo": [
+    8.4,
+    2.8
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 8.4,
+    "yearLow": 2.8
+   }
+  },
+  {
+   "symbol": "6525.T",
+   "group": "title",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 12000.0,
+   "close_low": 4388.0,
+   "session_high": 12220.0,
+   "session_low": 4299.0,
+   "zero_rows": 0,
+   "yahoo": [
+    12220.0,
+    4299.0
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 12220,
+    "yearLow": 4299
+   }
+  },
+  {
+   "symbol": "RS",
+   "group": "title",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 448.0799865722656,
+   "close_low": 280.6300048828125,
+   "session_high": 454.92999267578125,
+   "session_low": 279.3500061035156,
+   "zero_rows": 0,
+   "yahoo": [
+    454.93,
+    279.35
+   ],
+   "served": null
+  },
+  {
+   "symbol": "AAPL",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 358.5400085449219,
+   "close_low": 246.6300048828125,
+   "session_high": 360.8299865722656,
+   "session_low": 243.4199981689453,
+   "zero_rows": 0,
+   "yahoo": [
+    360.83,
+    243.42
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 360.83,
+    "yearLow": 243.42
+   }
+  },
+  {
+   "symbol": "MSFT",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 555.7999877929688,
+   "close_low": 352.8299865722656,
+   "session_high": 559.1500244140625,
+   "session_low": 349.20001220703125,
+   "zero_rows": 0,
+   "yahoo": [
+    559.15,
+    349.2
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 559.15,
+    "yearLow": 349.2
+   }
+  },
+  {
+   "symbol": "NVDA",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 239.24000549316406,
+   "close_low": 125.52999877929688,
+   "session_high": 243.3699951171875,
+   "session_low": 124.5,
+   "zero_rows": 0,
+   "yahoo": [
+    243.37,
+    124.5
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 243.37,
+    "yearLow": 124.5
+   }
+  },
+  {
+   "symbol": "KO",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 99.4800033569336,
+   "close_low": 67.54000091552734,
+   "session_high": 100.55999755859375,
+   "session_low": 67.2699966430664,
+   "zero_rows": 0,
+   "yahoo": [
+    100.56,
+    67.27
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 100.56,
+    "yearLow": 67.27
+   }
+  },
+  {
+   "symbol": "JPM",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 365.17999267578125,
+   "close_low": 282.8399963378906,
+   "session_high": 366.5,
+   "session_low": 279.1000061035156,
+   "zero_rows": 0,
+   "yahoo": [
+    366.5,
+    279.1
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 366.5,
+    "yearLow": 279.1
+   }
+  },
+  {
+   "symbol": "XOM",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 187.25,
+   "close_low": 114.68000030517578,
+   "session_high": 188.5,
+   "session_low": 114.61000061035156,
+   "zero_rows": 0,
+   "yahoo": [
+    188.5,
+    114.61
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 188.5,
+    "yearLow": 114.61
+   }
+  },
+  {
+   "symbol": "DIS",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 131.35000610351562,
+   "close_low": 92.41999816894531,
+   "session_high": 131.63999938964844,
+   "session_low": 92.19000244140625,
+   "zero_rows": 0,
+   "yahoo": [
+    131.64,
+    92.19
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 131.64,
+    "yearLow": 92.19
+   }
+  },
+  {
+   "symbol": "WMT",
+   "group": "witness",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 134.1999969482422,
+   "close_low": 102.62999725341797,
+   "session_high": 135.16000366210938,
+   "session_low": 102.1500015258789,
+   "zero_rows": 0,
+   "yahoo": [
+    135.16,
+    102.15
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 135.16,
+    "yearLow": 102.15
+   }
+  },
+  {
+   "symbol": "^GSPC",
+   "group": "index",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 7818.93017578125,
+   "close_low": 6343.72021484375,
+   "session_high": 7844.52001953125,
+   "session_low": 6316.91015625,
+   "zero_rows": 0,
+   "yahoo": [
+    7844.52,
+    6316.91
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^IXIC",
+   "group": "index",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 27599.7890625,
+   "close_low": 20794.640625,
+   "session_high": 27722.75,
+   "session_low": 20690.25,
+   "zero_rows": 0,
+   "yahoo": [
+    27722.75,
+    20690.25
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^DJI",
+   "group": "index",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 54349.12109375,
+   "close_low": 45166.640625,
+   "session_high": 54744.328125,
+   "session_low": 45057.28125,
+   "zero_rows": 0,
+   "yahoo": [
+    54744.33,
+    45057.28
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^RUT",
+   "group": "index",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 3068.419921875,
+   "close_low": 2414.010009765625,
+   "session_high": 3069.7099609375,
+   "session_low": 2404.989990234375,
+   "zero_rows": 0,
+   "yahoo": [
+    3069.71,
+    2404.99
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^VIX",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 35.88999938964844,
+   "close_low": 13.470000267028809,
+   "session_high": 40.029998779296875,
+   "session_low": 13.380000114440918,
+   "zero_rows": 0,
+   "yahoo": [
+    40.03,
+    13.38
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^FCHI",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 8726.0302734375,
+   "close_low": 7665.6201171875,
+   "session_high": 8755.0302734375,
+   "session_low": 7505.27001953125,
+   "zero_rows": 0,
+   "yahoo": [
+    8755.03,
+    7505.27
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^GDAXI",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 26771.880859375,
+   "close_low": 22300.75,
+   "session_high": 27001.669921875,
+   "session_low": 21863.810546875,
+   "zero_rows": 0,
+   "yahoo": [
+    27001.67,
+    21863.81
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^FTSE",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 10976.2998046875,
+   "close_low": 9642.0,
+   "session_high": 11021.599609375,
+   "session_low": 9622.7001953125,
+   "zero_rows": 0,
+   "yahoo": [
+    11021.6,
+    9622.7
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^STOXX50E",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 6551.22021484375,
+   "close_low": 5501.27978515625,
+   "session_high": 6577.2001953125,
+   "session_low": 5376.81005859375,
+   "zero_rows": 0,
+   "yahoo": [
+    6577.2,
+    5376.81
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^N225",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 72366.34375,
+   "close_low": 49001.5,
+   "session_high": 72831.7265625,
+   "session_low": 48643.78125,
+   "zero_rows": 0,
+   "yahoo": [
+    72831.73,
+    48643.78
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^HSI",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 27968.08984375,
+   "close_low": 21966.009765625,
+   "session_high": 28056.099609375,
+   "session_low": 21915.880859375,
+   "zero_rows": 0,
+   "yahoo": [
+    28056.1,
+    21915.88
+   ],
+   "served": null
+  },
+  {
+   "symbol": "^KS11",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 9114.5498046875,
+   "close_low": 3994.510009765625,
+   "session_high": 9385.58984375,
+   "session_low": 3975.5,
+   "zero_rows": 0,
+   "yahoo": [
+    9385.59,
+    3975.5
+   ],
+   "served": {
+    "source": "yfinance",
+    "yearHigh": 9385.59,
+    "yearLow": 3975.5
+   }
+  },
+  {
+   "symbol": "^AXJO",
+   "group": "index",
+   "first": "2025-12-08",
+   "last": "2026-12-07",
+   "span_days": 364,
+   "close_high": 9271.599609375,
+   "close_low": 8365.900390625,
+   "session_high": 9296.7001953125,
+   "session_low": 8262.400390625,
+   "zero_rows": 0,
+   "yahoo": [
+    9296.7,
+    8262.4
+   ],
+   "served": null
+  },
+  {
+   "symbol": "NVDA",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 239.24000549316406,
+   "close_low": 125.52999877929688,
+   "session_high": 243.3699951171875,
+   "session_low": 124.5,
+   "zero_rows": 0,
+   "yahoo": [
+    243.37,
+    124.5
+   ],
+   "served": null
+  },
+  {
+   "symbol": "ANT",
+   "group": "screen",
+   "first": "2026-11-19",
+   "last": "2026-12-04",
+   "span_days": 15,
+   "close_high": 126.0,
+   "close_low": 81.91000366210938,
+   "session_high": 128.27000427246094,
+   "session_low": 73.8499984741211,
+   "zero_rows": 0,
+   "yahoo": [
+    128.27,
+    73.85
+   ],
+   "served": null
+  },
+  {
+   "symbol": "SNDK",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 291.875,
+   "close_low": 25.233749389648438,
+   "session_high": 294.2987365722656,
+   "session_low": 24.9375,
+   "zero_rows": 0,
+   "yahoo": [
+    294.29874,
+    24.9375
+   ],
+   "served": null
+  },
+  {
+   "symbol": "INTC",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 140.94000244140625,
+   "close_low": 36.04999923706055,
+   "session_high": 142.35000610351562,
+   "session_low": 34.95000076293945,
+   "zero_rows": 0,
+   "yahoo": [
+    142.35,
+    34.95
+   ],
+   "served": null
+  },
+  {
+   "symbol": "PATH",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 19.290000915527344,
+   "close_low": 9.380000114440918,
+   "session_high": 19.84000015258789,
+   "session_low": 9.199999809265137,
+   "zero_rows": 0,
+   "yahoo": [
+    19.84,
+    9.2
+   ],
+   "served": null
+  },
+  {
+   "symbol": "GRAB",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 5.269999980926514,
+   "close_low": 2.7100000381469727,
+   "session_high": 5.360000133514404,
+   "session_low": 2.6700000762939453,
+   "zero_rows": 0,
+   "yahoo": [
+    5.36,
+    2.67
+   ],
+   "served": null
+  },
+  {
+   "symbol": "IREN",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 67.83999633789062,
+   "close_low": 11.819999694824219,
+   "session_high": 70.70700073242188,
+   "session_low": 11.343000411987305,
+   "zero_rows": 0,
+   "yahoo": [
+    70.707,
+    11.343
+   ],
+   "served": null
+  },
+  {
+   "symbol": "F",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 17.440000534057617,
+   "close_low": 11.170000076293945,
+   "session_high": 17.780000686645508,
+   "session_low": 11.050000190734863,
+   "zero_rows": 0,
+   "yahoo": [
+    17.78,
+    11.05
+   ],
+   "served": null
+  },
+  {
+   "symbol": "IONQ",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 72.06999969482422,
+   "close_low": 20.719999313354492,
+   "session_high": 73.6500015258789,
+   "session_low": 20.280000686645508,
+   "zero_rows": 0,
+   "yahoo": [
+    73.65,
+    20.28
+   ],
+   "served": null
+  },
+  {
+   "symbol": "AES",
+   "group": "screen",
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "span_days": 0,
+   "close_high": 15.039999961853027,
+   "close_low": 15.039999961853027,
+   "session_high": 15.050000190734863,
+   "session_low": 15.029999732971191,
+   "zero_rows": 0,
+   "yahoo": [
+    17.65,
+    13.36
+   ],
+   "served": null
+  },
+  {
+   "symbol": "SPCX",
+   "group": "screen",
+   "first": "2026-06-12",
+   "last": "2026-12-04",
+   "span_days": 175,
+   "close_high": 211.38999938964844,
+   "close_low": 108.2699966430664,
+   "session_high": 225.63999938964844,
+   "session_low": 104.83000183105469,
+   "zero_rows": 0,
+   "yahoo": [
+    225.64,
+    104.83
+   ],
+   "served": null
+  },
+  {
+   "symbol": "MSTR",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 195.94000244140625,
+   "close_low": 64.4000015258789,
+   "session_high": 198.39999389648438,
+   "session_low": 63.529998779296875,
+   "zero_rows": 0,
+   "yahoo": [
+    198.4,
+    63.53
+   ],
+   "served": null
+  },
+  {
+   "symbol": "WULF",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 28.979999542236328,
+   "close_low": 9.850000381469727,
+   "session_high": 29.84000015258789,
+   "session_low": 9.050000190734863,
+   "zero_rows": 0,
+   "yahoo": [
+    29.84,
+    9.05
+   ],
+   "served": null
+  },
+  {
+   "symbol": "RIG",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 7.579999923706055,
+   "close_low": 3.8399999141693115,
+   "session_high": 7.659999847412109,
+   "session_low": 3.7899999618530273,
+   "zero_rows": 0,
+   "yahoo": [
+    7.66,
+    3.79
+   ],
+   "served": null
+  },
+  {
+   "symbol": "SOFI",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 29.280000686645508,
+   "close_low": 12.479999542236328,
+   "session_high": 29.860000610351562,
+   "session_low": 11.949999809265137,
+   "zero_rows": 0,
+   "yahoo": [
+    29.86,
+    11.95
+   ],
+   "served": null
+  },
+  {
+   "symbol": "NIO",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 6.869999885559082,
+   "close_low": 2.4000000953674316,
+   "session_high": 7.0,
+   "session_low": 2.380000114440918,
+   "zero_rows": 0,
+   "yahoo": [
+    7.0,
+    2.38
+   ],
+   "served": null
+  },
+  {
+   "symbol": "AAL",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 18.149999618530273,
+   "close_low": 10.180000305175781,
+   "session_high": 18.790000915527344,
+   "session_low": 10.09000015258789,
+   "zero_rows": 0,
+   "yahoo": [
+    18.79,
+    10.09
+   ],
+   "served": null
+  },
+  {
+   "symbol": "ORCL",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 248.14999389648438,
+   "close_low": 97.5199966430664,
+   "session_high": 250.25,
+   "session_low": 96.66000366210938,
+   "zero_rows": 0,
+   "yahoo": [
+    250.25,
+    96.66
+   ],
+   "served": null
+  },
+  {
+   "symbol": "HL",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 31.809999465942383,
+   "close_low": 10.520000457763672,
+   "session_high": 34.16999816894531,
+   "session_low": 10.239999771118164,
+   "zero_rows": 0,
+   "yahoo": [
+    34.17,
+    10.24
+   ],
+   "served": null
+  },
+  {
+   "symbol": "NOK",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 16.850000381469727,
+   "close_low": 6.070000171661377,
+   "session_high": 17.450000762939453,
+   "session_low": 6.050000190734863,
+   "zero_rows": 0,
+   "yahoo": [
+    17.45,
+    6.06
+   ],
+   "served": null
+  },
+  {
+   "symbol": "CRWV",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 137.97999572753906,
+   "close_low": 39.5099983215332,
+   "session_high": 138.25,
+   "session_low": 37.400001525878906,
+   "zero_rows": 0,
+   "yahoo": [
+    138.25,
+    37.4
+   ],
+   "served": null
+  },
+  {
+   "symbol": "CIFR",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 29.18000030517578,
+   "close_low": 5.434999942779541,
+   "session_high": 30.139999389648438,
+   "session_low": 4.889999866485596,
+   "zero_rows": 0,
+   "yahoo": [
+    30.14,
+    4.89
+   ],
+   "served": null
+  },
+  {
+   "symbol": "BMNR",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 40.400001525878906,
+   "close_low": 12.270000457763672,
+   "session_high": 42.084999084472656,
+   "session_low": 11.729999542236328,
+   "zero_rows": 0,
+   "yahoo": [
+    42.085,
+    11.73
+   ],
+   "served": null
+  },
+  {
+   "symbol": "NU",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 18.760000228881836,
+   "close_low": 11.270000457763672,
+   "session_high": 18.979999542236328,
+   "session_low": 11.199999809265137,
+   "zero_rows": 0,
+   "yahoo": [
+    18.98,
+    11.2
+   ],
+   "served": null
+  },
+  {
+   "symbol": "CDE",
+   "group": "screen",
+   "first": "2025-12-05",
+   "last": "2026-12-04",
+   "span_days": 364,
+   "close_high": 27.149999618530273,
+   "close_low": 10.680000305175781,
+   "session_high": 27.770000457763672,
+   "session_low": 10.390000343322754,
+   "zero_rows": 0,
+   "yahoo": [
+    27.77,
+    10.39
+   ],
+   "served": null
+  }
+ ]
+}

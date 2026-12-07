@@ -4,12 +4,13 @@ Objectif : les endpoints migrés (news, quote, earnings-calendar) renvoient
 EXACTEMENT la même structure JSON quelle que soit la source qui a répondu,
 pour que le front ne voie aucune différence.
 
-Une seule dérogation, additive et documentée : le quote porte trois clés de
+Dérogation additive et documentée : le quote porte trois clés de
 datation en plus du contrat FMP (`priced_at`, `market_state`, `price_source`,
 cf. `_QUOTE_DATING_KEYS`). Elles n'enlèvent ni ne renomment rien — le front lit
 les mêmes champs qu'avant. La règle qu'elles servent prime ici sur
 l'uniformité : un prix servi doit pouvoir être daté, sinon rien ne distingue
-une cotation de l'instant d'une clôture d'il y a une semaine.
+une cotation de l'instant d'une clôture d'il y a une semaine. D133 y ajoute la
+base du plus haut / plus bas d'un an (`_year_range_basis`), additive elle aussi.
 
 **Les TROIS sources de quote datent désormais leur prix.** yfinance le faisait
 depuis les PR #32/#33 ; FMP et TwelveData servaient un prix nu alors que les
@@ -110,6 +111,23 @@ def finnhub_news_to_fmp(items: list[dict] | None, symbol: str) -> list[dict]:
 _QUOTE_DATING_KEYS = ("priced_at", "market_state", "price_source")
 
 
+def _year_range_basis(source: str, high: Any, low: Any) -> dict[str, str | None]:
+    """Base de `yearHigh` / `yearLow` : extrêmes EN SÉANCE, ou inconnue et nommée.
+
+    D133, mesuré le 2026-12-07 (`docs/phase0/base-52-semaines.md`) : Yahoo sert
+    les extrêmes de séance, 36 cas sur 36 sur 19 titres. FMP et TwelveData n'ont
+    servi aucune cotation ce jour-là : leur base n'est pas déduite de la sienne.
+    """
+    basis, reason = None, None
+    if high is None and low is None:
+        reason = "not_served_by_source"
+    elif source == "yfinance":
+        basis = "intraday"
+    else:
+        reason = "basis_not_measured_for_source"
+    return {"high_low_52w_basis": basis, "high_low_52w_basis_unavailable_reason": reason}
+
+
 def yfinance_quote_to_fmp(info: dict | None, symbol: str) -> list[dict]:
     """Mappe un .info yfinance vers le format FMP quote (liste à 1 objet).
 
@@ -140,6 +158,9 @@ def yfinance_quote_to_fmp(info: dict | None, symbol: str) -> list[dict]:
             "dayHigh": info.get("dayHigh"),
             "yearHigh": info.get("fiftyTwoWeekHigh"),
             "yearLow": info.get("fiftyTwoWeekLow"),
+            **_year_range_basis(
+                "yfinance", info.get("fiftyTwoWeekHigh"), info.get("fiftyTwoWeekLow")
+            ),
             "marketCap": info.get("marketCap"),
             "volume": info.get("volume") or info.get("regularMarketVolume"),
             "avgVolume": info.get("averageVolume"),
@@ -194,6 +215,7 @@ def _fmp_quote_row(row: dict) -> dict:
         "priced_at": _epoch_to_iso(row.get("timestamp")) if price is not None else None,
         "market_state": None,
         "price_source": "fmp" if price is not None else None,
+        **_year_range_basis("fmp", row.get("yearHigh"), row.get("yearLow")),
     }
 
 
@@ -252,6 +274,9 @@ def twelvedata_quote_to_fmp(quote: dict | None, symbol: str) -> list[dict]:
             "dayHigh": _to_float(quote.get("high")),
             "yearHigh": _to_float(week52.get("high")),
             "yearLow": _to_float(week52.get("low")),
+            **_year_range_basis(
+                "twelvedata", _to_float(week52.get("high")), _to_float(week52.get("low"))
+            ),
             "marketCap": None,
             "volume": _to_float(quote.get("volume")),
             "avgVolume": _to_float(quote.get("average_volume")),

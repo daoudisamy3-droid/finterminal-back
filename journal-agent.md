@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 06:10 UTC — pilote local (Sonnet) : F94 livrée dans la file (`#937`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:09, retiré) ; aucune PR back ouverte, aucun ticket. `front#244` fusionnée à 06:04 UTC ; `front#206` et `front#208` (F5) inchangées.
+- **Étape** : F94 passe `LIVRÉ` (`front#244`) dans `chantiers.md` et `etat-chantiers.json` ; `format_etat_chantiers --check` d'accord (lots 436/462, 9 dettes ouvertes).
+- **`#937`** : CI verte (`etat` success, `pytest` sauté, documents seuls), au pilote.
+- **Suite** : dernière livrée F94 (front) → ligne back : D116, seule `PRÊT`, dans sa fenêtre ce lundi dès 22:00 UTC. Avant, aucune ligne à prendre : un réveil intermédiaire complète la file. `^AXJO` figé lundi 04:27 (entrée de 05:00) reste à trancher.
+
 ## 2026-12-07 05:00 UTC — pilote local (Sonnet) : F94 en PR front
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 04:55, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 09:10 UTC — pilote local (Sonnet) : D129 en PR (`#942`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:36) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D128 (back), aucune ligne `F…` `PRÊT` → D129 ; D116 hors fenêtre.
+- **D128 vérifiée au MCP** à 09:05 : `ticker_ohlcv("AMZN.MX", "max", "1week")` dit « ouverte le mardi », semaine du 01/12 en cours jusqu'au 07/12. Même payload : `Low` `null` (`unavailable`), le défaut de D129.
+- **Corrigé** : les séances se rangent par l'ancrage de la série pour D121 et D127 ; une semaine à cheval sur deux semaines ISO reste une bougie. Rejoué sur le gel de D128-0 : 204 / 204 bougies closes redonnées à 0,01 % ; `AMZN.MX` 01/12 : `Low` → 4 990. D123 non étendue.
+- **`#942`** : au pilote. À vérifier après déploiement : même appel, `Low` 4 990, `daily_sessions` (cache : un jour au plus).
+- **Suite** : D116 ce lundi entre 22:00 et 24:00 UTC ; sinon la file est vide de `PRÊT` → la compléter depuis l'Arborescence.
+
 ## 2026-12-07 08:33 UTC — pilote local (Opus) : D128 en PR (`#941`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:20, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F95 (front) → D128 ; D116 hors fenêtre.

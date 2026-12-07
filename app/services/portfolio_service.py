@@ -154,7 +154,10 @@ logger = logging.getLogger(__name__)
 # v15 : bloc `totals.all_lines`, le résultat lignes vendues comprises (D131), et
 # `fees_pct_of_total_pnl` change de DÉNOMINATEUR : il divisait les frais de toutes
 # les lignes par le résultat des seules ouvertes. Changement de contrat.
-SUMMARY_SHAPE_VERSION = "v15"
+# v16 : `realized_pnl_eur` change de RÈGLE (D132) : chaque opération à son propre
+# change, plus celui de la lecture. Les lignes ouvertes gagnent `realized_pnl_*`
+# (vente partielle, ligne soldée puis rachetée) et le total les compte.
+SUMMARY_SHAPE_VERSION = "v16"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -1548,7 +1551,6 @@ class PortfolioService:
             "dividends_eur": 0.0,
             "fx_effect_eur": 0.0,
             "total_pnl_eur": 0.0,
-            "realized_pnl_eur": 0.0,
         }
         any_value = False
 
@@ -1689,6 +1691,10 @@ class PortfolioService:
                     "weighted_buy_fx": weighted_buy_fx,
                     "total_pnl_eur": total_pnl_eur,
                     "total_pnl_pct_eur": total_pnl_pct_eur,
+                    # Déjà encaissé sur cette ligne, HORS de `total_pnl_eur`,
+                    # qui porte sur ce qui reste. `0.0` : rien n'a été vendu.
+                    "realized_pnl_native": pos["realized_pnl_native"],
+                    "realized_pnl_eur": pos["realized_pnl_eur"],
                     # Rempli en seconde passe : le dénominateur est le total du
                     # portefeuille, qu'on ne connaît qu'une fois toutes les
                     # lignes valorisées.
@@ -1714,10 +1720,8 @@ class PortfolioService:
                 totals["fx_effect_eur"] += fx_effect_eur
 
         closed_positions: list[dict[str, Any]] = []
-        unconverted_closed = False
         for pos in computed["closed_positions"]:
             currency = (pos["currency"] or "EUR").upper()
-            realized_native = pos["realized_pnl_native"]
             # Une ligne fermée a touché des dividendes tant qu'elle était
             # ouverte : VOXR en porte 0,10 $. Le rapprochement s'y applique
             # donc à l'identique, et sa fenêtre de détention borne d'elle-même
@@ -1727,20 +1731,14 @@ class PortfolioService:
                 "dividends_native", pos["dividends_received_native"]
             )
             dividends_status = reconciliation.get("status", STATUS_UNKNOWN)
-            conv = spot_to_eur.get(currency)
-            realized_eur = realized_native * conv if conv is not None else None
-            if realized_eur is None:
-                unconverted_closed = True
-            else:
-                totals["realized_pnl_eur"] += realized_eur
             closed_positions.append(
                 {
                     "ticker": pos["ticker"],
                     "company": pos["company"],
                     "isin": pos["isin"],
                     "currency": currency,
-                    "realized_pnl_native": realized_native,
-                    "realized_pnl_eur": realized_eur,
+                    "realized_pnl_native": pos["realized_pnl_native"],
+                    "realized_pnl_eur": pos["realized_pnl_eur"],
                     "dividends_native": dividends_native,
                     "dividends_status": dividends_status,
                     "dividends_reconciliation": reconciliation or None,
@@ -1768,9 +1766,14 @@ class PortfolioService:
         )
         if not any_value:
             totals["current_value_eur"] = None
-        # Une ligne vendue sans taux : le total des autres serait un total faux.
-        if unconverted_closed:
-            totals["realized_pnl_eur"] = None
+        # Toutes les ventes, y compris celles d'une ligne encore ouverte : sinon le
+        # gain d'un allègement n'est ni dans ce total ni dans `total_pnl_eur`. Une
+        # vente sans taux : le total des autres serait un total faux.
+        realized = [
+            pos["realized_pnl_eur"]
+            for pos in computed["open_positions"] + computed["closed_positions"]
+        ]
+        totals["realized_pnl_eur"] = None if None in realized else sum(realized, 0.0)
 
         # Seconde passe : le poids d'une ligne demande le total, qui demande
         # toutes les lignes. Le dénominateur est `totals.current_value_eur`,
@@ -1820,7 +1823,7 @@ class PortfolioService:
                 "Ventes + dividendes saisis + valeur actuelle - achats, frais "
                 "compris, chaque mouvement au change enregistré le jour de son "
                 "opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : "
-                "ce dernier convertit au change du jour de la lecture. Le "
+                "il y manque les dividendes des lignes vendues. Le "
                 "pourcentage porte sur le cumul des achats, argent réinvesti "
                 "après une vente compris."
             ),

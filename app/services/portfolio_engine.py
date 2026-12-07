@@ -168,7 +168,8 @@ def compute_positions(
 
     Retourne {"open_positions": [...], "closed_positions": [...]}.
     Chaque position contient quantity_held, pru, total_invested_native,
-    realized_pnl_native, dividends_received_native, currency, weighted_fx_rate,
+    realized_pnl_native, realized_pnl_eur, dividends_received_native, currency,
+    weighted_fx_rate,
     split_adjusted, status, et les métadonnées (company, isin).
 
     `splits` est OPTIONNEL et vaut `None` par défaut — le module reste stdlib
@@ -220,6 +221,11 @@ def compute_positions(
         fx_cost = 0.0  # somme(coût_achat_i * fx_i) pour la portion détenue
         fx_known = True  # False dès qu'un achat USD n'a pas de fx connu
         realized = 0.0
+        # Le réalisé en euros a ses propres accumulateurs : les flux de
+        # `compute_all_lines_result`, chacun au change de son opération (D132).
+        # `None` : un ordre dont il dépend n'a pas de taux.
+        realized_eur: float | None = 0.0
+        held_cost_eur: float | None = 0.0
         dividends = 0.0
         # Les frais, ENFIN COMPTÉS À PART. Ils sont dans `cost_basis` depuis le
         # premier jour — c'est la méthode PMP et elle est juste — mais une fois
@@ -267,6 +273,10 @@ def compute_positions(
             if factor != 1.0:
                 split_adjusted = True
 
+            order_eur: float | None = None
+            if ttype in ("BUY", "SELL") and tx_fx is not None:
+                order_eur = typed_portfolio_cash_flows([tx])[0][0][1]
+
             if ttype == "BUY":
                 q_paid = _num(tx.get("quantity"))
                 price = _num(tx.get("unit_price"))
@@ -276,6 +286,11 @@ def compute_positions(
                 q = q_paid * factor
                 qty += q
                 cost_basis += buy_cost
+                held_cost_eur = (
+                    held_cost_eur - order_eur
+                    if held_cost_eur is not None and order_eur is not None
+                    else None
+                )
                 gross_native += q_paid * price
                 if tx_fx is None:
                     fx_known = False
@@ -296,6 +311,18 @@ def compute_positions(
                 proceeds = q_paid * price - fee
                 cost_of_sold = pru * q
                 realized += proceeds - cost_of_sold
+                # Prix moyen, comme en devise ; une ligne soldée sort TOUT son
+                # coût, poussière de quantité comprise.
+                sold_out = abs(qty - q) < 1e-6
+                sold_share = 1.0 if sold_out else (q / qty if qty > _EPS else 0.0)
+                if None in (realized_eur, held_cost_eur, order_eur):
+                    realized_eur = None
+                else:
+                    realized_eur += order_eur - held_cost_eur * sold_share
+                if sold_out:
+                    held_cost_eur = 0.0
+                elif held_cost_eur is not None:
+                    held_cost_eur -= held_cost_eur * sold_share
                 if qty > _EPS:
                     frac = q / qty
                     fx_cost -= fx_cost * frac
@@ -336,6 +363,7 @@ def compute_positions(
             "pru": pru,
             "total_invested_native": cost_basis,
             "realized_pnl_native": realized,
+            "realized_pnl_eur": realized_eur,
             "dividends_received_native": dividends,
             # Frais de TOUS les ordres de la ligne, achats ET ventes : c'est ce
             # que le courtier a prélevé, pas ce qui reste dans le PRU. Les
@@ -601,8 +629,8 @@ def compute_all_lines_result(
     leurs dates, chacun au change enregistré le jour de son opération.
 
     Additionner `total_pnl_eur` et `realized_pnl_eur` ne donne PAS ce chiffre :
-    le second convertit au change du jour de la lecture. Mesuré le 2026-12-07,
-    cette somme manque le compte de 2,61 €, les flux de 0,01 €
+    il y manque les dividendes des lignes vendues (0,09 € mesurés). Les ventes,
+    elles, sont les mêmes flux depuis D132
     (`docs/phase0/performance-toutes-lignes.md`).
 
     `current_value_eur` : la valeur de TOUTES les lignes ouvertes, `0.0` s'il n'y

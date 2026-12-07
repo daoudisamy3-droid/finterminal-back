@@ -213,6 +213,7 @@ def test_la_reponse_dit_ses_limites_et_aucun_impot() -> None:
         "broker_may_compute",
     }
     assert "realized_pnl_eur" in payload["realized_pnl_note"]
+    assert "jour de la lecture" not in payload["realized_pnl_note"].replace("\n", " ")
     assert "tax_due" not in json.dumps(payload)
 
 

@@ -618,6 +618,8 @@ def _round_trip(ticker: str, currency: str, buy: float, sell: float) -> list[dic
 
 @pytest.mark.parametrize("currency", ["GBP", "DKK"])
 def test_a_closed_line_in_another_currency_is_not_converted_at_the_dollar_rate(currency):
+    """Elle valait `null` faute de cours du jour. Depuis D132 elle prend le change
+    enregistré sur ses propres ordres (1,15 ici) : celui du dollar (0,80) ne sert plus."""
     db = _FakeDB(
         _round_trip("EOG", "USD", 100.0, 110.0) + _round_trip("AUTRE", currency, 100.0, 130.0)
     )
@@ -625,18 +627,10 @@ def test_a_closed_line_in_another_currency_is_not_converted_at_the_dollar_rate(c
     payload = run(_service(_FakeYFinance(), 1.25).get_portfolio_summary(db))
     par_ticker = {p["ticker"]: p for p in payload["closed_positions"]}
 
-    assert par_ticker["EOG"]["realized_pnl_eur"] == pytest.approx(8.0)
+    assert par_ticker["EOG"]["realized_pnl_eur"] == pytest.approx(11.5)
     assert par_ticker["AUTRE"]["realized_pnl_native"] == pytest.approx(30.0)
-    assert par_ticker["AUTRE"]["realized_pnl_eur"] is None
-    assert payload["totals"]["realized_pnl_eur"] is None, "pas de total amputé"
-
-
-def test_without_a_dollar_rate_the_realized_total_is_null_and_not_zero():
-    db = _FakeDB(_round_trip("EOG", "USD", 100.0, 110.0))
-
-    payload = run(_service(_FakeYFinance(), None).get_portfolio_summary(db))
-
-    assert payload["totals"]["realized_pnl_eur"] is None
+    assert par_ticker["AUTRE"]["realized_pnl_eur"] == pytest.approx(34.5)
+    assert payload["totals"]["realized_pnl_eur"] == pytest.approx(46.0)
 
 
 def test_an_open_line_in_another_currency_is_not_valued_at_the_dollar_rate():

@@ -59,6 +59,8 @@ contre le `realized_pnl_eur` servi le 2026-12-01 à 01:13 UTC :
 | VOXR | −6,76 € | −6,07 € | −5,90 € | −0,69 € |
 | **total** | **−7,58 €** | **−4,98 €** | **−5,71 €** | −2,60 € |
 
+- *(Corrigé par D132 le 2026-12-07 : le servi est maintenant la colonne « change
+  enregistré », au centime près ; l'écart restant est celui du fixing BCE.)*
 - **Le servi convertit le résultat en dollars au change du JOUR DE LA LECTURE**
   (`portfolio_service.py`, `realized_native * spot_to_eur`). Il bouge donc
   chaque jour pour une vente close depuis des mois, et il ignore le change

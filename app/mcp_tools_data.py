@@ -188,9 +188,12 @@ def register(server: FastMCP) -> None:
         PERFORMANCE DEPUIS L'ORIGINE : `totals.all_lines.pnl_eur`, lignes
         vendues comprises, chaque mouvement au change de son jour.
         `totals.total_pnl_eur` et `total_pnl_pct` ne comptent que les lignes
-        ENCORE OUVERTES : ne pas les présenter comme la performance totale, ni
-        leur ajouter `realized_pnl_eur` (converti au change du jour de la
-        lecture). Mesuré le 2026-12-07 : +37,76 € toutes lignes, +42,67 € pour
+        ENCORE OUVERTES : ne pas les présenter comme la performance totale.
+        `realized_pnl_eur` (par ligne et en total) est le résultat des VENTES,
+        partielles comprises, frais compris et hors dividendes, chaque
+        opération au change enregistré avec elle : il ne bouge plus avec le
+        dollar, et peut avoir le signe opposé à `realized_pnl_native`. null :
+        un ordre n'a pas de taux. Mesuré le 2026-12-07 : +37,76 € toutes lignes, +42,67 € pour
         les ouvertes. `pnl_eur: null` a sa raison dans `unavailable_reason` ;
         `lines_with_unrecorded_dividends` nomme les lignes dont un dividende
         détaché n'est pas saisi, donc pas compté. `fees_pct_of_total_pnl`
@@ -1147,8 +1150,8 @@ def register(server: FastMCP) -> None:
         au fixing BCE du jour de SON opération. `l524_result_eur` = résultat de
         la vente, négatif = perte. `year` : année de la date d'ordre.
 
-        Ce n'est PAS le `realized_pnl_eur` de `portfolio_summary`, qui peut même
-        avoir le signe opposé : voir `realized_pnl_note`, et ne pas les mêler.
+        Ce n'est PAS le `realized_pnl_eur` de `portfolio_summary` (change
+        enregistré, pas fixing BCE), qui peut avoir le signe opposé : voir `realized_pnl_note`, et ne pas les mêler.
 
         Une valeur null a sa raison dans `unavailable_reason` : ne pas la
         remplacer, et ne pas additionner un total d'année qui en contient une

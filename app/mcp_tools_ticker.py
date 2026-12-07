@@ -922,7 +922,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Aucune source ne répond -> une ERREUR, pas une réponse vide : 404 si
         l'une d'elles dit le ticker introuvable, 503 sinon (réessayer). Sous
         `source: "yfinance"`, `splits` vide veut dire « aucune division » ;
-        `dividends` vide ne prouve pas que la société n'a rien versé.
+        `dividends` peut aussi répondre vide en 200 après une panne de la
+        source : ce vide ne prouve pas que la société n'a rien versé.
         Sous `source: "fmp"`, une jambe en échec sur les deux sort à `null`.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/dividends-splits")

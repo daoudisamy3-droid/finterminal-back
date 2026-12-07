@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 11:15 UTC — pilote local (Sonnet) : file complétée, D131 (`#948`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:01) ; aucune PR back ouverte, aucun ticket ; `#947` déjà fusionnée. Dernière livrée F97 (front) → ligne back ; D116 hors fenêtre (11:00 UTC) → compléter la file.
+- **Sondé sans défaut** : `markets_splits_calendar` (Digital Hearts 2 975 211 pour 1 : retrait de cote japonais, réel), `markets_sector_performance`.
+- **Trouvé** au MCP `portfolio_summary` : `total_pnl_eur` +42,65 € ne compte que les lignes ouvertes ; réalisé −7,60 € et dividende VOXR hors total (≈ +35,15 € toutes lignes). Affiché « Performance totale depuis l'origine » à l'Accueil. `fees_pct_of_total_pnl` 32,8 % mêle les deux périmètres → **D131** `PRÊT`, `#948`, au pilote.
+- **Suite** : D131 (Phase 0 sur le livre réel) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 11:00 UTC — pilote local (Sonnet) : F97 inscrite `LIVRÉ` (`#947`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#247` (F97) fusionnée à 10:53 UTC.

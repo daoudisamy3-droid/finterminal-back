@@ -1,0 +1,2147 @@
+[
+ {
+  "started_at": "2026-12-07T14:31:11Z",
+  "rows": {
+   "SITM": {
+    "read_at": "2026-12-07T14:31:13Z",
+    "quote": {
+     "regularMarketPrice": 134.54,
+     "regularMarketTime": 1796653856,
+     "regularMarketPreviousClose": 141.43652,
+     "previousClose": 141.43652,
+     "regularMarketChangePercent": -4.8760605,
+     "regularMarketOpen": 135.02,
+     "regularMarketDayLow": 133.49,
+     "regularMarketDayHigh": 137.4,
+     "regularMarketVolume": 24374,
+     "fiftyTwoWeekLow": 101.736664,
+     "fiftyTwoWeekHigh": 300.60333,
+     "marketCap": 12193251328,
+     "sharesOutstanding": 90629193,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "3:1"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       134.539993,
+       3.0
+      ]
+     ]
+    }
+   },
+   "ABTS": {
+    "read_at": "2026-12-07T14:31:14Z",
+    "quote": {
+     "regularMarketPrice": 1.65,
+     "regularMarketTime": 1796653847,
+     "regularMarketPreviousClose": 1.8348,
+     "previousClose": 1.8348,
+     "regularMarketChangePercent": -9.150329,
+     "regularMarketOpen": 1.64,
+     "regularMarketDayLow": 0.0712,
+     "regularMarketDayHigh": 1.65,
+     "regularMarketVolume": 37435,
+     "fiftyTwoWeekLow": 0.0712,
+     "fiftyTwoWeekHigh": 142.78,
+     "marketCap": 266582,
+     "sharesOutstanding": 161565,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:22"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.65,
+       0.045454545454545456
+      ]
+     ]
+    }
+   },
+   "ACP": {
+    "read_at": "2026-12-07T14:31:16Z",
+    "quote": {
+     "regularMarketPrice": 16.35,
+     "regularMarketTime": 1796653837,
+     "regularMarketPreviousClose": 16.46,
+     "previousClose": 16.46,
+     "regularMarketChangePercent": -0.66827893,
+     "regularMarketOpen": 4.08,
+     "regularMarketDayLow": 16.345,
+     "regularMarketDayHigh": 16.35,
+     "regularMarketVolume": 6137,
+     "fiftyTwoWeekLow": 4.07,
+     "fiftyTwoWeekHigh": 23.04,
+     "marketCap": 512861408,
+     "sharesOutstanding": 31367670,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:4"
+    },
+    "daily": {
+     "rows": 9,
+     "closes": 7,
+     "last": [
+      [
+       "2026-12-02",
+       4.16,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       4.11,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       4.09,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       16.35,
+       0.25
+      ]
+     ]
+    }
+   },
+   "CIGL": {
+    "read_at": "2026-12-07T14:31:17Z",
+    "quote": {
+     "regularMarketPrice": 7.5,
+     "regularMarketTime": 1796653867,
+     "regularMarketPreviousClose": 6.678,
+     "previousClose": 6.678,
+     "regularMarketChangePercent": 12.309075,
+     "regularMarketOpen": 7.73,
+     "regularMarketDayLow": 7.11,
+     "regularMarketDayHigh": 7.82,
+     "regularMarketVolume": 41589,
+     "fiftyTwoWeekLow": 2.327999,
+     "fiftyTwoWeekHigh": 56.409,
+     "marketCap": 123535280,
+     "sharesOutstanding": 15117297,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:15"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       7.5,
+       0.06666666666666667
+      ]
+     ]
+    }
+   },
+   "FRSX": {
+    "read_at": "2026-12-07T14:31:18Z",
+    "quote": {
+     "regularMarketPrice": 0.3883,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.36,
+     "previousClose": 0.36,
+     "regularMarketChangePercent": 7.8611073,
+     "regularMarketOpen": 0.35076,
+     "regularMarketDayLow": 0.35076,
+     "regularMarketDayHigh": 0.3906,
+     "regularMarketVolume": 219,
+     "fiftyTwoWeekLow": 0.35076,
+     "fiftyTwoWeekHigh": 57.0,
+     "marketCap": 1602322,
+     "sharesOutstanding": 4126507,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.3883,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "JMBRF": {
+    "read_at": "2026-12-07T14:31:19Z",
+    "quote": {
+     "regularMarketPrice": 0.05,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.005,
+     "previousClose": 0.005,
+     "regularMarketChangePercent": 900.0,
+     "regularMarketOpen": 0.017,
+     "regularMarketDayLow": 0.017,
+     "regularMarketDayHigh": 0.017,
+     "regularMarketVolume": 13000,
+     "fiftyTwoWeekLow": 0.017,
+     "fiftyTwoWeekHigh": 0.175,
+     "marketCap": 482256,
+     "sharesOutstanding": 9645124,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 64,
+     "closes": 63,
+     "last": [
+      [
+       "2026-12-02",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "LABT": {
+    "read_at": "2026-12-07T14:31:19Z",
+    "quote": {
+     "regularMarketPrice": 3.0137,
+     "regularMarketTime": 1796653875,
+     "regularMarketPreviousClose": 2.78075,
+     "previousClose": 2.78075,
+     "regularMarketChangePercent": 8.377235,
+     "regularMarketOpen": 2.98,
+     "regularMarketDayLow": 2.8312,
+     "regularMarketDayHigh": 3.05,
+     "regularMarketVolume": 284203,
+     "fiftyTwoWeekLow": 2.746625,
+     "fiftyTwoWeekHigh": 1718.5,
+     "marketCap": 1541308,
+     "sharesOutstanding": 511434,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:17.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.0137,
+       0.05714285714285714
+      ]
+     ]
+    }
+   },
+   "MYND": {
+    "read_at": "2026-12-07T14:31:20Z",
+    "quote": {
+     "regularMarketPrice": 0.17,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.177,
+     "previousClose": 0.177,
+     "regularMarketChangePercent": -3.9548025,
+     "regularMarketOpen": 0.163,
+     "regularMarketDayLow": 0.15365,
+     "regularMarketDayHigh": 0.18,
+     "regularMarketVolume": 16,
+     "fiftyTwoWeekLow": 0.00075,
+     "fiftyTwoWeekHigh": 4.98225,
+     "marketCap": 7759597,
+     "sharesOutstanding": 45644686,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:7.5"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.17,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.13333333333333333
+      ]
+     ]
+    }
+   },
+   "OGEN": {
+    "read_at": "2026-12-07T14:31:21Z",
+    "quote": {
+     "regularMarketPrice": 0.125,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.1164,
+     "previousClose": 0.1164,
+     "regularMarketChangePercent": 7.388316,
+     "regularMarketOpen": 0.118,
+     "regularMarketDayLow": 0.114,
+     "regularMarketDayHigh": 0.1356,
+     "regularMarketVolume": 8049,
+     "fiftyTwoWeekLow": 0.114,
+     "fiftyTwoWeekHigh": 7.215,
+     "marketCap": 86768,
+     "sharesOutstanding": 694147,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:6.5"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.125,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.15384615384615385
+      ]
+     ]
+    }
+   },
+   "RYDE": {
+    "read_at": "2026-12-07T14:31:21Z",
+    "quote": {
+     "regularMarketPrice": 0.2826,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.3155,
+     "previousClose": 0.3155,
+     "regularMarketChangePercent": -10.427893,
+     "regularMarketOpen": 0.3146,
+     "regularMarketDayLow": 0.2802,
+     "regularMarketDayHigh": 0.3167,
+     "regularMarketVolume": 14,
+     "fiftyTwoWeekLow": 0.2802,
+     "fiftyTwoWeekHigh": 232.5,
+     "marketCap": 339546,
+     "sharesOutstanding": 1000328,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:150"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.2826,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.006666666666666667
+      ]
+     ]
+    }
+   },
+   "VIVS": {
+    "read_at": "2026-12-07T14:31:22Z",
+    "quote": {
+     "regularMarketPrice": 4.245,
+     "regularMarketTime": 1796653838,
+     "regularMarketPreviousClose": 4.054,
+     "previousClose": 4.054,
+     "regularMarketChangePercent": 4.7113957,
+     "regularMarketOpen": 4.31,
+     "regularMarketDayLow": 4.245,
+     "regularMarketDayHigh": 4.31,
+     "regularMarketVolume": 144606,
+     "fiftyTwoWeekLow": 2.36,
+     "fiftyTwoWeekHigh": 68.0,
+     "marketCap": 4304748,
+     "sharesOutstanding": 1014075,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:20"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       4.245,
+       0.05
+      ]
+     ]
+    }
+   },
+   "VWAV": {
+    "read_at": "2026-12-07T14:31:23Z",
+    "quote": {
+     "regularMarketPrice": 1.665,
+     "regularMarketTime": 1796653871,
+     "regularMarketPreviousClose": 1.7,
+     "previousClose": 1.7,
+     "regularMarketChangePercent": -2.0588286,
+     "regularMarketOpen": 1.72,
+     "regularMarketDayLow": 1.6002,
+     "regularMarketDayHigh": 1.74,
+     "regularMarketVolume": 193234,
+     "fiftyTwoWeekLow": 1.6002,
+     "fiftyTwoWeekHigh": 63200.0,
+     "marketCap": 1841941,
+     "sharesOutstanding": 1106271,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:200"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.665,
+       0.005
+      ]
+     ]
+    }
+   },
+   "YMAT": {
+    "read_at": "2026-12-07T14:31:23Z",
+    "quote": {
+     "regularMarketPrice": 4.815,
+     "regularMarketTime": 1796653873,
+     "regularMarketPreviousClose": 4.48,
+     "previousClose": 4.48,
+     "regularMarketChangePercent": 7.4776793,
+     "regularMarketOpen": 4.64,
+     "regularMarketDayLow": 4.64,
+     "regularMarketDayHigh": 4.99,
+     "regularMarketVolume": 2121016,
+     "fiftyTwoWeekLow": 2.047,
+     "fiftyTwoWeekHigh": 130.0,
+     "marketCap": 2452924,
+     "sharesOutstanding": 387491,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       4.815,
+       0.1
+      ]
+     ]
+    }
+   },
+   "APRE": {
+    "read_at": "2026-12-07T14:31:24Z",
+    "quote": {
+     "regularMarketPrice": 0.2767,
+     "regularMarketTime": 1796418001,
+     "regularMarketPreviousClose": 0.3038,
+     "previousClose": 0.3038,
+     "regularMarketChangePercent": -8.9203415,
+     "regularMarketOpen": 0.26,
+     "regularMarketDayLow": 0.26,
+     "regularMarketDayHigh": 0.3066,
+     "regularMarketVolume": 53812,
+     "fiftyTwoWeekLow": 0.2036,
+     "fiftyTwoWeekHigh": 1.49,
+     "marketCap": 3926687,
+     "sharesOutstanding": 14191136,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:8"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.2767,
+       0.0
+      ]
+     ]
+    }
+   },
+   "RC": {
+    "read_at": "2026-12-07T14:31:25Z",
+    "quote": {
+     "regularMarketPrice": 0.52,
+     "regularMarketTime": 1796653803,
+     "regularMarketPreviousClose": 0.5314,
+     "previousClose": 0.5314,
+     "regularMarketChangePercent": -2.145285,
+     "regularMarketOpen": 0.59,
+     "regularMarketDayLow": 0.52,
+     "regularMarketDayHigh": 0.5288,
+     "regularMarketVolume": 19796,
+     "fiftyTwoWeekLow": 0.52,
+     "fiftyTwoWeekHigh": 2.67,
+     "marketCap": 82901024,
+     "sharesOutstanding": 159105053,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-09-30",
+       null,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       0.52,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "started_at": "2026-12-07T14:34:26Z",
+  "rows": {
+   "SITM": {
+    "read_at": "2026-12-07T14:34:26Z",
+    "quote": {
+     "regularMarketPrice": 132.52,
+     "regularMarketTime": 1796654065,
+     "regularMarketPreviousClose": 141.43652,
+     "previousClose": 141.43652,
+     "regularMarketChangePercent": -6.304255,
+     "regularMarketOpen": 135.02,
+     "regularMarketDayLow": 132.52,
+     "regularMarketDayHigh": 137.4,
+     "regularMarketVolume": 33773,
+     "fiftyTwoWeekLow": 101.736664,
+     "fiftyTwoWeekHigh": 300.60333,
+     "marketCap": 12010180608,
+     "sharesOutstanding": 90629193,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "3:1"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       132.520004,
+       3.0
+      ]
+     ]
+    }
+   },
+   "ABTS": {
+    "read_at": "2026-12-07T14:34:26Z",
+    "quote": {
+     "regularMarketPrice": 1.6399,
+     "regularMarketTime": 1796654032,
+     "regularMarketPreviousClose": 1.8348,
+     "previousClose": 1.8348,
+     "regularMarketChangePercent": -10.622413,
+     "regularMarketOpen": 1.64,
+     "regularMarketDayLow": 1.57,
+     "regularMarketDayHigh": 1.65,
+     "regularMarketVolume": 41673,
+     "fiftyTwoWeekLow": 1.566399,
+     "fiftyTwoWeekHigh": 142.78,
+     "marketCap": 264950,
+     "sharesOutstanding": 161565,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:22"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.6399,
+       0.045454545454545456
+      ]
+     ]
+    }
+   },
+   "ACP": {
+    "read_at": "2026-12-07T14:34:26Z",
+    "quote": {
+     "regularMarketPrice": 16.35,
+     "regularMarketTime": 1796653947,
+     "regularMarketPreviousClose": 16.46,
+     "previousClose": 16.46,
+     "regularMarketChangePercent": -0.66827893,
+     "regularMarketOpen": 4.08,
+     "regularMarketDayLow": 16.2284,
+     "regularMarketDayHigh": 16.35,
+     "regularMarketVolume": 12343,
+     "fiftyTwoWeekLow": 4.07,
+     "fiftyTwoWeekHigh": 23.04,
+     "marketCap": 512861408,
+     "sharesOutstanding": 31367670,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:4"
+    },
+    "daily": {
+     "rows": 9,
+     "closes": 7,
+     "last": [
+      [
+       "2026-12-02",
+       4.16,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       4.11,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       4.09,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       16.35,
+       0.25
+      ]
+     ]
+    }
+   },
+   "CIGL": {
+    "read_at": "2026-12-07T14:34:27Z",
+    "quote": {
+     "regularMarketPrice": 7.16,
+     "regularMarketTime": 1796654054,
+     "regularMarketPreviousClose": 6.678,
+     "previousClose": 6.678,
+     "regularMarketChangePercent": 7.217728,
+     "regularMarketOpen": 7.73,
+     "regularMarketDayLow": 7.11,
+     "regularMarketDayHigh": 8.0427,
+     "regularMarketVolume": 48623,
+     "fiftyTwoWeekLow": 2.327999,
+     "fiftyTwoWeekHigh": 56.409,
+     "marketCap": 117935016,
+     "sharesOutstanding": 15117297,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:15"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       7.16,
+       0.06666666666666667
+      ]
+     ]
+    }
+   },
+   "FRSX": {
+    "read_at": "2026-12-07T14:34:27Z",
+    "quote": {
+     "regularMarketPrice": 0.3883,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.36,
+     "previousClose": 0.36,
+     "regularMarketChangePercent": 7.8611073,
+     "regularMarketOpen": 0.35076,
+     "regularMarketDayLow": 0.35076,
+     "regularMarketDayHigh": 0.3906,
+     "regularMarketVolume": 252,
+     "fiftyTwoWeekLow": 0.35076,
+     "fiftyTwoWeekHigh": 57.0,
+     "marketCap": 1602322,
+     "sharesOutstanding": 4126507,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.3883,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "JMBRF": {
+    "read_at": "2026-12-07T14:34:27Z",
+    "quote": {
+     "regularMarketPrice": 0.05,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.005,
+     "previousClose": 0.005,
+     "regularMarketChangePercent": 900.0,
+     "regularMarketOpen": 0.017,
+     "regularMarketDayLow": 0.017,
+     "regularMarketDayHigh": 0.017,
+     "regularMarketVolume": 13000,
+     "fiftyTwoWeekLow": 0.017,
+     "fiftyTwoWeekHigh": 0.175,
+     "marketCap": 482256,
+     "sharesOutstanding": 9645124,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 64,
+     "closes": 63,
+     "last": [
+      [
+       "2026-12-02",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "LABT": {
+    "read_at": "2026-12-07T14:34:27Z",
+    "quote": {
+     "regularMarketPrice": 3.03,
+     "regularMarketTime": 1796654040,
+     "regularMarketPreviousClose": 2.78075,
+     "previousClose": 2.78075,
+     "regularMarketChangePercent": 8.963407,
+     "regularMarketOpen": 2.98,
+     "regularMarketDayLow": 2.7664,
+     "regularMarketDayHigh": 3.05,
+     "regularMarketVolume": 290385,
+     "fiftyTwoWeekLow": 2.746625,
+     "fiftyTwoWeekHigh": 1718.5,
+     "marketCap": 1549645,
+     "sharesOutstanding": 511434,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:17.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.03,
+       0.05714285714285714
+      ]
+     ]
+    }
+   },
+   "MYND": {
+    "read_at": "2026-12-07T14:34:27Z",
+    "quote": {
+     "regularMarketPrice": 0.17,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.177,
+     "previousClose": 0.177,
+     "regularMarketChangePercent": -3.9548025,
+     "regularMarketOpen": 0.163,
+     "regularMarketDayLow": 0.15365,
+     "regularMarketDayHigh": 0.18,
+     "regularMarketVolume": 17,
+     "fiftyTwoWeekLow": 0.00075,
+     "fiftyTwoWeekHigh": 4.98225,
+     "marketCap": 7759597,
+     "sharesOutstanding": 45644686,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:7.5"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.17,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.13333333333333333
+      ]
+     ]
+    }
+   },
+   "OGEN": {
+    "read_at": "2026-12-07T14:34:28Z",
+    "quote": {
+     "regularMarketPrice": 0.9095,
+     "regularMarketTime": 1796654062,
+     "regularMarketPreviousClose": 0.819,
+     "previousClose": 0.819,
+     "regularMarketChangePercent": 11.05006,
+     "regularMarketOpen": 0.118,
+     "regularMarketDayLow": 0.890001,
+     "regularMarketDayHigh": 0.9905,
+     "regularMarketVolume": 10389,
+     "fiftyTwoWeekLow": 0.6383,
+     "fiftyTwoWeekHigh": 7.215,
+     "marketCap": 631326,
+     "sharesOutstanding": 694147,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:6.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.9095,
+       0.15384615384615385
+      ]
+     ]
+    }
+   },
+   "RYDE": {
+    "read_at": "2026-12-07T14:34:28Z",
+    "quote": {
+     "regularMarketPrice": 0.2826,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.3155,
+     "previousClose": 0.3155,
+     "regularMarketChangePercent": -10.427893,
+     "regularMarketOpen": 0.3146,
+     "regularMarketDayLow": 0.2802,
+     "regularMarketDayHigh": 0.3167,
+     "regularMarketVolume": 77,
+     "fiftyTwoWeekLow": 0.2802,
+     "fiftyTwoWeekHigh": 232.5,
+     "marketCap": 339546,
+     "sharesOutstanding": 1000328,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:150"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.2826,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.006666666666666667
+      ]
+     ]
+    }
+   },
+   "VIVS": {
+    "read_at": "2026-12-07T14:34:28Z",
+    "quote": {
+     "regularMarketPrice": 3.95,
+     "regularMarketTime": 1796654026,
+     "regularMarketPreviousClose": 4.054,
+     "previousClose": 4.054,
+     "regularMarketChangePercent": -2.565364,
+     "regularMarketOpen": 4.31,
+     "regularMarketDayLow": 3.85,
+     "regularMarketDayHigh": 4.31,
+     "regularMarketVolume": 148253,
+     "fiftyTwoWeekLow": 2.36,
+     "fiftyTwoWeekHigh": 68.0,
+     "marketCap": 4005596,
+     "sharesOutstanding": 1014075,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:20"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.95,
+       0.05
+      ]
+     ]
+    }
+   },
+   "VWAV": {
+    "read_at": "2026-12-07T14:34:28Z",
+    "quote": {
+     "regularMarketPrice": 1.6141,
+     "regularMarketTime": 1796654057,
+     "regularMarketPreviousClose": 1.7,
+     "previousClose": 1.7,
+     "regularMarketChangePercent": -5.052945,
+     "regularMarketOpen": 1.72,
+     "regularMarketDayLow": 1.585,
+     "regularMarketDayHigh": 1.74,
+     "regularMarketVolume": 207183,
+     "fiftyTwoWeekLow": 1.585,
+     "fiftyTwoWeekHigh": 63200.0,
+     "marketCap": 1785632,
+     "sharesOutstanding": 1106271,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:200"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.6141,
+       0.005
+      ]
+     ]
+    }
+   },
+   "YMAT": {
+    "read_at": "2026-12-07T14:34:29Z",
+    "quote": {
+     "regularMarketPrice": 4.65,
+     "regularMarketTime": 1796654056,
+     "regularMarketPreviousClose": 4.48,
+     "previousClose": 4.48,
+     "regularMarketChangePercent": 3.7946446,
+     "regularMarketOpen": 4.64,
+     "regularMarketDayLow": 4.49,
+     "regularMarketDayHigh": 4.99,
+     "regularMarketVolume": 2143285,
+     "fiftyTwoWeekLow": 2.047,
+     "fiftyTwoWeekHigh": 130.0,
+     "marketCap": 2368868,
+     "sharesOutstanding": 387491,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       4.65,
+       0.1
+      ]
+     ]
+    }
+   },
+   "APRE": {
+    "read_at": "2026-12-07T14:34:29Z",
+    "quote": {
+     "regularMarketPrice": 0.29,
+     "regularMarketTime": 1796653951,
+     "regularMarketPreviousClose": 0.2767,
+     "previousClose": 0.2767,
+     "regularMarketChangePercent": 4.8066506,
+     "regularMarketOpen": 0.26,
+     "regularMarketDayLow": 0.29,
+     "regularMarketDayHigh": 0.3066,
+     "regularMarketVolume": 54714,
+     "fiftyTwoWeekLow": 0.2036,
+     "fiftyTwoWeekHigh": 1.49,
+     "marketCap": 4115429,
+     "sharesOutstanding": 14191136,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:8"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.29,
+       0.0
+      ]
+     ]
+    }
+   },
+   "RC": {
+    "read_at": "2026-12-07T14:34:29Z",
+    "quote": {
+     "regularMarketPrice": 0.53,
+     "regularMarketTime": 1796654042,
+     "regularMarketPreviousClose": 0.5314,
+     "previousClose": 0.5314,
+     "regularMarketChangePercent": -0.26548845,
+     "regularMarketOpen": 0.59,
+     "regularMarketDayLow": 0.52,
+     "regularMarketDayHigh": 0.53,
+     "regularMarketVolume": 30829,
+     "fiftyTwoWeekLow": 0.52,
+     "fiftyTwoWeekHigh": 2.67,
+     "marketCap": 84495272,
+     "sharesOutstanding": 159105053,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-09-30",
+       null,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       0.53,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "started_at": "2026-12-07T14:37:29Z",
+  "rows": {
+   "SITM": {
+    "read_at": "2026-12-07T14:37:29Z",
+    "quote": {
+     "regularMarketPrice": 132.69,
+     "regularMarketTime": 1796654246,
+     "regularMarketPreviousClose": 141.43652,
+     "previousClose": 141.43652,
+     "regularMarketChangePercent": -6.184061,
+     "regularMarketOpen": 135.02,
+     "regularMarketDayLow": 132.21,
+     "regularMarketDayHigh": 137.4,
+     "regularMarketVolume": 41825,
+     "fiftyTwoWeekLow": 101.736664,
+     "fiftyTwoWeekHigh": 300.60333,
+     "marketCap": 12025587712,
+     "sharesOutstanding": 90629193,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "3:1"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       132.690002,
+       3.0
+      ]
+     ]
+    }
+   },
+   "ABTS": {
+    "read_at": "2026-12-07T14:37:30Z",
+    "quote": {
+     "regularMarketPrice": 1.685,
+     "regularMarketTime": 1796654248,
+     "regularMarketPreviousClose": 1.8348,
+     "previousClose": 1.8348,
+     "regularMarketChangePercent": -8.187138,
+     "regularMarketOpen": 1.64,
+     "regularMarketDayLow": 1.57,
+     "regularMarketDayHigh": 1.79,
+     "regularMarketVolume": 57314,
+     "fiftyTwoWeekLow": 1.566399,
+     "fiftyTwoWeekHigh": 142.78,
+     "marketCap": 272237,
+     "sharesOutstanding": 161565,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:22"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.685,
+       0.045454545454545456
+      ]
+     ]
+    }
+   },
+   "ACP": {
+    "read_at": "2026-12-07T14:37:30Z",
+    "quote": {
+     "regularMarketPrice": 16.35,
+     "regularMarketTime": 1796653947,
+     "regularMarketPreviousClose": 16.46,
+     "previousClose": 16.46,
+     "regularMarketChangePercent": -0.66827893,
+     "regularMarketOpen": 4.08,
+     "regularMarketDayLow": 16.2284,
+     "regularMarketDayHigh": 16.35,
+     "regularMarketVolume": 13063,
+     "fiftyTwoWeekLow": 4.07,
+     "fiftyTwoWeekHigh": 23.04,
+     "marketCap": 512861408,
+     "sharesOutstanding": 31367670,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:4"
+    },
+    "daily": {
+     "rows": 9,
+     "closes": 7,
+     "last": [
+      [
+       "2026-12-02",
+       4.16,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       4.11,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       4.09,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       16.35,
+       0.25
+      ]
+     ]
+    }
+   },
+   "CIGL": {
+    "read_at": "2026-12-07T14:37:30Z",
+    "quote": {
+     "regularMarketPrice": 7.6,
+     "regularMarketTime": 1796654203,
+     "regularMarketPreviousClose": 6.678,
+     "previousClose": 6.678,
+     "regularMarketChangePercent": 13.806528,
+     "regularMarketOpen": 7.73,
+     "regularMarketDayLow": 7.11,
+     "regularMarketDayHigh": 8.0427,
+     "regularMarketVolume": 55663,
+     "fiftyTwoWeekLow": 2.327999,
+     "fiftyTwoWeekHigh": 56.409,
+     "marketCap": 125182416,
+     "sharesOutstanding": 15117297,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:15"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       7.6,
+       0.06666666666666667
+      ]
+     ]
+    }
+   },
+   "FRSX": {
+    "read_at": "2026-12-07T14:37:30Z",
+    "quote": {
+     "regularMarketPrice": 0.3883,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.36,
+     "previousClose": 0.36,
+     "regularMarketChangePercent": 7.8611073,
+     "regularMarketOpen": 0.35076,
+     "regularMarketDayLow": 0.35076,
+     "regularMarketDayHigh": 0.3906,
+     "regularMarketVolume": 255,
+     "fiftyTwoWeekLow": 0.35076,
+     "fiftyTwoWeekHigh": 57.0,
+     "marketCap": 1602322,
+     "sharesOutstanding": 4126507,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.3883,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "JMBRF": {
+    "read_at": "2026-12-07T14:37:30Z",
+    "quote": {
+     "regularMarketPrice": 0.05,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.005,
+     "previousClose": 0.005,
+     "regularMarketChangePercent": 900.0,
+     "regularMarketOpen": 0.017,
+     "regularMarketDayLow": 0.017,
+     "regularMarketDayHigh": 0.017,
+     "regularMarketVolume": 13000,
+     "fiftyTwoWeekLow": 0.017,
+     "fiftyTwoWeekHigh": 0.175,
+     "marketCap": 482256,
+     "sharesOutstanding": 9645124,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 64,
+     "closes": 63,
+     "last": [
+      [
+       "2026-12-02",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "LABT": {
+    "read_at": "2026-12-07T14:37:31Z",
+    "quote": {
+     "regularMarketPrice": 3.085,
+     "regularMarketTime": 1796654189,
+     "regularMarketPreviousClose": 2.78075,
+     "previousClose": 2.78075,
+     "regularMarketChangePercent": 10.941293,
+     "regularMarketOpen": 2.98,
+     "regularMarketDayLow": 2.7664,
+     "regularMarketDayHigh": 3.085,
+     "regularMarketVolume": 299678,
+     "fiftyTwoWeekLow": 2.746625,
+     "fiftyTwoWeekHigh": 1718.5,
+     "marketCap": 1577773,
+     "sharesOutstanding": 511434,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:17.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.085,
+       0.05714285714285714
+      ]
+     ]
+    }
+   },
+   "MYND": {
+    "read_at": "2026-12-07T14:37:31Z",
+    "quote": {
+     "regularMarketPrice": 0.17,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.177,
+     "previousClose": 0.177,
+     "regularMarketChangePercent": -3.9548025,
+     "regularMarketOpen": 0.163,
+     "regularMarketDayLow": 0.15365,
+     "regularMarketDayHigh": 0.18,
+     "regularMarketVolume": 35,
+     "fiftyTwoWeekLow": 0.00075,
+     "fiftyTwoWeekHigh": 4.98225,
+     "marketCap": 7759597,
+     "sharesOutstanding": 45644686,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:7.5"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.17,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.13333333333333333
+      ]
+     ]
+    }
+   },
+   "OGEN": {
+    "read_at": "2026-12-07T14:37:31Z",
+    "quote": {
+     "regularMarketPrice": 0.9,
+     "regularMarketTime": 1796654196,
+     "regularMarketPreviousClose": 0.819,
+     "previousClose": 0.819,
+     "regularMarketChangePercent": 9.890105,
+     "regularMarketOpen": 0.118,
+     "regularMarketDayLow": 0.87,
+     "regularMarketDayHigh": 0.9905,
+     "regularMarketVolume": 20733,
+     "fiftyTwoWeekLow": 0.6383,
+     "fiftyTwoWeekHigh": 7.215,
+     "marketCap": 624732,
+     "sharesOutstanding": 694147,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:6.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.9,
+       0.15384615384615385
+      ]
+     ]
+    }
+   },
+   "RYDE": {
+    "read_at": "2026-12-07T14:37:31Z",
+    "quote": {
+     "regularMarketPrice": 0.2826,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.3155,
+     "previousClose": 0.3155,
+     "regularMarketChangePercent": -10.427893,
+     "regularMarketOpen": 0.3146,
+     "regularMarketDayLow": 0.2802,
+     "regularMarketDayHigh": 0.3167,
+     "regularMarketVolume": 136,
+     "fiftyTwoWeekLow": 0.2802,
+     "fiftyTwoWeekHigh": 232.5,
+     "marketCap": 339546,
+     "sharesOutstanding": 1000328,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:150"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.2826,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.006666666666666667
+      ]
+     ]
+    }
+   },
+   "VIVS": {
+    "read_at": "2026-12-07T14:37:32Z",
+    "quote": {
+     "regularMarketPrice": 3.895,
+     "regularMarketTime": 1796654235,
+     "regularMarketPreviousClose": 4.054,
+     "previousClose": 4.054,
+     "regularMarketChangePercent": -3.9220505,
+     "regularMarketOpen": 4.31,
+     "regularMarketDayLow": 3.7717,
+     "regularMarketDayHigh": 4.31,
+     "regularMarketVolume": 157255,
+     "fiftyTwoWeekLow": 2.36,
+     "fiftyTwoWeekHigh": 68.0,
+     "marketCap": 3949822,
+     "sharesOutstanding": 1014075,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:20"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.895,
+       0.05
+      ]
+     ]
+    }
+   },
+   "VWAV": {
+    "read_at": "2026-12-07T14:37:32Z",
+    "quote": {
+     "regularMarketPrice": 1.5604,
+     "regularMarketTime": 1796654248,
+     "regularMarketPreviousClose": 1.7,
+     "previousClose": 1.7,
+     "regularMarketChangePercent": -8.211767,
+     "regularMarketOpen": 1.72,
+     "regularMarketDayLow": 1.55,
+     "regularMarketDayHigh": 1.74,
+     "regularMarketVolume": 221200,
+     "fiftyTwoWeekLow": 1.55,
+     "fiftyTwoWeekHigh": 63200.0,
+     "marketCap": 1726225,
+     "sharesOutstanding": 1106271,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:200"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.5604,
+       0.005
+      ]
+     ]
+    }
+   },
+   "YMAT": {
+    "read_at": "2026-12-07T14:37:32Z",
+    "quote": {
+     "regularMarketPrice": 4.34,
+     "regularMarketTime": 1796654249,
+     "regularMarketPreviousClose": 4.48,
+     "previousClose": 4.48,
+     "regularMarketChangePercent": -3.124997,
+     "regularMarketOpen": 4.64,
+     "regularMarketDayLow": 4.33,
+     "regularMarketDayHigh": 4.99,
+     "regularMarketVolume": 2157863,
+     "fiftyTwoWeekLow": 2.047,
+     "fiftyTwoWeekHigh": 130.0,
+     "marketCap": 2210943,
+     "sharesOutstanding": 387491,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       4.34,
+       0.1
+      ]
+     ]
+    }
+   },
+   "APRE": {
+    "read_at": "2026-12-07T14:37:32Z",
+    "quote": {
+     "regularMarketPrice": 0.29,
+     "regularMarketTime": 1796653951,
+     "regularMarketPreviousClose": 0.2767,
+     "previousClose": 0.2767,
+     "regularMarketChangePercent": 4.8066506,
+     "regularMarketOpen": 0.301,
+     "regularMarketDayLow": 0.29,
+     "regularMarketDayHigh": 0.301,
+     "regularMarketVolume": 55194,
+     "fiftyTwoWeekLow": 0.2036,
+     "fiftyTwoWeekHigh": 1.49,
+     "marketCap": 4115429,
+     "sharesOutstanding": 14191136,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:8"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.29,
+       0.0
+      ]
+     ]
+    }
+   },
+   "RC": {
+    "read_at": "2026-12-07T14:37:33Z",
+    "quote": {
+     "regularMarketPrice": 0.5268,
+     "regularMarketTime": 1796654184,
+     "regularMarketPreviousClose": 0.5314,
+     "previousClose": 0.5314,
+     "regularMarketChangePercent": -0.86564696,
+     "regularMarketOpen": 0.59,
+     "regularMarketDayLow": 0.52,
+     "regularMarketDayHigh": 0.53,
+     "regularMarketVolume": 34734,
+     "fiftyTwoWeekLow": 0.52,
+     "fiftyTwoWeekHigh": 2.67,
+     "marketCap": 83985112,
+     "sharesOutstanding": 159105053,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-09-30",
+       null,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       0.5268,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "started_at": "2026-12-07T14:40:33Z",
+  "rows": {
+   "SITM": {
+    "read_at": "2026-12-07T14:40:33Z",
+    "quote": {
+     "regularMarketPrice": 130.32,
+     "regularMarketTime": 1796654424,
+     "regularMarketPreviousClose": 141.43652,
+     "previousClose": 141.43652,
+     "regularMarketChangePercent": -7.859721,
+     "regularMarketOpen": 135.02,
+     "regularMarketDayLow": 130.2701,
+     "regularMarketDayHigh": 137.4,
+     "regularMarketVolume": 58740,
+     "fiftyTwoWeekLow": 101.736664,
+     "fiftyTwoWeekHigh": 300.60333,
+     "marketCap": 11810796544,
+     "sharesOutstanding": 90629193,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "3:1"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       130.320007,
+       3.0
+      ]
+     ]
+    }
+   },
+   "ABTS": {
+    "read_at": "2026-12-07T14:40:33Z",
+    "quote": {
+     "regularMarketPrice": 1.7099,
+     "regularMarketTime": 1796654427,
+     "regularMarketPreviousClose": 1.8348,
+     "previousClose": 1.8348,
+     "regularMarketChangePercent": -6.80728,
+     "regularMarketOpen": 1.64,
+     "regularMarketDayLow": 1.57,
+     "regularMarketDayHigh": 1.79,
+     "regularMarketVolume": 66328,
+     "fiftyTwoWeekLow": 1.566399,
+     "fiftyTwoWeekHigh": 142.78,
+     "marketCap": 276260,
+     "sharesOutstanding": 161565,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:22"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.7099,
+       0.045454545454545456
+      ]
+     ]
+    }
+   },
+   "ACP": {
+    "read_at": "2026-12-07T14:40:33Z",
+    "quote": {
+     "regularMarketPrice": 16.37,
+     "regularMarketTime": 1796654371,
+     "regularMarketPreviousClose": 16.46,
+     "previousClose": 16.46,
+     "regularMarketChangePercent": -0.54676944,
+     "regularMarketOpen": 4.08,
+     "regularMarketDayLow": 16.2284,
+     "regularMarketDayHigh": 16.37,
+     "regularMarketVolume": 21946,
+     "fiftyTwoWeekLow": 4.07,
+     "fiftyTwoWeekHigh": 23.04,
+     "marketCap": 513488800,
+     "sharesOutstanding": 31367670,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:4"
+    },
+    "daily": {
+     "rows": 9,
+     "closes": 7,
+     "last": [
+      [
+       "2026-12-02",
+       4.16,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       4.11,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       4.09,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       16.370001,
+       0.25
+      ]
+     ]
+    }
+   },
+   "CIGL": {
+    "read_at": "2026-12-07T14:40:34Z",
+    "quote": {
+     "regularMarketPrice": 7.855,
+     "regularMarketTime": 1796654417,
+     "regularMarketPreviousClose": 6.678,
+     "previousClose": 6.678,
+     "regularMarketChangePercent": 17.625038,
+     "regularMarketOpen": 7.73,
+     "regularMarketDayLow": 7.11,
+     "regularMarketDayHigh": 8.0427,
+     "regularMarketVolume": 63378,
+     "fiftyTwoWeekLow": 2.327999,
+     "fiftyTwoWeekHigh": 56.409,
+     "marketCap": 129382616,
+     "sharesOutstanding": 15117297,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:15"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       7.855,
+       0.06666666666666667
+      ]
+     ]
+    }
+   },
+   "FRSX": {
+    "read_at": "2026-12-07T14:40:34Z",
+    "quote": {
+     "regularMarketPrice": 3.883,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 3.883,
+     "previousClose": 3.883,
+     "regularMarketChangePercent": 0.0,
+     "regularMarketOpen": 0.35076,
+     "regularMarketDayLow": 3.883,
+     "regularMarketDayHigh": 3.883,
+     "regularMarketVolume": 338,
+     "fiftyTwoWeekLow": 3.502,
+     "fiftyTwoWeekHigh": 57.0,
+     "marketCap": 16023226,
+     "sharesOutstanding": 4126507,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       3.883,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "JMBRF": {
+    "read_at": "2026-12-07T14:40:34Z",
+    "quote": {
+     "regularMarketPrice": 0.05,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.005,
+     "previousClose": 0.005,
+     "regularMarketChangePercent": 900.0,
+     "regularMarketOpen": 0.017,
+     "regularMarketDayLow": 0.017,
+     "regularMarketDayHigh": 0.017,
+     "regularMarketVolume": 13000,
+     "fiftyTwoWeekLow": 0.017,
+     "fiftyTwoWeekHigh": 0.175,
+     "marketCap": 482256,
+     "sharesOutstanding": 9645124,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 64,
+     "closes": 63,
+     "last": [
+      [
+       "2026-12-02",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-03",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-04",
+       0.05,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.1
+      ]
+     ]
+    }
+   },
+   "LABT": {
+    "read_at": "2026-12-07T14:40:34Z",
+    "quote": {
+     "regularMarketPrice": 3.1217,
+     "regularMarketTime": 1796654431,
+     "regularMarketPreviousClose": 2.78075,
+     "previousClose": 2.78075,
+     "regularMarketChangePercent": 12.335161,
+     "regularMarketOpen": 2.98,
+     "regularMarketDayLow": 2.7664,
+     "regularMarketDayHigh": 3.1217,
+     "regularMarketVolume": 314553,
+     "fiftyTwoWeekLow": 2.746625,
+     "fiftyTwoWeekHigh": 1718.5,
+     "marketCap": 1596543,
+     "sharesOutstanding": 511434,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:17.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.1217,
+       0.05714285714285714
+      ]
+     ]
+    }
+   },
+   "MYND": {
+    "read_at": "2026-12-07T14:40:35Z",
+    "quote": {
+     "regularMarketPrice": 0.17,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.177,
+     "previousClose": 0.177,
+     "regularMarketChangePercent": -3.9548025,
+     "regularMarketOpen": 0.163,
+     "regularMarketDayLow": 0.15365,
+     "regularMarketDayHigh": 0.18,
+     "regularMarketVolume": 35,
+     "fiftyTwoWeekLow": 0.00075,
+     "fiftyTwoWeekHigh": 4.98225,
+     "marketCap": 7759597,
+     "sharesOutstanding": 45644686,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:7.5"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.17,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.13333333333333333
+      ]
+     ]
+    }
+   },
+   "OGEN": {
+    "read_at": "2026-12-07T14:40:35Z",
+    "quote": {
+     "regularMarketPrice": 0.912,
+     "regularMarketTime": 1796654431,
+     "regularMarketPreviousClose": 0.819,
+     "previousClose": 0.819,
+     "regularMarketChangePercent": 11.35531,
+     "regularMarketOpen": 0.118,
+     "regularMarketDayLow": 0.87,
+     "regularMarketDayHigh": 0.9905,
+     "regularMarketVolume": 32290,
+     "fiftyTwoWeekLow": 0.6383,
+     "fiftyTwoWeekHigh": 7.215,
+     "marketCap": 633062,
+     "sharesOutstanding": 694147,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:6.5"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.912,
+       0.15384615384615385
+      ]
+     ]
+    }
+   },
+   "RYDE": {
+    "read_at": "2026-12-07T14:40:35Z",
+    "quote": {
+     "regularMarketPrice": 0.2826,
+     "regularMarketTime": 1796418000,
+     "regularMarketPreviousClose": 0.3155,
+     "previousClose": 0.3155,
+     "regularMarketChangePercent": -10.427893,
+     "regularMarketOpen": 0.3146,
+     "regularMarketDayLow": 0.2802,
+     "regularMarketDayHigh": 0.3167,
+     "regularMarketVolume": 147,
+     "fiftyTwoWeekLow": 0.2802,
+     "fiftyTwoWeekHigh": 232.5,
+     "marketCap": 339546,
+     "sharesOutstanding": 1000328,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:150"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-04",
+       0.2826,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       null,
+       0.006666666666666667
+      ]
+     ]
+    }
+   },
+   "VIVS": {
+    "read_at": "2026-12-07T14:40:35Z",
+    "quote": {
+     "regularMarketPrice": 3.82,
+     "regularMarketTime": 1796654334,
+     "regularMarketPreviousClose": 4.054,
+     "previousClose": 4.054,
+     "regularMarketChangePercent": -5.7720766,
+     "regularMarketOpen": 4.31,
+     "regularMarketDayLow": 3.77,
+     "regularMarketDayHigh": 4.31,
+     "regularMarketVolume": 163837,
+     "fiftyTwoWeekLow": 2.36,
+     "fiftyTwoWeekHigh": 68.0,
+     "marketCap": 3873766,
+     "sharesOutstanding": 1014075,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:20"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       3.82,
+       0.05
+      ]
+     ]
+    }
+   },
+   "VWAV": {
+    "read_at": "2026-12-07T14:40:35Z",
+    "quote": {
+     "regularMarketPrice": 1.575,
+     "regularMarketTime": 1796654426,
+     "regularMarketPreviousClose": 1.7,
+     "previousClose": 1.7,
+     "regularMarketChangePercent": -7.352941,
+     "regularMarketOpen": 1.72,
+     "regularMarketDayLow": 1.55,
+     "regularMarketDayHigh": 1.74,
+     "regularMarketVolume": 230073,
+     "fiftyTwoWeekLow": 1.55,
+     "fiftyTwoWeekHigh": 63200.0,
+     "marketCap": 1742376,
+     "sharesOutstanding": 1106271,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:200"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       1.575,
+       0.005
+      ]
+     ]
+    }
+   },
+   "YMAT": {
+    "read_at": "2026-12-07T14:40:36Z",
+    "quote": {
+     "regularMarketPrice": 4.09,
+     "regularMarketTime": 1796654432,
+     "regularMarketPreviousClose": 4.48,
+     "previousClose": 4.48,
+     "regularMarketChangePercent": -8.705354,
+     "regularMarketOpen": 4.64,
+     "regularMarketDayLow": 4.0001,
+     "regularMarketDayHigh": 4.99,
+     "regularMarketVolume": 2185947,
+     "fiftyTwoWeekLow": 2.047,
+     "fiftyTwoWeekHigh": 130.0,
+     "marketCap": 2083585,
+     "sharesOutstanding": 387491,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796601600,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       4.09,
+       0.1
+      ]
+     ]
+    }
+   },
+   "APRE": {
+    "read_at": "2026-12-07T14:40:36Z",
+    "quote": {
+     "regularMarketPrice": 0.28845,
+     "regularMarketTime": 1796654430,
+     "regularMarketPreviousClose": 0.2767,
+     "previousClose": 0.2767,
+     "regularMarketChangePercent": 4.246481,
+     "regularMarketOpen": 0.301,
+     "regularMarketDayLow": 0.2771,
+     "regularMarketDayHigh": 0.301,
+     "regularMarketVolume": 61819,
+     "fiftyTwoWeekLow": 0.2036,
+     "fiftyTwoWeekHigh": 1.49,
+     "marketCap": 4093433,
+     "sharesOutstanding": 14191136,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:8"
+    },
+    "daily": {
+     "rows": 1,
+     "closes": 1,
+     "last": [
+      [
+       "2026-12-07",
+       0.28845,
+       0.0
+      ]
+     ]
+    }
+   },
+   "RC": {
+    "read_at": "2026-12-07T14:40:36Z",
+    "quote": {
+     "regularMarketPrice": 0.5209,
+     "regularMarketTime": 1796654400,
+     "regularMarketPreviousClose": 0.5314,
+     "previousClose": 0.5314,
+     "regularMarketChangePercent": -1.9759152,
+     "regularMarketOpen": 0.59,
+     "regularMarketDayLow": 0.52,
+     "regularMarketDayHigh": 0.53,
+     "regularMarketVolume": 35746,
+     "fiftyTwoWeekLow": 0.52,
+     "fiftyTwoWeekHigh": 2.67,
+     "marketCap": 83044512,
+     "sharesOutstanding": 159105053,
+     "marketState": "REGULAR",
+     "lastSplitDate": 1796688000,
+     "lastSplitFactor": "1:10"
+    },
+    "daily": {
+     "rows": 2,
+     "closes": 1,
+     "last": [
+      [
+       "2026-09-30",
+       null,
+       0.0
+      ],
+      [
+       "2026-12-07",
+       0.5209,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ }
+]

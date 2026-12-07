@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 17:01 UTC — pilote local (Opus) : D136 en PR (`#960`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F101 (front) → ligne back : D136.
+- **Mesuré**, critères commités avant : source coupée puis rétablie, bandes, pairs et qualité rendent encore la réponse vide, gardée 24 h.
+- **Trouvé en route** : réseau coupé, `get_splits` rend un plan de divisions vide sans erreur ; partiel sur 2 titres amputés sur 5. Ces services le lisent maintenant dans la même réponse que les clôtures.
+- **Fait** : dix minutes au lieu de 24 h sans prix, raison `price_history_truncated`, `peers_not_comparable`.
+- **Vérifié** : 18 tests neufs (17 rouges avant) ; vrai réseau, cinq blocs de pairs identiques à la production. Suite locale non menée au bout (2 échecs de `test_governance.py` déjà connus sur ce poste) : c'est la CI qui conclut.
+- **File** : F102 (l'affichage), D137 (plan vide gardé 24 h, portefeuille compris) et D138 (code SIC) en `PRÊT`.
+- **Suite** : après déploiement, F102 ; relire `SITM` et `RC` au MCP le 08/12 ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 16:40 UTC — pilote local (Opus) : file complétée, D136 en PR (`#959`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D116 et D135, seules lignes `PRÊT`, hors fenêtre. Dernière livrée F101 (front) → ligne back.

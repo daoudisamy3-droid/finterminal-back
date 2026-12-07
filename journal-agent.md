@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 23:10 UTC — pilote local (Sonnet) : F105 `LIVRÉ` dans la file (`#971`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#255` fusionnée à 22:56 UTC. `#970` (le détail d'un ORPHELIN ne recopie plus la commande) ouverte, CI verte.
+- **Fait** : `#971` passe F105 `LIVRÉ` `front#255` dans la file et l'état (lots livrés 447/473).
+- **Relu au MCP** `markets_forex` à 22:58 UTC : 10 paires sur 10 en `is_price: false` ; USD/CHF 0,8518 à 100 % d'une plage dont le haut est la clôture de 17 h (0,8525).
+- **Suite** : alternance → ligne back : D135 (puis D140) le 08/12 avant 14:30 UTC, avec `RC` et `APRE`. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 22:56 UTC — pilote local (Opus) : F105 en PR (`front#255`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D116 (back) → ligne front : F105.

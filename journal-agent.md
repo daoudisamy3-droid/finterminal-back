@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 12:15 UTC — pilote local (Sonnet) : F98 inscrite `LIVRÉ` (`#950`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre (retiré à 12:03) ; aucune PR back ouverte, aucun ticket ; `front#248` (F98) fusionnée à 12:03 UTC. `front#206` et `front#208` (F5) toujours ouvertes.
+- **Relu** au MCP `portfolio_summary` à 12:05 UTC : `v15`, +37,67 € toutes lignes (8,77 %), +42,58 € détenues, −4,91 € vendues, EOG et RIO nommées.
+- **Fait** : PR de file `#950` (F98 `LIVRÉ`, `front#248`, lots livrés 439 → 440).
+- **Suite** : fusion de `#950` par le pilote ; dernière livrée F98 (front) → D132 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 12:03 UTC — pilote local (Opus) : F98 en PR (`front#248`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:26) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée D131 (back) → ligne front : F98.

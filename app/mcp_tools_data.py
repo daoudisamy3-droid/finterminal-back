@@ -203,7 +203,8 @@ def register(server: FastMCP) -> None:
         (`price_unavailable`, `fx_unavailable`, `split_plan_unavailable`). La
         troisième : les divisions d'actions du titre n'ont pas pu être lues ;
         `quantity` et `pru_native` restent ceux des ordres et ne se
-        multiplient PAS par le cours. `xirr` et `all_lines` sortent alors null.
+        multiplient PAS par le cours. `xirr`, `all_lines`, `total_pnl_eur` et
+        `total_pnl_pct` sortent alors null (`total_pnl_unavailable_reason`).
 
         DIVIDENDES : dans `dividends_reconciliation`, un détachement `pending`
         n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)

@@ -160,7 +160,10 @@ logger = logging.getLogger(__name__)
 # v17 : `valuation_unavailable_reason` par ligne ouverte (D137). Plan de divisions
 # non lu : la valeur et le résultat des ventes sortent `null`, `split_adjusted`
 # aussi. Ils étaient servis à l'échelle de l'ordre, faux du rapport de la division.
-SUMMARY_SHAPE_VERSION = "v17"
+# v18 : `totals.total_pnl_eur` et `total_pnl_pct` sortent `null` quand une ligne
+# ouverte n'est pas valorisée (D141), avec `total_pnl_unavailable_reason`. Ils
+# servaient le résultat des seules lignes valorisées divisé par le coût de toutes.
+SUMMARY_SHAPE_VERSION = "v18"
 
 REASON_SPLIT_PLAN = "split_plan_unavailable"
 REASON_PRICE = "price_unavailable"
@@ -1821,11 +1824,27 @@ class PortfolioService:
 
         # Les lignes OUVERTES seulement. Le résultat depuis l'origine, lignes
         # vendues comprises, est `all_lines` plus bas (D131).
+        #
+        # Une ligne ouverte non valorisée rend ce total inconnu (D141) : sa
+        # plus-value manquait au numérateur, son coût restait au dénominateur
+        # et ses dividendes au numérateur. Livre factice, EOG +16 € sur 80 €
+        # et AIXA 40 € sans cours : 13,33 % servis, ni les 20 % d'EOG ni le
+        # résultat du livre. Même règle qu'`all_lines` et que le XIRR.
+        unpriced_open = any(
+            pos["current_value_eur"] is None for pos in open_positions
+        )
         totals["total_pnl_eur"] = (
-            totals["capital_pnl_eur"] + totals["dividends_eur"] + totals["fx_effect_eur"]
+            None
+            if unpriced_open
+            else totals["capital_pnl_eur"]
+            + totals["dividends_eur"]
+            + totals["fx_effect_eur"]
         )
         totals["total_pnl_pct"] = self._pct(
             totals["total_pnl_eur"], totals["invested_eur"] or None
+        )
+        totals["total_pnl_unavailable_reason"] = (
+            REASON_NO_VALUATION if unpriced_open else None
         )
         if not any_value:
             totals["current_value_eur"] = None

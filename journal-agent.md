@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 14:30 UTC — pilote local (Opus) : F100 livrée, PR de file `#955`
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#250` (F100) fusionnée à 14:18 UTC ; `front#206` et `#208` (F5) toujours ouvertes.
+- **Relu au MCP** à 14:23 : `watchlist` `v4` en `close`, ARDX 7,99 ; `ticker_quote("ARDX")` en `intraday`, 8,40. Écran en ligne non ouvert par ce réveil.
+- **Fait** : `#955`, F100 `LIVRÉ` (`front#250`), lots livrés 441 → 442, `--check` d'accord ; CI : `etat` vert, `pytest` sauté (documents seuls).
+- **Suite** : seule ligne `PRÊT`, D116, à prendre ce lundi entre 22:00 et 24:00 UTC ; d'ici là, compléter la file (ligne back). D114 à relancer à la main par Daoudi avant le 10/12.
+
 ## 2026-12-07 14:17 UTC — pilote local (Opus) : F100 en PR (`front#250`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D133 (back) → ligne front : F100. D116 hors fenêtre.

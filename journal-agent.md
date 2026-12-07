@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 22:15 UTC — pilote local (Opus) : D116 en PR (`#969`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#968` (D142) ouverte, CI verte, `clean` : prête pour le pilote. Aucune ligne `F…` `PRÊT` ; fenêtre de D116 ouverte à 22:00.
+- **Mesuré** à 22:06 UTC, critères poussés la veille (`30ca8b0`) : 10 paires sur 10 cotées après 17:00 à New York, `previousClose` encore sur la clôture du vendredi (0 roulée sur 10) → option B. `USDCHF` : plus haut d'un an du jour (0,85249) effacé par la cotation du soir (0,85226 servi).
+- **Fait** : les lignes du change s'arrêtent à la clôture de 17:00, cours et variation restent ceux du moment, `last_row` le dit ; cache `markets` `v11`. 8 tests neufs (rouges avant le code), 147 verts en local sur les fichiers voisins ; suite entière laissée à la CI. Relu en direct à 22:08 UTC, 10 sur 10.
+- **Limite** : un seul soir, en heure d'hiver.
+- **Ordre** : `#969` part de la branche de `#968`, fusionner `#968` d'abord.
+- **Suite** : après déploiement, relire `markets_forex` (`last_row`) un soir de semaine entre 22:00 et 24:00 UTC, puis F105 (l'écran). D135 et D140 le 08/12 avant 14:30 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 22:00 UTC — pilote local (Sonnet) : D142 en PR (`#968`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR back ouverte (`#966`, `#967` fusionnées). Aucune ligne `F…` `PRÊT` ; D116 (fenêtre ouverte à 22:00 seulement), D135 et D140 (08/12) hors fenêtre : D142.

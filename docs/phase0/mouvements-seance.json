@@ -1,0 +1,3228 @@
+[
+ {
+  "label": "avant-ouverture-lundi",
+  "read_at": "2026-12-07T09:54:56Z",
+  "screens": {
+   "day_gainers": {
+    "total": 113,
+    "rows": [
+     {
+      "symbol": "ATRC",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "S",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "DOCU",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "VSXY",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FTNT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TTAN",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AKAM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ETON",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "DFTX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PBLS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PACS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "PLSE",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "ULTA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "F",
+      "regularMarketTime": 1796418186,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "COO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CALY",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NLST",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AVAH",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HRB",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ATEX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "KRSA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "NP",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "MZTI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CMC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "LFST",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RBLX",
+      "regularMarketTime": 1796418127,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SBAC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "DOCS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BAH",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "WAY",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BOX",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AD",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BHC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LEGN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NUE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "JBS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BMA",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "TXR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "IRTC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RELX",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "YOU",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "INTA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ANT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GRDN",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FLYW",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HRL",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "YUMC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "TU",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GGAL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "EAT",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "APPF",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "HAE",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "JMKE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "LB",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CLF",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "KR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RCI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CCI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CON",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BTSG",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ZTS",
+      "regularMarketTime": 1796418088,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RELY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "UNFI",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SITE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "KNSA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "REPL",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "UFPT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "FRSH",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LKFT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "STLD",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PRGO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ANF",
+      "regularMarketTime": 1796418108,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RDNT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "DUOL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SNOW",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "VC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ACI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FSLY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BVN",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "VRSN",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CVLT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AMT",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RBRK",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AGI",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GLOB",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NEM",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "HQY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NSIT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FIGS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RGLD",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "WPP",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "MNST",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NIQ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CHKP",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PAYC",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "PGNY",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "DG",
+      "regularMarketTime": 1796418170,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ENVA",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     }
+    ]
+   },
+   "day_losers": {
+    "total": 280,
+    "rows": [
+     {
+      "symbol": "SITM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "FRHC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "CBRS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "WULF",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "OKLO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CRWV",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GLXY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NBIS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AXTI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RGTI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "IREN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TTMI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CLS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "QBTS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "IONQ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FN",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "APLD",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "VICR",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AAOI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "ARM",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CRDO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ALM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "COHR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "MXL",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ORCL",
+      "regularMarketTime": 1796418194,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ACMR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "LGN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MSTR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "XE",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "INFQ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FPS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RIOT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "MTSI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ALGM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PATH",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "TSEM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "QNT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "MPWR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AMKR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ASTS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AMD",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HUT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GWRE",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FORM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AVGO",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NVDA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "POWL",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FLEX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "OUST",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RMBS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TER",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NVTS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "ALAB",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CORZ",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "STRL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PL",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "INTC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ON",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AAON",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SANM",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LASR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SMTC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ONTO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RKLB",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TWST",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LRCX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BMNR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "KLIC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "VRT",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ENTG",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GEV",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "STX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "IPGP",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AMAT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MCHP",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MKSI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GDS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "KRMN",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NXPI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "VIAV",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "COIN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AEIS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GFS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "USAR",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "FLY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "DAVE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "MTZ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "MRVL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "INIO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CEG",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SIMO",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "P",
+      "regularMarketTime": 1796418202,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CTRI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SKHY",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ECG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "VEON",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SAIA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LITE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "KC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     }
+    ]
+   },
+   "most_actives": {
+    "total": 355,
+    "rows": [
+     {
+      "symbol": "NVDA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ANT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SNDK",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "INTC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PATH",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GRAB",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "IREN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "F",
+      "regularMarketTime": 1796418186,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "IONQ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AES",
+      "regularMarketTime": 1796394818,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SPCX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MSTR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "WULF",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "RIG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SOFI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NIO",
+      "regularMarketTime": 1796418122,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AAL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ORCL",
+      "regularMarketTime": 1796418194,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "HL",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NOK",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CRWV",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CIFR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BMNR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NU",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CDE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RKT",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RGTI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "STLA",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BAC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "S",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NFLX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "T",
+      "regularMarketTime": 1796418088,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AMZN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "QBTS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MU",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SNAP",
+      "regularMarketTime": 1796418078,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AMD",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TTD",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "AAPL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BBD",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "PFE",
+      "regularMarketTime": 1796418098,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CMCSA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "TSLA",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RIVN",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MRVL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GOOGL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NBIS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PCG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AVGO",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MSFT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SMCI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BTG",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE American"
+     },
+     {
+      "symbol": "ONDS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "AMC",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "APLD",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HBAN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CCC",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CLF",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RIOT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "CSCO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "VZ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ABEV",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AUR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "OWL",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "LYG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AGNC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "KO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "VALE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RXRX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "WMT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GOOG",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HOOD",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BTE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CTVA",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "PINS",
+      "regularMarketTime": 1796418115,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "SKHY",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "JOBY",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NOW",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NKE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FCX",
+      "regularMarketTime": 1796418225,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ACHR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ADT",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "KHC",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "UBER",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CAG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "COIN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "ITUB",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "INGM",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "UMC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "USAR",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "MCHP",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "QXO",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "HPE",
+      "regularMarketTime": 1796418169,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "INFQ",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "CBRS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PLTR",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "BSX",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BULL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "KLAC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     }
+    ]
+   },
+   "most_shorted_stocks": {
+    "total": 3819,
+    "rows": [
+     {
+      "symbol": "ARAI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "POAS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE American"
+     },
+     {
+      "symbol": "INLF",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "GP",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "WOLF",
+      "regularMarketTime": 1796418109,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "DKI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "PARA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "ONDS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "EOSE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "SERV",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "SHOE",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CABO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "BYND",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HTZ",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "OCGN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "FGL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "GRPN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SOUN",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "NVAX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "OXM",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NTLA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "CCCC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CLSK",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "QUBT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "NNE",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "PCT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "CSIQ",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "KSS",
+      "regularMarketTime": 1796418184,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "TRIP",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "METC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "JBLU",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CAPR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RUN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "UPST",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FLNC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "PLAY",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NGNE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "JACK",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SLS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "SPCE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "RIG",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "FCEL",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "EROC",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "AQST",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "MPT",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "MARA",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "TMDX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "IREN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "LEU",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "NRXP",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "TNGX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "ABEO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "RCAT",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "BBAI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GLUE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "UAMY",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "TE",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "LCID",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "INDI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "BEAM",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "NUAI",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "WULF",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "REPL",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "OPEN",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FMC",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "EDIT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "CBRL",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SEI",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ALMU",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "FUN",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ASTS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "XPOF",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ARRY",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "RH",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "EVGO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "RXRX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FUBO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "INBX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "MNRO",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "FLO",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ENVX",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "SMR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "QBTS",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HIVE",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "CORZ",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "UUUU",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE American"
+     },
+     {
+      "symbol": "GOSS",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "HIMS",
+      "regularMarketTime": 1796418003,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "GLOB",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "ALT",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "JBGS",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "IMRX",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGM"
+     },
+     {
+      "symbol": "PAR",
+      "regularMarketTime": 1796418002,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NYSE"
+     },
+     {
+      "symbol": "VUZI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "WEN",
+      "regularMarketTime": 1796418000,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "APLD",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "AXTI",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqGS"
+     },
+     {
+      "symbol": "GRRR",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     },
+     {
+      "symbol": "CELC",
+      "regularMarketTime": 1796418001,
+      "marketState": "PRE",
+      "exchangeTimezoneName": "America/New_York",
+      "gmtOffSetMilliseconds": -18000000,
+      "fullExchangeName": "NasdaqCM"
+     }
+    ]
+   }
+  }
+ }
+]

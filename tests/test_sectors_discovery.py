@@ -823,8 +823,78 @@ def test_movers_are_reduced_to_a_dozen_fields():
     ]
     out = yahoo_discovery.shape_movers(quotes)
     assert len(out) == 1
-    assert len(out[0]) <= 12
+    # D130 : quatorze, pas douze. Les quatre ajoutés datent la ligne (instant,
+    # état brut, date de séance et sa raison d'absence) : sans eux, un lundi
+    # matin, les hausses du vendredi passaient pour celles « du jour ».
+    assert len(out[0]) <= 14
     assert not any(k.startswith("junk_") for k in out[0])
+
+
+# D130 — une ligne de l'écran `day_gainers` figée le lundi 2026-12-07 à 09:54
+# UTC (`docs/phase0/mouvements-seance.json`) : cotée le vendredi 21:00 UTC.
+_ATRC = {
+    "symbol": "ATRC", "regularMarketTime": 1796418000, "marketState": "PRE",
+    "exchangeTimezoneName": "America/New_York", "regularMarketPrice": 40.0,
+}
+
+
+def test_a_mover_carries_its_quote_instant_raw_state_and_session_date():
+    row = yahoo_discovery.shape_movers([_ATRC])[0]
+    assert row["quoted_at"] == "2026-12-04T21:00:00Z"
+    assert row["market_state"] == "PRE"  # brut, jamais « ouvert / fermé »
+    assert row["session_date"] == "2026-12-04"
+    assert row["session_date_missing_reason"] is None
+
+
+def test_the_session_date_is_read_in_the_exchange_timezone_not_utc():
+    # 20:00 UTC le 04/12 est déjà le 05/12 à Séoul : un défaut UTC rangerait
+    # la séance la veille.
+    seoul = {**_ATRC, "exchangeTimezoneName": "Asia/Seoul", "regularMarketTime": 1796414400}
+    row = yahoo_discovery.shape_movers([seoul])[0]
+    assert row["quoted_at"] == "2026-12-04T20:00:00Z"
+    assert row["session_date"] == "2026-12-05"
+
+
+def test_a_mover_without_time_or_timezone_says_why_it_has_no_date():
+    no_time = {**_ATRC, "regularMarketTime": None}
+    no_zone = {**_ATRC, "exchangeTimezoneName": None}
+    a, b = yahoo_discovery.shape_movers([no_time, no_zone])
+    assert a["quoted_at"] is None and a["session_date"] is None
+    assert a["session_date_missing_reason"] == "source_time_missing"
+    # L'instant reste servi ; la date, elle, ne se devine pas au fuseau UTC.
+    assert b["quoted_at"] == "2026-12-04T21:00:00Z"
+    assert b["session_date"] is None
+    assert b["session_date_missing_reason"] == "exchange_timezone_missing"
+
+
+def test_a_screen_names_its_sessions_with_their_row_counts(monkeypatch):
+    import yfinance
+
+    thursday = {**_ATRC, "symbol": "OLD", "regularMarketTime": 1796418000 - 86400}
+    quotes = [_ATRC, thursday, {**_ATRC, "symbol": "S"}, {**_ATRC, "symbol": "X",
+              "regularMarketTime": None}]
+    monkeypatch.setattr(
+        yfinance, "screen", lambda *a, **k: {"total": 113, "quotes": quotes}
+    )
+    svc = yahoo_discovery.YahooDiscoveryService(cache=None)
+    svc._session = object()
+    out = svc._screen_sync("day_gainers", 4)
+    # Aucune ligne retirée ni retriée : l'ordre est celui de la source.
+    assert [q["symbol"] for q in out["quotes"]] == ["ATRC", "OLD", "S", "X"]
+    assert out["sessions"] == [
+        {"date": "2026-12-03", "rows": 1},
+        {"date": "2026-12-04", "rows": 2},
+    ]
+    assert out["rows_without_session_date"] == 1
+    assert out["read_at"].endswith("Z")
+
+
+def test_the_movers_cache_changes_shape_without_emptying_the_sectors_cache():
+    """D130 : `DISCOVERY_CACHE_VERSION` est commune aux secteurs, industries,
+    recherche et « vus aussi ». La monter pour une forme neuve des seuls
+    mouvements viderait leurs caches pour rien : les mouvements ont la leur."""
+    assert yahoo_discovery.DISCOVERY_CACHE_VERSION == "v1"
+    assert yahoo_discovery.MOVERS_CACHE_VERSION != yahoo_discovery.DISCOVERY_CACHE_VERSION
 
 
 # =========================================================================

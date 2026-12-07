@@ -174,6 +174,11 @@ La première version de `SCREEN_FILTERS` annonçait « aucun plancher » sur le
 quatrième écran. C'était faux, et l'erreur venait de l'avoir inféré de la tête
 du classement plutôt que d'avoir lu la requête. Les quatre requêtes sont
 désormais recopiées depuis `yfinance.screener.screener.PREDEFINED_SCREENER_QUERIES`.
+
+« Du jour » n'était daté nulle part (D130) : un lundi matin, `TTAN` à +8,08 %
+sous « hausses du jour » était la variation du vendredi. Chaque ligne porte
+désormais son instant, son état brut et sa date de séance à la place, et
+l'écran ses dates avec leur nombre de lignes.
 """
 
 from __future__ import annotations
@@ -181,8 +186,10 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from app.cache import Cache
 from app.config import CACHE_TTL
@@ -192,6 +199,9 @@ logger = logging.getLogger(__name__)
 
 # Version de FORME des payloads cachés de ce module.
 DISCOVERY_CACHE_VERSION = "v1"
+# Les mouvements ont la leur (D130 : forme datée) : monter la commune aurait
+# vidé les caches des secteurs, industries, recherche et « vus aussi ».
+MOVERS_CACHE_VERSION = "v2"
 
 SOURCE_KIND = "unofficial_yahoo_internal_api"
 UNIVERSE = "us_listings"
@@ -570,8 +580,41 @@ def shape_lookup(df: Any) -> list[dict[str, Any]]:
     return out
 
 
+def _mover_moment(q: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
+    """(instant UTC, date de séance à la place, raison d'une date absente).
+
+    D130 : la date se lit au fuseau de la PLACE (`exchangeTimezoneName`),
+    jamais à l'horloge du serveur ; mesuré le lundi 2026-12-07 avant
+    l'ouverture, 400 lignes sur 400 portent instant et fuseau, toutes datées du
+    vendredi 04/12 (`docs/phase0/mouvements-seance.md`).
+    """
+    ts = q.get("regularMarketTime")
+    if isinstance(ts, bool) or not isinstance(ts, (int, float)) or not math.isfinite(ts):
+        return None, None, "source_time_missing"
+    moment = datetime.fromtimestamp(ts, timezone.utc)
+    quoted_at = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+    tz = _s(q.get("exchangeTimezoneName"))
+    if tz is None:
+        return quoted_at, None, "exchange_timezone_missing"
+    try:
+        local = moment.astimezone(ZoneInfo(tz))
+    except (ZoneInfoNotFoundError, ValueError):
+        return quoted_at, None, "exchange_timezone_unknown"
+    return quoted_at, local.date().isoformat(), None
+
+
+def movers_sessions(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Les dates de séance d'un écran, avec leur nombre de lignes.
+
+    Plusieurs dates se servent toutes : dans les minutes qui suivent
+    l'ouverture, un écran peut mêler la veille et le jour.
+    """
+    counts = Counter(r["session_date"] for r in rows if r.get("session_date"))
+    return [{"date": d, "rows": n} for d, n in sorted(counts.items())]
+
+
 def shape_movers(quotes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Un écran prédéfini → lignes réduites aux douze champs utiles.
+    """Un écran prédéfini → lignes réduites aux quatorze champs utiles.
 
     Mesuré : Yahoo rend **77 à 94 champs par ligne** selon l'écran, dont des
     objets de mise en forme. Relayer le brut pousserait un écran de 50 lignes
@@ -582,6 +625,7 @@ def shape_movers(quotes: list[dict[str, Any]]) -> list[dict[str, Any]]:
         symbol = _s(q.get("symbol"))
         if symbol is None:
             continue
+        quoted_at, session_date, missing = _mover_moment(q)
         out.append(
             {
                 "symbol": symbol,
@@ -594,6 +638,10 @@ def shape_movers(quotes: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "volume": _int(q.get("regularMarketVolume")),
                 "average_volume_3m": _int(q.get("averageDailyVolume3Month")),
                 "market_cap_usd": _f(q.get("marketCap")),
+                "quoted_at": quoted_at,
+                "market_state": _s(q.get("marketState")),
+                "session_date": session_date,
+                "session_date_missing_reason": missing,
             }
         )
     return out
@@ -892,16 +940,22 @@ class YahooDiscoveryService:
 
         raw = yf.screen(screen, count=count, session=self._get_session())
         quotes = (raw or {}).get("quotes") or []
+        rows = shape_movers(quotes)
         return {
             "screen": screen,
             "filters": SCREEN_FILTERS.get(screen, {}),
             "matches_total": (raw or {}).get("total"),
-            "quotes": shape_movers(quotes),
+            # Heure de LECTURE de la source : c'est elle que le cache de 15 min
+            # sert, pas l'heure de la requête.
+            "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "sessions": movers_sessions(rows),
+            "rows_without_session_date": sum(1 for r in rows if not r["session_date"]),
+            "quotes": rows,
         }
 
     async def get_movers(self, screen: str, count: int = 25) -> dict[str, Any] | None:
         cache_key = Cache.build_key(
-            "yahoo_movers", DISCOVERY_CACHE_VERSION, f"{screen}:{count}"
+            "yahoo_movers", MOVERS_CACHE_VERSION, f"{screen}:{count}"
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:

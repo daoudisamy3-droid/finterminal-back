@@ -650,6 +650,11 @@ async def movers(
     c'est le seul payload de ce chantier qui porte des prix de seance, donc son
     TTL se cale sur le marche et non sur la source.
 
+    DATE (D130) : « du jour » est la derniere seance cotee — un lundi matin,
+    le vendredi. Chaque ligne sert `quoted_at`, `market_state` brut et
+    `session_date` au fuseau de la place ; l'ecran sert `sessions` (dates et
+    nombre de lignes), `rows_without_session_date` et `read_at`.
+
     Les onze autres ecrans de Yahoo ne sont PAS exposes : leurs noms portent un
     JUGEMENT (`undervalued_growth_stocks`, `portfolio_anchors`), et ce depot ne
     sert pas de verdict, fut-il celui d'un tiers.

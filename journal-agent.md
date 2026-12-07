@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 22:00 UTC — pilote local (Sonnet) : D142 en PR (`#968`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR back ouverte (`#966`, `#967` fusionnées). Aucune ligne `F…` `PRÊT` ; D116 (fenêtre ouverte à 22:00 seulement), D135 et D140 (08/12) hors fenêtre : D142.
+- **Fait** : `compare()` prend `portfolio_unavailable_reason` ; le service le pose à `no_valuation` dès que `/summary` compte une ligne ouverte non valorisée. `portfolio.xirr` et l'écart `null` ; tout vendu, taux des flux inchangé ; benchmark gardé. `shape_version` v5. 4 tests neufs (rouges avant le code), 2 épingles `v4` relevées avec raison. File et état dans la même PR.
+- **MCP 21:55 UTC** : aucune ligne non valorisée, +24,57 %/an contre +10,72 % : rien ne bouge aujourd'hui.
+- **Suite** : après fusion, relire `portfolio_benchmark` en `v5`. D116 ce soir 22:00-24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC.
+
 ## 2026-12-07 21:32 UTC — pilote local (Sonnet) : F104 `LIVRÉ` dans la file (`#967`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#966` (D141) verte (`pytest`, `etat`), `clean` : prête pour le pilote. `front#254` (F104) fusionnée à 21:22 UTC.

@@ -1089,6 +1089,11 @@ class PortfolioService:
             official_close=official,
             exchange_had_session=had_session,
             exchange_calendar=mic,
+            # Tout vendu, la valeur est `None` aussi et le taux reste bon : la
+            # raison vient du compte de lignes ouvertes, pas du total (D142).
+            portfolio_unavailable_reason=(
+                REASON_NO_VALUATION if summary["totals"]["unpriced_lines"] else None
+            ),
         )
         # Même nom de champ que `/summary`, `/risk` et `/history` : la source
         # du change se nomme partout pareil, sinon la comparer d'un endpoint à

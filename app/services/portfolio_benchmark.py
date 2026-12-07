@@ -106,7 +106,10 @@ logger = logging.getLogger(__name__)
 # `last_price_source`, `last_price_priced_at`) — D91. Ajout pur ; seul
 # `last_price_native` peut changer de valeur, quand la cotation officielle
 # clôt une séance que la série n'a pas encore écrite.
-BENCHMARK_SHAPE_VERSION = "v4"
+# v5 : une ligne OUVERTE non valorisée rend `portfolio.xirr` et l'écart `null`
+# en `no_valuation` — D142. Aucun champ ne change de nom ; la valeur change
+# seulement dans ce cas, où le taux des seuls flux était servi.
+BENCHMARK_SHAPE_VERSION = "v5"
 PRICE_SERIES = "close_total_return"
 
 # Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
@@ -291,6 +294,7 @@ def compare(
     official_close: Mapping[str, Any] | None = None,
     exchange_had_session: bool | None = None,
     exchange_calendar: str | None = None,
+    portfolio_unavailable_reason: str | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
 
@@ -311,6 +315,12 @@ def compare(
     `exchange_had_session` : la place du benchmark a-t-elle coté le jour de
     valorisation, au calendrier publié (`None` : non jugé). C'est ce qui
     sépare un férié de Londres, report légitime, d'une clôture en retard.
+
+    `portfolio_unavailable_reason` : la valeur finale est INCONNUE (une ligne
+    ouverte non valorisée), pas absente. `portfolio_value_eur` vaut `None` dans
+    les deux cas, et tout vendu le taux des seuls flux est le bon : seul
+    l'appelant, qui voit les positions ouvertes, sait lequel des deux. D142,
+    mesuré en F103 : −98,80 % et −111,40 points servis sur les seuls flux.
     """
     from_quote = (
         official_close is not None
@@ -351,6 +361,13 @@ def compare(
         valuation_date=valuation_date,
         amounts_without_net_cash_flow=amounts_without_net_cash_flow,
     )
+    if portfolio_unavailable_reason is not None:
+        # La fenêtre et le premier flux restent des faits ; seul le taux tombe.
+        portfolio_block = {
+            **portfolio_block,
+            "xirr": None,
+            "xirr_unavailable_reason": portfolio_unavailable_reason,
+        }
 
     benchmark_block: dict[str, Any]
     if simulated["unavailable_reason"] is None:

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 20:38 UTC — pilote local (Opus) : D139 en PR (`#965`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F103 (front) → ligne back ; D116, D135 et D140 hors de leur fenêtre : D139.
+- **Mesuré** (272 titres, 8 878 détachements, `docs/phase0/calendrier-dividendes.md`) : le mensuel brut ne garde qu'un détachement par mois (`MAIN` 224 sur 257), le quotidien est amputé la veille et le jour d'une division (`RC` 1 sur 57). Trois titres amputés qui versent, trois servis à 0 dividende, sans aucune panne.
+- **Fait** : `get_dividends` lit les deux séries et sert leur union (égale au quotidien sur 258 titres entiers sur 258), lève sur une panne, garde 24 h au lieu de 7 jours. 16 tests neufs ; 34 titres relus sur le vrai réseau, 34 égaux au gel.
+- **Limite** : suite locale arrêtée en route, la CI fait foi. Les 24 h sont déduites du code, pas mesurées.
+- **Suite** : après fusion, relire `portfolio_missing_dividends` (`RIO` 14/08 et `EOG` 16/10, `unavailable` vide). Puis F104 (front) ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC, avec `SITM` et `RC` à relire ; D141, D142. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 20:16 UTC — pilote local (Opus) : F103 livrée, file à jour (`#964`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#253` (F103) fusionnée à 20:09 UTC.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 08:25 UTC — pilote local (Sonnet) : F95 `LIVRÉ` dans la file (`#940`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:14) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.
+- **Étape** : `front#245` fusionnée à 08:08 UTC → F95 passe `LIVRÉ` `front#245` dans `chantiers.md` et `etat-chantiers.json` (lots livrés 437 / 463).
+- **D127 vérifiée au MCP** : `ticker_ohlcv("^N225", "2mo", "1week")` rend la semaine du 07/12, quatre prix repris des séances, nommée en cours ; `"3mo"` sert encore son cache sans elle (rotation sous un jour).
+- **`#940`** : au pilote, CI attendue verte (tenue de file seule).
+- **Suite** : D128 (ligne back, Phase 0 puis code) ; D116 ce lundi entre 22:00 et 24:00 UTC seulement.
+
 ## 2026-12-07 08:08 UTC — pilote local (Opus) : F95 en PR front (`front#245`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 07:10, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D127 (back) → F95.

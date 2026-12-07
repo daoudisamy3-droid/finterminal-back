@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 12:03 UTC — pilote local (Opus) : F98 en PR (`front#248`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:26) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée D131 (back) → ligne front : F98.
+- **D131 relu** au MCP `portfolio_summary` après déploiement (`v15`) : +37,64 € toutes lignes (8,77 % des achats), +42,55 € détenues, −4,91 € vendues ; EOG et RIO au dividende non saisi.
+- **Fait** : accueil et carte « P&L total » sur `totals.all_lines`, base du pourcentage, deux parts, raison d'absence ; serveur d'avant `v15` = « Non servi ». Une note explique l'écart avec le réalisé (−7,60 €, change du jour), en `v15` seulement : D132 la fait tomber.
+- **Vérifié** : `check:toutes-lignes` 27/27, 10 tests, build 0, smoke 0. `check:unit` rouge une fois (`actualitesMesTitres`, délai dépassé, sans rapport), puis 988/988 ; CI verte.
+- **Vu, non traité** : `PositionCard.jsx` (accueil) additionne encore avec `?? 0`, un terme manquant y compte pour zéro.
+- **Suite** : fusion de `front#248` par le pilote, puis PR back de la file (F98 `LIVRÉ`, `front#248`) ; D132 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 11:23 UTC — pilote local (Opus) : D131 en PR (`#949`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre (posé à 11:06) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée F97 (front) → ligne back ; D116 hors fenêtre → D131.

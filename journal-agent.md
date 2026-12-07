@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 16:15 UTC — pilote local (Sonnet) : F101 livrée, file à jour (`#958`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#251` (F101) fusionnée à 16:04 UTC.
+- **Relu** au MCP à 16:12 UTC : `ticker_technicals("RC")` en 503 `history_truncated`, division de 1 pour 10 du 08/12 citée.
+- **Fait** : `#958`, F101 `LIVRÉ` `front#251` dans la file et l'état ; lots livrés 442 → 443, `--check` vert.
+- **Suite** : D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC (`RC`, `APRE`). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 16:03 UTC — pilote local (Opus) : F101 en PR (`front#251`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D134 (back) → ligne front : F101.

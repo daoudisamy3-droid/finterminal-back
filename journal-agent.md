@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 14:45 UTC — pilote local (Opus) : file complétée, D134 et D135 en PR (`#956`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Seule ligne `PRÊT` : D116, hors fenêtre. Dernière livrée F100 (front) → lignes back.
+- **Relevé** au MCP autour de 14:30 : `SITM` (division 3 pour 1) à −70,07 % avant l'ouverture, −10,20 % à la même échelle, corrigé au premier échange (D135) ; historique quotidien réduit à 1 ligne et `ticker_technicals` « introuvable » (D134).
+- **Mesuré** de 14:31 à 14:40, critères poussés avant (`SITM` exclu) : historique amputé sur 11 lignes sur 12 du jour et 2 sur 2 du lendemain, aux quatre passages (douze prévus, sonde arrêtée). C1 (deux échelles) à zéro : partie après l'ouverture, ne conclut rien. Gel sur `d134-division-du-jour`, sans PR.
+- **D130 relu** : `day_losers` daté du 04/12 à 14:29:57 (40 lignes), du 07/12 à 14:31:15 (3 lignes lues) ; mélange veille / jour non vu.
+- **Fait** : `#956`, dettes ouvertes 9 → 11 ; CI : `etat` vert, `pytest` sauté (documents seuls).
+- **Suite** : D134 (Phase 0 à finir : date de retour de l'historique, à relire le 08/12) ; D135 le 08/12 avant 14:30 UTC (`RC`, `APRE`) ; D116 ce soir entre 22:00 et 24:00 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 14:30 UTC — pilote local (Opus) : F100 livrée, PR de file `#955`
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#250` (F100) fusionnée à 14:18 UTC ; `front#206` et `#208` (F5) toujours ouvertes.

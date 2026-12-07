@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T16:48:00Z",
-      "reveil_precedent": "D136 : un jour de division d'actions, les ratios disent pourquoi ils manquent et reviennent en dix minutes",
-      "reveil_prochain": "F102 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC",
+      "mis_a_jour": "2026-12-07T17:50:00Z",
+      "reveil_precedent": "F102 : l'écran dit pourquoi des ratios manquent autour d'une division d'actions",
+      "reveil_prochain": "D137 (liste de divisions vide gardée 24 h), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 443 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 444 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 470 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -622,7 +622,7 @@
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
-    { "ref": "F102", "type": "lot", "titre": "Front : Valorisation, Pairs et Qualité disent qu'un ratio manque à cause d'une division d'actions", "etat": "PRÊT", "pr": null, "note": "Les ratios vides doivent écrire « division d'actions, passager », et la comparaison aux sociétés voisines doit nommer celles qui n'ont pas pu être comptées." },
+    { "ref": "F102", "type": "lot", "titre": "Front : Valorisation, Pairs et Qualité disent qu'un ratio manque à cause d'une division d'actions", "etat": "LIVRÉ", "pr": "front#252", "note": "Quand les cours d'un titre manquent, comme autour d'une division d'actions, ses ratios vides disent pourquoi et que c'est passager. La comparaison aux sociétés voisines nomme celles qui n'ont pas pu être comptées : Semtech est comparée à 9 sociétés sur 10, sans SiTime." },
     { "ref": "F101", "type": "lot", "titre": "Front : dire qu'un historique manque à cause d'une division d'actions", "etat": "LIVRÉ", "pr": "front#251", "note": "La veille et le jour d'une division d'actions, les graphiques, les performances et les mesures de risque d'un titre écrivent pourquoi les cours manquent : pour SiTime, « division d'actions de 3 pour 1 datée du 07/12/2026 », au lieu d'un message de panne." },
     { "ref": "F100", "type": "lot", "titre": "Front : dire si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance", "etat": "LIVRÉ", "pr": "front#250", "note": "Chaque écran dit maintenant si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance : pour Ardelyx, 7,99 $ dans ta liste de suivi (meilleure clôture) et 8,40 $ sur sa fiche (touché en séance)." },
     { "ref": "F99", "type": "lot", "titre": "Front : la carte Plus-values dit encore que le résultat des ventes suit le dollar du jour", "etat": "LIVRÉ", "pr": "front#249", "note": "L'écran dit maintenant que le gain d'une vente est compté au change du jour de chaque opération : sur Novo Nordisk, +0,13 € dans la Synthèse et −0,64 € pour la déclaration, l'écart venant du taux officiel retenu pour les impôts." },
@@ -648,6 +648,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 17:50", "etape": "F102 : les ratios manquants expliqués à l'écran", "resultat": "Valorisation et Qualité disent pourquoi des ratios sont vides, au lieu d'un cadre vide : SiTime ce lundi, jour de sa division d'actions. PR front#252.", "suite": "D137 (liste de divisions vide gardée 24 h), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 16:48", "etape": "D136 : ratios vides un jour de division d'actions", "resultat": "Une réponse sans cours était gardée 24 h même la source revenue : dix minutes maintenant, avec la vraie raison. Les ratios calculés ne changent pas. PR #960.", "suite": "F102 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 16:40", "etape": "File complétée : D136", "resultat": "Un jour de division d'actions, les ratios de valorisation d'un titre sont vides et l'écran parle d'une panne : vu sur SiTime ce lundi. Ajouté à la file, rien n'est encore corrigé.", "suite": "D136, D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 16:15", "etape": "F101 : la division d'actions dite à l'écran", "resultat": "La Synthèse, le Cours et le Risque d'un titre disent « division d'actions » quand ses cours manquent la veille et le jour d'une division, au lieu d'une panne : SiTime ce lundi, RC ce soir. PR front#251.", "suite": "D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },

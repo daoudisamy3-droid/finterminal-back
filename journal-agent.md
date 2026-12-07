@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 09:00 UTC — pilote local (Sonnet) : file complétée, F96 (`#943`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:54) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D129 (back, `#942` fusionnée à 08:52), aucune ligne `F…` `PRÊT` ; D116 hors fenêtre → compléter la file.
+- **D129 non vérifiable encore** : à 08:53, `ticker_ohlcv("AMZN.MX", "max", "1week")` sert toujours `Low` `null` (`unavailable`), une minute après la fusion (déploiement, cache d'un jour au plus). À relire.
+- **Sondé sans défaut** : `health` (exclusions en échec le 05/12 : D101 / F74 déjà là), `markets_indices` (CAC à +0,002 % à 08:38 : vrai, ouvert à 8 335 et à 8 349 en barre horaire), `portfolio_summary`, `watchlist`.
+- **Trouvé** : `watchlist_metrics` sert `PREPRE` sur 6 titres sur 7 et `POSTPOST` sur `6525.T` ; la Watchlist et la fiche synthèse l'écrivent tel quel, la page Portefeuille le traduit (`MARKET_STATES`) → **F96** `PRÊT`, `#943`.
+- **Suite** : F96 (front) ; D116 ce lundi entre 22:00 et 24:00 UTC ; relire D129 au MCP.
+
 ## 2026-12-07 09:10 UTC — pilote local (Sonnet) : D129 en PR (`#942`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:36) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D128 (back), aucune ligne `F…` `PRÊT` → D129 ; D116 hors fenêtre.

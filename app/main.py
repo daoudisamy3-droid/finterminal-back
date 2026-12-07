@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager
+from datetime import timedelta
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,6 +16,7 @@ from app.cache import Cache
 from app.db.database import close_db, init_db
 from app.exceptions import (
     EntityWithoutXBRLFactsError,
+    HistoryTruncatedError,
     OutOfCoverageError,
     SourceUnavailableError,
     TickerNotFoundError,
@@ -52,6 +54,7 @@ from app.routes.tenk_sections import router as tenk_sections_router
 from app.routes.ticker import SOURCES_UNAVAILABLE_DETAIL
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
+from app.services import truncated_history, yahoo_splits
 from app.services.atlantafed import AtlantaFedClient
 from app.services.cboe import CboeClient
 from app.services.cftc import CftcClient
@@ -415,6 +418,38 @@ async def source_unavailable_handler(
     )
     return JSONResponse(
         status_code=503, content={"detail": SOURCES_UNAVAILABLE_DETAIL}
+    )
+
+
+@app.exception_handler(HistoryTruncatedError)
+async def history_truncated_handler(
+    request: Request, exc: HistoryTruncatedError
+) -> JSONResponse:
+    """D134 : 503 nommé, avec la division du calendrier quand il la porte.
+
+    Servi « introuvable » (404) ou en une ligne sans réserve jusque-là. 503 et
+    non 404 : le titre existe et l'état passe. Le calendrier est lu ICI, donc
+    seulement au cas d'amputation ; illisible, le message le dit.
+    """
+    today = yahoo_splits.today_new_york()
+    client = getattr(request.app.state, "yahoo_splits", None)
+    calendar = None
+    if client is not None:
+        calendar, _ = await client.get_splits(
+            today - timedelta(days=truncated_history.SPLIT_DAYS_BEFORE),
+            today + timedelta(days=truncated_history.SPLIT_DAYS_AFTER),
+        )
+    split = truncated_history.split_near((calendar or {}).get("splits") or [], exc.symbol, today)
+    logger.warning("%s (%s)", exc.reason, request.url.path)
+    return JSONResponse(
+        status_code=503,
+        content=ErrorResponse(
+            error="history_truncated",
+            detail=truncated_history.describe(
+                exc.symbol, exc.received, exc.expected_from, split, calendar is not None
+            ),
+            symbol=exc.symbol,
+        ).model_dump(),
     )
 
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
 
 import yfinance as yf
@@ -18,12 +18,13 @@ from curl_cffi import requests as curl_requests
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.exceptions import (
+    HistoryTruncatedError,
     NotAFundError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.services import markets_enrichment, yf_fundamentals, yf_ttm
+from app.services import markets_enrichment, truncated_history, yf_fundamentals, yf_ttm
 from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
 from app.services.ohlcv_intervals import (
     BUCKET_RULES,
@@ -679,6 +680,7 @@ class YFinanceService:
             df = ticker.history(
                 period=period, interval=interval, auto_adjust=auto_adjust
             )
+            self._refuse_truncated(ticker, symbol, df, period, interval)
             if df is None or df.empty:
                 raise TickerNotFoundError()
             if not auto_adjust or interval not in REBUILT_INTERVALS:
@@ -727,6 +729,51 @@ class YFinanceService:
                 "ohlcv_daily" if last_row_is_closed(rows, session) else "ohlcv_daily_open"
             ),
         )
+
+    @staticmethod
+    def _refuse_truncated(ticker: Any, symbol: str, df: Any, period: str, interval: str) -> None:
+        """D134 : lève `HistoryTruncatedError` sur une série amputée par la source.
+
+        Aucune requête de plus sur une série entière. Au seul soupçon, le mensuel
+        d'un an est lu (et trois mois de la série, si la fenêtre demandée est
+        trop courte pour contenir un mois clos). Preuve illisible : la série
+        sort comme avant, l'amputation n'étant pas établie.
+        """
+        if interval not in truncated_history.WEEKDAYS_PER_CANDLE:
+            return
+
+        def days(frame: Any) -> list[date]:
+            if frame is None or frame.empty:
+                return []
+            return [ts.date() for ts, close in zip(frame.index, frame["Close"]) if close == close]
+
+        today = datetime.now(timezone.utc).date()
+        first_trade = (getattr(ticker, "history_metadata", None) or {}).get("firstTradeDate")
+        closes = days(df)
+        start = truncated_history.expected_start(period, first_trade, today)
+        if not truncated_history.looks_truncated(closes, start, today, interval):
+            return
+        received, asked_from = len(closes), start or today - timedelta(days=365)
+        proof_from = asked_from
+        try:
+            if (today - asked_from).days < truncated_history.PROOF_DAYS:
+                wider = truncated_history.PROOF_PERIOD
+                proof_from = truncated_history.expected_start(wider, first_trade, today)
+                closes = days(ticker.history(period=wider, interval=interval, auto_adjust=False))
+            frame = ticker.history(period="1y", interval="1mo", auto_adjust=False)
+            monthly = (
+                []
+                if frame is None or frame.empty
+                else [
+                    (ts.date(), None if volume != volume else volume)
+                    for ts, volume in zip(frame.index, frame["Volume"])
+                ]
+            )
+        except Exception as e:  # noqa: BLE001 — cf. docstring
+            logger.warning("yfinance %s : série courte, preuve illisible (%s)", symbol, e)
+            return
+        if truncated_history.proves_truncation(closes, monthly, proof_from, today, interval):
+            raise HistoryTruncatedError(symbol, received, asked_from)
 
     @staticmethod
     def history_namespace(

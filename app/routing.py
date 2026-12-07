@@ -14,6 +14,7 @@ from typing import Any, Awaitable, Callable
 
 from app.exceptions import (
     DataIncompleteError,
+    HistoryTruncatedError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
@@ -384,6 +385,10 @@ async def try_sources(
                 "symbol": symbol,
                 "family": data_family,
             }
+        except HistoryTruncatedError:
+            # D134 : pas de repli. L'échelle des autres sources le jour d'une
+            # division (cours divisé, passé qui ne l'est pas) n'est pas mesurée.
+            raise
         except TickerNotFoundError:
             logger.info("%s : ticker %s introuvable", source, symbol)
             saw_not_found = True

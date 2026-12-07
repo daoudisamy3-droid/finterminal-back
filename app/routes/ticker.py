@@ -23,6 +23,7 @@ from app.db.database import get_db
 from app.db.models import DiscoveryMetrics, Universe
 from app.exceptions import (
     DataIncompleteError,
+    HistoryTruncatedError,
     OutOfCoverageError,
     RateLimitError,
     SourceUnavailableError,
@@ -297,6 +298,8 @@ async def _route(
     }
     try:
         return await try_sources(symbol, family, fetch_funcs, plan=plan)
+    except HistoryTruncatedError:
+        raise  # D134 : nommée par son handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:
@@ -566,6 +569,8 @@ async def get_ohlcv(
         interval = TIMEFRAME_TO_INTERVAL[timeframe]
         try:
             data = await yfsvc.get_history(symbol_u, period=period, interval=interval)
+        except HistoryTruncatedError:
+            raise  # D134 : nommée par son handler, dans `main`
         except TickerNotFoundError:
             raise HTTPException(404, f"Ticker {symbol_u} introuvable")
         except (SourceUnavailableError, RateLimitError) as e:
@@ -1591,6 +1596,8 @@ async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:
     service = request.app.state.risk
     try:
         data = await service.compute_ticker_volatility(symbol)
+    except HistoryTruncatedError:
+        raise  # D134 : nommée par son handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
     except SourceUnavailableError as e:
@@ -1739,6 +1746,8 @@ async def get_volatility_cones(request: Request, symbol: str) -> dict[str, Any]:
     service = request.app.state.risk
     try:
         data = await service.compute_ticker_volatility_cones(symbol)
+    except HistoryTruncatedError:
+        raise  # D134 : nommée par son handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
     except SourceUnavailableError as e:
@@ -1855,6 +1864,8 @@ async def get_risk_metrics(
     service = request.app.state.risk
     try:
         data = await service.compute_ticker_risk_metrics(symbol, benchmark)
+    except HistoryTruncatedError:
+        raise  # D134 : nommée par son handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
     except SourceUnavailableError as e:
@@ -2381,6 +2392,8 @@ async def get_technicals(
     symbol_u = symbol.upper()
     try:
         data = await yfsvc.get_history(symbol_u, period="max")
+    except HistoryTruncatedError:
+        raise  # D134 : nommée par son handler, dans `main`
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol_u} introuvable")
     except (SourceUnavailableError, RateLimitError) as e:

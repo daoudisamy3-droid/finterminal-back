@@ -83,6 +83,7 @@ import pandas as pd
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.exceptions import (
+    HistoryTruncatedError,
     OutOfCoverageError,
     SourceUnavailableError,
     TickerNotFoundError,
@@ -1442,10 +1443,10 @@ class RiskService:
             rows = await self.yfinance.get_history(
                 quote_ticker, period=period, interval="1d"
             )
-        except TickerNotFoundError:
+        except (TickerNotFoundError, HistoryTruncatedError) as e:
             if strict:
                 raise
-            logger.warning("risk : %s introuvable chez la source", quote_ticker)
+            logger.warning("risk : %s sans historique : %s", quote_ticker, e)
             return None
         except Exception as e:  # noqa: BLE001 — le routing amont ne couvre pas /risk
             logger.warning("risk : historique %s indisponible (%s)", quote_ticker, e)
@@ -1856,10 +1857,10 @@ class RiskService:
                 return await self.yfinance.get_history(
                     sym, period=METRICS_LOOKBACK_PERIOD, interval="1d", auto_adjust=False
                 )
-            except TickerNotFoundError:
+            except (TickerNotFoundError, HistoryTruncatedError) as e:
                 if strict:
                     raise
-                logger.warning("risk-metrics : %s introuvable chez la source", sym)
+                logger.warning("risk-metrics : %s sans historique : %s", sym, e)
                 return None
             except Exception as e:  # noqa: BLE001
                 logger.warning("risk-metrics : historique %s indisponible (%s)", sym, e)

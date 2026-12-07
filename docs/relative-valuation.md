@@ -374,6 +374,9 @@ cadre encore creux doit se voir.
   **cours**, et un « percentile courant » calculé sur une clôture d'il y a une
   semaine répondrait à « cher la semaine dernière ». `price_date` et
   `computed_at` rendent la fraîcheur lisible.
+- **Dix minutes, pas 24 h, quand un prix a manqué** (D136, 2026-12-07) : panne ou
+  historique amputé par une division. Le plan de splits se lit dans la même
+  réponse que les clôtures. Mesures : `docs/phase0/prix-manquant-cache.md`.
 - **7 jours pour les cadres sectoriels**, et le TTL se cale comme partout sur la
   fréquence de **changement** : un cadre annuel ne bouge que quand de nouveaux
   10-K arrivent, et un quartile calculé sur 200 à 700 sociétés ne se déplace pas

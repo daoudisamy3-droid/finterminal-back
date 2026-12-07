@@ -1092,16 +1092,14 @@ def test_the_two_routes_share_one_cache_entry():
             return {"currency": "USD"}
 
         async def get_history(self, symbol, period=None, auto_adjust=None):
-            return _market_raw()["AAPL"]["history"]
-
-        async def get_splits(self, symbol):
-            return _market_raw()["AAPL"]["splits"]
+            return [{**row, "Stock Splits": 0.0} for row in _market_raw()["AAPL"]["history"]]
 
     edgar, yf = _Edgar(), _YF()
     a = run(relative_value.get_shareholder_returns("AAPL", edgar, yf))
     b = run(relative_value.get_valuation_bands("AAPL", edgar, yf))
     assert calls == ["AAPL"]
     assert a["currency"] == b["currency"] == "USD"
+    assert b["market_data"]["status"] == "loaded"
     assert a["computed_at"] == b["computed_at"]
 
 

@@ -29,6 +29,7 @@ from typing import Any
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.exceptions import HistoryTruncatedError
 from app.services import quality_scores
 
 logger = logging.getLogger(__name__)
@@ -46,7 +47,8 @@ logger = logging.getLogger(__name__)
 # d'émission » sortait −99,9 % puis +107 239 %. La clé de 24 h l'aurait gardé.
 # v5 : les fondamentaux lus passent en v11 (D73) : le bilan 2025 de `MPWR`
 # était celui du 31/03/2025, et sa capitalisation prise au cours de ce jour.
-QUALITY_CACHE_VERSION = "v5"
+# v6 : une réponse sans prix ne vit plus 24 h et nomme l'amputation (D136).
+QUALITY_CACHE_VERSION = "v6"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
@@ -77,6 +79,18 @@ def _closes(records: Any) -> list[tuple[str, float]]:
             continue
         out.append((str(when)[:10], close))
     return out
+
+
+def _history_splits(records: Any) -> list[tuple[str, float]]:
+    """Le plan de splits porté par la série elle-même (`Stock Splits`).
+
+    Pas `get_splits` (D136) : yfinance y rend un plan vide pendant une panne et
+    partiel le jour d'une division (2 amputés sur 5), gardé 24 h. Croisé avec un
+    historique revenu entre-temps, il fausserait la capitalisation du rapport de
+    la division. Mesuré égal à `get_splits` sur quatre titres entiers. Colonne
+    absente : `KeyError`, jamais « aucun split ».
+    """
+    return _splits({rec["Date"]: rec["Stock Splits"] for rec in records if rec["Stock Splits"]})
 
 
 def _splits(raw: Any) -> list[tuple[str, float]]:
@@ -110,15 +124,34 @@ async def load_market(symbol: str, fundamentals: dict[str, Any], yfsvc: Any) -> 
     if not _domestic_filer(fundamentals):
         return {"status": "not_requested", "reason": "no_domestic_share_count",
                 "source": PRICE_SOURCE}
+    return await load_prices(symbol, yfsvc)
+
+
+def market_ttl(market: dict[str, Any], family: str) -> int:
+    """Durée de cache d'une réponse bâtie sur ce bloc de marché (D136).
+
+    Tout `unavailable` est tenu pour passager, « introuvable » compris : réseau
+    coupé, yfinance rend une série vide, que `get_history` lit ainsi.
+    """
+    return CACHE_TTL["price_unavailable" if market["status"] == "unavailable" else family]
+
+
+async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
+    """Clôtures, devise et plan de splits. Ne lève jamais ; partagé avec `relative_value`."""
     if yfsvc is None:
         return {"status": "unavailable", "reason": "price_source_not_configured",
                 "source": PRICE_SOURCE}
     try:
         info = await yfsvc.get_info(symbol)
         history = await yfsvc.get_history(symbol, period="max", auto_adjust=False)
-        splits = await yfsvc.get_splits(symbol)
+        splits = _history_splits(history)
+    except HistoryTruncatedError as e:
+        # La source a répondu : ce n'est pas une panne (D134).
+        logger.info("%s", e)
+        return {"status": "unavailable", "reason": "price_history_truncated",
+                "source": PRICE_SOURCE}
     except Exception as e:  # noqa: BLE001
-        logger.info("Prix de fin d'exercice indisponibles pour %s : %s", symbol, e)
+        logger.info("Prix indisponibles pour %s : %s", symbol, e)
         return {"status": "unavailable", "reason": "price_source_unavailable",
                 "source": PRICE_SOURCE}
     closes = _closes(history)
@@ -134,7 +167,7 @@ async def load_market(symbol: str, fundamentals: dict[str, Any], yfsvc: Any) -> 
         "history_start": closes[0][0],
         "history_end": closes[-1][0],
         "closes": closes,
-        "splits": _splits(splits),
+        "splits": splits,
     }
 
 
@@ -237,7 +270,7 @@ async def get_quality(
     yfsvc: Any,
     years: int | None = None,
 ) -> dict[str, Any]:
-    """Payload `/quality` d'un ticker, caché `quality` (24 h).
+    """Payload `/quality` d'un ticker, caché `quality` (24 h ; 10 min sans prix).
 
     Le payload COMPLET est caché ; `years` ne fait que le couper à la sortie,
     pour ne pas multiplier les clés.
@@ -251,7 +284,7 @@ async def get_quality(
         issuer = await load_issuer(symbol, edgar)
         payload = quality_scores.compute_quality(fundamentals, market, issuer)
         payload["computed_at"] = date.today().isoformat()
-        await cache.set(key, payload, CACHE_TTL["quality"])
+        await cache.set(key, payload, market_ttl(market, "quality"))
     if years is not None:
         served = payload["years"][: max(years, 0)]
         payload = {

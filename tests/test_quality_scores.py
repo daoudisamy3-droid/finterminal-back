@@ -751,11 +751,11 @@ class _Yf:
 
     async def get_history(self, symbol, period="max", interval="1d", *, auto_adjust=True):
         self.calls.append(f"history:{period}:{auto_adjust}")
-        return self.raw["history"]
-
-    async def get_splits(self, symbol):
-        self.calls.append("splits")
-        return self.raw["splits"]
+        # Toute ligne yfinance porte `Stock Splits`, d'où le plan se lit (D136).
+        return [{**row, "Stock Splits": 0.0} for row in self.raw["history"]] + [
+            {"Date": when, "Close": None, "Stock Splits": ratio}
+            for when, ratio in self.raw["splits"].items()
+        ]
 
 
 class _YfFundamentals:

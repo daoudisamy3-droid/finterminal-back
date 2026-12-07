@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 12:30 UTC — pilote local (Opus) : D132 en PR (`#951`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée F98 (front) → ligne back ; D116 hors fenêtre → D132.
+- **Fait** : `realized_pnl_eur` au change enregistré de chaque opération, mêmes flux que `totals.all_lines` ; `/summary` en `v16`. Sur le gel des 46 transactions : NVO +0,13 € (servie −1,73 €), total −4,99 € (servi −7,60 €).
+- **Décidé** : une vente partielle, ou une ligne soldée puis rachetée, est servie sur la ligne ouverte et comptée dans le total ; elle n'était nulle part. Aucun cas sur le compte.
+- **Reste** : la 2074 donne NVO à −0,64 € (fixing BCE), signe opposé, dit dans la note et les descriptions MCP.
+- **Vérifié** : 12 cas neufs, 11 rouges avant le code ; CI verte. Suite locale arrêtée par l'échec connu de `test_governance.py` (2 770 passés), puis 1 267 passés sur portefeuille, MCP et voisins.
+- **Inscrit** : F99 (la carte Plus-values du front dit encore « change du jour de la lecture »).
+- **Suite** : fusion de `#951` par le pilote, relire `portfolio_summary` au MCP (`v16`, −4,99 €), puis F99 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 12:15 UTC — pilote local (Sonnet) : F98 inscrite `LIVRÉ` (`#950`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre (retiré à 12:03) ; aucune PR back ouverte, aucun ticket ; `front#248` (F98) fusionnée à 12:03 UTC. `front#206` et `front#208` (F5) toujours ouvertes.

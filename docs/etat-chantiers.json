@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T20:20:00Z",
-      "reveil_precedent": "F103 : le portefeuille dit pourquoi une ligne n'est pas chiffrée",
-      "reveil_prochain": "D139 (dividendes lus pendant une panne), D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
+      "mis_a_jour": "2026-12-07T20:45:00Z",
+      "reveil_precedent": "D139 : une panne ne fait plus croire qu'un titre n'a rien versé",
+      "reveil_prochain": "D142 ou F104, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 445 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 472 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 14 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -619,7 +619,7 @@
     { "ref": "D136", "type": "dette", "titre": "Division d'actions : Valorisation, Pairs et Qualité parlent d'une panne, et gardent cette réponse 24 h", "etat": "LIVRÉ", "pr": "#960", "note": "Quand les cours d'un titre manquent, ses ratios ne restent plus vides 24 heures : ils sont recalculés au bout de dix minutes. Un jour de division d'actions, comme SiTime ce lundi, la vraie raison est donnée. L'affichage suit avec F102." },
     { "ref": "D137", "type": "dette", "titre": "Divisions d'actions : une liste vide lue pendant une panne est gardée 24 h", "etat": "LIVRÉ", "pr": "#962", "note": "Après une simple coupure, une ligne qui a divisé ses actions pouvait s'afficher à −73 % au lieu de +169 % pendant 24 heures (essai sur un portefeuille fictif avec Nvidia). Ce n'est plus possible : la ligne est juste, ou dite non valorisée." },
     { "ref": "D138", "type": "dette", "titre": "Qualité : une panne de la SEC prive un titre d'un de ses scores pendant 24 h", "etat": "LIVRÉ", "pr": "#963", "note": "Quand le site de l'autorité boursière américaine ne répond pas, la fiche Qualité ne garde plus 24 h un score d'Altman vide : elle réessaie au bout de 10 minutes, et dit que c'est une panne et non une absence." },
-    { "ref": "D139", "type": "dette", "titre": "Dividendes : une liste vide lue pendant une panne est gardée 7 jours", "etat": "PRÊT", "pr": null, "note": "Même défaut que D137 sur les dividendes : après une coupure, FinTerminal affirme pendant une semaine qu'un titre n'a rien versé." },
+    { "ref": "D139", "type": "dette", "titre": "Dividendes : une liste vide lue pendant une panne est gardée 7 jours", "etat": "LIVRÉ", "pr": "#965", "note": "Après une coupure, ou autour d'une division d'actions, FinTerminal pouvait affirmer pendant une semaine qu'un titre n'avait rien versé : Ready Capital ce lundi, 0 dividende au lieu de 57. La liste est maintenant entière, ou dite inconnue." },
     { "ref": "D140", "type": "dette", "titre": "Divisions d'actions : une liste lue juste avant une division reste gardée jusqu'à 24 h", "etat": "PRÊT", "pr": null, "note": "Le jour où un de tes titres divise ses actions, sa valeur pourrait être fausse quelques heures. À mesurer un jour de division, mardi ou vendredi." },
     { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "PRÊT", "pr": null, "note": "Quand le cours d'un titre manque, le pourcentage compte son coût mais pas son résultat. Lu dans le code, pas encore mesuré." },
     { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "PRÊT", "pr": null, "note": "Sur un portefeuille d'exemple, une ligne sans cours donne −98,80 % par an face à l'indice. L'écran refuse déjà ce chiffre, le serveur le calcule encore." },
@@ -654,6 +654,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 20:45", "etape": "D139 : dividendes lus pendant une panne", "resultat": "Une liste de dividendes non lue n'est plus prise pour « rien versé ». Sur 272 titres, aucune des deux listes de la source ne suffit seule : les deux sont lues et réunies. PR #965.", "suite": "D142 ou F104, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 20:20", "etape": "F103 : la ligne non chiffrée expliquée à l'écran", "resultat": "Le Portefeuille et l'accueil nomment la ligne qui manque au total et disent pourquoi. Deux défauts voisins trouvés et ajoutés à la file, D142 et F104. PR front#253.", "suite": "D139 (dividendes lus pendant une panne), D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 18:20", "etape": "D137 : divisions d'actions lues pendant une panne", "resultat": "Une coupure faisait passer une ligne fictive de Nvidia de +169 % à −73 % pendant 24 h. La liste des divisions est maintenant lue en entier, ou la ligne est dite non valorisée. PR #962.", "suite": "F103 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 17:50", "etape": "F102 : les ratios manquants expliqués à l'écran", "resultat": "Valorisation et Qualité disent pourquoi des ratios sont vides, au lieu d'un cadre vide : SiTime ce lundi, jour de sa division d'actions. PR front#252.", "suite": "D137 (liste de divisions vide gardée 24 h), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },

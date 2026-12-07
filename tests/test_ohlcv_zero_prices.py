@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 from app.services import yfinance_service as yfs
-from app.services.ohlcv_intervals import correct_zero_prices, zero_price_fields
+from app.services.ohlcv_intervals import correct_missing_prices, missing_price_fields
 from app.services.yfinance_service import YFinanceService
 
 FROZEN = json.loads(
@@ -116,10 +116,10 @@ def test_unreadable_sessions_give_null_never_zero(monkeypatch):
     assert rows[-1]["Close"] == 5241.5498046875
 
 
-@pytest.mark.parametrize("event", [{"Dividends": 0.5}, {"Stock Splits": 2.0}])
-def test_a_bucket_with_a_dividend_or_a_split_is_not_recomputed(event):
-    """Les deux granularités n'y portent pas le même facteur : non mesuré, donc `null`."""
-    [row] = correct_zero_prices([_candle(Low=0.0)], [_candle(**event)], "1wk")
+def test_a_bucket_with_a_split_is_not_recomputed():
+    """Non mesuré, donc `null`. Le dividende, refusé par D121, est mesuré par D127-0
+    (138 bougies sur 138) : il n'est plus refusé."""
+    [row] = correct_missing_prices([_candle(Low=0.0)], [_candle(**{"Stock Splits": 2.0})], "1wk")
     assert row["Low"] is None
     assert row["corrected_fields"] == {"Low": "unavailable"}
 
@@ -127,19 +127,20 @@ def test_a_bucket_with_a_dividend_or_a_split_is_not_recomputed(event):
 def test_the_low_is_lent_at_the_factor_of_the_candle():
     """D124 : les séances sont lues en prix cotés, la bougie est ajustée."""
     session = {**_candle(), "Adj Close": 5.5}
-    [row] = correct_zero_prices([_candle(Low=0.0)], [session], "1wk", adjusted=True)
+    [row] = correct_missing_prices([_candle(Low=0.0)], [session], "1wk", adjusted=True)
     assert row["Low"] == 4.5
 
 
 def test_an_impossible_session_lends_nothing():
-    [row] = correct_zero_prices([_candle(Low=0.0)], [_candle(Low=0.0)], "1wk")
+    [row] = correct_missing_prices([_candle(Low=0.0)], [_candle(Low=0.0)], "1wk")
     assert row["Low"] is None
 
 
-def test_an_open_at_zero_is_null_and_not_invented():
-    [row] = correct_zero_prices([_candle(Open=0.0)], [_candle()], "1wk")
-    assert row["Open"] is None
-    assert row["corrected_fields"] == {"Open": "unavailable"}
+def test_an_open_at_zero_is_the_open_of_the_first_session():
+    """D121 rendait `null`, faute de mesure ; D127-0 l'a faite (2 736 sur 2 736)."""
+    [row] = correct_missing_prices([_candle(Open=0.0)], [_candle(Open=9.5)], "1wk")
+    assert row["Open"] == 9.5
+    assert row["corrected_fields"] == {"Open": "daily_sessions"}
 
 
 @pytest.mark.parametrize(
@@ -148,6 +149,7 @@ def test_an_open_at_zero_is_null_and_not_invented():
         ({}, []),
         ({"Low": 0.0}, ["Low"]),
         ({"High": 0}, ["High"]),
+        ({"Close": None}, ["Close"]),
         # `ISDW.L` : la clôture dépasse le plus haut, séance et semaine d'accord.
         ({"High": 10.99}, []),
         # Le pétrole a coté sous zéro le 2020-04-20 : un prix négatif se sert.
@@ -155,8 +157,8 @@ def test_an_open_at_zero_is_null_and_not_invented():
         ({"Open": -5.0, "High": -5.0, "Low": -5.0, "Close": -5.0}, []),
     ],
 )
-def test_only_a_zero_is_judged(fields, expected):
-    assert zero_price_fields(_candle(**fields)) == expected
+def test_only_a_zero_or_an_absence_is_judged(fields, expected):
+    assert missing_price_fields(_candle(**fields)) == expected
 
 
 def test_the_tool_names_the_corrected_candle():

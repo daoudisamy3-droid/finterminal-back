@@ -29,9 +29,10 @@ from app.services.ohlcv_intervals import (
     BUCKET_RULES,
     INTRADAY_BUCKET_MINUTES,
     REBUILT_INTERVALS,
+    add_missing_last_candle,
     aggregate_records,
     correct_holiday_opens,
-    correct_zero_prices,
+    correct_missing_prices,
     sessions_window_start,
 )
 # `last_closed_session_date` est une fonction d'HORLOGE, sans dépendance au
@@ -640,13 +641,14 @@ class YFinanceService:
         """
 
         def _source_records(ticker: Any, df: Any) -> list[dict[str, Any]]:
-            """La série de la source ; D121 : ses prix à 0 corrigés ; D123 : ses
-            ouvertures fictives de seau à férié aussi.
+            """La série de la source ; D121, D127 : ses prix à 0 ou absents corrigés,
+            sa bougie en cours rendue ; D123 : ses ouvertures fictives de seau à férié
+            corrigées aussi.
 
             En hebdomadaire et en mensuel, les séances sont lues à chaque fois :
             mesuré, 0,1 à 0,5 s de plus sur un à dix ans, 1,3 s sur toute la
             profondeur, une fois par entrée de cache. Si cet appel échoue, un prix
-            à 0 sort `null`, nommé ; l'ouverture reste servie, rien ne prouvant
+            à 0 ou absent sort `null`, nommé ; l'ouverture reste servie, rien ne prouvant
             alors qu'elle est fictive. Elles sont lues en prix COTÉS même pour une
             série ajustée : D124, dans un seau à dividende la veille ajustée ne se
             compare pas à la bougie.
@@ -665,7 +667,11 @@ class YFinanceService:
             except Exception as e:  # noqa: BLE001 — cf. docstring
                 logger.warning("yfinance %s : séances illisibles (%s)", symbol, e)
                 daily = []
-            records = correct_zero_prices(records, daily, interval, adjusted=auto_adjust)
+            # D127-0 : sur les devises et les contrats à terme, les séances ne
+            # redonnent pas la bougie (clôture 35 sur 240, 205 sur 216).
+            lenders = [] if symbol.upper().endswith(("=X", "=F")) else daily
+            records = add_missing_last_candle(records, lenders, interval)
+            records = correct_missing_prices(records, lenders, interval, adjusted=auto_adjust)
             return correct_holiday_opens(records, daily, interval, adjusted=auto_adjust)
 
         def _fetch() -> list[dict[str, Any]]:

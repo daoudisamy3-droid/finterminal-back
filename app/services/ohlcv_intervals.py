@@ -152,6 +152,7 @@ textes servis plutôt que transformés :
 from __future__ import annotations
 
 import calendar
+import math
 from collections.abc import Mapping, Sequence
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
@@ -520,7 +521,8 @@ def _finite(value: Any) -> float | None:
         number = float(value)
     except (TypeError, ValueError):
         return None
-    return number
+    # Un prix absent arrive ici en `NaN` : le `null` ne se fait qu'au JSON (D127).
+    return number if math.isfinite(number) else None
 
 
 def aggregate_records(
@@ -597,6 +599,12 @@ def aggregate_records(
 def _sessions_by_bucket(
     daily: Sequence[Mapping[str, Any]], interval: str
 ) -> dict[date, list[Mapping[str, Any]]]:
+    """Les séances par premier jour de seau, à lire par la DATE de la bougie.
+
+    En `max`, Yahoo peut ancrer ses semaines ailleurs que le lundi (`^GSPC` le
+    dimanche, `^DJI` le mercredi, mesuré le 2026-12-07) : une telle bougie n'a pas de
+    séances ici, plutôt que celles de la semaine d'à côté.
+    """
     buckets: dict[date, list[Mapping[str, Any]]] = {}
     for row in daily:
         day = _row_day(row)
@@ -618,30 +626,60 @@ def _candle_factor(sessions: Sequence[Mapping[str, Any]], adjusted: bool) -> flo
     return adj / close if close and adj else None
 
 
-def zero_price_fields(row: Mapping[str, Any]) -> list[str]:
-    """Les prix servis à 0 par la source : une absence, jamais une cotation.
+_PRICES = ("Open", "High", "Low", "Close")
+
+
+def missing_price_fields(row: Mapping[str, Any]) -> list[str]:
+    """Les prix absents, ou servis à 0 par la source : jamais une cotation.
 
     Rien d'autre n'est jugé. Un prix négatif se sert (pétrole, avril 2020), et
     une clôture au-dessus du plus haut aussi : `ISDW.L`, semaine du 2025-01-13,
     la porte à l'identique dans sa séance du 17.
     """
-    return [k for k in ("Open", "High", "Low", "Close") if _finite(row.get(k)) == 0]
+    return [k for k in _PRICES if not _finite(row.get(k))]
 
 
-def correct_zero_prices(
+def add_missing_last_candle(
+    rows: Sequence[Mapping[str, Any]], daily: Sequence[Mapping[str, Any]], interval: str
+) -> list[dict[str, Any]]:
+    """Rend à la série sa bougie EN COURS, sans prix, quand yfinance l'a retirée.
+
+    D127 (`docs/phase0/bougies-sans-prix.md`) : la première ligne de la bougie en
+    cours arrive sans clôture ; à volume nul (`^N225`, `^HSI`, `^AXJO`), yfinance la
+    prend pour une ligne vide. `correct_missing_prices` lui donne ensuite ses prix.
+    """
+    out = [dict(row) for row in rows]
+    last = _row_day(rows[-1]) if rows else None
+    buckets = _sessions_by_bucket(daily, interval)
+    if (
+        last is None
+        or last != bucket_start(last, interval)
+        or not buckets
+        or max(buckets) <= last
+    ):
+        return out
+    [candle] = aggregate_records(buckets[max(buckets)], interval)
+    return [*out, {k: None if k in _PRICES else candle.get(k) for k in rows[-1]}]
+
+
+def correct_missing_prices(
     rows: Sequence[Mapping[str, Any]],
     daily: Sequence[Mapping[str, Any]],
     interval: str,
     *,
     adjusted: bool = False,
 ) -> list[dict[str, Any]]:
-    """Bougies `1wk` / `1mo` dont un prix à 0 est repris des séances, ou `null`.
+    """Bougies `1wk` / `1mo` dont un prix absent ou à 0 est repris des séances, ou `null`.
 
     D121 (`docs/phase0/bougies-aberrantes.md`) : marché fermé, Yahoo peut ajouter
     une ligne « en direct » à 0, et yfinance en prend le minimum ; `^KS11`
-    sortait avec un plus bas de 0. Plus haut et plus bas des séances redonnent
-    ceux de la bougie sur 1 472 bougies saines sur 1 478, hors dividende et
-    division. Tout autre cas rend `null`. Le champ touché est nommé dans
+    sortait avec un plus bas de 0.
+
+    D127 (`docs/phase0/bougies-sans-prix.md`) : le lundi, Yahoo envoie deux lignes au
+    même horodatage, la première sans clôture, et yfinance garde celle-là ; ajustée,
+    elle perd ses quatre prix. Les séances redonnent chacun des quatre sur plus de
+    99 % des bougies closes, dividende dans le seau compris. Une division dans le
+    seau, ou une séance sans prix, rend `null`. Le champ touché est nommé dans
     `corrected_fields`, sur la seule bougie concernée.
 
     `daily` est en prix COTÉS ; `adjusted` dit si les bougies sont ajustées.
@@ -651,24 +689,20 @@ def correct_zero_prices(
     for row in rows:
         record = dict(row)
         out.append(record)
-        zeros = zero_price_fields(row)
-        if not zeros:
+        missing = missing_price_fields(row)
+        if not missing:
             continue
-        day = _row_day(row)
-        sessions = buckets.get(bucket_start(day, interval), []) if day else []
+        sessions = buckets.get(_row_day(row), [])
         factor = _candle_factor(sessions, adjusted) if sessions else None
         usable = factor is not None and not any(
-            zero_price_fields(s) or _finite(s.get("Dividends")) or _finite(s.get(_SPLITS))
-            for s in sessions
+            missing_price_fields(s) or _finite(s.get(_SPLITS)) for s in sessions
         )
-        for key in zeros:
-            record[key] = None
-            if usable and key in ("High", "Low"):
-                pick = max if key == "High" else min
-                record[key] = pick(float(s[key]) for s in sessions) * factor
-        record["corrected_fields"] = {
-            key: "unavailable" if record[key] is None else "daily_sessions" for key in zeros
-        }
+        candle = aggregate_records(sessions, interval)[0] if usable else {}
+        for key in missing:
+            record[key] = candle[key] * factor if usable else None
+        record["corrected_fields"] = dict.fromkeys(
+            missing, "daily_sessions" if usable else "unavailable"
+        )
     return out
 
 
@@ -724,8 +758,7 @@ def correct_holiday_opens(
     for row in rows:
         record = dict(row)
         out.append(record)
-        day = _row_day(row)
-        start = bucket_start(day, interval) if day else None
+        start = _row_day(row)
         if start not in previous:
             continue
         sessions = buckets[start]

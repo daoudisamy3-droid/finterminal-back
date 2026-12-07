@@ -177,6 +177,10 @@ def _service(monkeypatch, cache, jours, clotures):
         "Ticker",
         lambda symbol, session=None: _FakeTicker(jours, clotures, calls),
     )
+    # D134 : deux lignes pour un an, et les mêmes en mensuel, se liraient comme un
+    # historique amputé. Ce fichier juge le CACHE ; la règle a ses propres tests
+    # (`test_truncated_history.py`).
+    monkeypatch.setattr(YFinanceService, "_refuse_truncated", staticmethod(lambda *a: None))
     return YFinanceService(cache=cache), calls
 
 
@@ -294,6 +298,8 @@ def test_a_partial_candle_is_never_served_during_the_NEXT_session(monkeypatch):
             jours, [36.00, etat["derniere_cloture"]], calls
         ),
     )
+    # D134 : cf. `_service`, ce fichier juge le cache.
+    monkeypatch.setattr(YFinanceService, "_refuse_truncated", staticmethod(lambda *a: None))
     cache = _CacheMemoire()
     service = YFinanceService(cache=cache)
     try:

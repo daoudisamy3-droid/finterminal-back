@@ -104,21 +104,23 @@ def _service(monkeypatch, quotidien, mensuel, *, first_trade=None, mensuel_leve=
     return YFinanceService(Cache()), appels
 
 
-AUJ = pd.Timestamp.now(tz="UTC").date()
+@pytest.fixture
+def auj() -> date:
+    return pd.Timestamp.now(tz="UTC").date()
 
 
 @pytest.mark.parametrize("periode", ["1mo", "3mo", "1y", "5y", "max"])
 @pytest.mark.parametrize("intervalle", ["1d", "1wk"])
-def test_une_serie_amputee_est_refusee(monkeypatch, periode, intervalle):
-    service, _ = _service(monkeypatch, _cadre([AUJ]), _cadre(_mois(AUJ)), first_trade=1574346600)
+def test_une_serie_amputee_est_refusee(monkeypatch, auj, periode, intervalle):
+    service, _ = _service(monkeypatch, _cadre([auj]), _cadre(_mois(auj)), first_trade=1574346600)
     with pytest.raises(HistoryTruncatedError) as e:
         asyncio.run(service.get_history("SITM", period=periode, interval=intervalle))
     assert e.value.symbol == "SITM"
     assert e.value.received == 1
 
 
-def test_une_serie_vide_dont_le_mensuel_est_entier_n_est_pas_introuvable(monkeypatch):
-    service, _ = _service(monkeypatch, _cadre([]), _cadre(_mois(AUJ)))
+def test_une_serie_vide_dont_le_mensuel_est_entier_n_est_pas_introuvable(monkeypatch, auj):
+    service, _ = _service(monkeypatch, _cadre([]), _cadre(_mois(auj)))
     with pytest.raises(HistoryTruncatedError):
         asyncio.run(service.get_history("SITM", period="max"))
 
@@ -129,35 +131,35 @@ def test_un_symbole_inconnu_reste_introuvable(monkeypatch):
         asyncio.run(service.get_history("ZZZZZ", period="max"))
 
 
-def test_une_serie_entiere_ne_coute_aucune_requete_de_plus(monkeypatch):
-    jours = _seances(AUJ - timedelta(days=365), AUJ)
-    service, appels = _service(monkeypatch, _cadre(jours), _cadre(_mois(AUJ)), first_trade=0)
+def test_une_serie_entiere_ne_coute_aucune_requete_de_plus(monkeypatch, auj):
+    jours = _seances(auj - timedelta(days=365), auj)
+    service, appels = _service(monkeypatch, _cadre(jours), _cadre(_mois(auj)), first_trade=0)
     assert len(asyncio.run(service.get_history("EOG", period="1y"))) == len(jours)
     assert appels == [("1d", "1y")]
 
 
-def test_une_introduction_recente_reste_servie(monkeypatch):
-    cotee = AUJ - timedelta(days=10)
+def test_une_introduction_recente_reste_servie(monkeypatch, auj):
+    cotee = auj - timedelta(days=10)
     epoch = (cotee - date(1970, 1, 1)).days * 86400
-    jours = _seances(cotee, AUJ)
-    service, appels = _service(monkeypatch, _cadre(jours), _cadre(_mois(AUJ)), first_trade=epoch)
+    jours = _seances(cotee, auj)
+    service, appels = _service(monkeypatch, _cadre(jours), _cadre(_mois(auj)), first_trade=epoch)
     assert len(asyncio.run(service.get_history("NEUF", period="1y"))) == len(jours)
     assert appels == [("1d", "1y")]
 
 
-def test_un_titre_sans_echange_reste_servi(monkeypatch):
+def test_un_titre_sans_echange_reste_servi(monkeypatch, auj):
     """Le mensuel existe mais son volume est nul : rien ne prouve une amputation."""
-    service, _ = _service(monkeypatch, _cadre([AUJ]), _cadre(_mois(AUJ), volume=0.0))
+    service, _ = _service(monkeypatch, _cadre([auj]), _cadre(_mois(auj), volume=0.0))
     assert len(asyncio.run(service.get_history("DDTDA.AX", period="1y"))) == 1
 
 
-def test_preuve_illisible_la_serie_sort_comme_avant(monkeypatch):
-    service, _ = _service(monkeypatch, _cadre([AUJ]), None, mensuel_leve=True)
+def test_preuve_illisible_la_serie_sort_comme_avant(monkeypatch, auj):
+    service, _ = _service(monkeypatch, _cadre([auj]), None, mensuel_leve=True)
     assert len(asyncio.run(service.get_history("SITM", period="1y"))) == 1
 
 
-def test_le_mensuel_et_l_horaire_ne_sont_pas_juges(monkeypatch):
-    service, appels = _service(monkeypatch, _cadre([AUJ]), _cadre([AUJ]))
+def test_le_mensuel_et_l_horaire_ne_sont_pas_juges(monkeypatch, auj):
+    service, appels = _service(monkeypatch, _cadre([auj]), _cadre([auj]))
     assert len(asyncio.run(service.get_history("SITM", period="1y", interval="1h"))) == 1
     assert appels == [("1h", "1y")]
 

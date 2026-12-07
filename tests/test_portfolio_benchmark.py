@@ -926,7 +926,9 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
     # v4 (D91) est un ajout pur lui aussi : `session_check` et la datation du
     # dernier cours. Sans cotation de l'indice (le double n'en sert pas), aucun
     # chiffre ci-dessous ne bouge — c'est ce que ce contrôle vérifie encore.
-    assert payload["shape_version"] == "v4"
+    # v5 (D142) ne change une valeur qu'avec une ligne ouverte non valorisée ;
+    # ce livre est valorisé en entier, donc aucun chiffre ne bouge non plus.
+    assert payload["shape_version"] == "v5"
     assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
     assert payload["valuation_date"] == "2026-08-21"
     assert payload["cash_flows"] == 21
@@ -1085,7 +1087,7 @@ BEFORE_BELL = 1787322600  # 2026-08-21T14:30:00Z
 
 def test_the_service_closes_the_session_with_the_quote_after_the_bell():
     payload = _run_late(AFTER_BELL)
-    assert payload["shape_version"] == "v4"
+    assert payload["shape_version"] == "v5"  # D142, livre valorisé : rien ne bouge
     assert payload["benchmark"]["last_price_native"] == 69.5
     assert payload["benchmark"]["last_price_source"] == "official_quote"
     assert payload["benchmark"]["last_price_priced_at"] == "2026-08-21T15:35:20Z"
@@ -1106,3 +1108,83 @@ def test_the_service_names_the_delay_when_the_quote_is_silent():
     assert payload["benchmark"]["last_price_date"] == "2026-08-20"
     assert payload["session_check"]["close_behind"] is True
     assert payload["delta_value_eur"] is not None
+
+
+# --- D142 : une ligne ouverte non valorisée, pas de taux sans valeur finale ---
+#
+# Mesuré le 2026-12-07 en F103 sur la vraie route : une ligne non valorisée et
+# une autre vendue, `/benchmark` servait `portfolio.xirr` à −98,80 % et un écart
+# de −111,40 points — le taux des seuls flux, comme si la ligne ne valait rien.
+# Sans vente, `no_sign_change` au lieu de la vraie raison.
+
+BUYS_ONLY = [(date(2026, 3, 2), -100.0), (date(2026, 5, 4), -50.0)]
+BUY_AND_SALE = [*BUYS_ONLY, (date(2026, 7, 1), 40.0)]
+CLOSES_EUR = {
+    date(2026, 3, 2): 10.0,
+    date(2026, 5, 4): 11.0,
+    date(2026, 7, 1): 12.0,
+    date(2026, 8, 21): 12.5,
+}
+
+
+def _compare_eur(flows, value, **kwargs: Any) -> dict[str, Any]:
+    return compare(
+        flows,
+        CLOSES_EUR,
+        {},
+        portfolio_value_eur=value,
+        symbol="IDX",
+        currency="EUR",
+        name="Indice",
+        valuation_date=UNTIL,
+        **kwargs,
+    )
+
+
+def test_an_unvalued_open_line_with_a_sale_serves_no_rate():
+    payload = _compare_eur(
+        BUY_AND_SALE, None, portfolio_unavailable_reason="no_valuation"
+    )
+    assert payload["portfolio"]["xirr"] is None
+    assert payload["portfolio"]["xirr_unavailable_reason"] == "no_valuation"
+    assert payload["delta_annualized_pt"] is None
+    assert payload["delta_value_eur"] is None
+    # Le benchmark garde son taux : il ne dépend pas de la ligne manquante.
+    assert payload["benchmark"]["xirr"] is not None
+
+
+def test_an_unvalued_open_line_without_a_sale_names_the_true_reason():
+    payload = _compare_eur(BUYS_ONLY, None, portfolio_unavailable_reason="no_valuation")
+    assert payload["portfolio"]["xirr"] is None
+    assert payload["portfolio"]["xirr_unavailable_reason"] == "no_valuation"
+
+
+def test_a_fully_sold_book_keeps_its_rate():
+    """Le piège : tout vendu, la valeur finale est `null` aussi, et le taux des
+    seuls flux est le bon — aucune position ne reste à valoriser."""
+    payload = _compare_eur(BUY_AND_SALE + [(date(2026, 8, 1), 130.0)], None)
+    assert payload["portfolio"]["xirr"] is not None
+    assert payload["portfolio"]["xirr_unavailable_reason"] is None
+    assert payload["delta_annualized_pt"] is not None
+
+
+class _UnpricedLineYFinance(_FakeYFinance):
+    """TMDX, ligne ouverte au 21/08, sans cotation."""
+
+    async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
+        if symbol == "TMDX":
+            raise RuntimeError("cotation muette")
+        return await super().get_quote_snapshot(symbol)
+
+
+def test_the_service_refuses_the_rate_when_an_open_line_is_unvalued():
+    service = PortfolioService(cache=None, fx=_FakeFX(), yfinance=_UnpricedLineYFinance())
+    summary = run(service.get_portfolio_summary(_FakeDB(TRANSACTIONS), valuation_date=UNTIL))
+    assert summary["totals"]["unpriced_lines"] >= 1
+    payload = run(service.get_portfolio_benchmark(_FakeDB(TRANSACTIONS), valuation_date=UNTIL))
+    assert payload["shape_version"] == "v5"
+    assert payload["portfolio"]["xirr"] is None
+    assert payload["portfolio"]["xirr_unavailable_reason"] == "no_valuation"
+    assert payload["delta_annualized_pt"] is None
+    # Même raison que le XIRR de `/summary`, jamais une seconde règle.
+    assert summary["totals"]["xirr_unavailable_reason"] == "no_valuation"

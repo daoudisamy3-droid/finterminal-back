@@ -7,7 +7,7 @@ Format de sortie de `build_enriched_quote` :
      perf_5d_pct, perf_1mo_pct, perf_ytd_pct,
      high_52w, low_52w, position_in_52w_pct, high_low_52w_basis,
      high_low_52w_basis_unavailable_reason,
-     sparkline_30d, closes_basis, futures_contract, previous_close,
+     sparkline_30d, closes_basis, last_row, futures_contract, previous_close,
      discarded_quote}
 """
 
@@ -82,6 +82,8 @@ _NEW_YORK = ZoneInfo("America/New_York")
 
 # D118 : contrat à terme dont le contrat coté ne se lit pas.
 CONTRACT_UNAVAILABLE = "futures_contract_unavailable"
+# D105 : lignes de change prises à 17:00 à New York (`fx_daily_closes`).
+FX_17H_BASIS = "last_hourly_bar_before_17h_new_york"
 
 
 def weekend_quote_day(quote: dict) -> date | None:
@@ -118,6 +120,22 @@ def weekend_quote_day(quote: dict) -> date | None:
     if day.weekday() == 6 and quote["time"] < reopen_at.timestamp():
         return day
     return None
+
+
+def after_fx_daily_close(quote: dict) -> bool:
+    """Cotation de change d'un lundi à jeudi, à partir de 17:00 à New York.
+
+    D116, mesuré le lundi 2026-12-07 à 22:06 UTC
+    (`docs/phase0/devises-ligne-du-jour.md`) : la clôture d'usage du jour est
+    passée, la date à Londres n'a pas changé, et `previousClose` est encore
+    celle de la veille (0 paire roulée sur 10).
+    """
+    moment = _quote_moment(quote)
+    if moment is None or quote.get("instrument_type") != "CURRENCY":
+        return False
+    day = date.fromisoformat(moment[0])
+    close_at = datetime(day.year, day.month, day.day, 17, tzinfo=_NEW_YORK)
+    return day.weekday() <= 3 and quote["time"] >= close_at.timestamp()
 
 
 def awaiting_first_price(quote: dict) -> bool:
@@ -234,6 +252,11 @@ def build_enriched_quote(
     moment compris), pas ceux de séance que sert `/quote` : 2,97 % d'écart sur
     ^KS11, 11,54 % sur ^VIX (`docs/phase0/base-52-semaines.md`).
     `high_low_52w_basis` le dit, `null` quand les lignes n'en sont pas.
+
+    D116 : une cotation de change de semaine à partir de 17:00 à New York
+    (`after_fx_daily_close`) ne remplace plus la clôture du jour. Cours, heure
+    et variation restent ceux du moment ; performances, plage d'un an, position
+    et courbe s'arrêtent à `last_row`, dont `is_price` vaut alors `False`.
     """
     if not closes:
         return None
@@ -256,15 +279,21 @@ def build_enriched_quote(
         official = {**official, **traded} if traded else {}
     moment = _quote_moment(official) if official.get("price") is not None else None
     reason: str | None = None
+    spot: float | None = None  # D116 : cours qui n'est pas la dernière ligne
     if moment is None:
         price_date, price_time = closes[-1][0][:10], None
         reason = "official_quote_unavailable"
     else:
         price_date, price_time = moment
-        while closes and closes[-1][0][:10] >= price_date:
-            closes = closes[:-1]
-        closes = [*closes, (price_date, float(official["price"]))]
-    last = closes[-1][1]
+        kept = [row for row in closes if row[0][:10] <= price_date]
+        if closes_basis == FX_17H_BASIS and kept and after_fx_daily_close(official):
+            closes, spot = kept, float(official["price"])
+        else:
+            while closes and closes[-1][0][:10] >= price_date:
+                closes = closes[:-1]
+            closes = [*closes, (price_date, float(official["price"]))]
+    row_date, row_value = closes[-1]
+    last = row_value if spot is None else spot
     # La veille portée par une cotation de week-end n'est pas établie (K2 : 8
     # paires sur 10 à 0,05 %), et la barre quotidienne du change n'en est pas
     # une (0 témoin sur 5) : pas de variation.
@@ -298,7 +327,7 @@ def build_enriched_quote(
     values = [v for _, v in closes]
     high_52w = max(values)
     low_52w = min(values)
-    pos = compute_52w_position(last, high_52w, low_52w)
+    pos = compute_52w_position(row_value, high_52w, low_52w)
     sparkline = values[-30:]
     not_closes = closes_basis in ("fx_daily_bar_near_open", CONTRACT_UNAVAILABLE)
     out = {
@@ -322,6 +351,7 @@ def build_enriched_quote(
         "high_low_52w_basis_unavailable_reason": closes_basis if not_closes else None,
         "sparkline_30d": sparkline,
         "closes_basis": closes_basis,
+        "last_row": {"date": row_date[:10], "value": row_value, "is_price": spot is None},
         "futures_contract": (quote or {}).get("futures_contract"),
         "previous_close": prev,
         "discarded_quote": discarded,
@@ -330,6 +360,6 @@ def build_enriched_quote(
         out.update(
             perf_5d_pct=None, perf_1mo_pct=None, perf_ytd_pct=None,
             high_52w=None, low_52w=None, position_in_52w_pct=None,
-            sparkline_30d=[],
+            sparkline_30d=[], last_row=None,
         )
     return out

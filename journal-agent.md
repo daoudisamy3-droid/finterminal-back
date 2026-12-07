@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 16:40 UTC — pilote local (Opus) : file complétée, D136 en PR (`#959`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D116 et D135, seules lignes `PRÊT`, hors fenêtre. Dernière livrée F101 (front) → ligne back.
+- **Relevé** au MCP vers 16:35 sur `SITM`, jour de sa division : bandes de valorisation, pairs et qualité rendent `price_source_unavailable`, là où D134 sait nommer l'amputation.
+- **Lu dans le code** : les trois services gardent 24 h une réponse sans prix, quelle que soit la panne. Effet le lendemain non mesuré.
+- **Fait** : `#959`, D136 en `PRÊT`, dettes ouvertes 10 → 11, `--check` d'accord. Aucun code.
+- **Suite** : D136 (Phase 0 d'abord ; relire `SITM` au MCP le 08/12) ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC (`RC`, `APRE`). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 16:15 UTC — pilote local (Sonnet) : F101 livrée, file à jour (`#958`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#251` (F101) fusionnée à 16:04 UTC.

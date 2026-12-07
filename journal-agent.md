@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 09:30 UTC — pilote local (Sonnet) : F96 en PR (`front#246`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:57) ; aucune PR back ouverte, aucun ticket. Dernière livrée D129 (back) → F96, première ligne `F…` `PRÊT`.
+- **Fait** : `src/utils/marketState.js` porte la table des six états du Portefeuille ; la colonne « État de séance » de la Watchlist et la note du cours de la fiche synthèse la lisent (code inconnu écrit tel quel, aucune couleur, jamais « ouvert / fermé »). Au MCP : 6 titres suivis sur 7 en `PREPRE`, `6525.T` en `POSTPOST`.
+- **Vérifié** : `check:watchlist-session` 8 échecs avant le code, 41/41 après ; `check:tear-sheet` 4 avant, 104/104 après ; build, 115 `check:*` et smoke : 117 codes de sortie à 0. Fixtures des vraies routes déjà au dépôt (R21-2, R31-2, F24), aucune neuve.
+- **D129 toujours pas visible** à 09:25 : `ticker_ohlcv("AMZN.MX", "max", "1week")` sert encore `Low` `null` sur la semaine du 01/12 (cache d'un jour au plus). À relire.
+- **Suite** : après fusion de `front#246`, PR back qui passe F96 `LIVRÉ` ; D116 ce lundi entre 22:00 et 24:00 UTC ; relire D129.
+
 ## 2026-12-07 09:00 UTC — pilote local (Sonnet) : file complétée, F96 (`#943`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 08:54) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée D129 (back, `#942` fusionnée à 08:52), aucune ligne `F…` `PRÊT` ; D116 hors fenêtre → compléter la file.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 10:20 UTC — pilote local (Sonnet) : D130 en PR (`#946`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. Dernière livrée F96 (front) → ligne back ; D116 hors fenêtre → D130.
+- **Mesuré** (`scripts/measure_mouvements_seance.py`, 09:54 UTC) : 400 / 400 lignes des quatre écrans portent instant et fuseau `America/New_York`, toutes datées du 04/12, `PRE`. `docs/phase0/mouvements-seance.md`.
+- **Fait** : par ligne `quoted_at`, `market_state` brut, `session_date` (au fuseau de la place) et sa raison d'absence ; par écran `sessions`, `rows_without_session_date`, `read_at`. Cache `MOVERS_CACHE_VERSION = v2`, la commune reste `v1`. 34,5 Ko par écran de 100 lignes. 5 tests neufs, rouges avant le code.
+- **Local** : 2 770 passés, 1 échec connu du poste (`test_governance_cache_key_carries_a_shape_version`, vert en CI selon la doctrine).
+- **Non lu** : la seconde lecture juste après 14:30 UTC (mélange veille / jour), à refaire après déploiement.
+- **Suite** : fusion de `#946` par le pilote, puis F97 (front) après le déploiement ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 10:00 UTC — pilote local (Opus) : file complétée, D130 et F97 (`#945`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre (retiré à 09:48) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F96 (front) → ligne back ; D116, seule `PRÊT`, hors fenêtre → compléter la file.

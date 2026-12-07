@@ -659,7 +659,9 @@ CACHE_TTL: dict[str, int] = {
     # 24 h, elles restaient vides la source revenue. 600 s, la durée d'une série
     # ouverte (`ohlcv_daily_open`) : ne rien écrire ferait repayer à chaque route
     # d'une même page un recalcul mesuré jusqu'à 5,8 s pour dix pairs.
-    "price_unavailable": 600,
+    # Renommée de `price_unavailable` par D138 : elle sert aussi les comptes d'un
+    # pair et le code SIC de `/quality` quand la SEC n'a pas répondu.
+    "input_unavailable": 600,
     # Mesures de risque et de performance d'un titre
     # (`/ticker/{symbol}/risk-metrics`). Même raisonnement que `risk` : la clé
     # porte la dernière séance close et l'indice de référence, le TTL ne fait

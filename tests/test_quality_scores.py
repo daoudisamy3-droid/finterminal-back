@@ -789,7 +789,9 @@ def test_service_caches_the_full_payload_under_a_versioned_key():
     assert len(out["years"]) == 2
     assert out["coverage"]["years_served"] == 2
     assert out["coverage"]["years_available"] == 19
-    assert out["issuer"] == {"sic": 3571, "sic_description": "Electronic Computers"}
+    # D138 : `status` et `reason` séparent un SIC lu d'une panne de la SEC.
+    assert out["issuer"] == {"status": "loaded", "reason": None,
+                             "sic": 3571, "sic_description": "Electronic Computers"}
     assert out["market_data"]["status"] == "loaded"
     assert "closes" not in out["market_data"]
     # Prix coté, pas rendement total : `auto_adjust=False`.

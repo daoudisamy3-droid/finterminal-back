@@ -15,7 +15,7 @@ rassembler ses entrées — toutes déjà servies ailleurs — et les cacher :
 Trois caches, trois TTL, trois raisons
 --------------------------------------
 Les deux durées de 24 h tombent à dix minutes quand un prix ou des comptes ont
-manqué pour une cause passagère (`price_unavailable`, D136).
+manqué pour une cause passagère (`input_unavailable`, D136).
 
 - `relative_valuation` (24 h) porte les blocs 1 ET 2 dans UNE entrée : ils
   lisent exactement les mêmes entrées (fondamentaux + série de clôtures +
@@ -238,7 +238,7 @@ async def _current_blocks(
         return {
             name: {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
             for name in relative_valuation.MULTIPLE_DEFINITIONS
-        }, CACHE_TTL[family if lasting else "price_unavailable"]
+        }, CACHE_TTL[family if lasting else "input_unavailable"]
     return (
         relative_valuation.current_multiple_blocks(fundamentals, market),
         quality.market_ttl(market, family),

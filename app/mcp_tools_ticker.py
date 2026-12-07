@@ -831,7 +831,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         l'Altman Z d'ORIGINE y sort `null`, raison
         `sic_unavailable` — sa population d'estimation de 1968 est définie par
         un code SIC, qui est une classification de la SEC et n'existe pas pour
-        un émetteur sans dépôt. Le Z″ (1995), lui, est servi : il ne lit aucun
+        un émetteur sans dépôt. `issuer.status` dit pourquoi le SIC manque :
+        `not_requested` (pas de dépôt), `not_found`, `loaded` sans SIC, ou
+        `unavailable` — la SEC n'a pas répondu, réponse gardée 10 min et non
+        24 h (D138). Le Z″ (1995), lui, est servi : il ne lit aucun
         prix. Mesuré le 2026-09-18 : ASML.AS rend un Piotroski COMPLET (9/9),
         RIO.L 7 critères sur 9, et 8306.T (MUFG, bilan non classé) le seul
         DuPont 3 facteurs — exactement comme une banque américaine.

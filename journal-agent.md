@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 20:16 UTC — pilote local (Opus) : F103 livrée, file à jour (`#964`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#253` (F103) fusionnée à 20:09 UTC.
+- **Relu** au MCP à 20:13 UTC : `portfolio_summary` en `v17`, six lignes valorisées. Écran en ligne non rouvert ici.
+- **Fait** : `#964`, F103 `LIVRÉ` ; D142 (back, taux faux face à l'indice) et F104 (front, impact du dollar) ajoutées en `PRÊT`, leur cause relue dans le code. Lots livrés 444 → 445. Aucun code. CI verte (`etat` ; `pytest` sauté, documentation seule).
+- **Limite** : `chantiers.md` lu par ses lignes `PRÊT`, pas en entier ; `CLAUDE.md` du front non lu (aucun code front).
+- **Suite** : D139 (Phase 0 d'abord) ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC, avec `SITM` et `RC` à relire. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 20:08 UTC — pilote local (Opus) : F103 en PR (`front#253`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D138 (back) → ligne front : F103.

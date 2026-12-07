@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 15:25 UTC — pilote local (Opus) : D134 en PR (`#957`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D116 et D135 hors fenêtre → D134.
+- **Mesuré** sur 208 titres, critères commités avant : Yahoo ampute le quotidien la veille (2 titres sur 2) et le jour (11 sur 11 jugés) d'une division, titres américains seulement ; entier à la séance suivante (4 sur 4 jugés).
+- **Fait** : `get_history` reconnaît l'amputation par le mensuel (14 sur 14, 0 faux positif sur 174) ; 503 `history_truncated` qui cite la division, sans repli. Une ligne détenue sort sans série au lieu d'une clôture.
+- **Vérifié** : vraies routes en local (`SITM`, `RC`, `EOG`), 70 titres sur le vrai réseau. Première CI rouge (9 tests : doublures à deux lignes, horloge lue à la collecte), corrigée ; `pytest` et `etat` verts.
+- **Limite** : `ACP` et `RC` en hebdomadaire lèvent dans yfinance, 503 sans raison.
+- **File** : D134 `LIVRÉ`, F101 (l'affichage) en `PRÊT`, dettes ouvertes 11 → 10.
+- **Suite** : après déploiement, relire `ticker_technicals("RC")` au MCP, puis F101 ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 14:45 UTC — pilote local (Opus) : file complétée, D134 et D135 en PR (`#956`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Seule ligne `PRÊT` : D116, hors fenêtre. Dernière livrée F100 (front) → lignes back.

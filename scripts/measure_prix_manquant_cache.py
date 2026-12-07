@@ -37,6 +37,7 @@ import sys
 import time
 from collections import Counter
 from datetime import datetime, timezone
+from functools import partialmethod
 from pathlib import Path
 from typing import Any
 
@@ -90,10 +91,18 @@ class CountingSession(curl_requests.Session):
         type(self).calls += 1
         return super().request(*args, **kwargs)
 
+    # curl_cffi lie `get` et `post` au `request` de SA classe : sans ces deux
+    # lignes, le premier passage comptait zéro requête et ne coupait rien.
+    get = partialmethod(request, "GET")
+    post = partialmethod(request, "POST")
+
 
 class DeadSession(curl_requests.Session):
     def request(self, *args: Any, **kwargs: Any) -> Any:
         raise curl_requests.exceptions.Timeout("Phase 0 : réseau coupé")
+
+    get = partialmethod(request, "GET")
+    post = partialmethod(request, "POST")
 
 
 def service(cache: Cache, session: Any) -> YFinanceService:

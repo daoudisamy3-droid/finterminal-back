@@ -861,8 +861,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `market_data` dit TOUJOURS pourquoi il n'y a pas de prix, et les
         raisons ne se confondent pas : `unclassified_balance_sheet` (banque,
-        assureur), `no_domestic_share_count` (déposant 20-F/40-F, prix d'ADR)
-        ou `altman_z_requires_a_sec_sic_code` (cotation hors couverture SEC).
+        assureur), `no_domestic_share_count` (déposant 20-F/40-F, prix d'ADR),
+        `altman_z_requires_a_sec_sic_code` (cotation hors couverture SEC),
+        `price_history_truncated` (historique amputé la veille et le jour d'une
+        division d'actions) ou `price_source_unavailable` (panne) ; ces deux
+        dernières passent, relire dix minutes plus tard.
 
         `years` borne le nombre d'exercices servis, les plus récents (défaut :
         tous — médiane 49 Ko, jusqu'à 169 Ko sur les plus longs historiques).
@@ -2326,6 +2329,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         capitalisation absente ne se lit JAMAIS comme un résultat négatif : la
         raison distingue les deux.
 
+        `price_basis.reason: "price_history_truncated"` : la source ampute
+        l'historique la veille et le jour d'une division d'actions. Passager,
+        comme `price_source_unavailable` (panne) : gardé dix minutes, pas 24 h.
+
         `distribution.n` dit sur combien d'exercices la bande est faite, et
         `long_history` si elle en compte au moins dix. La profondeur XBRL
         plafonne à 2006-2025 — jamais trente ans, et souvent moins : EV/EBITDA
@@ -2369,7 +2376,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (les pairs) — `non_positive_earnings`, `non_positive_free_cash_flow`,
         `non_positive_equity`, `non_positive_ebitda`,
         `non_positive_enterprise_value`, `missing_inputs` (montant non publié
-        ou non lu), ou la raison de la base de prix.
+        ou non lu), ou la raison de la base de prix, dont
+        `price_history_truncated` (division d'actions, passager).
+        `peers_not_comparable` : chaque pair sans aucun multiple, donc hors des
+        médianes, et pourquoi.
 
         AUCUNE PRIME N'EST ÉCRÊTÉE, et une prime énorme reste possible. Ce qui
         a changé le 2026-09-19 est la SÉLECTION, pas le résultat : la liste

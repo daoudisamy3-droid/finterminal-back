@@ -1,0 +1,395 @@
+{
+ "lu_a": "2026-12-07T16:43:02+00:00",
+ "P1": {
+  "pendant": {
+   "bandes": "price_source_unavailable",
+   "pairs": "price_source_unavailable",
+   "qualite": "price_source_unavailable"
+  },
+  "apres": {
+   "bandes": "price_source_unavailable",
+   "pairs": "price_source_unavailable",
+   "qualite": "price_source_unavailable"
+  },
+  "durees": {
+   "relative_valuation:EOG:V5": 86400,
+   "relative_valuation_peers:EOG:V4": 86400,
+   "quality:EOG:V5": 86400
+  },
+  "temoin": {
+   "bandes": null,
+   "pairs": null,
+   "qualite": null
+  }
+ },
+ "P3": {
+  "SITM": {
+   "historique": "HistoryTruncatedError",
+   "get_splits": [
+    [
+     "2026-12",
+     3.0
+    ]
+   ],
+   "mensuel": [
+    [
+     "2026-12",
+     3.0
+    ]
+   ]
+  },
+  "RC": {
+   "historique": "HistoryTruncatedError",
+   "get_splits": [],
+   "mensuel": []
+  },
+  "APRE": {
+   "historique": "HistoryTruncatedError",
+   "get_splits": [],
+   "mensuel": [
+    [
+     "2023-02",
+     0.05
+    ]
+   ]
+  },
+  "ACP": {
+   "historique": "HistoryTruncatedError",
+   "get_splits": [
+    [
+     "2026-12",
+     0.25
+    ]
+   ],
+   "mensuel": [
+    [
+     "2026-12",
+     0.25
+    ]
+   ]
+  },
+  "VIVS": {
+   "historique": "HistoryTruncatedError",
+   "get_splits": [
+    [
+     "2026-12",
+     0.05
+    ]
+   ],
+   "mensuel": [
+    [
+     "2012-02",
+     10.5913
+    ],
+    [
+     "2020-08",
+     0.05
+    ],
+    [
+     "2025-03",
+     0.083333
+    ],
+    [
+     "2026-12",
+     0.05
+    ]
+   ]
+  },
+  "EOG": {
+   "historique": "rendu (9362)",
+   "get_splits": [
+    [
+     "1994-06",
+     2.0
+    ],
+    [
+     "2005-03",
+     2.0
+    ],
+    [
+     "2014-04",
+     2.0
+    ]
+   ],
+   "mensuel": [
+    [
+     "1994-06",
+     2.0
+    ],
+    [
+     "2005-03",
+     2.0
+    ],
+    [
+     "2014-04",
+     2.0
+    ]
+   ],
+   "quotidien": [
+    [
+     "1994-06",
+     2.0
+    ],
+    [
+     "2005-03",
+     2.0
+    ],
+    [
+     "2014-04",
+     2.0
+    ]
+   ]
+  },
+  "NVDA": {
+   "historique": "rendu (7012)",
+   "get_splits": [
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2001-09",
+     2.0
+    ],
+    [
+     "2006-04",
+     2.0
+    ],
+    [
+     "2007-09",
+     1.5
+    ],
+    [
+     "2021-07",
+     4.0
+    ],
+    [
+     "2024-06",
+     10.0
+    ]
+   ],
+   "mensuel": [
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2001-09",
+     2.0
+    ],
+    [
+     "2006-04",
+     2.0
+    ],
+    [
+     "2007-09",
+     1.5
+    ],
+    [
+     "2021-07",
+     4.0
+    ],
+    [
+     "2024-06",
+     10.0
+    ]
+   ],
+   "quotidien": [
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2001-09",
+     2.0
+    ],
+    [
+     "2006-04",
+     2.0
+    ],
+    [
+     "2007-09",
+     1.5
+    ],
+    [
+     "2021-07",
+     4.0
+    ],
+    [
+     "2024-06",
+     10.0
+    ]
+   ]
+  },
+  "AAPL": {
+   "historique": "rendu (11589)",
+   "get_splits": [
+    [
+     "1987-06",
+     2.0
+    ],
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2005-02",
+     2.0
+    ],
+    [
+     "2014-06",
+     7.0
+    ],
+    [
+     "2020-08",
+     4.0
+    ]
+   ],
+   "mensuel": [
+    [
+     "1987-06",
+     2.0
+    ],
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2005-02",
+     2.0
+    ],
+    [
+     "2014-06",
+     7.0
+    ],
+    [
+     "2020-08",
+     4.0
+    ]
+   ],
+   "quotidien": [
+    [
+     "1987-06",
+     2.0
+    ],
+    [
+     "2000-06",
+     2.0
+    ],
+    [
+     "2005-02",
+     2.0
+    ],
+    [
+     "2014-06",
+     7.0
+    ],
+    [
+     "2020-08",
+     4.0
+    ]
+   ]
+  },
+  "MPWR": {
+   "historique": "rendu (5546)",
+   "get_splits": [],
+   "mensuel": [],
+   "quotidien": []
+  }
+ },
+ "P4": {
+  "SITM": {
+   "froid": {
+    "requetes_yahoo": 66,
+    "secondes": 7.4
+   },
+   "entrees_en_cache": {
+    "requetes_yahoo": 3,
+    "secondes": 1.0
+   },
+   "historiques_expires": {
+    "requetes_yahoo": 23,
+    "secondes": 4.55
+   },
+   "emetteurs": {
+    "SITM HistoryTruncatedError": 1,
+    "loaded": 10
+   }
+  },
+  "EOG": {
+   "froid": {
+    "requetes_yahoo": 65,
+    "secondes": 9.47
+   },
+   "entrees_en_cache": {
+    "requetes_yahoo": 0,
+    "secondes": 0.87
+   },
+   "historiques_expires": {
+    "requetes_yahoo": 22,
+    "secondes": 5.81
+   },
+   "emetteurs": {
+    "loaded": 11
+   }
+  },
+  "MPWR": {
+   "froid": {
+    "requetes_yahoo": 51,
+    "secondes": 6.48
+   },
+   "entrees_en_cache": {
+    "requetes_yahoo": 0,
+    "secondes": 0.63
+   },
+   "historiques_expires": {
+    "requetes_yahoo": 18,
+    "secondes": 4.18
+   },
+   "emetteurs": {
+    "loaded": 9,
+    "CBRS comptes EntityWithoutXBRLFactsError": 1,
+    "foreign_private_issuer_adr_ratio_unknown": 1
+   }
+  },
+  "TTAN": {
+   "froid": {
+    "requetes_yahoo": 66,
+    "secondes": 5.32
+   },
+   "entrees_en_cache": {
+    "requetes_yahoo": 0,
+    "secondes": 0.46
+   },
+   "historiques_expires": {
+    "requetes_yahoo": 22,
+    "secondes": 2.47
+   },
+   "emetteurs": {
+    "loaded": 11
+   }
+  },
+  "ARDX": {
+   "froid": {
+    "requetes_yahoo": 66,
+    "secondes": 5.43
+   },
+   "entrees_en_cache": {
+    "requetes_yahoo": 0,
+    "secondes": 0.39
+   },
+   "historiques_expires": {
+    "requetes_yahoo": 22,
+    "secondes": 2.66
+   },
+   "emetteurs": {
+    "loaded": 11
+   }
+  }
+ },
+ "P2": {
+  "get_info": "SourceUnavailableError",
+  "get_history": "TickerNotFoundError",
+  "get_splits": "rendu (0)"
+ }
+}

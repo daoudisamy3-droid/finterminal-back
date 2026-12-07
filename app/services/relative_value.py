@@ -14,6 +14,9 @@ rassembler ses entrées — toutes déjà servies ailleurs — et les cacher :
 
 Trois caches, trois TTL, trois raisons
 --------------------------------------
+Les deux durées de 24 h tombent à dix minutes quand un prix ou des comptes ont
+manqué pour une cause passagère (`price_unavailable`, D136).
+
 - `relative_valuation` (24 h) porte les blocs 1 ET 2 dans UNE entrée : ils
   lisent exactement les mêmes entrées (fondamentaux + série de clôtures +
   splits), et deux entrées auraient payé deux fois la série `period="max"`.
@@ -46,6 +49,7 @@ from sqlalchemy import select
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.db.models import Universe
+from app.exceptions import OutOfCoverageError, TickerNotFoundError
 from app.services import quality, relative_valuation, sec_frames, xbrl_facts
 
 logger = logging.getLogger(__name__)
@@ -74,7 +78,8 @@ logger = logging.getLogger(__name__)
 # −99,9 % puis +111 316 %.
 # `v5` : les fondamentaux lus passent en v11 (D73) : l'exercice 2025 de `MPWR`
 # était daté du 31/03/2025 et valorisé au cours de ce jour (579,98 $).
-RELATIVE_VALUATION_CACHE_VERSION = "v5"
+# `v6` : une réponse sans prix ne vit plus 24 h et nomme l'amputation (D136).
+RELATIVE_VALUATION_CACHE_VERSION = "v6"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -88,7 +93,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v5"
 # redépôt est toujours postérieur à l'exercice qu'il redépose.
 # `v4` : chaque multiple porte `target_reason` (D94) ; une entrée chaude `v3`
 # serait restée muette 24 h.
-PEERS_CACHE_VERSION = "v4"
+# `v5` : même raison que `v6` ci-dessus, et `peers_not_comparable` entre (D136).
+PEERS_CACHE_VERSION = "v5"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -136,32 +142,7 @@ async def _load_market(symbol: str, fundamentals: dict, yfsvc: Any) -> dict:
             "reason": relative_valuation.ADR_BASIS_UNKNOWN,
             "source": quality.PRICE_SOURCE,
         }
-    if yfsvc is None:
-        return {"status": "unavailable", "reason": "price_source_not_configured",
-                "source": quality.PRICE_SOURCE}
-    try:
-        info = await yfsvc.get_info(symbol)
-        history = await yfsvc.get_history(symbol, period="max", auto_adjust=False)
-        splits = await yfsvc.get_splits(symbol)
-    except Exception as e:  # noqa: BLE001
-        logger.info("Prix indisponibles pour %s : %s", symbol, e)
-        return {"status": "unavailable", "reason": "price_source_unavailable",
-                "source": quality.PRICE_SOURCE}
-    closes = quality._closes(history)
-    if not closes:
-        return {"status": "unavailable", "reason": "no_price_history",
-                "source": quality.PRICE_SOURCE}
-    return {
-        "status": "loaded",
-        "reason": None,
-        "source": quality.PRICE_SOURCE,
-        "price_series": quality.PRICE_SERIES,
-        "quote_currency": (info or {}).get("currency"),
-        "history_start": closes[0][0],
-        "history_end": closes[-1][0],
-        "closes": closes,
-        "splits": quality._splits(splits),
-    }
+    return await quality.load_prices(symbol, yfsvc)
 
 
 async def _core(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, Any]:
@@ -187,7 +168,7 @@ async def _core(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, Any]:
             ),
             "computed_at": date.today().isoformat(),
         }
-        await cache.set(key, payload, CACHE_TTL["relative_valuation"])
+        await cache.set(key, payload, quality.market_ttl(market, "relative_valuation"))
     return payload
 
 
@@ -240,17 +221,28 @@ async def get_valuation_bands(
 # ---------------------------------------------------------------------------
 
 
-async def _current_blocks(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, dict[str, Any]]:
-    """Multiples courants d'un émetteur. Ne lève jamais : quatre `null` sur échec."""
+async def _current_blocks(
+    symbol: str, edgar: Any, yfsvc: Any
+) -> tuple[dict[str, dict[str, Any]], int]:
+    """Multiples courants d'un émetteur, et la durée de cache qu'ils autorisent.
+
+    Ne lève jamais : quatre `null` sur échec. Un émetteur sans comptes XBRL
+    (`CBRS`) l'est encore demain et garde 24 h ; une SEC muette, dix minutes.
+    """
+    family = "relative_valuation_peers"
     try:
         fundamentals, market = await _load_inputs(symbol, edgar, yfsvc)
     except Exception as e:  # noqa: BLE001
         logger.info("Pair %s non chargeable : %s", symbol, e)
+        lasting = isinstance(e, (OutOfCoverageError, TickerNotFoundError))
         return {
             name: {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
             for name in relative_valuation.MULTIPLE_DEFINITIONS
-        }
-    return relative_valuation.current_multiple_blocks(fundamentals, market)
+        }, CACHE_TTL[family if lasting else "price_unavailable"]
+    return (
+        relative_valuation.current_multiple_blocks(fundamentals, market),
+        quality.market_ttl(market, family),
+    )
 
 
 async def load_peer_block(
@@ -281,9 +273,10 @@ async def load_peer_block(
         return cached
 
     selected = peers[:PEERS_MAX_LOADED]
-    results = await asyncio.gather(
+    loaded = await asyncio.gather(
         *(_current_blocks(s, edgar, yfsvc) for s in (symbol, *selected))
     )
+    results = [blocks for blocks, _ in loaded]
     values = [{name: b["value"] for name, b in r.items()} for r in results]
     target, peer_values = values[0], dict(zip(selected, values[1:]))
 
@@ -301,10 +294,16 @@ async def load_peer_block(
         "peers_comparable": sorted(
             s for s, v in peer_values.items() if any(x is not None for x in v.values())
         ),
+        # Un pair sans aucun multiple sort des médianes : il dit pourquoi (D136).
+        "peers_not_comparable": {
+            s: {name: b["reason"] for name, b in r.items()}
+            for s, r in zip(selected, results[1:])
+            if all(b["value"] is None for b in r.values())
+        },
         "selection": selection,
         "multiples": comparison,
     }
-    await cache.set(key, block, CACHE_TTL["relative_valuation_peers"])
+    await cache.set(key, block, min(ttl for _, ttl in loaded))
     return block
 
 

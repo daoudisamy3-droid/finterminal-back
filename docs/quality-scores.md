@@ -377,7 +377,9 @@ seuls les compteurs de couverture bougent (RIO 26 → 29 concepts servis,
 - Trois lectures, toutes déjà cachées ailleurs : `fundamentals_long` (7 j),
   `submissions` (24 h, partagé avec `/filings`), et chez yfinance `info`,
   l'historique `max` non ajusté des dividendes (namespace `_raw`, partagé
-  avec `/portfolio/history`) et les splits.
+  avec `/portfolio/history`), qui porte aussi les splits (D136).
+- Sans prix (panne, historique amputé par une division), la réponse ne vit que
+  **dix minutes** : `docs/phase0/prix-manquant-cache.md`.
 - **Aucun appel de prix** pour un bilan non classé ni pour un émetteur sans
   nombre d'actions domestique (`market_data.status: "not_requested"`).
 - Une panne yfinance ou `submissions` ne fait tomber que le Z d'origine et le

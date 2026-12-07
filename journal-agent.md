@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 22:40 UTC — pilote local (Sonnet) : `#968` fermée en doublon, F105 escaladée à Opus
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#968` (D142) `dirty` : `#969`, partie de sa branche, a fusionné d'abord (22:20 UTC).
+- **Fait** : `main` fusionnée dans la branche de `#968` (conflit de `etat-chantiers.json` seulement, côté `main` gardé, `--check` passe) ; `git diff origin/main HEAD` vide : le code de D142 est sur `main` par le squash de `#969`. `#968` fermée avec un commentaire `[agent]`. La file dit déjà D142 `LIVRÉ` `#968` (le code est arrivé par `#969`) : laissé tel quel pour ne pas redéployer.
+- **Relu au MCP** à 22:38 UTC : D116 déployée, `markets_forex` sert `last_row` `is_price: false` sur 10 paires sur 10 ; `USD/CHF` `high_52w` 0,85249 rendu.
+- **Suite** : F105 (alternance : dernière livrée D116, back). Le cas ne se relève en direct que jusqu'à 24:00 UTC ce soir. Escaladée à Opus : doctrine du front de 319 Ko à lire en entier, fixture à prendre sur la vraie route dans la fenêtre.
+
 ## 2026-12-07 22:15 UTC — pilote local (Opus) : D116 en PR (`#969`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#968` (D142) ouverte, CI verte, `clean` : prête pour le pilote. Aucune ligne `F…` `PRÊT` ; fenêtre de D116 ouverte à 22:00.

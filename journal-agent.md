@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 13:30 UTC — pilote local (Sonnet) : F99 en PR (`front#249`), CI en cours
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `#951` (D132) fusionnée à 12:30. Dernière livrée D132 (back) → ligne front : F99. D116 hors fenêtre.
+- **D132 relu** au MCP après déploiement : `/summary` en `v16`, réalisé −4,99 €, NVO +0,13 € (ligne 524 : −0,64 €) ; aucune vente partielle sur le compte.
+- **Fait** : carte Plus-values (deux changes, la déclaration suit la 2074) ; P&L réalisé avec sa règle, sa raison d'absence, les lignes détenues allégées nommées ; cellule « Déjà vendu » sur la ligne ; notes `v15` retirées.
+- **Trouvé** : la vente d'une ligne allégée disparaissait quand le P&L de la ligne est « — » (dividende non saisi, cas de RIO) ; corrigé, épinglé.
+- **Vérifié** : build 0, 116 `check:*` à 0 (lanceur relancé en deux temps, coupé à 10 min), smoke 0 ; `check:toutes-lignes` 51, `check:plus-values` 24, `tests/realise.test.jsx` 10.
+- **Suite** : fusion de `front#249` par le pilote, puis PR back de file (F99 `LIVRÉ`, `front#249`) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 12:30 UTC — pilote local (Opus) : D132 en PR (`#951`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) toujours ouvertes. Dernière livrée F98 (front) → ligne back ; D116 hors fenêtre → D132.

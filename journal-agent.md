@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 07:08 UTC — pilote local (Opus) : D127 en PR (`#939`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:16, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F94 (front) → D127.
+- **Cause** : le lundi, Yahoo envoie deux lignes hebdomadaires au même horodatage et yfinance garde celle sans clôture. À volume nul (`^N225`, `^HSI`, `^AXJO`), la bougie entière disparaît : c'est le point laissé ouvert à 06:25.
+- **Mesuré** (critères poussés avant chaque passage, 06:18 et 06:52 UTC) : 55 titres et indices sur 55 touchés ; reprise depuis les séances 83 / 83 et 8 / 8. Devises et contrats à terme : les séances ne redonnent pas la bougie, `null` nommé.
+- **Trouvé en vérifiant par le vrai service, aucun test ne le voyait** : en `max`, les semaines de `^GSPC` sont datées du dimanche, celles de `^DJI` du mercredi ; ma première écriture ajoutait une bougie en double, et D123 corrigeait deux semaines avec les séances d'à côté. Fermé dans la même PR.
+- **`#939`** : CI verte, au pilote. À vérifier après déploiement : `ticker_ohlcv("^N225", "3mo", "1week")` finit au 07/12 avec `corrected_fields`.
+- **Non mesuré** : ouvertures d'Europe et de New York, premier jour de mois.
+- **Suite** : F95 (bougies par semaine et par mois à l'écran), après déploiement ; D116 ce lundi dès 22:00 UTC ; D128.
+
 ## 2026-12-07 06:25 UTC — pilote local (Sonnet) : file complétée, D127 (`#938`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:20, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.

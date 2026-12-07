@@ -536,7 +536,8 @@ def test_the_payload_is_cached_under_a_key_of_its_own():
     keys = list(yf.cache.store)
     # V2 depuis R3-1 : le bloc `solvency` change le contenu servi, une entrée
     # V1 chaude servirait 24 h sans lui. Le préfixe propre reste la garde.
-    assert keys == ["quality_yf:AIXA.DE:V2"]
+    # V3 depuis D138 : `issuer` porte `status` et `reason` (`not_requested`).
+    assert keys == ["quality_yf:AIXA.DE:V3"]
     run(quality.get_quality_without_sec("aixa.de", yf))
     assert yf.calls == ["aixa.de"]  # le second appel ne refetch pas
 
@@ -547,7 +548,7 @@ def test_years_cuts_at_the_output_without_multiplying_the_keys():
     assert len(out["years"]) == 2
     assert out["coverage"]["years_served"] == 2
     assert out["coverage"]["years_available"] == 4
-    assert list(yf.cache.store) == ["quality_yf:AIXA.DE:V2"]
+    assert list(yf.cache.store) == ["quality_yf:AIXA.DE:V3"]
 
 
 # ---------------------------------------------------------------------------

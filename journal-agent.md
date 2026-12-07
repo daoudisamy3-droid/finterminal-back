@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 10:00 UTC — pilote local (Opus) : file complétée, D130 et F97 (`#945`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre (retiré à 09:48) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées. Dernière livrée F96 (front) → ligne back ; D116, seule `PRÊT`, hors fenêtre → compléter la file.
+- **Trouvé** au MCP `markets_movers` à 09:50, avant l'ouverture de New York : `TTAN` à +8,08 % dans les hausses « du jour », variation du vendredi 04/12, aucune date servie. À la source, `regularMarketTime` présent 400 / 400 sur les quatre écrans ; `shape_movers` ne le garde pas.
+- **Inscrit** : D130 (back, servir la séance) et F97 (front, l'afficher, après le déploiement de D130), `#945`, au pilote.
+- **Sondé sans défaut** : `portfolio_summary`, `watchlist_calendar`, `portfolio_dividends_calendar`, `macro_calendar`, `ticker_technicals` (`6525.T`, `AIXA.DE`).
+- **Non lu** : les écrans juste après l'ouverture (14:30 UTC), où veille et jour peuvent se mêler.
+- **Suite** : D130 ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 09:45 UTC — pilote local (Sonnet) : F96 `LIVRÉ` dans la file (`#944`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre (retiré à 09:18) ; aucune PR back ouverte, aucun ticket. `front#246` (F96) fusionnée à 09:40 UTC.

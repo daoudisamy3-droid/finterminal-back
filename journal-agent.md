@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 21:35 UTC — pilote local (Sonnet) : D141 en PR (`#966`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#254` (F104) ouverte à 21:00, CI en cours, au pilote. D116 (fenêtre 22:00-24:00 UTC), D135 et D140 (le 08/12) hors fenêtre : D141.
+- **Mesuré** (livre factice, test rouge avant le code) : EOG +16 € sur 80 €, AIXA 40 € sans cours → `total_pnl_pct` servait 13,33 % (16 / 120).
+- **Fait** : `total_pnl_eur` et `total_pnl_pct` `null` dès qu'une ligne ouverte n'est pas valorisée, `total_pnl_unavailable_reason: no_valuation` ; tout vendu reste 0,00 €. `shape_version` v18. 3 tests neufs. Le front ne lit pas ces totaux : seul le MCP change.
+- **Piège** : la doublure `_FakeYFinance` range `AIXA.DE` sous la clé `AIXA_DE`.
+- **Suite** : après fusion, relire `portfolio_summary` en `v18`. Après fusion de `front#254`, PR back F104 `LIVRÉ`. D116 ce soir 22:00-24:00 UTC ; D142 ; D135 et D140 le 08/12 avant 14:30 UTC.
+
 ## 2026-12-07 21:05 UTC — pilote local (Sonnet) : F104 en PR (`front#254`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D139 (`#965`) déjà sur `main` → ligne front : F104.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 18:32 UTC — pilote local (Opus) : D137 en PR (`#962`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée F102 (front) → ligne back : D137.
+- **Mesuré** (235 titres, `docs/phase0/plan-divisions.md`) : après une coupure, 10 `NVDA` fictives d'avant la division servies à 1 294 $ (−73 %) au lieu de 12 942 $ (+169 %), plan vide gardé 24 h. Le mensuel brut est entier sur 14 amputés sur 14, égal sur 206 entiers sur 212, six écarts expliqués.
+- **Fait** : `get_splits` lit le mensuel brut et lève sur une panne ; ligne au plan non lu non valorisée et dite (`/summary` `v17`) ; XIRR, MIRR et indice `null` dès qu'une ligne ouverte manque. Première CI rouge sur une description d'outil, corrigée sans toucher au test.
+- **Trouvé** : les dividendes ont le même défaut, gardé 7 jours (D139). Ajoutées aussi D140, D141 et F103.
+- **Suite** : après fusion, relire `portfolio_summary` au MCP (`v17`, six lignes valorisées, `CRWD` ajustée). Puis F103 ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC, avec `SITM` et `RC` à relire. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 17:50 UTC — pilote local (Opus) : F102 livrée, file à jour (`#961`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#252` (F102) fusionnée à 17:39 UTC.

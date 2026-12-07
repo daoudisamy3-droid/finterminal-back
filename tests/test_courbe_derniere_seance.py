@@ -92,6 +92,10 @@ def _service(monkeypatch, etat):
     monkeypatch.setattr(
         yfs, "last_closed_session_date", lambda: last_closed_session_date(etat["instant"])
     )
+    # D134 : deux lignes pour un an, et les mêmes en mensuel, se liraient comme un
+    # historique amputé. Ce fichier juge le CACHE ; la règle a ses propres tests
+    # (`test_truncated_history.py`).
+    monkeypatch.setattr(YFinanceService, "_refuse_truncated", staticmethod(lambda *a: None))
     cache = _CacheHorloge(etat)
     return YFinanceService(cache=cache), cache, calls
 

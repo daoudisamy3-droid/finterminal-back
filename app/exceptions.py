@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 
 # `http_status` : le statut rendu par LA SOURCE, quand il y en a un.
 #
@@ -43,6 +45,26 @@ class SourceUnavailableError(Exception):
         self.reason = reason
         self.http_status = http_status
         super().__init__(f"Source {source} indisponible : {reason}")
+
+
+class HistoryTruncatedError(SourceUnavailableError):
+    """La source répond, mais son historique du titre est amputé (D134).
+
+    Mesuré le 2026-12-07 : la veille et le jour d'une division d'actions, Yahoo
+    rend une ligne pour un an. Sous-classe de `SourceUnavailableError` parce que
+    l'état est passager : chaque lecteur qui dégrade déjà sur une panne dégrade
+    ici de la même façon (la ligne sort sans série). Seules les routes d'un
+    titre la laissent passer, jusqu'au handler qui la nomme.
+    """
+
+    def __init__(self, symbol: str, received: int, expected_from: date) -> None:
+        self.symbol = symbol
+        self.received = received
+        self.expected_from = expected_from
+        super().__init__(
+            "yfinance",
+            f"historique de {symbol} amputé : {received} bougie(s) depuis le {expected_from}",
+        )
 
 
 class NotAFundError(Exception):

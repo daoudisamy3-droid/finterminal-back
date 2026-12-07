@@ -1,0 +1,442 @@
+{
+"started_at": "2026-12-07T14:50:15Z",
+"amputes_du_gel": [
+"RLYB",
+"ABTS",
+"ACP",
+"CIGL",
+"FRSX",
+"LABT",
+"MYND",
+"OGEN",
+"RYDE",
+"SITM",
+"VIVS",
+"VWAV",
+"APRE",
+"RC"
+],
+"rows": {
+"RLYB": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"ABTS": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"ACP": {
+"1mo_1d": "refus (7)",
+"5y_1d": "refus (7)",
+"max_1d": "refus (7)",
+"1y_1wk": "SourceUnavailableError"
+},
+"CIGL": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"FRSX": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"LABT": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"MYND": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"OGEN": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"RYDE": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"SITM": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"VIVS": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"VWAV": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"APRE": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)"
+},
+"RC": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "SourceUnavailableError"
+},
+"CBSH": {
+"1mo_1d": "19 lignes",
+"5y_1d": "1254 lignes",
+"max_1d": "11776 lignes",
+"1y_1wk": "53 lignes"
+},
+"LARK": {
+"1mo_1d": "17 lignes",
+"5y_1d": "1252 lignes",
+"max_1d": "8226 lignes",
+"1y_1wk": "52 lignes"
+},
+"PPLL": {
+"1mo_1d": "19 lignes",
+"5y_1d": "1254 lignes",
+"max_1d": "3569 lignes",
+"1y_1wk": "52 lignes"
+},
+"TOPP": {
+"1mo_1d": "20 lignes",
+"5y_1d": "472 lignes",
+"max_1d": "472 lignes",
+"1y_1wk": "53 lignes"
+},
+"WHLR": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "3533 lignes",
+"1y_1wk": "53 lignes"
+},
+"YMAT": {
+"1mo_1d": "refus (1)",
+"5y_1d": "refus (1)",
+"max_1d": "refus (1)",
+"1y_1wk": "refus (1)",
+"verite": true
+},
+"ZIZTF": {
+"1mo_1d": "19 lignes",
+"5y_1d": "99 lignes",
+"max_1d": "99 lignes",
+"1y_1wk": "21 lignes"
+},
+"006490.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "6729 lignes",
+"1y_1wk": "52 lignes"
+},
+"014130.KS": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1220 lignes",
+"max_1d": "6730 lignes",
+"1y_1wk": "53 lignes"
+},
+"024850.KQ": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1220 lignes",
+"max_1d": "6457 lignes",
+"1y_1wk": "53 lignes"
+},
+"038060.KQ": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "5016 lignes",
+"1y_1wk": "52 lignes"
+},
+"080720.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "2048 lignes",
+"1y_1wk": "52 lignes"
+},
+"1EZ0.SG": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1274 lignes",
+"max_1d": "2210 lignes",
+"1y_1wk": "52 lignes"
+},
+"293580.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "2003 lignes",
+"1y_1wk": "52 lignes"
+},
+"3011.MU": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1275 lignes",
+"max_1d": "1495 lignes",
+"1y_1wk": "53 lignes"
+},
+"317240.KS": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1220 lignes",
+"max_1d": "1864 lignes",
+"1y_1wk": "53 lignes"
+},
+"334970.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "1404 lignes",
+"1y_1wk": "52 lignes"
+},
+"347770.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1219 lignes",
+"max_1d": "1518 lignes",
+"1y_1wk": "52 lignes"
+},
+"35J.SG": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1000 lignes",
+"max_1d": "1000 lignes",
+"1y_1wk": "52 lignes"
+},
+"3666.HK": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1228 lignes",
+"max_1d": "3554 lignes",
+"1y_1wk": "52 lignes"
+},
+"3HS.DE": {
+"1mo_1d": "21 lignes",
+"5y_1d": "30 lignes",
+"max_1d": "30 lignes",
+"1y_1wk": "7 lignes"
+},
+"3HS.DU": {
+"1mo_1d": "21 lignes",
+"5y_1d": "120 lignes",
+"max_1d": "120 lignes",
+"1y_1wk": "25 lignes"
+},
+"3HS.F": {
+"1mo_1d": "21 lignes",
+"5y_1d": "118 lignes",
+"max_1d": "118 lignes",
+"1y_1wk": "25 lignes"
+},
+"3HS.HA": {
+"1mo_1d": "21 lignes",
+"5y_1d": "41 lignes",
+"max_1d": "41 lignes",
+"1y_1wk": "9 lignes"
+},
+"3HS.HM": {
+"1mo_1d": "21 lignes",
+"5y_1d": "79 lignes",
+"max_1d": "79 lignes",
+"1y_1wk": "17 lignes"
+},
+"3HS.MU": {
+"1mo_1d": "21 lignes",
+"5y_1d": "120 lignes",
+"max_1d": "120 lignes",
+"1y_1wk": "25 lignes"
+},
+"3ZM.DU": {
+"1mo_1d": "20 lignes",
+"5y_1d": "587 lignes",
+"max_1d": "587 lignes",
+"1y_1wk": "52 lignes"
+},
+"3ZM.F": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1274 lignes",
+"max_1d": "5355 lignes",
+"1y_1wk": "52 lignes"
+},
+"3ZM.MU": {
+"1mo_1d": "20 lignes",
+"5y_1d": "797 lignes",
+"max_1d": "797 lignes",
+"1y_1wk": "52 lignes"
+},
+"3ZM.SG": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1274 lignes",
+"max_1d": "4809 lignes",
+"1y_1wk": "52 lignes"
+},
+"417180.KS": {
+"1mo_1d": "20 lignes",
+"5y_1d": "973 lignes",
+"max_1d": "973 lignes",
+"1y_1wk": "52 lignes"
+},
+"4616.T": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1221 lignes",
+"max_1d": "6651 lignes",
+"1y_1wk": "53 lignes"
+},
+"4738.TWO": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1212 lignes",
+"max_1d": "3528 lignes",
+"1y_1wk": "53 lignes"
+},
+"4E90.F": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1274 lignes",
+"max_1d": "2474 lignes",
+"1y_1wk": "52 lignes"
+},
+"4I70.F": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1275 lignes",
+"max_1d": "1717 lignes",
+"1y_1wk": "53 lignes"
+},
+"4I70.MU": {
+"1mo_1d": "TickerNotFoundError",
+"5y_1d": "TickerNotFoundError",
+"max_1d": "TickerNotFoundError",
+"1y_1wk": "TickerNotFoundError"
+},
+"4IP.F": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1274 lignes",
+"max_1d": "2987 lignes",
+"1y_1wk": "52 lignes"
+},
+"TMDX": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "1911 lignes",
+"1y_1wk": "53 lignes"
+},
+"TTAN": {
+"1mo_1d": "20 lignes",
+"5y_1d": "497 lignes",
+"max_1d": "497 lignes",
+"1y_1wk": "53 lignes"
+},
+"RIO": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "9177 lignes",
+"1y_1wk": "53 lignes"
+},
+"AIXA.DE": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1275 lignes",
+"max_1d": "7442 lignes",
+"1y_1wk": "53 lignes"
+},
+"EOG": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "9362 lignes",
+"1y_1wk": "53 lignes"
+},
+"NVO": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "11494 lignes",
+"1y_1wk": "53 lignes"
+},
+"CRWD": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "1883 lignes",
+"1y_1wk": "53 lignes"
+},
+"MPWR": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "5546 lignes",
+"1y_1wk": "53 lignes"
+},
+"ARDX": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "3136 lignes",
+"1y_1wk": "53 lignes"
+},
+"KEX": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "11777 lignes",
+"1y_1wk": "53 lignes"
+},
+"6525.T": {
+"1mo_1d": "20 lignes",
+"5y_1d": "759 lignes",
+"max_1d": "759 lignes",
+"1y_1wk": "53 lignes"
+},
+"BHP.AX": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1265 lignes",
+"max_1d": "9964 lignes",
+"1y_1wk": "53 lignes"
+},
+"RIO.L": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1261 lignes",
+"max_1d": "9855 lignes",
+"1y_1wk": "53 lignes"
+},
+"AAPL": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "11589 lignes",
+"1y_1wk": "53 lignes"
+},
+"ISDW.L": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1261 lignes",
+"max_1d": "4784 lignes",
+"1y_1wk": "53 lignes"
+},
+"^GSPC": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1255 lignes",
+"max_1d": "24850 lignes",
+"1y_1wk": "53 lignes"
+},
+"^KS11": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1221 lignes",
+"max_1d": "7381 lignes",
+"1y_1wk": "53 lignes"
+},
+"GC=F": {
+"1mo_1d": "20 lignes",
+"5y_1d": "1258 lignes",
+"max_1d": "6593 lignes",
+"1y_1wk": "53 lignes"
+},
+"EURUSD=X": {
+"1mo_1d": "21 lignes",
+"5y_1d": "1300 lignes",
+"max_1d": "5972 lignes",
+"1y_1wk": "54 lignes"
+}
+}
+}

@@ -218,7 +218,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `series=true` ajoute les neuf séries alignées sur les `sessions`
         dernières séances (252 par défaut, 504 au plus ; ~47 Ko pour 252) ;
         par défaut seules les dernières valeurs sortent (~1 Ko). Pas de
-        signal d'achat ni de vente. Symbole introuvable -> 404.
+        signal d'achat ni de vente. Symbole introuvable -> 404. Historique
+        amputé par la source (division d'actions) -> 503 `history_truncated`.
         """
         params: dict[str, Any] = {}
         if series:
@@ -1589,6 +1590,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `period` : `1mo`, `6mo`, `1y`, `5y`, `max`… `timeframe` : `1day`
         (défaut), `1hour`, `4hour`, `1week`, `1month`.
+
+        503 `history_truncated` EN `1day` ET `1week` : la source ne rend que
+        quelques bougies d'un titre qui en a des années, la veille et le jour
+        d'une division d'actions. Le message cite la division si le calendrier
+        la porte. `1month` et `1hour` restent servis.
+        Mesures : docs/phase0/division-historique.md.
 
         LE DÉFAUT `max` DÉPASSE LE PLAFOND SUR LA PLUPART DES TITRES, et c'est
         assumé. Mesuré le 2026-08-21, en octets servis :

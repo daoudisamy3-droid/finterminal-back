@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T08:35:00Z",
-      "reveil_precedent": "D128 (#941) : la semaine en cours est signalée même quand elle ne commence pas le lundi",
-      "reveil_prochain": "D116 ce lundi entre 22:00 et 24:00 UTC ; sinon D129",
+      "mis_a_jour": "2026-12-07T09:05:00Z",
+      "reveil_precedent": "D129 (#942) : une semaine qui ne commence pas le lundi retrouve ses prix manquants dans ses propres séances",
+      "reveil_prochain": "D116 ce lundi entre 22:00 et 24:00 UTC ; sinon compléter la file",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 437 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 463 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -609,7 +609,7 @@
     { "ref": "D126", "type": "dette", "titre": "Indices : à l'ouverture de Tokyo, le Nikkei affiche 0 % de variation sur la séance de la veille", "etat": "LIVRÉ", "pr": "#935", "note": "Mesuré lundi pendant deux heures d'ouvertures en Asie : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes en attendant leur premier cours. Un indice dans ce cas montre maintenant la vraie variation de sa dernière séance (Hang Seng −1,17 % au lieu de 0 %)." },
     { "ref": "D127", "type": "dette", "titre": "Graphiques : la bougie de la semaine en cours sort sans aucun prix alors que la séance a eu lieu", "etat": "LIVRÉ", "pr": "#939", "note": "Les 55 titres et indices lus qui avaient coté ce lundi étaient touchés : semaine sans prix, ou absente comme sur le Nikkei. Elle reprend maintenant les prix de sa séance : Kokusai Electric, ouverture 5 317 yens, plus bas 4 804." },
     { "ref": "D128", "type": "dette", "titre": "Graphiques : sur tout l'historique, la semaine en cours de certains indices n'est pas signalée comme en cours", "etat": "LIVRÉ", "pr": "#941", "note": "Sur 140 séries lues, 6 ouvrent leurs semaines un autre jour que le lundi, dont le S&P 500 et le Dow Jones. Leur semaine en cours est maintenant signalée : pour le Dow Jones, du mercredi 2 au mardi 8 décembre." },
-    { "ref": "D129", "type": "dette", "titre": "Graphiques : sur tout l'historique, un prix manquant n'est pas complété quand la semaine ne commence pas le lundi", "etat": "PRÊT", "pr": null, "note": "Vu sur Amazon coté à Mexico : le plus bas de la semaine du 1er décembre reste vide alors que les séances le donnent. Rare : 6 séries sur 140 ouvrent leurs semaines hors du lundi." },
+    { "ref": "D129", "type": "dette", "titre": "Graphiques : sur tout l'historique, un prix manquant n'est pas complété quand la semaine ne commence pas le lundi", "etat": "LIVRÉ", "pr": "#942", "note": "Sur Amazon coté à Mexico, le plus bas de la semaine du 1er décembre n'est plus vide : 4 990, repris des vraies séances. Vérifié sur 204 semaines passées de 4 séries : toutes retrouvées." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
@@ -632,6 +632,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 09:05", "etape": "D129 : prix manquants des semaines qui ne commencent pas le lundi", "resultat": "Ces semaines reprennent maintenant un prix manquant dans leurs propres séances : 204 semaines passées sur 204 retrouvées à l'identique. PR #942.", "suite": "D116 ce lundi soir, sinon compléter la file." },
     { "date": "2026-12-07 08:35", "etape": "D128 : semaines qui ne commencent pas le lundi", "resultat": "6 séries sur 140 concernées. La semaine en cours du Dow Jones était dite terminée deux jours trop tôt ; elle est maintenant signalée jusqu'à son dernier jour. PR #941.", "suite": "D116 ce lundi soir, sinon D129." },
     { "date": "2026-12-07 03:30", "etape": "D126 : indices d'Asie à 0 % à l'ouverture", "resultat": "Relevé pendant deux heures d'ouvertures : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes, en attendant leur premier cours. Ils montrent maintenant la vraie variation de leur dernière séance. PR #935.", "suite": "Compléter la file, et D116 lundi soir." },
     { "date": "2026-12-06 23:40", "etape": "D124 : jour férié et dividende dans la même bougie", "resultat": "90 bougies fausses sur 42 des 88 titres lus, toutes ouvertes au cours de la veille. Elles sont maintenant reprises des vraies séances. PR #931.", "suite": "Compléter la file, et D116 lundi soir." },

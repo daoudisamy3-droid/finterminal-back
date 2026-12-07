@@ -559,72 +559,90 @@ def aggregate_records(
         if day is None:
             continue
         buckets.setdefault(bucket_start(day, interval), []).append(row)
+    return [_aggregate_bucket(buckets[start], start) for start in sorted(buckets)]
 
-    out: list[dict[str, Any]] = []
-    for start in sorted(buckets):
-        group = buckets[start]
-        keys = list(group[0].keys())
-        record: dict[str, Any] = {}
-        for key in keys:
-            if key in ("Date", "date"):
-                record[key] = f"{start.isoformat()}T00:00:00{_offset_suffix(group[0])}"
-            elif key == "Open":
-                record[key] = next(
-                    (v for v in (_finite(r.get(key)) for r in group) if v is not None),
-                    group[0].get(key),
-                )
-            elif key == "High":
-                values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
-                record[key] = max(values) if values else group[-1].get(key)
-            elif key == "Low":
-                values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
-                record[key] = min(values) if values else group[-1].get(key)
-            elif key == "Close":
-                record[key] = next(
-                    (
-                        v
-                        for v in (_finite(r.get(key)) for r in reversed(group))
-                        if v is not None
-                    ),
-                    group[-1].get(key),
-                )
-            elif key in _SUMMED:
-                total = 0.0
-                for row in group:
-                    value = _finite(row.get(key))
-                    if value is not None:
-                        total += value
-                sample = group[0].get(key)
-                record[key] = int(total) if isinstance(sample, int) else total
-            elif key == _SPLITS:
-                product = 1.0
-                seen = False
-                for row in group:
-                    ratio = _finite(row.get(key))
-                    if ratio:
-                        product *= ratio
-                        seen = True
-                record[key] = product if seen else 0.0
-            else:
-                record[key] = group[-1].get(key)
-        out.append(record)
-    return out
+
+def _aggregate_bucket(group: Sequence[Mapping[str, Any]], start: date) -> dict[str, Any]:
+    """Une bougie, datée de `start`, à partir des séances `group` dans l'ordre."""
+    keys = list(group[0].keys())
+    record: dict[str, Any] = {}
+    for key in keys:
+        if key in ("Date", "date"):
+            record[key] = f"{start.isoformat()}T00:00:00{_offset_suffix(group[0])}"
+        elif key == "Open":
+            record[key] = next(
+                (v for v in (_finite(r.get(key)) for r in group) if v is not None),
+                group[0].get(key),
+            )
+        elif key == "High":
+            values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
+            record[key] = max(values) if values else group[-1].get(key)
+        elif key == "Low":
+            values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
+            record[key] = min(values) if values else group[-1].get(key)
+        elif key == "Close":
+            record[key] = next(
+                (
+                    v
+                    for v in (_finite(r.get(key)) for r in reversed(group))
+                    if v is not None
+                ),
+                group[-1].get(key),
+            )
+        elif key in _SUMMED:
+            total = 0.0
+            for row in group:
+                value = _finite(row.get(key))
+                if value is not None:
+                    total += value
+            sample = group[0].get(key)
+            record[key] = int(total) if isinstance(sample, int) else total
+        elif key == _SPLITS:
+            product = 1.0
+            seen = False
+            for row in group:
+                ratio = _finite(row.get(key))
+                if ratio:
+                    product *= ratio
+                    seen = True
+            record[key] = product if seen else 0.0
+        else:
+            record[key] = group[-1].get(key)
+    return record
+
+
+def _series_anchor(rows: Sequence[Mapping[str, Any]]) -> date | None:
+    """La date de la première bougie lisible : le jour où la série ouvre ses semaines."""
+    return next((d for d in map(_row_day, rows) if d is not None), None)
+
+
+def _anchored_start(day: date, interval: str, anchor: date | None) -> date:
+    """Premier jour du seau de `day`, les semaines ouvrant le jour de `anchor`.
+
+    D128-0 (`docs/phase0/semaines-ancrage.md`) : en `max`, Yahoo peut ancrer ses
+    semaines ailleurs que le lundi (`^GSPC` le dimanche, `^DJI` le mercredi), et
+    une bougie couvre alors sa date et les six jours suivants, 205 fois sur 205.
+    Une série du lundi retombe sur la semaine ISO.
+    """
+    if interval == "1wk" and anchor is not None:
+        return day - timedelta(days=(day - anchor).days % 7)
+    return bucket_start(day, interval)
 
 
 def _sessions_by_bucket(
-    daily: Sequence[Mapping[str, Any]], interval: str
+    daily: Sequence[Mapping[str, Any]], interval: str, anchor: date | None = None
 ) -> dict[date, list[Mapping[str, Any]]]:
     """Les séances par premier jour de seau, à lire par la DATE de la bougie.
 
-    En `max`, Yahoo peut ancrer ses semaines ailleurs que le lundi (`^GSPC` le
-    dimanche, `^DJI` le mercredi, mesuré le 2026-12-07) : une telle bougie n'a pas de
-    séances ici, plutôt que celles de la semaine d'à côté.
+    Sans `anchor`, la semaine ISO ; avec, la semaine qui ouvre le jour de `anchor`
+    (D129). Une bougie datée hors de cet ancrage n'a pas de séances ici, plutôt que
+    celles de la semaine d'à côté.
     """
     buckets: dict[date, list[Mapping[str, Any]]] = {}
     for row in daily:
         day = _row_day(row)
         if day is not None:
-            buckets.setdefault(bucket_start(day, interval), []).append(row)
+            buckets.setdefault(_anchored_start(day, interval, anchor), []).append(row)
     return buckets
 
 
@@ -662,18 +680,22 @@ def add_missing_last_candle(
     D127 (`docs/phase0/bougies-sans-prix.md`) : la première ligne de la bougie en
     cours arrive sans clôture ; à volume nul (`^N225`, `^HSI`, `^AXJO`), yfinance la
     prend pour une ligne vide. `correct_missing_prices` lui donne ensuite ses prix.
+
+    D129 : sur une série ancrée hors du lundi, la bougie rendue porte la date de
+    son ancrage.
     """
     out = [dict(row) for row in rows]
     last = _row_day(rows[-1]) if rows else None
-    buckets = _sessions_by_bucket(daily, interval)
+    anchor = _series_anchor(rows)
+    buckets = _sessions_by_bucket(daily, interval, anchor)
     if (
         last is None
-        or last != bucket_start(last, interval)
+        or last != _anchored_start(last, interval, anchor)
         or not buckets
         or max(buckets) <= last
     ):
         return out
-    [candle] = aggregate_records(buckets[max(buckets)], interval)
+    candle = _aggregate_bucket(buckets[max(buckets)], max(buckets))
     return [*out, {k: None if k in _PRICES else candle.get(k) for k in rows[-1]}]
 
 
@@ -697,9 +719,12 @@ def correct_missing_prices(
     seau, ou une séance sans prix, rend `null`. Le champ touché est nommé dans
     `corrected_fields`, sur la seule bougie concernée.
 
+    D129 : une semaine ancrée hors du lundi lit les séances de [date, date + 6]
+    (D128-0, 205 bougies closes sur 205), plus aucune.
+
     `daily` est en prix COTÉS ; `adjusted` dit si les bougies sont ajustées.
     """
-    buckets = _sessions_by_bucket(daily, interval)
+    buckets = _sessions_by_bucket(daily, interval, _series_anchor(rows))
     out: list[dict[str, Any]] = []
     for row in rows:
         record = dict(row)
@@ -707,12 +732,13 @@ def correct_missing_prices(
         missing = missing_price_fields(row)
         if not missing:
             continue
-        sessions = buckets.get(_row_day(row), [])
+        day = _row_day(row)
+        sessions = buckets.get(day, [])
         factor = _candle_factor(sessions, adjusted) if sessions else None
         usable = factor is not None and not any(
             missing_price_fields(s) or _finite(s.get(_SPLITS)) for s in sessions
         )
-        candle = aggregate_records(sessions, interval)[0] if usable else {}
+        candle = _aggregate_bucket(sessions, day) if usable else {}
         for key in missing:
             record[key] = candle[key] * factor if usable else None
         record["corrected_fields"] = dict.fromkeys(

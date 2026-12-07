@@ -341,6 +341,88 @@ def test_weekend_quote_day_turns_at_17h_new_york_on_friday_for_currencies_only()
     assert weekend_quote_day({**friday, "time": 1796336950}) is None
 
 
+# D116 — cas figé le lundi 2026-12-07 à 22:06 UTC
+# (`docs/phase0/devises-ligne-du-jour.json`) : 17:06 à New York, marché ouvert.
+# La veille officielle est encore la clôture du vendredi.
+
+_FX_17H = "last_hourly_bar_before_17h_new_york"
+_EURUSD_MONDAY_CLOSES = [
+    ("2026-11-27", 1.0937328338623047),
+    ("2026-11-30", 1.0886130332946777),
+    ("2026-12-01", 1.0860122442245483),
+    ("2026-12-02", 1.0840108394622803),
+    ("2026-12-03", 1.0821340084075928),
+    ("2026-12-04", 1.0830715894699097),
+    ("2026-12-07", 1.0874292850494385),
+]
+_EURUSD_MONDAY_EVENING = {
+    "price": 1.0872,
+    "previous_close": 1.083,
+    "time": 1796681169,  # 2026-12-07 22:06:09 UTC
+    "timezone": "Europe/London",
+    "instrument_type": "CURRENCY",
+}
+
+
+def test_weekday_evening_fx_lines_stop_at_the_17h_close_and_the_price_stays_spot():
+    out = build_enriched_quote(
+        "EURUSD=X", _EURUSD_MONDAY_CLOSES, "USD", _EURUSD_MONDAY_EVENING, _FX_17H
+    )
+    # Le marché est ouvert : cours, heure et variation restent ceux du moment.
+    assert out["price"] == 1.0872
+    assert out["price_time"] == "2026-12-07T22:06:09Z"
+    assert out["previous_close"] == 1.083
+    assert out["percent_change"] == pytest.approx(0.38781, abs=1e-4)
+    # Les lignes s'arrêtent à la clôture de 17:00 du jour, non remplacée.
+    assert out["sparkline_30d"] == [v for _, v in _EURUSD_MONDAY_CLOSES]
+    assert out["last_row"] == {
+        "date": "2026-12-07", "value": 1.0874292850494385, "is_price": False,
+    }
+    assert out["perf_5d_pct"] == pytest.approx(-0.10874, abs=1e-5)  # -0,12980 servi avant
+
+
+def test_weekday_evening_spot_outside_the_range_does_not_enter_it():
+    spot = {**_EURUSD_MONDAY_EVENING, "price": 1.2}
+    out = build_enriched_quote("EURUSD=X", _EURUSD_MONDAY_CLOSES, "USD", spot, _FX_17H)
+    assert out["price"] == 1.2
+    assert out["high_52w"] == 1.0937328338623047
+    # La position est celle de la dernière ligne, donc jamais au-delà de 100 %.
+    assert 0 <= out["position_in_52w_pct"] <= 100
+
+
+def test_weekday_evening_without_the_day_s_close_never_adds_the_spot_as_a_close():
+    out = build_enriched_quote(
+        "EURUSD=X", _EURUSD_MONDAY_CLOSES[:-1], "USD", _EURUSD_MONDAY_EVENING, _FX_17H
+    )
+    assert out["price"] == 1.0872
+    assert out["last_row"]["date"] == "2026-12-04"
+    assert out["sparkline_30d"][-1] == 1.0830715894699097
+
+
+@pytest.mark.parametrize(
+    "change, basis",
+    [
+        ({"time": 1796680799}, _FX_17H),  # 21:59:59 UTC : avant 17:00 à New York
+        ({"time": 1796688000}, _FX_17H),  # mardi 00:00 à Londres : séance du mardi
+        ({"instrument_type": "FUTURE"}, "listed_contract"),  # non mesuré
+        ({}, "fx_daily_bar_near_open"),  # aucune clôture de 17:00 à garder
+    ],
+)
+def test_outside_the_weekday_evening_the_price_is_the_last_row(change, basis):
+    quote = {**_EURUSD_MONDAY_EVENING, **change}
+    out = build_enriched_quote("EURUSD=X", _EURUSD_MONDAY_CLOSES, "USD", quote, basis)
+    assert out["sparkline_30d"][-1] == 1.0872
+    assert out["last_row"] == {"date": out["price_date"], "value": 1.0872, "is_price": True}
+
+
+def test_last_row_is_null_when_no_row_is_served():
+    out = build_enriched_quote(
+        "ZW=F", _EURUSD_MONDAY_CLOSES, "USD", None, "futures_contract_unavailable"
+    )
+    assert out["sparkline_30d"] == []
+    assert out["last_row"] is None
+
+
 def test_last_bar_before_weekly_close_reads_friday_from_a_friday_evening():
     utc = timezone.utc
     bars = [

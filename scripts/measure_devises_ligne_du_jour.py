@@ -142,7 +142,7 @@ def _perf_5d(values: list[float]) -> float | None:
 
 
 def analyse_pair(symbol: str, rec: dict) -> dict:
-    from app.services.markets_enrichment import build_enriched_quote, fx_daily_closes
+    from app.services.markets_enrichment import fx_daily_closes
 
     meta = rec["metadata"]
     bars = [(datetime.fromisoformat(t), c) for t, c in rec["hourly"]]
@@ -172,27 +172,16 @@ def analyse_pair(symbol: str, rec: dict) -> dict:
         return row
     d_j = abs(_gap(prev, c17))
     d_j1 = abs(_gap(prev, c17_prev))
-    served = build_enriched_quote(
-        symbol,
-        closes,
-        None,
-        {
-            "price": spot,
-            "previous_close": prev,
-            "time": meta["regularMarketTime"],
-            "timezone": meta["exchangeTimezoneName"],
-            "instrument_type": meta.get("instrumentType"),
-        },
-        "last_hourly_bar_before_17h_new_york",
-    )
-    upto = [v for d, v in closes if d <= day.isoformat()]
+    # Règle d'avant D116, écrite ici : `build_enriched_quote` applique B depuis.
+    served = [*(v for d, v in closes if d < day.isoformat()), spot]
+    upto =[v for d, v in closes if d <= day.isoformat()]
     row.update(
         {
             "d_j_pct": round(d_j, 4),
             "d_j1_pct": round(d_j1, 4),
             "rolled": d_j < S and d_j < d_j1,
             "spot_gap_to_c17_pct": round(_gap(spot, c17), 4),
-            "perf_5d_served": served and served["perf_5d_pct"],
+            "perf_5d_served": _perf_5d(served),
             "perf_5d_option_n": _perf_5d([*upto, spot]),
             "perf_5d_option_b": _perf_5d(upto),
         }

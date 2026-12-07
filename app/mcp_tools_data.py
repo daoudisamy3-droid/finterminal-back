@@ -2153,6 +2153,12 @@ def register(server: FastMCP) -> None:
         d'usage du change), ou `fx_daily_bar_near_open` quand les barres d'une
         heure manquent — la barre quotidienne de Yahoo porte alors un cours
         proche de l'OUVERTURE du jour, pas sa clôture.
+
+        `last_row` (`date`, `value`, `is_price`) est la dernière ligne de ces
+        calculs. `is_price: false`, du lundi au jeudi de 17:00 à New York à
+        minuit à Londres : `price` et la variation sont ceux du moment, mais
+        performances, plage d'un an, position et courbe s'arrêtent à la
+        clôture de 17:00, comme les jours précédents.
         """
         return await relay_get("/api/v1/markets/forex")
 

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 16:03 UTC — pilote local (Opus) : F101 en PR (`front#251`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D134 (back) → ligne front : F101.
+- **D134 relu** au MCP après déploiement : `ticker_technicals("APRE")` en 503 `history_truncated`, division du 08/12 citée.
+- **Fait** : la phrase servie remplace « Aucune donnée » et « source injoignable » sur la courbe, le graphique (jour, semaine), les performances, les stats techniques, la GARCH, les cônes, les mesures de risque et la fiche synthèse ; aucune relance sur ce refus, les autres pannes inchangées.
+- **Vérifié** : fixture des vraies routes le jour de la division de `SITM` ; 17 tests (10 rouges avant le code), 55 vérifications ; vu dans Chromium à 1440 et 390 px. Build, `check:*` et smoke à 0 ; `check:unit` a dépassé un délai de 5 s au premier passage (`macroSeries`, non touché), 1 018 sur 1 018 au second.
+- **Limites** : Qualité et Pairs disent toujours « source de prix indisponible » ; sur téléphone, « Stats techniques » de Cours ne fait que 69 px de large (mise en page d'avant).
+- **Suite** : fusion de `front#251` par le pilote, puis PR back de file (F101 `LIVRÉ`, `front#251`) ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 15:25 UTC — pilote local (Opus) : D134 en PR (`#957`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. D116 et D135 hors fenêtre → D134.

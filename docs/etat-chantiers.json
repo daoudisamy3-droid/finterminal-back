@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 442 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 468 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -614,6 +614,8 @@
     { "ref": "D131", "type": "dette", "titre": "Portefeuille : la « performance totale depuis l'origine » oublie les lignes vendues", "etat": "LIVRÉ", "pr": "#949", "note": "Toutes lignes comptées, ton portefeuille a gagné +37,76 € depuis l'origine, pas +42,67 € : les lignes vendues ont coûté 4,91 €. Le calcul retombe sur le compte à un centime près. L'affichage suit avec F98." },
     { "ref": "D132", "type": "dette", "titre": "Portefeuille : le gain d'une ligne vendue change chaque jour avec le dollar", "etat": "LIVRÉ", "pr": "#951", "note": "Le résultat d'une vente est figé au dollar du jour de l'achat et de la vente : Novo Nordisk +0,13 € au lieu de −1,73 €, et −4,99 € pour les trois lignes vendues au lieu de −7,60 €." },
     { "ref": "D133", "type": "dette", "titre": "Plus haut et plus bas sur 52 semaines : deux définitions sous le même nom, selon l'écran", "etat": "LIVRÉ", "pr": "#954", "note": "Les données disent maintenant si le plus haut sur un an est une clôture ou un cours touché en séance : pour Ardelyx, 7,99 $ en clôture et 8,40 $ en séance. L'affichage suit avec F100." },
+    { "ref": "D134", "type": "dette", "titre": "Division d'actions : la veille et le jour même, l'historique des cours du titre disparaît", "etat": "PRÊT", "pr": null, "note": "SiTime divise ses actions par 3 ce lundi : son historique quotidien se réduit à une seule journée, et ses indicateurs techniques répondent « introuvable ». Aucun de tes titres n'est au calendrier des divisions de la semaine." },
+    { "ref": "D135", "type": "dette", "titre": "Division d'actions : avant l'ouverture, la variation du jour compare deux échelles", "etat": "PRÊT", "pr": null, "note": "Ce lundi avant l'ouverture, SiTime était en tête des baisses à −70 % : son cours était déjà divisé par 3, pas celui de la veille. La vraie baisse était de 10,2 %." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },

@@ -432,12 +432,12 @@ def test_a_line_without_split_says_so_and_keeps_its_numbers():
     assert line["split_adjusted"] is False
 
 
-def test_a_mute_splits_source_degrades_to_the_old_behaviour_never_to_an_error():
+def test_a_mute_splits_source_leaves_the_line_unvalued_never_an_error():
     """Une source muette laisse les quantités dans leur base d'origine.
 
-    C'est l'ancien défaut, donc une dégradation — mais bornée et silencieuse
-    seulement dans les logs. Une exception, elle, emporterait tout le
-    portefeuille pour une ligne dont le plan de splits manque.
+    Décision changée par D137 : ces quantités ne sont plus multipliées par un
+    cours d'une autre échelle (-73 % servis pour +169 %). Une exception, elle,
+    emporterait tout le portefeuille pour une ligne dont le plan manque.
     """
 
     class _Muet(_FakeYFinance):
@@ -450,7 +450,8 @@ def test_a_mute_splits_source_degrades_to_the_old_behaviour_never_to_an_error():
     payload = run(_service(yfinance).get_portfolio_summary(db))
 
     assert payload["open_positions"][0]["quantity"] == 1.0
-    assert payload["open_positions"][0]["split_adjusted"] is False
+    assert payload["open_positions"][0]["split_adjusted"] is None
+    assert payload["open_positions"][0]["current_value_native"] is None
 
 
 def test_a_service_without_get_splits_at_all_does_not_take_the_page_down():
@@ -472,7 +473,8 @@ def test_a_service_without_get_splits_at_all_does_not_take_the_page_down():
     payload = run(_service(_Amputé()).get_portfolio_summary(db))
 
     assert payload["open_positions"][0]["quantity"] == 1.0
-    assert payload["open_positions"][0]["split_adjusted"] is False
+    assert payload["open_positions"][0]["split_adjusted"] is None
+    assert payload["open_positions"][0]["current_value_native"] is None
 
 
 # --- Totaux EUR et poids par ligne (items 1, 7, 8) ---------------------------

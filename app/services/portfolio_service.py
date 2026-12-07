@@ -157,7 +157,14 @@ logger = logging.getLogger(__name__)
 # v16 : `realized_pnl_eur` change de RÈGLE (D132) : chaque opération à son propre
 # change, plus celui de la lecture. Les lignes ouvertes gagnent `realized_pnl_*`
 # (vente partielle, ligne soldée puis rachetée) et le total les compte.
-SUMMARY_SHAPE_VERSION = "v16"
+# v17 : `valuation_unavailable_reason` par ligne ouverte (D137). Plan de divisions
+# non lu : la valeur et le résultat des ventes sortent `null`, `split_adjusted`
+# aussi. Ils étaient servis à l'échelle de l'ordre, faux du rapport de la division.
+SUMMARY_SHAPE_VERSION = "v17"
+
+REASON_SPLIT_PLAN = "split_plan_unavailable"
+REASON_PRICE = "price_unavailable"
+REASON_FX = "fx_unavailable"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -197,7 +204,7 @@ _PRICING: dict[str, Any] = {
 async def load_split_map(
     yfinance: YFinanceService,
     tickers: Iterable[str],
-    failed: set[str] | None = None,
+    failed: set[str],
 ) -> SplitMap:
     """Plan de splits par ticker PORTEFEUILLE, pour `compute_positions`.
 
@@ -211,11 +218,10 @@ async def load_split_map(
     calendrier de splits qui fait foi. La clé rendue reste le ticker
     portefeuille, celui que porte `transactions`.
 
-    Ne lève jamais. Une source muette rend une liste vide, donc un facteur de
-    1,0, donc le comportement d'avant la correction — jamais une valorisation
-    refusée. Un plan absent dégrade vers l'ancien défaut ; une exception
-    emporterait toute la page. `failed`, quand il est fourni, reçoit les tickers
-    dont la source a levé, pour qui doit le dire.
+    Ne lève jamais : une exception emporterait toute la page. `failed` reçoit les
+    tickers dont le plan n'a PAS été lu. Un ticker absent de la carte et de
+    `failed` n'a pas divisé ; un ticker de `failed` ne doit pas être valorisé,
+    son facteur est inconnu et non 1,0 (D137 : 1 294 $ servis pour 12 942 $).
     """
     ordered = sorted(set(tickers))
     if not ordered:
@@ -235,22 +241,18 @@ async def load_split_map(
         )
     except Exception as e:  # noqa: BLE001
         logger.warning(
-            "Plan de splits inaccessible (%s) — quantités laissées dans leur "
-            "base d'origine",
+            "Plan de splits inaccessible (%s) — lignes non valorisées",
             e,
         )
-        if failed is not None:
-            failed.update(ordered)
+        failed.update(ordered)
         return {}
 
     plan: SplitMap = {}
     for ticker, result in zip(ordered, raw):
         if isinstance(result, BaseException):
-            if failed is not None:
-                failed.add(ticker)
+            failed.add(ticker)
             logger.warning(
-                "Splits indisponibles pour %s : %s — quantités laissées dans "
-                "leur base d'origine",
+                "Splits indisponibles pour %s : %s — ligne non valorisée",
                 ticker,
                 result,
             )
@@ -261,15 +263,38 @@ async def load_split_map(
     return plan
 
 
+async def load_positions(
+    yfinance: YFinanceService, transactions: Sequence[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Lignes ouvertes à l'échelle du cours, pour `/risk`, `/stress` et la projection.
+
+    Une ligne dont le plan n'a pas été lu porte `split_plan_unavailable` : ces
+    services la traitent comme une ligne sans série, jamais à un poids faux.
+    """
+    failed: set[str] = set()
+    splits = await load_split_map(
+        yfinance,
+        (
+            tx["ticker"]
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() in SECURITY_TYPES
+        ),
+        failed,
+    )
+    positions = compute_positions(list(transactions), splits=splits)["open_positions"]
+    return [
+        {**p, "split_plan_unavailable": True} if p["ticker"] in failed else p for p in positions
+    ]
+
+
 async def load_dividend_map(
     yfinance: YFinanceService, tickers: Iterable[str]
 ) -> dict[str, list[tuple[Any, float]] | None]:
     """Calendrier des détachements par ticker PORTEFEUILLE.
 
     **La valeur `None` et la liste vide ne veulent PAS dire la même chose**, et
-    c'est toute la différence avec `load_split_map`, qui peut se permettre de
-    les confondre : un plan de splits absent dégrade vers « pas de correction »,
-    ce qui est inoffensif. Ici, `[]` affirme « cet émetteur n'a rien détaché »
+    `load_split_map` fait la même différence par son ensemble `failed`.
+    Ici, `[]` affirme « cet émetteur n'a rien détaché »
     et autorise à servir `dividends_native: 0.0` comme un fait mesuré. Servir
     `[]` pour une source muette ferait dire à l'API une chose qu'elle ne sait
     pas.
@@ -922,8 +947,9 @@ class PortfolioService:
 
         # Splits, séries de prix et série de change en UNE salve. En série, la
         # collecte coûterait la somme des latences ; ici, la plus longue.
+        unread: set[str] = set()
         splits, fx_series, *series = await asyncio.gather(
-            load_split_map(self.yfinance, tickers),
+            load_split_map(self.yfinance, tickers, unread),
             self.fx.get_eurusd_daily_series(period),
             *(self._load_close_series(ticker, period) for ticker in tickers),
         )
@@ -931,7 +957,9 @@ class PortfolioService:
         closes: dict[str, dict[Any, float]] = {}
         silent: list[str] = []
         for ticker, rows in zip(tickers, series):
-            if not rows:
+            # Sans le plan, des clôtures divisées multiplieraient une quantité qui
+            # ne l'est pas : la ligne est muette, nommée comme telle.
+            if not rows or ticker in unread:
                 silent.append(ticker)
                 continue
             closes[ticker] = rows
@@ -1039,7 +1067,12 @@ class PortfolioService:
             flows,
             parse_closes(rows),
             {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
-            portfolio_value_eur=summary["totals"]["current_value_eur"],
+            # Partielle, elle ne se compare pas à l'indice (D137).
+            portfolio_value_eur=(
+                None
+                if summary["totals"]["unpriced_lines"]
+                else summary["totals"]["current_value_eur"]
+            ),
             amounts_without_net_cash_flow=without_ncf,
             symbol=symbol,
             currency=currency,
@@ -1444,7 +1477,10 @@ class PortfolioService:
             # son RÔLE et non sous son nom de total : dans `money_weighted`,
             # `current_value_eur` se lirait comme une duplication du total de
             # `/summary`, alors que c'est le dernier FLUX du XIRR.
-            "terminal_value_eur": totals.get("current_value_eur"),
+            # Une ligne non valorisée : ce flux est inconnu, comme pour le XIRR.
+            "terminal_value_eur": (
+                None if totals.get("unpriced_lines") else totals.get("current_value_eur")
+            ),
         }
 
     @staticmethod
@@ -1504,11 +1540,26 @@ class PortfolioService:
         # Les deux calendriers en PARALLÈLE : ils tirent le même `.history`
         # côté yfinance, sous deux clés de cache distinctes, et les enchaîner
         # doublerait la latence à froid pour rien.
+        unread: set[str] = set()
         splits, dividend_plan = await asyncio.gather(
-            load_split_map(self.yfinance, tickers),
+            load_split_map(self.yfinance, tickers, unread),
             load_dividend_map(self.yfinance, tickers),
         )
+        # Le brut dû est un montant par action à l'échelle d'aujourd'hui.
+        dividend_plan.update(dict.fromkeys(unread))
         computed = compute_positions(transactions, splits=splits)
+        sold = {
+            tx["ticker"]
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() == "SELL"
+        }
+        for pos in computed["open_positions"] + computed["closed_positions"]:
+            if pos["ticker"] not in unread:
+                continue
+            pos["split_adjusted"] = None
+            # Le coût sorti par une vente dépend du facteur de chaque achat.
+            if pos["ticker"] in sold:
+                pos["realized_pnl_native"] = pos["realized_pnl_eur"] = None
 
         # Rapprochement par ticker, sur les transactions de CE ticker. Il
         # décide de `dividends_native` : `0.0` quand le calendrier prouve qu'il
@@ -1577,7 +1628,16 @@ class PortfolioService:
 
             quote = await self._get_quote(ticker)
             price = quote["price"]
-            if price is not None:
+            valuation_reason = (
+                REASON_SPLIT_PLAN
+                if ticker in unread
+                else REASON_PRICE
+                if price is None
+                else REASON_FX
+                if rate_now is None
+                else None
+            )
+            if price is not None and ticker not in unread:
                 current_value_native: float | None = qty * price
                 capital_pnl_native: float | None = current_value_native - invested_native
             else:
@@ -1657,6 +1717,9 @@ class PortfolioService:
                     "price_priced_at": quote["priced_at"],
                     "price_source": quote["price_source"],
                     "market_state": quote["market_state"],
+                    # Pourquoi `current_value_eur` est `null`. Plan de divisions
+                    # non lu : quantité et PRU restent ceux des ordres.
+                    "valuation_unavailable_reason": valuation_reason,
                     "invested_native": invested_native,
                     "current_value_native": current_value_native,
                     "capital_pnl_native": capital_pnl_native,
@@ -1887,11 +1950,11 @@ class PortfolioService:
                 "xirr_day_count": None,
                 "xirr_annualisation_caveat": None,
             }
-        elif open_positions and totals["current_value_eur"] is None:
-            # Des lignes ouvertes, mais AUCUNE valorisée : le flux terminal est
-            # inconnu. Calculer sans lui rendrait le XIRR des seuls ordres
-            # bouclés — un chiffre plausible et faux, puisqu'il traite les
-            # positions encore détenues comme si elles ne valaient rien.
+        elif unpriced:
+            # UNE ligne ouverte non valorisée suffit : le flux terminal est
+            # inconnu. Calculer sans elle traiterait une position encore détenue
+            # comme si elle ne valait rien — un chiffre plausible et faux. Même
+            # règle qu'`all_lines` ; jusqu'à D137, il fallait qu'aucune ne le soit.
             xirr_block = {
                 "xirr": None,
                 "xirr_unavailable_reason": REASON_NO_VALUATION,

@@ -61,6 +61,7 @@ from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import (
     PortfolioService,
     load_dividend_map,
+    load_positions,
     load_sector_map,
     load_split_map,
 )
@@ -1497,10 +1498,7 @@ async def _risk_positions(request: Request, db: AsyncSession) -> list[dict[str, 
     # retro-ajuste, `quantity` de la base. Sans le plan de splits,
     # `market_value_usd` et donc les POIDS de la covariance seraient faux sur
     # une ligne splittee.
-    splits = await load_split_map(
-        request.app.state.yfinance, (tx["ticker"] for tx in transactions)
-    )
-    return compute_positions(transactions, splits=splits)["open_positions"]
+    return await load_positions(request.app.state.yfinance, transactions)
 
 
 @router.get("/dca/projection")
@@ -1699,10 +1697,7 @@ async def get_historical_stress(
     # Même raison qu'au `/risk` : sans le plan de splits, `quantity` (base du
     # jour de l'ordre) multiplié par une clôture rétro-ajustée donne une valeur
     # de marché divisée par le ratio, donc des POIDS faux.
-    splits = await load_split_map(
-        request.app.state.yfinance, (tx["ticker"] for tx in transactions)
-    )
-    positions = compute_positions(transactions, splits=splits)["open_positions"]
+    positions = await load_positions(request.app.state.yfinance, transactions)
 
     try:
         return await service.compute(positions)
@@ -1741,9 +1736,13 @@ async def _dividend_inputs(
         if str(tx["transaction_type"]).upper() in SECURITY_TYPES
     ]
     yfinance = request.app.state.yfinance
+    unread: set[str] = set()
     splits, plan = await asyncio.gather(
-        load_split_map(yfinance, tickers), load_dividend_map(yfinance, tickers)
+        load_split_map(yfinance, tickers, unread), load_dividend_map(yfinance, tickers)
     )
+    # Le brut dû est un montant par action à l'échelle d'aujourd'hui : sans le plan
+    # de divisions, il est inconnu (D137).
+    plan.update(dict.fromkeys(unread))
     return transactions, splits, plan
 
 

@@ -940,7 +940,9 @@ class PortfolioStressService:
         for position in positions:
             ticker = str(position["ticker"]).upper()
             quote = resolve_quote_ticker(ticker)
-            loaded = await self._load(quote, as_of)
+            # Plan de divisions non lu : pas de poids, donc pas de ligne (D137).
+            unread = position.get("split_plan_unavailable")
+            loaded = None if unread else await self._load(quote, as_of)
             levels, closes = loaded if loaded else ({}, {})
             if loaded:
                 alive += 1

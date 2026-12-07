@@ -135,8 +135,20 @@ async def _book() -> dict[str, Any]:
         async def _load_transactions(self, db: Any) -> list[dict[str, Any]]:
             return [dict(line)]
 
+    class NoUniverse:
+        """Les secteurs, seule lecture de base qui reste : aucune ligne."""
+
+        async def execute(self, _: Any) -> "NoUniverse":
+            return self
+
+        def mappings(self) -> "NoUniverse":
+            return self
+
+        def all(self) -> list[Any]:
+            return []
+
     async def read() -> dict[str, Any]:
-        summary = await Book(live, FXService(live)).get_portfolio_summary(None)  # type: ignore[arg-type]
+        summary = await Book(cache, FXService(cache), live).get_portfolio_summary(NoUniverse())  # type: ignore[arg-type]
         row = summary["open_positions"][0]
         return {
             k: row[k]
@@ -169,12 +181,12 @@ def collecte() -> int:
     frozen = json.loads(D134.read_text(encoding="utf-8"))
     symbols = list(dict.fromkeys([*frozen["rows"], *WITNESSES, *SPLITTERS]))
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    book = asyncio.run(_book())
     with ThreadPoolExecutor(4) as pool:
         rows = dict(zip(symbols, pool.map(_read, symbols)))
     if not rows["NVDA"].get("served"):
         sys.stdout.write("temoin NVDA muet, rien d'ecrit\n")
         return 3
-    book = asyncio.run(_book())
     OUT.write_text(
         json.dumps(
             {"started_at": started, "splits": frozen["splits"], "book": book, "rows": rows},

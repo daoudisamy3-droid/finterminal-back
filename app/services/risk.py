@@ -394,6 +394,9 @@ def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
             str(p.get("ticker", "")).upper(),
             str(p.get("currency") or "").upper(),
             round(float(p.get("quantity_held") or 0.0), 8),
+            # Un titre qui n'a jamais divisé a la même quantité, plan lu ou non :
+            # sans ceci, la réponse dégradée serait servie le plan revenu (D137).
+            *(["split_plan_unavailable"] if p.get("split_plan_unavailable") else []),
         )
         for p in positions
     )
@@ -1549,7 +1552,10 @@ class RiskService:
 
         quote_tickers = [resolve_quote_ticker(p["ticker"]) for p in positions]
         histories = await asyncio.gather(
-            *(self._load_closes(q, cutoff) for q in quote_tickers)
+            *(
+                _none() if p.get("split_plan_unavailable") else self._load_closes(q, cutoff)
+                for p, q in zip(positions, quote_tickers)
+            )
         )
         return quote_tickers, list(histories), eurusd
 

@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 439 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 465 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -611,6 +611,7 @@
     { "ref": "D128", "type": "dette", "titre": "Graphiques : sur tout l'historique, la semaine en cours de certains indices n'est pas signalée comme en cours", "etat": "LIVRÉ", "pr": "#941", "note": "Sur 140 séries lues, 6 ouvrent leurs semaines un autre jour que le lundi, dont le S&P 500 et le Dow Jones. Leur semaine en cours est maintenant signalée : pour le Dow Jones, du mercredi 2 au mardi 8 décembre." },
     { "ref": "D129", "type": "dette", "titre": "Graphiques : sur tout l'historique, un prix manquant n'est pas complété quand la semaine ne commence pas le lundi", "etat": "LIVRÉ", "pr": "#942", "note": "Sur Amazon coté à Mexico, le plus bas de la semaine du 1er décembre n'est plus vide : 4 990, repris des vraies séances. Vérifié sur 204 semaines passées de 4 séries : toutes retrouvées." },
     { "ref": "D130", "type": "dette", "titre": "Mouvements du jour : le classement ne dit pas de quelle séance il parle", "etat": "LIVRÉ", "pr": "#946", "note": "Chaque ligne des hausses et baisses porte maintenant sa date de séance : ServiceTitan, à +8,08 % ce lundi matin, est datée du vendredi 4 décembre. L'affichage suit avec F97." },
+    { "ref": "D131", "type": "dette", "titre": "Portefeuille : la « performance totale depuis l'origine » oublie les lignes vendues", "etat": "PRÊT", "pr": null, "note": "L'accueil annonce +42,65 € depuis l'origine, mais ne compte que les lignes encore détenues : avec les pertes réalisées sur CrowdStrike, Novo Nordisk et Vox Royalty (−7,60 €), le vrai résultat tourne autour de +35,15 €." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },

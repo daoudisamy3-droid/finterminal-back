@@ -215,6 +215,9 @@ class GlobalScreenerResponse(BaseModel):
     source: str = "yahoo_screener"
     source_kind: str = "unofficial_yahoo_internal_api"
     referential: str = REFERENTIAL
+    # D133 : `fifty_two_week_high` / `low` sont des extrêmes de SÉANCE, 43 cas
+    # sur 44 sur 22 titres (`docs/phase0/base-52-semaines.md`).
+    high_low_52w_basis: str = "intraday"
     criterion_values_served: bool = False
     criterion_values_reason: str = REASON_CRITERION_VALUE_NOT_SERVED
     note: str = GLOBAL_SCREENER_NOTE

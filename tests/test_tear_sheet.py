@@ -209,7 +209,7 @@ def test_d93_a_multiple_on_a_non_positive_ebitda_is_withheld(ebitda):
     entry = concept(sheet, "ev_ebitda")
     assert entry["value"] is None
     assert entry["unavailable_reason"] == "non_positive_ebitda"
-    assert sheet["shape_version"] == 5  # D97 a déplacé insiders_pct
+    assert sheet["shape_version"] == 6  # D133 : base du plus haut / bas d'un an
     # La réponse relayée n'est pas réécrite.
     assert data["enterpriseToEbitda"] == -121.06
 
@@ -398,8 +398,9 @@ def test_insiders_reason_from_holders_is_relayed():
     assert insiders["unavailable_reason"] == "out_of_bounds"
 
 
-def test_shape_version_moved_with_the_insiders_tool():
-    assert tear_sheet.TEAR_SHEET_SHAPE_VERSION == 5
+def test_shape_version_moved_with_the_52w_basis():
+    """5 (D97) déplaçait `insiders_pct` ; 6 (D133) ajoute deux clés à deux concepts."""
+    assert tear_sheet.TEAR_SHEET_SHAPE_VERSION == 6
 
 
 def test_fmp_annual_ratios_are_not_read_as_current_ratios():

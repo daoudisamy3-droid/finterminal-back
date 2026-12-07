@@ -918,6 +918,10 @@ def register(server: FastMCP) -> None:
         laisse les autres servies. À l'inverse, `position_in_52w_pct: 0.0` est
         une MESURE — le titre clôture sur son plus bas de 52 semaines.
 
+        `high_low_52w_basis: "close"` : `high_52w` et `low_52w` sont les
+        extrêmes des CLÔTURES. `ticker_quote` et `ticker_tear_sheet` servent
+        ceux de SÉANCE, plus larges (ARDX : plus haut 7,99 ici, 8,40 là-bas).
+
         Une ligne dont la source est muette sort quand même, avec ses six
         colonnes à `null` et `unavailable_reason: "no_price_series"`. Elle ne
         disparaît pas : un favori qu'on ne voit plus est indiscernable d'un
@@ -2114,6 +2118,10 @@ def register(server: FastMCP) -> None:
         `"previous_daily_row"` : l'indice attend le premier cours de sa
         séance ; variation de la séance de `price_date`, contre la clôture
         quotidienne précédente.
+        `high_52w` / `low_52w` : `high_low_52w_basis: "close"` = extrêmes des
+        CLÔTURES, cours du moment compris, pas ceux de séance de
+        `ticker_quote` (^KS11 9 114,55 contre 9 385,59). `null` : les lignes ne
+        sont pas des clôtures, `high_low_52w_basis_unavailable_reason` le dit.
         Même forme pour `markets_forex` et `markets_commodities`.
         """
         return await relay_get("/api/v1/markets/indices")
@@ -3238,6 +3246,9 @@ def register_discovery(server: FastMCP) -> None:
         source. `reporting_currency` est la devise des COMPTES et n'est
         l'unité de rien ici : `SHEL.L` cote en GBp, publie en USD et porte une
         capitalisation en GBP.
+
+        `fifty_two_week_high` / `low` sont des extrêmes de SÉANCE
+        (`high_low_52w_basis: "intraday"`), pas ceux des clôtures.
 
         `limit` S'ARRÊTE À 150 ALORS QUE LA ROUTE HTTP VA À 250, et ce n'est
         pas une coquille : une page de 250 lignes pèse jusqu'à 254 436 octets,

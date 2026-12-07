@@ -128,6 +128,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `market_state` dit si la place est ouverte — un prix sans son heure
         n'est pas comparable à un autre.
 
+        `yearHigh` / `yearLow` : `high_low_52w_basis: "intraday"` = extrêmes
+        touchés EN SÉANCE. `watchlist` et `markets_*` servent ceux des
+        CLÔTURES : ne pas les comparer (ARDX 8,40 contre 7,99). Base `null` :
+        source non mesurée, raison dans `high_low_52w_basis_unavailable_reason`.
+
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.
@@ -151,6 +156,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `benchmark` et `frequency` (hebdomadaire quand titre et indice ne
         clôturent pas dans le même fuseau) ; `volatility` est un GARCH(1,1) à
         un jour annualisé (`nature`), PAS une volatilité réalisée sur un an.
+        `high_52w` et `low_52w` portent `high_low_52w_basis` : `intraday`,
+        extrêmes de SÉANCE, quand `watchlist` sert ceux des clôtures.
         `ev_ebitda` sort `null` / `non_positive_ebitda` quand l'EBITDA servi
         par `ticker_ratios` (`amounts.ebitda`) est nul ou négatif, même si
         cet outil sert un multiple. `pe_trailing` absent sort

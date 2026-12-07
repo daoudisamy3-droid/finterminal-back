@@ -29,8 +29,9 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
+# 6 : `high_low_52w_basis` sur `high_52w` et `low_52w` (D133).
 # 5 : `insiders_pct` lu dans `ticker_holders`, en pourcentage (D97).
-TEAR_SHEET_SHAPE_VERSION = 5
+TEAR_SHEET_SHAPE_VERSION = 6
 
 #: Les huit outils lus, dans l'ordre du §5.5, avec la route qu'ils relaient.
 #: `ticker_quality` borné à UN exercice : la fiche n'en lit qu'un.
@@ -157,6 +158,10 @@ def _quote(body: dict[str, Any], src: str | None) -> dict[str, dict[str, Any]]:
             # Un prix sans son heure n'est comparable à aucun autre.
             extra = {"priced_at": row.get("priced_at") if row else None,
                      "market_state": row.get("market_state") if row else None}
+        elif concept in ("high_52w", "low_52w"):
+            # D133 : la liste suivie sert sous le même nom l'extrême des clôtures.
+            extra = {k: row.get(k) if row else None for k in (
+                "high_low_52w_basis", "high_low_52w_basis_unavailable_reason")}
         out[concept] = _concept(tool, src, f"{prefix}.{key}", value, **extra)
     return out
 

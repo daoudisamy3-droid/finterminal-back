@@ -49,7 +49,7 @@ FREEZE = REPO / "docs" / "phase0" / "base-52-semaines.json"
 #: Portefeuille et liste suivie au 2026-12-07 (MCP).
 HELD_AND_WATCHED = (
     "RIO", "AIXA.DE", "EOG", "TMDX", "TTAN",
-    "NAVN", "MPWR", "KEX", "ARDX", "6525.T", "ATRC",
+    "NAVN", "MPWR", "KEX", "ARDX", "6525.T", "RS",
 )
 #: Témoins : de quoi atteindre cinq titres servis par FMP.
 WITNESSES = ("AAPL", "MSFT", "NVDA", "KO", "JPM", "XOM", "DIS", "WMT")

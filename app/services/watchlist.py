@@ -93,6 +93,8 @@ from app.routing import try_sources_chain
 
 logger = logging.getLogger(__name__)
 
+# v4 : `high_low_52w_basis` (D133), une clé de plus, aucune valeur ne change.
+#
 # v3 : la séance EN COURS est écartée (`session_boundary`), donc des VALEURS
 # changent sur les douze champs que la bougie partielle touchait, et une clé
 # s'ajoute au payload.
@@ -105,7 +107,7 @@ logger = logging.getLogger(__name__)
 # (`ohlcv_daily`, 24 h, par symbole), jamais sur le payload, qui est reconstruit
 # à chaque appel. La version existe pour que deux payloads de formes
 # différentes ne portent pas le même numéro.
-WATCHLIST_SHAPE_VERSION = "v3"
+WATCHLIST_SHAPE_VERSION = "v4"
 
 # Taxonomie et normalisation du secteur : définies UNE fois, dans la couche
 # universe à qui la colonne appartient, et partagées avec `/portfolio/summary`.
@@ -129,6 +131,12 @@ PRICE_SERIES = "close_split_adjusted_only"
 # `PRICE_SERIES` : sans les dividendes réinvestis, ce sont des rendements de
 # prix, et les appeler « performance » serait les surestimer d'autant.
 RETURNS = "price_return_excluding_dividends"
+
+# `high_52w` / `low_52w` sont les extrêmes des CLÔTURES, quand `/quote` et la
+# fiche synthèse servent ceux de SÉANCE. Mesuré le 2026-12-07 (D133) : 2,3 %
+# d'écart médian sur 11 titres, 5,13 % sur ARDX (7,99 contre 8,40).
+# La base des clôtures reste : `position_in_52w_pct` y place une clôture.
+HIGH_LOW_52W_BASIS = "close"
 
 # --- Les deux règles de couverture, et pourquoi elles diffèrent --------------
 #
@@ -639,6 +647,7 @@ def build_payload(
         "period": SERIES_PERIOD,
         "price_series": PRICE_SERIES,
         "returns": RETURNS,
+        "high_low_52w_basis": HIGH_LOW_52W_BASIS,
         # La BORDURE, nommée comme les trois constantes au-dessus. Le dépôt
         # nomme ses règles dans le payload plutôt que de les laisser déduire
         # (`calendar_rule`, `fx_rule`, `stale_price_policy`) : un retard de

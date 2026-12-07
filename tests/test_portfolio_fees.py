@@ -441,9 +441,12 @@ def test_the_summary_serves_the_three_aggregates_on_the_real_book():
     assert round(totals["concentration"]["hhi"], 4) == 0.2720
     assert round(totals["concentration"]["effective_lines"], 2) == 3.68
 
-    # 37,2 % du P&L total part en frais — l'ordre de grandeur qui justifie le
-    # bloc entier.
-    assert round(totals["fees_pct_of_total_pnl"] * 100, 1) == 37.2
+    # 43,9 % du résultat part en frais — l'ordre de grandeur qui justifie le
+    # bloc entier. C'était 37,2 % jusqu'à D131 : les frais de TOUTES les lignes
+    # y étaient divisés par le résultat des seules OUVERTES. Les pertes des
+    # lignes vendues entrent maintenant au dénominateur, donc la part monte.
+    assert round(totals["fees_pct_of_total_pnl"] * 100, 1) == 43.9
+    assert totals["fees_pct_of_total_pnl"] == totals["fees_eur"] / totals["all_lines"]["pnl_eur"]
 
 
 def test_fees_split_between_the_currencies_they_were_paid_in():
@@ -501,7 +504,7 @@ def test_the_shape_version_moved_because_the_shape_did():
     # c'est le propos du bump : deux formes différentes ne portent pas le même
     # numéro. Le test suit, il ne fige pas — v13 depuis que `cash_diagnostics`
     # porte les jambes de change (D65-2a).
-    assert _summary()["shape_version"] == "v14"
+    assert _summary()["shape_version"] == "v15"
 
 
 def test_the_sector_exposure_rides_the_same_payload_as_the_two_others():

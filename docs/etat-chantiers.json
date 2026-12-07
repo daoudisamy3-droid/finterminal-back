@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T10:00:00Z",
-      "reveil_precedent": "File complétée : D130 et F97 (les hausses et baisses « du jour » ne disent pas leur séance)",
-      "reveil_prochain": "D130 ; D116 ce lundi entre 22:00 et 24:00 UTC",
+      "mis_a_jour": "2026-12-07T11:45:00Z",
+      "reveil_precedent": "D131 : la performance du portefeuille compte aussi les lignes vendues",
+      "reveil_prochain": "F98 après déploiement ; D116 ce lundi entre 22:00 et 24:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 439 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 465 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 466 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -611,10 +611,12 @@
     { "ref": "D128", "type": "dette", "titre": "Graphiques : sur tout l'historique, la semaine en cours de certains indices n'est pas signalée comme en cours", "etat": "LIVRÉ", "pr": "#941", "note": "Sur 140 séries lues, 6 ouvrent leurs semaines un autre jour que le lundi, dont le S&P 500 et le Dow Jones. Leur semaine en cours est maintenant signalée : pour le Dow Jones, du mercredi 2 au mardi 8 décembre." },
     { "ref": "D129", "type": "dette", "titre": "Graphiques : sur tout l'historique, un prix manquant n'est pas complété quand la semaine ne commence pas le lundi", "etat": "LIVRÉ", "pr": "#942", "note": "Sur Amazon coté à Mexico, le plus bas de la semaine du 1er décembre n'est plus vide : 4 990, repris des vraies séances. Vérifié sur 204 semaines passées de 4 séries : toutes retrouvées." },
     { "ref": "D130", "type": "dette", "titre": "Mouvements du jour : le classement ne dit pas de quelle séance il parle", "etat": "LIVRÉ", "pr": "#946", "note": "Chaque ligne des hausses et baisses porte maintenant sa date de séance : ServiceTitan, à +8,08 % ce lundi matin, est datée du vendredi 4 décembre. L'affichage suit avec F97." },
-    { "ref": "D131", "type": "dette", "titre": "Portefeuille : la « performance totale depuis l'origine » oublie les lignes vendues", "etat": "PRÊT", "pr": null, "note": "L'accueil annonce +42,65 € depuis l'origine, mais ne compte que les lignes encore détenues : avec les pertes réalisées sur CrowdStrike, Novo Nordisk et Vox Royalty (−7,60 €), le vrai résultat tourne autour de +35,15 €." },
+    { "ref": "D131", "type": "dette", "titre": "Portefeuille : la « performance totale depuis l'origine » oublie les lignes vendues", "etat": "LIVRÉ", "pr": "#949", "note": "Toutes lignes comptées, ton portefeuille a gagné +37,76 € depuis l'origine, pas +42,67 € : les lignes vendues ont coûté 4,91 €. Le calcul retombe sur le compte à un centime près. L'affichage suit avec F98." },
+    { "ref": "D132", "type": "dette", "titre": "Portefeuille : le gain d'une ligne vendue change chaque jour avec le dollar", "etat": "PRÊT", "pr": null, "note": "Novo Nordisk, vendue en mars, s'affiche à −1,73 € alors qu'elle a rapporté +0,13 € au change du jour de l'achat et de la vente." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
+    { "ref": "F98", "type": "lot", "titre": "Front : la performance depuis l'origine compte aussi les lignes vendues", "etat": "PRÊT", "pr": null, "note": "L'accueil et la page Portefeuille afficheront +37,76 € au lieu de +42,67 €, avec la part des lignes détenues et celle des lignes vendues." },
     { "ref": "F90", "type": "lot", "titre": "Front : ne plus peindre en vert ou en rouge la variation du nombre d’institutions qui détiennent un titre", "etat": "LIVRÉ", "pr": "front#240", "note": "La variation garde la couleur du texte, avec sa flèche et son signe : TMDX, 14 institutions de moins en un trimestre, ne s’affiche plus en rouge." },
     { "ref": "F91", "type": "lot", "titre": "Front : une cotation de change écartée ne dit plus « datée d’un samedi » quand elle date du vendredi soir ou du dimanche", "etat": "LIVRÉ", "pr": "front#241", "note": "Ce dimanche, l’euro-dollar et l’euro-livre sont écartés sur un cours du vendredi soir, la livre-dollar sur un cours du dimanche matin, et l’écran dit pour les huit paires « datée d’un samedi »." },
     { "ref": "F92", "type": "lot", "titre": "Front : dire combien d'achats automatiques de dirigeants sont écartés", "etat": "LIVRÉ", "pr": "front#242", "note": "Sur TSMC, 48 achats faits par le plan des salariés sortent du tableau ; l'écran doit le dire." },
@@ -636,6 +638,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 11:45", "etape": "D131 : performance, lignes vendues comprises", "resultat": "+37,76 € depuis l'origine au lieu de +42,67 € : le calcul retombe sur le compte à un centime près. Les frais pèsent 37,0 % de ce résultat. PR #949.", "suite": "F98 (l'affichage) après déploiement, puis D132." },
     { "date": "2026-12-07 09:05", "etape": "D129 : prix manquants des semaines qui ne commencent pas le lundi", "resultat": "Ces semaines reprennent maintenant un prix manquant dans leurs propres séances : 204 semaines passées sur 204 retrouvées à l'identique. PR #942.", "suite": "D116 ce lundi soir, sinon compléter la file." },
     { "date": "2026-12-07 08:35", "etape": "D128 : semaines qui ne commencent pas le lundi", "resultat": "6 séries sur 140 concernées. La semaine en cours du Dow Jones était dite terminée deux jours trop tôt ; elle est maintenant signalée jusqu'à son dernier jour. PR #941.", "suite": "D116 ce lundi soir, sinon D129." },
     { "date": "2026-12-07 03:30", "etape": "D126 : indices d'Asie à 0 % à l'ouverture", "resultat": "Relevé pendant deux heures d'ouvertures : Singapour et Hong Kong affichaient 0 % pendant 2 et 18 minutes, en attendant leur premier cours. Ils montrent maintenant la vraie variation de leur dernière séance. PR #935.", "suite": "Compléter la file, et D116 lundi soir." },

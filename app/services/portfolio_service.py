@@ -60,6 +60,7 @@ from app.services.portfolio_engine import (
     SECURITY_TYPES,
     SplitMap,
     _as_date,
+    compute_all_lines_result,
     compute_fee_summary,
     compute_positions,
     parse_splits,
@@ -150,7 +151,10 @@ logger = logging.getLogger(__name__)
 # v14 : `dividends_status` gagne `pending_detachment` (D84), où `dividends_native`
 # et le total de la ligne valent `null` au lieu de 0.0. Changement de contrat,
 # bump documentaire comme les précédents.
-SUMMARY_SHAPE_VERSION = "v14"
+# v15 : bloc `totals.all_lines`, le résultat lignes vendues comprises (D131), et
+# `fees_pct_of_total_pnl` change de DÉNOMINATEUR : il divisait les frais de toutes
+# les lignes par le résultat des seules ouvertes. Changement de contrat.
+SUMMARY_SHAPE_VERSION = "v15"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -1754,6 +1758,8 @@ class PortfolioService:
                 }
             )
 
+        # Les lignes OUVERTES seulement. Le résultat depuis l'origine, lignes
+        # vendues comprises, est `all_lines` plus bas (D131).
         totals["total_pnl_eur"] = (
             totals["capital_pnl_eur"] + totals["dividends_eur"] + totals["fx_effect_eur"]
         )
@@ -1792,6 +1798,34 @@ class PortfolioService:
         # lignes de quatre se lit comme un portefeuille complet.
         totals["unpriced_lines"] = unpriced
 
+        # Une ligne non valorisée rend le résultat inconnu ; plus aucune ligne
+        # ouverte, et la valeur est bien 0,00 €.
+        totals["all_lines"] = {
+            **compute_all_lines_result(
+                transactions,
+                open_tickers={line["ticker"] for line in open_positions},
+                current_value_eur=(
+                    None if unpriced else (totals["current_value_eur"] or 0.0)
+                ),
+            ),
+            # Seuls les dividendes SAISIS comptent, comme dans le XIRR. Ceux qui
+            # sont détachés sans saisie manquent au total : leurs lignes sont
+            # nommées, le détail est dans `dividends_reconciliation`.
+            "lines_with_unrecorded_dividends": sorted(
+                ticker
+                for ticker, rec in reconciliations.items()
+                if rec["missing_count"] or rec["pending_count"]
+            ),
+            "note": (
+                "Ventes + dividendes saisis + valeur actuelle - achats, frais "
+                "compris, chaque mouvement au change enregistré le jour de son "
+                "opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : "
+                "ce dernier convertit au change du jour de la lecture. Le "
+                "pourcentage porte sur le cumul des achats, argent réinvesti "
+                "après une vente compris."
+            ),
+        }
+
         # Frais : l'agrégat se calcule sur les TRANSACTIONS, pas en sommant les
         # lignes. Les deux donnent le même total aujourd'hui, mais une ligne
         # dont le change est inconnu rendrait `fees_eur: None` et disparaîtrait
@@ -1812,9 +1846,14 @@ class PortfolioService:
         # Ce que la friction a mangé du résultat. `None` si le P&L est nul ou
         # négatif : « les frais valent -240 % du P&L » ne se lit pas, et un P&L
         # négatif se compare à son montant, pas à un ratio de signe indécis.
+        # Frais et résultat sur le MÊME périmètre, toutes les lignes : divisé
+        # par les seules ouvertes, il sortait à 32,8 % au lieu de 37,0 % (D131).
+        all_lines_pnl = totals["all_lines"]["pnl_eur"]
         totals["fees_pct_of_total_pnl"] = (
-            fees["fees_eur"] / totals["total_pnl_eur"]
-            if fees["fees_eur"] is not None and totals["total_pnl_eur"] > 0
+            fees["fees_eur"] / all_lines_pnl
+            if fees["fees_eur"] is not None
+            and all_lines_pnl is not None
+            and all_lines_pnl > 0
             else None
         )
 

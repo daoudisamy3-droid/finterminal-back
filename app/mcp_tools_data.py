@@ -185,6 +185,17 @@ def register(server: FastMCP) -> None:
         lesquelles ; `lines_without_isin` nomme celles qu'aucun ISIN ne permet
         de rapprocher). Mesuré : 5,12 lignes effectives, 4,67 titres effectifs.
 
+        PERFORMANCE DEPUIS L'ORIGINE : `totals.all_lines.pnl_eur`, lignes
+        vendues comprises, chaque mouvement au change de son jour.
+        `totals.total_pnl_eur` et `total_pnl_pct` ne comptent que les lignes
+        ENCORE OUVERTES : ne pas les présenter comme la performance totale, ni
+        leur ajouter `realized_pnl_eur` (converti au change du jour de la
+        lecture). Mesuré le 2026-12-07 : +37,76 € toutes lignes, +42,67 € pour
+        les ouvertes. `pnl_eur: null` a sa raison dans `unavailable_reason` ;
+        `lines_with_unrecorded_dividends` nomme les lignes dont un dividende
+        détaché n'est pas saisi, donc pas compté. `fees_pct_of_total_pnl`
+        divise les frais de toutes les lignes par ce même résultat.
+
         DIVIDENDES : dans `dividends_reconciliation`, un détachement `pending`
         n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)
         court encore. Cela NE DIT PAS que rien ne manque : l'oubli se lit dans

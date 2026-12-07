@@ -225,7 +225,7 @@ def compute_positions(
         # premier jour — c'est la méthode PMP et elle est juste — mais une fois
         # dedans ils sont indiscernables du prix payé. Mesuré sur les 26
         # transactions réelles : 11,99 € de frais pour 327,94 € achetés bruts,
-        # soit 3,66 %, et 37,2 % du P&L total. Le premier levier de performance
+        # soit 3,66 %, et 43,9 % du résultat. Le premier levier de performance
         # d'un DCA à 150-250 €/mois, invisible partout.
         #
         # Deux accumulateurs et pas un : le brut est le dénominateur du ratio,
@@ -587,3 +587,56 @@ def typed_portfolio_cash_flows(
                 amount = tx.get("net_cash_flow")
             flows.append((when, _num(amount) * fx, ttype))
     return flows, None, without_net_cash_flow
+
+
+def compute_all_lines_result(
+    transactions: list[dict[str, Any]],
+    *,
+    open_tickers: set[str],
+    current_value_eur: float | None,
+) -> dict[str, Any]:
+    """Résultat en euros de TOUT ce qui a été acheté, lignes vendues comprises.
+
+    Ventes + dividendes + valeur d'aujourd'hui - achats : les flux du XIRR, sans
+    leurs dates, chacun au change enregistré le jour de son opération.
+
+    Additionner `total_pnl_eur` et `realized_pnl_eur` ne donne PAS ce chiffre :
+    le second convertit au change du jour de la lecture. Mesuré le 2026-12-07,
+    cette somme manque le compte de 2,61 €, les flux de 0,01 €
+    (`docs/phase0/performance-toutes-lignes.md`).
+
+    `current_value_eur` : la valeur de TOUTES les lignes ouvertes, `0.0` s'il n'y
+    en a plus, `None` dès qu'une seule n'est pas valorisée.
+    """
+    flows_open = flows_closed = purchases = 0.0
+    count = 0
+    reason: str | None = None
+    for tx in transactions:
+        flows, reason, _ = typed_portfolio_cash_flows([tx])
+        if reason is not None:
+            break
+        for _, amount, kind in flows:
+            count += 1
+            if kind == "BUY":
+                purchases -= amount
+            if tx["ticker"] in open_tickers:
+                flows_open += amount
+            else:
+                flows_closed += amount
+
+    flows_known = reason is None and count > 0
+    if reason is None and count == 0:
+        reason = "no_cash_flow"
+    elif reason is None and current_value_eur is None:
+        reason = "no_valuation"
+    open_eur = flows_open + current_value_eur if reason is None else None
+    pnl = open_eur + flows_closed if open_eur is not None else None
+    return {
+        "pnl_eur": pnl,
+        "pnl_pct": pnl / purchases if pnl is not None and purchases > _EPS else None,
+        "pnl_pct_basis": "purchases_eur",
+        "purchases_eur": purchases if flows_known else None,
+        "open_lines_eur": open_eur,
+        "closed_lines_eur": flows_closed if flows_known else None,
+        "unavailable_reason": reason,
+    }

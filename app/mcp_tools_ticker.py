@@ -1646,7 +1646,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
            règle de SÉANCE sur `1day` — cf. LA BOUGIE DU JOUR, plus bas.
            En `1week` sur `max` (et `25y` sur `^NZ50`), la source ouvre parfois
            ses semaines hors du lundi (`^GSPC`, `^DJI`) : `partial_candles.bucket` dit
-           lequel, et la semaine court six jours après la date de la bougie.
+           lequel, et la semaine court six jours après la date de la bougie ;
+           un prix à 0 ou absent y est repris de CES séances (pas le férié).
            Mesures : docs/phase0/semaines-ancrage.md.
         2. **La PREMIÈRE bougie peut être tronquée par la fenêtre.** La source
            la date du lundi de son seau quoi qu'il arrive : la bougie

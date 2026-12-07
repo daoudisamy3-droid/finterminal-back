@@ -162,15 +162,19 @@ def test_nothing_is_added_without_a_later_session(sessions):
     assert add_missing_last_candle(rows, sessions, "1wk") == rows
 
 
-def test_a_week_not_anchored_on_monday_is_not_matched_to_sessions():
+def test_a_week_not_anchored_on_monday_is_matched_to_its_own_sessions():
     """`^GSPC` en `max` : semaines datées du DIMANCHE. Celle du 29/11 porte les
-    séances du 30/11 au 04/12 ; rien ne manque, et rien n'est repris de la semaine d'avant."""
+    séances du 30/11 au 04/12 ; rien ne manque, et rien n'est repris de la semaine d'avant.
+
+    D129 : son prix absent est repris de SA séance du 30/11 (D127 le rendait `null`,
+    faute de mesure ; D128-0 en a donné une, 205 / 205)."""
     sessions = [_session("2026-11-20"), _session("2026-11-24", Open=10.5), _session("2026-11-30")]
     rows = [_candle("2026-11-29", Open=11.0)]
     assert add_missing_last_candle(rows, sessions, "1wk") == rows
     assert correct_holiday_opens(rows, sessions, "1wk") == rows
     [row] = correct_missing_prices([_candle("2026-11-29", Low=0.0)], sessions, "1wk")
-    assert row["corrected_fields"] == {"Low": "unavailable"}
+    assert row["Low"] == 9.0
+    assert row["corrected_fields"] == {"Low": "daily_sessions"}
 
 
 def test_the_tool_says_it():

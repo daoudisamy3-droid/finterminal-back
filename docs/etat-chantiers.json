@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T21:30:00Z",
-      "reveil_precedent": "F104 : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée",
-      "reveil_prochain": "D142, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
+      "mis_a_jour": "2026-12-07T22:00:00Z",
+      "reveil_precedent": "D142 : plus de taux faux face à l'indice quand une ligne n'est pas chiffrée",
+      "reveil_prochain": "D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 446 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 472 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -622,7 +622,7 @@
     { "ref": "D139", "type": "dette", "titre": "Dividendes : une liste vide lue pendant une panne est gardée 7 jours", "etat": "LIVRÉ", "pr": "#965", "note": "Après une coupure, ou autour d'une division d'actions, FinTerminal pouvait affirmer pendant une semaine qu'un titre n'avait rien versé : Ready Capital ce lundi, 0 dividende au lieu de 57. La liste est maintenant entière, ou dite inconnue." },
     { "ref": "D140", "type": "dette", "titre": "Divisions d'actions : une liste lue juste avant une division reste gardée jusqu'à 24 h", "etat": "PRÊT", "pr": null, "note": "Le jour où un de tes titres divise ses actions, sa valeur pourrait être fausse quelques heures. À mesurer un jour de division, mardi ou vendredi." },
     { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "LIVRÉ", "pr": "#966", "note": "Quand le cours d'un de tes titres manque, FinTerminal ne sert plus un pourcentage de performance faux (13,33 % au lieu de 20 % sur un exemple) : il le dit inconnu, et pourquoi." },
-    { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "PRÊT", "pr": null, "note": "Sur un portefeuille d'exemple, une ligne sans cours donne −98,80 % par an face à l'indice. L'écran refuse déjà ce chiffre, le serveur le calcule encore." },
+    { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "LIVRÉ", "pr": "#968", "note": "Quand le cours d'un de tes titres manque, la comparaison avec l'indice dit que ton rendement est inconnu au lieu d'afficher −98,80 % par an. Tout vendu, le rendement reste affiché." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
@@ -654,6 +654,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 22:00", "etape": "D142 : le taux face à l'indice quand une ligne n'est pas chiffrée", "resultat": "Une ligne ouverte sans cours rend le taux du portefeuille et l'écart inconnus au lieu de −98,80 % ; tout vendu, le taux reste servi. PR #968.", "suite": "D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 20:45", "etape": "D139 : dividendes lus pendant une panne", "resultat": "Une liste de dividendes non lue n'est plus prise pour « rien versé ». Sur 272 titres, aucune des deux listes de la source ne suffit seule : les deux sont lues et réunies. PR #965.", "suite": "D142 ou F104, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 20:20", "etape": "F103 : la ligne non chiffrée expliquée à l'écran", "resultat": "Le Portefeuille et l'accueil nomment la ligne qui manque au total et disent pourquoi. Deux défauts voisins trouvés et ajoutés à la file, D142 et F104. PR front#253.", "suite": "D139 (dividendes lus pendant une panne), D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 18:20", "etape": "D137 : divisions d'actions lues pendant une panne", "resultat": "Une coupure faisait passer une ligne fictive de Nvidia de +169 % à −73 % pendant 24 h. La liste des divisions est maintenant lue en entier, ou la ligne est dite non valorisée. PR #962.", "suite": "F103 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },

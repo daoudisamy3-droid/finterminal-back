@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 06:25 UTC — pilote local (Sonnet) : file complétée, D127 (`#938`)
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:20, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.
+- **Choix** : dernière livrée F94 (front) → ligne back ; D116, seule `PRÊT`, hors fenêtre (06:11 UTC). Donc compléter la file.
+- **Vérifié au MCP à 06:11** : D126 (Nikkei −0,53 %, Hang Seng +0,07 %, `previous_close`) et D120 en séance (`previous_close` sur les 9). `^AXJO` sert −0,22 % daté du 07/12 : la cotation figée de 04:27 est passée.
+- **Trouvé** : `ticker_ohlcv("6525.T", "3mo", "1week")` sert la semaine du 07/12 sans aucun prix (volume 9 019 400), la séance du lundi existe en `1day`. `zero_price_fields` ne voit que le 0 → **D127** `PRÊT`, `#938`.
+- **Non tranché** : `AIXA.DE` mai 2026 en `1month` sert encore 46,98 sans marque (D124, cache d'un jour) ; `^N225` `1week` sans semaine en cours.
+- **Suite** : D116 ce lundi à partir de 22:00 UTC ; sinon D127 (Phase 0).
+
 ## 2026-12-07 06:10 UTC — pilote local (Sonnet) : F94 livrée dans la file (`#937`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou (posé à 06:09, retiré) ; aucune PR back ouverte, aucun ticket. `front#244` fusionnée à 06:04 UTC ; `front#206` et `front#208` (F5) inchangées.

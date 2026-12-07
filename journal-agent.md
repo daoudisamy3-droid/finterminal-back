@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 13:40 UTC — pilote local (Sonnet) : file complétée, D133 en PR (`#953`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. Seule ligne `PRÊT` : D116, hors fenêtre (22:00-24:00 UTC). Dernière livrée F99 (front) → ligne back à ajouter.
+- **Relu au MCP** : `portfolio_summary` `v16` (D132 tenu : réalisé −4,99 €) ; `health` : `presented_statements` toujours en attente de D114 (périmé le 10/12).
+- **Relevé** : `high_52w` de la watchlist et des marchés = extrêmes des CLÔTURES, `yearHigh` de la fiche synthèse = extrêmes EN SÉANCE (Yahoo), même libellé : MPWR 1 689,89 / 1 714,09, ARDX 7,99 / 8,40, `^KS11` 9 114,55 / 9 385,59.
+- **Fait** : `#953`, D133 en `PRÊT`, dettes ouvertes 9 → 10, `--check` d'accord.
+- **Suite** : D133 (Phase 0 d'abord) ; D116 ce lundi entre 22:00 et 24:00 UTC.
+
 ## 2026-12-07 13:25 UTC — pilote local (Sonnet) : F99 livrée, PR de file `#952`
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket. `front#249` (F99) fusionnée à 13:13 UTC ; `front#206` et `#208` (F5) toujours ouvertes.

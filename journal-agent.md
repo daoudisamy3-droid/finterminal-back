@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 20:08 UTC — pilote local (Opus) : F103 en PR (`front#253`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D138 (back) → ligne front : F103.
+- **Relu au MCP** : D137 en ligne (`portfolio_summary` `v17`, six lignes valorisées, `CRWD` ajustée) ; D138 en ligne (`ticker_quality("TMDX")` : `issuer.status: loaded`, Altman Z 5,36).
+- **Fait** : la raison d'une ligne non valorisée sur la ligne, à l'accueil et sous le total, qui nomme les lignes qu'il ne compte pas ; la carte de l'accueil n'affiche plus « 0,00 € » en vert. 21 tests (18 rouges avant le code), 30 vérifications.
+- **Trouvé, À INSCRIRE À LA FILE (D142, back)** : une ligne non valorisée et une autre vendue, `/benchmark` sert `portfolio.xirr` −98,80 % et −111,40 points d'écart, calculés sur les seuls flux (`compare_to_benchmark`, `portfolio_value_eur` `None`) ; sans vente, `no_sign_change` au lieu de `no_valuation`. Attention : tout vendu, `final_value_eur` est `null` aussi et le taux est bon. L'écran refuse ce taux, le serveur et le MCP non. Fixture : `ligne_non_valorisee_2026_12_07.json` du front.
+- **Trouvé aussi (front)** : Marchés › Devises, « Impact sur votre portefeuille » compte 0 pour une ligne non valorisée, sans le dire.
+- **Panne GitHub Actions** de 19:32 à 19:56 UTC : CI en `startup_failure`, 0 check-run, non relançable (403) ; un commit vide l'a relancée. Une PR sans check-run s'affiche `clean` : ce n'est pas une CI verte.
+- **Limite** : `CLAUDE.md` du front (138 000 jetons) ne tient plus dans une session ; lus le socle, les conventions et F96 à F102, pas le reste.
+- **Suite** : après fusion de `front#253`, PR back de file (F103 `LIVRÉ`, D142 ajoutée). D116 ce soir 22:00-24:00 UTC ; D135 et D140 le 08/12 avant 14:30 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 19:10 UTC — pilote local (Sonnet) : D138 en PR (`#963`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D137 (back) → F103, mais `portfolio_summary` sert encore `v16` à 18:32 UTC : D137 pas en ligne, F103 non prise. Repli sur D138.

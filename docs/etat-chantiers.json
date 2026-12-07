@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T15:45:00Z",
+      "mis_a_jour": "2026-12-07T14:55:00Z",
       "reveil_precedent": "D134 : un historique effacé par une division d'actions est signalé, avec sa raison",
       "reveil_prochain": "F101 (l'affichage) après déploiement ; D116 ce lundi entre 22:00 et 24:00 UTC ; D135 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -644,7 +644,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-07 15:45", "etape": "D134 : historique effacé par une division d'actions", "resultat": "Sur 208 titres lus, le trou dure deux séances, la veille et le jour. Il est reconnu 14 fois sur 14, sans erreur sur 174 titres normaux, et sa raison est donnée. PR #957.", "suite": "F101 (l'affichage), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
+    { "date": "2026-12-07 14:55", "etape": "D134 : historique effacé par une division d'actions", "resultat": "Sur 208 titres lus, le trou dure deux séances, la veille et le jour. Il est reconnu 14 fois sur 14, sans erreur sur 174 titres normaux, et sa raison est donnée. PR #957.", "suite": "F101 (l'affichage), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 14:25", "etape": "F100 : le plus haut et le plus bas sur un an à l'écran", "resultat": "La liste de suivi, les fiches et les marchés disent si ce sont des clôtures ou des cours de séance : 7,99 $ et 8,40 $ pour Ardelyx. PR front#250.", "suite": "Compléter la file, D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 14:00", "etape": "D133 : le plus haut et le plus bas sur un an", "resultat": "Deux définitions portaient le même nom, avec 2,3 % d'écart médian sur tes 11 titres. Chaque donnée dit maintenant la sienne. PR #954.", "suite": "F100 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC." },
     { "date": "2026-12-07 13:25", "etape": "F99 : le gain des ventes à l'écran", "resultat": "Portefeuille › Synthèse et Fiscalité disent que le gain d'une vente est au change de chaque opération : NVO +0,13 € en Synthèse, −0,64 € pour la déclaration. PR front#249.", "suite": "Compléter la file (plus aucune ligne PRÊT), D116 ce lundi entre 22:00 et 24:00 UTC." },

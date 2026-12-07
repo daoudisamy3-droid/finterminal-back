@@ -1,0 +1,42 @@
+{
+ "read_at": "2026-12-07T11:05:00Z",
+ "served_open_lines_only": 42.673054088003724,
+ "a_sum_of_served_fields": 35.165502309777104,
+ "b_flows": 37.762883255497286,
+ "b_closed_lines": -4.905830590251914,
+ "closed_lines": {
+  "CRWD": {
+   "served_at_reading_rate": 0.9018876453306323,
+   "flows_at_operation_rate": 0.9554926714891216,
+   "dividends_at_operation_rate": 0.0
+  },
+  "NVO": {
+   "served_at_reading_rate": -1.7267798327683415,
+   "flows_at_operation_rate": 0.129241960324876,
+   "dividends_at_operation_rate": 0.0
+  },
+  "VOXR": {
+   "served_at_reading_rate": -6.7746795889429885,
+   "flows_at_operation_rate": -6.078095219629482,
+   "dividends_at_operation_rate": 0.08752999756357022
+  }
+ },
+ "c1_account_result": 37.772771125509394,
+ "c1_gap_a": -2.60726881573229,
+ "c1_gap_b": -0.009887870012107669,
+ "c1_a_passes": false,
+ "c1_b_passes": true,
+ "account_at_spot_cash": 36.37510496034031,
+ "cash_fx_drift": -1.3976661651690847,
+ "c2_a_sold_part_moves_if_dollar_gains_5pct": -0.3799785888190349,
+ "c2_b_sold_part_moves_if_dollar_gains_5pct": 0.0,
+ "c3_never_sold_cost_from_flows": 279.3774274080032,
+ "c3_never_sold_invested_served": 279.3774272117639,
+ "c3_passes": true,
+ "pct_on_purchases": 0.08795251654158483,
+ "pct_on_net_deposits": 0.09105294720386638,
+ "purchases_eur": 429.35534695749857,
+ "net_deposits_eur": 414.7354304847121,
+ "fees_pct_served": 0.3277436596400009,
+ "fees_pct_same_scope": 0.37035897974718524
+}

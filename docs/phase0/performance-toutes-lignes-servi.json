@@ -1,0 +1,37 @@
+{
+ "read_at": "2026-12-07T11:05:00Z",
+ "source": "MCP FinTerminal : portfolio_summary (shape v14, champs recopiés) ; portfolio_transactions relu dans la même minute, dernière opération du 2026-09-09 comme dans le gel 22-0",
+ "fx_rate_eurusd": 1.0867203,
+ "fx_as_of": "2026-12-07T10:55:10+00:00",
+ "open_positions": [
+  {"ticker": "RIO", "invested_eur": 43.86474262693126, "current_value_eur": 40.01127113287568, "total_pnl_eur": -3.285587418569078},
+  {"ticker": "AIXA", "invested_eur": 34.489999221299996, "current_value_eur": 28.3485160381, "total_pnl_eur": -6.031483183199994},
+  {"ticker": "EOG", "invested_eur": 42.56796689206936, "current_value_eur": 52.284334308101165, "total_pnl_eur": 9.988911418358079},
+  {"ticker": "TMDX", "invested_eur": 65.01666306396415, "current_value_eur": 90.29991831660824, "total_pnl_eur": 25.28325525264409},
+  {"ticker": "AIXA.DE", "invested_eur": 36.6, "current_value_eur": 28.31, "total_pnl_eur": -8.290000000000003},
+  {"ticker": "TTAN", "invested_eur": 56.83805540749921, "current_value_eur": 81.84601342626983, "total_pnl_eur": 25.007958018770623}
+ ],
+ "closed_positions": [
+  {"ticker": "CRWD", "realized_pnl_native": 0.9800996124999983, "realized_pnl_eur": 0.9018876453306323, "dividends_native": 0},
+  {"ticker": "NVO", "realized_pnl_native": -1.876526697899962, "realized_pnl_eur": -1.7267798327683415, "dividends_native": 0},
+  {"ticker": "VOXR", "realized_pnl_native": -7.362181835300001, "realized_pnl_eur": -6.7746795889429885, "dividends_native": 0.1}
+ ],
+ "totals": {
+  "invested_eur": 279.3774272117639,
+  "current_value_eur": 321.1000532219549,
+  "total_pnl_eur": 42.673054088003724,
+  "total_pnl_pct": 0.15274338558375436,
+  "realized_pnl_eur": -7.599571776380698,
+  "fees_eur": 13.98582291481804,
+  "fees_pct_of_total_pnl": 0.3277436596400009,
+  "cash_eur": 130.01048222309745,
+  "cash_diagnostics": {
+   "computed_eur": 131.40814838826654,
+   "deposits_eur": 684.9733195586434,
+   "withdrawals_eur": 270.23788907393134,
+   "purchases_eur": 429.35534666312077,
+   "sales_eur": 144.99444653731416,
+   "dividends_eur": 1.0336180293610595
+  }
+ }
+}

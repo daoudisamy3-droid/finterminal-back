@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 17:50 UTC — pilote local (Opus) : F102 livrée, file à jour (`#961`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. `front#252` (F102) fusionnée à 17:39 UTC.
+- **Relu** au MCP à 17:46 UTC : `SITM` en `price_history_truncated` aux bandes ; `SMTC` comparée à 9 pairs sur 10, `SITM` dans `peers_not_comparable`. Écran en ligne non rouvert ici.
+- **Fait** : `#961`, F102 `LIVRÉ` `front#252` dans la file et l'état ; lots livrés 443 → 444, `--check` d'accord. Aucun code.
+- **Suite** : D137 (Phase 0 d'abord), puis D138 ; D116 ce soir entre 22:00 et 24:00 UTC ; D135 le 08/12 avant 14:30 UTC. Relire `SITM` et `RC` au MCP le 08/12. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 17:39 UTC — pilote local (Opus) : F102 en PR (`front#252`), CI verte
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D136 (back) → ligne front : F102.

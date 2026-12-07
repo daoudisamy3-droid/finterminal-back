@@ -47,6 +47,23 @@ N5 échoue : `null` nommé partout. N1 échoue : la règle reste la même, et le
 dit que le défaut est rare. N3 échoue sur les seaux à dividende : `null` nommé
 dans ces seaux. Une division dans le seau, ou une séance sans prix : `null` nommé.
 
+Ajouté APRÈS la lecture du passage 1 et AVANT celle du passage 2. Le passage 1 montre
+une seconde forme : sur `^N225`, `^HSI` et `^AXJO`, à volume nul, yfinance prend la
+première ligne pour une ligne vide (`keepna=False`) et la bougie en cours DISPARAÎT. Le
+passage 2 lit en plus `EXTRA` : indices d'Asie, devises, matières premières, crypto.
+« Disparue » : la dernière séance tombe dans un seau postérieur à la dernière bougie. Par
+famille (titres et indices, `=X`, `=F`, `-USD`), au passage 2 seul, les trois indices
+ci-dessus exclus :
+
+- N6 (la cause) : sur au moins 95 % des bougies disparues, Yahoo avait envoyé deux
+  lignes de ce seau au même horodatage, la seconde à quatre prix.
+- N7 (la reprise est juste) : N4 sur ces bougies, à 95 %.
+
+Passent : la bougie est ajoutée, reprise des séances, ses quatre prix nommés
+`daily_sessions`. Une famille qui échoue, ou sans cas, n'a pas prouvé la règle : elle est
+laissée telle quelle si elle échoue, et dite non mesurée si elle n'a pas de cas. N2 à
+N5 se jugent aussi par famille, et une famille où N4 échoue sort `null` nommé.
+
 Informatif : séances quotidiennes sans prix.
 
 Sortie 3, rien d'écrit, si plus de 5 % des titres ne se lisent pas en deux essais.
@@ -68,11 +85,22 @@ from scripts.measure_bougies_feries_dividende import _g
 
 OUT = {"1": "docs/phase0/bougies-sans-prix-1.json", "2": "docs/phase0/bougies-sans-prix-2.json"}
 KNOWN = "6525.T"
+SEEN_GONE = ("^N225", "^HSI", "^AXJO")
+EXTRA = (
+    "^TWII", "^BSESN", "^NSEI", "^STI", "^JKSE", "^KLSE", "000001.SS", "399001.SZ", "^NZ50",
+    "^AORD", "^KQ11", "EURUSD=X", "GBPUSD=X", "USDJPY=X", "AUDUSD=X", "USDCAD=X", "USDCHF=X",
+    "EURGBP=X", "EURJPY=X", "GC=F", "SI=F", "CL=F", "BZ=F", "NG=F", "HG=F", "ZW=F", "ZC=F",
+    "BTC-USD", "ETH-USD", "SOL-USD",
+)
 CLOSE_GAP, LIVE_GAP = 1e-4, 5e-3
 
 
-def _symbols() -> list[str]:
-    out: dict = {}
+def family(symbol: str) -> str:
+    return next((f for f in ("=X", "=F", "-USD") if symbol.endswith(f)), "titres")
+
+
+def _symbols(run: str) -> list[str]:
+    out: dict = dict.fromkeys(EXTRA if run == "2" else ())
     for path in (PANEL_A, PANELS_D124["D"]):
         with open(path, encoding="utf-8") as fh:
             out.update(dict.fromkeys(json.load(fh)["symbols"]))
@@ -125,7 +153,7 @@ def fetch(run: str) -> int:
     from curl_cffi import requests as curl_requests
 
     session = curl_requests.Session(impersonate="chrome124")
-    symbols = _symbols()
+    symbols = _symbols(run)
     out: dict = {
         "measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "unreadable": [], "symbols": {},
@@ -205,6 +233,37 @@ def analyse(frozen: dict, run: str) -> tuple[list[dict], list[dict], list]:
     return missing, healthy, daily_missing
 
 
+def _live(m: dict) -> bool:
+    """La reprise contre la ligne que yfinance écarte (N4, N7)."""
+    return bool(m["rebuilt"] and m["dropped"]) and _near(
+        m["rebuilt"][0], m["dropped"][1], CLOSE_GAP
+    ) and all(_near(a, b, LIVE_GAP) for a, b in zip(m["rebuilt"][1:], m["dropped"][2:5]))
+
+
+def gone(frozen: dict) -> list[dict]:
+    from app.services.ohlcv_intervals import bucket_start
+
+    out = []
+    for symbol, rec in frozen["symbols"].items():
+        for interval in ("1wk", "1mo"):
+            def start(line: list) -> date:
+                return bucket_start(date.fromisoformat(line[0][:10]), interval)
+
+            last = start(rec["1d"][-1])
+            if last <= start(rec[interval][-1]):
+                continue
+            received = rec[f"{interval}_received"]
+            dropped = received[-1] if received else None
+            out.append({
+                "symbol": symbol, "interval": interval, "read_at": rec["read_at"],
+                "received": received, "dropped": dropped,
+                "rebuilt": rebuilt([d for d in rec["1d"] if start(d) == last]),
+                "cause": len(received) == 2 and received[0][0] == dropped[0]
+                and start(dropped) == last and None not in dropped[1:5],
+            })
+    return out
+
+
 def verdict(missing: list[dict], healthy: list[dict]) -> dict:
     judged = [m for m in missing if m["symbol"] != KNOWN]
     healthy = [h for h in healthy if h["symbol"] != KNOWN]
@@ -212,11 +271,7 @@ def verdict(missing: list[dict], healthy: list[dict]) -> dict:
     zones = {m["row"][0][19:] for m in judged}
     cause = sum(m["cause"] for m in judged)
     usable = [m for m in judged if m["rebuilt"] and m["dropped"]]
-    right = sum(
-        _near(m["rebuilt"][0], m["dropped"][1], CLOSE_GAP)
-        and all(_near(a, b, LIVE_GAP) for a, b in zip(m["rebuilt"][1:], m["dropped"][2:5]))
-        for m in usable
-    )
+    right = sum(_live(m) for m in judged)
     coherent = sum(_coherent(m["rebuilt"]) for m in usable)
     n3 = {}
     for dividend in (False, True):
@@ -243,7 +298,7 @@ def main() -> int:
         code = fetch(run)
         if code:
             return code
-    missing, healthy = [], []
+    missing, healthy, cases = [], [], []
     for run, path in OUT.items():
         if not os.path.exists(path):
             continue
@@ -252,6 +307,10 @@ def main() -> int:
         m, h, daily = analyse(frozen, run)
         missing += m
         healthy += h
+        for g in gone(frozen):
+            sys.stdout.write(f"  disparue {run} juste={_live(g)} " + json.dumps(g) + "\n")
+        if run == "2":
+            cases = [g for g in gone(frozen) if g["symbol"] not in SEEN_GONE]
         sys.stdout.write(
             f"passage {run}, {frozen['measured_at']}, {len(frozen['symbols'])} titres, "
             f"illisibles {frozen['unreadable']}, {len(m)} bougies sans prix, "
@@ -264,7 +323,13 @@ def main() -> int:
             _near(a, b, CLOSE_GAP) for a, b in zip(h["rebuilt"], h["row"][1:5])
         ):
             sys.stdout.write("  ecart " + json.dumps(h) + "\n")
-    sys.stdout.write(json.dumps(verdict(missing, healthy)) + "\n")
+    for name in ("titres", "=X", "=F", "-USD"):
+        rows = [[r for r in group if family(r["symbol"]) == name] for group in (missing, healthy)]
+        lost = [g for g in cases if family(g["symbol"]) == name]
+        result = verdict(*rows)
+        for key, ok in (("n6", sum(g["cause"] for g in lost)), ("n7", sum(map(_live, lost)))):
+            result[key] = [ok, len(lost), bool(lost) and ok / len(lost) >= 0.95]
+        sys.stdout.write(f"{name} " + json.dumps(result) + "\n")
     return 0
 
 

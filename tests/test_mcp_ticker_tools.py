@@ -334,7 +334,9 @@ def test_the_raising_families_announce_their_errors(tools: dict, name: str):
 
     assert "404" in text and "503" in text, name
     # Mesuré sur `ZZZZQQ` : `source: "yfinance"` et un contenu vide en 200.
-    assert "peut aussi répondre vide" in text, name
+    # `dividends_splits` n'en est plus depuis D137 et D139 : un symbole inconnu y
+    # sort en 404, une panne en 503, et le vide y est une réponse.
+    assert ("peut aussi répondre vide" in text) is (name != "ticker_dividends_splits"), name
 
 
 def test_holders_says_it_never_raises_and_names_a_source_anyway(tools: dict):

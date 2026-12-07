@@ -217,19 +217,6 @@ def _df_to_dict(df: Any) -> dict[str, Any]:
         return {}
 
 
-def _series_to_dict(series: Any) -> dict[str, Any]:
-    """Series pandas → dict avec dates stringifiées."""
-    if series is None:
-        return {}
-    try:
-        if hasattr(series, "empty") and series.empty:
-            return {}
-        return _stringify_keys(series.to_dict())
-    except Exception as e:
-        logger.debug("Series to_dict error : %s", e)
-        return {}
-
-
 def _native(value: Any) -> Any:
     """Scalaire numpy -> scalaire Python ; `NaN` -> `None`.
 
@@ -1005,11 +992,69 @@ class YFinanceService:
             raise TickerNotFoundError()
         return payload
 
-    async def get_dividends(self, symbol: str) -> dict[str, Any]:
-        def _fetch() -> dict[str, Any]:
-            return _series_to_dict(yf.Ticker(symbol, session=self.session).dividends)
+    def _chart_events(
+        self, symbol: str, interval: str, request: str, kind: str
+    ) -> list[tuple[str, dict[str, Any]]]:
+        """Événements passés de la réponse brute, `(minuit du jour à la place, événement)`.
 
-        return await self._get_or_fetch(symbol, "dividends", "fundamentals", _fetch)
+        Lève sur une panne, un refus, ou une réponse sans bougie : une liste vide
+        veut dire « aucun événement », jamais « pas lu ». Un événement dont
+        l'instant n'est pas passé est écarté.
+        """
+        now = datetime.now(timezone.utc)
+        end = int(now.timestamp())
+        response = self.session.get(
+            CHART_URL.format(quote(symbol, safe="^=")),
+            params={
+                "period1": end - CHART_MAX_SECONDS,
+                "period2": end,
+                "interval": interval,
+                "events": request,
+            },
+            timeout=20,
+        )
+        response.raise_for_status()
+        result = ((response.json().get("chart") or {}).get("result") or [{}])[0]
+        if not result.get("timestamp"):
+            raise SourceUnavailableError("yfinance", f"{kind} de {symbol} : réponse sans bougie")
+        zone = ZoneInfo(result["meta"]["exchangeTimezoneName"])
+        events = ((result.get("events") or {}).get(kind) or {}).values()
+        out: list[tuple[str, dict[str, Any]]] = []
+        for event in sorted(events, key=lambda e: e["date"]):
+            # Pas `fromtimestamp` : il lève sous Windows avant 1970.
+            effective = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=event["date"])
+            if effective > now:
+                continue
+            day = datetime.combine(effective.astimezone(zone).date(), time(), zone)
+            out.append((str(day), event))
+        return out
+
+    async def get_dividends(self, symbol: str) -> dict[str, Any]:
+        """Détachements passés, `{date stringifiée: montant par action}`.
+
+        **`{}` veut dire « aucun dividende », jamais « pas lu »** (D139).
+        `Ticker.dividends` rendait `{}` réseau coupé, gardé 7 jours, et la ligne
+        sortait `none_detached`, 0.0. Deux séries, parce qu'aucune ne suffit
+        (`docs/phase0/calendrier-dividendes.md`) : le mensuel ne garde qu'un
+        détachement par mois (`MAIN` : 224 sur 257), le quotidien est amputé la
+        veille et le jour d'une division (`RC` : 1 sur 57). Leur union égale le
+        quotidien sur 258 titres entiers sur 258. L'une non lue, l'autre ne vaut
+        pas un calendrier : on lève.
+
+        TTL `splits` et non `fundamentals` : le montant est rétro-ajusté des
+        divisions et se multiplie par une quantité remise à l'échelle par leur
+        plan, il ne doit pas lui survivre six jours.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            daily, monthly = (
+                {day: e["amount"] for day, e in self._chart_events(symbol, step, "div", "dividends")}
+                for step in ("1d", "1mo")
+            )
+            return dict(sorted({**monthly, **daily}.items()))
+
+        # `v2` : les calendriers vides ou partiels écrits sous `dividends` ne sont plus lus.
+        return await self._get_or_fetch(symbol, "dividends_v2", "splits", _fetch)
 
     async def get_calendar(self, symbol: str) -> dict[str, Any]:
         """`Ticker.calendar` : dates ex-dividende, de paiement, de résultats.
@@ -1295,33 +1340,10 @@ class YFinanceService:
         """
 
         def _fetch() -> dict[str, Any]:
-            now = datetime.now(timezone.utc)
-            end = int(now.timestamp())
-            response = self.session.get(
-                CHART_URL.format(quote(symbol, safe="^=")),
-                params={
-                    "period1": end - CHART_MAX_SECONDS,
-                    "period2": end,
-                    "interval": "1mo",
-                    "events": "splits",
-                },
-                timeout=20,
-            )
-            response.raise_for_status()
-            result = ((response.json().get("chart") or {}).get("result") or [{}])[0]
-            if not result.get("timestamp"):
-                raise SourceUnavailableError("yfinance", f"plan de divisions de {symbol} sans bougie")
-            zone = ZoneInfo(result["meta"]["exchangeTimezoneName"])
-            events = ((result.get("events") or {}).get("splits") or {}).values()
-            plan: dict[str, Any] = {}
-            for event in sorted(events, key=lambda e: e["date"]):
-                # Pas `fromtimestamp` : il lève sous Windows avant 1970.
-                effective = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=event["date"])
-                if effective > now:
-                    continue
-                day = datetime.combine(effective.astimezone(zone).date(), time(), zone)
-                plan[str(day)] = event["numerator"] / event["denominator"]
-            return plan
+            return {
+                day: event["numerator"] / event["denominator"]
+                for day, event in self._chart_events(symbol, "1mo", "splits", "splits")
+            }
 
         # `v2` : les plans vides ou partiels écrits sous `splits` ne sont plus lus.
         return await self._get_or_fetch(symbol, "splits_v2", "splits", _fetch)

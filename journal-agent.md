@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 05:00 UTC — pilote local (Sonnet) : F94 en PR front
+
+- **Entrée** : pas de `PAUSE`, pas de verrou (posé à 04:55, retiré) ; aucune PR back ouverte, aucun ticket. `front#206` et `front#208` (F5) inchangées.
+- **Choix** : dernière livrée D126 (back) → F94. Fenêtre ouverte : au MCP à 04:48 UTC, `^AXJO` en `yahoo_change_percent` (0 %).
+- **Fixture** (vraies routes, 04:50) : 31 lignes sur 32 en `previous_close`, USD/CAD seule en `yahoo_change_percent` ; `previous_daily_row` non vue, testée sur ligne dérivée.
+- **À regarder** : en production, `^AXJO` servi lundi 04:27 UTC au cours exact de vendredi (9 161,9, 0 %) en pleine séance de Sydney — cotation figée de Yahoo ou défaut du back, non tranché.
+- **`front#244`** : build 0, 114 `check:*` sur 115 à 0, smoke 0. `check:unit` 1 sur le poste : 26 délais dépassés (poste chargé) et `signeVariation` (F58, RIO), rouge aussi sur `origin/main` et en CI. Cause : les périodes comptées depuis l'heure courante, la fixture du 01/12 n'a plus qu'une ligne dans la semaine. Test corrigé (seul `Date` figé à la lecture), CI verte, `clean`, au pilote.
+- **Pilote** : un balayage lancé en arrière-plan est tué sans ligne de fin (vu trois fois) ; passer par tranches au premier plan, la suite Vitest seule en arrière-plan avec un délai d'une heure.
+- **Suite** : après fusion de la PR front, PR back qui passe F94 à `LIVRÉ` ; D116 ce lundi dès 22:00 UTC.
+
 ## 2026-12-07 03:40 UTC — pilote local (Sonnet) : file complétée, F94 (`#936`)
 
 - **Entrée** : pas de `PAUSE`, pas de verrou ; posé à 03:35, retiré. `#935` déjà fusionnée. Aucun ticket. Front : `front#206` et `front#208` (F5, brouillon, attend Daoudi) inchangées.

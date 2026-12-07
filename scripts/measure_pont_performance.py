@@ -85,7 +85,7 @@ async def freeze() -> int:
     fx = FXService(cache=cache, ecb=ecb)
     service = PortfolioService(cache=cache, fx=fx, yfinance=yf)
     splits, fx_yf, ecb_rates, *series = await asyncio.gather(
-        load_split_map(yf, tickers),
+        load_split_map(yf, tickers, set()),
         fx.get_eurusd_daily_series(period),
         ecb.get_eurusd_reference_rates(first - timedelta(days=14), cutoff),
         *(service._load_close_series(t, period) for t in tickers),

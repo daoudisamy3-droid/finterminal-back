@@ -9,8 +9,10 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Callable
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import yfinance as yf
 from curl_cffi import requests as curl_requests
@@ -74,6 +76,12 @@ EARNINGS_DATES_LIMIT = 40
 NEWS_SEARCH_URL = "https://query2.finance.yahoo.com/v1/finance/search"
 NEWS_SEARCH_COUNT = 50
 NEWS_SEARCH_FIELDS = ("uuid", "providerPublishTime", "publisher", "title", "type", "relatedTickers", "link")
+
+# La réponse brute des graphiques de Yahoo, que yfinance lit aussi. Elle seule
+# porte l'instant d'une division en mensuel (D137). La profondeur est celle de
+# `period="max"` chez yfinance.
+CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{}"
+CHART_MAX_SECONDS = 3122064000
 
 _HISTORY_TTL_KEY: dict[str, str] = {
     interval: _INTRADAY_TTL_KEY for interval in INTRADAY_BUCKET_MINUTES
@@ -1272,15 +1280,51 @@ class YFinanceService:
         TTL `splits` (24 h) et non `fundamentals` (7 j) : `/portfolio/summary`
         et `/portfolio/risk` s'en servent pour remettre les quantités saisies
         dans la base du prix rétro-ajusté, et un plan périmé laisse la ligne
-        valorisée à `1/ratio`. La clé de cache ne change pas — les entrées déjà
-        écrites gardent leur TTL de 7 jours jusqu'à expiration, puis se rangent
-        sur 24 h.
+        valorisée à `1/ratio`.
+
+        **`{}` veut dire « aucune division », jamais « pas lu »** (D137).
+        `Ticker.splits` rendait `{}` réseau coupé, gardé 24 h, et un plan partiel
+        la veille et le jour d'une division, où le quotidien est amputé. Le
+        mensuel brut y est entier (14 titres sur 14) et lève sur une panne ; une
+        réponse sans bougie n'est pas un plan non plus. Mesuré égal sur 206
+        titres entiers sur 212, les six écarts expliqués
+        (`docs/phase0/plan-divisions.md`) : il perd deux divisions anciennes
+        (`KO` 1965, `TM` 1980), et rend le vrai jour là où yfinance glissait à la
+        séance voisine. Une division dont l'instant n'est pas passé est écartée :
+        le cours n'est pas encore divisé.
         """
 
         def _fetch() -> dict[str, Any]:
-            return _series_to_dict(yf.Ticker(symbol, session=self.session).splits)
+            now = datetime.now(timezone.utc)
+            end = int(now.timestamp())
+            response = self.session.get(
+                CHART_URL.format(quote(symbol, safe="^=")),
+                params={
+                    "period1": end - CHART_MAX_SECONDS,
+                    "period2": end,
+                    "interval": "1mo",
+                    "events": "splits",
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+            result = ((response.json().get("chart") or {}).get("result") or [{}])[0]
+            if not result.get("timestamp"):
+                raise SourceUnavailableError("yfinance", f"plan de divisions de {symbol} sans bougie")
+            zone = ZoneInfo(result["meta"]["exchangeTimezoneName"])
+            events = ((result.get("events") or {}).get("splits") or {}).values()
+            plan: dict[str, Any] = {}
+            for event in sorted(events, key=lambda e: e["date"]):
+                # Pas `fromtimestamp` : il lève sous Windows avant 1970.
+                effective = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=event["date"])
+                if effective > now:
+                    continue
+                day = datetime.combine(effective.astimezone(zone).date(), time(), zone)
+                plan[str(day)] = event["numerator"] / event["denominator"]
+            return plan
 
-        return await self._get_or_fetch(symbol, "splits", "splits", _fetch)
+        # `v2` : les plans vides ou partiels écrits sous `splits` ne sont plus lus.
+        return await self._get_or_fetch(symbol, "splits_v2", "splits", _fetch)
 
     async def get_institutional_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:

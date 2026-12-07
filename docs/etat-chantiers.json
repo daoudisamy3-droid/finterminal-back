@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-07T18:20:00Z",
-      "reveil_precedent": "D137 : une panne ne fausse plus la valeur d'une ligne qui a divisé ses actions",
-      "reveil_prochain": "F103 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
+      "mis_a_jour": "2026-12-07T20:20:00Z",
+      "reveil_precedent": "F103 : le portefeuille dit pourquoi une ligne n'est pas chiffrée",
+      "reveil_prochain": "D139 (dividendes lus pendant une panne), D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 444 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 471 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 445 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 472 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 14 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
@@ -622,10 +622,12 @@
     { "ref": "D139", "type": "dette", "titre": "Dividendes : une liste vide lue pendant une panne est gardée 7 jours", "etat": "PRÊT", "pr": null, "note": "Même défaut que D137 sur les dividendes : après une coupure, FinTerminal affirme pendant une semaine qu'un titre n'a rien versé." },
     { "ref": "D140", "type": "dette", "titre": "Divisions d'actions : une liste lue juste avant une division reste gardée jusqu'à 24 h", "etat": "PRÊT", "pr": null, "note": "Le jour où un de tes titres divise ses actions, sa valeur pourrait être fausse quelques heures. À mesurer un jour de division, mardi ou vendredi." },
     { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "PRÊT", "pr": null, "note": "Quand le cours d'un titre manque, le pourcentage compte son coût mais pas son résultat. Lu dans le code, pas encore mesuré." },
+    { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "PRÊT", "pr": null, "note": "Sur un portefeuille d'exemple, une ligne sans cours donne −98,80 % par an face à l'indice. L'écran refuse déjà ce chiffre, le serveur le calcule encore." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
-    { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "PRÊT", "pr": null, "note": "La page Portefeuille dit qu'une ligne n'est pas valorisée, sans dire pourquoi. Suite de D137." },
+    { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar compte 0 pour une ligne non chiffrée", "etat": "PRÊT", "pr": null, "note": "Dans Marchés, Devises, une ligne en dollars dont le cours manque sort du total sans que l'écran le dise." },
+    { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
     { "ref": "F102", "type": "lot", "titre": "Front : Valorisation, Pairs et Qualité disent qu'un ratio manque à cause d'une division d'actions", "etat": "LIVRÉ", "pr": "front#252", "note": "Quand les cours d'un titre manquent, comme autour d'une division d'actions, ses ratios vides disent pourquoi et que c'est passager. La comparaison aux sociétés voisines nomme celles qui n'ont pas pu être comptées : Semtech est comparée à 9 sociétés sur 10, sans SiTime." },
     { "ref": "F101", "type": "lot", "titre": "Front : dire qu'un historique manque à cause d'une division d'actions", "etat": "LIVRÉ", "pr": "front#251", "note": "La veille et le jour d'une division d'actions, les graphiques, les performances et les mesures de risque d'un titre écrivent pourquoi les cours manquent : pour SiTime, « division d'actions de 3 pour 1 datée du 07/12/2026 », au lieu d'un message de panne." },
     { "ref": "F100", "type": "lot", "titre": "Front : dire si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance", "etat": "LIVRÉ", "pr": "front#250", "note": "Chaque écran dit maintenant si le plus haut et le plus bas sur un an sont des clôtures ou des cours touchés en séance : pour Ardelyx, 7,99 $ dans ta liste de suivi (meilleure clôture) et 8,40 $ sur sa fiche (touché en séance)." },
@@ -652,6 +654,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-07 20:20", "etape": "F103 : la ligne non chiffrée expliquée à l'écran", "resultat": "Le Portefeuille et l'accueil nomment la ligne qui manque au total et disent pourquoi. Deux défauts voisins trouvés et ajoutés à la file, D142 et F104. PR front#253.", "suite": "D139 (dividendes lus pendant une panne), D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 18:20", "etape": "D137 : divisions d'actions lues pendant une panne", "resultat": "Une coupure faisait passer une ligne fictive de Nvidia de +169 % à −73 % pendant 24 h. La liste des divisions est maintenant lue en entier, ou la ligne est dite non valorisée. PR #962.", "suite": "F103 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 et D140 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 17:50", "etape": "F102 : les ratios manquants expliqués à l'écran", "resultat": "Valorisation et Qualité disent pourquoi des ratios sont vides, au lieu d'un cadre vide : SiTime ce lundi, jour de sa division d'actions. PR front#252.", "suite": "D137 (liste de divisions vide gardée 24 h), D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },
     { "date": "2026-12-07 16:48", "etape": "D136 : ratios vides un jour de division d'actions", "resultat": "Une réponse sans cours était gardée 24 h même la source revenue : dix minutes maintenant, avec la vraie raison. Les ratios calculés ne changent pas. PR #960.", "suite": "F102 (l'affichage) après déploiement, D116 ce lundi entre 22:00 et 24:00 UTC, D135 mardi avant 14:30 UTC." },

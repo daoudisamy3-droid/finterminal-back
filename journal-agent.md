@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-07 22:56 UTC — pilote local (Opus) : F105 en PR (`front#255`), CI verte
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ouverte, aucun ticket ; `front#206` et `#208` (F5) toujours ouvertes. Dernière livrée D116 (back) → ligne front : F105.
+- **Mesuré** sur la vraie route à 22:24 UTC, dans la fenêtre : 10 paires sur 10 en `last_row.is_price: false` ; même état au MCP de production.
+- **Fait** : sous EUR / USD et sous le tableau, une phrase datée dit que performances, plage et courbe s'arrêtent à 17 h à New York ; la note de plage perd « cours du moment compris ». `true` ou champ absent : rien ne change. `check:devises-soir` 50, 6 tests (4 rouges avant le code).
+- **Vérifié sur le poste** : build 0, smoke 0, 121 `check:*` sur 122 ; `check:unit` rouge sur deux délais (`actualitesMesTitres`, `recherchePlafonnee`, non touchés), 20/20 rejoués seuls. La CI du front est verte.
+- **Limite** : un seul soir, heure d'hiver ; rendu non vu dans un navigateur avec données. `CLAUDE.md` du front lu sauf les lignes 1546 à 2034 (contexte épuisé).
+- **Suite** : après fusion de `front#255`, PR back F105 `LIVRÉ`. D135 et D140 le 08/12 avant 14:30 UTC, avec `RC` et `APRE`. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 22:40 UTC — pilote local (Sonnet) : `#968` fermée en doublon, F105 escaladée à Opus
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#968` (D142) `dirty` : `#969`, partie de sa branche, a fusionné d'abord (22:20 UTC).

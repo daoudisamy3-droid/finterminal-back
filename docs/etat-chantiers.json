@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 449 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 474 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -625,6 +625,7 @@
     { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "LIVRÉ", "pr": "#968", "note": "Quand le cours d'un de tes titres manque, la comparaison avec l'indice dit que ton rendement est inconnu au lieu d'afficher −98,80 % par an. Tout vendu, le rendement reste affiché." },
     { "ref": "D143", "type": "dette", "titre": "Division d'actions : sur certaines places, la variation du jour est fausse toute la séance", "etat": "PRÊT", "pr": null, "note": "Ce mardi, la banque vietnamienne BID s'affichait à −16,5 % pour une vraie baisse de 1,5 % : le cours de la veille n'avait pas été divisé. À mesurer mercredi sur d'autres titres avant de corriger." },
     { "ref": "D144", "type": "dette", "titre": "Valorisation : des ratios faux le jour où une société divise ou regroupe ses actions", "etat": "PRÊT", "pr": null, "note": "Ce mardi, Ready Capital a regroupé ses actions 10 pour 1 : sa fiche lui donne 725 M$ de valeur en bourse au lieu de 80. Une première correction a été écartée par la mesure ; la seconde ne se trompe sur aucun des 103 titres testés, il reste à vérifier qu'elle voit le défaut." },
+    { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "PRÊT", "pr": null, "note": "Ce mardi soir, la page Marchés donnait l'indice australien à −0,28 % alors qu'il n'a perdu que 0,07 % : il était comparé à vendredi au lieu de lundi. Même écart sur Hong Kong (+1,26 % affiché, +0,90 % en vrai). À mesurer sur plusieurs soirs avant de corriger." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },

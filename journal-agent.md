@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 16:38 UTC — pilote local (Opus) : D143, critères commités AVANT lecture, sur `d143-veille-non-divisee` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 seule ligne `PRÊT` ; lignes `BLOQUÉ` relues, aucune condition levée.
+- **Fait** : sonde `scripts/measure_division_veille.py`, critères V1 à V6 et deux règles (R1 série quotidienne, R2 cotation seule) poussés (`7cdb3af9`) avant la collecte. Panel : les 20 lignes des 09/12 et 10/12, `BID.VN` pour la durée, six témoins. 18 tests verts (les deux fichiers de la sonde), suite complète non lancée.
+- **Lu** : deux passages d'avant division (`6465d3be`), 20 lignes sur 20 répondent. Essai sur le gel déjà lu : `BID.VN` 128 sur 128. Aucune conclusion encore.
+- **À surveiller** : la série quotidienne d'`AFX.VN` est déjà à deux échelles la veille de sa division (07/12 à 7 430,77, soit 9 660 / 1,3 ; 08/12 à 9 480). R1 peut y échouer : ne pas changer le critère. `DPR.VN` n'a pas ce saut.
+- **File** : F5 était encore `BLOQUÉ` dans `chantiers.md` (`#972` n'avait corrigé que le JSON), corrigée sur cette branche.
+- **Suite, sur CETTE branche** : `python -m scripts.measure_division_veille collecte --passages 12 --pause 300` vers 22:50 UTC (Sydney divise à 23:00), puis dès 02:10 UTC le 09/12 (Vietnam), puis `analyse` et `rejeu` ; le code en Opus. Avant cela, rien à prendre. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 16:30 UTC — pilote local (Sonnet) : F106 `LIVRÉ` dans la file (`#974`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front ouverte, aucun ticket. Verrou posé à 16:18.

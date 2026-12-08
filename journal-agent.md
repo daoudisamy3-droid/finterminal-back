@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 12:25 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 11:28.
+- **Fait** : 12 passages de 11:26 à 12:23 UTC, 144 au total dans `docs/phase0/division-echelle.json` (`7947f15b`).
+- **Lu** : `RC` (0,445 / veille 0,5344) et `APRE` (0,2616 / 0,2767) inchangés depuis 05:01, toujours à l'ancienne échelle. `ATORX.ST` de 7,10 à 7,20 contre 7,7, même échelle.
+- **Suite, sur CETTE branche** : `collecte --passages 12 --pause 300` surtout 13:30-14:45 UTC (bascule RC/APRE), `analyse`, E2 à E4, et le code (en Opus). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 11:16 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 10:18.

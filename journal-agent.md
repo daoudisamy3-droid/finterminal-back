@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 16:30 UTC — pilote local (Sonnet) : F106 `LIVRÉ` dans la file (`#974`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front ouverte, aucun ticket. Verrou posé à 16:18.
+- **Constaté** : `front#256` fusionnée par le pilote à 16:12 UTC (`56b852e`). Relu au MCP à 16:17 : `portfolio_summary` `v19`, six lignes valorisées, `unpriced_lines` 0.
+- **Fait** : PR back `#974`, F106 `PRÊT` → `LIVRÉ` `front#256` dans `chantiers.md` et `etat-chantiers.json` (`lots_livres` 448 → 449, `--check` d'accord). Aucun code.
+- **Suite** : D143 le 09/12 dès 02:10 UTC (`AFX.VN`, `DPR.VN`), avec le `rejeu` de D140 ; c'est la seule ligne `PRÊT`. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 15:55 UTC — pilote local (Sonnet) : F106 codée, `front#256` ouverte
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Dernière livrée D140 (back) → F106 (front). Verrou posé à 15:29.

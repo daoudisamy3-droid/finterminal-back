@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 19:10 UTC — pilote local (Sonnet) : D145 ajoutée à la file (`#976`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 et D144, seules lignes `PRÊT`, hors de leur fenêtre (22:10 et 02:10 UTC) ; dernière livrée F106, donc une ligne back. Verrou posé à 19:00.
+- **Trouvé au MCP** (18:52) : `markets_indices` compare `ASX200` et `HANG_SENG` à la clôture du 04/12 au lieu du 07/12 (−0,285 % servi pour −0,069 % ; +1,26 % pour +0,90 %). `ticker_quote` sert le bon pourcentage avec la mauvaise veille (`PREPRE`). Onze autres indices justes. Cause : l. 302-307 de `markets_enrichment.py`.
+- **Fait** : PR `#976`, D145 en `PRÊT` (Phase 0 d'abord, deux soirs dont un lundi). Aucun code. `--check` d'accord, `test_etat_chantiers` 5/5.
+- **Suite** : collectes de D144 (22:10, 23:10, 05:10 UTC) et D143 (22:50, puis 02:10 UTC). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 17:35 UTC — pilote local (Opus) : D144 ouverte et mesurée à moitié (`#975`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143, seule ligne `PRÊT`, hors de sa fenêtre. Verrou posé vers 17:23.

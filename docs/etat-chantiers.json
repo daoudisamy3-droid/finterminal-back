@@ -10,8 +10,8 @@
     }
   ],
   "barre": [
-    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 80 },
-    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
+    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 168 },
+    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 169 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 449 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 474 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },

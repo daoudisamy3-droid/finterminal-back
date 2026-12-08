@@ -396,6 +396,9 @@ class _FakeYFinance:
         self._prices = prices
         self._fail = dividends_fail
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         if symbol == "CRWD":
             return {"2026-07-02 00:00:00-04:00": 4.0}

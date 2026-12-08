@@ -51,6 +51,7 @@ richesse.
 from __future__ import annotations
 
 import logging
+import math
 from collections import defaultdict
 from datetime import date, datetime
 from typing import Any
@@ -122,6 +123,48 @@ def split_factor(splits: list[tuple[date, float]] | None, since: date) -> float:
         if effective > since:
             factor *= ratio
     return factor
+
+
+# Sous ce rapport, une division se confond avec un écart de séance (`5606.KL`,
+# 42 pour 41) : le saut du cours ne la prouve pas.
+_MIN_JUDGED_SPLIT = 1.1
+
+
+def split_scale_known(
+    events: list[dict[str, Any]],
+    applied: list[tuple[date, float]] | None,
+    *,
+    since: date,
+    traded_at: float | None,
+    price: float,
+    previous: float | None,
+) -> bool:
+    """Le cours est-il à l'échelle de la quantité ? `False` : rien ne le prouve.
+
+    `events` vient de `get_split_events`, `applied` est le plan qui a servi à la
+    quantité. Mesuré le 2026-12-08 (`docs/phase0/division-echelle.md`) : Yahoo ne
+    change pas le cours à l'instant de la division mais au premier échange, des
+    heures avant (`0SZ.SG`) ou pas du tout de la journée (`0SZ.F`).
+
+    - Division appliquée : il faut un échange postérieur à son instant. Sans lui,
+      `0SZ.F` (cours ancien) et `0SZ.SG` (cours regroupé) ont la même cotation.
+    - Division à venir : le cours est l'ancien, sauf si retirer le rapport le
+      rapproche de la veille.
+    """
+    days = {day for day, _ in applied or []}
+    for event in events:
+        day = datetime.fromisoformat(event["day"]).date()
+        if day <= since:
+            continue
+        if day in days:
+            if traded_at is not None and traded_at < event["at"]:
+                return False
+        elif previous:
+            step = abs(math.log(event["ratio"]))
+            move = abs(math.log(price / previous))
+            if step >= math.log(_MIN_JUDGED_SPLIT) and abs(move - step) < move:
+                return False
+    return True
 
 
 def _as_date(value: Any) -> date:

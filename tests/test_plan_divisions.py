@@ -198,6 +198,9 @@ class _Source:
     def __init__(self, *mute: str) -> None:
         self.mute, self.asked = mute, []
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         self.asked.append(symbol)
         if symbol in self.mute:

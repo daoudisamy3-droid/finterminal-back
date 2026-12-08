@@ -397,14 +397,17 @@ CACHE_TTL: dict[str, int] = {
     # n'étant pas mesurable un samedi.
     "ohlcv_intraday_bucket": 3600,
     "fundamentals": 604800,
-    # Splits. 24 h, et PAS les 7 jours de `fundamentals` sous lesquels ils
+    # Splits. 6 h, et PAS les 7 jours de `fundamentals` sous lesquels ils
     # vivaient — même raisonnement que `governance` et `short_interest` : le TTL
     # se cale sur la fréquence de CHANGEMENT, et le prix de l'écart se paie
     # exactement au pire moment. Un split est un événement rare, mais le jour
     # où il tombe, yfinance rétro-ajuste toute la série d'un coup : un plan de
     # splits périmé laisse la position valorisée à `1/ratio` — ÷4 sur le cas
-    # mesuré — jusqu'à expiration. 7 jours, c'était une semaine de faux.
-    "splits": 86400,
+    # mesuré — jusqu'à expiration. 7 jours, c'était une semaine de faux, et 24 h
+    # encore un jour (D140). Une division entre au plan à minuit à la place, 7 h 56
+    # au moins avant de valoir : lu toutes les 6 h, le plan la connaît toujours à
+    # temps (`docs/phase0/division-echelle.md`). Lecture : 0,07 s en médiane.
+    "splits": 21600,
     "filings": 86400,
     # Index `submissions` relu pour les NOUVEAUX dépôts de la watchlist (R22-1).
     # La SEC le publie à jour en moins d'une seconde ; 15 min coûtent au pire

@@ -257,6 +257,9 @@ def test_an_empty_book_has_no_balance_and_no_crash():
 
 
 class _FakeYFinance:
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         return {"2026-07-02 00:00:00-04:00": 4.0} if symbol == "CRWD" else {}
 
@@ -378,4 +381,4 @@ def test_the_shape_version_moves_with_the_shape():
     # `totals` a gagné `sector_exposure`, v12 avec `concentration.by_isin`, v13
     # avec les jambes de change dans `cash_diagnostics`), et un nom qui porte
     # une version oblige à renommer à chaque bump.
-    assert _summary()["shape_version"] == "v18"
+    assert _summary()["shape_version"] == "v19"

@@ -299,6 +299,9 @@ class _FakeYFinance:
     def __init__(self, prices: dict[str, float]) -> None:
         self._prices = prices
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         # CRWD 4:1 le 2026-07-02 — le seul split réel du portefeuille, sur une
         # ligne déjà clôturée. Les autres n'en ont aucun depuis leur achat.
@@ -504,7 +507,7 @@ def test_the_shape_version_moved_because_the_shape_did():
     # c'est le propos du bump : deux formes différentes ne portent pas le même
     # numéro. Le test suit, il ne fige pas — v13 depuis que `cash_diagnostics`
     # porte les jambes de change (D65-2a).
-    assert _summary()["shape_version"] == "v18"
+    assert _summary()["shape_version"] == "v19"
 
 
 def test_the_sector_exposure_rides_the_same_payload_as_the_two_others():

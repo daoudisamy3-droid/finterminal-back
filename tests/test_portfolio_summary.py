@@ -61,6 +61,9 @@ class _FakeYFinance:
         self.info_calls.append(symbol)
         return dict(self._info)
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         """`/summary` remet les quantités dans la base du prix qu'il sert.
 

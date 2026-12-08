@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 00:20 UTC — pilote local (Opus) : D135 et D140 en mesure, branche `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR, aucun ticket. Dernière livrée F105 (front) → back : D135, avec D140 (même fenêtre).
+- **Fait** : sonde `scripts/measure_division_echelle.py`, critères E1 à E5 poussés avant lecture ; 30 cotations (14 divisent le 08/12, 10 le 09/12, 6 témoins), 17 passages de 23:06 à 00:18 UTC dans `docs/phase0/division-echelle.json`.
+- **Lu** : aucune bascule. `RC` 0,445 (veille 0,5344) et `APRE` 0,2616 (veille 0,2767) à l'ancienne échelle, leur division absente du plan mensuel ; le plan de `0RK9.IL` et `ATORXs.XC` l'a reçue entre 23:58 et 00:03 UTC. `CKKRETAIL.NS` sans cotation, non jugé. Rien ne se conclut encore.
+- **Piège** : la requête `range=1y` tait les divisions à venir, celle de `get_splits` (`period1`/`period2`) les porte. Corrigé ; le plan du premier passage est retiré du gel.
+- **Relu au MCP** (D139) : `portfolio_missing_dividends` inchangé (`RIO` 14/08, `EOG` 16/10, `unavailable` vide).
+- **Suite, sur CETTE branche** : `git switch d135-division-echelle`, puis `python -m scripts.measure_division_echelle collecte --passages 12 --pause 300` à chaque réveil jusqu'à 14:45 UTC (surtout 05:00, 09:00 et 14:20-14:45), `analyse`, committer le gel. Une fois la bascule vue, appliquer E2 à E4 et coder, test rouge avant le code. Pas de seconde ligne back en parallèle sur le même sujet. À relire aussi le 08/12 (D136) : `ticker_valuation_bands("SITM")` et `("RC")`. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-07 23:10 UTC — pilote local (Sonnet) : F105 `LIVRÉ` dans la file (`#971`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#255` fusionnée à 22:56 UTC. `#970` (le détail d'un ORPHELIN ne recopie plus la commande) ouverte, CI verte.

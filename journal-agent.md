@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 05:35 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre (retiré à 04:21), aucune PR back ni front, aucun ticket. Verrou posé à 04:35.
+- **Fait** : 12 passages de 04:35 à 05:31 UTC, 72 au total dans `docs/phase0/division-echelle.json` (`c0b6482a`).
+- **Lu (D140)** : la division de `RC` (1 pour 10) et d'`APRE` (1 pour 8), datée du 08/12 14:30 UTC, **entre dans le plan mensuel entre 04:56 et 05:01 UTC**. Cotations toujours à l'ancienne échelle (0,445 et 0,2616). `0SZ.SG` passe à la nouvelle échelle au dernier passage.
+- **Relu au MCP (D136)** : `ticker_valuation_bands("SITM")` `loaded`, multiples servis. `("RC")` : l'historique yfinance est DÉJÀ divisé (clôture du 07/12 à 4,45, 21,80 fin 2025) alors que `split_factor_since_filing` vaut 1 et que la cotation dit 0,445 → capitalisation servie 725 M$ contre 71 M$ (×10), P/B 0,47 au lieu de ~0,05, bandes historiques ×10. Défaut neuf, non dans la file : à nommer dans D140 ou une dette.
+- **Suite, sur CETTE branche** : `collecte --passages 12 --pause 300` vers 09:00 puis 14:20-14:45 UTC (bascule des cotations RC/APRE), `analyse`, E2 à E4, et le code (en Opus).
+
 ## 2026-12-08 04:25 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, aucune PR, aucun ticket. Verrou de 01:50 UTC périmé (94 min) : le réveil précédent est mort avec 19 passages (01:32 à 02:48 UTC) non commités. Repris, commités, verrou reposé à 03:25.

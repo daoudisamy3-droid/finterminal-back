@@ -1,0 +1,193 @@
+"""D145 — après la séance, la veille d'un indice est-elle celle de son cours ?
+
+    python -m scripts.measure_veille_indices collecte --jusqua 2026-12-08T20:40:00Z
+    python -m scripts.measure_veille_indices            # relit le gel, rend le verdict
+
+`collecte` relit chaque indice toutes les dix minutes et AJOUTE ses lectures au
+gel : plusieurs réveils se relaient sur une même soirée. Les métadonnées et les
+lignes sont celles que lit `_sync_fetch_market_history`.
+
+Connu AVANT d'écrire ces critères, le mardi 2026-12-08 à 18:52 UTC au MCP : les
+treize indices servis (`SERVIS`). `^AXJO` et `^HSI` portent en `previousClose`
+la clôture du 04/12 pour un cours du 08/12, les onze autres la ligne
+quotidienne précédente ; le pourcentage publié est juste sur ces deux-là. Aucune
+lecture des indices de `NEUFS`, qui jugent donc la règle.
+
+Définitions, pour une lecture :
+
+- « jour » : date locale du cours ; « ligne 1 » et « ligne 2 » : dernière et
+  avant-dernière clôtures quotidiennes datées avant ce jour ;
+- « accord » de deux niveaux : moins de 0,02 % d'écart (seuil de D126) ;
+- « confondue » : veille égale au cours à 1e-6 près. Cas de D120 et D126, déjà
+  réglé : ces lectures sont comptées et sorties des critères ;
+- « décrochée » : veille non confondue, en désaccord avec la ligne 1 ;
+- « publiée » : veille déduite de `regularMarketChangePercent`,
+  cours / (1 + pourcentage / 100).
+
+Critères fixés AVANT la lecture :
+
+- C1 (le défaut est général) : au moins une veille décrochée sur un indice de
+  `NEUFS`. Sinon il n'est établi que sur `^AXJO` et `^HSI`.
+- C2 (c'est la clôture d'avant-hier) : 100 % des veilles décrochées s'accordent
+  à la ligne 2.
+- C3 (deux témoins contre un) : sur 100 % des lectures décrochées, la veille
+  publiée s'accorde à la ligne 1.
+- C4 (la ligne 1 ne ment pas hors du défaut) : sur 100 % des lectures non
+  décrochées, la veille publiée s'accorde à la ligne 1, sur au moins 20 indices.
+- C5 (durée) : lectures décrochées sur au moins deux soirs, dont un lundi (jour
+  du cours). Tant qu'il n'est pas tenu, rien n'est codé.
+
+Règle retenue si C2 à C5 passent : veille en désaccord avec la ligne 1 ET
+veille publiée en accord avec elle -> variation sur la ligne 1
+(`previous_daily_row`). Si C3 échoue : `null` nommé quand les trois se
+contredisent. Si C2 échoue seul, la cause n'est pas celle qu'on croit : la
+chercher avant de coder.
+
+Informatif : première et dernière lecture décrochées, par indice et par jour.
+
+Un symbole illisible est noté `error` à cette lecture, jamais remplacé. Sortie
+3, rien d'écrit, si aucune lecture n'aboutit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
+
+OUT = "docs/phase0/veille-indices.json"
+SERVIS = (
+    "^GSPC", "^IXIC", "^DJI", "^RUT", "^VIX", "^FCHI", "^GDAXI", "^FTSE",
+    "^STOXX50E", "^N225", "^HSI", "^KS11", "^AXJO",
+)
+NEUFS = (
+    "^NZ50", "^AORD", "^TWII", "^STI", "^KLSE", "^JKSE", "000001.SS", "399001.SZ",
+    "^BSESN", "^NSEI", "^HSCE", "^KQ11", "^IBEX", "^AEX", "^SSMI", "^BFX",
+    "FTSEMIB.MI", "^GSPTSE", "^BVSP", "^MXX",
+)
+EVERY_SECONDS = 600
+SAME_RATIO = 1e-6
+GAP_PCT = 0.02
+
+
+def load() -> list[dict]:
+    if not os.path.exists(OUT):
+        return []
+    with open(OUT, encoding="utf-8") as fh:
+        return json.load(fh)["reads"]
+
+
+def save(reads: list[dict]) -> None:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write('{"reads": [\n')
+        fh.write(",\n".join(json.dumps(r, ensure_ascii=False) for r in reads))
+        fh.write("\n]}\n")
+
+
+def collect(until: datetime) -> int:
+    from curl_cffi import requests as curl_requests
+
+    from scripts.measure_ouverture_indices import read_symbol
+
+    session = curl_requests.Session(impersonate="chrome124")
+    reads, read_ok = load(), 0
+    while True:
+        turn = time.monotonic()
+        batch = [read_symbol(session, s) for s in (*SERVIS, *NEUFS)]
+        read_ok += sum("error" not in r for r in batch)
+        reads += batch
+        # Réécrit à chaque tour : un arrêt du poste ne perd pas la soirée.
+        if read_ok:
+            save(reads)
+        wait = max(0.0, EVERY_SECONDS - (time.monotonic() - turn))
+        if datetime.now(timezone.utc).timestamp() + wait > until.timestamp():
+            break
+        time.sleep(wait)
+    if not read_ok:
+        sys.stdout.write("aucune lecture -- rien d'ecrit\n")
+        return 3
+    return 0
+
+
+def agree(a: float | None, b: float | None) -> bool:
+    return bool(a and b) and abs(a / b - 1) * 100 <= GAP_PCT
+
+
+def judge(read: dict) -> dict | None:
+    """La lecture jugée, `None` quand un de ses termes manque."""
+    price, prev = read["regularMarketPrice"], read["previousClose"]
+    pct, at, tz = (
+        read["regularMarketChangePercent"], read["regularMarketTime"],
+        read["exchangeTimezoneName"],
+    )
+    if not prev or pct is None or at is None or not tz:
+        return None
+    day = datetime.fromtimestamp(at, timezone.utc).astimezone(ZoneInfo(tz)).date().isoformat()
+    before = [c for d, c in read["rows"] if d < day]
+    if len(before) < 2:
+        return None
+    merged = abs(price / prev - 1) <= SAME_RATIO
+    return {
+        "symbol": read["symbol"], "read_at": read["read_at"], "day": day, "merged": merged,
+        "stale": not merged and not agree(prev, before[-1]),
+        "prev_is_row2": agree(prev, before[-2]),
+        "published_is_row1": agree(price / (1 + pct / 100), before[-1]),
+    }
+
+
+def analyse(reads: list[dict]) -> dict:
+    errors = sum("error" in r for r in reads)
+    judged = [judge(r) for r in reads if "error" not in r]
+    kept = [j for j in judged if j and not j["merged"]]
+    stale = [j for j in kept if j["stale"]]
+    sound = [j for j in kept if not j["stale"]]
+    spans: dict[str, dict] = {}
+    for j in stale:
+        span = spans.setdefault(
+            f"{j['symbol']} {j['day']}", {"first": j["read_at"], "last": None, "reads": 0}
+        )
+        span["last"] = j["read_at"]
+        span["reads"] += 1
+    days = sorted({j["day"] for j in stale})
+    c4_failed = sorted({j["symbol"] for j in sound if not j["published_is_row1"]})
+    n_sound = len({j["symbol"] for j in sound})
+    return {
+        "reads": len(reads), "errors": errors,
+        "unjudged": sorted({r["symbol"] for r, j in zip(
+            [r for r in reads if "error" not in r], judged) if j is None}),
+        "merged": sum(bool(j and j["merged"]) for j in judged),
+        "stale": spans,
+        "c1": any(j["symbol"] in NEUFS for j in stale),
+        "c2": [sum(j["prev_is_row2"] for j in stale), len(stale),
+               bool(stale) and all(j["prev_is_row2"] for j in stale)],
+        "c3": [sum(j["published_is_row1"] for j in stale), len(stale),
+               bool(stale) and all(j["published_is_row1"] for j in stale)],
+        "c4": [sum(j["published_is_row1"] for j in sound), len(sound), n_sound,
+               n_sound >= 20 and not c4_failed],
+        "c4_failed": c4_failed,
+        "c5": [days, len(days) >= 2 and any(date.fromisoformat(d).weekday() == 0 for d in days)],
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", nargs="?", choices=("collecte", "analyse"), default="analyse")
+    parser.add_argument("--jusqua", help="instant ISO 8601 avec fuseau ; absent : un seul tour")
+    args = parser.parse_args()
+    if args.action == "collecte":
+        until = (
+            datetime.fromisoformat(args.jusqua) if args.jusqua else datetime.now(timezone.utc)
+        )
+        code = collect(until)
+        if code:
+            return code
+    sys.stdout.write(json.dumps(analyse(load()), indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

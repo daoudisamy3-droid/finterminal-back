@@ -2,6 +2,7 @@
 
     python -m scripts.measure_division_echelle collecte --passages 6 --pause 600
     python -m scripts.measure_division_echelle analyse
+    python -m scripts.measure_division_echelle rejeu
 
 `collecte` (réseau) AJOUTE ses passages au gel `docs/phase0/division-echelle.json` ;
 plusieurs réveils peuvent donc l'allonger. `analyse` (hors réseau) le relit.
@@ -56,6 +57,11 @@ demandait le plan par `range=1y`, qui tait les divisions à venir (`5606.KL`,
 `ATORX.ST`, `BID.VN` absentes, présentes par la requête de `get_splits`). La
 sonde prend désormais la requête de l'application ; le plan de ce premier passage
 est retiré du gel et nommé `wrong_request`, ses cotations restent.
+
+`rejeu` (hors réseau), ajouté APRÈS lecture : une ligne achetée le 2026-12-01,
+valorisée à chaque passage par trois règles (plan jamais relu de la journée, plan
+jugé à l'horloge, règle servie par D140). Ce n'est pas un critère : la règle a été
+écrite en connaissant ces passages.
 """
 
 from __future__ import annotations
@@ -259,15 +265,68 @@ def analyse() -> int:
     return 0
 
 
+def rejeu() -> int:
+    from datetime import date
+
+    from app.services.portfolio_engine import split_scale_known
+
+    frozen = json.loads(FREEZE.read_text(encoding="utf-8"))
+    out = sys.stdout.write
+    total: dict[str, dict[str, int]] = {}
+    for symbol, (role, new, old) in PANEL.items():
+        first: dict | None = None
+        counts = {"lus": 0, "garde_faux": 0, "horloge_faux": 0, "servi_faux": 0, "servi_null": 0}
+        for reading in frozen:
+            row = reading["rows"][symbol]
+            q = row.get("quote") or {}
+            if "events" not in row or not q.get("regularMarketPrice"):
+                continue
+            price, traded = q["regularMarketPrice"], q["regularMarketTime"]
+            if first is None or first["regularMarketTime"] != traded:
+                first = q
+            stamp = datetime.strptime(row["read_at"], "%Y-%m-%dT%H:%M:%SZ")
+            now = stamp.replace(tzinfo=timezone.utc).timestamp()
+            # L'échelle VRAIE du cours : un échange postérieur à l'instant se fait en
+            # actions nouvelles ; sinon, le même échange dont le cours a été réécrit.
+            moved = rescaled(price, first["regularMarketPrice"], new / old) if new != old else False
+            events = [
+                {"at": at, "day": f"{datetime.fromtimestamp(at, timezone.utc).date()}", "ratio": n / d}
+                for at, n, d in row["events"]
+            ]
+            divided = any(traded >= e["at"] for e in events) or (
+                abs(math.log(new / old)) >= UNJUDGED and moved is True
+            )
+            applied = [(date.fromisoformat(e["day"]), e["ratio"]) for e in events if e["at"] <= now]
+            known = split_scale_known(
+                events,
+                applied,
+                since=date(2026, 12, 1),
+                traded_at=traded,
+                price=price,
+                previous=q.get("regularMarketPreviousClose"),
+            )
+            counts["lus"] += 1
+            counts["garde_faux"] += divided
+            counts["horloge_faux"] += divided != bool(applied)
+            counts["servi_null"] += not known
+            counts["servi_faux"] += known and divided != bool(applied)
+        out(f"{symbol:13} {role:9} {counts}\n")
+        for key, value in counts.items():
+            total.setdefault(role, dict.fromkeys(counts, 0))[key] += value
+    for role, counts in total.items():
+        out(f"total {role:9} {counts}\n")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("mesure", choices=("collecte", "analyse"))
+    parser.add_argument("mesure", choices=("collecte", "analyse", "rejeu"))
     parser.add_argument("--passages", type=int, default=1)
     parser.add_argument("--pause", type=int, default=600)
     args = parser.parse_args()
     if args.mesure == "collecte":
         return collecte(args.passages, args.pause)
-    return analyse()
+    return analyse() if args.mesure == "analyse" else rejeu()
 
 
 if __name__ == "__main__":

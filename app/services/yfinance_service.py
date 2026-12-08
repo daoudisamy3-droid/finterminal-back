@@ -995,14 +995,13 @@ class YFinanceService:
     def _chart_events(
         self, symbol: str, interval: str, request: str, kind: str
     ) -> list[tuple[str, dict[str, Any]]]:
-        """Événements passés de la réponse brute, `(minuit du jour à la place, événement)`.
+        """Événements de la réponse brute, `(minuit du jour à la place, événement)`.
 
         Lève sur une panne, un refus, ou une réponse sans bougie : une liste vide
-        veut dire « aucun événement », jamais « pas lu ». Un événement dont
-        l'instant n'est pas passé est écarté.
+        veut dire « aucun événement », jamais « pas lu ». Un événement À VENIR y
+        est aussi : l'appelant le compare à son instant, `event["date"]`.
         """
-        now = datetime.now(timezone.utc)
-        end = int(now.timestamp())
+        end = int(datetime.now(timezone.utc).timestamp())
         response = self.session.get(
             CHART_URL.format(quote(symbol, safe="^=")),
             params={
@@ -1023,8 +1022,6 @@ class YFinanceService:
         for event in sorted(events, key=lambda e: e["date"]):
             # Pas `fromtimestamp` : il lève sous Windows avant 1970.
             effective = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=event["date"])
-            if effective > now:
-                continue
             day = datetime.combine(effective.astimezone(zone).date(), time(), zone)
             out.append((str(day), event))
         return out
@@ -1047,8 +1044,13 @@ class YFinanceService:
         """
 
         def _fetch() -> dict[str, Any]:
+            now = datetime.now(timezone.utc).timestamp()
             daily, monthly = (
-                {day: e["amount"] for day, e in self._chart_events(symbol, step, "div", "dividends")}
+                {
+                    day: e["amount"]
+                    for day, e in self._chart_events(symbol, step, "div", "dividends")
+                    if e["date"] <= now
+                }
                 for step in ("1d", "1mo")
             )
             return dict(sorted({**monthly, **daily}.items()))
@@ -1319,10 +1321,29 @@ class YFinanceService:
             node = node.__context__ or node.__cause__
         return cls._classify_error(e)
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        """Divisions passées ET à venir : `{"at": instant Unix, "day", "ratio"}`.
+
+        Gardées avec leur instant (D140) : écartée à la LECTURE de la source, une
+        division du jour manquait au plan jusqu'à 24 h après son entrée en
+        vigueur. Elle entre à minuit à la place, 7 h 56 au moins avant de valoir
+        (`docs/phase0/division-echelle.md`) ; le TTL `splits` est plus court.
+        """
+
+        def _fetch() -> list[dict[str, Any]]:
+            return [
+                {"at": e["date"], "day": day, "ratio": e["numerator"] / e["denominator"]}
+                for day, e in self._chart_events(symbol, "1mo", "splits", "splits")
+            ]
+
+        # `v2` : les plans vides ou partiels écrits sous `splits` ne sont plus lus.
+        # `v3` : l'instant de chaque division, celles à venir comprises.
+        return await self._get_or_fetch(symbol, "splits_v3", "splits", _fetch)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         """Historique des splits, `{date stringifiée: ratio}`.
 
-        TTL `splits` (24 h) et non `fundamentals` (7 j) : `/portfolio/summary`
+        TTL `splits` et non `fundamentals` (7 j) : `/portfolio/summary`
         et `/portfolio/risk` s'en servent pour remettre les quantités saisies
         dans la base du prix rétro-ajusté, et un plan périmé laisse la ligne
         valorisée à `1/ratio`.
@@ -1335,18 +1356,12 @@ class YFinanceService:
         titres entiers sur 212, les six écarts expliqués
         (`docs/phase0/plan-divisions.md`) : il perd deux divisions anciennes
         (`KO` 1965, `TM` 1980), et rend le vrai jour là où yfinance glissait à la
-        séance voisine. Une division dont l'instant n'est pas passé est écartée :
-        le cours n'est pas encore divisé.
+        séance voisine. Une division dont l'instant n'est pas passé est écartée,
+        à l'heure de l'APPEL et non à celle de la mise en cache.
         """
-
-        def _fetch() -> dict[str, Any]:
-            return {
-                day: event["numerator"] / event["denominator"]
-                for day, event in self._chart_events(symbol, "1mo", "splits", "splits")
-            }
-
-        # `v2` : les plans vides ou partiels écrits sous `splits` ne sont plus lus.
-        return await self._get_or_fetch(symbol, "splits_v2", "splits", _fetch)
+        events = await self.get_split_events(symbol)
+        now = datetime.now(timezone.utc).timestamp()
+        return {e["day"]: e["ratio"] for e in events if e["at"] <= now}
 
     async def get_institutional_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:

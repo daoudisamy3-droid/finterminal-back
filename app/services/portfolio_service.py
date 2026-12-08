@@ -65,6 +65,7 @@ from app.services.portfolio_engine import (
     compute_positions,
     parse_splits,
     portfolio_cash_flows,
+    split_scale_known,
     typed_portfolio_cash_flows,
 )
 from app.services.active_contribution import (
@@ -163,9 +164,13 @@ logger = logging.getLogger(__name__)
 # v18 : `totals.total_pnl_eur` et `total_pnl_pct` sortent `null` quand une ligne
 # ouverte n'est pas valorisée (D141), avec `total_pnl_unavailable_reason`. Ils
 # servaient le résultat des seules lignes valorisées divisé par le coût de toutes.
-SUMMARY_SHAPE_VERSION = "v18"
+# v19 : quatrième raison de `valuation_unavailable_reason`, `split_scale_unknown`
+# (D140) : autour d'une division, rien ne prouve que le cours soit à l'échelle de la
+# quantité. La ligne sortait fausse du rapport de la division.
+SUMMARY_SHAPE_VERSION = "v19"
 
 REASON_SPLIT_PLAN = "split_plan_unavailable"
+REASON_SPLIT_SCALE = "split_scale_unknown"
 REASON_PRICE = "price_unavailable"
 REASON_FX = "fx_unavailable"
 
@@ -811,6 +816,8 @@ class PortfolioService:
             "priced_at": None,
             "price_source": None,
             "market_state": None,
+            "traded_at": None,
+            "previous_close": None,
         }
         try:
             info = await self.yfinance.get_quote_snapshot(quote_ticker)
@@ -836,8 +843,39 @@ class PortfolioService:
                 ),
                 "price_source": key,
                 "market_state": market_state,
+                "traded_at": (
+                    info.get("regularMarketTime") or None if key in _LIVE_PRICE_KEYS else None
+                ),
+                "previous_close": info.get("regularMarketPreviousClose"),
             }
         return {**empty, "market_state": market_state}
+
+    async def _split_scale_reason(
+        self,
+        ticker: str,
+        quote: Mapping[str, Any],
+        applied: list[tuple[date, float]] | None,
+        since: date,
+    ) -> str | None:
+        """`None` si la quantité est à l'échelle du cours, sinon la raison (D140).
+
+        Le plan vient d'être lu par `load_split_map` : c'est un succès de cache.
+        S'il ne se relit pas, la ligne n'est pas valorisée, comme sans plan.
+        """
+        try:
+            events = await self.yfinance.get_split_events(resolve_quote_ticker(ticker))
+        except Exception as e:  # noqa: BLE001 — une ligne, pas la page
+            logger.warning("Divisions de %s non relues : %s — ligne non valorisée", ticker, e)
+            return REASON_SPLIT_PLAN
+        known = split_scale_known(
+            events,
+            applied,
+            since=since,
+            traded_at=quote["traded_at"],
+            price=quote["price"],
+            previous=quote["previous_close"],
+        )
+        return None if known else REASON_SPLIT_SCALE
 
     async def _load_close_series(
         self, ticker: str, period: str
@@ -1636,16 +1674,22 @@ class PortfolioService:
 
             quote = await self._get_quote(ticker)
             price = quote["price"]
+            split_reason = REASON_SPLIT_PLAN if ticker in unread else None
+            if price is not None and split_reason is None:
+                first_order = min(_as_date(tx["date"]) for tx in by_ticker[ticker])
+                split_reason = await self._split_scale_reason(
+                    ticker, quote, splits.get(ticker), first_order
+                )
             valuation_reason = (
-                REASON_SPLIT_PLAN
-                if ticker in unread
+                split_reason
+                if split_reason is not None
                 else REASON_PRICE
                 if price is None
                 else REASON_FX
                 if rate_now is None
                 else None
             )
-            if price is not None and ticker not in unread:
+            if price is not None and split_reason is None:
                 current_value_native: float | None = qty * price
                 capital_pnl_native: float | None = current_value_native - invested_native
             else:

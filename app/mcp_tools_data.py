@@ -200,11 +200,14 @@ def register(server: FastMCP) -> None:
         divise les frais de toutes les lignes par ce même résultat.
 
         LIGNE NON VALORISÉE : `valuation_unavailable_reason` dit pourquoi
-        (`price_unavailable`, `fx_unavailable`, `split_plan_unavailable`). La
-        troisième : les divisions d'actions du titre n'ont pas pu être lues ;
-        `quantity` et `pru_native` restent ceux des ordres et ne se
-        multiplient PAS par le cours. `xirr`, `all_lines`, `total_pnl_eur` et
-        `total_pnl_pct` sortent alors null (`total_pnl_unavailable_reason`).
+        (`price_unavailable`, `fx_unavailable`, `split_plan_unavailable`,
+        `split_scale_unknown`). La troisième : les divisions d'actions du titre
+        n'ont pas pu être lues ; `quantity` et `pru_native` restent ceux des
+        ordres. La quatrième : le titre divise ou vient de diviser, et aucun
+        échange ne prouve encore que le cours et la quantité soient à la même
+        échelle. Dans les deux cas, ne PAS multiplier l'un par l'autre.
+        `xirr`, `all_lines`, `total_pnl_eur` et `total_pnl_pct` sortent
+        alors null (`total_pnl_unavailable_reason`).
 
         DIVIDENDES : dans `dividends_reconciliation`, un détachement `pending`
         n'est pas encore rapproché et sa fenêtre de rapprochement (60 jours)

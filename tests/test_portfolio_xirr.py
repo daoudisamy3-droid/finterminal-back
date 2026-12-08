@@ -563,6 +563,9 @@ class _FakeYFinance:
     def __init__(self, prices: dict[str, float]) -> None:
         self._prices = prices
 
+    async def get_split_events(self, symbol: str) -> list[dict[str, Any]]:
+        return []  # aucune division autour de l'instant lu (D140)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         if symbol == "CRWD":
             return {"2026-07-02 00:00:00-04:00": 4.0}
@@ -781,7 +784,7 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 def test_the_shape_version_keeps_moving_with_the_shape():
     # Le nom dit le contrat : ce test SUIT le numéro. v13 depuis que
     # `cash_diagnostics` porte les jambes de change (D65-2a).
-    assert _summary()["shape_version"] == "v18"
+    assert _summary()["shape_version"] == "v19"
 
 
 # --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------

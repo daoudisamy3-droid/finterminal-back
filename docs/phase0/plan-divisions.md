@@ -58,7 +58,8 @@ médiane, 0,23 s au plus. Livre factice après coupure : +169 %.
   livre factice sert `dividends_native: 0.0`, « aucun détachement », un fait
   faux. Ligne D139.
 - Un plan lu AVANT l'instant d'une division reste gardé jusqu'à 24 h après :
-  déduit du code, non mesuré. Ligne D140, à mesurer un jour de division.
+  déduit du code, non mesuré. Ligne D140, mesurée et corrigée le 2026-12-08
+  (`division-echelle.md`).
 - `total_pnl_pct` divise encore le résultat des lignes valorisées par le coût de
   toutes : défaut antérieur, que `unpriced_lines` signale sans le corriger.
   Ligne D141.

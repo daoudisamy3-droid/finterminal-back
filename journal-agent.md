@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 04:25 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, aucune PR, aucun ticket. Verrou de 01:50 UTC périmé (94 min) : le réveil précédent est mort avec 19 passages (01:32 à 02:48 UTC) non commités. Repris, commités, verrou reposé à 03:25.
+- **Fait** : 12 passages de plus, de 03:25 à 04:21 UTC ; 60 passages au total dans `docs/phase0/division-echelle.json`.
+- **Lu** : `RC` et `APRE` toujours à l'ancienne échelle à 04:21 UTC, leur division toujours absente du plan mensuel. `BID.VN` (Hanoï, 117,96 pour 100) a ouvert à 02:32 UTC à 25 250 contre une veille de 29 350 non divisée : la forme SITM, vue après l'ouverture (−14 % servi pour ~0 % réel). `5606.KL` (42 pour 41) a rejoint sa veille à 2,34.
+- **Suite, sur CETTE branche** : même commande, `collecte --passages 12 --pause 300`, surtout 09:00 et 14:20-14:45 UTC ; puis `analyse`, E2 à E4, et le code (en Opus).
+
 ## 2026-12-08 00:20 UTC — pilote local (Opus) : D135 et D140 en mesure, branche `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR, aucun ticket. Dernière livrée F105 (front) → back : D135, avec D140 (même fenêtre).

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 21:35 UTC — pilote local (Sonnet) : D145-0, suite du premier soir (`#978`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Dernière livrée F106, donc une ligne back ; D143 et D144 hors de leur fenêtre, D145 dans la sienne. Verrou posé à 19:40, rafraîchi à 21:08.
+- **Mesuré** (collecte 19:38 à 21:21, 363 lectures au gel, 0 erreur ; trou de 20:18 à 21:02, poste en veille) : les 13 indices d'Asie décrochés le restent ; Europe et Amériques justes (C4 220/220).
+- **Trouvé** : à l'ouverture de Wellington (21:00), `^NZ50` sert une veille JUSTE mais sa ligne quotidienne du 08/12 a disparu ; la règle « ligne précédente » donnerait +0,58 % au lieu de +0,20 %. C2 142/143, C3 132/143 : la ligne précédente ne peut pas être l'arbitre seule.
+- **Pas codé**, PR `#978` (Phase 0 seulement), non fusionnée par moi (pilote).
+- **Suite** : D145 `collecte --jusqua 2026-12-09T03:50:00Z` (regarder la ligne de la veille à l'ouverture de Sydney 23:00, Tokyo/Séoul 00:00, Hong Kong 01:30) ; D144 à 22:10, 23:10, 05:10 ; D143 à 02:10. Le poste se met en veille : une collecte longue y perd des tours.
+
 ## 2026-12-08 19:30 UTC — pilote local (Opus) : D145-0, premier soir (`#977`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 et D144 hors de leur fenêtre, D145 dans la sienne. Verrou posé à 18:58.

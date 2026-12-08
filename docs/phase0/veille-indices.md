@@ -3,6 +3,8 @@
 Sonde : `scripts/measure_veille_indices.py`, critères écrits et poussés **avant**
 toute lecture des vingt indices neufs. Gel : `docs/phase0/veille-indices.json`.
 **Mesure en cours : un soir sur deux au moins, le lundi manque. Rien n'est codé.**
+**Depuis 21:21 UTC le 08/12, C2 et C3 échouent sur `^NZ50` à son ouverture :
+la règle « ligne précédente » n'est plus acquise (section « Suite du premier soir »).**
 
     python -m scripts.measure_veille_indices collecte --jusqua <instant ISO>   # ajoute au gel
     python -m scripts.measure_veille_indices                                   # verdict, hors réseau
@@ -40,6 +42,43 @@ déduite du pourcentage publié 14 024,28, ligne du 07/12 13 991,82. Trois valeu
 aucun arbitre. Selon la règle écrite d'avance, ce cas-là devra sortir `null` avec
 sa raison, pas une variation choisie.
 
+## Suite du premier soir : de 19:38 à 21:21 UTC
+
+Huit tours de plus (19:38 à 20:18, puis 21:02 et 21:21 : le poste s'est mis en
+veille entre 20:18 et 21:02, aucun tour perdu n'est remplacé). **363 lectures,
+0 erreur.** Les treize indices décrochés le restent jusqu'au dernier tour, sauf
+`^NZ50` ; Europe et Amériques restent justes (C4 : 220 / 220, 20 indices).
+
+`^NZ50` ouvre sa séance du 09/12 à 21:00 UTC, et c'est **la règle candidate qui
+se trompe** :
+
+| lecture | cours | `previousClose` | dernières lignes quotidiennes |
+|---|---|---|---|
+| 20:18 | 14 045,18 (08/12) | 14 125,00 | …, 04/12, 07/12, **08/12** |
+| 21:02 | 14 045,18 (08/12) | 14 125,00 | …, 04/12, 07/12 — **le 08/12 a disparu** |
+| 21:21 | 14 072,80 (09/12) | **14 045,18**, la clôture du 08/12 | …, 04/12, 07/12, 09/12 — **toujours sans le 08/12** |
+
+À 21:21, la veille annoncée est juste et le pourcentage publié (+0,197 %) aussi
+(veille déduite 14 045,13, écart 0,000 4 %). C'est la ligne quotidienne qui ment :
+sur elle, la variation serait **+0,58 %** (contre 13 991,82, le 07/12). La sonde
+classe donc cette lecture « décrochée », C2 tombe à 142 / 143 et C3 à 132 / 143.
+
+| critère | mesuré à 21:21 | état |
+|---|---|---|
+| C1 | 11 indices neufs décrochés | passe |
+| C2 | 142 / 143 | **échoue** : `^NZ50` à l'ouverture, la ligne 1 manque |
+| C3 | 132 / 143 | **échoue** : `^NZ50` (11 lectures) |
+| C4 | 220 / 220, 20 indices | passe |
+| C5 | 1 soir (le 09/12 compté est le même soir, à Wellington) | **attend** |
+
+Conséquence, selon la règle écrite d'avance (« si C2 échoue, la cause n'est pas
+celle qu'on croit ; la chercher avant de coder ») : **la ligne quotidienne
+précédente ne peut pas être prise seule pour arbitre.** Elle peut perdre la
+séance de la veille au moment où la place ouvre. Le relevé de cette nuit doit
+dire si les autres places font de même à leur ouverture (Sydney 23:00 UTC, Tokyo
+et Séoul 00:00, Hong Kong 01:30), et si un trou dans les lignes (date de la
+ligne 1 ≠ séance précédente du calendrier) suffit à reconnaître ce cas.
+
 ## Ce que ça suggère, sans l'établir
 
 Les treize veilles décrochées portent toutes un cours antérieur à la séance que
@@ -57,8 +96,9 @@ Trois titres, pas un panel : rien n'y montre le défaut.
 
 ## Ce qu'il reste à lire
 
-1. La nuit du 08 au 09/12 jusqu'à 03:50 UTC : fin de l'état à l'ouverture de
-   chaque place, et début éventuel en Europe et en Amérique.
+1. La nuit du 08 au 09/12, de 21:30 à 03:50 UTC : fin de l'état à l'ouverture de
+   chaque place, **ligne de la veille présente ou non à l'ouverture** (cas
+   `^NZ50`), et début éventuel en Europe et en Amérique.
 2. Le soir du 09/12.
 3. Le lundi 14/12 de 18:00 UTC à l'ouverture de Sydney : la ligne précédente est
    alors celle d'un vendredi.

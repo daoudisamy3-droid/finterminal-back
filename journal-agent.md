@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 15:55 UTC — pilote local (Sonnet) : F106 codée, `front#256` ouverte
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Dernière livrée D140 (back) → F106 (front). Verrou posé à 15:29.
+- **Relu au MCP** : `portfolio_summary` en `v18` à 15:26 (déploiement en cours), **`v19` à 15:48**, six lignes valorisées : D140 déployée.
+- **Fait** : quatrième raison `split_scale_unknown` dans `UNVALUED_REASONS` (courte « en attente du premier échange après une division », longue qui dit que la valeur revient au premier échange) ; quantité jamais « d'après les ordres » (plan lu). Fixture des vraies routes, rien de rendu muet : `0SZ.F` (Ready Capital à Francfort, 1 pour 10 le 08/12, dernier échange le 07/12) sort `split_scale_unknown`.
+- **Vérifié** : test 3/5 rouges avant le code, `check:ligne-non-valorisee` 36/38 sans le libellé ; build 0, smoke 0, 121/122 `check:*` à 0 — `check:unit` a dépassé 5 s sur `presentedStatements` (non touché), 41/41 relancé seul.
+- **Suite** : après la fusion de `front#256`, PR back de file (F106 `LIVRÉ`). D143 le 09/12 dès 02:10 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 15:20 UTC — pilote local (Opus) : D140 codée, D135 close sans code (`#973`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouvert. Verrou posé à 15:00, sur la branche `d135-division-echelle`.

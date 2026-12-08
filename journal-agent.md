@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 09:00 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 08:05.
+- **Fait** : 12 passages de 08:02 à 08:58 UTC, 108 au total dans `docs/phase0/division-echelle.json` (`74ce4e3d`).
+- **Lu** : `ATORX.ST` (Stockholm, 1 pour 1000, division à 08:00) ouvre à 08:02 à 7,508 contre une veille déjà remise à 7,7 : cours et veille à la même échelle dès le premier échange, la forme SITM n'y apparaît pas. `7AL0.SG` : veille rejointe vers 07:14. `RC` (0,445) et `APRE` (0,2616) toujours à l'ancienne échelle. `BID.VN` toujours comparé à une veille non divisée (24 500 contre 29 350).
+- **Suite, sur CETTE branche** : `collecte --passages 12 --pause 300` vers 10:00 et surtout 13:30-14:45 UTC (bascule RC/APRE), `analyse`, E2 à E4, et le code (en Opus). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 07:55 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 06:56.

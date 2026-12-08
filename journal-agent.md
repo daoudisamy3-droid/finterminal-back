@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 17:35 UTC — pilote local (Opus) : D144 ouverte et mesurée à moitié (`#975`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143, seule ligne `PRÊT`, hors de sa fenêtre. Verrou posé vers 17:23.
+- **Trouvé au MCP** (17:23) : `ticker_valuation_bands("RC")` sert 725 M$ et P/B 0,47 pour 80 M$ à la cotation, jour de son regroupement 1 pour 10. Défaut déjà lu à 05:35, jamais mis dans la file. Cause : série divisée avant de porter la division, réponse gardée 24 h.
+- **Mesuré** (`docs/phase0/division-serie.md`, critères commités avant lecture) : première règle REFUSÉE (`AFX.VN` : série divisée, aucune division annoncée). Seconde règle : 0 fausse alerte sur 103 titres américains (T1). T2 non conclu. Rien dans `app/`.
+- **Suite, cette nuit, deux collectes ensemble** : D144 depuis `main` une fois `#975` fusionnée (`python -m scripts.measure_division_serie collecte` vers 22:10, 23:10, 05:10 UTC) ; D143 sur sa branche `d143-veille-non-divisee` (22:50, puis 02:10). À défaut de deux lignes neuves, `BLNK` et `CETX` le 11/12 dès 05:00 UTC. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 16:38 UTC — pilote local (Opus) : D143, critères commités AVANT lecture, sur `d143-veille-non-divisee` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 seule ligne `PRÊT` ; lignes `BLOQUÉ` relues, aucune condition levée.

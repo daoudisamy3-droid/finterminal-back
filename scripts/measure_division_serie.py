@@ -202,15 +202,23 @@ def analyse() -> int:
 
 
 def temoins() -> int:
-    if not WITNESSES.exists():
-        plan = json.loads(FREEZE.with_name("plan-divisions.json").read_text(encoding="utf-8"))
-        rows = asyncio.run(_collect([s for s in plan["rows"] if US.match(s)]))
+    rows = json.loads(WITNESSES.read_text(encoding="utf-8"))["rows"] if WITNESSES.exists() else {}
+    # Le premier gel n'a laissé que 74 titres lisibles sur les 100 exigés : le second
+    # (D139) complète, par la même règle. Un titre déjà lu n'est pas relu.
+    missing = [
+        s
+        for name in ("plan-divisions.json", "calendrier-dividendes.json")
+        for s in json.loads(FREEZE.with_name(name).read_text(encoding="utf-8"))["rows"]
+        if US.match(s) and s not in rows
+    ]
+    if missing:
+        rows |= asyncio.run(_collect(dict.fromkeys(missing)))
         WITNESSES.write_text(
             json.dumps({"started_at": echelle._now(), "rows": rows}, separators=(",", ":")) + "\n",
             encoding="utf-8",
         )
     read, compared, alerts, left = 0, 0, [], []
-    for symbol, row in json.loads(WITNESSES.read_text(encoding="utf-8"))["rows"].items():
+    for symbol, row in rows.items():
         last = traded(row.get("quote"))
         if "series" not in row or "events" not in row or last is None or row["events"]:
             left.append(symbol)

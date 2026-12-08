@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 14:58 UTC — pilote local (Sonnet) : D135 et D140, collecte TERMINÉE sur `d135-division-echelle` (pas de PR)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 13:44.
+- **Fait** : 15 passages de 13:43 à 14:54 UTC, 171 au total dans `docs/phase0/division-echelle.json` (`d3d0f528`). La bascule est couverte : la collecte s'arrête là.
+- **Lu** : à 14:29:27, `RC` 0,445 / veille 0,5344 (−16,7 %, `PRE`) et `APRE` 0,2616 / 0,2767, ancienne échelle. À 14:34:32 (`REGULAR`), `RC` 4,47 / 4,42 (+1,13 %) et `APRE` 2,21 / 2,0928 : cours ET veille passent à la nouvelle échelle ensemble, au premier échange ; l'événement mensuel (14:30:00) passe de « à venir » à « passé » dans le même intervalle. Aucun passage mêlé américain ; témoins et « lendemain » sans changement d'échelle. Non observé : 14:29:27 à 14:30:00, la minute où `SITM` était mêlé le 07/12.
+- **Suite, sur CETTE branche, en Opus** : `analyse`, conclure E1 à E5 (`BID.VN` reste comparé à une veille non divisée), puis le code ou la fermeture de D135/D140. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 13:33 UTC — pilote local (Sonnet) : D135 et D140, collecte poursuivie sur `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 12:36.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 15:20 UTC — pilote local (Opus) : D140 codée, D135 close sans code (`#973`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouvert. Verrou posé à 15:00, sur la branche `d135-division-echelle`.
+- **Mesuré** (171 passages, `docs/phase0/division-echelle.md`) : le cours de Yahoo ne suit pas l'instant de la division (deux heures avant sur `0SZ.SG`, au premier échange sur `RC` et `APRE`, pas de la journée sur six lignes sans échange). La division entre au plan 7 h 56 au moins avant de valoir.
+- **D140** : plan gardé 6 h avec l'instant de chaque division ; une ligne sans échange postérieur à la division sort `split_scale_unknown` (`/summary` `v19`). Rejeu : 0 valeur fausse sur 2 210 lectures, contre 564 à l'horloge, 734 non valorisées. Règle écrite APRÈS lecture, à rejuger.
+- **D135** : close par son critère, aucune ligne américaine à deux échelles. La dernière demi-minute avant 14:30 n'a pas été lue.
+- **Fusion** : laissée au pilote. À relire ensuite au MCP : `portfolio_summary` en `v19`, six lignes valorisées.
+- **Suite** : F106 (front) après déploiement ; D143 le 09/12 dès 02:10 UTC (`AFX.VN`, `DPR.VN`), avec le `rejeu` de D140. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 14:58 UTC — pilote local (Sonnet) : D135 et D140, collecte TERMINÉE sur `d135-division-echelle` (pas de PR)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Verrou posé à 13:44.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-08 19:30 UTC — pilote local (Opus) : D145-0, premier soir (`#977`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 et D144 hors de leur fenêtre, D145 dans la sienne. Verrou posé à 18:58.
+- **Mesuré** (33 indices, 132 lectures, 0 erreur, 18:58 à 19:18) : 13 indices d'Asie-Pacifique sur 16 portent la clôture d'avant-hier, aucun des 17 d'Europe et d'Amérique. Pourcentage publié d'accord avec la ligne précédente sur 12 des 13 ; `^NZ50` (non servi) contredit les deux, donc une branche `null`. `6525.T`, `BHP.AX`, `0700.HK` justes au MCP.
+- **Pas codé** : C5 demande deux soirs dont un lundi. L'écran reste faux le soir pour Sydney et Hong Kong.
+- **Suite** : D144 à 22:10, 23:10 et 05:10 UTC ; D145 `collecte --jusqua 2026-12-09T03:50:00Z` en parallèle (elle ajoute au gel) ; D143 à 02:10. Puis D145 le soir du 09/12 et le lundi 14/12. D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 19:10 UTC — pilote local (Sonnet) : D145 ajoutée à la file (`#976`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. D143 et D144, seules lignes `PRÊT`, hors de leur fenêtre (22:10 et 02:10 UTC) ; dernière livrée F106, donc une ligne back. Verrou posé à 19:00.

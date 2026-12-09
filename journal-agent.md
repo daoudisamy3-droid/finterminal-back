@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-09 13:05 UTC — pilote local (Opus) : D145-0, reprise de la nuit (`#980`)
+
+- **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 23:06 UTC jamais retiré (périmé, 14 h) : le réveil de 23:06 est mort sans commit ni journal, sa collecte D145 restée dans l'arbre de travail de `d145-0c-collecte-nuit`. Verrou repris à 13:05.
+- **Mesuré** (21:48 à 23:21, 330 lectures, 0 erreur ; arrêt ensuite, poste en veille) : Sydney fait comme Wellington, la ligne du 08/12 disparaît à l'ouverture (23:00) ; la règle « ligne précédente » est refusée.
+- **Fait** : règle R2 (deux témoins sur trois, `null` sinon) écrite dans la sonde, jugée seulement après 2026-12-09 14:00 UTC ; 8 tests verts (3 rouges avant). Rien dans `app/`. PR `#980`.
+- **Non lu** : D143 (Vietnam 02:10) et D144 (22:10, 23:10, 05:10) cette nuit — aucune trace de collecte.
+- **Suite** : D145 `collecte --jusqua 2026-12-10T02:00:00Z` vers 18:00 UTC, poste hors veille ; D144 et D143 à leurs fenêtres (à défaut `BLNK`/`CETX` le 11/12). D114 à relancer par Daoudi avant le 10/12.
+
 ## 2026-12-08 21:35 UTC — pilote local (Sonnet) : D145-0, suite du premier soir (`#978`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni front, aucun ticket. Dernière livrée F106, donc une ligne back ; D143 et D144 hors de leur fenêtre, D145 dans la sienne. Verrou posé à 19:40, rafraîchi à 21:08.

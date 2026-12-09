@@ -45,6 +45,24 @@ chercher avant de coder.
 
 Informatif : première et dernière lecture décrochées, par indice et par jour.
 
+Règle R2, écrite le 2026-12-09 vers 13:30 UTC APRÈS la lecture de la nuit du 08
+au 09/12 : à l'ouverture de Wellington (21:00 UTC) puis de Sydney (23:00 UTC),
+la ligne quotidienne de la veille disparaît alors que `previousClose` et le
+pourcentage publié redeviennent justes ; C2 et C3 tombent, la ligne 1 ne peut
+pas arbitrer seule. R2 prend la valeur sur laquelle deux témoins sur trois
+s'accordent (veille, veille publiée, ligne 1), `null` quand aucun accord.
+La « vraie » veille d'une lecture est la dernière clôture avant son jour dans
+l'UNION des lignes lues sur tout le gel pour ce symbole (une ligne disparue à
+une lecture reste vue aux autres). Née sur le gel d'avant `R2_FROM`, elle n'est
+jugée que sur les lectures postérieures :
+
+- R2a : 0 lecture fausse (valeur retenue en désaccord avec la vraie veille).
+- R2b : la ligne de la veille manquante (ligne 1 antérieure à la vraie veille)
+  vue sur au moins deux indices après `R2_FROM` ; sinon R2 n'est pas jugée sur
+  le cas qui l'a fait naître.
+- `null` compté, et nommé par indice : un `null` n'est pas une faute, mais un
+  indice servi qui sort `null` toute une soirée se dit avant de coder.
+
 Un symbole illisible est noté `error` à cette lecture, jamais remplacé. Sortie
 3, rien d'écrit, si aucune lecture n'aboutit.
 """
@@ -69,6 +87,7 @@ NEUFS = (
     "^BSESN", "^NSEI", "^HSCE", "^KQ11", "^IBEX", "^AEX", "^SSMI", "^BFX",
     "FTSEMIB.MI", "^GSPTSE", "^BVSP", "^MXX",
 )
+R2_FROM = "2026-12-09T14:00:00Z"
 EVERY_SECONDS = 600
 SAME_RATIO = 1e-6
 GAP_PCT = 0.02
@@ -131,12 +150,51 @@ def judge(read: dict) -> dict | None:
     if len(before) < 2:
         return None
     merged = abs(price / prev - 1) <= SAME_RATIO
+    published = price / (1 + pct / 100)
     return {
         "symbol": read["symbol"], "read_at": read["read_at"], "day": day, "merged": merged,
+        "prev": prev, "published": published, "row1": before[-1],
+        "row1_date": [d for d, _ in read["rows"] if d < day][-1],
         "stale": not merged and not agree(prev, before[-1]),
         "prev_is_row2": agree(prev, before[-2]),
-        "published_is_row1": agree(price / (1 + pct / 100), before[-1]),
+        "published_is_row1": agree(published, before[-1]),
     }
+
+
+def r2_base(j: dict) -> float | None:
+    """Deux témoins sur trois ; `None` quand aucun ne s'accorde à un autre."""
+    if agree(j["prev"], j["published"]) or agree(j["prev"], j["row1"]):
+        return j["prev"]
+    if agree(j["published"], j["row1"]):
+        return j["row1"]
+    return None
+
+
+def r2(reads: list[dict], kept: list[dict]) -> dict:
+    union: dict[str, dict[str, float]] = {}
+    for r in sorted((r for r in reads if "error" not in r), key=lambda r: r["read_at"]):
+        union.setdefault(r["symbol"], {}).update({d: c for d, c in r["rows"]})
+    out = {k: {"juste": 0, "null": 0, "faux": [], "ligne_manquante": []}
+           for k in ("avant", "apres")}
+    nulls: dict[str, int] = {}
+    for j in kept:
+        side = out["apres" if j["read_at"] >= R2_FROM else "avant"]
+        true_date = max(d for d in union[j["symbol"]] if d < j["day"])
+        truth = union[j["symbol"]][true_date]
+        if j["row1_date"] < true_date and j["symbol"] not in side["ligne_manquante"]:
+            side["ligne_manquante"].append(j["symbol"])
+        base = r2_base(j)
+        if base is None:
+            side["null"] += 1
+            nulls[j["symbol"]] = nulls.get(j["symbol"], 0) + 1
+        elif agree(base, truth):
+            side["juste"] += 1
+        else:
+            side["faux"].append(f"{j['symbol']} {j['read_at']}")
+    for side in out.values():
+        side["ligne_manquante"].sort()
+    return {**out, "null_par_indice": nulls,
+            "r2a": not out["apres"]["faux"], "r2b": len(out["apres"]["ligne_manquante"]) >= 2}
 
 
 def analyse(reads: list[dict]) -> dict:
@@ -170,6 +228,7 @@ def analyse(reads: list[dict]) -> dict:
                n_sound >= 20 and not c4_failed],
         "c4_failed": c4_failed,
         "c5": [days, len(days) >= 2 and any(date.fromisoformat(d).weekday() == 0 for d in days)],
+        "r2": r2(reads, kept),
     }
 
 

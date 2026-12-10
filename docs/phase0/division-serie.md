@@ -1,0 +1,64 @@
+# Phase 0 — D144 : la série quotidienne est divisée avant de porter sa division
+
+Sonde `scripts/measure_division_serie.py` ; gels `division-serie.json` (deux passages,
+2026-12-08 17:24 et 17:27 UTC) et `division-serie-temoins.json`. **Mesure en cours : rien
+n'est codé dans `app/`.**
+
+## Le défaut servi
+
+MCP, le 2026-12-08 à 17:23 UTC, jour du regroupement 1 pour 10 de `RC` :
+
+| | servi | cotation |
+|---|---|---|
+| capitalisation de `ticker_valuation_bands("RC")` | **725 M$** | 80 M$ (`ticker_quote`) |
+| `split_factor_since_filing` | 1 | 0,1 attendu |
+| P/B courant | 0,47 | 0,05 environ |
+
+Les bandes historiques sont dix fois trop hautes aussi (P/B médian 8,02). `APRE`,
+regroupée le même jour, est juste (facteur 0,125).
+
+`quality.load_prices` lit les clôtures ET le plan dans la même série (D136), pour qu'ils
+soient à la même échelle. Avant l'ouverture du jour de la division ils ne le sont pas :
+les clôtures de `RC` étaient déjà regroupées, et sans bougie du jour la colonne
+`Stock Splits` ne portait rien. La réponse, calculée à ce moment-là, est gardée 24 h ;
+la série relue à 17:24 est juste. Même lecture pour `/quality` (Altman Z d'origine),
+`/shareholder-returns` et les pairs de `/relative-valuation` : déduit du code, non relevé.
+
+## Premier passage : la première règle est refusée
+
+Critères commités avant lecture (`S1` à `S3`, en tête de la sonde). La règle était :
+refuser quand le plan mensuel porte une division postérieure à la dernière clôture.
+
+| ligne | série | division au plan | la règle |
+|---|---|---|---|
+| `AFX.VN` (13 pour 10 le 09/12) | **nouvelle échelle** (7 430,77 pour 9 660) | **aucune**, ni mensuel ni quotidien | ne voit rien |
+| `DPR.VN`, `DUB.AX`, `TMX.AX` (09/12) | ancienne | annoncée | refuse |
+| `0SZ.F`, `BID.VN` et huit autres (08/12), sans clôture du jour | nouvelle, ou non jugée | portée par une ligne sans clôture | refuserait une série juste |
+
+S2 tombe sur `AFX.VN`. S3 dit de refuser le prix et non de le corriger : les divisions
+annoncées n'ont pas toutes divisé la série. **L'annonce et la division de la série sont
+deux événements que Yahoo ne synchronise pas.**
+
+## Seconde règle, jugée sur d'autres lectures
+
+Refuser le prix si la série ne porte pas de division postérieure au dernier échange coté
+et que sa clôture du jour de cet échange s'écarte du cours coté d'un rapport de 1,1 au
+moins (« cotation »), ou si le plan porte une division qu'elle ne porte pas encore
+(« plan »). Critères `T1` à `T3` commités avant de l'appliquer.
+
+- **T1, fausses alertes : tenu.** 0 refus sur **103** titres américains sans division
+  depuis le 01/12, dont 102 avec une clôture comparée. Le premier gel prévu n'en laissait
+  que 74 (0 refus) sur les 100 exigés ; un second gel existant a complété, règle
+  inchangée. Lu en séance : l'avant-séance n'est pas couverte.
+- **T2, défaut vu : pas encore conclu.** Il faut deux lignes neuves dans l'état fautif.
+  `AFX.VN` est refusée par « cotation » au second passage, mais la règle en est née : elle
+  ne compte pas.
+- **T3, retour : aucun refus** sur les lignes du 08/12 qui portent leur division, à
+  rejuger sur celles des 09/12 et 10/12.
+
+## Suite
+
+`collecte` pendant la nuit du 08 au 09/12 : vers 22:10 UTC (`ORN.JO`), 23:10 (places
+allemandes) et 05:10 (`DUBRF`), puis avant l'ouverture des places du 10/12. Si deux lignes
+neuves ne passent pas dans l'état fautif, `BLNK` et `CETX` le 11/12 dès 05:00 UTC. Puis
+`analyse`, et le code seulement si T1, T2 et T3 tiennent.

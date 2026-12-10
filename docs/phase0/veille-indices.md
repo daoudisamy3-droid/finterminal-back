@@ -1,0 +1,157 @@
+# D145-0 — après la séance, la veille d'un indice est-elle celle de son cours ?
+
+Sonde : `scripts/measure_veille_indices.py`, critères écrits et poussés **avant**
+toute lecture des vingt indices neufs. Gel : `docs/phase0/veille-indices.json`.
+**Mesure en cours : un soir sur deux au moins, le lundi manque. Rien n'est codé.**
+**Depuis 21:21 UTC le 08/12, C2 et C3 échouent sur `^NZ50` à son ouverture :
+la règle « ligne précédente » n'est plus acquise (section « Suite du premier soir »).**
+**La nuit du 08 au 09/12, Sydney fait de même à 23:00 UTC : la règle R2 (deux
+témoins sur trois) est écrite, et ne se juge que sur les lectures d'après le
+2026-12-09 14:00 UTC (section « Nuit du 08 au 09/12 »).**
+
+    python -m scripts.measure_veille_indices collecte --jusqua <instant ISO>   # ajoute au gel
+    python -m scripts.measure_veille_indices                                   # verdict, hors réseau
+
+## Ce qui était connu avant
+
+Le mardi 2026-12-08 à 18:52 UTC, au MCP : `markets_indices` sert `ASX200` à
+−0,285 % et `HANG_SENG` à +1,26 %, contre la clôture du 04/12. Contre celle du
+07/12 : −0,069 % et +0,90 %. Les onze autres indices servis sont justes.
+
+## Premier soir : mardi 2026-12-08, de 18:58 à 19:18 UTC
+
+33 indices (les treize servis, vingt neufs), quatre tours (deux à 18:58, puis 19:08 et 19:18) : **132
+lectures, 0 erreur**, état identique aux quatre tours.
+
+| | indices | veille de la bonne séance | veille d'avant-hier |
+|---|---|---|---|
+| Asie-Pacifique, séance suivante annoncée | 16 | 3 (`^N225`, `^KS11`, `^STI`) | **13** |
+| Europe, séance du jour finie | 9 | 9 | 0 |
+| Amériques, en séance | 8 | 8 | 0 |
+
+Le plus gros écart : `^TWII` (Taipei), 38 976,81 contre 40 963,50 donne
+**−4,85 %** ; contre la clôture du 07/12 (38 886,28), **+0,23 %**.
+
+| critère | mesuré | état |
+|---|---|---|
+| C1, le défaut est général | 11 indices neufs décrochés | passe |
+| C2, c'est la clôture d'avant-hier | 52 / 52 lectures | passe |
+| C3, le pourcentage publié s'accorde à la ligne précédente | 48 / 52 | **échoue** sur `^NZ50` seul |
+| C4, la ligne précédente est juste hors du défaut | 80 / 80, 20 indices | passe |
+| C5, deux soirs dont un lundi | 1 soir | **attend** |
+
+`^NZ50` (Wellington, non servi par l'application) : veille 14 125,00, veille
+déduite du pourcentage publié 14 024,28, ligne du 07/12 13 991,82. Trois valeurs,
+aucun arbitre. Selon la règle écrite d'avance, ce cas-là devra sortir `null` avec
+sa raison, pas une variation choisie.
+
+## Suite du premier soir : de 19:38 à 21:21 UTC
+
+Huit tours de plus (19:38 à 20:18, puis 21:02 et 21:21 : le poste s'est mis en
+veille entre 20:18 et 21:02, aucun tour perdu n'est remplacé). **363 lectures,
+0 erreur.** Les treize indices décrochés le restent jusqu'au dernier tour, sauf
+`^NZ50` ; Europe et Amériques restent justes (C4 : 220 / 220, 20 indices).
+
+`^NZ50` ouvre sa séance du 09/12 à 21:00 UTC, et c'est **la règle candidate qui
+se trompe** :
+
+| lecture | cours | `previousClose` | dernières lignes quotidiennes |
+|---|---|---|---|
+| 20:18 | 14 045,18 (08/12) | 14 125,00 | …, 04/12, 07/12, **08/12** |
+| 21:02 | 14 045,18 (08/12) | 14 125,00 | …, 04/12, 07/12 — **le 08/12 a disparu** |
+| 21:21 | 14 072,80 (09/12) | **14 045,18**, la clôture du 08/12 | …, 04/12, 07/12, 09/12 — **toujours sans le 08/12** |
+
+À 21:21, la veille annoncée est juste et le pourcentage publié (+0,197 %) aussi
+(veille déduite 14 045,13, écart 0,000 4 %). C'est la ligne quotidienne qui ment :
+sur elle, la variation serait **+0,58 %** (contre 13 991,82, le 07/12). La sonde
+classe donc cette lecture « décrochée », C2 tombe à 142 / 143 et C3 à 132 / 143.
+
+| critère | mesuré à 21:21 | état |
+|---|---|---|
+| C1 | 11 indices neufs décrochés | passe |
+| C2 | 142 / 143 | **échoue** : `^NZ50` à l'ouverture, la ligne 1 manque |
+| C3 | 132 / 143 | **échoue** : `^NZ50` (11 lectures) |
+| C4 | 220 / 220, 20 indices | passe |
+| C5 | 1 soir (le 09/12 compté est le même soir, à Wellington) | **attend** |
+
+Conséquence, selon la règle écrite d'avance (« si C2 échoue, la cause n'est pas
+celle qu'on croit ; la chercher avant de coder ») : **la ligne quotidienne
+précédente ne peut pas être prise seule pour arbitre.** Elle peut perdre la
+séance de la veille au moment où la place ouvre. Le relevé de cette nuit doit
+dire si les autres places font de même à leur ouverture (Sydney 23:00 UTC, Tokyo
+et Séoul 00:00, Hong Kong 01:30), et si un trou dans les lignes (date de la
+ligne 1 ≠ séance précédente du calendrier) suffit à reconnaître ce cas.
+
+## Nuit du 08 au 09/12 : de 21:48 à 23:21 UTC
+
+Dix tours (21:48, 21:58, puis toutes les dix minutes jusqu'à 23:21), **330
+lectures, 0 erreur**. La collecte devait tenir jusqu'à 03:50 ; elle s'arrête
+après 23:21 sans rien écrire de plus (poste en veille, le réveil qui la portait
+n'a laissé ni commit ni journal, ses lectures étaient restées dans l'arbre de
+travail et sont reprises ici telles quelles). Tokyo, Séoul et Hong Kong n'ont
+donc **pas** été lus à leur ouverture.
+
+**Sydney (`^AXJO`, `^AORD`) reproduit exactement le cas de Wellington :**
+
+| lecture | cours | `previousClose` | publiée | dernières lignes quotidiennes |
+|---|---|---|---|---|
+| 22:51 | 9 135,80 (08/12) | 9 161,90 (04/12) | 9 142,11 | …, 04/12, 07/12, **08/12** |
+| 23:01 | 9 135,80 (08/12) | 9 161,90 (04/12) | 9 142,11 | …, 04/12, 07/12 — **le 08/12 a disparu** |
+| 23:21 | 9 100,30 (09/12) | **9 135,80**, la clôture du 08/12 | 9 135,75 | …, 07/12, 09/12 — **toujours sans le 08/12** |
+
+`^AORD` pareil (9 209,40 contre 9 240,70, la ligne du 08/12 absente à 23:01 et
+23:21). À 23:21, veille et pourcentage publié sont justes (−0,39 % et −0,34 %),
+la ligne précédente donnerait −0,46 % et −0,44 %. Les onze autres indices
+décrochés le restent jusqu'au dernier tour ; Europe et Amériques restent justes
+(C4 : 420 / 420, 20 indices), **aucune place d'Europe ne décroche** quand Yahoo
+annonce sa séance du lendemain.
+
+| critère | mesuré à 23:21 | état |
+|---|---|---|
+| C1 | 11 indices neufs décrochés | passe |
+| C2 | 260 / 273 | **échoue** : les 13 lectures « ligne 1 manquante » (`^NZ50` 11, `^AXJO` 1, `^AORD` 1) |
+| C3 | 250 / 273 | **échoue** : les mêmes, plus `^NZ50` le premier soir (10) |
+| C4 | 420 / 420, 20 indices | passe |
+| C5 | jours du 08 et du 09/12, aucun lundi | **attend** |
+
+**Ce que ça tranche** : la ligne quotidienne perd la séance de la veille à
+l'**ouverture** de la place suivante, sur deux places sur deux lues à cet
+instant. La règle écrite d'avance (variation sur la ligne 1) est donc
+**refusée** : elle serait fausse à chaque ouverture jusqu'au retour de la ligne.
+
+### La règle R2, écrite après cette lecture
+
+Deux témoins sur trois : veille annoncée, veille publiée (déduite du
+pourcentage), ligne 1. La valeur sur laquelle deux s'accordent est retenue ;
+aucun accord, `null` nommé. La vraie veille d'une lecture se lit dans l'union
+des lignes vues sur tout le gel (la ligne disparue à 23:01 a été vue à 22:51).
+Critères dans la sonde : **R2a**, 0 lecture fausse ; **R2b**, la ligne de la
+veille manquante vue sur au moins deux indices. Les deux se jugent **seulement
+sur les lectures d'après le 2026-12-09 14:00 UTC** : la règle est née sur ce gel.
+
+Pour mémoire, sur ce gel (non jugeant) : 683 lectures justes, 10 `null`
+(`^NZ50` le premier soir, trois valeurs sans accord), 0 fausse.
+
+## Ce que ça suggère, sans l'établir
+
+Les treize veilles décrochées portent toutes un cours antérieur à la séance que
+Yahoo annonce (`currentTradingPeriod.regular.start`), et aucun indice dont la
+séance annoncée est celle du cours n'est décroché. Les places d'Europe seraient
+donc touchées à leur tour quand Yahoo annoncera leur séance du lendemain : à
+lire cette nuit. Cette heure ne suffit pas seule à reconnaître le défaut, trois
+indices la partagent avec une veille juste.
+
+## Les actions
+
+Lues au MCP à la même heure, `ticker_quote` contre `ticker_ohlcv` : `6525.T`
+(5 024), `BHP.AX` (57,85) et `0700.HK` (339,20) portent la clôture du 07/12.
+Trois titres, pas un panel : rien n'y montre le défaut.
+
+## Ce qu'il reste à lire
+
+1. ~~La nuit du 08 au 09/12~~ lue jusqu'à 23:21 seulement (ci-dessus).
+2. Le soir du 09/12, de 18:00 UTC à 02:00 UTC au moins (ouvertures de
+   Wellington 21:00, Sydney 23:00, Tokyo et Séoul 00:00, Hong Kong 01:30) :
+   premier jugement de R2a et R2b. Le poste ne doit pas se mettre en veille.
+3. Le lundi 14/12 de 18:00 UTC à l'ouverture de Sydney : la ligne précédente est
+   alors celle d'un vendredi (C5).

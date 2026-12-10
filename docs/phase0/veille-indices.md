@@ -5,6 +5,9 @@ toute lecture des vingt indices neufs. Gel : `docs/phase0/veille-indices.json`.
 **Mesure en cours : un soir sur deux au moins, le lundi manque. Rien n'est codé.**
 **Depuis 21:21 UTC le 08/12, C2 et C3 échouent sur `^NZ50` à son ouverture :
 la règle « ligne précédente » n'est plus acquise (section « Suite du premier soir »).**
+**La nuit du 08 au 09/12, Sydney fait de même à 23:00 UTC : la règle R2 (deux
+témoins sur trois) est écrite, et ne se juge que sur les lectures d'après le
+2026-12-09 14:00 UTC (section « Nuit du 08 au 09/12 »).**
 
     python -m scripts.measure_veille_indices collecte --jusqua <instant ISO>   # ajoute au gel
     python -m scripts.measure_veille_indices                                   # verdict, hors réseau
@@ -79,6 +82,56 @@ dire si les autres places font de même à leur ouverture (Sydney 23:00 UTC, Tok
 et Séoul 00:00, Hong Kong 01:30), et si un trou dans les lignes (date de la
 ligne 1 ≠ séance précédente du calendrier) suffit à reconnaître ce cas.
 
+## Nuit du 08 au 09/12 : de 21:48 à 23:21 UTC
+
+Dix tours (21:48, 21:58, puis toutes les dix minutes jusqu'à 23:21), **330
+lectures, 0 erreur**. La collecte devait tenir jusqu'à 03:50 ; elle s'arrête
+après 23:21 sans rien écrire de plus (poste en veille, le réveil qui la portait
+n'a laissé ni commit ni journal, ses lectures étaient restées dans l'arbre de
+travail et sont reprises ici telles quelles). Tokyo, Séoul et Hong Kong n'ont
+donc **pas** été lus à leur ouverture.
+
+**Sydney (`^AXJO`, `^AORD`) reproduit exactement le cas de Wellington :**
+
+| lecture | cours | `previousClose` | publiée | dernières lignes quotidiennes |
+|---|---|---|---|---|
+| 22:51 | 9 135,80 (08/12) | 9 161,90 (04/12) | 9 142,11 | …, 04/12, 07/12, **08/12** |
+| 23:01 | 9 135,80 (08/12) | 9 161,90 (04/12) | 9 142,11 | …, 04/12, 07/12 — **le 08/12 a disparu** |
+| 23:21 | 9 100,30 (09/12) | **9 135,80**, la clôture du 08/12 | 9 135,75 | …, 07/12, 09/12 — **toujours sans le 08/12** |
+
+`^AORD` pareil (9 209,40 contre 9 240,70, la ligne du 08/12 absente à 23:01 et
+23:21). À 23:21, veille et pourcentage publié sont justes (−0,39 % et −0,34 %),
+la ligne précédente donnerait −0,46 % et −0,44 %. Les onze autres indices
+décrochés le restent jusqu'au dernier tour ; Europe et Amériques restent justes
+(C4 : 420 / 420, 20 indices), **aucune place d'Europe ne décroche** quand Yahoo
+annonce sa séance du lendemain.
+
+| critère | mesuré à 23:21 | état |
+|---|---|---|
+| C1 | 11 indices neufs décrochés | passe |
+| C2 | 260 / 273 | **échoue** : les 13 lectures « ligne 1 manquante » (`^NZ50` 11, `^AXJO` 1, `^AORD` 1) |
+| C3 | 250 / 273 | **échoue** : les mêmes, plus `^NZ50` le premier soir (10) |
+| C4 | 420 / 420, 20 indices | passe |
+| C5 | jours du 08 et du 09/12, aucun lundi | **attend** |
+
+**Ce que ça tranche** : la ligne quotidienne perd la séance de la veille à
+l'**ouverture** de la place suivante, sur deux places sur deux lues à cet
+instant. La règle écrite d'avance (variation sur la ligne 1) est donc
+**refusée** : elle serait fausse à chaque ouverture jusqu'au retour de la ligne.
+
+### La règle R2, écrite après cette lecture
+
+Deux témoins sur trois : veille annoncée, veille publiée (déduite du
+pourcentage), ligne 1. La valeur sur laquelle deux s'accordent est retenue ;
+aucun accord, `null` nommé. La vraie veille d'une lecture se lit dans l'union
+des lignes vues sur tout le gel (la ligne disparue à 23:01 a été vue à 22:51).
+Critères dans la sonde : **R2a**, 0 lecture fausse ; **R2b**, la ligne de la
+veille manquante vue sur au moins deux indices. Les deux se jugent **seulement
+sur les lectures d'après le 2026-12-09 14:00 UTC** : la règle est née sur ce gel.
+
+Pour mémoire, sur ce gel (non jugeant) : 683 lectures justes, 10 `null`
+(`^NZ50` le premier soir, trois valeurs sans accord), 0 fausse.
+
 ## Ce que ça suggère, sans l'établir
 
 Les treize veilles décrochées portent toutes un cours antérieur à la séance que
@@ -96,9 +149,9 @@ Trois titres, pas un panel : rien n'y montre le défaut.
 
 ## Ce qu'il reste à lire
 
-1. La nuit du 08 au 09/12, de 21:30 à 03:50 UTC : fin de l'état à l'ouverture de
-   chaque place, **ligne de la veille présente ou non à l'ouverture** (cas
-   `^NZ50`), et début éventuel en Europe et en Amérique.
-2. Le soir du 09/12.
+1. ~~La nuit du 08 au 09/12~~ lue jusqu'à 23:21 seulement (ci-dessus).
+2. Le soir du 09/12, de 18:00 UTC à 02:00 UTC au moins (ouvertures de
+   Wellington 21:00, Sydney 23:00, Tokyo et Séoul 00:00, Hong Kong 01:30) :
+   premier jugement de R2a et R2b. Le poste ne doit pas se mettre en veille.
 3. Le lundi 14/12 de 18:00 UTC à l'ouverture de Sydney : la ligne précédente est
-   alors celle d'un vendredi.
+   alors celle d'un vendredi (C5).

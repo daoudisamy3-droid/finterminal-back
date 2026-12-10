@@ -277,7 +277,7 @@ def rejeu(freeze: Path = FREEZE, panel: dict = PANEL) -> int:
         first: dict | None = None
         counts = {"lus": 0, "garde_faux": 0, "horloge_faux": 0, "servi_faux": 0, "servi_null": 0}
         for reading in frozen:
-            row = reading["rows"][symbol]
+            row = reading["rows"].get(symbol) or {}  # ligne ajoutée après ce passage
             q = row.get("quote") or {}
             if "events" not in row or not q.get("regularMarketPrice"):
                 continue

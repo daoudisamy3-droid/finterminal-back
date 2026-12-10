@@ -97,6 +97,15 @@ PANEL = {
     "SPAL.BO": (TENTH, 5, 1),
     "SPAL.NS": (TENTH, 5, 1),
     "BID.VN": (SPAN, 117, 100),
+    # Lignes du 11/12, même règle (calendrier servi, 2026-12-10 23:04 UTC, rapport d'au
+    # moins 1,1), ajoutées avant toute lecture et avant leur ouverture.
+    **{
+        s: ("11/12", n, o)
+        for s, n, o in (
+            ("4464.KL", 1, 100), ("AVENIQUE.BO", 7, 1), ("JOJO.BO", 5, 1), ("BLNK", 1, 30),
+            ("CETX", 1, 6), ("CYPH", 1, 10), ("JDZG", 1, 20), ("MYSZ", 1, 2),
+        )
+    },
     **{s: v for s, v in echelle.PANEL.items() if v[0] == echelle.NONE},
 }
 TOLERANCE = echelle.TOLERANCE

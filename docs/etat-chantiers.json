@@ -11,7 +11,7 @@
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 168 },
-    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 169 },
+    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 449 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 474 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
@@ -659,6 +659,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-11 00:45", "etape": "Parallèle : sept feuilles mesurées entrent dans l'Arborescence", "resultat": "Dix sources appelées pour de vrai, sans clé ni compte. Sept retenues : volume short QUOTIDIEN FINRA (12 326 titres au 09/12, archive depuis juillet-août 2018), matières premières de la Banque mondiale (89 séries depuis 1960M01), incertitude de politique économique (15 319 jours depuis 1985, sans clé FRED), GDELT par son API seule (1 requête / 5 s), Open Source Asset Pricing (données seules, code GPL-2.0), Global Factor Data (CC BY-NC : à retirer le jour où le terminal devient commercial), Damodaran. Une écartée : Stooq sert une page de vérification anti-robot sous un 200. Mesures dans docs/parallele/, PR #981.", "suite": "Les feuilles au total passent de 169 à 176 : le pourcentage tombe de 99,4 à 95,5 % parce que le PÉRIMÈTRE a grandi, aucune feuille livrée n'a régressé. Restent F19 (le logo) et ces sept-là." },
     { "date": "2026-12-08 15:40", "etape": "D135 et D140 : le jour d'une division d'actions", "resultat": "Seize heures de relevés sur 30 titres. Une ligne du portefeuille qui divise est maintenant juste ou dite non chiffrée : 0 valeur fausse sur 2 210 lectures, contre 564 avant. La variation du jour des titres américains était déjà bonne. PR #973.", "suite": "F106 (l'affichage), D143 mercredi dès 02:10 UTC." },
     { "date": "2026-12-07 22:31", "etape": "F5 — plancher d'accessibilité, livré", "resultat": "Validée par Daoudi sur cinq captures avant/après prises sur ses vraies données (portefeuille, marchés, trois onglets de fiche) et un tableau de contrastes mesurés. front#208 fusionnée en a31fbf5 après regreffe sur le main du jour : le front était passé de #242 à #254 depuis sa dernière CI verte. Vérifiée dans le bundle servi, pas dans le dépôt.", "suite": "Il ne reste qu'F19, le logo, qui attend une idée de Daoudi. Au passage, back#970 referme une fuite possible : le contrôle des crons recopiait le startCommand d'un service ORPHELIN dans son message Telegram." },
     { "date": "2026-12-07 22:15", "etape": "D116 : la clôture du jour des devises", "resultat": "Lu ce soir sur dix devises : le cours du soir remplaçait la clôture de 23h dans la courbe, les performances et la plage d'un an. Elles s'arrêtent maintenant à cette clôture, le cours reste celui du moment. PR #969.", "suite": "F105 (l'affichage) après déploiement, D135 et D140 mardi avant 14:30 UTC." },

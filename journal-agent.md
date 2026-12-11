@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 10:20 UTC — pilote local (Opus) : D147-1, la séance de la veille complétée (`#1002`)
+
+- **Entrée** : pas de `PAUSE`, aucun ticket. Verrou du réveil précédent (posé 07:08, rafraîchi 08:10) périmé à 90 min 38 s, jamais retiré, sans entrée de journal ; il avait ouvert `#999` (D147-0, verte). Repris. `#1000` (veille parallèle, verte) n'est pas de la file.
+- **Fait** : `app/services/closing_quote.py`, appelé par `get_history` en quotidien : dernière ligne sans clôture complétée par la cotation qui clôt la séance (D91), même volume exigé, nommée ; sinon laissée telle quelle avec sa raison. F109 (affichage) `PRÊT`. PR verte attendue, non fusionnée ; `#999` d'abord.
+- **Mesuré** (gel D147-0) : volume 158/158 ; étendue du jour cotation = ligne cotée 182/182 ; rejeu sur tout le gel 26 cas, clôture 26/26 (plus bas `MC.PA` révisé par la source). Vraie chaîne en séance : inchangée.
+- **Écart** : refusé, un prix restait `None` au lieu du NaN servi ; `test_courbe_derniere_seance` (D54) l'a vu, corrigé.
+- **Suite** : vérifier au MCP un matin avant 08:00 UTC (`ticker_ohlcv`, `ticker_technicals` sur `AIXA.DE`) ; F109 après déploiement ; D143-2 après 13:30 ; D146 ce soir ; D145 lundi.
+
 ## 2026-12-11 06:20 UTC — pilote local (Sonnet) : D147-0, sonde et premier relevé (`#994`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2, D145 et D146 hors fenêtre.

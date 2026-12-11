@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 02:13 UTC — pilote local (Opus) : D143-1, la veille non divisée (`#987`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Dernière livrée back ; aucune ligne `F…` `PRÊT`, donc D143 (seule `PRÊT` sans fenêtre). Verrou posé à 02:13.
+- **Fait** : R1 dans la jambe yfinance de `ticker_quote` (`split_previous_close.py`) ; veille et variation `null` avec `previous_close_check`, jamais recalculées. Test rouge avant le code.
+- **Mesuré** : gel de D143-0 rejoué par l'application, 6/6, 0/15 divisées, 0/30 témoins. Vraie chaîne à 02:35 : `SPAL.NS` (−78,25 %, encore servi en prod au MCP) et `BUCIM.IS` retirés, `SPAL.BO` juste.
+- **Découpé** : D143-2 (`markets_movers`, américain, aucun cas mesuré : mesure d'abord), F107 (la phrase). Fiche synthèse non couverte (copie de la cotation).
+- **Local** : la suite complète s'est figée vers 146 tests sur le poste ; conclu sur la CI de `#987`.
+- **Suite** : D144 dès 05:00 UTC depuis `d144-collecte-1112` ; F107 après déploiement de `#987` ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 01:53 UTC — pilote local (Opus) : D145-0, nuit du 10 au 11/12 (`#986`)
 
 - **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 00:05 périmé (106 min) : réveil mort sans commit ni journal, sa collecte D145 (23:05 à 01:45) et une collecte D144 (00:05) restées dans l'arbre de travail. Verrou repris à 01:53.

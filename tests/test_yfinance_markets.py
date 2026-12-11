@@ -380,6 +380,105 @@ def test_future_whose_contract_starts_late_serves_no_history(monkeypatch):
     _assert_no_history(out)
 
 
+def _info_failing(times):
+    """`.info` du symbole lève `times` fois avant de répondre (D149)."""
+    left = [times]
+
+    def info(self):
+        if left[0]:
+            left[0] -= 1
+            raise ConnectionError("source muette")
+        return _WheatTicker.info.fget(self)
+
+    return property(info)
+
+
+def test_listed_contract_is_read_again_after_a_passing_failure(monkeypatch):
+    """D149, relevé le 2026-12-11 : quatre contrats bien nommés refusés à 12:47,
+    relus justes à 12:51."""
+    out, _ = _wheat(monkeypatch, info=_info_failing(1))
+    assert out["closes_basis"] == "listed_contract"
+    assert out["futures_contract_refusal"] is None
+
+
+@pytest.mark.parametrize("overrides, refusal", [
+    ({"info": _info_failing(2)}, "contract_read_error:ConnectionError"),
+    ({"contract": None}, "contract_not_named"),
+    ({"contract_days": []}, "contract_history_empty"),
+    (
+        {"history_metadata": _named_quote(regularMarketPrice=None, previousClose=None)},
+        "contract_quote_unavailable",
+    ),
+    (
+        {"history_metadata": _named_quote(regularMarketPrice=596.0, previousClose=601.0)},
+        "other_contract_quoted",
+    ),
+    (
+        {"days": ["2026-11-20", *_WheatTicker.days[1:]], "contract_days": _WheatTicker.days[1:]},
+        "contract_history_too_short",
+    ),
+])
+def test_refused_contract_names_its_branch(monkeypatch, overrides, refusal):
+    """D149 : les journaux de production ne se lisent pas, la réponse le dit."""
+    out, _ = _wheat(monkeypatch, **overrides)
+    _assert_no_history(out)
+    assert out["futures_contract_refusal"] == refusal
+
+
+def test_a_rate_limited_contract_is_not_read_again(monkeypatch):
+    """D149, reproduit depuis le poste : « Too Many Requests. Try after a while »."""
+    from yfinance.exceptions import YFRateLimitError
+
+    reads = []
+
+    def info(self):
+        reads.append(self.symbol)
+        raise YFRateLimitError()
+
+    out, _ = _wheat(monkeypatch, info=property(info))
+    assert out["futures_contract_refusal"] == "contract_read_error:YFRateLimitError"
+    assert reads == ["ZW=F"]
+
+
+def test_a_disagreeing_contract_is_not_read_twice(monkeypatch):
+    out, fake = _wheat(monkeypatch, history_metadata=_named_quote(
+        regularMarketPrice=596.0, previousClose=601.0
+    ))
+    assert fake.calls == ["ZW=F", "ZWH27.CBT"]
+
+
+@pytest.mark.parametrize("refusal, ttl", [
+    (None, 300),
+    ("other_contract_quoted", 300),
+    ("contract_history_too_short", 300),
+    ("contract_not_named", 60),
+    ("contract_read_error:YFRateLimitError", 60),
+])
+def test_snapshot_missing_a_contract_by_failure_is_kept_a_minute(refusal, ttl):
+    """D149 : une panne passagère ne reste pas cinq minutes à l'écran."""
+    from types import SimpleNamespace
+
+    from app.routes.markets import _resolve_snapshot
+
+    class _Cache(FakeCache):
+        ttls: list[int] = []
+
+        async def set(self, key, value, ttl):
+            self.ttls.append(ttl)
+
+    class _Yahoo:
+        async def snap(self):
+            return {"SILVER": {"futures_contract_refusal": refusal}, "GOLD": None}
+
+    cache = _Cache()
+    cache.ttls = []
+    request = SimpleNamespace(
+        app=SimpleNamespace(state=SimpleNamespace(cache=cache, yfinance=_Yahoo()))
+    )
+    _run(_resolve_snapshot(request, "commodities", "snap", "none"))
+    assert cache.ttls == [ttl]
+
+
 def test_non_future_carries_no_contract(monkeypatch):
     from app.services import yfinance_service
 

@@ -2222,6 +2222,11 @@ def register(server: FastMCP) -> None:
         autre (veille et cours en désaccord) :
         `closes_basis: "futures_contract_unavailable"`, ces champs sont `null`
         (courbe vide), cours et variation restent servis.
+        `futures_contract_refusal` nomme la raison : `other_contract_quoted` et
+        `contract_history_too_short` tiennent à ce que la source sert ;
+        `contract_read_error:<type>`, `contract_not_named`,
+        `contract_history_empty` et `contract_quote_unavailable` à une lecture
+        ratée, déjà reprise une fois et gardée une minute en cache.
         """
         return await relay_get("/api/v1/markets/commodities")
 

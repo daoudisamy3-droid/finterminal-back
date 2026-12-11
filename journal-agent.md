@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 10:52 UTC — pilote local (Sonnet) : F109 notée livrée (`#1003`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#260` fusionnée à 10:43. `#1001` (compteur, autre session) toujours en conflit, laissée.
+- **Fait** : file et état, F109 `LIVRÉ`. `#1003` verte (`etat` ; `pytest` sauté), non fusionnée.
+- **Mesuré** (MCP) : la source a écrit la clôture du 10/12 d'`AIXA.DE` à 28,45, la valeur complétée.
+- **Suite** : D143-2 après 13:30 UTC ; D146 ce soir (`measure_ligne_du_soir collecte`) ; D145 lundi 14/12 ; voir la complétion D147-1 en ligne un matin avant 08:00 UTC.
+
 ## 2026-12-11 10:43 UTC — pilote local (Sonnet) : F109, d'où vient la séance de la veille (`front#260`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1002` fusionnée à 10:11. `#999` en conflit et déjà portée par `#1002` : fermée. `#1001` (compteur, autre session) en conflit, laissée.

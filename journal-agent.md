@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 12:50 UTC — pilote local (Sonnet) : F110 notée livrée, D149 ouverte (`#1005`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#261` fusionnée à 12:43. `#1001` (compteur, autre session) toujours en conflit, laissée.
+- **Fait** : file et état, F110 `LIVRÉ`. `#1005` verte (`etat` ; `pytest` sauté), non fusionnée.
+- **Mesuré** (MCP 12:47) : 5 matières premières sur 9 refusées (Brent seul à 12:16). Depuis le poste, argent, WTI, cuivre et maïs sont bien nommés, écart 0 : la règle de D148 n'est pas en cause, la branche prise en production n'est pas établie.
+- **Suite** : D149 (symptôme du jour) ; D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 12:43 UTC — pilote local (Sonnet) : F110, contrat « non établi » (`front#261`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1004` fusionnée à 12:05. `#1001` (compteur, autre session) toujours en conflit, laissée.

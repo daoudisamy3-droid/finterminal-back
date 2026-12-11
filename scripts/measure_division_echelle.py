@@ -265,19 +265,19 @@ def analyse() -> int:
     return 0
 
 
-def rejeu() -> int:
+def rejeu(freeze: Path = FREEZE, panel: dict = PANEL) -> int:
     from datetime import date
 
     from app.services.portfolio_engine import split_scale_known
 
-    frozen = json.loads(FREEZE.read_text(encoding="utf-8"))
+    frozen = json.loads(freeze.read_text(encoding="utf-8"))
     out = sys.stdout.write
     total: dict[str, dict[str, int]] = {}
-    for symbol, (role, new, old) in PANEL.items():
+    for symbol, (role, new, old) in panel.items():
         first: dict | None = None
         counts = {"lus": 0, "garde_faux": 0, "horloge_faux": 0, "servi_faux": 0, "servi_null": 0}
         for reading in frozen:
-            row = reading["rows"][symbol]
+            row = reading["rows"].get(symbol) or {}  # ligne ajoutée après ce passage
             q = row.get("quote") or {}
             if "events" not in row or not q.get("regularMarketPrice"):
                 continue

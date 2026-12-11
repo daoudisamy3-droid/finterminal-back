@@ -875,7 +875,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         assureur), `no_domestic_share_count` (déposant 20-F/40-F, prix d'ADR),
         `altman_z_requires_a_sec_sic_code` (cotation hors couverture SEC),
         `price_history_truncated` (historique amputé la veille et le jour d'une
-        division d'actions) ou `price_source_unavailable` (panne) ; ces deux
+        division d'actions), `split_not_yet_in_price_series` (le jour d'une
+        division, série déjà divisée qui ne la porte pas encore : la règle est
+        dans `split_check`) ou `price_source_unavailable` (panne) ; ces trois
         dernières passent, relire dix minutes plus tard.
 
         `years` borne le nombre d'exercices servis, les plus récents (défaut :
@@ -2391,8 +2393,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         raison distingue les deux.
 
         `price_basis.reason: "price_history_truncated"` : la source ampute
-        l'historique la veille et le jour d'une division d'actions. Passager,
-        comme `price_source_unavailable` (panne) : gardé dix minutes, pas 24 h.
+        l'historique la veille et le jour d'une division d'actions.
+        `split_not_yet_in_price_series` : ce jour-là, la série est déjà divisée
+        sans porter la division, et la capitalisation serait fausse du rapport
+        de la division. Passagers, comme `price_source_unavailable` (panne) :
+        gardés dix minutes, pas 24 h.
 
         `distribution.n` dit sur combien d'exercices la bande est faite, et
         `long_history` si elle en compte au moins dix. La profondeur XBRL
@@ -2438,7 +2443,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `non_positive_equity`, `non_positive_ebitda`,
         `non_positive_enterprise_value`, `missing_inputs` (montant non publié
         ou non lu), ou la raison de la base de prix, dont
-        `price_history_truncated` (division d'actions, passager).
+        `price_history_truncated` ou `split_not_yet_in_price_series` (division
+        d'actions, passagers).
         `peers_not_comparable` : chaque pair sans aucun multiple, donc hors des
         médianes, et pourquoi.
 

@@ -93,6 +93,16 @@ PANEL = {
     "SPAL.NS": ("10/12", 5, 1),
     "BLNK": ("11/12", 1, 30),
     "CETX": ("11/12", 1, 6),
+    # Le reste du 11/12 (calendrier servi, 2026-12-10 23:04 UTC, rapport d'au moins 1,1),
+    # ajouté avant toute lecture de ces lignes et avant leur ouverture.
+    "CYPH": ("11/12", 1, 10),
+    "JDZG": ("11/12", 1, 20),
+    "MYSZ": ("11/12", 1, 2),
+    "BLNK.MX": ("11/12", 1, 30),
+    "C421.MU": ("11/12", 1, 6),
+    "4464.KL": ("11/12", 1, 100),
+    "AVENIQUE.BO": ("11/12", 7, 1),
+    "JOJO.BO": ("11/12", 5, 1),
 }
 
 

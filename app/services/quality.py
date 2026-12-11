@@ -31,7 +31,7 @@ from typing import Any
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.exceptions import HistoryTruncatedError, OutOfCoverageError, TickerNotFoundError
-from app.services import quality_scores
+from app.services import quality_scores, split_series
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,9 @@ logger = logging.getLogger(__name__)
 # v6 : une réponse sans prix ne vit plus 24 h et nomme l'amputation (D136).
 # v7 : `issuer` porte `status` et `reason`, et une panne de la SEC sur le SIC
 # ne vit plus 24 h (D138).
-QUALITY_CACHE_VERSION = "v7"
+# v8 : le jour d'une division, un prix pris dans une série déjà divisée qui ne
+# porte pas encore sa division est refusé (D144) ; `split_check` entre.
+QUALITY_CACHE_VERSION = "v8"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
@@ -164,6 +166,13 @@ async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
     if not closes:
         return {"status": "unavailable", "reason": "no_price_history",
                 "source": PRICE_SOURCE}
+    quote, events, unreadable = await _split_check_inputs(symbol, yfsvc)
+    refused = split_series.refusal(history, quote, events)
+    if refused is not None:
+        logger.info("Prix refusé pour %s : série divisée avant de porter sa division (%s)",
+                    symbol, refused["rule"])
+        return {"status": "unavailable", "reason": "split_not_yet_in_price_series",
+                "source": PRICE_SOURCE, "split_check": {"status": "refused", **refused}}
     return {
         "status": "loaded",
         "reason": None,
@@ -174,7 +183,36 @@ async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
         "history_end": closes[-1][0],
         "closes": closes,
         "splits": splits,
+        "split_check": (
+            {"status": "unverifiable", "reason": unreadable}
+            if unreadable else {"status": "consistent"}
+        ),
     }
+
+
+async def _split_check_inputs(symbol: str, yfsvc: Any) -> tuple[Any, Any, str | None]:
+    """Cotation et plan des divisions pour `split_series` (D144). Ne lève jamais.
+
+    Une lecture en panne laisse jouer l'autre règle, et la réponse le dit
+    (`split_check.status: "unverifiable"`) : refuser tout prix sur une panne de
+    la cotation priverait chaque titre de sa capitalisation pour un défaut vu
+    le jour d'une division seulement. Le plan garde son cache de 6 h : depuis
+    D140, il porte une division dès minuit à la place, 7 h 56 au moins avant
+    qu'elle ne vaille, et la règle « cotation » couvre la nuit d'avant.
+    """
+    quote = events = unreadable = None
+    try:
+        quote = await yfsvc.get_quote_snapshot(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("Cotation illisible pour %s, D144 jugé sur le plan seul : %s", symbol, e)
+        unreadable = "quote_unreadable"
+    try:
+        events = await yfsvc.get_split_events(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("Plan des divisions illisible pour %s, D144 jugé sur la cotation : %s",
+                    symbol, e)
+        unreadable = unreadable or "split_plan_unreadable"
+    return quote, events, unreadable
 
 
 async def load_issuer(symbol: str, edgar: Any) -> dict[str, Any]:

@@ -1,8 +1,8 @@
 # Phase 0 — D144 : la série quotidienne est divisée avant de porter sa division
 
 Sonde `scripts/measure_division_serie.py` ; gels `division-serie.json` (deux passages,
-2026-12-08 17:24 et 17:27 UTC) et `division-serie-temoins.json`. **Mesure en cours : rien
-n'est codé dans `app/`.**
+2026-12-08 17:24 et 17:27 UTC, puis trois jusqu'au 11/12) et `division-serie-temoins.json`.
+**Règle tenue et codée le 2026-12-11** (dernière section).
 
 ## Le défaut servi
 
@@ -62,3 +62,38 @@ moins (« cotation »), ou si le plan porte une division qu'elle ne porte pas en
 allemandes) et 05:10 (`DUBRF`), puis avant l'ouverture des places du 10/12. Si deux lignes
 neuves ne passent pas dans l'état fautif, `BLNK` et `CETX` le 11/12 dès 05:00 UTC. Puis
 `analyse`, et le code seulement si T1, T2 et T3 tiennent.
+
+## Passage du 2026-12-11 à 03:48 UTC : T1, T2 et T3 tenus
+
+`BLNK`, `CETX`, `CYPH` et `JDZG` (divisions du 11/12) ont leur série à la nouvelle échelle
+sans division portée, dès avant 05:00 UTC ; la règle les refuse par « cotation ».
+`4464.KL` l'avait été par « plan » aux passages précédents.
+
+- **T2 : tenu.** 7 lectures fautives à partir du deuxième passage, 0 manquée, 5 lignes
+  neuves (`AFX.VN`, dont la règle est née, ne compte pas).
+- **T3 : tenu.** 128 lectures où la série porte sa division, 0 refusée.
+
+La règle est donc à coder dans `quality.load_prices` (prix `null`, raison nommée, dix
+minutes), les trois versions de cache montées, test rouge avant le code. Non couvert :
+les faux positifs hors séance (T1 a été lu en séance).
+
+## Codée (D144-1)
+
+`app/services/split_series.py`, appelé par `quality.load_prices` ; raison
+`split_not_yet_in_price_series`, la règle dans `split_check`. `tests/test_split_series.py`
+rejoue chaque lecture du gel par la fonction de l'application : même verdict que la
+sonde partout. Vraie chaîne, depuis le poste, 2026-12-11 vers 03:54 UTC, sans cache
+(`mesures/d144_vraie_chaine.py`, non versionné) :
+
+| titre | division | rendu | cours coté (10/12) | clôture de la série (10/12) |
+|---|---|---|---|---|
+| `BLNK` | 1 pour 30 | refusé, « cotation » | 0,1998 | 5,994 |
+| `CETX` | 1 pour 6 | refusé, « cotation » | 0,332 | 1,992 |
+| `CYPH` | 1 pour 10 | refusé, « cotation » | 1,18 | 11,80 |
+| `JDZG` | 1 pour 20 | refusé, « cotation » | 0,072 | 1,44 |
+| `MYSZ` | 1 pour 2 | refusé, « cotation » | 0,709 | 1,879 |
+| RIO, EOG, CRWD, NVO, AAPL | aucune | servis, `consistent` | | |
+
+`MYSZ` s'écarte de 2,65 et non de 2 : la règle ne juge que l'écart d'échelle, elle ne
+cherche pas le rapport, et refuse donc aussi un titre qui aurait bougé de 10 % entre la
+barre gardée et la cotation.

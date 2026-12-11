@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T04:55:00Z",
-      "reveil_precedent": "File complétée : la carte des secteurs montre la séance d'avant toute la soirée (D146)",
+      "mis_a_jour": "2026-12-11T05:08:00Z",
+      "reveil_precedent": "Mesure préparée pour la carte des secteurs du soir (D146), à lancer après la clôture de New York",
       "reveil_prochain": "D143-2 après l'ouverture de New York, D146 après sa clôture, D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -663,6 +663,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-11 05:08", "etape": "D146 : la mesure du soir est prête", "resultat": "Avant de montrer le soir la séance qui vient de finir, il faut vérifier que ses clôtures ne bougent plus. La règle de jugement est écrite et testée avant toute lecture du soir ; rien ne change à l'écran.", "suite": "Relevés après 23h à Paris, puis la correction si les chiffres tiennent. D143-2 après l'ouverture de New York, D145 lundi 14/12." },
     { "date": "2026-12-11 04:20", "etape": "D144 : la valeur en bourse le jour d'une division d'actions", "resultat": "Le jour d'une division, la source change l'échelle des cours avant d'enregistrer la division : la valeur en bourse et les ratios sortaient faux du rapport, gardés 24 h. Le prix est maintenant refusé avec sa raison, dix minutes. Rejoué sur toutes les lectures de la mesure : verdict identique, 0 fausse alerte sur 103 témoins. Sur la vraie chaîne ce vendredi avant l'ouverture : BLNK, CETX, CYPH, JDZG et MYSZ refusés, RIO, EOG, CRWD, NVO servis. PR #989.", "suite": "F108 (la phrase à l'écran) après déploiement, D143-2 après l'ouverture de New York, D145 lundi 14/12." },
     { "date": "2026-12-11 03:00", "etape": "D143 : la veille non divisée après une division d'actions", "resultat": "La cotation d'une action qui vient de diviser ses titres ne donne plus de variation fausse quand la source compare encore au cours d'avant : Spal (Inde, −78 % servi) et Bursa Çimento (Istanbul, −59 %) sortent sans variation, avec la raison. Rejoué sur les 51 lectures de la mesure : 6 cas sur 6 trouvés, aucune fausse alerte. PR #987.", "suite": "F107 (la phrase à l'écran) après déploiement, D143-2 (mouvements du jour), D144 dès 05:00 UTC." },
     { "date": "2026-12-11 00:45", "etape": "Parallèle : sept feuilles mesurées entrent dans l'Arborescence", "resultat": "Dix sources appelées pour de vrai, sans clé ni compte. Sept retenues : volume short QUOTIDIEN FINRA (12 326 titres au 09/12, archive depuis juillet-août 2018), matières premières de la Banque mondiale (89 séries depuis 1960M01), incertitude de politique économique (15 319 jours depuis 1985, sans clé FRED), GDELT par son API seule (1 requête / 5 s), Open Source Asset Pricing (données seules, code GPL-2.0), Global Factor Data (CC BY-NC : à retirer le jour où le terminal devient commercial), Damodaran. Une écartée : Stooq sert une page de vérification anti-robot sous un 200. Mesures dans docs/parallele/, PR #981.", "suite": "Les feuilles au total passent de 169 à 176 : le pourcentage tombe de 99,4 à 95,5 % parce que le PÉRIMÈTRE a grandi, aucune feuille livrée n'a régressé. Restent F19 (le logo) et ces sept-là." },

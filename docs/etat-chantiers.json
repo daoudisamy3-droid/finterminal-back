@@ -10,12 +10,12 @@
     }
   ],
   "barre": [
-    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 171 },
+    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 451 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 476 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 06:05 UTC — pilote local (Sonnet) : file complétée, D147 (`#993`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2, D145 et D146 hors fenêtre.
+- **Fait** : D147 `PRÊT`, le matin la séance close de la veille d'un titre européen sort sans cours. PR prête, non fusionnée.
+- **Mesuré** (06:02, MCP) : 10/12 aux quatre prix `null` sur `AIXA.DE`, `MC.PA`, `ISDW.L`, `Close` seul sur `HSBA.L` ; `RIO` et `6525.T` complets. `ticker_technicals("AIXA.DE")` au 09/12, cotation 28,45 au 10.
+- **Vu, non repris** : `exclusions` (OHCHR) et `presented_statements` (D114) toujours périmés, `universe` aussi.
+- **Suite** : D147 Phase 0 tout de suite si possible (avant 08:00 UTC, symptôme présent) ; D143-2 après 13:30 UTC ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 05:04 UTC — pilote local (Sonnet) : D146-0, sonde et critères (`#992`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Aucune ligne prenable en entier : D143-2 après 13:30 UTC, D145 lundi, D146 le soir.

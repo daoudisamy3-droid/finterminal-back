@@ -612,6 +612,8 @@ CACHE_TTL: dict[str, int] = {
     # requêtes et 0,3 s de parse.
     "worldbank_pink_sheet": 86400,
     "markets": 300,
+    # D149 : instantané dont un contrat à terme manque par une lecture ratée.
+    "markets_partial": 60,
     "ipo_calendar": 3600,
     # Splits à venir (Yahoo, R57-1) : comme les IPO ; trois appels pour un mois.
     "yahoo_splits": 3600,

@@ -23,12 +23,13 @@ from app.config_routing import ROUTING_POLICY
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.routing import try_sources_chain
 from app.services import exchange_sessions, market_news, normalize, yahoo_splits
+from app.services.markets_enrichment import passing_refusal
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/markets", tags=["markets"])
 
-_SNAPSHOT_CACHE_VERSION = "v12"
+_SNAPSHOT_CACHE_VERSION = "v13"
 
 
 def _has_data(snapshot: dict | None) -> bool:
@@ -60,6 +61,7 @@ async def _resolve_snapshot(
     # `v11` (D116) : `last_row` ; une entrée v10, le change du soir pris pour la
     # clôture du jour.
     # `v12` (D148) : une entrée v11, deux échéances mêlées sur un contrat mal nommé.
+    # `v13` (D149) : `futures_contract_refusal`.
     cache_key = Cache.build_key("markets", f"snapshot_{_SNAPSHOT_CACHE_VERSION}", kind)
     cached = await cache.get(cache_key)
     if cached is not None:
@@ -104,7 +106,11 @@ async def _resolve_snapshot(
         return {"source": "none", "data": {}}
 
     payload = {"source": source, "data": data}
-    await cache.set(cache_key, payload, CACHE_TTL["markets"])
+    partial = any(
+        passing_refusal((entry or {}).get("futures_contract_refusal"))
+        for entry in data.values()
+    )
+    await cache.set(cache_key, payload, CACHE_TTL["markets_partial" if partial else "markets"])
     return {**payload, "cached": False}
 
 

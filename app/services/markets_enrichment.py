@@ -82,6 +82,19 @@ _NEW_YORK = ZoneInfo("America/New_York")
 
 # D118 : contrat à terme dont le contrat coté ne se lit pas.
 CONTRACT_UNAVAILABLE = "futures_contract_unavailable"
+# D149, relevé le 2026-12-11 : quatre contrats bien nommés refusés à 12:47,
+# relus justes à 12:51. Ces branches-là tiennent à une lecture manquée ; les
+# deux autres (`other_contract_quoted`, `contract_history_too_short`) à ce que
+# la source sert.
+PASSING_CONTRACT_REFUSALS = frozenset({
+    "contract_read_error", "contract_not_named",
+    "contract_history_empty", "contract_quote_unavailable",
+})
+
+
+def passing_refusal(refusal: str | None) -> bool:
+    """Le refus vient-il d'une lecture manquée, à refaire (D149) ?"""
+    return bool(refusal) and refusal.split(":")[0] in PASSING_CONTRACT_REFUSALS
 # D105 : lignes de change prises à 17:00 à New York (`fx_daily_closes`).
 FX_17H_BASIS = "last_hourly_bar_before_17h_new_york"
 
@@ -353,6 +366,7 @@ def build_enriched_quote(
         "closes_basis": closes_basis,
         "last_row": {"date": row_date[:10], "value": row_value, "is_price": spot is None},
         "futures_contract": (quote or {}).get("futures_contract"),
+        "futures_contract_refusal": (quote or {}).get("futures_contract_refusal"),
         "previous_close": prev,
         "discarded_quote": discarded,
     }

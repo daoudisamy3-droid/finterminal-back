@@ -1738,7 +1738,7 @@ class YFinanceService:
         # raccord ; ses lignes viennent du contrat coté (deux requêtes de plus
         # par symbole, 0,17 à 0,29 s mesurées le 2026-12-06).
         elif quote["instrument_type"] == "FUTURE":
-            listed = self._listed_contract(ticker, closes[0][0])
+            listed = self._listed_contract(ticker, closes[0][0], quote)
             if listed:
                 closes, quote["futures_contract"] = listed
                 basis = "listed_contract"
@@ -1783,7 +1783,7 @@ class YFinanceService:
         return closes
 
     def _listed_contract(
-        self, ticker: Any, series_start: str
+        self, ticker: Any, series_start: str, quote: dict[str, Any]
     ) -> tuple[list[tuple[str, float]], dict[str, Any]] | None:
         """Clôtures d'un an et identité du contrat que cote un symbole `…=F`.
 
@@ -1792,6 +1792,11 @@ class YFinanceService:
         sur 9 symboles sur 9, et son historique couvre l'année de la série.
         Un contrat qui commence plus de 7 jours après elle (critère C3) rend
         `None` : sa première ligne passerait pour celle de janvier.
+
+        D148, mesuré le 2026-12-11 (`docs/phase0/contrat-cote.md`) : le champ
+        peut nommer un AUTRE contrat que celui qui est coté (7 symboles sur 30,
+        `BZ=F` compris). Le contrat n'est gardé que si sa cotation s'accorde à
+        celle du symbole, veille ou cours, à 0,02 % ; sinon `None`.
         """
         try:
             info = ticker.info or {}
@@ -1799,14 +1804,22 @@ class YFinanceService:
             if not symbol:
                 logger.warning("yfinance : contrat coté non nommé")
                 return None
-            closes = self._daily_closes(
-                yf.Ticker(symbol, session=self.session).history(period="1y")
-            )
+            named = yf.Ticker(symbol, session=self.session)
+            closes = self._daily_closes(named.history(period="1y"))
+            meta = named.history_metadata or {}
         except Exception as e:  # noqa: BLE001 — absence nommée (`closes_basis`)
             logger.warning("yfinance contrat coté illisible : %s", e)
             return None
         if not closes:
             logger.warning("yfinance contrat %s : historique vide", symbol)
+            return None
+        if not any(
+            quote.get(key)
+            and meta.get(source)
+            and abs(meta[source] - quote[key]) <= abs(quote[key]) * 0.0002
+            for key, source in (("previous_close", "previousClose"), ("price", "regularMarketPrice"))
+        ):
+            logger.warning("yfinance contrat %s : ce n'est pas le contrat coté", symbol)
             return None
         late = date.fromisoformat(closes[0][0][:10]) - date.fromisoformat(series_start[:10])
         if late.days > 7:

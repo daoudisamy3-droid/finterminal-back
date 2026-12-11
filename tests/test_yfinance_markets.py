@@ -328,6 +328,37 @@ def _assert_no_history(out):
     assert out["closes_basis"] == "futures_contract_unavailable"
 
 
+def _named_quote(**quote):
+    """La cotation du contrat nommé diffère de celle du symbole `=F`."""
+
+    def metadata(self):
+        base = _WheatTicker.history_metadata
+        return base if self.symbol == "ZW=F" else {**base, **quote}
+
+    return property(metadata)
+
+
+def test_named_contract_quoting_something_else_serves_no_history(monkeypatch):
+    """D148, relevé le 2026-12-11 : `BZ=F` cote `BZH27` (83,48, veille 88,17) quand
+    `.info` nomme encore `BZG27` (85,09, veille 90,18) : cinq séances à -8,89 %
+    servies, cours d'une échéance contre clôtures d'une autre."""
+    out, _ = _wheat(monkeypatch, history_metadata=_named_quote(
+        regularMarketPrice=596.0, previousClose=601.0
+    ))
+    _assert_no_history(out)
+
+
+@pytest.mark.parametrize("quote", [
+    # Le cours a bougé entre les deux lectures, la veille tient.
+    {"regularMarketPrice": 586.0},
+    # Veille fondue avec le cours d'un seul côté (D120) : le cours tient.
+    {"previousClose": 584.5},
+])
+def test_named_contract_agreeing_on_price_or_previous_close_is_kept(monkeypatch, quote):
+    out, _ = _wheat(monkeypatch, history_metadata=_named_quote(**quote))
+    assert out["closes_basis"] == "listed_contract"
+
+
 def test_future_without_named_contract_serves_no_history(monkeypatch):
     """Jamais de repli sur la série continue : elle mêle deux échéances."""
     out, _ = _wheat(monkeypatch, contract=None)

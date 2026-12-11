@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T12:00:00Z",
-      "reveil_precedent": "Matières premières (D148) : plus de performance fausse sur le Brent quand la source se trompe de contrat",
-      "reveil_prochain": "F110 après la fusion ; D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T12:50:00Z",
+      "reveil_precedent": "Matières premières (F110) : la nouvelle phrase est en ligne ; quatre cartes sans courbe à tort, relevées",
+      "reveil_prochain": "D149 (matières premières) ; D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 171 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 452 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 453 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 478 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -637,7 +637,8 @@
     { "ref": "F107", "type": "lot", "titre": "Front : dire pourquoi la variation du jour manque juste après une division d'actions", "etat": "LIVRÉ", "pr": "front#258", "note": "Quand une société vient de diviser ses actions et que la source compare encore à l'ancien cours, la fiche l'explique au lieu d'un trait : S.P. Apparels, divisée par 5 le 10/12, au cours de 214,05, ne laisse plus croire à une chute d'environ 78 %." },
     { "ref": "F108", "type": "lot", "titre": "Front : dire pourquoi la valeur en bourse manque le jour d'une division d'actions", "etat": "LIVRÉ", "pr": "front#259", "note": "Le jour où une société divise ou regroupe ses actions, la fiche explique pourquoi sa valeur en bourse manque : le 11/12, Blink regroupe 30 actions en 1, et le calcul naïf donnait environ 850 M$ au lieu d'environ 29 M$." },
     { "ref": "F109", "type": "lot", "titre": "Front : dire que la séance de la veille vient du cours de clôture, ou pourquoi elle est vide", "etat": "LIVRÉ", "pr": "front#260", "note": "Le matin, sous le graphique d'un titre européen, une phrase dit si la séance d'hier a été complétée par le cours de clôture ou pourquoi elle reste vide. AIXTRON, le 10/12 : 28,45 € affichés, le même prix que la source a écrit ensuite." },
-    { "ref": "F110", "type": "lot", "titre": "Front : dire pourquoi les performances d'une matière première manquent", "etat": "PRÊT", "pr": null, "note": "La phrase de l'écran dit encore « contrat illisible » ; elle doit dire que la source ne dit pas de façon fiable quel contrat elle cote." },
+    { "ref": "F110", "type": "lot", "titre": "Front : dire pourquoi les performances d'une matière première manquent", "etat": "LIVRÉ", "pr": "front#261", "note": "Quand on ne sait pas sur quelle échéance une matière première est cotée, l'écran dit que la source ne le dit pas de façon fiable, au lieu de parler de contrat « illisible »." },
+    { "ref": "D149", "type": "dette", "titre": "Matières premières : quatre cartes sans courbe alors que leur contrat est bien connu", "etat": "PRÊT", "pr": null, "note": "Relevé le 11/12 à 12:47 UTC : argent, pétrole américain, cuivre et maïs n'avaient ni courbe ni performance en ligne, quand la source les donne correctement depuis le poste. La cause reste à trouver." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -667,6 +668,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-11 12:50", "etape": "Front : la phrase des matières premières sans courbe est en ligne", "resultat": "L'écran dit que la source ne dit pas de façon fiable quel contrat elle cote. En vérifiant, cinq cartes sur neuf étaient dans ce cas, contre une seule une demi-heure plus tôt.", "suite": "Chercher pourquoi (D149), D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12." },
     { "date": "2026-12-11 10:50", "etape": "Front : la fiche dit d'où vient le cours de la veille", "resultat": "Sous le graphique, une phrase explique la séance d'hier quand elle a été complétée ou quand elle manque. AIXTRON du 10/12 : 28,45 €, confirmé depuis par la source.", "suite": "D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12. Revoir la phrase en ligne un matin avant 9 h." },
     { "date": "2026-12-11 06:21", "etape": "D147 : premier relevé de la séance de la veille sans cours", "resultat": "Ce vendredi matin, 32 titres sur 68 avaient la séance du 10/12 sans cours : toutes les places européennes lues, aucune en Asie ni à New York. La règle de jugement est écrite avant la comparaison ; rien ne change encore à l'écran.", "suite": "Relire quand la source aura écrit la séance, puis compléter ou dire pourquoi elle manque." },
     { "date": "2026-12-11 06:05", "etape": "File complétée : la séance de la veille manque le matin sur des titres européens", "resultat": "Constaté sur AIXTRON, que tu détiens : le 11 au matin, le graphique et les indicateurs s'arrêtent au 09/12 alors que la séance du 10 a fini à 28,45 €. Rien ne change encore à l'écran.", "suite": "Mesurer l'étendue du défaut (D147). D143-2 après l'ouverture de New York, D146 le soir, D145 lundi 14/12." },

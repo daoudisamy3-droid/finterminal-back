@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T14:47:00Z",
+      "mis_a_jour": "2026-12-11T14:43:00Z",
       "reveil_precedent": "Divisions d'actions (D143-2) : la variation du jour est juste sur les cinq regroupements américains du jour",
       "reveil_prochain": "D146 ce soir ; D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -668,7 +668,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
-    { "date": "2026-12-11 14:47", "etape": "Divisions d'actions : contrôle sur la Bourse américaine", "resultat": "Cinq actions américaines étaient regroupées ce vendredi : la variation du jour est juste sur les cinq. Rien à corriger.", "suite": "D146 ce soir (la séance du jour dans Secteurs), D145 lundi 14/12 (les indices d'Asie)." },
+    { "date": "2026-12-11 14:43", "etape": "Divisions d'actions : contrôle sur la Bourse américaine", "resultat": "Cinq actions américaines étaient regroupées ce vendredi : la variation du jour est juste sur les cinq. Rien à corriger.", "suite": "D146 ce soir (la séance du jour dans Secteurs), D145 lundi 14/12 (les indices d'Asie)." },
     { "date": "2026-12-11 13:05", "etape": "Matières premières : une courbe qui disparaît revient plus vite", "resultat": "La source refuse parfois de répondre quand on la sollicite trop. FinTerminal retente désormais au bout d'une minute et garde la raison du manque.", "suite": "Lire la raison en ligne au prochain incident ; D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12." },
     { "date": "2026-12-11 12:50", "etape": "Front : la phrase des matières premières sans courbe est en ligne", "resultat": "L'écran dit que la source ne dit pas de façon fiable quel contrat elle cote. En vérifiant, cinq cartes sur neuf étaient dans ce cas, contre une seule une demi-heure plus tôt.", "suite": "Chercher pourquoi (D149), D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12." },
     { "date": "2026-12-11 10:50", "etape": "Front : la fiche dit d'où vient le cours de la veille", "resultat": "Sous le graphique, une phrase explique la séance d'hier quand elle a été complétée ou quand elle manque. AIXTRON du 10/12 : 28,45 €, confirmé depuis par la source.", "suite": "D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12. Revoir la phrase en ligne un matin avant 9 h." },

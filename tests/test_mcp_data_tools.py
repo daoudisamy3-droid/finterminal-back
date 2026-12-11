@@ -541,15 +541,25 @@ def test_the_extended_description_states_its_guarantees(tools: dict):
     text = tools["macro_us_extended"].description
     for needle in (
         "{source, data, cached}", "MERCREDIS ALIGNÉS", "MILLIONS", "WTREGEN",
-        "3 ANS", "licence ICE", "semaine (dernier point)", "OBLIGATOIRE", "28,7 s",
+        "3 ANS", "licence ICE", "semaine (dernier point)", "OBLIGATOIRE",
         "unavailable",
+        # Le budget d'appels, qui a dessiné cette API : il était épinglé par
+        # « 28,7 s », chiffre de SEPT groupes. Dix groupes coûtent 83 appels et
+        # 42,0 s — le double du délai du relais. Ce qui est épinglé n'est donc
+        # plus un nombre de secondes mais le fait que les DEUX coûts soient
+        # chiffrés : le complet, impossible, et celui de trois groupes, tenable.
+        "83 appels", "42,0 s", "44 appels",
+        # Les trois pièges de la famille EPU, chacun capable de produire un
+        # chiffre faux et plausible : la non-additivité, les deux « ensemble »,
+        # et la quotidienne qui n'est pas une moyenne mobile.
+        "ne s'additionnent PAS", "+234,40", "7-Day", "AUCUN VERDICT",
     ):
         assert needle in text, needle
 
 
 def test_the_series_tool_warns_about_the_ice_history_limit(tools: dict):
     text = tools["macro_us_series"].description
-    assert "3 ANS" in text and "licence ICE" in text and "75 clés" in text
+    assert "3 ANS" in text and "licence ICE" in text and "92 clés" in text
 
 
 def test_the_curve_description_says_the_dates_are_aligned(tools: dict):

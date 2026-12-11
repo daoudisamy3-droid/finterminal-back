@@ -107,6 +107,54 @@ TERM_PREMIUM_NOTE = (
     "prime elle-même ne se compare pas à ce rendement."
 )
 
+EPU_NO_SUM_NOTE = (
+    "Les onze indices categoriels ne s'additionnent PAS et ne sont pas bornes "
+    "par l'indice d'ensemble : mesure sur 502 mois, leur somme vaut 10,68 fois "
+    "l'ensemble en mediane (6,22 au minimum, 25,81 au maximum) et la depasse "
+    "sur 502 mois sur 502. Cinq categories depassent meme SEULES l'ensemble la "
+    "majorite du temps. Un meme article compte dans plusieurs categories et "
+    "chacune est normalisee pour elle-meme : aucun empilement, aucune part du "
+    "total."
+)
+
+EPU_TWO_OVERALL_NOTE = (
+    "Deux series portent le mot Overall dans leur titre FRED et ne mesurent pas "
+    "la meme chose : l'indice d'ensemble (USEPUINDXM) et l'ensemble CATEGORIEL "
+    "(CATEPUINDXM). Mesure sur 502 mois communs : ecart median de -10,78 points, "
+    "jusqu'a +234,40. Et leur fraicheur differe d'un mois."
+)
+
+EPU_DAILY_NOTE = (
+    "Quotidienne SEPT JOURS SUR SEPT, et ce n'est pas une moyenne mobile malgre "
+    "la mention 7-Day de FRED : mesure, 15 318 points pour 15 318 jours civils, "
+    "0 trou, et un saut quotidien median de 188,4 points allant jusqu'a 77 % de "
+    "l'amplitude du mois. Les valeurs de week-end sont reelles (samedi "
+    "2026-12-05 : 861,00 contre 291,88 la veille). Un filtre jours ouvres "
+    "supprimerait deux septiemes de la serie. Et le point mensuel n'est PAS la "
+    "moyenne des jours : 17,30 % d'ecart median, jusqu'a 172,28 %."
+)
+
+EPU_GLOBAL_NOTE = (
+    "Le meme indice mondial pondere deux fois, PIB a prix courants ou en parite "
+    "de pouvoir d'achat. Les deux sont servis parce qu'aucune n'est "
+    "systematiquement au-dessus : mesure sur 359 mois, ecart median +1,29 point "
+    "mais le signe change 156 fois sur 359, de -45,49 a +25,84. Choisir pour "
+    "l'appelant serait un arbitrage cache."
+)
+
+EPU_NEWS_1900_NOTE = (
+    "Profondeur exceptionnelle : 1 523 points mensuels depuis JANVIER 1900, la "
+    "serie la plus longue du registre. Elle ne mesure pas la meme chose que "
+    "l'indice d'ensemble : c'est la seule composante fondee sur la presse, sans "
+    "les deux composantes fiscales qui n'existent pas avant-guerre."
+)
+
+EPU_REAL_ZERO_NOTE = (
+    "Des zeros REELS, et ils sont conserves : 38 mois a 0,0 jusqu'en novembre "
+    "2013 pour la dette souveraine, 4 pour la regulation financiere. Aucun "
+    "article sur le sujet ce mois-la est une mesure, pas une absence."
+)
+
 EXTENDED_SERIES: dict[str, SeriesSpec] = {
     # --- Courbe nominale ---------------------------------------------------
     "TREASURY_1M": SeriesSpec("DGS1MO", "Rendement du Trésor US à 1 mois", "percent", "daily", "rates", True),
@@ -175,6 +223,42 @@ EXTENDED_SERIES: dict[str, SeriesSpec] = {
     "HENRY_HUB_SPOT": SeriesSpec("DHHNGSP", "Gaz naturel Henry Hub, spot", "usd_per_mmbtu", "daily", "commodities", False),
     "COPPER_PRICE": SeriesSpec("PCOPPUSDM", "Cuivre, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
     "IRON_ORE_PRICE": SeriesSpec("PIORECRUSDM", "Minerai de fer, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
+    # --- Incertitude de politique economique (chantier Parallele, P19) --------
+    #
+    # Famille Baker-Bloom-Davis : on compte les articles de presse qui associent
+    # economie, politique et incertitude. Ce que le VIX ne dit pas -- lui mesure
+    # ce que le marche paie pour se couvrir, celle-ci de QUOI on s'inquiete.
+    #
+    # Mesures : `docs/phase0/parallele-incertitude-politique.md`. Quatre
+    # intuitions y sont refutees par la mesure, dont deux qui changeraient un
+    # chiffre servi : les categories ne somment pas (facteur 10) et la
+    # quotidienne n'est pas une moyenne mobile.
+    #
+    # AUCUN VERDICT, AUCUN SEUIL : un indice eleve n'est ni un signal de vente
+    # ni une prevision. Les quatre vocabulaires du depot ne sont pas etendus, et
+    # le mot << extreme >> n'entre pas plus ici qu'au positionnement CFTC.
+    "POLICY_UNCERTAINTY_DAILY": SeriesSpec("USEPUINDXD", "Incertitude de politique economique US, quotidienne (7 j/7)", "index", "daily", "uncertainty", False, EPU_DAILY_NOTE),
+    "POLICY_UNCERTAINTY": SeriesSpec("USEPUINDXM", "Incertitude de politique economique US, mensuelle (indice d'ensemble)", "index", "monthly", "uncertainty", False, EPU_TWO_OVERALL_NOTE),
+    "POLICY_UNCERTAINTY_NEWS": SeriesSpec("USEPUNEWSINDXM", "Incertitude US fondee sur la presse seule, depuis 1900", "index", "monthly", "uncertainty", False, EPU_NEWS_1900_NOTE),
+    "POLICY_UNCERTAINTY_CATEGORICAL": SeriesSpec("CATEPUINDXM", "Incertitude US, ensemble CATEGORIEL (autre serie que l'ensemble)", "index", "monthly", "uncertainty", False, EPU_TWO_OVERALL_NOTE),
+    "GLOBAL_UNCERTAINTY_GDP": SeriesSpec("GEPUCURRENT", "Incertitude mondiale, ponderee par le PIB a prix courants", "index", "monthly", "uncertainty", False, EPU_GLOBAL_NOTE),
+    "GLOBAL_UNCERTAINTY_PPP": SeriesSpec("GEPUPPP", "Incertitude mondiale, ponderee par le PIB en parite de pouvoir d'achat", "index", "monthly", "uncertainty", False, EPU_GLOBAL_NOTE),
+    # Les onze categories. Groupe SEPARE : un groupe est l'unite de CHARGEMENT
+    # de `/macro/us/extended`, pas une categorie de rangement -- c'est
+    # l'argument qui a cree `profits` a deux series. Les ranger avec les six
+    # indices d'ensemble ferait payer DIX-SEPT appels FRED a qui ne veut que
+    # l'indice principal.
+    "EPU_TRADE": SeriesSpec("EPUTRADE", "Incertitude US : politique commerciale", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_MONETARY": SeriesSpec("EPUMONETARY", "Incertitude US : politique monetaire", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_FISCAL": SeriesSpec("EPUFISCAL", "Incertitude US : politique budgetaire (impots ou depenses)", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_TAXES": SeriesSpec("EPUTAXES", "Incertitude US : fiscalite", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_GOVT_SPENDING": SeriesSpec("EPUGOVTSPEND", "Incertitude US : depenses publiques", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_REGULATION": SeriesSpec("EPUREG", "Incertitude US : reglementation", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_FINREG": SeriesSpec("EPUFINREG", "Incertitude US : reglementation financiere", "index", "monthly", "uncertainty_topics", False, EPU_REAL_ZERO_NOTE),
+    "EPU_SOVEREIGN_DEBT": SeriesSpec("EPUSOVDEBT", "Incertitude US : dette souveraine et crises de change", "index", "monthly", "uncertainty_topics", False, EPU_REAL_ZERO_NOTE),
+    "EPU_NATIONAL_SECURITY": SeriesSpec("EPUNATSEC", "Incertitude US : securite nationale", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_HEALTHCARE": SeriesSpec("EPUHEALTHCARE", "Incertitude US : sante", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
+    "EPU_ENTITLEMENTS": SeriesSpec("EPUENTITLE", "Incertitude US : prestations sociales", "index", "monthly", "uncertainty_topics", False, EPU_NO_SUM_NOTE),
     # --- Profits des entreprises (chantier `sectors-and-discovery`) ------------
     #
     # Le DÉNOMINATEUR du P/E du marché, mesuré par le BEA. Le CAPE et le P/E du
@@ -222,6 +306,8 @@ GROUP_LABELS: dict[str, str] = {
     "stress": "Stress financier",
     "commodities": "Matières premières (prix spot officiels)",
     "profits": "Profits des entreprises (BEA)",
+    "uncertainty": "Incertitude de politique economique (Baker-Bloom-Davis)",
+    "uncertainty_topics": "Incertitude de politique economique, par sujet",
 }
 
 # Ordre de service des clés dans chaque groupe : la courbe dans l'ordre des
@@ -267,6 +353,26 @@ GROUPS: dict[str, tuple[str, ...]] = {
     # déjà dessiné cette API une fois (63 appels et 28,7 s pour les sept
     # groupes, contre 0 s pour un groupe seul).
     "profits": ("CORPORATE_PROFITS_AFTER_TAX", "CORPORATE_PROFITS_ADJUSTED"),
+    # Neuvieme et dixieme groupes, et la raison de les SEPARER est celle qui a
+    # cree le huitieme : six appels FRED pour les indices d'ensemble, onze pour
+    # le detail par sujet. Qui veut repondre << l'incertitude monte-t-elle ? >>
+    # paie six appels ; qui veut << de quoi ? >> en paie onze de plus, et
+    # seulement s'il le demande.
+    "uncertainty": (
+        "POLICY_UNCERTAINTY_DAILY", "POLICY_UNCERTAINTY",
+        "POLICY_UNCERTAINTY_NEWS", "POLICY_UNCERTAINTY_CATEGORICAL",
+        "GLOBAL_UNCERTAINTY_GDP", "GLOBAL_UNCERTAINTY_PPP",
+    ),
+    # Ordre de service : par popularite FRED mesuree, du plus consulte au moins
+    # -- ce n'est pas un classement d'importance, et la popularite ne dit rien
+    # de l'information portee (EPUHEALTHCARE, 7/100, depasse SEUL l'indice
+    # d'ensemble sur 310 mois sur 502).
+    "uncertainty_topics": (
+        "EPU_TRADE", "EPU_MONETARY", "EPU_FISCAL", "EPU_SOVEREIGN_DEBT",
+        "EPU_FINREG", "EPU_REGULATION", "EPU_HEALTHCARE",
+        "EPU_GOVT_SPENDING", "EPU_NATIONAL_SECURITY", "EPU_TAXES",
+        "EPU_ENTITLEMENTS",
+    ),
 }
 
 GROUP_IDS: tuple[str, ...] = tuple(GROUPS)

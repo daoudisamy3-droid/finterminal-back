@@ -58,6 +58,64 @@ def test_r2_ne_juge_pas_les_lectures_d_avant_la_regle():
     assert r["r2"]["apres"] == {"juste": 0, "null": 0, "faux": [], "ligne_manquante": []}
 
 
+def test_la_reference_cours_prend_le_dernier_cours_lu_du_jour_d_avant():
+    # Tokyo, nuit du 10 au 11/12 : la ligne du 10/12 n'est jamais servie ; la
+    # veille (59 814,04) est le dernier cours lu le 10/12, pas la ligne du 09/12.
+    veille = {
+        **ASX, "symbol": "^N225", "exchangeTimezoneName": "Asia/Tokyo",
+        "read_at": "2026-12-10T23:05:12Z", "regularMarketPrice": 59814.04,
+        "regularMarketTime": 1796889600, "regularMarketChangePercent": 0.773,
+        "previousClose": 59354.99, "session_start": 1796947200,
+        "rows": [["2026-12-08", 60012.33], ["2026-12-09", 59354.99]],
+    }
+    ouverture = {
+        **veille, "read_at": "2026-12-11T00:25:09Z", "regularMarketPrice": 57863.67,
+        "regularMarketTime": 1796951100, "regularMarketChangePercent": -3.26,
+        "previousClose": 59814.04,
+        "rows": [["2026-12-08", 60012.33], ["2026-12-09", 59354.99], ["2026-12-11", 57863.67]],
+    }
+    r = analyse([veille, ouverture])
+    assert r["r2"]["apres"]["faux"] == ["^N225 2026-12-11T00:25:09Z"]
+    assert r["r2_cours"]["apres"]["faux"] == []
+    assert r["r2_cours"]["apres"]["juste"] == 2
+    assert r["r2_cours"]["apres"]["ligne_manquante"] == ["^N225"]
+
+
+def test_un_cours_lu_en_seance_n_est_pas_une_cloture():
+    # Sydney : 9 100,30 lu en séance le 09/12 à 23:21 UTC le 08/12 ; la ligne du
+    # 09/12 vue le 10/12 au soir (9 084,40) est la clôture.
+    en_seance = {**ASX, "read_at": "2026-12-08T23:21:04Z", "regularMarketPrice": 9100.3,
+                 "regularMarketTime": 1796772000, "session_start": 1796770800,
+                 "rows": [["2026-12-07", 9142.1], ["2026-12-09", 9100.3]]}
+    soir = {**ASX, "read_at": "2026-12-10T23:05:12Z", "regularMarketPrice": 9096.5,
+            "regularMarketTime": 1796875200, "session_start": 1796943600,
+            "previousClose": 9135.8, "regularMarketChangePercent": 0.133,
+            "rows": [["2026-12-08", 9135.8], ["2026-12-09", 9084.4]]}
+    r = analyse([en_seance, soir])
+    assert r["r2_cours"]["apres"]["faux"] == []
+    assert r["lignes_reecrites"] == {}
+
+
+def test_sans_cloture_vue_la_veille_la_lecture_n_est_pas_jugee():
+    # Wellington le 11/12 : la clôture du 10/12 n'a jamais été vue.
+    r = analyse([{**ASX, "symbol": "^NZ50", "read_at": "2026-12-10T23:05:13Z",
+                  "regularMarketTime": 1796936400, "previousClose": 14120.57,
+                  "regularMarketPrice": 14022.86, "regularMarketChangePercent": -0.692,
+                  "rows": [["2026-12-08", 14091.78], ["2026-12-09", 14184.17]]}])
+    assert r["r2_cours"]["apres"]["sans_reference"] == ["^NZ50 2026-12-10T23:05:13Z"]
+    assert r["r2_cours"]["apres"]["faux"] == []
+
+
+def test_une_ligne_reecrite_apres_sa_seance_est_comptee():
+    # Wellington : la ligne du 08/12 vaut 14 045,18 le 08/12 au soir, séance
+    # close, et 14 091,78 le 10/12.
+    avant = {**ASX, "symbol": "^NZ50", "rows": [["2026-12-07", 13991.82], ["2026-12-08", 14045.18]],
+             "regularMarketTime": 1796710065, "session_start": 1796763600}
+    apres = {**avant, "read_at": "2026-12-10T23:05:13Z", "regularMarketTime": 1796936400,
+             "session_start": None, "rows": [["2026-12-07", 13991.82], ["2026-12-08", 14091.78]]}
+    assert analyse([avant, apres])["lignes_reecrites"] == {"^NZ50": ["2026-12-08"]}
+
+
 def test_une_lecture_incomplete_est_nommee():
     r = analyse([{**ASX, "regularMarketChangePercent": None}, {"symbol": "^HSI", "error": "X"}])
     assert (r["unjudged"], r["errors"]) == (["^AXJO"], 1)

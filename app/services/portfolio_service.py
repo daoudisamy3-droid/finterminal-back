@@ -42,6 +42,8 @@ from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.services.portfolio_cash import compute_cash
 from app.services.portfolio_benchmark import (
     BENCHMARK_SHAPE_VERSION,
+    LAST_PRICE_FROM_QUOTE,
+    LAST_PRICE_FROM_SESSION_QUOTE,
     compare as compare_to_benchmark,
 )
 from app.services.portfolio_history import (
@@ -403,17 +405,19 @@ def exchange_missed(mic: str, last_close: date, day: date) -> bool | None:
     return len(calendar.sessions_in_range(start, end)) > 0
 
 
-def official_benchmark_close(
+def benchmark_day_quote(
     quote: Mapping[str, Any], day: date, session_close: datetime | None
 ) -> dict[str, Any] | None:
-    """La cotation officielle, si elle CLÔT la séance `day`. Sinon `None`.
+    """La cotation officielle de la séance `day`, ou `None`.
 
-    Trois conditions, toutes mesurées le 2026-12-05 : un prix de marché
-    horodaté (jamais le repli `previousClose`, qui date la veille), daté du
-    jour même, et postérieur à la clôture publiée — ISDW.L à 16:35:17 UTC pour
-    une clôture XLON à 16:30. Avant la cloche, c'est un cours de séance.
-    La date UTC est celle de Londres à cette heure-là : la cloche tombe à
-    16:30 locale, jamais à cheval sur minuit.
+    Un prix de marché horodaté (jamais le repli `previousClose`, qui date la
+    veille), daté du jour même, un jour où la place cote. `source` dit ce
+    qu'elle est : prise après la clôture publiée, elle CLÔT la séance (D91,
+    16:35:17 UTC pour une cloche XLON à 16:30) ; avant, c'est un cours de
+    séance, pris parce que le portefeuille l'est aussi (D150 : 7,78 € d'écart
+    servis contre 13,32 € au même instant).
+    La date UTC est celle de Londres à ces heures-là : la séance ne passe
+    jamais minuit.
     """
     if session_close is None or not quote.get("price") or not quote.get("priced_at"):
         return None
@@ -423,9 +427,14 @@ def official_benchmark_close(
         at = datetime.fromisoformat(str(quote["priced_at"]).replace("Z", "+00:00"))
     except (TypeError, ValueError):
         return None
-    if at.date() != day or at < session_close:
+    if at.date() != day:
         return None
-    return {"date": day, "price": float(quote["price"]), "priced_at": quote["priced_at"]}
+    return {
+        "date": day,
+        "price": float(quote["price"]),
+        "priced_at": quote["priced_at"],
+        "source": LAST_PRICE_FROM_SESSION_QUOTE if at < session_close else LAST_PRICE_FROM_QUOTE,
+    }
 
 
 def _history_source(history: Mapping[str, Any]) -> dict[str, Any]:
@@ -1076,12 +1085,12 @@ class PortfolioService:
         fx_raw = await self.fx.get_eurusd_daily_series(period)
 
         # D91 : la séance de valorisation au calendrier publié de Londres, et
-        # la cotation officielle qui la clôt quand la série ne l'a pas encore
-        # écrite. Même lecture que les lignes du portefeuille (`_get_quote`,
+        # la cotation officielle quand la série ne l'a pas encore écrite, séance
+        # en cours comprise (D150). Même lecture que les lignes du portefeuille (`_get_quote`,
         # qui ne lève jamais) : les deux côtés sont alors au prix du même jour.
         mic = PORTFOLIO_BENCHMARK["exchange_calendar"]
         had_session, session_close = benchmark_session(mic, priced_day)
-        official = official_benchmark_close(
+        day_quote = benchmark_day_quote(
             await self._get_quote(symbol), priced_day, session_close
         )
 
@@ -1124,7 +1133,7 @@ class PortfolioService:
             fees_eur=summary["totals"]["fees_eur"],
             gross_invested_eur=summary["totals"]["gross_invested_eur"],
             fees_pct_of_gross=summary["totals"]["fees_pct_of_gross_invested"],
-            official_close=official,
+            day_quote=day_quote,
             exchange_had_session=had_session,
             exchange_calendar=mic,
             # Tout vendu, la valeur est `None` aussi et le taux reste bon : la

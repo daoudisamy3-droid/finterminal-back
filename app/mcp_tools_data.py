@@ -291,11 +291,13 @@ def register(server: FastMCP) -> None:
 
         LE COURS TERMINAL EST DATÉ (`benchmark.last_price_date`,
         `last_price_source`). Le portefeuille est valorisé aux cotations du
-        jour ; quand la série de l'indice n'a pas encore écrit la clôture de la
-        séance (mesuré le 2026-12-05 : onze heures après la cloche), la
-        cotation officielle prise APRÈS la clôture publiée de Londres la
-        remplace (`official_quote`, `last_price_priced_at`). Sinon le cours de
-        la veille est reporté et `session_check.close_behind: true` le dit —
+        jour ; quand la série de l'indice n'a pas encore écrit la séance, sa
+        cotation officielle du jour la remplace (`last_price_priced_at`) :
+        `official_quote` prise APRÈS la clôture publiée de Londres (mesuré le
+        2026-12-05 : série vide onze heures après la cloche), `session_quote`
+        AVANT — un cours de séance, PAS une clôture, au même instant que le
+        portefeuille. Sans cotation du jour, le cours de la veille est reporté
+        et `session_check.close_behind: true` le dit —
         un férié de Londres (`exchange_had_session: false`) n'est pas un
         retard ; `null` = non jugé.
 

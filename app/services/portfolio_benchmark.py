@@ -109,7 +109,10 @@ logger = logging.getLogger(__name__)
 # v5 : une ligne OUVERTE non valorisée rend `portfolio.xirr` et l'écart `null`
 # en `no_valuation` — D142. Aucun champ ne change de nom ; la valeur change
 # seulement dans ce cas, où le taux des seuls flux était servi.
-BENCHMARK_SHAPE_VERSION = "v5"
+#
+# v6 : `last_price_source` a une troisième valeur, `session_quote` — D150. En
+# séance, l'indice est pris à sa cotation du jour au lieu de la veille.
+BENCHMARK_SHAPE_VERSION = "v6"
 PRICE_SERIES = "close_total_return"
 
 # Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
@@ -274,6 +277,7 @@ def simulate(
 
 LAST_PRICE_FROM_SERIES = "daily_series"
 LAST_PRICE_FROM_QUOTE = "official_quote"
+LAST_PRICE_FROM_SESSION_QUOTE = "session_quote"
 
 
 def compare(
@@ -291,7 +295,7 @@ def compare(
     fees_eur: float | None = None,
     gross_invested_eur: float | None = None,
     fees_pct_of_gross: float | None = None,
-    official_close: Mapping[str, Any] | None = None,
+    day_quote: Mapping[str, Any] | None = None,
     exchange_had_session: bool | None = None,
     exchange_calendar: str | None = None,
     portfolio_unavailable_reason: str | None = None,
@@ -302,10 +306,11 @@ def compare(
     pourcentage.** « 30 % de mieux » sur deux taux de 36,40 % et 47,70 % serait
     lisible de trois façons ; « +11,31 point » n'en a qu'une.
 
-    `official_close` (`date`, `price`, `priced_at`) : la cotation officielle du
-    benchmark, que l'appelant ne passe qu'APRÈS la clôture publiée de sa place.
-    Elle clôt la séance de valorisation quand la série ne l'a pas encore
-    écrite, jamais une séance écrite. D91, mesuré le 2026-12-05
+    `day_quote` (`date`, `price`, `priced_at`, `source`) : la cotation
+    officielle du benchmark pour la séance de valorisation. Elle remplace le
+    report quand la série ne l'a pas encore écrite, jamais une séance écrite ;
+    `source` dit si elle clôt la séance ou si la séance court encore (D150).
+    D91, mesuré le 2026-12-05
     (`docs/phase0/benchmark-seance.md`) : Yahoo servait la ligne du 04/12 sans
     clôture onze heures après la cloche, et le portefeuille, valorisé aux
     cotations du 04, était comparé à l'indice du 03 (écart 12,04 € au lieu de
@@ -323,13 +328,13 @@ def compare(
     mesuré en F103 : −98,80 % et −111,40 points servis sur les seuls flux.
     """
     from_quote = (
-        official_close is not None
-        and official_close.get("date") == valuation_date
+        day_quote is not None
+        and day_quote.get("date") == valuation_date
         and valuation_date not in closes
-        and (official_close.get("price") or 0) > 0
+        and (day_quote.get("price") or 0) > 0
     )
     if from_quote:
-        closes = {**closes, valuation_date: float(official_close["price"])}
+        closes = {**closes, valuation_date: float(day_quote["price"])}
     simulated = simulate(
         flows,
         closes,
@@ -441,10 +446,10 @@ def compare(
             "last_price_source": (
                 None
                 if last_day is None
-                else LAST_PRICE_FROM_QUOTE if from_quote else LAST_PRICE_FROM_SERIES
+                else day_quote["source"] if from_quote else LAST_PRICE_FROM_SERIES
             ),
             "last_price_priced_at": (
-                official_close["priced_at"] if from_quote and last_day else None
+                day_quote["priced_at"] if from_quote and last_day else None
             ),
         },
         # D91 : le cours terminal est-il celui de la séance de valorisation ?

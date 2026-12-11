@@ -27,3 +27,26 @@ lecture jugée est faite après le push de ce fichier.
 Si les trois tiennent, la cotation du jour remplace la clôture de la veille, et
 le payload la nomme cours de séance, jamais clôture. C2 tombe : la comparaison
 reste en l'état et c'est l'écran qui doit le dire.
+
+## Résultat : les trois tiennent (lu à 15:12 UTC)
+
+| | mesure |
+|---|---|
+| C1 | cloche XLON à 16:30 ; cours servi du **10/12** pour le 11/12 |
+| C2 | cotation 61,07 à 14:54:36, plus ancienne ligne du portefeuille à 14:57:08 : **2,5 min** |
+| C3 | écart servi **7,78 €**, au cours du jour **13,32 €** (indice 297,32 € → 291,78 €) |
+
+## Décision
+
+La cotation du jour de l'indice remplace le report dès qu'elle existe, séance en
+cours comprise, sous le nom `session_quote` avec son heure ; après la clôture
+publiée elle reste `official_quote` (D91, inchangé). Une clôture que la série a
+écrite n'est jamais remplacée. Sans cotation du jour (avant le premier échange,
+source muette, férié), rien ne change. Forme v6.
+
+## Ce que ça ne fait pas
+
+- L'écran écrit pour l'instant « Cours de l'indice du jj/mm » sans l'heure ni
+  « séance en cours » : ligne F111 de la file.
+- Une seule séance et une seule heure lues.
+- `portfolio_performance` compare des clôtures : non concerné.

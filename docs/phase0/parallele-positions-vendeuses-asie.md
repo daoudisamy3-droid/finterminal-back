@@ -1,4 +1,4 @@
-# Positions vendeuses — Japon et Hong Kong, les deux registres laissés non mesurés
+# Positions vendeuses hors US — Japon, Hong Kong et Danemark
 
 Mesures du 11/12/2026. Lectures HTTP réelles, `User-Agent` générique, aucune clé,
 aucun compte, aucun contournement.
@@ -196,3 +196,135 @@ Aucune de ces quatre n'est déclarée impossible. Elles sont déclarées **non
 mesurées** — la distinction a coûté une correction le jour même sur les reels
 Instagram, que j'avais crus inaccessibles alors que 36 étaient déjà analysés sur
 ce poste.
+
+---
+
+## 4. Danemark (Finanstilsynet) — le registre le plus frais, et il porte la colonne qui manque partout ailleurs
+
+Ajouté le même jour. **NVO est une ligne du portefeuille** : ce registre n'était
+donc pas un bonus, c'était le trou le plus coûteux de la série.
+
+Les trois URL devinées répondaient 404. **Deviner une URL est l'ornière à
+éviter** : une recherche a donné l'adresse, et la mesure a corrigé la recherche
+sur un point important (voir plus bas).
+
+### Deux publications, et leurs fraîcheurs sont incomparables
+
+| | Liste **agrégée** | Fichier **individuel** |
+| --- | --- | --- |
+| Réponse | 200, 94 286 o | 200, **891 692 o** |
+| Contenu | **51 émetteurs**, 5 colonnes | **9 328 lignes**, 9 colonnes |
+| Seuil | somme des positions **≥ 0,1 %** | publications **≥ 0,5 %** |
+| Fraîcheur | **horodatée à la seconde, aujourd'hui** | `Last-Modified` **13 nov.**, un mois |
+
+La liste agrégée porte, par émetteur, l'heure du dernier signalement :
+`11-12-2026 09:36:27` sur Zealand Pharma, `09:16:26` sur Novo Nordisk. **C'est le
+plus frais des cinq registres mesurés** — plus frais que le quotidien japonais.
+
+**Et la recherche web se trompait** : elle annonçait une mise à jour « environ une
+fois par mois ». Les horodatages du jour la démentent. Une recherche donne un
+pointeur, jamais un fait.
+
+### Le résultat sur le portefeuille : NVO est short à 0,40 %, et c'est INVISIBLE dans le registre nominatif
+
+| | |
+| --- | --- |
+| **NOVO NORDISK A/S** (`DK0062498333`) | **0,40 %**, rang 38 sur 51, au **11/12/2026 09:16** |
+| Novozymes A/S (`DK0060336014`) | 2,15 %, rang 19 |
+
+Et le point qui compte : **dans les 9 328 lignes du fichier nominatif, Novo
+Nordisk n'apparaît que DEUX fois**, toutes deux `Historisk`, toutes deux de
+**février 2026** (D. E. Shaw, 0,48 % puis 0,53 %).
+
+**Donc aujourd'hui aucun détenteur ne porte de position nommée sur Novo Nordisk,
+et pourtant l'agrégat vaut 0,40 %.** Les 0,40 % sont intégralement composés de
+positions **sous le seuil de publication de 0,5 %**, invisibles une par une.
+
+Un terminal qui ne lirait que les registres nominatifs — la forme allemande et
+la forme japonaise — conclurait que **personne n'est vendeur de Novo Nordisk**.
+C'est la leçon de non-additivité de la FCA, vérifiée une seconde fois, et cette
+fois **sur une ligne réellement détenue**.
+
+### La colonne `Aktiv/Historisk` — ce qui manque au Bundesanzeiger, et pourquoi la zombie de 2012 existait
+
+Le fichier danois porte **`Aktiv/Historisk`** en colonne 8. Le registre allemand
+n'a **rien de tel** : il liste les positions « non retirées », sans drapeau — ce
+qui explique après coup la ligne Pennant Windward datée du **29/10/2012** trouvée
+sur AIXTRON, qui s'y lit exactement comme une position du jour.
+
+**Mesuré sur les 9 328 lignes danoises :**
+
+| état | lignes | part |
+| --- | ---: | ---: |
+| `Historisk` | **9 252** | **99,2 %** |
+| `Aktiv` | **76** | **0,8 %** |
+
+Profondeur : **2012-11-01 → 2026-10-30**.
+
+> **Lire ce fichier comme « les positions vendeuses courantes » donne 9 328
+> positions là où il y en a 76 — faux d'un facteur 123.**
+
+Et c'est la forme dure de la règle déjà posée : **« courant » est une COLONNE,
+pas une propriété du fichier.** Là où la colonne existe, il faut jeter 99,2 % des
+lignes. Là où elle n'existe pas — l'Allemagne — **on ne peut pas faire la
+distinction du tout**, et la ligne de 2012 est la preuve qu'on se tromperait.
+
+### Et le drapeau ne suffit PAS : sixième non-additivité, à l'intérieur de la colonne
+
+Les 76 lignes `Aktiv` ne portent que **49 couples (détenteur, émetteur)
+distincts** : **27 couples en portent plusieurs**.
+
+| détenteur | émetteur | lignes `Aktiv` |
+| --- | --- | --- |
+| Marshall Wace LLP | `DK0061539921` (Vestas) | 0,89 % au 30/10 **et** 0,61 % au 23/09 |
+| Citadel Advisors LLC | `DK0060634707` | 0,89 % au 30/10 **et** 0,71 % au 23/09 |
+| Citadel Advisors LLC | `DK0060257814` (Zealand) | 0,59 % au 30/10 **et** 0,88 % au 21/09 |
+
+Sommer les lignes `Aktiv` de Marshall Wace sur Vestas donne **1,50 %** quand la
+position est de **0,89 %**. **27 couples sur 49, soit 55 %, seraient comptés
+double.**
+
+Donc la règle complète, et elle tient en deux temps : **filtrer sur `Aktiv`, PUIS
+ne garder que la ligne la plus RÉCENTE par couple (détenteur, émetteur).** Le
+drapeau est nécessaire et insuffisant — le piège s'est déplacé à l'intérieur de
+la colonne qui devait le résoudre.
+
+---
+
+## 5. Canada — REFUSÉ par le site, et non contourné
+
+`ciro.ca/markets/equity-markets/consolidated-short-position-report` répond
+**403**. C'est un blocage côté serveur, pas une page manquante.
+
+**Non contourné, et ce n'est pas négociable** : contourner une détection de robot
+est hors de ce que je fais, même pour une donnée utile. **VOXR reste donc sans
+registre de positions vendeuses**, et c'est dit plutôt que comblé par une
+approximation.
+
+Pour mémoire, ESMA ne remplace pas les registres nationaux : son registre répond
+bien 200 (175 226 o) mais c'est une **application JavaScript** sans fichier
+téléchargeable.
+
+---
+
+## 6. Les cinq registres, et la couverture réelle du portefeuille
+
+| Registre | Forme | Unité | Fraîcheur mesurée | Drapeau d'état |
+| --- | --- | --- | --- | --- |
+| Royaume-Uni (FCA) | agrégé **+** nommé | % du capital | 10/12 | non |
+| Allemagne (Bundesanzeiger) | nommé | % (virgule) | 09/12 | **non** |
+| Japon (JPX) | nommé | **fraction** | **jour même, 08:00** | non |
+| Hong Kong (SFC) | agrégé seul | **actions et HK$** | semaine | sans objet |
+| **Danemark (Finanstilsynet)** | **agrégé + nommé** | % du capital | **jour même, à la seconde** | **oui** |
+
+| Ligne du portefeuille | Place | Couverture |
+| --- | --- | --- |
+| **RIO** | Londres | **FCA — 0,40 % au 03/12/2026** |
+| **AIXA.DE** | Francfort | **Bundesanzeiger — 3 positions nommées vivantes** |
+| **NVO** | Copenhague | **Finanstilsynet — 0,40 % au 11/12/2026 09:16** |
+| EOG, CRWD | États-Unis | FINRA, **déjà servi par le dépôt** |
+| VOXR | Canada | **aucune — registre en 403** |
+
+**Cinq lignes sur six sont couvertes**, et les trois hors US le sont par trois
+registres de trois formes différentes, avec trois conventions d'unité. La
+sixième est fermée par un blocage que je ne contourne pas.

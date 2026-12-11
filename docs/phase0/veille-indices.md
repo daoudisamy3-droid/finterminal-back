@@ -8,6 +8,10 @@ la règle « ligne précédente » n'est plus acquise (section « Suite du premi
 **La nuit du 08 au 09/12, Sydney fait de même à 23:00 UTC : la règle R2 (deux
 témoins sur trois) est écrite, et ne se juge que sur les lectures d'après le
 2026-12-09 14:00 UTC (section « Nuit du 08 au 09/12 »).**
+**La nuit du 10 au 11/12, c'est la référence de la sonde qui tombe, pas R2 : la
+ligne quotidienne du 10/12 n'est jamais servie aux places d'Asie. Référence
+corrigée après lecture, donc R2 se juge le lundi 14/12 (section « Nuit du 10 au
+11/12 »).**
 
     python -m scripts.measure_veille_indices collecte --jusqua <instant ISO>   # ajoute au gel
     python -m scripts.measure_veille_indices                                   # verdict, hors réseau
@@ -132,6 +136,90 @@ sur les lectures d'après le 2026-12-09 14:00 UTC** : la règle est née sur ce 
 Pour mémoire, sur ce gel (non jugeant) : 683 lectures justes, 10 `null`
 (`^NZ50` le premier soir, trois valeurs sans accord), 0 fausse.
 
+## Nuit du 10 au 11/12 : de 23:05 à 01:45 UTC
+
+Dix-huit tours (toutes les dix minutes de 23:05 à 01:45, plus un tour à 00:05
+juste après celui de 00:04), **594 lectures, 0 erreur**. Pas de soirée du 09/12 :
+aucune collecte ce soir-là. La collecte du 10/12 a été lancée par un réveil mort
+à 00:05 sans commit ni journal ; ses lectures sont reprises telles quelles.
+
+**Le défaut se reproduit à l'identique.** À 23:05, douze indices d'Asie-Pacifique
+portent la clôture d'avant-hier (le treizième, `^NZ50`, a déjà rouvert) (`^HSI` 14 lectures jusqu'à 01:05, `^JKSE`,
+`^BSESN`, `^NSEI` jusqu'au dernier tour). Europe et Amériques restent justes
+(C4 : 755 / 755, 20 indices).
+
+**À chaque ouverture, la ligne quotidienne du 10/12 manque — et elle n'a été
+servie à aucune lecture de la nuit**, ni avant ni après l'ouverture : Sydney
+(23:24), Tokyo (00:15), Séoul (00:25), Singapour (01:15), Taipei et Kuala Lumpur
+(01:25), Hong Kong, Shanghai et Shenzhen (01:45). Exemple, `^N225` :
+
+| lecture | cours | `previousClose` | publiée | dernières lignes quotidiennes |
+|---|---|---|---|---|
+| 23:05 | 59 814,04 (10/12) | 59 354,99 (09/12) | 59 355,22 | …, 08/12, **09/12** |
+| 00:25 | 57 863,67 (11/12) | **59 814,04**, la clôture du 10/12 | 59 813,59 | …, 09/12, 11/12 — **jamais de 10/12** |
+
+Veille annoncée et veille publiée s'accordent (−3,26 % contre la clôture du
+10/12) ; la ligne 1 est celle du 09/12.
+
+### La référence de la sonde était fausse, pas R2
+
+La sonde prenait pour « vraie veille » la dernière ligne quotidienne vue dans tout
+le gel. Ici la ligne du 10/12 n'a jamais été vue : la référence retombait sur le
+09/12, et **R2 sortait 90 lectures « fausses »** sur douze indices, toutes de ce
+type (R2a et R2b échouent). Ce n'est pas une faute de la règle : elle retenait la
+clôture du 10/12, que le cours lu à 23:05 donne lui-même.
+
+Deux défauts de plus, vus en corrigeant :
+
+- **des lignes changent après leur séance** : `^NZ50` au 08/12, 14 045,18 vu
+  séance close (veille et publiée d'accord à 21:21 le 08/12), puis 14 091,78 le
+  10/12 ; `^BSESN` au 08/12, 84 539,02 puis 84 406,94 (0,16 %). Le dernier cours
+  et la ligne de clôture ne sont donc pas toujours la même valeur ;
+- **un cours lu en séance n'est pas une clôture** : `^AXJO` lu à 9 100,30 le
+  09/12 à 23:21 UTC le 08/12 ; sa ligne du 09/12 vaut 9 084,40.
+
+Référence corrigée (`r2_cours`, écrite le 2026-12-11 vers 02:00 UTC, **après**
+lecture) : la clôture d'un jour est la valeur la plus récente vue **séance
+close**, ligne ou cours ; une lecture dont le jour ouvré précédent n'a jamais été
+vu clos sort « sans référence », jamais jugée. L'ancienne (`r2`) reste calculée.
+
+| sur les lectures d'après le 2026-12-09 14:00 UTC | `r2` (référence d'origine) | `r2_cours` (corrigée) |
+|---|---|---|
+| justes | 495 | **566** |
+| `null` | 1 (`^N225`) | 1 |
+| fausses | 90, douze indices | **1** (`000001.SS` à 01:45) |
+| sans référence | — | 18 (`^NZ50`, sa clôture du 10/12 jamais vue : Wellington ouvre à 21:00) |
+| ligne de la veille manquante (R2b) | 0 indice | **12 indices** |
+
+La seule fausse : Shanghai à sa première lecture d'ouverture, cours encore égal à
+la clôture du 10/12 (3 652,71) mais horodaté du 11/12, pourcentage publié de la
+veille (+0,485 %). R2 y suit veille publiée et ligne 1 (09/12) ; l'écran
+montrerait +0,49 % au lieu de 0 % pendant dix minutes au plus.
+
+Sur les lectures d'avant la règle, `r2_cours` rend 11 fausses sur `^NZ50` le
+08/12 au soir, contre 0 au premier calcul : c'est la ligne du 08/12 récrite deux
+jours plus tard (14 091,78) qui sert maintenant de référence. Laquelle des deux
+valeurs est « la » clôture n'est pas tranché ici : Yahoo lui-même servait
+14 045,18 comme veille.
+
+| critère | mesuré à 01:45 le 11/12 | état |
+|---|---|---|
+| C1 | indices neufs décrochés | passe |
+| C2 | 420 / 524 | échoue (connu : ligne 1 manquante aux ouvertures) |
+| C3 | 410 / 524 | échoue (idem) |
+| C4 | 755 / 755, 20 indices | passe |
+| C5 | jours des 08, 09, 10 et 11/12, aucun lundi | **attend** |
+| R2a, référence d'origine | 90 fausses | non jugeant : référence fausse |
+| R2a, `r2_cours` | 1 fausse | non jugeant : référence écrite après lecture |
+| R2b, `r2_cours` | 12 indices | passe |
+
+**Ce que ça tranche** : la ligne quotidienne n'est pas un arbitre fiable même
+comme référence de mesure (absente toute une nuit, récrite après coup). R2 n'est
+pas réfutée ; elle se juge sur le lundi 14/12 avec `r2_cours`, référence figée
+avant cette lecture. Le cas « cours de la veille horodaté du jour » à
+l'ouverture est à regarder ce soir-là aussi : s'il revient, R2 devra comparer le
+cours à la veille avant de suivre le pourcentage publié.
+
 ## Ce que ça suggère, sans l'établir
 
 Les treize veilles décrochées portent toutes un cours antérieur à la séance que
@@ -150,8 +238,9 @@ Trois titres, pas un panel : rien n'y montre le défaut.
 ## Ce qu'il reste à lire
 
 1. ~~La nuit du 08 au 09/12~~ lue jusqu'à 23:21 seulement (ci-dessus).
-2. Le soir du 09/12, de 18:00 UTC à 02:00 UTC au moins (ouvertures de
-   Wellington 21:00, Sydney 23:00, Tokyo et Séoul 00:00, Hong Kong 01:30) :
-   premier jugement de R2a et R2b. Le poste ne doit pas se mettre en veille.
-3. Le lundi 14/12 de 18:00 UTC à l'ouverture de Sydney : la ligne précédente est
-   alors celle d'un vendredi (C5).
+2. ~~Le soir du 09/12~~ non lu ; la nuit du 10 au 11/12 lue de 23:05 à 01:45
+   (ci-dessus), sans Wellington à sa clôture.
+3. Le lundi 14/12, de 18:00 UTC à 02:00 UTC le 15/12 (Wellington rouvre à 21:00 UTC :
+   commencer avant pour voir sa clôture) : la ligne
+   précédente est alors celle d'un vendredi (C5), et premier jugement de R2a et
+   R2b avec `r2_cours`. Le poste ne doit pas se mettre en veille.

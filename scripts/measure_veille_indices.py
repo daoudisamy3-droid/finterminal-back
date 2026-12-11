@@ -63,6 +63,16 @@ jugée que sur les lectures postérieures :
 - `null` compté, et nommé par indice : un `null` n'est pas une faute, mais un
   indice servi qui sort `null` toute une soirée se dit avant de coder.
 
+Référence corrigée le 2026-12-11 vers 02:00 UTC, APRÈS la lecture de la nuit
+du 10 au 11/12 (`r2_cours`) : la ligne quotidienne du 10/12 n'a jamais été
+servie aux places d'Asie-Pacifique de toute la nuit, et celles de `^NZ50` ont
+été récrites deux jours après leur séance. La « vraie » veille tirée des seules
+lignes est alors fausse elle-même. `r2_cours` prend pour clôture d'un jour le
+dernier cours lu ce jour-là, la ligne seulement à défaut ; `r2` reste calculé
+tel qu'écrit, pour qu'on voie l'écart. `lignes_reecrites` nomme les lignes dont
+la valeur change après leur séance. Cette référence étant écrite après lecture,
+`r2_cours` n'est jugeant que sur les lectures du lundi 14/12 et après.
+
 Un symbole illisible est noté `error` à cette lecture, jamais remplacé. Sortie
 3, rien d'écrit, si aucune lecture n'aboutit.
 """
@@ -170,17 +180,93 @@ def r2_base(j: dict) -> float | None:
     return None
 
 
-def r2(reads: list[dict], kept: list[dict]) -> dict:
-    union: dict[str, dict[str, float]] = {}
+def read_day(read: dict) -> str | None:
+    at, tz = read.get("regularMarketTime"), read.get("exchangeTimezoneName")
+    if at is None or not tz:
+        return None
+    return datetime.fromtimestamp(at, timezone.utc).astimezone(ZoneInfo(tz)).date().isoformat()
+
+
+def closed(read: dict, d: str, day: str | None) -> bool:
+    """La séance du jour `d` est-elle finie à cette lecture ?
+
+    Antérieure au jour du cours, ou jour du cours quand la séance annoncée
+    (`session_start`) commence après le cours : la place attend la suivante.
+    """
+    if not day:
+        return False
+    if d < day:
+        return True
+    start, at = read.get("session_start"), read.get("regularMarketTime")
+    return d == day and bool(start and at) and start > at
+
+
+def closes(reads: list[dict]) -> list[tuple[str, str, float, str]]:
+    """(symbole, jour, clôture, lecture) vus séance close, lignes et cours, dans l'ordre."""
+    out = []
     for r in sorted((r for r in reads if "error" not in r), key=lambda r: r["read_at"]):
-        union.setdefault(r["symbol"], {}).update({d: c for d, c in r["rows"]})
+        day = read_day(r)
+        for d, c in r["rows"]:
+            if closed(r, d, day):
+                out.append((r["symbol"], d, c, r["read_at"]))
+        if day and r["regularMarketPrice"] and closed(r, day, day):
+            out.append((r["symbol"], day, r["regularMarketPrice"], r["read_at"]))
+    return out
+
+
+def references(reads: list[dict], by_price: bool) -> dict[str, dict[str, float]]:
+    """Clôture de chaque jour, par symbole.
+
+    Lignes seules (`by_price` faux) : la référence écrite avec R2, ligne la plus
+    récente. Avec `by_price` (ajout du 2026-12-11, voir `r2_cours`) : la valeur
+    la plus récente vue séance close, ligne ou cours.
+    """
+    out: dict[str, dict[str, float]] = {}
+    if by_price:
+        for s, d, c, _ in closes(reads):
+            out.setdefault(s, {})[d] = c
+        return out
+    for r in sorted((r for r in reads if "error" not in r), key=lambda r: r["read_at"]):
+        out.setdefault(r["symbol"], {}).update({d: c for d, c in r["rows"]})
+    return out
+
+
+def previous_weekday(day: str) -> str:
+    d = date.fromordinal(date.fromisoformat(day).toordinal() - 1)
+    while d.weekday() >= 5:
+        d = date.fromordinal(d.toordinal() - 1)
+    return d.isoformat()
+
+
+def rewritten_rows(reads: list[dict]) -> dict[str, list[str]]:
+    """Jours dont la clôture, vue séance close, change ensuite de plus de 0,02 %."""
+    seen: dict[tuple[str, str], float] = {}
+    out: dict[str, set[str]] = {}
+    for s, d, c, _ in closes(reads):
+        if (s, d) in seen and not agree(seen[(s, d)], c):
+            out.setdefault(s, set()).add(d)
+        seen[(s, d)] = c
+    return {s: sorted(ds) for s, ds in sorted(out.items())}
+
+
+def r2(reads: list[dict], kept: list[dict], by_price: bool = False) -> dict:
+    union = references(reads, by_price)
     out = {k: {"juste": 0, "null": 0, "faux": [], "ligne_manquante": []}
            for k in ("avant", "apres")}
+    if by_price:
+        for side in out.values():
+            side["sans_reference"] = []
     nulls: dict[str, int] = {}
     for j in kept:
         side = out["apres" if j["read_at"] >= R2_FROM else "avant"]
         true_date = max(d for d in union[j["symbol"]] if d < j["day"])
         truth = union[j["symbol"]][true_date]
+        # Le jour ouvré d'avant jamais vu séance close : pas d'arbitre, pas de
+        # jugement (Wellington ouvre à 21:00 UTC, avant que la collecte ait vu
+        # sa clôture). Un jour férié tombe ici aussi : prudent, jamais faux.
+        if by_price and true_date < previous_weekday(j["day"]):
+            side["sans_reference"].append(f"{j['symbol']} {j['read_at']}")
+            continue
         if j["row1_date"] < true_date and j["symbol"] not in side["ligne_manquante"]:
             side["ligne_manquante"].append(j["symbol"])
         base = r2_base(j)
@@ -229,6 +315,8 @@ def analyse(reads: list[dict]) -> dict:
         "c4_failed": c4_failed,
         "c5": [days, len(days) >= 2 and any(date.fromisoformat(d).weekday() == 0 for d in days)],
         "r2": r2(reads, kept),
+        "r2_cours": r2(reads, kept, by_price=True),
+        "lignes_reecrites": rewritten_rows(reads),
     }
 
 

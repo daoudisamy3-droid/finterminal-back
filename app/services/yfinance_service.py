@@ -1340,6 +1340,32 @@ class YFinanceService:
         # `v3` : l'instant de chaque division, celles à venir comprises.
         return await self._get_or_fetch(symbol, "splits_v3", "splits", _fetch)
 
+    async def get_recent_daily_closes(self, symbol: str) -> list[list[Any]]:
+        """Un mois de clôtures quotidiennes brutes, `[[instant d'ouverture, clôture], …]`.
+
+        La lecture même de la sonde de D143-0 (`v8/finance/chart`, `1mo`, `1d`),
+        celle sur laquelle la règle R1 a été jugée : `split_previous_close`. Une
+        clôture absente reste `None`. Lève sur une panne ou une réponse sans bougie.
+        Lue seulement après une division récente : TTL `quote`, une ligne d'une
+        séance close peut être récrite (vu sur les indices, D145-0).
+        """
+
+        def _fetch() -> list[list[Any]]:
+            response = self.session.get(
+                CHART_URL.format(quote(symbol, safe="^=")),
+                params={"range": "1mo", "interval": "1d"},
+                timeout=20,
+            )
+            response.raise_for_status()
+            result = ((response.json().get("chart") or {}).get("result") or [{}])[0]
+            stamps = result.get("timestamp") or []
+            closes = (((result.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+            if not stamps:
+                raise SourceUnavailableError("yfinance", f"clôtures de {symbol} : réponse sans bougie")
+            return [list(bar) for bar in zip(stamps, closes)]
+
+        return await self._get_or_fetch(symbol, "daily_closes_v1", "quote", _fetch)
+
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         """Historique des splits, `{date stringifiée: ratio}`.
 

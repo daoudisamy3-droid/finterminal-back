@@ -62,3 +62,17 @@ moins (« cotation »), ou si le plan porte une division qu'elle ne porte pas en
 allemandes) et 05:10 (`DUBRF`), puis avant l'ouverture des places du 10/12. Si deux lignes
 neuves ne passent pas dans l'état fautif, `BLNK` et `CETX` le 11/12 dès 05:00 UTC. Puis
 `analyse`, et le code seulement si T1, T2 et T3 tiennent.
+
+## Passage du 2026-12-11 à 03:48 UTC : T1, T2 et T3 tenus
+
+`BLNK`, `CETX`, `CYPH` et `JDZG` (divisions du 11/12) ont leur série à la nouvelle échelle
+sans division portée, dès avant 05:00 UTC ; la règle les refuse par « cotation ».
+`4464.KL` l'avait été par « plan » aux passages précédents.
+
+- **T2 : tenu.** 7 lectures fautives à partir du deuxième passage, 0 manquée, 5 lignes
+  neuves (`AFX.VN`, dont la règle est née, ne compte pas).
+- **T3 : tenu.** 128 lectures où la série porte sa division, 0 refusée.
+
+La règle est donc à coder dans `quality.load_prices` (prix `null`, raison nommée, dix
+minutes), les trois versions de cache montées, test rouge avant le code. Non couvert :
+les faux positifs hors séance (T1 a été lu en séance).

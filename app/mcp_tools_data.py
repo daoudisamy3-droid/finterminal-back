@@ -83,19 +83,26 @@ UsSeriesKey = Literal[
     "CONSUMER_SENTIMENT", "CONTINUING_CLAIMS", "COPPER_PRICE",
     "CORE_CAPEX_ORDERS", "CORE_CPI", "CORPORATE_PROFITS_ADJUSTED",
     "CORPORATE_PROFITS_AFTER_TAX", "CPI", "DXY", "EFFR", "EM_CORP_OAS",
-    "EURO_HY_OAS", "FED_BALANCE_SHEET", "FED_FUNDS_RATE", "FED_TARGET_LOWER",
-    "FED_TARGET_UPPER", "FORWARD_INFLATION_5Y5Y", "GDP", "HENRY_HUB_SPOT",
-    "HIGH_YIELD_SPREAD", "IG_OAS", "INDUSTRIAL_PRODUCTION", "INITIAL_CLAIMS",
-    "IORB", "IRON_ORE_PRICE", "JOB_OPENINGS", "M2", "MOODYS_AAA",
-    "MOODYS_BAA", "NBER_RECESSION", "NFCI", "NONFARM_PAYROLLS",
-    "OECD_LEADING_INDICATOR", "PCE", "QUITS_RATE", "RECESSION_PROBABILITY",
-    "RESERVES", "RETAIL_SALES", "RRP_ON", "SAHM_RULE", "SLOOS_CI_LARGE",
-    "SLOOS_CI_SMALL", "SOFR", "SPREAD_10Y_2Y", "SPREAD_10Y_3M", "STLFSI",
-    "TERM_PREMIUM_10Y", "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "TIPS_10Y", "TIPS_30Y", "TIPS_5Y",
+    "EPU_ENTITLEMENTS", "EPU_FINREG", "EPU_FISCAL", "EPU_GOVT_SPENDING",
+    "EPU_HEALTHCARE", "EPU_MONETARY", "EPU_NATIONAL_SECURITY",
+    "EPU_REGULATION", "EPU_SOVEREIGN_DEBT", "EPU_TAXES", "EPU_TRADE",
+    "EURO_HY_OAS", "FED_BALANCE_SHEET", "FED_FUNDS_RATE",
+    "FED_TARGET_LOWER", "FED_TARGET_UPPER", "FORWARD_INFLATION_5Y5Y", "GDP",
+    "GLOBAL_UNCERTAINTY_GDP", "GLOBAL_UNCERTAINTY_PPP", "HENRY_HUB_SPOT",
+    "HIGH_YIELD_SPREAD", "IG_OAS", "INDUSTRIAL_PRODUCTION",
+    "INITIAL_CLAIMS", "IORB", "IRON_ORE_PRICE", "JOB_OPENINGS", "M2",
+    "MOODYS_AAA", "MOODYS_BAA", "NBER_RECESSION", "NFCI",
+    "NONFARM_PAYROLLS", "OECD_LEADING_INDICATOR", "PCE",
+    "POLICY_UNCERTAINTY", "POLICY_UNCERTAINTY_CATEGORICAL",
+    "POLICY_UNCERTAINTY_DAILY", "POLICY_UNCERTAINTY_NEWS", "QUITS_RATE",
+    "RECESSION_PROBABILITY", "RESERVES", "RETAIL_SALES", "RRP_ON",
+    "SAHM_RULE", "SLOOS_CI_LARGE", "SLOOS_CI_SMALL", "SOFR",
+    "SPREAD_10Y_2Y", "SPREAD_10Y_3M", "STLFSI", "TERM_PREMIUM_10Y",
+    "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "TIPS_10Y", "TIPS_30Y", "TIPS_5Y",
     "TREASURY_10Y", "TREASURY_1M", "TREASURY_1Y", "TREASURY_20Y",
     "TREASURY_2Y", "TREASURY_30Y", "TREASURY_3M", "TREASURY_3Y",
     "TREASURY_5Y", "TREASURY_6M", "TREASURY_7Y", "UNEMPLOYMENT", "VIX",
-    "WTI_SPOT",
+    "WTI_SPOT"
 ]
 
 # Groupes de `/macro/us/extended` et contrats de `/macro/cftc/positioning`,
@@ -103,7 +110,7 @@ UsSeriesKey = Literal[
 # `macro_extended.GROUP_IDS` et `cot_positioning.CONTRACT_KEYS`.
 MacroGroup = Literal[
     "rates", "real_rates", "credit", "liquidity", "cycle", "stress",
-    "commodities", "profits",
+    "commodities", "profits", "uncertainty", "uncertainty_topics"
 ]
 CotContract = Literal["ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG"]
 EuSeriesKey = Literal[
@@ -1308,7 +1315,7 @@ def register(server: FastMCP) -> None:
         Un quotidien depuis 2000 (~7 000 points) est REFUSÉ, pas tronqué :
         demander `frequency="m"` ou un `limit`.
 
-        75 clés : les 14 historiques et le registre étendu (courbe complète,
+        92 clés : les 14 historiques et le registre étendu (courbe complète,
         taux réels, points morts, crédit, liquidité Fed, cycle, stress,
         matières). `unit`, `frequency` et `note` sont servis pour les clés
         étendues. Les séries ICE BofA (`*_OAS`, `HIGH_YIELD_SPREAD`) n'ont
@@ -1451,15 +1458,48 @@ def register(server: FastMCP) -> None:
         récession, NBER, inscriptions au chômage, emploi, JOLTS, production,
         capacités, commandes, confiance, indicateur avancé OCDE), `stress`
         (NFCI, ANFCI, STLFSI, VIX), `commodities` (WTI, Brent, Henry Hub,
-        cuivre, minerai de fer).
+        cuivre, minerai de fer), `uncertainty` et `uncertainty_topics`.
+
+        LES DEUX GROUPES D'INCERTITUDE (Baker-Bloom-Davis, comptage
+        d'articles de presse) répondent à deux questions distinctes, et ils
+        sont séparés pour que la seconde ne se paie que si on la pose.
+        `uncertainty` (6 séries) : l'incertitude monte-t-elle ? — indice US
+        quotidien SEPT JOURS SUR SEPT, indice US mensuel, indice fondé sur la
+        presse seule DEPUIS 1900, ensemble CATÉGORIEL (autre série, voir plus
+        bas), et l'indice mondial dans ses DEUX pondérations (PIB courant et
+        parité de pouvoir d'achat — le signe de leur écart change 156 fois sur
+        359 mois, donc aucune ne résume l'autre). `uncertainty_topics`
+        (11 séries) : de QUOI ? — commerce, politique monétaire, budget,
+        dette souveraine, réglementation financière, réglementation, santé,
+        dépenses publiques, sécurité nationale, fiscalité, prestations.
+
+        TROIS PIÈGES MESURÉS SUR CETTE FAMILLE, chacun capable de produire un
+        chiffre faux et plausible :
+        (1) **les 11 sujets ne s'additionnent PAS** et ne sont pas bornés par
+        l'ensemble — leur somme vaut 10,68 fois l'ensemble en médiane et le
+        dépasse sur 502 mois sur 502 ; cinq sujets le dépassent même SEULS la
+        majorité du temps. Aucun empilement, aucune part du total.
+        (2) **deux séries portent le mot « ensemble »** et diffèrent de
+        −10,78 points en médiane, jusqu'à +234,40, avec un mois d'écart de
+        fraîcheur : `POLICY_UNCERTAINTY` et `POLICY_UNCERTAINTY_CATEGORICAL`.
+        (3) **la série quotidienne n'est pas une moyenne mobile** malgré la
+        mention « 7-Day » de FRED : 15 318 points pour 15 318 jours civils,
+        week-ends compris et vifs (samedi 2026-12-05 à 861,00 contre 291,88
+        la veille). Et le point mensuel n'est PAS la moyenne des jours —
+        17,30 % d'écart médian, jusqu'à 172,28 %.
+        AUCUN VERDICT, AUCUN SEUIL : un indice élevé n'est ni un signal ni une
+        prévision.
 
         `groups` est OBLIGATOIRE, de 1 à 3 groupes par appel, et c'est
-        mesuré : charger les 7 groupes à froid coûte 63 appels FRED, soit
-        28,7 s d'attente imposée par le débit de FRED (1,5 req/s après une
-        rafale de 20) — au ras du délai de 30 s du relais. Trois groupes
-        coûtent au pire 43 appels (~15 s) ; une fois en cache, 0 appel.
-        Tailles mesurées : `rates` 41 Ko, `credit` 25 Ko, les autres 10 à
-        17 Ko.
+        mesuré : charger TOUS les groupes à froid coûte **83 appels FRED** (63
+        avant la famille EPU), soit **42,0 s** d'attente imposée par le débit
+        de FRED (1,5 req/s après une rafale de 20) — le double du délai de
+        30 s du relais, et c'était déjà 28,7 s à sept groupes. Trois groupes
+        coûtent au pire **44 appels, 16,0 s** ; une fois en cache, 0 appel.
+        Tailles mesurées : `rates` 43 Ko, `credit` 25 Ko,
+        `uncertainty_topics` 17 Ko, `uncertainty` 10 Ko, les autres 10 à
+        17 Ko. Les trois plus lourds ensemble : 86 Ko, soit 43 % du plafond
+        de transport — aucun refus possible à trois groupes.
 
         Enveloppe `{source, data, cached}` ; `data` est indexé par groupe,
         chacun avec `status` (`ok`, `partial`, `unavailable`) et

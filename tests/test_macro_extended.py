@@ -131,15 +131,15 @@ def history(series_id: str) -> list[tuple[date, float]]:
 # --- Registre -----------------------------------------------------------------
 
 
-def test_the_registry_serves_75_keys_and_keeps_the_14_historical_ones():
+def test_the_registry_serves_92_keys_and_keeps_the_14_historical_ones():
     # 74 -> 75 : `TERM_PREMIUM_10Y` (prime de terme Kim-Wright, R58-1).
     # 72 -> 74 : `CP` et `CPATAX` (profits des societes, BEA), ajoutees par le
     # chantier `sectors-and-discovery`. Elles sont le DENOMINATEUR du P/E du
     # marche servi par `/markets/valuation-history` : sans elles, un P/E qui
     # monte ne se distingue pas d'un benefice qui baisse.
     assert len(FredClient.CORE_SERIES) == 14
-    assert len(mx.EXTENDED_SERIES) == 61
-    assert len(FredClient.SERIES) == 75
+    assert len(mx.EXTENDED_SERIES) == 78  # +17 au lot Parallele P19 (famille EPU)
+    assert len(FredClient.SERIES) == 92  # 75 + 17 (famille EPU, lot Parallele P19)
     for key, sid in FredClient.CORE_SERIES.items():
         assert FredClient.SERIES[key] == sid
     assert set(FredClient.LABELS) == set(FredClient.SERIES)
@@ -264,12 +264,16 @@ def test_a_cold_full_load_costs_66_calls_and_a_warm_one_none():
     tc = make_app(replay)
     first = tc.get("/api/v1/macro/us/extended")
     assert first.status_code == 200
-    assert len(replay.requests) == 66
-    assert len(set(replay.series_requested())) == 66
+    # 83 et non 66 : les 17 series de la famille EPU (lot Parallele P19) entrent
+    # dans le budget a froid. Elles sont rangees en DEUX groupes pour cette
+    # raison meme -- six appels pour les indices d'ensemble, onze pour le detail
+    # par sujet -- parce qu'un groupe est l'unite de CHARGEMENT.
+    assert len(replay.requests) == 83
+    assert len(set(replay.series_requested())) == 83
     assert first.json()["cached"] is False
 
     second = tc.get("/api/v1/macro/us/extended")
-    assert len(replay.requests) == 66
+    assert len(replay.requests) == 83
     assert second.json()["cached"] is True
     assert second.json()["data"] == first.json()["data"]
 
@@ -299,8 +303,24 @@ def test_the_full_payload_stays_under_the_mcp_ceiling():
     tc = make_app(replay)
     body = tc.get("/api/v1/macro/us/extended").content
     assert len(body) < 200_000
-    # La description MCP annonce ~110 Ko : on vérifie l'ordre de grandeur.
-    assert 60_000 < len(body) < 160_000
+    # Surveillance de la route HTTP, seule à pouvoir demander TOUS les groupes.
+    # Mesuré au lot Parallèle P19 (dix groupes) : 163 669 octets, soit **82 %
+    # du plafond**. La borne passe de 160 à 175 Ko sur cette mesure, et ce
+    # n'est PAS un desserrage de budget : l'assertion suivante dit que le pire
+    # cas que le MCP puisse réellement produire en est à 43 %. Si la route
+    # complète s'approche encore du plafond, le levier est celui que ce dépôt a
+    # déjà employé — **borner l'appelant** (`groups` obligatoire, 3 au plus côté
+    # MCP) — jamais remonter le plafond.
+    assert 60_000 < len(body) < 175_000
+
+    # LE VRAI PIRE CAS, ET IL MANQUAIT. L'outil MCP EXIGE 1 à 3 groupes : « tous
+    # les groupes » n'est pas un payload qu'un agent puisse demander. Les trois
+    # plus lourds mesurés au P19 — `rates` 43 845 o, `credit` 25 116 o,
+    # `uncertainty_topics` 17 366 o — pèsent **86 244 octets, 43 % du plafond**.
+    # C'est cette marge-là qui protège l'agent d'un refus, pas celle du haut.
+    trois = "rates,credit,uncertainty_topics"
+    pire = tc.get("/api/v1/macro/us/extended", params={"groups": trois}).content
+    assert len(pire) < 120_000
 
 
 def test_daily_history_is_sampled_weekly_and_says_so():

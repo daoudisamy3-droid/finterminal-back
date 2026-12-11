@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 05:04 UTC — pilote local (Sonnet) : D146-0, sonde et critères (`#992`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Aucune ligne prenable en entier : D143-2 après 13:30 UTC, D145 lundi, D146 le soir.
+- **Fait** : `scripts/measure_ligne_du_soir.py`, critères écrits avant toute lecture du soir. Rien dans `app/`. PR prête, non fusionnée.
+- **Mesuré** (05:03) : 11 lectures, 0 erreur, référence du 10/12 (`XLK` −4,15 %). Aucun verdict.
+- **À faire entre 22:00 et 05:00 UTC** : `python -m scripts.measure_ligne_du_soir collecte` (une avant 01:00, une après), sans commit ; verdict le lendemain.
+- **Suite** : D143-2 après 13:30 UTC ; D146 ce soir ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 04:54 UTC — pilote local (Sonnet) : file complétée, D146 (`#991`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2 et D145 hors fenêtre.

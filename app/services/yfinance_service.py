@@ -26,7 +26,13 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.services import markets_enrichment, truncated_history, yf_fundamentals, yf_ttm
+from app.services import (
+    closing_quote,
+    markets_enrichment,
+    truncated_history,
+    yf_fundamentals,
+    yf_ttm,
+)
 from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
 from app.services.ohlcv_intervals import (
     BUCKET_RULES,
@@ -670,6 +676,26 @@ class YFinanceService:
             records = correct_missing_prices(records, lenders, interval, adjusted=auto_adjust)
             return correct_holiday_opens(records, daily, interval, adjusted=auto_adjust)
 
+        def _closing_quote(
+            ticker: Any, records: list[dict[str, Any]], adjusted: bool
+        ) -> list[dict[str, Any]]:
+            """D147-1 : la clôture absente de la dernière séance close, reprise ou nommée.
+
+            La cotation n'est lue que sur une dernière ligne sans clôture : le
+            matin, avant l'ouverture européenne (32 titres sur 68 au gel de
+            D147-0) ; sinon aucun appel de plus. Illisible, la ligne le dit.
+            """
+            if interval != "1d" or not closing_quote.last_row_holed(records):
+                return records
+            try:
+                info: dict[str, Any] | None = ticker.info or {}
+            except Exception as e:  # noqa: BLE001 — nommée sur la ligne
+                logger.warning("yfinance %s : cotation illisible (%s)", symbol, e)
+                info = None
+            return closing_quote.fill_last_closed_session(
+                records, info, adjusted=adjusted, now=datetime.now(timezone.utc)
+            )
+
         def _fetch() -> list[dict[str, Any]]:
             ticker = yf.Ticker(symbol, session=self.session)
             df = ticker.history(
@@ -679,11 +705,11 @@ class YFinanceService:
             if df is None or df.empty:
                 raise TickerNotFoundError()
             if not auto_adjust or interval not in REBUILT_INTERVALS:
-                return _source_records(ticker, df)
+                return _closing_quote(ticker, _source_records(ticker, df), auto_adjust)
             metadata = getattr(ticker, "history_metadata", None) or {}
             currency = metadata.get("currency")
             if not is_minor_unit_currency(currency):
-                return _source_records(ticker, df)
+                return _closing_quote(ticker, _source_records(ticker, df), auto_adjust)
             # Le second appel est TOUJOURS quotidien, quel que soit
             # l'intervalle demandé : c'est la seule granularité où le facteur
             # de rendement total est celui de la veille.
@@ -696,7 +722,8 @@ class YFinanceService:
                 currency,
                 interval,
             )
-            daily = rebuild_adjusted_records(_df_to_records(raw))
+            # Complétée en prix COTÉS, avant que le rendement total soit rebâti.
+            daily = rebuild_adjusted_records(_closing_quote(ticker, _df_to_records(raw), False))
             if interval == "1d":
                 return daily
             return aggregate_records(daily, interval)

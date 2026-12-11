@@ -2218,8 +2218,10 @@ def register(server: FastMCP) -> None:
         gagnait 23,8 % sur un mois quand son contrat en gagnait 5,7 (mesuré le
         2026-12-06). `ticker_ohlcv("NG=F")` sert toujours cette série-là.
 
-        Contrat illisible : `closes_basis: "futures_contract_unavailable"`,
-        ces champs sont `null` (courbe vide), cours et variation restent servis.
+        Contrat illisible, ou nommé par la source alors qu'elle en cote un
+        autre (veille et cours en désaccord) :
+        `closes_basis: "futures_contract_unavailable"`, ces champs sont `null`
+        (courbe vide), cours et variation restent servis.
         """
         return await relay_get("/api/v1/markets/commodities")
 

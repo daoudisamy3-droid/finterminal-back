@@ -75,6 +75,7 @@ from app.services import (
     sec_entity,
     shelf_registration,
     short_interest,
+    split_previous_close,
     tear_sheet,
     technicals,
     valuation,
@@ -378,6 +379,30 @@ async def get_profile(
     return payload
 
 
+async def _split_previous_close_check(
+    yfsvc: YFinanceService, symbol: str, info: dict[str, Any], row: dict[str, Any]
+) -> dict[str, Any]:
+    """D143 : la veille de Yahoo restée à l'ancienne échelle après une division.
+
+    Le plan des divisions est caché 6 h ; la série quotidienne n'est lue que
+    dans les quatorze jours qui suivent une division. Une lecture en panne est
+    nommée dans le bloc, la cotation reste servie.
+    """
+    try:
+        events: Any = await yfsvc.get_split_events(symbol)
+    except Exception as e:  # noqa: BLE001 — nommée dans le bloc, jamais muette
+        logger.warning("quote %s : plan des divisions illisible (%s)", symbol, type(e).__name__)
+        events = e
+    daily: Any = None
+    if split_previous_close.needs_daily(info, events):
+        try:
+            daily = await yfsvc.get_recent_daily_closes(symbol)
+        except Exception as e:  # noqa: BLE001 — idem
+            logger.warning("quote %s : clôtures quotidiennes illisibles (%s)", symbol, type(e).__name__)
+            daily = e
+    return split_previous_close.check(row, info, events, daily)
+
+
 @router.get("/{symbol}/quote")
 async def get_quote(
     symbol: str,
@@ -408,7 +433,12 @@ async def get_quote(
         # Mesuré en prod le 20/08 : EOG à 142,61, la clôture du 14/08, pendant
         # qu'AAPL passait par FMP — le fallback n'est pas un cas théorique.
         info = await yfsvc.get_quote_snapshot(symbol)
-        return normalize.yfinance_quote_to_fmp(info, symbol) or None
+        rows = normalize.yfinance_quote_to_fmp(info, symbol)
+        if rows:
+            rows[0]["previous_close_check"] = await _split_previous_close_check(
+                yfsvc, symbol, info, rows[0]
+            )
+        return rows or None
 
     async def _td() -> Any:
         if twelvedata is None:

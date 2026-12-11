@@ -133,6 +133,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         CLÔTURES : ne pas les comparer (ARDX 8,40 contre 7,99). Base `null` :
         source non mesurée, raison dans `high_low_52w_basis_unavailable_reason`.
 
+        `previous_close_check` (source yfinance seule) : dans les 14 jours
+        d'une division, certaines cotations gardent la veille d'AVANT
+        (`SPAL.NS` −78 % servi pour une division par 5). Statut
+        `previous_close_not_split_adjusted` : `previousClose`, `change` et
+        `changePercentage` sortent `null`, jamais recalculés ; sinon
+        `split_adjusted`, `no_recent_split`, `ratio_too_small_to_judge` ou
+        `unverifiable` avec `reason`, valeurs servies telles quelles.
+
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, qui rendent un 404 franc.

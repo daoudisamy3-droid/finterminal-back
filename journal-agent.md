@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 06:20 UTC — pilote local (Sonnet) : D147-0, sonde et premier relevé (`#994`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2, D145 et D146 hors fenêtre.
+- **Fait** : `scripts/measure_veille_sans_cours.py`, critères écrits avant de lire le panel, un tour gelé. Rien dans `app/`. PR non fusionnée.
+- **Mesuré** (06:08) : 68 titres, 0 erreur, 32 à la ligne du 10/12 trouée, huit places européennes ; aucun en Asie ni à New York. `GER` : un seul titre tiré.
+- **Suite** : après 09:00 UTC (au plus tard le 15/12) `collecte` puis analyse de D147 ; D143-2 après 13:30 ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 06:05 UTC — pilote local (Sonnet) : file complétée, D147 (`#993`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2, D145 et D146 hors fenêtre.

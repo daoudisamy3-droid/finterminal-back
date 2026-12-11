@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 14:45 UTC — pilote local (Sonnet) : D143-2 fermée sans code (`#1007`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Réveil parti à 13:30, attendu l'ouverture de New York.
+- **Fait** : critères poussés avant lecture ; file et état, D143-2 `LIVRÉ`. `#1007` (documentation seule), non fusionnée.
+- **Mesuré** (MCP 14:41) : `BLNK`, `CETX`, `CYPH`, `JDZG`, `MYSZ`, cinq `split_adjusted`, zéro veille non divisée. D149 vérifiée à 13:20 : Brent seul refusé, `other_contract_quoted`.
+- **Vu aussi** (13:20) : `ASX200` et `HANG_SENG` encore comparés à l'avant-veille (D145, connu).
+- **Suite** : D146 ce soir (`measure_ligne_du_soir collecte`, avant et après 01:00 UTC) ; D145 lundi 14/12.
+
 ## 2026-12-11 13:07 UTC — pilote local (Sonnet) : D149, contrat refusé par lecture ratée (`#1006`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

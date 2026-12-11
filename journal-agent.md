@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 03:28 UTC — pilote local (Sonnet) : F107 notée livrée (`#988`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. `front#258` fusionnée à 03:17.
+- **Fait** : F107 `LIVRÉ` dans la file et l'état (450/475 lots). CI de `#988` : `etat` vert, `pytest` sauté. Prête, non fusionnée.
+- **Mesuré** : `ticker_quote("SPAL.NS")` sert toujours `previous_close_not_split_adjusted`.
+- **Suite** : D144 dès 05:00 UTC depuis `d144-collecte-1112` ; D143-2 après l'ouverture de New York ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 02:46 UTC — pilote local (Sonnet) : F107, la variation absente s'explique (`front#258`)
 
 - **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 02:13 encore là (31 min) : celui du réveil D143-1, qui avait écrit son journal et dont `#987` était fusionnée. Jugé orphelin et repris, retiré en fin de réveil.

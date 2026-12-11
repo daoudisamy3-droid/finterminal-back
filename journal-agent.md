@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 12:00 UTC — pilote local (Sonnet) : D148, contrat à terme mal nommé (`#1004`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. D143-2, D145, D146 hors fenêtre : file complétée par un défaut présent à l'écran. `#1001` (compteur, autre session) toujours en conflit, laissée.
+- **Fait** : D148 mesurée et codée, le contrat nommé n'est gardé que si sa veille ou son cours s'accorde à la cotation. F110 (phrase du front) `PRÊT`. `#1004` non fusionnée.
+- **Mesuré** (11:49) : 30 contrats, 7 nommés à tort dont `BZ=F` (cinq séances servies à −8,89 %) ; remplacement refusé (5 sur 7). Vraie chaîne : Brent seul refusé sur neuf.
+- **Suite** : après fusion et déploiement, vérifier `markets_commodities` au MCP puis F110 ; D143-2 après 14:30 UTC (New York ouvre à 14:30 en hiver, pas 13:30) ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 10:52 UTC — pilote local (Sonnet) : F109 notée livrée (`#1003`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#260` fusionnée à 10:43. `#1001` (compteur, autre session) toujours en conflit, laissée.

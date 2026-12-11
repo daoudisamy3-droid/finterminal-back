@@ -3861,3 +3861,100 @@ def register_discovery(server: FastMCP) -> None:
             params={"keys": keys, "months": months},
         )
 
+
+    @server.tool()
+    async def research_signals(
+        kind: Annotated[str | None, Field(max_length=20)] = None,
+        economic_category: Annotated[str | None, Field(max_length=40)] = None,
+        data_category: Annotated[str | None, Field(max_length=40)] = None,
+        replication_in_op: Annotated[str | None, Field(max_length=20)] = None,
+        journal: Annotated[str | None, Field(max_length=20)] = None,
+        min_t_stat: Annotated[float | None, Field(ge=0.0, le=30.0)] = None,
+        q: Annotated[str | None, Field(min_length=2, max_length=80)] = None,
+        limit: Annotated[int, Field(ge=1, le=250)] = 50,
+        offset: Annotated[int, Field(ge=0)] = 0,
+    ) -> dict[str, Any]:
+        """Catalogue de 331 signaux de la littérature académique, avec leur preuve publiée.
+
+        LECTURE SEULE. Chaque entrée porte son article — auteurs, année, revue —
+        sa période d'échantillon, et le rendement long-short et le t-stat **que
+        cet article annonce**.
+
+        **CE N'EST PAS UNE PERFORMANCE D'AUJOURD'HUI, et c'est mesuré** : les
+        articles vont de 1973 à 2016 et les échantillons s'arrêtent au plus tard
+        en **2014**. `meaning` le dit dans chaque réponse. Aucun verdict n'est
+        servi : le vocabulaire de réplication (`1_clear`, `2_likely`, `4_not`,
+        `indirect`) est celui des auteurs, relayé tel quel.
+
+        **LES PLACEBOS SONT DANS LE JEU, ET C'EST L'INTÉRÊT PRINCIPAL** : 212
+        prédicteurs, **114 placebos**, 5 écartés — et parmi les prédicteurs, 14
+        sortent en `4_not`, la littérature les ayant testés sans conclure. Un
+        catalogue qui ne garderait que les signaux « qui marchent » serait le
+        biais de publication que ce jeu documente. `kind=Placebo` les isole,
+        `replication_in_op=4_not` sort les non-répliqués.
+
+        **LE SEUIL DE 3 EST UNE COORDONNÉE, PAS UN JUGEMENT.** Sur les 208
+        t-stats publiés : médiane 3,67, **183 dépassent 1,96, seulement 133
+        dépassent 3,00** — le seuil que Harvey, Liu et Zhu (2016) réclamaient
+        contre les tests multiples, cité dans `multiple_testing_note`. Soit **75
+        résultats publiés sur 208 sous la barre**. `t_stat_at_least_3` est de
+        l'arithmétique sur ce seuil cité.
+
+        **`null` N'EST PAS `0`** : 208 entrées sur 331 publient un t-stat, 159 un
+        rendement. Les autres sortent à `null` — un placebo n'a pas de rendement
+        long-short à annoncer. `min_t_stat` porte sur la valeur absolue et
+        **exclut** les entrées sans t-stat, comme un filtre financier du
+        screener.
+
+        Les textes longs (définition opératoire, résumé de preuve, notes) ne sont
+        PAS dans la liste, pour rester sous le plafond de 200 Ko : ils se lisent
+        par `research_signal`. `license`, `attribution` et
+        `dataset_last_modified` partent dans chaque réponse — la licence CC BY-4.0
+        exige l'attribution.
+
+        Hôte muet → 200 avec `source: "none"` et `unavailable_reason`.
+        Enveloppe `{source, data}` ; `source: "open_source_asset_pricing"`.
+        """
+        params: dict[str, Any] = {"limit": limit, "offset": offset}
+        for name, value in (
+            ("kind", kind),
+            ("economic_category", economic_category),
+            ("data_category", data_category),
+            ("replication_in_op", replication_in_op),
+            ("journal", journal),
+            ("min_t_stat", min_t_stat),
+            ("q", q),
+        ):
+            if value is not None:
+                params[name] = value
+        # `narrow_with` nomme le levier : MESURE du 11/12/2026, les 331 entrees
+        # compactes pesent 189 690 octets, soit 92,6 % du plafond de 200 Ko. La
+        # borne de `limit` est a 250 (~145 Ko, 71 %) pour garder une marge ; un
+        # refus de plafond doit dire PAR QUOI reduire.
+        return await relay_get(
+            "/api/v1/research/signals", params=params, narrow_with="limit"
+        )
+
+    @server.tool()
+    async def research_signal(
+        acronym: Annotated[str, Field(min_length=1, max_length=60)],
+    ) -> dict[str, Any]:
+        """Fiche complète d'un signal de la littérature : définition détaillée et preuve.
+
+        LECTURE SEULE. `acronym` se prend dans `research_signals` (ex.
+        `Accruals`, `AbnormalAccruals`, `BM`) ; la comparaison ignore la casse.
+        C'est ici que vivent les textes que la liste laisse de côté :
+        `detailed_definition` (la définition opératoire du signal),
+        `evidence_summary`, `sample_filter`, `quantile_filter`, `notes`, et les
+        renvois vers le tableau et le test de l'étude de réplication.
+
+        Mêmes garanties que `research_signals` : aucun verdict, les placebos
+        sont servis, `null` n'est pas `0`, et la preuve est celle de la
+        **publication** — jamais une performance d'aujourd'hui.
+
+        Acronyme inconnu → **404**, et aucun voisin n'est proposé : rapprocher
+        deux acronymes relèverait de l'impression.
+
+        Enveloppe `{source, data}` ; `source: "open_source_asset_pricing"`.
+        """
+        return await relay_get(f"/api/v1/research/signals/{acronym}")

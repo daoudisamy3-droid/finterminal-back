@@ -41,6 +41,14 @@ HELD_FORM_FAMILIES = frozenset({
     "comment-letters", "earnings-documents", "filing-alerts", "filings",
     "filings/search", "governance", "insiders", "off-exchange",
     "ownership-filings", "short-interest",
+    # `short-volume` (Parallèle P7) rejoint ses deux voisines FINRA, et le
+    # choix se fait sur la DONNÉE, pas sur le fournisseur : traduire
+    # `AIXA` en `AIXA.DE` amènerait un suffixe de place à une gate qui
+    # n'accepte que `^[A-Z]{1,5}$`, donc un 404 au lieu d'un 404 — mais
+    # sous un symbole que l'appelant n'a pas demandé. FINRA ne couvre de
+    # toute façon que les États-Unis : il n'y a aucune cotation étrangère
+    # à aller chercher.
+    "short-volume",
 })
 
 

@@ -61,6 +61,7 @@ from app.config import (
     FINRA_TOKEN_URL,
 )
 from app.services import off_exchange as oe
+from app.services import reg_sho_daily as rsd
 from app.services import short_interest as si
 from app.services.rate_limiter import RateLimiter
 
@@ -79,6 +80,10 @@ FINRA_LIMITER = RateLimiter(FINRA_RATE_LIMIT_PER_SEC)
 _DATASET_GROUP = "otcMarket"
 _DATASET_SHORT_INTEREST = "consolidatedShortInterest"
 _DATASET_WEEKLY_SUMMARY = "weeklySummary"
+# Volume short QUOTIDIEN, Reg SHO. Le nom du jeu a été trouvé par sondage : sur
+# cinq candidats plausibles, `regShoDaily` répond 200 et les quatre autres 404
+# (`regShoDailyShortSale`, `regShoDailyFile`, `dailyShortSaleVolume`, …).
+_DATASET_REG_SHO_DAILY = "regShoDaily"
 
 # Plafond de service, lu dans les headers de réponse (`record-max-limit: 5000`,
 # `response-payload-max-size: 3mb`). Une série mono-ticker n'en approche pas :
@@ -103,6 +108,7 @@ class FinraService:
     # de servir l'ancienne réponse jusqu'à expiration du TTL.
     _SHORT_INTEREST_CACHE_VERSION = "v1"
     _OFF_EXCHANGE_CACHE_VERSION = "v1"
+    _REG_SHO_DAILY_CACHE_VERSION = "v1"
 
     def __init__(
         self,
@@ -383,4 +389,87 @@ class FinraService:
             "window": {"from": start.isoformat(), "to": reference.isoformat()},
         }
         await self.cache.set(cache_key, result, CACHE_TTL["off_exchange"])
+        return result
+
+    async def get_reg_sho_daily(
+        self,
+        symbol: str,
+        sessions: int = rsd.DEFAULT_SESSIONS,
+        today: date | None = None,
+    ) -> dict[str, Any] | None:
+        """Volume short quotidien d'un ticker. `None` si la source a échoué.
+
+        **À la demande, et pas d'ingestion** — pour la raison exacte du short
+        interest, et contre celle du 13F : ce jeu expose un filtre centré titre
+        (`compareFilters` sur `securitiesInformationProcessorSymbolIdentifier`,
+        les deux autres noms de champ essayés rendant 400 « not available in
+        this dataset »). Mesuré : un mois en **0,52 à 0,62 s**, l'année
+        glissante entière en **2,68 s / 174 Ko reçus / 47 Ko servis**. Ingérer
+        pour gagner deux secondes serait le contraire de l'arbitrage du 13F.
+
+        **Le tri reste refusé**, comme sur `consolidatedShortInterest` : 400
+        « Sorting is allowed only if all partitions keys are specified in EQUAL
+        CompareFilter », `tradeReportDate` étant une clé de partition. On borne
+        par `dateRangeFilters` et on ordonne dans `reg_sho_daily`.
+
+        **Demander plus d'un an ne sert à rien et ne coûte rien de plus** :
+        mesuré, une fenêtre de trois ans rend les mêmes 252 séances, et une
+        requête sans aucune borne de date aussi. La troncature est côté FINRA ;
+        le payload la nomme plutôt que de la taire.
+        """
+        finra_symbol = rsd.to_finra_symbol(symbol)
+        reference = today or date.today()
+        sessions = max(1, min(int(sessions), rsd.MAX_SESSIONS))
+
+        # Marge sur les jours non ouvrés : 30 séances demandées couvrent ~42
+        # jours civils. Sans cette marge, un pont ou une fête rognerait la
+        # fenêtre servie sans que personne le voie.
+        start = reference - timedelta(days=int(sessions * 1.45) + 7)
+        end = reference + timedelta(days=1)
+
+        cache_key = Cache.build_key(
+            "finra",
+            "reg_sho_daily",
+            self._REG_SHO_DAILY_CACHE_VERSION,
+            finra_symbol,
+            str(sessions),
+            start.isoformat(),
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        rows = await self._query(
+            _DATASET_REG_SHO_DAILY,
+            {
+                "limit": _MAX_RECORDS,
+                "compareFilters": [
+                    {
+                        "fieldName": "securitiesInformationProcessorSymbolIdentifier",
+                        "fieldValue": finra_symbol,
+                        "compareType": "equal",
+                    }
+                ],
+                "dateRangeFilters": [
+                    {
+                        "fieldName": "tradeReportDate",
+                        "startDate": start.isoformat(),
+                        "endDate": end.isoformat(),
+                    }
+                ],
+            },
+        )
+        if rows is None:
+            return None
+
+        result = rsd.build_short_volume(
+            rows,
+            symbol=symbol,
+            finra_symbol=finra_symbol,
+            sessions=sessions,
+            window_start=start,
+            window_end=end,
+            today=reference,
+        )
+        await self.cache.set(cache_key, result, CACHE_TTL["reg_sho_daily"])
         return result

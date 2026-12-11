@@ -297,6 +297,19 @@ ATLANTAFED_GDPNOW_XLSX_URL: str = (
 BUNDESBANK_BASE_URL: str = "https://api.statistiken.bundesbank.de/rest/data"
 BUNDESBANK_RATE_LIMIT_PER_SEC: float = 2.0
 BUNDESBANK_RATE_BURST: int = 5
+# Open Source Asset Pricing — catalogue des signaux de la litterature (P18).
+#
+# Budget PROPRE, et aucune limite n'est documentee par l'hote : meme prudence
+# que `BUNDESBANK_*`, et surtout jamais le limiteur d'un regulateur. Deux
+# appels tous les sept jours derriere le cache : le bridage ne coute rien.
+RESEARCH_SIGNALS_DOC_URL: str = (
+    "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/SignalDoc.csv"
+)
+RESEARCH_SIGNALS_CARD_URL: str = (
+    "https://huggingface.co/api/datasets/OpenSourceAP/CrossSection"
+)
+HUGGINGFACE_RATE_LIMIT_PER_SEC: float = 2.0
+HUGGINGFACE_RATE_BURST: int = 4
 
 # FINRA Query API — short interest bimensuel (Rule 4560).
 #
@@ -449,6 +462,10 @@ CACHE_TTL: dict[str, int] = {
     # N-PORT ne change qu'au trimestre : sept rapports au 2026-08-31, déposés
     # du 21 au 26/10 (`docs/phase0/fonds-islamiques.md` §4) ; un jour suffit.
     "islamic_funds": 86400,
+    # Catalogue des 331 signaux de la litterature academique (P18). Le jeu est
+    # republie une fois l'an (`Release Notes 2026.10`) : sept jours, et la date
+    # que l'hote declare est SERVIE pour que l'age reste visible.
+    "research_signals": 604800,
     # Frais et rendements des fonds halal US réduits par classe (R52-1). Le
     # N-CSR ne change qu'à l'exercice (rapports à 177 et 359 jours le
     # 2026-11-24, `docs/phase0/etf-halal-frais.md` §4) ; un jour suffit.

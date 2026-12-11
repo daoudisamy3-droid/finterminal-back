@@ -36,6 +36,7 @@ from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
 from app.routes.halal_etf_costs import router as halal_etf_costs_router
 from app.routes.islamic_funds import router as islamic_funds_router
+from app.routes.research import router as research_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -61,6 +62,7 @@ from app.services.cboe import CboeClient
 from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
 from app.services.bundesbank import BundesbankClient
+from app.services.research_signals import ResearchSignalsClient
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -116,6 +118,9 @@ async def lifespan(app: FastAPI):
     # Autre hôte que la BCE, autre forme SDMX (JSON 1.0), budget de débit
     # propre — cf. `app/services/bundesbank.py`.
     app.state.bundesbank = BundesbankClient(cache=cache)
+    # Catalogue des signaux de la litterature (P18). Hote tiers, budget de
+    # debit propre, et la licence CC BY-4.0 part dans chaque reponse.
+    app.state.research_signals = ResearchSignalsClient(cache=cache)
     app.state.finra = FinraService(cache=cache)
     # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
     app.state.cftc = CftcClient(cache=cache)
@@ -253,6 +258,7 @@ async def lifespan(app: FastAPI):
     await app.state.twelvedata.close()
     await app.state.ecb.close()
     await app.state.bundesbank.close()
+    await app.state.research_signals.close()
     await app.state.finra.close()
     await app.state.cftc.close()
     await app.state.nyfed.close()
@@ -470,6 +476,10 @@ app.include_router(halal_router)
 # les fonds islamiques US, lue sur leur N-PORT (R14-1). Module à part de
 # `/halal`, qui est une saisie manuelle : celui-ci relève une source publiée.
 app.include_router(islamic_funds_router)
+# Catalogue des signaux de la litterature academique (P18). Aucun symbole,
+# donc aucune gate de couverture : c'est de la litterature, pas de la donnee
+# de titre. Prefixe propre `/api/v1/research`.
+app.include_router(research_router)
 # Même préfixe, chemin distinct (`/{symbol}/estimate-revisions`) : lecture
 # seule du snapshot d'estimations, dans son propre module comme `/halal`.
 app.include_router(estimate_revisions_router)

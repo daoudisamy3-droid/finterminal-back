@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 02:46 UTC — pilote local (Sonnet) : F107, la variation absente s'explique (`front#258`)
+
+- **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 02:13 encore là (31 min) : celui du réveil D143-1, qui avait écrit son journal et dont `#987` était fusionnée. Jugé orphelin et repris, retiré en fin de réveil.
+- **Fait** : l'en-tête de la fiche dit que la source compare encore au cours d'avant la division. Corrigé aussi : toute variation `null` s'affichait « +— (—) » en vert.
+- **Mesuré** : fixture de la vraie route (`SPAL.NS`, `SPAL.BO`, EOG), cas relu au MCP ; test 4/6 rouge avant, 6/6 après ; build, `check:*`, smoke à 0 ; CI verte.
+- **Écart** : `CLAUDE.md` du front lu en partie (lignes 1 à 923, titres et section Git), pas en entier (140k jetons).
+- **Reste à écrire après la fusion de `front#258`** : F107 `LIVRÉ` (`front#258`) dans `chantiers.md` et `etat-chantiers.json`, par une PR back.
+- **Suite** : cette PR de file ; D144 dès 05:00 UTC (`d144-collecte-1112`) ; D143-2 ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 02:13 UTC — pilote local (Opus) : D143-1, la veille non divisée (`#987`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Dernière livrée back ; aucune ligne `F…` `PRÊT`, donc D143 (seule `PRÊT` sans fenêtre). Verrou posé à 02:13.

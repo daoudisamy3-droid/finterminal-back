@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 04:25 UTC — pilote local (Opus) : D144-1, le prix refusé le jour d'une division (`#989`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Escalade du réveil de 03:52 reprise ; dernière livrée F107, donc une ligne back. Verrou posé à 03:52.
+- **Fait** : `split_series.refusal` (règles « plan » et « cotation » de D144-0, portées telles quelles) appelée par `quality.load_prices` ; `split_not_yet_in_price_series`, dix minutes, `split_check` servi. Caches v8 / v7 / v6. F108 (libellé) ajoutée `PRÊT`.
+- **Mesuré** : chaque lecture du gel rejouée par l'application = verdict de la sonde ; test rouge avant le code. Vraie chaîne sans cache à 03:54 : `BLNK`, `CETX`, `CYPH`, `JDZG`, `MYSZ` refusés ; RIO, EOG, CRWD, NVO, AAPL servis.
+- **Local** : 458 tests ciblés verts ; suite complète figée vers 146 tests, comme à D143-1 — conclu sur la CI.
+- **Suite** : F108 après déploiement de `#989` ; D143-2 après l'ouverture de New York ; D145 lundi 14/12.
+
 ## 2026-12-11 03:52 UTC — pilote local (Sonnet) : D144-0 conclue, code passé à Opus
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket.

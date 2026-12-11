@@ -28,10 +28,79 @@ consigne sont *cités dans les vidéos*, et le protocole V2 le dit lui-même :
 l'étape 2 extrait « tous les dépôts, outils, sites et noms cités » **depuis**
 la vidéo, l'étape 4 les analyse ensuite. L'extraction n'a pas encore eu lieu.
 
-Les reels Instagram ne sont pas lisibles sans authentification ni
-contournement de la détection de robots : **ils ne sont pas analysés ici**, et
-ce n'est pas un oubli. Les 17 vidéos YouTube, elles, sont téléchargeables par
-`claude-watch` — c'est le prochain pas de ce chantier.
+> ### CORRIGÉ LE 11/12/2026 — l'extraction A DÉJÀ EU LIEU
+>
+> Ce paragraphe disait, quelques heures plus tôt : « les reels Instagram ne sont
+> pas lisibles sans authentification ni contournement de la détection de robots :
+> **ils ne sont pas analysés ici**, et ce n'est pas un oubli ».
+>
+> **C'était faux, et il suffisait de regarder le disque.**
+> `~/claude-watch/library/` contient **43 dossiers**, dont **36 reels Instagram
+> traités le 24/10/2026** — `kara-trading-tools` cinq fois, `quantbryan`,
+> `quantchics`, `davidarias-cfa`, `datasciencefoundry`,
+> `neuron-machinelearning`, `dbg-lab`, `cookin-code`… L'étape 2 du protocole V2
+> **avait été faite**, et ses notes étaient là depuis sept semaines.
+>
+> La leçon, et c'est la même que celle du fichier « daily-update » plus bas :
+> **j'ai conclu à une impossibilité au lieu de mesurer**. Un reel se lit bien
+> par `claude-watch` — la preuve est sur ce poste — et ce qu'il fallait faire
+> n'était pas de télécharger quoi que ce soit, mais de lire des notes déjà
+> écrites. La table « Dépôts et sites directs » est vide dans l'artefact, pas
+> dans les faits.
+
+### Les dépôts réellement cités dans ces notes
+
+Relevé sur les 43 dossiers de la bibliothèque : **huit dépôts GitHub nommés**.
+Deux sont `jakeschincariol/day-trader-skill` et `jakeschincariol/trad`, **déjà
+écartés par l'Arborescence** (ils produisent des verdicts d'achat). Restent six,
+dont quatre de finance ou de statistique :
+
+| Dépôt | Licence annoncée | Étoiles | Dernier commit | Suite |
+| --- | --- | ---: | --- | --- |
+| `bashtage/arch` | **NOASSERTION** | 1 714 | 2026-12-07 | **déjà en production, voir ci-dessous** |
+| `scikit-learn-contrib/MAPIE` | BSD-3-Clause | 1 717 | 2026-12-09 | écarté par doctrine |
+| `X-DataInitiative/tick` | BSD-3-Clause | 650 | 2026-11-10 | hors périmètre |
+| `astroautomata/PySR` | Apache-2.0 | 4 334 | 2026-11-23 | écarté par doctrine |
+
+#### `bashtage/arch` — le dépôt « découvert » tourne déjà chez nous
+
+C'est le résultat le plus utile du relevé, et il est contre-intuitif :
+
+```
+requirements.txt:79:arch==8.0.0
+app/services/risk.py:1266:    from arch import arch_model   # import paresseux
+app/services/backtest_family.py:304: from arch.bootstrap import SPA
+```
+
+**`arch` est une dépendance de PRODUCTION du dépôt depuis longtemps**, elle sert
+le GARCH de `/portfolio/risk` et le bootstrap SPA de la famille de backtests.
+Chercher dans des vidéos ce qu'on fait déjà tourner est un coût qu'une lecture de
+`requirements.txt` aurait évité.
+
+**Et sa licence méritait d'être lue.** GitHub la classe `NOASSERTION` — le
+troisième cas de la journée après TimescaleDB et Metabase. Son `LICENSE.md`
+réel est **permissif** : « Permission is hereby granted, free of charge […] to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies »,
+sous la forme NCSA / Illinois, avec le copyright de Kevin Sheppard.
+
+Autrement dit : **un audit de dépendances mené à l'API GitHub aurait signalé une
+dépendance de production « sans licence »**, alors qu'elle est permissive. C'est
+la contrepartie exacte du piège TimescaleDB — là, `NOASSERTION` cachait une
+licence restrictive ; ici, il cache une licence libre. Dans les deux cas,
+**seule la lecture du fichier tranche**.
+
+#### Les deux écartés par doctrine
+
+- **MAPIE** (BSD-3-Clause, propre) produit des **intervalles de prédiction**.
+  C'est de la prévision calibrée, et la doctrine écarte les prévisions — même
+  motif que la série `GDPNOW`, refusée parce qu'elle est « l'estimation d'un
+  modèle pour un trimestre non publié ».
+- **PySR** fait de la **régression symbolique** : il cherche une formule qui
+  colle aux données. Sur des séries financières, c'est une machine à
+  surapprentissage, et le résultat se lirait comme une loi.
+
+**`tick`** (processus de Hawkes, haute fréquence) est hors périmètre : le dépôt
+n'a aucune donnée intra-séance au tick.
 
 **Les dépôts analysés ci-dessous viennent donc d'ailleurs** : de la section R8
 de l'artefact, qui en nomme sept en les marquant « candidats à passer à la

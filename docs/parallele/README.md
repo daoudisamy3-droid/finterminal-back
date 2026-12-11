@@ -20,10 +20,18 @@ ainsi. L'etape 2 extrait « tous les depots, outils, sites et noms cites »
 **depuis la video**, l'etape 4 les analyse ensuite. **L'extraction n'a pas
 encore eu lieu**, donc la table est vide a bon droit.
 
-Les reels Instagram ne sont pas lisibles sans connexion ni contournement
-d'une detection de robots : ils restent **non analyses**, et c'est dit.
-Les 17 videos YouTube sont telechargeables par `claude-watch` : c'est le
-prochain pas, et c'est lui qui remplira la table des depots.
+**CORRIGE le 11/12/2026 : l'extraction A DEJA EU LIEU.** Ce paragraphe disait
+que les reels Instagram « restent non analyses, et c'est dit ». C'etait faux, et
+il suffisait de regarder le disque : `~/claude-watch/library/` porte **43
+dossiers, dont 36 reels traites le 24/10/2026**. L'etape 2 du protocole V2 avait
+ete faite, et ses notes etaient la depuis sept semaines. J'ai conclu a une
+impossibilite au lieu de mesurer.
+
+Ces notes nomment **huit depots**, dont deux deja ecartes par l'Arborescence. Le
+plus instructif est `bashtage/arch` : **il est deja une dependance de production
+du depot** (`arch==8.0.0`, le GARCH de `/portfolio/risk`), et GitHub le classe
+`NOASSERTION` alors que sa licence reelle est permissive. Detail et les trois
+autres dans le document de mesures.
 
 En attendant, les depots mesures viennent de la section **R8** de
 l'artefact, qui en nomme sept en les marquant « candidats a passer a la

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 13:07 UTC — pilote local (Sonnet) : D149, contrat refusé par lecture ratée (`#1006`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `futures_contract_refusal` nomme la branche ; une reprise (sauf « Too Many Requests ») ; 60 s de cache au lieu de 300. `#1006` verte (`pytest`, `etat`), non fusionnée.
+- **Mesuré** : 4 refus à tort à 12:47, plus aucun à 12:51. Depuis le poste, les neuf refusés ensemble sur la limite de débit. Que la production ait pris cette branche n'est pas établi.
+- **À vérifier** : au MCP après déploiement, `futures_contract_refusal` (`BZ=F` : `other_contract_quoted` attendu).
+- **Obstacle** : `mesures/wt-d143` (arbre de travail resté là) casse `pytest` sans chemin ; lancer `pytest tests`. Suite locale arrêtée une fois la CI verte.
+- **Suite** : D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 12:50 UTC — pilote local (Sonnet) : F110 notée livrée, D149 ouverte (`#1005`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `front#261` fusionnée à 12:43. `#1001` (compteur, autre session) toujours en conflit, laissée.

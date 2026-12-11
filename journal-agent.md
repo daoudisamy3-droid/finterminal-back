@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 04:52 UTC — pilote local (Sonnet) : F108 notée livrée (`#990`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. `front#259` fusionnée à 04:43.
+- **Fait** : F108 `LIVRÉ` dans la file et l'état (451/476 lots), note corrigée (aucun délai promis). CI de `#990` : `etat` vert, `pytest` sauté. Prête, non fusionnée.
+- **Suite** : D143-2 après l'ouverture de New York (13:30 UTC) ; D145 lundi 14/12 avant 21:00 UTC. Hors de ces fenêtres, plus aucune ligne prenable : compléter la file.
+
 ## 2026-12-11 04:43 UTC — pilote local (Sonnet) : F108, la valeur en bourse absente s'explique (`front#259`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Dernière livrée back (D144), donc F108.

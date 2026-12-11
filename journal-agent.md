@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 03:52 UTC — pilote local (Sonnet) : D144-0 conclue, code passé à Opus
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket.
+- **Mesuré** (passage de 03:48) : `BLNK`, `CETX`, `CYPH`, `JDZG` (division ce 11/12) ont déjà la série divisée sans division portée, avant 05:00 UTC. T2 : 7 lectures fautives, 0 manquée, 5 lignes neuves. T3 : 128 lectures, 0 refusée. T1 déjà tenu (0/103).
+- **Fait** : gel et note poussés sur `d144-collecte-1112`. Rien dans `app/`, aucune PR.
+- **Suite (Opus)** : coder la règle `refused` dans `quality.load_prices` depuis `d144-collecte-1112` (ligne D144) ; la collecte peut continuer jusqu'à l'ouverture de New York. Puis D143-2 ; D145 lundi 14/12.
+
 ## 2026-12-11 03:28 UTC — pilote local (Sonnet) : F107 notée livrée (`#988`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. `front#258` fusionnée à 03:17.

@@ -22,7 +22,7 @@ mardi 15/12.
 
 ## Lu
 
-Un tour le 2026-12-11 vers 06:15 UTC, 68 titres, 0 erreur. 32 portent la ligne
+Un tour le 2026-12-11 à 06:08 UTC, 68 titres, 0 erreur. 32 portent la ligne
 du 10/12 trouée, dont 28 hors des titres déjà lus au MCP :
 
 | place | troués | place | troués |

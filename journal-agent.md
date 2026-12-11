@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 15:28 UTC — pilote local (Sonnet) : D150, indice de la veille en pleine séance (`#1008`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre : file complétée par un défaut présent à l'écran.
+- **Fait** : la cotation du jour d'`ISDW.L` est prise avant la cloche aussi (`session_quote`, forme v6). F111 (heure à l'écran) `PRÊT`. `#1008` verte (`pytest`, `etat`), non fusionnée.
+- **Mesuré** (MCP 15:12) : écart servi 7,78 € contre 13,32 € au même instant.
+- **Vu au `health`** : `exclusions` et `presented_statements` périmés (connus), `universe` aussi.
+- **Suite** : après déploiement, `portfolio_benchmark` en `v6` Londres ouverte, puis F111 ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 14:45 UTC — pilote local (Sonnet) : D143-2 fermée sans code (`#1007`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Réveil parti à 13:30, attendu l'ouverture de New York.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 10:43 UTC — pilote local (Sonnet) : F109, d'où vient la séance de la veille (`front#260`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1002` fusionnée à 10:11. `#999` en conflit et déjà portée par `#1002` : fermée. `#1001` (compteur, autre session) en conflit, laissée.
+- **Fait** : phrase sous le graphique quotidien quand la dernière séance est complétée ou vide. `front#260` verte, non fusionnée.
+- **Mesuré** : fixture de la vraie route, source rejouée du gel de 06:08 : `AIXA.DE` complétée à 28,45, `INVE-B.ST` vide (cotation d'avant la cloche), `RIO` sans bloc ; 125 commandes du front en code 0.
+- **Suite** : après la fusion de `front#260`, PR back qui passe F109 `LIVRÉ` (file et état) ; vérifier D147-1 au MCP un matin avant 08:00 UTC ; D143-2 après 13:30 ; D146 ce soir ; D145 lundi.
+
 ## 2026-12-11 10:20 UTC — pilote local (Opus) : D147-1, la séance de la veille complétée (`#1002`)
 
 - **Entrée** : pas de `PAUSE`, aucun ticket. Verrou du réveil précédent (posé 07:08, rafraîchi 08:10) périmé à 90 min 38 s, jamais retiré, sans entrée de journal ; il avait ouvert `#999` (D147-0, verte). Repris. `#1000` (veille parallèle, verte) n'est pas de la file.

@@ -70,6 +70,7 @@ from app.services import (
     peer_selection,
     proxy_contests,
     quality,
+    reg_sho_daily,
     relative_value,
     sec_entity,
     shelf_registration,
@@ -1561,6 +1562,90 @@ async def get_off_exchange(
             "latest": None,
             "series": [],
             "participants": None,
+        },
+    )
+
+
+@router.get("/{symbol}/short-volume")
+async def get_short_volume(
+    request: Request,
+    symbol: str,
+    sessions: int = Query(
+        reg_sho_daily.DEFAULT_SESSIONS,
+        ge=1,
+        le=reg_sho_daily.MAX_SESSIONS,
+        description=(
+            "Nombre de SÉANCES servies, 30 par défaut, 252 au maximum. Des "
+            "séances, pas des jours civils : 30 séances couvrent ~42 jours."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Volume short QUOTIDIEN déclaré à FINRA (Reg SHO), séance par séance.
+
+    La troisième famille hors bourse du dépôt, et **la seule qui ne soit pas en
+    retard** : les volumes ATS sont hebdomadaires et publiés 17 à 31 jours
+    après leur semaine, le short interest est bimensuel et vieux de 11 à 25
+    jours, celui-ci est publié **le jour de la séance** — mesuré à 22:18 UTC
+    sur trois séances consécutives, soit environ 17 h 18 à New York.
+
+    Chaque point porte `short_volume`, `short_exempt_volume`, `total_volume`,
+    le `short_ratio` (la simple division, à six décimales) et les places de
+    déclaration sommées (`facilities`, trois pour un titre listé) pour que la
+    somme se vérifie sans refaire l'appel.
+
+    **Les volumes sont fractionnaires** et servis tels quels : 61,8 % des
+    lignes du consolidé ne sont pas entières. La cause n'a pas été mesurée,
+    donc rien n'arrondit.
+
+    **Aucun verdict.** Un volume short déclaré n'est ni un pari baissier ni une
+    vente — FINRA ne publie pas le sens des échanges, et cette famille serait
+    un cinquième vocabulaire après les initiés, la largeur 13F, la position
+    courte bimensuelle et le positionnement CFTC.
+
+    `coverage` dit la profondeur **parce qu'elle est tronquée** : l'API ne
+    gardant qu'une année glissante (252 séances mesurées), demander plus rend
+    un an sans rien dire. `window_truncated` et `oldest_available` le portent,
+    et `archive_beyond_api` nomme la seule voie plus profonde (les fichiers
+    quotidiens du CDN FINRA, depuis août 2018, sans filtre par titre).
+    `gaps` liste les jours ouvrés sans ligne, pour que la courbe s'interrompe —
+    jamais d'interpolation, jamais de report.
+
+    Aucune ligne → 200, `status: "no_rows"`, jamais un zéro. FINRA muet → 200,
+    `source: "none"`. Non-US → 404 `out_of_coverage`.
+
+    Mesures : `docs/phase0/parallele-regsho-daily.md`.
+    """
+    _require_us_coverage(
+        symbol,
+        "Volume short quotidien FINRA",
+        reason=(
+            f"tickers US de 1 à 5 lettres sans séparateur uniquement. "
+            f"{symbol.upper()} ne prend pas cette forme : classe d'actions, "
+            "suffixe de place ou longueur hors bornes, non résolu par cette "
+            "version. À savoir même pour un ticker accepté : Berkshire classe B "
+            "est absent de ce jeu sous ses quatre formes, alors que le short "
+            "interest bimensuel le sert."
+        ),
+    )
+    finra: FinraService | None = getattr(request.app.state, "finra", None)
+    today = date.today()
+
+    async def _finra() -> dict[str, Any] | None:
+        return await finra.get_reg_sho_daily(symbol, sessions=sessions, today=today)
+
+    sources: list[tuple[str, Callable[[], Awaitable[Any]]]] = []
+    if finra is not None:
+        sources.append(("finra", _finra))
+    return await _route_chain(
+        symbol,
+        "reg_sho_daily",
+        sources,
+        empty={
+            "label": reg_sho_daily.LABEL,
+            "status": None,
+            "latest": None,
+            "series": [],
+            "coverage": None,
         },
     )
 

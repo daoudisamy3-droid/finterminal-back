@@ -1,0 +1,385 @@
+{
+ "_source": "FINRA otcMarket/regShoDaily, releve le 2026-12-11, sans cle",
+ "aapl_2026_11_25_au_12_10": [
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 154830.333577,
+   "shortParQuantity": 83513.4234,
+   "marketCode": "B",
+   "tradeReportDate": "2026-11-30",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 82
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 13146533.292283,
+   "shortParQuantity": 7573515.56408,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-11-30",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 41550
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 755235.503548,
+   "shortParQuantity": 563654.10902,
+   "marketCode": "N",
+   "tradeReportDate": "2026-11-30",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 265
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 150369.328438,
+   "shortParQuantity": 91020.8,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-01",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 20
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 10403356.038037,
+   "shortParQuantity": 5323211.689235,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-01",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 21038
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 567259.98157,
+   "shortParQuantity": 316427.14431,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-01",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 80046.846408,
+   "shortParQuantity": 36972.8132,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-02",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 35
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 9684650.715881,
+   "shortParQuantity": 4420704.564945,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-02",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 22802
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 633322.10462,
+   "shortParQuantity": 381011.3023,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-02",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 45
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 184909.202107,
+   "shortParQuantity": 106963.1464,
+   "marketCode": "B",
+   "tradeReportDate": "2026-11-25",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 15212091.76055,
+   "shortParQuantity": 8411160.104265,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-11-25",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 27306.31
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 1491250.07096,
+   "shortParQuantity": 1240160.94377,
+   "marketCode": "N",
+   "tradeReportDate": "2026-11-25",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 85
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 130436.01995,
+   "shortParQuantity": 64468.910066,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-03",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 39
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 12806914.667007,
+   "shortParQuantity": 7570788.687028,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-03",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 37455
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 649613.45572,
+   "shortParQuantity": 417706.01086,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-03",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 872
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 102771.279196,
+   "shortParQuantity": 44105.184164,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-07",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 540
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 9253506.622766,
+   "shortParQuantity": 4458458.354169,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-07",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 38405
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 485891.04058,
+   "shortParQuantity": 304807.68816,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-07",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 291
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 101114.41257,
+   "shortParQuantity": 41924.554789,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-04",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 100
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 9320992.100636,
+   "shortParQuantity": 4454408.868847,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-04",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 24024
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 498252.53772,
+   "shortParQuantity": 321854.98829,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-04",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 122541.882048,
+   "shortParQuantity": 63328.90642,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 11052659.310497,
+   "shortParQuantity": 6259735.737824,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 18057
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 701040.48846,
+   "shortParQuantity": 285727.31172,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 41
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 123630.933963,
+   "shortParQuantity": 70124.161526,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 50
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 11602333.970241,
+   "shortParQuantity": 7639746.909596,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 15725
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 609809.34591,
+   "shortParQuantity": 475228.8729,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 2
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 103614.043059,
+   "shortParQuantity": 52899.16939,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 103
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 9252346.653101,
+   "shortParQuantity": 5482596.688584,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 119271
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 443333.0122,
+   "shortParQuantity": 318024.79764,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 680
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 91663.413958,
+   "shortParQuantity": 54246,
+   "marketCode": "B",
+   "tradeReportDate": "2026-11-27",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 8724185.556987,
+   "shortParQuantity": 3807763.601597,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-11-27",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 19504
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 1112233.0839,
+   "shortParQuantity": 978213,
+   "marketCode": "N",
+   "tradeReportDate": "2026-11-27",
+   "securitiesInformationProcessorSymbolIdentifier": "AAPL",
+   "shortExemptParQuantity": 60
+  }
+ ],
+ "rio_2026_12_08_au_12_10": [
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 3568.6701,
+   "shortParQuantity": 482,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 753737.087553,
+   "shortParQuantity": 254339.765235,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 448
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 45299.20974,
+   "shortParQuantity": 23082,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-08",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 6806.867216,
+   "shortParQuantity": 1900,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 695211.067688,
+   "shortParQuantity": 305947.244053,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 415
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 42514.0426,
+   "shortParQuantity": 22323,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-09",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NCTRF",
+   "totalParQuantity": 2585.2604,
+   "shortParQuantity": 793,
+   "marketCode": "B",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  },
+  {
+   "reportingFacilityCode": "NQTRF",
+   "totalParQuantity": 1040555.387278,
+   "shortParQuantity": 365703.63411,
+   "marketCode": "Q",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 3702
+  },
+  {
+   "reportingFacilityCode": "NYTRF",
+   "totalParQuantity": 96250.15714,
+   "shortParQuantity": 28564,
+   "marketCode": "N",
+   "tradeReportDate": "2026-12-10",
+   "securitiesInformationProcessorSymbolIdentifier": "RIO",
+   "shortExemptParQuantity": 0
+  }
+ ]
+}

@@ -622,6 +622,20 @@ CACHE_TTL: dict[str, int] = {
     # que FINRA RÉVISE — 29 lignes totales sur 700 (4,1 %) mises à jour après
     # leur publication (R41-0, C6). `updated_on` est servi.
     "off_exchange": 86400,
+    # Volume short QUOTIDIEN Reg SHO (chantier Parallèle, P7) : **3 h, et pas
+    # les 24 h de ses deux voisines FINRA**, parce que c'est la seule des trois
+    # qui change tous les jours. Mesuré : le fichier de la séance est publié le
+    # jour MÊME à 22:18 UTC (22:17:52, 22:18:04, 22:18:16 sur trois séances
+    # consécutives), soit ~17 h 18 à New York. Un TTL de 24 h écrit à 20:00
+    # servirait la veille pendant les vingt heures qui suivent la publication —
+    # exactement le défaut que `governance` et `short_interest` documentent, sur
+    # une donnée vingt-quatre fois plus rapide.
+    #
+    # 3 h borne le retard à 3 h. Coût : au pire 8 requêtes de 0,5 s par titre
+    # consulté et par jour, contre les 1 200 requêtes/minute que FINRA autorise.
+    # La fenêtre demandée entre dans la clé, et sa borne basse est relative à
+    # aujourd'hui : la clé change donc de toute façon à chaque jour civil.
+    "reg_sho_daily": 10800,
     # Taux de référence ECB : une publication par jour ouvré TARGET, jamais
     # révisée une fois publiée. 24 h.
     "fx_reference": 86400,

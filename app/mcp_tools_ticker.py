@@ -1551,6 +1551,56 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
             {"weeks": weeks, "detail": detail},
         )
 
+    @server.tool()
+    async def ticker_short_volume(symbol: str, sessions: int = 30) -> dict[str, Any]:
+        """Volume short QUOTIDIEN déclaré à FINRA (Reg SHO), par séance.
+
+        LA SEULE FAMILLE HORS BOURSE QUI N'EST PAS EN RETARD : publiée le jour
+        de la séance, mesurée à 22:18 UTC (~17 h 18 à New York) sur trois
+        séances consécutives. À comparer aux deux autres outils : les volumes
+        ATS de `ticker_off_exchange_volume` sont hebdomadaires et publiés 17 à
+        31 jours après, la position de `ticker_short_interest` est bimensuelle
+        et vieille de 11 à 25 jours. Trois données différentes, trois retards.
+
+        Par séance : `short_volume`, `short_exempt_volume`, `total_volume`,
+        `short_ratio` (la division, six décimales) et `facilities`, les places
+        de déclaration sommées — trois pour un titre listé (`NCTRF`, `NQTRF`,
+        `NYTRF`), nommées pour que la somme se vérifie sans second appel.
+
+        LES VOLUMES SONT FRACTIONNAIRES et servis tels quels : 61,8 % des
+        lignes du consolidé ne sont pas entières (AAPL : 5 853 520,655614).
+        La cause n'a pas été mesurée, donc rien n'arrondit.
+
+        AUCUN VERDICT. Un volume short déclaré n'est ni un pari baissier ni une
+        vente : FINRA ne publie pas le sens des échanges, et un teneur de
+        marché déclare du short en tenant son carnet. Ce serait un cinquième
+        vocabulaire après les initiés, la largeur 13F, la position courte
+        bimensuelle et le positionnement CFTC.
+
+        PROFONDEUR TRONQUÉE À UN AN, ET C'EST DIT : l'API ne garde que 252
+        séances glissantes, donc demander trois ans rend un an. `coverage`
+        porte `window_truncated`, `oldest_available` et `archive_beyond_api` —
+        seuls les fichiers du CDN FINRA remontent à août 2018, et ils n'ont
+        aucun filtre par titre (545 Ko par séance). `gaps` liste les jours
+        ouvrés sans ligne, fêtes de marché comprises : la courbe s'interrompt,
+        rien n'est interpolé ni reporté.
+
+        `sessions` : séances servies, 30 par défaut, 252 au plus. **Le nom n'est pas
+        `days` et la différence est réelle** : ce sont des SÉANCES de bourse, pas
+        des jours civils — 30 séances couvrent ~42 jours, fêtes comprises.
+        4,2 Ko au
+        défaut, 47 Ko sur l'année entière, donc jamais de refus de plafond.
+
+        `status: "no_rows"` = aucune ligne déclarée, jamais un zéro ; FINRA
+        rend la même réponse vide sur un symbole inconnu. US sans séparateur
+        uniquement -> 404 `out_of_coverage`, et Berkshire classe B est absent
+        de ce jeu sous ses quatre formes alors que le short interest le sert.
+        FINRA muet -> 200, `source: "none"`.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/short-volume", {"days": sessions}
+        )
+
     # --- Contexte -----------------------------------------------------------
 
     @server.tool()

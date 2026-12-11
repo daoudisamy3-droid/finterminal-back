@@ -56,6 +56,7 @@ from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
 from app.services import truncated_history, yahoo_splits
 from app.services.atlantafed import AtlantaFedClient
+from app.services.worldbank import WorldBankClient
 from app.services.cboe import CboeClient
 from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
@@ -134,6 +135,12 @@ async def lifespan(app: FastAPI):
     # Atlanta Fed : classeur GDPNow (palmarès, évolution). Aucune clé, session
     # `curl_cffi` paresseuse (`app/services/atlantafed.py`).
     app.state.atlantafed = AtlantaFedClient(cache=cache)
+
+    # Pink Sheet de la Banque mondiale (Parallèle P14). L'URL du classeur
+    # n'est pas configurée : elle est DÉCOUVERTE sur la page, parce que trois
+    # identifiants de document répondent 200 et deux sont périmés d'un an ou
+    # deux (`docs/phase0/parallele-pink-sheet.md` §1).
+    app.state.worldbank = WorldBankClient(cache=cache)
 
     # Découverte par le haut (secteurs, industries, recherche, écrans Yahoo).
     # Aucune clé : l'API interne de Yahoo n'en demande pas. Sa session
@@ -254,6 +261,7 @@ async def lifespan(app: FastAPI):
     await app.state.eia.close()
     await app.state.cboe.close()
     await app.state.atlantafed.close()
+    await app.state.worldbank.close()
     await app.state.yahoo_discovery.close()
     await app.state.yahoo_global_screener.close()
     await app.state.yahoo_splits.close()

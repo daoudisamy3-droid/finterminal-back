@@ -80,6 +80,8 @@ from app.services.nyfed import NyFedClient
 from app.services import fomc as fomc_module
 from app.services.fomc import FomcClient
 from app.services.portwatch import PORT_ID_RE, PortWatchClient
+from app.services import pink_sheet
+from app.services.worldbank import WorldBankClient
 
 logger = logging.getLogger(__name__)
 
@@ -1342,3 +1344,153 @@ async def macro_us_revisions(series_key: str, request: Request) -> dict[str, Any
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
     return {"source": "fred", "data": data}
+
+
+# --- Prix mensuels des matières premières, Banque mondiale (Parallèle P14) ---
+
+
+def _worldbank(request: Request) -> WorldBankClient | None:
+    return getattr(request.app.state, "worldbank", None)
+
+
+@router.get("/commodities/pink-sheet")
+async def pink_sheet_catalogue(request: Request) -> dict[str, Any]:
+    """Catalogue des 71 séries mensuelles de la Banque mondiale, SANS les points.
+
+    Servir les 71 séries complètes pèse **1 916 404 octets, soit 958 % du
+    plafond de transport** : ce catalogue est le chemin par lequel on apprend
+    quelles clés existent, leur unité et leur profondeur, sans payer la donnée.
+    Les points se demandent ensuite sur `/commodities/pink-sheet/series`, huit
+    séries au plus par appel.
+
+    **71 séries et non 89 colonnes** : dix-sept colonnes du classeur sont
+    entièrement vides. **Neuf unités**, dont deux qui ne sont pas des prix en
+    dollars — `(2010=100)` est un INDICE et `(cents/sheet)` est en CENTS — d'où
+    `unit_is_price_in_usd` par série ; les mélanger dans un même graphique est
+    l'erreur déjà payée sur la liquidité nette.
+
+    La fraîcheur est servie sous **trois formes indépendantes** (`updated_on`
+    lu dans le classeur, `last_modified` de l'en-tête, `coverage.last_period`)
+    et l'URL qui a répondu est dans le payload : trois identifiants de document
+    répondent 200 et deux sont périmés d'un an ou deux.
+    """
+    client = _worldbank(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    parsed, reason = await client.get_pink_sheet()
+    if parsed is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {
+        "source": "world_bank",
+        "data": {
+            "label": parsed["label"],
+            "updated_on": parsed["updated_on"],
+            "source_url": parsed["source_url"],
+            "last_modified": parsed["last_modified"],
+            "read_at": parsed["read_at"],
+            "coverage": parsed["coverage"],
+            "catalogue": pink_sheet.catalogue(parsed),
+        },
+    }
+
+
+@router.get("/commodities/pink-sheet/definitions")
+async def pink_sheet_definitions(request: Request) -> dict[str, Any]:
+    """Notes de définition du classeur, EN BLOC — jamais rattachées à une série.
+
+    Une « série de 66 ans » est souvent une chaîne de produits différents :
+    **45 notes sur 107 sont étoilées**, **31 chaînent au moins deux
+    définitions**, **15 annoncent une définition nouvelle depuis 2024** et
+    **3 portent un prix à terme**. Le cas le plus net : `Coal (Australia)` est
+    un prix À TERME depuis février 2022 et était un prix COMPTANT de 2015 à
+    janvier 2022, sous le même nom de colonne.
+
+    **Les notes ne sont pas jointes aux séries, et c'est mesuré.** Les deux
+    feuilles ne partagent aucune clé — `Monthly Prices` dit `Coal, Australian`,
+    `Description` dit `Coal (Australia)` — et un rapprochement exact n'apparie
+    que **13 séries sur 71, soit 18,3 %**. Rattacher à ce taux voudrait dire se
+    tromper quatre fois sur cinq, et l'erreur ne serait pas une absence : elle
+    servirait la définition du charbon sous le gaz naturel. Même doctrine que
+    `issuer_changed` sur le short interest FINRA.
+    """
+    client = _worldbank(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    parsed, reason = await client.get_pink_sheet()
+    if parsed is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {
+        "source": "world_bank",
+        "data": {
+            "label": parsed["label"],
+            "updated_on": parsed["updated_on"],
+            "joined_to_series": False,
+            **parsed["definitions"],
+        },
+    }
+
+
+@router.get("/commodities/pink-sheet/series")
+async def pink_sheet_series(
+    request: Request,
+    keys: str = Query(
+        ...,
+        description=(
+            "Clés séparées par des virgules, 8 au plus "
+            "(ex. crude_oil_brent,gold,copper). Catalogue : "
+            "/macro/commodities/pink-sheet"
+        ),
+    ),
+    months: int = Query(
+        pink_sheet.DEFAULT_MONTHS,
+        ge=1,
+        le=pink_sheet.MAX_MONTHS,
+        description="Profondeur en MOIS, appliquée après le cache (défaut 120).",
+    ),
+) -> dict[str, Any]:
+    """Séries mensuelles depuis 1960M01, par clé. Huit séries au plus par appel.
+
+    **Ces séries NE SE RACCORDENT PAS aux séries quotidiennes de FRED, et
+    c'est mesuré.** Contre la moyenne mensuelle des cotations quotidiennes :
+    écart absolu médian de 0,209 % sur le WTI et 0,437 % sur le Brent, mais
+    jusqu'à **+26,78 %** (Brent, avril 2020) et **−4,28 %** sur un mois aussi
+    récent qu'octobre 2026 ; seuls 74,3 % et 56,4 % des mois sont sous 0,5 %
+    d'écart. Ce sont deux séries, pas deux résolutions d'une même série : la
+    Banque mondiale construit ses propres évaluations, elle ne moyenne pas
+    FRED. Aucun épissage, jamais.
+
+    **Les absences sont `null`, jamais zéro** : le classeur les marque de trois
+    façons (`…`, `...`, et `#VALUE!` qui est une erreur de formule, comptée à
+    part). Et **quatre cellules valent exactement zéro** : ce sont des mesures,
+    conservées.
+
+    Une clé inconnue est **nommée** dans `unknown_keys` plutôt que de faire
+    échouer l'appel : demander huit séries dont une est mal orthographiée doit
+    servir les sept autres.
+    """
+    demandees = [k.strip().lower() for k in keys.split(",") if k.strip()]
+    if not demandees:
+        raise HTTPException(422, "keys attendu : au moins une clé de série.")
+    if len(demandees) > pink_sheet.MAX_SERIES_PER_CALL:
+        raise HTTPException(
+            422,
+            f"{len(demandees)} séries demandées, {pink_sheet.MAX_SERIES_PER_CALL} au plus "
+            "par appel : les 71 séries complètes pèsent 958 % du plafond de transport. "
+            "Catalogue : /macro/commodities/pink-sheet",
+        )
+    client = _worldbank(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    parsed, reason = await client.get_pink_sheet()
+    if parsed is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    data = pink_sheet.select(parsed, demandees, months=months)
+    return {
+        "source": "world_bank",
+        "data": {
+            **data,
+            "source_url": parsed["source_url"],
+            "last_modified": parsed["last_modified"],
+            "definitions_joined_to_series": False,
+        },
+    }

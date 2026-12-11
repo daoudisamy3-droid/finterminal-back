@@ -3750,3 +3750,114 @@ def register_discovery(server: FastMCP) -> None:
         if q:
             params["q"] = q
         return await relay_get("/api/v1/exclusions", params=params)
+
+    # --- Prix des matières premières, Banque mondiale (Parallèle P14) --------
+
+    @server.tool()
+    async def commodities_pink_sheet() -> dict[str, Any]:
+        """Catalogue des 71 séries mensuelles de matières premières (Banque mondiale).
+
+        LECTURE SEULE, aucun paramètre. **À appeler AVANT
+        `commodities_pink_sheet_series`** : il donne les clés, les unités et la
+        profondeur sans servir un seul point. Servir les 71 séries complètes
+        pèserait **1 916 404 octets, soit 958 % du plafond de transport** — d'où
+        la séparation, et la borne de 8 séries par appel sur l'autre outil.
+
+        **71 SÉRIES, PAS 89 COLONNES** : dix-sept colonnes du classeur sont
+        entièrement vides. Profondeur **1960M01 → dernier mois publié**, soit
+        ~803 points mensuels, la plus longue profondeur gratuite mesurée pour
+        les matières premières.
+
+        **NEUF unités, dont DEUX qui ne sont pas des prix en dollars** :
+        `(2010=100)` est un INDICE et `(cents/sheet)` est en CENTS, donc à un
+        facteur 100 de ses voisines. `unit_is_price_in_usd` le dit par série.
+        Mélanger un `($/bbl)`, un `($/mt)` et un indice dans un même graphique
+        est l'erreur déjà payée sur la liquidité nette.
+
+        FRAÎCHEUR SOUS TROIS FORMES INDÉPENDANTES, parce qu'une seule suffit à
+        se tromper : `updated_on` lu DANS le classeur, `last_modified` de
+        l'en-tête, et `coverage.last_period`. `source_url` dit quelle URL a
+        répondu — mesuré, **trois identifiants de document répondent 200 avec
+        un classeur valide et deux sont périmés de 12 et 24 mois**, donc l'URL
+        est découverte sur la page d'atterrissage et jamais écrite en dur.
+
+        `coverage` porte trois compteurs DISJOINTS : `cells_absent` (les
+        marqueurs `…` et `...`), `cells_formula_error` (`#VALUE!`, une erreur
+        de formule et non une absence assumée) et `cells_real_zero` — quatre
+        cellules valent exactement zéro et sont CONSERVÉES.
+
+        Enveloppe `{source, data}` ; `source: "world_bank"`.
+        """
+        return await relay_get("/api/v1/macro/commodities/pink-sheet")
+
+    @server.tool()
+    async def commodities_pink_sheet_definitions() -> dict[str, Any]:
+        """Notes de méthode du classeur : les séries CHANGENT de définition.
+
+        LECTURE SEULE, aucun paramètre. À lire avant de conclure quoi que ce
+        soit sur une série longue : une « série de 66 ans » est souvent une
+        CHAÎNE DE PRODUITS DIFFÉRENTS, et le classeur le documente.
+
+        Mesuré : **107 notes, dont 45 étoilées, 31 chaînant au moins deux
+        définitions successives, 15 avec une définition nouvelle depuis 2024,
+        et 3 portant un prix À TERME.** Le cas le plus net : `Coal (Australia)`
+        est un prix À TERME depuis février 2022 et était un prix COMPTANT de
+        2015 à janvier 2022, sous le même nom de colonne. `Palm oil (Malaysia)`
+        a changé quatre fois d'incoterm et de qualité depuis janvier 2021.
+
+        **LES NOTES NE SONT PAS JOINTES AUX SÉRIES, et c'est mesuré.** Les deux
+        feuilles du classeur ne partagent aucune clé — `Monthly Prices` dit
+        `Coal, Australian`, `Description` dit `Coal (Australia)` — et un
+        rapprochement exact n'apparie que **13 séries sur 71, soit 18,3 %**.
+        Rattacher à ce taux voudrait dire se tromper quatre fois sur cinq, et
+        l'erreur ne serait pas une absence : elle servirait la définition du
+        charbon sous le gaz naturel. `joined_to_series` vaut donc `false`, et
+        c'est à l'appelant de lire la note qui le concerne. Même doctrine que
+        `issuer_changed` sur le short interest FINRA : on nomme le signal, on
+        ne tranche pas à la place de l'appelant.
+
+        Enveloppe `{source, data}` ; `source: "world_bank"`.
+        """
+        return await relay_get("/api/v1/macro/commodities/pink-sheet/definitions")
+
+    @server.tool()
+    async def commodities_pink_sheet_series(
+        keys: Annotated[str, Field(min_length=1, max_length=400)],
+        months: Annotated[int, Field(ge=1, le=1200)] = 120,
+    ) -> dict[str, Any]:
+        """Prix mensuels de matières premières depuis 1960, 8 séries au plus.
+
+        LECTURE SEULE. `keys` : clés séparées par des virgules, prises dans
+        `commodities_pink_sheet` (ex. `crude_oil_brent,gold,copper`). Au-delà
+        de 8 séries, 422 avant tout appel. `months` borne la profondeur (défaut
+        120) et s'applique APRÈS le cache : changer la fenêtre ne recharge rien.
+
+        **CES SÉRIES NE SE RACCORDENT PAS AUX SÉRIES QUOTIDIENNES DE FRED, et
+        c'est mesuré.** Contre la moyenne mensuelle des cotations quotidiennes
+        (`DCOILWTICO`, `DCOILBRENTEU`) : écart absolu médian de 0,209 % sur le
+        WTI et 0,437 % sur le Brent, mais jusqu'à **+26,78 %** (Brent, avril
+        2020) et **−4,28 %** sur un mois aussi récent qu'octobre 2026 ; seuls
+        74,3 % et 56,4 % des mois sont sous 0,5 % d'écart. Ce sont **deux
+        séries, pas deux résolutions d'une même série** : la Banque mondiale
+        construit ses propres évaluations, elle ne moyenne pas FRED. Ne jamais
+        les épisser, ni afficher une courbe continue de l'une à l'autre.
+
+        **ABSENCES À `null`, JAMAIS ZÉRO** : le classeur les marque de trois
+        façons et **quatre cellules valent exactement zéro** — ce sont des
+        mesures, conservées. Une clé inconnue est NOMMÉE dans `unknown_keys` au
+        lieu de faire échouer l'appel : sept séries justes valent mieux qu'un
+        refus pour une faute de frappe.
+
+        Par série : `history` (`period` `1960M01`, `date` ISO, `value`),
+        `latest`, `unit`, `unit_is_price_in_usd`, et `window` avec
+        `observations_available` et `truncated`. `definitions_joined_to_series`
+        vaut `false` : les notes de méthode se lisent par
+        `commodities_pink_sheet_definitions`.
+
+        Enveloppe `{source, data}` ; `source: "world_bank"`.
+        """
+        return await relay_get(
+            "/api/v1/macro/commodities/pink-sheet/series",
+            params={"keys": keys, "months": months},
+        )
+

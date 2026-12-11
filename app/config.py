@@ -252,6 +252,26 @@ CBOE_RATE_BURST: int = 10
 # 10 987 247 octets, 2,8 s de téléchargement et 0,85 s de lecture mesurés le
 # 2026-11-17 depuis le poste, par `curl_cffi` (Chrome 124) ; la joignabilité
 # depuis Railway n'est pas mesurée : un refus s'y lit en `unavailable_reason`.
+# --- Banque mondiale, « Pink Sheet » des matières premières (Parallèle P14) --
+#
+# C'est une PAGE, pas le classeur, et c'est la décision du lot. Mesuré le
+# 11/12/2026 : trois identifiants de document répondent HTTP 200 avec un
+# classeur valide ; deux s'arrêtent à 2024M12 et 2025M12, soit 24 et 12 mois
+# avant le jour de la mesure, et rien dans la réponse ne les distingue du
+# courant. Écrire une URL de classeur en dur, c'est servir des prix d'il y a un
+# an sans que rien ne le dise. Mesures : `docs/phase0/parallele-pink-sheet.md`.
+WORLDBANK_CMO_PAGE_URL: str = "https://www.worldbank.org/en/research/commodity-markets"
+
+# Budget PROPRE, `WORLDBANK_LIMITER` (dans `app/services/worldbank.py`) :
+# jamais `SEC_LIMITER`, `FRED_LIMITER`, `FINRA_LIMITER`, `CFTC_LIMITER`,
+# `EIA_LIMITER`, `MULTPL_LIMITER`, `CBOE_LIMITER` ni `BUNDESBANK_LIMITER`.
+# `thedocs.worldbank.org` ne publie aucun plafond : même raisonnement que
+# `MULTPL_LIMITER` et `BUNDESBANK_LIMITER`, une sanction inconnue se traite
+# comme une sanction sévère. Deux requêtes par lecture froide seulement (la
+# page puis le classeur), et le résultat est caché.
+WORLDBANK_RATE_LIMIT_PER_SEC: float = 2.0
+WORLDBANK_RATE_LIMIT_BURST: int = 4
+
 ATLANTAFED_GDPNOW_XLSX_URL: str = (
     "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/"
     "research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
@@ -565,6 +585,15 @@ CACHE_TTL: dict[str, int] = {
     # lectures par jour au plus.
     "gdpnow_fred": 3600,
     "gdpnow_workbook": 21600,
+    # Pink Sheet de la Banque mondiale : publié une fois par mois (« Updated on
+    # December 02, 2026 » lu dans le classeur), donc 24 h. Le TTL se cale sur la
+    # fréquence de CHANGEMENT et non de publication, et ici les deux coïncident
+    # presque — mais pas tout à fait : la source RÉVISE le passé (152 cellules
+    # modifiées entre deux millésimes, dont 142 vidées), et une révision peut
+    # tomber n'importe quel jour. Un TTL mensuel servirait la version d'avant la
+    # révision pendant des semaines. 24 h coûte une lecture par jour : deux
+    # requêtes et 0,3 s de parse.
+    "worldbank_pink_sheet": 86400,
     "markets": 300,
     "ipo_calendar": 3600,
     # Splits à venir (Yahoo, R57-1) : comme les IPO ; trois appels pour un mois.

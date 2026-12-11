@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T12:50:00Z",
-      "reveil_precedent": "Matières premières (D149) : une réponse ratée de la source se relit, et la raison s'affiche dans les données",
-      "reveil_prochain": "D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T14:47:00Z",
+      "reveil_precedent": "Divisions d'actions (D143-2) : la variation du jour est juste sur les cinq regroupements américains du jour",
+      "reveil_prochain": "D146 ce soir ; D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 453 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 478 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -624,7 +624,7 @@
     { "ref": "D141", "type": "dette", "titre": "Portefeuille : le pourcentage de performance quand une ligne n'est pas valorisée", "etat": "LIVRÉ", "pr": "#966", "note": "Quand le cours d'un de tes titres manque, FinTerminal ne sert plus un pourcentage de performance faux (13,33 % au lieu de 20 % sur un exemple) : il le dit inconnu, et pourquoi." },
     { "ref": "D142", "type": "dette", "titre": "Portefeuille face à l'indice : un taux faux quand une ligne n'est pas chiffrée", "etat": "LIVRÉ", "pr": "#968", "note": "Quand le cours d'un de tes titres manque, la comparaison avec l'indice dit que ton rendement est inconnu au lieu d'afficher −98,80 % par an. Tout vendu, le rendement reste affiché." },
     { "ref": "D143", "type": "dette", "titre": "Division d'actions : sur certaines places, la variation du jour est fausse toute la séance", "etat": "LIVRÉ", "pr": "#987", "note": "Quand une action vient de diviser ses titres et que la source compare encore son cours à celui d'avant, FinTerminal ne donne plus de variation fausse : ce jeudi, Spal en Inde s'affichait à −78 % pour une division par 5. La variation et la veille sont laissées vides avec la raison. Les mouvements du jour (D143-2) et la phrase à l'écran (F107) suivent." },
-    { "ref": "D143-2", "type": "dette", "titre": "Division d'actions : la même vérification dans les mouvements du jour", "etat": "PRÊT", "pr": null, "note": "Cet écran ne montre que des actions américaines, et aucune n'a eu le défaut à la mesure. On regarde d'abord sur les prochains regroupements américains ; si aucun n'est touché, la ligne se ferme sans code." },
+    { "ref": "D143-2", "type": "dette", "titre": "Division d'actions : la même vérification dans les mouvements du jour", "etat": "LIVRÉ", "pr": "#1007", "note": "Vérifié le 11/12 sur les cinq regroupements d'actions américains du jour : la variation affichée est juste sur les cinq. Rien à corriger, fermé sans code." },
     { "ref": "D144", "type": "dette", "titre": "Valorisation : des ratios faux le jour où une société divise ou regroupe ses actions", "etat": "LIVRÉ", "pr": "#989", "note": "Le jour où une société divise ou regroupe ses actions, la source change l'échelle de ses cours avant d'enregistrer la division : la valeur en bourse sortait fausse du rapport (Ready Capital à 725 M$ au lieu de 80). FinTerminal refuse maintenant ce prix et dit pourquoi, au lieu de servir un chiffre faux pendant 24 h. Ce vendredi avant l'ouverture : Blink (regroupement 1 pour 30) et quatre autres refusés, RIO, EOG, CRWD et NVO servis normalement. La phrase à l'écran suit (F108)." },
     { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "PRÊT", "pr": null, "note": "Mesure commencée le 08/12 : 13 indices d'Asie-Pacifique sur 16 comparés à la clôture d'avant-hier, aucun en Europe ni en Amérique. Nuit du 10 au 11/12 : même défaut, et la ligne de la veille absente toute la nuit ; la règle à deux témoins sur trois tient sur 566 lectures sur 568. Reste lundi 14/12 à lire avant de corriger." },
     { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "PRÊT", "pr": null, "note": "Relevé le 11/12 à 04:52 UTC : la technologie s'affichait à +0,83 % (séance du 09/12) alors que celle du 10/12, close depuis huit heures, était à −4,15 %. On mesure d'abord à partir de quand la clôture du soir est définitive, puis on la montre." },
@@ -668,6 +668,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-11 14:47", "etape": "Divisions d'actions : contrôle sur la Bourse américaine", "resultat": "Cinq actions américaines étaient regroupées ce vendredi : la variation du jour est juste sur les cinq. Rien à corriger.", "suite": "D146 ce soir (la séance du jour dans Secteurs), D145 lundi 14/12 (les indices d'Asie)." },
     { "date": "2026-12-11 13:05", "etape": "Matières premières : une courbe qui disparaît revient plus vite", "resultat": "La source refuse parfois de répondre quand on la sollicite trop. FinTerminal retente désormais au bout d'une minute et garde la raison du manque.", "suite": "Lire la raison en ligne au prochain incident ; D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12." },
     { "date": "2026-12-11 12:50", "etape": "Front : la phrase des matières premières sans courbe est en ligne", "resultat": "L'écran dit que la source ne dit pas de façon fiable quel contrat elle cote. En vérifiant, cinq cartes sur neuf étaient dans ce cas, contre une seule une demi-heure plus tôt.", "suite": "Chercher pourquoi (D149), D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12." },
     { "date": "2026-12-11 10:50", "etape": "Front : la fiche dit d'où vient le cours de la veille", "resultat": "Sous le graphique, une phrase explique la séance d'hier quand elle a été complétée ou quand elle manque. AIXTRON du 10/12 : 28,45 €, confirmé depuis par la source.", "suite": "D143-2 après l'ouverture de New York, D146 ce soir, D145 lundi 14/12. Revoir la phrase en ligne un matin avant 9 h." },

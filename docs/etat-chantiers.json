@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T04:50:00Z",
-      "reveil_precedent": "F108 : le jour d'une division d'actions, la fiche dit pourquoi la valeur en bourse manque",
-      "reveil_prochain": "D143-2 après l'ouverture de New York, D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T04:55:00Z",
+      "reveil_precedent": "File complétée : la carte des secteurs montre la séance d'avant toute la soirée (D146)",
+      "reveil_prochain": "D143-2 après l'ouverture de New York, D146 après sa clôture, D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 451 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 476 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -627,6 +627,7 @@
     { "ref": "D143-2", "type": "dette", "titre": "Division d'actions : la même vérification dans les mouvements du jour", "etat": "PRÊT", "pr": null, "note": "Cet écran ne montre que des actions américaines, et aucune n'a eu le défaut à la mesure. On regarde d'abord sur les prochains regroupements américains ; si aucun n'est touché, la ligne se ferme sans code." },
     { "ref": "D144", "type": "dette", "titre": "Valorisation : des ratios faux le jour où une société divise ou regroupe ses actions", "etat": "LIVRÉ", "pr": "#989", "note": "Le jour où une société divise ou regroupe ses actions, la source change l'échelle de ses cours avant d'enregistrer la division : la valeur en bourse sortait fausse du rapport (Ready Capital à 725 M$ au lieu de 80). FinTerminal refuse maintenant ce prix et dit pourquoi, au lieu de servir un chiffre faux pendant 24 h. Ce vendredi avant l'ouverture : Blink (regroupement 1 pour 30) et quatre autres refusés, RIO, EOG, CRWD et NVO servis normalement. La phrase à l'écran suit (F108)." },
     { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "PRÊT", "pr": null, "note": "Mesure commencée le 08/12 : 13 indices d'Asie-Pacifique sur 16 comparés à la clôture d'avant-hier, aucun en Europe ni en Amérique. Nuit du 10 au 11/12 : même défaut, et la ligne de la veille absente toute la nuit ; la règle à deux témoins sur trois tient sur 566 lectures sur 568. Reste lundi 14/12 à lire avant de corriger." },
+    { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "PRÊT", "pr": null, "note": "Relevé le 11/12 à 04:52 UTC : la technologie s'affichait à +0,83 % (séance du 09/12) alors que celle du 10/12, close depuis huit heures, était à −4,15 %. On mesure d'abord à partir de quand la clôture du soir est définitive, puis on la montre." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },

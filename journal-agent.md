@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 12:43 UTC — pilote local (Sonnet) : F110, contrat « non établi » (`front#261`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1004` fusionnée à 12:05. `#1001` (compteur, autre session) toujours en conflit, laissée.
+- **Fait** : carte et notes ne disent plus « contrat illisible ». `front#261` verte, non fusionnée ; F110 reste `PRÊT` jusqu'à sa fusion.
+- **Mesuré** (MCP 12:16) : D148 en ligne, Brent seul refusé sur neuf ; la réponse d'avant le déploiement est restée en cache environ dix minutes. `build`, `check:*`, `smoke` en code 0.
+- **Obstacle** : `depot-front/CLAUDE.md` (2 150 lignes) ne tient plus dans une lecture ; lu jusqu'à la ligne 1599 puis la section visée, pas le reste.
+- **Suite** : après fusion de `front#261`, PR back F110 `LIVRÉ` (file et état) ; D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 12:00 UTC — pilote local (Sonnet) : D148, contrat à terme mal nommé (`#1004`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. D143-2, D145, D146 hors fenêtre : file complétée par un défaut présent à l'écran. `#1001` (compteur, autre session) toujours en conflit, laissée.

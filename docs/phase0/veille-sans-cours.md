@@ -43,6 +43,24 @@ d'`AIXA.DE` porte déjà la séance du 11 et ne peut plus rien dire du 10.
   reconstruites, et le cache qui garderait la ligne trouée ;
 - ne rien inventer pour la fenêtre où la ligne est absente.
 
+## Ce que D147-1 a fait, et ce qu'il a mesuré de plus
+
+`app/services/closing_quote.py`, appelé par `YFinanceService.get_history` en
+quotidien. Trois lectures du gel faites après les critères, sans les élargir,
+pour écrire les gardes et vérifier le résultat :
+
+| lecture | résultat |
+|---|---|
+| volume de la cotation = volume de la ligne trouée | 158 lectures sur 158 |
+| ouverture, plus haut, plus bas de la cotation = ceux de la ligne cotée du même instant | 182 sur 182, chacun |
+| la règle de l'application rejouée sur tout le gel, `deja_lu` compris | 26 cas complétés, clôture juste 26 sur 26 |
+
+Le seul écart du rejeu est `MC.PA` : plus bas 386,75 servi, 386,50 écrit
+ensuite. La ligne cotée de la source portait 386,75 au même instant : c'est
+une révision de la source, que sa propre série subit aussi. Le volume devient
+une garde (une autre séance, ou une division que la série porte avant la
+cotation, le ferait différer). Rejouer : `tests/test_closing_quote.py`.
+
 ## Mesurer
 
 Les critères, fixés avant la lecture du panel, sont dans l'en-tête de

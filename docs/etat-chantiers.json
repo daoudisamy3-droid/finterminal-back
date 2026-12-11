@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T10:50:00Z",
-      "reveil_precedent": "Affichage du matin (F109) noté livré : la fiche dit d'où vient le cours de la veille",
-      "reveil_prochain": "D143-2 après l'ouverture de New York ; D146 ce soir ; D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T12:00:00Z",
+      "reveil_precedent": "Matières premières (D148) : plus de performance fausse sur le Brent quand la source se trompe de contrat",
+      "reveil_prochain": "F110 après la fusion ; D143-2 après 14:30 UTC ; D146 ce soir ; D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 171 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 452 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 477 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 478 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -629,6 +629,7 @@
     { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "PRÊT", "pr": null, "note": "Mesure commencée le 08/12 : 13 indices d'Asie-Pacifique sur 16 comparés à la clôture d'avant-hier, aucun en Europe ni en Amérique. Nuit du 10 au 11/12 : même défaut, et la ligne de la veille absente toute la nuit ; la règle à deux témoins sur trois tient sur 566 lectures sur 568. Reste lundi 14/12 à lire avant de corriger." },
     { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "PRÊT", "pr": null, "note": "Relevé le 11/12 à 04:52 UTC : la technologie s'affichait à +0,83 % (séance du 09/12) alors que celle du 10/12, close depuis huit heures, était à −4,15 %. On mesure d'abord à partir de quand la clôture du soir est définitive, puis on la montre." },
     { "ref": "D147", "type": "dette", "titre": "Graphique : le matin, la séance de la veille d'un titre européen n'a aucun cours", "etat": "LIVRÉ", "pr": "#1002", "note": "Le matin avant l'ouverture, la séance de la veille d'un titre européen sortait vide (AIXTRON le 11/12 : indicateurs arrêtés au 09/12 alors que la séance du 10 avait fini à 28,45 €). Elle est maintenant complétée par le cours de clôture, vérifié juste 26 fois sur 26 ; quand ce cours ne prouve pas la séance (Stockholm), elle reste vide avec sa raison." },
+    { "ref": "D148", "type": "dette", "titre": "Matières premières : la source se trompe de contrat et les performances mêlent deux échéances", "etat": "LIVRÉ", "pr": "#1004", "note": "Quand la source nomme un contrat et en cote un autre, la carte n'affiche plus de performance fausse : le Brent montrait −8,9 % sur cinq séances le 11/12, contre environ −7,1 % sur le contrat de février. Le cours du jour reste affiché." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
@@ -636,6 +637,7 @@
     { "ref": "F107", "type": "lot", "titre": "Front : dire pourquoi la variation du jour manque juste après une division d'actions", "etat": "LIVRÉ", "pr": "front#258", "note": "Quand une société vient de diviser ses actions et que la source compare encore à l'ancien cours, la fiche l'explique au lieu d'un trait : S.P. Apparels, divisée par 5 le 10/12, au cours de 214,05, ne laisse plus croire à une chute d'environ 78 %." },
     { "ref": "F108", "type": "lot", "titre": "Front : dire pourquoi la valeur en bourse manque le jour d'une division d'actions", "etat": "LIVRÉ", "pr": "front#259", "note": "Le jour où une société divise ou regroupe ses actions, la fiche explique pourquoi sa valeur en bourse manque : le 11/12, Blink regroupe 30 actions en 1, et le calcul naïf donnait environ 850 M$ au lieu d'environ 29 M$." },
     { "ref": "F109", "type": "lot", "titre": "Front : dire que la séance de la veille vient du cours de clôture, ou pourquoi elle est vide", "etat": "LIVRÉ", "pr": "front#260", "note": "Le matin, sous le graphique d'un titre européen, une phrase dit si la séance d'hier a été complétée par le cours de clôture ou pourquoi elle reste vide. AIXTRON, le 10/12 : 28,45 € affichés, le même prix que la source a écrit ensuite." },
+    { "ref": "F110", "type": "lot", "titre": "Front : dire pourquoi les performances d'une matière première manquent", "etat": "PRÊT", "pr": null, "note": "La phrase de l'écran dit encore « contrat illisible » ; elle doit dire que la source ne dit pas de façon fiable quel contrat elle cote." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },

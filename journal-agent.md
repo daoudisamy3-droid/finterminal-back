@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 04:43 UTC — pilote local (Sonnet) : F108, la valeur en bourse absente s'explique (`front#259`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Dernière livrée back (D144), donc F108.
+- **Fait** : phrase du motif `split_not_yet_in_price_series` dans les cinq tables Valorisation et Qualité. CI de `front#259` verte, non fusionnée.
+- **Mesuré** : fixture des vraies routes sur `BLNK` en état fautif (coté 0,1998 $, série 5,99 $) ; test 11/11 rouge avant, vert après ; production relue au MCP à 04:14 : `CYPH` refusé (D144 en ligne). `check:unit` sorti une fois en 1 sur une lecture refusée par Windows (`ligneUnJour`), relancé seul à 0.
+- **Écart** : `CLAUDE.md` du front lu en partie (lignes 1 à 943, sections ciblées), pas en entier.
+- **Reste après la fusion de `front#259`** : F108 `LIVRÉ` (`front#259`) par une PR back ; corriger sa note (« revient dans les dix minutes » : aucun délai n'est connu).
+- **Suite** : cette PR de file ; D143-2 après l'ouverture de New York ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 04:25 UTC — pilote local (Opus) : D144-1, le prix refusé le jour d'une division (`#989`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. Escalade du réveil de 03:52 reprise ; dernière livrée F107, donc une ligne back. Verrou posé à 03:52.

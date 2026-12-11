@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T06:06:00Z",
-      "reveil_precedent": "Nouveau défaut inscrit dans la file : la séance de la veille sans cours sur des titres européens (D147)",
-      "reveil_prochain": "D147 (mesure) ; D143-2 après l'ouverture de New York ; D146 ce soir ; D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T06:25:00Z",
+      "reveil_precedent": "Séance de la veille sans cours (D147) : premier relevé gelé, 32 titres sur 68 touchés, tous européens",
+      "reveil_prochain": "D147 (relecture et verdict) ; D143-2 après l'ouverture de New York ; D146 ce soir ; D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -664,6 +664,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-11 06:25", "etape": "D147 : premier relevé de la séance de la veille sans cours", "resultat": "Ce vendredi matin, 32 titres sur 68 avaient la séance du 10/12 sans cours : toutes les places européennes lues, aucune en Asie ni à New York. La règle de jugement est écrite avant la comparaison ; rien ne change encore à l'écran.", "suite": "Relire quand la source aura écrit la séance, puis compléter ou dire pourquoi elle manque." },
     { "date": "2026-12-11 06:05", "etape": "File complétée : la séance de la veille manque le matin sur des titres européens", "resultat": "Constaté sur AIXTRON, que tu détiens : le 11 au matin, le graphique et les indicateurs s'arrêtent au 09/12 alors que la séance du 10 a fini à 28,45 €. Rien ne change encore à l'écran.", "suite": "Mesurer l'étendue du défaut (D147). D143-2 après l'ouverture de New York, D146 le soir, D145 lundi 14/12." },
     { "date": "2026-12-11 05:08", "etape": "D146 : la mesure du soir est prête", "resultat": "Avant de montrer le soir la séance qui vient de finir, il faut vérifier que ses clôtures ne bougent plus. La règle de jugement est écrite et testée avant toute lecture du soir ; rien ne change à l'écran.", "suite": "Relevés après 23h à Paris, puis la correction si les chiffres tiennent. D143-2 après l'ouverture de New York, D145 lundi 14/12." },
     { "date": "2026-12-11 04:20", "etape": "D144 : la valeur en bourse le jour d'une division d'actions", "resultat": "Le jour d'une division, la source change l'échelle des cours avant d'enregistrer la division : la valeur en bourse et les ratios sortaient faux du rapport, gardés 24 h. Le prix est maintenant refusé avec sa raison, dix minutes. Rejoué sur toutes les lectures de la mesure : verdict identique, 0 fausse alerte sur 103 témoins. Sur la vraie chaîne ce vendredi avant l'ouverture : BLNK, CETX, CYPH, JDZG et MYSZ refusés, RIO, EOG, CRWD, NVO servis. PR #989.", "suite": "F108 (la phrase à l'écran) après déploiement, D143-2 après l'ouverture de New York, D145 lundi 14/12." },

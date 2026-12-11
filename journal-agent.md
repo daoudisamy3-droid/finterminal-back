@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 04:54 UTC — pilote local (Sonnet) : file complétée, D146 (`#991`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. D143-2 et D145 hors fenêtre.
+- **Fait** : D146 `PRÊT`, la carte des secteurs montre la séance d'avant de la clôture de New York à minuit là-bas. PR prête, non fusionnée.
+- **Mesuré** (04:52, MCP) : `d` 09/12, `XLK` +0,83 % contre −4,15 % sur la séance close du 10/12. 502 sur cinq appels à 04:50, juste après la fusion de `#990` (redéploiement probable), rétabli à 04:51.
+- **Vu, non repris** : `exclusions` (OHCHR, `#622`) et `presented_statements` (D114) toujours périmés.
+- **Suite** : D143-2 après 13:30 UTC ; D146 Phase 0 un soir entre 21:00 et 05:00 UTC ; D145 lundi 14/12 avant 21:00 UTC.
+
 ## 2026-12-11 04:52 UTC — pilote local (Sonnet) : F108 notée livrée (`#990`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket. `front#259` fusionnée à 04:43.

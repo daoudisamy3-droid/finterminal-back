@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-11T03:00:00Z",
-      "reveil_precedent": "D143 : la variation du jour n'est plus fausse juste après une division d'actions",
-      "reveil_prochain": "D144 dès 05:00 UTC le 11/12, F107 après le déploiement, D145 lundi 14/12",
+      "mis_a_jour": "2026-12-11T03:25:00Z",
+      "reveil_precedent": "F107 : la fiche dit pourquoi la variation du jour manque après une division d'actions",
+      "reveil_prochain": "D144 dès 05:00 UTC le 11/12, D143-2 après l'ouverture de New York, D145 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 168 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 449 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 450 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 475 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -631,7 +631,7 @@
     { "ref": "F96", "type": "lot", "titre": "Front : l'état de séance écrit en français dans la liste de suivi et la fiche synthèse", "etat": "LIVRÉ", "pr": "front#246", "note": "L'état de la bourse à côté de chaque cours s'écrit en français dans ta liste de suivi et la fiche synthèse : ce lundi matin, 6 titres sur 7 passent de « PREPRE » à « avant pré-ouverture », et Kokusai Electric de « POSTPOST » à « hors séance »." },
     { "ref": "F97", "type": "lot", "titre": "Front : dire de quelle séance sont les hausses et les baisses affichées", "etat": "LIVRÉ", "pr": "front#247", "note": "Les plus fortes hausses et baisses disent maintenant de quelle séance elles datent : ce lundi matin, TTAN à +8,08 % s'affiche sous « Séance du 04/12/2026 », la hausse de vendredi et pas celle du jour." },
     { "ref": "F106", "type": "lot", "titre": "Front : dire qu'une ligne attend son premier échange après une division d'actions", "etat": "LIVRÉ", "pr": "front#256", "note": "Quand une de tes actions divise ou regroupe ses titres, la Synthèse du portefeuille et la carte de l'accueil disent qu'elles attendent le premier échange pour la chiffrer, au lieu de « raison non précisée » : Ready Capital à Francfort, regroupée 10 pour 1 mardi avec un cours de lundi, aurait sinon montré une perte de 90 % qui n'existe pas. Aucune de tes lignes n'est dans ce cas aujourd'hui." },
-    { "ref": "F107", "type": "lot", "titre": "Front : dire pourquoi la variation du jour manque juste après une division d'actions", "etat": "PRÊT", "pr": null, "note": "Quand la variation est laissée vide parce que la source compare encore au cours d'avant la division, la fiche doit le dire en une phrase au lieu d'un tiret muet." },
+    { "ref": "F107", "type": "lot", "titre": "Front : dire pourquoi la variation du jour manque juste après une division d'actions", "etat": "LIVRÉ", "pr": "front#258", "note": "Quand une société vient de diviser ses actions et que la source compare encore à l'ancien cours, la fiche l'explique au lieu d'un trait : S.P. Apparels, divisée par 5 le 10/12, au cours de 214,05, ne laisse plus croire à une chute d'environ 78 %." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },

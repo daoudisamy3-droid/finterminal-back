@@ -931,7 +931,7 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
     # chiffre ci-dessous ne bouge — c'est ce que ce contrôle vérifie encore.
     # v5 (D142) ne change une valeur qu'avec une ligne ouverte non valorisée ;
     # ce livre est valorisé en entier, donc aucun chiffre ne bouge non plus.
-    assert payload["shape_version"] == "v5"
+    assert payload["shape_version"] == "v6"
     assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
     assert payload["valuation_date"] == "2026-08-21"
     assert payload["cash_flows"] == 21
@@ -960,7 +960,12 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
 
 FRIDAY = date(2026, 12, 4)
 THURSDAY = date(2026, 12, 3)
-QUOTE_AFTER_CLOSE = {"date": FRIDAY, "price": 64.23, "priced_at": "2026-12-04T16:35:17Z"}
+QUOTE_AFTER_CLOSE = {
+    "date": FRIDAY,
+    "price": 64.23,
+    "priced_at": "2026-12-04T16:35:17Z",
+    "source": "official_quote",
+}
 
 
 def _late_index(**kwargs: Any) -> dict[str, Any]:
@@ -1016,7 +1021,7 @@ def test_the_official_quote_after_the_bell_closes_the_session():
     chaque ligne par sa cotation officielle du 04 (`price_priced_at`).
     """
     out = _late_index(
-        exchange_had_session=True, exchange_calendar="XLON", official_close=QUOTE_AFTER_CLOSE
+        exchange_had_session=True, exchange_calendar="XLON", day_quote=QUOTE_AFTER_CLOSE
     )
     bench = out["benchmark"]
     assert bench["last_price_native"] == 64.23
@@ -1042,7 +1047,7 @@ def test_the_official_quote_never_overrides_a_written_close():
         currency="EUR",
         name="test",
         valuation_date=FRIDAY,
-        official_close=QUOTE_AFTER_CLOSE,
+        day_quote=QUOTE_AFTER_CLOSE,
         exchange_had_session=True,
     )
     assert out["benchmark"]["last_price_native"] == 64.20
@@ -1051,7 +1056,7 @@ def test_the_official_quote_never_overrides_a_written_close():
 
 def test_a_quote_of_another_day_is_ignored():
     stale = {**QUOTE_AFTER_CLOSE, "date": THURSDAY}
-    out = _late_index(exchange_had_session=True, official_close=stale)
+    out = _late_index(exchange_had_session=True, day_quote=stale)
     assert out["benchmark"]["last_price_native"] == 65.26
     assert out["session_check"]["close_behind"] is True
 
@@ -1090,7 +1095,7 @@ BEFORE_BELL = 1787322600  # 2026-08-21T14:30:00Z
 
 def test_the_service_closes_the_session_with_the_quote_after_the_bell():
     payload = _run_late(AFTER_BELL)
-    assert payload["shape_version"] == "v5"  # D142, livre valorisé : rien ne bouge
+    assert payload["shape_version"] == "v6"  # D142, livre valorisé : rien ne bouge
     assert payload["benchmark"]["last_price_native"] == 69.5
     assert payload["benchmark"]["last_price_source"] == "official_quote"
     assert payload["benchmark"]["last_price_priced_at"] == "2026-08-21T15:35:20Z"
@@ -1098,9 +1103,25 @@ def test_the_service_closes_the_session_with_the_quote_after_the_bell():
     assert payload["session_check"]["close_behind"] is False
 
 
-def test_the_service_refuses_a_quote_taken_before_the_bell():
-    """Avant la clôture PUBLIÉE de la place, la cotation n'est pas une clôture."""
+def test_the_service_takes_the_session_quote_before_the_bell():
+    """D150 : en séance, le portefeuille est au prix du moment, l'indice aussi.
+
+    Mesuré le 2026-12-11 à 15:12 UTC (`docs/phase0/benchmark-en-seance.md`) :
+    la clôture de la veille servait 7,78 € d'écart, 13,32 € au même instant.
+    La cotation n'est pas une clôture, et son nom le dit.
+    """
     payload = _run_late(BEFORE_BELL)
+    assert payload["benchmark"]["last_price_native"] == 69.5
+    assert payload["benchmark"]["last_price_date"] == "2026-08-21"
+    assert payload["benchmark"]["last_price_source"] == "session_quote"
+    assert payload["benchmark"]["last_price_priced_at"] == "2026-08-21T14:30:00Z"
+    assert payload["session_check"]["close_behind"] is False
+    assert payload["points"][-1]["value_eur"] == payload["benchmark"]["final_value_eur"]
+
+
+def test_the_service_ignores_yesterdays_quote_during_the_session():
+    """Avant le premier échange du jour, la cotation date de la veille."""
+    payload = _run_late(BEFORE_BELL - 86_400)
     assert payload["benchmark"]["last_price_source"] == "daily_series"
     assert payload["benchmark"]["last_price_date"] == "2026-08-20"
     assert payload["session_check"]["close_behind"] is True
@@ -1185,7 +1206,7 @@ def test_the_service_refuses_the_rate_when_an_open_line_is_unvalued():
     summary = run(service.get_portfolio_summary(_FakeDB(TRANSACTIONS), valuation_date=UNTIL))
     assert summary["totals"]["unpriced_lines"] >= 1
     payload = run(service.get_portfolio_benchmark(_FakeDB(TRANSACTIONS), valuation_date=UNTIL))
-    assert payload["shape_version"] == "v5"
+    assert payload["shape_version"] == "v6"
     assert payload["portfolio"]["xirr"] is None
     assert payload["portfolio"]["xirr_unavailable_reason"] == "no_valuation"
     assert payload["delta_annualized_pt"] is None

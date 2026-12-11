@@ -1,0 +1,30 @@
+{
+ "read_at": "2026-12-11T15:12:55Z",
+ "source": "champs recopiés du MCP : portfolio_benchmark v5, ticker_quote(ISDW.L), portfolio_summary v19",
+ "benchmark": {
+  "valuation_date": "2026-12-11",
+  "portfolio_final_value_eur": 305.100170226966,
+  "final_value_eur": 297.3174000316046,
+  "units": 5.1561817790975555,
+  "last_price_native": 62.22999954223633,
+  "last_price_date": "2026-12-10",
+  "last_price_source": "daily_series",
+  "delta_value_eur": 7.7827701953613655,
+  "delta_annualized_pt": 5.520206600406685,
+  "close_behind": true
+ },
+ "quote_isdw": {
+  "price": 61.07,
+  "priced_at": "2026-12-11T14:54:36+00:00",
+  "price_source": "regularMarketPrice",
+  "market_state": "REGULAR"
+ },
+ "summary_lines_priced_at": {
+  "RIO": "2026-12-11T15:12:18Z",
+  "AIXA": "2026-12-11T14:57:08Z",
+  "EOG": "2026-12-11T15:12:19Z",
+  "TMDX": "2026-12-11T15:11:30Z",
+  "AIXA.DE": "2026-12-11T14:57:08Z",
+  "TTAN": "2026-12-11T15:12:18Z"
+ }
+}

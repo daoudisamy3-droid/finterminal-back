@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 22:06 UTC — pilote local (Opus) : D146, premier soir lu (rien de commité)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte (back et front). Dernière livrée F111 (front) : ligne back, D146 dans sa fenêtre.
+- **Fait** : `measure_ligne_du_soir collecte`, deux tours (21:58 et 22:04 UTC, 22 lectures, 0 erreur). Gel à 33 lectures, sur le disque du poste, non commité (il part avec le verdict).
+- **Mesuré** : à +64 min de la cloche, les onze portent la ligne du 11/12 (`XLK` 156,07, la cotation MCP de clôture). Au MCP à 21:58, `markets_sector_performance` sert encore `d` 2026-12-10 : `XLK` −4,15 % quand la séance du 11/12 finit à +1,21 %.
+- **Suite** : séance du 11/12 non jugée tant qu'il manque une lecture à +4 h (après 01:00 UTC, avant 05:00) et la référence (après 05:00 UTC le 12/12) ; D145 lundi 14/12.
+
 ## 2026-12-11 16:15 UTC — pilote local (Sonnet) : F111 notée livrée (`#1009`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#262` fusionnée à 16:05.

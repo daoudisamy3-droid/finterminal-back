@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 16:00 UTC — pilote local (Sonnet) : F111, l'heure du cours de l'indice (`front#262`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR. `#1008` fusionnée à 15:27, F111 prise.
+- **Fait** : « pris à HH:MM UTC, séance pas encore close ». `front#262` verte, non fusionnée ; F111 reste `PRÊT` jusqu'à sa fusion.
+- **Mesuré** : D150 vérifiée au MCP (`v6`, `session_quote` de 15:28:37, écart 15,38 €). Un test des états publiés a dépassé son délai pendant le balayage, vert au second passage.
+- **Vu** : depuis le poste, la série d'`ISDW.L` porte la ligne du jour en séance, servie `daily_series` sans dire qu'elle n'est pas close. À ouvrir en dette (back) si la production fait pareil.
+- **Écart** : `depot-front/CLAUDE.md` lu jusqu'à la ligne 800 puis de 1990 à la fin, pas entre les deux.
+- **Suite** : après fusion de `front#262`, PR back F111 `LIVRÉ` (file et état) ; D146 ce soir ; D145 lundi 14/12.
+
 ## 2026-12-11 15:28 UTC — pilote local (Sonnet) : D150, indice de la veille en pleine séance (`#1008`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre : file complétée par un défaut présent à l'écran.

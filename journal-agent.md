@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 01:53 UTC — pilote local (Opus) : D145-0, nuit du 10 au 11/12 (`#986`)
+
+- **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 00:05 périmé (106 min) : réveil mort sans commit ni journal, sa collecte D145 (23:05 à 01:45) et une collecte D144 (00:05) restées dans l'arbre de travail. Verrou repris à 01:53.
+- **Mesuré** (594 lectures, 0 erreur) : défaut reproduit sur douze indices d'Asie ; la ligne quotidienne du 10/12 n'est servie à aucune place de toute la nuit.
+- **Trouvé** : c'est la référence de la sonde qui tombait (90 « fausses » pour R2). Référence corrigée après lecture (`r2_cours`, séance close) : 566 justes, 1 `null`, 1 fausse (Shanghai à l'ouverture). Non jugeant. PR `#986`, rien dans `app/`.
+- **D144** : collecte de 00:05 et huit lignes du 11/12 ajoutées au panel, poussées sur `d144-collecte-1112` (pas de PR, analyse non lancée).
+- **Suite** : D144 dès 05:00 UTC depuis `d144-collecte-1112` ; D143 à coder (R1, Opus, plus de fenêtre) ; D145 lundi 14/12 collecte avant 21:00 UTC jusqu'à 02:00.
+
 ## 2026-12-09 13:05 UTC — pilote local (Opus) : D145-0, reprise de la nuit (`#980`)
 
 - **Entrée** : pas de `PAUSE`, aucune PR ni ticket. Verrou de 23:06 UTC jamais retiré (périmé, 14 h) : le réveil de 23:06 est mort sans commit ni journal, sa collecte D145 restée dans l'arbre de travail de `d145-0c-collecte-nuit`. Verrou repris à 13:05.

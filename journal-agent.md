@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-11 16:15 UTC — pilote local (Sonnet) : F111 notée livrée (`#1009`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#262` fusionnée à 16:05.
+- **Fait** : file et état, F111 `LIVRÉ`. `#1009` verte (`etat` ; `pytest` sauté), non fusionnée.
+- **Mesuré** (MCP) : `session_quote` à 15:47:25, 61,32 $, écart +14,97 €. La ligne `daily_series` en séance vue du poste ne se retrouve pas en production : pas de dette.
+- **Suite** : D146 ce soir (`measure_ligne_du_soir collecte`, avant et après 01:00 UTC) ; D145 lundi 14/12.
+
 ## 2026-12-11 16:00 UTC — pilote local (Sonnet) : F111, l'heure du cours de l'indice (`front#262`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR. `#1008` fusionnée à 15:27, F111 prise.

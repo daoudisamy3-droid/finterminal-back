@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 17:50 UTC — pilote local (Sonnet) : D154, note du matin sans devises ni matières (`#1025`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Trouvé** en préparant l'écran de la note : ses blocs `devises` et `matieres_premieres` sortaient vides à chaque appel (lignes rangées par nom, cherchées dans un `items`).
+- **Fait** : `#1025` (D154, F118 ajoutée `PRÊT`). Vraie route : 0 et 0 ligne avant, 10 et 9 après. CI verte, non fusionnée.
+- **Local** : 8 669 tests passent ; les 2 échecs de `test_governance.py` déjà connus.
+- **Suite** : après fusion, F118 (générateur de fixture prêt dans `mesures/`) ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 16:30 UTC — pilote local (Sonnet) : `#1023` (note du matin) corrigée
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1023` ouverte (session « Parallèle »).

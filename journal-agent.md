@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 23:45 UTC — pilote local (Sonnet) : D157, la panne de Redis se voit (`#1037`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1036` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1037` (`/health` fait un `ping` borné, un `WARNING` par série d'erreurs, reconnexion au premier `/health`). CI verte, non fusionnée.
+- **Mesuré** : en local 8 743 verts, 2 rouges connus (`test_governance`). Reste : `get`/`set` sans délai borné.
+- **Vu au MCP `health`** : `exclusions` périmé (`ohchr` injoignable) ; `presented_statements` 13 j, passage attendu dimanche 13/12 à 04:00 UTC, à relire ensuite.
+- **Suite** : après déploiement, `health` → `redis_connected: true` ; R74, R76, R77 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 22:55 UTC — pilote local (Opus) : R73, la revue d'architecture (`#1036`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1035` fusionnée ; aucune ligne F `PRÊT`.

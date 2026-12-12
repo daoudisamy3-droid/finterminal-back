@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 21:10 UTC — pilote local (Sonnet) : F120, l'agenda à l'écran (`front#271`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1031` fusionnée.
+- **Fait** : `front#271` (Actualités › Agenda), CI verte, non fusionnée. F120 passe `LIVRÉ` dans une PR back APRÈS sa fusion.
+- **Mesuré** : vraie route sur le poste, 16 dates sur 90 jours ; macro et introductions muettes faute de clés (rejouées en cas dérivés). Portefeuille réel : un seul détachement à venir, EOG le 15/01.
+- **Piège** : sur le poste chargé, `check:unit` dépasse 5 s sur un test différent à chaque passage ; 1124/1124 avec `--testTimeout=30000`.
+- **Suite** : marquer F120 `LIVRÉ`, payload MCP de `agenda` à vérifier (outil pas encore exposé au client), puis R72 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 20:20 UTC — pilote local (Opus) : R71, l'agenda unifié (`#1031`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1030` fusionnée, aucune ligne F `PRÊT`.

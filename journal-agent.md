@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 16:30 UTC — pilote local (Sonnet) : `#1023` (note du matin) corrigée
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1023` ouverte (session « Parallèle »).
+- **Trouvé à la relecture** : deux blocs lisaient la watchlist en parallèle sur la même session ; « résultats à venir » sortait `panel_unavailable` avec les réglages de la production. CI verte : aucun test n'ouvrait de base.
+- **Fait** : `6a71654c` poussé sur la branche (une seule lecture, test rouge puis vert). CI verte, non fusionnée.
+- **Suite** : D145 et D146 lundi 14/12 au soir ; rien d'autre de prenable, aucune ligne ajoutée.
+
 ## 2026-12-12 11:58 UTC — pilote local (Sonnet) : F117 `LIVRÉ` (`#1022`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#268` fusionnée à 11:49.

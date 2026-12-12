@@ -91,3 +91,15 @@ seul code.
 | P18 | Historiques quotidiens mondiaux par Stooq | **Écartée** (détection de robot) | [P18.md](P18.md) |
 | P19 | Incertitude de politique économique (EPU) | **Retenue** | [P19.md](P19.md) |
 | P19 | GDELT | **Retenue, par l'API seule** | [P19.md](P19.md) |
+| Veille | FCA (Royaume-Uni), positions vendeuses agrégées | **SERVIE** — `/api/v1/short-positions/aggregated` | [décision](../short-positions-intl.md) |
+| Veille | Finanstilsynet (Danemark), positions agrégées | **SERVIE** — même route, **NVO à 0,40 %** | [décision](../short-positions-intl.md) |
+| Veille | JPX (Japon), positions nominatives | **Écartée du lot** — ratio en FRACTION, et `.xls` BIFF (`xlrd`) | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
+| Veille | SFC (Hong Kong), agrégé hebdomadaire | **Écartée du lot** — actions et HK$, aucun pourcentage | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
+| Veille | Bundesanzeiger (Allemagne), nominatif | **Écartée du lot** — nominatif, et export sous cookie de session | [mesures](../phase0/parallele-positions-vendeuses-hors-us.md) |
+| Veille | CIRO (Canada) | **Fermée** — 403 du site, non contourné | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
+
+**Les deux premières lignes « SERVIE » sont le premier passage de ce chantier
+de la mesure au code.** Le périmètre a été tranché par l'**unité**, pas par le
+pays : on ne sert que ce qui partage une nature et une convention. Les trois
+registres écartés le sont chacun pour une raison nommée, et aucune n'est une
+difficulté technique.

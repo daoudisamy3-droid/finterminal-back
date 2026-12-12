@@ -310,6 +310,30 @@ RESEARCH_SIGNALS_CARD_URL: str = (
 )
 HUGGINGFACE_RATE_LIMIT_PER_SEC: float = 2.0
 HUGGINGFACE_RATE_BURST: int = 4
+# Positions vendeuses nettes AGRÉGÉES par émetteur, hors États-Unis.
+# Deux autorités, deux budgets PROPRES — jamais `SEC_LIMITER`, `FINRA_LIMITER`,
+# `CFTC_LIMITER`, `FRED_LIMITER` ni celui d'un autre fournisseur : la règle
+# « un limiteur par fournisseur » n'a pas d'exception de commodité. Aucune des
+# deux ne publie de plafond, d'où la même prudence que `BUNDESBANK_LIMITER`.
+# Un appel par heure derrière le cache : le bridage ne coûte rien.
+#
+# Le fichier agrégé de la FCA vit sous `/publication/documents/`, PAS sous
+# `/publication/data/` (mesuré : 404). Et surtout, le fichier dont le NOM
+# promet le quotidien — `short-positions-daily-update.xlsx` — portait encore le
+# 2026-12-12 un `Last-Modified` du **11 juillet 2026** : le nom d'une URL n'est
+# pas une affirmation de fraîcheur.
+FCA_SHORT_POSITIONS_URL: str = (
+    "https://www.fca.org.uk/publication/documents/"
+    "aggregated-current-net-short-positions.csv"
+)
+FCA_RATE_LIMIT_PER_SEC: float = 2.0
+FCA_RATE_BURST: int = 4
+FINANSTILSYNET_SHORT_POSITIONS_URL: str = (
+    "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/"
+    "selskabsmeddelelser/aggregerede-korte-nettopositioner"
+)
+FINANSTILSYNET_RATE_LIMIT_PER_SEC: float = 2.0
+FINANSTILSYNET_RATE_BURST: int = 4
 
 # FINRA Query API — short interest bimensuel (Rule 4560).
 #
@@ -466,6 +490,11 @@ CACHE_TTL: dict[str, int] = {
     # republie une fois l'an (`Release Notes 2026.10`) : sept jours, et la date
     # que l'hote declare est SERVIE pour que l'age reste visible.
     "research_signals": 604800,
+    # Positions vendeuses agrégées hors US (FCA, Finanstilsynet). Le TTL se cale
+    # sur la fréquence de CHANGEMENT, pas de publication : le registre danois a
+    # bougé QUATRE fois dans la journée du 2026-12-11 (09:16, 10:24, 12:48,
+    # 18:31). Un TTL quotidien servirait la position de la veille.
+    "short_positions_intl": 3600,
     # Frais et rendements des fonds halal US réduits par classe (R52-1). Le
     # N-CSR ne change qu'à l'exercice (rapports à 177 et 359 jours le
     # 2026-11-24, `docs/phase0/etf-halal-frais.md` §4) ; un jour suffit.

@@ -37,6 +37,7 @@ from app.routes.halal import router as halal_router
 from app.routes.halal_etf_costs import router as halal_etf_costs_router
 from app.routes.islamic_funds import router as islamic_funds_router
 from app.routes.research import router as research_router
+from app.routes.short_positions import router as short_positions_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -63,6 +64,7 @@ from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
 from app.services.bundesbank import BundesbankClient
 from app.services.research_signals import ResearchSignalsClient
+from app.services.short_positions_intl import ShortPositionsIntlClient
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -121,6 +123,9 @@ async def lifespan(app: FastAPI):
     # Catalogue des signaux de la litterature (P18). Hote tiers, budget de
     # debit propre, et la licence CC BY-4.0 part dans chaque reponse.
     app.state.research_signals = ResearchSignalsClient(cache=cache)
+    # Positions vendeuses agrégées hors US : deux autorités, deux budgets
+    # propres, et un seul registre muet n'emporte pas l'autre.
+    app.state.short_positions_intl = ShortPositionsIntlClient(cache=cache)
     app.state.finra = FinraService(cache=cache)
     # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
     app.state.cftc = CftcClient(cache=cache)
@@ -259,6 +264,7 @@ async def lifespan(app: FastAPI):
     await app.state.ecb.close()
     await app.state.bundesbank.close()
     await app.state.research_signals.close()
+    await app.state.short_positions_intl.close()
     await app.state.finra.close()
     await app.state.cftc.close()
     await app.state.nyfed.close()
@@ -480,6 +486,10 @@ app.include_router(islamic_funds_router)
 # donc aucune gate de couverture : c'est de la litterature, pas de la donnee
 # de titre. Prefixe propre `/api/v1/research`.
 app.include_router(research_router)
+# Positions vendeuses déclarées hors États-Unis, clés par ISIN : aucune gate
+# de couverture US, la famille ne couvre que des titres hors US. Préfixe
+# propre `/api/v1/short-positions`.
+app.include_router(short_positions_router)
 # Même préfixe, chemin distinct (`/{symbol}/estimate-revisions`) : lecture
 # seule du snapshot d'estimations, dans son propre module comme `/halal`.
 app.include_router(estimate_revisions_router)

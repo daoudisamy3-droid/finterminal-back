@@ -117,7 +117,7 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `b3_universe` | `universe_b3_listed` | `0 2 1 * *` | les nouvelles cotations brésiliennes se comptent par unités chaque mois ; 134 appels et ~63 s ne justifient pas plus rare, et un trimestre laisserait une introduction invisible 90 jours | Railway |
 | `fund_valuation` | `fund_valuation` | `30 23 * * 1-5` | la seule donnée du dépôt qu'on ne peut PAS reconstruire : la clôture servie demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir | Railway |
 | `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
-| `fails_to_deliver` | `fails_to_deliver` | `0 5 * * 3` | deux fichiers SEC par mois, sans date garantie : une semaine de retard au plus ; rien de neuf = une page lue | Railway |
+| `fails_to_deliver` | `fails_to_deliver` | `0 5 * * 3` | deux fichiers SEC par mois, sans date garantie : une semaine de retard au plus ; rien de neuf = une page lue. Second pas, `refresh_13f --if-new` (D151) : le 13F paraît parfois après le 12 | Railway |
 | `proxy_contests` | `proxy_contests` | `0 5 * * 4` | une course dure des semaines entre le premier dépôt et l'assemblée : une semaine de retard au plus ; seul un dépôt jamais vu coûte un en-tête | Railway |
 | `foreign_reports` | `foreign_reports` | `0 5 * * 2` | un 6-K reprend un communiqué déjà publié sur la place d'origine : une semaine de retard au plus ; seul un 6-K jamais vu coûte une page d'index | Railway |
 

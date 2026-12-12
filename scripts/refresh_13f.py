@@ -11,12 +11,11 @@ SEC ni edgartools ne propose. Parcourir les dépôts un par un coûterait ~8 900
 requêtes par trimestre (~25 min à 6 req/s). Le jeu structuré donne exactement
 la même information en **une requête**, et pour tous les titres à la fois.
 
-EXÉCUTION MANUELLE UNIQUEMENT :
-
     python -m scripts.refresh_13f                 # dernier trimestre publié
     python -m scripts.refresh_13f --year 2026 --quarter 1
+    python -m scripts.refresh_13f --if-new        # rien si déjà ingéré (D151)
 
-Jamais au démarrage de l'app, jamais en cron à ce stade.
+Jamais au démarrage de l'app.
 
 Coût mesuré : ~10 s de téléchargement (2 × ~90 Mo) + ~14 s de scan CPU, pour
 33 000 CUSIP et deux trimestres. À relancer une fois par trimestre, ~70 jours
@@ -64,6 +63,7 @@ from app.services.thirteenf import (
     quarter_end,
     quarter_median_pct_change,
 )
+from scripts.scheduled_refresh import read_thirteenf_published_through
 
 logger = logging.getLogger("refresh_13f")
 
@@ -397,7 +397,10 @@ def _resolve_quarters(
 
 
 async def refresh(
-    year: int | None = None, quarter: int | None = None, today: date | None = None
+    year: int | None = None,
+    quarter: int | None = None,
+    today: date | None = None,
+    if_new: bool = False,
 ) -> int:
     """Exécute l'ingestion complète. Retourne le code de sortie du process."""
     today = today or date.today()
@@ -406,6 +409,15 @@ async def refresh(
     headers = {"User-Agent": _require_user_agent()}
     with httpx.Client(timeout=HTTP_TIMEOUT, headers=headers, follow_redirects=True) as client:
         target = _resolve_quarters(client, year, quarter, today)
+        # D151 : le passage hebdomadaire sonde l'adresse, et ne retélécharge pas
+        # 2 × 90 Mo pour un trimestre déjà en table.
+        if if_new:
+            ingested = await read_thirteenf_published_through()
+            if ingested is not None and ingested >= quarter_end(*target):
+                logger.info("Rien de neuf : %s déjà ingéré", ingested.isoformat())
+                if engine is not None:
+                    await engine.dispose()
+                return 0
         reference = previous_quarter(*target)
         logger.info(
             "Trimestre cible %d-Q%d, référence %d-Q%d",
@@ -469,6 +481,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ingestion breadth 13F SEC")
     parser.add_argument("--year", type=int, default=None)
     parser.add_argument("--quarter", type=int, choices=(1, 2, 3, 4), default=None)
+    parser.add_argument("--if-new", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     logging.basicConfig(
@@ -476,7 +489,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     try:
-        return asyncio.run(refresh(args.year, args.quarter))
+        return asyncio.run(refresh(args.year, args.quarter, if_new=args.if_new))
     except SchemaError as exc:
         logger.error("ÉCHEC schéma : %s", exc)
         return 2

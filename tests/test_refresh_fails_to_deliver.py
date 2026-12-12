@@ -216,7 +216,11 @@ def test_the_job_is_planned_aged_and_watched_the_three_or_nothing():
 
     j = JOBS["fails_to_deliver"]
     assert j.scheduled
-    assert j.steps == (("scripts.refresh_fails_to_deliver",),)
+    # D151 : ce job porte aussi la recherche hebdomadaire d'un 13F neuf. Le
+    # jeu FTD reste le SIEN (âge, santé, surveillant ci-dessous) ; le second pas
+    # vient après, donc il ne peut pas l'empêcher d'être écrit.
+    assert j.steps[0] == ("scripts.refresh_fails_to_deliver",)
+    assert j.steps[1:] == (("scripts.refresh_13f", "--if-new"),)
     assert _FRESHNESS_SOURCES[j.dataset] is FailsToDeliverFile.checked_on
     assert _SNAPSHOT_COLUMNS[j.dataset] is FailsToDeliverFile.checked_on
     cadence = max_interval_between_runs(j.cron)

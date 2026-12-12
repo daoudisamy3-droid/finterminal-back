@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 09:00 UTC — pilote local (Sonnet) : F113, cours mensuels des matières premières (`front#264`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 se jugent lundi soir, donc ligne front.
+- **Fait** : `#1016` (F112 `LIVRÉ`), `front#264` (Marchés › Matières premières). CI verte, rien fusionné.
+- **Mesuré** : 71 séries, classeur du 02/12 ; les mois sans valeur sont absents des réponses (252 sur `sawnwood_cameroon`), l'écran coupe la courbe. Rendu vérifié en navigateur sur la fixture.
+- **Suite** : après fusion de `front#264`, PR back F113 `LIVRÉ` ; puis F114 ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 06:55 UTC — pilote local (Sonnet) : F112, positions vendeuses à l'écran (`front#263`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre ; dernière livrée D151, donc une ligne front.

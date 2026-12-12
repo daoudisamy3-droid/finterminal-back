@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T09:10:00Z",
-      "reveil_precedent": "Catalogue des signaux : une explication à l'envers corrigée (D152)",
-      "reveil_prochain": "F115 (ventes à découvert en séance) ; D145 et D146 lundi 14/12",
+      "mis_a_jour": "2026-12-12T10:10:00Z",
+      "reveil_precedent": "F115 livrée ; l'échéancier de la dette ajouté à la file (R65)",
+      "reveil_prochain": "R65 (échéancier de la dette) ; D145 et D146 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 457 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 483 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 458 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 484 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -646,7 +646,8 @@
     { "ref": "F112", "type": "lot", "titre": "Positions vendeuses au Royaume-Uni et au Danemark, à l'écran", "etat": "LIVRÉ", "pr": "front#263", "note": "Recherche par société dans la page Macro, onglet Positionnement." },
     { "ref": "F113", "type": "lot", "titre": "Cours mensuels des matières premières (Banque mondiale)", "etat": "LIVRÉ", "pr": "front#264", "note": "71 matières premières mois par mois depuis 1960, dans Marchés, Matières premières." },
     { "ref": "F114", "type": "lot", "titre": "Catalogue des signaux issus de la recherche", "etat": "LIVRÉ", "pr": "front#265", "note": "Chaque signal avec sa preuve d'origine, sans avis, sur la page Outils, Signaux." },
-    { "ref": "F115", "type": "lot", "titre": "Volume vendu à découvert en séance, sur la fiche", "etat": "PRÊT", "pr": "", "note": "Actions américaines." },
+    { "ref": "F115", "type": "lot", "titre": "Volume vendu à découvert en séance, sur la fiche", "etat": "LIVRÉ", "pr": "front#266", "note": "La fiche d'une action américaine montre, jour par jour, combien d'actions ont été vendues à découvert : sur EOG le 11/12, 53 % des échanges hors bourse." },
+    { "ref": "R65", "type": "lot", "titre": "Quand la dette d'une société doit être remboursée", "etat": "PRÊT", "pr": "", "note": "Montant à rembourser année par année, lu dans les comptes déposés. Mesuré possible sur 8 sociétés américaines sur 12." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -676,6 +677,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-12 10:10 UTC", "etape": "Ventes à découvert en séance à l'écran, et la suite ajoutée à la file", "resultat": "La fiche d'une action américaine montre le volume vendu à découvert jour par jour. Prochaine étape : quand la dette d'une société doit être remboursée.", "suite": "R65 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 10:10", "etape": "Catalogue des signaux : une explication à l'envers corrigée", "resultat": "Quatorze signaux sans effet net dans leur étude d'origine étaient décrits comme impossibles à refaire. Douze ont en fait été très bien refaits.", "suite": "F115 (ventes à découvert en séance), D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 09:55", "etape": "Cours mensuels des matières premières à l'écran", "resultat": "La page Marchés, onglet Matières premières, montre le prix mois par mois de 71 matières depuis 1960.", "suite": "F114 (catalogue des signaux), D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 07:10", "etape": "Positions vendeuses de Londres et Copenhague à l'écran", "resultat": "La page Macro, onglet Positionnement, montre les sociétés vendues à découvert et permet d'en chercher une par son nom.", "suite": "F113 (matières premières par mois), puis les indices d'Asie et les secteurs lundi." },

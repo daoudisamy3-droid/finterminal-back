@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 20:20 UTC — pilote local (Opus) : R71, l'agenda unifié (`#1031`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1030` fusionnée, aucune ligne F `PRÊT`.
+- **Fait** : `#1031` (route `/api/v1/agenda`, outil `agenda`, 138 outils ; R71 `LIVRÉ`, ligne F120 `PRÊT`). Non fusionnée.
+- **Mesuré** : FRED ne date rien après le 31/12 sur 90 jours demandés ; aucun titre détenu n'est dans la liste suivie, leurs résultats sont donc lus aussi ; 180 divisions, aucune sur un titre de Daoudi ; 4,3 s à froid, 7,3 Ko (sans clé FRED ni Finnhub).
+- **À vérifier après déploiement** : le payload MCP de `agenda` (6 familles servies, EOG avec dividende et résultats).
+- **Piège** : le compteur du module data (83 → 84) a TROIS assertions en plus des cinq du total ; un grep sur l'ancien total seul les manque.
+- **Suite** : F120 (la page) après fusion et déploiement, sinon R72 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 19:50 UTC — pilote local (Sonnet) : R70, les facteurs AQR (`#1030`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#270` fusionnée.

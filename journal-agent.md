@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 19:50 UTC — pilote local (Sonnet) : R70, les facteurs AQR (`#1030`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#270` fusionnée.
+- **Fait** : `#1030` (critères poussés avant lecture, sonde rejouable, F119 `LIVRÉ`). Non fusionnée.
+- **Mesuré** : dix classeurs lisibles sans compte, depuis 1926 ; les conditions d'AQR interdisent toute copie ou publication : écartés. Payload de `#1029` vérifié au MCP (07/12 : 167,10).
+- **Suite** : R71 (agenda unifié, plusieurs modules : Opus si jugé difficile) ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 20:25 UTC — pilote local (Sonnet) : F119, le risque géopolitique à l'écran (`front#270`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1029` fusionnée.

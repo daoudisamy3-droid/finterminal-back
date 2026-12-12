@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 20:25 UTC — pilote local (Sonnet) : F119, le risque géopolitique à l'écran (`front#270`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1029` fusionnée.
+- **Fait** : `front#270` ouverte (bloc Macro › Énergie et matières). Non fusionnée ; la ligne F119 passe `LIVRÉ` dans une PR back APRÈS sa fusion.
+- **Mesuré** : au 07/12, quotidien 167,10 (faits 254,78, menaces 114,43) ; mensuel 11/2026 104,63 (historique) et 119,04.
+- **Suite** : marquer F119 `LIVRÉ`, puis la première ligne back `PRÊT` (R73) ; D145 et D146 lundi 14/12. MCP `macro_geopolitical_risk` pas encore exposé au client : payload de `#1029` à vérifier.
+
 ## 2026-12-12 19:45 UTC — pilote local (Sonnet) : R69-1, le risque géopolitique branché (`#1029`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.

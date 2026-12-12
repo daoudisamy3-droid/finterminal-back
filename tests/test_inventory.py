@@ -37,6 +37,33 @@ def test_aucune_heure_courante_dans_le_fichier():
     assert "next_run_at |" not in inventory.render()
 
 
+def _ecrire(racine, chemin, texte=""):
+    fichier = racine / chemin
+    fichier.parent.mkdir(parents=True, exist_ok=True)
+    fichier.write_text(texte, encoding="utf-8")
+
+
+def test_une_fiche_se_prouve_par_une_citation_jamais_par_le_nom(tmp_path, monkeypatch):
+    """R68. `docs/dcf.md` qui ne cite pas `dcf.py` ne le couvre pas."""
+    monkeypatch.setattr(inventory, "ROOT", tmp_path)
+    for nom in ("dcf", "cite", "vise", "mesure", "double"):
+        _ecrire(tmp_path, f"app/services/{nom}.py")
+    _ecrire(tmp_path, "app/routes/double.py")
+    _ecrire(tmp_path, "app/services/vise.py", '"""Décision : docs/autre.md."""')
+    _ecrire(tmp_path, "docs/dcf.md", "La valorisation, sans nommer de module.")
+    _ecrire(tmp_path, "docs/autre.md", "`cite.py` ; et `double.py`, mais lequel ?")
+    _ecrire(tmp_path, "docs/phase0/releve.md", "app/services/mesure.py")
+    # La file cite tout : elle n'est la fiche de personne.
+    _ecrire(tmp_path, "docs/chantiers.md", "app/services/dcf.py")
+
+    assert inventory._sans_fiche() == [
+        ("`app.routes.double`", "—"),
+        ("`app.services.dcf`", "—"),
+        ("`app.services.double`", "—"),
+        ("`app.services.mesure`", "`docs/phase0/releve.md`"),
+    ]
+
+
 def test_check_sort_en_1_quand_le_fichier_est_perime(tmp_path, monkeypatch):
     perime = tmp_path / "inventaire.md"
     perime.write_text("vieux\n", encoding="utf-8")

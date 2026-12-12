@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import re
 import sys
 from pathlib import Path
 
@@ -79,6 +80,68 @@ def _services() -> list[tuple[str]]:
     ]
 
 
+# Elles nomment des modules par dizaines sans rien décider d'eux.
+TRANSVERSES = frozenset({
+    "arborescence-sources.md", "backlog.md", "chantiers.md", "doctrine-agent.md",
+    "inventaire.md", "journal-agent.md", "lots-14-29.md", "reveil-agent.md",
+    "vue-chantiers.md",
+})
+
+
+# `services/x.py`, `app.services.x`, ou `x.py` nu (alors sans dossier devant).
+_CITATION = re.compile(
+    r"(?<![\w/])(?:(?:[\w-]+/)*?([\w-]+)/)?(\w+)\.py\b|app\.(routes|services)\.(\w+)"
+)
+
+
+def _sans_fiche() -> list[tuple[str, str]]:
+    """R68. Les services et les routes qu'aucune fiche `docs/*.md` ne couvre.
+
+    Couvrir se prouve : la fiche cite le fichier, ou le module cite la fiche.
+    Jamais le nom — `docs/comite-notation.md` ne dit rien tout seul de
+    `committee_scoring`. Un nom de fichier porté par un service ET une route ne
+    compte qu'avec son dossier. `docs/phase0/` mesure, il ne décide pas : ses
+    relevés sont rendus à part.
+    """
+    def lire(dossier: str) -> dict[str, set[tuple[str, str]]]:
+        # Une passe par document : (dossier ou "", module) pour chaque citation.
+        # Une regex par module et par fiche prenait plus de deux minutes.
+        return {
+            f"{dossier}/{p.name}": {
+                (a or c, b or d)
+                for a, b, c, d in _CITATION.findall(p.read_text(encoding="utf-8"))
+            }
+            for p in sorted((ROOT / dossier).glob("*.md"))
+        }
+
+    fiches = {k: v for k, v in lire("docs").items() if k[5:] not in TRANSVERSES}
+    releves = lire("docs/phase0")
+    modules = [
+        p for folder in ("routes", "services")
+        for p in sorted((ROOT / "app" / folder).glob("*.py"), key=lambda p: p.stem)
+        if p.stem != "__init__"
+    ]
+    noms = [p.name for p in modules]
+    rows = []
+    for path in modules:
+        folder = path.parent.name
+        formes = {(folder, path.stem)}
+        if noms.count(path.name) == 1:
+            formes.add(("", path.stem))
+        cites = set(
+            re.findall(r"docs/(?:phase0/)?[\w.-]+?\.md", path.read_text(encoding="utf-8"))
+        )
+        lies = lambda docs: sorted(
+            name for name, vus in docs.items() if name in cites or formes & vus
+        )
+        if not lies(fiches):
+            rows.append((
+                _code(f"app.{folder}.{path.stem}"),
+                ", ".join(map(_code, lies(releves))) or "—",
+            ))
+    return rows
+
+
 def _jobs() -> list[tuple[str, str, str, str]]:
     return [
         (
@@ -110,6 +173,11 @@ def render() -> str:
             _jobs(),
         ),
         ("Tables (`app/db/models.py`)", ("Table", "Classe"), _db_tables()),
+        (
+            "Modules sans fiche de décision (`docs/*.md`)",
+            ("Module", "Mesures écrites (`docs/phase0/`)"),
+            _sans_fiche(),
+        ),
     ]
     out = [
         "# Inventaire de l'existant",

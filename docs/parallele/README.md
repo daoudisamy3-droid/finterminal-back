@@ -97,6 +97,7 @@ seul code.
 | Veille | SFC (Hong Kong), agrégé hebdomadaire | **Écartée du lot** — actions et HK$, aucun pourcentage | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
 | Veille | Bundesanzeiger (Allemagne), nominatif | **Écartée du lot** — nominatif, et export sous cookie de session | [mesures](../phase0/parallele-positions-vendeuses-hors-us.md) |
 | Veille | CIRO (Canada) | **Fermée** — 403 du site, non contourné | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
+| V3 | `anthropics/financial-services` (41 799 ★) | **RETENU** — Apache-2.0, 112 skills, aucun connecteur dans `equity-research` | [fiche](veille/anthropic-financial-services.md) |
 
 **Les deux premières lignes « SERVIE » sont le premier passage de ce chantier
 de la mesure au code.** Le périmètre a été tranché par l'**unité**, pas par le

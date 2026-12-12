@@ -172,3 +172,52 @@ seuls plugins qui portent des connecteurs partenaires — et il dessine « Data
 connectors » comme un répertoire plutôt que comme les cinq manifestes. Sa page
 porte elle-même l'avertissement qu'il est généré par IA. **Il a servi de
 contre-épreuve, pas de source.**
+
+## 9. Deux trouvailles de la seconde passe
+
+### La duplication est EXPLIQUEE, pas seulement constatee
+
+`scripts/sync-agent-skills.py` dit pourquoi 112 fichiers portent 64 noms : les
+skills des `agent-plugins` sont des **copies vendorisees** de celles des
+`vertical-plugins`, et son docstring nomme la source de verite — « The vertical
+copy is the source of truth ». Le script efface puis recopie chaque dossier
+bundle depuis sa source verticale.
+
+Consequence pour nous, et elle change la cible : **ne jamais lire un skill dans
+`agent-plugins`**. C'est une copie, qui peut etre en retard d'une
+synchronisation sur l'original. Toute reprise part de `vertical-plugins`.
+
+### `scripts/orchestrate.py` porte un avertissement d'injection qui VAUT pour le pilote
+
+Le script est donne comme reference, pas comme implementation. Son interet est
+son avertissement de securite, qui decrit exactement la forme du risque d'un
+moteur autonome : une demande de passation entre agents est **rendue dans la
+sortie texte**, laquelle est en aval de lecteurs de documents non fiables. Un
+attaquant maitrisant un document traite peut y glisser un bloc de passation
+litteral qui, s'il est reemis, sera reparse comme une instruction.
+
+Ses deux parades, et elles sont bonnes : une **liste blanche dure** des cibles
+(dix slugs figes, jamais une cible lue dans le texte) et une **validation de
+schema** avant d'agir. Et sa propre preference, ecrite : faire passer une
+passation par un appel d'outil dedie ou un evenement type, « que le modele ne
+peut pas produire en citant du texte de document ».
+
+**Verifie sur le pilote local de FinTerminal le 12/12/2026 : la surface
+n'existe pas.** Ses scripts propres (`attendre_ci.py`, `attente_ci_247.py`,
+`maj_etat.py`, `verrou.py`, `compteurs.py`) ne parsent que la sortie JSON de
+`gh`, c'est-a-dire d'un outil local, et sa file de travail est faite des
+fichiers du depot. Aucun `eval`, aucun `exec`, aucune extraction d'action depuis
+un document externe. Releve par motif sur `json.loads`, les expressions
+regulieres sur accolade, `eval` et `exec`.
+
+C'est un resultat **negatif, et il est tout l'interet de la verification** : la
+regle est a garder le jour ou le pilote lira une consigne ailleurs que dans ses
+propres fichiers — une cible d'action ne se lit jamais dans un texte recu.
+
+## 10. Note de methode : mon propre releve de fins de ligne s'est trompe
+
+`grep -c $'\r'` sur cette fiche a rendu **174**, soit une ligne sur une : le
+motif s'est reduit a une chaine vide et a matche tout. Python a tranche en une
+ligne — **0 CRLF, 174 LF**. C'est exactement ce que le `CLAUDE.md` du depot
+impose depuis le 11/12 : compter les octets en Python est le seul controle
+fiable, et `cat -A` comme `grep` ne suffisent pas a trancher.

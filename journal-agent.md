@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 22:55 UTC — pilote local (Opus) : R73, la revue d'architecture (`#1036`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1035` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1036` (`docs/architecture.md`, `scripts/measure_architecture.py`, trois frontières gardées par un test ; lignes D157, R76, R77). Rien dans `app/`. Non fusionnée ; verdict de CI : voir la PR.
+- **Mesuré** : 0 service sur 180 n'importe une route ni `fastapi`, 0 cycle au chargement ; sept entrées de routage sans lecteur ; 14 familles sur 14 commencent par Yahoo hors US ; une panne de Redis en service serait invisible (lu dans le code).
+- **Vérifié au MCP** : D155 (`BRK-B` servi, `BCPC` 49 112) et D156 (`EOG` `sessions=5` rend 5).
+- **Attention** : `presented_statements` a 13 jours pour un seuil de 10 ; passage dimanche 13/12 à 04:00 UTC, aucune fusion dans la fenêtre.
+- **Suite** : D157, puis R74, R76, R77 ; D145 et D146 lundi 14/12 au soir (collecte de D145 à lancer avant 21:00 UTC).
+
 ## 2026-12-12 22:46 UTC — pilote local (Sonnet) : `#1034` fermée en doublon, R73 passée à Opus
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1035` fusionnée à 22:43 ; aucune ligne F `PRÊT`.

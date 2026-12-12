@@ -1422,7 +1422,7 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         )
 
     cache = getattr(request.app.state, "cache", None)
-    cache_connected = bool(getattr(cache, "enabled", False))
+    cache_connected = cache is not None and await cache.ping()
     pg_connected = await _postgres_connected()
 
     sources: dict[str, Any] = {

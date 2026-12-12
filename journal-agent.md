@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 11:58 UTC — pilote local (Sonnet) : F117 `LIVRÉ` (`#1022`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#268` fusionnée à 11:49.
+- **Fait** : `#1022` (F117 `LIVRÉ` dans la file et l'état). CI verte, non fusionnée.
+- **Vu au MCP** : les neuf matières servent leur contrat (D149) ; portefeuille et watchlist relus, les trous vus (pairs de TTAN, dette de TMDX) sont déjà D31 et D35, bloqués sur mesure.
+- **Suite** : rien à prendre avant lundi 14/12 (D145 et D146, lectures du soir) ; aucune ligne ajoutée.
+
 ## 2026-12-12 11:50 UTC — pilote local (Sonnet) : F117, dette éteinte expliquée à l'écran (`front#268`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

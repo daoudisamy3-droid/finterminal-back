@@ -139,6 +139,17 @@ titres US du panel, du portefeuille, de la watchlist et de leurs premiers pairs)
   (`first_year_not_filed`). ARDX, TTAN, OXY et KEX relus au texte : fidèles.
   **Limite nommée :** un décalage qui garderait une première année passerait.
 
+## 4 ter. Échéancier éteint (R66, 12/12/2026)
+
+Critère écrit dans la sonde avant la lecture : ne retirer qu'un échéancier d'un
+exercice **passé** quand le dernier bilan publie **0** de dette à long terme et
+aucune part courante positive. Sur les 21 titres, trois échéanciers servis sont
+en retard : **TTAN** (31/01/2025, bilan du 31/01/2026 à 0 $ : retiré,
+`long_term_debt_zero_at_latest_close`), **OXY** (21,4 Md$ au bilan) et **ARDX**
+(203 M$), tous deux conservés. Aucun échéancier à jour n'est touché.
+**Limite nommée :** une dette éteinte mais absente des comptes (aucune balise)
+laisse l'échéancier servi, un `null` n'étant pas un zéro.
+
 ## 5. Ce que ça permet, et ce que ça n'autorise pas
 
 Servable sans aucune source neuve : l'échéancier est dans les companyfacts que

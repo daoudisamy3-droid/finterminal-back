@@ -4,6 +4,8 @@ Regle et mesures : `docs/phase0/parallele-echeancier-dette.md`.
 """
 from __future__ import annotations
 
+import pytest
+
 from app.services import xbrl_facts, yf_fundamentals
 
 PREFIX = "LongTermDebtMaturitiesRepaymentsOfPrincipal"
@@ -139,6 +141,48 @@ def test_a_schedule_whose_five_years_have_passed_is_not_served():
     assert block["reason"] == "schedule_elapsed"
     assert block["fiscal_period_end"] is None
     assert block["last_schedule_end"] == "2012-12-31"
+
+
+def _stale_with_balance(balance):
+    """Echeancier de 2024, comptes clos 2025 portant `balance` (tag -> montant)."""
+    facts = _facts({"InNextTwelveMonths": [_instant("2024-12-31", 6.0)]})
+    facts["facts"]["us-gaap"].update(
+        {tag: {"units": {"USD": [_instant("2025-12-31", val)]}} for tag, val in balance.items()}
+    )
+    return facts
+
+
+def test_a_past_schedule_is_not_served_once_the_latest_balance_carries_no_debt():
+    """R66, TTAN : 0 $ au 31/01/2026, 105 M$ « a rembourser » au 31/01/2025."""
+    block = _block(_stale_with_balance({"LongTermDebt": 0}))
+
+    assert block["tranches"] == dict.fromkeys(KEYS)
+    assert block["reason"] == "long_term_debt_zero_at_latest_close"
+    assert block["fiscal_period_end"] is None
+    assert block["last_schedule_end"] == "2024-12-31"
+    assert block["latest_fiscal_year_end"] == "2025-12-31"
+
+
+@pytest.mark.parametrize("balance", [
+    {},  # dette absente des comptes : pas un zero
+    {"LongTermDebtNoncurrent": 50.0},
+    {"LongTermDebtNoncurrent": 0, "LongTermDebtCurrent": 10.0},  # tout est devenu exigible
+    {"LongTermDebtNoncurrent": 0, "DebtCurrent": 10.0},
+])
+def test_a_past_schedule_stays_when_debt_is_not_a_published_zero(balance):
+    block = _block(_stale_with_balance(balance))
+
+    assert block["reason"] is None
+    assert block["tranches"]["next_12_months"] == 6.0
+
+
+def test_a_current_schedule_is_served_as_filed_even_with_no_long_term_debt():
+    facts = _stale_with_balance({"LongTermDebtNoncurrent": 0})
+    facts["facts"]["us-gaap"][PREFIX + "InNextTwelveMonths"] = {
+        "units": {"USD": [_instant("2025-12-31", 6.0)]}
+    }
+
+    assert _block(facts)["reason"] is None
 
 
 def test_no_tag_is_a_named_null():

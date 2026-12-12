@@ -1210,11 +1210,25 @@ def debt_maturity_block(reason: str | None, **served: Any) -> dict[str, Any]:
     }
 
 
+def _no_debt_left(concepts: dict[str, Any], end: str) -> bool:
+    """R66 : 0 PUBLIÉ de dette à long terme à `end`, et aucune part courante.
+
+    TTAN, 31/01/2026 : 0 $, quand l'échéancier du 31/01/2025 porte encore
+    105 M$ en 3e année. Une dette absente des comptes n'est pas un zéro.
+    """
+    at = {
+        name: next((p["value"] for p in concepts[name]["series"] if p["end"] == end), None)
+        for name in ("long_term_debt", "long_term_debt_current", "debt_current")
+    }
+    return at.pop("long_term_debt") == 0 and not any(at.values())
+
+
 def debt_maturities(
     facts: dict[str, Any] | None,
     taxonomy: str | None,
     currency: str | None,
     closings: frozenset[str],
+    concepts: dict[str, Any],
 ) -> dict[str, Any]:
     """Les six tranches d'UN SEUL exercice, le plus récent qui en porte une.
 
@@ -1259,6 +1273,12 @@ def debt_maturities(
     if MATURITY_TRANCHES[0] not in rows:
         return debt_maturity_block(
             "first_year_not_filed", latest_fiscal_year_end=latest, last_schedule_end=end
+        )
+    if latest and end < latest and _no_debt_left(concepts, latest):
+        return debt_maturity_block(
+            "long_term_debt_zero_at_latest_close",
+            latest_fiscal_year_end=latest,
+            last_schedule_end=end,
         )
     newest = max(rows.values(), key=lambda row: str(row.get("filed") or ""))
     return debt_maturity_block(
@@ -1320,7 +1340,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
         "taxonomies_used": [t for t in SUPPORTED_TAXONOMIES if t in used],
         "currency": currency,
         "concepts": concepts,
-        "debt_maturities": debt_maturities(facts, taxonomy, currency, closings),
+        "debt_maturities": debt_maturities(facts, taxonomy, currency, closings, concepts),
         "coverage": {
             "concepts_requested": len(CONCEPTS),
             "concepts_with_data": len(CONCEPTS) - len(missing),

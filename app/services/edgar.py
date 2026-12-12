@@ -524,7 +524,11 @@ class EDGARService:
     #
     # v12 (R65) : bloc `debt_maturities`, l'échéancier de la dette d'un seul
     # exercice. Sans bump, le payload sans le bloc restait servi 7 jours.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v12"
+    #
+    # v13 (R66) : un échéancier d'un exercice passé n'est plus servi quand le
+    # dernier bilan porte 0 de dette à long terme. Sans bump, TTAN le gardait
+    # 7 jours.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v13"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

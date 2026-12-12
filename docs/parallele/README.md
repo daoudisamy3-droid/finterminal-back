@@ -98,6 +98,8 @@ seul code.
 | Veille | Bundesanzeiger (Allemagne), nominatif | **Écartée du lot** — nominatif, et export sous cookie de session | [mesures](../phase0/parallele-positions-vendeuses-hors-us.md) |
 | Veille | CIRO (Canada) | **Fermée** — 403 du site, non contourné | [mesures](../phase0/parallele-positions-vendeuses-asie.md) |
 | V3 | `anthropics/financial-services` (41 799 ★) | **RETENU** — Apache-2.0, 112 skills, aucun connecteur dans `equity-research` | [fiche](veille/anthropic-financial-services.md) |
+| V3 | `morning-note` (gabarit du dépôt V3) | **SERVI** — `/api/v1/morning-note`, l'injonction d'opiner retirée | [décision](../note-du-matin.md) |
+| Veille | Échéancier de la dette (XBRL SEC) | **SERVABLE sans source neuve** — 8 titres sur 12, 12 balises mesurées | [mesures](../phase0/parallele-echeancier-dette.md) |
 
 **Les deux premières lignes « SERVIE » sont le premier passage de ce chantier
 de la mesure au code.** Le périmètre a été tranché par l'**unité**, pas par le

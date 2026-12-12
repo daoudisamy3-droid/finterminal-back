@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T22:10:00Z",
-      "reveil_precedent": "D156 : la durée demandée par l'assistant est respectée",
-      "reveil_prochain": "R73, la revue d'architecture ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-12T23:10:00Z",
+      "reveil_precedent": "R73 : le plan du terminal est écrit, avec ses points faibles",
+      "reveil_prochain": "D157 : voir une panne du cache ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 471 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 500 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 472 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 502 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -653,6 +653,7 @@
     { "ref": "D154", "type": "dette", "titre": "Note du matin : devises et matières premières toujours vides", "etat": "LIVRÉ", "pr": "#1025", "note": "La note annonçait les devises et les matières premières indisponibles alors qu'elles étaient bien lues. Corrigé." },
     { "ref": "D155", "type": "dette", "titre": "Ventes à découvert du jour : Berkshire B refusé à tort", "etat": "LIVRÉ", "pr": "#1034", "note": "Berkshire B s'affiche ; un mélange entre deux titres aux noms presque identiques est corrigé." },
     { "ref": "D156", "type": "dette", "titre": "Ventes à découvert du jour : la durée demandée par l'assistant est ignorée", "etat": "LIVRÉ", "pr": "#1035", "note": "La durée demandée est respectée ; aucun autre outil de l'assistant n'avait ce défaut." },
+    { "ref": "D157", "type": "dette", "titre": "Mémoire rapide : une panne en cours de route ne serait signalée nulle part", "etat": "PRÊT", "pr": null, "note": "Les chiffres resteraient justes, mais les pages deviendraient lentes sans explication. Jamais observé." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
@@ -694,9 +695,12 @@
     { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "LIVRÉ", "pr": "#1031", "note": "Six calendriers en une liste ; les titres détenus ont leurs résultats." },
     { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "LIVRÉ", "pr": "#1033", "note": "Notre calcul gratuit retombe sur l'indice vendu, à 0,04 point près. Pas encore branché : il manque des cours sur les séances anciennes." },
     { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "PRÊT", "pr": null, "note": "Dix séances à partir du 14/12, à lire après le 28/12." },
-    { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite (après R67)", "etat": "PRÊT", "pr": null, "note": "Ce que le terminal est devenu et ce qui s'est accumulé." }
+    { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite", "etat": "LIVRÉ", "pr": "#1036", "note": "Le plan du terminal, ce qui est solide et ce qui est fragile. Premier point faible : hors États-Unis, tout part d'une seule source, Yahoo." },
+    { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "PRÊT", "pr": null, "note": "Aucun chiffre affiché ne change." },
+    { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
   ],
   "journal": [
+    { "date": "2026-12-12 23:10 UTC", "etape": "Écrire le plan du terminal et ce qui s'est accumulé", "resultat": "Fait. La structure est saine ; trois corrections entrent dans la file. Rien de visible à l'écran.", "suite": "D157 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 22:10 UTC", "etape": "Ventes à découvert du jour : la durée demandée par l'assistant était ignorée", "resultat": "Corrigé, et vérifié sur tous les autres outils de l'assistant : aucun autre cas.", "suite": "R73 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 21:45 UTC", "etape": "Ventes à découvert du jour : Berkshire B refusé à tort", "resultat": "Corrigé. En mesurant, un second défaut : les chiffres de BCPC incluaient ceux d'un autre titre. Corrigé aussi.", "suite": "D156 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 22:15 UTC", "etape": "Vérifier si l'indice DIX, payant, se recalcule gratuitement", "resultat": "Oui, à 0,04 point près sur 250 séances. Pas branché : des cours manquent sur les séances anciennes. Rien de visible à l'écran.", "suite": "D155 ; D145 et D146 lundi 14/12." },

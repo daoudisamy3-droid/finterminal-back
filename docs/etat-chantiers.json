@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T18:55:00Z",
-      "reveil_precedent": "R68 : la liste des briques sans fiche de décision",
-      "reveil_prochain": "Alternance : première ligne F PRÊT, sinon R69 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-12T18:15:00Z",
+      "reveil_precedent": "R69 : la source de l'indice de risque géopolitique est mesurée",
+      "reveil_prochain": "Alternance : première ligne F PRÊT, sinon R69-1 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 464 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 496 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 465 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 497 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -684,13 +684,15 @@
     { "ref": "R68", "type": "lot", "titre": "Quelles familles de données n'ont aucune fiche de décision", "etat": "LIVRÉ", "pr": "#1027", "note": "Sur 202 briques du terminal, 103 n'ont pas de fiche qui explique les choix faits, dont 10 sans aucune trace écrite." },
     { "ref": "R74", "type": "lot", "titre": "Écrire ce qui manque pour les 10 briques sans aucune trace", "etat": "PRÊT", "pr": null, "note": "Issu de la mesure précédente." },
     { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées (après R74)", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures." },
-    { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "PRÊT", "pr": null, "note": "Indice publié gratuitement, à vérifier avant reprise." },
+    { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "LIVRÉ", "pr": "#1028", "note": "Le site des auteurs publie l'indice sous licence libre, chaque jour depuis 1985." },
+    { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "PRÊT", "pr": null, "note": "Indice quotidien et mensuel, auteurs cités, sans seuil ni verdict." },
     { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "PRÊT", "pr": null, "note": "Séries longues, conditions d'usage à lire d'abord." },
     { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "PRÊT", "pr": null, "note": "Résultats, dividendes, introductions, banque centrale au même endroit." },
     { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "PRÊT", "pr": null, "note": "Vendu environ 720 $ par mois, recalculable depuis des fichiers gratuits." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite (après R67)", "etat": "PRÊT", "pr": null, "note": "Ce que le terminal est devenu et ce qui s'est accumulé." }
   ],
   "journal": [
+    { "date": "2026-12-12 18:15 UTC", "etape": "Vérifier qu'on peut lire et reprendre l'indice de risque géopolitique", "resultat": "Oui : gratuit, sous licence libre, chaque jour depuis 1985. Rien de visible à l'écran.", "suite": "R69-1 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 18:55 UTC", "etape": "Repérer les parties de FinTerminal dont les choix ne sont expliqués nulle part", "resultat": "103 parties sur 202 sans fiche, dont 10 sans aucune trace écrite. Rien de visible à l'écran.", "suite": "R69 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 18:45 UTC", "etape": "Faire la liste de tout ce que FinTerminal contient", "resultat": "La liste est produite par la machine à partir du code. Rien de visible à l'écran.", "suite": "R68 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 15:59 UTC", "etape": "Corriger deux rubriques toujours vides de la note du matin", "resultat": "Les devises et les matières premières sont de nouveau dans la note.", "suite": "F118 : la note à l'écran ; D145 et D146 lundi 14/12." },

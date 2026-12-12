@@ -3,17 +3,20 @@
 Mesures : `docs/phase0/note-du-matin.md`. Décision : `docs/note-du-matin.md`.
 
 Toute la doctrine du lot vit dans `app/services/morning_note.py`, qui est pur :
-ces tests tournent hors ligne et ne touchent ni réseau ni base.
+ces tests tournent hors ligne et sans réseau ; un seul ouvre une base, locale.
 """
 
 from __future__ import annotations
 
 import asyncio
 import json
+from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.db.database import Base
 from app.routes import morning as route_morning
 from app.services import morning_note as mn
 
@@ -191,6 +194,37 @@ def test_un_panneau_qui_refuse_garde_son_statut_http_dans_letiquette():
 
     bloc = asyncio.run(route_morning._isole("marches_secteurs", refuse()))
     assert bloc["unavailable_reason"] == "panel_http_503"
+
+
+def test_les_deux_blocs_qui_lisent_la_watchlist_vivent_ensemble(tmp_path):
+    """Une `AsyncSession` ne sert qu'une requête à la fois.
+
+    Les blocs partent en parallèle : deux lectures de la watchlist sur la même
+    session font lever la seconde, et le bloc sort « illisible » à chaque appel.
+    """
+
+    async def scenario():
+        # `pool_pre_ping` comme en production : la sortie d'une connexion du
+        # pool rend alors la main, et c'est là que la seconde requête arrive.
+        engine = create_async_engine(
+            f"sqlite+aiosqlite:///{tmp_path / 'note.db'}", pool_pre_ping=True
+        )
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        sessions = async_sessionmaker(engine, expire_on_commit=False)
+        etat = SimpleNamespace(fmp=None, edgar=None, yfinance=None, finnhub=None)
+        request = SimpleNamespace(app=SimpleNamespace(state=etat))
+        try:
+            async with sessions() as db:
+                return await route_morning.morning_note_route(
+                    request, blocks="notes_analystes,resultats_a_venir", db=db
+                )
+        finally:
+            await engine.dispose()
+
+    note = asyncio.run(scenario())
+    raisons = {b["id"]: b.get("unavailable_reason") for b in note["blocks"]}
+    assert raisons == {"notes_analystes": "no_covered_symbol", "resultats_a_venir": None}
 
 
 def test_la_seance_du_change_est_lue_dans_le_panneau_jamais_remplacee():

@@ -30,7 +30,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Awaitable, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -162,10 +162,32 @@ async def _bloc_devises(request: Request) -> dict[str, Any]:
     return _bloc_instantane("devises", await forex(request))
 
 
-async def _bloc_resultats(request: Request, db: AsyncSession) -> dict[str, Any]:
+def _calendrier_partage(
+    request: Request, db: AsyncSession
+) -> Callable[[], Awaitable[dict[str, Any]]]:
+    """Le calendrier de la watchlist, lu UNE fois pour les deux blocs qui l'usent.
+
+    Une `AsyncSession` ne sert qu'une requête à la fois : deux lectures lancées
+    par `gather` font lever la seconde (« concurrent operations are not
+    permitted »), et « résultats à venir » sortait illisible à chaque appel.
+    """
     from app.routes.watchlist import watchlist_calendar
 
-    rep = await watchlist_calendar(request, db)
+    tache: asyncio.Future[dict[str, Any]] | None = None
+
+    def lire() -> Awaitable[dict[str, Any]]:
+        nonlocal tache
+        if tache is None:
+            tache = asyncio.ensure_future(watchlist_calendar(request, db))
+        return tache
+
+    return lire
+
+
+async def _bloc_resultats(
+    calendrier: Callable[[], Awaitable[dict[str, Any]]],
+) -> dict[str, Any]:
+    rep = await calendrier()
     items = list(rep.get("items") or [])
     return {
         "id": "resultats_a_venir",
@@ -205,7 +227,9 @@ async def _bloc_agenda(request: Request) -> dict[str, Any]:
     }
 
 
-async def _bloc_notes(request: Request, db: AsyncSession) -> dict[str, Any]:
+async def _bloc_notes(
+    request: Request, calendrier: Callable[[], Awaitable[dict[str, Any]]]
+) -> dict[str, Any]:
     """Les notes de courtier, et le piège de la couverture.
 
     `/analyst-actions` ne couvre QUE les cotations américaines, ADR compris :
@@ -217,11 +241,10 @@ async def _bloc_notes(request: Request, db: AsyncSession) -> dict[str, Any]:
     dans `calendar_route_sources`.
     """
     from app.routes.ticker import get_analyst_actions, get_services
-    from app.routes.watchlist import watchlist_calendar
 
     suivis = [
         str(i.get("symbol"))
-        for i in (await watchlist_calendar(request, db)).get("items") or []
+        for i in (await calendrier()).get("items") or []
         if i.get("symbol")
     ]
     couverts = [s for s in suivis if is_us_ticker(s)][:ACTIONS_MAX_SYMBOLS]
@@ -324,13 +347,14 @@ async def morning_note_route(
     Toujours 200, sauf un `blocks` inconnu qui sort en 422 avant tout appel.
     """
     demandes = _demandes(blocks)
+    calendrier = _calendrier_partage(request, db)
 
     fabriques: dict[str, Any] = {
         "marches_secteurs": lambda: _bloc_secteurs(request),
         "matieres_premieres": lambda: _bloc_matieres(request),
         "devises": lambda: _bloc_devises(request),
-        "notes_analystes": lambda: _bloc_notes(request, db),
-        "resultats_a_venir": lambda: _bloc_resultats(request, db),
+        "notes_analystes": lambda: _bloc_notes(request, calendrier),
+        "resultats_a_venir": lambda: _bloc_resultats(calendrier),
         "agenda_macro": lambda: _bloc_agenda(request),
     }
     blocs = await asyncio.gather(

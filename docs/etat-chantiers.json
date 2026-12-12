@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T02:40:00Z",
-      "reveil_precedent": "Détention : la liste des institutions est cherchée chaque semaine (D151)",
-      "reveil_prochain": "D146 après 05:00 UTC le 12/12 ; D145 lundi 14/12",
+      "mis_a_jour": "2026-12-12T07:20:00Z",
+      "reveil_precedent": "Positions vendeuses au Royaume-Uni et au Danemark, à l'écran (F112)",
+      "reveil_prochain": "F113 (cours mensuels des matières premières) ; D145 et D146 lundi 14/12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 454 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 455 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 483 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -642,7 +642,7 @@
     { "ref": "D150", "type": "dette", "titre": "Comparaison à l'indice : en journée, ton portefeuille était comparé à l'indice de la veille", "etat": "LIVRÉ", "pr": "#1008", "note": "La comparaison prend maintenant le cours de l'indice au même moment que tes actions. Vendredi 11/12 à 16h12, ton avance était de 13,32 € et non de 7,78 €." },
     { "ref": "D151", "type": "dette", "titre": "Détention : la liste des institutions publiée après le 12 attendait trois mois", "etat": "LIVRÉ", "pr": "#1012", "note": "La liste officielle est publiée par trimestre, parfois quelques jours après le passage prévu. FinTerminal la cherche maintenant chaque mercredi." },
     { "ref": "F111", "type": "lot", "titre": "Front : dire que le cours de l'indice est celui de la séance en cours", "etat": "LIVRÉ", "pr": "front#262", "note": "Sous la comparaison à l'indice, l'heure du cours utilisé quand la Bourse de Londres est encore ouverte." },
-    { "ref": "F112", "type": "lot", "titre": "Positions vendeuses au Royaume-Uni et au Danemark, à l'écran", "etat": "PRÊT", "pr": "", "note": "Recherche par société dans la page Macro, onglet Positionnement." },
+    { "ref": "F112", "type": "lot", "titre": "Positions vendeuses au Royaume-Uni et au Danemark, à l'écran", "etat": "LIVRÉ", "pr": "front#263", "note": "Recherche par société dans la page Macro, onglet Positionnement." },
     { "ref": "F113", "type": "lot", "titre": "Cours mensuels des matières premières (Banque mondiale)", "etat": "PRÊT", "pr": "", "note": "Données servies, aucun écran pour l'instant." },
     { "ref": "F114", "type": "lot", "titre": "Catalogue des signaux issus de la recherche", "etat": "PRÊT", "pr": "", "note": "Chaque signal avec sa preuve d'origine, sans avis." },
     { "ref": "F115", "type": "lot", "titre": "Volume vendu à découvert en séance, sur la fiche", "etat": "PRÊT", "pr": "", "note": "Actions américaines." },
@@ -675,6 +675,7 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
   ],
   "journal": [
+    { "date": "2026-12-12 07:10", "etape": "Positions vendeuses de Londres et Copenhague à l'écran", "resultat": "La page Macro, onglet Positionnement, montre les sociétés vendues à découvert et permet d'en chercher une par son nom.", "suite": "F113 (matières premières par mois), puis les indices d'Asie et les secteurs lundi." },
     { "date": "2026-12-12 02:40", "etape": "Détention : ne plus rater la liste des institutions", "resultat": "La liste de fin septembre n'était pas publiée au passage du 12/12, et le suivant était en mars. Elle sera cherchée chaque mercredi.", "suite": "D146 (séance du jour dans Secteurs), D145 lundi 14/12 (indices d'Asie)." },
     { "date": "2026-12-11 16:15", "etape": "Comparaison à l'indice : l'heure du cours à l'écran", "resultat": "Quand la Bourse de Londres est encore ouverte, la page Portefeuille dit à quelle heure le cours de l'indice a été pris.", "suite": "D146 ce soir (la séance du jour dans Secteurs), D145 lundi 14/12 (les indices d'Asie)." },
     { "date": "2026-12-11 15:20", "etape": "Comparaison à l'indice : les deux côtés au même moment", "resultat": "En journée, ton portefeuille au cours du moment était comparé à l'indice de la veille : 7,78 € d'avance affichés au lieu de 13,32 €. Corrigé.", "suite": "F111 (l'heure à l'écran), D146 ce soir, D145 lundi 14/12." },

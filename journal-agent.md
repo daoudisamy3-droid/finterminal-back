@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 22:35 UTC — pilote local (Opus) : R72, l'indice DIX recalculé (`#1033`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1032` fusionnée.
+- **Fait** : `#1033` (critères poussés avant lecture, sonde rejouable, lignes R72-1, D155, D156). Non fusionnée. Rien dans `app/`.
+- **Mesuré** : 0,04 point d'écart médian avec l'indice publié sur 250 séances ; C2 tombe (98 séances sous 98 % de titres, cours retirés par Yahoo après radiation).
+- **Trouvé au MCP** : Berkshire B refusé à tort (`BRK/B` chez FINRA) ; `ticker_short_volume` ignore `sessions`.
+- **Suite** : première ligne F `PRÊT` s'il y en a une, sinon D155 puis D156 ; D145 et D146 lundi 14/12 au soir ; R72-1 à partir du 29/12.
 
 ## 2026-12-12 21:20 UTC — pilote local (Sonnet) : F120 inscrit `LIVRÉ` (`#1032`)
 

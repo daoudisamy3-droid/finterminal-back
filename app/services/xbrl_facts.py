@@ -1169,6 +1169,113 @@ def _check_share_scale(
     }
 
 
+# ---------------------------------------------------------------------------
+# Échéancier de la dette (R65) — `docs/phase0/parallele-echeancier-dette.md`
+# ---------------------------------------------------------------------------
+
+_MATURITY_PREFIX = "LongTermDebtMaturitiesRepaymentsOfPrincipal"
+MATURITY_TRANCHES = ("next_12_months", "year_2", "year_3", "year_4", "year_5", "after_year_5")
+
+# Deux familles que rien ne mélange : sur JPM la même année 3 vaut 34,3 Md$ au
+# fixe (exercice 2022) et 105,4 Md$ au roulant (exercice 2025). Noms relevés
+# dans les companyfacts (`scripts/measure_echeancier_dette.py`), dans l'ordre de
+# `MATURITY_TRANCHES`. La famille fixe d'abord : elle gagne à date égale.
+_MATURITY_FAMILIES = {
+    "fixed": ("InNextTwelveMonths", "InYearTwo", "InYearThree", "InYearFour",
+              "InYearFive", "AfterYearFive"),
+    "rolling": ("InNextRollingTwelveMonths", "InRollingYearTwo", "InRollingYearThree",
+                "InRollingYearFour", "InRollingYearFive", "InRollingAfterYearFive"),
+}
+
+# À cinq ans les cinq tranches annuelles sont toutes échues : le panel porte des
+# échéanciers abandonnés en 2011 (RGLD), 2012 (AXGN), 2015 (ADI) et 2019 (COLL),
+# contre 2023 pour le plus ancien des autres (ARDX).
+_MATURITY_ELAPSED_YEARS = 5
+
+
+def debt_maturity_block(reason: str | None, **served: Any) -> dict[str, Any]:
+    """La forme du bloc, servie entière même vide : un `null` porte sa raison."""
+    return {
+        "fiscal_period_end": None,
+        "latest_fiscal_year_end": None,
+        "last_schedule_end": None,
+        "family": None,
+        "taxonomy": None,
+        "unit": None,
+        "tranches": dict.fromkeys(MATURITY_TRANCHES),
+        "form": None,
+        "filed": None,
+        "reason": reason,
+        **served,
+    }
+
+
+def debt_maturities(
+    facts: dict[str, Any] | None,
+    taxonomy: str | None,
+    currency: str | None,
+    closings: frozenset[str],
+) -> dict[str, Any]:
+    """Les six tranches d'UN SEUL exercice, le plus récent qui en porte une.
+
+    Une tranche que cet exercice ne porte pas reste `None`, jamais reprise d'un
+    autre : « la dernière valeur de chaque tag » rendait sur EOG un échéancier
+    à trois exercices, qui n'existe dans aucun bilan. Aucune somme.
+    """
+    gaap = _facts_of(facts).get(USGAAP) or {}
+    years = {end[:4] for end in closings}
+    found: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
+    for family, suffixes in _MATURITY_FAMILIES.items():
+        for tranche, suffix in zip(MATURITY_TRANCHES, suffixes):
+            units = (gaap.get(_MATURITY_PREFIX + suffix) or {}).get("units") or {}
+            for row in units.get(currency) or ():
+                if (
+                    not _is_annual_report(row)
+                    or row.get("val") is None
+                    or not row.get("end")
+                    or _off_closing(row, closings, years)
+                ):
+                    continue
+                rows = found.setdefault((family, str(row["end"])), {})
+                if tranche not in rows or str(row.get("filed") or "") >= str(rows[tranche].get("filed") or ""):
+                    rows[tranche] = row
+
+    latest = max(closings) if closings else None
+    if not found:
+        reason = "ifrs_schedule_not_read" if taxonomy == IFRS else "no_schedule_filed"
+        return debt_maturity_block(reason, latest_fiscal_year_end=latest)
+    # À date égale, la famille qui porte la première année, puis la fixe
+    # (`max` garde le premier à égalité).
+    family, end = max(found, key=lambda key: (key[1], MATURITY_TRANCHES[0] in found[key]))
+    if latest and (date.fromisoformat(latest) - date.fromisoformat(end)).days / 365.25 > _MATURITY_ELAPSED_YEARS - 0.5:
+        return debt_maturity_block(
+            "schedule_elapsed", latest_fiscal_year_end=latest, last_schedule_end=end
+        )
+    rows = found[(family, end)]
+    # Sans première année, rien dans les companyfacts ne dit si les années sont
+    # à leur place. Relu dans le texte des deux rapports ainsi faits : XOM liste
+    # bien 2027-2030, EOG a décalé ses balises d'un an (640 M$ dus en 2028 sous
+    # `YearFour`, 750 M$ de 2030 sous un tag maison).
+    if MATURITY_TRANCHES[0] not in rows:
+        return debt_maturity_block(
+            "first_year_not_filed", latest_fiscal_year_end=latest, last_schedule_end=end
+        )
+    newest = max(rows.values(), key=lambda row: str(row.get("filed") or ""))
+    return debt_maturity_block(
+        None,
+        fiscal_period_end=end,
+        latest_fiscal_year_end=latest,
+        last_schedule_end=end,
+        family=family,
+        taxonomy=USGAAP,
+        unit=currency,
+        tranches={tranche: (rows[tranche]["val"] if tranche in rows else None)
+                  for tranche in MATURITY_TRANCHES},
+        form=newest.get("form"),
+        filed=newest.get("filed"),
+    )
+
+
 def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """Corps de la réponse `/fundamentals/long`, depuis un payload companyfacts.
 
@@ -1213,6 +1320,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
         "taxonomies_used": [t for t in SUPPORTED_TAXONOMIES if t in used],
         "currency": currency,
         "concepts": concepts,
+        "debt_maturities": debt_maturities(facts, taxonomy, currency, closings),
         "coverage": {
             "concepts_requested": len(CONCEPTS),
             "concepts_with_data": len(CONCEPTS) - len(missing),

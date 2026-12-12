@@ -112,6 +112,33 @@ Une fois la substitution appliquée comme le service la fait, **XOM passe de
 > résolution du service mesure autre chose que ce que le produit sert.** Le
 > relevé doit passer par le même chemin que la route, ou il mesure le relevé.
 
+## 4 bis. Relu en livrant (R65, 12/12/2026) — deux corrections et une borne
+
+`python -m scripts.measure_echeancier_dette` (gel `echeancier-dette.json`, 21
+titres US du panel, du portefeuille, de la watchlist et de leurs premiers pairs).
+
+- **Deux noms du §1 étaient faux.** La famille roulante s'écrit
+  `InNextRollingTwelveMonths` et `InRollingAfterYearFive`. Avec les bons noms
+  JPM porte **6/6** au roulant 2025, pas 4/6.
+- **Règle servie :** la date la plus récente portant au moins une tranche, une
+  famille à la fois. Sur le panel, aucune date la plus récente ne porte une
+  tranche isolée (le minimum est 3, TTAN).
+- **Borne ajoutée, que le §3.3 n'avait pas vue :** ADI (dernier échéancier en
+  2015), RGLD (2011), AXGN (2012) et COLL (2019) ont cessé de le déposer. « Le
+  plus frais » aurait affiché une dette de 2011. À cinq ans les cinq tranches
+  annuelles sont échues : `schedule_elapsed`, daté par `last_schedule_end`. Le
+  plus ancien échéancier encore servi est celui d'ARDX (2023).
+
+- **Les balises d'un émetteur peuvent être décalées, et le texte le montre.**
+  EOG, 10-K 2025 : le texte dit 0 en 2026, 0 en 2027, 640 M$ en 2028, 0 en
+  2029, 750 M$ en 2030 ; les balises placent ces cinq montants de `YearTwo` à
+  `YearSix` (cette dernière maison, absente des companyfacts). Servies telles
+  quelles, elles disent 640 M$ en 2029. XOM n'a pas non plus de première année
+  et est juste (2027-2030, texte relu) : rien ne les distingue dans les
+  companyfacts. **Un échéancier sans première année n'est donc pas servi**
+  (`first_year_not_filed`). ARDX, TTAN, OXY et KEX relus au texte : fidèles.
+  **Limite nommée :** un décalage qui garderait une première année passerait.
+
 ## 5. Ce que ça permet, et ce que ça n'autorise pas
 
 Servable sans aucune source neuve : l'échéancier est dans les companyfacts que

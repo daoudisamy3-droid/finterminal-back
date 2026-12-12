@@ -97,7 +97,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.services.xbrl_facts import CONCEPTS, unit_for
+from app.services.xbrl_facts import CONCEPTS, debt_maturity_block, unit_for
 
 #: Étiquette de taxonomie servie par ce chemin. Ni `us-gaap` ni `ifrs-full` :
 #: les états de Yahoo sont une NORMALISATION d'états publiés sous l'un ou
@@ -510,6 +510,8 @@ def build_fundamentals_long(
         "quote_currency": quote,
         "currency_basis": currency_basis(quote, reporting),
         "concepts": concepts,
+        # Aucun état Yahoo ne porte la ventilation par année (R65).
+        "debt_maturities": debt_maturity_block("source_without_schedule"),
         "coverage": {
             "concepts_requested": len(CONCEPTS),
             "concepts_with_data": len(CONCEPTS) - len(missing),

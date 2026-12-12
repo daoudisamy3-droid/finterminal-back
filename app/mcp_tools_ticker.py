@@ -542,6 +542,25 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `coverage.instants_off_fiscal_year_end`. Une année sans clôture connue
         garde l'ancien choix.
 
+        ÉCHÉANCIER DE LA DETTE : `debt_maturities`, à côté de `concepts`. Le
+        principal de la dette long terme à rembourser, `tranches` =
+        `next_12_months`, `year_2` à `year_5`, `after_year_5`, comptés depuis
+        `fiscal_period_end` et PAS depuis aujourd'hui. Les six viennent d'UN
+        SEUL exercice (rapport annuel) : une tranche qu'il ne porte pas est
+        `null`, JAMAIS zéro (OXY range 16,9 Md$ sous un tag à lui, que la SEC
+        ne redistribue pas), et il ne faut PAS en faire la somme comme d'un
+        total de dette. Les montants sont les balises de la société, telles
+        que déposées, sans recoupement avec le texte du rapport.
+        Comparer `fiscal_period_end` à `latest_fiscal_year_end` avant de
+        citer : l'échéancier peut avoir un ou deux exercices de retard.
+        `family` : `fixed` ou `rolling` (années à partir du bilan), jamais
+        mêlées. Sans échéancier, `reason` : `no_schedule_filed` (CE N'EST PAS
+        « pas de dette »), `schedule_elapsed` (le dernier a cinq ans ou plus,
+        daté par `last_schedule_end`), `first_year_not_filed` (le dernier ne dit
+        rien des douze premiers mois : XOM, et EOG dont les balises sont
+        décalées d'un an), `ifrs_schedule_not_read` (RIO et les
+        IFRS), `source_without_schedule` (chemin yfinance).
+
         LA DEVISE DE COTATION N'EST PAS CELLE DES COMPTES, ET LE CHEMIN
         YFINANCE LE DIT. `currency_basis.relation` vaut `same`, `minor_unit`
         (MÊME devise dans une autre unité — GBp face à GBP : facteur 100, pas

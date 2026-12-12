@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 157 |
-| Outils MCP (`list_tools()`) | 136 |
-| Modules de `app/services/` | 178 |
+| Routes HTTP | 158 |
+| Outils MCP (`list_tools()`) | 137 |
+| Modules de `app/services/` | 179 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
 | Modules sans fiche de décision (`docs/*.md`) | 103 |
@@ -39,6 +39,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/macro/eu/series/{series_key}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings/{meeting_date}` | GET | `app.routes.macro` |
 | `/api/v1/macro/fomc/meetings` | GET | `app.routes.macro` |
+| `/api/v1/macro/geopolitical-risk` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/chokepoints` | GET | `app.routes.macro` |
 | `/api/v1/macro/portwatch/ports/{port_id}` | GET | `app.routes.macro` |
 | `/api/v1/macro/primary-dealers/positions` | GET | `app.routes.macro` |
@@ -203,6 +204,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `macro_fed_holdings` | `app.mcp_tools_data` |
 | `macro_fomc_documents` | `app.mcp_tools_data` |
 | `macro_fomc_meetings` | `app.mcp_tools_data` |
+| `macro_geopolitical_risk` | `app.mcp_tools_data` |
 | `macro_port_traffic` | `app.mcp_tools_data` |
 | `macro_primary_dealers` | `app.mcp_tools_data` |
 | `macro_regime_inflation_liquidity` | `app.mcp_tools_data` |
@@ -397,6 +399,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.gdpnow` |
 | `app.services.goal_simulator` |
 | `app.services.governance` |
+| `app.services.gpr` |
 | `app.services.halal_etf_costs` |
 | `app.services.halal_status` |
 | `app.services.holders` |

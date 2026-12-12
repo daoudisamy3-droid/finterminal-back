@@ -3760,6 +3760,37 @@ def register_discovery(server: FastMCP) -> None:
             params["q"] = q
         return await relay_get("/api/v1/exclusions", params=params)
 
+    # --- Risque géopolitique, Caldara et Iacoviello (R69-1) ------------------
+
+    @server.tool()
+    async def macro_geopolitical_risk(
+        frequency: Literal["daily", "monthly"] = "daily",
+        points: Annotated[int | None, Field(ge=1, le=1600)] = None,
+    ) -> dict[str, Any]:
+        """Indice de risque géopolitique (GPR, Caldara et Iacoviello), quotidien ou mensuel.
+
+        LECTURE SEULE. Compte, dans la presse, les articles sur les tensions
+        géopolitiques : `gpr` (total), `gpr_acts` (faits) et `gpr_threats`
+        (menaces). Base 100 = moyenne 1985-2019 ; aucun seuil ni verdict.
+
+        `frequency="daily"` : depuis 1985, 90 jours par défaut, mis à jour le
+        LUNDI (la dernière observation `latest.date` peut avoir une semaine).
+        `frequency="monthly"` : 120 mois par défaut, avec en plus `gprh`,
+        l'indice historique depuis 1900, sur SA base (1900-2019 = 100) ; avant
+        1985, `gpr` est `null`. **Le mensuel n'est pas la moyenne du
+        quotidien** (écart jusqu'à 12,8 %) : ne pas reconstruire l'un depuis
+        l'autre. `points` borne aux plus récents, 1600 au plus.
+
+        Source à citer : `citation`, licence CC BY. Non servi : les séries par
+        pays et les variantes du mensuel.
+
+        Enveloppe `{source, data}` ; `source: "gpr_authors"`.
+        """
+        params: dict[str, Any] = {"frequency": frequency}
+        if points is not None:
+            params["points"] = points
+        return await relay_get("/api/v1/macro/geopolitical-risk", params=params)
+
     # --- Prix des matières premières, Banque mondiale (Parallèle P14) --------
 
     @server.tool()

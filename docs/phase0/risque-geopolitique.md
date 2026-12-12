@@ -57,5 +57,9 @@ Elle porte quatre liens de données, tous rendus en 200 au premier `GET` :
   Les deux se servent tels quels.
 - `.xls` demanderait `xlrd`, absent : le `.dta` se lit avec `pandas`, déjà là.
 
+Coût à froid, relevé à R69-1 (2026-12-12, depuis le poste) : quotidien 0,52 s
+de téléchargement et 0,05 s de lecture, mensuel 0,39 s et 0,03 s. À la requête
+avec cache, sans jeu planifié.
+
 Non mesuré : les révisions d'un millésime à l'autre (les auteurs publient les
 anciens sur GitHub), et le temps de lecture depuis la production.

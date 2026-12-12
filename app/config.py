@@ -272,6 +272,16 @@ WORLDBANK_CMO_PAGE_URL: str = "https://www.worldbank.org/en/research/commodity-m
 WORLDBANK_RATE_LIMIT_PER_SEC: float = 2.0
 WORLDBANK_RATE_LIMIT_BURST: int = 4
 
+# Risque géopolitique (GPR, Caldara et Iacoviello), licence CC BY. Adresses lues
+# en `href` sur la page des auteurs, jamais devinées ; les noms ne portent pas de
+# millésime. Sans clé. `docs/phase0/risque-geopolitique.md`.
+GPR_PAGE_URL: str = "https://www.matteoiacoviello.com/gpr.htm"
+GPR_DAILY_URL: str = "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.dta"
+GPR_MONTHLY_URL: str = "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.dta"
+# Budget propre, aucun plafond publié.
+GPR_RATE_LIMIT_PER_SEC: float = 1.0
+GPR_RATE_LIMIT_BURST: int = 2
+
 ATLANTAFED_GDPNOW_XLSX_URL: str = (
     "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/"
     "research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
@@ -640,6 +650,9 @@ CACHE_TTL: dict[str, int] = {
     # révision pendant des semaines. 24 h coûte une lecture par jour : deux
     # requêtes et 0,3 s de parse.
     "worldbank_pink_sheet": 86400,
+    # GPR : quotidien mis à jour le lundi, mensuel en début de mois ; 6 h pour
+    # ne pas servir la semaine d'avant toute la journée de la mise à jour.
+    "gpr": 21600,
     "markets": 300,
     # D149 : instantané dont un contrat à terme manque par une lecture ratée.
     "markets_partial": 60,

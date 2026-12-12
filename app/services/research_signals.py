@@ -13,15 +13,16 @@ l'appelant le supposer.
 
 **Aucun verdict, et c'est le même arbitrage que `/quality`.** La position d'un
 chiffre face à un seuil publié est servie ; le mot qui jugerait ne l'est pas.
-Le vocabulaire de réplication (`1_clear`, `2_likely`, `4_not`, `indirect`) est
-celui des auteurs, relayé tel quel — jamais traduit en « ça marche ».
+Les codes sont ceux des auteurs, relayés tels quels — jamais traduits en « ça
+marche ». `replication_in_op` (colonne `Predictability in OP` : `1_clear`,
+`2_likely`, `4_not`, `indirect`) est la preuve dans l'article D'ORIGINE ; la
+reproduction est `replication_quality` (`Signal Rep Quality`).
 
 **LES PLACEBOS SONT SERVIS, PAS CACHÉS, et c'est l'intérêt principal du jeu.**
-Mesuré sur les 331 entrées : **212 prédicteurs, 114 placebos, 5 écartés**, et
-parmi les prédicteurs **14 sortent en `4_not`** — la littérature les a testés
-sans conclure à la prédictibilité. Un catalogue qui ne garderait que les
-signaux « qui marchent » serait précisément le biais de publication que ce jeu
-documente.
+Mesuré sur les 331 entrées : **212 prédicteurs, 114 placebos, 5 écartés** —
+**14 placebos sont en `4_not`** (preuve non significative dans l'article
+d'origine) et 100 en `indirect`. Un catalogue qui ne garderait que les
+prédicteurs serait précisément le biais de publication que ce jeu documente.
 
 **Le seuil de 3, et pourquoi il est servi comme une COORDONNÉE.** Sur les 208
 t-stats publiés : médiane **3,67**, et **183 dépassent 1,96** — mais seulement

@@ -31,15 +31,29 @@ ne distingue les deux.
 
 ### 2. Aucun verdict — le vocabulaire des auteurs est relayé, jamais traduit
 
-`1_clear`, `2_likely`, `4_not`, `indirect` : ce sont les codes de l'étude de
-réplication, servis tels quels. **Jamais « ça marche », jamais « signal
-confirmé ».** Même arbitrage que les scores de `/quality`, où Altman et Beneish
-sont servis avec leurs seuils publiés et sans le mot qui jugerait. Un test
-vérifie l'absence de ce vocabulaire dans les descriptions MCP.
+Les codes du catalogue sont servis tels quels. **Jamais « ça marche », jamais
+« signal confirmé ».** Même arbitrage que les scores de `/quality`, où Altman et
+Beneish sont servis avec leurs seuils publiés et sans le mot qui jugerait. Un
+test vérifie l'absence de ce vocabulaire dans les descriptions MCP.
+
+**Deux champs, deux questions** (D152) :
+
+| champ servi | colonne du jeu | question | codes |
+| --- | --- | --- | --- |
+| `replication_in_op` | `Predictability in OP` | quelle preuve dans l'article **d'origine** ? | `1_clear`, `2_likely`, `4_not`, `indirect`, `9_drop` |
+| `replication_quality` | `Signal Rep Quality` | la **reproduction** par les auteurs du catalogue est-elle fidèle ? | `1_good`, `2_fair`, `3_distant`, `4_lack_data`, `9_drop` |
+
+Le sens de `4_not` est celui que le générateur de documentation des auteurs
+écrit lui-même (`OpenSourceAP/CrossSection`,
+`Shipping/Code/generate_signaldoc_browser.py`, lu le 2026-12-12) : « Not
+Significant (Placebo) ». Mesuré le même jour sur les 331 lignes : les **14**
+`4_not` sont des placebos, et **12** ont une reproduction `1_good`, 2 `2_fair`.
+Les lire « non répliqués » disait l'inverse. Le nom `replication_in_op` est
+trompeur mais reste : le front le lit et le filtre porte dessus.
 
 ### 3. Les placebos et les écartés sont SERVIS
 
-**212 prédicteurs, 114 placebos, 5 écartés** — et 14 prédicteurs en `4_not`.
+**212 prédicteurs, 114 placebos, 5 écartés** — dont 14 placebos en `4_not`.
 
 Ne garder que les signaux « qui marchent » reproduirait le biais de publication
 que ce jeu existe pour documenter. C'est l'usage principal du catalogue : voir

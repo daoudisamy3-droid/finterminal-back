@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 08:48 UTC — pilote local (Sonnet) : F114, signaux publiés à l'écran (`front#265`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Dernière livrée F113 (front), aucune ligne back `PRÊT`, D145 et D146 lundi : donc F114.
+- **Fait** : `#1017` (F113 `LIVRÉ`, `D152` ajoutée), `front#265` (`/outils/signaux`). CI des deux vertes, rien fusionné.
+- **Mesuré** : 128 étapes du front en code 0 après correction de deux tests qui comptaient les onglets ; catalogue du 28/10, 331 signaux.
+- **Vu** : `replication_in_op` est la preuve dans l'article d'origine, pas une reproduction (`D152`).
+- **Suite** : après fusion de `front#265`, PR back F114 `LIVRÉ` ; puis `D152` (back) ou F115 ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 09:00 UTC — pilote local (Sonnet) : F113, cours mensuels des matières premières (`front#264`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 se jugent lundi soir, donc ligne front.

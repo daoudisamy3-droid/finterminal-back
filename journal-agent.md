@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 06:55 UTC — pilote local (Sonnet) : F112, positions vendeuses à l'écran (`front#263`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre ; dernière livrée D151, donc une ligne front.
+- **Fait** : `#1015` (file, F112 à F115 `PRÊT`), `front#263` (Macro › Positionnement), 126 contrôles verts en local. Rien fusionné.
+- **Mesuré** (MCP) : RIO 0,40 % depuis le 03/12 ; NVO 0,40 % mais plus détenu depuis le 16/03. RIO est détenu sous l'ISIN de New York : pas de jointure avec le portefeuille.
+- **Vu** : le gel des routes du front, régénéré, porte six routes sans écran (F113 à F115).
+- **Suite** : après fusion de `front#263`, PR back F112 `LIVRÉ` ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 05:15 UTC — pilote local (Sonnet) : D146, séance du 11/12 jugée (`#1014`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

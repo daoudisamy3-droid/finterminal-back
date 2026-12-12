@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 19:05 UTC — pilote local (Sonnet) : R68, les modules sans fiche (`#1027`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.
+- **Fait** : `#1027` (section de plus dans `docs/inventaire.md` ; lignes R74 et R75 ajoutées). Non fusionnée.
+- **Mesuré** : 103 des 202 modules sans fiche `docs/*.md`, 93 avec relevé `phase0`, 10 sans rien.
+- **Vu au MCP** : `exclusions_check` dit la liste OHCHR non revérifiée depuis 34 jours (plafond 10).
+- **Suite** : R69 ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 18:45 UTC — pilote local (Sonnet) : R67, l'inventaire généré depuis le code (`#1026`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#269` et `#1024` fusionnées.

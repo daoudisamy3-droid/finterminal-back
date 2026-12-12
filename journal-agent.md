@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 10:25 UTC — pilote local (Sonnet) : R65, échéancier de la dette (`#1020`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 lundi : donc R65.
+- **Fait** : `#1020` (bloc `debt_maturities`, R65 `LIVRÉ`, `F116` `PRÊT`). CI verte, non fusionnée.
+- **Mesuré** (21 titres) : 9 servis ; EOG décale ses balises d'un an (texte relu), donc rien sans première année, XOM compris ; rien à cinq ans ou plus.
+- **Vu** : un worktree oublié `mesures/wt-d143` fait échouer `pytest` à la collecte sur le poste ; lancer `pytest tests`.
+- **Suite** : F116 (front) après fusion de `#1020` ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 10:10 UTC — pilote local (Sonnet) : F115 `LIVRÉ`, R65 dans la file (`#1019`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#266` fusionnée à 09:58. D145 et D146 lundi : plus aucune ligne prenable.

@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 22:46 UTC — pilote local (Sonnet) : `#1034` fermée en doublon, R73 passée à Opus
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1035` fusionnée à 22:43 ; aucune ligne F `PRÊT`.
+- **Fait** : `#1034` fermée (D155 déjà dans `main` via `#1035`, empilée). Aucun commit sur `main`.
+- **Pas vérifié** : D155 et D156 en production, déploiement encore en cours à 22:45 (`BCPC` rend toujours 51 284, `sessions=5` rend 30).
+- **Suite** : relire ces deux appels au MCP (`ticker_short_volume` sur `BCPC`, `BRK.B`/`BRKB` selon la forme acceptée, et `EOG sessions=5`) ; R73 (revue d'architecture, conception) en Opus ; D145 et D146 lundi 14/12 au soir.
 ## 2026-12-12 22:45 UTC — pilote local (Sonnet) : D156, durée ignorée par un outil MCP (`#1035`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1034` verte, pas encore fusionnée ; aucune ligne F `PRÊT`.

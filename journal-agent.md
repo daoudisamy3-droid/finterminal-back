@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 10:45 UTC — pilote local (Sonnet) : F116, échéancier de la dette à l'écran (`front#267`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `#1020` fusionnée à 10:24 : donc F116.
+- **Fait** : `front#267` (Financiers › Historique long). 130 étapes du front en code 0. Rien fusionné.
+- **Mesuré** : TTAN sert l'échéancier du 31/01/2025 (105 M$ en 3e année) alors que le bilan du 31/01/2026 porte 0 $ ; OXY a aussi un an de retard. L'écran le dit et rappelle la dette du dernier bilan.
+- **Vu** : sur `1d1b31ce`, déploiement `cron-revenue-segments` en échec (10:27), les précédents passaient ; journaux Railway hors d'accès.
+- **Suite** : après fusion de `front#267`, PR back F116 `LIVRÉ` ; y ajouter la ligne back « ne pas servir un échéancier d'avant quand le dernier bilan porte 0 de dette » ; relire le déploiement de `cron-revenue-segments` ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 10:25 UTC — pilote local (Sonnet) : R65, échéancier de la dette (`#1020`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 lundi : donc R65.

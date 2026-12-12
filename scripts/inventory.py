@@ -82,7 +82,7 @@ def _services() -> list[tuple[str]]:
 
 # Elles nomment des modules par dizaines sans rien décider d'eux.
 TRANSVERSES = frozenset({
-    "arborescence-sources.md", "backlog.md", "chantiers.md", "doctrine-agent.md",
+    "arborescence-sources.md", "architecture.md", "backlog.md", "chantiers.md", "doctrine-agent.md",
     "inventaire.md", "journal-agent.md", "lots-14-29.md", "reveil-agent.md",
     "vue-chantiers.md",
 })

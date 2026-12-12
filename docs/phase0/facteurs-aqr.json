@@ -1,0 +1,187 @@
+{
+ "read_at": "2026-12-12T19:39:07Z",
+ "index": {
+  "url": "https://www.aqr.com/Insights/Datasets",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 60360
+ },
+ "terms": {
+  "url": "https://www.aqr.com/Terms-of-Use",
+  "as_of": "December 2023",
+  "prohibition": "You may not reproduce, modify, copy, alter in any way, distribute, sell, resell, transmit, transfer, license, assign or publish any information obtained from this Website without AQR’s express prior written consent.",
+  "permission": null
+ },
+ "files": {
+  "Momentum-Indices-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Momentum-Indices-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Momentum-Indices-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 58307,
+   "sha256": "b2f22aaa4474235ff5db36fffa2873c5dfc45f3f553ed2a75ccfc20c1e203d76",
+   "magic_ok": true,
+   "data": {
+    "sheet": "Returns",
+    "sheets": 2,
+    "rows": 563,
+    "first_date": "1980-01-31",
+    "last_date": "2026-11-30",
+    "median_gap_days": 31
+   }
+  },
+  "Quality-Minus-Junk-Six-Portfolios-Formed-on-Size-and-Quality-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Six-Portfolios-Formed-on-Size-and-Quality-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-Six-Portfolios-Formed-on-Size-and-Quality-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 211723,
+   "sha256": "944d2fab51cd2c331868348a8673c16ba025342dbf1f23732493030f34b0d590",
+   "magic_ok": true,
+   "data": {
+    "sheet": "Size x Quality (2 x3)",
+    "sheets": 4,
+    "rows": 832,
+    "first_date": "1957-07-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "Quality-Minus-Junk-Factors-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Factors-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 2270931,
+   "sha256": "133747a568eaf3afcefb3bcb544f61d15cb01cfd1344640bfb5e673e4737cc43",
+   "magic_ok": true,
+   "data": {
+    "sheet": "QMJ Factors",
+    "sheets": 13,
+    "rows": 832,
+    "first_date": "1957-07-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "Betting-Against-Beta-Equity-Factors-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Equity-Factors-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 2509894,
+   "sha256": "25a13e0df8a0a085f3361e929c44460308d7b9d4d4b3a159d41127cc41bbd636",
+   "magic_ok": true,
+   "data": {
+    "sheet": "BAB Factors",
+    "sheets": 13,
+    "rows": 1151,
+    "first_date": "1930-12-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "Value-and-Momentum-Everywhere-Portfolios-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Value-and-Momentum-Everywhere-Portfolios-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 465678,
+   "sha256": "50ede78c1a7a515c07ceec91964bd8fae8fe9e72cfd2165e1468052c1e91168b",
+   "magic_ok": true,
+   "data": {
+    "sheet": "VME Portfolios",
+    "sheets": 4,
+    "rows": 717,
+    "first_date": "1967-02-28",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "The-Devil-in-HMLs-Details-Factors-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/The-Devil-in-HMLs-Details-Factors-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/The-Devil-in-HMLs-Details-Factors-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 1952271,
+   "sha256": "63ff9244f00efd28cdef0c7d3f61276bce311a39f85a89d82db40dbf8e43f015",
+   "magic_ok": true,
+   "data": {
+    "sheet": "HML Devil",
+    "sheets": 12,
+    "rows": 1204,
+    "first_date": "1926-07-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "Quality-Minus-Junk-10-QualitySorted-Portfolios-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-10-QualitySorted-Portfolios-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-10-QualitySorted-Portfolios-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 293757,
+   "sha256": "ebb945c4769242aee75d3cbb63acaf43a5801a0a4b86f3980fb0e318c64b8c4e",
+   "magic_ok": true,
+   "data": {
+    "sheet": "10 Portfolios Formed on Quality",
+    "sheets": 4,
+    "rows": 832,
+    "first_date": "1957-07-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "Value-and-Momentum-Everywhere-Factors-Monthly": {
+   "page": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Factors-Monthly",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Value-and-Momentum-Everywhere-Factors-Monthly.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 255079,
+   "sha256": "8df10bd62ed5652f184839cdea2ec7091a8b1e15355392e89d9bc77813255df9",
+   "magic_ok": true,
+   "data": {
+    "sheet": "VME Factors",
+    "sheets": 4,
+    "rows": 658,
+    "first_date": "1972-01-31",
+    "last_date": "2026-10-31",
+    "median_gap_days": 31
+   }
+  },
+  "The-Devil-in-HMLs-Details-Factors-Daily": {
+   "page": "https://www.aqr.com/Insights/Datasets/The-Devil-in-HMLs-Details-Factors-Daily",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/The-Devil-in-HMLs-Details-Factors-Daily.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 26239268,
+   "sha256": "78bf42783660671a98800f47cc7b701853ffe63e9d3aec7c1ec594dcd57ba42c",
+   "magic_ok": true,
+   "data": {
+    "sheet": "HML Devil",
+    "sheets": 11,
+    "rows": 26743,
+    "first_date": "1926-07-01",
+    "last_date": "2026-10-30",
+    "median_gap_days": 1
+   }
+  },
+  "Betting-Against-Beta-Equity-Factors-Daily": {
+   "page": "https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Equity-Factors-Daily",
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Equity-Factors-Daily.xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 31608390,
+   "sha256": "1bcbe95f6f7ef8886857ef4dfae46edeb89e2315741680af94bdbf2b17ab2f1e",
+   "magic_ok": true,
+   "data": {
+    "sheet": "BAB Factors",
+    "sheets": 12,
+    "rows": 25434,
+    "first_date": "1930-12-01",
+    "last_date": "2026-10-30",
+    "median_gap_days": 1
+   }
+  }
+ }
+}

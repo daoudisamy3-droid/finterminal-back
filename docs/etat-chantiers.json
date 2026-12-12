@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T21:20:00Z",
-      "reveil_precedent": "F120 : l'agenda est à l'écran, dans Actualités",
-      "reveil_prochain": "R72 : mesurer l'indice DIX recalculé ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-12T22:15:00Z",
+      "reveil_precedent": "R72 : l'indice DIX se recalcule gratuitement, à 0,04 point près",
+      "reveil_prochain": "D155 : ventes à découvert de Berkshire B ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 470 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 499 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 471 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 500 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -651,6 +651,8 @@
     { "ref": "F116", "type": "lot", "titre": "Fiche : l'échéancier de la dette à l'écran", "etat": "LIVRÉ", "pr": "front#267", "note": "Montrer année par année ce que la société doit rembourser." },
     { "ref": "D153", "type": "dette", "titre": "Fiche : un vieux calendrier de dette restait affiché après le remboursement", "etat": "LIVRÉ", "pr": "#1021", "note": "Quand les derniers comptes publient zéro dette à long terme, l'ancien calendrier de remboursement n'est plus montré : sur ServiceTitan, il annonçait encore 105 M$ à rendre." },
     { "ref": "D154", "type": "dette", "titre": "Note du matin : devises et matières premières toujours vides", "etat": "LIVRÉ", "pr": "#1025", "note": "La note annonçait les devises et les matières premières indisponibles alors qu'elles étaient bien lues. Corrigé." },
+    { "ref": "D155", "type": "dette", "titre": "Ventes à découvert du jour : Berkshire B refusé à tort", "etat": "PRÊT", "pr": null, "note": "FinTerminal dit que le titre n'est pas publié ; il l'est, sous une autre écriture." },
+    { "ref": "D156", "type": "dette", "titre": "Ventes à découvert du jour : la durée demandée par l'assistant est ignorée", "etat": "PRÊT", "pr": null, "note": "Cinq séances demandées sur EOG, trente rendues." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
@@ -690,10 +692,12 @@
     { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "LIVRÉ", "pr": "#1029", "note": "FinTerminal lit l'indice chaque jour et chaque mois ; la page reste à faire." },
     { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "LIVRÉ", "pr": "#1030", "note": "Écartés : les séries se lisent, mais leur auteur interdit de les copier ou de les réafficher sans son accord écrit." },
     { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "LIVRÉ", "pr": "#1031", "note": "Six calendriers en une liste ; les titres détenus ont leurs résultats." },
-    { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "PRÊT", "pr": null, "note": "Vendu environ 720 $ par mois, recalculable depuis des fichiers gratuits." },
+    { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "LIVRÉ", "pr": "#1033", "note": "Notre calcul gratuit retombe sur l'indice vendu, à 0,04 point près. Pas encore branché : il manque des cours sur les séances anciennes." },
+    { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "PRÊT", "pr": null, "note": "Dix séances à partir du 14/12, à lire après le 28/12." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite (après R67)", "etat": "PRÊT", "pr": null, "note": "Ce que le terminal est devenu et ce qui s'est accumulé." }
   ],
   "journal": [
+    { "date": "2026-12-12 22:15 UTC", "etape": "Vérifier si l'indice DIX, payant, se recalcule gratuitement", "resultat": "Oui, à 0,04 point près sur 250 séances. Pas branché : des cours manquent sur les séances anciennes. Rien de visible à l'écran.", "suite": "D155 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 21:20 UTC", "etape": "Mettre à l'écran l'agenda de toutes les dates à venir", "resultat": "Fait : page Actualités, onglet Agenda.", "suite": "R72 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 20:20 UTC", "etape": "Réunir toutes les dates à venir en une seule liste", "resultat": "Fait : économie, Fed, résultats, dividendes, introductions et divisions d'actions. Rien de visible à l'écran.", "suite": "F120 : l'agenda à l'écran ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 19:50 UTC", "etape": "Vérifier si les séries longues d'AQR peuvent être reprises", "resultat": "Non : leur auteur interdit de les copier ou de les réafficher. Rien de visible à l'écran.", "suite": "R71 ; D145 et D146 lundi 14/12." },

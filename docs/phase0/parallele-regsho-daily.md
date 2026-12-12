@@ -192,6 +192,9 @@ qui est attendu : FINRA ne couvre que les États-Unis.
 
 ### Berkshire classe B est absent, sous ses quatre formes
 
+> **Démenti le 2026-12-12 (R72)** : FINRA le publie sous `BRK/B`, une forme non
+> essayée ici (`docs/phase0/indice-achats-hors-bourse.md` § 5, dette D155).
+
 | Essai | Réponse |
 | --- | ---: |
 | `BRK-B` | 204 |

@@ -31,6 +31,12 @@ TRANCHE_SUFFIXES = {s for family in xbrl_facts._MATURITY_FAMILIES.values() for s
 # alors qu'une date anterieure en porte plus (une tranche isolee cacherait un
 # echeancier entier).
 
+# R66, ecrit AVANT la lecture : un echeancier d'un exercice PASSE n'est plus
+# servi quand le dernier bilan porte 0 de dette a long terme et aucune part
+# courante positive. La regle tombe si elle retire autre chose que ces cas, ou
+# si elle retire un echeancier a jour. Une dette absente n'est pas un zero.
+DEBT_CONCEPTS = ("long_term_debt", "long_term_debt_current", "debt_current")
+
 
 async def _fetch_rows():
     from app.cache import Cache
@@ -57,6 +63,14 @@ async def _fetch_rows():
                 "currency": served["currency"],
                 "closings": sorted(xbrl_facts.fiscal_year_ends(facts))[-8:],
                 "served": served["debt_maturities"],
+                "debt_at_latest": {
+                    name: next(
+                        (p["value"] for p in served["concepts"][name]["series"]
+                         if p["end"] == served["debt_maturities"]["latest_fiscal_year_end"]),
+                        None,
+                    )
+                    for name in DEBT_CONCEPTS
+                },
                 "tags": {
                     tag: {
                         unit: [
@@ -121,6 +135,7 @@ def main():
         )
         print(f"       servi : {served['fiscal_period_end']} {served['family']} "
               f"{served['reason'] or ''} [{values}] M")
+        print(f"       dette au {served['latest_fiscal_year_end']} : {row['debt_at_latest']}")
 
 
 if __name__ == "__main__":

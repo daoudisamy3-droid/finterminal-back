@@ -556,7 +556,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `family` : `fixed` ou `rolling` (années à partir du bilan), jamais
         mêlées. Sans échéancier, `reason` : `no_schedule_filed` (CE N'EST PAS
         « pas de dette »), `schedule_elapsed` (le dernier a cinq ans ou plus,
-        daté par `last_schedule_end`), `first_year_not_filed` (le dernier ne dit
+        daté par `last_schedule_end`), `long_term_debt_zero_at_latest_close`
+        (échéancier d'un exercice passé alors que le dernier bilan publie 0
+        de dette à long terme : TTAN), `first_year_not_filed` (le dernier ne dit
         rien des douze premiers mois : XOM, et EOG dont les balises sont
         décalées d'un an), `ifrs_schedule_not_read` (RIO et les
         IFRS), `source_without_schedule` (chemin yfinance).

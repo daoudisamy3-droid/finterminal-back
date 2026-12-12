@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 22:00 UTC — pilote local (Sonnet) : D155, ventes à découvert du jour (`#1034`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1033` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1034` (`BRK/B` et `BF/B` servis, seul le symbole exact sommé, cache `v2`). Non fusionnée. Pas de verdict de CI inscrit ici : voir la PR.
+- **Mesuré** : FINRA ignore la casse, `BCPC` additionnait `BCpC` (51 284 contre 49 112). Short interest et ATS ne mélangent pas. 5 titres sur 5 égaux au consolidé.
+- **Suite** : payload MCP `ticker_short_volume("BRK-B")` après déploiement, puis D156 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 22:35 UTC — pilote local (Opus) : R72, l'indice DIX recalculé (`#1033`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1032` fusionnée.

@@ -798,7 +798,12 @@ JOBS: dict[str, Job] = {
     "fails_to_deliver": Job(
         name="fails_to_deliver",
         dataset="fails_to_deliver",
-        steps=(("scripts.refresh_fails_to_deliver",),),
+        # Le second pas est le 13F (D151) : la SEC l'a publié deux jours APRÈS
+        # le 12 en septembre 2026, et `thirteenf` n'y repasse qu'en mars.
+        steps=(
+            ("scripts.refresh_fails_to_deliver",),
+            ("scripts.refresh_13f", "--if-new"),
+        ),
         min_interval_days=5,
         where="railway",
         cron="0 5 * * 3",
@@ -820,6 +825,10 @@ JOBS: dict[str, Job] = {
             "Mercredi 05:00 UTC : aucun autre job de la grille ne déclenche à "
             "cette minute sur deux ans (vérifié par un test), et "
             "`cron-watchdog` (06:00) passe après.",
+            "**Le passage cherche aussi un 13F neuf** (D151, "
+            "`docs/phase0/13f-publication.md`) : deux requêtes `HEAD`, et "
+            "2 × ~90 Mo seulement quand le trimestre publié dépasse la table. "
+            "Un échec du 13F fait sortir CE job en échec, étape nommée.",
             "**Le jeu se remplace entier ou pas du tout** : un fichier refusé "
             "(en-tête, compte ou quantité de la queue) ou injoignable laisse "
             "l'ancien jeu, son âge monte et le job sort en 1. C'est la "

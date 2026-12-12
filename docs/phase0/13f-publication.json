@@ -1,0 +1,39 @@
+{
+  "lu_le": "2026-12-12T02:28+00:00",
+  "jeux": [
+    {
+      "trimestre": "2025-Q1",
+      "publie_le": "2025-06-03",
+      "apres_le_12": false
+    },
+    {
+      "trimestre": "2025-Q2",
+      "publie_le": "2025-09-02",
+      "apres_le_12": false
+    },
+    {
+      "trimestre": "2025-Q3",
+      "publie_le": "2025-12-03",
+      "apres_le_12": false
+    },
+    {
+      "trimestre": "2025-Q4",
+      "publie_le": "2026-03-03",
+      "apres_le_12": false
+    },
+    {
+      "trimestre": "2026-Q1",
+      "publie_le": "2026-06-04",
+      "apres_le_12": false
+    },
+    {
+      "trimestre": "2026-Q2",
+      "publie_le": "2026-09-14",
+      "apres_le_12": true
+    },
+    {
+      "trimestre": "2026-Q3",
+      "publie_le": null
+    }
+  ]
+}

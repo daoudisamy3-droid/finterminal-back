@@ -80,8 +80,10 @@ async def list_signals(
     d'échantillon, et le rendement long-short et le t-stat **que cet article
     annonce** — pas une performance d'aujourd'hui : les échantillons s'arrêtent
     au plus tard en 2014. Les **placebos sont dans le jeu** et se demandent par
-    `kind=Placebo` ; `replication_in_op=4_not` sort les signaux que les auteurs
-    n'ont pas réussi à répliquer. `min_t_stat` porte sur la valeur absolue et
+    `kind=Placebo`. Malgré son nom, `replication_in_op` n'est pas la
+    reproduction : c'est la preuve publiée dans l'article d'origine, et
+    `4_not` veut dire « non significative ». La reproduction est
+    `replication_quality`. `min_t_stat` porte sur la valeur absolue et
     **exclut** les entrées sans t-stat publié (`null` n'est pas `0`).
     `summary` compte le jeu entier, `filtered` le sous-ensemble servi.
     """

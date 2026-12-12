@@ -3892,15 +3892,19 @@ def register_discovery(server: FastMCP) -> None:
         **CE N'EST PAS UNE PERFORMANCE D'AUJOURD'HUI, et c'est mesuré** : les
         articles vont de 1973 à 2016 et les échantillons s'arrêtent au plus tard
         en **2014**. `meaning` le dit dans chaque réponse. Aucun verdict n'est
-        servi : le vocabulaire de réplication (`1_clear`, `2_likely`, `4_not`,
-        `indirect`) est celui des auteurs, relayé tel quel.
+        servi : les codes sont ceux des auteurs du catalogue, relayés tels quels.
+
+        **DEUX CHAMPS À NE PAS CONFONDRE.** `replication_in_op`, malgré son nom,
+        est la preuve **dans l'article d'origine** : `1_clear` nette, `2_likely`
+        probable, `4_not` non significative, `indirect` indirecte seulement,
+        `9_drop` écarté. La reproduction par les auteurs du catalogue est
+        `replication_quality` (`1_good`, `2_fair`, `3_distant`, `4_lack_data`).
 
         **LES PLACEBOS SONT DANS LE JEU, ET C'EST L'INTÉRÊT PRINCIPAL** : 212
-        prédicteurs, **114 placebos**, 5 écartés — et parmi les prédicteurs, 14
-        sortent en `4_not`, la littérature les ayant testés sans conclure. Un
-        catalogue qui ne garderait que les signaux « qui marchent » serait le
-        biais de publication que ce jeu documente. `kind=Placebo` les isole,
-        `replication_in_op=4_not` sort les non-répliqués.
+        prédicteurs, **114 placebos**, 5 écartés — 14 placebos sont en `4_not`
+        et 100 en `indirect`. Un catalogue qui ne garderait que les prédicteurs
+        serait le biais de publication que ce jeu documente. `kind=Placebo` les
+        isole.
 
         **LE SEUIL DE 3 EST UNE COORDONNÉE, PAS UN JUGEMENT.** Sur les 208
         t-stats publiés : médiane 3,67, **183 dépassent 1,96, seulement 133

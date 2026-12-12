@@ -52,7 +52,7 @@ def test_the_fixture_carries_the_five_cases_the_service_must_handle(entrees):
         "AbnormalAccruals",   # predicteur, t = 8,43
         "BetaLiquidityPS",    # predicteur, t = 2,54 : publie, et SOUS le seuil de 3
         "rd_sale",            # placebo sans t-stat du tout
-        "BetaBDLeverage",     # `4_not` : teste, non replique
+        "BetaBDLeverage",     # `4_not` : preuve d'origine non significative
         "ConsNegRet",         # `Drop` : ecarte par les auteurs, et SERVI quand meme
         "AM",                 # t = 5,69 publie, et AUCUN rendement : l'inverse de rd_sale
     }
@@ -116,7 +116,7 @@ def test_the_summary_makes_the_placebo_count_visible(entrees):
     assert s["by_kind"]["Placebo"] == 2
     assert s["by_kind"]["Predictor"] == 3
     assert s["by_kind"]["Drop"] == 1
-    # `4_not` doit rester comptable : c'est la colonne qui dit « non répliqué ».
+    # `4_not` doit rester comptable : preuve d'origine non significative.
     assert s["by_replication_in_op"]["4_not"] == 2
 
 
@@ -338,3 +338,21 @@ def test_the_list_bound_keeps_a_real_margin_under_the_mcp_cap():
         "un outil plus permissif que sa route produirait un 422 que l'agent ne "
         "pourrait pas prévoir"
     )
+
+
+# --- D152 : `4_not` est la preuve d'ORIGINE, jamais la reproduction ----------
+
+
+def test_the_descriptions_do_not_call_4_not_a_failed_replication():
+    """Mesure du 2026-12-12 sur les 331 lignes : les 14 `4_not` sont des PLACEBOS,
+    et 12 sur 14 ont une reproduction `1_good`. La colonne est `Predictability in
+    OP` : la preuve dans l'article d'origine.
+    """
+    from app.routes import research
+
+    for texte in (_outils()["research_signals"].description, research.list_signals.__doc__):
+        texte = " ".join(texte.split())
+        for faux in ("non-répliqués", "à répliquer", "sans conclure", "vocabulaire de réplication"):
+            assert faux not in texte, faux
+        assert "article d'origine" in texte
+        assert "`replication_quality`" in texte

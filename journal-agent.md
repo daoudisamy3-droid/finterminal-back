@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 09:57 UTC — pilote local (Sonnet) : F115, volume vendu à découvert en séance (`front#266`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Dernière livrée D152 (back) : donc F115.
+- **Fait** : `front#266` (fiche › Détention › Vente à découvert, troisième bloc). CI verte, rien fusionné.
+- **Mesuré** : 129 étapes du front en code 0 ; EOG 11/12, 53,33 % du volume hors bourse déclaré, identique au MCP.
+- **Suite** : après fusion de `front#266`, PR back F115 `LIVRÉ` ; plus aucune ligne `PRÊT` ensuite : compléter la file depuis `docs/arborescence-sources.md` ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 09:11 UTC — pilote local (Sonnet) : D152, filtre des signaux décrit à l'envers (`#1018`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#265` fusionnée, D145 et D146 lundi : donc D152 (back).

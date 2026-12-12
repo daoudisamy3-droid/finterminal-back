@@ -10,6 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 178 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
+| Modules sans fiche de décision (`docs/*.md`) | 103 |
 
 ## Routes HTTP
 
@@ -569,6 +570,114 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `transactions` | `Transaction` |
 | `universe` | `Universe` |
 | `watchlist` | `WatchlistItem` |
+
+## Modules sans fiche de décision (`docs/*.md`)
+
+| Module | Mesures écrites (`docs/phase0/`) |
+|---|---|
+| `app.routes.estimate_revisions` | — |
+| `app.routes.exclusions` | — |
+| `app.routes.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
+| `app.routes.goal` | `docs/phase0/simulateur-objectif.md` |
+| `app.routes.halal` | `docs/phase0/halal_status_manuel.md`, `docs/phase0/watchlist.md` |
+| `app.routes.halal_etf_costs` | `docs/phase0/etf-halal-frais.md` |
+| `app.routes.islamic_funds` | `docs/phase0/fonds-islamiques.md` |
+| `app.routes.oauth_consent` | — |
+| `app.routes.presented_statements` | — |
+| `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
+| `app.routes.revenue_segments` | `docs/phase0/segments-revenus.md` |
+| `app.routes.tenk_sections` | — |
+| `app.services.active_contribution` | `docs/phase0/contribution-ecart.md` |
+| `app.services.alfred_revisions` | `docs/phase0/alfred-revisions.md` |
+| `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
+| `app.services.atlantafed` | — |
+| `app.services.atm_program` | `docs/phase0/dilution-atm.md` |
+| `app.services.auditor` | `docs/phase0/auditeur.md` |
+| `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
+| `app.services.canonical_json` | `docs/phase0/dossier-rapports.md`, `docs/phase0/dossier-transport.md` |
+| `app.services.capital_gains` | `docs/phase0/plus-values-2074.md` |
+| `app.services.cboe` | `docs/phase0/vix-structure.md` |
+| `app.services.closing_quote` | `docs/phase0/veille-sans-cours.md` |
+| `app.services.comment_letters` | `docs/phase0/lettres-commentaires.md` |
+| `app.services.compliance_override` | — |
+| `app.services.dca_projection` | `docs/phase0/projection-versements.md` |
+| `app.services.dividend_reconciliation` | `docs/phase0/bloc_c_corrections.md`, `docs/phase0/saisie-fraicheur.md` |
+| `app.services.dividends_by_country` | `docs/phase0/dividendes-pays.md` |
+| `app.services.earnings_documents` | `docs/phase0/communique-sans-rapport.md`, `docs/phase0/resultats-coupe.md`, `docs/phase0/resultats-documents.md`, `docs/phase0/resultats-texte.md` |
+| `app.services.edgar_smart_money` | `docs/phase0/achats-plan.md`, `docs/phase0/achats-sans-prix.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/retrait-multidevise.md`, `docs/phase0/smart-money-10b5-1.md`, `docs/phase0/ventes-doublees.md`, `docs/phase0/ventes-vides.md` |
+| `app.services.equity_models` | `docs/phase0/ddm-residual-income.md`, `docs/phase0/multiples-justifies.md` |
+| `app.services.estimate_revisions` | `docs/phase0/estimates_snapshot_phase0.md` |
+| `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
+| `app.services.eur_equivalent` | `docs/phase0/equivalent-euro.md` |
+| `app.services.exchange_sessions` | `docs/phase0/seances-places.md` |
+| `app.services.exclusion_ingest` | — |
+| `app.services.exclusion_sources` | `docs/phase0/equipe-fonds.md`, `docs/phase0/exclusions-fraicheur.md`, `docs/phase0/liste-exclusion-ethique.md` |
+| `app.services.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
+| `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
+| `app.services.fee_schedule` | `docs/phase0/cout-complet-ordre.md` |
+| `app.services.filings_search` | `docs/phase0/recherche-filtree.md` |
+| `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
+| `app.services.finra` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/volumes-hors-bourse.md` |
+| `app.services.fomc` | `docs/phase0/fomc-documents.md` |
+| `app.services.foreign_reports` | — |
+| `app.services.fund_book` | `docs/phase0/reference-livre-eur.md` |
+| `app.services.fund_journal` | `docs/phase0/equipe-fonds.md` |
+| `app.services.fund_limits` | `docs/phase0/porte-limites.md` |
+| `app.services.fund_scorecard` | `docs/phase0/portefeuille-fictif-note.md` |
+| `app.services.fx` | `docs/phase0/b3-univers-capitalisation.md`, `docs/phase0/bloc_c_corrections.md`, `docs/phase0/bresil-b3-univers-capitalisation.md`, `docs/phase0/change-historique.md`, `docs/phase0/change-portefeuille-weekend.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/devise-dcf.md`, `docs/phase0/equivalent-euro.md`, `docs/phase0/fx-courant.md`, `docs/phase0/pence-total-return.md`, `docs/phase0/phase0_mcp.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/yfinance-pandas3-bascule.md` |
+| `app.services.goal_simulator` | `docs/phase0/simulateur-objectif.md` |
+| `app.services.governance` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/circulaire-gouvernance.md`, `docs/phase0/votes-assemblee.md` |
+| `app.services.halal_etf_costs` | `docs/phase0/etf-halal-frais.md` |
+| `app.services.halal_status` | `docs/phase0/halal_status_manuel.md` |
+| `app.services.info_amounts` | `docs/phase0/info-normalisees.md` |
+| `app.services.intraday_volatility` | `docs/phase0/volatilite-horaire.md` |
+| `app.services.isin_ticker` | `docs/phase0/isin-ticker.md` |
+| `app.services.islamic_funds` | `docs/phase0/fonds-islamiques-fenetre.md`, `docs/phase0/fonds-islamiques.md` |
+| `app.services.listing_metadata` | `docs/phase0/metadonnees-cotation.md` |
+| `app.services.macro_enrichment` | `docs/phase0/regime-croissance.md` |
+| `app.services.macro_inflation_liquidity` | `docs/phase0/regime-inflation-liquidite.md` |
+| `app.services.market_session` | `docs/phase0/fiche-ordre.md`, `docs/phase0/seances-places.md` |
+| `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
+| `app.services.meeting_votes` | `docs/phase0/votes-assemblee.md` |
+| `app.services.mirr` | `docs/phase0/portfolio-mirr.md` |
+| `app.services.news_name_search` | `docs/phase0/actualites-hors-us-nom-long.md`, `docs/phase0/actualites-hors-us.md` |
+| `app.services.normalize` | `docs/phase0/base-52-semaines.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/rappel-volatils.md`, `docs/phase0/watchlist-secteurs-calendrier.md` |
+| `app.services.nyfed` | `docs/phase0/primary-dealers.md` |
+| `app.services.off_exchange` | `docs/phase0/volumes-hors-bourse.md` |
+| `app.services.order_ticket` | `docs/phase0/cout-complet-ordre.md`, `docs/phase0/fiche-ordre.md` |
+| `app.services.performance_bridge` | `docs/phase0/pont-performance.md` |
+| `app.services.portfolio_benchmark` | `docs/phase0/benchmark-seance.md`, `docs/phase0/bloc_c_corrections.md`, `docs/phase0/currency-conversion.md` |
+| `app.services.portfolio_dca` | `docs/phase0/currency-conversion.md`, `docs/phase0/retrait-multidevise.md` |
+| `app.services.portfolio_import` | `docs/phase0/debrief_roadmap.md`, `docs/phase0/devise-dcf.md`, `docs/phase0/phase0_mcp.md`, `docs/phase0/phase0_portefeuille.md` |
+| `app.services.portwatch` | `docs/phase0/portwatch.md` |
+| `app.services.presented_statements` | `docs/phase0/etats-presentes-faits.md`, `docs/phase0/etats-presentes-signe.md`, `docs/phase0/etats-presentes.md` |
+| `app.services.primary_dealers` | `docs/phase0/primary-dealers.md` |
+| `app.services.proxy_contests` | — |
+| `app.services.ratio_currency` | `docs/phase0/ratios-devises.md` |
+| `app.services.revenue_segments` | `docs/phase0/segments-revenus.md` |
+| `app.services.sec_entity` | `docs/phase0/profil-sec.md` |
+| `app.services.sec_exchange` | `docs/phase0/place-cotation-sec.md` |
+| `app.services.sector_performance` | `docs/phase0/performances-sectorielles.md` |
+| `app.services.shelf_registration` | `docs/phase0/dilution.md` |
+| `app.services.short_interest` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
+| `app.services.soma` | `docs/phase0/soma.md` |
+| `app.services.split_previous_close` | `docs/phase0/division-veille.md` |
+| `app.services.split_series` | `docs/phase0/division-serie.md` |
+| `app.services.spread_edge` | `docs/phase0/edge-fenetre-mesure.md`, `docs/phase0/edge-fenetre.md`, `docs/phase0/fiche-ordre.md` |
+| `app.services.tax_sheet` | `docs/phase0/fiche-fiscale.md` |
+| `app.services.tear_sheet` | `docs/phase0/fiche-synthese.md`, `docs/phase0/part-dirigeants.md` |
+| `app.services.technicals` | `docs/phase0/indicateurs-techniques.md` |
+| `app.services.tenk_sections` | `docs/phase0/sections-10k.md` |
+| `app.services.thirteenf` | `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
+| `app.services.ticker_mapping` | `docs/phase0/debrief_roadmap.md`, `docs/phase0/halal_status_manuel.md`, `docs/phase0/identite_symbole.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/watchlist.md` |
+| `app.services.transactions_contract` | `docs/phase0/contrat-transactions.md` |
+| `app.services.truncated_history` | `docs/phase0/division-historique.md` |
+| `app.services.var_backtest` | `docs/phase0/var-backtest.md` |
+| `app.services.vix_structure` | `docs/phase0/vix-clotures.md`, `docs/phase0/vix-structure.md` |
+| `app.services.volatility_sizing` | `docs/phase0/taille-volatilite-mesure.md`, `docs/phase0/taille-volatilite.md` |
+| `app.services.watchlist_filings` | `docs/phase0/depots-watchlist.md` |
+| `app.services.xbrl_quarters` | `docs/phase0/trimestres-neuf-mois-coalesce.md`, `docs/phase0/trimestres-pont-entre-tags.md`, `docs/phase0/trimestriels-10q-apparies.md`, `docs/phase0/trimestriels-10q-taille.md`, `docs/phase0/trimestriels-10q.md` |
+| `app.services.yahoo_splits` | `docs/phase0/splits-a-venir.md` |
 
 ## Écritures laissées hors de la planification
 

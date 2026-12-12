@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 10:10 UTC — pilote local (Sonnet) : F115 `LIVRÉ`, R65 dans la file (`#1019`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#266` fusionnée à 09:58. D145 et D146 lundi : plus aucune ligne prenable.
+- **Fait** : `#1019` (F115 `LIVRÉ`, R65 `PRÊT` : échéancier de la dette, Phase 0 `#1013`). `etat` vert, non fusionnée.
+- **Vu** : `/health`, `exclusions` en échec ce matin (OHCHR, attendu depuis `#622`) ; `presented_statements` périmé (D114), passage dimanche 04:00 UTC.
+- **Suite** : R65 (back) ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 09:57 UTC — pilote local (Sonnet) : F115, volume vendu à découvert en séance (`front#266`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Dernière livrée D152 (back) : donc F115.

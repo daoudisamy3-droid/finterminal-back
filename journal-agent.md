@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 09:11 UTC — pilote local (Sonnet) : D152, filtre des signaux décrit à l'envers (`#1018`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#265` fusionnée, D145 et D146 lundi : donc D152 (back).
+- **Fait** : `#1018` (D152, et D152 + F114 `LIVRÉ` dans la file). CI verte, non fusionnée.
+- **Mesuré** (331 lignes) : les 14 `4_not` sont des placebos, 12 avec une reproduction `1_good` ; ils étaient dits « non répliqués ».
+- **Suite** : F115 (front) ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 08:48 UTC — pilote local (Sonnet) : F114, signaux publiés à l'écran (`front#265`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. Dernière livrée F113 (front), aucune ligne back `PRÊT`, D145 et D146 lundi : donc F114.

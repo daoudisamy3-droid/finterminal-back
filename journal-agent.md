@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 21:20 UTC — pilote local (Sonnet) : F120 inscrit `LIVRÉ` (`#1032`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#271` fusionnée à 21:09.
+- **Fait** : `#1032` (file et état seuls ; `etat` vert, `pytest` sauté). Non fusionnée.
+- **Mesuré** : MCP `agenda`, 6 familles sur 6 servies, 24 dates ; EOG détachement 15/01, paiement 29/01. Déploiement du front en succès.
+- **Suite** : R72 (DIX recalculé, Phase 0) ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 21:10 UTC — pilote local (Sonnet) : F120, l'agenda à l'écran (`front#271`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1031` fusionnée.

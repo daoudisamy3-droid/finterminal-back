@@ -246,7 +246,7 @@ Les manques qui ont une **source officielle gratuite** :
 | `taiwan-revenue` | API ouverte TWSE | mesuré ci-dessous, instantané seulement |
 | `bond-trades` | TRACE de la FINRA | la page du catalogue rend **404** |
 | `fx-interventions` | ministère des Finances japonais | non mesuré |
-| `debt-maturities` | déductible du XBRL déjà téléchargé | non mesuré |
+| `debt-maturities` | déductible du XBRL déjà téléchargé | **mesuré, 8 titres sur 12** |
 | `supply-chain` | aucune source gratuite identifiée | écarté pour l'instant |
 
 Ses familles `theses`, `catalysts`, `wall-summary`, `askg` produisent des
@@ -277,5 +277,9 @@ variations, cumuls).
   « Dépôts et sites directs », aujourd'hui vide.
 - Les reels Instagram restent **non analysés**, faute d'un accès qui ne demande
   ni connexion ni contournement.
-- `debt-maturities` et les interventions de change japonaises ne sont pas
-  mesurés.
+- **`debt-maturities` est MESURÉ** : 8 titres sur 12 servent un échéancier
+  complet, sans aucune source neuve, et la mesure a trouvé trois pièges dont
+  un qui a failli me faire écrire qu'Exxon ne publie pas le sien — c'était
+  ma sonde qui court-circuitait la substitution de CIK du service.
+  [`parallele-echeancier-dette.md`](parallele-echeancier-dette.md)
+- Les interventions de change japonaises ne sont toujours pas mesurées.

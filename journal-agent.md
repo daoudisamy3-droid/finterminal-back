@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 17:15 UTC — pilote local (Sonnet) : F118, la note du matin à l'écran (`front#269`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1024` ouverte (file « Parallèle »), en conflit depuis `#1025`.
+- **Fait** : conflit de `#1024` levé (une seule ligne F118, R67 à R73 inchangées) ; `front#269` (Actualités › Note du matin). Build, 130 `check:*` et smoke à 0.
+- **Suite** : après fusion de `front#269`, passer F118 `LIVRÉ` (PR back) ; puis R67 (si `#1024` est fusionnée) ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 17:50 UTC — pilote local (Sonnet) : D154, note du matin sans devises ni matières (`#1025`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

@@ -332,6 +332,21 @@ async def watchlist_chart(
     )
 
 
+async def earnings_rows(
+    request: Request, symbols: list[str], today: date
+) -> list[dict[str, Any]]:
+    """Une ligne de calendrier par titre. Partagée avec l'agenda (R71), qui y
+    passe les titres DÉTENUS : la même règle de recoupement pour les deux."""
+    calendar = await load_calendar(
+        getattr(request.app.state, "finnhub", None),
+        getattr(request.app.state, "fmp", None),
+        getattr(request.app.state, "yfinance", None),
+        symbols,
+        today,
+    )
+    return [calendar.get(symbol) or empty_calendar_item(symbol, today) for symbol in symbols]
+
+
 @router.get("/calendar")
 async def watchlist_calendar(
     request: Request, db: AsyncSession = Depends(get_db)
@@ -365,14 +380,7 @@ async def watchlist_calendar(
     kept = items[:WATCHLIST_MAX_SYMBOLS]
     symbols = [item["symbol"] for item in kept]
 
-    calendar = await load_calendar(
-        getattr(request.app.state, "finnhub", None),
-        getattr(request.app.state, "fmp", None),
-        getattr(request.app.state, "yfinance", None),
-        symbols,
-        today,
-    )
-    rows = [calendar.get(symbol) or empty_calendar_item(symbol, today) for symbol in symbols]
+    rows = await earnings_rows(request, symbols, today)
     return build_calendar_payload(rows, as_of=today, total=len(items))
 
 

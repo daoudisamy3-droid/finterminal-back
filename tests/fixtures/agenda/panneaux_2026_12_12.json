@@ -1,0 +1,50 @@
+{
+  "_provenance": "Réponses servies par le MCP FinTerminal le 2026-12-12 vers 19:55 UTC (macro_calendar days=90, watchlist_calendar, portfolio_dividends_calendar, markets_ipo_calendar, markets_splits_calendar, macro_fomc_meetings), abrégées : champs non lus par l'agenda retirés, 4 divisions sur 180, 9 réunions sur 57.",
+  "macro": {"source": "fred", "data": {"window": {"start": "2026-12-12", "end": "2027-03-12", "days": 90}, "truncated": false, "releases": [
+    {"date": "2026-12-15", "days_ahead": 3, "key": "PPI", "label": "Indice des prix à la production (PPI)", "fred_name": "Producer Price Index"},
+    {"date": "2026-12-16", "days_ahead": 4, "key": "RETAIL_SALES", "label": "Ventes de détail (estimation avancée)", "fred_name": "Advance Monthly Sales for Retail and Food Services"},
+    {"date": "2026-12-16", "days_ahead": 4, "key": "INDUSTRIAL_PRODUCTION", "label": "Production industrielle et utilisation des capacités (G.17)", "fred_name": "G.17 Industrial Production and Capacity Utilization"},
+    {"date": "2026-12-17", "days_ahead": 5, "key": "HOUSING_STARTS", "label": "Mises en chantier (New Residential Construction)", "fred_name": "New Residential Construction"},
+    {"date": "2026-12-17", "days_ahead": 5, "key": "JOBLESS_CLAIMS", "label": "Inscriptions hebdomadaires au chômage", "fred_name": "Unemployment Insurance Weekly Claims Report"},
+    {"date": "2026-12-18", "days_ahead": 6, "key": "CONSUMER_SENTIMENT", "label": "Confiance des consommateurs (Université du Michigan)", "fred_name": "Surveys of Consumers"},
+    {"date": "2026-12-23", "days_ahead": 11, "key": "HOUSING_STARTS", "label": "Mises en chantier (New Residential Construction)", "fred_name": "New Residential Construction"},
+    {"date": "2026-12-23", "days_ahead": 11, "key": "GDP", "label": "Produit intérieur brut (PIB)", "fred_name": "Gross Domestic Product"},
+    {"date": "2026-12-23", "days_ahead": 11, "key": "PCE", "label": "Revenus et dépenses des ménages (PCE)", "fred_name": "Personal Income and Outlays"},
+    {"date": "2026-12-24", "days_ahead": 12, "key": "JOBLESS_CLAIMS", "label": "Inscriptions hebdomadaires au chômage", "fred_name": "Unemployment Insurance Weekly Claims Report"},
+    {"date": "2026-12-31", "days_ahead": 19, "key": "JOBLESS_CLAIMS", "label": "Inscriptions hebdomadaires au chômage", "fred_name": "Unemployment Insurance Weekly Claims Report"}
+  ]}},
+  "fomc": {"source": "federal_reserve", "data": {"meetings": [
+    {"meeting_date": "2027-11-17", "month": "November", "days": "16-17*", "projections": true, "scheduled": true, "held": false},
+    {"meeting_date": "2027-10-27", "month": "October", "days": "26-27", "projections": false, "scheduled": true, "held": false},
+    {"meeting_date": "2027-09-15", "month": "September", "days": "14-15*", "projections": true, "scheduled": true, "held": false},
+    {"meeting_date": "2027-07-28", "month": "July", "days": "27-28", "projections": false, "scheduled": true, "held": false},
+    {"meeting_date": "2027-06-09", "month": "June", "days": "8-9*", "projections": true, "scheduled": true, "held": false},
+    {"meeting_date": "2027-04-28", "month": "April", "days": "27-28", "projections": false, "scheduled": true, "held": false},
+    {"meeting_date": "2027-03-17", "month": "March", "days": "16-17*", "projections": true, "scheduled": true, "held": false},
+    {"meeting_date": "2027-01-27", "month": "January", "days": "26-27", "projections": false, "scheduled": true, "held": false},
+    {"meeting_date": "2026-12-09", "month": "December", "days": "8-9*", "projections": true, "scheduled": true, "held": true}
+  ]}},
+  "watchlist": {"as_of": "2026-12-12", "count": 6, "total": 6, "items": [
+    {"symbol": "BSX", "status": "estimated", "dates": [{"date": "2027-02-02", "routes": ["earnings_calendar"]}, {"date": "2027-02-10", "routes": ["earnings_surprises"]}], "spread_days": 8, "single_source_cause": null, "unavailable_reason": null},
+    {"symbol": "ADBE", "status": "estimated", "dates": [{"date": "2027-03-10", "routes": ["earnings_calendar"]}, {"date": "2027-03-11", "routes": ["earnings_surprises"]}], "spread_days": 1, "single_source_cause": null, "unavailable_reason": null},
+    {"symbol": "PODD", "status": "estimated", "dates": [{"date": "2027-02-16", "routes": ["earnings_calendar"]}, {"date": "2027-02-17", "routes": ["earnings_surprises"]}], "spread_days": 1, "single_source_cause": null, "unavailable_reason": null},
+    {"symbol": "NAVN", "status": "single_source", "dates": [{"date": "2027-03-24", "routes": ["earnings_surprises"]}], "spread_days": null, "single_source_cause": "other_route_not_published", "unavailable_reason": null},
+    {"symbol": "RS", "status": "estimated", "dates": [{"date": "2027-02-16", "routes": ["earnings_calendar"]}, {"date": "2027-02-17", "routes": ["earnings_surprises"]}], "spread_days": 1, "single_source_cause": null, "unavailable_reason": null},
+    {"symbol": "MPWR", "status": "estimated", "dates": [{"date": "2027-02-03", "routes": ["earnings_calendar"]}, {"date": "2027-02-04", "routes": ["earnings_surprises"]}], "spread_days": 1, "single_source_cause": null, "unavailable_reason": null}
+  ]},
+  "dividendes": {"as_of": "2026-12-12", "count": 6, "upcoming_count": 1, "items": [
+    {"ticker": "EOG", "quote_symbol": "EOG", "status": "upcoming", "ex_dividend": {"date": "2027-01-15", "is_upcoming": true, "days_until": 34}, "dividend_payment": {"date": "2027-01-29", "is_upcoming": true, "days_until": 48, "unavailable_reason": null}, "unavailable_reason": null},
+    {"ticker": "RIO", "quote_symbol": "RIO", "status": "past", "ex_dividend": {"date": "2026-08-14", "is_upcoming": false, "days_until": -120}, "dividend_payment": {"date": "2026-09-24", "is_upcoming": false, "days_until": -79, "unavailable_reason": null}, "unavailable_reason": null},
+    {"ticker": "AIXA", "quote_symbol": "AIXA.DE", "status": "past", "ex_dividend": {"date": "2026-05-14", "is_upcoming": false, "days_until": -212}, "dividend_payment": {"date": null, "is_upcoming": null, "days_until": null, "unavailable_reason": "not_served_by_source"}, "unavailable_reason": null},
+    {"ticker": "AIXA.DE", "quote_symbol": "AIXA.DE", "status": "past", "ex_dividend": {"date": "2026-05-14", "is_upcoming": false, "days_until": -212}, "dividend_payment": {"date": null, "is_upcoming": null, "days_until": null, "unavailable_reason": "not_served_by_source"}, "unavailable_reason": null},
+    {"ticker": "TMDX", "quote_symbol": "TMDX", "status": null, "ex_dividend": {"date": null, "is_upcoming": null, "days_until": null}, "dividend_payment": {"date": null, "is_upcoming": null, "days_until": null, "unavailable_reason": "not_served_by_source"}, "unavailable_reason": "not_served_by_source"},
+    {"ticker": "TTAN", "quote_symbol": "TTAN", "status": null, "ex_dividend": {"date": null, "is_upcoming": null, "days_until": null}, "dividend_payment": {"date": null, "is_upcoming": null, "days_until": null, "unavailable_reason": "not_served_by_source"}, "unavailable_reason": "not_served_by_source"}
+  ]},
+  "ipo": {"source": "finnhub", "data": [], "cached": true},
+  "splits": {"source": "yahoo_visualization", "data": {"window": {"from": "2026-12-12", "to": "2027-01-11", "days": 31}, "complete": true, "splits": [
+    {"symbol": "006490.KS", "name": "FREET", "payable_on": "2026-12-14", "old_shares": 1, "new_shares": 0, "ratio": null, "direction": null, "ratio_unavailable_reason": "zero_value"},
+    {"symbol": "HESAY", "name": "Hermes International SA", "payable_on": "2026-12-14", "old_shares": 1, "new_shares": 5, "ratio": 5, "direction": "split", "ratio_unavailable_reason": null},
+    {"symbol": "IGC", "name": "IGC Pharma Inc", "payable_on": "2026-12-15", "old_shares": 10, "new_shares": 1, "ratio": 0.1, "direction": "reverse_split", "ratio_unavailable_reason": null},
+    {"symbol": "MSLOY", "name": "Mitsui O.S.K. Lines Ltd", "payable_on": "2027-01-05", "old_shares": 1, "new_shares": 1, "ratio": null, "direction": null, "ratio_unavailable_reason": "one_for_one"}
+  ]}}
+}

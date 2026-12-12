@@ -521,7 +521,10 @@ class EDGARService:
     # propres), valorisé au cours de ce jour. Nouveau compteur
     # `coverage.instants_off_fiscal_year_end`. Sans bump, le bilan de mars
     # restait servi 7 jours. `docs/phase0/fin-exercice.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v11"
+    #
+    # v12 (R65) : bloc `debt_maturities`, l'échéancier de la dette d'un seul
+    # exercice. Sans bump, le payload sans le bloc restait servi 7 jours.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v12"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

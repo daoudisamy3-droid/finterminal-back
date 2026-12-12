@@ -271,6 +271,10 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   (`..._carries_a_shape_version`, `..._without_proxy_short_circuits...`) y
   échouent ce jour-là, sur une branche qui ne touche pas `edgar.py`, et passent
   en CI ; cause non cherchée.
+- **Sur le pilote, lancer `pytest tests`, pas `pytest` seul** — mesuré le
+  2026-12-12 à D156 : une copie de travail laissée dans `mesures/` casse la
+  collecte (`ImportPathMismatchError`) et rien ne tourne ; derrière `| tail`, la
+  commande sort quand même en 0.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 11:50 UTC — pilote local (Sonnet) : F117, dette éteinte expliquée à l'écran (`front#268`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#268` ouverte, CI verte, non fusionnée. Phrase pour `long_term_debt_zero_at_latest_close`, fixture rejouée par la vraie route.
+- **Vérifié** : build, `check:*` et smoke à 0 ; TTAN relu au MCP en production (même raison, clôtures 31/01/2025 et 31/01/2026).
+- **Vu** : `cron-revenue-segments` de nouveau en succès sur `a747ec9a`.
+- **Suite** : après fusion de `front#268`, F117 `LIVRÉ` (PR back), puis D145 (back, alternance).
+
 ## 2026-12-12 11:35 UTC — pilote local (Sonnet) : D153, calendrier de dette éteinte retiré (`#1021`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#267` fusionnée à 10:57 ; D145 et D146 lundi : donc la correction notée au réveil précédent.

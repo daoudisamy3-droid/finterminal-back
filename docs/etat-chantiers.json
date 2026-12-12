@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T15:59:00Z",
-      "reveil_precedent": "D154 : la note du matin lit enfin ses devises et ses matières premières",
-      "reveil_prochain": "F118 : la note du matin à l'écran",
+      "mis_a_jour": "2026-12-12T18:45:00Z",
+      "reveil_precedent": "R67 : l'inventaire de l'existant, tiré du code ; F118 livrée",
+      "reveil_prochain": "Alternance : première ligne F PRÊT, sinon R68 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 461 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 487 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 463 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 494 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -652,7 +652,7 @@
     { "ref": "D153", "type": "dette", "titre": "Fiche : un vieux calendrier de dette restait affiché après le remboursement", "etat": "LIVRÉ", "pr": "#1021", "note": "Quand les derniers comptes publient zéro dette à long terme, l'ancien calendrier de remboursement n'est plus montré : sur ServiceTitan, il annonçait encore 105 M$ à rendre." },
     { "ref": "D154", "type": "dette", "titre": "Note du matin : devises et matières premières toujours vides", "etat": "LIVRÉ", "pr": "#1025", "note": "La note annonçait les devises et les matières premières indisponibles alors qu'elles étaient bien lues. Corrigé." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
-    { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "PRÊT", "pr": null, "note": "La note du matin (dernière séance et ce qui vient) est calculée mais n'a pas encore de page. Prochain chantier, une fois la correction D154 en ligne." },
+    { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -679,9 +679,17 @@
     { "ref": "F62", "type": "lot", "titre": "Front : dire quelle séance attend sa clôture dans la performance", "etat": "LIVRÉ", "pr": "front#211", "note": "Sous la performance, l'écran dit à quel jour elle est arrêtée et quelle clôture manque." },
     { "ref": "F61", "type": "lot", "titre": "Front : dire de quel jour date le cours de l'indice", "etat": "LIVRÉ", "pr": "front#210", "note": "Sous la comparaison avec l'indice, l'écran dit de quel jour date son cours." },
     { "ref": "F60", "type": "lot", "titre": "Front : l'écran des alertes officielles suit les nouveaux types", "etat": "LIVRÉ", "pr": "front#209", "note": "L'écran suit tous les types d'annonces officielles, avec des titres courts, et la plus récente ne se cache plus." },
-    { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." }
+    { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." },
+    { "ref": "R67", "type": "lot", "titre": "Inventaire de ce que contient FinTerminal, tiré du code", "etat": "LIVRÉ", "pr": "#1026", "note": "Une liste à jour de tout ce que le terminal contient, refaite par la machine : elle ne peut plus se périmer." },
+    { "ref": "R68", "type": "lot", "titre": "Quelles familles de données n'ont aucune fiche de décision", "etat": "PRÊT", "pr": null, "note": "Mesurer le trou avant de le combler." },
+    { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "PRÊT", "pr": null, "note": "Indice publié gratuitement, à vérifier avant reprise." },
+    { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "PRÊT", "pr": null, "note": "Séries longues, conditions d'usage à lire d'abord." },
+    { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "PRÊT", "pr": null, "note": "Résultats, dividendes, introductions, banque centrale au même endroit." },
+    { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "PRÊT", "pr": null, "note": "Vendu environ 720 $ par mois, recalculable depuis des fichiers gratuits." },
+    { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite (après R67)", "etat": "PRÊT", "pr": null, "note": "Ce que le terminal est devenu et ce qui s'est accumulé." }
   ],
   "journal": [
+    { "date": "2026-12-12 18:45 UTC", "etape": "Faire la liste de tout ce que FinTerminal contient", "resultat": "La liste est produite par la machine à partir du code. Rien de visible à l'écran.", "suite": "R68 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 15:59 UTC", "etape": "Corriger deux rubriques toujours vides de la note du matin", "resultat": "Les devises et les matières premières sont de nouveau dans la note.", "suite": "F118 : la note à l'écran ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 11:56 UTC", "etape": "Dire pourquoi un ancien calendrier de dette n'est plus montré", "resultat": "Livré à l'écran. Les deux étapes restantes dépendent des cours de lundi.", "suite": "D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 10:12 UTC", "etape": "Quand la dette d'une société doit être remboursée", "resultat": "FinTerminal le lit année par année. Contrôle au texte : une société (EOG) avait décalé ses années, ce cas n'est pas montré.", "suite": "F116 (à l'écran), D145 et D146 lundi 14/12." },

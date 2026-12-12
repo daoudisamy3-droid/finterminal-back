@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T23:30:00Z",
-      "reveil_precedent": "D157 : une panne de la mémoire rapide se voit désormais",
-      "reveil_prochain": "R74 : documenter les dix parties non écrites ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-12T23:55:00Z",
+      "reveil_precedent": "R74 : les dix parties sans trace écrite ont leur note",
+      "reveil_prochain": "R76 et R77 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 472 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 473 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 502 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -687,8 +687,8 @@
     { "ref": "F59", "type": "lot", "titre": "Front : chercher une série économique par mots dans Macro › Séries", "etat": "LIVRÉ", "pr": "front#207", "note": "La page Macro, onglet Séries, cherche une série économique par mots anglais et ouvre celles que le terminal sait lire." },
     { "ref": "R67", "type": "lot", "titre": "Inventaire de ce que contient FinTerminal, tiré du code", "etat": "LIVRÉ", "pr": "#1026", "note": "Une liste à jour de tout ce que le terminal contient, refaite par la machine : elle ne peut plus se périmer." },
     { "ref": "R68", "type": "lot", "titre": "Quelles familles de données n'ont aucune fiche de décision", "etat": "LIVRÉ", "pr": "#1027", "note": "Sur 202 briques du terminal, 103 n'ont pas de fiche qui explique les choix faits, dont 10 sans aucune trace écrite." },
-    { "ref": "R74", "type": "lot", "titre": "Écrire ce qui manque pour les 10 briques sans aucune trace", "etat": "PRÊT", "pr": null, "note": "Issu de la mesure précédente." },
-    { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées (après R74)", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures." },
+    { "ref": "R74", "type": "lot", "titre": "Écrire ce qui manque pour les 10 briques sans aucune trace", "etat": "LIVRÉ", "pr": "#1038", "note": "Dix notes écrites ou complétées. Rien à l'écran." },
+    { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures." },
     { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "LIVRÉ", "pr": "#1028", "note": "Le site des auteurs publie l'indice sous licence libre, chaque jour depuis 1985." },
     { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "LIVRÉ", "pr": "#1029", "note": "FinTerminal lit l'indice chaque jour et chaque mois ; la page reste à faire." },
     { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "LIVRÉ", "pr": "#1030", "note": "Écartés : les séries se lisent, mais leur auteur interdit de les copier ou de les réafficher sans son accord écrit." },
@@ -700,6 +700,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
   ],
   "journal": [
+    { "date": "2026-12-12 23:55 UTC", "etape": "Écrire les notes manquantes de dix parties", "resultat": "Fait (#1038). Rien de visible à l'écran.", "suite": "R75, R76, R77 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 23:30 UTC", "etape": "D157 — panne de la mémoire rapide", "resultat": "Corrigé (#1037) : le bilan de santé interroge vraiment la mémoire rapide.", "suite": "R74, puis R76 et R77." },
     { "date": "2026-12-12 22:53 UTC", "etape": "Écrire le plan du terminal et ce qui s'est accumulé", "resultat": "Fait. La structure est saine ; trois corrections entrent dans la file. Rien de visible à l'écran.", "suite": "D157 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 22:10 UTC", "etape": "Ventes à découvert du jour : la durée demandée par l'assistant était ignorée", "resultat": "Corrigé, et vérifié sur tous les autres outils de l'assistant : aucun autre cas.", "suite": "R73 ; D145 et D146 lundi 14/12." },

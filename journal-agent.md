@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 02:47 UTC — pilote local (Sonnet) : D151, 13F publié après le 12 (`#1012`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1011` (session parallèle, documentation) : verte et `clean` à 02:45.
+- **Vu au MCP** : D147, D148 et D149 tiennent (`AIXA.DE` du 11/12 complète, Brent seul refusé). D56 tient : `KEX`, `NUE` en `2026-Q2`.
+- **Fait** : le jeu 13F de septembre-novembre manquait au passage du 12/12 ; `refresh_13f --if-new` en second pas du mercredi. `#1012` verte (`pytest`, `etat`), non fusionnée.
+- **D146** : lecture à +4 h prise à 02:24 (143 lectures, 0 erreur), non commitée ; reste la référence après 05:00 UTC, puis `python -m scripts.measure_ligne_du_soir`.
+- **Suite** : D146 après 05:00 ; D145 lundi 14/12 ; mercredi 16/12, lire `fails_to_deliver.schedule.last_run`.
+
 ## 2026-12-11 22:06 UTC — pilote local (Opus) : D146, premier soir lu (rien de commité)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte (back et front). Dernière livrée F111 (front) : ligne back, D146 dans sa fenêtre.

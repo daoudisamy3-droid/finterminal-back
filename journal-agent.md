@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 18:45 UTC — pilote local (Sonnet) : R67, l'inventaire généré depuis le code (`#1026`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#269` et `#1024` fusionnées.
+- **Fait** : `#1026` (`scripts/inventory.py`, `docs/inventaire.md`, 4 tests) ; F118 `LIVRÉ`, R68 à R73 ajoutées à l'état. CI verte, non fusionnée.
+- **Mesuré** : 157 routes, 136 outils, 178 modules, 20 travaux, 43 tables ; `next_run_at` laissé à `/health`.
+- **Vu** : `pytest` sans `tests` collecte l'ancienne copie `mesures/wt-d143` et s'arrête : lancer `pytest tests`.
+- **Suite** : première ligne F `PRÊT` s'il y en a une, sinon R68 ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 17:15 UTC — pilote local (Sonnet) : F118, la note du matin à l'écran (`front#269`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1024` ouverte (file « Parallèle »), en conflit depuis `#1025`.

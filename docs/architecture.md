@@ -124,14 +124,13 @@ processus web**, ce qu'est le `Procfile` aujourd'hui.
 
 Classé par ce que ça peut coûter. Chaque point renvoie à sa ligne de file.
 
-**a. Une panne de Redis en cours de service ne se verrait nulle part** (D157).
-`Cache.enabled` n'est posé qu'à la connexion, au démarrage. Ensuite, une lecture
-ou une écriture qui échoue rend `None` et s'écrit au niveau `DEBUG`, que la
-configuration des journaux (`INFO`) n'affiche pas ; `/health` sert
-`redis_connected` depuis ce même drapeau, donc `true`. L'application resterait
-juste mais lente, et chaque page repaierait les budgets des sources (FMP 250 par
-jour, TwelveData 800). À l'inverse, un Redis absent au démarrage laisse le cache
-éteint jusqu'au déploiement suivant, et là `/health` le dit. Lu dans le code ;
+**a. Une panne de Redis en cours de service ne se voyait nulle part** (D157,
+corrigé). `Cache.enabled` n'était posé qu'au démarrage, et `/health` servait
+`redis_connected` depuis ce drapeau. `/health` interroge désormais Redis (`ping`
+borné à 1 s), la première erreur d'une série part en `WARNING`, et un Redis absent
+au démarrage se rallume au premier `/health` qui l'entend répondre. Reste : les
+lectures et écritures elles-mêmes n'ont pas de délai borné, donc un Redis muet
+(connexion ouverte, aucune réponse) retiendrait les requêtes. Lu dans le code ;
 jamais observé en production.
 
 **b. Hors États-Unis, une seule source.** Dans le plan international, **14

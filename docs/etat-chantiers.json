@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 456 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 483 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -641,6 +641,7 @@
     { "ref": "D149", "type": "dette", "titre": "Matières premières : quatre cartes sans courbe alors que leur contrat est bien connu", "etat": "LIVRÉ", "pr": "#1006", "note": "Quand la source rate une réponse, FinTerminal redemande et retente au bout d'une minute au lieu de cinq, et note pourquoi la courbe manque. La cause exacte de vendredi en ligne reste à confirmer." },
     { "ref": "D150", "type": "dette", "titre": "Comparaison à l'indice : en journée, ton portefeuille était comparé à l'indice de la veille", "etat": "LIVRÉ", "pr": "#1008", "note": "La comparaison prend maintenant le cours de l'indice au même moment que tes actions. Vendredi 11/12 à 16h12, ton avance était de 13,32 € et non de 7,78 €." },
     { "ref": "D151", "type": "dette", "titre": "Détention : la liste des institutions publiée après le 12 attendait trois mois", "etat": "LIVRÉ", "pr": "#1012", "note": "La liste officielle est publiée par trimestre, parfois quelques jours après le passage prévu. FinTerminal la cherche maintenant chaque mercredi." },
+    { "ref": "D152", "type": "dette", "titre": "Signaux de la recherche : un filtre mal décrit", "etat": "PRÊT", "pr": "", "note": "La description dit « signaux non reproduits » là où la source parle de la preuve dans l'article d'origine." },
     { "ref": "F111", "type": "lot", "titre": "Front : dire que le cours de l'indice est celui de la séance en cours", "etat": "LIVRÉ", "pr": "front#262", "note": "Sous la comparaison à l'indice, l'heure du cours utilisé quand la Bourse de Londres est encore ouverte." },
     { "ref": "F112", "type": "lot", "titre": "Positions vendeuses au Royaume-Uni et au Danemark, à l'écran", "etat": "LIVRÉ", "pr": "front#263", "note": "Recherche par société dans la page Macro, onglet Positionnement." },
     { "ref": "F113", "type": "lot", "titre": "Cours mensuels des matières premières (Banque mondiale)", "etat": "LIVRÉ", "pr": "front#264", "note": "71 matières premières mois par mois depuis 1960, dans Marchés, Matières premières." },

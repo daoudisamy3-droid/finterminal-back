@@ -70,6 +70,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   assertion, la liste de famille de `test_fund_book.py`, qui n'est pas un
   compteur mais une décision : la mettre à jour en écrivant pourquoi l'outil
   est en lecture.
+- **`docs/inventaire.md` est généré** (R67) : une route, un outil MCP, un module
+  de `app/services/`, un travail planifié ou une table de plus, et
+  `python -m scripts.inventory` se relance dans la même PR, sinon
+  `tests/test_inventory.py` est rouge. En cas de conflit sur ce fichier, on le
+  régénère, on ne le résout pas à la main.
 - **Ne jamais exporter `FINTERMINAL_API_KEY` pendant `pytest`** : le contrôle
   d'accès s'active et chaque appel de test sort en 401. `conftest.py` neutralise
   `DATABASE_URL`, pas celle-là.

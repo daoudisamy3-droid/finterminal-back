@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 19:45 UTC — pilote local (Sonnet) : R69-1, le risque géopolitique branché (`#1029`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.
+- **Fait** : `#1029` (route + outil `macro_geopolitical_risk`, 137 outils ; R69-1 `LIVRÉ`, ligne F119 `PRÊT`). CI verte, non fusionnée.
+- **Mesuré** : 0,9 s à froid, à la requête ; dernière observation 07/12 ; mensuel entier 198 740 o à 4 décimales, d'où 2.
+- **À vérifier après déploiement** : le payload MCP de `macro_geopolitical_risk`.
+- **Suite** : F119 (la page) après fusion et déploiement ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 18:20 UTC — pilote local (Sonnet) : R69, la source du risque géopolitique (`#1028`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.

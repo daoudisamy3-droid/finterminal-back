@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-12 22:45 UTC — pilote local (Sonnet) : D156, durée ignorée par un outil MCP (`#1035`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1034` verte, pas encore fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1035`, empilée sur `#1034` (fusionner `#1034` d'abord). `days` devient `sessions` ; un test confronte les paramètres relayés par tous les outils à leurs routes. CI verte, non fusionnée.
+- **Mesuré** : au MCP, `EOG` `sessions=5` rendait 30 séances. Un seul outil fautif. En local 8 730 verts, 2 rouges connus (`test_governance`).
+- **Suite** : payload MCP `ticker_short_volume("EOG", sessions=5)` et `("BRK-B")` après déploiement ; R73 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 22:00 UTC — pilote local (Sonnet) : D155, ventes à découvert du jour (`#1034`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1033` fusionnée ; aucune ligne F `PRÊT`.

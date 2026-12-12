@@ -92,3 +92,68 @@ séance, dernière date de leur fichier.
 **Décision.** Les cinq tenus → une ligne de code s'ajoute à la file (`R72-1`),
 sous un nom à nous et sans verdict. Un seul tombe → rien dans `app/`, la cause est
 nommée ici, et **aucune deuxième formule n'est essayée** sur ces mêmes séances.
+
+## 4. Résultat, lu le 2026-12-12 (séances du 2025-12-15 au 2026-12-11)
+
+Gel : `docs/phase0/indice-achats-hors-bourse.json` (nos valeurs et les écarts
+agrégés, aucune valeur de SqueezeMetrics).
+
+| n° | mesuré | verdict |
+|---|---|---|
+| C1 | 503 ou 504 titres à chaque séance, 27 changements datés défaits un à un | **tenu** |
+| C2 | de 97,4 % à 100 % ; **98 séances sur 250 sous 98 %**, du 15/12/2025 au 06/05/2026 | **tombe** |
+| C3 | écart moyen signé +0,049 point | **tenu** |
+| C4 | corrélation des niveaux 0,9989 | **tenu** |
+| C5 | corrélation des variations 0,9982 | **tenu** |
+
+Écart absolu médian **0,04 point**, maximum 0,86 (06/04/2026), pour un indice
+publié qui bouge de 1,27 point un jour médian. **La formule du livre blanc, à la
+clôture du jour, est donc bien celle du chiffre publié**, au bruit des titres
+manquants près.
+
+**La formule du dépôt `jensolson` ne l'est pas.** La somme d'actions sur tous les
+titres (son principe, sans son double compte) s'écarte de 3,87 points en médiane
+et jusqu'à 8,5, avec une corrélation de 0,59.
+
+### Pourquoi C2 tombe : on rejoue le passé, et le passé a perdu des titres
+
+Quatorze symboles expliquent tous les trous, de deux façons :
+
+- **neuf titres rachetés ou sortis de cote** (`TECH`, `AES`, `KVUE`, `WBD`,
+  `AVB`, `EA`, `CTRA`, `HOLX`, `DAY`) : FINRA a la ligne, Yahoo ne rend plus
+  aucun cours, même pour les jours où le titre cotait ;
+- **cinq changements de symbole** (`SKYD`, `VMRK`, `ECHO`, `BNY`, `MRSH`) : le
+  cours est là sous le nouveau symbole, FINRA garde l'ancien avant la date.
+
+Les deux se voient en arrière, pas au jour le jour : **depuis le 04/12/2026, les
+six séances lues ont 503 titres sur 503.** Six séances ne suffisent pas à le
+conclure ; c'est une autre question que C2, et elle demande d'autres séances.
+
+**Décision, telle qu'écrite au § 3 : rien dans `app/`.** Aucune deuxième formule
+n'a été essayée, et le seuil de C2 n'est pas déplacé. La suite est une mesure
+neuve, sur des séances que personne n'a encore lues (`R72-1`) :
+
+- dix séances consécutives à partir du **lundi 14/12/2026**, rééquilibrage
+  trimestriel de l'indice compris, lues **une fois** après le 28/12 ;
+- passe si **chacune** a au moins 98 % de ses titres avec une ligne FINRA et une
+  clôture ; tous les trous sont nommés ;
+- **aucune nouvelle lecture chez SqueezeMetrics** : la formule est jugée (C3 à C5).
+
+Si elle passe, l'indice se sert à partir de séances récentes, calculé le soir et
+gardé, sous un nom à nous, **sans lire un « achat » là où FINRA publie une vente à
+découvert déclarée** : c'est l'interprétation du livre blanc, pas une mesure.
+
+### Coût relevé
+
+Un fichier FINRA de 518 Ko par séance (médiane), et les clôtures d'environ 503
+titres. Trop pour un calcul à la requête : un jeu planifié, donc avec son seuil
+d'âge et son surveillant.
+
+## 5. Trouvé en mesurant : Berkshire classe B n'est pas absent de FINRA
+
+Le 11/12, `docs/phase0/parallele-regsho-daily.md` concluait que Berkshire B était
+absent du volume quotidien « sous ses quatre formes ». Une cinquième n'avait pas
+été essayée : **`BRK/B`**. Le fichier la porte (séance du 11/12 : 501 280,886804
+sur 1 384 470,411321), l'API aussi (9 lignes du 09 au 11/12), et `BF/B` de même.
+`ticker_short_volume("BRK-B")` répond donc à tort que le titre n'est pas couvert :
+dette D155.

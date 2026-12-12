@@ -1,0 +1,4075 @@
+{
+ "read_at": "2026-12-12T21:26:10Z",
+ "published": {
+  "url": "https://squeezemetrics.com/monitor/static/DIX.csv",
+  "rows": 3928,
+  "first": "2011-05-02",
+  "last": "2026-12-11"
+ },
+ "composition": {
+  "urls": [
+   "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500"
+  ],
+  "current": 503,
+  "changes_in_window": 27
+ },
+ "finra_bytes_median": 518023.0,
+ "against_published": {
+  "dollar_weighted_sp500": {
+   "sessions": 250,
+   "first": "2025-12-15",
+   "last": "2026-12-11",
+   "mean_signed_gap_pts": 0.0491,
+   "median_abs_gap_pts": 0.0405,
+   "max_abs_gap_pts": 0.8584,
+   "max_abs_gap_day": "2026-04-06",
+   "level_correlation": 0.9989,
+   "daily_change_correlation": 0.99821,
+   "published_median_abs_daily_move_pts": 1.268
+  },
+  "shares_all_symbols": {
+   "sessions": 250,
+   "first": "2025-12-15",
+   "last": "2026-12-11",
+   "mean_signed_gap_pts": 3.7741,
+   "median_abs_gap_pts": 3.8687,
+   "max_abs_gap_pts": 8.498,
+   "max_abs_gap_day": "2026-06-24",
+   "level_correlation": 0.5854,
+   "daily_change_correlation": 0.48158,
+   "published_median_abs_daily_move_pts": 1.268
+  }
+ },
+ "sessions": [
+  {
+   "date": "2025-12-15",
+   "value": 0.442655,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-16",
+   "value": 0.450934,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-17",
+   "value": 0.464279,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-18",
+   "value": 0.449144,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-19",
+   "value": 0.472333,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-22",
+   "value": 0.446089,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-23",
+   "value": 0.444939,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-24",
+   "value": 0.459627,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-26",
+   "value": 0.471066,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-29",
+   "value": 0.426648,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-30",
+   "value": 0.423371,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2025-12-31",
+   "value": 0.440273,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-02",
+   "value": 0.466949,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-05",
+   "value": 0.491428,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-06",
+   "value": 0.466155,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-07",
+   "value": 0.483252,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-08",
+   "value": 0.458326,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-09",
+   "value": 0.468763,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-12",
+   "value": 0.477839,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-13",
+   "value": 0.461757,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "MRSH",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97421
+  },
+  {
+   "date": "2026-01-14",
+   "value": 0.447484,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-15",
+   "value": 0.443879,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-16",
+   "value": 0.43891,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-20",
+   "value": 0.418007,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-21",
+   "value": 0.413861,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-22",
+   "value": 0.453739,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-23",
+   "value": 0.448366,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-26",
+   "value": 0.459268,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-27",
+   "value": 0.456301,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-28",
+   "value": 0.45614,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-29",
+   "value": 0.432692,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-01-30",
+   "value": 0.446104,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-02",
+   "value": 0.438109,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-03",
+   "value": 0.440443,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-04",
+   "value": 0.40666,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-05",
+   "value": 0.406234,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-06",
+   "value": 0.447231,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "CTRA",
+    "DAY",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-09",
+   "value": 0.457371,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-10",
+   "value": 0.459239,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-11",
+   "value": 0.447132,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-12",
+   "value": 0.447942,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-13",
+   "value": 0.44195,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-17",
+   "value": 0.443277,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-18",
+   "value": 0.467363,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-19",
+   "value": 0.477698,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-20",
+   "value": 0.473332,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-23",
+   "value": 0.451866,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-24",
+   "value": 0.443349,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-25",
+   "value": 0.45509,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-26",
+   "value": 0.450356,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-02-27",
+   "value": 0.437846,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-02",
+   "value": 0.46977,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-03",
+   "value": 0.443464,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-04",
+   "value": 0.456758,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-05",
+   "value": 0.468466,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-06",
+   "value": 0.470226,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-09",
+   "value": 0.447738,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-10",
+   "value": 0.480073,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-11",
+   "value": 0.452289,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-12",
+   "value": 0.474596,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-13",
+   "value": 0.442645,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-16",
+   "value": 0.436984,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-17",
+   "value": 0.454467,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-18",
+   "value": 0.453744,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-19",
+   "value": 0.448363,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-20",
+   "value": 0.45972,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97619
+  },
+  {
+   "date": "2026-03-23",
+   "value": 0.425396,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-24",
+   "value": 0.440052,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-25",
+   "value": 0.446128,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-26",
+   "value": 0.428674,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-27",
+   "value": 0.414852,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-30",
+   "value": 0.392673,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-03-31",
+   "value": 0.44545,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-01",
+   "value": 0.488008,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-02",
+   "value": 0.50273,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-06",
+   "value": 0.462175,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-07",
+   "value": 0.468874,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-08",
+   "value": 0.454613,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "HOLX",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97614
+  },
+  {
+   "date": "2026-04-09",
+   "value": 0.484589,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-10",
+   "value": 0.475376,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-13",
+   "value": 0.458583,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-14",
+   "value": 0.490191,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-15",
+   "value": 0.50957,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-16",
+   "value": 0.497709,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-17",
+   "value": 0.508206,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-20",
+   "value": 0.473643,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-21",
+   "value": 0.475432,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-22",
+   "value": 0.483908,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-23",
+   "value": 0.501208,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-24",
+   "value": 0.483908,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-27",
+   "value": 0.470111,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-28",
+   "value": 0.447406,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-29",
+   "value": 0.4567,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-04-30",
+   "value": 0.446367,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-05-01",
+   "value": 0.458377,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-05-04",
+   "value": 0.44707,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-05-05",
+   "value": 0.436651,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-05-06",
+   "value": 0.451375,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "CTRA",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.97813
+  },
+  {
+   "date": "2026-05-07",
+   "value": 0.466371,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-08",
+   "value": 0.429428,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-11",
+   "value": 0.456382,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-12",
+   "value": 0.440692,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-13",
+   "value": 0.453646,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-14",
+   "value": 0.456545,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-15",
+   "value": 0.458617,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-18",
+   "value": 0.406306,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-19",
+   "value": 0.423178,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-20",
+   "value": 0.434146,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "BNY",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98012
+  },
+  {
+   "date": "2026-05-21",
+   "value": 0.454948,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-05-22",
+   "value": 0.447021,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-05-26",
+   "value": 0.406275,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-05-27",
+   "value": 0.42447,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-05-28",
+   "value": 0.425118,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-05-29",
+   "value": 0.450655,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-01",
+   "value": 0.416722,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98214
+  },
+  {
+   "date": "2026-06-02",
+   "value": 0.444686,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-03",
+   "value": 0.440104,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-04",
+   "value": 0.437371,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-05",
+   "value": 0.432417,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-08",
+   "value": 0.426767,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-09",
+   "value": 0.4386,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-10",
+   "value": 0.46708,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-11",
+   "value": 0.431785,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-12",
+   "value": 0.463203,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-15",
+   "value": 0.451743,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-16",
+   "value": 0.453982,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-17",
+   "value": 0.450759,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-18",
+   "value": 0.447971,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-22",
+   "value": 0.429586,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-23",
+   "value": 0.411205,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "ECHO",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98211
+  },
+  {
+   "date": "2026-06-24",
+   "value": 0.409116,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-06-25",
+   "value": 0.413408,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-06-26",
+   "value": 0.438441,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-06-29",
+   "value": 0.438325,
+   "members": 504,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98413
+  },
+  {
+   "date": "2026-06-30",
+   "value": 0.465224,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-01",
+   "value": 0.445445,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-02",
+   "value": 0.409264,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-06",
+   "value": 0.432056,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-07",
+   "value": 0.425637,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-08",
+   "value": 0.442597,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-09",
+   "value": 0.446553,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-10",
+   "value": 0.453935,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-13",
+   "value": 0.438705,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-14",
+   "value": 0.433652,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-15",
+   "value": 0.427212,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-16",
+   "value": 0.42505,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-17",
+   "value": 0.454022,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-20",
+   "value": 0.437497,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-21",
+   "value": 0.452035,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-22",
+   "value": 0.490718,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-23",
+   "value": 0.470775,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-24",
+   "value": 0.433594,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-27",
+   "value": 0.403236,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-28",
+   "value": 0.39784,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-29",
+   "value": 0.425689,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-30",
+   "value": 0.453192,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-07-31",
+   "value": 0.457321,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-08-03",
+   "value": 0.468648,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "EA",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.9841
+  },
+  {
+   "date": "2026-08-04",
+   "value": 0.452141,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-05",
+   "value": 0.464763,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-06",
+   "value": 0.455332,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-07",
+   "value": 0.455678,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-10",
+   "value": 0.487486,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-11",
+   "value": 0.435254,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-12",
+   "value": 0.444373,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-13",
+   "value": 0.471102,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-14",
+   "value": 0.468732,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98807
+  },
+  {
+   "date": "2026-08-17",
+   "value": 0.474637,
+   "members": 503,
+   "missing": [
+    "AES",
+    "AVB",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "VMRK",
+    "WBD"
+   ],
+   "coverage": 0.98608
+  },
+  {
+   "date": "2026-08-18",
+   "value": 0.441623,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-19",
+   "value": 0.441035,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-20",
+   "value": 0.462414,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-21",
+   "value": 0.463608,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-24",
+   "value": 0.446455,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-25",
+   "value": 0.469539,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-26",
+   "value": 0.457291,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-27",
+   "value": 0.451323,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-28",
+   "value": 0.459194,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-08-31",
+   "value": 0.46888,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-01",
+   "value": 0.469356,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-02",
+   "value": 0.466078,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-03",
+   "value": 0.454254,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-04",
+   "value": 0.475946,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-08",
+   "value": 0.485114,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-09",
+   "value": 0.479429,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-10",
+   "value": 0.491076,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-11",
+   "value": 0.47745,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-14",
+   "value": 0.49113,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-15",
+   "value": 0.464721,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-16",
+   "value": 0.496554,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-17",
+   "value": 0.496905,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-18",
+   "value": 0.524506,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-21",
+   "value": 0.473652,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-22",
+   "value": 0.480692,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-23",
+   "value": 0.475587,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-24",
+   "value": 0.474944,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-25",
+   "value": 0.482841,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-28",
+   "value": 0.471577,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-29",
+   "value": 0.470026,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-09-30",
+   "value": 0.47754,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99006
+  },
+  {
+   "date": "2026-10-01",
+   "value": 0.471132,
+   "members": 504,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99008
+  },
+  {
+   "date": "2026-10-02",
+   "value": 0.497772,
+   "members": 504,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH",
+    "WBD"
+   ],
+   "coverage": 0.99008
+  },
+  {
+   "date": "2026-10-05",
+   "value": 0.478572,
+   "members": 504,
+   "missing": [
+    "AES",
+    "KVUE",
+    "SKYD",
+    "TECH"
+   ],
+   "coverage": 0.99206
+  },
+  {
+   "date": "2026-10-06",
+   "value": 0.483266,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-07",
+   "value": 0.478976,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-08",
+   "value": 0.483752,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-09",
+   "value": 0.473369,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-12",
+   "value": 0.453181,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-13",
+   "value": 0.454635,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-14",
+   "value": 0.447079,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-15",
+   "value": 0.415341,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-16",
+   "value": 0.446523,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-19",
+   "value": 0.44937,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-20",
+   "value": 0.459628,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-21",
+   "value": 0.471663,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-22",
+   "value": 0.462796,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-23",
+   "value": 0.466091,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-26",
+   "value": 0.453753,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-27",
+   "value": 0.455031,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-28",
+   "value": 0.461194,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-29",
+   "value": 0.458058,
+   "members": 503,
+   "missing": [
+    "AES",
+    "KVUE",
+    "TECH"
+   ],
+   "coverage": 0.99404
+  },
+  {
+   "date": "2026-10-30",
+   "value": 0.438007,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-02",
+   "value": 0.399607,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-03",
+   "value": 0.42213,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-04",
+   "value": 0.408113,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-05",
+   "value": 0.378774,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-06",
+   "value": 0.423635,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-09",
+   "value": 0.434068,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-10",
+   "value": 0.437453,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-11",
+   "value": 0.432072,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-12",
+   "value": 0.424764,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-13",
+   "value": 0.445073,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-16",
+   "value": 0.409375,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-17",
+   "value": 0.38492,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-18",
+   "value": 0.438103,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-19",
+   "value": 0.431171,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-20",
+   "value": 0.388708,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-23",
+   "value": 0.390793,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-24",
+   "value": 0.434259,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-25",
+   "value": 0.429972,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-27",
+   "value": 0.425683,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-11-30",
+   "value": 0.450685,
+   "members": 503,
+   "missing": [
+    "AES",
+    "TECH"
+   ],
+   "coverage": 0.99602
+  },
+  {
+   "date": "2026-12-01",
+   "value": 0.466413,
+   "members": 503,
+   "missing": [
+    "AES"
+   ],
+   "coverage": 0.99801
+  },
+  {
+   "date": "2026-12-02",
+   "value": 0.454371,
+   "members": 503,
+   "missing": [
+    "TECH"
+   ],
+   "coverage": 0.99801
+  },
+  {
+   "date": "2026-12-03",
+   "value": 0.454348,
+   "members": 503,
+   "missing": [
+    "TECH"
+   ],
+   "coverage": 0.99801
+  },
+  {
+   "date": "2026-12-04",
+   "value": 0.435683,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  },
+  {
+   "date": "2026-12-07",
+   "value": 0.419693,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  },
+  {
+   "date": "2026-12-08",
+   "value": 0.441984,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  },
+  {
+   "date": "2026-12-09",
+   "value": 0.437111,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  },
+  {
+   "date": "2026-12-10",
+   "value": 0.457288,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  },
+  {
+   "date": "2026-12-11",
+   "value": 0.436657,
+   "members": 503,
+   "missing": [],
+   "coverage": 1.0
+  }
+ ]
+}

@@ -3967,3 +3967,67 @@ def register_discovery(server: FastMCP) -> None:
         Enveloppe `{source, data}` ; `source: "open_source_asset_pricing"`.
         """
         return await relay_get(f"/api/v1/research/signals/{acronym}")
+    @server.tool()
+    async def short_positions_intl(
+        isin: Annotated[list[str] | None, Field(max_length=20)] = None,
+        register: Annotated[str | None, Field(max_length=2)] = None,
+        min_position_pct: Annotated[float | None, Field(ge=0.0, le=100.0)] = None,
+        q: Annotated[str | None, Field(min_length=2, max_length=80)] = None,
+        limit: Annotated[int, Field(ge=1, le=500)] = 100,
+        offset: Annotated[int, Field(ge=0)] = 0,
+    ) -> dict[str, Any]:
+        """Positions vendeuses nettes AGRÉGÉES par émetteur, hors États-Unis, par ISIN.
+
+        LECTURE SEULE. Deux registres nationaux : la **FCA** britannique
+        (`register=uk`, 429 émetteurs) et le **Finanstilsynet** danois
+        (`register=dk`, 50 émetteurs). La clé est l'**ISIN**, jamais un ticker :
+        le dépôt a mesuré que son univers ne résout pas un ISIN de façon fiable.
+        Exemples : `GB0007188757` (Rio Tinto), `DK0062498333` (Novo Nordisk).
+
+        **CE N'EST PAS UN VOLUME.** `ticker_short_volume` (FINRA Reg SHO) compte
+        des actions ÉCHANGÉES à découvert dans une séance ; ici c'est une
+        POSITION ouverte déclarée à une date. Les deux ne se comparent pas et ne
+        s'additionnent pas.
+
+        **« COURANTE » NE VEUT PAS DIRE « DU JOUR », et c'est le piège principal.**
+        Une position reste courante tant qu'elle n'a pas changé : les dates du
+        registre britannique remontent à **2021-04-26**, et au 2026-12-12 **7
+        lignes sur 429** seulement portaient la date la plus récente du fichier.
+        Lire `position_date` ligne par ligne, et `rows_at_latest_position_date`
+        dans le résumé de chaque registre.
+
+        **UN AGRÉGAT N'EST PAS UNE SOMME DE POSITIONS NOMMÉES.** Le seuil de
+        publication individuelle est de 0,5 % : **102 émetteurs britanniques sur
+        429** sont agrégés sous ce seuil. Le cas danois le montre sur une ligne
+        réellement détenue — **Novo Nordisk est agrégé à 0,40 % sans aucune
+        position nominative vivante**. Additionner des lignes nommées pour
+        reconstituer l'agrégat donne un chiffre trop bas.
+
+        **UN ISIN ABSENT N'EST PAS UNE POSITION NULLE** : chaque registre ne
+        couvre que son marché (Novo Nordisk est absent du registre britannique,
+        Rio Tinto du danois). `null` n'est pas `0`, y compris pour l'absence de
+        ligne.
+
+        `reported_at` est horodaté **à la seconde** côté danois et `null` côté
+        britannique, qui ne publie qu'une date — jamais une heure inventée.
+
+        Registres muets → 200 avec `source: "none"` et `unavailable_reason` ; un
+        seul registre muet n'emporte pas l'autre. Enveloppe `{source, data}` ;
+        `source` nomme les autorités qui ont effectivement répondu.
+        """
+        params: dict[str, Any] = {"limit": limit, "offset": offset}
+        for name, value in (
+            ("isin", isin),
+            ("register", register),
+            ("min_position_pct", min_position_pct),
+            ("q", q),
+        ):
+            if value is not None:
+                params[name] = value
+        # MESURE du 2026-12-12 : les 479 positions des deux registres pesent
+        # 76 146 octets, soit 38 % du plafond de 200 Ko. La borne de `limit` les
+        # sert donc toutes ; elle existe pour que la croissance d'un registre
+        # sorte en `truncated` lisible plutot qu'en refus de plafond.
+        return await relay_get(
+            "/api/v1/short-positions/aggregated", params=params, narrow_with="limit"
+        )

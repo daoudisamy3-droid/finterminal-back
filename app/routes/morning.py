@@ -129,22 +129,27 @@ async def _bloc_secteurs(request: Request) -> dict[str, Any]:
 def _bloc_instantane(bloc_id: str, rep: dict[str, Any]) -> dict[str, Any]:
     """Matières premières et devises : même forme servie, même mise en bloc.
 
+    Les deux panneaux rangent leurs lignes par NOM (`data["EUR/USD"]`) : les
+    avoir cherchées dans un `items` rendait les deux blocs muets à chaque appel
+    (D154). Chaque ligne garde son nom sous `key`, dans l'ordre servi.
+
     La SÉANCE n'est pas celle des actions et ce n'est pas un défaut : le change
     ferme du vendredi 17:00 au dimanche 17:00 à New York. On lit donc la date
-    que le panneau porte, sans jamais la remplacer par celle de l'ancre.
+    des lignes, sans jamais la remplacer par celle de l'ancre, et deux dates
+    différentes ne font pas une séance (`null`, chaque ligne porte la sienne).
     """
-    data = rep.get("data")
-    lignes = list(data) if isinstance(data, list) else list((data or {}).get("items") or [])
-    session = None
-    if isinstance(data, dict):
-        session = data.get("as_of") or (data.get("last_row") or {}).get("date")
+    data = rep.get("data") or {}
+    lignes = [{"key": nom, **(ligne or {})} for nom, ligne in data.items()]
+    cotees = [ligne for ligne in lignes if ligne.get("price") is not None]
+    dates = {ligne.get("price_date") for ligne in cotees}
     return {
         "id": bloc_id,
         "libelle": LIBELLES[bloc_id],
-        "served": bool(lignes),
-        "unavailable_reason": None if lignes else "no_row_served",
-        "session": session,
-        "rows_in_window": len(lignes),
+        "served": bool(cotees),
+        "unavailable_reason": None if cotees else "no_row_served",
+        "session": dates.pop() if len(dates) == 1 else None,
+        "rows_in_window": len(cotees),
+        "rows_available": len(lignes),
         "source": rep.get("source"),
         "items": lignes,
     }
@@ -194,7 +199,7 @@ async def _bloc_resultats(
         "libelle": LIBELLES["resultats_a_venir"],
         "served": True,  # 200 avec `items: []` est l'état d'une watchlist vide
         "unavailable_reason": None,
-        "session": rep.get("as_of"),
+        "session": None,  # `as_of` est le jour de la lecture, pas une séance
         "rows_in_window": len(items),
         "rows_available": rep.get("total"),
         "window": {"statuses": rep.get("statuses"), "routes": rep.get("routes")},

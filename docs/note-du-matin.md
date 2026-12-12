@@ -78,6 +78,20 @@ summarize news without a view are useless »* (`morning-note`, 3 091 octets).
 **Cette ligne ne passe pas** : elle produirait un verdict d'achat dans un
 terminal qui n'en sert aucun.
 
+## Les lignes des deux panneaux sont rangées par NOM (D154)
+
+`/markets/forex` et `/markets/commodities` servent `data["EUR/USD"]`, pas une
+liste. La note y cherchait un `items` : à la livraison (`#1023`), les blocs
+`devises` et `matieres_premieres` sortaient **vides à chaque appel**, étiquetés
+`source_unavailable` alors que la source avait répondu. Les tests portaient une
+forme qu'aucune route ne sert. Mesuré par la vraie route le 2026-12-12 : 0 et 0
+ligne avant, **10 devises et 9 matières** après, séance du 11/12 ; note entière
+44,8 Ko. Chaque ligne porte son nom sous `key`. La séance du bloc est la date
+commune des lignes cotées, `null` sinon.
+
+Même relecture : `resultats_a_venir.session` portait l'`as_of` du calendrier,
+c'est-à-dire le jour de la lecture (un samedi) ; il vaut `null`.
+
 ## Deux pièges que la route traite, et qu'une recopie aurait manqués
 
 **La couverture de `/analyst-actions` n'est pas celle de la watchlist.** La

@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 158 |
-| Outils MCP (`list_tools()`) | 137 |
-| Modules de `app/services/` | 179 |
+| Routes HTTP | 159 |
+| Outils MCP (`list_tools()`) | 138 |
+| Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
 | Modules sans fiche de décision (`docs/*.md`) | 103 |
@@ -17,6 +17,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Chemin | Méthode | Module |
 |---|---|---|
 | `/` | GET | `app.main` |
+| `/api/v1/agenda` | GET | `app.routes.agenda` |
 | `/api/v1/exclusions/check` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions/sources` | GET | `app.routes.exclusions` |
 | `/api/v1/exclusions` | GET | `app.routes.exclusions` |
@@ -179,6 +180,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Outil | Module |
 |---|---|
+| `agenda` | `app.mcp_tools_data` |
 | `cftc_positioning` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_definitions` | `app.mcp_tools_data` |
 | `commodities_pink_sheet_series` | `app.mcp_tools_data` |
@@ -322,6 +324,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module |
 |---|
 | `app.services.active_contribution` |
+| `app.services.agenda` |
 | `app.services.alfred_revisions` |
 | `app.services.also_viewed` |
 | `app.services.analysts` |

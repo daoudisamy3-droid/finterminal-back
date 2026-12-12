@@ -3760,6 +3760,37 @@ def register_discovery(server: FastMCP) -> None:
             params["q"] = q
         return await relay_get("/api/v1/exclusions", params=params)
 
+    # --- Agenda unifié (R71) --------------------------------------------------
+
+    @server.tool()
+    async def agenda(
+        days: Annotated[int, Field(ge=1, le=90)] = 90,
+    ) -> dict[str, Any]:
+        """Toutes les dates À VENIR en une seule liste, par ordre de date.
+
+        LECTURE SEULE, objet métier nu. Six familles (`family`) : `macro`
+        (publications US), `fomc` (réunions de la Fed), `resultats` (titres
+        détenus ET suivis), `dividendes` (titres détenus, détachement et
+        paiement séparés), `introductions` (toutes), `divisions` (titres
+        détenus ou suivis seulement, le reste compté dans
+        `rows_out_of_scope`). `held` / `watched` disent à quel titre.
+
+        Un résultat `estimated` a DEUX dates dans `candidate_dates`, aucune
+        n'est la bonne : présenter les deux. `confirmed` est une concordance
+        de deux sources, pas une confirmation de l'émetteur.
+
+        LIRE `families` AVANT DE DIRE « RIEN DE PRÉVU ». `served: false` : la
+        source est muette. `covered_until` : la famille ne couvre pas plus
+        loin (introductions et divisions, un mois). `last_date` : la source
+        n'a encore rien daté après — FRED ne publie l'année suivante que tard,
+        donc l'absence d'emploi ou de CPI en janvier n'est pas une absence de
+        publication. `partial` et `silent_symbols` nomment ce qui manque.
+
+        AUCUNE HEURE, aucun montant, aucun classement par importance. Le
+        détail vit dans le panneau d'origine (`panel`).
+        """
+        return await relay_get("/api/v1/agenda", params={"days": days})
+
     # --- Risque géopolitique, Caldara et Iacoviello (R69-1) ------------------
 
     @server.tool()

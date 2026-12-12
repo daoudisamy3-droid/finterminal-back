@@ -24,3 +24,38 @@ quotidien, colonnes, écart entre la moyenne du quotidien et le mensuel.
 
 C1 à C6 tenus → le lot de code s'ajoute à la file (`R69-1`). Un seul tombe → rien
 dans `app/`, et la cause est nommée ici.
+
+## 2. Résultat, lu le 2026-12-12 à 18:03 UTC
+
+**C1 à C6 tenus** ; gel : `docs/phase0/risque-geopolitique.json`.
+
+Page des auteurs : <https://www.matteoiacoviello.com/gpr.htm> (200, 11,9 Mo).
+Elle porte quatre liens de données, tous rendus en 200 au premier `GET` :
+
+| fichier | contenu | octets | type |
+|---|---|---:|---|
+| `gpr_files/data_gpr_export.dta` | mensuel, 113 colonnes | 765 981 | `application/octet-stream` |
+| `gpr_files/data_gpr_export.xls` | le même | 2 720 256 | `application/vnd.ms-excel` |
+| `gpr_files/data_gpr_daily_recent.dta` | quotidien, 9 colonnes | 1 601 520 | `application/octet-stream` |
+| `gpr_files/data_gpr_daily_recent.xls` | le même | 3 283 456 | `application/vnd.ms-excel` |
+
+- **Droit de reprise**, mot pour mot : « License: All the material in this
+  webpage, including interactive visualizations and code, are completely open
+  access under the Creative Commons BY license . You have the permission to use,
+  distribute, and reproduce these in any medium, provided the source and authors
+  are credited. » Citation demandée : Caldara et Iacoviello (2022), *Measuring
+  Geopolitical Risk*, American Economic Review 112(4), avec le site et la date
+  du téléchargement. Gratuit, sans clé.
+- **Profondeur** : quotidien du 1985-01-01 au 2026-12-07, **15 316 jours, aucun
+  trou** ; mensuel `GPR` depuis 1985 (503 mois), **`GPRH` depuis 1900**
+  (1 523 mois), et 44 séries par pays (`GPRC_*`) depuis 1985.
+- **Cadence annoncée par la page** : mensuel au début du mois (dernière mise à
+  jour le 01/12), quotidien chaque lundi (le 07/12). La dernière valeur
+  quotidienne peut donc avoir **jusqu'à une semaine** en temps normal.
+- **Le mensuel ne se reconstruit pas depuis le quotidien** : sur 12 mois
+  complets, la moyenne des jours s'écarte du mensuel publié jusqu'à **12,8 %**.
+  Les deux se servent tels quels.
+- `.xls` demanderait `xlrd`, absent : le `.dta` se lit avec `pandas`, déjà là.
+
+Non mesuré : les révisions d'un millésime à l'autre (les auteurs publient les
+anciens sur GitHub), et le temps de lecture depuis la production.

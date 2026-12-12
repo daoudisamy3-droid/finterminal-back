@@ -131,7 +131,9 @@ ne cherche en sous-chaîne que des expressions sans homonyme.
 - **Le risque géopolitique.** La recherche FRED rend `count: 0` sur
   `geopolitical risk index` : le GPR de Caldara-Iacoviello n'y est pas publié.
   Écarté **faute de source**, pas par arbitrage — à reprendre si une source
-  primaire licenciée apparaît.
+  primaire licenciée apparaît. **Levé le
+  2026-12-12** (R69) : le site des auteurs la publie sous Creative Commons BY —
+  `docs/phase0/risque-geopolitique.md`, code en R69-1.
 - **La famille `EMV`** (Equity Market Volatility Tracker, ~30 séries
   mensuelles depuis 1985, décomposée par thème). Mesurée présente et vivante,
   non retenue dans ce lot : elle décompose la volatilité *boursière* attribuée

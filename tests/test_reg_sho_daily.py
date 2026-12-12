@@ -234,12 +234,37 @@ def test_the_served_values_carry_no_verdict_word():
     assert "aucun verdict" in payload["notes"]["no_verdict"]
 
 
-def test_symbol_conversion_is_one_way_and_collides_on_purpose():
-    assert rsd.to_finra_symbol("brk-b") == "BRKB"
-    assert rsd.to_finra_symbol("BRK.B") == "BRKB"
-    # La collision mesurée qui interdit le sens retour : deux titres réels,
-    # un seul code FINRA.
-    assert rsd.to_finra_symbol("BCPC") == rsd.to_finra_symbol("BC-PC")
+def test_share_classes_take_finras_slash_and_nothing_else_moves():
+    """D155 : ce jeu range Berkshire B sous `BRK/B` (`BRKB` rend 204), à la
+    différence du short interest bimensuel. Seule la classe à tiret d'UNE
+    lettre change ; le reste garde la conversion à sens unique."""
+    assert rsd.to_finra_symbol("brk-b") == "BRK/B"
+    assert rsd.to_finra_symbol("BF-B") == "BF/B"
+    assert rsd.to_finra_symbol("aapl") == "AAPL"
+    assert rsd.to_finra_symbol("BC-PC") == "BCPC"
+
+
+def test_a_symbol_differing_only_by_case_is_never_summed_in():
+    """Mesuré : le filtre de l'API ignore la casse, `BCPC` ramène aussi les
+    lignes de `BCpC`, un autre titre (séance du 2026-12-11 : 51 284 servis
+    contre 49 112 au consolidé)."""
+
+    def row(symbol, short, total):
+        return {
+            "tradeReportDate": "2026-12-11",
+            "securitiesInformationProcessorSymbolIdentifier": symbol,
+            "reportingFacilityCode": "NQTRF",
+            "shortParQuantity": short,
+            "totalParQuantity": total,
+        }
+
+    payload = build(
+        [row("BCPC", 49112.0, 76522.0), row("BCpC", 2172.0, 15271.0)],
+        symbol="BCPC",
+        finra_symbol="BCPC",
+    )
+    assert payload["latest"]["short_volume"] == 49112.0
+    assert payload["latest"]["total_volume"] == 76522.0
 
 
 def test_the_ttl_is_three_hours_and_not_a_day_like_its_two_neighbours():
@@ -416,3 +441,10 @@ def test_route_refuses_days_out_of_bounds_before_any_call():
         c.get("/api/v1/ticker/AAPL/short-volume", params={"sessions": 253}).status_code == 422
     )
     assert finra.calls == []
+
+
+def test_route_serves_a_dash_share_class():
+    finra = StubFinra(PAYLOAD)
+    resp = client(finra).get("/api/v1/ticker/BRK-B/short-volume")
+    assert resp.status_code == 200
+    assert finra.calls == [("BRK-B", 30)]

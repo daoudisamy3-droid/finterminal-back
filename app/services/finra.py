@@ -108,7 +108,7 @@ class FinraService:
     # de servir l'ancienne réponse jusqu'à expiration du TTL.
     _SHORT_INTEREST_CACHE_VERSION = "v1"
     _OFF_EXCHANGE_CACHE_VERSION = "v1"
-    _REG_SHO_DAILY_CACHE_VERSION = "v1"
+    _REG_SHO_DAILY_CACHE_VERSION = "v2"
 
     def __init__(
         self,

@@ -91,12 +91,8 @@ US_ONLY_TOOLS = {
     # Les volumes hors bourse (R41-1) passent la gate de `/short-interest` :
     # FINRA, symbole US sans séparateur.
     "ticker_off_exchange_volume",
-    # Le volume short quotidien (Parallèle P7) passe la même gate FINRA, et sa
-    # raison porte une mesure de plus : Berkshire classe B est absent de ce jeu
-    # sous ses QUATRE formes (`BRK-B`, `BRK.B`, `BRKB`, `BRK B` rendent tous
-    # 204), alors que `consolidatedShortInterest` le sert sous `BRKB`. Deux
-    # jeux du même régulateur, deux couvertures : la gate n'est donc pas la
-    # seule cause d'absence, et la route le dit sans le deviner.
+    # Le volume short quotidien (Parallèle P7) passe la même gate FINRA,
+    # ouverte en plus aux classes d'actions à tiret (D155 : `BRK/B` ici).
     "ticker_short_volume",
 }
 

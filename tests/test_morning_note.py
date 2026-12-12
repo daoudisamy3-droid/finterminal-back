@@ -16,6 +16,7 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.cache import Cache
 from app.db.database import Base
 from app.routes import morning as route_morning
 from app.services import morning_note as mn
@@ -227,25 +228,67 @@ def test_les_deux_blocs_qui_lisent_la_watchlist_vivent_ensemble(tmp_path):
     assert raisons == {"notes_analystes": "no_covered_symbol", "resultats_a_venir": None}
 
 
-def test_la_seance_du_change_est_lue_dans_le_panneau_jamais_remplacee():
-    """Le change ferme du vendredi 17:00 au dimanche 17:00 à New York."""
-    rep = {
-        "source": "yfinance",
-        "data": {"items": [{"pair": "EURUSD"}], "last_row": {"date": "2026-12-11"}},
-    }
-    bloc = route_morning._bloc_instantane("devises", rep)
+# Forme SERVIE par `/markets/forex` et `/markets/commodities` : des lignes rangees
+# par NOM, sans `items` ni `last_row` communs (abregee du releve MCP du
+# 2026-12-12). La note attendait une liste, donc ne lisait aucune ligne et
+# annoncait une source muette.
+CHANGE_SERVI = {
+    "EUR/USD": {"symbol": "EURUSD=X", "price": 1.0786, "price_date": "2026-12-11"},
+    "USD/JPY": {"symbol": "USDJPY=X", "price": 161.37, "price_date": "2026-12-11"},
+}
+
+
+def _requete_instantane(snapshot):
+    class Yahoo:
+        async def get_yfx_snapshot(self):
+            return snapshot
+
+        async def get_ycommodities_snapshot(self):
+            return snapshot
+
+    etat = SimpleNamespace(cache=Cache(), yfinance=Yahoo(), twelvedata=None)
+    return SimpleNamespace(app=SimpleNamespace(state=etat))
+
+
+@pytest.mark.parametrize("bloc_de", ["_bloc_devises", "_bloc_matieres"])
+def test_les_lignes_que_la_VRAIE_route_sert_sont_lues_une_a_une(bloc_de):
+    bloc = asyncio.run(getattr(route_morning, bloc_de)(_requete_instantane(CHANGE_SERVI)))
+    assert bloc["served"] is True
+    assert bloc["unavailable_reason"] is None
+    assert [ligne["key"] for ligne in bloc["items"]] == ["EUR/USD", "USD/JPY"]
+    assert bloc["items"][1]["price"] == 161.37
+    assert bloc["rows_in_window"] == 2
     assert bloc["session"] == "2026-12-11"
-    assert bloc["served"] is True
-    assert bloc["rows_in_window"] == 1
 
 
-def test_un_panneau_instantane_servi_en_LISTE_nue_est_lu_lui_aussi():
-    bloc = route_morning._bloc_instantane("matieres_premieres", {"data": [{"s": "GC=F"}]})
-    assert bloc["rows_in_window"] == 1
-    assert bloc["served"] is True
+def test_deux_dates_dans_un_panneau_ne_font_pas_UNE_seance():
+    lignes = {**CHANGE_SERVI, "GBP/USD": {"price": 1.29, "price_date": "2026-12-10"}}
+    bloc = route_morning._bloc_instantane("devises", {"data": lignes})
+    assert bloc["session"] is None
+    assert bloc["rows_in_window"] == 3
 
 
-def test_un_panneau_instantane_vide_est_non_servi_avec_sa_raison():
-    bloc = route_morning._bloc_instantane("devises", {"data": []})
+def test_une_ligne_sans_cours_reste_listee_et_nest_pas_comptee():
+    lignes = {**CHANGE_SERVI, "GBP/USD": {"price": None, "price_date": None}}
+    bloc = route_morning._bloc_instantane("devises", {"data": lignes})
+    assert [ligne["key"] for ligne in bloc["items"]][-1] == "GBP/USD"
+    assert (bloc["rows_in_window"], bloc["rows_available"]) == (2, 3)
+    assert bloc["session"] == "2026-12-11"
+
+
+@pytest.mark.parametrize("data", [{}, {"EUR/USD": None}, {"EUR/USD": {"price": None}}])
+def test_un_panneau_instantane_vide_est_non_servi_avec_sa_raison(data):
+    bloc = route_morning._bloc_instantane("devises", {"source": "none", "data": data})
     assert bloc["served"] is False
     assert bloc["unavailable_reason"] == "no_row_served"
+
+
+def test_la_date_de_lecture_du_calendrier_nest_pas_une_seance():
+    """`as_of` du calendrier est le jour de la LECTURE : un samedi y sortait."""
+
+    async def calendrier():
+        return {"as_of": "2026-12-12", "items": [{"symbol": "KEX"}], "total": 1}
+
+    bloc = asyncio.run(route_morning._bloc_resultats(calendrier))
+    assert bloc["session"] is None
+    assert bloc["rows_in_window"] == 1

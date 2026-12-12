@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T23:10:00Z",
+      "mis_a_jour": "2026-12-12T22:53:00Z",
       "reveil_precedent": "R73 : le plan du terminal est écrit, avec ses points faibles",
       "reveil_prochain": "D157 : voir une panne du cache ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -700,7 +700,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
   ],
   "journal": [
-    { "date": "2026-12-12 23:10 UTC", "etape": "Écrire le plan du terminal et ce qui s'est accumulé", "resultat": "Fait. La structure est saine ; trois corrections entrent dans la file. Rien de visible à l'écran.", "suite": "D157 ; D145 et D146 lundi 14/12." },
+    { "date": "2026-12-12 22:53 UTC", "etape": "Écrire le plan du terminal et ce qui s'est accumulé", "resultat": "Fait. La structure est saine ; trois corrections entrent dans la file. Rien de visible à l'écran.", "suite": "D157 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 22:10 UTC", "etape": "Ventes à découvert du jour : la durée demandée par l'assistant était ignorée", "resultat": "Corrigé, et vérifié sur tous les autres outils de l'assistant : aucun autre cas.", "suite": "R73 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 21:45 UTC", "etape": "Ventes à découvert du jour : Berkshire B refusé à tort", "resultat": "Corrigé. En mesurant, un second défaut : les chiffres de BCPC incluaient ceux d'un autre titre. Corrigé aussi.", "suite": "D156 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 22:15 UTC", "etape": "Vérifier si l'indice DIX, payant, se recalcule gratuitement", "resultat": "Oui, à 0,04 point près sur 250 séances. Pas branché : des cours manquent sur les séances anciennes. Rien de visible à l'écran.", "suite": "D155 ; D145 et D146 lundi 14/12." },

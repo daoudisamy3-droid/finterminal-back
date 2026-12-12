@@ -80,7 +80,7 @@ from app.services.nyfed import NyFedClient
 from app.services import fomc as fomc_module
 from app.services.fomc import FomcClient
 from app.services.portwatch import PORT_ID_RE, PortWatchClient
-from app.services import pink_sheet
+from app.services import gpr, pink_sheet
 from app.services.worldbank import WorldBankClient
 
 logger = logging.getLogger(__name__)
@@ -1351,6 +1351,32 @@ async def macro_us_revisions(series_key: str, request: Request) -> dict[str, Any
 
 def _worldbank(request: Request) -> WorldBankClient | None:
     return getattr(request.app.state, "worldbank", None)
+
+
+@router.get("/geopolitical-risk")
+async def geopolitical_risk(
+    request: Request,
+    frequency: Literal["daily", "monthly"] = "daily",
+    points: int | None = Query(
+        None,
+        ge=1,
+        le=gpr.MAX_POINTS,
+        description="Nombre de points, les plus récents (défaut : 90 jours ou 120 mois).",
+    ),
+) -> dict[str, Any]:
+    """Risque géopolitique de Caldara et Iacoviello (licence CC BY), tel quel.
+
+    Le mensuel porte en plus l'indice historique `gprh` depuis 1900, sur sa
+    propre base ; il ne se reconstruit pas depuis le quotidien. Aucun seuil,
+    aucun verdict. `docs/risque-geopolitique.md`.
+    """
+    client = getattr(request.app.state, "gpr", None)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    parsed, reason = await client.get(frequency)
+    if parsed is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "gpr_authors", "data": gpr.select(parsed, frequency, points)}
 
 
 @router.get("/commodities/pink-sheet")

@@ -13,8 +13,10 @@ Mesures : `docs/phase0/parallele-regsho-daily.md`.
 
 from __future__ import annotations
 
+import asyncio
 import json
 from datetime import date
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +24,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app import mcp_server, mcp_tools_ticker
 from app.config import CACHE_TTL
 from app.exceptions import OutOfCoverageError
 from app.main import out_of_coverage_handler
@@ -448,3 +451,20 @@ def test_route_serves_a_dash_share_class():
     resp = client(finra).get("/api/v1/ticker/BRK-B/short-volume")
     assert resp.status_code == 200
     assert finra.calls == [("BRK-B", 30)]
+
+
+def test_the_mcp_tool_asks_the_route_for_the_requested_sessions(monkeypatch):
+    """D156 : l'outil envoyait `days`, que la route ignorait : 30 séances pour 5."""
+    finra = StubFinra(PAYLOAD)
+    monkeypatch.setattr(
+        mcp_tools_ticker, "relay_get",
+        partial(mcp_server.relay_get, app=client(finra).app),
+    )
+
+    asyncio.run(
+        mcp_server.build_server().call_tool(
+            "ticker_short_volume", {"symbol": "AAPL", "sessions": 5}
+        )
+    )
+
+    assert finra.calls == [("AAPL", 5)]

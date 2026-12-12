@@ -1629,7 +1629,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         FINRA muet -> 200, `source: "none"`.
         """
         return await relay_get(
-            f"/api/v1/ticker/{symbol}/short-volume", {"days": sessions}
+            f"/api/v1/ticker/{symbol}/short-volume", {"sessions": sessions}
         )
 
     # --- Contexte -----------------------------------------------------------

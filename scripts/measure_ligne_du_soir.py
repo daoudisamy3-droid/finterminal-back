@@ -39,6 +39,17 @@ cloche à partir duquel toutes ses lectures du soir s'accordent.
 
 Un symbole illisible est noté `error`, jamais remplacé. Sortie 3, rien d'écrit,
 si aucune lecture n'aboutit.
+
+VERDICT DU 2026-12-12 — C1 échoué sur la séance du 11/12 : les onze perdent la
+ligne D chez la source de 01:04 à 02:00 UTC au moins (présente à 00:53 et à
+02:24). Aucune des lignes présentes à +60 min ou plus ne s'écarte.
+
+Règle R2, écrite APRÈS cette lecture, donc jugée sur les seules séances à
+partir du 2026-12-14 : servir D une heure après la cloche quand la ligne D est
+là ; absente, la réponse reste celle d'aujourd'hui (la séance d'avant, datée).
+
+- R2a : sur les séances jugées (C0 inchangé), aucune lecture du soir à 1 h ou
+  plus qui porte la ligne D ne s'écarte de la référence.
 """
 
 from __future__ import annotations
@@ -59,6 +70,7 @@ EVERY_SECONDS = 600
 GAP_POINTS = 0.02
 JUDGED_FROM_MIN = 60
 LATE_FROM_MIN = 240
+R2_FROM = "2026-12-14"
 NEW_YORK = ZoneInfo("America/New_York")
 
 
@@ -186,7 +198,15 @@ def analyse(reads: list[dict]) -> dict:
             elif since is None:
                 since = delay
         stable[f"{key[0]} {key[1]}"] = since
+    later = [d for d, ok in judged.items() if ok and d >= R2_FROM]
+    present = [
+        (key, delay, value) for key, values in sorted(evening.items()) if key[1] in later
+        for delay, value in values if delay >= JUDGED_FROM_MIN and value is not None
+    ]
+    wrong = [f"{k[0]} {k[1]} +{m} min" for k, m, v in present if not agrees(k, v)]
     return {
+        "r2": {"seances": later, "lignes": len(present), "fausses": wrong,
+               "r2a": (not wrong) if later else None},
         "reads": len(reads),
         "errors": sum("error" in r for r in reads),
         "jugees": judged,

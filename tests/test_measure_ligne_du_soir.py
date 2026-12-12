@@ -58,6 +58,33 @@ def test_sans_lecture_du_lendemain_pas_de_reference():
     assert sonde.analyse(reads)["c1"] is None
 
 
+def _soiree(day: str, veille: str, lendemain: str, presente: float) -> list[dict]:
+    """Une séance : ligne présente à +90 min, absente à +300, puis la référence."""
+    def reads(at: str, rows: list) -> list[dict]:
+        return [{"symbol": s, "read_at": at, "rows": rows} for s in sonde.PANEL]
+
+    return (reads(f"{day}T22:30:00Z", [[veille, 100.0], [day, presente]])
+            + reads(f"{lendemain}T02:00:00Z", [[veille, 100.0]])
+            + reads(f"{lendemain}T06:00:00Z", [[veille, 100.0], [day, 96.0]]))
+
+
+def test_r2_une_ligne_absente_nest_pas_une_valeur_fausse():
+    out = sonde.analyse(_soiree("2026-12-14", "2026-12-11", "2026-12-15", 96.0))
+    assert out["c1"] is False
+    assert out["r2"] == {"seances": ["2026-12-14"], "lignes": 11, "fausses": [], "r2a": True}
+
+
+def test_r2_une_ligne_presente_et_fausse_la_refuse():
+    out = sonde.analyse(_soiree("2026-12-14", "2026-12-11", "2026-12-15", 96.5))
+    assert out["r2"]["r2a"] is False
+    assert len(out["r2"]["fausses"]) == 11
+
+
+def test_r2_ne_juge_pas_la_seance_qui_la_fait_ecrire():
+    out = sonde.analyse(_soiree("2026-12-10", "2026-12-09", "2026-12-11", 96.0))
+    assert out["r2"] == {"seances": [], "lignes": 0, "fausses": [], "r2a": None}
+
+
 def test_aucune_lecture_sort_en_3_sans_rien_ecrire(tmp_path, monkeypatch):
     gel = tmp_path / "gel.json"
     monkeypatch.setattr(sonde, "OUT", str(gel))

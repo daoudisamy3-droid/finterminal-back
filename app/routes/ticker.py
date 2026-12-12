@@ -1641,22 +1641,21 @@ async def get_short_volume(
     jamais d'interpolation, jamais de report.
 
     Aucune ligne → 200, `status: "no_rows"`, jamais un zéro. FINRA muet → 200,
-    `source: "none"`. Non-US → 404 `out_of_coverage`.
+    `source: "none"`. Non-US → 404 `out_of_coverage`. Une classe d'actions à
+    tiret d'une lettre (`BRK-B`, `BF-B`) est servie (D155).
 
     Mesures : `docs/phase0/parallele-regsho-daily.md`.
     """
-    _require_us_coverage(
-        symbol,
-        "Volume short quotidien FINRA",
-        reason=(
-            f"tickers US de 1 à 5 lettres sans séparateur uniquement. "
-            f"{symbol.upper()} ne prend pas cette forme : classe d'actions, "
-            "suffixe de place ou longueur hors bornes, non résolu par cette "
-            "version. À savoir même pour un ticker accepté : Berkshire classe B "
-            "est absent de ce jeu sous ses quatre formes, alors que le short "
-            "interest bimensuel le sert."
-        ),
-    )
+    if not is_sec_class_ticker(symbol):
+        _require_us_coverage(
+            symbol,
+            "Volume short quotidien FINRA",
+            reason=(
+                "tickers US de 1 à 5 lettres, ou classe d'actions à tiret d'une "
+                f"lettre (`BRK-B`). {symbol.upper()} ne prend pas cette forme : "
+                "suffixe de place, autre séparateur ou longueur hors bornes."
+            ),
+        )
     finra: FinraService | None = getattr(request.app.state, "finra", None)
     today = date.today()
 

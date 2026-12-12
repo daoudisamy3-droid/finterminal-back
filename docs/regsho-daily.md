@@ -105,13 +105,21 @@ elle n'est ni expliquée ni corrigée. Les volumes de gré à gré, eux, sont
 entiers : la virgule naît dans les fichiers des places de marché, pas dans le
 format.
 
-**Berkshire classe B est absent de ce jeu sous ses quatre formes** — `BRK-B`,
-`BRK.B`, `BRKB` et `BRK B` rendent tous 204, et `BRKB` est absent du fichier
-consolidé aussi. Or `consolidatedShortInterest` le sert bien sous `BRKB`.
-**Réutiliser `to_finra_symbol` ne garantit donc aucune couverture** : la gate
-US reste celle de `/short-interest` (option A, assumée), mais sa raison porte
-cette mesure plutôt que d'invoquer la couverture SEC, qui serait fausse pour
-FINRA.
+**Une classe d'actions s'écrit ici avec une barre** (D155, corrige la mesure
+du lot P7). Berkshire B est sous `BRK/B`, Brown-Forman B sous `BF/B` : la
+première lecture avait essayé `BRK-B`, `BRK.B`, `BRKB` et `BRK B`, jamais la
+barre. `consolidatedShortInterest`, lui, le sert sous `BRKB`. La porte reste
+`^[A-Z]{1,5}$`, ouverte en plus à la classe à tiret d'une lettre.
+
+**Le filtre de l'API ignore la casse.** `BCPC` (Balchem) ramène aussi les
+lignes de `BCpC`, un autre titre, et elles s'additionnaient : 51 284 titres
+vendus à découvert servis le 11/12/2026 contre 49 112 au consolidé. Seul le
+symbole exact est sommé. Deux collisions ce jour-là (`BCPC`, `TPC`). Le short
+interest et les volumes ATS, lus sur les mêmes deux titres, ne mélangent pas.
+
+Rejouer : `python -m scripts.measure_regsho_classes 20261209 20261210 20261211`
+(le verdict y sort `tombe` à cause de `BCPC`, dont la somme brute de l'API est
+justement fausse).
 
 ## Vérifié sur la route servie, pas seulement en test
 

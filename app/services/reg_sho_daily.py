@@ -52,6 +52,8 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping
 
+from app.routing import is_sec_class_ticker
+
 __all__ = [
     "DEFAULT_SESSIONS",
     "LABEL",
@@ -101,19 +103,18 @@ _FIELD_MARKET = "marketCode"
 
 
 def to_finra_symbol(symbol: str) -> str:
-    """Notre symbole vers celui de FINRA : séparateurs retirés, majuscules.
+    """Notre symbole vers celui de ce jeu-là, en majuscules.
 
-    **Conversion à sens unique**, comme pour le short interest : `BCPC` et
-    `BC-PC` se réduisent au même code, donc le sens retour afficherait le
-    volume d'un titre sur la page d'un autre.
+    **Une classe d'actions s'écrit avec une barre** : `BRK-B` -> `BRK/B`,
+    `BF-B` -> `BF/B`, mesuré les 9, 10 et 11/12/2026 égal au fichier consolidé
+    (`scripts/measure_regsho_classes.py`, D155). `BRKB` rend 204 ici, alors que
+    le short interest bimensuel le sert sous `BRKB` : deux jeux du même
+    régulateur, deux écritures.
 
-    Et une mesure interdit d'en attendre plus : **Berkshire classe B est
-    absent de ce jeu sous ses QUATRE formes** — `BRK-B`, `BRK.B`, `BRKB` et
-    `BRK B` rendent tous 204 sur la fenêtre du 01 au 10/12/2026. Le short
-    interest bimensuel, lui, le sert sous `BRKB`. Deux jeux du même régulateur,
-    deux couvertures : réutiliser cette fonction ne garantit donc rien, et
-    c'est la route qui dit l'absence sans la deviner.
+    Le reste perd ses séparateurs, à sens unique comme pour le short interest.
     """
+    if is_sec_class_ticker(symbol):
+        return symbol.upper().replace("-", "/")
     return symbol.upper().replace(".", "").replace("-", "").replace(" ", "").strip()
 
 
@@ -242,11 +243,16 @@ def build_short_volume(
 
     Aucune ligne sur la fenêtre → `status: "no_rows"` et une série vide,
     jamais un zéro : FINRA répond 204 sans corps aussi bien sur un symbole
-    qu'il ne connaît pas (mesuré sur `ZZZZQQ` et sur les quatre formes de
-    Berkshire B) que sur un titre sans déclaration.
+    qu'il ne connaît pas (mesuré sur `ZZZZQQ` et sur `BRKB`) que sur un titre
+    sans déclaration.
     """
     reference = today or date.today()
-    series = sessions_from_rows(rows)
+    # Le filtre de l'API IGNORE LA CASSE (mesuré : `BCPC` ramène aussi `BCpC`,
+    # un autre titre, et les deux s'additionnaient) : on ne garde que le symbole
+    # exact.
+    series = sessions_from_rows(
+        row for row in rows if row.get(_FIELD_SYMBOL, finra_symbol) == finra_symbol
+    )
     if len(series) > sessions:
         series = series[-sessions:]
 

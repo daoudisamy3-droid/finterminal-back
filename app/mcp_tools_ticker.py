@@ -1623,13 +1623,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         défaut, 47 Ko sur l'année entière, donc jamais de refus de plafond.
 
         `status: "no_rows"` = aucune ligne déclarée, jamais un zéro ; FINRA
-        rend la même réponse vide sur un symbole inconnu. US sans séparateur
-        uniquement -> 404 `out_of_coverage`, et Berkshire classe B est absent
-        de ce jeu sous ses quatre formes alors que le short interest le sert.
+        rend la même réponse vide sur un symbole inconnu. US sans séparateur,
+        ou classe d'actions à tiret (`BRK-B`, `BF-B`) ; sinon 404
+        `out_of_coverage`.
         FINRA muet -> 200, `source: "none"`.
         """
         return await relay_get(
-            f"/api/v1/ticker/{symbol}/short-volume", {"days": sessions}
+            f"/api/v1/ticker/{symbol}/short-volume", {"sessions": sessions}
         )
 
     # --- Contexte -----------------------------------------------------------

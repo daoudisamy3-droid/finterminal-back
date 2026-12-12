@@ -24,3 +24,35 @@ fichier par fichier.
 C1 à C6 tenus → un lot de code s'ajoute à la file. Un seul tombe → rien dans
 `app/`, et la cause est nommée ici. Si C4 tombe, la décision est « écarté » :
 on ne demande pas d'autorisation écrite au nom de Daoudi.
+
+## 2. Résultat, lu le 2026-12-12 à 19:39 UTC
+
+**C4 tombe : AQR est écarté.** C1, C2, C3, C5 et C6 tiennent ; gel :
+`docs/phase0/facteurs-aqr.json` (métadonnées seules, aucune valeur d'AQR).
+
+Conditions d'utilisation (<https://www.aqr.com/Terms-of-Use>, « As of:
+December 2023 »), mot pour mot : « You may not reproduce, modify, copy, alter
+in any way, distribute, sell, resell, transmit, transfer, license, assign or
+publish any information obtained from this Website without AQR's express prior
+written consent. » Aucune page de jeu lue ne publie de condition
+particulière qui l'emporterait, et l'onglet `Disclosures` du classeur QMJ
+mensuel (une image) dit « solely for information purposes » sans accorder de
+reprise. Servir ces séries dans le terminal serait les copier et les publier.
+
+Dix classeurs liés depuis la page des jeux, tous en 200 au premier `GET` :
+
+| classeur | fréquence | première → dernière observation | octets |
+|---|---|---|---:|
+| The Devil in HML, facteurs | mensuelle | 1926-07 → 2026-10 | 1 952 271 |
+| The Devil in HML, facteurs | quotidienne | 1926-07-01 → 2026-10-30 | 26 239 268 |
+| Betting Against Beta | mensuelle | 1930-12 → 2026-10 | 2 509 894 |
+| Betting Against Beta | quotidienne | 1930-12-01 → 2026-10-30 | 31 608 390 |
+| Quality Minus Junk, facteurs | mensuelle | 1957-07 → 2026-10 | 2 270 931 |
+| QMJ, six portefeuilles | mensuelle | 1957-07 → 2026-10 | 211 723 |
+| QMJ, dix portefeuilles | mensuelle | 1957-07 → 2026-10 | 293 757 |
+| Value and Momentum Everywhere, portefeuilles | mensuelle | 1967-02 → 2026-10 | 465 678 |
+| Value and Momentum Everywhere, facteurs | mensuelle | 1972-01 → 2026-10 | 255 079 |
+| Momentum Indices | mensuelle | 1980-01 → 2026-11 | 58 307 |
+
+La profondeur est celle du premier onglet daté de chaque classeur. Non lu : les
+conditions des neuf autres onglets `Disclosures`.

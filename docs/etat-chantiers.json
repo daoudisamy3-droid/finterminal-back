@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-12T19:45:00Z",
-      "reveil_precedent": "R69-1 : l'indice de risque géopolitique est branché dans FinTerminal",
-      "reveil_prochain": "F119 : la page du risque géopolitique ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-12T19:50:00Z",
+      "reveil_precedent": "R70 : les séries gratuites d'AQR sont écartées, leur réaffichage est interdit",
+      "reveil_prochain": "R71 : un seul agenda pour toutes les dates ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 466 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 468 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 498 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -653,7 +653,7 @@
     { "ref": "D154", "type": "dette", "titre": "Note du matin : devises et matières premières toujours vides", "etat": "LIVRÉ", "pr": "#1025", "note": "La note annonçait les devises et les matières premières indisponibles alors qu'elles étaient bien lues. Corrigé." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
-    { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "PRÊT", "pr": null, "note": "Une page pour voir si les tensions montent, auteurs cités." },
+    { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -687,12 +687,13 @@
     { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées (après R74)", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures." },
     { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "LIVRÉ", "pr": "#1028", "note": "Le site des auteurs publie l'indice sous licence libre, chaque jour depuis 1985." },
     { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "LIVRÉ", "pr": "#1029", "note": "FinTerminal lit l'indice chaque jour et chaque mois ; la page reste à faire." },
-    { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "PRÊT", "pr": null, "note": "Séries longues, conditions d'usage à lire d'abord." },
+    { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "LIVRÉ", "pr": null, "note": "Écartés : les séries se lisent, mais leur auteur interdit de les copier ou de les réafficher sans son accord écrit." },
     { "ref": "R71", "type": "lot", "titre": "Un seul agenda pour toutes les dates à venir", "etat": "PRÊT", "pr": null, "note": "Résultats, dividendes, introductions, banque centrale au même endroit." },
     { "ref": "R72", "type": "lot", "titre": "Indice DIX recalculé depuis les fichiers publics : mesure", "etat": "PRÊT", "pr": null, "note": "Vendu environ 720 $ par mois, recalculable depuis des fichiers gratuits." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite (après R67)", "etat": "PRÊT", "pr": null, "note": "Ce que le terminal est devenu et ce qui s'est accumulé." }
   ],
   "journal": [
+    { "date": "2026-12-12 19:50 UTC", "etape": "Vérifier si les séries longues d'AQR peuvent être reprises", "resultat": "Non : leur auteur interdit de les copier ou de les réafficher. Rien de visible à l'écran.", "suite": "R71 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 19:45 UTC", "etape": "Brancher l'indice de risque géopolitique", "resultat": "Branché : chaque jour depuis 1985, chaque mois depuis 1900. Rien de visible à l'écran.", "suite": "F119 : la page ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 18:15 UTC", "etape": "Vérifier qu'on peut lire et reprendre l'indice de risque géopolitique", "resultat": "Oui : gratuit, sous licence libre, chaque jour depuis 1985. Rien de visible à l'écran.", "suite": "R69-1 ; D145 et D146 lundi 14/12." },
     { "date": "2026-12-12 18:55 UTC", "etape": "Repérer les parties de FinTerminal dont les choix ne sont expliqués nulle part", "resultat": "103 parties sur 202 sans fiche, dont 10 sans aucune trace écrite. Rien de visible à l'écran.", "suite": "R69 ; D145 et D146 lundi 14/12." },

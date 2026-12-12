@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 18:20 UTC — pilote local (Sonnet) : R69, la source du risque géopolitique (`#1028`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.
+- **Fait** : `#1028` (critères poussés avant lecture, sonde rejouable, ligne R69-1 `PRÊT`). CI verte, non fusionnée.
+- **Mesuré** : site des auteurs, licence CC BY ; quotidien 1985 au 07/12 sans trou ; mensuel `GPRH` depuis 1900 ; mensuel différent de la moyenne du quotidien jusqu'à 12,8 %.
+- **Suite** : première ligne F `PRÊT` s'il y en a une, sinon R69-1 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 19:05 UTC — pilote local (Sonnet) : R68, les modules sans fiche (`#1027`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 05:15 UTC — pilote local (Sonnet) : D146, séance du 11/12 jugée (`#1014`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : collecte jusqu'à 05:00 (référence), verdict, règle R2 et son bloc `r2` dans la sonde. `#1014` verte (`pytest`, `etat`), non fusionnée.
+- **Mesuré** (275 lectures, 0 erreur) : C1 échoué, la ligne du 11/12 manque sur les onze ETF de 01:04 à 02:00 UTC au moins ; aucune ligne présente à +60 min n'est fausse. Rien changé dans `app/`.
+- **Vu** : `/health`, seuls retards déjà suivis (OHCHR, comptes présentés, univers, saisie). `#1013` (session parallèle) non reprise en file.
+- **Suite** : lundi 14/12, D145, et D146-R2 (lectures 22:00-05:00 UTC, référence le 15 après 05:00).
+
 ## 2026-12-12 02:47 UTC — pilote local (Sonnet) : D151, 13F publié après le 12 (`#1012`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket. `#1011` (session parallèle, documentation) : verte et `clean` à 02:45.

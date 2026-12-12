@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-12 11:35 UTC — pilote local (Sonnet) : D153, calendrier de dette éteinte retiré (`#1021`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `front#267` fusionnée à 10:57 ; D145 et D146 lundi : donc la correction notée au réveil précédent.
+- **Fait** : `#1021` (D153, F116 `LIVRÉ`, F117 `PRÊT`). CI verte, non fusionnée.
+- **Mesuré** (21 titres) : 3 échéanciers en retard ; TTAN seul retiré (0 $ au bilan), OXY et ARDX gardés.
+- **Vu** : `cron-revenue-segments` en échec de déploiement sur `1d1b31ce`, réussi sur `54cb4add` ; à relire après la prochaine fusion.
+- **Suite** : après fusion de `#1021`, F117 (front) ; D145 et D146 lundi 14/12.
+
 ## 2026-12-12 10:45 UTC — pilote local (Sonnet) : F116, échéancier de la dette à l'écran (`front#267`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. `#1020` fusionnée à 10:24 : donc F116.

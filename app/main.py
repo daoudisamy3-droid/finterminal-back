@@ -41,6 +41,7 @@ from app.routes.short_positions import router as short_positions_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
+from app.routes.morning import router as morning_router
 from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.presented_statements import router as presented_statements_router
@@ -541,6 +542,7 @@ app.include_router(screener_router)
 # cotation (cf. `docs/global-screener.md`).
 app.include_router(screener_global_router)
 app.include_router(discovery_router)
+app.include_router(morning_router)
 app.include_router(health_router)
 
 # Écran de consentement OAuth. Il est monté SEUL : `/authorize`, `/token` et

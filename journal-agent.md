@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 23:45 UTC — pilote local (Sonnet) : R84, l'inventaire multi-actifs (`#1092`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `#1092`, `docs/parallele/P15.md`, huit classes relues au MCP. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : aucune obligation à l'unité ; `VMFXX` daté de 2019 ; la porte d'un achat fictif ne lit ni exclusion, ni statut charia.
+- **Question** : `#1091` (refuser un achat exclu ou sans statut ?), défaut A, rien codé ; `fund_proposals` à 0 ligne.
+- **Suite** : D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 23:10 UTC — pilote local (Sonnet) : R83, la grille sur 20 (`#1090`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#281` fusionnée.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T16:05:00Z",
-      "reveil_precedent": "La cause d'une case vide face au secteur est maintenant transmise à l'écran",
-      "reveil_prochain": "F127, puis D168 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T16:47:00Z",
+      "reveil_precedent": "F127 livrée : l'écran dit pourquoi une case est vide face au secteur",
+      "reveil_prochain": "D168 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 497 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 498 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 524 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -729,10 +729,11 @@
     { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "LIVRÉ", "pr": "#1050", "note": "Aucun chiffre affiché ne change." },
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." },
     { "ref": "D167", "type": "dette", "titre": "Comparaison au secteur : un « — » sans explication", "etat": "LIVRÉ", "pr": "#1077", "note": "La cause du « — » est maintenant transmise ; elle s'affichera à l'écran avec F127." },
-    { "ref": "F127", "type": "lot", "titre": "Front : dire pourquoi une case est vide face au secteur", "etat": "PRÊT", "pr": null, "note": "Pour Adobe, écrire sous le « — » que le dividende n'est pas publié ou pas lu." },
+    { "ref": "F127", "type": "lot", "titre": "Front : dire pourquoi une case est vide face au secteur", "etat": "LIVRÉ", "pr": "front#278", "note": "Sous une case vide de la comparaison au secteur, l'écran dit que le poste n'est pas publié ou pas lu." },
     { "ref": "D168", "type": "dette", "titre": "Le taux de distribution nomme un chiffre manquant qu'il n'utilise pas", "etat": "PRÊT", "pr": null, "note": "La cause détaillée cite à tort les rachats d'actions." }
   ],
   "journal": [
+    { "date": "2026-12-13 16:47 UTC", "etape": "F127 : écrire à l'écran pourquoi une case est vide face au secteur", "resultat": "En ligne : « Poste non publié ou non lu », au lieu d'un tiret muet.", "suite": "D168 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 16:05 UTC", "etape": "D167 : dire pourquoi une case est vide face au secteur", "resultat": "La cause est transmise ; l'écran l'écrira au chantier suivant.", "suite": "F127, puis D168." },
     { "date": "2026-12-13 15:45 UTC", "etape": "Compléter la file d'attente", "resultat": "Une ligne ajoutée : la comparaison au secteur affiche « — » sans dire pourquoi.", "suite": "D167, puis D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 15:37 UTC", "etape": "F126 : expliquer à l'écran une part des institutions au-dessus de 100 %", "resultat": "En ligne : une phrase dit que le chiffre est repris tel quel de la source.", "suite": "Compléter la file ; D145 et D146 lundi 14/12 au soir." },

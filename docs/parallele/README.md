@@ -83,6 +83,7 @@ seul code.
 | Lot | Source | Décision | Fiche |
 | --- | --- | --- | --- |
 | P0 | La grille d'évaluation sur 20 | **Écrite** (13/12) | [P0.md](P0.md) |
+| P5 | EDINET (Japon), API v2 | **En attente** (`#1093`) : clé liée à un compte avec téléphone, et aucune valeur japonaise détenue ni suivie | [mesures](../phase0/edinet.md) |
 | P7 | FINRA Reg SHO, volume short quotidien | **Retenue** | [P7.md](P7.md) |
 | P14 | Banque mondiale, prix mensuels des matières premières | **Retenue** | [P14.md](P14.md) |
 | P15 | Multi-actifs : ce qui existe déjà, huit classes (13/12) | **Inventaire fait** ; la règle « observation seulement » n'est pas contrôlée (`#1091`) | [P15.md](P15.md) |

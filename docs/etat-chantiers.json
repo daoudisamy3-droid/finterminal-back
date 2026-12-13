@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T23:35:00Z",
-      "reveil_precedent": "R84 : l'inventaire des types de placement",
+      "mis_a_jour": "2026-12-13T23:55:00Z",
+      "reveil_precedent": "R85 : les dépôts japonais, part lisible sans compte",
       "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 512 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 538 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 539 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -744,9 +744,11 @@
     { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "LIVRÉ", "pr": "front#280", "note": "Fiche d'une action, Événements, Réactions : ses mouvements autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC." },
     { "ref": "F130", "type": "lot", "titre": "Front : douze industries pendant les récessions", "etat": "LIVRÉ", "pr": "front#281", "note": "Marchés, Secteurs, en bas de page : ce que chaque industrie a fait pendant les récessions, face au marché." },
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
-    { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." }
+    { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." },
+    { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." }
   ],
   "journal": [
+    { "date": "2026-12-13 23:55 UTC", "etape": "Regarder ce qu'il faut pour lire les dépôts japonais", "resultat": "La réutilisation est autorisée, mais il faut un compte avec e-mail et téléphone. Aucune de tes valeurs n'est japonaise : question posée. Rien à l'écran.", "suite": "Ta réponse au ticket #1093 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 23:35 UTC", "etape": "Recenser ce que le terminal sert déjà, type de placement par type de placement", "resultat": "Aucune obligation à l'unité. Le fonds fictif ne contrôle ni les exclusions ni le statut charia avant un achat : question posée à Daoudi. Rien à l'écran.", "suite": "La réponse sur le contrôle du fonds ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 23:00 UTC", "etape": "Écrire comment on juge un outil extérieur avant de l'adopter", "resultat": "Trois conditions éliminatoires (gratuit et accessible, utile à un besoin précis, licence), puis une note sur 20. Les trois décisions passées sont retrouvées. Rien à l'écran.", "suite": "R84 : ce que le terminal sert déjà, classe d'actifs par classe d'actifs." },
     { "date": "2026-12-13 21:56 UTC", "etape": "Servir ce que douze industries américaines ont fait pendant les récessions", "resultat": "Le calcul se lit à la demande, identique à la mesure. La santé a fait 8,6 points de mieux que le marché en moyenne, 11 fois sur 14 ; 6,1 points une fois retirée sa moindre sensibilité. Rien à l'écran.", "suite": "F130 : l'écran ; D145 et D146 lundi 14/12 au soir." },

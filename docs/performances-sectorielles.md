@@ -1,0 +1,26 @@
+# Performances des onze secteurs (ETF SPDR)
+
+`app/services/sector_performance.py` (pur), servi par
+`GET /api/v1/markets/sector-performance` et l'outil MCP
+`markets_sector_performance` (F12-1, `#401`). La mesure est dans
+`docs/phase0/performances-sectorielles.md` ; rien n'est recopié ici.
+
+## Décidé
+
+- **Les onze ETF sectoriels SPDR, un par secteur GICS** : il n'y en a pas
+  d'autre à choisir.
+- **La série se lit en `2y`** : le `1y` de Yahoo commence après la borne d'un an.
+- **`D` est la dernière séance complète** : la bougie encore en cours est écartée
+  et nommée (`excluded_partial`).
+- **Horizons calendaires** : la référence est la dernière séance au plus tard à
+  la borne, jamais la plus proche d'après. Sinon `null` avec sa raison.
+- **C'est un rendement, distributions réinvesties.** Le libellé n'est servi que
+  si la clôture est bien ajustée (`source_adj_close`).
+- **`as_of` seulement si les onze partagent la même date** : comparer deux jours
+  différents sans le voir serait comparer deux marchés.
+- **Le poids Yahoo s'apparie par `top_etfs`**, jamais par ressemblance de nom, et
+  seulement si les onze secteurs Yahoo répondent. C'est une part du marché US
+  selon Yahoo, pas le poids GICS du S&P 500.
+- **Les secteurs Yahoo se lisent un par un** (à froid, les onze lectures
+  simultanées en perdaient) ; les onze séries d'ETF restent lues ensemble.
+- Aucun classement, aucune couleur, aucun mot de jugement.

@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 15:22 UTC — pilote local (Sonnet) : F126, la phrase « au-delà de 100 % » dans Détention (`front#277`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#277`, non fusionnée (le pilote s'en charge). Fixtures par la vraie route sur `PODD` (111,138) et `EOG` (97,35).
+- **Vérifié** : build, smoke et `check:*` à 0 ; en local, `check:unit` chargé a dépassé 5 s sur des tests sans rapport (deux différents à chaque passage), verts relancés seuls ; la CI tranche.
+- **Suite** : après fusion, PR back qui marque F126 `LIVRÉ` ; D145 et D146 lundi 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 14:55 UTC — pilote local (Sonnet) : file complétée, F126 (`#1074`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

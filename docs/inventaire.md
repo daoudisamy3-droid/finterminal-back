@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 158 |
-| Outils MCP (`list_tools()`) | 138 |
-| Modules de `app/services/` | 180 |
+| Routes HTTP | 159 |
+| Outils MCP (`list_tools()`) | 139 |
+| Modules de `app/services/` | 181 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
 | Modules sans fiche de décision (`docs/*.md`) | 0 |
@@ -64,6 +64,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/movers` | GET | `app.routes.discovery` |
 | `/api/v1/markets/news` | GET | `app.routes.markets` |
 | `/api/v1/markets/sector-fundamentals` | GET | `app.routes.discovery` |
+| `/api/v1/markets/sector-performance/{symbol}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sector-performance` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sectors/{key}` | GET | `app.routes.discovery` |
 | `/api/v1/markets/sectors` | GET | `app.routes.discovery` |
@@ -224,6 +225,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_industry` | `app.mcp_tools_data` |
 | `markets_ipo_calendar` | `app.mcp_tools_data` |
 | `markets_movers` | `app.mcp_tools_data` |
+| `markets_sector_detail` | `app.mcp_tools_data` |
 | `markets_sector_fundamentals` | `app.mcp_tools_data` |
 | `markets_sector_performance` | `app.mcp_tools_data` |
 | `markets_sector` | `app.mcp_tools_data` |
@@ -463,6 +465,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sec_entity` |
 | `app.services.sec_exchange` |
 | `app.services.sec_frames` |
+| `app.services.sector_detail` |
 | `app.services.sector_distribution` |
 | `app.services.sector_performance` |
 | `app.services.shelf_registration` |

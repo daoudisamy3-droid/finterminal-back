@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 09:40 UTC — pilote local (Opus) : D162, la règle de D161 sur les 10-Q (`#1063`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1062` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1063` : Phase 0 rendue, verdict `none`, rien ne change dans `app/`, dette fermée. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 43 441 trimestres, critères commités avant lecture ; règle simple 89,8 % de justes par émetteur pour 95 % ; règle stricte non contredite mais 9 émetteurs pour 10 requis.
+- **Reste faux à l'écran** (relu au MCP) : `EG`, 28,9 Md$ et P/E de 18,2 dans Valorisation, pour 14,4 Md$ dans la cotation.
+- **Suite** : D163, nommer l'écart entre nos deux capitalisations ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 09:20 UTC — pilote local (Opus) : D161, actions émises sans leur tag (`#1062`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1061` fusionnée ; aucune ligne F `PRÊT`.

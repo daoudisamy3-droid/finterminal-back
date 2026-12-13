@@ -44,6 +44,10 @@ l'ingestion plutôt que tu.
 
 ### Les fichiers
 
+- `app/services/exclusion_sources.py` : le registre des sept sources et un
+  parseur par source, purs (ni réseau, ni horloge, ni base). L'âge servi est
+  celui de la source la **moins** récemment vérifiée
+  (`docs/phase0/exclusions-fraicheur.md`, D101).
 - `app/services/exclusion_ingest.py` : la moitié réseau et base du job
   (`python -m scripts.refresh_exclusions`) — télécharger, comparer l'empreinte,
   écrire ce qui a bougé, noter l'état de la source même sans écriture.

@@ -3,7 +3,8 @@
 `CLAUDE.md` n'est pas versionné : ce fichier est l'exemplaire de référence de
 la décision. Les mesures qui la justifient sont dans
 `docs/phase0/portfolio-mirr.md`, rejouables par
-`python -m scripts.measure_mirr all --out <f>`.
+`python -m scripts.measure_mirr all --out <f>`. Le calcul est dans
+`app/services/mirr.py`.
 
 ## 1. La case, et ce qu'il manquait réellement
 

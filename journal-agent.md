@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 11:30 UTC — pilote local (Opus) : D164, les achats voisins d'un achat de plan sont nommés (`#1067`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1066` fusionnée.
+- **Fait** : `#1067` : `beside_plan_purchase` et `n_purchase_beside_plan` dans `ticker_insiders` (cache `v10`), non fusionnée (le pilote s'en charge). F123 ouverte.
+- **Mesuré** : critères poussés avant lecture, 41 jeux SEC (2016q1 à 2026q1) : 26 lignes chez 11 émetteurs, 6 contredites sur 22 jugées. La note ne s'étend pas ; rien de plus n'est écarté.
+- **Vérifié** : par le vrai chemin, `SPG` 17 sur 17, `TSM` 0, `EOG` 0. Suite locale arrêtée avant la fin (lente) : la CI fait foi.
+- **Reste faux** : `SPG` garde `ACCUMULATION` et sa 3e place au classement, où rien ne le signale (colonne à ajouter à la main).
+- **Suite** : après déploiement, relire `ticker_insiders("SPG")` au MCP, puis F123 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 11:00 UTC — pilote local (Sonnet) : file complétée, D164 (`#1066`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1065` fusionnée. D145 et D146 hors fenêtre.

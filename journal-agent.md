@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 08:25 UTC — pilote local (Sonnet) : F121, note vide expliquée (`front#272`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1060` fusionnée et servie (MCP : `BA` sur la moyenne diluée, 121,9 Md$).
+- **Fait** : `front#272`, une phrase pour chacune des deux raisons de D160 ; celle de la base d'actions n'était rendue nulle part. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : build, 131 `check:*` et smoke en 0 ; `check:unit` 1131/1132, le seul échec est un délai de 5 s sous charge (`realise.test.jsx`, 10/10 seul).
+- **Suite** : après la fusion de `front#272`, passer F121 à `LIVRÉ` (`front#272`) dans une PR back, à faire même sans autre travail ; puis D161 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 07:40 UTC — pilote local (Opus) : D160, actions émises de Boeing et 75 autres (`#1060`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1058` fusionnée ; aucune ligne F `PRÊT`.

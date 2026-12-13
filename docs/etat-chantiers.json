@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T10:50:00Z",
-      "reveil_precedent": "Les deux valeurs en bourse sont à l'écran dans Valorisation",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T10:55:00Z",
+      "reveil_precedent": "La file est complétée : des achats automatiques de dirigeants comptés à tort",
+      "reveil_prochain": "D164 (achats automatiques), puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 493 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 519 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -660,6 +660,7 @@
     { "ref": "D161", "type": "dette", "titre": "D'autres sociétés comptent peut-être leurs actions rachetées", "etat": "LIVRÉ", "pr": "#1062", "note": "Mesuré : sept sociétés de plus, dont Everest et Occidental. Trop peu pour une règle sûre, donc aucun chiffre ne change pour l'instant." },
     { "ref": "D162", "type": "dette", "titre": "Everest : la valeur en bourse est comptée presque deux fois trop haute dans Valorisation", "etat": "LIVRÉ", "pr": "#1063", "note": "Vérifié sur 43 441 rapports trimestriels : la règle se trompe trop souvent, ou porte sur trop peu de sociétés. Aucun chiffre ne change ; Everest reste à 28,9 milliards de dollars pour 14,4." },
     { "ref": "D163", "type": "dette", "titre": "Valorisation : dire quand notre valeur en bourse contredit celle de la cotation", "etat": "LIVRÉ", "pr": "#1064", "note": "Les deux valeurs en bourse sont maintenant données côte à côte : sur Navan, 3,15 milliards de dollars chez nous pour 8,51 à la cotation. Pas d'alerte automatique : sur 596 sociétés, elle se serait trompée trop souvent." },
+    { "ref": "D164", "type": "dette", "titre": "Achats de dirigeants : des dividendes réinvestis comptés comme des achats décidés", "etat": "PRÊT", "pr": "", "note": "Sur Simon Property, 11 dirigeants paraissent acheter : les notes de leurs déclarations parlent de dividendes réinvestis automatiquement, mais seule la première ligne de chacune est écartée." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
@@ -723,6 +724,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 10:55 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Trouvé : sur Simon Property, des dividendes réinvestis automatiquement passent pour des achats de 11 dirigeants.", "suite": "D164, à mesurer avant de corriger ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 09:35 UTC", "etape": "Everest : vérifier la règle sur les rapports trimestriels", "resultat": "Pas assez sûre : elle se trompe chez une société sur dix, et sa version stricte ne porte que sur neuf sociétés. Aucun chiffre ne change.", "suite": "D163 : avertir quand nos deux valeurs en bourse se contredisent ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 09:10 UTC", "etape": "Chercher d'autres sociétés dans le cas de Boeing", "resultat": "Sept trouvées, dont Everest et Occidental. La règle n'est pas encore assez prouvée : aucun chiffre ne change.", "suite": "D162 : la vérifier sur les rapports trimestriels ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 08:32 UTC", "etape": "Expliquer à l'écran une note laissée vide", "resultat": "Fait (front#272) : sur Boeing, la fiche dit pourquoi la note de solidité n'est plus affichée.", "suite": "D161 ; D145 et D146 lundi 14/12 au soir." },

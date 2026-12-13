@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 11:00 UTC — pilote local (Sonnet) : file complétée, D164 (`#1066`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1065` fusionnée. D145 et D146 hors fenêtre.
+- **Fait** : `#1066` (file et état seulement), CI verte (`pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Mesuré** : sur `SPG`, la note « dividendes réinvestis » n'est rattachée qu'à la première ligne `P` de chaque Form 4 (11 lus) ; 17 achats du 30/06 restent comptés, `ACCUMULATION` et 3e du classement des achats groupés.
+- **Vu aussi** : `exclusions` en échec le 12/12 (`ohchr` à 35 jours), comportement voulu par D10, rien de neuf. Deux 502 passagers du MCP à 10:51, service revenu.
+- **Suite** : D164, Phase 0 en Opus ; puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 10:50 UTC — pilote local (Sonnet) : F122 marquée `LIVRÉ` (`#1065`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#273` fusionnée.

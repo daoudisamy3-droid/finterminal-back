@@ -268,6 +268,38 @@ def split_plan_purchases(transactions: list[dict]) -> tuple[list[dict], int]:
     return kept, len(transactions) - len(kept)
 
 
+def mark_purchases_beside_plan(transactions: list[dict]) -> list[dict]:
+    """Nomme l'achat SANS note dont le dépôt attribue un autre achat du même jour à un plan.
+
+    `beside_plan_purchase` renseigne, il n'écarte rien (D164). Sur `SPG`, les 17
+    achats du 30/06/2026 comptés sont tous dans ce cas ; mais sur dix ans de jeux
+    SEC, 26 lignes chez 11 émetteurs, dont 6 en lots ronds (`FCT`, `FPI`) : la note
+    ne peut pas leur être étendue (`docs/phase0/achats-plan-voisins.md`). `None` :
+    dépôt non relu. À appeler avant `split_plan_purchases`, qui retire la ligne notée.
+    """
+
+    def lot(t: dict) -> tuple:
+        title = " ".join(str(t.get("security_title") or "").split()).casefold()
+        return (t["_form4"]["accession"], t.get("date"), title)
+
+    planned = {
+        lot(t)
+        for t in transactions
+        if t.get("type") == "purchase" and (t.get("_form4") or {}).get("plan")
+    }
+    return [
+        {
+            **t,
+            "beside_plan_purchase": (
+                t["type"] == "purchase" and not t["_form4"]["noted"] and lot(t) in planned
+                if t.get("_form4")
+                else None
+            ),
+        }
+        for t in transactions
+    ]
+
+
 def _text(node: Any) -> str:
     return " ".join("".join(node.itertext()).split()) if node is not None else ""
 
@@ -327,6 +359,7 @@ def form4_declarations(rows: list[dict], xml: str | None, accession: str) -> lis
                     "nature": _holder_words(nature),
                     "said": _holder_words(" ".join([nature] + [notes.get(i, "") for i in ids])),
                     "plan": any(names_purchase_plan(notes.get(i, "")) for i in on_trade),
+                    "noted": bool(on_trade),
                 },
             }
         )
@@ -612,6 +645,8 @@ def compute_smart_money_signal(
         verdict = "NEUTRE"
         verdict_reason = "balanced"
 
+    beside_plan = [t.get("beside_plan_purchase") for t in purchases]
+
     dates = [t.get("date") for t in open_market if t.get("date")]
     window_start = min(dates) if dates else None
     window_end = max(dates) if dates else None
@@ -635,6 +670,9 @@ def compute_smart_money_signal(
         "n_duplicate_excluded": duplicates_excluded,
         # Achats que leur dépôt attribue à un plan : ni achat ni acheteur (D117).
         "n_plan_purchase_excluded": plan_purchases_excluded,
+        # Achats COMPTÉS, sans note, à côté d'un achat de plan du même dépôt (D164) ;
+        # `None` si le dépôt d'un achat n'a pas été relu.
+        "n_purchase_beside_plan": None if None in beside_plan else sum(beside_plan),
         # Champs additifs : rendent le seuil auditable côté front plutôt que
         # magique. `selling_intensity_bps` est None si la capitalisation manque.
         "selling_intensity_bps": intensity_bps,

@@ -1276,7 +1276,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         des salariés ou à des dividendes réinvestis n'est pas décidé sur le
         marché, même en code P. Il est écarté de `transactions`, des comptes et
         du verdict ; `signal.n_plan_purchase_excluded` dit combien. Sans note
-        qui le dise, l'achat reste compté.
+        qui le dise, l'achat reste compté. `beside_plan_purchase: true` sur une
+        transaction : elle n'a aucune note, mais son dépôt attribue un autre achat
+        du même jour à un plan ; `signal.n_purchase_beside_plan` les compte. Ces
+        achats restent dans le verdict : rien ne prouve qu'ils viennent du plan,
+        rien ne prouve qu'ils ont été décidés. `null` : dépôt non relu.
 
         PLANS DE CESSION 10b5-1 : chaque transaction porte
         `filing_10b5_1_plan`, et `signal.rule_10b5_1` répartit les cessions

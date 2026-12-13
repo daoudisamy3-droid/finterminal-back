@@ -1,0 +1,704 @@
+{
+ "jeux_manquants": [],
+ "textes_non_relus": [],
+ "regles": {
+  "A": {
+   "voisines": 26,
+   "emetteurs": 11,
+   "confirmee": 16,
+   "contredite": 6,
+   "muette": 4,
+   "emetteurs_juges": 9,
+   "emetteurs_contredits": 3,
+   "justes_par_ligne": 0.7273,
+   "justes_par_emetteur": 0.6667,
+   "muettes": 0.1538,
+   "K1": false,
+   "K2": false,
+   "K3": true,
+   "K4": true,
+   "acceptee": false
+  },
+  "B": {
+   "voisines": 12,
+   "emetteurs": 3,
+   "confirmee": 8,
+   "contredite": 4,
+   "muette": 0,
+   "emetteurs_juges": 3,
+   "emetteurs_contredits": 1,
+   "justes_par_ligne": 0.6667,
+   "justes_par_emetteur": 0.6667,
+   "muettes": 0.0,
+   "K1": false,
+   "K2": false,
+   "K3": true,
+   "K4": true,
+   "acceptee": false
+  }
+ },
+ "controle": {
+  "A": {
+   "2026q3 SPG": 17
+  },
+  "B": {
+   "2026q3 SPG": 17
+  }
+ },
+ "voisines": [
+  {
+   "jeu": "2016q1",
+   "depot": "0000750686-16-000224",
+   "cik": 750686,
+   "symbole": "CAC",
+   "declarants": [
+    "0001455112"
+   ],
+   "jour": "12-FEB-2016",
+   "quantite": "250.0",
+   "prix": "38.25",
+   "detention": "D",
+   "plan": [
+    [
+     "233.75",
+     "0.0",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Total amount beneficially owned reflects 233.75 shares acquired during 2015 and through the date of this filing as a result of participation in the Company's dividend reinvestment program.",
+    "Acquired through the Company's dividend reinvestment Program"
+   ],
+   "jugement": "muette"
+  },
+  {
+   "jeu": "2018q4",
+   "depot": "0000925421-18-000332",
+   "cik": 1591670,
+   "symbole": "FPI",
+   "declarants": [
+    "0001605089"
+   ],
+   "jour": "15-OCT-2018",
+   "quantite": "15000.0",
+   "prix": "6.28",
+   "detention": "I by trust",
+   "plan": [
+    [
+     "395.0",
+     "6.07",
+     "I by trust"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares purchased pursuant to a broker-sponsored dividend reinvestment program.",
+    "The reporting person and the reporting person's spouse are the sole trustees and beneficiaries of the trust."
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2019q1",
+   "depot": "0001144204-19-006075",
+   "cik": 1672909,
+   "symbole": "CPHC",
+   "declarants": [
+    "0001241730"
+   ],
+   "jour": "30-JUN-2018",
+   "quantite": "84.0",
+   "prix": "14.97",
+   "detention": "D",
+   "plan": [
+    [
+     "355.0",
+     "12.72",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "These shares were acquired pursuant to Canterbury Park Holding Corporations's Employee Stock Purchase Plan (ESPP). The shares were acquired in transactions exempt from Section 16b-3."
+   ],
+   "jugement": "muette"
+  },
+  {
+   "jeu": "2019q1",
+   "depot": "0001144204-19-006075",
+   "cik": 1672909,
+   "symbole": "CPHC",
+   "declarants": [
+    "0001241730"
+   ],
+   "jour": "31-DEC-2018",
+   "quantite": "87.0",
+   "prix": "13.91",
+   "detention": "D",
+   "plan": [
+    [
+     "384.0",
+     "11.82",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "These shares were acquired pursuant to Canterbury Park Holding Corporations's Employee Stock Purchase Plan (ESPP). The shares were acquired in transactions exempt from Section 16b-3."
+   ],
+   "jugement": "muette"
+  },
+  {
+   "jeu": "2019q2",
+   "depot": "0001702696-19-000026",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001179576"
+   ],
+   "jour": "14-JUN-2019",
+   "quantite": "1764.05",
+   "prix": "19.84",
+   "detention": "D",
+   "plan": [
+    [
+     "28.07",
+     "19.84",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Dividend Reinvestment purchase."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q2",
+   "depot": "0001702696-19-000025",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001081716"
+   ],
+   "jour": "14-JUN-2019",
+   "quantite": "1575.05",
+   "prix": "19.84",
+   "detention": "D",
+   "plan": [
+    [
+     "13.73",
+     "19.84",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Dividend Reinvestment purchase."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q2",
+   "depot": "0001702696-19-000024",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001397236"
+   ],
+   "jour": "14-JUN-2019",
+   "quantite": "787.52",
+   "prix": "19.84",
+   "detention": "D",
+   "plan": [
+    [
+     "6.84",
+     "19.84",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Dividend reinvestment purchase."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001702696-19-000046",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001469388"
+   ],
+   "jour": "16-SEP-2019",
+   "quantite": "869.99",
+   "prix": "17.96",
+   "detention": "D",
+   "plan": [
+    [
+     "7.62",
+     "17.96",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Purchased through Dividend Reinvestment Plan."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001702696-19-000045",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001770366"
+   ],
+   "jour": "16-SEP-2019",
+   "quantite": "869.99",
+   "prix": "17.96",
+   "detention": "D",
+   "plan": [
+    [
+     "7.62",
+     "17.96",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Purchased through Dividend Reinvestment Plan."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001702696-19-000044",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001081716"
+   ],
+   "jour": "16-SEP-2019",
+   "quantite": "1739.98",
+   "prix": "17.96",
+   "detention": "D",
+   "plan": [
+    [
+     "15.43",
+     "17.96",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Purchased through Dividend Reinvestment Plan."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001702696-19-000043",
+   "cik": 1614184,
+   "symbole": "CADE",
+   "declarants": [
+    "0001397236"
+   ],
+   "jour": "16-SEP-2019",
+   "quantite": "974.39",
+   "prix": "17.96",
+   "detention": "D",
+   "plan": [
+    [
+     "15.3",
+     "17.96",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Purchased through Dividend Reinvestment Plan."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001445546-19-003820",
+   "cik": 1282850,
+   "symbole": "FCT",
+   "declarants": [
+    "0001501080"
+   ],
+   "jour": "03-SEP-2019",
+   "quantite": "1000.0",
+   "prix": "11.62",
+   "detention": "D",
+   "plan": [
+    [
+     "500.0",
+     "11.65",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Pursuant to dividend reinvestment, the Reporting Person acquired additional shares"
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001445546-19-003820",
+   "cik": 1282850,
+   "symbole": "FCT",
+   "declarants": [
+    "0001501080"
+   ],
+   "jour": "03-SEP-2019",
+   "quantite": "500.0",
+   "prix": "11.63",
+   "detention": "D",
+   "plan": [
+    [
+     "500.0",
+     "11.65",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Pursuant to dividend reinvestment, the Reporting Person acquired additional shares"
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001445546-19-003820",
+   "cik": 1282850,
+   "symbole": "FCT",
+   "declarants": [
+    "0001501080"
+   ],
+   "jour": "03-SEP-2019",
+   "quantite": "500.0",
+   "prix": "11.64",
+   "detention": "D",
+   "plan": [
+    [
+     "500.0",
+     "11.65",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Pursuant to dividend reinvestment, the Reporting Person acquired additional shares"
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2019q3",
+   "depot": "0001445546-19-003820",
+   "cik": 1282850,
+   "symbole": "FCT",
+   "declarants": [
+    "0001501080"
+   ],
+   "jour": "03-SEP-2019",
+   "quantite": "200.0",
+   "prix": "11.63",
+   "detention": "D",
+   "plan": [
+    [
+     "500.0",
+     "11.65",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Pursuant to dividend reinvestment, the Reporting Person acquired additional shares"
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2020q1",
+   "depot": "0001562180-20-002314",
+   "cik": 1716697,
+   "symbole": "FCBP",
+   "declarants": [
+    "0001256460"
+   ],
+   "jour": "05-MAR-2020",
+   "quantite": "301.95",
+   "prix": "23.12",
+   "detention": "I ira",
+   "plan": [
+    [
+     "7.55",
+     "23.12",
+     "D by trust"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares were acquired from reinvested dividends."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2020q1",
+   "depot": "0001562180-20-002314",
+   "cik": 1716697,
+   "symbole": "FCBP",
+   "declarants": [
+    "0001256460"
+   ],
+   "jour": "05-MAR-2020",
+   "quantite": "98.06",
+   "prix": "22.92",
+   "detention": "I",
+   "plan": [
+    [
+     "7.55",
+     "23.12",
+     "D by trust"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares were acquired from reinvested dividends."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2020q1",
+   "depot": "0001672909-20-000001",
+   "cik": 1672909,
+   "symbole": "CPHC",
+   "declarants": [
+    "0001778622"
+   ],
+   "jour": "31-DEC-2019",
+   "quantite": "111.0",
+   "prix": "12.4",
+   "detention": "D",
+   "plan": [
+    [
+     "246.0",
+     "10.54",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "These shares were acquired pursuant to Canterbury Park Holding Corporations's Employee Stock Purchase Plan (ESPP). The shares were acquired in transactions exempt from Section 16b-3."
+   ],
+   "jugement": "muette"
+  },
+  {
+   "jeu": "2020q1",
+   "depot": "0001384860-20-000007",
+   "cik": 750558,
+   "symbole": "QNBC",
+   "declarants": [
+    "0001226325"
+   ],
+   "jour": "27-DEC-2019",
+   "quantite": "34.31",
+   "prix": "36.81",
+   "detention": "I",
+   "plan": [
+    [
+     "24.06",
+     "36.81",
+     "D by corporation"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Dividend Reinvestment Plan Acquisition"
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2020q4",
+   "depot": "0001562180-20-007518",
+   "cik": 1716697,
+   "symbole": "FCBP",
+   "declarants": [
+    "0001736754"
+   ],
+   "jour": "28-DEC-2020",
+   "quantite": "109.89",
+   "prix": "18.14",
+   "detention": "I",
+   "plan": [
+    [
+     "9721.94",
+     "18.14",
+     "D by spouse"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares were acquired from reinvested dividends."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2020q4",
+   "depot": "0001562180-20-007518",
+   "cik": 1716697,
+   "symbole": "FCBP",
+   "declarants": [
+    "0001736754"
+   ],
+   "jour": "28-DEC-2020",
+   "quantite": "1253.93",
+   "prix": "18.14",
+   "detention": "I by spouse's ira",
+   "plan": [
+    [
+     "9721.94",
+     "18.14",
+     "D by spouse"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares were acquired from reinvested dividends."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2021q1",
+   "depot": "0001638599-21-000292",
+   "cik": 1323648,
+   "symbole": "ESXB",
+   "declarants": [
+    "0001214931"
+   ],
+   "jour": "01-MAR-2021",
+   "quantite": "3000.0",
+   "prix": "7.87",
+   "detention": "D",
+   "plan": [
+    [
+     "7.86",
+     "7.95",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "The transaction reported is the automatic reinvestment, into shares of the Issuer's common stock, of the cash dividend that the Issuer paid on March 1, 2021. The transaction was made pursuant to the prior election for the automatic reinvestment of dividends in brokerage accounts.",
+    "On May 15, 2020, the Issuer approved compensation with respect to its Board of Directors for the period from March 2021 through May 2021. This compensation includes a stock award for the retainer for the reporting person's service on the Board of Directors, based on the market value of the Issuer's common stock at the close of business on March 1, 2021. The stock award is being made under the Issuer's 2019 Stock Incentive Plan."
+   ],
+   "jugement": "contredite"
+  },
+  {
+   "jeu": "2021q2",
+   "depot": "0001562180-21-003807",
+   "cik": 1716697,
+   "symbole": "FCBP",
+   "declarants": [
+    "0001736701"
+   ],
+   "jour": "27-MAY-2021",
+   "quantite": "0.01",
+   "prix": "32.02",
+   "detention": "D franko rev. living trust",
+   "plan": [
+    [
+     "0.0",
+     "32.02",
+     "I"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Shares were acquired from reinvested dividends."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2023q4",
+   "depot": "0000706863-23-000076",
+   "cik": 706863,
+   "symbole": "UNB",
+   "declarants": [
+    "0001780646"
+   ],
+   "jour": "02-NOV-2023",
+   "quantite": "7.36",
+   "prix": "26.2",
+   "detention": "D",
+   "plan": [
+    [
+     "198.5",
+     "",
+     "D"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Represents a grant of restricted stock units to be settled in shares of common stock, subject to satisfaction of vesting conditions in future periods.",
+    "These shares were acquired through the Company's Dividend Reinvestment Plan from 01/01/2023 through 11/02/2023 and the price ranged from $22.16 to $26.08 per share."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2023q4",
+   "depot": "0001245556-23-000001",
+   "cik": 102426,
+   "symbole": "stew",
+   "declarants": [
+    "0001245556"
+   ],
+   "jour": "01-MAY-2023",
+   "quantite": "55.12",
+   "prix": "12.94",
+   "detention": "D",
+   "plan": [
+    [
+     "653.2",
+     "12.94",
+     "D"
+    ]
+   ],
+   "B": true,
+   "textes": [
+    "Shares were received through pursuant participation in dividend reinvestement program."
+   ],
+   "jugement": "confirmee"
+  },
+  {
+   "jeu": "2025q1",
+   "depot": "0001156375-25-000090",
+   "cik": 1156375,
+   "symbole": "CME",
+   "declarants": [
+    "0001212852"
+   ],
+   "jour": "26-MAR-2025",
+   "quantite": "11.58",
+   "prix": "262.62",
+   "detention": "D",
+   "plan": [
+    [
+     "262.56",
+     "262.62",
+     "I by trust"
+    ]
+   ],
+   "B": false,
+   "textes": [
+    "Reflects shares that were acquired pursuant to a dividend reinvestment plan administered by the reporting person's broker. Actual amounts of fractional shares owned may vary slightly due to rounding."
+   ],
+   "jugement": "confirmee"
+  }
+ ]
+}

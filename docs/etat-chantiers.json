@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T17:45:00Z",
-      "reveil_precedent": "R79 : un secteur en détail depuis sa cotation",
-      "reveil_prochain": "F128 (l'écran du secteur en détail) ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T19:00:00Z",
+      "reveil_precedent": "R80 : les rapports annuels européens couvrent Rio Tinto, pas Aixtron",
+      "reveil_prochain": "R81 (flux hors bourse gratuit) ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 500 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 527 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 502 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 528 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -733,9 +733,11 @@
     { "ref": "D168", "type": "dette", "titre": "Le taux de distribution nomme un chiffre manquant qu'il n'utilise pas", "etat": "LIVRÉ", "pr": "#1080", "note": "La cause détaillée cite à tort les rachats d'actions." },
     { "ref": "R78", "type": "lot", "titre": "Jusqu'où remonte l'histoire des secteurs en bourse", "etat": "LIVRÉ", "pr": "#1081", "note": "Secteurs cotés depuis 1998, moyennes par industrie depuis 1926. Rien à l'écran pour l'instant." },
     { "ref": "R79", "type": "lot", "titre": "Un secteur en détail depuis sa cotation", "etat": "LIVRÉ", "pr": "#1082", "note": "Pour chacun des onze secteurs américains : sa courbe, ses pires baisses, ses rendements sur 1 à 10 ans. L'écran suit avec F128." },
-    { "ref": "F128", "type": "lot", "titre": "Front : la vue détaillée d'un secteur", "etat": "PRÊT", "pr": null, "note": "À faire une fois R79 en ligne." }
+    { "ref": "F128", "type": "lot", "titre": "Front : la vue détaillée d'un secteur", "etat": "LIVRÉ", "pr": "front#279", "note": "Un clic sur un secteur ouvre sa courbe, ses pires baisses et ses rendements sur plusieurs années." },
+    { "ref": "R80", "type": "lot", "titre": "Rapports annuels européens : sont-ils là pour nos valeurs ?", "etat": "LIVRÉ", "pr": "#1083", "note": "Rio Tinto oui (2021 à 2025), Aixtron non (Allemagne absente). Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 19:00 UTC", "etape": "Vérifier si les rapports annuels européens couvrent nos valeurs", "resultat": "Rio Tinto oui (2021 à 2025), Aixtron non : l'Allemagne n'est pas collectée. Rien à l'écran.", "suite": "R81 : un flux hors bourse gratuit ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 17:45 UTC", "etape": "Servir un secteur en détail depuis sa cotation", "resultat": "Courbe, pires baisses, rendements sur 1 à 10 ans et mois par mois, pour les onze secteurs. Rien à l'écran encore.", "suite": "F128 : l'écran ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 17:20 UTC", "etape": "Mesurer jusqu'où remonte l'histoire des secteurs", "resultat": "Secteurs cotés depuis 1998, moyennes par industrie depuis 1926. Rien à l'écran.", "suite": "R79 : la vue détaillée d'un secteur ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 17:00 UTC", "etape": "D168 : ne plus citer un chiffre qui ne sert pas au calcul", "resultat": "Sous les ratios du dividende, seuls les chiffres réellement manquants sont nommés.", "suite": "D145 et D146 lundi 14/12 au soir." },

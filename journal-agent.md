@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 17:08 UTC — pilote local (Sonnet) : D168 (`#1080`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `#1080`, chaque ratio du dividende ne nomme que les postes qu'il lit ; CI verte, non fusionnée.
+- **Vérifié** : test rouge avant le code, CI complète verte. Suite locale arrêtée en cours.
+- **À relire après déploiement** : `ticker_shareholder_returns("TTAN")`, attendu `dividends_paid` seul.
+- **Suite** : D145 et D146 le 14/12 au soir ; d'ici là R78 (ligne back suivante : une ligne front n'est pas prête).
+
 ## 2026-12-13 16:50 UTC — pilote local (Sonnet) : F127 marquée `LIVRÉ` (`#1079`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

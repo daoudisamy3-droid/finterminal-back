@@ -1,0 +1,584 @@
+{
+ "releve": "2026-12-13T18:50:48Z",
+ "total_api": 27839,
+ "lignes": [
+  {
+   "ticker": "AIXA",
+   "isin": "DE000A0WMPJ6",
+   "statut": "détenue",
+   "lei": "5299004UJ4D51M25LD67",
+   "emetteur": "AIXTRON SE",
+   "statut_api": 404,
+   "depots": []
+  },
+  {
+   "ticker": "RIO",
+   "isin": "US7672041008",
+   "statut": "détenue",
+   "lei": "213800YOEO5OQ72G2R82",
+   "emetteur": "RIO TINTO PLC",
+   "statut_api": 200,
+   "depots": [
+    {
+     "period_end": "2021-12-31",
+     "country": "GB",
+     "date_added": "2022-03-15 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/213800YOEO5OQ72G2R82/2021-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2021-12-31-T01.json",
+     "report_url": "/213800YOEO5OQ72G2R82/2021-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2021-12-31/reports/213800YOEO5OQ72G2R82-2021-12-31-T01.html"
+    },
+    {
+     "period_end": "2022-12-31",
+     "country": "GB",
+     "date_added": "2023-02-23 11:41:03.977240",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/213800YOEO5OQ72G2R82/2022-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2022-12-31-T01.json",
+     "report_url": "/213800YOEO5OQ72G2R82/2022-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2022-12-31/reports/213800YOEO5OQ72G2R82-2022-12-31-T01.xhtml"
+    },
+    {
+     "period_end": "2023-12-31",
+     "country": "GB",
+     "date_added": "2024-02-27 12:02:37.885143",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/213800YOEO5OQ72G2R82/2023-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2023-12-31.json",
+     "report_url": "/213800YOEO5OQ72G2R82/2023-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2023-12-31/reports/213800YOEO5OQ72G2R82-2023-12-31.xhtml"
+    },
+    {
+     "period_end": "2024-12-31",
+     "country": "GB",
+     "date_added": "2025-02-25 09:21:01.595348",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/213800YOEO5OQ72G2R82/2024-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2024-12-31-T01.json",
+     "report_url": "/213800YOEO5OQ72G2R82/2024-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2024-12-31/reports/213800YOEO5OQ72G2R82-2024-12-31-T01.html"
+    },
+    {
+     "period_end": "2025-12-31",
+     "country": "GB",
+     "date_added": "2026-03-04 13:54:19.316690",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/213800YOEO5OQ72G2R82/2025-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2025-12-31-T01.json",
+     "report_url": "/213800YOEO5OQ72G2R82/2025-12-31/ESEF/GB/0/213800YOEO5OQ72G2R82-2025-12-31/reports/213800YOEO5OQ72G2R82-2025-12-31-T01.html"
+    }
+   ],
+   "xbrl_json": {
+    "period_end": "2025-12-31",
+    "statut": 200,
+    "type": "application/json",
+    "octets": 5408093,
+    "faits": {
+     "chiffre_affaires": 3,
+     "resultat_net": 9,
+     "actif": 2,
+     "capitaux_propres": 10,
+     "dette": 2,
+     "charges_interets": 3
+    }
+   }
+  },
+  {
+   "ticker": "NVO",
+   "isin": "US6701002056",
+   "statut": "vendue",
+   "lei": "549300DAQ1CVT6CXN342",
+   "emetteur": "NOVO NORDISK A/S",
+   "statut_api": 200,
+   "depots": [
+    {
+     "period_end": "2020-12-31",
+     "country": "DK",
+     "date_added": "2023-11-15 11:01:08.809167",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2020-12-31/ESEF/DK/0/NOVO-2020-12-31.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2020-12-31/ESEF/DK/0/NOVO-2020-12-31/reports/NOVO-2020-12-31.html"
+    },
+    {
+     "period_end": "2021-03-31",
+     "country": "DK",
+     "date_added": "2021-10-07 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2021-03-31/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-03-31_en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2021-03-31/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-03-31_en/reports/549300DAQ1CVT6CXN342-2021-03-31_en.xhtml"
+    },
+    {
+     "period_end": "2021-06-30",
+     "country": "DK",
+     "date_added": "2021-10-07 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2021-06-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-06-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2021-06-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-06-30-en/reports/549300DAQ1CVT6CXN342-2021-06-30-en.xhtml"
+    },
+    {
+     "period_end": "2021-09-30",
+     "country": "DK",
+     "date_added": "2023-11-15 11:01:10.386105",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2021-09-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-09-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2021-09-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2021-09-30-en/reports/549300DAQ1CVT6CXN342-2021-09-30-en.xhtml"
+    },
+    {
+     "period_end": "2021-12-31",
+     "country": "DK",
+     "date_added": "2022-03-29 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2021-12-31/ESEF/DK/0/NOVO-2021-12-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2021-12-31/ESEF/DK/0/NOVO-2021-12-31-en/reports/NOVO-2021-12-31-en.xhtml"
+    },
+    {
+     "period_end": "2022-03-31",
+     "country": "DK",
+     "date_added": "2022-05-03 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2022-03-31/ESEF/DK/0/NOVO-2022-03-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2022-03-31/ESEF/DK/0/NOVO-2022-03-31-en/reports/NOVO-2022-03-31-en.xhtml"
+    },
+    {
+     "period_end": "2022-06-30",
+     "country": "DK",
+     "date_added": "2022-08-17 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2022-06-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2022-06-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2022-06-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2022-06-30-en/reports/549300DAQ1CVT6CXN342-2022-06-30-en.xhtml"
+    },
+    {
+     "period_end": "2022-09-30",
+     "country": "DK",
+     "date_added": "2022-11-17 00:00:00",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2022-09-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2022-09-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2022-09-30/ESEF/DK/0/549300DAQ1CVT6CXN342-2022-09-30-en/reports/549300DAQ1CVT6CXN342-2022-09-30-en.xhtml"
+    },
+    {
+     "period_end": "2022-12-31",
+     "country": "DK",
+     "date_added": "2023-03-28 11:25:16.601690",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2022-12-31/ESEF/DK/0/NOVO-2022-12-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2022-12-31/ESEF/DK/0/NOVO-2022-12-31-en/reports/NOVO-2022-12-31-en.xhtml"
+    },
+    {
+     "period_end": "2023-03-31",
+     "country": "DK",
+     "date_added": "2023-05-09 10:52:51.002270",
+     "published": null,
+     "error_count": 1,
+     "json_url": "/549300DAQ1CVT6CXN342/2023-03-31/ESEF/DK/0/NOVO-2023-03-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2023-03-31/ESEF/DK/0/NOVO-2023-03-31-en/reports/NOVO-2023-03-31-en.xhtml"
+    },
+    {
+     "period_end": "2023-06-30",
+     "country": "DK",
+     "date_added": "2023-08-22 09:51:36.939879",
+     "published": null,
+     "error_count": 1,
+     "json_url": "/549300DAQ1CVT6CXN342/2023-06-30/ESEF/DK/0/NOVO-2023-06-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2023-06-30/ESEF/DK/0/NOVO-2023-06-30-en/reports/NOVO-2023-06-30-en.xhtml"
+    },
+    {
+     "period_end": "2023-09-30",
+     "country": "DK",
+     "date_added": "2023-11-15 11:00:35.319013",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2023-09-30/ESEF/DK/0/NOVO-2023-09-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2023-09-30/ESEF/DK/0/NOVO-2023-09-30-en/reports/NOVO-2023-09-30-en.xhtml"
+    },
+    {
+     "period_end": "2023-12-31",
+     "country": "DK",
+     "date_added": "2024-04-04 17:00:13.976345",
+     "published": null,
+     "error_count": 80,
+     "json_url": "/549300DAQ1CVT6CXN342/2023-12-31/ESEF/DK/0/NOVO-2023-12-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2023-12-31/ESEF/DK/0/NOVO-2023-12-31-en/reports/NOVO-2023-12-31-en.xhtml"
+    },
+    {
+     "period_end": "2024-03-31",
+     "country": "DK",
+     "date_added": "2024-05-07 10:08:23.792954",
+     "published": null,
+     "error_count": 43,
+     "json_url": "/549300DAQ1CVT6CXN342/2024-03-31/ESEF/DK/0/NOVO-2024-03-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2024-03-31/ESEF/DK/0/NOVO-2024-03-31-en/reports/NOVO-2024-03-31-en.xhtml"
+    },
+    {
+     "period_end": "2024-06-30",
+     "country": "DK",
+     "date_added": "2024-08-28 14:21:54.473183",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2024-06-30/ESEF/DK/0/NOVO-2024-06-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2024-06-30/ESEF/DK/0/NOVO-2024-06-30-en/reports/NOVO-2024-06-30-en.xhtml"
+    },
+    {
+     "period_end": "2024-09-30",
+     "country": "DK",
+     "date_added": "2024-11-12 09:58:43.258413",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2024-09-30/ESEF/DK/0/NOVO-2024-09-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2024-09-30/ESEF/DK/0/NOVO-2024-09-30-en/reports/NOVO-2024-09-30-en.xhtml"
+    },
+    {
+     "period_end": "2024-12-31",
+     "country": "DK",
+     "date_added": "2025-04-15 11:59:52.363114",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2024-12-31/ESEF/DK/0/NOVO-2024-12-31-0-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2024-12-31/ESEF/DK/0/NOVO-2024-12-31-0-en/reports/NOVO-2024-12-31-0-en.xhtml"
+    },
+    {
+     "period_end": "2025-03-31",
+     "country": "DK",
+     "date_added": "2025-05-13 14:47:43.245286",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2025-03-31/ESEF/DK/0/NOVO-2025-03-31-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2025-03-31/ESEF/DK/0/NOVO-2025-03-31-en/reports/NOVO-2025-03-31-en.xhtml"
+    },
+    {
+     "period_end": "2025-06-30",
+     "country": "DK",
+     "date_added": "2025-08-21 10:31:07.998656",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2025-06-30/ESEF/DK/0/NOVO-2025-06-30-0-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2025-06-30/ESEF/DK/0/NOVO-2025-06-30-0-en/reports/NOVO-2025-06-30-0-en.xhtml"
+    },
+    {
+     "period_end": "2025-09-30",
+     "country": "DK",
+     "date_added": "2025-11-18 10:20:56.242987",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2025-09-30/ESEF/DK/0/NOVO-2025-09-30-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2025-09-30/ESEF/DK/0/NOVO-2025-09-30-en/reports/NOVO-2025-09-30-en.xhtml"
+    },
+    {
+     "period_end": "2025-12-31",
+     "country": "DK",
+     "date_added": "2026-04-07 12:04:07.720664",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml"
+    },
+    {
+     "period_end": "2026-03-31",
+     "country": "DK",
+     "date_added": "2026-05-12 10:40:12.801648",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2026-03-31/ESEF/DK/0/NOVO-2026-03-31-1-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2026-03-31/ESEF/DK/0/NOVO-2026-03-31-1-en/reports/NOVO-2026-03-31-1-en.xhtml"
+    },
+    {
+     "period_end": "2026-06-30",
+     "country": "DK",
+     "date_added": "2026-09-02 13:20:05.993150",
+     "published": null,
+     "error_count": 0,
+     "json_url": "/549300DAQ1CVT6CXN342/2026-06-30/ESEF/DK/0/NOVO-2026-06-30-1-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2026-06-30/ESEF/DK/0/NOVO-2026-06-30-1-en/reports/NOVO-2026-06-30-1-en.xhtml"
+    },
+    {
+     "period_end": "2026-09-30",
+     "country": "DK",
+     "date_added": "2026-11-11 13:50:54.264249",
+     "published": null,
+     "error_count": 43,
+     "json_url": "/549300DAQ1CVT6CXN342/2026-09-30/ESEF/DK/0/NOVO-2026-09-30-1-en.json",
+     "report_url": "/549300DAQ1CVT6CXN342/2026-09-30/ESEF/DK/0/NOVO-2026-09-30-1-en/reports/NOVO-2026-09-30-1-en.xhtml"
+    }
+   ],
+   "xbrl_json": {
+    "period_end": "2026-09-30",
+    "statut": 200,
+    "type": "application/json",
+    "octets": 83178,
+    "faits": {
+     "chiffre_affaires": 4,
+     "resultat_net": 12,
+     "actif": 2,
+     "capitaux_propres": 6,
+     "dette": 2,
+     "charges_interets": 4
+    }
+   }
+  }
+ ],
+ "index": {
+  "2019": {
+   "statut": 404
+  },
+  "2020": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 4783172,
+   "depots": 3487,
+   "par_pays": {
+    "AT": 65,
+    "BE": 11,
+    "CZ": 26,
+    "DK": 42,
+    "EE": 7,
+    "ES": 60,
+    "FI": 77,
+    "FR": 67,
+    "GB": 28,
+    "GR": 4,
+    "HR": 2,
+    "HU": 2,
+    "LT": 1,
+    "LV": 1,
+    "NL": 18,
+    "PL": 129,
+    "PT": 3,
+    "SE": 6,
+    "SI": 20,
+    "UA": 2624
+   },
+   "delai_median_jours": 1043
+  },
+  "2021": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 7348826,
+   "depots": 5472,
+   "par_pays": {
+    "AT": 80,
+    "BE": 104,
+    "CY": 33,
+    "DK": 224,
+    "EE": 9,
+    "ES": 121,
+    "FI": 141,
+    "FR": 211,
+    "GB": 336,
+    "GR": 102,
+    "HR": 40,
+    "HU": 26,
+    "IS": 20,
+    "IT": 153,
+    "LT": 18,
+    "LU": 61,
+    "LV": 8,
+    "MT": 38,
+    "NL": 130,
+    "NO": 231,
+    "PL": 262,
+    "PT": 41,
+    "RO": 30,
+    "SE": 337,
+    "SI": 22,
+    "SK": 13,
+    "UA": 1982
+   },
+   "delai_median_jours": 190.0
+  },
+  "2022": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 7807326,
+   "depots": 5778,
+   "par_pays": {
+    "AT": 80,
+    "BE": 83,
+    "CY": 1,
+    "DK": 390,
+    "EE": 6,
+    "ES": 125,
+    "FI": 143,
+    "FR": 237,
+    "GB": 647,
+    "GR": 101,
+    "HR": 89,
+    "HU": 32,
+    "IS": 23,
+    "IT": 151,
+    "LT": 22,
+    "LU": 62,
+    "LV": 8,
+    "MT": 49,
+    "NL": 132,
+    "NO": 240,
+    "PL": 297,
+    "PT": 45,
+    "RO": 35,
+    "SE": 362,
+    "SI": 21,
+    "SK": 12,
+    "UA": 1713
+   },
+   "delai_median_jours": 137.0
+  },
+  "2023": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 7227016,
+   "depots": 5317,
+   "par_pays": {
+    "AT": 78,
+    "BE": 85,
+    "DK": 446,
+    "EE": 5,
+    "ES": 123,
+    "FI": 123,
+    "FR": 215,
+    "GB": 633,
+    "GR": 104,
+    "HR": 13,
+    "HU": 36,
+    "IS": 25,
+    "IT": 142,
+    "LT": 23,
+    "LU": 58,
+    "LV": 6,
+    "MT": 55,
+    "NL": 124,
+    "NO": 229,
+    "PL": 158,
+    "PT": 44,
+    "SE": 355,
+    "SI": 19,
+    "SK": 14,
+    "UA": 1685
+   },
+   "delai_median_jours": 129
+  },
+  "2024": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 6174058,
+   "depots": 4513,
+   "par_pays": {
+    "AT": 76,
+    "BE": 76,
+    "DK": 432,
+    "EE": 3,
+    "ES": 119,
+    "FI": 134,
+    "FR": 219,
+    "GB": 582,
+    "GR": 107,
+    "HR": 21,
+    "HU": 32,
+    "IS": 27,
+    "IT": 165,
+    "LT": 22,
+    "LU": 56,
+    "MT": 55,
+    "NL": 126,
+    "NO": 231,
+    "PL": 6,
+    "PT": 42,
+    "SE": 349,
+    "SI": 12,
+    "SK": 15,
+    "UA": 1171
+   },
+   "delai_median_jours": 128
+  },
+  "2025": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 3851051,
+   "depots": 2825,
+   "par_pays": {
+    "AT": 74,
+    "BE": 38,
+    "DK": 478,
+    "ES": 121,
+    "FI": 125,
+    "FR": 181,
+    "GB": 548,
+    "GR": 111,
+    "HU": 37,
+    "IS": 18,
+    "IT": 110,
+    "LT": 19,
+    "LU": 3,
+    "MT": 54,
+    "NL": 111,
+    "NO": 212,
+    "PT": 42,
+    "SE": 348,
+    "SI": 5,
+    "SK": 12,
+    "UA": 5
+   },
+   "delai_median_jours": 119
+  },
+  "2026": {
+   "statut": 200,
+   "type": "application/json",
+   "octets": 591935,
+   "depots": 445,
+   "par_pays": {
+    "AT": 7,
+    "BE": 1,
+    "DK": 179,
+    "ES": 7,
+    "FI": 2,
+    "FR": 24,
+    "GB": 167,
+    "GR": 2,
+    "HU": 2,
+    "IS": 2,
+    "IT": 4,
+    "LT": 1,
+    "MT": 8,
+    "NL": 4,
+    "NO": 2,
+    "PT": 3,
+    "SE": 17
+   },
+   "delai_median_jours": 86
+  }
+ },
+ "a_propos": {
+  "url": "https://filings.xbrl.org/docs/about",
+  "sha256": "8e90d56737dedee7668e590f4fc75dceb3a06897f7d6756e06c9cb6bed683006",
+  "licence": "Terms of use At present, there are no restrictions on the ways that the data can be used.",
+  "exhaustivite": "Missing filings Although we aim to include as many filings as possible, the repository is not complete.",
+  "absents": "These countries include: Germany Ireland If you can help us access data for thes"
+ },
+ "jugement": {
+  "C1": {
+   "tenu": false,
+   "couvertes": [
+    "RIO"
+   ],
+   "detenues": 2
+  },
+  "C2": {
+   "tenu": true,
+   "delai_median_jours": 119
+  },
+  "C3": {
+   "tenu": true,
+   "complets": [
+    "RIO",
+    "NVO"
+   ],
+   "lus": 2
+  },
+  "C4": {
+   "tenu": true
+  }
+ }
+}

@@ -743,7 +743,7 @@
     { "ref": "R82-3", "type": "lot", "titre": "Ce que les industries ont fait pendant les récessions : le calcul servi", "etat": "LIVRÉ", "pr": "#1089", "note": "Douze industries, 14 récessions, une ligne par récession. Rien à l'écran avant F130." },
     { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "LIVRÉ", "pr": "front#280", "note": "Fiche d'une action, Événements, Réactions : ses mouvements autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC." },
     { "ref": "F130", "type": "lot", "titre": "Front : douze industries pendant les récessions", "etat": "LIVRÉ", "pr": "front#281", "note": "Marchés, Secteurs, en bas de page : ce que chaque industrie a fait pendant les récessions, face au marché." },
-    { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": null, "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." }
+    { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." }
   ],
   "journal": [
     { "date": "2026-12-13 23:00 UTC", "etape": "Écrire comment on juge un outil extérieur avant de l'adopter", "resultat": "Trois conditions éliminatoires (gratuit et accessible, utile à un besoin précis, licence), puis une note sur 20. Les trois décisions passées sont retrouvées. Rien à l'écran.", "suite": "R84 : ce que le terminal sert déjà, classe d'actifs par classe d'actifs." },

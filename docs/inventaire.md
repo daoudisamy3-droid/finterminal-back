@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 103 |
+| Modules sans fiche de décision (`docs/*.md`) | 93 |
 
 ## Routes HTTP
 
@@ -581,22 +581,16 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
-| `app.routes.estimate_revisions` | — |
-| `app.routes.exclusions` | — |
 | `app.routes.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.routes.goal` | `docs/phase0/simulateur-objectif.md` |
 | `app.routes.halal` | `docs/phase0/halal_status_manuel.md`, `docs/phase0/watchlist.md` |
 | `app.routes.halal_etf_costs` | `docs/phase0/etf-halal-frais.md` |
 | `app.routes.islamic_funds` | `docs/phase0/fonds-islamiques.md` |
-| `app.routes.oauth_consent` | — |
-| `app.routes.presented_statements` | — |
 | `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
 | `app.routes.revenue_segments` | `docs/phase0/segments-revenus.md` |
-| `app.routes.tenk_sections` | — |
 | `app.services.active_contribution` | `docs/phase0/contribution-ecart.md` |
 | `app.services.alfred_revisions` | `docs/phase0/alfred-revisions.md` |
 | `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
-| `app.services.atlantafed` | — |
 | `app.services.atm_program` | `docs/phase0/dilution-atm.md` |
 | `app.services.auditor` | `docs/phase0/auditeur.md` |
 | `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
@@ -605,7 +599,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.cboe` | `docs/phase0/vix-structure.md` |
 | `app.services.closing_quote` | `docs/phase0/veille-sans-cours.md` |
 | `app.services.comment_letters` | `docs/phase0/lettres-commentaires.md` |
-| `app.services.compliance_override` | — |
 | `app.services.dca_projection` | `docs/phase0/projection-versements.md` |
 | `app.services.dividend_reconciliation` | `docs/phase0/bloc_c_corrections.md`, `docs/phase0/saisie-fraicheur.md` |
 | `app.services.dividends_by_country` | `docs/phase0/dividendes-pays.md` |
@@ -616,7 +609,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.eur_equivalent` | `docs/phase0/equivalent-euro.md` |
 | `app.services.exchange_sessions` | `docs/phase0/seances-places.md` |
-| `app.services.exclusion_ingest` | — |
 | `app.services.exclusion_sources` | `docs/phase0/equipe-fonds.md`, `docs/phase0/exclusions-fraicheur.md`, `docs/phase0/liste-exclusion-ethique.md` |
 | `app.services.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
@@ -625,7 +617,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
 | `app.services.finra` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/volumes-hors-bourse.md` |
 | `app.services.fomc` | `docs/phase0/fomc-documents.md` |
-| `app.services.foreign_reports` | — |
 | `app.services.fund_book` | `docs/phase0/reference-livre-eur.md` |
 | `app.services.fund_journal` | `docs/phase0/equipe-fonds.md` |
 | `app.services.fund_limits` | `docs/phase0/porte-limites.md` |
@@ -658,7 +649,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.portwatch` | `docs/phase0/portwatch.md` |
 | `app.services.presented_statements` | `docs/phase0/etats-presentes-faits.md`, `docs/phase0/etats-presentes-signe.md`, `docs/phase0/etats-presentes.md` |
 | `app.services.primary_dealers` | `docs/phase0/primary-dealers.md` |
-| `app.services.proxy_contests` | — |
 | `app.services.ratio_currency` | `docs/phase0/ratios-devises.md` |
 | `app.services.revenue_segments` | `docs/phase0/segments-revenus.md` |
 | `app.services.sec_entity` | `docs/phase0/profil-sec.md` |

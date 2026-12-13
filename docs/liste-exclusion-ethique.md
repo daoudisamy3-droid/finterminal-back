@@ -42,6 +42,19 @@ l'ingestion plutôt que tu.
 
 ---
 
+### Les fichiers
+
+- `app/services/exclusion_ingest.py` : la moitié réseau et base du job
+  (`python -m scripts.refresh_exclusions`) — télécharger, comparer l'empreinte,
+  écrire ce qui a bougé, noter l'état de la source même sans écriture.
+- `app/routes/exclusions.py` : les trois routes de lecture. Toutes rendent 200 :
+  base injoignable → `source: "none"` avec sa raison, jamais une erreur qu'un
+  agent pourrait lire comme un feu vert. Seuls les couples (source, **son**
+  dernier instantané) sont servis (§4), et un rapprochement dont la société a
+  quitté la liste courante n'est plus une exclusion.
+
+---
+
 ## 2. LE MÊME PIÈGE EXISTE DANS DEUX SOURCES, et il inverse le sens des lignes
 
 **KLP** range ses sociétés réintégrées dans une **seconde colonne de la même

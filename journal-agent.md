@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 22:20 UTC — pilote local (Opus) : R82-3, les récessions par industrie, servies (`#1089`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte, aucune ligne front prête.
+- **Fait** : `#1089`, route `industry-recessions` et outil `markets_industry_recessions` (141 outils), non fusionnée (le pilote s'en charge). F130 entre dans la file.
+- **Mesuré** : 48 statistiques comparées au gel de R82-2, 0 écart ; 1,3 à 2 s à froid, 47 Ko. Santé, récession entière : +8,55 ± 2,54 marché retranché, +6,12 ± 3,43 au modèle de marché.
+- **Choisi** : à la requête avec cache de 24 h, ni table ni travail planifié ; aucun rendement mensuel de French servi ni commité.
+- **À relire après déploiement** : `markets_industry_recessions()`, santé, `full`, 8,55.
+- **Suite** : F130 une fois `#1089` déployée ; R83 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 21:50 UTC — pilote local (Opus) : R82-2, les récessions par industrie (`#1088`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#280` fusionnée.

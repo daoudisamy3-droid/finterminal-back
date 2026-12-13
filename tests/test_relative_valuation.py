@@ -799,6 +799,27 @@ def test_the_sector_quartiles_need_twenty_issuers_too():
         assert out[name]["q3"] is None, name
 
 
+def test_the_sector_block_names_the_company_cause_when_the_sector_is_large_enough():
+    """`ADBE` sortait « — » à côté d'une médiane sur 105 sociétés, sans un mot (D167).
+
+    Le poste non lu rend `missing_inputs`, jamais « pas de dividende » ; la perte
+    garde sa raison ; sous vingt sociétés, c'est le secteur qui parle.
+    """
+    values = [float(i) for i in range(25)]
+    out = rv.sector_comparison(
+        {"payout_ratio": None, "fcf_dividend_coverage": None, "shares_change_pct": 1.0},
+        {"payout_ratio": {"values": values},
+         "fcf_dividend_coverage": {"values": [1.0]},
+         "shares_change_pct": {"values": values}},
+        {"payout_ratio": "non_positive_net_income",
+         "fcf_dividend_coverage": "missing_inputs",
+         "shares_change_pct": "missing_inputs"},
+    )
+    assert out["payout_ratio"]["reason"] == "non_positive_net_income"
+    assert out["fcf_dividend_coverage"]["reason"] == "fewer_than_twenty_sector_issuers"
+    assert out["shares_change_pct"]["reason"] is None
+
+
 class _FrameEdgar:
     """Un EDGAR minimal qui rend des cadres `frames` figés et compte ses appels."""
 
@@ -961,6 +982,30 @@ def test_an_exercise_closed_in_january_is_compared_to_the_previous_calendar_year
     assert any(url.endswith("/CY2025.json") for url in edgar.urls)
     assert any(url.endswith("/CY2024Q4I.json") for url in edgar.urls)
     assert not any("CY2026" in url for url in edgar.urls)
+
+
+def test_the_sector_block_reads_the_company_cause_from_the_fiscal_year():
+    """La cause vient du bloc de l'exercice : sa `reason`, sinon son `status` (D167)."""
+    core = _january_core()
+    latest = core["shareholder_returns"]["years"][0]
+    latest["payout_ratio"] = {"value": None, "status": "undefined",
+                              "reason": "non_positive_net_income"}
+    latest["fcf_dividend_coverage"] = {"value": None, "status": "missing_inputs",
+                                       "reason": None}
+    latest["shares"] = {"change_pct": None}
+    edgar = _FrameEdgar({})
+    _seed(edgar, "TTAN", core)
+    edgar.cache.store[sec_frames.sector_cache_key(2025)] = {"sectors": {"Technology": {
+        name: [float(i) for i in range(20)] for name in rv.SECTOR_METRIC_DEFINITIONS
+    }}}
+    metrics = run(relative_value.get_relative_valuation(
+        "TTAN", [], "Technology", edgar, None, None
+    ))["sector"]["metrics"]
+    assert {name: m["reason"] for name, m in metrics.items()} == {
+        "payout_ratio": "non_positive_net_income",
+        "fcf_dividend_coverage": "missing_inputs",
+        "shares_change_pct": "missing_inputs",
+    }
 
 
 def test_an_unknown_closing_date_refuses_the_sector_by_name():

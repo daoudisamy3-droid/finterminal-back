@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 05:35 UTC — pilote local (Sonnet) : R77, retrait de `/ticker/{symbol}/all` (`#1055`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1054` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1055` : route retirée (aucun appelant), avec les entrées `quote` et `news` de `_US_ROUTING` / `_INTL_ROUTING` qu'elle seule lisait. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : suite locale 8 741 réussis ; hors les deux tests de `test_governance.py` connus, les deux rouges étaient des tests épinglés, corrigés.
+- **Suite** : compléter la file (il ne reste que D145 et D146, lundi 14/12 au soir, et R72-1 après le 28/12).
+
 ## 2026-12-13 04:45 UTC — pilote local (Sonnet) : R75-15, dernières fiches de décision (`#1054`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1053` fusionnée ; aucune ligne F `PRÊT`.

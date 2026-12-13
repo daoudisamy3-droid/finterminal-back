@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 15:50 UTC — pilote local (Sonnet) : file complétée, D167 (`#1076`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; D145, D146 et R72-1 hors fenêtre.
+- **Fait** : `#1076` (file et état seulement), CI verte (`pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Vu** : `ticker_relative_valuation` sur `ADBE` et `PODD` sert `payout_ratio` à `null` sans raison. `universe` marqué périmé dans `health` (tranche du 02/08), non creusé.
+- **Suite** : D167 ; D145 et D146 lundi 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 15:40 UTC — pilote local (Sonnet) : F126 close côté back (`#1075`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#277` fusionnée à 15:30 UTC.

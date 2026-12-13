@@ -545,8 +545,16 @@ async def get_relative_valuation(
             "fcf_dividend_coverage": (latest.get("fcf_dividend_coverage") or {}).get("value"),
             "shares_change_pct": (latest.get("shares") or {}).get("change_pct"),
         }
+        # Un poste non publié ou non lu ne porte pas de `reason`, seulement son
+        # statut ; la variation d'actions n'a ni l'un ni l'autre.
+        own_reasons = {
+            name: (latest.get(name) or {}).get("reason")
+            or (latest.get(name) or {}).get("status")
+            for name in ("payout_ratio", "fcf_dividend_coverage")
+        }
+        own_reasons["shares_change_pct"] = relative_valuation.MISSING_INPUTS
         metrics = relative_valuation.sector_comparison(
-            own, {k: {"values": v} for k, v in values.items()}
+            own, {k: {"values": v} for k, v in values.items()}, own_reasons
         )
         served = sum(1 for m in metrics.values() if m["percentile"] is not None)
         sector_block.update({

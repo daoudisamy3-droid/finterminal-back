@@ -2528,7 +2528,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         remplit pendant un an — CY2025 comptait 5 655 sociétés contre 6 056
         pour CY2024 au 2026-09-18 — et le rattachement au secteur ne couvre que
         4 083 des 6 563 émetteurs. Sous vingt sociétés dans le secteur, le
-        percentile ET les quartiles sont `null` avec sa raison.
+        percentile ET les quartiles sont `null` avec sa raison. Secteur assez
+        grand et `value` vide : `reason` dit la cause de la SOCIÉTÉ —
+        `missing_inputs` (poste non publié ou non lu, jamais « pas de
+        dividende »), `non_positive_net_income`, `no_dividend_paid`.
 
         LE CADRE SUIT LA RÈGLE DE LA SEC, PAS LE NOM DE L'EXERCICE : un
         exercice clos avant le 30 juin est comparé à l'année civile

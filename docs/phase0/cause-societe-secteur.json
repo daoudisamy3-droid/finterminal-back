@@ -1,0 +1,14 @@
+{
+  "releve": "2026-12-13, MCP ticker_shareholder_returns(years=1), dernier exercice ; titres détenus ou suivis déposant en us-gaap",
+  "titres": {
+    "ADBE": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "PODD": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "TTAN": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "TMDX": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "BSX": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "NAVN": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "RS": {"payout_ratio": "missing_inputs", "fcf_dividend_coverage": "missing_inputs", "shares_change_pct": "computed"},
+    "EOG": {"payout_ratio": "computed", "fcf_dividend_coverage": "computed", "shares_change_pct": "computed"},
+    "MPWR": {"payout_ratio": "computed", "fcf_dividend_coverage": "computed", "shares_change_pct": "computed"}
+  }
+}

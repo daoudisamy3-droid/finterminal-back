@@ -1191,7 +1191,9 @@ SECTOR_METRIC_DEFINITIONS: dict[str, str] = {
 
 
 def sector_comparison(
-    own: dict[str, float | None], distributions: dict[str, dict[str, Any]]
+    own: dict[str, float | None],
+    distributions: dict[str, dict[str, Any]],
+    own_reasons: dict[str, str | None] | None = None,
 ) -> dict[str, Any]:
     """Position de l'émetteur dans la distribution SECTORIELLE de chaque métrique."""
     out: dict[str, Any] = {}
@@ -1203,6 +1205,9 @@ def sector_comparison(
         # « médiane du secteur » à 0 sur `n: 1` (D75). Même seuil que l'écran
         # secteurs (`/discovery/sectors/fundamentals`).
         enough = len(values) >= 20
+        # Secteur assez grand et société vide : c'est SA cause qu'on sert. Sans
+        # elle, `ADBE` sortait « — » à côté d'une médiane sur 105 sociétés (D167).
+        own_reason = None if value is not None else (own_reasons or {}).get(name)
         out[name] = {
             "definition": definition,
             "value": value,
@@ -1211,6 +1216,6 @@ def sector_comparison(
             "median": _quantile(values, 0.5) if enough else None,
             "q3": _quantile(values, 0.75) if enough else None,
             "percentile": percentile_of(values, value) if enough else None,
-            "reason": None if enough else "fewer_than_twenty_sector_issuers",
+            "reason": own_reason if enough else "fewer_than_twenty_sector_issuers",
         }
     return out

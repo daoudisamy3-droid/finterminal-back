@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-14 00:00 UTC — pilote local (Sonnet) : la file complétée (`#1097`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091` et `#1093` sans réponse, aucune PR ouverte.
+- **Fait** : `#1097` ajoute R86 (GDELT, Phase 0, `PRÊT`) et R87 (Damodaran, `BLOQUÉ`). Non fusionnée (le pilote s'en charge).
+- **Question** : `#1095` (recopier les chiffres de Damodaran, défaut : clore) ; `#1096` (contenu des lots P1-P4, P6, P8-P11, P20, défaut : les laisser).
+- **Vu au MCP** : `exclusions` en échec le 12/12 (OHCHR), état déjà accepté (`#622`).
+- **Suite** : R86 ; D145 et D146 le 14/12 au soir (D145 : collecte avant 21:00 UTC) ; R72-1 le 29/12.
+
 ## 2026-12-13 23:55 UTC — pilote local (Sonnet) : R85, les dépôts japonais (`#1094`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091` sans réponse, aucune PR ouverte.

@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 14:55 UTC — pilote local (Sonnet) : F125 marquée `LIVRÉ` (`#1073`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#276` fusionnée à 14:40.
+- **Fait** : `#1073` (file et état), CI verte, non fusionnée (le pilote s'en charge).
+- **Vu** : au MCP, `BSX` P/E 22,7 ; front déployé à 14:41, son check `verifier` sur `main` encore en cours à la lecture. Page en ligne non rejouée ici.
+- **Suite** : D145 et D146 attendent le lundi 14/12 au soir, R72-1 le 29/12 : d'ici là, compléter la file.
+
 ## 2026-12-13 14:40 UTC — pilote local (Sonnet) : F125, la base d'actions de `BSX` s'explique (`front#276`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

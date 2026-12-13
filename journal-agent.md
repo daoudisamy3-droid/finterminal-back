@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 13:20 UTC — pilote local (Sonnet) : F124 marquée `LIVRÉ` (`#1071`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#275` fusionnée à 13:11.
+- **Fait** : `#1071` (file et état seulement), CI verte (`pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Suite** : D166 demande Opus, escalade demandée ; D145 et D146 lundi 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 13:10 UTC — pilote local (Sonnet) : F124, la phrase du refus sur `BSX` (`front#275`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

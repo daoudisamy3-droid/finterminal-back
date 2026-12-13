@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 18:45 UTC — pilote local (Sonnet) : F128, un secteur en détail à l'écran (`front#279`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1082` fusionnée et déployée.
+- **Fait** : `front#279`, CI verte, non fusionnée (le pilote s'en charge). Clic sur une case : `?secteur=XLK`.
+- **Vérifié** : build, tous les `check:*` et smoke à 0 ; fixture de la vraie route. `markets_sector_detail` pas exposé au client MCP de ce réveil, donc pas relu en production.
+- **Retiré** : l'exclusion de `/ticker/{s}/all` (route supprimée par R77), qui faisait échouer la couverture des routes au gel régénéré.
+- **Suite** : après fusion, PR back qui marque F128 `LIVRÉ` ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 17:50 UTC — pilote local (Opus) : R79, un secteur en détail (`#1082`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne front prête.

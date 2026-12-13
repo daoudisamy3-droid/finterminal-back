@@ -9,7 +9,7 @@ chemin qui la portent — un lecteur la retrouve en rappelant l'outil.
 
 Pourquoi relire les ROUTES et non leurs fonctions de service : chaque route
 porte sa chaîne de sources, ses normaliseurs, sa garde de devise et son cache.
-Les recopier ici referait l'écart que `/all` documente sur la quote (« une
+Les recopier ici referait l'écart que l'ancienne `/all` portait sur la quote (« une
 COPIE de la logique de `/quote` […] sert une forme différente »).
 
 Les trois règles du §5.4, mesurées le 2026-11-17 :

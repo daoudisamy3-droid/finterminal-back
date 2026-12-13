@@ -231,10 +231,11 @@ def test_the_quote_fallback_reads_the_short_ttl_key_and_never_the_profile_key():
     ]
     # Les seuls `get_info` restants servent le PROFIL (identité, devise, place)
     # et la market cap dénominateur du signal insiders — jamais une cotation.
-    # Le quatrième (R46-1) lit le NOM de l'émetteur pour la recherche
+    # Le troisième (R46-1) lit le NOM de l'émetteur pour la recherche
     # d'actualités hors US : une donnée d'identité, stable, à sa place sous
-    # `profile`.
-    assert len(quote_fallbacks) == 4, quote_fallbacks
+    # `profile`. Un quatrième, le bloc profil de `/all`, est parti avec elle
+    # (R77).
+    assert len(quote_fallbacks) == 3, quote_fallbacks
     assert CACHE_TTL["quote"] <= 3600 < CACHE_TTL["profile"]
 
 

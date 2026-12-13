@@ -22,7 +22,7 @@ from app.services.ticker_mapping import resolve_quote_ticker
 _PREFIX = "/api/v1/ticker/"
 
 MARKET_FAMILIES = frozenset({
-    "all", "also-viewed", "analyst-actions", "analyst-estimates",
+    "also-viewed", "analyst-actions", "analyst-estimates",
     "analyst-grades", "calendar-dates", "cost-of-capital", "dcf",
     "dividends-splits", "earnings-calendar", "earnings-surprises",
     "equity-valuation", "fundamentals", "fundamentals/long",

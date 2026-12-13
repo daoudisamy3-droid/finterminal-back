@@ -98,7 +98,7 @@ OAUTH_REDIRECT_URIS: list[str] = [
 
 # Un seul scope, et il dit ce que le périmètre v1 est : la lecture. Les 39
 # outils sont identiques à ceux du CLI — deux surfaces aux périmètres
-# différents recréeraient la divergence qu'on a refusée sur `/all`.
+# différents recréeraient la divergence qu'on avait refusée sur l'ancienne `/all`.
 OAUTH_SCOPES: list[str] = ["finterminal:read"]
 
 # URL publique sous laquelle cette API est joignable, SANS chemin ni barre

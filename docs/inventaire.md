@@ -5,7 +5,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 159 |
+| Routes HTTP | 158 |
 | Outils MCP (`list_tools()`) | 138 |
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
@@ -117,7 +117,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/screener` | GET | `app.routes.screener` |
 | `/api/v1/search` | GET | `app.routes.discovery` |
 | `/api/v1/short-positions/aggregated` | GET | `app.routes.short_positions` |
-| `/api/v1/ticker/{symbol}/all` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/also-viewed` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/analyst-actions` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/analyst-estimates` | GET | `app.routes.ticker` |

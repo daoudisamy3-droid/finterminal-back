@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 16:40 UTC — pilote local (Sonnet) : F127, la cause sous les cases vides face au secteur (`front#278`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#278`, CI verte, non fusionnée (le pilote s'en charge).
+- **Vu au MCP** : D167 en ligne (`TMDX`, `NFLX` servent `missing_inputs`). `ADBE` servait encore `null` : la version de cache n'a pas été montée, jusqu'à 24 h d'ancienne réponse.
+- **Vérifié** : build et smoke à 0, `check:*` à 0 sauf `check:unit` (un test sans rapport hors délai sous charge, vert seul et en CI).
+- **Suite** : après fusion, PR back qui marque F127 `LIVRÉ` ; puis D168 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 16:10 UTC — pilote local (Sonnet) : D167 (`#1077`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

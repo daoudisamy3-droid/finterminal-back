@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T15:37:00Z",
-      "reveil_precedent": "F126 livrée : l'écran explique une part des institutions au-dessus de 100 %",
-      "reveil_prochain": "Compléter la file, puis D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T15:45:00Z",
+      "reveil_precedent": "File complétée : un « — » sans explication dans la comparaison au secteur",
+      "reveil_prochain": "D167, puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 497 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 523 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -727,9 +727,11 @@
     { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "PRÊT", "pr": null, "note": "Dix séances à partir du 14/12, à lire après le 28/12." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite", "etat": "LIVRÉ", "pr": "#1036", "note": "Le plan du terminal, ce qui est solide et ce qui est fragile. Premier point faible : hors États-Unis, tout part d'une seule source, Yahoo." },
     { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "LIVRÉ", "pr": "#1050", "note": "Aucun chiffre affiché ne change." },
-    { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
+    { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." },
+    { "ref": "D167", "type": "dette", "titre": "Comparaison au secteur : un « — » sans explication", "etat": "PRÊT", "pr": null, "note": "Pour Adobe et Insulet, la part du bénéfice versée en dividende s'affiche « — » à côté de la moyenne du secteur, sans dire que le chiffre n'est pas publié." }
   ],
   "journal": [
+    { "date": "2026-12-13 15:45 UTC", "etape": "Compléter la file d'attente", "resultat": "Une ligne ajoutée : la comparaison au secteur affiche « — » sans dire pourquoi.", "suite": "D167, puis D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 15:37 UTC", "etape": "F126 : expliquer à l'écran une part des institutions au-dessus de 100 %", "resultat": "En ligne : une phrase dit que le chiffre est repris tel quel de la source.", "suite": "Compléter la file ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 14:52 UTC", "etape": "Compléter la file d'attente", "resultat": "Une ligne ajoutée : l'onglet Détention ne signale pas une part des institutions au-dessus de 100 %.", "suite": "F126 (écran), puis D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 14:55 UTC", "etape": "F125 : dire à l'écran sur quel nombre d'actions Boston Scientific est valorisée", "resultat": "En ligne : une phrase l'explique sous « Valeur en bourse ».", "suite": "D145 et D146 lundi 14/12 au soir ; d'ici là, compléter la file." },

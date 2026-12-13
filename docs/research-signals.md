@@ -5,7 +5,8 @@ la décision.** Mesures : `docs/phase0/parallele-signaux-litterature.md`.
 
 ## Ce qui est servi
 
-Deux routes, sous un préfixe propre `/api/v1/research` :
+`app/services/research_signals.py`, derrière deux routes
+(`app/routes/research.py`), sous un préfixe propre `/api/v1/research` :
 
 | Route | Contenu |
 | --- | --- |

@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 15:40 UTC — pilote local (Sonnet) : F126 close côté back (`#1075`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#277` fusionnée à 15:30 UTC.
+- **Fait** : `#1075`, F126 `LIVRÉ` dans la file et l'état (497 lots) ; `etat` vert, `pytest` sauté (docs seules). Non fusionnée.
+- **Suite** : plus de ligne prenable avant lundi, donc compléter la file ; D145 (collecte avant 21:00 UTC) et D146 le 14/12 ; R72-1 le 29/12.
+
 ## 2026-12-13 15:22 UTC — pilote local (Sonnet) : F126, la phrase « au-delà de 100 % » dans Détention (`front#277`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

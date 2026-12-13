@@ -744,7 +744,7 @@
     { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "LIVRÉ", "pr": "front#280", "note": "Fiche d'une action, Événements, Réactions : ses mouvements autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC." },
     { "ref": "F130", "type": "lot", "titre": "Front : douze industries pendant les récessions", "etat": "LIVRÉ", "pr": "front#281", "note": "Marchés, Secteurs, en bas de page : ce que chaque industrie a fait pendant les récessions, face au marché." },
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
-    { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#PR", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." }
+    { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." }
   ],
   "journal": [
     { "date": "2026-12-13 23:35 UTC", "etape": "Recenser ce que le terminal sert déjà, type de placement par type de placement", "resultat": "Aucune obligation à l'unité. Le fonds fictif ne contrôle ni les exclusions ni le statut charia avant un achat : question posée à Daoudi. Rien à l'écran.", "suite": "La réponse sur le contrôle du fonds ; D145 et D146 lundi 14/12 au soir." },

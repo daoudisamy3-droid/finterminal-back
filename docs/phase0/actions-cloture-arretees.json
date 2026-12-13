@@ -1,0 +1,1590 @@
+{
+ "protocol": "docs/phase0/actions-cloture-arretees.md",
+ "counts": {
+  "scope": 6931,
+  "population": 96,
+  "no_judge": 29,
+  "no_cover": 31
+ },
+ "lag": {
+  "-1": 1,
+  "1": 33,
+  "2": 17,
+  "3": 9,
+  "4": 5,
+  "5": 13,
+  "6": 9,
+  "7": 5,
+  "8": 1,
+  "9": 2,
+  "10": 1
+ },
+ "rules": {
+  "R1": {
+   "covered": 96,
+   "judged": 67,
+   "right": 44,
+   "K1_share": 0.6567,
+   "pairs": 798,
+   "pairs_near": 617,
+   "K2_share": 0.7732,
+   "K0": true,
+   "K1": false,
+   "K2": false,
+   "K3": true,
+   "passes": false
+  },
+  "R2": {
+   "covered": 50,
+   "judged": 48,
+   "right": 42,
+   "K1_share": 0.875,
+   "pairs": 515,
+   "pairs_near": 442,
+   "K2_share": 0.8583,
+   "K0": true,
+   "K1": false,
+   "K2": false,
+   "K3": true,
+   "passes": false
+  },
+  "R3": {
+   "covered": 25,
+   "judged": 23,
+   "right": 20,
+   "K1_share": 0.8696,
+   "pairs": 277,
+   "pairs_near": 271,
+   "K2_share": 0.9783,
+   "K0": false,
+   "K1": false,
+   "K2": true,
+   "K3": true,
+   "passes": false
+  }
+ },
+ "retained": null,
+ "control_period_end_count": {
+  "all": 3602,
+  "judged": 3421,
+  "right": 2776,
+  "share": 0.8115
+ },
+ "lines": [
+  {
+   "symbol": "AAQL",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 2,
+   "diluted": 31484324.0,
+   "cover": null,
+   "judge": 34275340.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "ABSI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 136776885.0,
+   "cover": 153021263.0,
+   "judge": 155905056.0,
+   "right": false,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "ABTC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 905078048.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 7,
+   "common_near": 1,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "AIN",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 29566000.0,
+   "cover": 28300000.0,
+   "judge": 28400000.0,
+   "right": true,
+   "common_years": 16,
+   "common_near": 16,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "ALGT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 4,
+   "diluted": 18050000.0,
+   "cover": 18452294.0,
+   "judge": 18437290.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "AMG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 33000000.0,
+   "cover": 26684730.0,
+   "judge": 26412085.0,
+   "right": false,
+   "common_years": 12,
+   "common_near": 10,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 7,
+   "diluted": 5091827.0,
+   "cover": 5177084.0,
+   "judge": 5181386.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "ASAN",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 2,
+   "diluted": 236823000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "BBT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 87701567.0,
+   "cover": 83816086.0,
+   "judge": 83816086.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "BGFR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 5885041.0,
+   "cover": 5900000.0,
+   "judge": 5900000.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "BOOM",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 19912020.0,
+   "cover": 20485914.0,
+   "judge": 20468807.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "BRCC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 4,
+   "diluted": 95207206.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "BRQL",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 33667846.0,
+   "cover": 27583300.0,
+   "judge": 29779451.0,
+   "right": false,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 1494500000.0,
+   "cover": 1483885456.0,
+   "judge": 1486355179.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "BTU",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 121800000.0,
+   "cover": 121747873.0,
+   "judge": 121800000.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "CAPC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 48826864.0,
+   "cover": 48826864.0,
+   "judge": 48826864.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "CASH",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 23522629.0,
+   "cover": 22339006.0,
+   "judge": 21763685.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "CBUS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 45757376.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 9,
+   "common_near": 5,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "CEPL",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 3,
+   "diluted": 20833000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 8,
+   "common_near": 4,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "CNK",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 4,
+   "diluted": 134300000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 54762000.0,
+   "cover": 52351552.0,
+   "judge": 51140792.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "CSUI",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 5,
+   "diluted": 210884922.0,
+   "cover": 70680938.0,
+   "judge": 70680938.0,
+   "right": false,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "CWBC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 19069289.0,
+   "cover": 19169415.0,
+   "judge": 27134206.0,
+   "right": false,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "CWD",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 2830000.0,
+   "cover": null,
+   "judge": 10384653.0,
+   "right": false,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "DCOY",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 96967.0,
+   "cover": 531968.0,
+   "judge": 531968.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 4,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "EEFT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 45782801.0,
+   "cover": 39330671.0,
+   "judge": 38075094.0,
+   "right": false,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "EONR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 31191907.0,
+   "cover": null,
+   "judge": 55824861.0,
+   "right": false,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "ESCA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 13862000.0,
+   "cover": 13696311.0,
+   "judge": 13805038.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 15,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "ESLA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 36820810.0,
+   "cover": 42665228.0,
+   "judge": 43034228.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "ETD",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 1,
+   "diluted": 25584000.0,
+   "cover": 25202503.0,
+   "judge": 25204416.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "FOA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 26930745.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "FSLY",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 146902000.0,
+   "cover": 151800000.0,
+   "judge": 156500000.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "FUBO",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 2,
+   "diluted": 31687871.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 13,
+   "common_near": 4,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "FXE",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 10,
+   "diluted": 3913973.0,
+   "cover": 4300000.0,
+   "judge": 4350000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 6,
+   "diluted": 10624000.0,
+   "cover": null,
+   "judge": 11106973.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "GCT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 38232899.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "GLAI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 154862024.0,
+   "cover": 114862024.0,
+   "judge": 114898024.0,
+   "right": false,
+   "common_years": 13,
+   "common_near": 11,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "GMED",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 137056000.0,
+   "cover": 135253051.0,
+   "judge": 135744626.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "GPUS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 9,
+   "diluted": 90709000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "GTE",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 35435782.0,
+   "cover": 35298774.0,
+   "judge": 35359890.0,
+   "right": true,
+   "common_years": 16,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "HEI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 140771000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 10,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "HFUS",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 1,
+   "diluted": 25027004.0,
+   "cover": 25027004.0,
+   "judge": null,
+   "right": null,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "HL",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 655768000.0,
+   "cover": 670349801.0,
+   "judge": 670712403.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "HQI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 13979000.0,
+   "cover": 14000000.0,
+   "judge": 13900000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "INGR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 65200000.0,
+   "cover": 62945041.0,
+   "judge": 63059061.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "INKT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 4270470.0,
+   "cover": 4965858.0,
+   "judge": 4981899.0,
+   "right": false,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "IRDM",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 107837000.0,
+   "cover": 104956759.0,
+   "judge": 105727744.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 79900000.0,
+   "cover": 86000000.0,
+   "judge": 89400000.0,
+   "right": false,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "JBGS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 67361000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "JBI",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 3,
+   "diluted": 139742684.0,
+   "cover": 138858171.0,
+   "judge": 136392459.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "JBTM",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 52000000.0,
+   "cover": 51982204.0,
+   "judge": 52067812.0,
+   "right": true,
+   "common_years": 14,
+   "common_near": 14,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 7,
+   "diluted": 3519590.0,
+   "cover": 3520113.0,
+   "judge": null,
+   "right": null,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "JEF",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 222746000.0,
+   "cover": 206691275.0,
+   "judge": 204432307.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "JETBF",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 64095369.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "LB",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 76542235.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "LEVI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 7,
+   "diluted": 399749260.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "LNG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 4,
+   "diluted": 220300000.0,
+   "cover": 210202883.0,
+   "judge": 209551868.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "LPTH",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 1,
+   "diluted": 53374275.0,
+   "cover": 70036252.0,
+   "judge": 70088026.0,
+   "right": false,
+   "common_years": 15,
+   "common_near": 12,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "LW",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 3,
+   "diluted": 139100000.0,
+   "cover": 137481011.0,
+   "judge": 137780447.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "MBIO",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 4908164.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "MCHB",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 208731602.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 13,
+   "common_near": 12,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 12648000.0,
+   "cover": 12575726.0,
+   "judge": 12513710.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "MNTS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 622937.0,
+   "cover": 5730006.0,
+   "judge": 9992398.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "MOBX",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 45465103.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "NEXT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 262164000.0,
+   "cover": 264930065.0,
+   "judge": 264992987.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "NVTS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 205573000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "OKUR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 13515915.0,
+   "cover": 13673565.0,
+   "judge": 40395480.0,
+   "right": false,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "OZSC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": -1,
+   "diluted": 1960377.0,
+   "cover": 4484160.0,
+   "judge": 4484160.0,
+   "right": false,
+   "common_years": 8,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "PECO",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 138899000.0,
+   "cover": 125800000.0,
+   "judge": 126000000.0,
+   "right": false,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "PENN",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 144600000.0,
+   "cover": 133546273.0,
+   "judge": 133843371.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "PLUG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 1146691189.0,
+   "cover": 1393955129.0,
+   "judge": 1395069082.0,
+   "right": false,
+   "common_years": 11,
+   "common_near": 7,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "PSA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 175902000.0,
+   "cover": 175506447.0,
+   "judge": 175545748.0,
+   "right": true,
+   "common_years": 16,
+   "common_near": 16,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "QUIK",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 16243000.0,
+   "cover": 17720435.0,
+   "judge": 18224806.0,
+   "right": false,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "RDNW",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 9,
+   "diluted": 37959360.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 66800000.0,
+   "cover": 65563173.0,
+   "judge": 65513163.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "RMR",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 2,
+   "diluted": 16778000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 2,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "SATL",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 4,
+   "diluted": 134134266.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "SCIA",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 4569514.0,
+   "cover": 4483407.0,
+   "judge": 4450003.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 15,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "SDGR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 73443298.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 2,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "SHFS",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 2921648.0,
+   "cover": 4505486.0,
+   "judge": 6455796.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "SLM",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 210914000.0,
+   "cover": 198154626.0,
+   "judge": 188582790.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "SNFI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 16096000.0,
+   "cover": 16096296.0,
+   "judge": 16096296.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "STCB",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 733609443.0,
+   "cover": 784192033.0,
+   "judge": 784192033.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "SWDR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 397596192.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 7,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "SYPR",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 22270000.0,
+   "cover": 23029970.0,
+   "judge": 23011130.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "TALO",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 175136000.0,
+   "cover": 168514683.0,
+   "judge": 166925818.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "TENB",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 3,
+   "diluted": 120124000.0,
+   "cover": 114887618.0,
+   "judge": 110271973.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 7,
+   "diluted": 164817519.0,
+   "cover": 172545639.0,
+   "judge": 175545639.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "TOP",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 2,
+   "diluted": 37074230.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "VPG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 13314000.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 14,
+   "common_near": 8,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 7,
+   "diluted": 109500000.0,
+   "cover": 109879137.0,
+   "judge": 109185360.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "WHG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 8885580.0,
+   "cover": 9484473.0,
+   "judge": 9487978.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 7020000.0,
+   "cover": 6786392.0,
+   "judge": 7043713.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "WTI",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 148207000.0,
+   "cover": 148777698.0,
+   "judge": 148777698.0,
+   "right": true,
+   "common_years": 14,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 8,
+   "diluted": 280619000.0,
+   "cover": 283117816.0,
+   "judge": 283632983.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "symbol": "XLAB",
+   "kind": "stopped",
+   "year": 2026,
+   "lag": 1,
+   "diluted": 1500.0,
+   "cover": null,
+   "judge": null,
+   "right": null,
+   "common_years": 1,
+   "common_near": 1,
+   "rules": [
+    "R1"
+   ]
+  }
+ ]
+}

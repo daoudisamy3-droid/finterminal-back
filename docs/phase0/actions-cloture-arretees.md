@@ -73,3 +73,36 @@ normalement.
 entre dans `share_count_concept`, avec une raison à elle. Les émetteurs qu'elle
 ne couvre pas gardent leur `null`. Aucune ne tient : rien dans `app/`. Jamais la
 page de garde servie à la place du nombre d'actions.
+
+## Résultats (lus le 2026-12-13, archive du 2026-11-23)
+
+Protocole et sonde poussés avant la lecture. Périmètre : 6 931 émetteurs, aucun
+illisible. **Population : 96**, retard d'un exercice pour 33, de cinq ou plus
+pour 31 ; 29 sans juge, 31 sans page de garde. (`OZSC` y entre avec un retard de
+−1 : son nombre de clôture porte un exercice de plus que ses comptes.)
+
+| règle | couverts | jugés | K1 : justes | K2 : paires à 10 % | BSX | K0 | K1 | K2 | K3 |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 toujours | 96 | 67 | 44, **65,7 %** | 617/798 = 77,3 % | juste | oui | non | non | oui |
+| R2 page de garde | 50 | 48 | 42, **87,5 %** | 442/515 = 85,8 % | juste | oui | non | non | oui |
+| R3 et histoire | 25 | 23 | 20, **87,0 %** | 271/277 = 97,8 % | juste | **non** | non | oui | oui |
+
+**Aucune règle ne tient : rien dans `app/`.** `BSX` garde son `null`, alors que
+sa moyenne diluée (1 494,5 M) est à 0,7 % de la page de garde du 10-K (1 483,9 M)
+et à 0,5 % de celle du 10-Q suivant (1 486,4 M). Le servir parce qu'il tombe
+juste serait une liste d'émetteurs à la main.
+
+Les six erreurs de R2 (`D` rapporté à `J`) : `ITT` 0,894, `QUIK` 0,891, `FXE`
+0,900 et `SLM` 1,118 sont au bord de la bande ; chez `CWBC` (0,703) et
+`OKUR` (0,335) le compte bondit d'un dépôt au suivant (cause non cherchée).
+
+### Constat hors du critère
+
+Le **témoin** rate aussi la barre : le nombre de clôture que nous servons
+normalement n'est à 10 % du compte suivant que chez 2 776 émetteurs sur 3 421,
+**81,2 %**. Le seuil de 90 % exige donc du repli plus que de la base ordinaire.
+C'est vu après lecture : cela n'autorise pas à baisser le seuil ici. Une règle
+jugée contre ce témoin se mesure sur une population non lue (D166).
+
+Les historiques de `BSX` antérieurs à 2020 sont bien servis (dix P/B) : seuls le
+multiple courant et les exercices depuis 2020 manquent.

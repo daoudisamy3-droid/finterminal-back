@@ -342,6 +342,24 @@ def test_a_negative_free_cash_flow_is_a_value_not_a_refusal():
 
 
 @pytest.mark.parametrize(
+    "tagged, payout_missing, coverage_missing",
+    [
+        # `TTAN` (D168) : ni dividende ni rachat.
+        (("net_income", "operating_cash_flow", "capex"),
+         ["dividends_paid[2025]"], ["dividends_paid[2025]"]),
+        (("dividends_paid",),
+         ["net_income[2025]"], ["operating_cash_flow[2025]", "capex[2025]"]),
+    ],
+)
+def test_a_ratio_names_only_the_inputs_it_reads(tagged, payout_missing, coverage_missing):
+    """Les rachats n'entrent dans aucun des deux ratios, ni le résultat dans la couverture."""
+    data = payload(**{name: series((2025, 100.0)) for name in tagged})
+    row = year_of(rv.compute_shareholder_returns(data, no_market()), 2025)
+    assert row["payout_ratio"]["missing_inputs"] == payout_missing
+    assert row["fcf_dividend_coverage"]["missing_inputs"] == coverage_missing
+
+
+@pytest.mark.parametrize(
     "concept, value, name, reason",
     [
         ("net_income", -10.0, "pe", "non_positive_earnings"),

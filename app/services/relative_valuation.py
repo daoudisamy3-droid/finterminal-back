@@ -568,9 +568,8 @@ def shareholder_year(
     market_value_reason: str | None,
 ) -> dict[str, Any]:
     """Un exercice du bloc « rendement pour l'actionnaire »."""
-    inputs = _Inputs(series, year)
-    dividends = inputs("dividends_paid")
-    repurchases = inputs("share_repurchases")
+    dividends = series.value("dividends_paid", year)
+    repurchases = series.value("share_repurchases", year)
     issuance = series.value("share_issuance_proceeds", year)
 
     if repurchases is None:
@@ -605,6 +604,10 @@ def shareholder_year(
 
     # Taux de distribution : jamais sur une perte. Un taux de 1 200 % sur un
     # résultat de 1 M$ et un taux négatif sur une perte sont tous deux du bruit.
+    # Un lecteur par ratio : partagé, `TTAN` nommait les rachats comme manquants
+    # sous un quotient qui ne les lit pas (D168).
+    inputs = _Inputs(series, year)
+    inputs("dividends_paid")
     net_income = inputs("net_income")
     if dividends is None or net_income is None:
         payout = _block(None, inputs, "dividendes versés / résultat net",
@@ -620,6 +623,8 @@ def shareholder_year(
     # dividende : un dividende nul n'a pas de couverture (division par zéro,
     # pas « couverture infinie »). Le flux libre, LUI, peut être négatif — une
     # couverture de −0,3× est une information, pas une absurdité.
+    inputs = _Inputs(series, year)
+    inputs("dividends_paid")
     ocf = inputs("operating_cash_flow")
     capex = inputs("capex")
     fcf = ocf - capex if ocf is not None and capex is not None else None

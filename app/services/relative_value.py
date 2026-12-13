@@ -85,7 +85,8 @@ logger = logging.getLogger(__name__)
 # est prise sur la moyenne diluée, plus sur ses actions émises.
 # `v9` : `current.market_cap_check` entre (D163).
 # `v10` : les fondamentaux lus passent en v15 (D166) : `BSX` a ses multiples.
-RELATIVE_VALUATION_CACHE_VERSION = "v10"
+# `v11` : les deux ratios ne nomment plus que les postes qu'ils lisent (D168).
+RELATIVE_VALUATION_CACHE_VERSION = "v11"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne

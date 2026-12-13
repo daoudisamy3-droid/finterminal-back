@@ -44,6 +44,8 @@ COUNTS = (4, 8, 12)
 DRAWS = 2_000
 SEED = 82
 WINDOWS = ("autour", "six_mois", "entiere")
+# R2 choisit ; les deux sont mesurées pour que R4 à R6 portent sur celle qu'il retient.
+VARIANTS = ("modele", "marche_retranche")
 
 
 # --- Calcul ------------------------------------------------------------------
@@ -134,14 +136,9 @@ def measure(industries: dict[str, np.ndarray], x: np.ndarray, months: list[str],
     rng = np.random.default_rng(SEED)
     critical = threshold(len(ranks))
     for window in WINDOWS:
-        # Une durée par colonne : le cumul d'un mois ordinaire dépend de la durée tirée.
+        # Le cumul d'un mois ordinaire dépend de la durée : une table par durée.
         lengths = sorted(set(durations)) if window == "entiere" else [durations[0]]
-        table = {d: np.array([[car(y, x, r, window, d, skip) for r in ordinary]
-                              for y in industries.values()]) for d in lengths}
-        plain = {d: np.array([[car(y, x, r, window, d, adjusted=True) for r in ordinary]
-                              for y in industries.values()]) for d in lengths}
         middle = lengths[len(lengths) // 2]
-        centred = {d: v - v.mean(axis=1, keepdims=True) for d, v in table.items()}
 
         def draw(source: dict[int, np.ndarray], count: int) -> np.ndarray:
             """Un jeu de dates communes à toutes les industries."""
@@ -149,48 +146,46 @@ def measure(industries: dict[str, np.ndarray], x: np.ndarray, months: list[str],
             sizes = [durations[0]] * count if window != "entiere" else rng.choice(durations, count)
             return np.stack([source[int(d)][:, p] for d, p in zip(sizes, picks)], axis=1)
 
-        alarms = {}
-        for count in COUNTS:
-            hits = np.mean([np.abs(student(draw(centred, count))) > threshold(count)
-                            for _ in range(DRAWS)], axis=0)
-            alarms[count] = {"panel": round(float(hits.mean()), 4), "worst": round(float(hits.max()), 4)}
-
-        cars = np.array([[car(y, x, r, window, d, skip) for r, d in ranks] for y in industries.values()])
-        t = student(cars)
-        observed = int((np.abs(t) > critical).sum())
-        placebo = np.array([(np.abs(student(draw(table, len(ranks)))) > critical).sum()
-                            for _ in range(DRAWS)])
-        raw = np.array([[(y[slice(*_open(window, r, d))] - x[slice(*_open(window, r, d))]).sum()
-                         for r, d in ranks] for y in industries.values()])
-        rows = {}
-        for i, name in enumerate(names):
-            row: dict[str, Any] = {
-                "mean_pct": round(float(cars[i].mean()), 2),
-                "standard_error_pct": round(float(cars[i].std(ddof=1) / math.sqrt(len(ranks))), 2),
-                "t": round(float(t[i]), 2),
-                "same_sign": int((np.sign(cars[i]) == np.sign(cars[i].mean())).sum()),
-                "minus_market_pct": round(float(raw[i].mean()), 2),
+        out["windows"][window] = {}
+        for variant in VARIANTS:
+            adjusted = variant == "marche_retranche"
+            table = {d: np.array([[car(y, x, r, window, d, skip, adjusted) for r in ordinary]
+                                  for y in industries.values()]) for d in lengths}
+            centred = {d: v - v.mean(axis=1, keepdims=True) for d, v in table.items()}
+            alarms = {}
+            for count in COUNTS:
+                hits = np.mean([np.abs(student(draw(centred, count))) > threshold(count)
+                                for _ in range(DRAWS)], axis=0)
+                alarms[count] = {"panel": round(float(hits.mean()), 4),
+                                 "worst": round(float(hits.max()), 4)}
+            cars = np.array([[car(y, x, r, window, d, skip, adjusted) for r, d in ranks]
+                             for y in industries.values()])
+            t = student(cars)
+            observed = int((np.abs(t) > critical).sum())
+            placebo = np.array([(np.abs(student(draw(table, len(ranks)))) > critical).sum()
+                                for _ in range(DRAWS)])
+            rows = {}
+            for i, name in enumerate(names):
+                row: dict[str, Any] = {
+                    "mean_pct": round(float(cars[i].mean()), 2),
+                    "standard_error_pct": round(float(cars[i].std(ddof=1) / math.sqrt(len(ranks))), 2),
+                    "t": round(float(t[i]), 2),
+                    "same_sign": int((np.sign(cars[i]) == np.sign(cars[i].mean())).sum()),
+                }
+                if abs(t[i]) > critical:
+                    row["lost_without"] = [
+                        months[ranks[k][0]] for k in range(len(ranks))
+                        if abs(student(np.delete(cars[i], k))) <= threshold(len(ranks) - 1)]
+                rows[name] = row
+            out["windows"][window][variant] = {
+                "spread_pct": round(float(np.median(table[middle].std(axis=1, ddof=1))), 3),
+                "false_alarm": alarms,
+                "beyond_threshold": observed,
+                "chance_mean": round(float(placebo.mean()), 2),
+                "chance_at_least_as_many": round(float((placebo >= observed).mean()), 4),
+                "industries": rows,
             }
-            if abs(t[i]) > critical:
-                row["lost_without"] = [
-                    months[ranks[k][0]] for k in range(len(ranks))
-                    if abs(student(np.delete(cars[i], k))) <= threshold(len(ranks) - 1)]
-            rows[name] = row
-        out["windows"][window] = {
-            "spread_model_pct": round(float(np.median(table[middle].std(axis=1, ddof=1))), 3),
-            "spread_minus_market_pct": round(float(np.median(plain[middle].std(axis=1, ddof=1))), 3),
-            "false_alarm": alarms,
-            "beyond_threshold": observed,
-            "chance_mean": round(float(placebo.mean()), 2),
-            "chance_at_least_as_many": round(float((placebo >= observed).mean()), 4),
-            "industries": rows,
-        }
     return out
-
-
-def _open(window: str, rank: int, duration: int) -> tuple[int, int]:
-    first, last = bounds(window, rank, duration)
-    return first, last + 1
 
 
 def report(frozen: dict[str, Any]) -> list[str]:
@@ -202,17 +197,19 @@ def report(frozen: dict[str, Any]) -> list[str]:
              f"R3: sigma sans / avec recessions, mediane {m['contamination']} sur "
              f"{m['contaminated_fits']} ajustements ; retirees : {m['recession_months_excluded']}",
              f"mois ordinaires : {m['ordinary_months']}"]
-    for window, w in m["windows"].items():
-        lines.append(f"--- {window}")
-        lines.append(f"R2: modele {w['spread_model_pct']} %, marche retranche {w['spread_minus_market_pct']} %")
-        lines.append("R4: " + ", ".join(
-            f"n={n} panel {a['panel']:.1%} pire {a['worst']:.1%}" for n, a in w["false_alarm"].items()))
-        lines.append(f"R5: {w['beyond_threshold']} industries au-dela du seuil, hasard {w['chance_mean']} "
-                     f"en moyenne, autant ou plus dans {w['chance_at_least_as_many']:.1%} des tirages")
-        for name, r in w["industries"].items():
-            lines.append(f"  {name}: {r['mean_pct']:+.2f} +- {r['standard_error_pct']} (t {r['t']}), "
-                         f"meme signe {r['same_sign']}, moins marche {r['minus_market_pct']:+.2f}"
-                         + (f" ; R6 perdu sans {r['lost_without']}" if "lost_without" in r else ""))
+    for window, variants in m["windows"].items():
+        lines.append(f"R2 {window}: " + ", ".join(f"{v} {w['spread_pct']} %" for v, w in variants.items()))
+    for window, variants in m["windows"].items():
+        for variant, w in variants.items():
+            lines.append(f"--- {window}, {variant}")
+            lines.append("R4: " + ", ".join(
+                f"n={n} panel {a['panel']:.1%} pire {a['worst']:.1%}" for n, a in w["false_alarm"].items()))
+            lines.append(f"R5: {w['beyond_threshold']} industries au-dela du seuil, hasard {w['chance_mean']} "
+                         f"en moyenne, autant ou plus dans {w['chance_at_least_as_many']:.1%} des tirages")
+            for name, r in w["industries"].items():
+                lines.append(f"  {name}: {r['mean_pct']:+.2f} +- {r['standard_error_pct']} (t {r['t']}), "
+                             f"meme signe {r['same_sign']}"
+                             + (f" ; R6 perdu sans {r['lost_without']}" if "lost_without" in r else ""))
     return lines
 
 

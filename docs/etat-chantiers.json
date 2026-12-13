@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T20:10:00Z",
-      "reveil_precedent": "R82-1 : ce qu'une action a fait autour de ses événements, calculé pour chaque titre",
-      "reveil_prochain": "F129 (l'écran de ces réactions) ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T21:45:00Z",
+      "reveil_precedent": "R82-2 : ce que les industries américaines ont fait pendant les récessions, mesuré sur 14 épisodes",
+      "reveil_prochain": "R82-3 (servir ce calcul) ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 506 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 534 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 508 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 535 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -739,10 +739,12 @@
     { "ref": "R81-1", "type": "lot", "titre": "Essai privé d'un flux hors bourse", "etat": "LIVRÉ", "pr": "#1084", "note": "Clos sans essai, sur ta décision : ni compte, ni abonnement." },
     { "ref": "R82-0", "type": "lot", "titre": "Réaction d'une action à un événement : quelle méthode tient", "etat": "LIVRÉ", "pr": "#1086", "note": "Résultats, dividendes, réunions de la Fed et dépôts SEC se mesurent ; les récessions sont trop rares pour une action seule. Rien à l'écran." },
     { "ref": "R82-1", "type": "lot", "titre": "Réaction d'une action à un événement : le calcul", "etat": "LIVRÉ", "pr": "#1087", "note": "Pour chaque action : ce qu'elle a fait autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC, marché retiré. L'écran suit avec F129." },
-    { "ref": "R82-2", "type": "lot", "titre": "Ce que les industries ont fait à chaque entrée en récession", "etat": "PRÊT", "pr": null, "note": "Mesure d'abord : 14 récessions depuis 1931, par industrie américaine." },
-    { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "PRÊT", "pr": null, "note": "À faire une fois R82-1 en ligne." }
+    { "ref": "R82-2", "type": "lot", "titre": "Ce que les industries ont fait pendant les récessions : la mesure", "etat": "LIVRÉ", "pr": "#1088", "note": "Sur 14 récessions, santé, commerce et consommation courante ont mieux tenu que le marché. Rien à l'écran." },
+    { "ref": "R82-3", "type": "lot", "titre": "Ce que les industries ont fait pendant les récessions : le calcul servi", "etat": "PRÊT", "pr": null, "note": "Douze industries, une ligne par récession. L'écran suivra." },
+    { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "LIVRÉ", "pr": "front#280", "note": "Fiche d'une action, Événements, Réactions : ses mouvements autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC." }
   ],
   "journal": [
+    { "date": "2026-12-13 21:45 UTC", "etape": "Mesurer ce que les industries ont fait pendant les récessions américaines", "resultat": "Sur 14 récessions depuis 1937, santé, commerce et consommation courante ont mieux tenu que le marché ; l'industrie lourde moins bien. Une partie de l'écart vient de leur nature moins sensible. Rien à l'écran.", "suite": "R82-3 : servir ce calcul ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 20:10 UTC", "etape": "Calculer ce qu'une action a fait autour de ses événements", "resultat": "Quatre types d'événements par titre, chaque moyenne avec sa marge d'erreur et la comparaison aux jours ordinaires. Flux hors bourse classé, sur ta décision. Rien à l'écran encore.", "suite": "F129 : l'écran ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 19:45 UTC", "etape": "Mesurer comment une action réagit à un événement", "resultat": "La méthode tient pour quatre types d'événements sur cinq ; TMDX s'écarte de 15 % en moyenne le jour des résultats, EOG de 3 %, sans sens régulier.", "suite": "R82-1, le calcul pour chaque titre ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 19:30 UTC", "etape": "Chercher un flux gratuit des transactions hors bourse", "resultat": "Gratuit avec 15 minutes de retard (compte à créer), payant dès 79 $ par mois ; aucun ne permet de l'afficher dans FinTerminal.", "suite": "Ta réponse au ticket #1084 ; R82 ; D145 et D146 lundi 14/12 au soir." },

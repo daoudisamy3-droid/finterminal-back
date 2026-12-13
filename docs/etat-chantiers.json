@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T19:00:00Z",
-      "reveil_precedent": "R80 : les rapports annuels européens couvrent Rio Tinto, pas Aixtron",
-      "reveil_prochain": "R81 (flux hors bourse gratuit) ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T19:30:00Z",
+      "reveil_precedent": "R81 : un flux hors bourse gratuit existe, mais on ne peut pas l'afficher",
+      "reveil_prochain": "R82 (réaction d'une action à un événement) ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 502 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 528 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 503 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 530 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -734,9 +734,12 @@
     { "ref": "R78", "type": "lot", "titre": "Jusqu'où remonte l'histoire des secteurs en bourse", "etat": "LIVRÉ", "pr": "#1081", "note": "Secteurs cotés depuis 1998, moyennes par industrie depuis 1926. Rien à l'écran pour l'instant." },
     { "ref": "R79", "type": "lot", "titre": "Un secteur en détail depuis sa cotation", "etat": "LIVRÉ", "pr": "#1082", "note": "Pour chacun des onze secteurs américains : sa courbe, ses pires baisses, ses rendements sur 1 à 10 ans. L'écran suit avec F128." },
     { "ref": "F128", "type": "lot", "titre": "Front : la vue détaillée d'un secteur", "etat": "LIVRÉ", "pr": "front#279", "note": "Un clic sur un secteur ouvre sa courbe, ses pires baisses et ses rendements sur plusieurs années." },
-    { "ref": "R80", "type": "lot", "titre": "Rapports annuels européens : sont-ils là pour nos valeurs ?", "etat": "LIVRÉ", "pr": "#1083", "note": "Rio Tinto oui (2021 à 2025), Aixtron non (Allemagne absente). Rien à l'écran." }
+    { "ref": "R80", "type": "lot", "titre": "Rapports annuels européens : sont-ils là pour nos valeurs ?", "etat": "LIVRÉ", "pr": "#1083", "note": "Rio Tinto oui (2021 à 2025), Aixtron non (Allemagne absente). Rien à l'écran." },
+    { "ref": "R81", "type": "lot", "titre": "Transactions hors bourse en direct : ce qui existe gratuitement", "etat": "LIVRÉ", "pr": "#1085", "note": "Une piste gratuite avec 15 minutes de retard, mais non affichable dans FinTerminal. Ticket #1084." },
+    { "ref": "R81-1", "type": "lot", "titre": "Essai privé d'un flux hors bourse", "etat": "BLOQUÉ", "pr": "—", "note": "Attend ta réponse au ticket #1084 ; sans réponse, on s'arrête là." }
   ],
   "journal": [
+    { "date": "2026-12-13 19:30 UTC", "etape": "Chercher un flux gratuit des transactions hors bourse", "resultat": "Gratuit avec 15 minutes de retard (compte à créer), payant dès 79 $ par mois ; aucun ne permet de l'afficher dans FinTerminal.", "suite": "Ta réponse au ticket #1084 ; R82 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 19:00 UTC", "etape": "Vérifier si les rapports annuels européens couvrent nos valeurs", "resultat": "Rio Tinto oui (2021 à 2025), Aixtron non : l'Allemagne n'est pas collectée. Rien à l'écran.", "suite": "R81 : un flux hors bourse gratuit ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 17:45 UTC", "etape": "Servir un secteur en détail depuis sa cotation", "resultat": "Courbe, pires baisses, rendements sur 1 à 10 ans et mois par mois, pour les onze secteurs. Rien à l'écran encore.", "suite": "F128 : l'écran ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 17:20 UTC", "etape": "Mesurer jusqu'où remonte l'histoire des secteurs", "resultat": "Secteurs cotés depuis 1998, moyennes par industrie depuis 1926. Rien à l'écran.", "suite": "R79 : la vue détaillée d'un secteur ; D145 et D146 lundi 14/12 au soir." },

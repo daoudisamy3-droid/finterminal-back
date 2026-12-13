@@ -82,6 +82,7 @@ seul code.
 
 | Lot | Source | Décision | Fiche |
 | --- | --- | --- | --- |
+| P0 | La grille d'évaluation sur 20 | **Écrite** (13/12) | [P0.md](P0.md) |
 | P7 | FINRA Reg SHO, volume short quotidien | **Retenue** | [P7.md](P7.md) |
 | P14 | Banque mondiale, prix mensuels des matières premières | **Retenue** | [P14.md](P14.md) |
 | P14 | Correctif du bandeau de la fiche action | **Déjà livré** (front #257) | [P14.md](P14.md) |

@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 23:55 UTC — pilote local (Sonnet) : R85, les dépôts japonais (`#1094`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091` sans réponse, aucune PR ouverte.
+- **Fait** : `#1094`, `docs/phase0/edinet.md`, part lisible sans clé ; R85 passe `BLOQUÉ`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : clé liée à un compte avec téléphone ; liste par date seulement ; `6525.T` n'est plus suivi, aucune ligne japonaise.
+- **Question** : `#1093` (créer le compte ou clore), défaut : clore ; rien créé.
+- **Suite** : D145 et D146 le 14/12 au soir (D145 : collecte à lancer avant 21:00 UTC) ; R72-1 le 29/12.
+
 ## 2026-12-13 23:45 UTC — pilote local (Sonnet) : R84, l'inventaire multi-actifs (`#1092`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

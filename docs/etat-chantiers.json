@@ -694,7 +694,7 @@
     { "ref": "R75-4", "type": "lot", "titre": "Notes écrites : les documents officiels déposés par les entreprises américaines", "etat": "LIVRÉ", "pr": "#1042", "note": "Émission de nouvelles actions, auditeur, votes, communiqués, ventes par activité. Rien à l'écran." },
     { "ref": "R75-5", "type": "lot", "titre": "Notes écrites : le statut halal et les listes d'exclusion", "etat": "LIVRÉ", "pr": "#1043", "note": "Statut saisi à la main, fonds islamiques, frais des fonds halal, listes d'exclusion. Rien à l'écran." },
     { "ref": "R75-6", "type": "lot", "titre": "Notes écrites : les cours, les divisions d'actions et le change", "etat": "LIVRÉ", "pr": "#1044", "note": "Divisions d'actions, taux euro-dollar, indicateurs sur les cours, place de cotation. Rien à l'écran." },
-    { "ref": "R75-7", "type": "lot", "titre": "Notes écrites : qui vend à découvert et ce que font les dirigeants", "etat": "LIVRÉ", "pr": null, "note": "Positions courtes, échanges hors bourse, grands fonds, achats et ventes des dirigeants. Rien à l'écran." },
+    { "ref": "R75-7", "type": "lot", "titre": "Notes écrites : qui vend à découvert et ce que font les dirigeants", "etat": "LIVRÉ", "pr": "#1045", "note": "Positions courtes, échanges hors bourse, grands fonds, achats et ventes des dirigeants. Rien à l'écran." },
     { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures. Il en reste 23." },
     { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "LIVRÉ", "pr": "#1028", "note": "Le site des auteurs publie l'indice sous licence libre, chaque jour depuis 1985." },
     { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "LIVRÉ", "pr": "#1029", "note": "FinTerminal lit l'indice chaque jour et chaque mois ; la page reste à faire." },
@@ -707,7 +707,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
   ],
   "journal": [
-    { "date": "2026-12-13 01:52 UTC", "etape": "Écrire les notes sur les positions vendeuses et les opérations des dirigeants", "resultat": "Fait. Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },
+    { "date": "2026-12-13 01:52 UTC", "etape": "Écrire les notes sur les positions vendeuses et les opérations des dirigeants", "resultat": "Fait (#1045). Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },
     { "date": "2026-12-13 01:36 UTC", "etape": "Écrire les notes sur les cours, les divisions d'actions et le change", "resultat": "Fait (#1044). Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },
     { "date": "2026-12-13 01:14 UTC", "etape": "Écrire les notes sur le halal et les listes d'exclusion", "resultat": "Fait (#1043). Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },
     { "date": "2026-12-13 01:00 UTC", "etape": "Écrire les notes sur les documents officiels des entreprises", "resultat": "Fait (#1042). Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },

@@ -1,0 +1,188 @@
+{
+ "yfinance": {
+  "AAPL": {
+   "high": 425.0,
+   "low": 250.0,
+   "mean": 349.41104,
+   "median": 360.0,
+   "count": 38
+  },
+  "ADBE": {
+   "high": 360.0,
+   "low": 140.0,
+   "mean": 233.03091,
+   "median": 220.0,
+   "count": 33
+  },
+  "NVDA": {
+   "high": 350.0,
+   "low": 135.0,
+   "mean": 233.15932,
+   "median": 230.0,
+   "count": 58
+  },
+  "MSFT": {
+   "high": 870.0,
+   "low": 440.0,
+   "mean": 636.5469,
+   "median": 630.0,
+   "count": 54
+  },
+  "AMZN": {
+   "high": 405.0,
+   "low": 230.0,
+   "mean": 326.64624,
+   "median": 326.0,
+   "count": 61
+  },
+  "GOOGL": {
+   "high": 500.0,
+   "low": 300.0,
+   "mean": 392.16037,
+   "median": 387.0,
+   "count": 55
+  },
+  "META": {
+   "high": 1050.0,
+   "low": 685.0,
+   "mean": 842.9173,
+   "median": 850.0,
+   "count": 59
+  },
+  "TSLA": {
+   "high": 600.0,
+   "low": 128.11,
+   "mean": 408.23373,
+   "median": 435.0,
+   "count": 43
+  },
+  "JNJ": {
+   "high": 320.0,
+   "low": 220.0,
+   "mean": 284.66544,
+   "median": 290.0,
+   "count": 22
+  },
+  "XOM": {
+   "high": 213.0,
+   "low": 162.0,
+   "mean": 184.27274,
+   "median": 183.0,
+   "count": 22
+  },
+  "CVX": {
+   "high": 272.0,
+   "low": 202.0,
+   "mean": 243.16667,
+   "median": 244.5,
+   "count": 24
+  },
+  "WMT": {
+   "high": 155.0,
+   "low": 81.0,
+   "mean": 136.80489,
+   "median": 140.0,
+   "count": 41
+  },
+  "PG": {
+   "high": 197.0,
+   "low": 151.0,
+   "mean": 178.56522,
+   "median": 185.0,
+   "count": 23
+  },
+  "LLY": {
+   "high": 1750.0,
+   "low": 940.0,
+   "mean": 1509.5923,
+   "median": 1598.0,
+   "count": 30
+  },
+  "BSX": {
+   "high": 60.0,
+   "low": 41.0,
+   "mean": 49.88429,
+   "median": 49.0,
+   "count": 28
+  },
+  "PODD": {
+   "high": 200.0,
+   "low": 135.0,
+   "mean": 173.69565,
+   "median": 172.0,
+   "count": 23
+  },
+  "NAVN": {
+   "high": 46.0,
+   "low": 31.0,
+   "mean": 39.26667,
+   "median": 40.0,
+   "count": 15
+  },
+  "RS": {
+   "high": 507.0,
+   "low": 415.0,
+   "mean": 443.55557,
+   "median": 437.0,
+   "count": 9
+  },
+  "MPWR": {
+   "high": 2163.0,
+   "low": 1500.0,
+   "mean": 1831.3572,
+   "median": 1810.0,
+   "count": 14
+  },
+  "RIO": {
+   "high": 115.0,
+   "low": 86.5,
+   "mean": 102.29375,
+   "median": 101.0,
+   "count": 8
+  },
+  "EOG": {
+   "high": 200.0,
+   "low": 147.0,
+   "mean": 166.2,
+   "median": 163.5,
+   "count": 30
+  },
+  "TMDX": {
+   "high": 125.0,
+   "low": 80.0,
+   "mean": 105.63636,
+   "median": 110.0,
+   "count": 11
+  },
+  "TTAN": {
+   "high": 110.0,
+   "low": 76.0,
+   "mean": 96.4375,
+   "median": 100.0,
+   "count": 16
+  }
+ },
+ "ecart_moyenne": {
+  "AAPL": 0.0246,
+  "ADBE": -0.0459,
+  "NVDA": -0.0644,
+  "MSFT": 0.0301,
+  "AMZN": -0.0038,
+  "GOOGL": -0.0244,
+  "META": 0.0069,
+  "TSLA": -0.0817,
+  "JNJ": -0.001,
+  "XOM": 0.0646,
+  "CVX": 0.0943,
+  "WMT": 0.0408
+ },
+ "C1_manques": [],
+ "C2_perdus": [],
+ "C3": {
+  "a_10_pct": 12,
+  "sur": 12,
+  "median": 0.0408,
+  "maximum": 0.0943
+ },
+ "C4_incoherents": []
+}

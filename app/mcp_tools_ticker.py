@@ -1192,9 +1192,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
     async def ticker_price_target(symbol: str) -> dict[str, Any]:
         """Consensus des objectifs de cours : haut, bas, médiane, moyenne.
 
-        Forme FMP quelle que soit la source ; le chemin yfinance ajoute
-        `numberOfAnalystOpinions`, un sur-ensemble et non une divergence, et
-        sert la médiane (`targetMedian`) comme FMP. Les objectifs sont dans
+        Forme FMP quelle que soit la source. yfinance répond d'abord et ajoute
+        `numberOfAnalystOpinions` ; quand il échoue ou rend vide, FMP sert les
+        montants SANS ce compte (`source: "fmp"`). La médiane
+        (`targetMedian`) est servie par les deux. Les objectifs sont dans
         la DEVISE DE COTATION (RIO.L : pence). Le cours n'est pas servi ici —
         le lire sur `ticker_quote` ; l'objectif bas peut être au-dessus du
         cours (AIXA.DE mesuré).

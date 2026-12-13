@@ -2176,13 +2176,26 @@ async def get_price_target(
         info = await yfsvc.get_price_target(s)
         return normalize.yfinance_price_target_to_fmp(info, s)
 
-    return await _route(
+    answer = await _route(
         symbol,
         "price_target",
         fmp_func=lambda s: fmp.get_price_target(s),
         edgar_func=None,
         yf_func=_yf,
     )
+    # D158 : la tête yfinance ne lève pas sur un vide, `try_sources` s'arrête
+    # donc là. FMP (US seul) est demandé quand même : un raté muet de Yahoo ne
+    # doit pas effacer un objectif qu'il publie.
+    wanted = answer["source"] == "yfinance" and not answer["data"]
+    if wanted and "fmp" in get_data_sources(answer["symbol"]).get("price_target", []):
+        try:
+            data = await fmp.get_price_target(answer["symbol"])
+        except (TickerNotFoundError, RateLimitError, SourceUnavailableError) as e:
+            logger.info("price target %s : repli FMP sans réponse (%s)", symbol, e)
+        else:
+            if data:
+                return {**answer, "source": "fmp", "data": data}
+    return answer
 
 
 @router.get("/{symbol}/earnings-calendar")

@@ -106,9 +106,11 @@ SEC_CIK_ONLY_FAMILIES = frozenset(
 # | `ratios`           | `get_quote_snapshot`   | `TickerNotFound`   | oui    |
 # | `fundamentals`     | `.financials` -> `{}`  | **non**            | non    |
 # | `dividends_splits` | `.dividends` -> `{}`   | **non**            | non    |
-# | `price_target`     | normalizer -> `[]`     | **non**            | non    |
+# | `price_target`     | normalizer -> `[]`     | **non**            | D158   |
 #
-# Les trois dernières gardent FMP en tête bien qu'il soit mesuré à 0/7 : c'est
+# (`price_target` a reculé depuis pour un autre motif, le compte d'analystes :
+# cf. son entrée ci-dessous.) Les deux autres gardent FMP en tête bien qu'il soit
+# mesuré à 0/7 : c'est
 # le **cache négatif** qui y paie l'addition, en ramenant le coût d'un couple
 # refusé à un appel toutes les 6 h. Les faire reculer aurait demandé de changer
 # la sémantique de trois fetchers de `app/routes/ticker.py` — un contrat servi
@@ -196,13 +198,11 @@ _US_ROUTING: dict[str, list[str]] = {
     "earnings_documents": ["edgar"],
     "ownership_filings": ["edgar"],
     "governance": ["edgar"],
-    # FMP 0/7 à froid, et le repli yfinance est le plus riche des deux depuis
-    # la PR #100 (`targetMedian`). **Non reculé quand même** :
-    # `yfinance_price_target_to_fmp` rend `[]` sur un titre sans couverture
-    # analyste, et `test_the_route_answers_200_with_an_empty_list_when_nobody_
-    # covers_the_ticker` verrouille précisément que ce `[]` est SERVI. Mettre
-    # yfinance en tête ferait de ce contrat la fin de la chaîne.
-    "price_target": ["fmp", "yfinance"],
+    # yfinance EN TÊTE (D158, `docs/phase0/objectif-comptes.md`) : FMP ne publie
+    # pas le nombre d'analystes derrière l'objectif ; yfinance le publie avec les
+    # montants, sur les 12 titres que FMP servait, moyennes à 9,4 % au plus.
+    # Un vide de yfinance ne lève pas : la route redemande alors FMP elle-même.
+    "price_target": ["yfinance", "fmp"],
     # Agrégat glissant (TTM) : yfinance SEUL, et dans les DEUX univers.
     #
     # Ce n'est pas un oubli de la SEC : les companyfacts XBRL ne contiennent

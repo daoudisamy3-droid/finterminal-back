@@ -1,0 +1,19 @@
+{
+  "read_at": "2026-12-13T05:40Z",
+  "via": "MCP ticker_price_target (production)",
+  "served_by_fmp": {
+    "AAPL": {"high": 400, "low": 245, "mean": 341.03, "median": 352.5},
+    "ADBE": {"high": 300, "low": 180, "mean": 244.24, "median": 240},
+    "NVDA": {"high": 465, "low": 78, "mean": 249.21, "median": 230},
+    "MSFT": {"high": 750, "low": 440, "mean": 617.97, "median": 630},
+    "AMZN": {"high": 390, "low": 250, "mean": 327.9, "median": 329},
+    "GOOGL": {"high": 485, "low": 325, "mean": 401.95, "median": 400},
+    "META": {"high": 1000, "low": 595, "mean": 837.17, "median": 850},
+    "TSLA": {"high": 840, "low": 345, "mean": 444.57, "median": 430},
+    "JNJ": {"high": 320, "low": 260, "mean": 284.94, "median": 280.5},
+    "XOM": {"high": 199, "low": 90, "mean": 173.09, "median": 181},
+    "CVX": {"high": 268, "low": 90, "mean": 222.21, "median": 232.5},
+    "WMT": {"high": 147, "low": 110, "mean": 131.44, "median": 133}
+  },
+  "served_by_yfinance": ["PG", "LLY", "BSX", "PODD", "NAVN", "RS", "MPWR", "RIO", "EOG", "TMDX", "TTAN"]
+}

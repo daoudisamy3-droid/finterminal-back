@@ -70,3 +70,51 @@ retirés, sauf ceux que leur page de garde confirme et ceux qui diffèrent des
 actions émises déposées.
 
 **Retirer seulement** : S n'est jamais servie.
+
+## 6. Résultats
+
+Lu le **2026-12-13** depuis le pilote local sur `mesures/companyfacts.zip`
+(téléchargée le 2026-11-23, 20 609 membres), après le commit du protocole. Mesure
+dans `actions-emises-trimestres.json`. 43 441 trimestres portent T, N > 0 et une
+page de garde utilisable, dont 2 549 sans I.
+
+| critère | R1 | R2 | requis |
+|---|---|---|---|
+| K0 : la cible | 41 rapports, 10 émetteurs | 38 rapports, **9 émetteurs** | 30 et 10 |
+| K1 par rapport | 96,4 % (637 sur 661) | 97,2 % (527 sur 542) | 95 % |
+| K1 par émetteur | **89,8 %** (114 sur 127) | 95,7 % (89 sur 93) | 95 % |
+| K2 : la moyenne du trimestre | 38 sur 38, **9 émetteurs** | sans objet | 95 %, 30 et 10 |
+| K3 : la moyenne suivante | **24 sur 25, 8 émetteurs** | **24 sur 25, 8 émetteurs** | 95 %, 30 et 10 |
+
+**Verdict : `none`. Rien ne change dans `app/`, et la dette se ferme** (§4).
+
+- **R1 est refusée sur le fond** : I lui donne tort chez un émetteur sur dix, ce que
+  le compte par rapport (96,4 %) cachait. Même en lui rendant les cinq émetteurs à
+  T presque égal à I (relus plus bas), elle resterait à 93,7 % au mieux.
+- **R2 n'est pas contredite, elle n'est pas prouvée** : il lui manque un émetteur à
+  K0, cinq rapports et deux émetteurs à K3. Abaisser le seuil maintenant serait
+  ajuster le critère au résultat.
+
+Les dix émetteurs de la cible : quatre de D161 (Affiliated Managers, Occidental,
+Ferguson, CPI Corp.) et **six neufs** (Oceaneering, 12 trimestres ; Agilent, 2 ;
+PrimeEnergy, Sterling Bancorp, Corporate Property Associates 16 et LyondellBasell,
+1 chacun). Deux émetteurs, Oceaneering et Affiliated Managers, portent 24 des
+41 rapports. Everest, exclu, est désigné sur 42 trimestres, sa moyenne d'accord
+42 fois sur 42.
+
+Relu sur le gel, hors critère : sur les 15 déclenchements que R2 perd à K1, 14 ont
+un T à moins de 1,3 % des actions émises (Faro, Gibraltar, Akamai, Cheesecake
+Factory, Forward), donc au-delà des 0,5 % écrits. La moyenne y donne raison à la
+règle. C'est noté, pas recompté.
+
+## 7. Ce que ce refus laisse servir
+
+Relu au MCP le 2026-12-13 : `ticker_valuation_bands("EG")` sert toujours
+74,4 M d'actions, **28,9 Md$** et un P/E de **18,2** ; `ticker_quote("EG")` donne
+**14,4 Md$** à la même clôture du 11/12 (388,30 $). Oceaneering, l'autre émetteur
+très présent, n'est pas touché : aucun nombre de clôture annuelle, donc la moyenne
+diluée, 3,26 Md$ contre 3,21 Md$ dans la cotation.
+
+Une autre voie ne passe pas par la cause : **deux capitalisations que nous servons
+déjà se contredisent du simple au double**, et l'écran ne le dit pas. Nommer cet
+écart ne demande ni règle sur les tags ni liste d'émetteurs. Dette **D163**.

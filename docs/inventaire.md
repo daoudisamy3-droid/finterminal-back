@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 23 |
+| Modules sans fiche de décision (`docs/*.md`) | 18 |
 
 ## Routes HTTP
 
@@ -584,17 +584,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.goal` | `docs/phase0/simulateur-objectif.md` |
 | `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
 | `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
-| `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
 | `app.services.canonical_json` | `docs/phase0/dossier-rapports.md`, `docs/phase0/dossier-transport.md` |
 | `app.services.equity_models` | `docs/phase0/ddm-residual-income.md`, `docs/phase0/multiples-justifies.md` |
 | `app.services.estimate_revisions` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
-| `app.services.fund_book` | `docs/phase0/reference-livre-eur.md` |
-| `app.services.fund_journal` | `docs/phase0/equipe-fonds.md` |
-| `app.services.fund_limits` | `docs/phase0/porte-limites.md` |
-| `app.services.fund_scorecard` | `docs/phase0/portefeuille-fictif-note.md` |
 | `app.services.goal_simulator` | `docs/phase0/simulateur-objectif.md` |
 | `app.services.info_amounts` | `docs/phase0/info-normalisees.md` |
 | `app.services.isin_ticker` | `docs/phase0/isin-ticker.md` |

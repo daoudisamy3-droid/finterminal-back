@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 16:50 UTC — pilote local (Sonnet) : F127 marquée `LIVRÉ` (`#1079`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#278` fusionnée et déployée ; `#1079` la passe `LIVRÉ` dans la file, verte, non fusionnée (le pilote s'en charge).
+- **Vu au MCP** : `ticker_relative_valuation("TMDX")` sert `missing_inputs` sur le taux de distribution.
+- **Suite** : D168 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 16:40 UTC — pilote local (Sonnet) : F127, la cause sous les cases vides face au secteur (`front#278`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

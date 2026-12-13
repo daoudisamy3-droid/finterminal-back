@@ -71,3 +71,42 @@ plan, pour que l'écran puisse le dire.
 Rejouer : `python -m scripts.measure_achats_plan_voisins --fetch` (télécharge les jeux
 manquants dans `mesures/`, `SEC_EDGAR_USER_AGENT` requise et jamais imprimée), puis sans
 `--fetch`.
+
+## 4. Mesure (2026-12-13) : A et B sont REFUSÉES
+
+41 jeux lus sur 41. Les critères étaient poussés avant la lecture (six jeux, déjà sur le disque pour d'autres mesures, n'avaient pas été ouverts à leurs notes de plan) ; les textes des
+20 dépôts ont été relus (`achats-plan-voisins-lecture.json`) : **aucun ne dit quoi que ce
+soit des lignes sans note**, ni pour, ni contre.
+
+| | A | B |
+|---|---|---|
+| voisines (émetteurs) | 26 (11) | 12 (3) |
+| confirmées / contredites / muettes | 16 / 6 / 4 | 8 / 4 / 0 |
+| K1 : 30 jugées chez 10 émetteurs | **non**, 22 chez 9 | **non**, 12 chez 3 |
+| K2 : 95 % par ligne et par émetteur | **non**, 72,7 % et 66,7 % | **non**, 66,7 % et 66,7 % |
+| K3, K4 | tiennent | tiennent |
+
+- **La règle se trompe là où un témoin existe.** `FCT` (03/09/2019) : à côté d'une ligne
+  notée « dividend reinvestment », quatre achats de 1 000, 500, 500 et 200 titres à un cent
+  les uns des autres. `FPI` : 15 000 titres à côté de 395 réinvestis. `ESXB` : 3 000 à côté
+  de 7,86. B, qui exige même détention et même prix, garde le cas `FCT` et tombe aussi.
+- **Elle est rare** : 26 lignes en dix ans. Même toutes confirmées, elles n'atteignaient pas
+  les 30 de K1 ; aucune relecture des muettes n'aurait changé le verdict.
+- **Limite du témoin décimal** : sur `CADE`, 787,52 titres sans note à côté de 6,84 notés
+  comptent comme confirmés. La partie décimale prouve un courtier qui fractionne, pas un
+  dividende. Ce témoin penche pour la règle, et elle échoue quand même.
+- Le cas `SPG` reste probable, pas prouvé : des quantités de 1 à 54 titres, le jour du
+  dividende, chez onze dirigeants à la fois.
+
+## 5. Ce qui est servi
+
+La suite écrite en §3 : rien de plus n'est écarté, le verdict ne bouge pas, et l'écart est
+**nommé**. Chaque transaction de `ticker_insiders` porte `beside_plan_purchase` (`null` si le
+dépôt n'a pas été relu) et le signal `n_purchase_beside_plan` (cache `v10`).
+
+Relu par le vrai chemin le 2026-12-13 : `SPG` **17 achats sur 17**, 11 acheteurs,
+`ACCUMULATION` ; `TSM` 0 sur 2 acheteurs, 50 achats du plan écartés ; `EOG` 0.
+
+**Ce que ça ne fait pas** : `screener_insider_cluster_buys` garde `SPG` en 3e position sans
+le signaler. Le dire là demanderait une colonne de plus dans une table peuplée, donc un
+`ALTER TABLE` à la main, pour un seul émetteur du jeu servi.

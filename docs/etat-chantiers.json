@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T10:55:00Z",
-      "reveil_precedent": "La file est complétée : des achats automatiques de dirigeants comptés à tort",
-      "reveil_prochain": "D164 (achats automatiques), puis D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T11:40:00Z",
+      "reveil_precedent": "D164 : les achats de dirigeants voisins d'un achat automatique sont signalés",
+      "reveil_prochain": "F123 (le montrer à l'écran), puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,8 +13,8 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 493 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 519 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 520 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -660,13 +660,14 @@
     { "ref": "D161", "type": "dette", "titre": "D'autres sociétés comptent peut-être leurs actions rachetées", "etat": "LIVRÉ", "pr": "#1062", "note": "Mesuré : sept sociétés de plus, dont Everest et Occidental. Trop peu pour une règle sûre, donc aucun chiffre ne change pour l'instant." },
     { "ref": "D162", "type": "dette", "titre": "Everest : la valeur en bourse est comptée presque deux fois trop haute dans Valorisation", "etat": "LIVRÉ", "pr": "#1063", "note": "Vérifié sur 43 441 rapports trimestriels : la règle se trompe trop souvent, ou porte sur trop peu de sociétés. Aucun chiffre ne change ; Everest reste à 28,9 milliards de dollars pour 14,4." },
     { "ref": "D163", "type": "dette", "titre": "Valorisation : dire quand notre valeur en bourse contredit celle de la cotation", "etat": "LIVRÉ", "pr": "#1064", "note": "Les deux valeurs en bourse sont maintenant données côte à côte : sur Navan, 3,15 milliards de dollars chez nous pour 8,51 à la cotation. Pas d'alerte automatique : sur 596 sociétés, elle se serait trompée trop souvent." },
-    { "ref": "D164", "type": "dette", "titre": "Achats de dirigeants : des dividendes réinvestis comptés comme des achats décidés", "etat": "PRÊT", "pr": "", "note": "Sur Simon Property, 11 dirigeants paraissent acheter : les notes de leurs déclarations parlent de dividendes réinvestis automatiquement, mais seule la première ligne de chacune est écartée." },
+    { "ref": "D164", "type": "dette", "titre": "Achats de dirigeants : des dividendes réinvestis comptés comme des achats décidés", "etat": "LIVRÉ", "pr": "#1067", "note": "Sur Simon Property, les 17 achats comptés sont signalés comme voisins d'un achat automatique. Ils restent comptés : sur dix ans de déclarations, les écarter d'office se serait trompé dans 6 cas sur 22." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
     { "ref": "F120", "type": "lot", "titre": "L'agenda de toutes les dates à venir, à l'écran", "etat": "LIVRÉ", "pr": "front#271", "note": "Toutes les prochaines dates sont sur une page, dans Actualités : pour EOG, détachement du dividende le 15/01/2027 et paiement le 29/01." },
     { "ref": "F121", "type": "lot", "titre": "Expliquer à l'écran une note laissée vide", "etat": "LIVRÉ", "pr": "front#272", "note": "Sur Boeing, l'écran dit maintenant pourquoi la note de solidité est vide : la société a déclaré aussi les actions qu'elle a rachetées." },
     { "ref": "F122", "type": "lot", "titre": "Front : montrer nos deux valeurs en bourse côte à côte dans Valorisation", "etat": "LIVRÉ", "pr": "front#273", "note": "Valorisation montre les deux valeurs en bourse : sur NAVN, 3,15 Md$ retenus ici contre 8,51 Md$ à la cotation." },
+    { "ref": "F123", "type": "lot", "titre": "Front : signaler les achats de dirigeants qui voisinent un achat automatique", "etat": "PRÊT", "pr": null, "note": "Pour que la page Smart Money de Simon Property dise que ses 17 achats sont douteux, au lieu d'afficher 11 acheteurs sans réserve." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },

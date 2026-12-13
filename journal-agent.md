@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 12:50 UTC — pilote local (Opus) : D165, le repli de `BSX` mesuré et refusé (`#1070`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1069` fusionnée.
+- **Fait** : `#1070`, Phase 0 seule, rien dans `app/`, non fusionnée (le pilote s'en charge). D166 et F124 ouvertes.
+- **Mesuré** : critères poussés avant lecture, 96 émetteurs sur 6 931. Repli confirmé par la page de garde : 42 justes sur 48 (87,5 % pour 90 %), histoire à 85,8 % ; règle stricte, 23 cas pour 30.
+- **Vu après lecture** : notre nombre de clôture ordinaire n'est juste que chez 81,2 % de 3 421 émetteurs. Seuil non baissé ; D166 rejuge contre ce témoin sur des exercices non lus.
+- **Reste vide** : le multiple courant de `BSX` ; l'écran dit « non servie » sans cause (F124).
+- **Suite** : F124 (front), D166 en Opus, puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 12:10 UTC — pilote local (Sonnet) : file complétée, D165 (`#1069`) ; D114 fermée
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre.

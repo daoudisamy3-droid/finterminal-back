@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 12:10 UTC — pilote local (Sonnet) : file complétée, D165 (`#1069`) ; D114 fermée
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte. D145 et D146 hors fenêtre.
+- **Fait** : `#1069` (file et état seulement), non fusionnée (le pilote s'en charge). D114 `LIVRÉ` : passage du 13/12 `ok` au MCP.
+- **Vu** : `BSX` sans aucun multiple (`no_period_end_share_count`) : clôture des actions arrêtée en 2019, le repli sur la moyenne diluée ne se déclenche pas.
+- **Suite** : D165, Phase 0 (critères avant lecture) ; puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 12:05 UTC — pilote local (Sonnet) : F123 marquée `LIVRÉ` (`#1068`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#274` fusionnée à 11:56.

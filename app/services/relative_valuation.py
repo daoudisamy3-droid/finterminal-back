@@ -380,12 +380,19 @@ def share_count_concept(series: _Series) -> tuple[str, str | None]:
     **Et quand le DERNIER exercice a été retiré** parce que l'émetteur y
     déposait ses actions émises (D160) : ce qui reste de la série peut couvrir
     la moitié des années, et le multiple courant sortirait `null`.
+
+    **Et quand la série de clôture s'est ARRÊTÉE avant le dernier exercice**
+    (D166 : `BSX`, rien depuis 2019), seulement si la page de garde du dernier
+    rapport annuel et les exercices communs confirment la moyenne diluée à 10 %
+    (`xbrl_facts._check_stopped_shares`). Sinon la capitalisation reste `null`.
     """
     end_years = len(series.values.get(SHARES_END) or {})
     diluted_years = len(series.values.get(SHARES_DILUTED) or {})
     if diluted_years and max(series.values[SHARES_DILUTED]) in series.issued_share_years:
         return SHARES_DILUTED, "period_end_share_count_is_issued_shares"
     if end_years and end_years * 2 >= diluted_years:
+        if series.diluted_count_confirmed:
+            return SHARES_DILUTED, "period_end_share_count_stopped_and_diluted_count_confirmed"
         return SHARES_END, None
     if diluted_years:
         return SHARES_DILUTED, (

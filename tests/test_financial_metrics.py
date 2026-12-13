@@ -328,10 +328,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     gardait 7 jours.
     v14 = D160 : les actions émises déposées comme actions en circulation sont
     retirées — sans lui, Boeing gardait 1 012 M d'actions pour 785 M 7 jours.
+    v15 = D166 : `stopped_shares_check` — sans lui, BSX restait sans multiple
+    7 jours de plus.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v14"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v15"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

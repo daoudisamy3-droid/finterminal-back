@@ -68,6 +68,7 @@ def read_issuer(raw: dict[str, Any], judge_raw: dict[str, Any] | None = None) ->
 
     `judge_raw` : l'archive où lire le juge quand `raw` est arrêté à une date passée (D166)."""
     series = _Series(xf.extract_fundamentals(raw))
+    series.diluted_count_confirmed = False  # la base d'AVANT D166, pour que la sonde se rejoue
     years = [y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})]
     if not years or rv.share_count_concept(series) != (rv.SHARES_END, None):
         return None

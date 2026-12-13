@@ -1,0 +1,11406 @@
+{
+ "protocol": "docs/phase0/actions-cloture-arretees-passe.md",
+ "counts": {
+  "scope": 6931,
+  "exercises_served": 33106,
+  "exercises_stopped": 972,
+  "issuers_stopped": 437
+ },
+ "control": {
+  "2009": {
+   "right": 108,
+   "judged": 114,
+   "share": 0.9474
+  },
+  "2010": {
+   "right": 362,
+   "judged": 376,
+   "share": 0.9628
+  },
+  "2011": {
+   "right": 1166,
+   "judged": 1304,
+   "share": 0.8942
+  },
+  "2012": {
+   "right": 1390,
+   "judged": 1563,
+   "share": 0.8893
+  },
+  "2013": {
+   "right": 1490,
+   "judged": 1685,
+   "share": 0.8843
+  },
+  "2014": {
+   "right": 1594,
+   "judged": 1809,
+   "share": 0.8811
+  },
+  "2015": {
+   "right": 1737,
+   "judged": 1932,
+   "share": 0.8991
+  },
+  "2016": {
+   "right": 1790,
+   "judged": 2037,
+   "share": 0.8787
+  },
+  "2017": {
+   "right": 1844,
+   "judged": 2123,
+   "share": 0.8686
+  },
+  "2018": {
+   "right": 1966,
+   "judged": 2248,
+   "share": 0.8746
+  },
+  "2019": {
+   "right": 2025,
+   "judged": 2358,
+   "share": 0.8588
+  },
+  "2020": {
+   "right": 2064,
+   "judged": 2480,
+   "share": 0.8323
+  },
+  "2021": {
+   "right": 2510,
+   "judged": 2766,
+   "share": 0.9074
+  },
+  "2022": {
+   "right": 2603,
+   "judged": 2949,
+   "share": 0.8827
+  },
+  "2023": {
+   "right": 2620,
+   "judged": 3094,
+   "share": 0.8468
+  },
+  "2024": {
+   "right": 2720,
+   "judged": 3225,
+   "share": 0.8434
+  },
+  "2025": {
+   "right": 441,
+   "judged": 508,
+   "share": 0.8681
+  }
+ },
+ "rules": {
+  "R2": {
+   "issuers_covered": 300,
+   "issuers_judged": 295,
+   "exercises_judged": 628,
+   "right_share": 0.9499,
+   "control_share": 0.8736,
+   "gap": 0.0763,
+   "gap_low95": 0.0587,
+   "pairs": 1924,
+   "pairs_near": 1611,
+   "history_share": 0.8373,
+   "BSX": {
+    "year": 2024,
+    "right": true
+   },
+   "K0": true,
+   "K1a": true,
+   "K1b": true,
+   "K2": false,
+   "K3": true,
+   "passes": false
+  },
+  "R3": {
+   "issuers_covered": 138,
+   "issuers_judged": 137,
+   "exercises_judged": 320,
+   "right_share": 0.9579,
+   "control_share": 0.8724,
+   "gap": 0.0855,
+   "gap_low95": 0.0612,
+   "pairs": 1073,
+   "pairs_near": 1054,
+   "history_share": 0.9823,
+   "BSX": {
+    "year": 2024,
+    "right": true
+   },
+   "K0": true,
+   "K1a": true,
+   "K1b": true,
+   "K2": true,
+   "K3": true,
+   "passes": true
+  }
+ },
+ "retained": "R3",
+ "without_d165_issuers": {
+  "R2": {
+   "issuers_covered": 261,
+   "issuers_judged": 258,
+   "exercises_judged": 501,
+   "right_share": 0.947,
+   "control_share": 0.8753,
+   "gap": 0.0718,
+   "gap_low95": 0.052,
+   "pairs": 1556,
+   "pairs_near": 1298,
+   "history_share": 0.8342,
+   "BSX": null,
+   "K0": true,
+   "K1a": true,
+   "K1b": true,
+   "K2": false,
+   "K3": false,
+   "passes": false
+  },
+  "R3": {
+   "issuers_covered": 117,
+   "issuers_judged": 116,
+   "exercises_judged": 242,
+   "right_share": 0.9575,
+   "control_share": 0.8743,
+   "gap": 0.0832,
+   "gap_low95": 0.0552,
+   "pairs": 852,
+   "pairs_near": 838,
+   "history_share": 0.9836,
+   "BSX": null,
+   "K0": true,
+   "K1a": true,
+   "K1b": true,
+   "K2": true,
+   "K3": false,
+   "passes": false
+  }
+ },
+ "lines": [
+  {
+   "symbol": "AATC",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 4955000.0,
+   "cover": 4974847.0,
+   "judge": 4978558.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-03-06"
+  },
+  {
+   "symbol": "ACEL",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 91229000.0,
+   "cover": 86666703.0,
+   "judge": 86005125.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-01"
+  },
+  {
+   "symbol": "ACI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 475300000.0,
+   "cover": 507541604.0,
+   "judge": 531899693.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-04-26"
+  },
+  {
+   "symbol": "ACI",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 534000000.0,
+   "cover": 573952687.0,
+   "judge": 575679400.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-04-25"
+  },
+  {
+   "symbol": "ADSK",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 233300000.0,
+   "cover": 227300000.0,
+   "judge": 229800000.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2012-03-15"
+  },
+  {
+   "symbol": "AEHR",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 27774000.0,
+   "cover": 27344375.0,
+   "judge": 27495356.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-08-26"
+  },
+  {
+   "symbol": "AEIS",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 39447000.0,
+   "cover": 39099255.0,
+   "judge": 39257248.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-06"
+  },
+  {
+   "symbol": "AERT",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 43080693.0,
+   "cover": 47152626.0,
+   "judge": null,
+   "right": null,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-07-02"
+  },
+  {
+   "symbol": "AGIG",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 51472124.0,
+   "cover": 51277388.0,
+   "judge": 51277388.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-16"
+  },
+  {
+   "symbol": "AGIG",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 53879606.0,
+   "cover": 59510191.0,
+   "judge": 59510101.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-30"
+  },
+  {
+   "symbol": "AGIG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 60616220.0,
+   "cover": 62425140.0,
+   "judge": 62525140.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-04-01"
+  },
+  {
+   "symbol": "AHCO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 133034000.0,
+   "cover": 133908596.0,
+   "judge": 134289067.0,
+   "right": true,
+   "common_years": 1,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-01"
+  },
+  {
+   "symbol": "ALGT",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 18034000.0,
+   "cover": 18121668.0,
+   "judge": 18429004.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-27"
+  },
+  {
+   "symbol": "ALGT",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 18019000.0,
+   "cover": 18286324.0,
+   "judge": 18232284.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-29"
+  },
+  {
+   "symbol": "ALGT",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 3,
+   "diluted": 17852000.0,
+   "cover": 18338274.0,
+   "judge": 18254744.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-03"
+  },
+  {
+   "symbol": "ALK",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 123450000.0,
+   "cover": 124226396.0,
+   "judge": 124481793.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "ALLY",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 481933811.0,
+   "cover": 481501265.0,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-27"
+  },
+  {
+   "symbol": "ALNT",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 9275000.0,
+   "cover": 9426984.0,
+   "judge": 9481726.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-14"
+  },
+  {
+   "symbol": "ALNT",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 9370000.0,
+   "cover": 9534885.0,
+   "judge": 9607081.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-13"
+  },
+  {
+   "symbol": "ALTO",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 42251000.0,
+   "cover": 39811296.0,
+   "judge": 41902621.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-15"
+  },
+  {
+   "symbol": "AMAT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 1219000000.0,
+   "cover": 1204183467.0,
+   "judge": 1211068250.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-12-04"
+  },
+  {
+   "symbol": "AMD",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 741000000.0,
+   "cover": 714077254.0,
+   "judge": 714485630.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-21"
+  },
+  {
+   "symbol": "AMD",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 754000000.0,
+   "cover": 726115663.0,
+   "judge": 762041883.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-18"
+  },
+  {
+   "symbol": "AMKR",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 239651000.0,
+   "cover": 239373301.0,
+   "judge": 239510909.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-23"
+  },
+  {
+   "symbol": "AMKR",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 239741000.0,
+   "cover": 239572534.0,
+   "judge": 239627109.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-22"
+  },
+  {
+   "symbol": "AMPY",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 38351000.0,
+   "cover": 38710696.0,
+   "judge": 38971426.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-09"
+  },
+  {
+   "symbol": "AMSC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 13178000.0,
+   "cover": 14045836.0,
+   "judge": 14188646.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-05-31"
+  },
+  {
+   "symbol": "AMSC",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 4,
+   "diluted": 18967000.0,
+   "cover": 20978113.0,
+   "judge": 21228071.0,
+   "right": false,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-06-06"
+  },
+  {
+   "symbol": "AMTX",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 8,
+   "diluted": 30682000.0,
+   "cover": 33826392.0,
+   "judge": 34579859.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-10"
+  },
+  {
+   "symbol": "ANVI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 119950000.0,
+   "cover": 119950000.0,
+   "judge": 119950000.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-06-08"
+  },
+  {
+   "symbol": "AON",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 270300000.0,
+   "cover": 262600762.0,
+   "judge": 262070015.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-23"
+  },
+  {
+   "symbol": "AON",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 260700000.0,
+   "cover": 246180510.0,
+   "judge": 244512517.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-20"
+  },
+  {
+   "symbol": "AON",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 247000000.0,
+   "cover": 239999442.0,
+   "judge": 240521662.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-19"
+  },
+  {
+   "symbol": "AON",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 240600000.0,
+   "cover": 231582094.0,
+   "judge": 231084584.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-14"
+  },
+  {
+   "symbol": "AON",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 5,
+   "diluted": 233100000.0,
+   "cover": 225984346.0,
+   "judge": 225647250.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-19"
+  },
+  {
+   "symbol": "AOSL",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 25348000.0,
+   "cover": 25666025.0,
+   "judge": 25706052.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-08-30"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 4277375.0,
+   "cover": 4349642.0,
+   "judge": 4425478.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-06"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 4393887.0,
+   "cover": 4523407.0,
+   "judge": 4513402.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-09"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 4515229.0,
+   "cover": 4628806.0,
+   "judge": 4630097.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-17"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 4707384.0,
+   "cover": 5027276.0,
+   "judge": 5008572.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-16"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 5,
+   "diluted": 5002238.0,
+   "cover": 5063208.0,
+   "judge": 5068208.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-28"
+  },
+  {
+   "symbol": "ARTW",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 5052167.0,
+   "cover": 5082459.0,
+   "judge": 5088084.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-18"
+  },
+  {
+   "symbol": "ARW",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 111077000.0,
+   "cover": 106013578.0,
+   "judge": 104670333.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-07"
+  },
+  {
+   "symbol": "ARW",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 103699000.0,
+   "cover": 99961811.0,
+   "judge": 99635590.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-05"
+  },
+  {
+   "symbol": "ARW",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 3,
+   "diluted": 99947000.0,
+   "cover": 95643137.0,
+   "judge": 95683444.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-05"
+  },
+  {
+   "symbol": "ARW",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 4,
+   "diluted": 95686000.0,
+   "cover": 95643137.0,
+   "judge": 91636374.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-05"
+  },
+  {
+   "symbol": "ARW",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 5,
+   "diluted": 92033000.0,
+   "cover": 95643137.0,
+   "judge": 88842730.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-07"
+  },
+  {
+   "symbol": "ASH",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 61000000.0,
+   "cover": 56838804.0,
+   "judge": 56923767.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-11-22"
+  },
+  {
+   "symbol": "ASH",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 56000000.0,
+   "cover": 54147528.0,
+   "judge": 54271587.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-11-21"
+  },
+  {
+   "symbol": "ASH",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 54000000.0,
+   "cover": 51259852.0,
+   "judge": 50094986.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-11-17"
+  },
+  {
+   "symbol": "ASH",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 50000000.0,
+   "cover": 47109326.0,
+   "judge": 47182862.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-11-18"
+  },
+  {
+   "symbol": "ASH",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 46000000.0,
+   "cover": 45718113.0,
+   "judge": 45762391.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-11-20"
+  },
+  {
+   "symbol": "ASII",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 5,
+   "diluted": 147519813.0,
+   "cover": 143361963.0,
+   "judge": 143361963.0,
+   "right": true,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-05-25"
+  },
+  {
+   "symbol": "AUID",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 498747396.0,
+   "cover": 518125454.0,
+   "judge": 522731646.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-30"
+  },
+  {
+   "symbol": "AWK",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 180000000.0,
+   "cover": 178008765.0,
+   "judge": 177714495.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-25"
+  },
+  {
+   "symbol": "AWK",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 179000000.0,
+   "cover": 178214748.0,
+   "judge": 178191126.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-21"
+  },
+  {
+   "symbol": "AWK",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 179000000.0,
+   "cover": 178551923.0,
+   "judge": 178047882.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-20"
+  },
+  {
+   "symbol": "AWK",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 4,
+   "diluted": 180000000.0,
+   "cover": 180751697.0,
+   "judge": 180518810.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-19"
+  },
+  {
+   "symbol": "AWK",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 5,
+   "diluted": 181000000.0,
+   "cover": 180974719.0,
+   "judge": 181022922.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-18"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 43300000.0,
+   "cover": 42080827.0,
+   "judge": 42158288.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-10-26"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 41000000.0,
+   "cover": 40182832.0,
+   "judge": 39892387.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-10-25"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 39800000.0,
+   "cover": 39643111.0,
+   "judge": 39619706.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-10-29"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 4,
+   "diluted": 39600000.0,
+   "cover": 37421813.0,
+   "judge": 36026752.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-10-23"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 5,
+   "diluted": 36600000.0,
+   "cover": 34924594.0,
+   "judge": 35018213.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-10-27"
+  },
+  {
+   "symbol": "AYI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 6,
+   "diluted": 34645000.0,
+   "cover": 32158387.0,
+   "judge": 32051483.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-10-26"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 25498000.0,
+   "cover": 23827496.0,
+   "judge": 23592711.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-10-28"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 24093000.0,
+   "cover": 23175554.0,
+   "judge": 22759106.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-10-26"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 22799000.0,
+   "cover": 20967962.0,
+   "judge": 20634396.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-10-25"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 20733000.0,
+   "cover": 18981426.0,
+   "judge": 18765671.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-10-24"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 5,
+   "diluted": 19103000.0,
+   "cover": 17683418.0,
+   "judge": 17291904.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-10-24"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 17803000.0,
+   "cover": 16904289.0,
+   "judge": 16782160.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-10-28"
+  },
+  {
+   "symbol": "AZO",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 7,
+   "diluted": 17245000.0,
+   "cover": 16632663.0,
+   "judge": 16567821.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-10-27"
+  },
+  {
+   "symbol": "BBY",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 350700000.0,
+   "cover": 323347681.0,
+   "judge": 322752742.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-03-23"
+  },
+  {
+   "symbol": "BCHT",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 76534957.0,
+   "cover": 77747750.0,
+   "judge": 77747750.0,
+   "right": true,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-05-14"
+  },
+  {
+   "symbol": "BCHT",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 4,
+   "diluted": 77818780.0,
+   "cover": 83715582.0,
+   "judge": 83791451.0,
+   "right": true,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-04-05"
+  },
+  {
+   "symbol": "BDCO",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 10441464.0,
+   "cover": 10449444.0,
+   "judge": 10449444.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-31"
+  },
+  {
+   "symbol": "BDCO",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 10935787.0,
+   "cover": 10975514.0,
+   "judge": 10975514.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-04-01"
+  },
+  {
+   "symbol": "BDCO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 12693514.0,
+   "cover": 12693514.0,
+   "judge": 14799041.0,
+   "right": false,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-04-01"
+  },
+  {
+   "symbol": "BDCO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 14079327.0,
+   "cover": 14921968.0,
+   "judge": 14921968.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-04-03"
+  },
+  {
+   "symbol": "BDL",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 1859629.0,
+   "cover": 1858647.0,
+   "judge": 1858647.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-12-27"
+  },
+  {
+   "symbol": "BDL",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 1858825.0,
+   "cover": 1858647.0,
+   "judge": 1858647.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-12-24"
+  },
+  {
+   "symbol": "BDL",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 1858647.0,
+   "cover": 1858647.0,
+   "judge": 1858647.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-12-24"
+  },
+  {
+   "symbol": "BDL",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 4,
+   "diluted": 1858647.0,
+   "cover": 1858647.0,
+   "judge": 1858647.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-12-23"
+  },
+  {
+   "symbol": "BDN",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 172273240.0,
+   "cover": 171383912.0,
+   "judge": 171383912.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-24"
+  },
+  {
+   "symbol": "BDN",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 172325646.0,
+   "cover": 171727703.0,
+   "judge": 171914939.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-21"
+  },
+  {
+   "symbol": "BDN",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 171959210.0,
+   "cover": 172240888.0,
+   "judge": 172270907.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "BDN",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 172526996.0,
+   "cover": 173070657.0,
+   "judge": 172950504.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "BIIB",
+   "kind": "stopped",
+   "year": 2010,
+   "lag": 1,
+   "diluted": 254867000.0,
+   "cover": 240911883.0,
+   "judge": 241632189.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2011-02-04"
+  },
+  {
+   "symbol": "BJRI",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 21162000.0,
+   "cover": 23188219.0,
+   "judge": 23237585.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-01"
+  },
+  {
+   "symbol": "BKU",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 91730864.0,
+   "cover": 92862055.0,
+   "judge": 93242811.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "BNET",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 41962302.0,
+   "cover": 43416011.0,
+   "judge": 43625575.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-09-27"
+  },
+  {
+   "symbol": "BNL",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 196315000.0,
+   "cover": 187707247.0,
+   "judge": 188430015.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "BOOM",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 17610711.0,
+   "cover": 19346275.0,
+   "judge": 19497194.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-01"
+  },
+  {
+   "symbol": "BOOM",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 19369165.0,
+   "cover": 19625378.0,
+   "judge": 19716554.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-27"
+  },
+  {
+   "symbol": "BOOM",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 19518382.0,
+   "cover": 19786188.0,
+   "judge": 19982074.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-23"
+  },
+  {
+   "symbol": "BOOM",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 19667673.0,
+   "cover": 20241851.0,
+   "judge": 20490722.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-24"
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 1416700000.0,
+   "cover": 1417165707.0,
+   "judge": 1420910855.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-23"
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 1433800000.0,
+   "cover": 1426724712.0,
+   "judge": 1429571199.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-23"
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 1439700000.0,
+   "cover": 1434780104.0,
+   "judge": 1437698101.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 1463500000.0,
+   "cover": 1467095627.0,
+   "judge": 1470179843.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-20"
+  },
+  {
+   "symbol": "BSX",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 1485900000.0,
+   "cover": 1475778104.0,
+   "judge": 1479446345.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-18"
+  },
+  {
+   "symbol": "BWA",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 239500000.0,
+   "cover": 239971469.0,
+   "judge": 239574862.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-15"
+  },
+  {
+   "symbol": "BWEN",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 14715000.0,
+   "cover": 14844554.0,
+   "judge": 14926857.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-26"
+  },
+  {
+   "symbol": "BWEN",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 14677000.0,
+   "cover": 15012789.0,
+   "judge": 15090652.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-02-26"
+  },
+  {
+   "symbol": "BWEN",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 15081000.0,
+   "cover": 15175767.0,
+   "judge": 14981751.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-23"
+  },
+  {
+   "symbol": "CAPC",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 700742501.0,
+   "cover": 721989957.0,
+   "judge": 721989957.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-03-23"
+  },
+  {
+   "symbol": "CAPC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 48342030.0,
+   "cover": 48132664.0,
+   "judge": 47132664.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-28"
+  },
+  {
+   "symbol": "CAPC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 47188450.0,
+   "cover": 47046364.0,
+   "judge": 47046364.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-28"
+  },
+  {
+   "symbol": "CASH",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 31751522.0,
+   "cover": 30548503.0,
+   "judge": 29849903.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-11-23"
+  },
+  {
+   "symbol": "CASH",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 29232247.0,
+   "cover": 28466833.0,
+   "judge": 27561385.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-11-22"
+  },
+  {
+   "symbol": "CASH",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 26925606.0,
+   "cover": 25989063.0,
+   "judge": 25490775.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-11-21"
+  },
+  {
+   "symbol": "CASH",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 25201750.0,
+   "cover": 24119508.0,
+   "judge": 23845526.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-11-26"
+  },
+  {
+   "symbol": "CASY",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 1,
+   "diluted": 37343012.0,
+   "cover": 37180985.0,
+   "judge": 37181263.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 14,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-06-23"
+  },
+  {
+   "symbol": "CBT",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 64200000.0,
+   "cover": 63472522.0,
+   "judge": 63775878.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2012-11-29"
+  },
+  {
+   "symbol": "CCB",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 12196120.0,
+   "cover": 11928413.0,
+   "judge": 11925913.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-12"
+  },
+  {
+   "symbol": "CCB",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 12209371.0,
+   "cover": 11981171.0,
+   "judge": 11991730.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-12"
+  },
+  {
+   "symbol": "CCI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 434000000.0,
+   "cover": 432214568.0,
+   "judge": 433031679.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-22"
+  },
+  {
+   "symbol": "CENX",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 88800000.0,
+   "cover": 89185661.0,
+   "judge": 89460965.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "CENX",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 89500000.0,
+   "cover": 90055797.0,
+   "judge": 90087714.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-03-04"
+  },
+  {
+   "symbol": "CEPL",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 18753000.0,
+   "cover": 18546649.0,
+   "judge": null,
+   "right": null,
+   "common_years": 8,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-09-27"
+  },
+  {
+   "symbol": "CHRD",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 93411000.0,
+   "cover": 101216201.0,
+   "judge": 101174985.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-27"
+  },
+  {
+   "symbol": "CHRD",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 100365000.0,
+   "cover": 102451226.0,
+   "judge": 139199814.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-26"
+  },
+  {
+   "symbol": "CIMG",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 30004340.0,
+   "cover": 30404962.0,
+   "judge": 30464951.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-01-13"
+  },
+  {
+   "symbol": "CIMG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 13867643.0,
+   "cover": 14904064.0,
+   "judge": 14936803.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-12-28"
+  },
+  {
+   "symbol": "CIRX",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 4945417.0,
+   "cover": 4945417.0,
+   "judge": 4945417.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-04-18"
+  },
+  {
+   "symbol": "CLVT",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 640774100.0,
+   "cover": 683151263.0,
+   "judge": 672549836.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-10"
+  },
+  {
+   "symbol": "CMMB",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 207468650.0,
+   "cover": 228090300.0,
+   "judge": 11404515.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-30"
+  },
+  {
+   "symbol": "CNS",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 48297000.0,
+   "cover": 47756099.0,
+   "judge": 47767225.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "CNX",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 214628965.0,
+   "cover": 198335252.0,
+   "judge": 195467633.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-07"
+  },
+  {
+   "symbol": "CNX",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 190727122.0,
+   "cover": 186642962.0,
+   "judge": 187058569.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-10"
+  },
+  {
+   "symbol": "COLB",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 39263000.0,
+   "cover": 39707319.0,
+   "judge": 51027081.0,
+   "right": false,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-01"
+  },
+  {
+   "symbol": "COLB",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 72390000.0,
+   "cover": 73267025.0,
+   "judge": 73555751.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "COLD",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 275773000.0,
+   "cover": 283784221.0,
+   "judge": 284040294.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-29"
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 68493000.0,
+   "cover": 67403493.0,
+   "judge": 66119051.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 66415000.0,
+   "cover": 64513156.0,
+   "judge": 62868818.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-24"
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 62970000.0,
+   "cover": 62177091.0,
+   "judge": 62040163.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 61424000.0,
+   "cover": 59795682.0,
+   "judge": 59124030.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-26"
+  },
+  {
+   "symbol": "COLM",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 58502000.0,
+   "cover": 55342827.0,
+   "judge": 54743898.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "CPIX",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 19787537.0,
+   "cover": 18717786.0,
+   "judge": 18445689.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-12"
+  },
+  {
+   "symbol": "CPSH",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 13703005.0,
+   "cover": 13144494.0,
+   "judge": 13165019.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-03-24"
+  },
+  {
+   "symbol": "CPSH",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 14628811.0,
+   "cover": 14519215.0,
+   "judge": 14519215.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-14"
+  },
+  {
+   "symbol": "CRI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 43407721.0,
+   "cover": 44053137.0,
+   "judge": 43956877.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "CRL",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 48489322.0,
+   "cover": 47659400.0,
+   "judge": 48367013.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-25"
+  },
+  {
+   "symbol": "CSBB",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 2742242.0,
+   "cover": 2742242.0,
+   "judge": 2742242.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-16"
+  },
+  {
+   "symbol": "CSGP",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 397752000.0,
+   "cover": 406772431.0,
+   "judge": 408539209.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-22"
+  },
+  {
+   "symbol": "CSL",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 53200000.0,
+   "cover": 52079912.0,
+   "judge": 51698461.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-17"
+  },
+  {
+   "symbol": "CSL",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 52500000.0,
+   "cover": 51148443.0,
+   "judge": 50967646.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-16"
+  },
+  {
+   "symbol": "CSX",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 1089000000.0,
+   "cover": 1052267692.0,
+   "judge": 1039158062.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2012-02-21"
+  },
+  {
+   "symbol": "CSX",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 2,
+   "diluted": 1040000000.0,
+   "cover": 1020796630.0,
+   "judge": 1021960630.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-02-19"
+  },
+  {
+   "symbol": "CSX",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 3,
+   "diluted": 1019000000.0,
+   "cover": 1007591673.0,
+   "judge": 1004362589.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-12"
+  },
+  {
+   "symbol": "CSX",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 4,
+   "diluted": 1002000000.0,
+   "cover": 990564824.0,
+   "judge": 987981408.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-11"
+  },
+  {
+   "symbol": "CSX",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 5,
+   "diluted": 984000000.0,
+   "cover": 963150011.0,
+   "judge": 955867082.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-02-10"
+  },
+  {
+   "symbol": "CVCO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 9293134.0,
+   "cover": 9177036.0,
+   "judge": 9187030.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-05-28"
+  },
+  {
+   "symbol": "CVCO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 9264153.0,
+   "cover": 8887465.0,
+   "judge": 8894547.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-05-31"
+  },
+  {
+   "symbol": "CVCO",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 8924452.0,
+   "cover": 8666324.0,
+   "judge": 8677178.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-05-19"
+  },
+  {
+   "symbol": "CWBC",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 17179796.0,
+   "cover": 19050712.0,
+   "judge": 19061344.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-17"
+  },
+  {
+   "symbol": "CXT",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 58800000.0,
+   "cover": 58232596.0,
+   "judge": 58303042.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-23"
+  },
+  {
+   "symbol": "CXT",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 59300000.0,
+   "cover": 59147396.0,
+   "judge": 59507033.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-28"
+  },
+  {
+   "symbol": "DD",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 544200000.0,
+   "cover": 512907484.0,
+   "judge": 508526549.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-11"
+  },
+  {
+   "symbol": "DD",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 499400000.0,
+   "cover": 458338052.0,
+   "judge": 459016772.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-15"
+  },
+  {
+   "symbol": "DIOD",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 49500000.0,
+   "cover": 48296613.0,
+   "judge": 48325322.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-03-11"
+  },
+  {
+   "symbol": "DJCO",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 1380746.0,
+   "cover": 1380746.0,
+   "judge": 1380746.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-01-28"
+  },
+  {
+   "symbol": "DJCO",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 1380746.0,
+   "cover": 1380746.0,
+   "judge": 1380746.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-12-14"
+  },
+  {
+   "symbol": "DJCO",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 1380746.0,
+   "cover": 1380746.0,
+   "judge": 1380746.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-12-14"
+  },
+  {
+   "symbol": "DJCO",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 4,
+   "diluted": 1380746.0,
+   "cover": 1380746.0,
+   "judge": 1380746.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-12-13"
+  },
+  {
+   "symbol": "DLHC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 9839000.0,
+   "cover": 9632396.0,
+   "judge": 9631043.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-12-10"
+  },
+  {
+   "symbol": "DLTR",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 237700000.0,
+   "cover": 237335999.0,
+   "judge": 237775572.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-16"
+  },
+  {
+   "symbol": "DRIO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 23635038.0,
+   "cover": 25871889.0,
+   "judge": 26361307.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-09"
+  },
+  {
+   "symbol": "DTI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 26851000.0,
+   "cover": 26851000.0,
+   "judge": 26851000.0,
+   "right": true,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-21"
+  },
+  {
+   "symbol": "DXPE",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 15214000.0,
+   "cover": 14137792.0,
+   "judge": 14180792.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-11"
+  },
+  {
+   "symbol": "DXPE",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 18393000.0,
+   "cover": 17581662.0,
+   "judge": 17592190.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-08"
+  },
+  {
+   "symbol": "ECVT",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 135548694.0,
+   "cover": 136790094.0,
+   "judge": 136591952.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "ED",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 301900000.0,
+   "cover": 305059148.0,
+   "judge": 305379901.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-16"
+  },
+  {
+   "symbol": "ED",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 308800000.0,
+   "cover": 310397070.0,
+   "judge": 310730465.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-15"
+  },
+  {
+   "symbol": "ED",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 312900000.0,
+   "cover": 321077152.0,
+   "judge": 327053801.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-21"
+  },
+  {
+   "symbol": "EEFT",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 53529576.0,
+   "cover": 51158186.0,
+   "judge": 50550498.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-23"
+  },
+  {
+   "symbol": "EEFT",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 53463308.0,
+   "cover": 49826180.0,
+   "judge": 49626760.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-22"
+  },
+  {
+   "symbol": "EEFT",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 48082766.0,
+   "cover": 43742542.0,
+   "judge": 43244856.0,
+   "right": false,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-25"
+  },
+  {
+   "symbol": "EGBN",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 34181000.0,
+   "cover": 34119169.0,
+   "judge": 34109521.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-01"
+  },
+  {
+   "symbol": "EHTH",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 19846000.0,
+   "cover": 18875297.0,
+   "judge": 19023927.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-12"
+  },
+  {
+   "symbol": "ELRE",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 991770362.0,
+   "cover": 991770362.0,
+   "judge": 991770362.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-07-13"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 273114000.0,
+   "cover": 273119572.0,
+   "judge": 546505826.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-24"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 548539000.0,
+   "cover": 548445003.0,
+   "judge": 548934496.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-18"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 545697000.0,
+   "cover": 549883390.0,
+   "judge": 550276521.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-02-25"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 4,
+   "diluted": 553384000.0,
+   "cover": 576832077.0,
+   "judge": 577268460.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-27"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 5,
+   "diluted": 578693000.0,
+   "cover": 578636343.0,
+   "judge": 578861268.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-27"
+  },
+  {
+   "symbol": "EOG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 6,
+   "diluted": 580441000.0,
+   "cover": 580053225.0,
+   "judge": 580324615.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-26"
+  },
+  {
+   "symbol": "EPAC",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 74940000.0,
+   "cover": 72880380.0,
+   "judge": 72941967.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2012-10-26"
+  },
+  {
+   "symbol": "ESI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 286100000.0,
+   "cover": 288028893.0,
+   "judge": 288125974.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-28"
+  },
+  {
+   "symbol": "ESI",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 260100000.0,
+   "cover": 252440957.0,
+   "judge": 248752742.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "ESI",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 4,
+   "diluted": 249900000.0,
+   "cover": 247100847.0,
+   "judge": 247456533.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-25"
+  },
+  {
+   "symbol": "EVI",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 7033732.0,
+   "cover": 7033732.0,
+   "judge": 7033732.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-09-23"
+  },
+  {
+   "symbol": "EVI",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 7033732.0,
+   "cover": 7033732.0,
+   "judge": 9980541.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-09-20"
+  },
+  {
+   "symbol": "EWBC",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 144512000.0,
+   "cover": 143917846.0,
+   "judge": 144100097.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-26"
+  },
+  {
+   "symbol": "EWBC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 145172000.0,
+   "cover": 144167656.0,
+   "judge": 144484091.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-27"
+  },
+  {
+   "symbol": "EWBC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 145913000.0,
+   "cover": 144544022.0,
+   "judge": 144898007.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-27"
+  },
+  {
+   "symbol": "EWBC",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 4,
+   "diluted": 146169000.0,
+   "cover": 145146595.0,
+   "judge": 145545510.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-27"
+  },
+  {
+   "symbol": "FCAP",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 2755588.0,
+   "cover": 2760002.0,
+   "judge": 2760002.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-27"
+  },
+  {
+   "symbol": "FCBC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 19483054.0,
+   "cover": 18545619.0,
+   "judge": 18960573.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-03"
+  },
+  {
+   "symbol": "FCBC",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 18727464.0,
+   "cover": 17820090.0,
+   "judge": 17514176.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-03-04"
+  },
+  {
+   "symbol": "FCBC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 17365524.0,
+   "cover": 16994616.0,
+   "judge": 17009876.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-03"
+  },
+  {
+   "symbol": "FCN",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 40316000.0,
+   "cover": 40838350.0,
+   "judge": 40306832.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-02-28"
+  },
+  {
+   "symbol": "FCN",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 39188000.0,
+   "cover": 40636252.0,
+   "judge": 40852724.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-24"
+  },
+  {
+   "symbol": "FCN",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 3,
+   "diluted": 40729000.0,
+   "cover": 41372454.0,
+   "judge": 41598020.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-24"
+  },
+  {
+   "symbol": "FGCO",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 31626189.0,
+   "cover": 34862900.0,
+   "judge": 34862900.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-01-25"
+  },
+  {
+   "symbol": "FHN",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 327445000.0,
+   "cover": 318234732.0,
+   "judge": 315361125.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "FHN",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 315657000.0,
+   "cover": 311602613.0,
+   "judge": 311862565.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "FHN",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 5,
+   "diluted": 551241000.0,
+   "cover": 533633668.0,
+   "judge": 534875783.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-01"
+  },
+  {
+   "symbol": "FLR",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 140511000.0,
+   "cover": 140759346.0,
+   "judge": 141339543.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "FLR",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 141275000.0,
+   "cover": 141434771.0,
+   "judge": 142008804.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-22"
+  },
+  {
+   "symbol": "FMFG",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 3133001.0,
+   "cover": 3175347.0,
+   "judge": 3175347.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-03-13"
+  },
+  {
+   "symbol": "FOXF",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 39155000.0,
+   "cover": 38602699.0,
+   "judge": 38602757.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-03"
+  },
+  {
+   "symbol": "FUBO",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 276282572.0,
+   "cover": 299502862.0,
+   "judge": 299879680.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-03-05"
+  },
+  {
+   "symbol": "FXA",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 2409016.0,
+   "cover": 2400000.0,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-01-12"
+  },
+  {
+   "symbol": "FXA",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 1684110.0,
+   "cover": 1650000.0,
+   "judge": 1500000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-01-11"
+  },
+  {
+   "symbol": "FXB",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 1146849.0,
+   "cover": 1250000.0,
+   "judge": 1300000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "FXB",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 5,
+   "diluted": 1077459.0,
+   "cover": 1050000.0,
+   "judge": 1250000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "FXB",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 7,
+   "diluted": 889041.0,
+   "cover": 950000.0,
+   "judge": 900000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-24"
+  },
+  {
+   "symbol": "FXC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 2791393.0,
+   "cover": 2600000.0,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-01-12"
+  },
+  {
+   "symbol": "FXC",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 2162329.0,
+   "cover": 2250000.0,
+   "judge": 1750000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-01-11"
+  },
+  {
+   "symbol": "FXC",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 1691096.0,
+   "cover": 1600000.0,
+   "judge": 1650000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "FXE",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 2495342.0,
+   "cover": 2350000.0,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-01-11"
+  },
+  {
+   "symbol": "FXE",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 7,
+   "diluted": 2884521.0,
+   "cover": 2950000.0,
+   "judge": 2650000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-24"
+  },
+  {
+   "symbol": "FXF",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 1698497.0,
+   "cover": 1550000.0,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-01-12"
+  },
+  {
+   "symbol": "FXF",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 1578356.0,
+   "cover": 1550000.0,
+   "judge": null,
+   "right": null,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-01-11"
+  },
+  {
+   "symbol": "FXF",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 1589315.0,
+   "cover": 1500000.0,
+   "judge": 1450000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "FXF",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 7,
+   "diluted": 2473836.0,
+   "cover": 2250000.0,
+   "judge": 2050000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-24"
+  },
+  {
+   "symbol": "FXY",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 2492055.0,
+   "cover": 2300000.0,
+   "judge": 2650000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "FXY",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 5,
+   "diluted": 2727049.0,
+   "cover": 2650000.0,
+   "judge": 2200000.0,
+   "right": false,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "FXY",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 6,
+   "diluted": 2241096.0,
+   "cover": 2300000.0,
+   "judge": 2300000.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-25"
+  },
+  {
+   "symbol": "GABC",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 12637743.0,
+   "cover": 12636656.0,
+   "judge": 12665826.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-18"
+  },
+  {
+   "symbol": "GABC",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 12807678.0,
+   "cover": 13173793.0,
+   "judge": 13210395.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-13"
+  },
+  {
+   "symbol": "GCGJ",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 3870600.0,
+   "cover": 3870600.0,
+   "judge": 3870600.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-11"
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 14216000.0,
+   "cover": 14955569.0,
+   "judge": 14955924.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-03-31"
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 14509000.0,
+   "cover": 13657096.0,
+   "judge": 13728784.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-23"
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 12707000.0,
+   "cover": 12599115.0,
+   "judge": 12563156.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-03-22"
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 11243000.0,
+   "cover": 11476381.0,
+   "judge": 11626195.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-27"
+  },
+  {
+   "symbol": "GCO",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 5,
+   "diluted": 10836000.0,
+   "cover": 11038311.0,
+   "judge": 10778805.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-26"
+  },
+  {
+   "symbol": "GEHC",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 459000000.0,
+   "cover": 457298310.0,
+   "judge": 457884998.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-13"
+  },
+  {
+   "symbol": "GEN",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 618000000.0,
+   "cover": 608240301.0,
+   "judge": 612800923.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-05-19"
+  },
+  {
+   "symbol": "GGG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 172008000.0,
+   "cover": 168767073.0,
+   "judge": 169435068.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-16"
+  },
+  {
+   "symbol": "GGG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 174526000.0,
+   "cover": 170351046.0,
+   "judge": 169226847.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-22"
+  },
+  {
+   "symbol": "GGG",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 172893000.0,
+   "cover": 167776564.0,
+   "judge": 168340317.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-21"
+  },
+  {
+   "symbol": "GHST",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 125042819.0,
+   "cover": 130201179.0,
+   "judge": 130201179.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-10-13"
+  },
+  {
+   "symbol": "GLTK",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 2,
+   "diluted": 139933391.0,
+   "cover": 139933391.0,
+   "judge": 149933391.0,
+   "right": true,
+   "common_years": 0,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-03-27"
+  },
+  {
+   "symbol": "GLXZ",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 38310591.0,
+   "cover": 38485591.0,
+   "judge": 38485591.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-31"
+  },
+  {
+   "symbol": "GM",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 1676000000.0,
+   "cover": 1589788282.0,
+   "judge": 1603718400.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-06"
+  },
+  {
+   "symbol": "GMED",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 100971000.0,
+   "cover": 99796911.0,
+   "judge": 100360661.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-17"
+  },
+  {
+   "symbol": "GMED",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 103623000.0,
+   "cover": 101558115.0,
+   "judge": 101750825.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-17"
+  },
+  {
+   "symbol": "GMED",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 102643000.0,
+   "cover": 100302483.0,
+   "judge": 100333893.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-21"
+  },
+  {
+   "symbol": "GMED",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 137863000.0,
+   "cover": 137541648.0,
+   "judge": 135379373.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-20"
+  },
+  {
+   "symbol": "GMER",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 122518951.0,
+   "cover": 129119274.0,
+   "judge": 129117273.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-03-31"
+  },
+  {
+   "symbol": "GNRC",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 69667529.0,
+   "cover": 68779944.0,
+   "judge": 68831374.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-03"
+  },
+  {
+   "symbol": "GNRC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 70171044.0,
+   "cover": 69093775.0,
+   "judge": 69151180.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-27"
+  },
+  {
+   "symbol": "GOLF",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 75759605.0,
+   "cover": 74383716.0,
+   "judge": 74277181.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "GOLF",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 75060610.0,
+   "cover": 74294813.0,
+   "judge": 74063851.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-25"
+  },
+  {
+   "symbol": "GOLF",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 75265074.0,
+   "cover": 72379964.0,
+   "judge": 72224555.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-01"
+  },
+  {
+   "symbol": "GRBK",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 47987000.0,
+   "cover": 46032886.0,
+   "judge": 45508376.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-27"
+  },
+  {
+   "symbol": "GWTI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 273028802.0,
+   "cover": 282747010.0,
+   "judge": 286703915.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-04-16"
+  },
+  {
+   "symbol": "GXXM",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 5903508139.0,
+   "cover": 5903508139.0,
+   "judge": 6028808139.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-05-14"
+  },
+  {
+   "symbol": "HAL",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 922000000.0,
+   "cover": 922983220.0,
+   "judge": 923006357.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2012-02-16"
+  },
+  {
+   "symbol": "HAPN",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 374872118.0,
+   "cover": 381429127.0,
+   "judge": 381621026.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-02-22"
+  },
+  {
+   "symbol": "HFUS",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 3018000.0,
+   "cover": 3018000.0,
+   "judge": 3018000.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-11-07"
+  },
+  {
+   "symbol": "HL",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 542176000.0,
+   "cover": 538352111.0,
+   "judge": 539049637.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-23"
+  },
+  {
+   "symbol": "HL",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 557344000.0,
+   "cover": 607822079.0,
+   "judge": 612636803.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-17"
+  },
+  {
+   "symbol": "HL",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 605668000.0,
+   "cover": 625117775.0,
+   "judge": 626290204000.0,
+   "right": false,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-15"
+  },
+  {
+   "symbol": "HL",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 622535000.0,
+   "cover": 631831137.0,
+   "judge": 632563246.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-13"
+  },
+  {
+   "symbol": "HQI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 13605667.0,
+   "cover": 13757935.0,
+   "judge": 13786555.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-15"
+  },
+  {
+   "symbol": "HQI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 13721000.0,
+   "cover": 13900000.0,
+   "judge": 13900000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-21"
+  },
+  {
+   "symbol": "HQI",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 13801000.0,
+   "cover": 14000000.0,
+   "judge": 14000000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-03-21"
+  },
+  {
+   "symbol": "HQI",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 13920000.0,
+   "cover": 14000000.0,
+   "judge": 14000000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-03-27"
+  },
+  {
+   "symbol": "HRI",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 456000000.0,
+   "cover": 423919780.0,
+   "judge": 424418102.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-29"
+  },
+  {
+   "symbol": "HWBK",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 5831630.0,
+   "cover": 5798009.0,
+   "judge": 5789341.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-16"
+  },
+  {
+   "symbol": "HWBK",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 6032013.0,
+   "cover": 6034843.0,
+   "judge": 6034843.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-14"
+  },
+  {
+   "symbol": "HWBK",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 6276236.0,
+   "cover": 6255614.0,
+   "judge": 6241302.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-16"
+  },
+  {
+   "symbol": "HWBK",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 7000480.0,
+   "cover": 6981769.0,
+   "judge": 6946656.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-17"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 53271000.0,
+   "cover": 53384259.0,
+   "judge": 53461825.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-27"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 55120000.0,
+   "cover": 53544761.0,
+   "judge": 53592446.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-26"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 55486000.0,
+   "cover": 60003964.507,
+   "judge": 60367972.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-19"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 60798000.0,
+   "cover": 61475403.0,
+   "judge": 62749727.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-14"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 5,
+   "diluted": 62439000.0,
+   "cover": 62794490.0,
+   "judge": 62871727.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "HZN",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 6,
+   "diluted": 63325000.0,
+   "cover": 64738725.0,
+   "judge": 64833223.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-15"
+  },
+  {
+   "symbol": "ICUI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 23868000.0,
+   "cover": 23998252.0,
+   "judge": 24064364.0,
+   "right": true,
+   "common_years": 14,
+   "common_near": 14,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-27"
+  },
+  {
+   "symbol": "IDR",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 123658174.0,
+   "cover": 123812144.0,
+   "judge": 125293625.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-23"
+  },
+  {
+   "symbol": "IHT",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 9158361.0,
+   "cover": 8856054.0,
+   "judge": 9120730.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-05-17"
+  },
+  {
+   "symbol": "IIIN",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 19383000.0,
+   "cover": 19305612.0,
+   "judge": 19313967.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-10-29"
+  },
+  {
+   "symbol": "IIIN",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 19534000.0,
+   "cover": 19407980.0,
+   "judge": 19413622.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-10-28"
+  },
+  {
+   "symbol": "INCY",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 167947000.0,
+   "cover": 171765591.0,
+   "judge": 179042841.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-17"
+  },
+  {
+   "symbol": "INDB",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 25959948.0,
+   "cover": 26294556.0,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-25"
+  },
+  {
+   "symbol": "INDB",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 26455918.0,
+   "cover": 27042036.0,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-28"
+  },
+  {
+   "symbol": "INDB",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 27372104.0,
+   "cover": 27505766.0,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-27"
+  },
+  {
+   "symbol": "INDB",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 4,
+   "diluted": 27653808.0,
+   "cover": 28121819.0,
+   "judge": null,
+   "right": null,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "IRMD",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 12635971.0,
+   "cover": 12593245.0,
+   "judge": 12594797.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-02"
+  },
+  {
+   "symbol": "ISBA",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 7965961.0,
+   "cover": 7534136.0,
+   "judge": 7544284.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-15"
+  },
+  {
+   "symbol": "ISBA",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 7647612.0,
+   "cover": 7561414.0,
+   "judge": 7503549.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-03-07"
+  },
+  {
+   "symbol": "ISBA",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 7575492.0,
+   "cover": 7502990.0,
+   "judge": 7474799.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-07"
+  },
+  {
+   "symbol": "ISBA",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 7482374.0,
+   "cover": 7414594.0,
+   "judge": 7382358.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-12"
+  },
+  {
+   "symbol": "ITP",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 22034905.0,
+   "cover": 22054816.0,
+   "judge": 28454816.0,
+   "right": false,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-23"
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 87300000.0,
+   "cover": 86500000.0,
+   "judge": 86100000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-19"
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 86500000.0,
+   "cover": 85300000.0,
+   "judge": 83500000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-16"
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 83700000.0,
+   "cover": 82700000.0,
+   "judge": 82400000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-15"
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 82700000.0,
+   "cover": 82100000.0,
+   "judge": 82300000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-12"
+  },
+  {
+   "symbol": "ITT",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 82300000.0,
+   "cover": 81400000.0,
+   "judge": 78700000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-10"
+  },
+  {
+   "symbol": "JBI",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 144799100.0,
+   "cover": 140310733.0,
+   "judge": 139961636.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-26"
+  },
+  {
+   "symbol": "JBTM",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 32100000.0,
+   "cover": 31770216.0,
+   "judge": 31784331.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-24"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 3623413.0,
+   "cover": 3481162.0,
+   "judge": 3481162.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-11-12"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 3486537.0,
+   "cover": 3492842.0,
+   "judge": 3492842.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-11-29"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 3493807.0,
+   "cover": 3495342.0,
+   "judge": 3498899.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-11-29"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 3498236.0,
+   "cover": 3498899.0,
+   "judge": 3504802.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-11-28"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 3503221.0,
+   "cover": 3504802.0,
+   "judge": 3518119.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-11-20"
+  },
+  {
+   "symbol": "JCTC",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 6,
+   "diluted": 3512975.0,
+   "cover": 3518119.0,
+   "judge": 3520113.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-12-01"
+  },
+  {
+   "symbol": "JEF",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 223650000.0,
+   "cover": 206094699.0,
+   "judge": 206255979.0,
+   "right": true,
+   "common_years": 15,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-01-28"
+  },
+  {
+   "symbol": "JELD",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 84989963.0,
+   "cover": 84849974.0,
+   "judge": 85298995.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-20"
+  },
+  {
+   "symbol": "JOE",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 58721338.0,
+   "cover": 58335541.0,
+   "judge": 58372040.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-22"
+  },
+  {
+   "symbol": "KBLB",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 791393428.0,
+   "cover": 816847910.0,
+   "judge": 816883910.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-23"
+  },
+  {
+   "symbol": "KBLB",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 816874442.0,
+   "cover": 835733840.0,
+   "judge": 835733840.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-29"
+  },
+  {
+   "symbol": "KDP",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 1419100000.0,
+   "cover": 1406986313.0,
+   "judge": 1407151408.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "KEYS",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 172000000.0,
+   "cover": 171445423.0,
+   "judge": 171543474.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-12-19"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 15520000.0,
+   "cover": 14820813.0,
+   "judge": 14750919.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-31"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 14233000.0,
+   "cover": 13436243.0,
+   "judge": 13436243.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-28"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 3,
+   "diluted": 13553000.0,
+   "cover": 13453393.0,
+   "judge": 13390680.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-04-16"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 4,
+   "diluted": 13386000.0,
+   "cover": 12541365.0,
+   "judge": 12391365.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-30"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 5,
+   "diluted": 12495000.0,
+   "cover": 12388865.0,
+   "judge": 12388865.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-30"
+  },
+  {
+   "symbol": "KLNG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 6,
+   "diluted": 12454000.0,
+   "cover": 12035261.0,
+   "judge": 12035261000.0,
+   "right": false,
+   "common_years": 5,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-29"
+  },
+  {
+   "symbol": "KMI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 2230000000.0,
+   "cover": 2206066684.0,
+   "judge": 2206071454.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-09"
+  },
+  {
+   "symbol": "KMI",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 2216000000.0,
+   "cover": 2263656419.0,
+   "judge": 2263742572.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-08"
+  },
+  {
+   "symbol": "KMI",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 2264000000.0,
+   "cover": 2265063459.0,
+   "judge": 2261487090.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-12"
+  },
+  {
+   "symbol": "KMX",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 227584000.0,
+   "cover": 220805697.0,
+   "judge": 219233886.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-04-25"
+  },
+  {
+   "symbol": "KMX",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 218691000.0,
+   "cover": 207930356.0,
+   "judge": 208041760.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-04-24"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 20463000.0,
+   "cover": 20495011.0,
+   "judge": 20534417.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-03-02"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 20541000.0,
+   "cover": 20556830.0,
+   "judge": 20622272.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-29"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 21055000.0,
+   "cover": 20664898.0,
+   "judge": 20806367.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-24"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 4,
+   "diluted": 22000000.0,
+   "cover": 20778448.0,
+   "judge": 21116559.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-27"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 5,
+   "diluted": 21326000.0,
+   "cover": 20548744.0,
+   "judge": 20647947.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-01"
+  },
+  {
+   "symbol": "KOP",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 6,
+   "diluted": 21068000.0,
+   "cover": 20805162.0,
+   "judge": 20981686.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-27"
+  },
+  {
+   "symbol": "KRC",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 100482365.0,
+   "cover": 100964220.0,
+   "judge": 100973534.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-15"
+  },
+  {
+   "symbol": "KRSA",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 39144000.0,
+   "cover": 43410185.0,
+   "judge": 43448360.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-24"
+  },
+  {
+   "symbol": "KYMR",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 58365499.0,
+   "cover": 61111678.0,
+   "judge": 61358262.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "L",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 337500000.0,
+   "cover": 328825271.0,
+   "judge": 319322226.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-15"
+  },
+  {
+   "symbol": "LE",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 32110000.0,
+   "cover": 32131970.0,
+   "judge": 32211985.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-29"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 56884000.0,
+   "cover": 57609582.0,
+   "judge": 58136424.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-12-13"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 56936000.0,
+   "cover": 58353084.0,
+   "judge": 58764532.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-12-11"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 5826000.0,
+   "cover": 5889159.0,
+   "judge": 5956990.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-12-10"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 5778000.0,
+   "cover": 6039856.0,
+   "judge": 6039856.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-27"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 5,
+   "diluted": 5867000.0,
+   "cover": 6062744.0,
+   "judge": 6143119.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-12-08"
+  },
+  {
+   "symbol": "LEE",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 5944000.0,
+   "cover": 6189997.0,
+   "judge": 6190939.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-12-13"
+  },
+  {
+   "symbol": "LEU",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 120800000.0,
+   "cover": 122153992.0,
+   "judge": 121934915.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2012-03-14"
+  },
+  {
+   "symbol": "LEU",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 9100000.0,
+   "cover": 9000000.0,
+   "judge": 9000000.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-31"
+  },
+  {
+   "symbol": "LEU",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 4,
+   "diluted": 9100000.0,
+   "cover": 9038751.0,
+   "judge": 9038751.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-15"
+  },
+  {
+   "symbol": "LEU",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 5,
+   "diluted": 9151000.0,
+   "cover": 9437389.0,
+   "judge": 9457389.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-04-01"
+  },
+  {
+   "symbol": "LFUS",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 25235000.0,
+   "cover": 24706335.0,
+   "judge": 24726692.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-22"
+  },
+  {
+   "symbol": "LFUS",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 24818000.0,
+   "cover": 24425955.0,
+   "judge": 24276841.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-21"
+  },
+  {
+   "symbol": "LFUS",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 24592000.0,
+   "cover": 24537415.0,
+   "judge": 24555229.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-18"
+  },
+  {
+   "symbol": "LFUS",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 5,
+   "diluted": 24932000.0,
+   "cover": 24689579.0,
+   "judge": 24738721.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-17"
+  },
+  {
+   "symbol": "LFUS",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 6,
+   "diluted": 25102000.0,
+   "cover": 24917925.0,
+   "judge": 24784449.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-16"
+  },
+  {
+   "symbol": "LH",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 98000000.0,
+   "cover": 97600000.0,
+   "judge": 97700000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-25"
+  },
+  {
+   "symbol": "LH",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 97500000.0,
+   "cover": 93400000.0,
+   "judge": 92700000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-25"
+  },
+  {
+   "symbol": "LH",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 91600000.0,
+   "cover": 88500000.0,
+   "judge": 88600000.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-28"
+  },
+  {
+   "symbol": "LH",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 87600000.0,
+   "cover": 84100000.0,
+   "judge": 84293628.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-26"
+  },
+  {
+   "symbol": "LIN",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 504038000.0,
+   "cover": 492160806.0,
+   "judge": 490251988.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-28"
+  },
+  {
+   "symbol": "LIN",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 492290000.0,
+   "cover": 481576472.0,
+   "judge": 480676281.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-28"
+  },
+  {
+   "symbol": "LMT",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 286800000.0,
+   "cover": 282562534.0,
+   "judge": 282538809.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-08"
+  },
+  {
+   "symbol": "LMT",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 283800000.0,
+   "cover": 281937366.0,
+   "judge": 280435314.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-07"
+  },
+  {
+   "symbol": "LNG",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 253400000.0,
+   "cover": 243703983.0,
+   "judge": 242958190.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "LNG",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 242600000.0,
+   "cover": 234692274.0,
+   "judge": 228912501.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "LNG",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 3,
+   "diluted": 229100000.0,
+   "cover": 223665466.0,
+   "judge": 221785474.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-20"
+  },
+  {
+   "symbol": "LNTH",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 39501000.0,
+   "cover": 38547954.0,
+   "judge": 38820101.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-20"
+  },
+  {
+   "symbol": "LNTH",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 40113000.0,
+   "cover": 39252651.0,
+   "judge": 39756364.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-25"
+  },
+  {
+   "symbol": "LNTH",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 70671000.0,
+   "cover": 67540065.0,
+   "judge": 68332890.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "LW",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 145600000.0,
+   "cover": 143670633.0,
+   "judge": 142597776.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-07-24"
+  },
+  {
+   "symbol": "LW",
+   "kind": "stopped",
+   "year": 2025,
+   "lag": 2,
+   "diluted": 142700000.0,
+   "cover": 139300813.0,
+   "judge": 139352480.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-07-23"
+  },
+  {
+   "symbol": "LWLG",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 51672177.0,
+   "cover": 53080469.0,
+   "judge": 53080469.0,
+   "right": true,
+   "common_years": 1,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-31"
+  },
+  {
+   "symbol": "MEI",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 37541899.0,
+   "cover": 37005449.0,
+   "judge": 36986952.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-06-21"
+  },
+  {
+   "symbol": "MEI",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 37669560.0,
+   "cover": 37059425.0,
+   "judge": 37091487.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-06-20"
+  },
+  {
+   "symbol": "MEI",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 37844470.0,
+   "cover": 37164331.0,
+   "judge": 37529738.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-06-30"
+  },
+  {
+   "symbol": "MEI",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 38306286.0,
+   "cover": 38302350.0,
+   "judge": 38170937.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-06-24"
+  },
+  {
+   "symbol": "MEI",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 5,
+   "diluted": 37817446.0,
+   "cover": 38303809.0,
+   "judge": 36574090.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-06-23"
+  },
+  {
+   "symbol": "MG",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 28422000.0,
+   "cover": 28301598.0,
+   "judge": 28334217.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-14"
+  },
+  {
+   "symbol": "MG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 29427000.0,
+   "cover": 28562708.0,
+   "judge": 28646123.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-18"
+  },
+  {
+   "symbol": "MG",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 29046000.0,
+   "cover": 29035000.0,
+   "judge": 29074110.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-27"
+  },
+  {
+   "symbol": "MG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 4,
+   "diluted": 29147000.0,
+   "cover": 29234143.0,
+   "judge": 29431913.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-03-16"
+  },
+  {
+   "symbol": "MG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 5,
+   "diluted": 30130000.0,
+   "cover": 29545813.0,
+   "judge": 29805316.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-14"
+  },
+  {
+   "symbol": "MGNI",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 136620000.0,
+   "cover": 139932053.0,
+   "judge": 140023657.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-28"
+  },
+  {
+   "symbol": "MGYR",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 6781659.0,
+   "cover": 6742934.0,
+   "judge": 6742934.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-12-22"
+  },
+  {
+   "symbol": "MIDD",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 55604000.0,
+   "cover": 55703466.0,
+   "judge": 55671756.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-27"
+  },
+  {
+   "symbol": "MIDD",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 55656000.0,
+   "cover": 56189686.0,
+   "judge": 55580048.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-26"
+  },
+  {
+   "symbol": "MIDD",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 55136000.0,
+   "cover": 55638477.0,
+   "judge": 55632403.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-03"
+  },
+  {
+   "symbol": "MIDD",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 5,
+   "diluted": 56665000.0,
+   "cover": 54661085.0,
+   "judge": 54389831.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-02"
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 13823000.0,
+   "cover": 13783813.0,
+   "judge": 13758155.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-19"
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 13800000.0,
+   "cover": 13607288.0,
+   "judge": 13567910.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-18"
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 13580000.0,
+   "cover": 13408610.0,
+   "judge": 13346714.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-17"
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 13378000.0,
+   "cover": 13110035.0,
+   "judge": 13002646.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-23"
+  },
+  {
+   "symbol": "MKL",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 13041000.0,
+   "cover": 12770003.0,
+   "judge": 12684687.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-24"
+  },
+  {
+   "symbol": "MKSI",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 53234000.0,
+   "cover": 52761825.0,
+   "judge": 53006559.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-26"
+  },
+  {
+   "symbol": "MKTX",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 38097000.0,
+   "cover": 37835416.0,
+   "judge": 37741996.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-23"
+  },
+  {
+   "symbol": "MLR",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 11506960.0,
+   "cover": 11445640.0,
+   "judge": 11469960.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-06"
+  },
+  {
+   "symbol": "MLR",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 2,
+   "diluted": 11601603.0,
+   "cover": 11439292.0,
+   "judge": 11459278.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-05"
+  },
+  {
+   "symbol": "MOH",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 58600000.0,
+   "cover": 58400000.0,
+   "judge": 58700000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-14"
+  },
+  {
+   "symbol": "MOJO",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 26667781.0,
+   "cover": 26659447.0,
+   "judge": 26984528.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-21"
+  },
+  {
+   "symbol": "MPWR",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 38620000.0,
+   "cover": 38686172.0,
+   "judge": 38605790.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-03-10"
+  },
+  {
+   "symbol": "MRBK",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 6187000.0,
+   "cover": 6167695.0,
+   "judge": 6171550.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-29"
+  },
+  {
+   "symbol": "MRBK",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 6206000.0,
+   "cover": 6129216.0,
+   "judge": 6114424.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-16"
+  },
+  {
+   "symbol": "MVBF",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 8102117.0,
+   "cover": 7983285.0,
+   "judge": 7983285.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-16"
+  },
+  {
+   "symbol": "NB",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 241967116.0,
+   "cover": 258683308.0,
+   "judge": 261480164.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-09-08"
+  },
+  {
+   "symbol": "NGVC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 22816614.0,
+   "cover": 22712449.0,
+   "judge": 22724991.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-12-08"
+  },
+  {
+   "symbol": "NHTC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 12600000.0,
+   "cover": 12482356.0,
+   "judge": 12576455.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-03-06"
+  },
+  {
+   "symbol": "NHTC",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 12372000.0,
+   "cover": 11631415.0,
+   "judge": 11469866.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-03-04"
+  },
+  {
+   "symbol": "NHTC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 11407000.0,
+   "cover": 11341890.0,
+   "judge": 11341890.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-03-10"
+  },
+  {
+   "symbol": "NHTC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 4,
+   "diluted": 11267000.0,
+   "cover": 11376092.0,
+   "judge": 11376092.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-27"
+  },
+  {
+   "symbol": "NROM",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 23641678.0,
+   "cover": 22215512.0,
+   "judge": 22215512.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-22"
+  },
+  {
+   "symbol": "NSIT",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 44834000.0,
+   "cover": 44624799.0,
+   "judge": 43520279.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-02-22"
+  },
+  {
+   "symbol": "OESX",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 20996625.0,
+   "cover": 20180111.0,
+   "judge": 21081680.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-06-14"
+  },
+  {
+   "symbol": "OIS",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 50174000.0,
+   "cover": 51372628.0,
+   "judge": 51640131.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-17"
+  },
+  {
+   "symbol": "OMCC",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 12218416.0,
+   "cover": 12161729.0,
+   "judge": 12180239.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-06-14"
+  },
+  {
+   "symbol": "OMCC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 12325000.0,
+   "cover": 12231834.0,
+   "judge": 12273734.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-06-16"
+  },
+  {
+   "symbol": "ONB",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 166177000.0,
+   "cover": 165378000.0,
+   "judge": 165676000.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-10"
+  },
+  {
+   "symbol": "ONIT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 139800506.0,
+   "cover": 135176271.0,
+   "judge": 134879998.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-03"
+  },
+  {
+   "symbol": "OPK",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 422014039.0,
+   "cover": 451627482.0,
+   "judge": 458424686.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-27"
+  },
+  {
+   "symbol": "OPTU",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 462295000.0,
+   "cover": 454654354.0,
+   "judge": 454654818.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-16"
+  },
+  {
+   "symbol": "OPTU",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 453282000.0,
+   "cover": 456069373.0,
+   "judge": 454684612.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "OPTU",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 455034000.0,
+   "cover": 456117351.0,
+   "judge": 459961698.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-15"
+  },
+  {
+   "symbol": "OSUR",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 62532000.0,
+   "cover": 61663044.0,
+   "judge": 61687392.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "P",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 252820000.0,
+   "cover": 267028936.0,
+   "judge": 265022124.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-27"
+  },
+  {
+   "symbol": "P",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 267824000.0,
+   "cover": 280335794.0,
+   "judge": 283254906.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-25"
+  },
+  {
+   "symbol": "P",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 285882000.0,
+   "cover": 298498932.0,
+   "judge": 296021678.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-04-07"
+  },
+  {
+   "symbol": "PACK",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 3,
+   "diluted": 83059187.0,
+   "cover": 83609781.0,
+   "judge": 84233144.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-17"
+  },
+  {
+   "symbol": "PATK",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 15264000.0,
+   "cover": 15379586.0,
+   "judge": 16764036.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-02-28"
+  },
+  {
+   "symbol": "PATK",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 23087000.0,
+   "cover": 23544041.0,
+   "judge": 23772718.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "PAYS",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 49272494.0,
+   "cover": 50447432.0,
+   "judge": 50786932.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-26"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 201366000.0,
+   "cover": 201346302.0,
+   "judge": 201473817.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-25"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 202957000.0,
+   "cover": 202535480.0,
+   "judge": 202640173.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-21"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 3,
+   "diluted": 203961000.0,
+   "cover": 201622001.0,
+   "judge": 201683304.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-20"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 4,
+   "diluted": 200945000.0,
+   "cover": 191560676.0,
+   "judge": 188620368.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-22"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 5,
+   "diluted": 188975000.0,
+   "cover": 186399332.0,
+   "judge": 186500998.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-22"
+  },
+  {
+   "symbol": "PBI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 6,
+   "diluted": 187435000.0,
+   "cover": 186779761.0,
+   "judge": 187550191.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-22"
+  },
+  {
+   "symbol": "PEBK",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 5661189.0,
+   "cover": 5637021.0,
+   "judge": 5637021.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-17"
+  },
+  {
+   "symbol": "PECO",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 116672000.0,
+   "cover": 113400000.0,
+   "judge": 113900000.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-16"
+  },
+  {
+   "symbol": "PECO",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 132970000.0,
+   "cover": 122200000.0,
+   "judge": 122400000.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-12"
+  },
+  {
+   "symbol": "PECO",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 136821000.0,
+   "cover": 125200000.0,
+   "judge": 125400000.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-11"
+  },
+  {
+   "symbol": "PEG",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 507000000.0,
+   "cover": 504764707.0,
+   "judge": 505217435.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-26"
+  },
+  {
+   "symbol": "PEG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 507000000.0,
+   "cover": 504999536.0,
+   "judge": 505430473.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "PEG",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 507000000.0,
+   "cover": 505127221.0,
+   "judge": 505625328.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-26"
+  },
+  {
+   "symbol": "PENN",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 175500000.0,
+   "cover": 168322617.0,
+   "judge": 166802806.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-28"
+  },
+  {
+   "symbol": "PENN",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 152100000.0,
+   "cover": 152422514.0,
+   "judge": 152446059.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "PENN",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 152100000.0,
+   "cover": 152947379.0,
+   "judge": 151001976.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "PGC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 17943685.0,
+   "cover": 18946564.0,
+   "judge": 18923914.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-12"
+  },
+  {
+   "symbol": "PHM",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 379877000.0,
+   "cover": 382607543.0,
+   "judge": 383649300.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2012-02-09"
+  },
+  {
+   "symbol": "PHR",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 49888436.0,
+   "cover": 51946395.0,
+   "judge": 52242820.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-31"
+  },
+  {
+   "symbol": "PHR",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 52440067.0,
+   "cover": 53355050.0,
+   "judge": 53659257.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-23"
+  },
+  {
+   "symbol": "PLTK",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 411000000.0,
+   "cover": 412092771.0,
+   "judge": 412397599.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-02"
+  },
+  {
+   "symbol": "PM",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 1762000000.0,
+   "cover": 1721873303.0,
+   "judge": 1705563303.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2012-02-24"
+  },
+  {
+   "symbol": "PM",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 2,
+   "diluted": 1692000000.0,
+   "cover": 1647788932.0,
+   "judge": 1635507185.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-22"
+  },
+  {
+   "symbol": "PM",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 3,
+   "diluted": 1622000000.0,
+   "cover": 1585195173.0,
+   "judge": 1572877291.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-21"
+  },
+  {
+   "symbol": "POR",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 89347000.0,
+   "cover": 89269775.0,
+   "judge": 89356572.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-15"
+  },
+  {
+   "symbol": "PPIH",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 8073000.0,
+   "cover": 8016781.0,
+   "judge": 8017981.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-04-26"
+  },
+  {
+   "symbol": "PRAA",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 17123000.0,
+   "cover": 16930872.0,
+   "judge": 16904120.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-28"
+  },
+  {
+   "symbol": "PRAA",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 50873000.0,
+   "cover": 49899024.0,
+   "judge": 50060005.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-28"
+  },
+  {
+   "symbol": "PRCT",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 44400000.0,
+   "cover": 44865826.0,
+   "judge": 45049157.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-28"
+  },
+  {
+   "symbol": "PRCT",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 52125000.0,
+   "cover": 54818700.0,
+   "judge": 55328668.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "PSA",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 176038000.0,
+   "cover": 175415530.0,
+   "judge": 175431344.0,
+   "right": true,
+   "common_years": 16,
+   "common_near": 16,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-24"
+  },
+  {
+   "symbol": "PUMP",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 100829000.0,
+   "cover": 101957796.0,
+   "judge": 102280331.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-05"
+  },
+  {
+   "symbol": "PUMP",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 102655000.0,
+   "cover": 103706217.0,
+   "judge": 104240512.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-25"
+  },
+  {
+   "symbol": "PUMP",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 106939000.0,
+   "cover": 115055432.0,
+   "judge": 115231367.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "PWR",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 147534000.0,
+   "cover": 142508874.0,
+   "judge": 137646608.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "PWR",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 145247000.0,
+   "cover": 138365007.0,
+   "judge": 139346092.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-03-01"
+  },
+  {
+   "symbol": "PWR",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 145373000.0,
+   "cover": 142690314.0,
+   "judge": 143709009.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-25"
+  },
+  {
+   "symbol": "QCLS",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 35017244.0,
+   "cover": 38058245.0,
+   "judge": 38058245.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-31"
+  },
+  {
+   "symbol": "QLYS",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 41897000.0,
+   "cover": 39038263.0,
+   "judge": 39158096.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-27"
+  },
+  {
+   "symbol": "QMCO",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 37593000.0,
+   "cover": 39905090.0,
+   "judge": 39907956.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-06-24"
+  },
+  {
+   "symbol": "QSJC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 4381550.0,
+   "cover": 4381550.0,
+   "judge": 4381550.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-09-21"
+  },
+  {
+   "symbol": "RAVE",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 9173000.0,
+   "cover": 9317672.0,
+   "judge": 9357235.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-09-23"
+  },
+  {
+   "symbol": "RAVE",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 10749000.0,
+   "cover": 10656551.0,
+   "judge": 10656551.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-09-23"
+  },
+  {
+   "symbol": "RBC",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 24716213.0,
+   "cover": 24805005.0,
+   "judge": 24874044.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-05-23"
+  },
+  {
+   "symbol": "RBC",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 25048451.0,
+   "cover": 25226055.0,
+   "judge": 25420756.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-05-21"
+  },
+  {
+   "symbol": "RBC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 27214232.0,
+   "cover": 28880640.0,
+   "judge": 28930840.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-05-26"
+  },
+  {
+   "symbol": "RBC",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 29072429.0,
+   "cover": 29025177.0,
+   "judge": 29056110.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-05-19"
+  },
+  {
+   "symbol": "RBC",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 29189056.0,
+   "cover": 29211612.0,
+   "judge": 29229863.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-05-17"
+  },
+  {
+   "symbol": "RDN",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 220406000.0,
+   "cover": 216032041.0,
+   "judge": 214621425.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-28"
+  },
+  {
+   "symbol": "RDN",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 2,
+   "diluted": 218553000.0,
+   "cover": 213657506.0,
+   "judge": 208020528.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-28"
+  },
+  {
+   "symbol": "RDN",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 3,
+   "diluted": 210340000.0,
+   "cover": 198640237.0,
+   "judge": 190387016.0,
+   "right": false,
+   "common_years": 7,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "RDN",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 4,
+   "diluted": 196642000.0,
+   "cover": 191688864.0,
+   "judge": 191316557.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 65800000.0,
+   "cover": 67972976.0,
+   "judge": 67985243.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-26"
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 68300000.0,
+   "cover": 67189921.0,
+   "judge": 66989863.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-25"
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 67700000.0,
+   "cover": 66860481.0,
+   "judge": 66542169.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-24"
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 67100000.0,
+   "cover": 65757071.0,
+   "judge": 65792025.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-26"
+  },
+  {
+   "symbol": "RGA",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 66900000.0,
+   "cover": 66024444.0,
+   "judge": 66085971.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-21"
+  },
+  {
+   "symbol": "RIME",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 38602577.0,
+   "cover": 38117517.0,
+   "judge": 38117517.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-06-29"
+  },
+  {
+   "symbol": "RIME",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 38597862.0,
+   "cover": 38181635.0,
+   "judge": 38181635.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-06-29"
+  },
+  {
+   "symbol": "RIME",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 39422608.0,
+   "cover": 38259303.0,
+   "judge": 38259303.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-06-29"
+  },
+  {
+   "symbol": "RMCF",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 1,
+   "diluted": 6095474.0,
+   "cover": 5829782.0,
+   "judge": 5807288.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-05-23"
+  },
+  {
+   "symbol": "ROCK",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 32722000.0,
+   "cover": 32358728.0,
+   "judge": 32408882.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "ROP",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 102464000.0,
+   "cover": 101434201.0,
+   "judge": 102031970.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-27"
+  },
+  {
+   "symbol": "RSSS",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 17962157.0,
+   "cover": 18394125.0,
+   "judge": 18392277.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-09-08"
+  },
+  {
+   "symbol": "RTON",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 32217585.0,
+   "cover": 32217585.0,
+   "judge": 32217585.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-07-13"
+  },
+  {
+   "symbol": "RVRF",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 6749424.0,
+   "cover": 6673385.0,
+   "judge": 6670385.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-14"
+  },
+  {
+   "symbol": "RVSB",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 21646101.0,
+   "cover": 21118086.0,
+   "judge": 21121919.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-06-14"
+  },
+  {
+   "symbol": "SBAC",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 127769000.0,
+   "cover": 128506612.0,
+   "judge": 128806508.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-27"
+  },
+  {
+   "symbol": "SBAC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 128919000.0,
+   "cover": 129175989.0,
+   "judge": 129454487.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-02"
+  },
+  {
+   "symbol": "SBAC",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 127794000.0,
+   "cover": 125257417.0,
+   "judge": 125524099.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-02-26"
+  },
+  {
+   "symbol": "SBAC",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 4,
+   "diluted": 125144000.0,
+   "cover": 120977227.0,
+   "judge": 121301176.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-01"
+  },
+  {
+   "symbol": "SBAC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 5,
+   "diluted": 121022000.0,
+   "cover": 116507867.0,
+   "judge": 115185962.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-03-01"
+  },
+  {
+   "symbol": "SEIC",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 149003000.0,
+   "cover": 143516670.0,
+   "judge": 142809759.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-22"
+  },
+  {
+   "symbol": "SEIC",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 143312000.0,
+   "cover": 138354051.0,
+   "judge": 137265550.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-22"
+  },
+  {
+   "symbol": "SFES",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 20975000.0,
+   "cover": 20693432.0,
+   "judge": 20708867.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-06"
+  },
+  {
+   "symbol": "SFES",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 20874000.0,
+   "cover": 20181974.0,
+   "judge": 20153261.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-03-04"
+  },
+  {
+   "symbol": "SFES",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 20343000.0,
+   "cover": 20364488.0,
+   "judge": 20359015.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-03-03"
+  },
+  {
+   "symbol": "SGRP",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 21734000.0,
+   "cover": 20534473.0,
+   "judge": 20653600.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-03-31"
+  },
+  {
+   "symbol": "SGRP",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 21830000.0,
+   "cover": 20578103.0,
+   "judge": 20580303.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-04-15"
+  },
+  {
+   "symbol": "SGRP",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 21573000.0,
+   "cover": 20564347.0,
+   "judge": 20571469.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-03-30"
+  },
+  {
+   "symbol": "SIGI",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 61274000.0,
+   "cover": 60805019.0,
+   "judge": 60774444.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-10"
+  },
+  {
+   "symbol": "SLM",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 387195000.0,
+   "cover": 363671446.0,
+   "judge": 328351576.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-25"
+  },
+  {
+   "symbol": "SLM",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 261503000.0,
+   "cover": 241188972.0,
+   "judge": 242249757.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "SLM",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 234063000.0,
+   "cover": 220349715.0,
+   "judge": 220275834.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-22"
+  },
+  {
+   "symbol": "SLM",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 219934000.0,
+   "cover": 210423462.0,
+   "judge": 210738845.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-20"
+  },
+  {
+   "symbol": "SLNH",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 5258883.0,
+   "cover": 5250782.0,
+   "judge": 5248482.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-03-30"
+  },
+  {
+   "symbol": "SMG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 56900000.0,
+   "cover": 55739813.0,
+   "judge": 55703094.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-11-24"
+  },
+  {
+   "symbol": "SMG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 57200000.0,
+   "cover": 55155114.0,
+   "judge": 55583886.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-11-23"
+  },
+  {
+   "symbol": "SMID",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 4867475.0,
+   "cover": 4785262.0,
+   "judge": 4785262.0,
+   "right": true,
+   "common_years": 1,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-04-01"
+  },
+  {
+   "symbol": "SMID",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 4880453.0,
+   "cover": 4840628.0,
+   "judge": 4840628.0,
+   "right": true,
+   "common_years": 1,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-27"
+  },
+  {
+   "symbol": "SMID",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 3,
+   "diluted": 4881548.0,
+   "cover": 4840628.0,
+   "judge": 4852628.0,
+   "right": true,
+   "common_years": 1,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-31"
+  },
+  {
+   "symbol": "SNEX",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 19014395.0,
+   "cover": 19110585.0,
+   "judge": 19301552.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-12-12"
+  },
+  {
+   "symbol": "SPB",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 50700000.0,
+   "cover": 48824126.0,
+   "judge": 45894687.0,
+   "right": false,
+   "common_years": 8,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-11-15"
+  },
+  {
+   "symbol": "SPB",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 44900000.0,
+   "cover": 43082379.0,
+   "judge": 42621893.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-11-18"
+  },
+  {
+   "symbol": "SPB",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 43200000.0,
+   "cover": 41190355.0,
+   "judge": 40775575.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-11-23"
+  },
+  {
+   "symbol": "SPB",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 40900000.0,
+   "cover": 40787456.0,
+   "judge": 41004457.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-11-22"
+  },
+  {
+   "symbol": "SPB",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 30500000.0,
+   "cover": 28051511.0,
+   "judge": 26313921.0,
+   "right": false,
+   "common_years": 8,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-11-15"
+  },
+  {
+   "symbol": "SPSC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 36953000.0,
+   "cover": 36312238.0,
+   "judge": 36532756.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 11,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-21"
+  },
+  {
+   "symbol": "SQFT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 16170865.0,
+   "cover": 16575922.0,
+   "judge": 16575922.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-31"
+  },
+  {
+   "symbol": "SQFT",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 16798232.0,
+   "cover": 16877377.0,
+   "judge": 16941250.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-31"
+  },
+  {
+   "symbol": "SRGZ",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 33138045.0,
+   "cover": 34981326.0,
+   "judge": 36595726.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-07-29"
+  },
+  {
+   "symbol": "SRGZ",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 36197655.0,
+   "cover": 36595726.0,
+   "judge": 36595726.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 0,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-08-13"
+  },
+  {
+   "symbol": "ST",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 169859000.0,
+   "cover": 164158929.0,
+   "judge": 161631388.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-06"
+  },
+  {
+   "symbol": "ST",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 161968000.0,
+   "cover": 157828172.0,
+   "judge": 157161723.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-11"
+  },
+  {
+   "symbol": "ST",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 158134000.0,
+   "cover": 157645484.0,
+   "judge": 158109854.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-12"
+  },
+  {
+   "symbol": "ST",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 159370000.0,
+   "cover": 157636701.0,
+   "judge": 156917754.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-10"
+  },
+  {
+   "symbol": "ST",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 5,
+   "diluted": 155927000.0,
+   "cover": 152490853.0,
+   "judge": 152894406.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-13"
+  },
+  {
+   "symbol": "STAA",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 38091000.0,
+   "cover": 38797569.0,
+   "judge": 38845236.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-13"
+  },
+  {
+   "symbol": "STAA",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 39260000.0,
+   "cover": 40159827.0,
+   "judge": 40186856.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-03-11"
+  },
+  {
+   "symbol": "STBA",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 29008880.0,
+   "cover": 29728005.0,
+   "judge": 29720105.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-02-25"
+  },
+  {
+   "symbol": "STCB",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 2,
+   "diluted": 625126628.0,
+   "cover": 647431696.0,
+   "judge": null,
+   "right": null,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-04-18"
+  },
+  {
+   "symbol": "SXC",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 68800000.0,
+   "cover": 66309471.0,
+   "judge": 65230501.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-24"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2011,
+   "lag": 1,
+   "diluted": 389500000.0,
+   "cover": 381020053.0,
+   "judge": 380933033.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2012-02-13"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 2,
+   "diluted": 383000000.0,
+   "cover": 380512172.0,
+   "judge": 378056811.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-02-27"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 3,
+   "diluted": 382100000.0,
+   "cover": 377870936.0,
+   "judge": 379093934.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-02-13"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 380300000.0,
+   "cover": 372664636.0,
+   "judge": 373810085.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-07"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 379900000.0,
+   "cover": 374575145.0,
+   "judge": 375378477.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-06"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 380300000.0,
+   "cover": 376200942.0,
+   "judge": 376747866.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-11"
+  },
+  {
+   "symbol": "SYK",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 382300000.0,
+   "cover": 377544686.0,
+   "judge": 378154080.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-11"
+  },
+  {
+   "symbol": "SYPR",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 23001000.0,
+   "cover": 21879724.0,
+   "judge": 22115637.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-17"
+  },
+  {
+   "symbol": "SYPR",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 2,
+   "diluted": 21729000.0,
+   "cover": 22196099.0,
+   "judge": 22383383.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-16"
+  },
+  {
+   "symbol": "SYPR",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 3,
+   "diluted": 21876000.0,
+   "cover": 22404649.0,
+   "judge": 22774128.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-04-01"
+  },
+  {
+   "symbol": "SYPR",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 4,
+   "diluted": 22043000.0,
+   "cover": 23020010.0,
+   "judge": 22980464.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-03-27"
+  },
+  {
+   "symbol": "TALO",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 2,
+   "diluted": 175605000.0,
+   "cover": 180059531.0,
+   "judge": 178455146.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "TDAY",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 2,
+   "diluted": 53010421.0,
+   "cover": 53223609.0,
+   "judge": 60292186.0,
+   "right": false,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-02-28"
+  },
+  {
+   "symbol": "TDG",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 55080000.0,
+   "cover": 52669105.0,
+   "judge": 52767714.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-11-15"
+  },
+  {
+   "symbol": "TDG",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 56993000.0,
+   "cover": 52459049.0,
+   "judge": 52709274.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-11-14"
+  },
+  {
+   "symbol": "TDG",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 56606000.0,
+   "cover": 53687448.0,
+   "judge": 53466525.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-11-13"
+  },
+  {
+   "symbol": "TENB",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 115408000.0,
+   "cover": 118119887.0,
+   "judge": 118867830.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-28"
+  },
+  {
+   "symbol": "TENB",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 2,
+   "diluted": 118789000.0,
+   "cover": 120302439.0,
+   "judge": 122170671.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-24"
+  },
+  {
+   "symbol": "THFF",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 13240000.0,
+   "cover": 13307498.0,
+   "judge": 13307498.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-15"
+  },
+  {
+   "symbol": "TJX",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 1226519000.0,
+   "cover": 1197698188.0,
+   "judge": 1197877094.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-03-27"
+  },
+  {
+   "symbol": "TMCI",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 62112037.0,
+   "cover": 62618725.0,
+   "judge": 62904952.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 135225349.0,
+   "cover": 140659776.0,
+   "judge": 140665733.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-13"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 144604750.0,
+   "cover": 144185729.0,
+   "judge": 144292774.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-02-12"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 3,
+   "diluted": 144428926.0,
+   "cover": 145464286.0,
+   "judge": 145464286.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-11"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 145721736.0,
+   "cover": 148722699.0,
+   "judge": 148956662.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-14"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 5,
+   "diluted": 152647254.0,
+   "cover": 159749073.0,
+   "judge": 160166788.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-09"
+  },
+  {
+   "symbol": "TMQ",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 159829344.0,
+   "cover": 163941185.0,
+   "judge": 164216410.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-14"
+  },
+  {
+   "symbol": "TMUS",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 815922258.0,
+   "cover": 807778654.0,
+   "judge": 810415343.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-02-19"
+  },
+  {
+   "symbol": "TPTS",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 2,
+   "diluted": 24335545.0,
+   "cover": 24336284.0,
+   "judge": 24336582.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-15"
+  },
+  {
+   "symbol": "TPTS",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 3,
+   "diluted": 24336834.0,
+   "cover": 24338366.0,
+   "judge": 24338690.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-14"
+  },
+  {
+   "symbol": "TRAK",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 19863000.0,
+   "cover": 19499767.0,
+   "judge": 19528907.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-09-28"
+  },
+  {
+   "symbol": "TRCK",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 11213431.0,
+   "cover": 11414150.0,
+   "judge": 11414150.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-01-10"
+  },
+  {
+   "symbol": "TRCK",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 11863758.0,
+   "cover": 11863758.0,
+   "judge": 11863758.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-12-20"
+  },
+  {
+   "symbol": "TRNO",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 75586480.0,
+   "cover": 76978972.0,
+   "judge": 83258109.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-02-08"
+  },
+  {
+   "symbol": "TROW",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 231200000.0,
+   "cover": 227946081.0,
+   "judge": 226855575.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-11"
+  },
+  {
+   "symbol": "TROW",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 228800000.0,
+   "cover": 228093290.0,
+   "judge": 227296619.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-02-24"
+  },
+  {
+   "symbol": "TROW",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 227100000.0,
+   "cover": 224398924.0,
+   "judge": 224571987.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-15"
+  },
+  {
+   "symbol": "TROW",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 224800000.0,
+   "cover": 223656595.0,
+   "judge": 223299903.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-16"
+  },
+  {
+   "symbol": "TROW",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 223300000.0,
+   "cover": 222634484.0,
+   "judge": 220316088.0,
+   "right": true,
+   "common_years": 12,
+   "common_near": 12,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-14"
+  },
+  {
+   "symbol": "TSEOQ",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 48970000.0,
+   "cover": 48777934.0,
+   "judge": 47140870.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-03-11"
+  },
+  {
+   "symbol": "TSLA",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 1129000000.0,
+   "cover": 1033507611.0,
+   "judge": 1036009925.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-02-07"
+  },
+  {
+   "symbol": "TT",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 2,
+   "diluted": 310600000.0,
+   "cover": 296317386.0,
+   "judge": 298892270.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-02-14"
+  },
+  {
+   "symbol": "TT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 3,
+   "diluted": 298300000.0,
+   "cover": 278035707.0,
+   "judge": 269902667.0,
+   "right": false,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-02-14"
+  },
+  {
+   "symbol": "TULP",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 1,
+   "diluted": 1760000.0,
+   "cover": 1786296.0,
+   "judge": 1786296.0,
+   "right": true,
+   "common_years": 11,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-09"
+  },
+  {
+   "symbol": "UE",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 117902000.0,
+   "cover": 117019013.0,
+   "judge": 117026289.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-17"
+  },
+  {
+   "symbol": "UFPT",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 7701000.0,
+   "cover": 7641883.0,
+   "judge": 7670487.0,
+   "right": true,
+   "common_years": 13,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-29"
+  },
+  {
+   "symbol": "UGI",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 175231000.0,
+   "cover": 172425384.0,
+   "judge": 172787331.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-11-28"
+  },
+  {
+   "symbol": "UGI",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 2,
+   "diluted": 175667000.0,
+   "cover": 172443403.0,
+   "judge": 171914720.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-11-30"
+  },
+  {
+   "symbol": "UGI",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 3,
+   "diluted": 175572000.0,
+   "cover": 172983624.0,
+   "judge": 172931104.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2016-11-22"
+  },
+  {
+   "symbol": "UGI",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 4,
+   "diluted": 177159000.0,
+   "cover": 173152120.0,
+   "judge": 173014311.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2017-11-21"
+  },
+  {
+   "symbol": "UGI",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 5,
+   "diluted": 176905000.0,
+   "cover": 173846575.0,
+   "judge": 173844100.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2018-11-20"
+  },
+  {
+   "symbol": "ULBI",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 1,
+   "diluted": 16226000.0,
+   "cover": 16446832.0,
+   "judge": 16466594.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-21"
+  },
+  {
+   "symbol": "UPYY",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 25584789.0,
+   "cover": 26030310.0,
+   "judge": 26030310.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-06-14"
+  },
+  {
+   "symbol": "URG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 195691842.0,
+   "cover": 217193664.0,
+   "judge": 219246028.0,
+   "right": false,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-09"
+  },
+  {
+   "symbol": "UTGN",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 3809639.0,
+   "cover": 3797391.0,
+   "judge": 3792732.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-28"
+  },
+  {
+   "symbol": "UTI",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 24391000.0,
+   "cover": 24233296.0,
+   "judge": 24234487.0,
+   "right": true,
+   "common_years": 5,
+   "common_near": 5,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-12-02"
+  },
+  {
+   "symbol": "UTI",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 25438000.0,
+   "cover": 25633933.0,
+   "judge": 25744718.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-12-06"
+  },
+  {
+   "symbol": "UTMD",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 3748000.0,
+   "cover": 3722610.0,
+   "judge": 3722706.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-14"
+  },
+  {
+   "symbol": "UTMD",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 3739000.0,
+   "cover": 3697431.0,
+   "judge": 3642431.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-16"
+  },
+  {
+   "symbol": "VC",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 28200000.0,
+   "cover": 28019360.0,
+   "judge": 27825046.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-20"
+  },
+  {
+   "symbol": "VGZ",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 82294331.0,
+   "cover": 82390217.0,
+   "judge": 82390217.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2015-03-03"
+  },
+  {
+   "symbol": "VMD",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 1,
+   "diluted": 39807434.0,
+   "cover": 38169281.0,
+   "judge": 38276389.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-03-02"
+  },
+  {
+   "symbol": "VSAT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 43931000.0,
+   "cover": 45030286.0,
+   "judge": 45440010.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-05-24"
+  },
+  {
+   "symbol": "VSAT",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 45744000.0,
+   "cover": 46384709.0,
+   "judge": 46712748.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-05-27"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 105370000.0,
+   "cover": 105296854.0,
+   "judge": 104473076.0,
+   "right": true,
+   "common_years": 8,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-03-01"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 103133000.0,
+   "cover": 102479213.0,
+   "judge": 100851015.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-02"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 2,
+   "diluted": 100500000.0,
+   "cover": 101097102.0,
+   "judge": 103474792.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-02-25"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 4,
+   "diluted": 107600000.0,
+   "cover": 109614818.0,
+   "judge": 109501483.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-02-23"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 5,
+   "diluted": 108500000.0,
+   "cover": 110180344.0,
+   "judge": 110110512.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-02-28"
+  },
+  {
+   "symbol": "WAL",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 6,
+   "diluted": 109300000.0,
+   "cover": 110454292.0,
+   "judge": 110404256.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-25"
+  },
+  {
+   "symbol": "WAT",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 59552000.0,
+   "cover": 59410941.0,
+   "judge": 59509089.0,
+   "right": true,
+   "common_years": 16,
+   "common_near": 16,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-02-25"
+  },
+  {
+   "symbol": "WINA",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 5237671.0,
+   "cover": 4999647.0,
+   "judge": 5000585.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2013-03-14"
+  },
+  {
+   "symbol": "WINA",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 2,
+   "diluted": 5241121.0,
+   "cover": 5153155.0,
+   "judge": 5121458.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2014-03-12"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 1,
+   "diluted": 6220000.0,
+   "cover": 6419169.0,
+   "judge": 6358663.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-03-15"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 6128000.0,
+   "cover": 5997543.0,
+   "judge": 6220400.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2021-03-15"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 2,
+   "diluted": 6346000.0,
+   "cover": 5937338.0,
+   "judge": 6144837.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2022-03-14"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 3,
+   "diluted": 6297000.0,
+   "cover": 6124884.0,
+   "judge": 6353336.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2023-03-10"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 4,
+   "diluted": 6481000.0,
+   "cover": 6393323.0,
+   "judge": 6572511.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2024-03-15"
+  },
+  {
+   "symbol": "WLFC",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 5,
+   "diluted": 6804000.0,
+   "cover": 6606390.0,
+   "judge": 6902975.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-11"
+  },
+  {
+   "symbol": "WMT",
+   "kind": "stopped",
+   "year": 2013,
+   "lag": 1,
+   "diluted": 3389000000.0,
+   "cover": 3292443366.0,
+   "judge": 3276677691.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-03-26"
+  },
+  {
+   "symbol": "WMT",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 2,
+   "diluted": 3283000000.0,
+   "cover": 3229175401.0,
+   "judge": 3223604679.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2014-03-21"
+  },
+  {
+   "symbol": "WMT",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 3,
+   "diluted": 3243000000.0,
+   "cover": 3226062652.0,
+   "judge": 3220548651.0,
+   "right": true,
+   "common_years": 4,
+   "common_near": 4,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-04-01"
+  },
+  {
+   "symbol": "WSM",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 1,
+   "diluted": 79225000.0,
+   "cover": 77197681.0,
+   "judge": 77758981.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 10,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-03-27"
+  },
+  {
+   "symbol": "WTI",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 1,
+   "diluted": 147133000.0,
+   "cover": 147635709.0,
+   "judge": 147651816.0,
+   "right": true,
+   "common_years": 14,
+   "common_near": 13,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2025-03-04"
+  },
+  {
+   "symbol": "WTM",
+   "kind": "stopped",
+   "year": 2012,
+   "lag": 1,
+   "diluted": 6708700.0,
+   "cover": 6316210.0,
+   "judge": 6176210.0,
+   "right": true,
+   "common_years": 3,
+   "common_near": 3,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2013-03-01"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 178399000.0,
+   "cover": 178145692.0,
+   "judge": 215739266.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-02-26"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 2,
+   "diluted": 215931000.0,
+   "cover": 222781536.0,
+   "judge": 245041284.0,
+   "right": false,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2020-02-28"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2020,
+   "lag": 3,
+   "diluted": 254629000.0,
+   "cover": 245393761.0,
+   "judge": 245643343.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2021-03-01"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2021,
+   "lag": 4,
+   "diluted": 258180000.0,
+   "cover": 252875079.0,
+   "judge": 253716494.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2022-03-01"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2022,
+   "lag": 5,
+   "diluted": 262868000.0,
+   "cover": 264141265.0,
+   "judge": 264379508.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2023-03-01"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2023,
+   "lag": 6,
+   "diluted": 267659000.0,
+   "cover": 273298409.0,
+   "judge": 273523533.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2024-02-29"
+  },
+  {
+   "symbol": "WTRG",
+   "kind": "stopped",
+   "year": 2024,
+   "lag": 7,
+   "diluted": 274421000.0,
+   "cover": 274922770.0,
+   "judge": 280337601.0,
+   "right": true,
+   "common_years": 10,
+   "common_near": 8,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2025-02-27"
+  },
+  {
+   "symbol": "XEL",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 1,
+   "diluted": 511000000.0,
+   "cover": 514211368.0,
+   "judge": 514673191.0,
+   "right": true,
+   "common_years": 9,
+   "common_near": 9,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-22"
+  },
+  {
+   "symbol": "XRAY",
+   "kind": "stopped",
+   "year": 2014,
+   "lag": 1,
+   "diluted": 144219000.0,
+   "cover": 140351339.0,
+   "judge": 139815027.0,
+   "right": true,
+   "common_years": 7,
+   "common_near": 7,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2015-02-20"
+  },
+  {
+   "symbol": "ZBRA",
+   "kind": "stopped",
+   "year": 2015,
+   "lag": 1,
+   "diluted": 50996297.0,
+   "cover": 52149195.0,
+   "judge": 52239352.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2016-02-29"
+  },
+  {
+   "symbol": "ZBRA",
+   "kind": "stopped",
+   "year": 2016,
+   "lag": 2,
+   "diluted": 51579112.0,
+   "cover": 52877247.0,
+   "judge": 52763706.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2017-02-27"
+  },
+  {
+   "symbol": "ZBRA",
+   "kind": "stopped",
+   "year": 2017,
+   "lag": 3,
+   "diluted": 53688832.0,
+   "cover": 53250033.0,
+   "judge": 53397555.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2018-02-22"
+  },
+  {
+   "symbol": "ZBRA",
+   "kind": "stopped",
+   "year": 2018,
+   "lag": 4,
+   "diluted": 54299812.0,
+   "cover": 53870497.0,
+   "judge": 53976811.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2019-02-14"
+  },
+  {
+   "symbol": "ZBRA",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 5,
+   "diluted": 54594417.0,
+   "cover": 54008653.0,
+   "judge": 53091564.0,
+   "right": true,
+   "common_years": 6,
+   "common_near": 6,
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "filed": "2020-02-13"
+  },
+  {
+   "symbol": "ZS",
+   "kind": "stopped",
+   "year": 2019,
+   "lag": 1,
+   "diluted": 123566000.0,
+   "cover": 127454926.0,
+   "judge": 127957453.0,
+   "right": true,
+   "common_years": 2,
+   "common_near": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "filed": "2019-09-18"
+  }
+ ]
+}

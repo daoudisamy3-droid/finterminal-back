@@ -1315,6 +1315,66 @@ def _check_issued_shares(
     return {"rule": "tag_equals_issued_shares_and_cover_page_contradicts", "withheld": withheld}
 
 
+# Nombre d'actions de clôture arrêté avant le dernier exercice (D166,
+# `docs/phase0/actions-cloture-arretees-passe.md`). `BSX` n'en dépose plus
+# depuis 2019. La moyenne diluée peut le relayer si DEUX témoins la confirment :
+# la page de garde du dernier rapport annuel, et l'histoire commune de
+# l'émetteur. Jugée sur 137 émetteurs à leurs exercices passés : juste chez
+# 95,8 %, contre 87,2 % pour le nombre de clôture aux mêmes années. Sans le
+# second témoin, l'histoire ne concorde qu'à 83,7 % pour 90 % requis.
+STOPPED_NEAR = 0.10
+STOPPED_MIN_COMMON = 3
+STOPPED_COMMON_SHARE = 0.90
+
+
+def _near(a: float, b: float) -> bool:
+    return b > 0 and abs(a / b - 1) <= STOPPED_NEAR
+
+
+def _check_stopped_shares(
+    facts: dict[str, Any] | None, concepts: dict[str, Any]
+) -> dict[str, Any]:
+    """Dit si la moyenne diluée du dernier exercice est confirmée là où le nombre
+    de clôture manque. Ne touche aucune série : la page de garde est un témoin,
+    jamais un nombre d'actions servi."""
+    out: dict[str, Any] = {
+        "rule": "cover_page_and_common_years_confirm_diluted_count", "confirmed": None}
+    ends = {r["year"]: r["value"] for r in concepts["shares_outstanding_end"]["series"]}
+    diluted = {r["year"]: r for r in concepts["shares_outstanding_diluted"]["series"]}
+    years = [r["year"] for name in ("net_income", "stockholders_equity")
+             for r in concepts[name]["series"]]
+    latest = max(years, default=None)
+    point = diluted.get(latest)
+    # Un déposant étranger cote en ADR : sa page de garde compte d'autres titres.
+    if not ends or latest in ends or point is None or not str(point["form"]).startswith("10-K"):
+        return out
+    common = [_near(diluted[y]["value"], ends[y]) for y in ends if y in diluted]
+    if len(common) < STOPPED_MIN_COMMON or sum(common) < STOPPED_COMMON_SHARE * len(common):
+        return out
+    closing = date.fromisoformat(point["end"])
+    covers = {
+        _to_float(row["val"]): str(row["end"])
+        for row in _share_rows(facts, "dei", _COVER_TAG)
+        if 0 < (date.fromisoformat(row["end"]) - closing).days <= COVER_MAX_DAYS
+        and _to_float(row["val"])
+    }
+    # Deux nombres : plusieurs classes d'actions, donc aucun témoin.
+    if len(covers) != 1:
+        return out
+    (cover, cover_date), = covers.items()
+    if _near(point["value"], cover):
+        out["confirmed"] = {
+            "year": latest,
+            "last_period_end_year": max(ends),
+            "diluted": point["value"],
+            "cover_page": cover,
+            "cover_page_date": cover_date,
+            "common_years": len(common),
+            "common_years_near": sum(common),
+        }
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Échéancier de la dette (R65) — `docs/phase0/parallele-echeancier-dette.md`
 # ---------------------------------------------------------------------------
@@ -1471,6 +1531,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     scale_check = _check_per_share_scale(concepts)
     share_check = _check_share_scale(facts, concepts, closings)
     issued_check = _check_issued_shares(facts, concepts, closings)
+    stopped_check = _check_stopped_shares(facts, concepts)
     for name, block in concepts.items():
         series = block["series"]
         if series:
@@ -1504,5 +1565,6 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "per_share_scale_check": scale_check,
             "share_scale_check": share_check,
             "issued_shares_check": issued_check,
+            "stopped_shares_check": stopped_check,
         },
     }

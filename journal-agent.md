@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 10:25 UTC — pilote local (Opus) : D163, nos deux capitalisations côte à côte (`#1064`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1063` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1064` : notre capitalisation, celle de la cotation et leur rapport au même cours, dans les bandes et chez les pairs. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : critères commités avant lecture, 596 titres ; aucun seuil d'alerte ne tient (fondée à 85,1 % au mieux pour 90 %), donc aucune alerte servie. Écart médian 2,4 %.
+- **Reste faux** : aucun multiple ne change ; `EG` garde un P/E de 18,2, et `NAVN` (suivi) un P/B de 2,6 sur 3,15 Md$ contre 8,51 Md$ à la cotation.
+- **Suite** : après déploiement, relire `ticker_valuation_bands("EG")` au MCP, puis F122 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 09:40 UTC — pilote local (Opus) : D162, la règle de D161 sur les 10-Q (`#1063`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1062` fusionnée ; aucune ligne F `PRÊT`.

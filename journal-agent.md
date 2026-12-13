@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 01:12 UTC — pilote local (Sonnet) : R75-4, fiches des dépôts SEC (`#1042`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.
+- **Fait** : `#1042` (neuf fiches, seize modules ; sans fiche 64 → 48). CI verte, non fusionnée (le pilote s'en charge).
+- **Vu au MCP** (`health`, 01:10) : `presented_statements` 14 j, passage attendu à 04:00 UTC ; `exclusions` en échec (`ohchr`, tranché `#622`) ; BSX, ADBE et PODD ajoutés à la watchlist le 12/12.
+- **Suite** : R75 (famille suivante), R76, R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 00:56 UTC — pilote local (Sonnet) : R75-3, fiches de la famille macro (`#1041`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1040` fusionnée ; aucune ligne F `PRÊT`.

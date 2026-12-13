@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 02:58 UTC — pilote local (Sonnet) : R75-11, fiche des estimations d'analystes (`#1049`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1048` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1049` (une fiche complétée, deux modules ; sans fiche 11 → 9). CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R75 (9 modules restants), R76, R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 02:50 UTC — pilote local (Sonnet) : R75-10, fiches de l'identité des titres (`#1048`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1047` fusionnée ; aucune ligne F `PRÊT`.

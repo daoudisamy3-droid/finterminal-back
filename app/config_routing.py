@@ -2,6 +2,9 @@
 
 Sert au routeur multi-source (`try_sources_chain`). Chaque famille liste les
 sources à essayer dans l'ordre ; on retourne dès qu'une source répond.
+
+Chaque entrée a un lecteur (R76, `tests/test_measure_architecture.py`) : une
+famille servie ailleurs s'ordonne dans `app/routing.py` ou dans son service.
 """
 
 from __future__ import annotations
@@ -35,41 +38,11 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # deuxième : le format servi est le sien, et il ne coûte plus rien tant que
     # yfinance répond. TwelveData ferme la marche (budget 800/jour).
     "quote": ["yfinance", "fmp", "twelvedata"],
-    # OHLCV daily : même ordre, et **cette chaîne est enfin SUIVIE**.
-    # `AUDIT_DATA.md` §1.4 constatait depuis le 2026-09-14 que la route
-    # déclarait TwelveData ici sans jamais l'appeler. `twelvedata.get_time_series`
-    # était écrit et mort ; il est branché.
-    #
-    # FMP recule aussi pour une raison propre à cette famille : quand il
-    # répond, il ignore `period` et rend l'historique entier — mesuré le
-    # 2026-09-18, `/ohlcv?period=1y` sur AAPL sort à **206 Ko** par FMP contre
-    # **48 Ko** par yfinance.
-    "ohlcv_daily": ["yfinance", "fmp", "twelvedata"],
     # Earnings calendar : Finnhub meilleur que FMP (couverture mondiale).
     "earnings_calendar": ["finnhub", "fmp"],
-    # Macro US : FRED uniquement (illimité).
-    "macro_us": ["fred"],
     # Marchés globaux (indices, forex, commodities) : yfinance prioritaire
     # (TwelveData free ne couvre pas les indices), TwelveData en backup.
     "markets_global": ["yfinance", "twelvedata"],
-    # IPO calendar : Finnhub uniquement (gratuit).
-    "ipo_calendar": ["finnhub"],
-    # Holders 13F : breadth pré-calculée depuis les jeux structurés SEC (table
-    # `thirteenf_breadth`), yfinance pour le top détenteurs et le pourcentage
-    # institutionnel. US-only (couverture SEC).
-    #
-    # **FMP est retiré de cette ligne, et il n'y a rien à recâbler** :
-    # `app/services/holders.py` ne l'appelle plus depuis sa v2 — son endpoint
-    # `institutional-ownership` est « Restricted Endpoint » et n'a jamais
-    # répondu en production. Cette entrée décrivait donc une chaîne que
-    # personne ne parcourt, ce que `AUDIT_DATA.md` §4.6 compte parmi les trois
-    # familles où `ROUTING_POLICY` n'est pas suivi. Deux des trois se referment
-    # ici (`holders`, `ohlcv_daily`) ; la troisième (`quote` et son client
-    # Finnhub jamais utilisé) reste ouverte, cf. le rapport.
-    #
-    # Ligne DOCUMENTAIRE : `holders.py` ne lit pas ce dictionnaire. Elle vaut
-    # pour ce qu'elle dit, pas pour ce qu'elle pilote.
-    "holders": ["sec_bulk", "yfinance"],
     # Séries 1 an de la watchlist : **yfinance SEUL**, et l'exclusion de FMP est
     # une décision mesurée, pas un oubli.
     #
@@ -103,13 +76,6 @@ ROUTING_POLICY: dict[str, list[str]] = {
     #    l'autre — deux nombres, un seul titre, aucune façon de dire lequel est
     #    le bon.
     "watchlist_metrics": ["yfinance"],
-    # Short interest : FINRA est la source unique et le restera. Aucune autre
-    # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
-    # les agrégateurs commerciaux ne font que republier ce même dépôt.
-    "short_interest": ["finra"],
-    # Volumes hors bourse (R41-1) : FINRA OTC Transparency, source unique —
-    # c'est le régulateur qui collecte ces déclarations (règles 4552 et 6110).
-    "off_exchange": ["finra"],
     # Familles analystes du chantier analysts-yfinance (2026-09-16).
     #
     # `analyst_actions` : historique DATÉ des notes de courtiers. yfinance

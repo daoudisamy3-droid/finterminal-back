@@ -288,8 +288,8 @@ async def _route(
     ajouter un paramètre nommé par fournisseur. `try_sources` accepte depuis
     toujours un dictionnaire de taille quelconque — c'est cette signature-ci
     qui figeait le plan à `fmp`/`edgar`/`yfinance`, et c'est pour ça que
-    `ROUTING_POLICY["ohlcv_daily"]` déclarait TwelveData sans que personne ne
-    l'appelle (`AUDIT_DATA.md` §1.4).
+    TwelveData a été déclaré sur les cours sans que personne ne l'appelle
+    (`AUDIT_DATA.md` §1.4).
     """
     symbol = symbol.upper()
     fetch_funcs = {
@@ -409,7 +409,7 @@ async def get_quote(
     request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Cotation temps réel. FMP prioritaire, fallback yfinance puis TwelveData.
+    """Cotation temps réel. yfinance en tête, puis FMP, puis TwelveData.
 
     Format de réponse FMP préservé quelle que soit la source (normalisation).
     """

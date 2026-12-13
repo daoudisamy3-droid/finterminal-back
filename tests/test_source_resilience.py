@@ -448,11 +448,9 @@ def test_the_credit_burning_news_method_is_gone_and_so_is_its_chain_entry():
 def test_time_series_is_no_longer_a_dead_method():
     """`AUDIT_DATA.md` §1.4 : `twelvedata.get_time_series` écrite, jamais
     appelée. Elle est maintenant DANS la chaîne OHLCV quotidienne."""
-    from app.config_routing import ROUTING_POLICY
     from app.routing import get_data_sources
 
-    assert ROUTING_POLICY["ohlcv_daily"][-1] == "twelvedata"
-    assert "twelvedata" in get_data_sources("AAPL")["ohlcv"]
+    assert get_data_sources("AAPL")["ohlcv"][-1] == "twelvedata"
     assert "twelvedata" in get_data_sources("AIXA.DE")["ohlcv"]
 
 
@@ -600,14 +598,6 @@ def test_fmp_is_recule_never_deleted():
     plan = get_data_sources("AAPL")
     for family in ("quote", "ratios", "ohlcv"):
         assert "fmp" in plan[family], family
-
-
-def test_fmp_left_the_holders_chain_which_it_had_already_left_in_the_code():
-    from app.config_routing import ROUTING_POLICY
-    from app.routing import get_data_sources
-
-    assert "fmp" not in ROUTING_POLICY["holders"]
-    assert "fmp" not in get_data_sources("AAPL")["holders"]
 
 
 # --------------------------------------------------------------------------

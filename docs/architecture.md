@@ -147,19 +147,12 @@ terminal, et il est connu, pas résolu.
 contrôle de division. L'écran ne l'appelle pas (son manifeste la déclare
 « agrégat redondant ») et aucun outil MCP ne l'expose.
 
-**d. Deux tables de routage, et sept entrées que personne ne lit** (R76).
-`ROUTING_POLICY` et `_US_ROUTING`/`_INTL_ROUTING` décrivent en partie les mêmes
-familles. Sans lecteur : `ohlcv_daily`, `macro_us`, `ipo_calendar`, `holders`,
-`short_interest` et `off_exchange` dans la première, `holders` dans la seconde.
-Seule la ligne `holders` se dit documentaire ; celle de `ohlcv_daily` affirme
-« cette chaîne est enfin SUIVIE », alors que la route suit l'autre table. Même
-ordre aujourd'hui, donc aucun chiffre faux ; changer l'une ne changerait rien.
+**d. Deux tables de routage** décrivent en partie les mêmes familles
+(`ROUTING_POLICY` et `_US_ROUTING`/`_INTL_ROUTING`). Les sept entrées que
+personne ne lisait sont retirées (R76) ; un test refuse qu'il en revienne.
 
-**e. Des documents qui annoncent un autre programme** (R76). `README.md` décrit 39
-outils MCP quand l'inventaire en compte 138, et un arbre de trois services ; la
-description de `/quote` dit « FMP prioritaire » quand Yahoo est en tête depuis le
-2026-09-18 ; l'étape « Compteur d'outils MCP » de la CI additionne trois modules
-sur quatre et imprime **137**. Rien de tout cela n'est servi à l'écran.
+**e. Des documents qui annonçaient un autre programme** : corrigés par R76
+(`README.md`, description de `/quote`, compteur d'outils de la CI retiré).
 
 **f. Cinq fichiers de plus de 2 400 lignes** : les deux modules d'outils MCP, les
 routes d'un titre, les modèles de base, le DCF. Les découper ne corrigerait aucun

@@ -1,6 +1,10 @@
 """Client FINRA Query API — short interest bimensuel (Rule 4560).
 
-Première source du projet hors SEC EDGAR.
+Première source du projet hors SEC EDGAR. **Source unique** des positions
+courtes (aucune autre source publique ne publie les déclarations Rule 4560,
+les agrégateurs commerciaux republient ce même dépôt) et des volumes hors
+bourse (R41-1, FINRA OTC Transparency : c'est le régulateur qui collecte ces
+déclarations, règles 4552 et 6110).
 
 Accès
 -----

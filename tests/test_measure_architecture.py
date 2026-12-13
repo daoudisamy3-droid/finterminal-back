@@ -29,6 +29,15 @@ def test_aucun_cycle_au_chargement(releve):
     assert releve["cycles_au_chargement"] == []
 
 
+def test_aucune_entree_de_routage_sans_lecteur(releve):
+    """R76 : sept entrées décrivaient une chaîne que personne ne parcourait ;
+    changer leur ordre ne changeait rien, sans qu'un test rougisse."""
+    assert releve["familles_de_routage_sans_lecteur"] == {
+        "ROUTING_POLICY": [],
+        "_US_ROUTING / _INTL_ROUTING": [],
+    }
+
+
 def test_un_cycle_est_vu_et_une_chaine_n_en_est_pas_un():
     assert arch.cycles({"a": {"b"}, "b": {"c"}, "c": {"a"}, "d": {"a"}}) == [["a", "b", "c"]]
     assert arch.cycles({"a": {"b"}, "b": {"c"}, "c": set()}) == []

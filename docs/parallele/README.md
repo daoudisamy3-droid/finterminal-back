@@ -85,6 +85,7 @@ seul code.
 | P0 | La grille d'évaluation sur 20 | **Écrite** (13/12) | [P0.md](P0.md) |
 | P7 | FINRA Reg SHO, volume short quotidien | **Retenue** | [P7.md](P7.md) |
 | P14 | Banque mondiale, prix mensuels des matières premières | **Retenue** | [P14.md](P14.md) |
+| P15 | Multi-actifs : ce qui existe déjà, huit classes (13/12) | **Inventaire fait** ; la règle « observation seulement » n'est pas contrôlée (`#1091`) | [P15.md](P15.md) |
 | P14 | Correctif du bandeau de la fiche action | **Déjà livré** (front #257) | [P14.md](P14.md) |
 | P18 | Open Source Asset Pricing (Chen, Zimmermann) | **Retenue, données seules** | [P18.md](P18.md) |
 | P18 | Global Factor Data (Jensen, Kelly, Pedersen) | **Retenue sous condition** (CC BY-NC) | [P18.md](P18.md) |

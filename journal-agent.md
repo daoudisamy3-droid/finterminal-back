@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 19:30 UTC — pilote local (Sonnet) : R81, flux hors bourse (`#1085`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ouvert, aucune PR ouverte.
+- **Fait** : `#1085`, Phase 0 seule, non fusionnée (le pilote s'en charge). Ticket `#1084` ouvert.
+- **Mesuré** : Alpaca gratuit à 15 min (compte à créer, marque du hors bourse non établie) ; Massive 79 et 199 $/mois ; les contrats lus interdisent l'accès à un tiers, et la clé de FinTerminal est publique.
+- **Suite** : R82 ; R81-1 attend `#1084` (défaut : on s'arrête) ; D145 et D146 le 14/12 au soir.
+
 ## 2026-12-13 19:05 UTC — pilote local (Sonnet) : R80, filings.xbrl.org (`#1083`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#279` fusionnée.

@@ -15,6 +15,7 @@ from app.services import discovery_metrics as dm
 from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     form4_declarations,
+    mark_purchases_beside_plan,
     names_purchase_plan,
     split_duplicate_transactions,
     split_plan_purchases,
@@ -201,3 +202,68 @@ def test_a_line_whose_filing_was_not_read_stays_counted():
     row = {"type": "purchase", "insider": "Un", "shares": 50}
 
     assert split_plan_purchases([row]) == ([row], 0)
+
+
+def _spg_filing(*lines):
+    """Un Form 4 : `(code, jour, titre, note appelée sur la quantité)` par ligne (D164)."""
+    body = "".join(
+        f"<nonDerivativeTransaction><transactionCoding><transactionCode>{code}</transactionCode>"
+        "</transactionCoding><transactionAmounts><transactionShares><value>2</value>"
+        + (f'<footnoteId id="{note}"/>' if note else "")
+        + "</transactionShares></transactionAmounts></nonDerivativeTransaction>"
+        for code, _, _, note in lines
+    )
+    xml = (
+        "<ownershipDocument><reportingOwner><reportingOwnerId><rptOwnerCik>1</rptOwnerCik>"
+        "<rptOwnerName>Un</rptOwnerName></reportingOwnerId></reportingOwner>"
+        f"<nonDerivativeTable>{body}</nonDerivativeTable><footnotes>"
+        '<footnote id="F1">Shares acquired through the reinvestment of dividends</footnote>'
+        '<footnote id="F2">Weighted average price.</footnote></footnotes></ownershipDocument>'
+    )
+    rows = [
+        {"date": day, "insider": "Un", "security_title": title, "shares": 2, "price": 223.37,
+         "type": "purchase" if code == "P" else "sale", "value": 446.74}
+        for code, day, title, _ in lines
+    ]
+    return form4_declarations(rows, xml, "a")
+
+
+SPG_PLAN = ("P", "2026-06-30", "Common Stock", "F1")
+
+
+@pytest.mark.parametrize(
+    "line, beside",
+    [
+        (("P", "2026-06-30", "Common Stock", None), True),
+        (("P", "2026-06-30", "Common Stock", "F2"), False),  # sa note dit autre chose
+        (("P", "2026-07-01", "Common Stock", None), False),
+        (("P", "2026-06-30", "Preferred Stock", None), False),
+        (("S", "2026-06-30", "Common Stock", None), False),
+    ],
+)
+def test_a_silent_purchase_beside_a_plan_purchase_is_named_and_stays_counted(line, beside):
+    """`docs/phase0/achats-plan-voisins.md` : aucune règle ne prouve qu'elle vient du plan."""
+    marked = mark_purchases_beside_plan(_spg_filing(SPG_PLAN, line))
+    kept, excluded = split_plan_purchases(marked)
+    kept, _ = split_duplicate_transactions(kept)
+    signal = compute_smart_money_signal(kept, filings_count=1, filings_failed=0)
+
+    assert excluded == 1
+    assert [t["beside_plan_purchase"] for t in kept] == [beside]
+    assert signal["n_purchase_beside_plan"] == int(beside)
+    assert signal["n_buyers"] == int(line[0] == "P")
+
+
+def test_a_plan_purchase_of_another_filing_says_nothing():
+    silent = _spg_filing(("P", "2026-06-30", "Common Stock", None))
+    silent[0]["_form4"]["accession"] = "b"
+
+    marked = mark_purchases_beside_plan(_spg_filing(SPG_PLAN) + silent)
+
+    assert [t["beside_plan_purchase"] for t in marked] == [False, False]
+
+
+def test_an_unread_filing_is_unknown_not_false():
+    [row] = mark_purchases_beside_plan([{"type": "purchase", "insider": "Un", "shares": 50}])
+
+    assert row["beside_plan_purchase"] is None

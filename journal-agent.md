@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 17:26 UTC — pilote local (Sonnet) : R78, historiques sectoriels (`#1081`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `#1081`, Phase 0 seule ; CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : French depuis 1926-07 (16 archives), SPDR depuis 1998-12-22 (XLRE 2015, XLC 2018), aucun trou face à SPY. XLK mensuel 70 947 octets, hebdomadaire refusé.
+- **Vu** : la bougie mensuelle de décembre 1998 est amputée et la route ne le signale pas ; à traiter dans R79.
+- **Suite** : R79 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 17:08 UTC — pilote local (Sonnet) : D168 (`#1080`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T13:50:00Z",
-      "reveil_precedent": "Boston Scientific retrouve ses multiples, sur un nombre d'actions vérifié deux fois",
-      "reveil_prochain": "F125, puis D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T14:55:00Z",
+      "reveil_precedent": "Boston Scientific : l'écran dit sur quel nombre d'actions repose son calcul",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; compléter la file d'ici là",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 495 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 496 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 522 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -671,7 +671,7 @@
     { "ref": "F122", "type": "lot", "titre": "Front : montrer nos deux valeurs en bourse côte à côte dans Valorisation", "etat": "LIVRÉ", "pr": "front#273", "note": "Valorisation montre les deux valeurs en bourse : sur NAVN, 3,15 Md$ retenus ici contre 8,51 Md$ à la cotation." },
     { "ref": "F123", "type": "lot", "titre": "Front : signaler les achats de dirigeants qui voisinent un achat automatique", "etat": "LIVRÉ", "pr": "front#274", "note": "Sur Simon Property, la page des initiés dit maintenant que ses 17 achats du 30/06 voisinent un réinvestissement de dividendes : ils ne sont pas forcément des achats décidés." },
     { "ref": "F124", "type": "lot", "titre": "Front : dire pourquoi Boston Scientific n'a pas de multiple courant", "etat": "LIVRÉ", "pr": "front#275", "note": "La page Valorisation dit maintenant pourquoi rien n'est calculé, et que le dernier exercice chiffré est 2019." },
-    { "ref": "F125", "type": "lot", "titre": "Front : dire sur quel nombre d'actions Boston Scientific est valorisée", "etat": "PRÊT", "pr": null, "note": "Le multiple revient, mais l'écran ne dit pas encore qu'il repose sur une moyenne vérifiée plutôt que sur le nombre d'actions de fin d'année." },
+    { "ref": "F125", "type": "lot", "titre": "Front : dire sur quel nombre d'actions Boston Scientific est valorisée", "etat": "LIVRÉ", "pr": "front#276", "note": "La page Valorisation dit maintenant sur quel nombre d'actions repose la valeur en bourse de Boston Scientific." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -729,6 +729,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 14:55 UTC", "etape": "F125 : dire à l'écran sur quel nombre d'actions Boston Scientific est valorisée", "resultat": "En ligne : une phrase l'explique sous « Valeur en bourse ».", "suite": "D145 et D146 lundi 14/12 au soir ; d'ici là, compléter la file." },
     { "date": "2026-12-13 13:50 UTC", "etape": "D166 : vérifier la solution de rechange de Boston Scientific sur les années passées", "resultat": "Elle tient si deux preuves la confirment : 46 sociétés concernées, dont Boston Scientific, à 22,7 fois ses bénéfices.", "suite": "F125 : le dire à l'écran ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 13:18 UTC", "etape": "F124 : dire à l'écran pourquoi Boston Scientific n'a pas de multiple", "resultat": "En ligne : la page donne la cause et le dernier exercice chiffré, 2019.", "suite": "D166 : vérifier le calcul de rechange sur les années passées ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 12:50 UTC", "etape": "Boston Scientific : lui rendre ses multiples", "resultat": "Refusé sur mesure : parmi 96 sociétés dans ce cas, le calcul de rechange se trompe trop souvent. Aucun chiffre ne change.", "suite": "F124 : dire la cause à l'écran ; D166 : vérifier sur les années passées ; D145 et D146 lundi 14/12 au soir." },

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T11:40:00Z",
-      "reveil_precedent": "D164 : les achats de dirigeants voisins d'un achat automatique sont signalés",
-      "reveil_prochain": "F123 (le montrer à l'écran), puis D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T12:05:00Z",
+      "reveil_precedent": "F123 : les achats de dirigeants voisins d'un achat automatique sont signalés à l'écran",
+      "reveil_prochain": "compléter la file, puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 493 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 494 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 520 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -667,7 +667,7 @@
     { "ref": "F120", "type": "lot", "titre": "L'agenda de toutes les dates à venir, à l'écran", "etat": "LIVRÉ", "pr": "front#271", "note": "Toutes les prochaines dates sont sur une page, dans Actualités : pour EOG, détachement du dividende le 15/01/2027 et paiement le 29/01." },
     { "ref": "F121", "type": "lot", "titre": "Expliquer à l'écran une note laissée vide", "etat": "LIVRÉ", "pr": "front#272", "note": "Sur Boeing, l'écran dit maintenant pourquoi la note de solidité est vide : la société a déclaré aussi les actions qu'elle a rachetées." },
     { "ref": "F122", "type": "lot", "titre": "Front : montrer nos deux valeurs en bourse côte à côte dans Valorisation", "etat": "LIVRÉ", "pr": "front#273", "note": "Valorisation montre les deux valeurs en bourse : sur NAVN, 3,15 Md$ retenus ici contre 8,51 Md$ à la cotation." },
-    { "ref": "F123", "type": "lot", "titre": "Front : signaler les achats de dirigeants qui voisinent un achat automatique", "etat": "PRÊT", "pr": null, "note": "Pour que la page Smart Money de Simon Property dise que ses 17 achats sont douteux, au lieu d'afficher 11 acheteurs sans réserve." },
+    { "ref": "F123", "type": "lot", "titre": "Front : signaler les achats de dirigeants qui voisinent un achat automatique", "etat": "LIVRÉ", "pr": "front#274", "note": "Sur Simon Property, la page des initiés dit maintenant que ses 17 achats du 30/06 voisinent un réinvestissement de dividendes : ils ne sont pas forcément des achats décidés." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -725,6 +725,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 12:05 UTC", "etape": "F123 : dire à l'écran que des achats de dirigeants voisinent un achat automatique", "resultat": "En ligne sur la page des initiés ; sur Simon Property, les 17 achats sont marqués.", "suite": "Compléter la file ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 10:55 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Trouvé : sur Simon Property, des dividendes réinvestis automatiquement passent pour des achats de 11 dirigeants.", "suite": "D164, à mesurer avant de corriger ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 09:35 UTC", "etape": "Everest : vérifier la règle sur les rapports trimestriels", "resultat": "Pas assez sûre : elle se trompe chez une société sur dix, et sa version stricte ne porte que sur neuf sociétés. Aucun chiffre ne change.", "suite": "D163 : avertir quand nos deux valeurs en bourse se contredisent ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 09:10 UTC", "etape": "Chercher d'autres sociétés dans le cas de Boeing", "resultat": "Sept trouvées, dont Everest et Occidental. La règle n'est pas encore assez prouvée : aucun chiffre ne change.", "suite": "D162 : la vérifier sur les rapports trimestriels ; D145 et D146 lundi 14/12 au soir." },

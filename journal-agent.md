@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 12:05 UTC — pilote local (Sonnet) : F123 marquée `LIVRÉ` (`#1068`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#274` fusionnée à 11:56.
+- **Fait** : `#1068` (file et état seulement), CI verte (`pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Suite** : compléter la file (rien de prenable avant lundi), puis D145 et D146 le 14/12 au soir.
+
 ## 2026-12-13 11:55 UTC — pilote local (Sonnet) : F123, les achats voisins d'un achat de plan à l'écran (`front#274`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1067` fusionnée et servie (MCP : `SPG` 17).

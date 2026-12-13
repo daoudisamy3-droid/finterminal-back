@@ -177,12 +177,6 @@ _US_ROUTING: dict[str, list[str]] = {
     # devant — c'est l'inverse de l'ordre habituel, et c'est mesuré.
     "recommendations": ["yfinance", "fmp"],
     "insiders": ["edgar", "fmp", "yfinance"],
-    # FMP est SORTI du chemin 13F depuis la v2 de `/holders` :
-    # `institutional-ownership` est « Restricted Endpoint » sur le plan souscrit
-    # et n'a jamais répondu en production (cf. l'en-tête de
-    # `app/services/holders.py`). Le laisser ici décrivait une chaîne que
-    # personne ne parcourt.
-    "holders": ["yfinance"],
     # FMP 0/7 à froid. **Non reculé** : `_yf_ds` rend
     # `{"dividends": {}, "splits": {}}` sans lever sur un titre qui n'en verse
     # pas, donc la tête yfinance « réussirait » toujours. Le cache négatif paie
@@ -275,7 +269,6 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "analyst_estimates": ["yfinance"],
     "recommendations": ["yfinance"],
     "insiders": [],
-    "holders": [],
     "dividends_splits": ["yfinance"],
     "earnings_calendar": ["yfinance"],
     "news": ["yfinance"],

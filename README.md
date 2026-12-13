@@ -15,17 +15,8 @@ Routing automatique selon le format du ticker, fallback gracieux si une source e
 
 ## Architecture
 
-```
-app/
-├── main.py          # Point d'entrée FastAPI + lifespan
-├── config.py        # Variables d'env, TTL, URLs
-├── cache.py         # Wrapper Redis async (dégradation gracieuse)
-├── exceptions.py    # TickerNotFound, RateLimit, SourceUnavailable, DataIncomplete
-├── routing.py       # is_us_ticker, get_data_sources, try_sources
-├── services/        # fmp.py, edgar.py, yfinance_service.py
-├── routes/          # ticker.py (endpoints /api/v1/ticker/{symbol}/*)
-└── models/          # responses.py (Pydantic)
-```
+- [`docs/architecture.md`](docs/architecture.md) : les couches, leurs frontières et les points faibles connus.
+- [`docs/inventaire.md`](docs/inventaire.md) : routes, outils MCP, services, travaux planifiés et tables. Généré du code (`python -m scripts.inventory`), aucun compte n'est recopié ici.
 
 ## Variables d'environnement
 
@@ -122,9 +113,9 @@ statut et l'étiquette machine d'une erreur (`out_of_coverage`,
 `data_unavailable`) sont relayés bruts : un agent ne doit jamais pouvoir
 confondre une absence de couverture définitive avec une panne passagère.
 
-Périmètre v1 : **lecture seule**. Les quatre routes mutantes du portefeuille
-sont hors périmètre — `transactions` est la seule table non reconstructible du
-dépôt, sans migration ni sauvegarde automatique.
+**Lecture seule** : les routes mutantes du portefeuille ne sont pas exposées —
+`transactions` est la seule table non reconstructible du dépôt, sans migration
+ni sauvegarde automatique.
 
 **Plafond de 200 Ko par réponse, qui REFUSE au lieu de tronquer.** Au-delà,
 l'outil rend `{"error": "payload_too_large", "bytes": …, "limit": 204800}` et
@@ -143,21 +134,11 @@ que les vingt réunies. Les descriptions sont écrites à la main — l'OpenAPI
 donne les entrées, pas les sorties (44 opérations sur 47 y déclarent
 `{"type": "object"}` nu) ni les contrats d'erreur.
 
-### Les 39 outils
+### Les outils
 
-| groupe | n | notes |
-|---|---:|---|
-| `health` | 1 | `deep=true` sonde réellement les six sources |
-| `ticker_*` | 23 | les 24 familles moins `/all` |
-| `portfolio_*` | 5 | transactions, summary, risk, fx, macro-context |
-| `macro_*` | 4 | les clés de séries sont dans le schéma, en `Literal` |
-| `markets_*` | 4 | indices, forex, commodities, ipo-calendar |
-| `screener*` | 2 | `screener` et ses 22 filtres, `screener_options` |
-
-Exclus du périmètre v1 : les **quatre routes mutantes** du portefeuille, `/`,
-`/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`. Un test
-balaie tous les noms d'outils pour `create` / `update` / `delete` / `import` :
-la lecture seule ne dépend pas de la vigilance.
+La liste est dans [`docs/inventaire.md`](docs/inventaire.md). Un test balaie tous
+les noms d'outils pour `create` / `update` / `delete` / `import` : la lecture
+seule ne dépend pas de la vigilance.
 
 ### Ce qu'un agent doit savoir avant d'utiliser ces outils
 

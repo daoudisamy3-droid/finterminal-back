@@ -208,20 +208,3 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
         run: python -m pytest -m "not network" -q
-
-      - name: Compteur d'outils MCP
-        # Le total est épinglé dans quatre fichiers de test, mais le compteur
-        # lui-même se lit dans le code et jamais de mémoire : cinq documents de
-        # branche ont déjà annoncé cinq totaux différents, tous justes depuis
-        # leur propre base. Cette étape l'imprime dans le journal pour qu'une
-        # PR n'ait plus à l'affirmer.
-        run: |
-          python - <<'PY'
-          import pathlib, re
-          total = 0
-          for name in ("app/mcp_server.py", "app/mcp_tools_ticker.py", "app/mcp_tools_data.py"):
-              n = len(re.findall(r"@server\.tool\(\)", pathlib.Path(name).read_text(encoding="utf-8")))
-              print(f"{name}: {n}")
-              total += n
-          print(f"TOTAL outils MCP: {total}")
-          PY

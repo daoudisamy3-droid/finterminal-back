@@ -10,13 +10,14 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Awaitable, Callable
+from typing import Any, Awaitable, Callable, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import case, func, literal, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config_portfolio import MARKET_INDEX_RULE, index_display_name
 from app.config_routing import ROUTING_POLICY
 from app.db import database as db_module
 from app.db.database import get_db
@@ -59,6 +60,7 @@ from app.services import (
     earnings_documents,
     equity_models,
     eur_equivalent,
+    event_study,
     filing_alerts,
     filings_search,
     foreign_reports,
@@ -89,7 +91,9 @@ from app.services.ohlcv_intervals import (
     partial_candles,
     relative_window_start,
 )
-from app.services.total_return import adjustment_rule_block
+from app.services.risk import last_closed_session_date, parse_closes
+from app.services.total_return import adjustment_rule_block, parse_dividends
+from app.services.watchlist_filings import rows_from_index
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
 from app.services.fmp import FMPService
@@ -1991,6 +1995,123 @@ async def get_risk_metrics(
         "symbol": symbol.upper(),
         "family": "risk_metrics",
     }
+
+
+@router.get("/{symbol}/event-study")
+async def get_event_study(
+    request: Request,
+    symbol: str,
+    type: Literal["earnings", "dividends", "fed", "filings"] = Query(
+        "earnings",
+        description=(
+            "Type d'événement : résultats, détachements de dividende, réunions "
+            "de la Fed, ou dépôts SEC 8-K portant une rubrique d'alerte"
+        ),
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Ce que le titre a fait autour de ses événements, l'indice retranché.
+
+    Méthode mesurée : `docs/phase0/etudes-evenements.md`. Un événement par ligne
+    (jour 0, rendement anormal de -1 à +1, cumul, bêta, séances d'estimation
+    retenues et exclues), puis la moyenne signée, son erreur-type et l'ampleur
+    moyenne, à lire contre celle des jours ordinaires (`ordinary`).
+
+    L'indice est celui du marché de cotation (`MARKET_INDEX_RULE`), **sans** le
+    mapping du portefeuille que `/risk-metrics` consulte d'abord : il range RIO,
+    coté à New York, sous le FTSE, clos au milieu de la séance étudiée.
+
+    Moins de quatre événements → moyennes `null` et `fewer_than_four_events`,
+    les événements restent servis. Dates de résultats illisibles → 200 dégradé
+    et nommé, sauf pour `type=earnings` (503). Aucun résultat mis en cache : les
+    lectures le sont déjà. Marché sans indice, ou dépôts d'un émetteur absent de
+    la SEC → 404 `out_of_coverage`. Source en panne → 503.
+    """
+    symbol = symbol.upper()
+    _, edgar, yfsvc = services
+    if type == "filings":
+        await _require_sec_cik_coverage(symbol, "Étude des dépôts SEC", "filing_alerts", edgar)
+
+    def _history(sym: str) -> Awaitable[list[dict[str, Any]]]:
+        # La même lecture que `/risk-metrics` : une seule entrée de cache.
+        return yfsvc.get_history(sym, period="10y", interval="1d", auto_adjust=False)
+
+    async def _events(
+        closes: dict[date, float],
+    ) -> tuple[str, list[dict[str, Any]], str | None]:
+        if type == "fed":
+            data, reason = await request.app.state.fomc.get_meetings(date.today())
+            if data is None:
+                raise SourceUnavailableError("federal_reserve", str(reason))
+            instants = event_study.fed_instants(data["meetings"])
+            return "federal_reserve", [{"at": i} for i in instants], min(instants, default="")[:10]
+        submissions, _ = await edgar.get_submissions_resolved(symbol)
+        rows = rows_from_index(symbol, submissions, event_study.since(closes))
+        filed = submissions["filings"]["recent"]["filingDate"]
+        return "edgar", event_study.filing_events(rows), min(filed, default=None)
+
+    earnings: list[str] | None
+    events_from: str | None = None
+    try:
+        info, rows = await asyncio.gather(yfsvc.get_info(symbol), _history(symbol))
+        zone = info.get("exchangeTimezoneName")
+        cutoff = last_closed_session_date(None, zone)
+        closes = parse_closes(rows, cutoff)
+        dividends = parse_dividends(rows, cutoff)
+        market = info.get("market")
+        benchmark = MARKET_INDEX_RULE.get(market or "")
+        if benchmark is None or not closes:
+            raise OutOfCoverageError(
+                symbol,
+                f"étude d'événements — aucun indice tabulé pour le marché {market!r}"
+                if benchmark is None
+                else "étude d'événements — aucune séance close lisible",
+            )
+        try:
+            earnings = event_study.earnings_instants(await yfsvc.get_earnings_dates(symbol))
+        except (RateLimitError, SourceUnavailableError, TickerNotFoundError) as e:
+            if type == "earnings":
+                raise
+            logger.warning("event-study : dates de résultats illisibles sur %s : %s", symbol, e)
+            earnings = None
+        if type == "earnings":
+            source, events = "yfinance", [{"at": i} for i in earnings or []]
+        elif type == "dividends":
+            source = "yfinance"
+            events = [{"at": d.isoformat(), "amount": a} for d, a in dividends.items()]
+        else:
+            source, events, events_from = await _events(closes)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol} introuvable")
+    except (RateLimitError, SourceUnavailableError) as e:
+        logger.warning("event-study : source indisponible sur %s : %s", symbol, e)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    try:
+        index = parse_closes(await _history(benchmark), cutoff)
+    except (RateLimitError, SourceUnavailableError, TickerNotFoundError) as e:
+        # Un indice introuvable est notre panne, pas un titre inconnu.
+        logger.warning("event-study : indice %s indisponible : %s", benchmark, e)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+
+    data = await asyncio.to_thread(
+        event_study.build, type, events, earnings,
+        closes=closes, dividends=dividends, index=index, timezone_name=zone,
+    )
+    data["benchmark"] = {
+        "symbol": benchmark,
+        "name": index_display_name(benchmark),
+        "selection": "market_rule",
+        "rule_key": market,
+    }
+    data["sources"] = {
+        "prices": "yfinance",
+        "events": source,
+        "earnings_dates": "yfinance",
+        # La liste peut commencer bien après les cours : l'index SEC de JPM ne
+        # couvre qu'un an. `null` pour les types lus avec les cours.
+        "events_from": events_from or None,
+    }
+    return {"source": "computed", "data": data, "symbol": symbol, "family": "event_study"}
 
 
 @router.get("/{symbol}/calendar-dates")

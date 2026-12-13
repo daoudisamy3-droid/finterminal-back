@@ -25,7 +25,7 @@ MARKET_FAMILIES = frozenset({
     "also-viewed", "analyst-actions", "analyst-estimates",
     "analyst-grades", "calendar-dates", "cost-of-capital", "dcf",
     "dividends-splits", "earnings-calendar", "earnings-surprises",
-    "equity-valuation", "fundamentals", "fundamentals/long",
+    "equity-valuation", "event-study", "fundamentals", "fundamentals/long",
     "fundamentals/quarters", "fundamentals/ttm", "growth-estimates", "holders",
     "implied-volatility", "intraday-volatility", "news", "ohlcv", "peers",
     "price-target", "profile", "quality", "quote", "ratios", "recommendations",

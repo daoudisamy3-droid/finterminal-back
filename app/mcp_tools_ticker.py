@@ -56,7 +56,7 @@ pourrait que renoncer.
 # et fait `issubclass(param.annotation, Context)`. Sur une chaîne, `TypeError`
 # à l'import — l'application ne démarre plus. Un test verrouille l'absence.
 
-from typing import Any, Awaitable, Callable
+from typing import Any, Awaitable, Callable, Literal
 
 from mcp.server.fastmcp import FastMCP
 
@@ -2098,6 +2098,44 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
             f"/api/v1/ticker/{symbol}/filing-alerts",
             {"months": months, "limit": limit},
         )
+
+    @server.tool()
+    async def ticker_event_study(
+        symbol: str,
+        type: Literal["earnings", "dividends", "fed", "filings"] = "earnings",
+    ) -> dict[str, Any]:
+        """Ce que le titre a fait autour de ses événements PASSÉS, l'indice retranché.
+
+        `type` : `earnings` (résultats, par défaut), `dividends` (détachements), `fed`
+        (réunions programmées, depuis 2021), `filings` (8-K portant une rubrique
+        de `ticker_filing_alerts`). Dix ans de cours au plus.
+
+        Rendement anormal = rendement du titre moins ce qu'explique l'indice de
+        son marché (`benchmark`), sur un modèle estimé sur 120 séances finissant
+        11 séances avant. Tout est en POURCENTAGE. `events` : une ligne par
+        événement, `abnormal_pct` = [veille, jour 0, lendemain], `car_pct` leur
+        somme, bêta, séances d'estimation retenues et exclues. `not_measured`
+        nomme les événements écartés et leur raison.
+
+        LIRE `summary` AVEC SON ERREUR-TYPE : une moyenne à moins de deux
+        `standard_error_pct` de zéro ne se distingue pas du hasard, et c'était
+        le cas des résultats sur les dix titres mesurés. `mean_abs_car_pct` est
+        l'AMPLEUR, toujours positive : elle ne veut rien dire seule, la comparer
+        à `ordinary.mean_abs_car_pct` (les jours sans résultats). Moins de
+        quatre événements : moyennes `null`, `fewer_than_four_events`.
+
+        `summary_without_confounded` refait la moyenne sans les événements à une
+        séance d'un résultat. `overlapping_windows` compte ceux dont la fenêtre
+        mord sur la suivante : ils ne sont pas indépendants. Sans date de
+        résultats dans la série (RIO), `confounded_with_earnings` et `ordinary`
+        sont `null`, raison dans `earnings_unavailable_reason`.
+        `sources.events_from` : début de la liste Fed ou SEC, qui peut ne
+        couvrir qu'un an chez un gros déposant (JPM).
+
+        AUCUNE PRÉVISION, AUCUN VERDICT. `filings` hors SEC, ou marché sans
+        indice tabulé -> 404 `out_of_coverage`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/event-study", {"type": type})
 
     @server.tool()
     async def ticker_comment_letters(symbol: str) -> dict[str, Any]:

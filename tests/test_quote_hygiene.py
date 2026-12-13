@@ -234,8 +234,9 @@ def test_the_quote_fallback_reads_the_short_ttl_key_and_never_the_profile_key():
     # Le troisième (R46-1) lit le NOM de l'émetteur pour la recherche
     # d'actualités hors US : une donnée d'identité, stable, à sa place sous
     # `profile`. Un quatrième, le bloc profil de `/all`, est parti avec elle
-    # (R77).
-    assert len(quote_fallbacks) == 3, quote_fallbacks
+    # (R77). R82-1 en remet un quatrième : marché et fuseau de l'étude
+    # d'événements, deux données stables, aucun prix.
+    assert len(quote_fallbacks) == 4, quote_fallbacks
     assert CACHE_TTL["quote"] <= 3600 < CACHE_TTL["profile"]
 
 

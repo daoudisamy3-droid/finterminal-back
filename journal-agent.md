@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 13:55 UTC — pilote local (Opus) : D166, `BSX` retrouve ses multiples (`#1072`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1071` verte, non fusionnée.
+- **Fait** : `#1072`, non fusionnée (le pilote s'en charge). Elle contient le commit de `#1071`, fermée en doublon.
+- **Mesuré** : critères poussés avant lecture, exercices passés seulement. Moyenne diluée confirmée par la page de garde et l'histoire : 95,8 % de 137 émetteurs justes, contre 87,2 % pour le nombre de clôture. Page de garde seule refusée (histoire à 83,7 %).
+- **Vérifié** : règle codée et règle mesurée désignent les mêmes 46 émetteurs sur 20 609 fichiers. `BSX` : P/E 22,7 au cours du 11/12.
+- **Reste** : lire `ticker_valuation_bands("BSX")` au MCP après déploiement ; `GMED` garde son `null`.
+- **Suite** : F125 (front), puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 13:20 UTC — pilote local (Sonnet) : F124 marquée `LIVRÉ` (`#1071`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#275` fusionnée à 13:11.

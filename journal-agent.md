@@ -1,4 +1,14 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 21:50 UTC — pilote local (Opus) : R82-2, les récessions par industrie (`#1088`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#280` fusionnée.
+- **Fait** : `#1088`, Phase 0 seule, CI verte, non fusionnée (le pilote s'en charge). F129 y passe `LIVRÉ`, R82-3 entre dans la file.
+- **Mesuré** : 14 récessions, douze industries. Marché retranché, cinq s'en écartent contre 0,88 par hasard (0,6 %) ; avec le modèle de marché, trois (6,3 %, critère manqué). Les deux se serviront côte à côte.
+- **Corrigé en relisant** : la sonde jugeait sur la variante que R2 écartait.
+- **Pas mesuré** : le retard d'annonce du NBER (`nber.org` en 403).
+- **Relu en production** : `ticker_event_study("TMDX")`, conforme à l'attendu.
+- **Suite** : R82-3 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 21:23 UTC — pilote local (Sonnet) : F129, réactions autour des événements (`front#280`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1087` fusionnée.

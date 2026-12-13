@@ -1,0 +1,2539 @@
+{
+ "read_at": "2026-12-13T17:10:28+00:00",
+ "french": {
+  "5_monthly": {
+   "bytes": 66523,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "575f4a9eff9db086ce35ce5ea29de349b57dee8798e67d8c98157f199471f57b",
+   "member": "5_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Cnsmr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "HiTec": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 20926,
+   "all_series_bytes": 104473
+  },
+  "5_daily": {
+   "bytes": 520842,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "5c06d24b3212e57f38428a2abf2869fcf61f674026b76faeba5f3c8ac8c3afa9",
+   "member": "5_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Cnsmr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "HiTec": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "10_monthly": {
+   "bytes": 119077,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "33f09b685ca024356d8240c4e9c7be3d4c445687a275714b9b94d64aefbb1ad1",
+   "member": "10_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "NoDur": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Enrgy": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "HiTec": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Shops": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21035,
+   "all_series_bytes": 209338
+  },
+  "10_daily": {
+   "bytes": 935802,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "2726b844b8097e5622b53c6701987509f729e4ce6d74230bb0c4f62e74c00231",
+   "member": "10_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "NoDur": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Enrgy": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "HiTec": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Shops": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "12_monthly": {
+   "bytes": 139331,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "3b8d703f4835e549c044dc94e404d1270fcfb712a6cbffef95bd5ae3ca2e2e7c",
+   "member": "12_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "NoDur": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Enrgy": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BusEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Shops": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Money": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21035,
+   "all_series_bytes": 251249
+  },
+  "12_daily": {
+   "bytes": 1095361,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+   "member": "12_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "NoDur": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Enrgy": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "BusEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Shops": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Money": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "17_monthly": {
+   "bytes": 187655,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "59d3017bea9998db136b88f15c9dde46176fb6754d0b5c7955d6496b948ad222",
+   "member": "17_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Food": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnsum": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Machn": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cars": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Finan": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21063,
+   "all_series_bytes": 356453
+  },
+  "17_daily": {
+   "bytes": 1511878,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "034b8d4fb181db11643b70bb4736fd588f85ec455740ace2ce6b76011184f7c7",
+   "member": "17_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Food": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Durbl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnsum": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Machn": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cars": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Finan": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "30_monthly": {
+   "bytes": 314686,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "8a31da81e7c9b2857a7ab3c2c73a1b75fdea094793e56eecaa45ec3cdfa1b0cd",
+   "member": "30_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created by CMPT_IND_RETS using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Food": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Games": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hshld": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Txtls": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Carry": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Servs": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BusEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21194,
+   "all_series_bytes": 629671
+  },
+  "30_daily": {
+   "bytes": 2602103,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "9db76a58419f6809f2ff9be236bc42e7f1ea45f18111a1baaf9a5af902658a24",
+   "member": "30_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created by CMPT_IND_RETS using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Food": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Games": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hshld": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Txtls": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Carry": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Servs": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "BusEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "38_monthly": {
+   "bytes": 377079,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "089f02d708660f33cc2a145f0e3ef2d18a3879631056a65421df85dbe3be6024",
+   "member": "38_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Agric": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 20
+    },
+    "Mines": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Stone": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Txtls": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Apprl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Wood": {
+     "first": "1927-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chair": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Print": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Ptrlm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Lethr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Glass": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Metal": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "MtlPr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Machn": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Elctr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cars": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Instr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Phone": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "TV": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Utils": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Garbg": {
+     "first": "1972-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Steam": {
+     "first": "1973-07",
+     "last": "2000-03",
+     "missing_inside": 115
+    },
+    "Water": {
+     "first": "1985-07",
+     "last": "1986-06",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Money": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Srvc": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Govt": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 272
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 126
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21122,
+   "all_series_bytes": 735383
+  },
+  "38_daily": {
+   "bytes": 3213900,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "66810461e70343c35d1dc90a37629550912c692d4d10bec4896e3650fe535c09",
+   "member": "38_Industry_Portfolios_daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Agric": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 424
+    },
+    "Mines": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Stone": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Txtls": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Apprl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Wood": {
+     "first": "1927-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 2
+    },
+    "Chair": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Print": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Ptrlm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Lethr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Glass": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Metal": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "MtlPr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Machn": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Elctr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cars": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Instr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Manuf": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Phone": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "TV": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 15
+    },
+    "Utils": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Garbg": {
+     "first": "1972-07-03",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Steam": {
+     "first": "1973-07-02",
+     "last": "2000-03-27",
+     "missing_inside": 2440
+    },
+    "Water": {
+     "first": "1985-07-01",
+     "last": "1986-06-30",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Money": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Srvc": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Govt": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 5716
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 2755
+    }
+   }
+  },
+  "48_monthly": {
+   "bytes": 481870,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "365fdd32c46241a165903cd534b34455d6ca82151ef6b0a0b11cb3bad73e777b",
+   "member": "48_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Agric": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Soda": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Toys": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Fun": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hshld": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1969-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "MedEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Drugs": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1930-07",
+     "last": "2026-10",
+     "missing_inside": 12
+    },
+    "Txtls": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BldMt": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mach": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Aero": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Ships": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Guns": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Gold": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "PerSv": {
+     "first": "1927-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BusSv": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Comps": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chips": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "LabEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1929-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Boxes": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Banks": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Insur": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "RlEst": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21194,
+   "all_series_bytes": 966834
+  },
+  "48_daily": {
+   "bytes": 4105459,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "625be85b682c399b7fac6ac53c41e9074c3eb9c54ff3d431bba06bf33640b4e2",
+   "member": "48_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Agric": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Soda": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Toys": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 2
+    },
+    "Fun": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Hshld": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1969-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "MedEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Drugs": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1930-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 310
+    },
+    "Txtls": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "BldMt": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mach": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Aero": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Ships": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Guns": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Gold": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "PerSv": {
+     "first": "1927-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 16
+    },
+    "BusSv": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Comps": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chips": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "LabEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Paper": {
+     "first": "1929-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 34
+    },
+    "Boxes": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Banks": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Insur": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "RlEst": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  },
+  "49_monthly": {
+   "bytes": 490180,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "13935b0f6e099f8c37561e111a9c4c4e8658b9be53e52db540f96ff3c8c1522e",
+   "member": "49_Industry_Portfolios.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 1204,
+   "first": "1926-07",
+   "last": "2026-10",
+   "columns": {
+    "Agric": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Soda": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Toys": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Fun": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hshld": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1969-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "MedEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Drugs": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1930-07",
+     "last": "2026-10",
+     "missing_inside": 12
+    },
+    "Txtls": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BldMt": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mach": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Aero": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Ships": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Guns": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Gold": {
+     "first": "1963-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "PerSv": {
+     "first": "1927-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "BusSv": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Hardw": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Softw": {
+     "first": "1965-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Chips": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "LabEq": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Paper": {
+     "first": "1929-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Boxes": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Banks": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Insur": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "RlEst": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07",
+     "last": "2026-10",
+     "missing_inside": 0
+    }
+   },
+   "months_absent_from_file": 0,
+   "largest_series_bytes": 21194,
+   "all_series_bytes": 979807
+  },
+  "49_daily": {
+   "bytes": 4180758,
+   "content_type": "application/x-zip-compressed",
+   "sha256": "40f34cf571d1f6ae4aed9474ef4445adfdd06a34f6bd826b5830853d50d68353",
+   "member": "49_Industry_Portfolios_Daily.csv",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "rows": 26360,
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "columns": {
+    "Agric": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Food": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Soda": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Beer": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Smoke": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Toys": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 2
+    },
+    "Fun": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Books": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Hshld": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Clths": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hlth": {
+     "first": "1969-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "MedEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Drugs": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Chems": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rubbr": {
+     "first": "1930-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 310
+    },
+    "Txtls": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "BldMt": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Cnstr": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Steel": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "FabPr": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mach": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "ElcEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Autos": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Aero": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Ships": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Guns": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Gold": {
+     "first": "1963-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Mines": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Coal": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Oil": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Util": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Telcm": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "PerSv": {
+     "first": "1927-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 16
+    },
+    "BusSv": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Hardw": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Softw": {
+     "first": "1965-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Chips": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "LabEq": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 1
+    },
+    "Paper": {
+     "first": "1929-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 34
+    },
+    "Boxes": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Trans": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Whlsl": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Rtail": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Meals": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Banks": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Insur": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "RlEst": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Fin": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    },
+    "Other": {
+     "first": "1926-07-01",
+     "last": "2026-10-30",
+     "missing_inside": 0
+    }
+   }
+  }
+ },
+ "etfs": {
+  "XLB": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1406,
+   "splits": {
+    "2025-12-05": 2.0
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLC": {
+   "first": "2018-06-19",
+   "last": "2026-12-11",
+   "sessions": 2133,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1128,
+   "splits": {},
+   "weekly": {
+    "first": "2018-06-18",
+    "bars": 443,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "2018-06-01",
+    "bars": 103,
+    "days_after_daily": -18
+   }
+  },
+  "XLE": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.2014,
+   "splits": {
+    "2025-12-05": 2.0
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLF": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1667,
+   "splits": {
+    "2016-09-19": 1.231
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLI": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1265,
+   "splits": {},
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLK": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.161,
+   "splits": {
+    "2025-12-05": 2.0
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLP": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.094,
+   "splits": {},
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLRE": {
+   "first": "2015-10-08",
+   "last": "2026-12-11",
+   "sessions": 2811,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.16,
+   "splits": {},
+   "weekly": {
+    "first": "2015-10-05",
+    "bars": 584,
+    "days_after_daily": -3
+   },
+   "monthly": {
+    "first": "2015-10-01",
+    "bars": 135,
+    "days_after_daily": -7
+   }
+  },
+  "XLU": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1279,
+   "splits": {
+    "2025-12-05": 2.0
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLV": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1205,
+   "splits": {},
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  },
+  "XLY": {
+   "first": "1998-12-22",
+   "last": "2026-12-11",
+   "sessions": 7036,
+   "missing_vs_spy": [],
+   "max_abs_daily_change": 0.1267,
+   "splits": {
+    "2025-12-05": 2.0
+   },
+   "weekly": {
+    "first": "1998-12-21",
+    "bars": 1460,
+    "days_after_daily": -1
+   },
+   "monthly": {
+    "first": "1998-12-01",
+    "bars": 337,
+    "days_after_daily": -21
+   }
+  }
+ }
+}

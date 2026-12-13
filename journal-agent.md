@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 23:10 UTC — pilote local (Sonnet) : R83, la grille sur 20 (`#1090`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#281` fusionnée.
+- **Fait** : `#1090`, `docs/parallele/P0.md` (trois portes puis huit critères sur 20), F130 passe `LIVRÉ`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : les trois décisions passées sont rendues (financial-services 16/20 ; Dark-Pool-Buying et Stooq fermés par une porte). Un seul cas éprouve la note.
+- **Pas lu** : l'artefact Parallèle (permission refusée) ; un barème qui y serait écrit prime.
+- **Suite** : R84 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 22:47 UTC — pilote local (Sonnet) : F130, les récessions à l'écran (`front#281`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1089` déployée.

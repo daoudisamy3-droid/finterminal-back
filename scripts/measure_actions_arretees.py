@@ -63,9 +63,12 @@ def next_quarter_cover(raw: dict[str, Any], filed: str) -> float | None:
     return values.pop() if len(values) == 1 else None
 
 
-def read_issuer(raw: dict[str, Any]) -> dict[str, Any] | None:
-    """La ligne d'un émetteur ; `kind` : `stopped` (population) ou `served` (témoin)."""
+def read_issuer(raw: dict[str, Any], judge_raw: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """La ligne d'un émetteur ; `kind` : `stopped` (population) ou `served` (témoin).
+
+    `judge_raw` : l'archive où lire le juge quand `raw` est arrêté à une date passée (D166)."""
     series = _Series(xf.extract_fundamentals(raw))
+    series.diluted_count_confirmed = False  # la base d'AVANT D166, pour que la sonde se rejoue
     years = [y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})]
     if not years or rv.share_count_concept(series) != (rv.SHARES_END, None):
         return None
@@ -77,7 +80,7 @@ def read_issuer(raw: dict[str, Any]) -> dict[str, Any] | None:
     if str(point.get("form") or "") not in DOMESTIC_ANNUAL_FORMS:
         return None
     value = float(point["value"])
-    judge = next_quarter_cover(raw, point["filed"])
+    judge = next_quarter_cover(judge_raw or raw, point["filed"])
     if closing:
         return {"kind": "served", "right": near(value, judge) if judge else None}
     ends, diluted = series.values[rv.SHARES_END], series.values[rv.SHARES_DILUTED]

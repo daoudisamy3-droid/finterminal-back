@@ -267,8 +267,12 @@ class _Series:
             for name, block in concepts.items()
         }
         # Exercices dont le nombre d'actions de clôture a été retiré (D160).
-        check = ((fundamentals or {}).get("coverage") or {}).get("issued_shares_check") or {}
+        coverage = (fundamentals or {}).get("coverage") or {}
+        check = coverage.get("issued_shares_check") or {}
         self.issued_share_years = frozenset(w["year"] for w in check.get("withheld") or ())
+        # La moyenne diluée relaie un nombre de clôture arrêté (D166).
+        self.diluted_count_confirmed = bool(
+            (coverage.get("stopped_shares_check") or {}).get("confirmed"))
 
     def value(self, concept: str, year: int) -> Decimal | None:
         return self.values.get(concept, {}).get(year)

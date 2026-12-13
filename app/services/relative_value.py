@@ -84,7 +84,8 @@ logger = logging.getLogger(__name__)
 # `v8` : les fondamentaux lus passent en v14 (D160) : la capitalisation de Boeing
 # est prise sur la moyenne diluée, plus sur ses actions émises.
 # `v9` : `current.market_cap_check` entre (D163).
-RELATIVE_VALUATION_CACHE_VERSION = "v9"
+# `v10` : les fondamentaux lus passent en v15 (D166) : `BSX` a ses multiples.
+RELATIVE_VALUATION_CACHE_VERSION = "v10"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -102,7 +103,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v9"
 # `v6` : même raison que `v7` ci-dessus (D144).
 # `v7` : même raison que `v8` ci-dessus, le dernier exercice étant touché (D160).
 # `v8` : `market_cap_checks` entre (D163).
-PEERS_CACHE_VERSION = "v8"
+# `v9` : même raison que `v10` ci-dessus, pour la cible et pour chaque pair (D166).
+PEERS_CACHE_VERSION = "v9"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante

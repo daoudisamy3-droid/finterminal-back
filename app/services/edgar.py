@@ -534,7 +534,10 @@ class EDGARService:
     # sort de la série, nommé dans `coverage.issued_shares_check`. Sans bump,
     # Boeing gardait 7 jours 1 012 M d'actions pour 785 M.
     # `docs/phase0/actions-emises.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v14"
+    #
+    # v15 (D166) : `coverage.stopped_shares_check` entre. Sans bump, BSX restait
+    # sans multiple 7 jours de plus.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v15"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

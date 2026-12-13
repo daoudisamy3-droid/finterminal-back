@@ -540,6 +540,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         sort de `shares_outstanding_end` et est nommé avec la page de garde
         dans `coverage.issued_shares_check.withheld` ; rien n'est recalculé.
 
+        UN NOMBRE D'ACTIONS DE CLÔTURE PEUT S'ARRÊTER (`BSX` : 2019).
+        `coverage.stopped_shares_check.confirmed` dit alors si la page de garde
+        du dernier rapport et les exercices communs confirment la moyenne
+        diluée à 10 % ; la capitalisation la prend dans ce seul cas. `null`
+        sinon. La page de garde n'est jamais servie comme nombre d'actions.
+
         UN POSTE DE BILAN EST CELUI DE LA CLÔTURE, JAMAIS D'UN TRIMESTRE.
         Un rapport annuel porte parfois des bilans trimestriels ou d'ouverture
         (`MPWR` : quatre bilans 2025 dans le 10-K du 2026-02-27 ; `TM` : une

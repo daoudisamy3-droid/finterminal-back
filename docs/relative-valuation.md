@@ -78,6 +78,14 @@ actions émises (Boeing, Disney : 30 émetteurs, D160,
 `docs/phase0/actions-emises.md`), même repli, raison
 `period_end_share_count_is_issued_shares`.
 
+**Et quand la série de clôture s'est arrêtée** avant le dernier exercice (`BSX` :
+2019), même repli, raison
+`period_end_share_count_stopped_and_diluted_count_confirmed`, **à deux
+conditions** : la page de garde du dernier rapport annuel est à 10 % de la
+moyenne diluée, et au moins 90 % des exercices communs (trois au minimum)
+concordent à 10 %. Sinon la capitalisation reste `null`
+(`docs/phase0/actions-cloture-arretees-passe.md`, D166).
+
 **La capitalisation de la cotation est servie à côté de la nôtre** (D163,
 `docs/phase0/ecart-capitalisation.md`) : `current.market_cap_check` et
 `peers.market_cap_checks`, avec leur rapport au même cours. `EG` sort à 2,0,

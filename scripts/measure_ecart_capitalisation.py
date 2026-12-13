@@ -21,7 +21,7 @@ import sys
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -109,7 +109,8 @@ def quote(symbol: str) -> dict[str, Any]:
 def last_split(q: dict[str, Any]) -> list[tuple[str, float]]:
     try:
         new, old = str(q["lastSplitFactor"]).split(":")
-        day = datetime.fromtimestamp(q["lastSplitDate"], timezone.utc).date()
+        # Pas `fromtimestamp` : Windows refuse une division antérieure à 1970.
+        day = date(1970, 1, 1) + timedelta(seconds=q["lastSplitDate"])
         return [(day.isoformat(), float(new) / float(old))]
     except (KeyError, TypeError, ValueError, ZeroDivisionError):
         return []

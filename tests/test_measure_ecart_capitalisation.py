@@ -41,4 +41,5 @@ def test_page_cover_sums_the_classes_and_applies_the_scale():
 
 def test_last_split_reads_a_reverse_split_and_refuses_the_unreadable():
     assert m.last_split({"lastSplitFactor": "1:20", "lastSplitDate": 1_765_411_200}) == [("2025-12-11", 0.05)]
+    assert m.last_split({"lastSplitFactor": "2:1", "lastSplitDate": -86_400}) == [("1969-12-31", 2.0)]
     assert m.last_split({"lastSplitFactor": None, "lastSplitDate": None}) == []

@@ -97,7 +97,7 @@ from __future__ import annotations
 
 import logging
 from bisect import bisect_right
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Any
 
@@ -148,6 +148,14 @@ ISSUER_DATA_UNAVAILABLE = "issuer_data_unavailable"
 # par une règle doit dire laquelle. L'étiquette est DESCRIPTIVE et ne porte
 # aucun jugement, comme tout le vocabulaire de ce module.
 SESSION_BOUNDARY = "exclude_closes_dated_after_the_last_closed_new_york_session"
+
+# --- NOTRE CAPITALISATION CONTRE CELLE DE LA COTATION (D163) -----------------
+#
+# `EG` servait 28,9 Md$ ici et 14,4 Md$ dans `/quote`, à la même clôture, sans un
+# mot. AUCUN SEUIL D'ALERTE : des quatre mesurés, de 10 à 100 %, aucun n'est fondé
+# neuf fois sur dix (au mieux 85 %, `docs/phase0/ecart-capitalisation.md`).
+MARKET_CAP_COMPARED = "compared"
+MARKET_CAP_UNAVAILABLE = "unavailable"
 
 # Bases de rachat net, servies dans `net_buybacks.basis`.
 NET_OF_ISSUANCE = "repurchases_minus_issuance_proceeds"
@@ -334,7 +342,7 @@ def normalise_market(market: dict[str, Any] | None) -> dict[str, Any]:
 
 def public_market(market: dict[str, Any]) -> dict[str, Any]:
     """Le bloc de marché SANS les séries — elles pèsent des centaines de Ko."""
-    return {k: v for k, v in (market or {}).items() if k not in ("closes", "splits")}
+    return {k: v for k, v in (market or {}).items() if k not in ("closes", "splits", "quote")}
 
 
 def share_count_concept(series: _Series) -> tuple[str, str | None]:
@@ -474,6 +482,56 @@ def capitalisation(
         "price_source": market.get("source"),
         "price_series": market.get("price_series"),
     }, None
+
+
+def quoted_market_cap(quote: dict[str, Any] | None) -> dict[str, Any]:
+    """La capitalisation de la cotation, avec son cours, son heure et sa source.
+
+    Son nombre d'actions n'est PAS repris : il ne remplace jamais le nôtre (D163).
+    """
+    q = quote or {}
+    at = q.get("regularMarketTime")
+    reason = None
+    if not q.get("regularMarketPrice"):
+        reason = "quote_unreadable"
+    elif not q.get("marketCap"):
+        reason = "quote_without_market_cap"
+    return {
+        "value": q.get("marketCap") or None,
+        "price": q.get("regularMarketPrice") or None,
+        "currency": q.get("currency"),
+        "priced_at": datetime.fromtimestamp(at, timezone.utc).isoformat() if at else None,
+        "source": "yfinance",
+        "reason": reason,
+    }
+
+
+def market_cap_check(
+    served: dict[str, Any] | None, quoted: dict[str, Any], currency: str | None
+) -> dict[str, Any]:
+    """Les deux capitalisations côte à côte, et leur rapport AU MÊME COURS.
+
+    Au même cours : en séance la cotation vit à un autre prix que notre clôture,
+    et ce mouvement n'est pas un désaccord sur la société. Rien n'est retiré ni
+    corrigé, et un côté illisible sort `unavailable`, sans rapport. Le rapport ne
+    dit pas LEQUEL des deux se trompe : la page de garde donne raison à la
+    cotation sur `EG`, à notre nombre sur `FOXA`.
+    """
+    reason = "no_served_market_value" if served is None else quoted["reason"]
+    if reason is None and quoted["currency"] != currency:
+        reason = "quote_currency_differs"
+    ratio = None
+    if reason is None:
+        ratio = (served["value"] / served["price_close_split_adjusted"]) / (
+            quoted["value"] / quoted["price"]
+        )
+    return {
+        "status": MARKET_CAP_UNAVAILABLE if ratio is None else MARKET_CAP_COMPARED,
+        "reason": reason,
+        "ratio": ratio,
+        "served_value": served["value"] if served else None,
+        "quoted": {k: v for k, v in quoted.items() if k != "reason"},
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -918,6 +976,9 @@ def compute_valuation_bands(
             "reason": reason,
             "multiples": _multiples_for(series, years[0], value, reason),
         }
+    current["market_cap_check"] = market_cap_check(
+        current["market_value_of_equity"], quoted_market_cap(market.get("quote")), currency
+    )
 
     bands = {
         name: {
@@ -995,6 +1056,39 @@ def current_multiples(
     return {name: block["value"] for name, block in blocks.items()}
 
 
+def _current_market_value(
+    fundamentals: dict[str, Any], market: dict[str, Any], bound: date
+) -> tuple[_Series, int | None, dict[str, Any] | None, str | None]:
+    """Séries, dernier exercice, capitalisation au comptant et raison de son absence."""
+    series = _Series(fundamentals or {})
+    years = [
+        y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})
+    ]
+    if not years:
+        return series, None, None, MISSING_INPUTS
+    cap_concept, _ = share_count_concept(series)
+    spot, reason = capitalisation(
+        series, max(years), cap_concept, market, (fundamentals or {}).get("currency"),
+        at="latest", until=bound,
+    )
+    return series, max(years), spot, reason
+
+
+def current_market_cap_check(
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
+) -> dict[str, Any]:
+    """`market_cap_check` de la capitalisation que `current_multiple_blocks` divise."""
+    market = normalise_market(market)
+    _, _, spot, _ = _current_market_value(
+        fundamentals, market, price_cutoff() if until is None else until
+    )
+    return market_cap_check(
+        spot, quoted_market_cap(market.get("quote")), (fundamentals or {}).get("currency")
+    )
+
+
 def current_multiple_blocks(
     fundamentals: dict[str, Any],
     market: dict[str, Any] | None,
@@ -1016,8 +1110,6 @@ def current_multiple_blocks(
     non close y contamine un chiffre de COMPARAISON et pas seulement le
     chiffre de la cible. Même borne, même défaut.
     """
-    series = _Series(fundamentals or {})
-    currency = (fundamentals or {}).get("currency")
     market = normalise_market(market)
     bound = price_cutoff() if until is None else until
 
@@ -1027,18 +1119,11 @@ def current_multiple_blocks(
     basis = price_basis(fundamentals, market, bound)
     if not basis["usable"]:
         return absent(basis["reason"])
-    years = sorted(
-        {y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})},
-        reverse=True,
-    )
-    if not years:
+    series, year, spot, reason = _current_market_value(fundamentals, market, bound)
+    if year is None:
         return absent(MISSING_INPUTS)
-    cap_concept, _ = share_count_concept(series)
-    spot, reason = capitalisation(
-        series, years[0], cap_concept, market, currency, at="latest", until=bound
-    )
     value = Decimal(str(spot["value"])) if spot else None
-    computed = _multiples_for(series, years[0], value, reason)
+    computed = _multiples_for(series, year, value, reason)
     # Un montant non publié ne porte pas de `reason`, seulement son statut.
     return {
         name: {

@@ -68,4 +68,63 @@ cotations ne répondent pas.
 
 ## 5. Résultats
 
-*(à écrire après la lecture)*
+Lu le **2026-12-13 à 09:53 UTC** depuis le pilote local (cours du 11/12, archive de
+la SEC du 23/11), après le commit du protocole. Un premier passage s'était arrêté
+sans rien écrire ni montrer (division antérieure à 1970, que Windows refuse de
+dater) ; seule cette lecture de date a changé. Gel :
+`ecart-capitalisation-gel.json` ; jugement : `ecart-capitalisation.json`. 606
+titres, **596 comparables**.
+
+Écart médian **2,4 %**, trois quarts des titres sous 7,6 %, un sur dix au-dessus de
+35,8 %, un sur vingt au-dessus du double.
+
+| seuil | alertes | jugées | K1 fondées (≥ 90 %) | K2 titres alertés (≤ 10 %) | A / B | tenu |
+|---|---|---|---|---|---|---|
+| 10 % | 137 | 134 | **85,1 %** | **22,9 %** | 9,8 % / 36,2 % | non |
+| 20 % | 92 | 89 | **83,1 %** | **15,2 %** | 5,0 % / 25,6 % | non |
+| 50 % | 51 | 48 | **79,2 %** | 8,3 % | 3,7 % / 13,0 % | non |
+| 100 % | 30 | **28** | **75,0 %** | 4,8 % | 1,4 % / 8,2 % | non |
+
+K3 : l'écart voit les 19 titres sur 19 dont la page de garde vaut plus du double ou
+moins de la moitié de notre nombre, à tous les seuils.
+
+**Verdict : aucun seuil ne tient. Les deux nombres et leur rapport sont servis, sans
+alerte** (§4).
+
+## 6. Ce que les alertes « à tort » contiennent
+
+Relu sur le gel, hors critère, sans rien recompter. Les nombres sont mesurés ; les
+**causes sont des lectures probables, aucune n'a été vérifiée dans un dépôt** :
+
+- **notre nombre et la page de garde s'accordent contre la cotation**, qui compte
+  bien plus d'actions : `IBKR` (444 M contre 1 704 M), `BX` (780 contre 1 234 M),
+  sans doute des parts de société de personnes ; `KMB` (332 contre 614 M), `VMRK`,
+  `GUER`, `WTG`, sans doute des actions émises depuis l'archive du 23/11 ;
+- **la cotation compte sans doute trop** : `FOXA`, 568 M quand la somme des classes
+  de la page de garde en donne 420 M environ ;
+- **l'unité diffère sans doute** (actions ordinaires contre certificats) : `ONC`,
+  `AKTX` ; **ou une division** comptée d'un seul côté : `CENN`, `TGL`.
+
+Certaines de ces alertes auraient donc pu être utiles ; le protocole les compte à
+tort et le seuil n'est pas rouvert. Ce qu'elles montrent : le rapport dit que les deux
+nombres divergent, **jamais lequel se trompe**. Sur `EG`, c'est le nôtre, trop
+grand ; sur `NAVN`, suivi, c'est le nôtre, trop petit (moyenne de l'exercice de
+l'introduction en bourse, D32) ; sur `TGL`, aucun des deux n'est sûr.
+
+## 7. Ce qui est servi
+
+`/valuation-bands` : `current.market_cap_check` ; `/relative-valuation` :
+`peers.market_cap_checks`, cible et pairs. Relu par les vraies routes le
+2026-12-13, sources réelles :
+
+| titre | notre capitalisation | cotation | rapport |
+|---|---|---|---|
+| `EG` | 28,89 Md$ | 14,38 Md$ | 2,01 |
+| `NAVN` | 3,15 Md$ | 8,51 Md$ | 0,37 |
+| `EOG` | 76,44 Md$ | 72,59 Md$ | 1,05 |
+| `BSX` | aucune (D159) | 63,72 Md$ | `null`, `no_served_market_value` |
+
+**Ce que ça ne fait pas** : aucun multiple ne change ni ne disparaît, le P/E d'`EG`
+reste à 18,2 ; les pairs au rapport loin de 1 restent dans les médianes.
+`/quality` (Altman Z) et `/shareholder-returns` n'ont pas ce contrôle : leurs
+capitalisations sont datées de la clôture d'exercice, sans cotation en face.

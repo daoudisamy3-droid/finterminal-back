@@ -2441,6 +2441,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         moins aussi cher que chaque fin d'exercice de son histoire », ce qui est
         une coordonnée, pas un verdict.
 
+        `current.market_cap_check` : notre capitalisation (`served_value`) à
+        côté de celle de la cotation (`quoted`), et leur `ratio` AU MÊME COURS.
+        Loin de 1, NE PAS CITER le P/E, le P/B ni le percentile sans le dire :
+        `EG` sort à 2,0 (28,9 Md$ ici, 14,4 Md$ à la cotation, nos actions
+        comptent les rachetées). Le rapport ne dit pas lequel se trompe, et
+        aucun seuil n'est servi : sur 596 titres, une alerte aurait eu tort 15
+        fois sur 100 au mieux. `ratio: null` a sa `reason`, ce n'est pas un
+        accord.
+
         `years` borne l'HISTORIQUE servi ; les quartiles et le percentile
         restent calculés sur l'histoire complète (défaut : tous — médiane 28 Ko,
         maximum mesuré 39 Ko).
@@ -2478,6 +2487,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         d'actions, passagers).
         `peers_not_comparable` : chaque pair sans aucun multiple, donc hors des
         médianes, et pourquoi.
+        `peers.market_cap_checks` : notre capitalisation rapportée à celle de la
+        cotation (`ratio`), cible et pairs. Loin de 1, les multiples de ce titre
+        sont à vérifier ; il reste dans les médianes.
 
         AUCUNE PRIME N'EST ÉCRÊTÉE, et une prime énorme reste possible. Ce qui
         a changé le 2026-09-19 est la SÉLECTION, pas le résultat : la liste

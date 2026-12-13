@@ -1,0 +1,177 @@
+{
+ "protocol": "docs/phase0/ecart-capitalisation.md",
+ "read_at": "2026-12-13T09:53:30+00:00",
+ "rows": 606,
+ "comparable": 596,
+ "unreadable": {
+  "ENB": "quote_currency_differs_from_presentation_currency",
+  "CP": "quote_currency_differs_from_presentation_currency",
+  "IMO": "quote_currency_differs_from_presentation_currency",
+  "ETHE": "no_quote_market_cap",
+  "CTGG": "no_quote_market_cap",
+  "FXA": "no_quote_market_cap",
+  "FXC": "no_quote_market_cap",
+  "SLE": "no_quote_market_cap",
+  "AAAU": "no_quote_market_cap",
+  "AGQ": "no_quote_market_cap"
+ },
+ "gap_quantiles": {
+  "50": 0.0244,
+  "75": 0.0759,
+  "90": 0.3584,
+  "95": 1.0085,
+  "99": 7.0294
+ },
+ "thresholds": [
+  {
+   "threshold": 0.1,
+   "alerts": 137,
+   "judged": 134,
+   "founded": 114,
+   "K1": 0.8507,
+   "K2": 0.2288,
+   "K2_by_group": {
+    "A": 0.0976,
+    "B": 0.3618
+   },
+   "K3": [
+    19,
+    19
+   ],
+   "wrongly": [
+    "AIV",
+    "AKTX",
+    "ASPN",
+    "BNAI",
+    "BX",
+    "CENN",
+    "CHPT",
+    "CNH",
+    "DLR",
+    "FOXA",
+    "GUER",
+    "IBKR",
+    "KMB",
+    "ONC",
+    "PEBO",
+    "RZLT",
+    "SPG",
+    "TGL",
+    "VMRK",
+    "WTG"
+   ],
+   "unjudged": [
+    "ONDS"
+   ],
+   "held": false
+  },
+  {
+   "threshold": 0.2,
+   "alerts": 92,
+   "judged": 89,
+   "founded": 74,
+   "K1": 0.8315,
+   "K2": 0.1525,
+   "K2_by_group": {
+    "A": 0.0505,
+    "B": 0.256
+   },
+   "K3": [
+    19,
+    19
+   ],
+   "wrongly": [
+    "AKTX",
+    "BNAI",
+    "BX",
+    "CENN",
+    "CHPT",
+    "CNH",
+    "FOXA",
+    "GUER",
+    "IBKR",
+    "KMB",
+    "ONC",
+    "RZLT",
+    "TGL",
+    "VMRK",
+    "WTG"
+   ],
+   "unjudged": [
+    "ONDS"
+   ],
+   "held": false
+  },
+  {
+   "threshold": 0.5,
+   "alerts": 51,
+   "judged": 48,
+   "founded": 38,
+   "K1": 0.7917,
+   "K2": 0.0831,
+   "K2_by_group": {
+    "A": 0.037,
+    "B": 0.1297
+   },
+   "K3": [
+    19,
+    19
+   ],
+   "wrongly": [
+    "AKTX",
+    "BX",
+    "CENN",
+    "GUER",
+    "IBKR",
+    "KMB",
+    "ONC",
+    "TGL",
+    "VMRK",
+    "WTG"
+   ],
+   "unjudged": [
+    "ONDS"
+   ],
+   "held": false
+  },
+  {
+   "threshold": 1.0,
+   "alerts": 30,
+   "judged": 28,
+   "founded": 21,
+   "K1": 0.75,
+   "K2": 0.0475,
+   "K2_by_group": {
+    "A": 0.0135,
+    "B": 0.0819
+   },
+   "K3": [
+    19,
+    19
+   ],
+   "wrongly": [
+    "AKTX",
+    "CENN",
+    "IBKR",
+    "ONC",
+    "TGL",
+    "VMRK",
+    "WTG"
+   ],
+   "unjudged": [],
+   "held": false
+  }
+ ],
+ "retained": null,
+ "named": {
+  "ADBE": 0.0612,
+  "EOG": 0.0531,
+  "MPWR": 0.0012,
+  "TMDX": 0.0136,
+  "TTAN": 0.0533,
+  "PODD": 0.0147,
+  "NAVN": 1.7013,
+  "RS": 0.0156,
+  "EG": 1.0085
+ }
+}

@@ -1227,7 +1227,7 @@ def compute_quality(
         rows.append(row)
 
     public_market = {
-        k: v for k, v in market.items() if k not in ("closes", "splits")
+        k: v for k, v in market.items() if k not in ("closes", "splits", "quote")
     }
     return {
         "entity_name": fundamentals.get("entity_name"),

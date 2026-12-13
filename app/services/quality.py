@@ -185,6 +185,8 @@ async def load_prices(symbol: str, yfsvc: Any) -> dict[str, Any]:
         "history_end": closes[-1][0],
         "closes": closes,
         "splits": splits,
+        # Pour `relative_valuation.market_cap_check` (D163), jamais servie telle quelle.
+        "quote": quote,
         "split_check": (
             {"status": "unverifiable", "reason": unreadable}
             if unreadable else {"status": "consistent"}

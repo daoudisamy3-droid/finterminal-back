@@ -78,6 +78,12 @@ actions émises (Boeing, Disney : 30 émetteurs, D160,
 `docs/phase0/actions-emises.md`), même repli, raison
 `period_end_share_count_is_issued_shares`.
 
+**La capitalisation de la cotation est servie à côté de la nôtre** (D163,
+`docs/phase0/ecart-capitalisation.md`) : `current.market_cap_check` et
+`peers.market_cap_checks`, avec leur rapport au même cours. `EG` sort à 2,0,
+`NAVN` à 0,37. Sans alerte : sur 596 titres, aucun des quatre seuils essayés n'est
+fondé neuf fois sur dix. Le nombre d'actions de la cotation n'est jamais repris.
+
 **La base est SERVIE, toujours** : `market_value_share_basis` en tête de
 payload, `shares_basis` dans chaque bloc de capitalisation. L'écart entre les
 deux est celui des rachats de l'exercice — 1,57 % sur AAPL FY2025, 0,16 % sur

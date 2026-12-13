@@ -83,7 +83,8 @@ logger = logging.getLogger(__name__)
 # capitalisation de `RC` est sortie à 725 M$ pour 80 M$ le 08/12, gardée 24 h.
 # `v8` : les fondamentaux lus passent en v14 (D160) : la capitalisation de Boeing
 # est prise sur la moyenne diluée, plus sur ses actions émises.
-RELATIVE_VALUATION_CACHE_VERSION = "v8"
+# `v9` : `current.market_cap_check` entre (D163).
+RELATIVE_VALUATION_CACHE_VERSION = "v9"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -100,7 +101,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v8"
 # `v5` : même raison que `v6` ci-dessus, et `peers_not_comparable` entre (D136).
 # `v6` : même raison que `v7` ci-dessus (D144).
 # `v7` : même raison que `v8` ci-dessus, le dernier exercice étant touché (D160).
-PEERS_CACHE_VERSION = "v7"
+# `v8` : `market_cap_checks` entre (D163).
+PEERS_CACHE_VERSION = "v8"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -229,8 +231,9 @@ async def get_valuation_bands(
 
 async def _current_blocks(
     symbol: str, edgar: Any, yfsvc: Any
-) -> tuple[dict[str, dict[str, Any]], int]:
-    """Multiples courants d'un émetteur, et la durée de cache qu'ils autorisent.
+) -> tuple[dict[str, dict[str, Any]], int, dict[str, Any]]:
+    """Multiples courants d'un émetteur, la durée de cache qu'ils autorisent, et sa
+    capitalisation confrontée à celle de la cotation (D163).
 
     Ne lève jamais : quatre `null` sur échec. Un émetteur sans comptes XBRL
     (`CBRS`) l'est encore demain et garde 24 h ; une SEC muette, dix minutes.
@@ -244,10 +247,13 @@ async def _current_blocks(
         return {
             name: {"value": None, "reason": relative_valuation.ISSUER_DATA_UNAVAILABLE}
             for name in relative_valuation.MULTIPLE_DEFINITIONS
-        }, CACHE_TTL[family if lasting else "input_unavailable"]
+        }, CACHE_TTL[
+            family if lasting else "input_unavailable"
+        ], relative_valuation.current_market_cap_check({}, None)
     return (
         relative_valuation.current_multiple_blocks(fundamentals, market),
         quality.market_ttl(market, family),
+        relative_valuation.current_market_cap_check(fundamentals, market),
     )
 
 
@@ -282,7 +288,7 @@ async def load_peer_block(
     loaded = await asyncio.gather(
         *(_current_blocks(s, edgar, yfsvc) for s in (symbol, *selected))
     )
-    results = [blocks for blocks, _ in loaded]
+    results = [blocks for blocks, _, _ in loaded]
     values = [{name: b["value"] for name, b in r.items()} for r in results]
     target, peer_values = values[0], dict(zip(selected, values[1:]))
 
@@ -290,6 +296,7 @@ async def load_peer_block(
         target, peer_values, {name: b["reason"] for name, b in results[0].items()}
     )
     served = sum(1 for b in comparison.values() if b["peer_median"] is not None)
+    peer_checks = {s: check for s, (_, _, check) in zip(selected, loaded[1:])}
     block = {
         "status": (
             relative_valuation.COMPUTED if served == len(comparison)
@@ -306,10 +313,18 @@ async def load_peer_block(
             for s, r in zip(selected, results[1:])
             if all(b["value"] is None for b in r.values())
         },
+        # Notre capitalisation sur celle de la cotation, pour la cible et chaque pair :
+        # aucun pair n'en sort des médianes (D163).
+        "market_cap_checks": {
+            "target": loaded[0][2],
+            "peers": {
+                s: {k: c[k] for k in ("ratio", "reason")} for s, c in peer_checks.items()
+            },
+        },
         "selection": selection,
         "multiples": comparison,
     }
-    await cache.set(key, block, min(ttl for _, ttl in loaded))
+    await cache.set(key, block, min(ttl for _, ttl, _ in loaded))
     return block
 
 

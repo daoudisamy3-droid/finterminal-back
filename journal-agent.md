@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 00:56 UTC — pilote local (Sonnet) : R75-3, fiches de la famille macro (`#1041`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1040` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1041` (six fiches, dix modules ; sans fiche 74 → 64). CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R75 (famille suivante), R76, R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 00:42 UTC — pilote local (Sonnet) : R75-2, fiches du portefeuille (`#1040`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1039` fusionnée ; aucune ligne F `PRÊT`.

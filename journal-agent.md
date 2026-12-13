@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 16:10 UTC — pilote local (Sonnet) : D167 (`#1077`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `#1077`, la cause de la société est servie face au secteur ; CI verte, non fusionnée.
+- **Mesuré** : 7 titres sur 9 vides, tous `missing_inputs`. À vérifier après déploiement : `ticker_relative_valuation("ADBE")`.
+- **Suite** : F127, puis D168 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 15:50 UTC — pilote local (Sonnet) : file complétée, D167 (`#1076`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; D145, D146 et R72-1 hors fenêtre.

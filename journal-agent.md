@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 05:40 UTC — pilote local (Sonnet) : file complétée, D158 et D159 (`#1056`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1055` fusionnée ; D145, D146 et R72-1 attendent leur date.
+- **Fait** : `#1056`, deux dettes `PRÊT` relevées au MCP sur la watchlist. CI verte (`pytest` sauté, documents seuls), non fusionnée.
+- **Mesuré** : `ADBE`, `AAPL`, `NVDA` : objectif de cours FMP sans nombre d'analystes ; `BSX` : créances non lues, actions de fin d'exercice arrêtées à 2019. `health` : `exclusions` toujours en échec (`#622`), `universe` périmé (D113), dernière opération saisie le 09/09 (95 j).
+- **Suite** : D158 puis D159 ; D145 et D146 lundi 14/12 au soir.
 ## 2026-12-13 05:35 UTC — pilote local (Sonnet) : R77, retrait de `/ticker/{symbol}/all` (`#1055`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1054` fusionnée ; aucune ligne F `PRÊT`.

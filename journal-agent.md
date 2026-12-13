@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 13:10 UTC — pilote local (Sonnet) : F124, la phrase du refus sur `BSX` (`front#275`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#275`, non fusionnée (le pilote s'en charge). Vraie route sur `BSX` et `KO`, `check:valuation` 313/313.
+- **Vu** : `check:unit` en échec une fois (délai de 5 s sous charge), 1 136/1 136 relancé seul.
+- **Non tenu** : le `CLAUDE.md` du front (331 Ko) ne se charge pas d'un coup, lu par recherches ciblées.
+- **Suite** : après fusion, PR back qui marque F124 `LIVRÉ` ; puis D166 en Opus, D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 12:50 UTC — pilote local (Opus) : D165, le repli de `BSX` mesuré et refusé (`#1070`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1069` fusionnée.

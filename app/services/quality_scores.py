@@ -244,6 +244,11 @@ _USED_CONCEPTS = (
 # ---------------------------------------------------------------------------
 
 
+# Le nombre d'actions déposé pour la clôture est celui des actions émises :
+# retiré en amont (`xbrl_facts._check_issued_shares`, D160).
+ISSUED_SHARES_FILED = "share_count_filed_is_issued_shares"
+
+
 class _Series:
     """Les séries d'un payload `/fundamentals/long`, indexées par année."""
 
@@ -261,6 +266,9 @@ class _Series:
             }
             for name, block in concepts.items()
         }
+        # Exercices dont le nombre d'actions de clôture a été retiré (D160).
+        check = ((fundamentals or {}).get("coverage") or {}).get("issued_shares_check") or {}
+        self.issued_share_years = frozenset(w["year"] for w in check.get("withheld") or ())
 
     def value(self, concept: str, year: int) -> Decimal | None:
         return self.values.get(concept, {}).get(year)
@@ -708,7 +716,8 @@ def piotroski(
         now = inputs("shares_outstanding_end")
         before = inputs("shares_outstanding_end", 1)
         if now is None or before is None:
-            return None, None, None
+            withheld = {year, year - 1} & series.issued_share_years
+            return None, None, ISSUED_SHARES_FILED if withheld else None
         p_now = series.point("shares_outstanding_end", year)
         p_before = series.point("shares_outstanding_end", year - 1)
         if share_basis == CURRENT_SPLIT_SHARE_BASIS:
@@ -922,6 +931,8 @@ def altman(
         reason = "sic_unavailable"
     elif guard:
         reason = guard
+    elif year in series.issued_share_years:
+        reason = ISSUED_SHARES_FILED
     elif not in1.missing:
         mve, reason = market_value_of_equity(series, year, period_end, market, currency)
     if in1.missing or reason or mve is None:

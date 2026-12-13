@@ -541,9 +541,9 @@ CONCEPTS: dict[str, Concept] = {
     # d'origine ne lui est donc jamais servi (cf. `quality_scores`).
     # Actions émises moins actions propres n'est PAS un repli : égal au tag dans
     # 75,8 % des 20 300 couples communs, et un tiers des émetteurs exacts au
-    # départ décrochent ensuite — BSX s'arrête donc à 2019. Le tag lui-même peut
-    # porter les actions ÉMISES (Boeing, 1 012 M pour 785 M en circulation) :
-    # dette D160 (`docs/phase0/creances-actions-bsx.md`).
+    # départ décrochent ensuite — BSX s'arrête donc à 2019, et la page de garde
+    # ne suffit pas à la valider (94,5 % pour 95 % requis). Le tag lui-même peut
+    # porter les actions ÉMISES : `_check_issued_shares` (D160).
     "shares_outstanding_end": Concept(SHARES, INSTANT,
         ("CommonStockSharesOutstanding",),
         ("NumberOfSharesOutstanding",),
@@ -1177,6 +1177,144 @@ def _check_share_scale(
     }
 
 
+# Actions ÉMISES déposées sous le tag des actions en circulation (D160,
+# `docs/phase0/actions-emises.md`). Boeing : 1 012,3 M servis fin 2025, 785,3 M
+# en page de garde du même 10-K. Le tag n'est soupçonné que s'il égale
+# `CommonStockSharesIssued` alors que des actions propres sont déposées ; la
+# page de garde tranche, jamais seule : elle doit s'écarter du tag de plus de
+# 5 % ET tomber à 2 % près sur émises moins propres. Sur l'archive de la SEC,
+# 243 exercices chez 76 émetteurs (Citrix, Badger Meter, Globe Life, Disney).
+#
+# RETIRÉE, pas remplacée par la soustraction : le juge indépendant (moyenne
+# pondérée de base) lui donne raison à 95,6 %, mais ne reconnaît le tag juste
+# qu'à 87,3 % pour 95 % requis, donc il ne prouve pas assez.
+_ISSUED_TAG = "CommonStockSharesIssued"
+_TREASURY_TAGS = (
+    "TreasuryStockCommonShares", "TreasuryStockShares", "TreasuryStockNumberOfSharesHeld",
+)
+_COVER_TAG = "EntityCommonStockSharesOutstanding"
+COVER_NEAR = 0.02
+COVER_FAR = 0.05
+COVER_MAX_DAYS = 150
+
+
+def _share_rows(facts: dict[str, Any] | None, taxonomy: str, tag: str) -> list[dict[str, Any]]:
+    node = (_facts_of(facts).get(taxonomy) or {}).get(tag) or {}
+    return [
+        row for row in (node.get("units") or {}).get("shares") or ()
+        if _is_annual_report(row) and _is_annual_instant(row)
+        and row.get("accn") and row.get("end") and _to_float(row.get("val")) is not None
+    ]
+
+
+def _cover_pages(facts: dict[str, Any] | None) -> dict[str, tuple[str, float] | None]:
+    """{dépôt: (date, nombre)} ; `None` si le dépôt en porte plusieurs (classes)."""
+    out: dict[str, tuple[str, float] | None] = {}
+    for row in _share_rows(facts, "dei", _COVER_TAG):
+        point = (str(row["end"]), _to_float(row["val"]))
+        out[row["accn"]] = point if out.get(row["accn"], point) == point else None
+    return out
+
+
+def _cover_verdict(issued: float, treasury: float, cover: float) -> str:
+    """Le tag vaut `issued` : la page de garde le contredit, le confirme, ou ne
+    tranche pas (division entre la clôture et elle, peu d'actions propres)."""
+    net = issued - treasury
+    from_tag = abs(cover / issued - 1)
+    from_net = abs(cover / net - 1) if net > 0 else math.inf
+    if from_tag > COVER_FAR and from_net <= COVER_NEAR:
+        return "contradicted"
+    if from_tag <= COVER_NEAR and from_net > COVER_FAR:
+        return "confirmed"
+    return "unsettled"
+
+
+def _check_issued_shares(
+    facts: dict[str, Any] | None, concepts: dict[str, Any],
+    closings: frozenset[str] | None = None,
+) -> dict[str, Any]:
+    """Retire un nombre d'actions de clôture que la page de garde du même
+    rapport dénonce comme étant les actions émises, et le nomme.
+
+    Chez un émetteur contredit, les autres exercices partent aussi : laissés à
+    côté d'un trou, ils porteraient les mêmes actions émises (Boeing 2008 et
+    2009, International Paper de 2008 à 2023 : 448,9 M servis, 346 M en page de
+    garde), sans actions émises déposées pour le prouver exercice par exercice.
+    Restent ceux que la page de garde confirme, et ceux dont la valeur diffère
+    des actions émises déposées pour la même clôture.
+    """
+    block = concepts["shares_outstanding_end"]
+    tagged = {(r["accn"], r["end"]): _to_float(r["val"])
+              for r in _share_rows(facts, USGAAP, CONCEPTS["shares_outstanding_end"].usgaap[0])}
+    treasury: dict[tuple[str, str], float] = {}
+    for tag in _TREASURY_TAGS:
+        for row in _share_rows(facts, USGAAP, tag):
+            treasury.setdefault((row["accn"], row["end"]), abs(_to_float(row["val"])))
+    covers = _cover_pages(facts)
+
+    # Par clôture : le soupçon et ce qu'en dit la page de garde DE CE rapport.
+    # Un comparatif repris dans un rapport suivant n'a pas de page de garde à lui.
+    suspects: dict[str, dict[str, Any]] = {}
+    issued_at: dict[str, set[float]] = {}
+    for row in _share_rows(facts, USGAAP, _ISSUED_TAG):
+        key, end = (row["accn"], row["end"]), row["end"]
+        issued, held = _to_float(row["val"]), treasury.get(key)
+        issued_at.setdefault(end, set()).add(issued)
+        tag_value = tagged.get(key)
+        if (closings and end not in closings) or not held or not issued or tag_value is None:
+            continue
+        if abs(tag_value - issued) >= 0.5:
+            continue
+        entry = suspects.setdefault(
+            end, {"values": set(), "verdict": "unsettled", "issued": issued,
+                  "treasury": held, "cover": None})
+        entry["values"].add(tag_value)
+        cover = covers.get(row["accn"])
+        if cover is None or not cover[1]:
+            continue
+        if not 0 < (date.fromisoformat(cover[0]) - date.fromisoformat(end)).days <= COVER_MAX_DAYS:
+            continue
+        verdict = _cover_verdict(issued, held, cover[1])
+        if entry["cover"] is None or verdict != "unsettled":
+            entry.update(verdict=verdict, issued=issued, treasury=held, cover=cover)
+
+    def suspect(row: dict[str, Any]) -> dict[str, Any] | None:
+        # Une valeur corrigée par un dépôt suivant n'est plus soupçonnée.
+        entry = suspects.get(str(row["end"]))
+        return entry if entry and row["value"] in entry["values"] else None
+
+    contradicted = any(
+        (suspect(row) or {}).get("verdict") == "contradicted" for row in block["series"])
+    withheld: list[dict[str, Any]] = []
+    kept: list[dict[str, Any]] = []
+    for row in block["series"]:
+        entry = suspect(row)
+        known = issued_at.get(str(row["end"]))
+        if entry is None:
+            keep = bool(known) and all(abs(row["value"] - v) >= 0.5 for v in known)
+        else:
+            keep = entry["verdict"] == "confirmed"
+        if not contradicted or keep:
+            kept.append(row)
+            continue
+        cover = entry["cover"] if entry else None
+        withheld.append({
+            "year": row["year"],
+            "end": row["end"],
+            "basis": ("cover_page_contradicts"
+                      if entry and entry["verdict"] == "contradicted"
+                      else "unsettled_beside_contradicted"),
+            "value_filed": row["value"],
+            "treasury_shares": entry["treasury"] if entry else None,
+            "cover_page": cover[1] if cover else None,
+            "cover_page_date": cover[0] if cover else None,
+            "form": row["form"],
+            "filed": row["filed"],
+        })
+    block["series"] = kept
+    return {"rule": "tag_equals_issued_shares_and_cover_page_contradicts", "withheld": withheld}
+
+
 # ---------------------------------------------------------------------------
 # Échéancier de la dette (R65) — `docs/phase0/parallele-echeancier-dette.md`
 # ---------------------------------------------------------------------------
@@ -1332,6 +1470,7 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     # couvertes ni dans `concepts_with_data`.
     scale_check = _check_per_share_scale(concepts)
     share_check = _check_share_scale(facts, concepts, closings)
+    issued_check = _check_issued_shares(facts, concepts, closings)
     for name, block in concepts.items():
         series = block["series"]
         if series:
@@ -1364,5 +1503,6 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "instants_off_fiscal_year_end": skipped_total.off_closing,
             "per_share_scale_check": scale_check,
             "share_scale_check": share_check,
+            "issued_shares_check": issued_check,
         },
     }

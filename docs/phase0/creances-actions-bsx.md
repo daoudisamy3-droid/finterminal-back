@@ -108,7 +108,6 @@ pont de §4, refusé parce qu'un tiers des émetteurs dans ce cas décrochent
 ensuite. Écrire maintenant une règle plus étroite qui laisserait passer BSX
 serait ajuster le critère au résultat.
 
-**Rouvrir seulement si** D160 établit que la page de garde départage (un témoin
-que cette mesure n'a pas utilisé ; BSX : 1 483,0 M par soustraction, 1 483,9 M en
-page de garde un mois après), ou si BSX dépose de nouveau `AccountsReceivableNetCurrent`
+**D160 a essayé la page de garde comme témoin** (`actions-emises.md`, K3) : 94,5 %
+pour 95 % requis, BSX reste à `null`. **Rouvrir seulement si** BSX dépose de nouveau `AccountsReceivableNetCurrent`
 ou `CommonStockSharesOutstanding`.

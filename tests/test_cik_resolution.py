@@ -593,6 +593,6 @@ def test_the_cache_version_was_bumped_for_this_change():
     bump plus récent contient celui-ci, la garde tient toujours. Puis v10 par
     la dette D72 (actions redéposées en milliers, `actions-echelle.md`), puis
     v11 par la dette D73 (bilan trimestriel pris pour la clôture,
-    `fin-exercice.md`), v12 par R65 (bloc `debt_maturities`) et v13 par R66
-    (échéancier éteint)."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v13"
+    `fin-exercice.md`), v12 par R65 (bloc `debt_maturities`), v13 par R66
+    (échéancier éteint) et v14 par D160 (actions émises retirées)."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v14"

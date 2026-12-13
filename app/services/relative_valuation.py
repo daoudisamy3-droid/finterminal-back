@@ -368,9 +368,15 @@ def share_count_concept(series: _Series) -> tuple[str, str | None]:
     que WMT (4/19) et EOG (6/19) ; AAPL (18/19), NEE (16/19) et LMT (14/18)
     restent sur le nombre de clôture, donc sur exactement la même base que
     l'Altman Z de `/quality`.
+
+    **Et quand le DERNIER exercice a été retiré** parce que l'émetteur y
+    déposait ses actions émises (D160) : ce qui reste de la série peut couvrir
+    la moitié des années, et le multiple courant sortirait `null`.
     """
     end_years = len(series.values.get(SHARES_END) or {})
     diluted_years = len(series.values.get(SHARES_DILUTED) or {})
+    if diluted_years and max(series.values[SHARES_DILUTED]) in series.issued_share_years:
+        return SHARES_DILUTED, "period_end_share_count_is_issued_shares"
     if end_years and end_years * 2 >= diluted_years:
         return SHARES_END, None
     if diluted_years:

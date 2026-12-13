@@ -528,7 +528,12 @@ class EDGARService:
     # v13 (R66) : un échéancier d'un exercice passé n'est plus servi quand le
     # dernier bilan porte 0 de dette à long terme. Sans bump, TTAN le gardait
     # 7 jours.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v13"
+    #
+    # v14 (D160) : un nombre d'actions de clôture qui est celui des actions ÉMISES
+    # sort de la série, nommé dans `coverage.issued_shares_check`. Sans bump,
+    # Boeing gardait 7 jours 1 012 M d'actions pour 785 M.
+    # `docs/phase0/actions-emises.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v14"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

@@ -534,6 +534,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         point est retiré (`removed`). Jamais multiplié. Sans témoin, rien
         n'est touché (`unchecked_years`, par concept).
 
+        DES ACTIONS ÉMISES NE SONT PAS DES ACTIONS EN CIRCULATION. Boeing
+        dépose les premières sous le tag des secondes (1 012 M pour 785 M fin
+        2025). Quand la page de garde du même rapport le contredit, le point
+        sort de `shares_outstanding_end` et est nommé avec la page de garde
+        dans `coverage.issued_shares_check.withheld` ; rien n'est recalculé.
+
         UN POSTE DE BILAN EST CELUI DE LA CLÔTURE, JAMAIS D'UN TRIMESTRE.
         Un rapport annuel porte parfois des bilans trimestriels ou d'ouverture
         (`MPWR` : quatre bilans 2025 dans le 10-K du 2026-02-27 ; `TM` : une
@@ -863,7 +869,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         un émetteur sans dépôt. `issuer.status` dit pourquoi le SIC manque :
         `not_requested` (pas de dépôt), `not_found`, `loaded` sans SIC, ou
         `unavailable` — la SEC n'a pas répondu, réponse gardée 10 min et non
-        24 h (D138). Le Z″ (1995), lui, est servi : il ne lit aucun
+        24 h (D138). Chez un émetteur US, la raison
+        `share_count_filed_is_issued_shares` dit que le nombre d'actions
+        déposé est celui des actions émises, rachetées comprises (Boeing) :
+        retiré, donc pas de capitalisation. Le Z″ (1995), lui, est servi : il ne lit aucun
         prix. Mesuré le 2026-09-18 : ASML.AS rend un Piotroski COMPLET (9/9),
         RIO.L 7 critères sur 9, et 8306.T (MUFG, bilan non classé) le seul
         DuPont 3 facteurs — exactement comme une banque américaine.

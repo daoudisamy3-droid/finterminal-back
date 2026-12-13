@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T06:09:00Z",
-      "reveil_precedent": "Objectif de cours : le nombre d'analystes s'affiche sur les grandes valeurs",
-      "reveil_prochain": "D159 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T07:10:00Z",
+      "reveil_precedent": "Boston Scientific : les notes incomplètes le restent, vérifié ; un chiffre faux trouvé sur Boeing",
+      "reveil_prochain": "D160 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -655,7 +655,8 @@
     { "ref": "D156", "type": "dette", "titre": "Ventes à découvert du jour : la durée demandée par l'assistant est ignorée", "etat": "LIVRÉ", "pr": "#1035", "note": "La durée demandée est respectée ; aucun autre outil de l'assistant n'avait ce défaut." },
     { "ref": "D157", "type": "dette", "titre": "Mémoire rapide : une panne en cours de route ne serait signalée nulle part", "etat": "LIVRÉ", "pr": "#1037", "note": "Une panne se voit désormais dans le bilan de santé et dans les journaux du serveur." },
     { "ref": "D158", "type": "dette", "titre": "Objectif de cours : le nombre d'analystes manque sur Apple, Adobe ou Nvidia", "etat": "LIVRÉ", "pr": "#1057", "note": "L'objectif de cours des grandes valeurs dit maintenant combien d'analystes le portent." },
-    { "ref": "D159", "type": "dette", "titre": "Boston Scientific : trois notes comptables sont incomplètes", "etat": "PRÊT", "pr": "—", "note": "Deux chiffres des comptes ne sont pas lus. On cherche où ils sont publiés, sans rien inventer." },
+    { "ref": "D159", "type": "dette", "titre": "Boston Scientific : trois notes comptables sont incomplètes", "etat": "LIVRÉ", "pr": "#1058", "note": "Vérifié sur 15 919 sociétés : les chiffres voisins que publie Boston Scientific ne veulent pas dire la même chose ailleurs. Les trois notes restent incomplètes plutôt que fausses." },
+    { "ref": "D160", "type": "dette", "titre": "Boeing : la valeur en bourse de fin d'année est trop haute de près de 30 %", "etat": "PRÊT", "pr": "—", "note": "Elle compte aussi les actions que Boeing a rachetées. À mesurer : combien d'autres sociétés sont dans ce cas." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
@@ -717,6 +718,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 07:10 UTC", "etape": "Boston Scientific : compléter trois notes comptables", "resultat": "Refusé, mesuré sur 15 919 sociétés : mieux vaut un blanc qu'un chiffre faux. Au passage, une valeur fausse trouvée sur Boeing.", "suite": "D160 : Boeing ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 06:09 UTC", "etape": "Afficher le nombre d'analystes derrière l'objectif de cours", "resultat": "Fait (#1057) : visible sur la fiche des grandes valeurs, onglet Analystes.", "suite": "D159 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 05:40 UTC", "etape": "Chercher les prochains défauts à corriger", "resultat": "Deux trouvés sur les valeurs suivies, ajoutés à la file. Rien à l'écran.", "suite": "D158 et D159 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 05:16 UTC", "etape": "Retirer une réponse « tout-en-un » que personne n'utilisait", "resultat": "Fait (#1055). Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir ; compléter la file." },

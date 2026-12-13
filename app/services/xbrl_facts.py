@@ -446,7 +446,10 @@ CONCEPTS: dict[str, Concept] = {
     # Créances CLIENTS. Écartés parce que plus larges : `ReceivablesNetCurrent`
     # (GE 2016, 42,3 Md$ contre 24,1 Md$ de créances clients) — WMT, DIS et
     # COST sortent donc à null — et IFRS `TradeAndOtherCurrentReceivables`
-    # (RIO 2016, 3 460 M$ contre 2 283 M$).
+    # (RIO 2016, 3 460 M$ contre 2 283 M$). Et
+    # `AccountsNotesAndLoansReceivableNetCurrent`, seule ligne de BSX : égal au
+    # tag servi dans 18,8 % des 575 couples communs, et dans 55,8 % même quand
+    # il vaut brut moins provision (`docs/phase0/creances-actions-bsx.md`).
     "accounts_receivable": Concept(MONETARY, INSTANT,
         ("AccountsReceivableNetCurrent",),
         ("CurrentTradeReceivables", "TradeReceivables"),
@@ -536,6 +539,11 @@ CONCEPTS: dict[str, Concept] = {
     # (RIO, SAP, AZN ne le taguent pas hors dimension) : un émetteur 20-F
     # cote en ADR, dont le ratio n'est pas dans les companyfacts — le Z
     # d'origine ne lui est donc jamais servi (cf. `quality_scores`).
+    # Actions émises moins actions propres n'est PAS un repli : égal au tag dans
+    # 75,8 % des 20 300 couples communs, et un tiers des émetteurs exacts au
+    # départ décrochent ensuite — BSX s'arrête donc à 2019. Le tag lui-même peut
+    # porter les actions ÉMISES (Boeing, 1 012 M pour 785 M en circulation) :
+    # dette D160 (`docs/phase0/creances-actions-bsx.md`).
     "shares_outstanding_end": Concept(SHARES, INSTANT,
         ("CommonStockSharesOutstanding",),
         ("NumberOfSharesOutstanding",),

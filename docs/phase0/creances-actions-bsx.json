@@ -1,0 +1,8726 @@
+{
+ "protocol": "docs/phase0/creances-actions-bsx.md",
+ "counts": {
+  "members": 20609,
+  "read": 15919,
+  "no_currency": 4690
+ },
+ "stats": {
+  "A1": {
+   "entities_with_tag": 331,
+   "overlap_entities": 179,
+   "overlap_pairs": 575,
+   "exact_pairs": 108,
+   "exact_share": 0.1878,
+   "grey_pairs": 13,
+   "fills": 1349,
+   "fills_tail": 122,
+   "fills_other": 1227,
+   "fills_unverified": 1021,
+   "fills_unverified_share": 0.7569,
+   "stability_entities": 21,
+   "stability_share": 0.5714,
+   "fills_under_bridge": 180
+  },
+  "A2": {
+   "entities_with_tag": 17,
+   "overlap_entities": 14,
+   "overlap_pairs": 52,
+   "exact_pairs": 29,
+   "exact_share": 0.5577,
+   "grey_pairs": 4,
+   "fills": 46,
+   "fills_tail": 7,
+   "fills_other": 39,
+   "fills_unverified": 21,
+   "fills_unverified_share": 0.4565,
+   "stability_entities": 8,
+   "stability_share": 0.75,
+   "fills_under_bridge": 16
+  },
+  "I1": {
+   "entities_with_tag": 1274,
+   "overlap_entities": 1274,
+   "overlap_pairs": 7379,
+   "exact_pairs": 5617,
+   "exact_share": 0.7612,
+   "grey_pairs": 144,
+   "fills": 0,
+   "fills_tail": 0,
+   "fills_other": 0,
+   "fills_unverified": 0,
+   "fills_unverified_share": null,
+   "stability_entities": 937,
+   "stability_share": 0.8997,
+   "fills_under_bridge": 0
+  },
+  "B": {
+   "entities_with_tag": 3585,
+   "overlap_entities": 2952,
+   "overlap_pairs": 20300,
+   "exact_pairs": 15380,
+   "exact_share": 0.7576,
+   "grey_pairs": 2156,
+   "fills": 8170,
+   "fills_tail": 1049,
+   "fills_other": 7121,
+   "fills_unverified": 5921,
+   "fills_unverified_share": 0.7247,
+   "stability_entities": 1962,
+   "stability_share": 0.6774,
+   "fills_under_bridge": 862
+  }
+ },
+ "verdicts": {
+  "A1": "reject",
+  "B": "reject",
+  "A2": "reject"
+ },
+ "A2_conditions": {
+  "I1": false,
+  "I2": false
+ },
+ "bsx": {
+  "A1": {
+   "served": {},
+   "candidate": {
+    "2008": 1402000000.0,
+    "2009": 1375000000.0,
+    "2010": 1320000000.0,
+    "2011": 1246000000.0,
+    "2012": 1217000000.0,
+    "2013": 1307000000.0,
+    "2014": 1183000000.0,
+    "2015": 1275000000.0,
+    "2016": 1472000000.0,
+    "2017": 1548000000.0,
+    "2018": 1608000000.0,
+    "2019": 1828000000.0,
+    "2020": 1531000000.0,
+    "2021": 1778000000.0,
+    "2022": 1970000000.0,
+    "2023": 2228000000.0,
+    "2024": 2558000000.0,
+    "2025": 2926000000.0
+   }
+  },
+  "A2": {
+   "served": {},
+   "candidate": {
+    "2009": 1375000000.0,
+    "2010": 1320000000.0,
+    "2018": 1608000000.0,
+    "2019": 1828000000.0,
+    "2021": 1778000000.0,
+    "2022": 1970000000.0,
+    "2023": 2228000000.0,
+    "2024": 2558000000.0,
+    "2025": 2926000000.0
+   }
+  },
+  "B": {
+   "served": {
+    "2019": 1394922641.0,
+    "2018": 1384581760.0,
+    "2017": 1373496628.0,
+    "2016": 1362104547.0,
+    "2015": 1346647516.0,
+    "2014": 1327451966.0,
+    "2013": 1322296064.0,
+    "2012": 1355711656.0,
+    "2011": 1449055674.0,
+    "2010": 1520780112.0
+   },
+   "candidate": {
+    "2024": 1474556348.0,
+    "2016": 1362104547.0,
+    "2012": 1355711656.0,
+    "2013": 1322296064.0,
+    "2017": 1373496628.0,
+    "2020": 1416622070.0,
+    "2021": 1425520204.0,
+    "2014": 1327451966.0,
+    "2018": 1384581760.0,
+    "2009": 1510753934.0,
+    "2015": 1346647516.0,
+    "2019": 1394922641.0,
+    "2010": 1520780112.0,
+    "2011": 1449055674.0,
+    "2022": 1433344145.0,
+    "2023": 1465710376.0,
+    "2025": 1483000317.0
+   }
+  }
+ },
+ "mismatches": {
+  "A1": [
+   {
+    "cik": "0000010048",
+    "name": "Barnwell Industries, Inc.",
+    "year": 2024,
+    "served": 1472000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000010048",
+    "name": "Barnwell Industries, Inc.",
+    "year": 2025,
+    "served": 913000.0,
+    "candidate": 300000.0
+   },
+   {
+    "cik": "0000012659",
+    "name": "H&R Block, Inc.",
+    "year": 2013,
+    "served": 206835000.0,
+    "candidate": 60352000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2010,
+    "served": 503800000.0,
+    "candidate": 158700000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2011,
+    "served": 529900000.0,
+    "candidate": 137200000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2012,
+    "served": 608300000.0,
+    "candidate": 92900000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2013,
+    "served": 572800000.0,
+    "candidate": 124400000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2014,
+    "served": 488900000.0,
+    "candidate": 94000000.0
+   },
+   {
+    "cik": "0000024545",
+    "name": "Molson Coors Beverage Company",
+    "year": 2015,
+    "served": 407900000.0,
+    "candidate": 101200000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2019,
+    "served": 100538000.0,
+    "candidate": 117461000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2021,
+    "served": 93660000.0,
+    "candidate": 109891000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2022,
+    "served": 101515000.0,
+    "candidate": 119540000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2023,
+    "served": 104797000.0,
+    "candidate": 121683000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2024,
+    "served": 86836000.0,
+    "candidate": 99926000.0
+   },
+   {
+    "cik": "0000030697",
+    "name": "Wendy's Co",
+    "year": 2025,
+    "served": 104957000.0,
+    "candidate": 117333000.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2020,
+    "served": 2999000.0,
+    "candidate": 6870000.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2021,
+    "served": 946000.0,
+    "candidate": 6405000.0
+   },
+   {
+    "cik": "0000049615",
+    "name": "ID SYSTEMS INC",
+    "year": 2011,
+    "served": 7947000.0,
+    "candidate": 140000.0
+   },
+   {
+    "cik": "0000049615",
+    "name": "ID SYSTEMS INC",
+    "year": 2012,
+    "served": 8814000.0,
+    "candidate": 23000.0
+   },
+   {
+    "cik": "0000049615",
+    "name": "ID SYSTEMS INC",
+    "year": 2013,
+    "served": 9574000.0,
+    "candidate": 25000.0
+   },
+   {
+    "cik": "0000052795",
+    "name": "ANIXTER                                          INTERNATIONAL INC.",
+    "year": 2016,
+    "served": 1353200000.0,
+    "candidate": 1326400000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2012,
+    "served": 4193000.0,
+    "candidate": 8467000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2013,
+    "served": 4539000.0,
+    "candidate": 8568000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2014,
+    "served": 5023000.0,
+    "candidate": 9472000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2015,
+    "served": 5898000.0,
+    "candidate": 13366000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2016,
+    "served": 6349000.0,
+    "candidate": 14761000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2017,
+    "served": 11247000.0,
+    "candidate": 27230000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2018,
+    "served": 8538000.0,
+    "candidate": 25684000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2019,
+    "served": 9327000.0,
+    "candidate": 29465000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2020,
+    "served": 405000.0,
+    "candidate": 6359000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2021,
+    "served": 8981000.0,
+    "candidate": 28902000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2022,
+    "served": 6707000.0,
+    "candidate": 21455000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2023,
+    "served": 7636000.0,
+    "candidate": 19703000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2024,
+    "served": 6900000.0,
+    "candidate": 21457000.0
+   },
+   {
+    "cik": "0000062234",
+    "name": "MARCUS CORP",
+    "year": 2025,
+    "served": 6966000.0,
+    "candidate": 19082000.0
+   },
+   {
+    "cik": "0000065312",
+    "name": "EVI INDUSTRIES, INC.",
+    "year": 2016,
+    "served": 1833000.0,
+    "candidate": 1832597.0
+   },
+   {
+    "cik": "0000065312",
+    "name": "EVI INDUSTRIES, INC.",
+    "year": 2022,
+    "served": 44620000.0,
+    "candidate": 43014000.0
+   },
+   {
+    "cik": "0000065312",
+    "name": "EVI INDUSTRIES, INC.",
+    "year": 2023,
+    "served": 50455000.0,
+    "candidate": 48391000.0
+   },
+   {
+    "cik": "0000065312",
+    "name": "EVI INDUSTRIES, INC.",
+    "year": 2024,
+    "served": 43009000.0,
+    "candidate": 40932000.0
+   },
+   {
+    "cik": "0000084748",
+    "name": "ROGERS CORP",
+    "year": 2022,
+    "served": 177400000.0,
+    "candidate": 149200000.0
+   },
+   {
+    "cik": "0000084748",
+    "name": "ROGERS CORP",
+    "year": 2023,
+    "served": 161900000.0,
+    "candidate": 143200000.0
+   },
+   {
+    "cik": "0000084839",
+    "name": "ROLLINS, INC.",
+    "year": 2010,
+    "served": 59389000.0,
+    "candidate": 67185000.0
+   },
+   {
+    "cik": "0000084839",
+    "name": "ROLLINS, INC.",
+    "year": 2019,
+    "served": 122766000.0,
+    "candidate": 19658000.0
+   },
+   {
+    "cik": "0000084839",
+    "name": "ROLLINS, INC.",
+    "year": 2020,
+    "served": 126337000.0,
+    "candidate": 20085000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2020,
+    "served": 9500000000.0,
+    "candidate": 11471000000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2021,
+    "served": 16400000000.0,
+    "candidate": 18419000000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2022,
+    "served": 18200000000.0,
+    "candidate": 20456000000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2023,
+    "served": 17640000000.0,
+    "candidate": 19921000000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2024,
+    "served": 18338000000.0,
+    "candidate": 20684000000.0
+   },
+   {
+    "cik": "0000093410",
+    "name": "Chevron Corp",
+    "year": 2025,
+    "served": 15986000000.0,
+    "candidate": 18075000000.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2011,
+    "served": 276463.0,
+    "candidate": 647509.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2012,
+    "served": 229027.0,
+    "candidate": 881851.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2013,
+    "served": 347699.0,
+    "candidate": 637769.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2014,
+    "served": 686228.0,
+    "candidate": 891171.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2015,
+    "served": 381254.0,
+    "candidate": 571012.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2016,
+    "served": 17389.0,
+    "candidate": 139985.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2017,
+    "served": 170010.0,
+    "candidate": 247681.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2018,
+    "served": 418550.0,
+    "candidate": 474118.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2019,
+    "served": 365293.0,
+    "candidate": 465426.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2020,
+    "served": 109548.0,
+    "candidate": 146424.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2021,
+    "served": 653172.0,
+    "candidate": 658172.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2022,
+    "served": 993846.0,
+    "candidate": 1297212.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2023,
+    "served": 414689.0,
+    "candidate": 720578.0
+   },
+   {
+    "cik": "0000102109",
+    "name": "DeFi Capital Markets, Inc.",
+    "year": 2024,
+    "served": 897491.0,
+    "candidate": 1107491.0
+   },
+   {
+    "cik": "0000200155",
+    "name": "COLORADO INTERSTATE GAS COMPANY, L.L.C.",
+    "year": 2011,
+    "served": 1000000.0,
+    "candidate": 23000000.0
+   },
+   {
+    "cik": "0000200155",
+    "name": "COLORADO INTERSTATE GAS COMPANY, L.L.C.",
+    "year": 2012,
+    "served": 37000000.0,
+    "candidate": 38000000.0
+   },
+   {
+    "cik": "0000200155",
+    "name": "COLORADO INTERSTATE GAS COMPANY, L.L.C.",
+    "year": 2013,
+    "served": 38000000.0,
+    "candidate": 39000000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2011,
+    "served": 64562000.0,
+    "candidate": 66496000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2012,
+    "served": 58409000.0,
+    "candidate": 59673000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2013,
+    "served": 97375000.0,
+    "candidate": 98437000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2014,
+    "served": 89458000.0,
+    "candidate": 90178000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2015,
+    "served": 77615000.0,
+    "candidate": 78487000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2016,
+    "served": 63290000.0,
+    "candidate": 66632000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2017,
+    "served": 72363000.0,
+    "candidate": 76582000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2018,
+    "served": 82299000.0,
+    "candidate": 86123000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2019,
+    "served": 73498000.0,
+    "candidate": 73616000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2020,
+    "served": 58212000.0,
+    "candidate": 58298000.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2011,
+    "served": 11690376.0,
+    "candidate": 78423.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2012,
+    "served": 8952007.0,
+    "candidate": 64254.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2013,
+    "served": 11687515.0,
+    "candidate": 145485.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2014,
+    "served": 10247179.0,
+    "candidate": 1628875.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2015,
+    "served": 9534563.0,
+    "candidate": 816606.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2016,
+    "served": 12303128.0,
+    "candidate": 592721.0
+   },
+   {
+    "cik": "0000353184",
+    "name": "Air T, Inc.",
+    "year": 2017,
+    "served": 18923787.0,
+    "candidate": 2297007.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2021,
+    "served": 40953000.0,
+    "candidate": 43041000.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2022,
+    "served": 78985000.0,
+    "candidate": 81635000.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2023,
+    "served": 100128000.0,
+    "candidate": 102749000.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2024,
+    "served": 124070000.0,
+    "candidate": 126833000.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2025,
+    "served": 143433000.0,
+    "candidate": 146189000.0
+   },
+   {
+    "cik": "0000730464",
+    "name": "Covista Inc.",
+    "year": 2026,
+    "served": 166851000.0,
+    "candidate": 169561000.0
+   },
+   {
+    "cik": "0000732026",
+    "name": "TRIO-TECH INTERNATIONAL",
+    "year": 2013,
+    "served": 8728000.0,
+    "candidate": 1139000.0
+   },
+   {
+    "cik": "0000748268",
+    "name": "Red Cat Holdings, Inc.",
+    "year": 2013,
+    "served": 0.0,
+    "candidate": 135000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2012,
+    "served": 209900000.0,
+    "candidate": 220200000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2013,
+    "served": 346000000.0,
+    "candidate": 504700000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2014,
+    "served": 468400000.0,
+    "candidate": 657100000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2015,
+    "served": 487100000.0,
+    "candidate": 654800000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2016,
+    "served": 495000000.0,
+    "candidate": 620400000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2017,
+    "served": 540900000.0,
+    "candidate": 684400000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2018,
+    "served": 599000000.0,
+    "candidate": 713000000.0
+   },
+   {
+    "cik": "0000763532",
+    "name": "LSI INDUSTRIES INC",
+    "year": 2022,
+    "served": 77800000.0,
+    "candidate": 77750000.0
+   },
+   {
+    "cik": "0000763532",
+    "name": "LSI INDUSTRIES INC",
+    "year": 2023,
+    "served": 77700000.0,
+    "candidate": 77681000.0
+   },
+   {
+    "cik": "0000779956",
+    "name": "FASTFUNDS FINANCIAL CORP",
+    "year": 2010,
+    "served": 105000.0,
+    "candidate": 139575.0
+   },
+   {
+    "cik": "0000779956",
+    "name": "FASTFUNDS FINANCIAL CORP",
+    "year": 2011,
+    "served": 105000.0,
+    "candidate": 50000.0
+   },
+   {
+    "cik": "0000800458",
+    "name": "RENTRAK CORP",
+    "year": 2013,
+    "served": 7634000.0,
+    "candidate": 16682000.0
+   },
+   {
+    "cik": "0000822708",
+    "name": "ZOOM TECHNOLOGIES INC",
+    "year": 2011,
+    "served": 3377491.0,
+    "candidate": 408831.0
+   },
+   {
+    "cik": "0000822708",
+    "name": "ZOOM TECHNOLOGIES INC",
+    "year": 2012,
+    "served": 0.0,
+    "candidate": 369185.0
+   },
+   {
+    "cik": "0000827876",
+    "name": "CleanSpark, Inc.",
+    "year": 2016,
+    "served": 57095.0,
+    "candidate": 2261.0
+   },
+   {
+    "cik": "0000827876",
+    "name": "CleanSpark, Inc.",
+    "year": 2017,
+    "served": 41947.0,
+    "candidate": 7712.0
+   },
+   {
+    "cik": "0000827876",
+    "name": "CleanSpark, Inc.",
+    "year": 2018,
+    "served": 34141.0,
+    "candidate": 457579.0
+   },
+   {
+    "cik": "0000827876",
+    "name": "CleanSpark, Inc.",
+    "year": 2019,
+    "served": 777716.0,
+    "candidate": 67467.0
+   },
+   {
+    "cik": "0000832988",
+    "name": "SIGNET JEWELERS LIMITED",
+    "year": 2020,
+    "served": 34400000.0,
+    "candidate": 38800000.0
+   },
+   {
+    "cik": "0000832988",
+    "name": "SIGNET JEWELERS LIMITED",
+    "year": 2021,
+    "served": 11600000.0,
+    "candidate": 88700000.0
+   },
+   {
+    "cik": "0000832988",
+    "name": "SIGNET JEWELERS LIMITED",
+    "year": 2022,
+    "served": 18300000.0,
+    "candidate": 19900000.0
+   },
+   {
+    "cik": "0000839087",
+    "name": "VASO CORPORATION",
+    "year": 2022,
+    "served": 22471000.0,
+    "candidate": 412000.0
+   },
+   {
+    "cik": "0000849145",
+    "name": "HERITAGE GLOBAL INC.",
+    "year": 2011,
+    "served": 730000.0,
+    "candidate": 917000.0
+   },
+   {
+    "cik": "0000849145",
+    "name": "HERITAGE GLOBAL INC.",
+    "year": 2012,
+    "served": 1046000.0,
+    "candidate": 1068000.0
+   },
+   {
+    "cik": "0000876343",
+    "name": "Lineage Cell Therapeutics, Inc.",
+    "year": 2019,
+    "served": 44000.0,
+    "candidate": 23616000.0
+   },
+   {
+    "cik": "0000877212",
+    "name": "Zebra Technologies Corporation",
+    "year": 2010,
+    "served": 130143000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000877212",
+    "name": "Zebra Technologies Corporation",
+    "year": 2011,
+    "served": 155230000.0,
+    "candidate": 27580000.0
+   },
+   {
+    "cik": "0000877212",
+    "name": "Zebra Technologies Corporation",
+    "year": 2012,
+    "served": 168732000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2013,
+    "served": 257947000.0,
+    "candidate": 285393000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2015,
+    "served": 265976000.0,
+    "candidate": 282697000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2016,
+    "served": 252778000.0,
+    "candidate": 291568000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2017,
+    "served": 312214000.0,
+    "candidate": 344057000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2018,
+    "served": 314791000.0,
+    "candidate": 346260000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2019,
+    "served": 320958000.0,
+    "candidate": 345320000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2021,
+    "served": 337276000.0,
+    "candidate": 357564000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2022,
+    "served": 375550000.0,
+    "candidate": 404016000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2023,
+    "served": 379208000.0,
+    "candidate": 421859000.0
+   },
+   {
+    "cik": "0000877422",
+    "name": "SPARTANNASH COMPANY",
+    "year": 2024,
+    "served": 386792000.0,
+    "candidate": 448887000.0
+   },
+   {
+    "cik": "0000896493",
+    "name": "Hyperscale Data, Inc.",
+    "year": 2017,
+    "served": 1898241.0,
+    "candidate": 173751.0
+   },
+   {
+    "cik": "0000896493",
+    "name": "Hyperscale Data, Inc.",
+    "year": 2018,
+    "served": 1930971.0,
+    "candidate": 3887654.0
+   },
+   {
+    "cik": "0000896493",
+    "name": "Hyperscale Data, Inc.",
+    "year": 2019,
+    "served": 2438254.0,
+    "candidate": 1196379.0
+   },
+   {
+    "cik": "0000896493",
+    "name": "Hyperscale Data, Inc.",
+    "year": 2020,
+    "served": 3852000.0,
+    "candidate": 1196000.0
+   },
+   {
+    "cik": "0000896493",
+    "name": "Hyperscale Data, Inc.",
+    "year": 2021,
+    "served": 6455000.0,
+    "candidate": 1196000.0
+   },
+   {
+    "cik": "0000908937",
+    "name": "Sirius XM Holdings Inc.",
+    "year": 2019,
+    "served": 532000000.0,
+    "candidate": 670000000.0
+   },
+   {
+    "cik": "0000908937",
+    "name": "Sirius XM Holdings Inc.",
+    "year": 2020,
+    "served": 559000000.0,
+    "candidate": 672000000.0
+   },
+   {
+    "cik": "0000908937",
+    "name": "Sirius XM Holdings Inc.",
+    "year": 2021,
+    "served": 626000000.0,
+    "candidate": 722000000.0
+   },
+   {
+    "cik": "0000908937",
+    "name": "Sirius XM Holdings Inc.",
+    "year": 2022,
+    "served": 574000000.0,
+    "candidate": 655000000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2011,
+    "served": 2580371.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2012,
+    "served": 2047772.0,
+    "candidate": -40000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2013,
+    "served": 2453363.0,
+    "candidate": -15000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2014,
+    "served": 2365071.0,
+    "candidate": -15000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2015,
+    "served": 2037058.0,
+    "candidate": -15000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2016,
+    "served": 2405473.0,
+    "candidate": -15000.0
+   },
+   {
+    "cik": "0000918543",
+    "name": "THE CASTLE GROUP, INC.",
+    "year": 2017,
+    "served": 2469922.0,
+    "candidate": -15000.0
+   },
+   {
+    "cik": "0000922247",
+    "name": "CYCLO THERAPEUTICS, INC.",
+    "year": 2016,
+    "served": 89667.0,
+    "candidate": 34393.0
+   },
+   {
+    "cik": "0000922247",
+    "name": "CYCLO THERAPEUTICS, INC.",
+    "year": 2017,
+    "served": 56860.0,
+    "candidate": 35884.0
+   },
+   {
+    "cik": "0000922247",
+    "name": "CYCLO THERAPEUTICS, INC.",
+    "year": 2018,
+    "served": 80044.0,
+    "candidate": 37439.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2019,
+    "served": 24193000.0,
+    "candidate": 27426000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2020,
+    "served": 13594000.0,
+    "candidate": 13778000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2021,
+    "served": 12207000.0,
+    "candidate": 17159000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2022,
+    "served": 12661000.0,
+    "candidate": 20886000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2023,
+    "served": 20157000.0,
+    "candidate": 21373000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2024,
+    "served": 14637000.0,
+    "candidate": 21868000.0
+   },
+   {
+    "cik": "0001001115",
+    "name": "GEOSPACE TECHNOLOGIES CORP",
+    "year": 2025,
+    "served": 12662000.0,
+    "candidate": 28009000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2018,
+    "served": 595698000.0,
+    "candidate": 579702000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2019,
+    "served": 1064502000.0,
+    "candidate": 1067012000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2020,
+    "served": 1157000000.0,
+    "candidate": 1120000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2021,
+    "served": 1115000000.0,
+    "candidate": 1103000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2022,
+    "served": 1213000000.0,
+    "candidate": 1214000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2023,
+    "served": 887000000.0,
+    "candidate": 889000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2024,
+    "served": 936000000.0,
+    "candidate": 953000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2025,
+    "served": 1062000000.0,
+    "candidate": 1093000000.0
+   },
+   {
+    "cik": "0001020859",
+    "name": "United Natural Foods, Inc.",
+    "year": 2026,
+    "served": 889000000.0,
+    "candidate": 921000000.0
+   },
+   {
+    "cik": "0001021604",
+    "name": "On Track Innovations Ltd.",
+    "year": 2020,
+    "served": 1148000.0,
+    "candidate": 109000.0
+   },
+   {
+    "cik": "0001021604",
+    "name": "On Track Innovations Ltd.",
+    "year": 2021,
+    "served": 3274000.0,
+    "candidate": 3000.0
+   },
+   {
+    "cik": "0001024126",
+    "name": "PERNIX THERAPEUTICS HOLDINGS, INC.",
+    "year": 2014,
+    "served": 44127000.0,
+    "candidate": 4723000.0
+   },
+   {
+    "cik": "0001024126",
+    "name": "PERNIX THERAPEUTICS HOLDINGS, INC.",
+    "year": 2015,
+    "served": 61209000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2009,
+    "served": 971000000.0,
+    "candidate": 159000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2010,
+    "served": 891000000.0,
+    "candidate": 141000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2011,
+    "served": 1198000000.0,
+    "candidate": 147000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2012,
+    "served": 1146000000.0,
+    "candidate": 153000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2013,
+    "served": 1308000000.0,
+    "candidate": 214000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2014,
+    "served": 1242000000.0,
+    "candidate": 152000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2015,
+    "served": 1283000000.0,
+    "candidate": 190000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2016,
+    "served": 1390000000.0,
+    "candidate": 164000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2017,
+    "served": 1307000000.0,
+    "candidate": 277000000.0
+   },
+   {
+    "cik": "0001032208",
+    "name": "SEMPRA",
+    "year": 2018,
+    "served": 1215000000.0,
+    "candidate": 362000000.0
+   },
+   {
+    "cik": "0001041379",
+    "name": "POPEYES LOUISIANA KITCHEN, INC.",
+    "year": 2013,
+    "served": 8800000.0,
+    "candidate": 8900000.0
+   },
+   {
+    "cik": "0001041379",
+    "name": "POPEYES LOUISIANA KITCHEN, INC.",
+    "year": 2014,
+    "served": 8400000.0,
+    "candidate": 8600000.0
+   },
+   {
+    "cik": "0001041379",
+    "name": "POPEYES LOUISIANA KITCHEN, INC.",
+    "year": 2015,
+    "served": 9000000.0,
+    "candidate": 9200000.0
+   },
+   {
+    "cik": "0001041379",
+    "name": "POPEYES LOUISIANA KITCHEN, INC.",
+    "year": 2016,
+    "served": 9300000.0,
+    "candidate": 9500000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2010,
+    "served": 41854000.0,
+    "candidate": 4221000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2011,
+    "served": 82780000.0,
+    "candidate": 8141000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2012,
+    "served": 101918000.0,
+    "candidate": 8141000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2013,
+    "served": 102614000.0,
+    "candidate": 8350000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2014,
+    "served": 148067000.0,
+    "candidate": 53124000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2015,
+    "served": 121335000.0,
+    "candidate": 40373000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2016,
+    "served": 107805000.0,
+    "candidate": 37009000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2017,
+    "served": 111429000.0,
+    "candidate": 80177000.0
+   },
+   {
+    "cik": "0001041514",
+    "name": "LESAKA TECHNOLOGIES, INC.",
+    "year": 2018,
+    "served": 109683000.0,
+    "candidate": 62205000.0
+   },
+   {
+    "cik": "0001059262",
+    "name": "SP Plus Corp",
+    "year": 2018,
+    "served": 139300000.0,
+    "candidate": 150700000.0
+   },
+   {
+    "cik": "0001059262",
+    "name": "SP Plus Corp",
+    "year": 2019,
+    "served": 151300000.0,
+    "candidate": 162300000.0
+   },
+   {
+    "cik": "0001059262",
+    "name": "SP Plus Corp",
+    "year": 2020,
+    "served": 102700000.0,
+    "candidate": 111200000.0
+   },
+   {
+    "cik": "0001059262",
+    "name": "SP Plus Corp",
+    "year": 2021,
+    "served": 140800000.0,
+    "candidate": 139600000.0
+   },
+   {
+    "cik": "0001069183",
+    "name": "Axon Enterprise, Inc.",
+    "year": 2012,
+    "served": 18101240.0,
+    "candidate": 18101000.0
+   },
+   {
+    "cik": "0001071255",
+    "name": "GOLDEN ENTERTAINMENT, INC.",
+    "year": 2012,
+    "served": 117000.0,
+    "candidate": -1076000.0
+   },
+   {
+    "cik": "0001075736",
+    "name": "Crexendo, Inc.",
+    "year": 2024,
+    "served": 4352000.0,
+    "candidate": 1049000.0
+   },
+   {
+    "cik": "0001075736",
+    "name": "Crexendo, Inc.",
+    "year": 2025,
+    "served": 4913000.0,
+    "candidate": 1416000.0
+   },
+   {
+    "cik": "0001084507",
+    "name": "Arrayit Corp",
+    "year": 2012,
+    "served": 227743.0,
+    "candidate": -229706.0
+   },
+   {
+    "cik": "0001084507",
+    "name": "Arrayit Corp",
+    "year": 2013,
+    "served": 401467.0,
+    "candidate": -110802.0
+   },
+   {
+    "cik": "0001084507",
+    "name": "Arrayit Corp",
+    "year": 2014,
+    "served": 198195.0,
+    "candidate": -245524.0
+   },
+   {
+    "cik": "0001085243",
+    "name": "VIRTRA, INC.",
+    "year": 2018,
+    "served": 1302010.0,
+    "candidate": 96282.0
+   },
+   {
+    "cik": "0001085243",
+    "name": "VIRTRA, INC.",
+    "year": 2019,
+    "served": 2307972.0,
+    "candidate": 369286.0
+   },
+   {
+    "cik": "0001085243",
+    "name": "VIRTRA, INC.",
+    "year": 2020,
+    "served": 1378270.0,
+    "candidate": 311367.0
+   },
+   {
+    "cik": "0001089143",
+    "name": "COLLECTORS UNIVERSE INC",
+    "year": 2011,
+    "served": 1534000.0,
+    "candidate": 50000.0
+   },
+   {
+    "cik": "0001089143",
+    "name": "COLLECTORS UNIVERSE INC",
+    "year": 2012,
+    "served": 1794000.0,
+    "candidate": 148000.0
+   },
+   {
+    "cik": "0001090633",
+    "name": "INTERNET INITIATIVE JAPAN INC",
+    "year": 2011,
+    "served": 16431374000.0,
+    "candidate": 142871000.0
+   },
+   {
+    "cik": "0001090633",
+    "name": "INTERNET INITIATIVE JAPAN INC",
+    "year": 2012,
+    "served": 15722135000.0,
+    "candidate": 205039000.0
+   },
+   {
+    "cik": "0001090633",
+    "name": "INTERNET INITIATIVE JAPAN INC",
+    "year": 2013,
+    "served": 18764703000.0,
+    "candidate": 176393000.0
+   },
+   {
+    "cik": "0001124105",
+    "name": "Gyre Therapeutics, Inc.",
+    "year": 2023,
+    "served": 15163000.0,
+    "candidate": 15552000.0
+   },
+   {
+    "cik": "0001124105",
+    "name": "Gyre Therapeutics, Inc.",
+    "year": 2024,
+    "served": 19589000.0,
+    "candidate": 23962000.0
+   },
+   {
+    "cik": "0001124105",
+    "name": "Gyre Therapeutics, Inc.",
+    "year": 2025,
+    "served": 31078000.0,
+    "candidate": 36716000.0
+   },
+   {
+    "cik": "0001128790",
+    "name": "QWICK MEDIA INC.",
+    "year": 2014,
+    "served": 218740.0,
+    "candidate": 97672.0
+   },
+   {
+    "cik": "0001138723",
+    "name": "ACCURAY INCORPORATED",
+    "year": 2024,
+    "served": 92001000.0,
+    "candidate": 1340000.0
+   },
+   {
+    "cik": "0001138723",
+    "name": "ACCURAY INCORPORATED",
+    "year": 2025,
+    "served": 83192000.0,
+    "candidate": 1082000.0
+   },
+   {
+    "cik": "0001141263",
+    "name": "LI-ION MOTORS CORP.",
+    "year": 2011,
+    "served": 0.0,
+    "candidate": 1750000.0
+   },
+   {
+    "cik": "0001145898",
+    "name": "CHINESEWORLDNET COM INC",
+    "year": 2013,
+    "served": 73489.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001145898",
+    "name": "CHINESEWORLDNET COM INC",
+    "year": 2014,
+    "served": 0.0,
+    "candidate": 693296.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2012,
+    "served": 525441000.0,
+    "candidate": 823441000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2013,
+    "served": 573351000.0,
+    "candidate": 922351000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2014,
+    "served": 673797000.0,
+    "candidate": 1348797000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2015,
+    "served": 638954000.0,
+    "candidate": 1252954000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2016,
+    "served": 1202009000.0,
+    "candidate": 1793009000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2017,
+    "served": 1420011000.0,
+    "candidate": 2231011000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2018,
+    "served": 1425815000.0,
+    "candidate": 2311815000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2019,
+    "served": 1568961000.0,
+    "candidate": 2539934000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2020,
+    "served": 1366775000.0,
+    "candidate": 2066775000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2021,
+    "served": 1793274000.0,
+    "candidate": 2911274000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2022,
+    "served": 2064745000.0,
+    "candidate": 3351745000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2023,
+    "served": 2161586000.0,
+    "candidate": 3468586000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2024,
+    "served": 2090500000.0,
+    "candidate": 3413500000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2025,
+    "served": 2145679000.0,
+    "candidate": 3968679000.0
+   },
+   {
+    "cik": "0001200375",
+    "name": "Codexis, Inc.",
+    "year": 2019,
+    "served": 9063000.0,
+    "candidate": 20155000.0
+   },
+   {
+    "cik": "0001200375",
+    "name": "Codexis, Inc.",
+    "year": 2020,
+    "served": 13894000.0,
+    "candidate": 29288000.0
+   },
+   {
+    "cik": "0001200375",
+    "name": "Codexis, Inc.",
+    "year": 2021,
+    "served": 24953000.0,
+    "candidate": 37652000.0
+   },
+   {
+    "cik": "0001200375",
+    "name": "Codexis, Inc.",
+    "year": 2022,
+    "served": 31904000.0,
+    "candidate": 40873000.0
+   },
+   {
+    "cik": "0001200375",
+    "name": "Codexis, Inc.",
+    "year": 2023,
+    "served": 10036000.0,
+    "candidate": 19928000.0
+   },
+   {
+    "cik": "0001206942",
+    "name": "GOLDEN GRAIN ENERGY, LLC",
+    "year": 2014,
+    "served": 7586542.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001206942",
+    "name": "GOLDEN GRAIN ENERGY, LLC",
+    "year": 2015,
+    "served": 2717592.0,
+    "candidate": 526000.0
+   },
+   {
+    "cik": "0001206942",
+    "name": "GOLDEN GRAIN ENERGY, LLC",
+    "year": 2016,
+    "served": 6202104.0,
+    "candidate": 566000.0
+   },
+   {
+    "cik": "0001206942",
+    "name": "GOLDEN GRAIN ENERGY, LLC",
+    "year": 2017,
+    "served": 5940197.0,
+    "candidate": 599000.0
+   },
+   {
+    "cik": "0001316317",
+    "name": "CHINA TECHFAITH WIRELESS COMMUNICATION TECHNOLOGY LTD",
+    "year": 2013,
+    "served": 17100000.0,
+    "candidate": 17158000.0
+   },
+   {
+    "cik": "0001316317",
+    "name": "CHINA TECHFAITH WIRELESS COMMUNICATION TECHNOLOGY LTD",
+    "year": 2014,
+    "served": 10004000.0,
+    "candidate": 10433000.0
+   },
+   {
+    "cik": "0001326396",
+    "name": "Keyuan Petrochemicals, Inc.",
+    "year": 2015,
+    "served": 23398000.0,
+    "candidate": 735000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2011,
+    "served": 108600000.0,
+    "candidate": 214800000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2012,
+    "served": 107000000.0,
+    "candidate": 239000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2013,
+    "served": 130000000.0,
+    "candidate": 342000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2014,
+    "served": 106000000.0,
+    "candidate": 270000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2015,
+    "served": 73000000.0,
+    "candidate": 154000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2016,
+    "served": 652000000.0,
+    "candidate": 792000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2017,
+    "served": 773000000.0,
+    "candidate": 981000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2018,
+    "served": 860000000.0,
+    "candidate": 1033000000.0
+   },
+   {
+    "cik": "0001338065",
+    "name": "DCP MIDSTREAM, LP",
+    "year": 2019,
+    "served": 726000000.0,
+    "candidate": 878000000.0
+   },
+   {
+    "cik": "0001342958",
+    "name": "KUSTOM ENTERTAINMENT, INC.",
+    "year": 2021,
+    "served": 2727052.0,
+    "candidate": 1100000.0
+   },
+   {
+    "cik": "0001342958",
+    "name": "KUSTOM ENTERTAINMENT, INC.",
+    "year": 2022,
+    "served": 2044056.0,
+    "candidate": 1400000.0
+   },
+   {
+    "cik": "0001342958",
+    "name": "KUSTOM ENTERTAINMENT, INC.",
+    "year": 2023,
+    "served": 1584662.0,
+    "candidate": 1400000.0
+   },
+   {
+    "cik": "0001352010",
+    "name": "EPAM SYSTEMS, INC.",
+    "year": 2013,
+    "served": 95431000.0,
+    "candidate": 1989000.0
+   },
+   {
+    "cik": "0001352010",
+    "name": "EPAM SYSTEMS, INC.",
+    "year": 2014,
+    "served": 124483000.0,
+    "candidate": 2434000.0
+   },
+   {
+    "cik": "0001352010",
+    "name": "EPAM SYSTEMS, INC.",
+    "year": 2015,
+    "served": 174617000.0,
+    "candidate": 2689000.0
+   },
+   {
+    "cik": "0001352010",
+    "name": "EPAM SYSTEMS, INC.",
+    "year": 2016,
+    "served": 199982000.0,
+    "candidate": 2726000.0
+   },
+   {
+    "cik": "0001363958",
+    "name": "Western Capital Resources, Inc.",
+    "year": 2013,
+    "served": 0.0,
+    "candidate": 5438202.0
+   },
+   {
+    "cik": "0001363958",
+    "name": "Western Capital Resources, Inc.",
+    "year": 2014,
+    "served": 1135127.0,
+    "candidate": 5331266.0
+   },
+   {
+    "cik": "0001372183",
+    "name": "NextPlay Technologies, Inc.",
+    "year": 2014,
+    "served": 61635.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001372183",
+    "name": "NextPlay Technologies, Inc.",
+    "year": 2015,
+    "served": 0.0,
+    "candidate": 15000.0
+   },
+   {
+    "cik": "0001384135",
+    "name": "LITHIUM & BORON TECHNOLOGY, INC.",
+    "year": 2020,
+    "served": 223194.0,
+    "candidate": 60226.0
+   },
+   {
+    "cik": "0001384135",
+    "name": "LITHIUM & BORON TECHNOLOGY, INC.",
+    "year": 2021,
+    "served": 0.0,
+    "candidate": 214704.0
+   },
+   {
+    "cik": "0001384360",
+    "name": "SIMCERE PHARMACEUTICAL GROUP",
+    "year": 2011,
+    "served": 462050000.0,
+    "candidate": 1276872000.0
+   },
+   {
+    "cik": "0001384360",
+    "name": "SIMCERE PHARMACEUTICAL GROUP",
+    "year": 2012,
+    "served": 413481000.0,
+    "candidate": 1093111000.0
+   },
+   {
+    "cik": "0001389545",
+    "name": "Stablecoin Development Corporation",
+    "year": 2023,
+    "served": 759000.0,
+    "candidate": 680000.0
+   },
+   {
+    "cik": "0001403676",
+    "name": "GelTech Solutions, Inc.",
+    "year": 2015,
+    "served": 156733.0,
+    "candidate": 236640.0
+   },
+   {
+    "cik": "0001408356",
+    "name": "SOLARCITY CORP",
+    "year": 2013,
+    "served": 23011000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001408356",
+    "name": "SOLARCITY CORP",
+    "year": 2014,
+    "served": 22708000.0,
+    "candidate": 34544000.0
+   },
+   {
+    "cik": "0001410838",
+    "name": "EL PASO PIPELINE PARTNERS, L.P.",
+    "year": 2011,
+    "served": 51000000.0,
+    "candidate": 101000000.0
+   },
+   {
+    "cik": "0001410838",
+    "name": "EL PASO PIPELINE PARTNERS, L.P.",
+    "year": 2012,
+    "served": 148000000.0,
+    "candidate": 155000000.0
+   },
+   {
+    "cik": "0001410838",
+    "name": "EL PASO PIPELINE PARTNERS, L.P.",
+    "year": 2013,
+    "served": 143000000.0,
+    "candidate": 147000000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2020,
+    "served": 384759000.0,
+    "candidate": 198357000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2021,
+    "served": 845871000.0,
+    "candidate": 263425000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2022,
+    "served": 1053388000.0,
+    "candidate": 273954000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2023,
+    "served": 279912000.0,
+    "candidate": 1350842000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2024,
+    "served": 95138000.0,
+    "candidate": 1049144000.0
+   },
+   {
+    "cik": "0001413855",
+    "name": "AIFU Inc.",
+    "year": 2025,
+    "served": 65533000.0,
+    "candidate": 813404000.0
+   },
+   {
+    "cik": "0001413990",
+    "name": "Portlogic Systems Inc.",
+    "year": 2014,
+    "served": 59651.0,
+    "candidate": 7850.0
+   },
+   {
+    "cik": "0001413990",
+    "name": "Portlogic Systems Inc.",
+    "year": 2015,
+    "served": 48212.0,
+    "candidate": 7850.0
+   },
+   {
+    "cik": "0001414628",
+    "name": "MoneyOnMobile, Inc.",
+    "year": 2015,
+    "served": 505353.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001418133",
+    "name": "Biostar Pharmaceuticals, Inc.",
+    "year": 2012,
+    "served": 21851412.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001418133",
+    "name": "Biostar Pharmaceuticals, Inc.",
+    "year": 2013,
+    "served": 17965082.0,
+    "candidate": 1390661.0
+   },
+   {
+    "cik": "0001418133",
+    "name": "Biostar Pharmaceuticals, Inc.",
+    "year": 2014,
+    "served": 26962078.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001418225",
+    "name": "WSP HOLDINGS LTD",
+    "year": 2011,
+    "served": 217031000.0,
+    "candidate": 260139000.0
+   },
+   {
+    "cik": "0001418225",
+    "name": "WSP HOLDINGS LTD",
+    "year": 2012,
+    "served": 166345000.0,
+    "candidate": 217030000.0
+   },
+   {
+    "cik": "0001419275",
+    "name": "RTB DIGITAL, INC.",
+    "year": 2018,
+    "served": 49998.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001419275",
+    "name": "RTB DIGITAL, INC.",
+    "year": 2019,
+    "served": 70257.0,
+    "candidate": 2776687.0
+   },
+   {
+    "cik": "0001419275",
+    "name": "RTB DIGITAL, INC.",
+    "year": 2020,
+    "served": 10000.0,
+    "candidate": 2789230.0
+   },
+   {
+    "cik": "0001419275",
+    "name": "RTB DIGITAL, INC.",
+    "year": 2021,
+    "served": 481668.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001419275",
+    "name": "RTB DIGITAL, INC.",
+    "year": 2022,
+    "served": 1156000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001420569",
+    "name": "Pulse Beverage Corp",
+    "year": 2011,
+    "served": 21302.0,
+    "candidate": 193114.0
+   },
+   {
+    "cik": "0001420569",
+    "name": "Pulse Beverage Corp",
+    "year": 2012,
+    "served": 202755.0,
+    "candidate": 188030.0
+   },
+   {
+    "cik": "0001420569",
+    "name": "Pulse Beverage Corp",
+    "year": 2013,
+    "served": 427033.0,
+    "candidate": 182738.0
+   },
+   {
+    "cik": "0001429360",
+    "name": "Wowjoint Holdings Ltd",
+    "year": 2011,
+    "served": 12261863.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001429360",
+    "name": "Wowjoint Holdings Ltd",
+    "year": 2012,
+    "served": 7873580.0,
+    "candidate": 47611.0
+   },
+   {
+    "cik": "0001432963",
+    "name": "ENERGY & TECHNOLOGY CORP.",
+    "year": 2013,
+    "served": 910837.0,
+    "candidate": 1029761.0
+   },
+   {
+    "cik": "0001434620",
+    "name": "ILG, Inc.",
+    "year": 2014,
+    "served": 45850000.0,
+    "candidate": 7169000.0
+   },
+   {
+    "cik": "0001434620",
+    "name": "ILG, Inc.",
+    "year": 2015,
+    "served": 48000000.0,
+    "candidate": 6000000.0
+   },
+   {
+    "cik": "0001434620",
+    "name": "ILG, Inc.",
+    "year": 2016,
+    "served": 97000000.0,
+    "candidate": 87000000.0
+   },
+   {
+    "cik": "0001434620",
+    "name": "ILG, Inc.",
+    "year": 2017,
+    "served": 121000000.0,
+    "candidate": 78000000.0
+   },
+   {
+    "cik": "0001434842",
+    "name": "FORBES ENERGY SERVICES LTD.",
+    "year": 2011,
+    "served": 132024147.0,
+    "candidate": 136922038.0
+   },
+   {
+    "cik": "0001450704",
+    "name": "VIVAKOR, INC.",
+    "year": 2022,
+    "served": 2615354.0,
+    "candidate": 3563706.0
+   },
+   {
+    "cik": "0001474627",
+    "name": "Newegg Commerce, Inc.",
+    "year": 2020,
+    "served": 64799000.0,
+    "candidate": 2819000.0
+   },
+   {
+    "cik": "0001474627",
+    "name": "Newegg Commerce, Inc.",
+    "year": 2021,
+    "served": 62373000.0,
+    "candidate": 4295000.0
+   },
+   {
+    "cik": "0001474627",
+    "name": "Newegg Commerce, Inc.",
+    "year": 2022,
+    "served": 83517000.0,
+    "candidate": 5123000.0
+   },
+   {
+    "cik": "0001477009",
+    "name": "TREES CORPORATION",
+    "year": 2018,
+    "served": 116622.0,
+    "candidate": 50000.0
+   },
+   {
+    "cik": "0001477009",
+    "name": "TREES CORPORATION",
+    "year": 2019,
+    "served": 85204.0,
+    "candidate": 375000.0
+   },
+   {
+    "cik": "0001485933",
+    "name": "TRUNKBOW INTERNATIONAL HOLDINGS LTD",
+    "year": 2011,
+    "served": 41147767.0,
+    "candidate": 2830856.0
+   },
+   {
+    "cik": "0001485933",
+    "name": "TRUNKBOW INTERNATIONAL HOLDINGS LTD",
+    "year": 2012,
+    "served": 46240651.0,
+    "candidate": 4787116.0
+   },
+   {
+    "cik": "0001486299",
+    "name": "RENMIN TIANLI GROUP, INC.",
+    "year": 2013,
+    "served": 256607.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001486299",
+    "name": "RENMIN TIANLI GROUP, INC.",
+    "year": 2014,
+    "served": 102162.0,
+    "candidate": 16291.0
+   },
+   {
+    "cik": "0001487839",
+    "name": "Luokung Technology Corp.",
+    "year": 2011,
+    "served": 9342000.0,
+    "candidate": 9418000.0
+   },
+   {
+    "cik": "0001487839",
+    "name": "Luokung Technology Corp.",
+    "year": 2013,
+    "served": 4268000.0,
+    "candidate": 4496000.0
+   },
+   {
+    "cik": "0001487839",
+    "name": "Luokung Technology Corp.",
+    "year": 2015,
+    "served": 4338000.0,
+    "candidate": 4428000.0
+   },
+   {
+    "cik": "0001487839",
+    "name": "Luokung Technology Corp.",
+    "year": 2016,
+    "served": 4243000.0,
+    "candidate": 1865836.0
+   },
+   {
+    "cik": "0001487839",
+    "name": "Luokung Technology Corp.",
+    "year": 2017,
+    "served": 3324000.0,
+    "candidate": 9729625.0
+   },
+   {
+    "cik": "0001491487",
+    "name": "TAKUNG ART CO., LTD",
+    "year": 2020,
+    "served": 154771.0,
+    "candidate": 6225134.0
+   },
+   {
+    "cik": "0001499961",
+    "name": "Bollinger Innovations, Inc.",
+    "year": 2012,
+    "served": 10855175.0,
+    "candidate": 6088934.0
+   },
+   {
+    "cik": "0001500123",
+    "name": "ITEM 9 LABS CORP.",
+    "year": 2018,
+    "served": 97382.0,
+    "candidate": 225074.0
+   },
+   {
+    "cik": "0001511139",
+    "name": "RAAM Global Energy Co",
+    "year": 2011,
+    "served": 5642000.0,
+    "candidate": 39292000.0
+   },
+   {
+    "cik": "0001511139",
+    "name": "RAAM Global Energy Co",
+    "year": 2012,
+    "served": 4598000.0,
+    "candidate": 34563000.0
+   },
+   {
+    "cik": "0001511139",
+    "name": "RAAM Global Energy Co",
+    "year": 2013,
+    "served": 5472000.0,
+    "candidate": 24989000.0
+   },
+   {
+    "cik": "0001511139",
+    "name": "RAAM Global Energy Co",
+    "year": 2014,
+    "served": 1441000.0,
+    "candidate": 14331000.0
+   },
+   {
+    "cik": "0001514443",
+    "name": "AMERIGUARD SECURITY SERVICES, INC.",
+    "year": 2022,
+    "served": 1869268.0,
+    "candidate": 9300.0
+   },
+   {
+    "cik": "0001514443",
+    "name": "AMERIGUARD SECURITY SERVICES, INC.",
+    "year": 2023,
+    "served": 1583379.0,
+    "candidate": 9300.0
+   },
+   {
+    "cik": "0001514443",
+    "name": "AMERIGUARD SECURITY SERVICES, INC.",
+    "year": 2024,
+    "served": 2335712.0,
+    "candidate": 12289.0
+   },
+   {
+    "cik": "0001514443",
+    "name": "AMERIGUARD SECURITY SERVICES, INC.",
+    "year": 2025,
+    "served": 1428224.0,
+    "candidate": 12289.0
+   },
+   {
+    "cik": "0001514514",
+    "name": "Be Active Holdings, Inc.",
+    "year": 2014,
+    "served": 47907.0,
+    "candidate": 7262.0
+   },
+   {
+    "cik": "0001521476",
+    "name": "SCRIPSAMERICA, INC.",
+    "year": 2011,
+    "served": 204640.0,
+    "candidate": 1052636.0
+   },
+   {
+    "cik": "0001522222",
+    "name": "CLS HOLDINGS USA, INC.",
+    "year": 2019,
+    "served": 163571.0,
+    "candidate": 850958.0
+   },
+   {
+    "cik": "0001522222",
+    "name": "CLS HOLDINGS USA, INC.",
+    "year": 2020,
+    "served": 161409.0,
+    "candidate": 4042175.0
+   },
+   {
+    "cik": "0001522222",
+    "name": "CLS HOLDINGS USA, INC.",
+    "year": 2021,
+    "served": 684935.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0001528308",
+    "name": "IONIX TECHNOLOGY, INC.",
+    "year": 2020,
+    "served": 3273141.0,
+    "candidate": 125798.0
+   },
+   {
+    "cik": "0001528308",
+    "name": "IONIX TECHNOLOGY, INC.",
+    "year": 2021,
+    "served": 4936974.0,
+    "candidate": 76743.0
+   },
+   {
+    "cik": "0001534701",
+    "name": "Phillips 66",
+    "year": 2019,
+    "served": 8510000000.0,
+    "candidate": 7376000000.0
+   },
+   {
+    "cik": "0001534701",
+    "name": "Phillips 66",
+    "year": 2020,
+    "served": 6522000000.0,
+    "candidate": 5688000000.0
+   },
+   {
+    "cik": "0001534701",
+    "name": "Phillips 66",
+    "year": 2021,
+    "served": 7470000000.0,
+    "candidate": 6138000000.0
+   },
+   {
+    "cik": "0001534701",
+    "name": "Phillips 66",
+    "year": 2022,
+    "served": 10985000000.0,
+    "candidate": 9497000000.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2013,
+    "served": 128162.0,
+    "candidate": 41376.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2014,
+    "served": 979421.0,
+    "candidate": 71786.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2015,
+    "served": 732972.0,
+    "candidate": 20525.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2016,
+    "served": 556025.0,
+    "candidate": 45888.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2017,
+    "served": 756914.0,
+    "candidate": 37861.0
+   },
+   {
+    "cik": "0001555972",
+    "name": "STERLING CONSOLIDATED Corp",
+    "year": 2018,
+    "served": 942683.0,
+    "candidate": 42483.0
+   },
+   {
+    "cik": "0001584371",
+    "name": "IceCure Medical Ltd.",
+    "year": 2020,
+    "served": 94000.0,
+    "candidate": 51000.0
+   },
+   {
+    "cik": "0001584371",
+    "name": "IceCure Medical Ltd.",
+    "year": 2021,
+    "served": 456000.0,
+    "candidate": 94000.0
+   },
+   {
+    "cik": "0001584371",
+    "name": "IceCure Medical Ltd.",
+    "year": 2022,
+    "served": 78000.0,
+    "candidate": 127000.0
+   },
+   {
+    "cik": "0001584423",
+    "name": "APX Group Holdings, Inc.",
+    "year": 2016,
+    "served": 12900000.0,
+    "candidate": 12891000.0
+   },
+   {
+    "cik": "0001584423",
+    "name": "APX Group Holdings, Inc.",
+    "year": 2017,
+    "served": 24300000.0,
+    "candidate": 40721000.0
+   },
+   {
+    "cik": "0001584423",
+    "name": "APX Group Holdings, Inc.",
+    "year": 2018,
+    "served": 16500000.0,
+    "candidate": 48724000.0
+   },
+   {
+    "cik": "0001584423",
+    "name": "APX Group Holdings, Inc.",
+    "year": 2019,
+    "served": 20500000.0,
+    "candidate": 64216000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2017,
+    "served": 286627000.0,
+    "candidate": 34284000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2018,
+    "served": 347547000.0,
+    "candidate": 454953000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2019,
+    "served": 529983000.0,
+    "candidate": 439189000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2020,
+    "served": 264134000.0,
+    "candidate": 22934000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2021,
+    "served": 111941000.0,
+    "candidate": 151089000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2022,
+    "served": 33644000.0,
+    "candidate": 100361000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2023,
+    "served": 41633000.0,
+    "candidate": 25130000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2024,
+    "served": 43313000.0,
+    "candidate": 19498000.0
+   },
+   {
+    "cik": "0001597095",
+    "name": "Tuniu Corp",
+    "year": 2025,
+    "served": 66834000.0,
+    "candidate": 94000.0
+   },
+   {
+    "cik": "0001599117",
+    "name": "Mentor     Capital, Inc.",
+    "year": 2016,
+    "served": 381404.0,
+    "candidate": 12951.0
+   },
+   {
+    "cik": "0001599117",
+    "name": "Mentor     Capital, Inc.",
+    "year": 2017,
+    "served": 444798.0,
+    "candidate": 43628.0
+   },
+   {
+    "cik": "0001599117",
+    "name": "Mentor     Capital, Inc.",
+    "year": 2018,
+    "served": 437508.0,
+    "candidate": 26384.0
+   },
+   {
+    "cik": "0001599117",
+    "name": "Mentor     Capital, Inc.",
+    "year": 2019,
+    "served": 521605.0,
+    "candidate": 52930.0
+   },
+   {
+    "cik": "0001599117",
+    "name": "Mentor     Capital, Inc.",
+    "year": 2020,
+    "served": 508286.0,
+    "candidate": 26454.0
+   },
+   {
+    "cik": "0001604738",
+    "name": "ASHFORD INC.",
+    "year": 2020,
+    "served": 3500000.0,
+    "candidate": 3458000.0
+   },
+   {
+    "cik": "0001604738",
+    "name": "ASHFORD INC.",
+    "year": 2021,
+    "served": 7600000.0,
+    "candidate": 10502000.0
+   },
+   {
+    "cik": "0001612624",
+    "name": "Teletronics International, Inc.",
+    "year": 2014,
+    "served": 535147.0,
+    "candidate": 32581.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2019,
+    "served": 75667000.0,
+    "candidate": 71707000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2020,
+    "served": 124064000.0,
+    "candidate": 118730000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2021,
+    "served": 130604000.0,
+    "candidate": 129012000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2022,
+    "served": 254684000.0,
+    "candidate": 246209000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2023,
+    "served": 446749000.0,
+    "candidate": 446220000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2024,
+    "served": 414681000.0,
+    "candidate": 413346000.0
+   },
+   {
+    "cik": "0001628908",
+    "name": "Evolent Health, Inc.",
+    "year": 2025,
+    "served": 309861000.0,
+    "candidate": 307423000.0
+   },
+   {
+    "cik": "0001631282",
+    "name": "DATASEA INC.",
+    "year": 2021,
+    "served": 1856.0,
+    "candidate": 284825.0
+   },
+   {
+    "cik": "0001631282",
+    "name": "DATASEA INC.",
+    "year": 2022,
+    "served": 259410.0,
+    "candidate": 548321.0
+   },
+   {
+    "cik": "0001635748",
+    "name": "Zoompass Holdings, Inc.",
+    "year": 2016,
+    "served": 63274.0,
+    "candidate": 4621.0
+   },
+   {
+    "cik": "0001647822",
+    "name": "Jingbo Technology, Inc.",
+    "year": 2022,
+    "served": 355598.0,
+    "candidate": 2067575.0
+   },
+   {
+    "cik": "0001647822",
+    "name": "Jingbo Technology, Inc.",
+    "year": 2023,
+    "served": 617809.0,
+    "candidate": 3831230.0
+   },
+   {
+    "cik": "0001647822",
+    "name": "Jingbo Technology, Inc.",
+    "year": 2024,
+    "served": 500564.0,
+    "candidate": 1299420.0
+   },
+   {
+    "cik": "0001647822",
+    "name": "Jingbo Technology, Inc.",
+    "year": 2025,
+    "served": 122614.0,
+    "candidate": 1531383.0
+   },
+   {
+    "cik": "0001647822",
+    "name": "Jingbo Technology, Inc.",
+    "year": 2026,
+    "served": 25605.0,
+    "candidate": 389262.0
+   },
+   {
+    "cik": "0001679788",
+    "name": "Coinbase Global, Inc.",
+    "year": 2022,
+    "served": 220347000.0,
+    "candidate": 404376000.0
+   },
+   {
+    "cik": "0001679788",
+    "name": "Coinbase Global, Inc.",
+    "year": 2023,
+    "served": 168290000.0,
+    "candidate": 361715000.0
+   },
+   {
+    "cik": "0001680139",
+    "name": "HealthLynked Corp.",
+    "year": 2022,
+    "served": 72284.0,
+    "candidate": 49777.0
+   },
+   {
+    "cik": "0001701756",
+    "name": "Sadot Group Inc.",
+    "year": 2016,
+    "served": 203100.0,
+    "candidate": 30434.0
+   },
+   {
+    "cik": "0001701756",
+    "name": "Sadot Group Inc.",
+    "year": 2017,
+    "served": 152256.0,
+    "candidate": 20146.0
+   },
+   {
+    "cik": "0001701756",
+    "name": "Sadot Group Inc.",
+    "year": 2018,
+    "served": 180768.0,
+    "candidate": 37155.0
+   },
+   {
+    "cik": "0001701756",
+    "name": "Sadot Group Inc.",
+    "year": 2019,
+    "served": 136477.0,
+    "candidate": 38712.0
+   },
+   {
+    "cik": "0001706509",
+    "name": "COSMOS GROUP HOLDINGS INC.",
+    "year": 2022,
+    "served": 180181.0,
+    "candidate": 2849954.0
+   },
+   {
+    "cik": "0001713952",
+    "name": "VIVINT SMART HOME, INC.",
+    "year": 2019,
+    "served": 20500000.0,
+    "candidate": 64216000.0
+   },
+   {
+    "cik": "0001713952",
+    "name": "VIVINT SMART HOME, INC.",
+    "year": 2020,
+    "served": 19800000.0,
+    "candidate": 64697000.0
+   },
+   {
+    "cik": "0001713952",
+    "name": "VIVINT SMART HOME, INC.",
+    "year": 2021,
+    "served": 26400000.0,
+    "candidate": 63671000.0
+   }
+  ],
+  "A2": [
+   {
+    "cik": "0000065312",
+    "name": "EVI INDUSTRIES, INC.",
+    "year": 2024,
+    "served": 43009000.0,
+    "candidate": 40932000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2017,
+    "served": 72363000.0,
+    "candidate": 76582000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2018,
+    "served": 82299000.0,
+    "candidate": 86123000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2019,
+    "served": 73498000.0,
+    "candidate": 73616000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2020,
+    "served": 58212000.0,
+    "candidate": 58298000.0
+   },
+   {
+    "cik": "0000763532",
+    "name": "LSI INDUSTRIES INC",
+    "year": 2022,
+    "served": 77800000.0,
+    "candidate": 77750000.0
+   },
+   {
+    "cik": "0000763532",
+    "name": "LSI INDUSTRIES INC",
+    "year": 2023,
+    "served": 77700000.0,
+    "candidate": 77681000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2014,
+    "served": 673797000.0,
+    "candidate": 1348797000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2015,
+    "served": 638954000.0,
+    "candidate": 1252954000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2016,
+    "served": 1202009000.0,
+    "candidate": 1793009000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2017,
+    "served": 1420011000.0,
+    "candidate": 2231011000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2018,
+    "served": 1425815000.0,
+    "candidate": 2311815000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2019,
+    "served": 1568961000.0,
+    "candidate": 2539934000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2020,
+    "served": 1366775000.0,
+    "candidate": 2066775000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2021,
+    "served": 1793274000.0,
+    "candidate": 2911274000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2022,
+    "served": 2064745000.0,
+    "candidate": 3351745000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2023,
+    "served": 2161586000.0,
+    "candidate": 3468586000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2024,
+    "served": 2090500000.0,
+    "candidate": 3413500000.0
+   },
+   {
+    "cik": "0001175454",
+    "name": "Corpay, Inc",
+    "year": 2025,
+    "served": 2145679000.0,
+    "candidate": 3968679000.0
+   },
+   {
+    "cik": "0001403676",
+    "name": "GelTech Solutions, Inc.",
+    "year": 2015,
+    "served": 156733.0,
+    "candidate": 236640.0
+   },
+   {
+    "cik": "0001998560",
+    "name": "Axonex AI Group Ltd",
+    "year": 2024,
+    "served": 854174.0,
+    "candidate": 1004776.0
+   },
+   {
+    "cik": "0001998560",
+    "name": "Axonex AI Group Ltd",
+    "year": 2025,
+    "served": 654209.0,
+    "candidate": 840742.0
+   },
+   {
+    "cik": "0001998560",
+    "name": "Axonex AI Group Ltd",
+    "year": 2026,
+    "served": 362595.0,
+    "candidate": 365355.0
+   }
+  ],
+  "I1": [
+   {
+    "cik": "0000002186",
+    "name": "BK Technologies Corp",
+    "year": 2020,
+    "served": 6466000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000002186",
+    "name": "BK Technologies Corp",
+    "year": 2021,
+    "served": 8229000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000002186",
+    "name": "BK Technologies Corp",
+    "year": 2022,
+    "served": 10616000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2013,
+    "served": 64998000.0,
+    "candidate": 88140000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2014,
+    "served": 187545000.0,
+    "candidate": 446616000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2015,
+    "served": 150621000.0,
+    "candidate": 464991000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2016,
+    "served": 283154000.0,
+    "candidate": 518215000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2017,
+    "served": 141383000.0,
+    "candidate": 378079000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2018,
+    "served": 153126000.0,
+    "candidate": 307682000.0
+   },
+   {
+    "cik": "0000003116",
+    "name": "AKORN INC",
+    "year": 2019,
+    "served": 134173000.0,
+    "candidate": 257637000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2015,
+    "served": 1640500000.0,
+    "candidate": 586900000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2016,
+    "served": 1916700000.0,
+    "candidate": 667200000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2017,
+    "served": 1891000000.0,
+    "candidate": 605400000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2018,
+    "served": 1926500000.0,
+    "candidate": 662200000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2019,
+    "served": 1705100000.0,
+    "candidate": 581600000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2020,
+    "served": 1842700000.0,
+    "candidate": 542500000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2021,
+    "served": 1941600000.0,
+    "candidate": 665300000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2022,
+    "served": 2668000000.0,
+    "candidate": 1088000000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2023,
+    "served": 2447400000.0,
+    "candidate": 969800000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2024,
+    "served": 2632000000.0,
+    "candidate": 1039000000.0
+   },
+   {
+    "cik": "0000004904",
+    "name": "American Electric Power Company, Inc.",
+    "year": 2025,
+    "served": 2867000000.0,
+    "candidate": 1114000000.0
+   },
+   {
+    "cik": "0000005117",
+    "name": "EMTEC INC/NJ",
+    "year": 2012,
+    "served": 24381000.0,
+    "candidate": 24380000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2010,
+    "served": 1127700000.0,
+    "candidate": 1036700000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2011,
+    "served": 1364800000.0,
+    "candidate": 1288400000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2012,
+    "served": 1391700000.0,
+    "candidate": 1315000000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2013,
+    "served": 1595300000.0,
+    "candidate": 1516200000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2014,
+    "served": 1498800000.0,
+    "candidate": 1414700000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2015,
+    "served": 1546900000.0,
+    "candidate": 1529500000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2017,
+    "served": 1343000000.0,
+    "candidate": 1196000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2018,
+    "served": 1280000000.0,
+    "candidate": 802000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2019,
+    "served": 1186000000.0,
+    "candidate": 630000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2020,
+    "served": 1344000000.0,
+    "candidate": 816000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2021,
+    "served": 2022000000.0,
+    "candidate": 1295000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2022,
+    "served": 2107000000.0,
+    "candidate": 1361000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2023,
+    "served": 1670000000.0,
+    "candidate": 1150000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2024,
+    "served": 1736000000.0,
+    "candidate": 1246000000.0
+   },
+   {
+    "cik": "0000009389",
+    "name": "BALL CORPORATION",
+    "year": 2025,
+    "served": 2057000000.0,
+    "candidate": 1396000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2015,
+    "served": 2948000000.0,
+    "candidate": 3045000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2016,
+    "served": 3774000000.0,
+    "candidate": 3900000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2017,
+    "served": 4347000000.0,
+    "candidate": 4556000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2018,
+    "served": 4636000000.0,
+    "candidate": 4881000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2019,
+    "served": 6476000000.0,
+    "candidate": 6867000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2020,
+    "served": 7219000000.0,
+    "candidate": 7864000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2021,
+    "served": 7979000000.0,
+    "candidate": 8702000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2022,
+    "served": 8151000000.0,
+    "candidate": 8826000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2023,
+    "served": 8882000000.0,
+    "candidate": 9528000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2024,
+    "served": 9012000000.0,
+    "candidate": 9912000000.0
+   },
+   {
+    "cik": "0000014272",
+    "name": "BRISTOL-MYERS SQUIBB COMPANY",
+    "year": 2025,
+    "served": 9592000000.0,
+    "candidate": 11312000000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2010,
+    "served": 444363000.0,
+    "candidate": 444400000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2011,
+    "served": 658528000.0,
+    "candidate": 658500000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2012,
+    "served": 877131000.0,
+    "candidate": 877100000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2013,
+    "served": 1134693000.0,
+    "candidate": 1134700000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2014,
+    "served": 1303552000.0,
+    "candidate": 1303600000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2015,
+    "served": 911106000.0,
+    "candidate": 911100000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2016,
+    "served": 1156031000.0,
+    "candidate": 1156000000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2017,
+    "served": 1598015000.0,
+    "candidate": 1598000000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2019,
+    "served": 850326000.0,
+    "candidate": 850300000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2020,
+    "served": 784488000.0,
+    "candidate": 784500000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2021,
+    "served": 1019324000.0,
+    "candidate": 1019300000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2022,
+    "served": 1399732000.0,
+    "candidate": 1399700000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2023,
+    "served": 1370074000.0,
+    "candidate": 1370100000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2024,
+    "served": 1381462000.0,
+    "candidate": 1381500000.0
+   },
+   {
+    "cik": "0000015615",
+    "name": "MasTec, Inc.",
+    "year": 2025,
+    "served": 1540263000.0,
+    "candidate": 1540300000.0
+   },
+   {
+    "cik": "0000016875",
+    "name": "CANADIAN PACIFIC KANSAS CITY  LTD/CN",
+    "year": 2009,
+    "served": 655100000.0,
+    "candidate": 441000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2010,
+    "served": 568308000.0,
+    "candidate": 514576000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2011,
+    "served": 585157000.0,
+    "candidate": 532794000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2012,
+    "served": 533704000.0,
+    "candidate": 487885000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2013,
+    "served": 479210000.0,
+    "candidate": 427355000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2014,
+    "served": 614000000.0,
+    "candidate": 558000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2015,
+    "served": 571000000.0,
+    "candidate": 512000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2016,
+    "served": 938000000.0,
+    "candidate": 848000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2017,
+    "served": 819000000.0,
+    "candidate": 732000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2018,
+    "served": 723000000.0,
+    "candidate": 640000000.0
+   },
+   {
+    "cik": "0000020520",
+    "name": "Frontier Communications Parent, Inc.",
+    "year": 2019,
+    "served": 629000000.0,
+    "candidate": 558000000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2015,
+    "served": 358925000.0,
+    "candidate": 12633000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2016,
+    "served": 382581000.0,
+    "candidate": 15162000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2017,
+    "served": 428750000.0,
+    "candidate": 11942000.0
+   },
+   {
+    "cik": "0000030419",
+    "name": "DEX ONE CORP",
+    "year": 2010,
+    "served": 678425000.0,
+    "candidate": 110586000.0
+   },
+   {
+    "cik": "0000030419",
+    "name": "DEX ONE CORP",
+    "year": 2011,
+    "served": 605706000.0,
+    "candidate": 108284000.0
+   },
+   {
+    "cik": "0000030419",
+    "name": "DEX ONE CORP",
+    "year": 2012,
+    "served": 528794000.0,
+    "candidate": 86709000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2019,
+    "served": 795538000.0,
+    "candidate": 783650000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2020,
+    "served": 753462000.0,
+    "candidate": 749179000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2021,
+    "served": 739210000.0,
+    "candidate": 715016000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2022,
+    "served": 868632000.0,
+    "candidate": 852601000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2023,
+    "served": 881869000.0,
+    "candidate": 867810000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2024,
+    "served": 976739000.0,
+    "candidate": 956522000.0
+   },
+   {
+    "cik": "0000030625",
+    "name": "FLOWSERVE CORP",
+    "year": 2025,
+    "served": 1029095000.0,
+    "candidate": 1014709000.0
+   },
+   {
+    "cik": "0000038079",
+    "name": "SABINE OIL & GAS CORP",
+    "year": 2010,
+    "served": 102325000.0,
+    "candidate": 59717000.0
+   },
+   {
+    "cik": "0000038079",
+    "name": "SABINE OIL & GAS CORP",
+    "year": 2011,
+    "served": 79089000.0,
+    "candidate": 57336000.0
+   },
+   {
+    "cik": "0000038079",
+    "name": "SABINE OIL & GAS CORP",
+    "year": 2012,
+    "served": 67516000.0,
+    "candidate": 49216000.0
+   },
+   {
+    "cik": "0000038079",
+    "name": "SABINE OIL & GAS CORP",
+    "year": 2013,
+    "served": 35654000.0,
+    "candidate": 21175000.0
+   },
+   {
+    "cik": "0000038984",
+    "name": "REAL INDUSTRY, INC.",
+    "year": 2013,
+    "served": 3737000.0,
+    "candidate": 3906000.0
+   },
+   {
+    "cik": "0000038984",
+    "name": "REAL INDUSTRY, INC.",
+    "year": 2014,
+    "served": 4509000.0,
+    "candidate": 4706000.0
+   },
+   {
+    "cik": "0000040211",
+    "name": "GATX CORP",
+    "year": 2023,
+    "served": 218400000.0,
+    "candidate": 82000000.0
+   },
+   {
+    "cik": "0000040211",
+    "name": "GATX CORP",
+    "year": 2024,
+    "served": 199100000.0,
+    "candidate": 80800000.0
+   },
+   {
+    "cik": "0000040211",
+    "name": "GATX CORP",
+    "year": 2025,
+    "served": 207200000.0,
+    "candidate": 103000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2009,
+    "served": 16458000000.0,
+    "candidate": 17558000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2015,
+    "served": 27022000000.0,
+    "candidate": 27023000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2016,
+    "served": 24076000000.0,
+    "candidate": 24077000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2018,
+    "served": 14645000000.0,
+    "candidate": 10072000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2019,
+    "served": 16568000000.0,
+    "candidate": 11720000000.0
+   },
+   {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC COMPANY",
+    "year": 2020,
+    "served": 16691000000.0,
+    "candidate": 12295000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2010,
+    "served": 1093000000.0,
+    "candidate": 942000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2011,
+    "served": 1188000000.0,
+    "candidate": 983000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2012,
+    "served": 1454000000.0,
+    "candidate": 1179000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2013,
+    "served": 1424000000.0,
+    "candidate": 1226000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2015,
+    "served": 1276000000.0,
+    "candidate": 1094000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2016,
+    "served": 1231000000.0,
+    "candidate": 1098000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2017,
+    "served": 1389000000.0,
+    "candidate": 1240000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2018,
+    "served": 1375000000.0,
+    "candidate": 1153000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2019,
+    "served": 1576000000.0,
+    "candidate": 1305000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2021,
+    "served": 1537000000.0,
+    "candidate": 1253000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2022,
+    "served": 1532000000.0,
+    "candidate": 1238000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2023,
+    "served": 1568000000.0,
+    "candidate": 1230000000.0
+   },
+   {
+    "cik": "0000055067",
+    "name": "Kellanova",
+    "year": 2024,
+    "served": 1522000000.0,
+    "candidate": 1251000000.0
+   },
+   {
+    "cik": "0000056594",
+    "name": "KOMATSU LTD",
+    "year": 2012,
+    "served": 559749000000.0,
+    "candidate": 451359000000.0
+   },
+   {
+    "cik": "0000056594",
+    "name": "KOMATSU LTD",
+    "year": 2013,
+    "served": 606904000000.0,
+    "candidate": 485481000000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2012,
+    "served": 26586000.0,
+    "candidate": 42918000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2013,
+    "served": 26413000.0,
+    "candidate": 43882000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2014,
+    "served": 61325000.0,
+    "candidate": 113305000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2015,
+    "served": 91103000.0,
+    "candidate": 160586000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2016,
+    "served": 211722000.0,
+    "candidate": 387850000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2017,
+    "served": 204066000.0,
+    "candidate": 379857000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2018,
+    "served": 252651000.0,
+    "candidate": 501867000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2019,
+    "served": 164752000.0,
+    "candidate": 360100000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2020,
+    "served": 125688000.0,
+    "candidate": 270454000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2021,
+    "served": 98834000.0,
+    "candidate": 238570000.0
+   },
+   {
+    "cik": "0000057725",
+    "name": "LANNETT CO INC",
+    "year": 2022,
+    "served": 56241000.0,
+    "candidate": 198258000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2011,
+    "served": 442300000.0,
+    "candidate": 439400000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2012,
+    "served": 412600000.0,
+    "candidate": 411500000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2013,
+    "served": 434800000.0,
+    "candidate": 432800000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2014,
+    "served": 470400000.0,
+    "candidate": 469300000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2015,
+    "served": 448700000.0,
+    "candidate": 448300000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2016,
+    "served": 450800000.0,
+    "candidate": 449400000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2017,
+    "served": 522300000.0,
+    "candidate": 521400000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2018,
+    "served": 545300000.0,
+    "candidate": 543600000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2019,
+    "served": 564400000.0,
+    "candidate": 563400000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2020,
+    "served": 535200000.0,
+    "candidate": 534300000.0
+   },
+   {
+    "cik": "0000058492",
+    "name": "LEGGETT & PLATT INC",
+    "year": 2021,
+    "served": 620000000.0,
+    "candidate": 619300000.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2010,
+    "served": 74259000.0,
+    "candidate": 72731000.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2011,
+    "served": 87351000.0,
+    "candidate": 86348000.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2012,
+    "served": 82801000.0,
+    "candidate": 71869000.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2013,
+    "served": 80570000.0,
+    "candidate": 77072000.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2014,
+    "served": 88074000.0,
+    "candidate": 85576000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2008,
+    "served": 1198135000.0,
+    "candidate": 708594000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2009,
+    "served": 980827000.0,
+    "candidate": 526061000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2010,
+    "served": 1035582000.0,
+    "candidate": 571019000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2011,
+    "served": 1001868000.0,
+    "candidate": 537399000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2012,
+    "served": 1001715000.0,
+    "candidate": 536915000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2013,
+    "served": 1172186000.0,
+    "candidate": 636330000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2014,
+    "served": 1103255000.0,
+    "candidate": 561254000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2015,
+    "served": 1068900000.0,
+    "candidate": 568596000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2016,
+    "served": 1170167000.0,
+    "candidate": 643071000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2017,
+    "served": 1212950000.0,
+    "candidate": 659760000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2018,
+    "served": 1114405000.0,
+    "candidate": 551172000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2019,
+    "served": 1208592000.0,
+    "candidate": 588105000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2020,
+    "served": 1285727000.0,
+    "candidate": 715684000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2021,
+    "served": 1370356000.0,
+    "candidate": 718258000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2022,
+    "served": 1495257000.0,
+    "candidate": 757696000.0
+   },
+   {
+    "cik": "0000065984",
+    "name": "ENTERGY CORP /DE/",
+    "year": 2023,
+    "served": 1393455000.0,
+    "candidate": 673506000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2011,
+    "served": 79700000.0,
+    "candidate": 62800000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2012,
+    "served": 89000000.0,
+    "candidate": 69400000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2013,
+    "served": 96300000.0,
+    "candidate": 77600000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2014,
+    "served": 103000000.0,
+    "candidate": 84400000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2015,
+    "served": 121200000.0,
+    "candidate": 104300000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2016,
+    "served": 122500000.0,
+    "candidate": 103400000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2017,
+    "served": 135100000.0,
+    "candidate": 110500000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2018,
+    "served": 144400000.0,
+    "candidate": 120000000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2019,
+    "served": 96400000.0,
+    "candidate": 76300000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2020,
+    "served": 111900000.0,
+    "candidate": 91000000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2021,
+    "served": 123500000.0,
+    "candidate": 98800000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2022,
+    "served": 134700000.0,
+    "candidate": 105500000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2023,
+    "served": 129000000.0,
+    "candidate": 105200000.0
+   },
+   {
+    "cik": "0000066756",
+    "name": "ALLETE, Inc.",
+    "year": 2024,
+    "served": 141400000.0,
+    "candidate": 114200000.0
+   },
+   {
+    "cik": "0000071829",
+    "name": "NPK International Inc.",
+    "year": 2010,
+    "served": 196799000.0,
+    "candidate": 187510000.0
+   },
+   {
+    "cik": "0000071829",
+    "name": "NPK International Inc.",
+    "year": 2011,
+    "served": 328590000.0,
+    "candidate": 303630000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2011,
+    "served": 783000000.0,
+    "candidate": 347000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2012,
+    "served": 964000000.0,
+    "candidate": 339000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2013,
+    "served": 947000000.0,
+    "candidate": 484000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2014,
+    "served": 857000000.0,
+    "candidate": 389000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2015,
+    "served": 450000000.0,
+    "candidate": 279000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2016,
+    "served": 615000000.0,
+    "candidate": 383000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2017,
+    "served": 748000000.0,
+    "candidate": 438000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2018,
+    "served": 616000000.0,
+    "candidate": 368000000.0
+   },
+   {
+    "cik": "0000072207",
+    "name": "NOBLE ENERGY INC",
+    "year": 2019,
+    "served": 730000000.0,
+    "candidate": 438000000.0
+   },
+   {
+    "cik": "0000073756",
+    "name": "OCEANEERING INTERNATIONAL INC",
+    "year": 2017,
+    "served": 476903000.0,
+    "candidate": 470686000.0
+   },
+   {
+    "cik": "0000081362",
+    "name": "QUAKER CHEMICAL CORPORATION",
+    "year": 2022,
+    "served": 472888000.0,
+    "candidate": 485960000.0
+   },
+   {
+    "cik": "0000081362",
+    "name": "QUAKER CHEMICAL CORPORATION",
+    "year": 2023,
+    "served": 444950000.0,
+    "candidate": 457998000.0
+   },
+   {
+    "cik": "0000082166",
+    "name": "RAVEN INDUSTRIES, INC.",
+    "year": 2018,
+    "served": 58532000.0,
+    "candidate": 56085000.0
+   },
+   {
+    "cik": "0000082166",
+    "name": "RAVEN INDUSTRIES, INC.",
+    "year": 2019,
+    "served": 54472000.0,
+    "candidate": 53081000.0
+   },
+   {
+    "cik": "0000082166",
+    "name": "RAVEN INDUSTRIES, INC.",
+    "year": 2020,
+    "served": 62552000.0,
+    "candidate": 55598000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2020,
+    "served": 532000000.0,
+    "candidate": 353000000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2021,
+    "served": 762000000.0,
+    "candidate": 522000000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2022,
+    "served": 923000000.0,
+    "candidate": 557000000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2023,
+    "served": 749000000.0,
+    "candidate": 470000000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2024,
+    "served": 791000000.0,
+    "candidate": 538000000.0
+   },
+   {
+    "cik": "0000088121",
+    "name": "Seaboard Corporation",
+    "year": 2025,
+    "served": 756000000.0,
+    "candidate": 547000000.0
+   },
+   {
+    "cik": "0000091928",
+    "name": "SOUTH JERSEY INDUSTRIES, INC.",
+    "year": 2017,
+    "served": 202379000.0,
+    "candidate": 188391000.0
+   },
+   {
+    "cik": "0000091928",
+    "name": "SOUTH JERSEY INDUSTRIES, INC.",
+    "year": 2018,
+    "served": 337502000.0,
+    "candidate": 318660000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2011,
+    "served": 42225000.0,
+    "candidate": 43032000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2012,
+    "served": 43018000.0,
+    "candidate": 43843000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2013,
+    "served": 67384000.0,
+    "candidate": 68728000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2014,
+    "served": 49735000.0,
+    "candidate": 50738000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2015,
+    "served": 71721000.0,
+    "candidate": 73164000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2016,
+    "served": 69442000.0,
+    "candidate": 70847000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2017,
+    "served": 60082000.0,
+    "candidate": 61307000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2018,
+    "served": 45031000.0,
+    "candidate": 45960000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2019,
+    "served": 52640000.0,
+    "candidate": 53710000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2020,
+    "served": 57876000.0,
+    "candidate": 59042000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2021,
+    "served": 57036000.0,
+    "candidate": 58205000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2022,
+    "served": 65449000.0,
+    "candidate": 66783000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2023,
+    "served": 59864000.0,
+    "candidate": 61028000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2024,
+    "served": 67145000.0,
+    "candidate": 68455000.0
+   },
+   {
+    "cik": "0000095029",
+    "name": "STURM,     RUGER & COMPANY, INC.",
+    "year": 2025,
+    "served": 64510000.0,
+    "candidate": 65817000.0
+   },
+   {
+    "cik": "0000096793",
+    "name": "SUNLINK HEALTH SYSTEMS, INC.",
+    "year": 2013,
+    "served": 0.0,
+    "candidate": 12356000.0
+   },
+   {
+    "cik": "0000096793",
+    "name": "SUNLINK HEALTH SYSTEMS, INC.",
+    "year": 2014,
+    "served": 2786000.0,
+    "candidate": 9850000.0
+   },
+   {
+    "cik": "0000100122",
+    "name": "TUCSON ELECTRIC POWER CO",
+    "year": 2019,
+    "served": 154847000.0,
+    "candidate": 55284000.0
+   },
+   {
+    "cik": "0000100122",
+    "name": "TUCSON ELECTRIC POWER CO",
+    "year": 2020,
+    "served": 173412000.0,
+    "candidate": 76740000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2011,
+    "served": 98645000.0,
+    "candidate": 99746000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2012,
+    "served": 98761000.0,
+    "candidate": 99700000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2013,
+    "served": 97459000.0,
+    "candidate": 98352000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2014,
+    "served": 93617000.0,
+    "candidate": 94235000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2015,
+    "served": 83554000.0,
+    "candidate": 84135000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2016,
+    "served": 82727000.0,
+    "candidate": 83522000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2017,
+    "served": 79791000.0,
+    "candidate": 81069000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2018,
+    "served": 85010000.0,
+    "candidate": 85574000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2019,
+    "served": 86196000.0,
+    "candidate": 87157000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2020,
+    "served": 48583000.0,
+    "candidate": 49511000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2021,
+    "served": 78693000.0,
+    "candidate": 79396000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2022,
+    "served": 97605000.0,
+    "candidate": 98465000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2023,
+    "served": 77130000.0,
+    "candidate": 77812000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2024,
+    "served": 76592000.0,
+    "candidate": 77337000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2025,
+    "served": 73231000.0,
+    "candidate": 74143000.0
+   },
+   {
+    "cik": "0000100726",
+    "name": "UNIFI, INC.",
+    "year": 2026,
+    "served": 75299000.0,
+    "candidate": 76015000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2012,
+    "served": 88738000.0,
+    "candidate": 89734000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2013,
+    "served": 92982000.0,
+    "candidate": 93847000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2014,
+    "served": 90372000.0,
+    "candidate": 90989000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2015,
+    "served": 117761000.0,
+    "candidate": 118268000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2016,
+    "served": 119522000.0,
+    "candidate": 120061000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2017,
+    "served": 140673000.0,
+    "candidate": 141235000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2018,
+    "served": 131922000.0,
+    "candidate": 132653000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2019,
+    "served": 128773000.0,
+    "candidate": 129396000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2020,
+    "served": 120655000.0,
+    "candidate": 121416000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2021,
+    "served": 120631000.0,
+    "candidate": 121223000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2022,
+    "served": 106455000.0,
+    "candidate": 107073000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2023,
+    "served": 104835000.0,
+    "candidate": 105367000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2024,
+    "served": 91527000.0,
+    "candidate": 91910000.0
+   },
+   {
+    "cik": "0000101984",
+    "name": "UNIVERSAL ELECTRONICS INC.",
+    "year": 2025,
+    "served": 70404000.0,
+    "candidate": 70687000.0
+   },
+   {
+    "cik": "0000102379",
+    "name": "URS CORP /NEW/",
+    "year": 2010,
+    "served": 2217100000.0,
+    "candidate": 1060000000.0
+   },
+   {
+    "cik": "0000102379",
+    "name": "URS CORP /NEW/",
+    "year": 2011,
+    "served": 2203600000.0,
+    "candidate": 1071600000.0
+   },
+   {
+    "cik": "0000102379",
+    "name": "URS CORP /NEW/",
+    "year": 2012,
+    "served": 2869400000.0,
+    "candidate": 1485100000.0
+   },
+   {
+    "cik": "0000102379",
+    "name": "URS CORP /NEW/",
+    "year": 2014,
+    "served": 2849000000.0,
+    "candidate": 1327500000.0
+   },
+   {
+    "cik": "0000104207",
+    "name": "WALGREEN CO",
+    "year": 2010,
+    "served": 2450000000.0,
+    "candidate": 2658000000.0
+   },
+   {
+    "cik": "0000104207",
+    "name": "WALGREEN CO",
+    "year": 2011,
+    "served": 2497000000.0,
+    "candidate": 2699000000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2017,
+    "served": 4547000.0,
+    "candidate": 4356000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2018,
+    "served": 4811000.0,
+    "candidate": 4426000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2019,
+    "served": 4421000.0,
+    "candidate": 4269000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2020,
+    "served": 5184000.0,
+    "candidate": 4978000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2021,
+    "served": 4634000.0,
+    "candidate": 4179000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2022,
+    "served": 6701000.0,
+    "candidate": 6214000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2023,
+    "served": 7837000.0,
+    "candidate": 7245000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2024,
+    "served": 7249000.0,
+    "candidate": 6782000.0
+   },
+   {
+    "cik": "0000108985",
+    "name": "YORK WATER COMPANY",
+    "year": 2025,
+    "served": 8572000.0,
+    "candidate": 7051000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2015,
+    "served": 214324000.0,
+    "candidate": 167226000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2016,
+    "served": 262773000.0,
+    "candidate": 223054000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2017,
+    "served": 301963000.0,
+    "candidate": 232825000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2018,
+    "served": 268352000.0,
+    "candidate": 192084000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2019,
+    "served": 245617000.0,
+    "candidate": 182753000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2020,
+    "served": 194066000.0,
+    "candidate": 147595000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2021,
+    "served": 168273000.0,
+    "candidate": 135132000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2022,
+    "served": 186689000.0,
+    "candidate": 155310000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2023,
+    "served": 181185000.0,
+    "candidate": 147578000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2024,
+    "served": 172645000.0,
+    "candidate": 142472000.0
+   },
+   {
+    "cik": "0000318833",
+    "name": "TEAM, INC.",
+    "year": 2025,
+    "served": 177884000.0,
+    "candidate": 139338000.0
+   },
+   {
+    "cik": "0000320121",
+    "name": "TELOS CORPORATION",
+    "year": 2017,
+    "served": 24520000.0,
+    "candidate": 11325000.0
+   },
+   {
+    "cik": "0000320121",
+    "name": "TELOS CORPORATION",
+    "year": 2018,
+    "served": 34542000.0,
+    "candidate": 18542000.0
+   },
+   {
+    "cik": "0000320121",
+    "name": "TELOS CORPORATION",
+    "year": 2019,
+    "served": 27942000.0,
+    "candidate": 11197000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2019,
+    "served": 662000000.0,
+    "candidate": 916700000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2020,
+    "served": 595000000.0,
+    "candidate": 845200000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2021,
+    "served": 539900000.0,
+    "candidate": 730000000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2022,
+    "served": 634500000.0,
+    "candidate": 858800000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2023,
+    "served": 762000000.0,
+    "candidate": 1040400000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2024,
+    "served": 774000000.0,
+    "candidate": 1066300000.0
+   },
+   {
+    "cik": "0000350698",
+    "name": "AUTONATION, INC.",
+    "year": 2025,
+    "served": 693400000.0,
+    "candidate": 948400000.0
+   },
+   {
+    "cik": "0000351483",
+    "name": "ASM INTERNATIONAL N V",
+    "year": 2014,
+    "served": 81971000.0,
+    "candidate": 81952000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2012,
+    "served": 71203000.0,
+    "candidate": 57100000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2013,
+    "served": 70897000.0,
+    "candidate": 56800000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2014,
+    "served": 48451000.0,
+    "candidate": 34700000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2015,
+    "served": 21704000.0,
+    "candidate": 14800000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2017,
+    "served": 27263000.0,
+    "candidate": 20000000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2018,
+    "served": 46472000.0,
+    "candidate": 36800000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2019,
+    "served": 36996000.0,
+    "candidate": 24500000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2020,
+    "served": 25850000.0,
+    "candidate": 18700000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2021,
+    "served": 49777000.0,
+    "candidate": 45200000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2022,
+    "served": 89714000.0,
+    "candidate": 70800000.0
+   },
+   {
+    "cik": "0000351817",
+    "name": "SilverBow Resources, Inc.",
+    "year": 2023,
+    "served": 138343000.0,
+    "candidate": 91800000.0
+   },
+   {
+    "cik": "0000351834",
+    "name": "SUNOPTA INC.",
+    "year": 2016,
+    "served": 157369000.0,
+    "candidate": 119969000.0
+   },
+   {
+    "cik": "0000351834",
+    "name": "SUNOPTA INC.",
+    "year": 2017,
+    "served": 125152000.0,
+    "candidate": 122496000.0
+   },
+   {
+    "cik": "0000351834",
+    "name": "SUNOPTA INC.",
+    "year": 2018,
+    "served": 132131000.0,
+    "candidate": 129710000.0
+   },
+   {
+    "cik": "0000351834",
+    "name": "SUNOPTA INC.",
+    "year": 2019,
+    "served": 71818000.0,
+    "candidate": 69397000.0
+   },
+   {
+    "cik": "0000351834",
+    "name": "SUNOPTA INC.",
+    "year": 2022,
+    "served": 74903000.0,
+    "candidate": 74518000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2014,
+    "served": 427300000.0,
+    "candidate": 83100000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2015,
+    "served": 397600000.0,
+    "candidate": 89000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2016,
+    "served": 493300000.0,
+    "candidate": 103000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2017,
+    "served": 482800000.0,
+    "candidate": 91300000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2018,
+    "served": 350400000.0,
+    "candidate": 80500000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2019,
+    "served": 402000000.0,
+    "candidate": 85000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2020,
+    "served": 412000000.0,
+    "candidate": 83000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2021,
+    "served": 440000000.0,
+    "candidate": 82000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2022,
+    "served": 516000000.0,
+    "candidate": 107000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2023,
+    "served": 475000000.0,
+    "candidate": 113000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2024,
+    "served": 427000000.0,
+    "candidate": 105000000.0
+   },
+   {
+    "cik": "0000352541",
+    "name": "ALLIANT ENERGY CORPORATION",
+    "year": 2025,
+    "served": 476000000.0,
+    "candidate": 129000000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2017,
+    "served": 72363000.0,
+    "candidate": 76582000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2018,
+    "served": 82299000.0,
+    "candidate": 86123000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2019,
+    "served": 73498000.0,
+    "candidate": 73616000.0
+   },
+   {
+    "cik": "0000352825",
+    "name": "FOSTER L B CO",
+    "year": 2020,
+    "served": 58212000.0,
+    "candidate": 58298000.0
+   },
+   {
+    "cik": "0000354963",
+    "name": "Shenandoah Telecommunications Company",
+    "year": 2023,
+    "served": 19782000.0,
+    "candidate": 16714000.0
+   },
+   {
+    "cik": "0000354963",
+    "name": "Shenandoah Telecommunications Company",
+    "year": 2024,
+    "served": 29722000.0,
+    "candidate": 26244000.0
+   },
+   {
+    "cik": "0000354963",
+    "name": "Shenandoah Telecommunications Company",
+    "year": 2025,
+    "served": 31497000.0,
+    "candidate": 18671000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2011,
+    "served": 4734000.0,
+    "candidate": 4708000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2012,
+    "served": 4341000.0,
+    "candidate": 4123000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2013,
+    "served": 4335000.0,
+    "candidate": 3611000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2014,
+    "served": 4703000.0,
+    "candidate": 3880000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2015,
+    "served": 4563000.0,
+    "candidate": 3650000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2016,
+    "served": 3211000.0,
+    "candidate": 3193000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2017,
+    "served": 3623000.0,
+    "candidate": 3609000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2018,
+    "served": 3956000.0,
+    "candidate": 3943000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2019,
+    "served": 4742000.0,
+    "candidate": 4699000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2020,
+    "served": 4104000.0,
+    "candidate": 4090000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2021,
+    "served": 5132000.0,
+    "candidate": 5131000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2023,
+    "served": 3391000.0,
+    "candidate": 3337000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2024,
+    "served": 4094000.0,
+    "candidate": 4096000.0
+   },
+   {
+    "cik": "0000706698",
+    "name": "UTAH MEDICAL PRODUCTS INC",
+    "year": 2025,
+    "served": 3522000.0,
+    "candidate": 3520000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2013,
+    "served": 148257000.0,
+    "candidate": 154763000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2014,
+    "served": 113268000.0,
+    "candidate": 123798000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2015,
+    "served": 107669000.0,
+    "candidate": 116504000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2016,
+    "served": 94024000.0,
+    "candidate": 101565000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2017,
+    "served": 83407000.0,
+    "candidate": 90620000.0
+   },
+   {
+    "cik": "0000708818",
+    "name": "NEXTGEN HEALTHCARE, INC.",
+    "year": 2018,
+    "served": 84962000.0,
+    "candidate": 90482000.0
+   },
+   {
+    "cik": "0000711377",
+    "name": "Neogen Corporation",
+    "year": 2024,
+    "served": 173000000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000713425",
+    "name": "LOGILITY SUPPLY CHAIN SOLUTIONS, INC.",
+    "year": 2012,
+    "served": 15205000.0,
+    "candidate": 1429000.0
+   },
+   {
+    "cik": "0000713425",
+    "name": "LOGILITY SUPPLY CHAIN SOLUTIONS, INC.",
+    "year": 2013,
+    "served": 13179000.0,
+    "candidate": 1263000.0
+   },
+   {
+    "cik": "0000715788",
+    "name": "EVIO, INC.",
+    "year": 2017,
+    "served": 229564.0,
+    "candidate": 379130.0
+   },
+   {
+    "cik": "0000715788",
+    "name": "EVIO, INC.",
+    "year": 2018,
+    "served": 234178.0,
+    "candidate": 1063128.0
+   },
+   {
+    "cik": "0000718937",
+    "name": "STAAR Surgical Co",
+    "year": 2017,
+    "served": 17853000.0,
+    "candidate": 20035000.0
+   },
+   {
+    "cik": "0000728331",
+    "name": "SUTRON CORP",
+    "year": 2011,
+    "served": 6754434.0,
+    "candidate": 5513124.0
+   },
+   {
+    "cik": "0000728331",
+    "name": "SUTRON CORP",
+    "year": 2012,
+    "served": 5771013.0,
+    "candidate": 4754164.0
+   },
+   {
+    "cik": "0000728331",
+    "name": "SUTRON CORP",
+    "year": 2013,
+    "served": 4480218.0,
+    "candidate": 4231205.0
+   },
+   {
+    "cik": "0000728331",
+    "name": "SUTRON CORP",
+    "year": 2014,
+    "served": 4693260.0,
+    "candidate": 4429720.0
+   },
+   {
+    "cik": "0000732712",
+    "name": "Verizon Communications Inc.",
+    "year": 2019,
+    "served": 25429000000.0,
+    "candidate": 26162000000.0
+   },
+   {
+    "cik": "0000741114",
+    "name": "ISATORI, INC.",
+    "year": 2013,
+    "served": 2398178.0,
+    "candidate": 2323522.0
+   },
+   {
+    "cik": "0000741114",
+    "name": "ISATORI, INC.",
+    "year": 2014,
+    "served": 925506.0,
+    "candidate": 951396.0
+   },
+   {
+    "cik": "0000743316",
+    "name": "MAXIM INTEGRATED PRODUCTS, INC.",
+    "year": 2011,
+    "served": 297632000.0,
+    "candidate": 333026000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2010,
+    "served": 178179000.0,
+    "candidate": 133787000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2011,
+    "served": 182467000.0,
+    "candidate": 132302000.0
+   },
+   {
+    "cik": "0000750004",
+    "name": "LIGHT & WONDER, INC.",
+    "year": 2012,
+    "served": 210145000.0,
+    "candidate": 167620000.0
+   },
+   {
+    "cik": "0000773840",
+    "name": "Honeywell International Inc",
+    "year": 2009,
+    "served": 6274000000.0,
+    "candidate": 5948000000.0
+   },
+   {
+    "cik": "0000773840",
+    "name": "Honeywell International Inc",
+    "year": 2010,
+    "served": 6841000000.0,
+    "candidate": 6199000000.0
+   },
+   {
+    "cik": "0000773840",
+    "name": "Honeywell International Inc",
+    "year": 2011,
+    "served": 7228000000.0,
+    "candidate": 6673000000.0
+   },
+   {
+    "cik": "0000778164",
+    "name": "ALTO INGREDIENTS, INC.",
+    "year": 2019,
+    "served": 74307000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000778164",
+    "name": "ALTO INGREDIENTS, INC.",
+    "year": 2020,
+    "served": 43491000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000778164",
+    "name": "ALTO INGREDIENTS, INC.",
+    "year": 2021,
+    "served": 86888000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000778164",
+    "name": "ALTO INGREDIENTS, INC.",
+    "year": 2022,
+    "served": 68655000.0,
+    "candidate": 0.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2012,
+    "served": 32533000.0,
+    "candidate": 34479000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2013,
+    "served": 39044000.0,
+    "candidate": 41249000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2014,
+    "served": 46475000.0,
+    "candidate": 48841000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2015,
+    "served": 46142000.0,
+    "candidate": 48482000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2016,
+    "served": 55813000.0,
+    "candidate": 58422000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2017,
+    "served": 63115000.0,
+    "candidate": 66225000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2018,
+    "served": 136355000.0,
+    "candidate": 142363000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2019,
+    "served": 125901000.0,
+    "candidate": 131896000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2020,
+    "served": 106344000.0,
+    "candidate": 112056000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2021,
+    "served": 146866000.0,
+    "candidate": 155856000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2022,
+    "served": 156961000.0,
+    "candidate": 168473000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2023,
+    "served": 119163000.0,
+    "candidate": 130206000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2024,
+    "served": 117559000.0,
+    "candidate": 126206000.0
+   },
+   {
+    "cik": "0000794619",
+    "name": "American Woodmark Corp",
+    "year": 2025,
+    "served": 111171000.0,
+    "candidate": 118051000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2011,
+    "served": 191889000.0,
+    "candidate": 100370000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2012,
+    "served": 211690000.0,
+    "candidate": 107761000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2013,
+    "served": 266970000.0,
+    "candidate": 132772000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2014,
+    "served": 271891000.0,
+    "candidate": 128240000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2015,
+    "served": 266339000.0,
+    "candidate": 119290000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2016,
+    "served": 286724000.0,
+    "candidate": 145156000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2017,
+    "served": 263721000.0,
+    "candidate": 144156000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2018,
+    "served": 267665000.0,
+    "candidate": 182509000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2019,
+    "served": 300307000.0,
+    "candidate": 216564000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2020,
+    "served": 330698000.0,
+    "candidate": 255037000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2021,
+    "served": 238652000.0,
+    "candidate": 167867000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2022,
+    "served": 312172000.0,
+    "candidate": 226789000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2023,
+    "served": 419934000.0,
+    "candidate": 315045000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2024,
+    "served": 678210000.0,
+    "candidate": 521888000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2025,
+    "served": 699552000.0,
+    "candidate": 518681000.0
+   },
+   {
+    "cik": "0000797721",
+    "name": "VIASAT, INC.",
+    "year": 2026,
+    "served": 753430000.0,
+    "candidate": 525590000.0
+   },
+   {
+    "cik": "0000799231",
+    "name": "ALMOST FAMILY INC",
+    "year": 2011,
+    "served": 45166000.0,
+    "candidate": 47978000.0
+   },
+   {
+    "cik": "0000799231",
+    "name": "ALMOST FAMILY INC",
+    "year": 2012,
+    "served": 49971000.0,
+    "candidate": 53742000.0
+   },
+   {
+    "cik": "0000799231",
+    "name": "ALMOST FAMILY INC",
+    "year": 2017,
+    "served": 125860000.0,
+    "candidate": 126994000.0
+   },
+   {
+    "cik": "0000803647",
+    "name": "VERSAR INC",
+    "year": 2011,
+    "served": 29500000.0,
+    "candidate": 31180000.0
+   },
+   {
+    "cik": "0000805729",
+    "name": "China Senior Living Industry International Holding Corporation",
+    "year": 2012,
+    "served": 130426.0,
+    "candidate": 212648.0
+   },
+   {
+    "cik": "0000805729",
+    "name": "China Senior Living Industry International Holding Corporation",
+    "year": 2013,
+    "served": 348698.0,
+    "candidate": 569628.0
+   }
+  ],
+  "B": [
+   {
+    "cik": "0000002186",
+    "name": "BK Technologies Corp",
+    "year": 2015,
+    "served": 13730562.0,
+    "candidate": 13700140.0
+   },
+   {
+    "cik": "0000002186",
+    "name": "BK Technologies Corp",
+    "year": 2016,
+    "served": 13754749.0,
+    "candidate": 13724327.0
+   },
+   {
+    "cik": "0000002488",
+    "name": "ADVANCED MICRO DEVICES, INC",
+    "year": 2011,
+    "served": 698000000.0,
+    "candidate": 697000000.0
+   },
+   {
+    "cik": "0000002491",
+    "name": "BALLY TECHNOLOGIES, INC.",
+    "year": 2014,
+    "served": 38964000.0,
+    "candidate": 38694000.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2015,
+    "served": 34055749.0,
+    "candidate": 33917829.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2016,
+    "served": 34300209.0,
+    "candidate": 34162289.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2017,
+    "served": 34707924.0,
+    "candidate": 34570004.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2018,
+    "served": 34953825.0,
+    "candidate": 34815905.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2019,
+    "served": 35275465.0,
+    "candidate": 35137545.0
+   },
+   {
+    "cik": "0000003197",
+    "name": "CECO ENVIRONMENTAL CORP.",
+    "year": 2020,
+    "served": 35504757.0,
+    "candidate": 35366837.0
+   },
+   {
+    "cik": "0000003545",
+    "name": "ALICO, INC.",
+    "year": 2021,
+    "served": 7562004.0,
+    "candidate": 7526004.0
+   },
+   {
+    "cik": "0000003545",
+    "name": "ALICO, INC.",
+    "year": 2023,
+    "served": 7610551.0,
+    "candidate": 7609804.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2010,
+    "served": 67800000.0,
+    "candidate": 66300000.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2011,
+    "served": 223400000.0,
+    "candidate": 218700000.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2012,
+    "served": 223400000.0,
+    "candidate": 218700000.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2013,
+    "served": 238091000.0,
+    "candidate": 229121000.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2014,
+    "served": 236745000.0,
+    "candidate": 226149000.0
+   },
+   {
+    "cik": "0000003570",
+    "name": "CHENIERE ENERGY, INC.",
+    "year": 2016,
+    "served": 238000000.0,
+    "candidate": 237900000.0
+   },
+   {
+    "cik": "0000004187",
+    "name": "INDUSTRIAL SERVICES OF AMERICA INC",
+    "year": 2016,
+    "served": 8074541.0,
+    "candidate": 8043851.0
+   },
+   {
+    "cik": "0000004187",
+    "name": "INDUSTRIAL SERVICES OF AMERICA INC",
+    "year": 2017,
+    "served": 8089129.0,
+    "candidate": 8058439.0
+   },
+   {
+    "cik": "0000004187",
+    "name": "INDUSTRIAL SERVICES OF AMERICA INC",
+    "year": 2018,
+    "served": 8107865.0,
+    "candidate": 8077175.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2009,
+    "served": 1192000000.0,
+    "candidate": 1187000000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2010,
+    "served": 1197000000.0,
+    "candidate": 1192300000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2011,
+    "served": 1164000000.0,
+    "candidate": 1159800000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2012,
+    "served": 1105000000.0,
+    "candidate": 1101100000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2013,
+    "served": 1064000000.0,
+    "candidate": 1060500000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2014,
+    "served": 1023000000.0,
+    "candidate": 1019800000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2015,
+    "served": 969000000.0,
+    "candidate": 966000000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2016,
+    "served": 904000000.0,
+    "candidate": 901000000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2017,
+    "served": 859000000.0,
+    "candidate": 856100000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2018,
+    "served": 847000000.0,
+    "candidate": 844300000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2019,
+    "served": 810000000.0,
+    "candidate": 807400000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2020,
+    "served": 805000000.0,
+    "candidate": 802500000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2021,
+    "served": 761000000.0,
+    "candidate": 758500000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2022,
+    "served": 743000000.0,
+    "candidate": 740600000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2023,
+    "served": 723000000.0,
+    "candidate": 720700000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2024,
+    "served": 702000000.0,
+    "candidate": 699800000.0
+   },
+   {
+    "cik": "0000004962",
+    "name": "AMERICAN EXPRESS CO",
+    "year": 2025,
+    "served": 686000000.0,
+    "candidate": 683900000.0
+   },
+   {
+    "cik": "0000004977",
+    "name": "Aflac Incorporated",
+    "year": 2015,
+    "served": 424380000.0,
+    "candidate": 848760000.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2019,
+    "served": 870000000.0,
+    "candidate": 869999031.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2020,
+    "served": 861600000.0,
+    "candidate": 861558049.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2021,
+    "served": 818700000.0,
+    "candidate": 818687363.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2022,
+    "served": 734100000.0,
+    "candidate": 734128056.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2023,
+    "served": 688800000.0,
+    "candidate": 688839771.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2024,
+    "served": 606100000.0,
+    "candidate": 606159452.0
+   },
+   {
+    "cik": "0000005272",
+    "name": "American International Group, Inc.",
+    "year": 2025,
+    "served": 538200000.0,
+    "candidate": 538182168.0
+   },
+   {
+    "cik": "0000006201",
+    "name": "American Airlines Group Inc.",
+    "year": 2013,
+    "served": 526805522.0,
+    "candidate": 261069000.0
+   },
+   {
+    "cik": "0000006951",
+    "name": "APPLIED MATERIALS INC /DE",
+    "year": 2024,
+    "served": 818000000.0,
+    "candidate": -393000000.0
+   },
+   {
+    "cik": "0000006951",
+    "name": "APPLIED MATERIALS INC /DE",
+    "year": 2025,
+    "served": 793000000.0,
+    "candidate": -448000000.0
+   },
+   {
+    "cik": "0000007039",
+    "name": "TRECORA RESOURCES",
+    "year": 2015,
+    "served": 24200000.0,
+    "candidate": 23900000.0
+   },
+   {
+    "cik": "0000007039",
+    "name": "TRECORA RESOURCES",
+    "year": 2019,
+    "served": 24500000.0,
+    "candidate": 24800000.0
+   },
+   {
+    "cik": "0000007623",
+    "name": "ARTS WAY MANUFACTURING CO INC",
+    "year": 2017,
+    "served": 4158752.0,
+    "candidate": 4156798.0
+   },
+   {
+    "cik": "0000007623",
+    "name": "ARTS WAY MANUFACTURING CO INC",
+    "year": 2018,
+    "served": 4225050.0,
+    "candidate": 4215764.0
+   },
+   {
+    "cik": "0000007789",
+    "name": "Associated Banc-Corp",
+    "year": 2018,
+    "served": 164440471.0,
+    "candidate": 164440471000.0
+   },
+   {
+    "cik": "0000008328",
+    "name": "APPLIED MINERALS, INC.",
+    "year": 2019,
+    "served": 175513549.0,
+    "candidate": -114876990.0
+   },
+   {
+    "cik": "0000008328",
+    "name": "APPLIED MINERALS, INC.",
+    "year": 2021,
+    "served": 217655150.0,
+    "candidate": 62576580.0
+   },
+   {
+    "cik": "0000008504",
+    "name": "AgEagle Aerial Systems Inc.",
+    "year": 2010,
+    "served": 5809628.0,
+    "candidate": 2059628.0
+   },
+   {
+    "cik": "0000008504",
+    "name": "AgEagle Aerial Systems Inc.",
+    "year": 2011,
+    "served": 73411279.0,
+    "candidate": 69661279.0
+   },
+   {
+    "cik": "0000008504",
+    "name": "AgEagle Aerial Systems Inc.",
+    "year": 2012,
+    "served": 73586529.0,
+    "candidate": 68016529.0
+   },
+   {
+    "cik": "0000008504",
+    "name": "AgEagle Aerial Systems Inc.",
+    "year": 2013,
+    "served": 7307158.0,
+    "candidate": 109434045.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2020,
+    "served": 429900000.0,
+    "candidate": 429800000.0
+   },
+   {
+    "cik": "0000008670",
+    "name": "AUTOMATIC DATA PROCESSING, INC.",
+    "year": 2022,
+    "served": 416100000.0,
+    "candidate": 416000000.0
+   },
+   {
+    "cik": "0000008818",
+    "name": "AVERY DENNISON CORPORATION",
+    "year": 2010,
+    "served": 105298317.0,
+    "candidate": 112058162.0
+   },
+   {
+    "cik": "0000008818",
+    "name": "AVERY DENNISON CORPORATION",
+    "year": 2011,
+    "served": 106269919.0,
+    "candidate": 106284919.0
+   },
+   {
+    "cik": "0000008855",
+    "name": "AMERICAN LOCKER GROUP INC",
+    "year": 2010,
+    "served": 1642108.0,
+    "candidate": 1642106.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2018,
+    "served": 37198298.0,
+    "candidate": 29118571.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2019,
+    "served": 37200698.0,
+    "candidate": 29145818.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2020,
+    "served": 37221098.0,
+    "candidate": 29249731.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2021,
+    "served": 37221098.0,
+    "candidate": 29249731.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2022,
+    "served": 37221098.0,
+    "candidate": 29293027.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2023,
+    "served": 37221098.0,
+    "candidate": 29347317.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2024,
+    "served": 37221098.0,
+    "candidate": 29410940.0
+   },
+   {
+    "cik": "0000009092",
+    "name": "BADGER METER, INC.",
+    "year": 2025,
+    "served": 37221098.0,
+    "candidate": 29386738.0
+   },
+   {
+    "cik": "0000010254",
+    "name": "EARTHSTONE ENERGY INC",
+    "year": 2014,
+    "served": 13835128.0,
+    "candidate": 13819771.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2009,
+    "served": 156552000.0,
+    "candidate": 77986792.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2010,
+    "served": 141009834.0,
+    "candidate": 46901750.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2011,
+    "served": 137520019.0,
+    "candidate": 39922120.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2012,
+    "served": 136017732.0,
+    "candidate": 36917546.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2013,
+    "served": 132233167.0,
+    "candidate": 29348416.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2014,
+    "served": 126748836.0,
+    "candidate": 18379754.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2015,
+    "served": 123307837.0,
+    "candidate": 11497756.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2016,
+    "served": 181790399.0,
+    "candidate": 7269280.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2017,
+    "served": 182272278.0,
+    "candidate": 7911786.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2018,
+    "served": 182993640.0,
+    "candidate": 13310403.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2019,
+    "served": 275117861.0,
+    "candidate": 14147050.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2020,
+    "served": 266737725.0,
+    "candidate": 2973800.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2021,
+    "served": 397756323.0,
+    "candidate": 1327014.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2022,
+    "served": 396819150.0,
+    "candidate": 77572.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2023,
+    "served": 384817136.0,
+    "candidate": -23887671.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2024,
+    "served": 380066070.0,
+    "candidate": -33389669.0
+   },
+   {
+    "cik": "0000011544",
+    "name": "BERKLEY W R CORP",
+    "year": 2025,
+    "served": 377155799.0,
+    "candidate": -39210211.0
+   },
+   {
+    "cik": "0000012239",
+    "name": "Dominari Holdings Inc.",
+    "year": 2011,
+    "served": 3094961.0,
+    "candidate": 154749.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2008,
+    "served": 1012261159.0,
+    "candidate": 726599215.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2009,
+    "served": 1012261159.0,
+    "candidate": 755854450.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2010,
+    "served": 1012261159.0,
+    "candidate": 735259100.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2011,
+    "served": 1012261159.0,
+    "candidate": 744704771.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2012,
+    "served": 1012261159.0,
+    "candidate": 755630531.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2013,
+    "served": 1012261159.0,
+    "candidate": 747378698.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2014,
+    "served": 1012261159.0,
+    "candidate": 706727553.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2015,
+    "served": 1012261159.0,
+    "candidate": 666623805.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2016,
+    "served": 1012261159.0,
+    "candidate": 617151591.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2017,
+    "served": 1012261159.0,
+    "candidate": 591038833.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2018,
+    "served": 1012261159.0,
+    "candidate": 567641189.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2019,
+    "served": 1012261159.0,
+    "candidate": 562908754.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2020,
+    "served": 1012261159.0,
+    "candidate": 582320138.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2021,
+    "served": 1012261159.0,
+    "candidate": 588917452.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2022,
+    "served": 1012261159.0,
+    "candidate": 597589776.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2023,
+    "served": 1012261159.0,
+    "candidate": 609515023.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2024,
+    "served": 1012261159.0,
+    "candidate": 749216319.0
+   },
+   {
+    "cik": "0000012927",
+    "name": "THE BOEING COMPANY",
+    "year": 2025,
+    "served": 1012261159.0,
+    "candidate": 784698272.0
+   },
+   {
+    "cik": "0000014693",
+    "name": "BROWN FORMAN CORP",
+    "year": 2017,
+    "served": 480106000.0,
+    "candidate": 366451000.0
+   },
+   {
+    "cik": "0000015847",
+    "name": "BUTLER NATIONAL CORP",
+    "year": 2011,
+    "served": 57194262000.0,
+    "candidate": 56594262000.0
+   },
+   {
+    "cik": "0000015847",
+    "name": "BUTLER NATIONAL CORP",
+    "year": 2012,
+    "served": 57907564.0,
+    "candidate": 57307564.0
+   },
+   {
+    "cik": "0000015847",
+    "name": "BUTLER NATIONAL CORP",
+    "year": 2013,
+    "served": 59619173.0,
+    "candidate": 59019173.0
+   },
+   {
+    "cik": "0000015847",
+    "name": "BUTLER NATIONAL CORP",
+    "year": 2014,
+    "served": 61493092.0,
+    "candidate": 60893092.0
+   },
+   {
+    "cik": "0000015847",
+    "name": "BUTLER NATIONAL CORP",
+    "year": 2015,
+    "served": 62860098.0,
+    "candidate": 62260098.0
+   },
+   {
+    "cik": "0000016040",
+    "name": "Cabot Corporation",
+    "year": 2012,
+    "served": 63347362.0,
+    "candidate": 63347363.0
+   },
+   {
+    "cik": "0000016058",
+    "name": "CACI International Inc",
+    "year": 2017,
+    "served": 24462000.0,
+    "candidate": 24461000.0
+   },
+   {
+    "cik": "0000016058",
+    "name": "CACI International Inc",
+    "year": 2018,
+    "served": 24704000.0,
+    "candidate": 24705000.0
+   },
+   {
+    "cik": "0000016058",
+    "name": "CACI International Inc",
+    "year": 2024,
+    "served": 22301000.0,
+    "candidate": 22302000.0
+   },
+   {
+    "cik": "0000016058",
+    "name": "CACI International Inc",
+    "year": 2025,
+    "served": 21992000.0,
+    "candidate": 21993000.0
+   },
+   {
+    "cik": "0000016099",
+    "name": "LUB Liquidating Trust",
+    "year": 2014,
+    "served": 28949523.0,
+    "candidate": 28449523.0
+   },
+   {
+    "cik": "0000017313",
+    "name": "Capital Southwest Corporation",
+    "year": 2022,
+    "served": 24959000.0,
+    "candidate": 24958520.0
+   },
+   {
+    "cik": "0000017313",
+    "name": "Capital Southwest Corporation",
+    "year": 2023,
+    "served": 36076000.0,
+    "candidate": 36076425.0
+   },
+   {
+    "cik": "0000017313",
+    "name": "Capital Southwest Corporation",
+    "year": 2024,
+    "served": 45051000.0,
+    "candidate": 45050759.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2008,
+    "served": 601500000.0,
+    "candidate": 601526641.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2009,
+    "served": 624700000.0,
+    "candidate": 624722719.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2010,
+    "served": 638800000.0,
+    "candidate": 638822714.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2011,
+    "served": 647500000.0,
+    "candidate": 647533344.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2012,
+    "served": 655000000.0,
+    "candidate": 655048493.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2013,
+    "served": 637800000.0,
+    "candidate": 637822342.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2014,
+    "served": 606200000.0,
+    "candidate": 606166559.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2015,
+    "served": 582300000.0,
+    "candidate": 582321890.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2016,
+    "served": 586500000.0,
+    "candidate": 586486024.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2017,
+    "served": 597600000.0,
+    "candidate": 597625772.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2018,
+    "served": 575500000.0,
+    "candidate": 597625772.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2019,
+    "served": 550100000.0,
+    "candidate": 550082610.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2020,
+    "served": 545300000.0,
+    "candidate": 545303847.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2021,
+    "served": 535900000.0,
+    "candidate": 535888051.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2022,
+    "served": 516300000.0,
+    "candidate": 516345490.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2023,
+    "served": 499400000.0,
+    "candidate": 499377269.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2024,
+    "served": 477900000.0,
+    "candidate": 477932024.0
+   },
+   {
+    "cik": "0000018230",
+    "name": "CATERPILLAR INC",
+    "year": 2025,
+    "served": 465300000.0,
+    "candidate": 465287332.0
+   },
+   {
+    "cik": "0000018349",
+    "name": "SYNOVUS FINANCIAL CORP",
+    "year": 2011,
+    "served": 112186000.0,
+    "candidate": 785295428.0
+   },
+   {
+    "cik": "0000018349",
+    "name": "SYNOVUS FINANCIAL CORP",
+    "year": 2012,
+    "served": 112369000.0,
+    "candidate": 786579240.0
+   },
+   {
+    "cik": "0000019612",
+    "name": "TCF FINANCIAL CORPORATION",
+    "year": 2018,
+    "served": 71460119.0,
+    "candidate": 83289391.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2009,
+    "served": 3942000000.0,
+    "candidate": 3942033895.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2010,
+    "served": 3910300000.0,
+    "candidate": 3910333895.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2011,
+    "served": 3772700000.0,
+    "candidate": 3772690715.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2012,
+    "served": 3804000000.0,
+    "candidate": 3803952205.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2013,
+    "served": 3756100000.0,
+    "candidate": 3756108312.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2014,
+    "served": 3714800000.0,
+    "candidate": 3714789265.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2015,
+    "served": 3663500000.0,
+    "candidate": 3663474503.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2016,
+    "served": 3561200000.0,
+    "candidate": 3561189892.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2017,
+    "served": 3425300000.0,
+    "candidate": 3425298831.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2018,
+    "served": 3275800000.0,
+    "candidate": 3275766221.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2019,
+    "served": 3084000000.0,
+    "candidate": 3084021328.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2020,
+    "served": 3049400000.0,
+    "candidate": 3049434460.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2021,
+    "served": 2944100000.0,
+    "candidate": 2944149145.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2022,
+    "served": 2934200000.0,
+    "candidate": 2934257801.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2023,
+    "served": 2876600000.0,
+    "candidate": 2876658594.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2024,
+    "served": 2797600000.0,
+    "candidate": 2797620401.0
+   },
+   {
+    "cik": "0000019617",
+    "name": "JPMORGAN CHASE & CO",
+    "year": 2025,
+    "served": 2696200000.0,
+    "candidate": 2696272576.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2011,
+    "served": 196000000.0,
+    "candidate": 162000000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2012,
+    "served": 197000000.0,
+    "candidate": 163000000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2013,
+    "served": 198300000.0,
+    "candidate": 163100000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2014,
+    "served": 198300000.0,
+    "candidate": 163700000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2015,
+    "served": 198300000.0,
+    "candidate": 163900000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2016,
+    "served": 198300000.0,
+    "candidate": 164400000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2017,
+    "served": 198300000.0,
+    "candidate": 163900000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2018,
+    "served": 198300000.0,
+    "candidate": 162800000.0
+   },
+   {
+    "cik": "0000020286",
+    "name": "CINCINNATI FINANCIAL CORPORATION",
+    "year": 2019,
+    "served": 198300000.0,
+    "candidate": 162900000.0
+   },
+   {
+    "cik": "0000020639",
+    "name": "AMBASE CORPORATION",
+    "year": 2011,
+    "served": 43076000.0,
+    "candidate": 43075410.0
+   },
+   {
+    "cik": "0000021535",
+    "name": "COHU, INC.",
+    "year": 2021,
+    "served": 48756000.0,
+    "candidate": 48549000.0
+   },
+   {
+    "cik": "0000021535",
+    "name": "COHU, INC.",
+    "year": 2022,
+    "served": 49276000.0,
+    "candidate": 47509000.0
+   },
+   {
+    "cik": "0000021535",
+    "name": "COHU, INC.",
+    "year": 2023,
+    "served": 49429000.0,
+    "candidate": 47176000.0
+   },
+   {
+    "cik": "0000021535",
+    "name": "COHU, INC.",
+    "year": 2024,
+    "served": 49601000.0,
+    "candidate": 46710000.0
+   },
+   {
+    "cik": "0000021535",
+    "name": "COHU, INC.",
+    "year": 2025,
+    "served": 49875000.0,
+    "candidate": 46845000.0
+   },
+   {
+    "cik": "0000021665",
+    "name": "COLGATE-PALMOLIVE COMPANY",
+    "year": 2010,
+    "served": 989700934.0,
+    "candidate": 494850467.0
+   },
+   {
+    "cik": "0000021665",
+    "name": "COLGATE-PALMOLIVE COMPANY",
+    "year": 2011,
+    "served": 960036150.0,
+    "candidate": 480018075.0
+   },
+   {
+    "cik": "0000023795",
+    "name": "CTO REALTY GROWTH, INC.",
+    "year": 2021,
+    "served": 17748678.0,
+    "candidate": 5916226.0
+   },
+   {
+    "cik": "0000025232",
+    "name": "COUSINS PROPERTIES INC",
+    "year": 2019,
+    "served": 149347382.0,
+    "candidate": 146762449.0
+   },
+   {
+    "cik": "0000025232",
+    "name": "COUSINS PROPERTIES INC",
+    "year": 2020,
+    "served": 151149289.0,
+    "candidate": 148564356.0
+   },
+   {
+    "cik": "0000025445",
+    "name": "CRANE NXT, CO.",
+    "year": 2013,
+    "served": 58185267.0,
+    "candidate": 58185287.0
+   },
+   {
+    "cik": "0000025445",
+    "name": "CRANE NXT, CO.",
+    "year": 2014,
+    "served": 58185267.0,
+    "candidate": 58121791.0
+   },
+   {
+    "cik": "0000025445",
+    "name": "CRANE NXT, CO.",
+    "year": 2018,
+    "served": 59508401.0,
+    "candidate": 59508426.0
+   },
+   {
+    "cik": "0000025445",
+    "name": "CRANE NXT, CO.",
+    "year": 2021,
+    "served": 57835865.0,
+    "candidate": 57836115.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2010,
+    "served": 26736000.0,
+    "candidate": 26737000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2011,
+    "served": 26736000.0,
+    "candidate": 26737000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2012,
+    "served": 26736000.0,
+    "candidate": 26737000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2013,
+    "served": 26736000.0,
+    "candidate": 26737000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2018,
+    "served": 27255000.0,
+    "candidate": 27256000.0
+   },
+   {
+    "cik": "0000026076",
+    "name": "Cubic Corporation",
+    "year": 2019,
+    "served": 31178000.0,
+    "candidate": 31179000.0
+   },
+   {
+    "cik": "0000027367",
+    "name": "Daxor Corporation",
+    "year": 2010,
+    "served": 4226137.0,
+    "candidate": 4226117.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2015,
+    "served": 48148077.0,
+    "candidate": 47682067.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2016,
+    "served": 48219376.0,
+    "candidate": 47062170.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2017,
+    "served": 49130090.0,
+    "candidate": 47672884.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2018,
+    "served": 50221035.0,
+    "candidate": 48763829.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2019,
+    "served": 51206969.0,
+    "candidate": 49749763.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2021,
+    "served": 45017774.0,
+    "candidate": 35745261.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2022,
+    "served": 45469722.0,
+    "candidate": 36188141.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2023,
+    "served": 45938382.0,
+    "candidate": 36651520.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2024,
+    "served": 46332891.0,
+    "candidate": 37044471.0
+   },
+   {
+    "cik": "0000029002",
+    "name": "DIODES INC /DEL/",
+    "year": 2025,
+    "served": 45875799.0,
+    "candidate": 35866894.0
+   },
+   {
+    "cik": "0000029006",
+    "name": "DIONICS INC",
+    "year": 2010,
+    "served": 21993222.0,
+    "candidate": 21828678.0
+   },
+   {
+    "cik": "0000029006",
+    "name": "DIONICS INC",
+    "year": 2011,
+    "served": 25797834.0,
+    "candidate": 25633290.0
+   },
+   {
+    "cik": "0000029989",
+    "name": "OMNICOM GROUP INC.",
+    "year": 2024,
+    "served": 196400000.0,
+    "candidate": 320800000.0
+   },
+   {
+    "cik": "0000031107",
+    "name": "THE EASTERN COMPANY",
+    "year": 2021,
+    "served": 6265527.0,
+    "candidate": 6264527.0
+   },
+   {
+    "cik": "0000031235",
+    "name": "EASTMAN KODAK COMPANY",
+    "year": 2013,
+    "served": 41600000.0,
+    "candidate": -190000.0
+   },
+   {
+    "cik": "0000031235",
+    "name": "EASTMAN KODAK COMPANY",
+    "year": 2014,
+    "served": 41900000.0,
+    "candidate": -190000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2009,
+    "served": 126200000.0,
+    "candidate": 128300000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2010,
+    "served": 122600000.0,
+    "candidate": 124700000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2011,
+    "served": 119600000.0,
+    "candidate": 120200000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2012,
+    "served": 120400000.0,
+    "candidate": 121000000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2013,
+    "served": 121900000.0,
+    "candidate": 122500000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2014,
+    "served": 119400000.0,
+    "candidate": 120000000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2015,
+    "served": 118700000.0,
+    "candidate": 119300000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2016,
+    "served": 119900000.0,
+    "candidate": 120500000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2017,
+    "served": 120100000.0,
+    "candidate": 120700000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2018,
+    "served": 120600000.0,
+    "candidate": 121200000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2019,
+    "served": 121200000.0,
+    "candidate": 121800000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2020,
+    "served": 121800000.0,
+    "candidate": 122400000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2021,
+    "served": 122100000.0,
+    "candidate": 122700000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2022,
+    "served": 122500000.0,
+    "candidate": 123100000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2023,
+    "served": 123300000.0,
+    "candidate": 123900000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2024,
+    "served": 124000000.0,
+    "candidate": 124600000.0
+   },
+   {
+    "cik": "0000033185",
+    "name": "EQUIFAX INC",
+    "year": 2025,
+    "served": 120400000.0,
+    "candidate": 121000000.0
+   },
+   {
+    "cik": "0000033533",
+    "name": "ESPEY MFG. & ELECTRONICS CORP.",
+    "year": 2012,
+    "served": 2320822.0,
+    "candidate": 2320792.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2011,
+    "served": 12367633.0,
+    "candidate": 12013333.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2012,
+    "served": 13867633.0,
+    "candidate": 13513333.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2016,
+    "served": 13867633.0,
+    "candidate": 13513333.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2017,
+    "served": 17268993.0,
+    "candidate": 16914693.0
+   },
+   {
+    "cik": "0000034285",
+    "name": "RELIABILITY INCORPORATED",
+    "year": 2018,
+    "served": 282000000.0,
+    "candidate": 16914693.0
+   },
+   {
+    "cik": "0000035527",
+    "name": "Fifth Third Bancorp",
+    "year": 2011,
+    "served": 919804436.0,
+    "candidate": 117340427.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2009,
+    "served": 1900000000.0,
+    "candidate": 1912938805.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2010,
+    "served": 1900000000.0,
+    "candidate": 1920903412.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2011,
+    "served": 1900000000.0,
+    "candidate": 1909821723.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2012,
+    "served": 1900000000.0,
+    "candidate": 1869431515.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2013,
+    "served": 1800000000.0,
+    "candidate": 1824748468.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2014,
+    "served": 1800000000.0,
+    "candidate": 1785866708.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2015,
+    "served": 1700000000.0,
+    "candidate": 1745190941.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2016,
+    "served": 1700000000.0,
+    "candidate": 1696912157.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2017,
+    "served": 1700000000.0,
+    "candidate": 1655645511.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2018,
+    "served": 1600000000.0,
+    "candidate": 1608334721.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2019,
+    "served": 1500000000.0,
+    "candidate": 1534155236.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2020,
+    "served": 1500000000.0,
+    "candidate": 1507107658.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2021,
+    "served": 1500000000.0,
+    "candidate": 1483502171.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2022,
+    "served": 1500000000.0,
+    "candidate": 1530978258.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2023,
+    "served": 1600000000.0,
+    "candidate": 1557993055.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2024,
+    "served": 1600000000.0,
+    "candidate": 1559796088.0
+   },
+   {
+    "cik": "0000036104",
+    "name": "US BANCORP \\DE\\",
+    "year": 2025,
+    "served": 1600000000.0,
+    "candidate": 1555397637.0
+   },
+   {
+    "cik": "0000036369",
+    "name": "FIRST HARTFORD CORP",
+    "year": 2011,
+    "served": 2436355.0,
+    "candidate": 2436711.0
+   },
+   {
+    "cik": "0000037472",
+    "name": "FLEXSTEEL INDUSTRIES, INC.",
+    "year": 2021,
+    "served": 6848000.0,
+    "candidate": 6849000.0
+   },
+   {
+    "cik": "0000037472",
+    "name": "FLEXSTEEL INDUSTRIES, INC.",
+    "year": 2026,
+    "served": 4107000.0,
+    "candidate": 4106687.0
+   },
+   {
+    "cik": "0000037808",
+    "name": "FNB CORP/PA/",
+    "year": 2010,
+    "served": 550128.0,
+    "candidate": 114747085.0
+   },
+   {
+    "cik": "0000038264",
+    "name": "FORWARD INDUSTRIES, INC.",
+    "year": 2015,
+    "served": 8641755.0,
+    "candidate": 7935345.0
+   },
+   {
+    "cik": "0000039020",
+    "name": "FREQUENCY ELECTRONICS, INC.",
+    "year": 2019,
+    "served": 8980000.0,
+    "candidate": 8937000.0
+   },
+   {
+    "cik": "0000039677",
+    "name": "AV HOMES, INC.",
+    "year": 2015,
+    "served": 22444028.0,
+    "candidate": 22333154.0
+   },
+   {
+    "cik": "0000039677",
+    "name": "AV HOMES, INC.",
+    "year": 2016,
+    "served": 22623506.0,
+    "candidate": 22512632.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2014,
+    "served": 227000000.0,
+    "candidate": 226739091.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2015,
+    "served": 220000000.0,
+    "candidate": 219754180.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2016,
+    "served": 214500000.0,
+    "candidate": 214487800.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2017,
+    "served": 214900000.0,
+    "candidate": 214930653.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2018,
+    "served": 215800000.0,
+    "candidate": 215758630.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2019,
+    "served": 217500000.0,
+    "candidate": 217463550.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2020,
+    "served": 219500000.0,
+    "candidate": 219500272.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2021,
+    "served": 221400000.0,
+    "candidate": 221406177.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2022,
+    "served": 223400000.0,
+    "candidate": 223448206.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2023,
+    "served": 179900000.0,
+    "candidate": 179916294.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2024,
+    "served": 159900000.0,
+    "candidate": 159898041.0
+   },
+   {
+    "cik": "0000039899",
+    "name": "TEGNA INC.",
+    "year": 2025,
+    "served": 161100000.0,
+    "candidate": 161064662.0
+   },
+   {
+    "cik": "0000039911",
+    "name": "GAP, INC",
+    "year": 2013,
+    "served": 463000000.0,
+    "candidate": -1749000000.0
+   },
+   {
+    "cik": "0000040211",
+    "name": "GATX CORP",
+    "year": 2013,
+    "served": 45868698.0,
+    "candidate": 46231786.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2013,
+    "served": 479767470.0,
+    "candidate": 479767000.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2014,
+    "served": 480095000.0,
+    "candidate": 480094891.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2015,
+    "served": 481980111.0,
+    "candidate": 481980000.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2016,
+    "served": 467000000.0,
+    "candidate": 467001000.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2018,
+    "served": 404900000.0,
+    "candidate": 404899000.0
+   },
+   {
+    "cik": "0000040729",
+    "name": "Ally Financial Inc.",
+    "year": 2022,
+    "served": 299324000.0,
+    "candidate": 299325000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2014,
+    "served": 56900000.0,
+    "candidate": 53400000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2015,
+    "served": 62900000.0,
+    "candidate": 59400000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2016,
+    "served": 69200000.0,
+    "candidate": 65700000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2017,
+    "served": 73600000.0,
+    "candidate": 70100000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2018,
+    "served": 76800000.0,
+    "candidate": 76000000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2019,
+    "served": 77300000.0,
+    "candidate": 76500000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2020,
+    "served": 76800000.0,
+    "candidate": 74700000.0
+   },
+   {
+    "cik": "0000040888",
+    "name": "Aerojet Rocketdyne Holdings, Inc.",
+    "year": 2021,
+    "served": 80100000.0,
+    "candidate": 78000000.0
+   },
+   {
+    "cik": "0000045919",
+    "name": "HARTE HANKS, INC.",
+    "year": 2018,
+    "served": 6260075.0,
+    "candidate": 6210020.0
+   },
+   {
+    "cik": "0000046195",
+    "name": "BANK OF HAWAII CORPORATION",
+    "year": 2024,
+    "served": 39762255.0,
+    "candidate": 39762298.0
+   },
+   {
+    "cik": "0000047111",
+    "name": "HERSHEY CO",
+    "year": 2019,
+    "served": 208829433.0,
+    "candidate": 347178152.0
+   },
+   {
+    "cik": "0000048039",
+    "name": "HOLLYFRONTIER CORP",
+    "year": 2009,
+    "served": 106132538000.0,
+    "candidate": 53066269.0
+   },
+   {
+    "cik": "0000048039",
+    "name": "HOLLYFRONTIER CORP",
+    "year": 2010,
+    "served": 106529376000.0,
+    "candidate": 106529376.0
+   },
+   {
+    "cik": "0000049196",
+    "name": "Huntington Bancshares Incorporated",
+    "year": 2024,
+    "served": 1453635809.0,
+    "candidate": 1446651707.0
+   },
+   {
+    "cik": "0000049196",
+    "name": "Huntington Bancshares Incorporated",
+    "year": 2025,
+    "served": 1567732506.0,
+    "candidate": 1560544965.0
+   },
+   {
+    "cik": "0000049534",
+    "name": "LIFE PARTNERS HOLDINGS INC",
+    "year": 2011,
+    "served": 18750000.0,
+    "candidate": 18647468.0
+   },
+   {
+    "cik": "0000049534",
+    "name": "LIFE PARTNERS HOLDINGS INC",
+    "year": 2012,
+    "served": 18750000.0,
+    "candidate": 18647468.0
+   },
+   {
+    "cik": "0000049534",
+    "name": "LIFE PARTNERS HOLDINGS INC",
+    "year": 2013,
+    "served": 18647468.0,
+    "candidate": 18544936.0
+   },
+   {
+    "cik": "0000049534",
+    "name": "LIFE PARTNERS HOLDINGS INC",
+    "year": 2014,
+    "served": 18647468.0,
+    "candidate": 18544936.0
+   },
+   {
+    "cik": "0000050725",
+    "name": "GRIFFON CORP",
+    "year": 2018,
+    "served": 45675000.0,
+    "candidate": 45674000.0
+   },
+   {
+    "cik": "0000050725",
+    "name": "GRIFFON CORP",
+    "year": 2020,
+    "served": 56130000.0,
+    "candidate": 56129000.0
+   },
+   {
+    "cik": "0000051143",
+    "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "year": 2011,
+    "served": 1163182565.0,
+    "candidate": 1163182564.0
+   },
+   {
+    "cik": "0000051143",
+    "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "year": 2018,
+    "served": 892479411.0,
+    "candidate": 892479410.0
+   },
+   {
+    "cik": "0000051143",
+    "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "year": 2019,
+    "served": 887110455.0,
+    "candidate": 887110454.0
+   },
+   {
+    "cik": "0000051143",
+    "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "year": 2021,
+    "served": 898068600.0,
+    "candidate": 898068599.0
+   },
+   {
+    "cik": "0000051434",
+    "name": "INTERNATIONAL PAPER COMPANY",
+    "year": 2024,
+    "served": 448900000.0,
+    "candidate": 347400000.0
+   },
+   {
+    "cik": "0000051434",
+    "name": "INTERNATIONAL PAPER COMPANY",
+    "year": 2025,
+    "served": 627000000.0,
+    "candidate": 528000000.0
+   },
+   {
+    "cik": "0000051644",
+    "name": "INTERPUBLIC GROUP OF COMPANIES, INC.",
+    "year": 2012,
+    "served": 417500000.0,
+    "candidate": 417400000.0
+   },
+   {
+    "cik": "0000054681",
+    "name": "KATY INDUSTRIES INC",
+    "year": 2010,
+    "served": 9822304.0,
+    "candidate": 7951176.0
+   },
+   {
+    "cik": "0000054681",
+    "name": "KATY INDUSTRIES INC",
+    "year": 2011,
+    "served": 9822304.0,
+    "candidate": 7951176.0
+   },
+   {
+    "cik": "0000054681",
+    "name": "KATY INDUSTRIES INC",
+    "year": 2012,
+    "served": 9822304.0,
+    "candidate": 7951176.0
+   },
+   {
+    "cik": "0000055529",
+    "name": "KEWAUNEE SCIENTIFIC CORPORATION",
+    "year": 2012,
+    "served": 2579000.0,
+    "candidate": 2580000.0
+   },
+   {
+    "cik": "0000055529",
+    "name": "KEWAUNEE SCIENTIFIC CORPORATION",
+    "year": 2013,
+    "served": 2592000.0,
+    "candidate": 2596000.0
+   },
+   {
+    "cik": "0000055529",
+    "name": "KEWAUNEE SCIENTIFIC CORPORATION",
+    "year": 2025,
+    "served": 2839000.0,
+    "candidate": 2838000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2009,
+    "served": 406900000.0,
+    "candidate": 417000000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2010,
+    "served": 406900000.0,
+    "candidate": -239000000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2011,
+    "served": 395700000.0,
+    "candidate": -289000000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2012,
+    "served": 389300000.0,
+    "candidate": 389278000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2013,
+    "served": 380800000.0,
+    "candidate": 380802000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2014,
+    "served": 365300000.0,
+    "candidate": 365339000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2015,
+    "served": 360900000.0,
+    "candidate": 360863000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2016,
+    "served": 356600000.0,
+    "candidate": 356571000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2017,
+    "served": 351100000.0,
+    "candidate": 351106000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2018,
+    "served": 345000000.0,
+    "candidate": 344962000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2019,
+    "served": 341400000.0,
+    "candidate": 341448000.0
+   },
+   {
+    "cik": "0000055785",
+    "name": "KIMBERLY-CLARK CORPORATION",
+    "year": 2020,
+    "served": 338700000.0,
+    "candidate": 338724000.0
+   },
+   {
+    "cik": "0000056978",
+    "name": "KULICKE AND SOFFA INDUSTRIES, INC.",
+    "year": 2015,
+    "served": 71240000.0,
+    "candidate": 51240000.0
+   },
+   {
+    "cik": "0000057083",
+    "name": "KYOCERA CORP",
+    "year": 2011,
+    "served": 367026000.0,
+    "candidate": 183513000.0
+   },
+   {
+    "cik": "0000057083",
+    "name": "KYOCERA CORP",
+    "year": 2012,
+    "served": 366888000.0,
+    "candidate": 183444000.0
+   },
+   {
+    "cik": "0000057083",
+    "name": "KYOCERA CORP",
+    "year": 2015,
+    "served": 366861000.0,
+    "candidate": 366862000.0
+   },
+   {
+    "cik": "0000057083",
+    "name": "KYOCERA CORP",
+    "year": 2017,
+    "served": 367712000.0,
+    "candidate": 367713000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2010,
+    "served": 341000000.0,
+    "candidate": 343000000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2013,
+    "served": 355200000.0,
+    "candidate": 342000000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2014,
+    "served": 355200000.0,
+    "candidate": 342000000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2015,
+    "served": 355200000.0,
+    "candidate": 342100000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2016,
+    "served": 355300000.0,
+    "candidate": 342100000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2017,
+    "served": 355300000.0,
+    "candidate": 342100000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2018,
+    "served": 355300000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2019,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2020,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2021,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2022,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2023,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2024,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000059255",
+    "name": "VALHI, INC.",
+    "year": 2025,
+    "served": 29600000.0,
+    "candidate": 28500000.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2016,
+    "served": 143169626.0,
+    "candidate": 143937975.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2017,
+    "served": 143169626.0,
+    "candidate": 144885593.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2018,
+    "served": 136933191.0,
+    "candidate": 136823191.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2020,
+    "served": 111945021.0,
+    "candidate": 88932086.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2021,
+    "served": 85636154.0,
+    "candidate": 68856425.0
+   },
+   {
+    "cik": "0000060519",
+    "name": "LOUISIANA-PACIFIC CORPORATION",
+    "year": 2022,
+    "served": 71748200.0,
+    "candidate": 55509535.0
+   },
+   {
+    "cik": "0000060714",
+    "name": "LSB Industries, Inc.",
+    "year": 2021,
+    "served": 54400000.0,
+    "candidate": 89800000.0
+   },
+   {
+    "cik": "0000060849",
+    "name": "LUFKIN INDUSTRIES INC",
+    "year": 2011,
+    "served": 30493130.0,
+    "candidate": 30493131.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2012,
+    "served": 16963844.0,
+    "candidate": 16964000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2013,
+    "served": 16819240.0,
+    "candidate": 16801000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2014,
+    "served": 17318680.0,
+    "candidate": 17319000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2015,
+    "served": 17140426.0,
+    "candidate": 17140000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2016,
+    "served": 17232146.0,
+    "candidate": 17232000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2017,
+    "served": 17343839.0,
+    "candidate": 17343000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2018,
+    "served": 17555672.0,
+    "candidate": 17556000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2019,
+    "served": 17622191.0,
+    "candidate": 17623000.0
+   },
+   {
+    "cik": "0000060977",
+    "name": "LYDALL, INC.",
+    "year": 2020,
+    "served": 17838052.0,
+    "candidate": 17838000.0
+   },
+   {
+    "cik": "0000061004",
+    "name": "THE LGL GROUP, INC.",
+    "year": 2020,
+    "served": 5272204.0,
+    "candidate": 5327966.0
+   },
+   {
+    "cik": "0000061004",
+    "name": "THE LGL GROUP, INC.",
+    "year": 2021,
+    "served": 5308973.0,
+    "candidate": 5365256.0
+   },
+   {
+    "cik": "0000061398",
+    "name": "Tellurian Inc.",
+    "year": 2014,
+    "served": 6875605.0,
+    "candidate": 5697466.0
+   },
+   {
+    "cik": "0000061398",
+    "name": "Tellurian Inc.",
+    "year": 2015,
+    "served": 6917027.0,
+    "candidate": 5707638.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2008,
+    "served": 514000000.0,
+    "candidate": 514266018.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2009,
+    "served": 530000000.0,
+    "candidate": 529674524.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2010,
+    "served": 541000000.0,
+    "candidate": 540509520.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2011,
+    "served": 539000000.0,
+    "candidate": 539097807.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2012,
+    "served": 545000000.0,
+    "candidate": 545507866.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2013,
+    "served": 547000000.0,
+    "candidate": 546759436.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2014,
+    "served": 540000000.0,
+    "candidate": 540142044.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2015,
+    "served": 522000000.0,
+    "candidate": 521897954.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2016,
+    "served": 514000000.0,
+    "candidate": 514491225.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2017,
+    "served": 509000000.0,
+    "candidate": 508711505.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2018,
+    "served": 504000000.0,
+    "candidate": 503837172.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2019,
+    "served": 504000000.0,
+    "candidate": 503628543.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2020,
+    "served": 508000000.0,
+    "candidate": 507727090.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2021,
+    "served": 504000000.0,
+    "candidate": 503536021.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2022,
+    "served": 495000000.0,
+    "candidate": 494785726.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2023,
+    "served": 492000000.0,
+    "candidate": 492006142.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2024,
+    "served": 491000000.0,
+    "candidate": 491402152.0
+   },
+   {
+    "cik": "0000062709",
+    "name": "MARSH & MCLENNAN COMPANIES, INC.",
+    "year": 2025,
+    "served": 485000000.0,
+    "candidate": 484858577.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2013,
+    "served": 270400000.0,
+    "candidate": 271000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2015,
+    "served": 265200000.0,
+    "candidate": 266000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2016,
+    "served": 258300000.0,
+    "candidate": 259000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2017,
+    "served": 253700000.0,
+    "candidate": 254000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2018,
+    "served": 248400000.0,
+    "candidate": 249000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2020,
+    "served": 240600000.0,
+    "candidate": 241000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2022,
+    "served": 321900000.0,
+    "candidate": 329000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2023,
+    "served": 314100000.0,
+    "candidate": 322000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2024,
+    "served": 307800000.0,
+    "candidate": 315000000.0
+   },
+   {
+    "cik": "0000064040",
+    "name": "S&P Global Inc.",
+    "year": 2025,
+    "served": 298800000.0,
+    "candidate": 306000000.0
+   },
+   {
+    "cik": "0000064279",
+    "name": "MCMORAN EXPLORATION CO /DE/",
+    "year": 2010,
+    "served": 159797352.0,
+    "candidate": 157187925.0
+   },
+   {
+    "cik": "0000064279",
+    "name": "MCMORAN EXPLORATION CO /DE/",
+    "year": 2011,
+    "served": 163940835.0,
+    "candidate": 161329244.0
+   },
+   {
+    "cik": "0000064279",
+    "name": "MCMORAN EXPLORATION CO /DE/",
+    "year": 2012,
+    "served": 164754966.0,
+    "candidate": 162104377.0
+   },
+   {
+    "cik": "0000064463",
+    "name": "Soluna Holdings, Inc",
+    "year": 2011,
+    "served": 4771658.0,
+    "candidate": 5254883.0
+   },
+   {
+    "cik": "0000064463",
+    "name": "Soluna Holdings, Inc",
+    "year": 2012,
+    "served": 5254883.0,
+    "candidate": 5256883.0
+   },
+   {
+    "cik": "0000064463",
+    "name": "Soluna Holdings, Inc",
+    "year": 2020,
+    "served": 10750100.0,
+    "candidate": 9734607.0
+   },
+   {
+    "cik": "0000064803",
+    "name": "CVS HEALTH Corp",
+    "year": 2008,
+    "served": 1436000000.0,
+    "candidate": 1438000000.0
+   }
+  ]
+ }
+}

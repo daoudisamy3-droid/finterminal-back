@@ -745,7 +745,7 @@
     { "ref": "F130", "type": "lot", "titre": "Front : douze industries pendant les récessions", "etat": "LIVRÉ", "pr": "front#281", "note": "Marchés, Secteurs, en bas de page : ce que chaque industrie a fait pendant les récessions, face au marché." },
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
     { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." },
-    { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." }
+    { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." }
   ],
   "journal": [
     { "date": "2026-12-13 23:55 UTC", "etape": "Regarder ce qu'il faut pour lire les dépôts japonais", "resultat": "La réutilisation est autorisée, mais il faut un compte avec e-mail et téléphone. Aucune de tes valeurs n'est japonaise : question posée. Rien à l'écran.", "suite": "Ta réponse au ticket #1093 ; D145 et D146 lundi 14/12 au soir." },

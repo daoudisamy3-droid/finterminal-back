@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 14:40 UTC — pilote local (Sonnet) : F125, la base d'actions de `BSX` s'explique (`front#276`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `front#276`, CI verte, non fusionnée (le pilote s'en charge). Fixtures par la vraie route sur `BSX` et `GMED` ; 131 `check:*`, build et smoke à 0.
+- **Vu au MCP** : D166 en ligne, `BSX` P/E 22,7 (médiane de son histoire 55,8). Le job `exclusions` du 12/12 sort en 1 : cause connue (OHCHR en 403, D101).
+- **Suite** : après fusion, PR back qui marque F125 `LIVRÉ` ; puis D145 et D146 lundi 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 13:55 UTC — pilote local (Opus) : D166, `BSX` retrouve ses multiples (`#1072`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1071` verte, non fusionnée.

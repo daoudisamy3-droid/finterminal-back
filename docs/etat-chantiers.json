@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T08:32:00Z",
-      "reveil_precedent": "L'écran dit pourquoi la note de solidité de Boeing est vide",
-      "reveil_prochain": "D161 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T09:10:00Z",
+      "reveil_precedent": "Actions rachetées comptées à tort : sept autres sociétés trouvées, trop peu pour une règle générale",
+      "reveil_prochain": "D162 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -657,7 +657,8 @@
     { "ref": "D158", "type": "dette", "titre": "Objectif de cours : le nombre d'analystes manque sur Apple, Adobe ou Nvidia", "etat": "LIVRÉ", "pr": "#1057", "note": "L'objectif de cours des grandes valeurs dit maintenant combien d'analystes le portent." },
     { "ref": "D159", "type": "dette", "titre": "Boston Scientific : trois notes comptables sont incomplètes", "etat": "LIVRÉ", "pr": "#1058", "note": "Vérifié sur 15 919 sociétés : les chiffres voisins que publie Boston Scientific ne veulent pas dire la même chose ailleurs. Les trois notes restent incomplètes plutôt que fausses." },
     { "ref": "D160", "type": "dette", "titre": "Boeing : la valeur en bourse de fin d'année est trop haute de près de 30 %", "etat": "LIVRÉ", "pr": "#1060", "note": "76 sociétés déposent leurs actions rachetées comprises. Le chiffre faux est retiré et remplacé par un blanc expliqué, jamais par une estimation." },
-    { "ref": "D161", "type": "dette", "titre": "D'autres sociétés comptent peut-être leurs actions rachetées", "etat": "PRÊT", "pr": "—", "note": "Même erreur que Boeing, sous une forme que le contrôle actuel ne voit pas. À mesurer d'abord." },
+    { "ref": "D161", "type": "dette", "titre": "D'autres sociétés comptent peut-être leurs actions rachetées", "etat": "LIVRÉ", "pr": "#1062", "note": "Mesuré : sept sociétés de plus, dont Everest et Occidental. Trop peu pour une règle sûre, donc aucun chiffre ne change pour l'instant." },
+    { "ref": "D162", "type": "dette", "titre": "Everest : la valeur en bourse est comptée presque deux fois trop haute dans Valorisation", "etat": "PRÊT", "pr": "—", "note": "28,9 milliards de dollars servis pour 14,4 en réalité. À confirmer sur les rapports trimestriels avant de retirer le chiffre." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
@@ -720,6 +721,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 09:10 UTC", "etape": "Chercher d'autres sociétés dans le cas de Boeing", "resultat": "Sept trouvées, dont Everest et Occidental. La règle n'est pas encore assez prouvée : aucun chiffre ne change.", "suite": "D162 : la vérifier sur les rapports trimestriels ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 08:32 UTC", "etape": "Expliquer à l'écran une note laissée vide", "resultat": "Fait (front#272) : sur Boeing, la fiche dit pourquoi la note de solidité n'est plus affichée.", "suite": "D161 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 07:24 UTC", "etape": "Boeing : une valeur en bourse trop haute de près de 30 %", "resultat": "Mesuré sur toutes les sociétés américaines : 76 comptent leurs actions rachetées. Le chiffre faux est retiré, avec sa raison.", "suite": "F121 : l'expliquer à l'écran ; D161 : les cas que ce contrôle ne voit pas." },
     { "date": "2026-12-13 07:10 UTC", "etape": "Boston Scientific : compléter trois notes comptables", "resultat": "Refusé, mesuré sur 15 919 sociétés : mieux vaut un blanc qu'un chiffre faux. Au passage, une valeur fausse trouvée sur Boeing.", "suite": "D160 : Boeing ; D145 et D146 lundi 14/12 au soir." },

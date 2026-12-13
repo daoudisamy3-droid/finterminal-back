@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 159 |
-| Outils MCP (`list_tools()`) | 139 |
-| Modules de `app/services/` | 181 |
+| Routes HTTP | 160 |
+| Outils MCP (`list_tools()`) | 140 |
+| Modules de `app/services/` | 182 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 0 |
+| Modules sans fiche de décision (`docs/*.md`) | 1 |
 
 ## Routes HTTP
 
@@ -132,6 +132,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/ticker/{symbol}/earnings-surprises` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/equity-valuation` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/estimate-revisions` | GET | `app.routes.estimate_revisions` |
+| `/api/v1/ticker/{symbol}/event-study` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/fails-to-deliver` | GET | `app.routes.fails_to_deliver` |
 | `/api/v1/ticker/{symbol}/filing-alerts` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/filings/search` | GET | `app.routes.ticker` |
@@ -276,6 +277,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_earnings_surprises` | `app.mcp_tools_ticker` |
 | `ticker_equity_valuation` | `app.mcp_tools_ticker` |
 | `ticker_estimate_revisions` | `app.mcp_tools_ticker` |
+| `ticker_event_study` | `app.mcp_tools_ticker` |
 | `ticker_fails_to_deliver` | `app.mcp_tools_ticker` |
 | `ticker_filing_alerts` | `app.mcp_tools_ticker` |
 | `ticker_filings_search` | `app.mcp_tools_ticker` |
@@ -378,6 +380,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.eur_equivalent` |
 | `app.services.euro_curve` |
 | `app.services.euro_curve_service` |
+| `app.services.event_study` |
 | `app.services.exchange_sessions` |
 | `app.services.exclusion_ingest` |
 | `app.services.exclusion_sources` |
@@ -583,6 +586,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
+| `app.services.event_study` | `docs/phase0/etudes-evenements.md` |
 
 ## Écritures laissées hors de la planification
 

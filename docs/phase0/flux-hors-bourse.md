@@ -96,3 +96,11 @@ Fixé d'avance, sur EOG, une séance passée, `feed=sip` :
 
 Les trois passent : la donnée est la bonne, et la question qui reste est celle
 de l'accès public à FinTerminal. Un échoue : R81 se clôt.
+
+## Décision de Daoudi (2026-12-13, ticket `#1084`)
+
+On s'arrête là : ni compte, ni abonnement. Pour un horizon long, un flux différé
+de 15 minutes n'apporte rien ; le volume hors bourse hebdomadaire et le volume
+short quotidien, déjà servis, couvrent le besoin. **Databento** est la piste à
+regarder si un backtest demande un jour du tick hors bourse (citée par Daoudi, non
+mesurée ici).

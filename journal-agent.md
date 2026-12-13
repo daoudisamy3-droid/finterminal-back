@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 03:38 UTC — pilote local (Sonnet) : R76, routage et documents périmés (`#1050`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1049` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1050` (sept entrées de routage sans lecteur retirées avec un test, README, `/quote`, étape CI). Aucun chiffre servi ne change. CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R77, R75 (9 modules restants) ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 02:58 UTC — pilote local (Sonnet) : R75-11, fiche des estimations d'analystes (`#1049`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1048` fusionnée ; aucune ligne F `PRÊT`.

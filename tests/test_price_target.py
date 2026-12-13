@@ -259,3 +259,65 @@ def test_the_route_answers_200_with_an_empty_list_when_nobody_covers_the_ticker(
 
     assert body["source"] == "yfinance"
     assert body["data"] == []
+
+
+# D158 : yfinance en tête, parce qu'il publie le compte d'analystes avec les
+# montants (docs/phase0/objectif-comptes.md : 12 titres servis par FMP, 12
+# rendus par yfinance avec un compte, moyennes à 9,4 % au plus).
+
+
+class _CountingFMP:
+    def __init__(self, payload) -> None:
+        self.payload = payload
+        self.calls: list[str] = []
+
+    async def get_price_target(self, symbol: str):
+        self.calls.append(symbol)
+        return self.payload
+
+
+class _DownPriceTargetYF:
+    async def get_price_target(self, symbol: str):
+        raise SourceUnavailableError("yfinance", "HTTP 429")
+
+
+def test_yfinance_answers_first_and_carries_the_analyst_count():
+    fmp = _CountingFMP(_fixture("price_target_fmp_AAPL"))
+
+    body = _make_client(fmp, _PriceTargetYF(_v2("aapl"))).get(
+        "/api/v1/ticker/AAPL/price-target"
+    ).json()
+
+    assert body["source"] == "yfinance"
+    assert body["data"][0]["numberOfAnalystOpinions"] >= 1
+    assert fmp.calls == []
+
+
+def test_fmp_still_serves_when_yfinance_fails():
+    body = _make_client(
+        _CountingFMP(_fixture("price_target_fmp_AAPL")), _DownPriceTargetYF()
+    ).get("/api/v1/ticker/AAPL/price-target").json()
+
+    assert body["source"] == "fmp"
+    assert body["data"][0]["targetConsensus"] == 340.72
+    assert "numberOfAnalystOpinions" not in body["data"][0]
+
+
+def test_fmp_is_still_asked_when_yfinance_comes_back_empty():
+    """Un vide de yfinance ne lève pas : sans cette seconde demande, un raté
+    muet de Yahoo effacerait un objectif que FMP publie."""
+    body = _make_client(
+        _CountingFMP(_fixture("price_target_fmp_AAPL")), _PriceTargetYF({})
+    ).get("/api/v1/ticker/AAPL/price-target").json()
+
+    assert body["source"] == "fmp"
+    assert body["data"][0]["targetConsensus"] == 340.72
+
+
+def test_an_empty_fmp_does_not_take_over_an_empty_yfinance():
+    body = _make_client(_CountingFMP([]), _PriceTargetYF({})).get(
+        "/api/v1/ticker/EOG/price-target"
+    ).json()
+
+    assert body["source"] == "yfinance"
+    assert body["data"] == []

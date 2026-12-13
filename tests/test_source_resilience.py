@@ -587,7 +587,9 @@ def test_yfinance_leads_only_where_it_signals_absence_by_raising():
     # Non reculés : la tête yfinance « réussit » avec un vide.
     assert plan["fundamentals"][0] == "fmp"
     assert plan["dividends_splits"][0] == "fmp"
-    assert plan["price_target"][0] == "fmp"
+    # D158 : reculé malgré le vide, pour le compte d'analystes ; la route
+    # redemande FMP sur un vide (`test_price_target.py`).
+    assert plan["price_target"] == ["yfinance", "fmp"]
     # Exceptions motivées par la MESURE, pas par la sémantique :
     # `profile` (seul payload FMP normalisé), `analyst_estimates` (2/7 à froid).
     assert plan["profile"][0] == "fmp"

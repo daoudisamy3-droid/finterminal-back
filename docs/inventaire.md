@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 48 |
+| Modules sans fiche de décision (`docs/*.md`) | 41 |
 
 ## Routes HTTP
 
@@ -583,9 +583,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | `app.routes.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.routes.goal` | `docs/phase0/simulateur-objectif.md` |
-| `app.routes.halal` | `docs/phase0/halal_status_manuel.md`, `docs/phase0/watchlist.md` |
-| `app.routes.halal_etf_costs` | `docs/phase0/etf-halal-frais.md` |
-| `app.routes.islamic_funds` | `docs/phase0/fonds-islamiques.md` |
 | `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
 | `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
 | `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
@@ -596,7 +593,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.estimate_revisions` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.eur_equivalent` | `docs/phase0/equivalent-euro.md` |
-| `app.services.exclusion_sources` | `docs/phase0/equipe-fonds.md`, `docs/phase0/exclusions-fraicheur.md`, `docs/phase0/liste-exclusion-ethique.md` |
 | `app.services.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
@@ -607,12 +603,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_scorecard` | `docs/phase0/portefeuille-fictif-note.md` |
 | `app.services.fx` | `docs/phase0/b3-univers-capitalisation.md`, `docs/phase0/bloc_c_corrections.md`, `docs/phase0/bresil-b3-univers-capitalisation.md`, `docs/phase0/change-historique.md`, `docs/phase0/change-portefeuille-weekend.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/devise-dcf.md`, `docs/phase0/equivalent-euro.md`, `docs/phase0/fx-courant.md`, `docs/phase0/pence-total-return.md`, `docs/phase0/phase0_mcp.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/yfinance-pandas3-bascule.md` |
 | `app.services.goal_simulator` | `docs/phase0/simulateur-objectif.md` |
-| `app.services.halal_etf_costs` | `docs/phase0/etf-halal-frais.md` |
-| `app.services.halal_status` | `docs/phase0/halal_status_manuel.md` |
 | `app.services.info_amounts` | `docs/phase0/info-normalisees.md` |
 | `app.services.intraday_volatility` | `docs/phase0/volatilite-horaire.md` |
 | `app.services.isin_ticker` | `docs/phase0/isin-ticker.md` |
-| `app.services.islamic_funds` | `docs/phase0/fonds-islamiques-fenetre.md`, `docs/phase0/fonds-islamiques.md` |
 | `app.services.listing_metadata` | `docs/phase0/metadonnees-cotation.md` |
 | `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
 | `app.services.news_name_search` | `docs/phase0/actualites-hors-us-nom-long.md`, `docs/phase0/actualites-hors-us.md` |

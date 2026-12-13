@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 74 |
+| Modules sans fiche de décision (`docs/*.md`) | 64 |
 
 ## Routes HTTP
 
@@ -588,13 +588,11 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.routes.islamic_funds` | `docs/phase0/fonds-islamiques.md` |
 | `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
 | `app.routes.revenue_segments` | `docs/phase0/segments-revenus.md` |
-| `app.services.alfred_revisions` | `docs/phase0/alfred-revisions.md` |
 | `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
 | `app.services.atm_program` | `docs/phase0/dilution-atm.md` |
 | `app.services.auditor` | `docs/phase0/auditeur.md` |
 | `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
 | `app.services.canonical_json` | `docs/phase0/dossier-rapports.md`, `docs/phase0/dossier-transport.md` |
-| `app.services.cboe` | `docs/phase0/vix-structure.md` |
 | `app.services.closing_quote` | `docs/phase0/veille-sans-cours.md` |
 | `app.services.comment_letters` | `docs/phase0/lettres-commentaires.md` |
 | `app.services.earnings_documents` | `docs/phase0/communique-sans-rapport.md`, `docs/phase0/resultats-coupe.md`, `docs/phase0/resultats-documents.md`, `docs/phase0/resultats-texte.md` |
@@ -609,7 +607,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.filings_search` | `docs/phase0/recherche-filtree.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
 | `app.services.finra` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/volumes-hors-bourse.md` |
-| `app.services.fomc` | `docs/phase0/fomc-documents.md` |
 | `app.services.fund_book` | `docs/phase0/reference-livre-eur.md` |
 | `app.services.fund_journal` | `docs/phase0/equipe-fonds.md` |
 | `app.services.fund_limits` | `docs/phase0/porte-limites.md` |
@@ -624,17 +621,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.isin_ticker` | `docs/phase0/isin-ticker.md` |
 | `app.services.islamic_funds` | `docs/phase0/fonds-islamiques-fenetre.md`, `docs/phase0/fonds-islamiques.md` |
 | `app.services.listing_metadata` | `docs/phase0/metadonnees-cotation.md` |
-| `app.services.macro_enrichment` | `docs/phase0/regime-croissance.md` |
-| `app.services.macro_inflation_liquidity` | `docs/phase0/regime-inflation-liquidite.md` |
 | `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
 | `app.services.meeting_votes` | `docs/phase0/votes-assemblee.md` |
 | `app.services.news_name_search` | `docs/phase0/actualites-hors-us-nom-long.md`, `docs/phase0/actualites-hors-us.md` |
 | `app.services.normalize` | `docs/phase0/base-52-semaines.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/rappel-volatils.md`, `docs/phase0/watchlist-secteurs-calendrier.md` |
-| `app.services.nyfed` | `docs/phase0/primary-dealers.md` |
 | `app.services.off_exchange` | `docs/phase0/volumes-hors-bourse.md` |
-| `app.services.portwatch` | `docs/phase0/portwatch.md` |
 | `app.services.presented_statements` | `docs/phase0/etats-presentes-faits.md`, `docs/phase0/etats-presentes-signe.md`, `docs/phase0/etats-presentes.md` |
-| `app.services.primary_dealers` | `docs/phase0/primary-dealers.md` |
 | `app.services.ratio_currency` | `docs/phase0/ratios-devises.md` |
 | `app.services.revenue_segments` | `docs/phase0/segments-revenus.md` |
 | `app.services.sec_entity` | `docs/phase0/profil-sec.md` |
@@ -642,7 +634,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.sector_performance` | `docs/phase0/performances-sectorielles.md` |
 | `app.services.shelf_registration` | `docs/phase0/dilution.md` |
 | `app.services.short_interest` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
-| `app.services.soma` | `docs/phase0/soma.md` |
 | `app.services.split_previous_close` | `docs/phase0/division-veille.md` |
 | `app.services.split_series` | `docs/phase0/division-serie.md` |
 | `app.services.tear_sheet` | `docs/phase0/fiche-synthese.md`, `docs/phase0/part-dirigeants.md` |
@@ -651,7 +642,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.thirteenf` | `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
 | `app.services.ticker_mapping` | `docs/phase0/debrief_roadmap.md`, `docs/phase0/halal_status_manuel.md`, `docs/phase0/identite_symbole.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/watchlist.md` |
 | `app.services.truncated_history` | `docs/phase0/division-historique.md` |
-| `app.services.vix_structure` | `docs/phase0/vix-clotures.md`, `docs/phase0/vix-structure.md` |
 | `app.services.watchlist_filings` | `docs/phase0/depots-watchlist.md` |
 | `app.services.xbrl_quarters` | `docs/phase0/trimestres-neuf-mois-coalesce.md`, `docs/phase0/trimestres-pont-entre-tags.md`, `docs/phase0/trimestriels-10q-apparies.md`, `docs/phase0/trimestriels-10q-taille.md`, `docs/phase0/trimestriels-10q.md` |
 | `app.services.yahoo_splits` | `docs/phase0/splits-a-venir.md` |

@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 02:25 UTC — pilote local (Sonnet) : R75-8, fiches du portefeuille fictif et du backtest (`#1046`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1045` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1046` (porte de limites, backtest, livre et note ; sans fiche 23 → 18). CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R75 (famille suivante : valorisation et ratios), R76, R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 02:05 UTC — pilote local (Sonnet) : R75-7, fiches des positions courtes et des initiés (`#1045`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1044` fusionnée ; aucune ligne F `PRÊT`.

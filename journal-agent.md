@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 04:45 UTC — pilote local (Sonnet) : R75-15, dernières fiches de décision (`#1054`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1053` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1054` (deux fiches neuves, une complétée ; sans fiche 3 → 0). R75 est `LIVRÉ`. Aucun code touché. CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R77. Après elle, il ne reste en `PRÊT` que ce qui attend une date (D145 et D146 lundi 14/12 au soir, R72-1 après le 28/12) : compléter la file.
+
 ## 2026-12-13 04:35 UTC — pilote local (Sonnet) : R75-14, fiches secteurs et industries (`#1053`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1052` fusionnée ; aucune ligne F `PRÊT`.

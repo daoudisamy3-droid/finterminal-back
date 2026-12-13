@@ -1,6 +1,7 @@
 # États financiers tels que présentés — un jeu reconstruit, relu à la demande
 
-Fichier : `app/routes/presented_statements.py`
+Fichiers : `app/routes/presented_statements.py`,
+`app/services/presented_statements.py`
 (`GET /api/v1/ticker/{symbol}/presented-statements`, outil MCP
 `ticker_presented_statements`). Mesures : `docs/phase0/etats-presentes.md`,
 `etats-presentes-devise.md`, `etats-presentes-faits.md`,

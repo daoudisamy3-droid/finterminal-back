@@ -1,6 +1,6 @@
 # Sections du 10-K — leur volume, et rien d'autre
 
-Fichier : `app/routes/tenk_sections.py`
+Fichiers : `app/routes/tenk_sections.py`, `app/services/tenk_sections.py`
 (`GET /api/v1/ticker/{symbol}/tenk-sections`, outil MCP
 `ticker_tenk_sections`). Mesures : `docs/phase0/sections-10k.md` (R47).
 

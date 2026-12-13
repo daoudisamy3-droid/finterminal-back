@@ -24,3 +24,23 @@
 - **Les secteurs Yahoo se lisent un par un** (à froid, les onze lectures
   simultanées en perdaient) ; les onze séries d'ETF restent lues ensemble.
 - Aucun classement, aucune couleur, aucun mot de jugement.
+
+## Un secteur en détail (R79)
+
+`app/services/sector_detail.py` (pur), servi par
+`GET /api/v1/markets/sector-performance/{symbol}` et l'outil MCP
+`markets_sector_detail`. Mesure : `docs/phase0/detail-secteur.md`.
+
+- **Une seule lecture** : la série quotidienne ajustée complète. Les mois en sont
+  tirés (identiques aux bougies mensuelles de Yahoo) et les baisses se lisent sur
+  les séances, pas en fin de mois.
+- **Mois entiers seulement** : décembre 1998, amputé, ne sert que de départ ; le
+  mois en cours est servi à part.
+- **Ni asymétrie ni aplatissement** : l'aplatissement a manqué son critère.
+- **La saisonnalité part avec sa note** : un ETF sur onze s'écarte du hasard.
+- **Pas de table** : l'historique est gardé dans le cache commun (24 h, la séance
+  dans la clé), donc lu une fois par séance et non à chaque affichage. Une table
+  aurait demandé sa planification et son contrôle d'âge pour une lecture d'une
+  demi-seconde. Conséquence : si Yahoo tombe, la vue tombe avec lui.
+- Le poids, les fondamentaux et la valorisation du marché **ne sont pas recopiés** :
+  `related` donne leurs routes.

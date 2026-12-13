@@ -2790,6 +2790,40 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get("/api/v1/markets/sector-performance")
 
     @server.tool()
+    async def markets_sector_detail(
+        symbol: Annotated[
+            Literal[
+                "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU",
+                "XLV", "XLY",
+            ],
+            Field(description="ETF sectoriel SPDR (XLK : technologies de l'information)."),
+        ],
+    ) -> dict[str, Any]:
+        """Un secteur sur toute sa cotation : courbe, rendements glissants, baisses, saisons.
+
+        Le pas suivant après `markets_sector_performance`, pour UN des onze ETF
+        SPDR. Profondeur : 1998-12-22, sauf XLRE (2015-10-08) et XLC
+        (2018-06-19). Clôture ajustée : **rendement, distributions réinvesties**.
+        Tout est en POURCENTAGE (`_pct`, `unit`), là où
+        `markets_sector_performance` sert des ratios.
+
+        `level` (base 100 à la première séance), `monthly_returns` et
+        `rolling_returns` (1, 3, 5 et 10 ans, annualisés) sont MENSUELS ;
+        `drawdown` est calculé sur les séances et sa courbe est hebdomadaire.
+        Chaque série porte `first`, `source` et `frequency`. Mois ENTIERS
+        seulement : le mois en cours est à part (`running_month`).
+
+        Les fenêtres glissantes se CHEVAUCHENT : 300 points sur 5 ans ne sont
+        pas 300 observations indépendantes. `seasonality` porte sa note : entre
+        mois du calendrier, un seul ETF sur onze s'écarte du hasard. Ni
+        asymétrie ni aplatissement : mesurés trop instables.
+
+        AUCUNE PRÉVISION, AUCUN VERDICT. Un secteur entier, finance et alcool
+        compris : observation, pas un instrument filtré.
+        """
+        return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
+
+    @server.tool()
     async def markets_industry(
         key: Annotated[
             str,

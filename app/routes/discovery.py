@@ -57,6 +57,7 @@ from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoun
 from app.services import (
     multpl,
     sec_exchange,
+    sector_detail,
     sector_distribution,
     sector_performance,
     yahoo_discovery,
@@ -215,10 +216,12 @@ async def get_industry(key: str, request: Request) -> dict[str, Any]:
 # --- Performances des onze secteurs (ETF SPDR) -------------------------------
 
 
-async def _etf_series(yfsvc: Any, symbol: str) -> dict[str, Any]:
-    """La série `2y` d'un ETF et sa bougie en cours, ou la raison de son absence."""
+async def _etf_series(
+    yfsvc: Any, symbol: str, period: str = sector_performance.HISTORY_PERIOD
+) -> dict[str, Any]:
+    """Les séances d'un ETF et sa bougie en cours, ou la raison de son absence."""
     try:
-        bars = await yfsvc.get_history(symbol, period=sector_performance.HISTORY_PERIOD)
+        bars = await yfsvc.get_history(symbol, period=period)
     except TickerNotFoundError:
         return {"unavailable_reason": "ticker_not_found"}
     except RateLimitError:
@@ -272,6 +275,44 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
         "adjustment_rule": rule,
         "data": data,
     }
+
+
+@router.get("/markets/sector-performance/{symbol}")
+async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
+    """Un secteur depuis la cotation de son ETF SPDR : courbe, baisses, saisons (R79).
+
+    Mesures : `docs/phase0/detail-secteur.md`. Une seule lecture, la serie
+    quotidienne ajustee complete (cache 24 h, la seance dans la cle). Courbe,
+    rendements et rendements glissants en MENSUEL, baisses en hebdomadaire :
+    chaque serie porte son debut, sa source et sa frequence. Mois entiers
+    seulement.
+
+    ETF hors des onze -> 422 AVANT tout appel ; source muette -> 200,
+    `source: "none"` et sa raison.
+    """
+    normalised = symbol.strip().upper()
+    if normalised not in sector_performance.PANEL:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_sector_etf",
+                "detail": f"ETF sectoriel inconnu : {symbol}",
+                "valid_symbols": list(sector_performance.PANEL),
+            },
+        )
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return _unavailable("yfinance_not_configured", symbol=normalised)
+    series = await _etf_series(yfsvc, normalised, sector_detail.HISTORY_PERIOD)
+    if "rows" not in series:
+        return _unavailable(series["unavailable_reason"], symbol=normalised)
+    rule = adjustment_rule_block("1d", "yfinance")
+    data = sector_detail.build(
+        normalised, series["rows"], series["partial_last"], (rule or {}).get("default")
+    )
+    if data is None:
+        return _unavailable("empty_series", symbol=normalised)
+    return {"source": "yfinance", "adjustment_rule": rule, "data": data}
 
 
 # --- Distributions sectorielles de fondamentaux (cadres SEC) -----------------

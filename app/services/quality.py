@@ -53,7 +53,9 @@ logger = logging.getLogger(__name__)
 # ne vit plus 24 h (D138).
 # v8 : le jour d'une division, un prix pris dans une série déjà divisée qui ne
 # porte pas encore sa division est refusé (D144) ; `split_check` entre.
-QUALITY_CACHE_VERSION = "v8"
+# v9 : les fondamentaux lus passent en v14 (D160) : l'Altman Z de Boeing prenait
+# ses actions émises, 219,8 Md$ de capitalisation fin 2025 pour 170,5.
+QUALITY_CACHE_VERSION = "v9"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

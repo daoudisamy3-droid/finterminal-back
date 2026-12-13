@@ -81,7 +81,9 @@ logger = logging.getLogger(__name__)
 # `v6` : une réponse sans prix ne vit plus 24 h et nomme l'amputation (D136).
 # `v7` : une série divisée avant de porter sa division est refusée (D144) : la
 # capitalisation de `RC` est sortie à 725 M$ pour 80 M$ le 08/12, gardée 24 h.
-RELATIVE_VALUATION_CACHE_VERSION = "v7"
+# `v8` : les fondamentaux lus passent en v14 (D160) : la capitalisation de Boeing
+# est prise sur la moyenne diluée, plus sur ses actions émises.
+RELATIVE_VALUATION_CACHE_VERSION = "v8"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
@@ -97,7 +99,8 @@ RELATIVE_VALUATION_CACHE_VERSION = "v7"
 # serait restée muette 24 h.
 # `v5` : même raison que `v6` ci-dessus, et `peers_not_comparable` entre (D136).
 # `v6` : même raison que `v7` ci-dessus (D144).
-PEERS_CACHE_VERSION = "v6"
+# `v7` : même raison que `v8` ci-dessus, le dernier exercice étant touché (D160).
+PEERS_CACHE_VERSION = "v7"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante

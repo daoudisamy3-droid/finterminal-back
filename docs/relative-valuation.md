@@ -73,6 +73,11 @@ décrivent une autre période que les séries affichées à côté. Sur les 30
 AAPL (18/19), LMT (14/18) et NEE (16/19) restent sur exactement la même base
 que l'Altman Z de `/quality`.
 
+**Et quand le dernier exercice a été retiré** parce que l'émetteur y dépose ses
+actions émises (Boeing, Disney : 30 émetteurs, D160,
+`docs/phase0/actions-emises.md`), même repli, raison
+`period_end_share_count_is_issued_shares`.
+
 **La base est SERVIE, toujours** : `market_value_share_basis` en tête de
 payload, `shares_basis` dans chaque bloc de capitalisation. L'écart entre les
 deux est celui des rachats de l'exercice — 1,57 % sur AAPL FY2025, 0,16 % sur

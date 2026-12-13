@@ -183,6 +183,10 @@ son statut et ses entrées manquantes :
   `partial` tant que les neuf ne le sont pas.
 - **Levier « n'a pas augmenté »** (≤ 0) : une société sans dette les deux
   années ne perd pas le point. Dette LT absente → critère `null`.
+- **Actions émises prises pour des actions en circulation** (D160) : un
+  nombre de clôture que la page de garde du même rapport contredit est retiré
+  (Boeing, 1 012 M pour 785 M). Altman Z et critère d'émission `null`, raison
+  `share_count_filed_is_issued_shares`. `docs/phase0/actions-emises.md`.
 - **Émission d'actions** : actions en circulation à la **clôture**
   (`shares_outstanding_end`), proxy du « n'a pas émis d'actions » d'origine.
   Les deux nombres viennent en général de **deux rapports différents**

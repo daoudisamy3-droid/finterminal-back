@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 09:20 UTC — pilote local (Opus) : D161, actions émises sans leur tag (`#1062`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1061` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1062` : Phase 0 rendue, verdict `none`, rien ne change dans `app/`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : critères commités avant lecture ; règle juste à 95,8 % là où la vérité est connue, aucun témoin contre elle sur la cible, mais 27 exercices et 7 émetteurs pour 30 et 10 requis.
+- **Reste faux à l'écran** (relu au MCP) : `EG`, P/E de 18,2 et 28,9 Md$ dans Valorisation, pour 14,4 Md$ dans la cotation. Dette D162, `PRÊT`.
+- **Suite** : D162 (en Opus : protocole sur les 10-Q) ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 08:40 UTC — pilote local (Sonnet) : F121 passée à `LIVRÉ` (`#1061`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#272` fusionnée à 08:26.

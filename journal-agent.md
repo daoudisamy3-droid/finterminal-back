@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 19:05 UTC — pilote local (Sonnet) : R80, filings.xbrl.org (`#1083`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#279` fusionnée.
+- **Fait** : `#1083`, Phase 0 seule ; CI verte, non fusionnée (le pilote s'en charge). F128 y passe `LIVRÉ`.
+- **Mesuré** : RIO couvert 2021 à 2025, AIXA absent (Allemagne non collectée), Pologne 297 puis 0, délai médian 119 jours.
+- **Relu en production** : `markets_sector_detail("XLK")`, 1998-12-22 et −82,05 %.
+- **Suite** : R81 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 18:45 UTC — pilote local (Sonnet) : F128, un secteur en détail à l'écran (`front#279`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1082` fusionnée et déployée.

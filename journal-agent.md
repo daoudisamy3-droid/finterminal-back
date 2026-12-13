@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 01:30 UTC — pilote local (Sonnet) : R75-5, fiches du halal et des exclusions (`#1043`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1042` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1043` (trois fiches, sept modules ; sans fiche 48 → 41). CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : R75 (famille suivante : positions courtes et Smart Money, puis cours et divisions), R76, R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
+
 ## 2026-12-13 01:12 UTC — pilote local (Sonnet) : R75-4, fiches des dépôts SEC (`#1042`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne F `PRÊT`.

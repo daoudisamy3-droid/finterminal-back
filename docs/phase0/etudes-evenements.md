@@ -51,3 +51,57 @@ Panel : EOG, TMDX, TTAN, ADBE, BSX, PODD, NAVN, RS, MPWR, KEX, ARDX, AIXA.DE
 - **C7 — événements confondus.** Part des dépôts SEC et des détachements à une
   séance ou moins d'un résultat. Au-dessus de 10 % pour un type, chaque événement
   confondu est marqué et la moyenne est servie AUSSI sans eux.
+
+## Mesures du 2026-12-13 (19:31 UTC, depuis le poste)
+
+Dix titres sur douze portent les calculs de C1 à C5 : TTAN (2024-12) et NAVN
+(2025-10) sont cotés depuis trop peu.
+
+- **C1 : 120 séances.** Écart-type médian du cumul (-1, +1) : 3,563 % à 120,
+  3,511 % à 250 et à 378, soit 1,5 % d'écart. La fenêtre courte laisse aussi plus
+  d'événements aux titres récents.
+- **C2 manqué, tranché par la médiane comme écrit.** Le modèle de marché n'est le
+  meilleur que sur **5 titres sur 10** ; sur les cinq autres, retrancher l'indice
+  tel quel fait aussi bien ou mieux, de 0,10 point au plus. Médianes : modèle de
+  marché 3,511 %, indice retranché 3,639 %, moyenne constante 4,121 %. Modèle de
+  marché gardé, pour un avantage petit.
+- **C3 : exclure les résultats passés.** Sans eux, l'écart-type résiduel tombe à
+  0,926 fois sa valeur en médiane (0,843 sur TMDX). Mesuré sur 250 séances.
+- **C4 tenu : 10 titres sur 10.** Jour 0 contre la veille et le lendemain :
+  TMDX 14,97 % (2,39 et 4,31), EOG 3,03 % (1,61 et 2,22). L'heure publiée par
+  Yahoo et la règle de 16 h suffisent.
+- **C5 : quatre événements.** Fausse alerte à 4 événements : 4,0 % sur le panel,
+  4,4 % au pire ; à 40 : 4,9 % et 5,6 %. Contrôle **ajouté après lecture**, sur les
+  résultats eux-mêmes, plus dispersés que les jours ordinaires : 5,1 % et 7,0 % au
+  pire. Quatre suffisent pour que le test ne mente pas, pas pour qu'il voie un
+  petit effet : l'erreur-type est servie à côté de la moyenne.
+- **C6 : quatre types sur cinq.** Titres ayant au moins quatre événements :
+  résultats 11 sur 12, détachements 4 sur 4, Fed 12 sur 12 (la page ne remonte
+  qu'à 2021), dépôts SEC 9 sur 11. **Récessions refusées par titre** : un seul des
+  douze (KEX) en porte quatre. À essayer sur les industries de French, où 14
+  entrées en récession suivent 1931-07.
+- **C7 : dépôts SEC confondus à 12,4 %** (43 sur 347) avec un résultat : marqués,
+  et la moyenne est servie aussi sans eux. Détachements : 0 sur 167.
+
+À ne pas perdre à l'écran : **l'ampleur bouge, pas le sens.** Au jour des
+résultats la variance vaut 3,8 à 37 fois l'ordinaire, mais le cumul moyen n'est à
+deux erreurs-types de zéro sur aucun des dix titres (TMDX +4,42 % ± 4,04). L'ampleur
+moyenne se sert donc à côté de la moyenne signée. Un jour de Fed ou de détachement,
+la médiane reste sous 0,6 fois l'ordinaire, pour 0,45 attendu d'un jour quelconque :
+rien de net sur un titre seul.
+
+## Ce que R82-1 code
+
+Fenêtre de 120 séances finissant à -11, résultats passés exclus et comptés, modèle
+de marché, rendement total du titre contre l'indice de `MARKET_INDEX_RULE`, fenêtre
+(-1, +1). Servis avec le résultat : indice, fenêtre, séances retenues et exclues,
+bêta, erreur-type. Moyenne à partir de quatre événements, sinon `null` et sa raison.
+Types : résultats, détachements, Fed, dépôts SEC.
+
+## Limites
+
+- Le panel est fait de titres suivis aujourd'hui : il juge la méthode, pas un effet.
+- C5 tire ses dates indépendantes ; des fenêtres qui se chevauchent (dépôts
+  rapprochés) ne le sont pas.
+- L'index SEC ne rend que ses dépôts récents (1 000 environ) : un gros déposant
+  n'a pas toute la période.

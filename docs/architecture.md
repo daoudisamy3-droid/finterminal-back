@@ -65,8 +65,8 @@ module n'est orphelin.
 
 **Composer plusieurs familles se fait en rappelant les ROUTES**, pas leurs
 services : la fiche synthèse et le lot de titres par le transport ASGI, l'agenda
-et la note du matin par la fonction de route. La raison est mesurée sur `/all`,
-qui recopie au lieu de rappeler et a divergé (§4).
+et la note du matin par la fonction de route. La raison est mesurée sur l'ancienne `/all`,
+qui recopiait au lieu de rappeler et avait divergé (§4).
 
 ### Boucles d'import — gardée
 
@@ -141,11 +141,10 @@ sous 0.3 : le passage en 1.x est refusé sur mesure
 (`docs/yfinance-1x-arbitrage.md`). C'est le premier risque de disponibilité du
 terminal, et il est connu, pas résolu.
 
-**c. `/ticker/{symbol}/all` sert des chiffres que ses voisines ont corrigés**
-(R77). La route recopie cinq familles au lieu de les rappeler : cotation en
-`.info` brut, actualités par une autre chaîne de sources que `/news`, aucun
-contrôle de division. L'écran ne l'appelle pas (son manifeste la déclare
-« agrégat redondant ») et aucun outil MCP ne l'expose.
+**c. `/ticker/{symbol}/all` servait des chiffres que ses voisines avaient
+corrigés** : retirée par R77. La route recopiait cinq familles au lieu de les
+rappeler (cotation en `.info` brut, autre chaîne d'actualités que `/news`, aucun
+contrôle de division) et n'avait aucun appelant.
 
 **d. Deux tables de routage** décrivent en partie les mêmes familles
 (`ROUTING_POLICY` et `_US_ROUTING`/`_INTL_ROUTING`). Les sept entrées que

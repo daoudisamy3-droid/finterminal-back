@@ -2367,116 +2367,6 @@ async def search_filings(
     )
 
 
-@router.get("/{symbol}/all")
-async def get_all(
-    symbol: str,
-    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
-) -> dict[str, Any]:
-    """Tout-en-un : profile + quote + ratios + news + recommendations en parallèle.
-
-    Les erreurs partielles n'arrêtent pas la requête : elles sont signalées
-    dans la clé `errors`.
-    """
-    fmp, _, yfsvc = services
-    symbol = symbol.upper()
-
-    async def _safe(fetch: Callable[[], Awaitable[Any]], label: str) -> tuple[str, Any, str | None]:
-        try:
-            result = await fetch()
-            return label, result, None
-        except (TickerNotFoundError, RateLimitError, SourceUnavailableError, DataIncompleteError) as e:
-            return label, None, f"{type(e).__name__}: {e}"
-        except Exception as e:
-            return label, None, f"unexpected: {e}"
-
-    async def _profile() -> dict[str, Any]:
-        return await try_sources(
-            symbol,
-            "profile",
-            {"fmp": lambda s: fmp.get_profile(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
-        )
-
-    async def _quote() -> dict[str, Any]:
-        # Même correction qu'en /quote : la cotation se lit sous la clé
-        # `quote`, jamais sous `profile`.
-        #
-        # `fmp_quote_enrich` sur la branche FMP : c'était le point signalé en
-        # #36 et laissé hors périmètre. Sans lui, `/all` servait un prix nu
-        # (17 clés, aucune datation) là où `/quote` le datait depuis le même
-        # `timestamp` FMP.
-        #
-        # ATTENTION, ce bloc est une COPIE de la logique de `/quote`, pas un
-        # appel à celle-ci — cf. la note de la PR. Il reste un écart non
-        # corrigé ici : la branche yfinance ci-dessous rend le `.info` BRUT,
-        # sans passer par `yfinance_quote_to_fmp`. `/all` sert donc une forme
-        # de quote différente de `/quote` quand yfinance répond. Corriger les
-        # deux branches ensemble est un chantier à part.
-        async def _fmp_quote(s: str) -> Any:
-            return normalize.fmp_quote_enrich(await fmp.get_quote(s))
-
-        return await try_sources(
-            symbol,
-            "quote",
-            {
-                "fmp": _fmp_quote,
-                "edgar": None,
-                "yfinance": lambda s: yfsvc.get_quote_snapshot(s),
-            },
-        )
-
-    async def _recommendations() -> dict[str, Any]:
-        """Comptage d'avis, même contrat et même ordre de sources que /recommendations."""
-        async def _yf(s: str) -> Any:
-            records = await yfsvc.get_recommendations(s)
-            return normalize.yfinance_recommendations_to_contract(records)
-
-        async def _fmp_grades(s: str) -> Any:
-            return normalize.fmp_grades_to_recommendations(
-                await fmp.get_grades_consensus(s)
-            )
-
-        return await try_sources(
-            symbol,
-            "recommendations",
-            {"fmp": _fmp_grades, "edgar": None, "yfinance": _yf},
-        )
-
-    async def _ratios() -> dict[str, Any]:
-        return await try_sources(
-            symbol,
-            "ratios",
-            # Même famille que `/ratios` ci-dessus, donc même clé : sinon les
-            # deux endpoints serviraient le même PER à deux fraîcheurs.
-            {
-                "fmp": lambda s: fmp.get_ratios(s),
-                "edgar": None,
-                "yfinance": lambda s: yfsvc.get_quote_snapshot(s),
-            },
-        )
-
-    async def _news() -> dict[str, Any]:
-        return await try_sources(
-            symbol,
-            "news",
-            {"fmp": lambda s: fmp.get_news(s), "edgar": None, "yfinance": lambda s: yfsvc.get_news(s)},
-        )
-
-    results = await asyncio.gather(
-        _safe(_profile, "profile"),
-        _safe(_quote, "quote"),
-        _safe(_ratios, "ratios"),
-        _safe(_news, "news"),
-        _safe(_recommendations, "recommendations"),
-    )
-
-    payload: dict[str, Any] = {"symbol": symbol, "errors": []}
-    for label, data, err in results:
-        payload[label] = data
-        if err:
-            payload["errors"].append({"family": label, "reason": err})
-    return payload
-
-
 @router.get("/{symbol}/technicals")
 async def get_technicals(
     symbol: str,
@@ -2540,7 +2430,7 @@ async def get_tear_sheet(request: Request, symbol: str) -> dict[str, Any]:
     outils MCP relaient, et `tear_sheet.compose` en choisit les champs. Chaque
     valeur porte l'outil, la source et le chemin qui la servent. Rappeler les
     routes plutôt que leurs services garde leurs chaînes de sources, leurs
-    gardes de devise et leurs caches — `/all` montre ce que coûte une copie.
+    gardes de devise et leurs caches — l'ancienne `/all` a montré ce que coûte une copie (R77).
 
     Les huit lectures partent en parallèle. Un outil muet ne fait tomber que
     ses concepts, nommés dans `tools_unavailable` avec le statut relayé. Un

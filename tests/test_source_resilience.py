@@ -573,9 +573,13 @@ def test_yfinance_leads_only_where_it_signals_absence_by_raising():
     """La contrainte qui décide du recul n'est pas la couverture, c'est la
     sémantique d'échec : `try_sources` ne passe à la suivante que sur une
     EXCEPTION. Reculer FMP derrière une tête qui rend `{}` le supprimerait."""
+    from app.config_routing import ROUTING_POLICY
     from app.routing import get_data_sources
 
     plan = get_data_sources("AAPL")
+    # La cotation se décide dans `ROUTING_POLICY` : sa jumelle par famille
+    # n'était lue que par l'ancienne `/all` (R77).
+    plan["quote"] = ROUTING_POLICY["quote"]
     # Reculés : la tête lève (ou rend `None` à `try_sources_chain`).
     assert plan["quote"][0] == "yfinance"
     assert plan["ratios"][0] == "yfinance"
@@ -593,9 +597,11 @@ def test_yfinance_leads_only_where_it_signals_absence_by_raising():
 def test_fmp_is_recule_never_deleted():
     """Une source dernière ne coûte rien tant que la tête répond, et garde le
     chemin de retour ouvert le jour où le plan change."""
+    from app.config_routing import ROUTING_POLICY
     from app.routing import get_data_sources
 
     plan = get_data_sources("AAPL")
+    plan["quote"] = ROUTING_POLICY["quote"]
     for family in ("quote", "ratios", "ohlcv"):
         assert "fmp" in plan[family], family
 

@@ -74,3 +74,8 @@ def test_the_served_route_reads_the_quote_symbol_and_says_so(monkeypatch):
 
     assert body["symbol"] == "AIXA.DE"
     assert source.seen and set(source.seen) == {"AIXA.DE"}
+
+
+def test_the_all_in_one_route_is_gone():
+    """R77 : `/all` recopiait cinq familles et avait divergé de ses voisines."""
+    assert "all" not in _served_families()

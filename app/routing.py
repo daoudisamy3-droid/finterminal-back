@@ -126,11 +126,6 @@ SEC_CIK_ONLY_FAMILIES = frozenset(
 _US_ROUTING: dict[str, list[str]] = {
     # FMP EN TÊTE — cf. le bloc ci-dessus, seule exception assumée.
     "profile": ["fmp", "yfinance"],
-    # FMP 0/7 à froid, et `health?deep` (qui pingue `fmp.get_quote("AAPL")`)
-    # rendait `ok: false` le 2026-09-18. La chaîne servie est celle de
-    # `ROUTING_POLICY["quote"]` ; celle-ci est tenue en phase pour que
-    # `get_data_sources` ne décrive pas un ordre que la route ne suit pas.
-    "quote": ["yfinance", "fmp"],
     # FMP 0/7 à froid — et quand il répond, il répond MAL : mesuré le
     # 2026-09-18, `/ohlcv?period=1y` sur AAPL sort de FMP à **206 Ko** contre
     # **48 Ko** par yfinance, parce que la voie FMP ignore `period` et rend
@@ -187,7 +182,6 @@ _US_ROUTING: dict[str, list[str]] = {
     # précisément parce qu'un split s'annonce du jour au lendemain).
     "dividends_splits": ["fmp", "yfinance"],
     "earnings_calendar": ["fmp", "yfinance"],
-    "news": ["fmp", "yfinance"],
     "filings": ["edgar"],
     # Alertes de dépôt : EDGAR seul, et il n'y a pas de repli possible. Elles
     # se lisent dans l'index `submissions` de la SEC ; aucune autre source ne
@@ -237,7 +231,6 @@ _US_ROUTING: dict[str, list[str]] = {
 # est un chantier séparé, et il demande une mesure avant d'être écrit.
 _INTL_ROUTING: dict[str, list[str]] = {
     "profile": ["yfinance"],
-    "quote": ["yfinance", "twelvedata"],
     "ohlcv": ["yfinance", "twelvedata"],
     "fundamentals": ["yfinance"],
     # SORTIES DE LA GATE US LE 2026-09-18, SUR MESURE.
@@ -271,7 +264,6 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "insiders": [],
     "dividends_splits": ["yfinance"],
     "earnings_calendar": ["yfinance"],
-    "news": ["yfinance"],
     "filings": [],
     "filing_alerts": [],
     "comment_letters": [],

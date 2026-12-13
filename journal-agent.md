@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 06:25 UTC — pilote local (Sonnet) : D158, nombre d'analystes des objectifs de cours (`#1057`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1056` fusionnée.
+- **Fait** : `#1057` : yfinance en tête de `price_target`, FMP redemandé sur échec ou vide. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : 12 titres servis par FMP, 12 rendus par yfinance avec un compte (22 à 61), moyennes à 9,4 % au plus. Suite locale : seuls les deux `test_governance.py` connus, plus un test de description corrigé et rejoué.
+- **Suite** : D159 ; D145 et D146 lundi 14/12 au soir. Après déploiement, relire `ticker_price_target("ADBE")` au MCP.
+
 ## 2026-12-13 05:40 UTC — pilote local (Sonnet) : file complétée, D158 et D159 (`#1056`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1055` fusionnée ; D145, D146 et R72-1 attendent leur date.

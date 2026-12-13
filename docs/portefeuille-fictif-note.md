@@ -9,6 +9,12 @@ Ce que le lot livre : **trois tables en ajout seul**, **deux scripts locaux**
 d'écriture, **trois routes et trois outils MCP de lecture**, et **un job du soir
 planifié** avec son seuil d'âge et son watchdog.
 
+Les règles décidées ici vivent dans trois fichiers :
+`app/services/fund_journal.py` (saisie et séance d'entrée),
+`app/services/fund_book.py` (lecture et passage du soir) et
+`app/services/fund_scorecard.py` (la note). La porte de limites, venue après,
+a sa fiche : `docs/porte-de-limites.md`.
+
 ---
 
 ## 1. Pourquoi l'écriture ne passe NI par une route NI par un outil MCP

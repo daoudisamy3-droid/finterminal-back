@@ -55,6 +55,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.database import get_db
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
 from app.services import (
+    industry_recessions,
     multpl,
     sec_exchange,
     sector_detail,
@@ -62,6 +63,7 @@ from app.services import (
     sector_performance,
     yahoo_discovery,
 )
+from app.services.fred import FRED_MAX_LIMIT
 from app.services.ohlcv_intervals import partial_candles
 from app.services.total_return import adjustment_rule_block
 from app.services.relative_value import _sector_distributions
@@ -313,6 +315,50 @@ async def sector_detail_route(symbol: str, request: Request) -> dict[str, Any]:
     if data is None:
         return _unavailable("empty_series", symbol=normalised)
     return {"source": "yfinance", "adjustment_rule": rule, "data": data}
+
+
+# --- Douze industries pendant les récessions (French et NBER) ------------------
+
+
+@router.get("/markets/industry-recessions")
+async def industry_recessions_route(request: Request) -> dict[str, Any]:
+    """Ce que douze industries americaines ont fait pendant les recessions (R82-3).
+
+    Mesures : `docs/phase0/recessions-par-industrie.md`. Deux fenetres (six
+    mois, recession entiere) et deux calculs cote a cote : marche retranche, et
+    modele de marche. Une ligne par recession, aucun rendement mensuel de
+    French. Dates fixees apres coup par le NBER ; ni prevision ni verdict.
+
+    Toujours 200 : une source muette -> `source: "none"` et sa raison.
+    """
+    client = getattr(request.app.state, "french", None)
+    if client is None:
+        return _unavailable("french_not_configured")
+    fred = getattr(request.app.state, "fred", None)
+    if fred is None or fred.api_key is None:
+        return _unavailable("fred_not_configured")
+    returns, reason = await client.get()
+    if returns is None:
+        return _unavailable(f"french_{reason}")
+    history = await fred.get_series_history(
+        industry_recessions.USREC_SERIES, last_n=FRED_MAX_LIMIT
+    )
+    if not history:
+        return _unavailable("fred_unreachable")
+    data = industry_recessions.build(
+        returns["months"], returns["industries"], returns["market"],
+        [(d.isoformat()[:7], int(v)) for d, v in history],
+    )
+    data["sources"] = {
+        "returns": returns["sources"],
+        "returns_page": returns["source_page"],
+        "returns_read_at": returns["read_at"],
+        "recessions": {
+            "name": "NBER, série USREC de FRED",
+            "url": "https://fred.stlouisfed.org/series/USREC",
+        },
+    }
+    return {"source": "french_data_library", "data": data}
 
 
 # --- Distributions sectorielles de fondamentaux (cadres SEC) -----------------

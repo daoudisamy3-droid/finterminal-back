@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 14:55 UTC — pilote local (Sonnet) : file complétée, F126 (`#1074`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.
+- **Fait** : `#1074`, une ligne `F126` (part des institutions au-dessus de 100 % non signalée dans Détention) ; non fusionnée (le pilote s'en charge).
+- **Vu** : `D117` vérifiée au MCP (`TSM` à 5 acheteurs). `SPG` reste 3e du classement, déjà tranché par `D164`.
+- **À relire le 14/12** : `health`, `watchdog_witness` sans passage le 13/12 à 12:00 UTC ; fusions à 12:02 et 12:07 UTC (hypothèse : redéploiement).
+- **Suite** : F126 ; D145 et D146 lundi 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 14:55 UTC — pilote local (Sonnet) : F125 marquée `LIVRÉ` (`#1073`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#276` fusionnée à 14:40.

@@ -1,0 +1,781 @@
+{
+ "read_at": "2026-12-13T21:31:23+00:00",
+ "last_month": "2026-10",
+ "sources": [
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+  },
+  {
+   "file": "12_Industry_Portfolios_CSV.zip",
+   "sha256": "3b8d703f4835e549c044dc94e404d1270fcfb712a6cbffef95bd5ae3ca2e2e7c",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+  },
+  {
+   "file": "48_Industry_Portfolios_CSV.zip",
+   "sha256": "365fdd32c46241a165903cd534b34455d6ca82151ef6b0a0b11cb3bad73e777b",
+   "preamble": "This file was created using the 202610 CRSP database.",
+   "copyright": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+  }
+ ],
+ "all_entries": 34,
+ "usable_48": {
+  "Agric": 14,
+  "Food": 14,
+  "Soda": 8,
+  "Beer": 14,
+  "Smoke": 14,
+  "Toys": 14,
+  "Fun": 14,
+  "Books": 14,
+  "Hshld": 14,
+  "Clths": 14,
+  "Hlth": 6,
+  "MedEq": 14,
+  "Drugs": 14,
+  "Chems": 14,
+  "Rubbr": 12,
+  "Txtls": 14,
+  "BldMt": 14,
+  "Cnstr": 14,
+  "Steel": 14,
+  "FabPr": 8,
+  "Mach": 14,
+  "ElcEq": 14,
+  "Autos": 14,
+  "Aero": 14,
+  "Ships": 14,
+  "Guns": 8,
+  "Gold": 8,
+  "Mines": 14,
+  "Coal": 14,
+  "Oil": 14,
+  "Util": 14,
+  "Telcm": 14,
+  "PerSv": 14,
+  "BusSv": 14,
+  "Comps": 14,
+  "Chips": 14,
+  "LabEq": 14,
+  "Paper": 14,
+  "Boxes": 14,
+  "Trans": 14,
+  "Whlsl": 14,
+  "Rtail": 14,
+  "Meals": 14,
+  "Banks": 14,
+  "Insur": 14,
+  "RlEst": 14,
+  "Fin": 14,
+  "Other": 14
+ },
+ "measure": {
+  "events": [
+   [
+    "1937-06",
+    13
+   ],
+   [
+    "1945-03",
+    8
+   ],
+   [
+    "1948-12",
+    11
+   ],
+   [
+    "1953-08",
+    10
+   ],
+   [
+    "1957-09",
+    8
+   ],
+   [
+    "1960-05",
+    10
+   ],
+   [
+    "1970-01",
+    11
+   ],
+   [
+    "1973-12",
+    16
+   ],
+   [
+    "1980-02",
+    6
+   ],
+   [
+    "1981-08",
+    16
+   ],
+   [
+    "1990-08",
+    8
+   ],
+   [
+    "2001-04",
+    8
+   ],
+   [
+    "2008-01",
+    18
+   ],
+   [
+    "2020-03",
+    2
+   ]
+  ],
+  "ordinary_months": 713,
+  "contamination": 0.9669,
+  "contaminated_fits": 96,
+  "recession_months_excluded": false,
+  "windows": {
+   "autour": {
+    "modele": {
+     "spread_pct": 4.705,
+     "false_alarm": {
+      "4": {
+       "panel": 0.0452,
+       "worst": 0.0545
+      },
+      "8": {
+       "panel": 0.0454,
+       "worst": 0.0545
+      },
+      "12": {
+       "panel": 0.047,
+       "worst": 0.055
+      }
+     },
+     "beyond_threshold": 0,
+     "chance_mean": 0.61,
+     "chance_at_least_as_many": 1.0,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 0.17,
+       "standard_error_pct": 1.03,
+       "t": 0.17,
+       "same_sign": 7
+      },
+      "Durbl": {
+       "mean_pct": -1.43,
+       "standard_error_pct": 1.19,
+       "t": -1.2,
+       "same_sign": 9
+      },
+      "Manuf": {
+       "mean_pct": -0.54,
+       "standard_error_pct": 0.82,
+       "t": -0.66,
+       "same_sign": 9
+      },
+      "Enrgy": {
+       "mean_pct": 1.23,
+       "standard_error_pct": 1.99,
+       "t": 0.62,
+       "same_sign": 7
+      },
+      "Chems": {
+       "mean_pct": -0.3,
+       "standard_error_pct": 0.83,
+       "t": -0.36,
+       "same_sign": 7
+      },
+      "BusEq": {
+       "mean_pct": 0.23,
+       "standard_error_pct": 0.97,
+       "t": 0.23,
+       "same_sign": 8
+      },
+      "Telcm": {
+       "mean_pct": 0.04,
+       "standard_error_pct": 1.12,
+       "t": 0.03,
+       "same_sign": 6
+      },
+      "Utils": {
+       "mean_pct": 1.19,
+       "standard_error_pct": 1.75,
+       "t": 0.68,
+       "same_sign": 11
+      },
+      "Shops": {
+       "mean_pct": 0.88,
+       "standard_error_pct": 0.99,
+       "t": 0.89,
+       "same_sign": 9
+      },
+      "Hlth": {
+       "mean_pct": 2.24,
+       "standard_error_pct": 1.62,
+       "t": 1.38,
+       "same_sign": 8
+      },
+      "Money": {
+       "mean_pct": -1.8,
+       "standard_error_pct": 1.35,
+       "t": -1.33,
+       "same_sign": 8
+      },
+      "Other": {
+       "mean_pct": -1.6,
+       "standard_error_pct": 1.38,
+       "t": -1.16,
+       "same_sign": 10
+      }
+     }
+    },
+    "marche_retranche": {
+     "spread_pct": 4.69,
+     "false_alarm": {
+      "4": {
+       "panel": 0.0424,
+       "worst": 0.0485
+      },
+      "8": {
+       "panel": 0.0466,
+       "worst": 0.053
+      },
+      "12": {
+       "panel": 0.0465,
+       "worst": 0.052
+      }
+     },
+     "beyond_threshold": 2,
+     "chance_mean": 0.66,
+     "chance_at_least_as_many": 0.1605,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 1.19,
+       "standard_error_pct": 1.2,
+       "t": 0.99,
+       "same_sign": 8
+      },
+      "Durbl": {
+       "mean_pct": -2.21,
+       "standard_error_pct": 1.06,
+       "t": -2.09,
+       "same_sign": 10
+      },
+      "Manuf": {
+       "mean_pct": -1.35,
+       "standard_error_pct": 1.05,
+       "t": -1.28,
+       "same_sign": 9
+      },
+      "Enrgy": {
+       "mean_pct": 2.07,
+       "standard_error_pct": 2.57,
+       "t": 0.8,
+       "same_sign": 7
+      },
+      "Chems": {
+       "mean_pct": -0.51,
+       "standard_error_pct": 0.88,
+       "t": -0.58,
+       "same_sign": 9
+      },
+      "BusEq": {
+       "mean_pct": -0.81,
+       "standard_error_pct": 1.21,
+       "t": -0.67,
+       "same_sign": 9
+      },
+      "Telcm": {
+       "mean_pct": 2.45,
+       "standard_error_pct": 1.68,
+       "t": 1.46,
+       "same_sign": 8
+      },
+      "Utils": {
+       "mean_pct": 4.12,
+       "standard_error_pct": 1.44,
+       "t": 2.86,
+       "same_sign": 12,
+       "lost_without": []
+      },
+      "Shops": {
+       "mean_pct": 0.79,
+       "standard_error_pct": 1.39,
+       "t": 0.57,
+       "same_sign": 10
+      },
+      "Hlth": {
+       "mean_pct": 3.04,
+       "standard_error_pct": 1.56,
+       "t": 1.95,
+       "same_sign": 8
+      },
+      "Money": {
+       "mean_pct": -1.46,
+       "standard_error_pct": 1.38,
+       "t": -1.05,
+       "same_sign": 6
+      },
+      "Other": {
+       "mean_pct": -2.81,
+       "standard_error_pct": 1.25,
+       "t": -2.25,
+       "same_sign": 10,
+       "lost_without": [
+        "1937-06",
+        "1948-12",
+        "1953-08",
+        "1957-09",
+        "1960-05",
+        "1970-01",
+        "1980-02",
+        "1981-08",
+        "1990-08",
+        "2020-03"
+       ]
+      }
+     }
+    }
+   },
+   "six_mois": {
+    "modele": {
+     "spread_pct": 7.154,
+     "false_alarm": {
+      "4": {
+       "panel": 0.046,
+       "worst": 0.0525
+      },
+      "8": {
+       "panel": 0.05,
+       "worst": 0.0575
+      },
+      "12": {
+       "panel": 0.0455,
+       "worst": 0.0535
+      }
+     },
+     "beyond_threshold": 3,
+     "chance_mean": 0.67,
+     "chance_at_least_as_many": 0.04,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 3.09,
+       "standard_error_pct": 1.35,
+       "t": 2.29,
+       "same_sign": 10,
+       "lost_without": [
+        "1945-03",
+        "1948-12",
+        "1957-09",
+        "1960-05",
+        "1970-01",
+        "1980-02",
+        "1981-08",
+        "1990-08",
+        "2001-04"
+       ]
+      },
+      "Durbl": {
+       "mean_pct": 1.43,
+       "standard_error_pct": 5.04,
+       "t": 0.28,
+       "same_sign": 5
+      },
+      "Manuf": {
+       "mean_pct": -2.13,
+       "standard_error_pct": 1.27,
+       "t": -1.68,
+       "same_sign": 10
+      },
+      "Enrgy": {
+       "mean_pct": -6.06,
+       "standard_error_pct": 2.77,
+       "t": -2.19,
+       "same_sign": 10,
+       "lost_without": [
+        "1937-06",
+        "1945-03",
+        "1948-12",
+        "1953-08",
+        "1957-09",
+        "1973-12",
+        "1981-08",
+        "1990-08",
+        "2001-04",
+        "2020-03"
+       ]
+      },
+      "Chems": {
+       "mean_pct": 2.81,
+       "standard_error_pct": 1.36,
+       "t": 2.07,
+       "same_sign": 10
+      },
+      "BusEq": {
+       "mean_pct": 2.23,
+       "standard_error_pct": 2.87,
+       "t": 0.78,
+       "same_sign": 8
+      },
+      "Telcm": {
+       "mean_pct": 0.99,
+       "standard_error_pct": 1.39,
+       "t": 0.71,
+       "same_sign": 9
+      },
+      "Utils": {
+       "mean_pct": 3.16,
+       "standard_error_pct": 2.94,
+       "t": 1.07,
+       "same_sign": 10
+      },
+      "Shops": {
+       "mean_pct": 3.99,
+       "standard_error_pct": 1.55,
+       "t": 2.58,
+       "same_sign": 10,
+       "lost_without": []
+      },
+      "Hlth": {
+       "mean_pct": 4.23,
+       "standard_error_pct": 2.07,
+       "t": 2.04,
+       "same_sign": 9
+      },
+      "Money": {
+       "mean_pct": -1.12,
+       "standard_error_pct": 2.71,
+       "t": -0.41,
+       "same_sign": 6
+      },
+      "Other": {
+       "mean_pct": -2.09,
+       "standard_error_pct": 1.26,
+       "t": -1.65,
+       "same_sign": 12
+      }
+     }
+    },
+    "marche_retranche": {
+     "spread_pct": 7.113,
+     "false_alarm": {
+      "4": {
+       "panel": 0.0481,
+       "worst": 0.0615
+      },
+      "8": {
+       "panel": 0.0526,
+       "worst": 0.061
+      },
+      "12": {
+       "panel": 0.0466,
+       "worst": 0.0545
+      }
+     },
+     "beyond_threshold": 5,
+     "chance_mean": 0.77,
+     "chance_at_least_as_many": 0.006,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 4.35,
+       "standard_error_pct": 1.99,
+       "t": 2.18,
+       "same_sign": 12,
+       "lost_without": [
+        "1937-06",
+        "1945-03",
+        "1948-12",
+        "1957-09",
+        "1960-05",
+        "1970-01",
+        "1973-12",
+        "1980-02",
+        "1981-08",
+        "1990-08",
+        "2001-04",
+        "2008-01"
+       ]
+      },
+      "Durbl": {
+       "mean_pct": -0.07,
+       "standard_error_pct": 5.15,
+       "t": -0.01,
+       "same_sign": 10
+      },
+      "Manuf": {
+       "mean_pct": -3.22,
+       "standard_error_pct": 1.24,
+       "t": -2.6,
+       "same_sign": 10,
+       "lost_without": []
+      },
+      "Enrgy": {
+       "mean_pct": -3.14,
+       "standard_error_pct": 3.35,
+       "t": -0.94,
+       "same_sign": 10
+      },
+      "Chems": {
+       "mean_pct": 2.58,
+       "standard_error_pct": 1.42,
+       "t": 1.82,
+       "same_sign": 9
+      },
+      "BusEq": {
+       "mean_pct": 0.22,
+       "standard_error_pct": 2.52,
+       "t": 0.09,
+       "same_sign": 7
+      },
+      "Telcm": {
+       "mean_pct": 3.57,
+       "standard_error_pct": 2.47,
+       "t": 1.44,
+       "same_sign": 7
+      },
+      "Utils": {
+       "mean_pct": 5.31,
+       "standard_error_pct": 3.08,
+       "t": 1.72,
+       "same_sign": 11
+      },
+      "Shops": {
+       "mean_pct": 4.21,
+       "standard_error_pct": 1.51,
+       "t": 2.79,
+       "same_sign": 11,
+       "lost_without": []
+      },
+      "Hlth": {
+       "mean_pct": 5.75,
+       "standard_error_pct": 1.67,
+       "t": 3.45,
+       "same_sign": 11,
+       "lost_without": []
+      },
+      "Money": {
+       "mean_pct": -1.17,
+       "standard_error_pct": 2.57,
+       "t": -0.46,
+       "same_sign": 6
+      },
+      "Other": {
+       "mean_pct": -4.3,
+       "standard_error_pct": 1.22,
+       "t": -3.53,
+       "same_sign": 12,
+       "lost_without": []
+      }
+     }
+    }
+   },
+   "entiere": {
+    "modele": {
+     "spread_pct": 10.439,
+     "false_alarm": {
+      "4": {
+       "panel": 0.0431,
+       "worst": 0.0575
+      },
+      "8": {
+       "panel": 0.0453,
+       "worst": 0.054
+      },
+      "12": {
+       "panel": 0.0458,
+       "worst": 0.0515
+      }
+     },
+     "beyond_threshold": 3,
+     "chance_mean": 0.86,
+     "chance_at_least_as_many": 0.063,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 6.54,
+       "standard_error_pct": 2.35,
+       "t": 2.78,
+       "same_sign": 12,
+       "lost_without": []
+      },
+      "Durbl": {
+       "mean_pct": -0.79,
+       "standard_error_pct": 3.35,
+       "t": -0.24,
+       "same_sign": 8
+      },
+      "Manuf": {
+       "mean_pct": -4.16,
+       "standard_error_pct": 1.31,
+       "t": -3.18,
+       "same_sign": 10,
+       "lost_without": []
+      },
+      "Enrgy": {
+       "mean_pct": -9.62,
+       "standard_error_pct": 4.81,
+       "t": -2.0,
+       "same_sign": 10
+      },
+      "Chems": {
+       "mean_pct": 0.84,
+       "standard_error_pct": 2.13,
+       "t": 0.4,
+       "same_sign": 8
+      },
+      "BusEq": {
+       "mean_pct": 4.17,
+       "standard_error_pct": 4.34,
+       "t": 0.96,
+       "same_sign": 8
+      },
+      "Telcm": {
+       "mean_pct": 3.3,
+       "standard_error_pct": 2.72,
+       "t": 1.21,
+       "same_sign": 9
+      },
+      "Utils": {
+       "mean_pct": 3.66,
+       "standard_error_pct": 3.44,
+       "t": 1.06,
+       "same_sign": 10
+      },
+      "Shops": {
+       "mean_pct": 8.98,
+       "standard_error_pct": 3.28,
+       "t": 2.74,
+       "same_sign": 11,
+       "lost_without": []
+      },
+      "Hlth": {
+       "mean_pct": 6.12,
+       "standard_error_pct": 3.43,
+       "t": 1.78,
+       "same_sign": 11
+      },
+      "Money": {
+       "mean_pct": -0.22,
+       "standard_error_pct": 2.86,
+       "t": -0.08,
+       "same_sign": 7
+      },
+      "Other": {
+       "mean_pct": -4.64,
+       "standard_error_pct": 2.86,
+       "t": -1.62,
+       "same_sign": 11
+      }
+     }
+    },
+    "marche_retranche": {
+     "spread_pct": 9.847,
+     "false_alarm": {
+      "4": {
+       "panel": 0.0452,
+       "worst": 0.0515
+      },
+      "8": {
+       "panel": 0.0426,
+       "worst": 0.048
+      },
+      "12": {
+       "panel": 0.0465,
+       "worst": 0.055
+      }
+     },
+     "beyond_threshold": 5,
+     "chance_mean": 0.88,
+     "chance_at_least_as_many": 0.006,
+     "industries": {
+      "NoDur": {
+       "mean_pct": 7.2,
+       "standard_error_pct": 2.62,
+       "t": 2.75,
+       "same_sign": 12,
+       "lost_without": []
+      },
+      "Durbl": {
+       "mean_pct": -2.31,
+       "standard_error_pct": 2.7,
+       "t": -0.86,
+       "same_sign": 9
+      },
+      "Manuf": {
+       "mean_pct": -3.94,
+       "standard_error_pct": 1.37,
+       "t": -2.88,
+       "same_sign": 11,
+       "lost_without": []
+      },
+      "Enrgy": {
+       "mean_pct": -4.05,
+       "standard_error_pct": 3.68,
+       "t": -1.1,
+       "same_sign": 8
+      },
+      "Chems": {
+       "mean_pct": 1.63,
+       "standard_error_pct": 1.68,
+       "t": 0.97,
+       "same_sign": 9
+      },
+      "BusEq": {
+       "mean_pct": 1.89,
+       "standard_error_pct": 2.75,
+       "t": 0.69,
+       "same_sign": 7
+      },
+      "Telcm": {
+       "mean_pct": 1.3,
+       "standard_error_pct": 2.73,
+       "t": 0.48,
+       "same_sign": 7
+      },
+      "Utils": {
+       "mean_pct": 4.61,
+       "standard_error_pct": 2.21,
+       "t": 2.09,
+       "same_sign": 10
+      },
+      "Shops": {
+       "mean_pct": 8.23,
+       "standard_error_pct": 2.87,
+       "t": 2.87,
+       "same_sign": 12,
+       "lost_without": []
+      },
+      "Hlth": {
+       "mean_pct": 8.55,
+       "standard_error_pct": 2.54,
+       "t": 3.37,
+       "same_sign": 11,
+       "lost_without": []
+      },
+      "Money": {
+       "mean_pct": 0.32,
+       "standard_error_pct": 2.61,
+       "t": 0.12,
+       "same_sign": 8
+      },
+      "Other": {
+       "mean_pct": -5.85,
+       "standard_error_pct": 2.4,
+       "t": -2.44,
+       "same_sign": 11,
+       "lost_without": [
+        "1937-06",
+        "1948-12",
+        "1953-08",
+        "1970-01",
+        "1990-08",
+        "2008-01"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

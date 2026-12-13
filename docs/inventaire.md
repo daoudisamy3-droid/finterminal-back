@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 93 |
+| Modules sans fiche de décision (`docs/*.md`) | 86 |
 
 ## Routes HTTP
 
@@ -608,11 +608,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.estimate_revisions` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.eur_equivalent` | `docs/phase0/equivalent-euro.md` |
-| `app.services.exchange_sessions` | `docs/phase0/seances-places.md` |
 | `app.services.exclusion_sources` | `docs/phase0/equipe-fonds.md`, `docs/phase0/exclusions-fraicheur.md`, `docs/phase0/liste-exclusion-ethique.md` |
 | `app.services.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
-| `app.services.fee_schedule` | `docs/phase0/cout-complet-ordre.md` |
 | `app.services.filings_search` | `docs/phase0/recherche-filtree.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
 | `app.services.finra` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/volumes-hors-bourse.md` |
@@ -633,7 +631,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.listing_metadata` | `docs/phase0/metadonnees-cotation.md` |
 | `app.services.macro_enrichment` | `docs/phase0/regime-croissance.md` |
 | `app.services.macro_inflation_liquidity` | `docs/phase0/regime-inflation-liquidite.md` |
-| `app.services.market_session` | `docs/phase0/fiche-ordre.md`, `docs/phase0/seances-places.md` |
 | `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
 | `app.services.meeting_votes` | `docs/phase0/votes-assemblee.md` |
 | `app.services.mirr` | `docs/phase0/portfolio-mirr.md` |
@@ -641,7 +638,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.normalize` | `docs/phase0/base-52-semaines.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/rappel-volatils.md`, `docs/phase0/watchlist-secteurs-calendrier.md` |
 | `app.services.nyfed` | `docs/phase0/primary-dealers.md` |
 | `app.services.off_exchange` | `docs/phase0/volumes-hors-bourse.md` |
-| `app.services.order_ticket` | `docs/phase0/cout-complet-ordre.md`, `docs/phase0/fiche-ordre.md` |
 | `app.services.performance_bridge` | `docs/phase0/pont-performance.md` |
 | `app.services.portfolio_benchmark` | `docs/phase0/benchmark-seance.md`, `docs/phase0/bloc_c_corrections.md`, `docs/phase0/currency-conversion.md` |
 | `app.services.portfolio_dca` | `docs/phase0/currency-conversion.md`, `docs/phase0/retrait-multidevise.md` |
@@ -659,7 +655,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.soma` | `docs/phase0/soma.md` |
 | `app.services.split_previous_close` | `docs/phase0/division-veille.md` |
 | `app.services.split_series` | `docs/phase0/division-serie.md` |
-| `app.services.spread_edge` | `docs/phase0/edge-fenetre-mesure.md`, `docs/phase0/edge-fenetre.md`, `docs/phase0/fiche-ordre.md` |
 | `app.services.tax_sheet` | `docs/phase0/fiche-fiscale.md` |
 | `app.services.tear_sheet` | `docs/phase0/fiche-synthese.md`, `docs/phase0/part-dirigeants.md` |
 | `app.services.technicals` | `docs/phase0/indicateurs-techniques.md` |
@@ -668,9 +663,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.ticker_mapping` | `docs/phase0/debrief_roadmap.md`, `docs/phase0/halal_status_manuel.md`, `docs/phase0/identite_symbole.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/watchlist.md` |
 | `app.services.transactions_contract` | `docs/phase0/contrat-transactions.md` |
 | `app.services.truncated_history` | `docs/phase0/division-historique.md` |
-| `app.services.var_backtest` | `docs/phase0/var-backtest.md` |
 | `app.services.vix_structure` | `docs/phase0/vix-clotures.md`, `docs/phase0/vix-structure.md` |
-| `app.services.volatility_sizing` | `docs/phase0/taille-volatilite-mesure.md`, `docs/phase0/taille-volatilite.md` |
 | `app.services.watchlist_filings` | `docs/phase0/depots-watchlist.md` |
 | `app.services.xbrl_quarters` | `docs/phase0/trimestres-neuf-mois-coalesce.md`, `docs/phase0/trimestres-pont-entre-tags.md`, `docs/phase0/trimestriels-10q-apparies.md`, `docs/phase0/trimestriels-10q-taille.md`, `docs/phase0/trimestriels-10q.md` |
 | `app.services.yahoo_splits` | `docs/phase0/splits-a-venir.md` |

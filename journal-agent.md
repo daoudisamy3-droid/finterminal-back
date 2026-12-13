@@ -1,4 +1,10 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 10:50 UTC — pilote local (Sonnet) : F122 marquée `LIVRÉ` (`#1065`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#273` fusionnée.
+- **Fait** : `#1065` (file et état seulement), CI verte, non fusionnée (le pilote s'en charge).
+- **Suite** : D145 et D146 lundi 14/12 au soir ; avant cela aucune ligne n'est prenable (R72-1 au 29/12), compléter la file.
+
 ## 2026-12-13 10:45 UTC — pilote local (Sonnet) : F122, les deux valeurs en bourse à l'écran (`front#273`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1064` fusionnée et servie (MCP : `NAVN` rapport 0,37).

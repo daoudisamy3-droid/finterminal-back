@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 11:55 UTC — pilote local (Sonnet) : F123, les achats voisins d'un achat de plan à l'écran (`front#274`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1067` fusionnée et servie (MCP : `SPG` 17).
+- **Fait** : `front#274`, Détention › Initiés : phrase sous le tableau et « à côté d'un plan » sur chaque ligne. CI verte, non fusionnée (le pilote s'en charge).
+- **Vérifié** : build, `check:*` et smoke en 0, sauf `check:unit` : 1 délai de 5 s sous charge (`historiqueDivision`), vert relancé seul.
+- **Suite** : après la fusion de `front#274`, passer F123 à `LIVRÉ` (`front#274`) dans une PR back, même sans autre travail ; puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 11:30 UTC — pilote local (Opus) : D164, les achats voisins d'un achat de plan sont nommés (`#1067`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1066` fusionnée.

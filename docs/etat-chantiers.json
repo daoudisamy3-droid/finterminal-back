@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T07:10:00Z",
-      "reveil_precedent": "Boston Scientific : les notes incomplètes le restent, vérifié ; un chiffre faux trouvé sur Boeing",
-      "reveil_prochain": "D160 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T07:24:00Z",
+      "reveil_precedent": "Boeing et 75 autres sociétés : une valeur en bourse trop haute est retirée",
+      "reveil_prochain": "F121 après déploiement, puis D161 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 491 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 517 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 518 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -656,11 +656,13 @@
     { "ref": "D157", "type": "dette", "titre": "Mémoire rapide : une panne en cours de route ne serait signalée nulle part", "etat": "LIVRÉ", "pr": "#1037", "note": "Une panne se voit désormais dans le bilan de santé et dans les journaux du serveur." },
     { "ref": "D158", "type": "dette", "titre": "Objectif de cours : le nombre d'analystes manque sur Apple, Adobe ou Nvidia", "etat": "LIVRÉ", "pr": "#1057", "note": "L'objectif de cours des grandes valeurs dit maintenant combien d'analystes le portent." },
     { "ref": "D159", "type": "dette", "titre": "Boston Scientific : trois notes comptables sont incomplètes", "etat": "LIVRÉ", "pr": "#1058", "note": "Vérifié sur 15 919 sociétés : les chiffres voisins que publie Boston Scientific ne veulent pas dire la même chose ailleurs. Les trois notes restent incomplètes plutôt que fausses." },
-    { "ref": "D160", "type": "dette", "titre": "Boeing : la valeur en bourse de fin d'année est trop haute de près de 30 %", "etat": "PRÊT", "pr": "—", "note": "Elle compte aussi les actions que Boeing a rachetées. À mesurer : combien d'autres sociétés sont dans ce cas." },
+    { "ref": "D160", "type": "dette", "titre": "Boeing : la valeur en bourse de fin d'année est trop haute de près de 30 %", "etat": "LIVRÉ", "pr": "#1060", "note": "76 sociétés déposent leurs actions rachetées comprises. Le chiffre faux est retiré et remplacé par un blanc expliqué, jamais par une estimation." },
+    { "ref": "D161", "type": "dette", "titre": "D'autres sociétés comptent peut-être leurs actions rachetées", "etat": "PRÊT", "pr": "—", "note": "Même erreur que Boeing, sous une forme que le contrôle actuel ne voit pas. À mesurer d'abord." },
     { "ref": "F117", "type": "lot", "titre": "Front : dire pourquoi un ancien calendrier de dette n'est plus montré", "etat": "LIVRÉ", "pr": "front#268", "note": "Quand une société n'a plus de dette à long terme à son dernier bilan, la fiche dit pourquoi elle ne montre plus l'ancien calendrier de remboursement : c'est le cas de ServiceTitan." },
     { "ref": "F118", "type": "lot", "titre": "Front : la note du matin à l'écran", "etat": "LIVRÉ", "pr": "front#269", "note": "La note du matin a sa page : la dernière séance et ce qui vient, dans Actualités." },
     { "ref": "F119", "type": "lot", "titre": "Front : le risque géopolitique à l'écran", "etat": "LIVRÉ", "pr": "front#270", "note": "La page Macro montre si les tensions géopolitiques montent : au 07/12 l'indice est à 167, pour une moyenne de 100 entre 1985 et 2019." },
     { "ref": "F120", "type": "lot", "titre": "L'agenda de toutes les dates à venir, à l'écran", "etat": "LIVRÉ", "pr": "front#271", "note": "Toutes les prochaines dates sont sur une page, dans Actualités : pour EOG, détachement du dividende le 15/01/2027 et paiement le 29/01." },
+    { "ref": "F121", "type": "lot", "titre": "Expliquer à l'écran une note laissée vide", "etat": "PRÊT", "pr": "—", "note": "Sur Boeing, dire pourquoi la note de solidité n'est plus affichée. Après la mise en ligne de D160." },
     { "ref": "F105", "type": "lot", "titre": "Front : dire que, le soir, la courbe et les performances d'une devise s'arrêtent à 23h", "etat": "LIVRÉ", "pr": "front#255", "note": "Le soir, entre 23h et 1h, la page des devises dit que le cours est celui du moment mais que performances, plage d'un an et courbe s'arrêtent à la clôture de 23h : lundi, le dollar contre le franc suisse cotait 0,8518 en étant affiché tout en haut de sa plage, dont le plus haut est sa clôture de 23h, 0,8525." },
     { "ref": "F104", "type": "lot", "titre": "Front : l'impact du dollar ne compte plus pour 0 une ligne non chiffrée", "etat": "LIVRÉ", "pr": "front#254", "note": "Dans Marchés, Devises, le bloc sur l'effet du dollar nomme une ligne dont le cours manque au lieu de la compter pour zéro : tes quatre lignes en dollars valent 283,88 $ ; sans le cours de TMDX, l'écran aurait montré 189,86 $ comme un total." },
     { "ref": "F103", "type": "lot", "titre": "Front : dire pourquoi une ligne du portefeuille n'est pas valorisée", "etat": "LIVRÉ", "pr": "front#253", "note": "Quand une de tes lignes ne peut pas être chiffrée, le Portefeuille et l'accueil disent laquelle et pourquoi, et que le total ne la compte pas. Tes six lignes sont chiffrées ce lundi soir : le message n'apparaît qu'en cas de panne." },
@@ -718,6 +720,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 07:24 UTC", "etape": "Boeing : une valeur en bourse trop haute de près de 30 %", "resultat": "Mesuré sur toutes les sociétés américaines : 76 comptent leurs actions rachetées. Le chiffre faux est retiré, avec sa raison.", "suite": "F121 : l'expliquer à l'écran ; D161 : les cas que ce contrôle ne voit pas." },
     { "date": "2026-12-13 07:10 UTC", "etape": "Boston Scientific : compléter trois notes comptables", "resultat": "Refusé, mesuré sur 15 919 sociétés : mieux vaut un blanc qu'un chiffre faux. Au passage, une valeur fausse trouvée sur Boeing.", "suite": "D160 : Boeing ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 06:09 UTC", "etape": "Afficher le nombre d'analystes derrière l'objectif de cours", "resultat": "Fait (#1057) : visible sur la fiche des grandes valeurs, onglet Analystes.", "suite": "D159 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 05:40 UTC", "etape": "Chercher les prochains défauts à corriger", "resultat": "Deux trouvés sur les valeurs suivies, ajoutés à la file. Rien à l'écran.", "suite": "D158 et D159 ; D145 et D146 lundi 14/12 au soir." },

@@ -2002,7 +2002,7 @@ async def get_event_study(
     request: Request,
     symbol: str,
     type: Literal["earnings", "dividends", "fed", "filings"] = Query(
-        ...,
+        "earnings",
         description=(
             "Type d'événement : résultats, détachements de dividende, réunions "
             "de la Fed, ou dépôts SEC 8-K portant une rubrique d'alerte"

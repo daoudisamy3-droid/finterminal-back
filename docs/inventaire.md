@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 182 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 1 |
+| Modules sans fiche de décision (`docs/*.md`) | 0 |
 
 ## Routes HTTP
 
@@ -586,7 +586,6 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
-| `app.services.event_study` | `docs/phase0/etudes-evenements.md` |
 
 ## Écritures laissées hors de la planification
 

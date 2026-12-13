@@ -2101,11 +2101,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
     @server.tool()
     async def ticker_event_study(
-        symbol: str, type: Literal["earnings", "dividends", "fed", "filings"]
+        symbol: str,
+        type: Literal["earnings", "dividends", "fed", "filings"] = "earnings",
     ) -> dict[str, Any]:
         """Ce que le titre a fait autour de ses événements PASSÉS, l'indice retranché.
 
-        `type` : `earnings` (résultats), `dividends` (détachements), `fed`
+        `type` : `earnings` (résultats, par défaut), `dividends` (détachements), `fed`
         (réunions programmées, depuis 2021), `filings` (8-K portant une rubrique
         de `ticker_filing_alerts`). Dix ans de cours au plus.
 

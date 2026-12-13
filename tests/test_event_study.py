@@ -300,7 +300,7 @@ def test_refusals_keep_their_own_names() -> None:
     url = "/api/v1/ticker/{}/event-study?type={}"
     assert _client().get(url.format("ZZZZ", "earnings")).status_code == 404
     assert _client().get(url.format("EOG", "recessions")).status_code == 422
-    assert _client().get("/api/v1/ticker/EOG/event-study").status_code == 422
+    assert _client().get("/api/v1/ticker/EOG/event-study").json()["data"]["type"] == "earnings"
     for response in (
         _client(FakeYahoo(market="br_market")).get(url.format("EOG", "earnings")),
         _client().get(url.format("AIXA.DE", "filings")),

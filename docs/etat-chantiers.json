@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T04:30:00Z",
-      "reveil_precedent": "R75 : dernières notes écrites, toutes les briques en ont une",
-      "reveil_prochain": "R77 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-13T05:16:00Z",
+      "reveil_precedent": "R77 : une ancienne porte d'entrée inutilisée retirée",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; compléter la file",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 490 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 491 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 517 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -712,9 +712,10 @@
     { "ref": "R72-1", "type": "lot", "titre": "Indice hors bourse : vérifier qu'aucun titre ne manque au jour le jour", "etat": "PRÊT", "pr": null, "note": "Dix séances à partir du 14/12, à lire après le 28/12." },
     { "ref": "R73", "type": "lot", "titre": "Revue d'architecture écrite", "etat": "LIVRÉ", "pr": "#1036", "note": "Le plan du terminal, ce qui est solide et ce qui est fragile. Premier point faible : hors États-Unis, tout part d'une seule source, Yahoo." },
     { "ref": "R76", "type": "lot", "titre": "Remettre à jour les documents qui décrivent un ancien FinTerminal", "etat": "LIVRÉ", "pr": "#1050", "note": "Aucun chiffre affiché ne change." },
-    { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
+    { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
+    { "date": "2026-12-13 05:16 UTC", "etape": "Retirer une réponse « tout-en-un » que personne n'utilisait", "resultat": "Fait (#1055). Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir ; compléter la file." },
     { "date": "2026-12-13 04:30 UTC", "etape": "Écrire les trois dernières notes de décision", "resultat": "Fait (#1054). Rien à l'écran.", "suite": "R77 : retirer une réponse que personne n'utilise." },
     { "date": "2026-12-13 04:20 UTC", "etape": "Écrire les notes sur la performance des secteurs et le classement par industrie", "resultat": "Fait (#1053). Rien de neuf à l'écran.", "suite": "Autres familles de R75, puis R77." },
     { "date": "2026-12-13 04:00 UTC", "etape": "Écrire la note sur la trace des données consultées", "resultat": "Fait (#1052). Rien à l'écran.", "suite": "Autres familles de R75, puis R77." },

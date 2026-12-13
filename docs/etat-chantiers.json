@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T14:40:00Z",
+      "mis_a_jour": "2026-12-13T13:50:00Z",
       "reveil_precedent": "Boston Scientific retrouve ses multiples, sur un nombre d'actions vérifié deux fois",
       "reveil_prochain": "F125, puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -729,7 +729,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "LIVRÉ", "pr": "#1055", "note": "Ni les écrans ni l'assistant ne l'appelaient. Rien à l'écran." }
   ],
   "journal": [
-    { "date": "2026-12-13 14:40 UTC", "etape": "D166 : vérifier la solution de rechange de Boston Scientific sur les années passées", "resultat": "Elle tient si deux preuves la confirment : 46 sociétés concernées, dont Boston Scientific, à 22,7 fois ses bénéfices.", "suite": "F125 : le dire à l'écran ; D145 et D146 lundi 14/12 au soir." },
+    { "date": "2026-12-13 13:50 UTC", "etape": "D166 : vérifier la solution de rechange de Boston Scientific sur les années passées", "resultat": "Elle tient si deux preuves la confirment : 46 sociétés concernées, dont Boston Scientific, à 22,7 fois ses bénéfices.", "suite": "F125 : le dire à l'écran ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 13:18 UTC", "etape": "F124 : dire à l'écran pourquoi Boston Scientific n'a pas de multiple", "resultat": "En ligne : la page donne la cause et le dernier exercice chiffré, 2019.", "suite": "D166 : vérifier le calcul de rechange sur les années passées ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 12:50 UTC", "etape": "Boston Scientific : lui rendre ses multiples", "resultat": "Refusé sur mesure : parmi 96 sociétés dans ce cas, le calcul de rechange se trompe trop souvent. Aucun chiffre ne change.", "suite": "F124 : dire la cause à l'écran ; D166 : vérifier sur les années passées ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 12:10 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Boston Scientific, ajoutée à la liste de suivi, n'a aucun multiple à l'écran.", "suite": "D165, à mesurer avant de corriger ; D145 et D146 lundi 14/12 au soir." },

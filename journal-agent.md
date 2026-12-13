@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 04:12 UTC — pilote local (Sonnet) : R75-13, fiche de la trace des réponses MCP (`#1052`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ; `#1051` encore ouverte (verte) ; aucune ligne F `PRÊT`.
+- **Fait** : `#1052` (une fiche, deux modules ; sans fiche 7 → 5), empilée sur `#1051` : fusionner `#1051` d'abord. CI verte, non fusionnées (le pilote s'en charge).
+- **Relu** (`health`) : `presented_statements` passé le 13/12 à 04:04 (sortie 0) ; `exclusions` toujours en échec (OHCHR, `#622`, connu).
+- **Suite** : R75 (5 modules restants), R77 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 03:45 UTC — pilote local (Sonnet) : R75-12, fiche du simulateur d'objectif (`#1051`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1050` fusionnée ; aucune ligne F `PRÊT`.

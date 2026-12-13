@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 21:23 UTC — pilote local (Sonnet) : F129, réactions autour des événements (`front#280`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1087` fusionnée.
+- **Fait** : `front#280`, CI verte, non fusionnée (le pilote s'en charge). Vue `/actions/:s/evenements/reactions`.
+- **Vérifié** : build, `check:*` et smoke à 0 (133 codes) ; fixture de la vraie route ; pas regardé à l'œil avec des données. ADBE, résultats : ampleur 5,38 % contre 1,95 % un jour ordinaire.
+- **À faire après fusion** : PR back qui marque F129 `LIVRÉ` (`front#280`) dans la file et l'état ; relire `ticker_event_study("TMDX","earnings")` (outil absent du client MCP de ce réveil).
+- **Suite** : R82-2 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 20:35 UTC — pilote local (Opus) : R82-1, études d'événements par titre (`#1087`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucune ligne front prête. Réponse de Daoudi au `#1084` (« on s'arrête là ») appliquée : R81-1 close, ticket fermé.

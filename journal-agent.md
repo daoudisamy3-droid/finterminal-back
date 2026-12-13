@@ -1,4 +1,9 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 03:45 UTC — pilote local (Sonnet) : R75-12, fiche du simulateur d'objectif (`#1051`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1050` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1051` (une fiche, deux modules ; sans fiche 9 → 7). Aucun code touché. Non fusionnée (le pilote s'en charge).
+- **Suite** : R75 (7 modules restants), R77 ; D145 et D146 lundi 14/12 au soir ; relire `presented_statements` après dimanche 04:00 UTC.
 ## 2026-12-13 03:38 UTC — pilote local (Sonnet) : R76, routage et documents périmés (`#1050`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1049` fusionnée ; aucune ligne F `PRÊT`.

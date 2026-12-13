@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 07:25 UTC — pilote local (Opus) : D159, créances et actions de BSX (`#1058`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1057` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1058` : Phase 0 rendue, les trois candidats refusés par les critères commités avant lecture ; aucune valeur servie ne change. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 15 919 émetteurs ; créances 18,8 % d'exacts (55,8 % sous condition), actions émises moins propres 75,8 %, pour 95 % requis.
+- **Trouvé** : Boeing dépose ses actions émises sous le tag des actions en circulation : 219,8 Md$ servis fin 2025 pour 170,5. Dette D160, `PRÊT`.
+- **Relu au MCP** : D158 servie (`NVDA` : yfinance, 58 analystes).
+- **Suite** : D160 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 06:25 UTC — pilote local (Sonnet) : D158, nombre d'analystes des objectifs de cours (`#1057`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1056` fusionnée.

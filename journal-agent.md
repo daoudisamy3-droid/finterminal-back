@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 20:35 UTC — pilote local (Opus) : R82-1, études d'événements par titre (`#1087`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucune ligne front prête. Réponse de Daoudi au `#1084` (« on s'arrête là ») appliquée : R81-1 close, ticket fermé.
+- **Fait** : `#1087`, route `event-study` et outil `ticker_event_study` (140 outils), non fusionnée (le pilote s'en charge).
+- **Mesuré** : sept titres sur les vraies sources, 60 Ko au plus. TMDX, résultats : +4,37 % ± 3,85, ampleur 16,59 % contre 4,51 % un jour ordinaire.
+- **Corrigé en relisant** : RIO affirmait « non confondu » sans aucune date de résultats ; l'index SEC de JPM ne couvre qu'un an, désormais daté.
+- **Première CI rouge** (quatre gardes : inventaire, paramètre obligatoire, `get_info`, `AIXA` lue sous `AIXA.DE`), corrigée.
+- **Suite** : F129 une fois `#1087` déployée ; R82-2 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 19:45 UTC — pilote local (Opus) : R82-0, études d'événements (`#1086`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1084` sans réponse, aucune PR ouverte, aucune ligne front prête.

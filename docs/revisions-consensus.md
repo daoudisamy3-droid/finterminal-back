@@ -22,3 +22,24 @@ route ne fait que relire la base.
   raison.
 - La fenêtre se compte depuis le jour **local** du serveur (`today_local`) ; le
   passage à l'UTC n'est pas tranché.
+
+## La capture — `app/services/estimates_snapshot.py`
+
+Module pur ; la lecture des sources et l'écriture sont dans le script. Périmètre :
+les positions **ouvertes** (un titre soldé reste dans les transactions mais n'est
+plus capturé) et les titres suivis que leur cotation ne couvre pas déjà ; chez
+FMP, un univers **retenu** au fil des tentatives, un refus n'étant re-sondé
+qu'après un délai.
+
+- `null ≠ 0` se juge sur le **compte d'analystes**, jamais sur la valeur.
+- Les périodes relatives de yfinance s'ancrent sur la fin d'exercice déclarée,
+  jamais sur décembre ; au-delà de la garde, rien n'est écrit et la raison est
+  gardée. Les trimestres ne sont pas ingérés : leur ancrage n'est pas mesuré.
+- Source qui refuse et source qui ne rend rien sont deux statuts distincts.
+
+## La mise en forme — `app/services/estimate_revisions.py`
+
+Une série se lit à source constante, avec les seules colonnes que la source
+sert. Les deux formes d'un même titre (portefeuille et cotation) sont trouvées,
+mais restent deux séries. La forme est colonnaire et la fenêtre par défaut
+courte pour tenir sous le plafond du relais MCP.

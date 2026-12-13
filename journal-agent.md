@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 08:40 UTC — pilote local (Sonnet) : F121 passée à `LIVRÉ` (`#1061`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `front#272` fusionnée à 08:26.
+- **Fait** : `#1061`, documents seuls. CI verte (`pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Relu au MCP** : `BA`, Altman Z vide avec `share_count_filed_is_issued_shares`, Piotroski 6/8 en 2025.
+- **Suite** : D161 (mesure à critères fixés d'avance, à prendre en Opus) ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 08:25 UTC — pilote local (Sonnet) : F121, note vide expliquée (`front#272`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1060` fusionnée et servie (MCP : `BA` sur la moyenne diluée, 121,9 Md$).

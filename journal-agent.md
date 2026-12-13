@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 17:50 UTC — pilote local (Opus) : R79, un secteur en détail (`#1082`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; aucune ligne front prête.
+- **Fait** : `#1082`, route et outil MCP `markets_sector_detail` ; CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : mois tirés des séances = mois de Yahoo à 0,0002 point ; aplatissement refusé (1,03 pour 1,0), donc ni lui ni l'asymétrie ; saisonnalité hors hasard sur 1 ETF sur 11. 76 Ko au plus, 0,95 s à froid.
+- **Choisi** : cache commun de 24 h, pas de table. Si Yahoo tombe, la vue tombe.
+- **À relire après déploiement** : `markets_sector_detail("XLK")`, attendu `first_session` 1998-12-22, baisse maximale proche de −82,05 %.
+- **Suite** : F128 (l'écran), une fois `#1082` en ligne ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 17:26 UTC — pilote local (Sonnet) : R78, historiques sectoriels (`#1081`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte.

@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-13T03:45:00Z",
-      "reveil_precedent": "R75 : douzième famille de notes (simulateur d'objectif)",
+      "mis_a_jour": "2026-12-13T04:00:00Z",
+      "reveil_precedent": "R75 : treizième famille de notes (trace des réponses)",
       "reveil_prochain": "R75 (famille suivante), R77 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 486 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 514 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 487 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 515 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -700,7 +700,8 @@
     { "ref": "R75-10", "type": "lot", "titre": "Notes écrites : reconnaître un titre et trouver ses actualités", "etat": "LIVRÉ", "pr": "#1048", "note": "Code d'un titre, liste « consultés aussi », actualités hors États-Unis. Rien à l'écran." },
     { "ref": "R75-11", "type": "lot", "titre": "Notes écrites : l'historique des prévisions des analystes", "etat": "LIVRÉ", "pr": "#1049", "note": "Comment les prévisions sont gardées chaque jour et relues. Rien à l'écran." },
     { "ref": "R75-12", "type": "lot", "titre": "Note écrite : le simulateur d'objectif", "etat": "LIVRÉ", "pr": "#1051", "note": "Comment il calcule ce que tu auras, combien verser ou en combien de temps. Rien de neuf à l'écran." },
-    { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures. Il en reste 7." },
+    { "ref": "R75-13", "type": "lot", "titre": "Note écrite : la trace gardée de chaque donnée consultée par l'assistant", "etat": "LIVRÉ", "pr": "#1052", "note": "Ce qui est gardé, et comment vérifier après coup qu'un chiffre n'a pas changé. Rien à l'écran." },
+    { "ref": "R75", "type": "lot", "titre": "Fiches de décision pour les briques seulement mesurées", "etat": "PRÊT", "pr": null, "note": "Par famille, en renvoyant aux mesures. Il en reste 5." },
     { "ref": "R69", "type": "lot", "titre": "Risque géopolitique : mesurer la source", "etat": "LIVRÉ", "pr": "#1028", "note": "Le site des auteurs publie l'indice sous licence libre, chaque jour depuis 1985." },
     { "ref": "R69-1", "type": "lot", "titre": "Risque géopolitique : le brancher dans FinTerminal", "etat": "LIVRÉ", "pr": "#1029", "note": "FinTerminal lit l'indice chaque jour et chaque mois ; la page reste à faire." },
     { "ref": "R70", "type": "lot", "titre": "Facteurs AQR : mesurer la source et sa licence", "etat": "LIVRÉ", "pr": "#1030", "note": "Écartés : les séries se lisent, mais leur auteur interdit de les copier ou de les réafficher sans son accord écrit." },
@@ -712,6 +713,7 @@
     { "ref": "R77", "type": "lot", "titre": "Retirer une réponse « tout-en-un » que personne n'utilise et qui n'est plus à jour", "etat": "PRÊT", "pr": null, "note": "Ni les écrans ni l'assistant ne l'appellent." }
   ],
   "journal": [
+    { "date": "2026-12-13 04:00 UTC", "etape": "Écrire la note sur la trace des données consultées", "resultat": "Fait (#1052). Rien à l'écran.", "suite": "Autres familles de R75, puis R77." },
     { "date": "2026-12-13 03:45 UTC", "etape": "Écrire la note sur le simulateur d'objectif", "resultat": "Fait (#1051). Rien de neuf à l'écran.", "suite": "Autres familles de R75, puis R77." },
     { "date": "2026-12-13 03:24 UTC", "etape": "Remettre à jour les documents qui décrivaient un ancien FinTerminal", "resultat": "Fait (#1050). Aucun chiffre affiché ne change.", "suite": "Fiches de R75, puis R77." },
     { "date": "2026-12-13 02:55 UTC", "etape": "Écrire la note sur l'historique des prévisions des analystes", "resultat": "Fait (#1049). Rien de visible à l'écran.", "suite": "Autres familles de R75, puis R76 et R77." },

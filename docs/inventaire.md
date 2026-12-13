@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 7 |
+| Modules sans fiche de décision (`docs/*.md`) | 5 |
 
 ## Routes HTTP
 
@@ -582,10 +582,8 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
 | `app.routes.research` | `docs/phase0/parallele-signaux-litterature.md` |
-| `app.services.canonical_json` | `docs/phase0/dossier-rapports.md`, `docs/phase0/dossier-transport.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
-| `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
 | `app.services.sector_performance` | `docs/phase0/performances-sectorielles.md` |
 | `app.services.tear_sheet` | `docs/phase0/fiche-synthese.md`, `docs/phase0/part-dirigeants.md` |
 

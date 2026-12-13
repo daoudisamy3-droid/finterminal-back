@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 07:40 UTC — pilote local (Opus) : D160, actions émises de Boeing et 75 autres (`#1060`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1058` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1060` : le nombre d'actions que la page de garde contredit est retiré et nommé, jamais remplacé. CI verte, non fusionnée (le pilote s'en charge). `#1059` fermée : même branche, ouverte en brouillon par erreur (`gh pr ready` est refusé ici).
+- **Mesuré** : 20 609 membres, critères commités avant lecture ; 243 exercices contredits chez 76 émetteurs ; K1 95,6 % tenu, K2 87,3 % et K3 94,5 % non tenus pour 95 %. BSX reste à `null`.
+- **Écart dit** : la règle codée retire aussi les exercices voisins d'un émetteur contredit (511 en tout), ajout écrit après lecture (Boeing 2008-2009, International Paper).
+- **Suite** : après déploiement, relire `ticker_quality("BA")` et `ticker_valuation_bands("BA")` au MCP ; F121, puis D161 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 07:25 UTC — pilote local (Opus) : D159, créances et actions de BSX (`#1058`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1057` fusionnée ; aucune ligne F `PRÊT`.

@@ -2824,6 +2824,34 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/sector-performance/{symbol}")
 
     @server.tool()
+    async def markets_industry_recessions() -> dict[str, Any]:
+        """Douze industries américaines pendant les récessions, l'écart au marché.
+
+        Quatorze récessions depuis 1937, industries de Kenneth French (pas les
+        secteurs GICS ni Yahoo : `code` et `content` disent ce qu'elles
+        contiennent). Deux fenêtres : `six_months` (les six premiers mois) et
+        `full` (toute la récession). Par industrie : moyenne, erreur-type,
+        nombre de récessions du même côté, et une ligne par récession.
+
+        DEUX CALCULS, À LIRE ENSEMBLE. `market_subtracted` = industrie moins
+        marché ; `market_model` retire aussi la sensibilité habituelle de
+        l'industrie au marché. Un écart présent dans le premier et absent du
+        second n'est qu'une industrie moins remuante. `beyond_threshold` : au
+        seuil de 5 % pris SEULE ; sur douze industries, quelques-unes passent
+        par hasard, et `chance` chiffre ce hasard, daté. `falls_below_without`
+        nomme les récessions dont le retrait suffit à repasser dessous.
+
+        Unité : points de pourcentage, SOMME des écarts mensuels, pas un
+        rendement composé. `market_sum_pct` : le marché a souvent monté pendant
+        une récession. Dates du NBER, fixées APRÈS COUP : personne ne les
+        connaissait le mois même.
+
+        AUCUNE PRÉVISION, AUCUN VERDICT. Finance, alcool et tabac compris :
+        observation, pas un univers filtré. Environ 47 Ko.
+        """
+        return await relay_get("/api/v1/markets/industry-recessions")
+
+    @server.tool()
     async def markets_industry(
         key: Annotated[
             str,

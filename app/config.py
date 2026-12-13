@@ -282,6 +282,17 @@ GPR_MONTHLY_URL: str = "https://www.matteoiacoviello.com/gpr_files/data_gpr_expo
 GPR_RATE_LIMIT_PER_SEC: float = 1.0
 GPR_RATE_LIMIT_BURST: int = 2
 
+# Bibliothèque de données de Kenneth French, sans clé ; copyright publié, aucune
+# condition d'utilisation (reprise décidée par Daoudi, `#385`). Deux archives par
+# lecture froide, 1,8 s mesuré. `docs/phase0/recessions-par-industrie.md`.
+FRENCH_PAGE_URL: str = (
+    "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+)
+FRENCH_FTP_URL: str = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp"
+# Budget propre, aucun plafond publié.
+FRENCH_RATE_LIMIT_PER_SEC: float = 1.0
+FRENCH_RATE_LIMIT_BURST: int = 2
+
 ATLANTAFED_GDPNOW_XLSX_URL: str = (
     "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/"
     "research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
@@ -653,6 +664,8 @@ CACHE_TTL: dict[str, int] = {
     # GPR : quotidien mis à jour le lundi, mensuel en début de mois ; 6 h pour
     # ne pas servir la semaine d'avant toute la journée de la mise à jour.
     "gpr": 21600,
+    # Industries de French : fichiers refaits une fois par mois.
+    "french_industries": 86400,
     "markets": 300,
     # D149 : instantané dont un contrat à terme manque par une lecture ratée.
     "markets_partial": 60,

@@ -5,9 +5,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 160 |
-| Outils MCP (`list_tools()`) | 140 |
-| Modules de `app/services/` | 182 |
+| Routes HTTP | 161 |
+| Outils MCP (`list_tools()`) | 141 |
+| Modules de `app/services/` | 183 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
 | Modules sans fiche de décision (`docs/*.md`) | 0 |
@@ -60,6 +60,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/markets/forex` | GET | `app.routes.markets` |
 | `/api/v1/markets/indices` | GET | `app.routes.markets` |
 | `/api/v1/markets/industries/{key}` | GET | `app.routes.discovery` |
+| `/api/v1/markets/industry-recessions` | GET | `app.routes.discovery` |
 | `/api/v1/markets/ipo-calendar` | GET | `app.routes.markets` |
 | `/api/v1/markets/movers` | GET | `app.routes.discovery` |
 | `/api/v1/markets/news` | GET | `app.routes.markets` |
@@ -223,6 +224,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `markets_commodities` | `app.mcp_tools_data` |
 | `markets_forex` | `app.mcp_tools_data` |
 | `markets_indices` | `app.mcp_tools_data` |
+| `markets_industry_recessions` | `app.mcp_tools_data` |
 | `markets_industry` | `app.mcp_tools_data` |
 | `markets_ipo_calendar` | `app.mcp_tools_data` |
 | `markets_movers` | `app.mcp_tools_data` |
@@ -410,6 +412,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.halal_etf_costs` |
 | `app.services.halal_status` |
 | `app.services.holders` |
+| `app.services.industry_recessions` |
 | `app.services.info_amounts` |
 | `app.services.intraday_volatility` |
 | `app.services.isin_ticker` |

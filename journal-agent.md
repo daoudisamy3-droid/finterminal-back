@@ -1,4 +1,13 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 22:47 UTC — pilote local (Sonnet) : F130, les récessions à l'écran (`front#281`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1089` déployée.
+- **Fait** : `front#281`, bloc en bas de Marchés › Secteurs, CI verte, non fusionnée (le pilote s'en charge). Aucune PR back.
+- **Mesuré** : la vraie route rejouée pour la fixture redonne santé +8,55 ± 2,54 et +6,12 ± 3,43 ; 153 routes affichées, 0 orpheline.
+- **Non vérifié** : `markets_industry_recessions` n'est pas exposé au client MCP, pas de recoupement avec la production.
+- **Reste** : après la fusion de `front#281`, passer F130 `LIVRÉ` (`docs/chantiers.md`, `etat-chantiers.json`) dans une PR back.
+- **Suite** : R83 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 22:20 UTC — pilote local (Opus) : R82-3, les récessions par industrie, servies (`#1089`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte, aucune ligne front prête.

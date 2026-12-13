@@ -10,7 +10,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | Modules de `app/services/` | 180 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 43 |
-| Modules sans fiche de décision (`docs/*.md`) | 41 |
+| Modules sans fiche de décision (`docs/*.md`) | 30 |
 
 ## Routes HTTP
 
@@ -587,12 +587,10 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.also_viewed` | `docs/phase0/pairs-alternatifs.md` |
 | `app.services.backtest_family` | `docs/phase0/backtest-famille.md`, `docs/phase0/backtest-passage.md`, `docs/phase0/parallele-veille-depots.md` |
 | `app.services.canonical_json` | `docs/phase0/dossier-rapports.md`, `docs/phase0/dossier-transport.md` |
-| `app.services.closing_quote` | `docs/phase0/veille-sans-cours.md` |
 | `app.services.edgar_smart_money` | `docs/phase0/achats-plan.md`, `docs/phase0/achats-sans-prix.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md`, `docs/phase0/retrait-multidevise.md`, `docs/phase0/smart-money-10b5-1.md`, `docs/phase0/ventes-doublees.md`, `docs/phase0/ventes-vides.md` |
 | `app.services.equity_models` | `docs/phase0/ddm-residual-income.md`, `docs/phase0/multiples-justifies.md` |
 | `app.services.estimate_revisions` | `docs/phase0/estimates_snapshot_phase0.md` |
 | `app.services.estimates_snapshot` | `docs/phase0/estimates_snapshot_phase0.md` |
-| `app.services.eur_equivalent` | `docs/phase0/equivalent-euro.md` |
 | `app.services.fails_to_deliver` | `docs/phase0/fails-to-deliver.md` |
 | `app.services.fama_french` | `docs/phase0/sic-fama-french.md` |
 | `app.services.financial_metrics` | `docs/phase0/debrief_roadmap.md` |
@@ -601,27 +599,18 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fund_journal` | `docs/phase0/equipe-fonds.md` |
 | `app.services.fund_limits` | `docs/phase0/porte-limites.md` |
 | `app.services.fund_scorecard` | `docs/phase0/portefeuille-fictif-note.md` |
-| `app.services.fx` | `docs/phase0/b3-univers-capitalisation.md`, `docs/phase0/bloc_c_corrections.md`, `docs/phase0/bresil-b3-univers-capitalisation.md`, `docs/phase0/change-historique.md`, `docs/phase0/change-portefeuille-weekend.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/devise-dcf.md`, `docs/phase0/equivalent-euro.md`, `docs/phase0/fx-courant.md`, `docs/phase0/pence-total-return.md`, `docs/phase0/phase0_mcp.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/yfinance-pandas3-bascule.md` |
 | `app.services.goal_simulator` | `docs/phase0/simulateur-objectif.md` |
 | `app.services.info_amounts` | `docs/phase0/info-normalisees.md` |
-| `app.services.intraday_volatility` | `docs/phase0/volatilite-horaire.md` |
 | `app.services.isin_ticker` | `docs/phase0/isin-ticker.md` |
-| `app.services.listing_metadata` | `docs/phase0/metadonnees-cotation.md` |
 | `app.services.mcp_call_log` | `docs/phase0/journal-mcp.md` |
 | `app.services.news_name_search` | `docs/phase0/actualites-hors-us-nom-long.md`, `docs/phase0/actualites-hors-us.md` |
-| `app.services.normalize` | `docs/phase0/base-52-semaines.md`, `docs/phase0/debrief_roadmap.md`, `docs/phase0/rappel-volatils.md`, `docs/phase0/watchlist-secteurs-calendrier.md` |
 | `app.services.off_exchange` | `docs/phase0/volumes-hors-bourse.md` |
 | `app.services.ratio_currency` | `docs/phase0/ratios-devises.md` |
 | `app.services.sector_performance` | `docs/phase0/performances-sectorielles.md` |
 | `app.services.short_interest` | `docs/phase0/cik-cinq-familles.md`, `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
-| `app.services.split_previous_close` | `docs/phase0/division-veille.md` |
-| `app.services.split_series` | `docs/phase0/division-serie.md` |
 | `app.services.tear_sheet` | `docs/phase0/fiche-synthese.md`, `docs/phase0/part-dirigeants.md` |
-| `app.services.technicals` | `docs/phase0/indicateurs-techniques.md` |
 | `app.services.thirteenf` | `docs/phase0/estimates_snapshot_phase0.md`, `docs/phase0/phase0_finra_short.md`, `docs/phase0/rapport_finra_short.md` |
 | `app.services.ticker_mapping` | `docs/phase0/debrief_roadmap.md`, `docs/phase0/halal_status_manuel.md`, `docs/phase0/identite_symbole.md`, `docs/phase0/phase0_portefeuille.md`, `docs/phase0/watchlist.md` |
-| `app.services.truncated_history` | `docs/phase0/division-historique.md` |
-| `app.services.yahoo_splits` | `docs/phase0/splits-a-venir.md` |
 
 ## Écritures laissées hors de la planification
 

@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 10:45 UTC — pilote local (Sonnet) : F122, les deux valeurs en bourse à l'écran (`front#273`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1064` fusionnée et servie (MCP : `NAVN` rapport 0,37).
+- **Fait** : `front#273`, Valorisation › Bandes et Pairs ; le bloc F72 est remplacé. CI verte, non fusionnée (le pilote s'en charge).
+- **Vérifié** : build, `check:*` et smoke en 0, sauf `check:unit` : 3 délais de 5 s sous charge, verts relancés seuls. `CLAUDE.md` du front lu en partie seulement (145 000 jetons).
+- **Suite** : après la fusion de `front#273`, passer F122 à `LIVRÉ` (`front#273`) dans une PR back, à faire même sans autre travail ; puis D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-13 10:25 UTC — pilote local (Opus) : D163, nos deux capitalisations côte à côte (`#1064`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1063` fusionnée ; aucune ligne F `PRÊT`.

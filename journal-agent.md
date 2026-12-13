@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 00:05 UTC — pilote local (Sonnet) : R74, les dix modules sans rien d'écrit (`#1038`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1037` fusionnée ; aucune ligne F `PRÊT`.
+- **Fait** : `#1038` (huit fiches courtes, liste d'exclusion complétée ; modules sans fiche 103 → 93). CI verte, non fusionnée.
+- **Vu au MCP `health`** (23:49 UTC) : `redis_connected: true` (D157) ; `presented_statements` 13 j, à relire après le passage du 13/12 à 04:00 UTC ; `exclusions` périmé (`ohchr`, tranché `#622`).
+- **Suite** : R75 (une PR par famille), R76, R77 ; D145 et D146 lundi 14/12 au soir.
+
 ## 2026-12-12 23:45 UTC — pilote local (Sonnet) : D157, la panne de Redis se voit (`#1037`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket, aucune PR ouverte ; `#1036` fusionnée ; aucune ligne F `PRÊT`.

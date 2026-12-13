@@ -1,4 +1,11 @@
 # Journal de la routine — le plus récent en tête
+## 2026-12-13 19:45 UTC — pilote local (Opus) : R82-0, études d'événements (`#1086`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1084` sans réponse, aucune PR ouverte, aucune ligne front prête.
+- **Fait** : `#1086`, Phase 0 seule, non fusionnée (le pilote s'en charge). R82 découpée en R82-0 / R82-1 / R82-2 / F129.
+- **Mesuré** : 120 séances d'estimation, résultats passés exclus, quatre événements au moins pour une moyenne, jour 0 juste sur 10 titres sur 10. Critère du modèle de marché manqué (5 titres sur 10), tranché par la médiane. Récessions refusées par titre.
+- **Suite** : R82-1 ; D145 et D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-13 19:30 UTC — pilote local (Sonnet) : R81, flux hors bourse (`#1085`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket ouvert, aucune PR ouverte.

@@ -1,0 +1,253 @@
+{
+ "vu": {
+  "tables": 617,
+  "rows": 6248,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 3202,
+  "names_after": 3199,
+  "changed": {
+   "vu cases-voisines-brut MKL": [
+    [
+     2025,
+     "Michael R. Heatonformer",
+     "Michael R. Heaton"
+    ],
+    [
+     2025,
+     "Simon Wilsonb",
+     "Simon Wilson"
+    ]
+   ],
+   "vu exercices-manquants-brut BRKR": [
+    [
+     2024,
+     "Bruker BioSpin Group",
+     "Falko Busse, Ph.D."
+    ],
+    [
+     2023,
+     "Bruker BioSpin Group",
+     "Falko Busse, Ph.D."
+    ],
+    [
+     2024,
+     "Bruker CALID Group",
+     "Juergen W. Srega"
+    ],
+    [
+     2023,
+     "Bruker CALID Group",
+     "Juergen W. Srega"
+    ]
+   ],
+   "vu exercices-manquants-brut CGNX": [
+    [
+     2024,
+     "Head of Corporate M&A",
+     "Joerg Kuechen"
+    ],
+    [
+     2023,
+     "Head of Corporate M&A",
+     "Joerg Kuechen"
+    ]
+   ],
+   "vu intitules-exec-brut AAON": [
+    [
+     2025,
+     "Gary D. FieldsSpecial Advisor to the",
+     "Gary D. Fields"
+    ],
+    [
+     2024,
+     "Gary D. FieldsSpecial Advisor to the",
+     "Gary D. Fields"
+    ],
+    [
+     2023,
+     "Gary D. FieldsSpecial Advisor to the",
+     "Gary D. Fields"
+    ]
+   ],
+   "vu intitules-exec-brut AM": [
+    [
+     2025,
+     "Yvette K. Schultz (Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2024,
+     "Yvette K. Schultz (Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2023,
+     "Yvette K. Schultz (Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2025,
+     "Brendan E. Krueger (Sr.",
+     "Brendan E. Krueger"
+    ],
+    [
+     2024,
+     "Brendan E. Krueger (Sr.",
+     "Brendan E. Krueger"
+    ],
+    [
+     2023,
+     "Brendan E. Krueger (Sr.",
+     "Brendan E. Krueger"
+    ]
+   ],
+   "vu intitules-exec-brut CVLT": [
+    [
+     2025,
+     "CCO",
+     "Gary Merrill"
+    ],
+    [
+     2024,
+     "CCO",
+     "Gary Merrill"
+    ]
+   ],
+   "vu intitules-exec-brut FHN": [
+    [
+     2025,
+     "D.B. Jordan",
+     "H. Dmuchowski"
+    ],
+    [
+     2025,
+     "D.B. Jordan",
+     "A.J. Restel"
+    ],
+    [
+     2025,
+     "D.B. Jordan",
+     "T.S. LoCascio"
+    ],
+    [
+     2025,
+     "D.T. Popwell SEVP—Senior Strategic",
+     "D.T. Popwell"
+    ]
+   ],
+   "vu intitules-exec-brut FLR": [
+    [
+     2025,
+     "Alvin C. Collins Business",
+     "Alvin C. Collins"
+    ]
+   ],
+   "vu intitules-exec-brut PACS": [
+    [
+     2025,
+     "Jason MurrayDirector",
+     "Jason Murray"
+    ],
+    [
+     2025,
+     "Mark HancockDirector",
+     "Mark Hancock"
+    ]
+   ],
+   "vu intitules-exec-brut TFX": [
+    [
+     2025,
+     "Cameron P. HicksCorporate",
+     "Cameron P. Hicks"
+    ],
+    [
+     2025,
+     "James P. Winters(9)Corporate",
+     "James P. Winters"
+    ],
+    [
+     2025,
+     "Daniel V. LogueCorporate",
+     "Daniel V. Logue"
+    ]
+   ],
+   "vu salaire-decale-3-brut HASI": [
+    [
+     2025,
+     "Jeffrey A. LipsonDirector",
+     "Jeffrey A. Lipson"
+    ]
+   ],
+   "vu salaire-decale-3-brut SLGN": [
+    [
+     2025,
+     "Philippe Chevrier(7) (Executive",
+     "Philippe Chevrier"
+    ],
+    [
+     2025,
+     "Frank W. Hogan, III (Executive",
+     "Frank W. Hogan, III"
+    ],
+    [
+     2025,
+     "Shawn C. Fabry(8) (Executive",
+     "Shawn C. Fabry"
+    ],
+    [
+     2025,
+     "Kimberly I. Ulmer(8) (Senior",
+     "Kimberly I. Ulmer"
+    ],
+    [
+     2025,
+     "Alexander G. Hutter(9) (Senior",
+     "Alexander G. Hutter"
+    ]
+   ],
+   "vu salaire-decale-3-brut ARX": [
+    [
+     2024,
+     "Head of Distribution",
+     "Christopher Lee-Smith"
+    ]
+   ],
+   "vu salaire-decale-3-brut ICUI": [
+    [
+     2025,
+     "Daniel Woolson, Corporate",
+     "Daniel Woolson"
+    ],
+    [
+     2025,
+     "Virginia Sanzone, Corporate",
+     "Virginia Sanzone"
+    ]
+   ],
+   "vu unites-restreintes-2-brut CNH": [
+    [
+     2024,
+     "CCO",
+     "Stefano Pampalone"
+    ],
+    [
+     2023,
+     "CCO",
+     "Stefano Pampalone"
+    ]
+   ]
+  }
+ },
+ "G": {
+  "tables": 105,
+  "rows": 1004,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 516,
+  "names_after": 516,
+  "changed": {}
+ }
+}

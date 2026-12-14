@@ -731,10 +731,12 @@ def read_option_headers(extractor: Any) -> None:
 _TITLE_LINE = re.compile(
     r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
-    r"general|global|group|interim|legal|marketing|officer|operations|president|"
+    r"general|global|group|head of|interim|legal|marketing|officer|operations|president|"
     r"sales|secretary|senior|svp|technology|treasurer|vice|vp|worldwide)(?![a-z]))",
     re.I,
 )
+# D187 : CVLT « CCO ». En capitales : « Cao » est aussi un nom.
+_TITLE_ACRONYM = re.compile(r"^C[A-Z]{1,3}O(?=$|,| and\b| &)")
 # Une ligne d'intitulé peut aussi finir ainsi (MCD « Restaurant Experience Officer »).
 _TITLE_END = re.compile(r"\bOfficer(?: and)?$")
 # Là où un intitulé commence quand il est collé à la suite du nom. « co- » exige
@@ -746,9 +748,15 @@ _GLUED_TITLE = re.compile(
     r"Chair(?:man|woman|person)?\b|Managing Director|Head of |Board\b|General Counsel|"
     r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|VP |Founder\b|Retired |Group (?=President)|"
     # D185 : EQT « BolenExec VP ».
-    r"Exec\.? (?=VP\b|Vice ))"
+    r"Exec\.? (?=VP\b|Vice )|"
+    # D187 : FHN, AAON, FLR, TFX.
+    r"SEVP|Special Advisor|Business Group|Corporate (?=Vice President))"
+    # D187 : PACS « MurrayDirector », MKL « Heatonformer Executive ».
+    r"|(?<=[a-zà-ÿ)\d])Director\b"
+    r"|(?<=[a-zà-ÿ)\d])former (?=Executive|Chief|President|Senior|Vice|Chair|Interim)"
     # D185 : AR, l'intitulé entre parenthèses ; « (Chip) » est un surnom.
-    r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|Former|Interim|CEO|CFO)\b)"
+    r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|Former|Interim|CEO|CFO|"
+    r"Sr\. Vice|Senior|Executive|Vice|EVP|SVP)\b)"
     r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)(?:[a-z ,]|$))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
 )
@@ -761,6 +769,18 @@ _FUNCTION_WORD = re.compile(
 
 def _flat_cell(cell: str) -> str:
     return " ".join(cell.replace("​", "").split())
+
+
+def _without_note_letter(name: str, rows: list) -> str:
+    """D187 : MKL « Wilsonb », dont la note « b » cite « Mr. Wilson »."""
+    letter, surname = name[-1:], name.split()[-1][:-1] if name else ""
+    if letter.islower() and len(surname) > 2 and any(
+        row and row[0].strip() == letter
+        and re.search(rf"\b{re.escape(surname)}\b", " ".join(row[1:]))
+        for row in rows
+    ):
+        return name[:-1]
+    return name
 
 
 def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
@@ -776,6 +796,9 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     D181 : à partir de la troisième ligne du bloc, le mot de fonction n'est plus
     exigé (EXPD « Geographies », TER « Test ») — une personne nouvelle commence
     par le dernier exercice.
+
+    D187 : il ne l'est pas non plus quand l'intitulé au-dessus finit par une
+    virgule (BRKR « President, » puis « Bruker BioSpin Group »).
     """
     if not entries or entries[0].year != max(e.year for e in entries):
         return entries
@@ -789,7 +812,8 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
             ), "")
             if moved.get(entry.name) != above.name and (
                 entry.year == above.year - 1 and entry.year < latest
-                and (above.year < latest and cell or _FUNCTION_WORD.search(cell))
+                and (above.year < latest and cell or _FUNCTION_WORD.search(cell)
+                     or cell and [above.title, *titles.get(above.name, [])][-1].endswith(","))
             ):
                 moved[entry.name] = above.name
                 lines = titles.setdefault(above.name, [])
@@ -825,7 +849,7 @@ def read_people_names(extractor: Any) -> None:
         cut = _GLUED_TITLE.search(text)
         if cut and len(text[: cut.start()].split()) < 2:
             cut = None
-        if _TITLE_LINE.match(text) or (
+        if _TITLE_LINE.match(text) or _TITLE_ACRONYM.match(text) or (
             not cut and "," not in text and _TITLE_END.search(text)
         ):
             if not person:
@@ -840,6 +864,7 @@ def read_people_names(extractor: Any) -> None:
             name, title = split(cell)
         # La virgule d'abord : NEE « Ketchum(2), » cachait l'appel de note.
         name = _NOTE_AFTER_NAME.sub("", name.strip(" ,")).strip(" ,")
+        name = _without_note_letter(name, getattr(reading, "rows", []))
         # La même condition qu'edgartools pour changer de personne en cours.
         if name and not any(word in name.lower() for word in ("total", "footnote", "note")):
             reading.person = name

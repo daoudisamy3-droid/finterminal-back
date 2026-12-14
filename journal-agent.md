@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 10:17 UTC — pilote local (Sonnet) : D175, les montants décalés (`#1112`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1112`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v8`.
+- **Mesuré** : 89 circulaires ; 125 lignes d'administrateurs retrouvées, aucune valeur changée. `TMDX` (détenu) 0 → 7, `RS` (suivi) 0 → 9.
+- **Ouvert** : D178 (paie 2025 de `TMDX` absente, case de l'année décalée), D179 (`CAT`, « Restricted Stock Units »).
+- **Suite** : après déploiement relire `ticker_governance` de `TMDX` et `RS` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; D178.
+
 ## 2026-12-14 10:00 UTC — pilote local (Sonnet) : D174, les noms des dirigeants (`#1111`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

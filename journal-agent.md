@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 14:40 UTC — pilote local (Sonnet) : D181, les intitulés mêlés aux noms (`#1118`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1118`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v14`. D180 vérifiée en production (`RBLX` 62,2).
+- **Mesuré** : 0 montant changé sur 3 127 lignes ; `NTRS` servait en production deux paies 2025 sous le nom d'un collègue.
+- **Ouvert** : D185 (`EQT`, `AR`, `COO`).
+- **Suite** : après déploiement relire `ticker_governance("NTRS")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, jusqu'au 15/12 02:00, poste hors veille** (2 h au plus en arrière-plan : par tranches) ; D146 le soir ; D182.
+
 ## 2026-12-14 13:15 UTC — pilote local (Sonnet) : D180, les ratios de paie tronqués (`#1117`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

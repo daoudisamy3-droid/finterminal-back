@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 01:48 UTC — pilote local (Sonnet) : D169 livrée (`#1100`, `front#282`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : D169, trois raisons distinctes dans `/quality`, cache v10, libellés front. CI verte des deux côtés, non fusionnées. **Back `#1100` avant `front#282`** (sinon `TTAN` est dit « étranger » le temps du déploiement).
+- **Mesuré** : sur onze titres américains suivis ou détenus, seul `TTAN` concerné (`BA`, `V` hors liste aussi). En local, 2 échecs connus de `test_governance.py`, verts en CI.
+- **Vu sans y toucher** : dernier nombre d'actions de clôture de `BSX` en 2019, d'`EOG` en 2012 (lus à la SEC) ; à relire avant d'en faire une ligne.
+- **Suite** : D145 le 14/12, collecte à lancer avant 21:00 UTC (22h Paris) et à laisser tourner jusqu'au 15/12 02:00 UTC ; D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-14 00:50 UTC — pilote local (Sonnet) : la file complétée, D169 (`#1099`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

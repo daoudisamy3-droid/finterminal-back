@@ -946,6 +946,29 @@ def read_shifted_years(extractor: Any) -> None:
     extractor._reads_shifted_years = True
 
 
+def read_own_cells(extractor: Any) -> None:
+    """D182 : une case vide ne recopie plus le montant d'à côté.
+
+    Devant une case vide, edgartools lit la suivante. Chez KR les colonnes se
+    touchent : la prime vide reprenait les actions, la retraite vide les autres
+    avantages. La case suivante n'est plus lue quand elle est sous l'en-tête
+    d'une autre colonne (`docs/phase0/cases-voisines.md`). Posé AVANT D175, qui
+    garde ainsi la main sur la case laissée vide.
+    """
+    if getattr(extractor, "_reads_own_cells", False):
+        return
+    original = extractor._get_dollar_from_row
+
+    def get_dollar_from_row(row: list[str], col_map: dict[str, int], col_name: str) -> int | None:
+        index = col_map.get(col_name, -1)
+        if 0 <= index < len(row) and not row[index].strip() and index + 1 in col_map.values():
+            return None
+        return original(row, col_map, col_name)
+
+    extractor._get_dollar_from_row = get_dollar_from_row
+    extractor._reads_own_cells = True
+
+
 def read_offset_amounts(extractor: Any) -> None:
     """D175 : un montant décalé de son en-tête n'est plus servi vide.
 

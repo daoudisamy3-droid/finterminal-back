@@ -1172,7 +1172,10 @@ class EDGARService:
     #
     # v9 (D176) : un ratio mal lu est relu dans le texte. Un payload v8 de C
     # sert 17 au lieu de 1 309.
-    _GOVERNANCE_CACHE_VERSION = "v9"
+    #
+    # v10 (D177) : la fin d'un intitulé n'est plus servie comme une personne.
+    # Un payload v9 de PGR nomme un dirigeant « Claims ».
+    _GOVERNANCE_CACHE_VERSION = "v10"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

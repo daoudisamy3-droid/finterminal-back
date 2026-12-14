@@ -64,7 +64,7 @@ def replay(grid: list | None, named: bool) -> list[dict]:
     relax_proxy_headers(h)  # D172, deja en production
     keep = (h._find_section_table, h._extract_table_grid,
             h._split_name_title, h.extract_summary_compensation,
-            getattr(h, "_reads_people_names", False))
+            getattr(h, "_reads_people_names", False), h._split_header_data)
     if named:
         read_people_names(h)
     h._find_section_table = lambda *a, **k: True
@@ -74,7 +74,7 @@ def replay(grid: list | None, named: bool) -> list[dict]:
     finally:
         (h._find_section_table, h._extract_table_grid,
          h._split_name_title, h.extract_summary_compensation,
-         h._reads_people_names) = keep
+         h._reads_people_names, h._split_header_data) = keep
     return [dict(vars(entry)) for entry in read or []]
 
 

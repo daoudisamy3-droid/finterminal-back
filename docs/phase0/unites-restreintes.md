@@ -52,9 +52,27 @@ liste, pour les deux tableaux. Un en-tête qui dit autre chose (« (#) », « he
 
 ## 6. Critère réécrit APRÈS cette lecture, et jugé sur un second panel neuf
 
-- **C1 bis** : lignes appariées par NOM. Aucune ligne ne disparaît ; chaque valeur
+- **C1 bis** : lignes appariées par NOM (et par exercice chez les dirigeants). Aucune ligne ne disparaît ; chaque valeur
   non nulle sans R sort identique, **ou** passe à `stock_awards` au même montant
   depuis une autre colonne, et la grille le montre sous l'en-tête « Restricted
   Stock Units ». Tout autre écart refuse R.
 - **Panel** : rangs 601 à 760 de `company_tickers.json`, gel
   `unites-restreintes-2-brut.json`. C2 inchangé.
+
+## 7. Résultat (2026-12-14)
+
+| panel | sociétés | gagnent | C1 bis | lignes hors somme (C2) |
+|---|---|---|---|---|
+| vu, D172 | 50 | — | tenu | 0 |
+| vu, D175 | 39 | `CAT` | tenu | 0 |
+| neuf 1 (441-600) | 160 | `RMD`, `LH`, `UTHR` | tenu | 5 (`UTHR`, colonne non lue) |
+| neuf 2 (601-760) | 159 | `MAS` | tenu | 0 |
+
+- **R retenue** : `governance.read_restricted_units`, la sonde la rejoue depuis ce
+  même code. L'appariement de C1 bis a été corrigé deux fois après lecture (les
+  dirigeants reviennent sous un même nom, parfois un intitulé lu comme un nom) :
+  défaut de la sonde, pas de la règle.
+- `LH` gagne aussi honoraires et autres avantages : sans la colonne d'actions, la
+  somme de D175 ne tombait pas et rien n'était rempli.
+- **Limite** : aucune circulaire détenue ou suivie ne change sur les panels lus.
+- **Reste** (D184) : « Stock Options » n'est pas un en-tête d'options (`UTHR`).

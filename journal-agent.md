@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 00:50 UTC — pilote local (Sonnet) : la file complétée, D169 (`#1099`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1099` ajoute D169 (`PRÊT`). Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `ticker_quality` `BA` et `V` servent `no_domestic_share_count` (raison des 20-F) à des déposants 10-K.
+- **Relus sans défaut** : matières premières (9 contrats), indices d'Asie du matin, `AIXA.DE` indicateurs au 11/12, multiples `BSX`.
+- **Suite** : D169 ; D145 le 14/12, **collecte à lancer avant 21:00 UTC (22h Paris), hors de la fenêtre de nuit** ; D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-14 00:15 UTC — pilote local (Sonnet) : R86, GDELT écarté (`#1098`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

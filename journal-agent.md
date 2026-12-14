@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 03:40 UTC — pilote local (Sonnet) : F131, la période lue des initiés
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : file `#1103` (F131 `PRÊT`) et correction `front#283`, CI vertes, non fusionnées. `check:unit` : échecs par délai de 5 s sous charge (fichiers différents à chaque passe), 120/120 avec `--testTimeout=30000`.
+- **Mesuré** : PODD « 21/08 → 21/08 » pour 180 jours lus ; `window_start`/`window_end` sont les dates des transactions, pas la période.
+- **Suite** : après fusion de la PR front, passer F131 `LIVRÉ` dans une PR back ; D145 avant 21:00 UTC le 14/12 ; D146 le 14/12 au soir ; R72-1 après le 28/12.
+
 ## 2026-12-14 02:55 UTC — pilote local (Opus) : D170, refusée sur mesure (`#1102`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

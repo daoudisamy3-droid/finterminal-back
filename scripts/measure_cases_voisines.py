@@ -100,6 +100,7 @@ def read(table: str, grid: list, rule: bool) -> list[dict]:
         governance.read_offset_amounts(h)
         governance.read_shifted_years(h)
         governance.read_restricted_units(h)
+        governance.read_option_headers(h)
         h._find_section_table = lambda *a, **k: True
         h._extract_table_grid = lambda _table: grid
         entries = (h.extract_director_compensation if table == "directors"

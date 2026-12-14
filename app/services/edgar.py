@@ -1193,7 +1193,10 @@ class EDGARService:
     #
     # v16 (D183) : les exercices antérieurs de JPM et le tableau d'IQV sont lus.
     # Un payload v15 de JPM sert le directeur général sans aucun montant.
-    _GOVERNANCE_CACHE_VERSION = "v16"
+    #
+    # v17 (D184) : « Stock Options » est lue. Un payload v16 d'UTHR ne porte
+    # aucune option d'administrateur.
+    _GOVERNANCE_CACHE_VERSION = "v17"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2179,6 +2182,7 @@ def _fetch_governance_sync(
     governance.read_offset_amounts(html_extractor)  # D175
     governance.read_shifted_years(html_extractor)  # D178
     governance.read_restricted_units(html_extractor)  # D179
+    governance.read_option_headers(html_extractor)  # D184
 
     if selection is None:
         limiter.acquire_sync()

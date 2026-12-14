@@ -1,0 +1,24 @@
+{
+ "C0_control": true,
+ "seen": {
+  "grids": 758,
+  "symbols": 508,
+  "gains": {
+   "GEHC executives": 5,
+   "LH executives": 12,
+   "HCA executives": 13,
+   "L executives": 11,
+   "MAS executives": 15,
+   "UTHR directors": 9
+  },
+  "lost_c1": [],
+  "sum_broken": []
+ },
+ "new": {
+  "grids": 105,
+  "symbols": 68,
+  "gains": {},
+  "lost_c1": [],
+  "sum_broken": []
+ }
+}

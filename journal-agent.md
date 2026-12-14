@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 12:49 UTC — pilote local (Sonnet) : D179, les actions des administrateurs (`#1116`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1116`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v12`.
+- **Mesuré** : 89 + 319 circulaires ; `CAT`, `RMD`, `LH`, `UTHR`, `MAS` gagnent. `RMD` servait ces actions en options. C1 réécrit après lecture, tenu sur un second panel.
+- **Ouvert** : D184 (« Stock Options » non lu, `UTHR`).
+- **Suite** : après déploiement relire `ticker_governance("CAT")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; D180.
+
 ## 2026-12-14 12:05 UTC — pilote local (Sonnet) : D178, les années décalées (`#1115`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

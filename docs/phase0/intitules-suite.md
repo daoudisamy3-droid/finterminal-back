@@ -61,3 +61,31 @@ panel G. Rejouer : `python -m scripts.measure_intitules_suite`.
 - `MKL`, `TFX`, `PACS`, `FHN`, `AM` : les exercices antérieurs, décalés d'une
   colonne entière, sont perdus, et `AM` et `PACS` servent un **exercice 2000** lu
   dans un montant (« 200,075 »). Dette D189.
+
+## Résultats (2026-12-14)
+
+| | vus | G (neuf) |
+|---|---|---|
+| tableaux lus | 617 | 105 |
+| lignes | 6 248 | 1 004 |
+| noms servis, avant → après | 3 202 → 3 199 | 516 → 516 |
+| montants ou lignes changés (C2) | 0 | 0 |
+| (nom, exercice) créés en double (C3) | 0 | 0 |
+| noms non écrits dans le tableau (C4) | 0 | 0 |
+
+- **C0** passe : les dix titres sont propres. `FHN` sert ses cinq dirigeants, chacun
+  avec sa paie.
+- **C5** passe : chaque nom changé est relu dans sa cellule. Les règles corrigent
+  aussi, sans avoir été écrites pour eux, `HASI`, `SLGN`, `ARX`, `ICUI` et `CNH`.
+  Le compte de noms baisse de trois : six intitulés qui n'étaient personne, et trois
+  dirigeants de `FHN` retrouvés.
+- **Limite : G ne contient aucun cas.** Il juge l'absence de régression, pas les
+  règles. Leur seul jury hors des titres qui les ont fait écrire est ces cinq titres,
+  déjà gelés mais non relus avant la retouche.
+- 23 sociétés de G ont un tableau gelé et aucune ligne lue (`LAZ`, `COLM`, `HIMS`…) :
+  inchangé par cette étape, cause non cherchée (D188).
+- **Restent sur G**, non corrigés (D190) : `WSBC` (`Sr.` servi comme une personne,
+  avec les paies 2024 et 2023 de **quatre** dirigeants), `PARR` (intitulés commençant
+  par un tiret : `– Senior Vice` porte trois dirigeants), `RNST` (`Principal` collé),
+  `APPN` (`General Manager` collé), `MMS` (`GM U.S. Services` collé), `CWK`
+  (`,Global`), `ARQT` (`M.D., Ph.D.`), `CATY` (`5/`), `IRT` (`(` final).

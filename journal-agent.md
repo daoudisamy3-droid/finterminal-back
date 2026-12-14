@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 05:54 UTC — pilote local (Opus) : D171, la rémunération du dirigeant (`#1106`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1106`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge).
+- **Mesuré** : 44 circulaires ; 18 zéros faux (`PODD`, `V`, `HD`), 11 autres titres montraient un seul des dirigeants d'une année de transition (`AMZN` 2021 : Bezos sans Jassy). Lu par personne, `null` et `peos` quand ils sont plusieurs.
+- **Réserve** : l'arrondi à 1 % (`AVGO`) a été écrit après lecture ; l'horodatage 06:10 de l'état est en avance de 17 min.
+- **Ouvert** : D173 (`ABBV`, médiane servie à 100 $), F132 (l'écran ne dit rien des années à deux dirigeants).
+- **Suite** : après déploiement, relire `ticker_governance("PODD")` au MCP ; F132 (front) ; D145 le 14/12, collecte à lancer avant 21:00 UTC ; D146 le soir même.
+
 ## 2026-12-14 05:27 UTC — pilote local (Sonnet) : la file complétée, D171 et D172 (`#1105`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

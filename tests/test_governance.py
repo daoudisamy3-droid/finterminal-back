@@ -610,8 +610,8 @@ def test_fetch_governance_sync_reads_the_peo_person_by_person(monkeypatch):
     [
         ("TTAN", "directors", "Michael Brown", "stock_awards", 199765),  # « Stockawards($)(2) »
         ("PODD", "directors", "Luciana Borio", "stock_awards", 249738),  # « StockAwards(1) »
-        # Le nom collé à la fonction est celui qu'edgartools sert aujourd'hui.
-        ("CRWD", "executives", "George KurtzChief Executive Officer", "stock_awards", 31850681),
+        # D174 : servi « George KurtzChief Executive Officer » avant la coupe.
+        ("CRWD", "executives", "George Kurtz", "stock_awards", 31850681),
     ],
 )
 def test_collated_proxy_headers_are_read_as_published_columns(
@@ -625,9 +625,10 @@ def test_collated_proxy_headers_are_read_as_published_columns(
     )
     grid = frozen["symbols"][symbol]["grids"][table]
     governance.relax_proxy_headers(html_extractor)
+    governance.read_people_names(html_extractor)
     monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
     monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
-    extract = (html_extractor.extract_director_compensation if table == "directors"
+    extract =(html_extractor.extract_director_compensation if table == "directors"
                else html_extractor.extract_summary_compensation)
     row = next(r for r in extract(True) if r.name == name)
     assert getattr(row, column) == expected
@@ -646,6 +647,87 @@ def test_relaxing_proxy_headers_twice_changes_nothing():
 def test_fetch_governance_sync_relaxes_the_headers_before_reading(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "relax_proxy_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+def _frozen_executives(monkeypatch, symbol):
+    """Les dirigeants qu'edgartools tire de la grille RÉELLE gelée (D174)."""
+    from edgar.proxy import html_extractor
+
+    frozen = json.loads(
+        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"][symbol]["grids"]["executives"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_people_names(html_extractor)
+    governance.read_people_names(html_extractor)  # rejouer ne change rien
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    return html_extractor.extract_summary_compensation(True)
+
+
+def test_a_job_title_below_a_name_stays_with_that_person(monkeypatch):
+    rows = _frozen_executives(monkeypatch, "MPWR")
+    assert [r.name for r in rows[::3]] == [
+        "Michael Hsing", "Bernie Blegen", "Deming Xiao", "Maurice Sciammas", "Saria Tseng"]
+    assert {r.name for r in rows[:3]} == {"Michael Hsing"}
+    assert {r.title for r in rows[:3]} == {
+        "Chairman of the Board, President and Chief Executive Officer"}
+    assert [r.year for r in rows[:3]] == [2025, 2024, 2023]
+
+
+def test_a_name_printed_on_a_line_without_amounts_is_kept(monkeypatch):
+    rows = _frozen_executives(monkeypatch, "AMD")  # tous les noms perdus avant D174
+    assert rows[0].name == "Lisa T. Su"
+    assert rows[0].title == "Chair, President and Chief Executive Officer"
+    assert "Jean Hu" in {r.name for r in rows}
+
+
+@pytest.mark.parametrize("symbol, names", [
+    ("CRWD", ["George Kurtz", "Michael Sentonas", "Burt Podbere", "Shawn Henry"]),
+    ("JPM", ["James Dimon", "Mary Callahan Erdoes", "Troy Rohrbaugh", "Douglas Petno",
+             "Jeremy Barnum", "Daniel Pinto"]),
+])
+def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
+    rows = _frozen_executives(monkeypatch, symbol)
+    assert list(dict.fromkeys(r.name for r in rows)) == names
+
+
+@pytest.mark.parametrize("cell, name", [
+    # Formes vues sur le panel B, lu après l'écriture de la première règle.
+    ("TED SARANDOS co-Chief Executive Officer and", "TED SARANDOS"),
+    ("Hugh F. Johnston3Senior", "Hugh F. Johnston"),
+    ("Sowmyanarayan Sampath** Former", "Sowmyanarayan Sampath"),
+    ("Philip P. Boudreau,Executive", "Philip P. Boudreau"),
+    ("Ernesto Torres Cantú(8)Head of International", "Ernesto Torres Cantú"),
+    ("Walter W. Bettinger II Co-Chairman", "Walter W. Bettinger II"),
+    # L'appel de note au MILIEU d'un nom reste : seul un appel final est retiré.
+    ("Samit Hirawat(8), M.D.Former", "Samit Hirawat(8), M.D."),
+    ("Maria Franco-Lopez", "Maria Franco-Lopez"),
+    ("Jane Fraser", "Jane Fraser"),
+    ("Co-President and", ""),
+    ("2025", ""),  # RTX, ACN : l'exercice, dans la colonne du nom
+    ("Restaurant Experience Officer", ""),
+])
+def test_one_name_cell(cell, name):
+    from edgar.proxy import html_extractor
+
+    governance.read_people_names(html_extractor)
+    html_extractor._split_name_title("Ann Smith")  # une personne est en cours
+    assert html_extractor._split_name_title(cell)[0] == name
+
+
+def test_the_title_read_for_one_table_does_not_leak_into_the_next(monkeypatch):
+    _frozen_executives(monkeypatch, "MPWR")
+    rows = _frozen_executives(monkeypatch, "CRWD")
+    assert not any("Chairman of the Board" in r.title for r in rows)
+
+
+def test_fetch_governance_sync_reads_the_names_before_the_table(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_people_names", seen.append)
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
@@ -933,7 +1015,10 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
     monkeypatch.setitem(sys.modules, "edgar", module)
     # D172 : le bloc sync importe aussi le lecteur de tableaux ; des listes vides
     # suffisent, la règle elle-même est jugée sur le vrai module plus haut.
-    extractor = SimpleNamespace(_SCT_COLUMN_PATTERNS=[], _DIR_COMP_COLUMN_PATTERNS=[])
+    extractor = SimpleNamespace(
+        _SCT_COLUMN_PATTERNS=[], _DIR_COMP_COLUMN_PATTERNS=[],
+        _split_name_title=None, extract_summary_compensation=None,  # D174
+    )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
 

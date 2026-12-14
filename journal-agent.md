@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 05:27 UTC — pilote local (Sonnet) : la file complétée, D171 et D172 (`#1105`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1105`, deux lignes `PRÊT`, CI verte (`etat` ; `pytest` sauté, docs seuls), non fusionnée.
+- **Mesuré** : `ticker_governance("PODD")`, « salaire du CEO » 94 703 (sans doute la médiane) et total 0 sur cinq ans ; actions des administrateurs `null` sur `PODD` et `TTAN`.
+- **Vu sans y toucher** : `watchdog_witness` sans passage le 13/12 à 12:00 (fusions à 12:02 et 12:07, cause D8 déjà ouverte, journaux non lus).
+- **Suite** : D171 ; D145 le 14/12, collecte à lancer avant 21:00 UTC (22h Paris) ; D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-14 03:50 UTC — pilote local (Sonnet) : F131 `LIVRÉ` (`#1104`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

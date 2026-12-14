@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 12:05 UTC — pilote local (Sonnet) : D178, les années décalées (`#1115`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1115` (non fusionnée, le pilote s'en charge) ; cache gouvernance `v11`.
+- **Mesuré** : 217 lignes retrouvées sur 27 sociétés (`TMDX` 2025, `CRWD` 2026), aucune changée ni perdue.
+- **Ouvert** : D182 (`KR`, montant voisin recopié), D183 (`JPM`, `IQV`).
+- **Suite** : après déploiement relire `ticker_governance` de `TMDX` et `CRWD` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, jusqu'au 15/12 02:00, poste hors veille** (un réveil ne la tient pas : 2 h au plus en arrière-plan, donc la relancer par tranches) ; D146 le soir ; D179.
+
 ## 2026-12-14 11:38 UTC — pilote local (Sonnet) : D177, les intitulés pris pour des noms (`#1114`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

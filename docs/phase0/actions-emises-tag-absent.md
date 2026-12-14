@@ -60,3 +60,46 @@ W ne juge que s'il vaut entre 0,5 et 2 fois le nombre jugé (milliers).
 - **Les quatre tenus** : S est servie là où le tag manque et où la page de garde
   la confirme, avec sa base nommée, jamais ailleurs.
 - **Un seul échoue** : rien ne change dans `app/`, la question est close.
+
+## 4. Résultats
+
+Lu le **2026-12-14** depuis le pilote local sur `mesures/companyfacts.zip`
+(téléchargée le 2026-11-23, 20 609 membres, 0 illisible), après le commit
+`09ad49aa` du protocole. Mesure dans `actions-emises-tag-absent.json`. La
+population visée compte 6 476 exercices chez 969 émetteurs ; un juge existe et
+reste utilisable sur 454 (5 926 sans juge, 96 écartés).
+
+| critère | mesuré | requis | tenu |
+|---|---|---|---|
+| K0 : assez de cas | 261 émetteurs | 30 | oui |
+| K1 : S est le nombre de clôture | **85,9 %** par émetteur, **88,1 %** des exercices (400 sur 454) | 95 % et 95 % | **non** |
+| K2 : même réponse au critère Piotroski | 99,1 % (1 518 émetteurs, 8 867 couples) | 95 % | oui |
+| K3 : moyenne de l'exercice à 10 % près | 96,1 % pour S, 91,7 % pour T | écart de 2 points au plus | oui |
+
+Avec les 96 cas écartés : 70,3 % par émetteur, 72,7 % des exercices.
+
+**Verdict : refusé. Rien ne change dans `app/`.** `EOG` garde son nombre de
+clôture arrêté à 2012 et son Piotroski sur 7 critères ; ses multiples restent sur
+la moyenne diluée. `BSX` de même.
+
+## 5. Ce que disent les 54 écarts (relu après lecture, aucun seuil retouché)
+
+- Dans **43 sur 54**, le juge vaut exactement les actions **émises** : c'est le
+  défaut de D160, dans un 10-Q le plus souvent. Le protocole ne l'écartait qu'à
+  plus de 5 % de la page de garde, et ces émetteurs ont peu d'actions propres
+  (Koppers, RBC Bearings, American Water Works). Dans 48 cas sur 54 la page de
+  garde est plus proche de S que du juge, mais elle est dans la règle : elle ne
+  peut pas l'innocenter.
+- Les onze autres sont des arrondis (U.S. Bancorp) ou de vrais désaccords
+  (Staples, +1,9 % ; United Bancorp, +4,6 % ; Trans-Lux, +0,8 %).
+
+Le refus vient donc surtout d'un mauvais juge, et n'établit pas que la différence
+est fausse. Il n'établit pas non plus qu'elle est juste. Écarter ces 43 cas
+maintenant ferait passer la barre (400 sur 411) : ce serait choisir le juge après
+avoir lu sa réponse.
+
+**Rouvrir seulement sur des rapports annuels absents de cette archive** (déposés
+après le 2026-11-23, donc au printemps 2027), avec un protocole qui écarte
+d'avance tout juge égal aux actions émises ; ou si `EOG` dépose de nouveau
+`CommonStockSharesOutstanding`. Une quatrième lecture de la même archive ne
+vaudrait rien.

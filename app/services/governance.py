@@ -542,6 +542,31 @@ def build_compensation_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     )
 
 
+_EXTRACTOR_PATTERNS = ("_SCT_COLUMN_PATTERNS", "_DIR_COMP_COLUMN_PATTERNS")
+
+
+def relax_proxy_headers(extractor: Any) -> None:
+    """D172 : l'espace entre deux mots d'un en-tête devient facultative.
+
+    edgartools exige `stock\\s+award`, et le texte d'une cellule à retour à la
+    ligne arrive collé : « StockAwards(1) » (PODD), « Stockawards($)(2) » (TTAN).
+    La colonne publiée sortait à `null`. Mesuré sur 50 circulaires
+    (`docs/phase0/actions-administrateurs.md`) : 169 valeurs retrouvées, aucune
+    changée ni perdue. Les listes sont modifiées sur place, une fois pour toutes ;
+    rejouer ne change rien.
+    """
+    for name in _EXTRACTOR_PATTERNS:
+        patterns = getattr(extractor, name)
+        patterns[:] = [
+            (column, re.compile(
+                p.pattern.replace(r"\s+", r"\s*")
+                .replace("[- ]?", "[- ]").replace("[- ]", "[- ]?"),
+                p.flags,
+            ))
+            for column, p in patterns
+        ]
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

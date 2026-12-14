@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T06:43:00Z",
-      "reveil_precedent": "Gouvernance : les années à deux dirigeants nomment chacun d'eux (F132)",
-      "reveil_prochain": "D172, D173 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-14T07:05:00Z",
+      "reveil_precedent": "Gouvernance : les actions des administrateurs et des dirigeants ne sont plus vides (D172)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D173, D174",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 515 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 543 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -752,11 +752,14 @@
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
-    { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "PRÊT", "pr": "—", "note": "Vide pour Insulet et ServiceTitan, alors que le total les contient." },
+    { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "LIVRÉ", "pr": "#1108", "note": "Les actions publiées sont lues, pour les administrateurs comme pour les dirigeants (CrowdStrike compris)." },
     { "ref": "D173", "type": "dette", "titre": "Gouvernance : le salaire médian d'un employé d'AbbVie affiché à 100 $", "etat": "PRÊT", "pr": "—", "note": "La société publie 169 019 $ ; la valeur affichée n'a aucun contrôle." },
+    { "ref": "D174", "type": "dette", "titre": "Gouvernance : un intitulé de poste affiché à la place du nom d'un dirigeant", "etat": "PRÊT", "pr": "—", "note": "Vu chez Monolithic Power et CrowdStrike." },
+    { "ref": "D175", "type": "dette", "titre": "Gouvernance : des montants publiés restent vides chez quelques sociétés", "etat": "PRÊT", "pr": "—", "note": "Johnson & Johnson, GE, Broadcom, Philip Morris ; aucune détenue ni suivie." },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 07:05 UTC", "etape": "Gouvernance : les actions des administrateurs ne sont pas lues (D172)", "resultat": "Corrigé : 169 montants retrouvés sur 50 sociétés, aucun changé ; les actions des dirigeants de CrowdStrike reviennent aussi.", "suite": "D145 et D146 lundi 14/12 au soir ; D173, D174, D175." },
     { "date": "2026-12-14 06:43 UTC", "etape": "Gouvernance : dire les années où deux dirigeants ont été payés", "resultat": "Livré : chaque dirigeant est nommé avec ses montants, au lieu d'une année vide.", "suite": "D172, D173 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 06:10 UTC", "etape": "Corriger la rémunération du dirigeant (onglet Gouvernance)", "resultat": "Trois sociétés montraient 0 $ à tort et onze cachaient l'un de leurs deux dirigeants ; corrigé sur 44 circulaires lues.", "suite": "F132, D172 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 05:25 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Deux lignes ajoutées sur l'onglet Gouvernance : salaire du patron faux chez Insulet, actions des administrateurs non lues.", "suite": "D171, D172 ; D145 et D146 lundi 14/12 au soir." },

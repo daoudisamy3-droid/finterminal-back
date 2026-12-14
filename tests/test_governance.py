@@ -1658,6 +1658,76 @@ def test_fetch_governance_sync_reads_own_cells(monkeypatch):
     assert seen
 
 
+def test_a_shifted_second_header_line_is_put_back(monkeypatch):
+    """D186 : BRK-B servait en prime les 100 000 $ de salaire, sans total."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_get_dollar_from_row", "_split_header_data", "_SCT_COLUMN_PATTERNS",
+                 "_DIR_COMP_COLUMN_PATTERNS", "_reads_own_cells", "_reads_offset_amounts",
+                 "_reads_rowspan_headers"):
+        value = getattr(html_extractor, name, False)
+        monkeypatch.setattr(html_extractor, name,
+                            list(value) if isinstance(value, list) else value, raising=False)
+    frozen = json.loads(
+        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"]["BRK-B"]["grids"]["executives"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_own_cells(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_rowspan_headers(html_extractor)
+    governance.read_rowspan_headers(html_extractor)  # rejouer ne change rien
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    rows = html_extractor.extract_summary_compensation(True)
+    abel = next(r for r in rows if r.total == 22017500)
+    assert (abel.salary, abel.bonus, abel.other_compensation) == (22000000, None, 17500)
+    assert all(r.salary and r.total for r in rows)
+
+
+def test_a_glued_total_header_gives_back_the_directors_table(monkeypatch):
+    """D186 : « TotalCompensation » collé, CRWD ne servait aucun administrateur."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_split_header_data", "_SCT_COLUMN_PATTERNS",
+                 "_DIR_COMP_COLUMN_PATTERNS", "_reads_rowspan_headers"):
+        value = getattr(html_extractor, name, False)
+        monkeypatch.setattr(html_extractor, name,
+                            list(value) if isinstance(value, list) else value, raising=False)
+    frozen = json.loads(
+        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"]["CRWD"]["grids"]["directors"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_rowspan_headers(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    rows = html_extractor.extract_director_compensation(True)
+    assert len(rows) == 8
+    for row in rows:
+        parts = sum(getattr(row, c) or 0 for c in governance._DIRECTOR_COLUMNS[:-1])
+        assert abs(parts - row.total) <= 2
+
+
+def test_a_header_that_does_not_tie_is_left_alone():
+    """D186 : sans total qui tombe juste, rien n'est déplacé."""
+    headers = ["Name", "", "Year", "", "Annual Compensation", "", "Total"]
+    second = ["", "Salary", "", "Bonus", "", "", ""]
+    placed = governance._realigned_headers(
+        headers, second,
+        lambda c: {"Name": "name", "Year": "year", "Salary": "salary",
+                   "Bonus": "bonus", "Total": "total"}.get(c))
+    assert placed is None  # « Bonus » tomberait sur « Total »
+
+
+def test_fetch_governance_sync_reads_rowspan_headers(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_rowspan_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_an_empty_salary_does_not_read_the_year(monkeypatch):
     """D182 : BRK-B servait `salary: 2025`, l'année lue dans la colonne voisine."""
     from edgar.proxy import html_extractor

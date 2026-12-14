@@ -1,0 +1,157 @@
+{
+ "C0_control": {
+  "without_R": [
+   [
+    "Warren E. Buffett",
+    2025,
+    null,
+    100000,
+    null
+   ],
+   [
+    "Warren E. Buffett",
+    2024,
+    null,
+    100000,
+    null
+   ],
+   [
+    "Warren E. Buffett",
+    2023,
+    null,
+    100000,
+    null
+   ],
+   [
+    "Gregory E. Abel",
+    2025,
+    null,
+    22000000,
+    null
+   ],
+   [
+    "Gregory E. Abel",
+    2024,
+    null,
+    21000000,
+    null
+   ],
+   [
+    "Gregory E. Abel",
+    2023,
+    null,
+    20000000,
+    null
+   ]
+  ],
+  "with_R": [
+   [
+    "Warren E. Buffett",
+    2025,
+    100000,
+    null,
+    389488
+   ],
+   [
+    "Warren E. Buffett",
+    2024,
+    100000,
+    null,
+    405111
+   ],
+   [
+    "Warren E. Buffett",
+    2023,
+    100000,
+    null,
+    413595
+   ],
+   [
+    "Gregory E. Abel",
+    2025,
+    22000000,
+    null,
+    22017500
+   ],
+   [
+    "Gregory E. Abel",
+    2024,
+    21000000,
+    null,
+    21017250
+   ],
+   [
+    "Gregory E. Abel",
+    2023,
+    20000000,
+    null,
+    20016500
+   ]
+  ]
+ },
+ "seen": {
+  "grids": 929,
+  "rows": 7930,
+  "rows_tying_before": 7136,
+  "rows_tying_after": 7289,
+  "rows_changed": 146,
+  "companies_changed": [
+   "BOX",
+   "BRK-B",
+   "CFG",
+   "CGNX",
+   "COO",
+   "HON",
+   "HPQ",
+   "KHC",
+   "KTOS",
+   "MKL",
+   "OVV",
+   "TPG",
+   "WSO"
+  ],
+  "C1bis_broken": [],
+  "C2ter_broken": [],
+  "tables_added": [
+   [
+    "CRWD",
+    "directors",
+    8
+   ]
+  ],
+  "C3_broken": []
+ },
+ "new": {
+  "grids": 180,
+  "rows": 1433,
+  "rows_tying_before": 1351,
+  "rows_tying_after": 1366,
+  "rows_changed": 14,
+  "companies_changed": [
+   "MMSI",
+   "VICR"
+  ],
+  "C1bis_broken": [],
+  "C2ter_broken": [],
+  "tables_added": [
+   [
+    "VICR",
+    "directors",
+    1
+   ]
+  ],
+  "C3_broken": []
+ },
+ "third": {
+  "grids": 232,
+  "rows": 1746,
+  "rows_tying_before": 1505,
+  "rows_tying_after": 1505,
+  "rows_changed": 0,
+  "companies_changed": [],
+  "C1bis_broken": [],
+  "C2ter_broken": [],
+  "tables_added": [],
+  "C3_broken": []
+ }
+}

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T16:45:00Z",
-      "reveil_precedent": "Gouvernance : des noms de dirigeants traînaient un bout de leur poste (D185)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D186",
+      "mis_a_jour": "2026-12-14T17:15:00Z",
+      "reveil_precedent": "Gouvernance : le salaire de Berkshire et les administrateurs de CrowdStrike (D186)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D187",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 516 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 544 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -766,7 +766,7 @@
     { "ref": "D183", "type": "dette", "titre": "Gouvernance : chez JPMorgan et IQVIA, des exercices manquent encore", "etat": "LIVRÉ", "pr": "#1120", "note": "JPMorgan : 2023, 2024 et la paie 2025 du patron reviennent ; IQVIA et Otis s'affichent." },
     { "ref": "D184", "type": "dette", "titre": "Gouvernance : une colonne « Stock Options » n'est pas reconnue", "etat": "LIVRÉ", "pr": "#1121", "note": "Les options des administrateurs et des dirigeants s'affichent chez six sociétés, aucune détenue ni suivie." },
     { "ref": "D185", "type": "dette", "titre": "Gouvernance : quatre noms gardent un bout d'intitulé", "etat": "LIVRÉ", "pr": "#1122", "note": "Des noms ne traînent plus un bout de poste chez quatre sociétés, aucune détenue ni suivie." },
-    { "ref": "D186", "type": "dette", "titre": "Gouvernance : chez Berkshire, le salaire des dirigeants est rangé dans la prime", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
+    { "ref": "D186", "type": "dette", "titre": "Gouvernance : chez Berkshire, le salaire des dirigeants est rangé dans la prime", "etat": "LIVRÉ", "pr": "#1123", "note": "Salaire remis à sa place. La même correction rend les administrateurs de CrowdStrike, jusqu'ici vides." },
     { "ref": "D187", "type": "dette", "titre": "Gouvernance : des intitulés restent collés aux noms", "etat": "PRÊT", "pr": "—", "note": "Aucune société détenue ni suivie." },
     { "ref": "D188", "type": "dette", "titre": "Gouvernance : chez United Therapeutics, la paie des dirigeants est vide", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },

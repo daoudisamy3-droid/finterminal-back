@@ -733,6 +733,60 @@ def test_fetch_governance_sync_reads_the_names_before_the_table(monkeypatch):
     assert seen
 
 
+@pytest.mark.parametrize("symbol, table, name, year, column, expected", [
+    # D175 : montant à plusieurs cellules de son en-tête, derrière un « $ ».
+    ("GE", "directors", "Margaret Billson", None, "stock_awards", 201925),
+    ("JNJ", "directors", "M. C. Beckerle", None, "fees_earned", 150000),
+    # Ligne entière perdue : aucun des trois montants n'était sous son en-tête.
+    ("AVGO", "directors", "Diane M. Bryant", None, "stock_awards", 262568),
+    # Prime à une cellule à GAUCHE de son en-tête.
+    ("AVGO", "executives", "Kirsten M. Spears", 2024, "non_equity_incentive", 612499),
+    # Appel de note en lettre : « 44,541(d) ».
+    ("PM", "directors", "André Calantzopoulos", None, "other_compensation", 44541),
+])
+def test_an_amount_shifted_from_its_header_is_read(
+    monkeypatch, symbol, table, name, year, column, expected
+):
+    from edgar.proxy import html_extractor
+
+    frozen = json.loads(
+        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"][symbol]["grids"][table]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_offset_amounts(html_extractor)  # rejouer ne change rien
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    extract = (html_extractor.extract_director_compensation if table == "directors"
+               else html_extractor.extract_summary_compensation)
+    row = next(r for r in extract(True)
+               if r.name.startswith(name) and getattr(r, "year", None) == year)
+    assert getattr(row, column) == expected
+
+
+@pytest.mark.parametrize("row", [
+    # La somme ne tombe pas sur le total publié : rien n'est rempli.
+    ["Ann", "", "", "100", "", "", "200", "", "", "999"],
+    # Deux montants dans le bloc d'une même colonne : ambigu, rien n'est rempli.
+    ["Ann", "", "", "100", "", "200", "", "", "", "300"],
+])
+def test_a_shifted_amount_that_cannot_be_checked_stays_empty(row):
+    from edgar.proxy import html_extractor
+
+    governance.read_offset_amounts(html_extractor)
+    col_map = {"name": 0, "fees_earned": 1, "stock_awards": 7, "total": 9}
+    assert html_extractor._get_dollar_from_row(row, col_map, "fees_earned") is None
+
+
+def test_fetch_governance_sync_reads_shifted_amounts(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_offset_amounts", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_pvp_years_sorts_out_of_order_input():
     years = governance.build_pvp_years(list(reversed(AAPL_PVP_ROWS)), AAPL_EXEC_COMP_ROWS)
     assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]
@@ -1018,6 +1072,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
     extractor = SimpleNamespace(
         _SCT_COLUMN_PATTERNS=[], _DIR_COMP_COLUMN_PATTERNS=[],
         _split_name_title=None, extract_summary_compensation=None,  # D174
+        _get_dollar_from_row=None,  # D175
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)

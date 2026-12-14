@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T09:40:00Z",
-      "reveil_precedent": "Gouvernance : les noms des dirigeants à la place des intitulés (D174)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D175",
+      "mis_a_jour": "2026-12-14T10:03:00Z",
+      "reveil_precedent": "Gouvernance : les montants décalés sont lus (D175)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D178",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 516 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 544 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -755,13 +755,16 @@
     { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "LIVRÉ", "pr": "#1108", "note": "Les actions publiées sont lues, pour les administrateurs comme pour les dirigeants (CrowdStrike compris)." },
     { "ref": "D173", "type": "dette", "titre": "Gouvernance : le salaire médian d'un employé d'AbbVie affiché à 100 $", "etat": "LIVRÉ", "pr": "#1109", "note": "AbbVie (100 $) et RS (9 977 089 $ au lieu de 74 489) : le faux salaire médian n'est plus affiché." },
     { "ref": "D174", "type": "dette", "titre": "Gouvernance : un intitulé de poste affiché à la place du nom d'un dirigeant", "etat": "LIVRÉ", "pr": "#1111", "note": "Les noms des dirigeants sont lus ; les intitulés de poste ne les remplacent plus." },
-    { "ref": "D175", "type": "dette", "titre": "Gouvernance : des montants publiés restent vides chez quelques sociétés", "etat": "PRÊT", "pr": "—", "note": "Johnson & Johnson, GE, Broadcom, Philip Morris ; aucune détenue ni suivie." },
+    { "ref": "D175", "type": "dette", "titre": "Gouvernance : des montants publiés restent vides chez quelques sociétés", "etat": "LIVRÉ", "pr": "#1112", "note": "Les administrateurs de Reliance (suivi) et TransMedics (détenu) sont servis." },
     { "ref": "D176", "type": "dette", "titre": "Gouvernance : le rapport entre la paie du dirigeant et celle d'un salarié est mal lu", "etat": "PRÊT", "note": "Citigroup : 17 affiché au lieu de 1 309 ; Broadcom et Reddit aussi.", "pr": "—" },
     { "ref": "D177", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms", "etat": "PRÊT", "pr": "—", "note": "Cinq sociétés ; aucune détenue ni suivie." },
+    { "ref": "D178", "type": "dette", "titre": "Gouvernance : la paie 2025 des dirigeants de TransMedics manque", "etat": "PRÊT", "pr": "—", "note": "Titre détenu : la ligne entière de 2025 est écartée." },
+    { "ref": "D179", "type": "dette", "titre": "Gouvernance : une colonne d'actions au titre inhabituel n'est pas lue", "etat": "PRÊT", "pr": "—", "note": "Caterpillar ; ni détenu ni suivi." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 10:03 UTC", "etape": "Gouvernance : des montants publiés restaient vides (D175)", "resultat": "Corrigé : 125 lignes d'administrateurs retrouvées, aucun montant changé.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D176, D177." },
     { "date": "2026-12-14 09:40 UTC", "etape": "Gouvernance : un intitulé de poste affiché à la place du nom (D174)", "resultat": "Corrigé : les noms des dirigeants sont lus, aucun montant changé.", "suite": "D145 et D146 lundi 14/12 au soir ; D175, D176, D177." },
     { "date": "2026-12-14 09:00 UTC", "etape": "Gouvernance : dire pourquoi le salaire médian est retiré", "resultat": "Livré : une phrase explique le tiret, au lieu d'une case vide sans raison.", "suite": "D145 et D146 lundi 14/12 au soir ; D174." },
     { "date": "2026-12-14 07:29 UTC", "etape": "Gouvernance : le salaire médian d'un employé affiché à 100 $ (D173)", "resultat": "Corrigé : AbbVie et RS n'affichent plus un faux chiffre ; deux lignes ajoutées.", "suite": "D145 et D146 lundi 14/12 au soir ; F133, D174." },

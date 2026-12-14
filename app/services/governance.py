@@ -678,6 +678,67 @@ def read_people_names(extractor: Any) -> None:
     extractor._reads_people_names = True
 
 
+_CELL_NOTES = re.compile(r"(?:\s*\(\w{1,2}\)|\*)+$")
+_AMOUNT = re.compile(r"\(?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?|[‒-―−-]+")
+_BARE_YEAR = re.compile(r"20\d\d")
+
+
+def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict | None:
+    """La ligne lue par blocs, ou `None` si elle ne se contrôle pas.
+
+    Le bloc d'une colonne va d'une cellule à gauche de son en-tête à une cellule
+    à gauche de l'en-tête suivant ; sa valeur est son seul montant.
+    """
+    columns = sorted(col_map.items(), key=lambda item: item[1])
+    ends = [index - 1 for _, index in columns[1:]] + [len(row)]
+    read: dict[str, int | None] = {}
+    for (column, start), end in zip(columns, ends):
+        if column in ("name", "year"):
+            continue
+        cells = (_CELL_NOTES.sub("", c.replace("$", "").strip()).strip()
+                 for c in row[max(start - 1, 0):end])
+        found = [c for c in cells if _AMOUNT.fullmatch(c) and not _BARE_YEAR.fullmatch(c)]
+        if len(found) > 1:
+            return None
+        read[column] = parse(found[0]) if found else None
+    total = read.get("total")
+    parts = sum(v or 0 for column, v in read.items() if column != "total")
+    # La somme CONTRÔLE, elle ne remplit rien.
+    return read if total is not None and abs(parts - total) <= 2 else None
+
+
+def read_offset_amounts(extractor: Any) -> None:
+    """D175 : un montant décalé de son en-tête n'est plus servi vide.
+
+    edgartools lit la cellule sous l'en-tête, ou la suivante. GE et JNJ placent
+    le montant trois ou quatre cellules plus loin, AVGO parfois une à gauche, PM
+    lui colle un appel de note en lettre. La lecture par blocs n'est retenue que
+    si la somme des composantes égale le total publié et si tout ce
+    qu'edgartools lisait déjà sort identique : elle ne remplit que des `null`
+    (`docs/phase0/montants-decales.md`).
+    """
+    if getattr(extractor, "_reads_offset_amounts", False):
+        return
+    original = extractor._get_dollar_from_row
+
+    def get_dollar_from_row(row: list[str], col_map: dict[str, int], col_name: str) -> int | None:
+        value = original(row, col_map, col_name)
+        if value is not None:
+            return value
+        read = _offset_reading(row, col_map, extractor._parse_comp_dollar)
+        if read is None or any(
+            (known := original(row, col_map, column)) is not None and known != read[column]
+            for column in read
+        ):
+            return None
+        return read.get(col_name)
+
+    extractor._get_dollar_from_row = get_dollar_from_row
+    # GE intitule la colonne « CASH FEES », sans « earned » ni « paid ».
+    extractor._DIR_COMP_COLUMN_PATTERNS.append(("fees_earned", re.compile(r"cash\s*fees", re.I)))
+    extractor._reads_offset_amounts = True
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

@@ -1,0 +1,341 @@
+{
+ "vu": {
+  "tables": 963,
+  "rows": 12111,
+  "amounts_changed": 13,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 4941,
+  "names_after": 4937,
+  "changed": {
+   "vu cases-voisines-brut FWONA": [
+    [
+     2025,
+     "Brian J. Wendling Principal Financial Officer and",
+     "Brian J. Wendling"
+    ],
+    [
+     2024,
+     "Brian J. Wendling Principal Financial Officer and",
+     "Brian J. Wendling"
+    ],
+    [
+     2023,
+     "Brian J. Wendling Principal Financial Officer and",
+     "Brian J. Wendling"
+    ]
+   ],
+   "vu exercices-manquants-brut CYTK": [
+    [
+     2025,
+     "Robert I. Blum, Principal",
+     "Robert I. Blum"
+    ],
+    [
+     2024,
+     "Robert I. Blum, Principal",
+     "Robert I. Blum"
+    ],
+    [
+     2023,
+     "Robert I. Blum, Principal",
+     "Robert I. Blum"
+    ]
+   ],
+   "vu intitules-suite-brut APPN": [
+    [
+     2025,
+     "Robert Kramer(5)General Manager",
+     "Robert Kramer"
+    ],
+    [
+     2024,
+     "Robert Kramer(5)General Manager",
+     "Robert Kramer"
+    ],
+    [
+     2023,
+     "Robert Kramer(5)General Manager",
+     "Robert Kramer"
+    ]
+   ],
+   "vu intitules-suite-brut CATY": [
+    [
+     2025,
+     "Heng W. Chen 5/",
+     "Heng W. Chen"
+    ],
+    [
+     2024,
+     "Heng W. Chen 5/",
+     "Heng W. Chen"
+    ],
+    [
+     2023,
+     "Heng W. Chen 5/",
+     "Heng W. Chen"
+    ]
+   ],
+   "vu intitules-suite-brut ARQT": [
+    [
+     2024,
+     "M.D., Ph.D.",
+     "Patrick E. Burnett"
+    ],
+    [
+     2023,
+     "M.D., Ph.D.",
+     "Patrick E. Burnett"
+    ]
+   ],
+   "vu intitules-suite-brut IRT": [
+    [
+     2025,
+     "Michele Weisbaum (",
+     "Michele Weisbaum"
+    ],
+    [
+     2024,
+     "Michele Weisbaum (",
+     "Michele Weisbaum"
+    ],
+    [
+     2023,
+     "Michele Weisbaum (",
+     "Michele Weisbaum"
+    ]
+   ],
+   "vu intitules-suite-brut MMS": [
+    [
+     2025,
+     "Ilene R. BaylinsonGM U.S. Services",
+     "Ilene R. Baylinson"
+    ],
+    [
+     2024,
+     "Ilene R. BaylinsonGM U.S. Services",
+     "Ilene R. Baylinson"
+    ],
+    [
+     2023,
+     "Ilene R. BaylinsonGM U.S. Services",
+     "Ilene R. Baylinson"
+    ]
+   ],
+   "vu intitules-suite-brut RNST": [
+    [
+     2025,
+     "C. Mitchell Waycaster(1) Principal",
+     "C. Mitchell Waycaster"
+    ],
+    [
+     2024,
+     "Kevin D. Chapman(1) Principal",
+     "C. Mitchell Waycaster"
+    ],
+    [
+     2023,
+     "Kevin D. Chapman(1) Principal",
+     "C. Mitchell Waycaster"
+    ],
+    [
+     2025,
+     "M. Ray (Hoppy) Cole, Jr.",
+     "Kevin D. Chapman"
+    ],
+    [
+     2024,
+     "Mark W. Jeanfreau",
+     "Kevin D. Chapman"
+    ],
+    [
+     2023,
+     "Curtis J. Perry",
+     "Kevin D. Chapman"
+    ]
+   ],
+   "vu intitules-suite-brut PARR": [
+    [
+     2023,
+     "–President and",
+     "William Monteleone"
+    ],
+    [
+     2024,
+     "– Executive Vice",
+     "Richard Creamer"
+    ],
+    [
+     2024,
+     "– Senior Vice",
+     "Shawn Flores"
+    ],
+    [
+     2023,
+     "– Senior Vice",
+     "Shawn Flores"
+    ],
+    [
+     2024,
+     "– Senior Vice",
+     "Jeffrey R. Hollis"
+    ],
+    [
+     2023,
+     "– Senior Vice",
+     "Jeffrey R. Hollis"
+    ],
+    [
+     2024,
+     "– Senior Vice",
+     "Terrill Pitkin"
+    ]
+   ],
+   "vu intitules-suite-brut CWK": [
+    [
+     2025,
+     "ANDREW MCDONALD,Global",
+     "ANDREW MCDONALD"
+    ],
+    [
+     2024,
+     "ANDREW MCDONALD,Global",
+     "ANDREW MCDONALD"
+    ],
+    [
+     2023,
+     "ANDREW MCDONALD,Global",
+     "ANDREW MCDONALD"
+    ]
+   ],
+   "vu intitules-suite-brut WSBC": [
+    [
+     2024,
+     "Sr.",
+     "Daniel K. Weiss, Jr."
+    ],
+    [
+     2023,
+     "Sr.",
+     "Daniel K. Weiss, Jr."
+    ],
+    [
+     2024,
+     "Sr.",
+     "Jayson M. Zatta"
+    ],
+    [
+     2023,
+     "Sr.",
+     "Jayson M. Zatta"
+    ],
+    [
+     2024,
+     "Sr.",
+     "Michael L. Perkins"
+    ],
+    [
+     2023,
+     "Sr.",
+     "Michael L. Perkins"
+    ],
+    [
+     2024,
+     "Sr.",
+     "Jan M. Pattishall-Krupinski"
+    ],
+    [
+     2023,
+     "Sr.",
+     "Jan M. Pattishall-Krupinski"
+    ]
+   ],
+   "vu salaire-decale-3-brut BETA": [
+    [
+     2025,
+     "Kyle Clark Director",
+     "Kyle Clark"
+    ],
+    [
+     2024,
+     "Kyle Clark Director",
+     "Kyle Clark"
+    ]
+   ],
+   "vu tableau-lointain-brut HAL": [
+    [
+     2025,
+     "J. Shannon Slocum Director",
+     "J. Shannon Slocum"
+    ],
+    [
+     2024,
+     "J. Shannon Slocum Director",
+     "J. Shannon Slocum"
+    ]
+   ],
+   "vu tableau-lointain-brut QLYS": [
+    [
+     2025,
+     "Sumedh S. Thakar Director",
+     "Sumedh S. Thakar"
+    ],
+    [
+     2024,
+     "Sumedh S. Thakar Director",
+     "Sumedh S. Thakar"
+    ],
+    [
+     2023,
+     "Sumedh S. Thakar Director",
+     "Sumedh S. Thakar"
+    ]
+   ]
+  }
+ },
+ "H": {
+  "tables": 199,
+  "rows": 2279,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 962,
+  "names_after": 962,
+  "changed": {
+   "H intitules-reste-brut TRMK": [
+    [
+     2025,
+     "Thomas C. Owens Treasurer and Principal Financial Officer, Trustmark Corporation",
+     "Thomas C. Owens Treasurer and"
+    ],
+    [
+     2024,
+     "Thomas C. Owens Treasurer and Principal Financial Officer, Trustmark Corporation",
+     "Thomas C. Owens Treasurer and"
+    ],
+    [
+     2023,
+     "Thomas C. Owens Treasurer and Principal Financial Officer, Trustmark Corporation",
+     "Thomas C. Owens Treasurer and"
+    ]
+   ],
+   "H intitules-reste-brut DBD": [
+    [
+     2025,
+     "OCTAVIO MARQUEZ Director",
+     "OCTAVIO MARQUEZ"
+    ],
+    [
+     2024,
+     "OCTAVIO MARQUEZ Director",
+     "OCTAVIO MARQUEZ"
+    ],
+    [
+     2023,
+     "OCTAVIO MARQUEZ Director",
+     "OCTAVIO MARQUEZ"
+    ]
+   ]
+  }
+ }
+}

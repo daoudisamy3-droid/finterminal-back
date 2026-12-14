@@ -1211,7 +1211,10 @@ class EDGARService:
     #
     # v22 (D189) : les exercices antérieurs sans case de nom sont lus, et un
     # salaire n'est plus lu comme une année. Un payload v21 d'AM sert 2000.
-    _GOVERNANCE_CACHE_VERSION = "v22"
+    #
+    # v23 (D190) : des intitulés ne sont plus servis comme des personnes (WSBC,
+    # PARR, RNST…). Un payload v22 de WSBC sert « Sr. ».
+    _GOVERNANCE_CACHE_VERSION = "v23"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

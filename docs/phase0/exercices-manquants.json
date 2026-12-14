@@ -1,0 +1,541 @@
+{
+ "C0_control": {
+  "JPM": {
+   "before": [
+    [
+     "James Dimon",
+     2025,
+     null
+    ],
+    [
+     "Mary Callahan Erdoes",
+     2025,
+     29528934
+    ],
+    [
+     "Troy Rohrbaugh",
+     2025,
+     null
+    ],
+    [
+     "Douglas Petno",
+     2025,
+     null
+    ],
+    [
+     "Jeremy Barnum",
+     2025,
+     18212926
+    ],
+    [
+     "Daniel Pinto",
+     2025,
+     null
+    ]
+   ],
+   "after": [
+    [
+     "James Dimon",
+     2025,
+     40632724
+    ],
+    [
+     "James Dimon",
+     2024,
+     37683462
+    ],
+    [
+     "James Dimon",
+     2023,
+     35960259
+    ],
+    [
+     "Mary Callahan Erdoes",
+     2025,
+     29528934
+    ],
+    [
+     "Mary Callahan Erdoes",
+     2024,
+     27806960
+    ],
+    [
+     "Mary Callahan Erdoes",
+     2023,
+     26134183
+    ],
+    [
+     "Troy Rohrbaugh",
+     2025,
+     25415894
+    ],
+    [
+     "Troy Rohrbaugh",
+     2024,
+     23559903
+    ],
+    [
+     "Douglas Petno",
+     2025,
+     23073422
+    ],
+    [
+     "Jeremy Barnum",
+     2025,
+     18212926
+    ],
+    [
+     "Jeremy Barnum",
+     2024,
+     16095582
+    ],
+    [
+     "Jeremy Barnum",
+     2023,
+     13221257
+    ],
+    [
+     "Daniel Pinto",
+     2025,
+     31616871
+    ],
+    [
+     "Daniel Pinto",
+     2024,
+     30072089
+    ],
+    [
+     "Daniel Pinto",
+     2023,
+     28597037
+    ]
+   ]
+  },
+  "IQV": {
+   "before": [],
+   "after": [
+    [
+     "Ari Bousbib",
+     2025,
+     28128245
+    ],
+    [
+     "Ari Bousbib",
+     2024,
+     26732998
+    ],
+    [
+     "Ari Bousbib",
+     2023,
+     29151752
+    ],
+    [
+     "Ronald E. Bruehlman",
+     2025,
+     11444200
+    ],
+    [
+     "Ronald E. Bruehlman",
+     2024,
+     8370435
+    ],
+    [
+     "Ronald E. Bruehlman",
+     2023,
+     8564048
+    ],
+    [
+     "W. Richard Staub",
+     2025,
+     8828979
+    ],
+    [
+     "W. Richard Staub",
+     2024,
+     10744113
+    ],
+    [
+     "W. Richard Staub",
+     2023,
+     1927926
+    ],
+    [
+     "Alistair R. Grenfell",
+     2025,
+     9704506
+    ],
+    [
+     "Eric M. Sherbet",
+     2025,
+     5500798
+    ],
+    [
+     "Eric M. Sherbet",
+     2024,
+     4173822
+    ],
+    [
+     "Eric M. Sherbet",
+     2023,
+     3973148
+    ]
+   ]
+  }
+ },
+ "seen": {
+  "grids": 611,
+  "rows_before": 5356,
+  "rows_after": 5400,
+  "rows_lost_or_changed": [],
+  "rows_filled": [
+   [
+    "JPM",
+    "executives",
+    "James Dimon",
+    2025,
+    40632724
+   ],
+   [
+    "JPM",
+    "executives",
+    "Troy Rohrbaugh",
+    2025,
+    25415894
+   ],
+   [
+    "JPM",
+    "executives",
+    "Douglas Petno",
+    2025,
+    23073422
+   ],
+   [
+    "JPM",
+    "executives",
+    "Daniel Pinto",
+    2025,
+    31616871
+   ]
+  ],
+  "rows_gained": [
+   [
+    "JPM",
+    "executives",
+    "James Dimon",
+    2024,
+    37683462
+   ],
+   [
+    "JPM",
+    "executives",
+    "James Dimon",
+    2023,
+    35960259
+   ],
+   [
+    "JPM",
+    "executives",
+    "Mary Callahan Erdoes",
+    2024,
+    27806960
+   ],
+   [
+    "JPM",
+    "executives",
+    "Mary Callahan Erdoes",
+    2023,
+    26134183
+   ],
+   [
+    "JPM",
+    "executives",
+    "Troy Rohrbaugh",
+    2024,
+    23559903
+   ],
+   [
+    "JPM",
+    "executives",
+    "Jeremy Barnum",
+    2024,
+    16095582
+   ],
+   [
+    "JPM",
+    "executives",
+    "Jeremy Barnum",
+    2023,
+    13221257
+   ],
+   [
+    "JPM",
+    "executives",
+    "Daniel Pinto",
+    2024,
+    30072089
+   ],
+   [
+    "JPM",
+    "executives",
+    "Daniel Pinto",
+    2023,
+    28597037
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ari Bousbib",
+    2025,
+    28128245
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ari Bousbib",
+    2024,
+    26732998
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ari Bousbib",
+    2023,
+    29151752
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ronald E. Bruehlman",
+    2025,
+    11444200
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ronald E. Bruehlman",
+    2024,
+    8370435
+   ],
+   [
+    "IQV",
+    "executives",
+    "Ronald E. Bruehlman",
+    2023,
+    8564048
+   ],
+   [
+    "IQV",
+    "executives",
+    "W. Richard Staub",
+    2025,
+    8828979
+   ],
+   [
+    "IQV",
+    "executives",
+    "W. Richard Staub",
+    2024,
+    10744113
+   ],
+   [
+    "IQV",
+    "executives",
+    "W. Richard Staub",
+    2023,
+    1927926
+   ],
+   [
+    "IQV",
+    "executives",
+    "Alistair R. Grenfell",
+    2025,
+    9704506
+   ],
+   [
+    "IQV",
+    "executives",
+    "Eric M. Sherbet",
+    2025,
+    5500798
+   ],
+   [
+    "IQV",
+    "executives",
+    "Eric M. Sherbet",
+    2024,
+    4173822
+   ],
+   [
+    "IQV",
+    "executives",
+    "Eric M. Sherbet",
+    2023,
+    3973148
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Judy Marks",
+    2025,
+    16977877
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Judy Marks",
+    2024,
+    42102257
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Judy Marks",
+    2023,
+    15924194
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Cristina Méndez",
+    2025,
+    6134771
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Cristina Méndez",
+    2024,
+    4479915
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Perry Zheng",
+    2025,
+    4173184
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Perry Zheng",
+    2024,
+    7810302
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Perry Zheng",
+    2023,
+    5175214
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Enrique Miñarro Viseras",
+    2025,
+    4323046
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Enrique Miñarro Viseras",
+    2024,
+    4430254
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Enrique Miñarro Viseras",
+    2023,
+    5701276
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Sally Loh",
+    2025,
+    3962670
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Tracy Embree",
+    2025,
+    4755329
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Tracy Embree",
+    2024,
+    4194039
+   ],
+   [
+    "OTIS",
+    "executives",
+    "Tracy Embree",
+    2023,
+    6685090
+   ],
+   [
+    "RMD",
+    "executives",
+    "Michael Farrell",
+    2024,
+    14120829
+   ],
+   [
+    "RMD",
+    "executives",
+    "Justin Leong",
+    2024,
+    3597240
+   ],
+   [
+    "RMD",
+    "executives",
+    "Michael Rider",
+    2024,
+    2154393
+   ],
+   [
+    "RMD",
+    "executives",
+    "Brett Sandercock",
+    2024,
+    3233565
+   ],
+   [
+    "Q",
+    "executives",
+    "Jon Kemp",
+    2024,
+    3250960
+   ],
+   [
+    "Q",
+    "executives",
+    "Chuck Xu",
+    2024,
+    1110125
+   ],
+   [
+    "Q",
+    "executives",
+    "Kathleen Fortebuono",
+    2024,
+    1008409
+   ]
+  ],
+  "gained_or_filled_not_tying": []
+ },
+ "new": {
+  "grids": 147,
+  "rows_before": 1144,
+  "rows_after": 1144,
+  "rows_lost_or_changed": [],
+  "rows_filled": [],
+  "rows_gained": [],
+  "gained_or_filled_not_tying": []
+ }
+}

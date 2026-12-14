@@ -1190,7 +1190,10 @@ class EDGARService:
     #
     # v15 (D182) : une case vide ne recopie plus sa voisine. Un payload v14 de KR
     # sert en prime le montant des actions.
-    _GOVERNANCE_CACHE_VERSION = "v15"
+    #
+    # v16 (D183) : les exercices antérieurs de JPM et le tableau d'IQV sont lus.
+    # Un payload v15 de JPM sert le directeur général sans aucun montant.
+    _GOVERNANCE_CACHE_VERSION = "v16"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

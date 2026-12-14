@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T14:55:00Z",
-      "reveil_precedent": "Gouvernance : une case vide recopiait le montant d'à côté (D182)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D183",
+      "mis_a_jour": "2026-12-14T16:00:00Z",
+      "reveil_precedent": "Gouvernance : des exercices manquaient chez JPMorgan et IQVIA (D183)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D184",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 516 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 544 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -763,7 +763,7 @@
     { "ref": "D180", "type": "dette", "titre": "Gouvernance : quelques rapports de paie restent mal lus", "etat": "LIVRÉ", "pr": "#1117", "note": "Le ratio de paie coupé en chemin est relu entier." },
     { "ref": "D181", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms (suite)", "etat": "LIVRÉ", "pr": "#1118", "note": "Les noms des dirigeants sont débarrassés des bouts d'intitulé ; aucun montant changé." },
     { "ref": "D182", "type": "dette", "titre": "Gouvernance : chez Kroger, une case vide recopie le montant d'à côté", "etat": "LIVRÉ", "pr": "#1119", "note": "Les montants recopiés de la case d'à côté sont retirés ; chez Berkshire le salaire affiché était l'année." },
-    { "ref": "D183", "type": "dette", "titre": "Gouvernance : chez JPMorgan et IQVIA, des exercices manquent encore", "etat": "PRÊT", "pr": "—", "note": "Titres ni détenus ni suivis." },
+    { "ref": "D183", "type": "dette", "titre": "Gouvernance : chez JPMorgan et IQVIA, des exercices manquent encore", "etat": "LIVRÉ", "pr": "#1120", "note": "JPMorgan : 2023, 2024 et la paie 2025 du patron reviennent ; IQVIA et Otis s'affichent." },
     { "ref": "D184", "type": "dette", "titre": "Gouvernance : une colonne « Stock Options » n'est pas reconnue", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
     { "ref": "D185", "type": "dette", "titre": "Gouvernance : quatre noms gardent un bout d'intitulé", "etat": "PRÊT", "pr": "—", "note": "Trois sociétés ; aucune détenue ni suivie." },
     { "ref": "D186", "type": "dette", "titre": "Gouvernance : chez Berkshire, le salaire des dirigeants est rangé dans la prime", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
@@ -771,6 +771,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 16:00 UTC", "etape": "Gouvernance : des exercices manquaient chez JPMorgan et IQVIA (D183)", "resultat": "Corrigé : JPMorgan retrouve 2023, 2024 et la paie 2025 de son patron ; IQVIA et Otis s'affichent.", "suite": "D145 et D146 lundi 14/12 au soir ; D184, D185, D186." },
     { "date": "2026-12-14 14:55 UTC", "etape": "Gouvernance : une case vide recopiait le montant d'à côté (D182)", "resultat": "Corrigé chez Kroger, Berkshire, International Paper et East West ; aucun autre montant changé.", "suite": "D145 et D146 lundi 14/12 au soir ; D183, D184, D185, D186." },
     { "date": "2026-12-14 14:20 UTC", "etape": "Gouvernance : des bouts d'intitulé restaient mêlés aux noms (D181)", "resultat": "Corrigé ; chez Northern Trust, deux rémunérations étaient au nom d'un collègue et reviennent à la bonne personne.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184, D185." },
     { "date": "2026-12-14 13:15 UTC", "etape": "Gouvernance : des ratios de paie patron / salarié étaient coupés en chemin (D180)", "resultat": "Corrigé : neuf sociétés sur un nouveau lot de 67 affichaient un chiffre faux.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184." },

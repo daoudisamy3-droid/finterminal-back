@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 15:40 UTC — pilote local (Sonnet) : D182, les montants recopiés de la case voisine (`#1119`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1119`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v15`. D181 vérifiée en production (`NTRS`).
+- **Mesuré** : 608 grilles, 41 montants recopiés retirés, 0 changé ; `BRK-B` servait l'année comme salaire.
+- **Ouvert** : D186 (`BRK-B`, salaire rangé en prime). Panel neuf presque vide : au-delà du rang 440 ce sont surtout des émetteurs étrangers.
+- **Suite** : après déploiement relire `ticker_governance("BRK-B")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, jusqu'au 15/12 02:00, poste hors veille** ; D146 le soir ; D183.
+
 ## 2026-12-14 14:40 UTC — pilote local (Sonnet) : D181, les intitulés mêlés aux noms (`#1118`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

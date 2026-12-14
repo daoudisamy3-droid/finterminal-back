@@ -18,6 +18,7 @@ montants des 10-K / 20-F recopiés en clair — pas relues dans le module testé
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -816,6 +817,23 @@ def test_service_never_asks_prices_for_a_20f_filer():
     assert out["market_data"] == {"status": "not_requested",
                                   "reason": "no_domestic_share_count",
                                   "source": "yfinance"}
+
+
+@pytest.mark.parametrize("withheld, reason", [
+    # D169 : TTAN et V (aucun point déposé), BA (retiré par D160) : des 10-K,
+    # qui recevaient la raison des 20-F.
+    ([], "no_period_end_share_count"),
+    ([{"year": 2025}], "share_count_filed_is_issued_shares"),
+])
+def test_a_10k_filer_without_a_closing_count_is_not_called_foreign(withheld, reason):
+    fundamentals = copy.deepcopy(_fundamentals("quality/AAPL"))
+    fundamentals["concepts"]["shares_outstanding_end"]["series"] = []
+    fundamentals["coverage"]["issued_shares_check"] = {"withheld": withheld}
+    yf = _Yf()
+    market_data = run(quality.load_market("X", fundamentals, yf))
+    assert yf.calls == []
+    assert market_data == {"status": "not_requested", "reason": reason,
+                           "source": "yfinance"}
 
 
 def test_service_never_asks_prices_for_a_bank():

@@ -909,6 +909,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `market_data` dit TOUJOURS pourquoi il n'y a pas de prix, et les
         raisons ne se confondent pas : `unclassified_balance_sheet` (banque,
         assureur), `no_domestic_share_count` (déposant 20-F/40-F, prix d'ADR),
+        `no_period_end_share_count` (10-K sans nombre d'actions à la clôture :
+        TTAN, V), `share_count_filed_is_issued_shares` (10-K, nombre retiré),
         `altman_z_requires_a_sec_sic_code` (cotation hors couverture SEC),
         `price_history_truncated` (historique amputé la veille et le jour d'une
         division d'actions), `split_not_yet_in_price_series` (le jour d'une

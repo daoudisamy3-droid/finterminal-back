@@ -31,7 +31,7 @@ from typing import Any
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.exceptions import HistoryTruncatedError, OutOfCoverageError, TickerNotFoundError
-from app.services import quality_scores, split_series
+from app.services import quality_scores, relative_valuation, split_series
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +55,8 @@ logger = logging.getLogger(__name__)
 # porte pas encore sa division est refusé (D144) ; `split_check` entre.
 # v9 : les fondamentaux lus passent en v14 (D160) : l'Altman Z de Boeing prenait
 # ses actions émises, 219,8 Md$ de capitalisation fin 2025 pour 170,5.
-QUALITY_CACHE_VERSION = "v9"
+# v10 : un 10-K sans nombre de clôture ne reçoit plus la raison des 20-F (D169).
+QUALITY_CACHE_VERSION = "v10"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
@@ -69,6 +70,20 @@ def _domestic_filer(fundamentals: dict[str, Any]) -> bool:
     if not series:
         return False
     return str(series[0].get("form") or "") in quality_scores.DOMESTIC_ANNUAL_FORMS
+
+
+def _share_count_reason(fundamentals: dict[str, Any]) -> str:
+    """Pourquoi aucun prix n'est demandé : déposant étranger, ou nombre absent (D169).
+
+    Une série VIDE passait pour un 20-F : `TTAN`, `V` (aucun point) et `BA`
+    (retiré par D160) sont des déposants 10-K.
+    """
+    if not relative_valuation.is_domestic_filer(fundamentals):
+        return "no_domestic_share_count"
+    check = (fundamentals.get("coverage") or {}).get("issued_shares_check") or {}
+    if check.get("withheld"):
+        return quality_scores.ISSUED_SHARES_FILED
+    return "no_period_end_share_count"
 
 
 def _closes(records: Any) -> list[tuple[str, float]]:
@@ -123,13 +138,13 @@ async def load_market(symbol: str, fundamentals: dict[str, Any], yfsvc: Any) -> 
 
     Deux cas sans aucun appel : un bilan non classé (banque, assureur — ni Z
     ni Piotroski ne leur sont servis, JPM chargeait 46 ans de cours pour rien)
-    et un émetteur sans nombre d'actions domestique.
+    et un émetteur sans nombre d'actions domestique (`_share_count_reason`).
     """
     if not _classified(fundamentals):
         return {"status": "not_requested", "reason": "unclassified_balance_sheet",
                 "source": PRICE_SOURCE}
     if not _domestic_filer(fundamentals):
-        return {"status": "not_requested", "reason": "no_domestic_share_count",
+        return {"status": "not_requested", "reason": _share_count_reason(fundamentals),
                 "source": PRICE_SOURCE}
     return await load_prices(symbol, yfsvc)
 

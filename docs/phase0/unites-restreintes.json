@@ -1,0 +1,320 @@
+{
+ "C0_control": true,
+ "seen_d172": {
+  "symbols": 50,
+  "unreadable": [],
+  "tables": 68,
+  "gains": {},
+  "lost": [],
+  "lost_c1bis": [],
+  "sum_broken": []
+ },
+ "seen_d175": {
+  "symbols": 39,
+  "unreadable": [],
+  "tables": 48,
+  "gains": {
+   "CAT directors": {
+    "stock_awards": 8
+   }
+  },
+  "lost": [],
+  "lost_c1bis": [],
+  "sum_broken": []
+ },
+ "new": {
+  "symbols": 160,
+  "unreadable": [],
+  "tables": 173,
+  "gains": {
+   "RMD directors": {
+    "stock_awards": 8,
+    "other_compensation": 1
+   },
+   "LH directors": {
+    "fees_earned": 10,
+    "stock_awards": 10,
+    "other_compensation": 10
+   },
+   "UTHR directors": {
+    "stock_awards": 7
+   }
+  },
+  "lost": [
+   [
+    "RMD",
+    "directors",
+    "lignes",
+    9,
+    11
+   ],
+   [
+    "RMD",
+    "directors",
+    "Carol Burt",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Jan De Witte",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Christopher DelOrefice",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Karen Drexler",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Peter Farrell",
+    null,
+    "name"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Peter Farrell",
+    null,
+    "fees_earned"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Peter Farrell",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Peter Farrell",
+    null,
+    "total"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Harjit Gill",
+    null,
+    "name"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Harjit Gill",
+    null,
+    "fees_earned"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Harjit Gill",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Harjit Gill",
+    null,
+    "total"
+   ],
+   [
+    "RMD",
+    "directors",
+    "John Hernandez",
+    null,
+    "name"
+   ],
+   [
+    "RMD",
+    "directors",
+    "John Hernandez",
+    null,
+    "fees_earned"
+   ],
+   [
+    "RMD",
+    "directors",
+    "John Hernandez",
+    null,
+    "total"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Nicole Mowad-Nassar",
+    null,
+    "name"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Nicole Mowad-Nassar",
+    null,
+    "fees_earned"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Nicole Mowad-Nassar",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Nicole Mowad-Nassar",
+    null,
+    "total"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Richard Sulpizio(e)",
+    null,
+    "name"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Richard Sulpizio(e)",
+    null,
+    "fees_earned"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Richard Sulpizio(e)",
+    null,
+    "option_awards"
+   ],
+   [
+    "RMD",
+    "directors",
+    "Richard Sulpizio(e)",
+    null,
+    "total"
+   ]
+  ],
+  "lost_c1bis": [],
+  "sum_broken": [
+   {
+    "symbol": "UTHR",
+    "table": "directors",
+    "row": [
+     "Ray Kurzweil",
+     null
+    ],
+    "total": 463743,
+    "sum": 259167,
+    "values": {
+     "fees_earned": 60000,
+     "stock_awards": 199167,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null
+    }
+   },
+   {
+    "symbol": "UTHR",
+    "table": "directors",
+    "row": [
+     "Jan Malcolm",
+     null
+    ],
+    "total": 470265,
+    "sum": 265689,
+    "values": {
+     "fees_earned": 66522,
+     "stock_awards": 199167,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null
+    }
+   },
+   {
+    "symbol": "UTHR",
+    "table": "directors",
+    "row": [
+     "Nilda Mesa",
+     null
+    ],
+    "total": 493743,
+    "sum": 289167,
+    "values": {
+     "fees_earned": 90000,
+     "stock_awards": 199167,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null
+    }
+   },
+   {
+    "symbol": "UTHR",
+    "table": "directors",
+    "row": [
+     "Christopher Patusky",
+     null
+    ],
+    "total": 541312,
+    "sum": 336736,
+    "values": {
+     "fees_earned": 137569,
+     "stock_awards": 199167,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null
+    }
+   },
+   {
+    "symbol": "UTHR",
+    "table": "directors",
+    "row": [
+     "Louis Sullivan",
+     null
+    ],
+    "total": 499127,
+    "sum": 294551,
+    "values": {
+     "fees_earned": 83478,
+     "stock_awards": 199167,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": 11906
+    }
+   }
+  ]
+ },
+ "new_2": {
+  "symbols": 159,
+  "unreadable": [],
+  "tables": 180,
+  "gains": {
+   "MAS directors": {
+    "stock_awards": 9
+   }
+  },
+  "lost": [],
+  "lost_c1bis": [],
+  "sum_broken": []
+ }
+}

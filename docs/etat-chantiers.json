@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T12:45:00Z",
-      "reveil_precedent": "Gouvernance : la paie 2025 de TransMedics (D178)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D179",
+      "mis_a_jour": "2026-12-14T13:00:00Z",
+      "reveil_precedent": "Gouvernance : les actions des administrateurs (D179)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D180",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -759,15 +759,17 @@
     { "ref": "D176", "type": "dette", "titre": "Gouvernance : le rapport entre la paie du dirigeant et celle d'un salarié est mal lu", "etat": "LIVRÉ", "pr": "#1113", "note": "Citigroup affiche 1 309 au lieu de 17 ; six autres sociétés corrigées." },
     { "ref": "D177", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms", "etat": "LIVRÉ", "pr": "#1114", "note": "Un bout d'intitulé n'est plus pris pour un dirigeant ; les salaires reviennent à la bonne personne." },
     { "ref": "D178", "type": "dette", "titre": "Gouvernance : la paie 2025 des dirigeants de TransMedics manque", "etat": "LIVRÉ", "pr": "#1115", "note": "La paie 2025 des dirigeants de TransMedics s'affiche, et celle d'autres sociétés qui manquait pour la même raison." },
-    { "ref": "D179", "type": "dette", "titre": "Gouvernance : une colonne d'actions au titre inhabituel n'est pas lue", "etat": "PRÊT", "pr": "—", "note": "Caterpillar ; ni détenu ni suivi." },
+    { "ref": "D179", "type": "dette", "titre": "Gouvernance : une colonne d'actions au titre inhabituel n'est pas lue", "etat": "LIVRÉ", "pr": "#1116", "note": "Caterpillar ; ni détenu ni suivi." },
     { "ref": "D180", "type": "dette", "titre": "Gouvernance : quelques rapports de paie restent mal lus", "etat": "PRÊT", "pr": "—", "note": "Quatre sociétés ; aucune détenue ni suivie." },
     { "ref": "D181", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms (suite)", "etat": "PRÊT", "pr": "—", "note": "Sept sociétés ; aucune détenue ni suivie." },
     { "ref": "D182", "type": "dette", "titre": "Gouvernance : chez Kroger, une case vide recopie le montant d'à côté", "etat": "PRÊT", "pr": "—", "note": "Sept lignes ; titre ni détenu ni suivi." },
     { "ref": "D183", "type": "dette", "titre": "Gouvernance : chez JPMorgan et IQVIA, des exercices manquent encore", "etat": "PRÊT", "pr": "—", "note": "Titres ni détenus ni suivis." },
+    { "ref": "D184", "type": "dette", "titre": "Gouvernance : une colonne « Stock Options » n'est pas reconnue", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 13:00 UTC", "etape": "Gouvernance : les actions des administrateurs restaient vides chez certaines sociétés (D179)", "resultat": "Corrigé chez cinq sociétés, dont une qui les affichait à tort comme des options.", "suite": "D145 et D146 lundi 14/12 au soir ; D180, D182, D183." },
     { "date": "2026-12-14 12:45 UTC", "etape": "Gouvernance : la paie 2025 des dirigeants de TransMedics manquait (D178)", "resultat": "Corrigé, ainsi que la même absence chez d'autres sociétés, dont CrowdStrike 2026.", "suite": "D145 et D146 lundi 14/12 au soir ; D179, D180, D182, D183." },
     { "date": "2026-12-14 11:45 UTC", "etape": "Gouvernance : des bouts d'intitulé de poste étaient pris pour des noms (D177)", "resultat": "Corrigé : les salaires reviennent à la bonne personne ; une ligne ajoutée pour sept sociétés restantes.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D179, D180." },
     { "date": "2026-12-14 11:00 UTC", "etape": "Gouvernance : le rapport entre la paie du patron et celle d'un salarié était mal lu (D176)", "resultat": "Corrigé : sept sociétés affichent le chiffre qu'elles publient ; une ligne ajoutée pour les quatre restantes.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D177, D179." },

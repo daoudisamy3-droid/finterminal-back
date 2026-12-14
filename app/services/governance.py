@@ -639,6 +639,29 @@ def relax_proxy_headers(extractor: Any) -> None:
         ]
 
 
+# L'en-tête ENTIER : « Stock Units (#) » ou « Fees taken as RSUs » ne sont pas un
+# montant d'actions.
+_RESTRICTED_UNITS = (
+    "stock_awards",
+    re.compile(
+        r"^\s*restricted\s*stock\s*units?(?:\s*awards?)?(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$",
+        re.I,
+    ),
+)
+
+
+def read_restricted_units(extractor: Any) -> None:
+    """D179 : « Restricted Stock Units » est une colonne d'actions.
+
+    edgartools ne connaît que `stock award` : chez CAT, les actions des douze
+    administrateurs sortaient à `null` (`docs/phase0/unites-restreintes.md`).
+    """
+    for name in _EXTRACTOR_PATTERNS:
+        patterns = getattr(extractor, name)
+        if _RESTRICTED_UNITS not in patterns:
+            patterns.append(_RESTRICTED_UNITS)
+
+
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
 _TITLE_LINE = re.compile(
     r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"

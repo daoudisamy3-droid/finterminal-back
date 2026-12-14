@@ -1178,7 +1178,10 @@ class EDGARService:
     #
     # v11 (D178) : une année décalée ne fait plus perdre la ligne. Un payload
     # v10 de TMDX n'a aucune rémunération 2025.
-    _GOVERNANCE_CACHE_VERSION = "v11"
+    #
+    # v12 (D179) : « Restricted Stock Units » est lue. Un payload v11 de CAT ne
+    # porte aucune action d'administrateur.
+    _GOVERNANCE_CACHE_VERSION = "v12"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2162,6 +2165,7 @@ def _fetch_governance_sync(
     governance.read_people_names(html_extractor)  # D174
     governance.read_offset_amounts(html_extractor)  # D175
     governance.read_shifted_years(html_extractor)  # D178
+    governance.read_restricted_units(html_extractor)  # D179
 
     if selection is None:
         limiter.acquire_sync()

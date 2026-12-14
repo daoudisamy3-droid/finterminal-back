@@ -684,6 +684,47 @@ def test_relaxing_proxy_headers_twice_changes_nothing():
     assert not any(r"\s+" in pattern for pattern in once)
 
 
+@pytest.mark.parametrize("header, expected", [
+    ("RestrictedStock Units(1)", "stock_awards"),  # CAT
+    ("Restricted Stock Unit Awards ($)", "stock_awards"),
+    # Ni un nombre d'unités détenues, ni des honoraires pris en unités (PG).
+    ("Restricted Stock Units (#)", None),
+    ("Restricted Stock Units Outstanding", None),
+    ("Grant Date Fair Value of RSUs($)", None),
+])
+def test_a_restricted_stock_units_header_is_a_stock_award(header, expected):
+    """D179."""
+    from edgar.proxy import html_extractor
+
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_restricted_units(html_extractor)
+    governance.read_restricted_units(html_extractor)  # rejouer ne change rien
+    assert html_extractor._classify_dir_comp_column(header) == expected
+    assert html_extractor._classify_sct_column(header) == expected
+
+
+@pytest.mark.parametrize("gel, symbol, name, options", [
+    ("montants-decales-brut", "CAT", "JAMES C. FISH, JR.", None),
+    # RMD : la même valeur sortait en OPTIONS, la colonne d'options est vide.
+    ("unites-restreintes-brut", "RMD", "Carol Burt", None),
+])
+def test_restricted_stock_units_are_served_as_stock_awards(
+    monkeypatch, gel, symbol, name, options
+):
+    from edgar.proxy import html_extractor
+
+    frozen = json.loads(Path(f"docs/phase0/{gel}.json").read_text(encoding="utf-8"))
+    grid = frozen["symbols"][symbol]["grids"]["directors"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_restricted_units(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    rows = html_extractor.extract_director_compensation(True)
+    row = next(r for r in rows if r.name.startswith(name.split(",")[0]))
+    assert row.stock_awards and row.option_awards == options
+
+
 def test_fetch_governance_sync_relaxes_the_headers_before_reading(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "relax_proxy_headers", seen.append)

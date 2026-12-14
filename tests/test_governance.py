@@ -692,13 +692,11 @@ def test_fetch_governance_sync_relaxes_the_headers_before_reading(monkeypatch):
     assert seen
 
 
-def _frozen_executives(monkeypatch, symbol):
+def _frozen_executives(monkeypatch, symbol, gel="actions-administrateurs-brut.json"):
     """Les dirigeants qu'edgartools tire de la grille RÉELLE gelée (D174)."""
     from edgar.proxy import html_extractor
 
-    frozen = json.loads(
-        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
-    )
+    frozen = json.loads(Path(f"docs/phase0/{gel}").read_text(encoding="utf-8"))
     grid = frozen["symbols"][symbol]["grids"]["executives"]
     governance.relax_proxy_headers(html_extractor)
     governance.read_people_names(html_extractor)
@@ -706,6 +704,50 @@ def _frozen_executives(monkeypatch, symbol):
     monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
     monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
     return html_extractor.extract_summary_compensation(True)
+
+
+@pytest.mark.parametrize("gel, symbol, names", [
+    # D177 : la fin d'un intitulé sur la ligne d'un exercice antérieur.
+    ("brut", "PGR", ["Susan Patricia Griffith", "John P. Sauerland",
+                     "Patrick K. Callahan", "Karen B. Bailo", "John Murphy"]),
+    ("c-brut", "FAST", ["Daniel L. Florness", "Max H. Tunnicliff", "Sheryl A. Lisowski",
+                        "Jeffery M. Watts", "Charles S. Miller", "John L. Soderberg",
+                        "Holden Lewis"]),
+    ("c-brut", "HCA", ["Samuel N. Hazen", "Michael A. Marks", "Jon M. Foster",
+                       "Michael R. McAlevey", "Michael S. Cuffe, M.D."]),
+    # D177 : « Group President » et « Retired » collés au nom.
+    ("c-brut", "APD", ["Eduardo Menezes", "Melissa N. Schaeffer", "Kurt Lefevere",
+                       "Matthew Lepore", "Francesco Maione"]),
+    ("c-brut", "CSX", ["Stephen F. Angel", "Kevin S. Boone", "Michael A. Cory",
+                       "Stephen Fortune", "Diana B. Sorfleet", "Joseph R. Hinrichs",
+                       "Sean R. Pelkey"]),
+])
+def test_the_end_of_a_title_is_never_served_as_a_person(monkeypatch, gel, symbol, names):
+    rows = _frozen_executives(monkeypatch, symbol, f"noms-dirigeants-{gel}.json")
+    assert list(dict.fromkeys(r.name for r in rows)) == names
+
+
+@pytest.mark.parametrize("grid", [
+    # Rangé du plus ancien au plus récent : un nom sur un exercice antérieur
+    # est bien une autre personne.
+    [["Ann Lee, President", "2024"], ["", "2025"], ["Bob Ray, President", "2024"]],
+    # La première ligne de la personne suivante porte le dernier exercice.
+    [["Ann Lee, President", "2025"], ["Bob Ray, President", "2025"]],
+    # Le nom est sur une ligne sans exercice lisible : la cellule n'est pas
+    # celle de la ligne chiffrée, rien n'est rattaché à la personne d'avant.
+    [["Ann Lee, President", "2025"], ["Bob Ray, President", ""], ["", "2024"]],
+])
+def test_a_person_is_not_merged_into_the_one_above(monkeypatch, grid):
+    money = ["1,000", "2,000", "3,000", "6,000"]
+    full = [["Name", "Year", "Salary", "Bonus", "Stock Awards", "Total"]]
+    full += [row + money for row in grid]
+    from edgar.proxy import html_extractor
+
+    governance.read_people_names(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: full)
+    rows = html_extractor.extract_summary_compensation(True)
+    assert rows[-1].name == "Bob Ray"
 
 
 def test_a_job_title_below_a_name_stays_with_that_person(monkeypatch):
@@ -1113,6 +1155,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _SCT_COLUMN_PATTERNS=[], _DIR_COMP_COLUMN_PATTERNS=[],
         _split_name_title=None, extract_summary_compensation=None,  # D174
         _get_dollar_from_row=None,  # D175
+        _split_header_data=None,  # D177
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)

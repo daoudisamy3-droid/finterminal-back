@@ -655,10 +655,52 @@ _GLUED_TITLE = re.compile(
     r"(?:(?<=\S )|(?<=[a-zà-ÿ).,*\d]))"
     r"(?:Former|Interim|Senior|Executive\b|Vice Chair|Vice President|Chief |President|"
     r"Chair(?:man|woman|person)?\b|Managing Director|Head of |Board\b|General Counsel|"
-    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO)"
+    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|Retired |Group (?=President))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d)])Co-(?=[A-Z]|$)"
 )
 _NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|\s*\d{1,2}|\*)+$")
+_FUNCTION_WORD = re.compile(
+    r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
+)
+
+
+def _flat_cell(cell: str) -> str:
+    return " ".join(cell.replace("​", "").split())
+
+
+def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
+    """D177 : la fin d'un intitulé n'est pas une personne nouvelle.
+
+    PGR, FAST et HCA la publient sur la ligne d'un exercice antérieur (« Claims
+    President »). Un dirigeant nommé a servi le dernier exercice (§ 229.402) :
+    son bloc commence par lui. Un « nom » neuf sur l'exercice qui suit celui de
+    la ligne d'avant, écrit avec un mot de fonction sur cette même ligne, reste
+    à la personne en cours. Rien ne bouge si le tableau n'est pas rangé du plus
+    récent au plus ancien (`docs/phase0/intitules-restants.md`).
+    """
+    if not entries or entries[0].year != max(e.year for e in entries):
+        return entries
+    latest, joined, moved = entries[0].year, [], {}
+    for entry in entries:
+        above = joined[-1] if joined else None
+        if above and entry.name != above.name and entry.year < above.year:
+            cell = next((
+                text for row in rows if any(str(entry.year) in c for c in row)
+                for text in map(_flat_cell, row) if text.startswith(entry.name)
+            ), "")
+            if moved.get(entry.name) != above.name and (
+                entry.year == above.year - 1 and entry.year < latest
+                and _FUNCTION_WORD.search(cell)
+            ):
+                moved[entry.name] = above.name
+                lines = titles.setdefault(above.name, [])
+                for text in (cell, *titles.pop(entry.name, [])):
+                    if text not in lines:
+                        lines.append(text)
+            if moved.get(entry.name) == above.name:
+                entry = replace(entry, name=above.name, title=above.title)
+        joined.append(entry)
+    return joined
 
 
 def read_people_names(extractor: Any) -> None:
@@ -703,9 +745,16 @@ def read_people_names(extractor: Any) -> None:
             reading.person = name
         return name, title
 
+    split_header = extractor._split_header_data
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, reading.rows = split_header(*args, **kwargs)
+        return headers, reading.rows
+
     def extract_summary_compensation(tree: Any) -> Any:
-        reading.person, reading.titles = "", {}
+        reading.person, reading.titles, reading.rows = "", {}, []
         entries = extract(tree)
+        entries = entries and _join_title_rows(entries, reading.rows, reading.titles)
         return entries and [
             replace(e, title=" ".join(filter(None, [e.title, *reading.titles[e.name]])))
             if e.name in reading.titles else e
@@ -713,6 +762,7 @@ def read_people_names(extractor: Any) -> None:
         ]
 
     extractor._split_name_title = split_name_title
+    extractor._split_header_data = split_header_data
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_people_names = True
 

@@ -1,0 +1,1064 @@
+{
+ "A": {
+  "read_at": "2026-12-14T06:45:51+00:00",
+  "tables": 22,
+  "rows": 190,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 110,
+  "names_after": 110,
+  "changed": {},
+  "names": {
+   "TMDX": [
+    "Waleed H. Hassanein, M.D.",
+    "Gerardo Hernandez",
+    "Tamer Khayal, M.D.",
+    "Nicholas Corcoran",
+    "Anil Ranganath"
+   ],
+   "TTAN": [],
+   "CRWD": [
+    "George Kurtz",
+    "Michael Sentonas",
+    "Burt Podbere",
+    "Shawn Henry"
+   ],
+   "ADBE": [
+    "Shantanu Narayen",
+    "Daniel Durn",
+    "Anil Chakravarthy",
+    "David Wadhwani",
+    "Louise Pentland"
+   ],
+   "PODD": [
+    "Ashley McEvoy",
+    "Flavia Pease",
+    "Eric Benjamin",
+    "John Kapples",
+    "Prem Singh",
+    "James Hollingshead",
+    "Ana Chadwick",
+    "Mark Field"
+   ],
+   "NAVN": [
+    "Ariel Cohen",
+    "Ilan Twig",
+    "Anne Giviskos",
+    "Amy Butte"
+   ],
+   "RS": [],
+   "MPWR": [
+    "Michael Hsing",
+    "Bernie Blegen",
+    "Deming Xiao",
+    "Maurice Sciammas",
+    "Saria Tseng"
+   ],
+   "AAPL": [
+    "Tim Cook",
+    "Kevan Parekh",
+    "Kate Adams",
+    "Sabih Khan",
+    "Luca Maestri",
+    "Deirdre O’Brien"
+   ],
+   "GOOGL": [
+    "Sundar Pichai",
+    "Anat Ashkenazi",
+    "Ruth M. Porat",
+    "Philipp Schindler",
+    "Kent Walker"
+   ],
+   "MSFT": [
+    "Satya Nadella",
+    "Amy E. Hood",
+    "Judson B. Althoff",
+    "Takeshi Numoto",
+    "Bradford L. Smith"
+   ],
+   "NVDA": [],
+   "AMZN": [],
+   "META": [
+    "Mark Zuckerberg",
+    "Susan Li",
+    "Christopher K. Cox",
+    "Javier Olivan",
+    "Andrew Bosworth"
+   ],
+   "AVGO": [
+    "Hock E. Tan",
+    "Kirsten M. Spears",
+    "Mark D. Brazeal",
+    "Charlie B. Kawwas, Ph.D."
+   ],
+   "TSLA": [
+    "Elon Musk",
+    "Vaibhav Taneja",
+    "Tom Zhu"
+   ],
+   "LLY": [
+    "David A. Ricks",
+    "Lucas Montarce",
+    "Daniel M. Skovronsky, M.D., Ph.D.",
+    "Anat Hakim",
+    "Jake Van Naarden"
+   ],
+   "BRK-B": [
+    "Warren E. Buffett",
+    "Gregory E. Abel",
+    "Ajit Jain",
+    "Marc D. Hamburg"
+   ],
+   "JPM": [
+    "James Dimon",
+    "Mary Callahan Erdoes",
+    "Troy Rohrbaugh",
+    "Douglas Petno",
+    "Jeremy Barnum",
+    "Daniel Pinto"
+   ],
+   "AMD": [
+    "Lisa T. Su",
+    "Jean Hu",
+    "Darren Grasby",
+    "Forrest Norrod",
+    "Mark Papermaster"
+   ],
+   "JNJ": [],
+   "MA": [
+    "Michael Miebach",
+    "Sachin Mehra",
+    "Craig Vosburg",
+    "Timothy Murphy",
+    "Edward McLaughlin",
+    "Linda Kirkpatrick"
+   ],
+   "COST": [
+    "Ron M. Vachris",
+    "Gary Millerchip",
+    "Caton Frates",
+    "Pierre Riel",
+    "Javier Polit"
+   ],
+   "PLTR": [
+    "Alexander Karp",
+    "Stephen Cohen",
+    "Shyam Sankar",
+    "David Glazer",
+    "Ryan Taylor"
+   ],
+   "CVX": [
+    "M.K. Wirth",
+    "E.P. Bonner",
+    "M.A. Nelson",
+    "R.H. Pate"
+   ],
+   "HD": [],
+   "UNH": [],
+   "BAC": [
+    "Brian T. Moynihan",
+    "Alastair M. Borthwick",
+    "Dean C. Athanasia",
+    "James P. DeMare",
+    "Matthew M. Koder"
+   ],
+   "INTC": [
+    "Lip-Bu Tan",
+    "David A. Zinsner",
+    "Naga Chandrasekaran",
+    "April Miller Boise",
+    "Michelle Johnston Holthaus",
+    "Christoph Schell"
+   ],
+   "ORCL": []
+  }
+ },
+ "B": {
+  "read_at": "2026-12-14T08:52:52+00:00",
+  "tables": 25,
+  "rows": 229,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 137,
+  "names_after": 134,
+  "changed": {
+   "PGR": [
+    {
+     "year": 2024,
+     "before": "Personal Lines",
+     "after": "Patrick K. Callahan",
+     "title": "Personal Lines President"
+    },
+    {
+     "year": 2024,
+     "before": "Commercial Lines",
+     "after": "Karen B. Bailo",
+     "title": "Commercial Lines President"
+    },
+    {
+     "year": 2024,
+     "before": "Claims",
+     "after": "John Murphy",
+     "title": "Claims President"
+    }
+   ]
+  },
+  "names": {
+   "RTX": [
+    "Christopher T. Calio",
+    "Neil G. Mitchill, Jr.",
+    "Philip J. Jasper",
+    "Shane G. Eddy",
+    "Troy D. Brunk"
+   ],
+   "TMO": [
+    "Marc N. Casper",
+    "Stephen Williamson",
+    "Michel Lagarde",
+    "Gianluca Pettiti",
+    "Frederick Lowery"
+   ],
+   "AMGN": [
+    "Robert A. Bradway",
+    "Peter H. Griffith",
+    "Murdo Gordon",
+    "David M. Reese",
+    "James E. Bradner"
+   ],
+   "IBM": [],
+   "TXN": [
+    "Haviv Ilan",
+    "Rafael Lizardi",
+    "Richard Templeton",
+    "Hagop Kozanian",
+    "Amichai Ron"
+   ],
+   "AMAT": [
+    "Gary E. Dickerson",
+    "Brice Hill",
+    "Prabu G. Raja",
+    "Timothy M. Deane",
+    "Omkaram Nalamasu"
+   ],
+   "NFLX": [
+    "TED SARANDOS",
+    "GREG PETERS",
+    "REED HASTINGS",
+    "SPENCER NEUMANN",
+    "DAVID HYMAN",
+    "CLETE WILLEMS"
+   ],
+   "ANET": [
+    "Jayshree Ullal",
+    "Chantelle Breithaupt",
+    "Kenneth Duda",
+    "Marc Taxay"
+   ],
+   "LIN": [
+    "Sanjiv Lamba",
+    "Matthew J. White",
+    "Guillermo Bichara",
+    "Sean F. Durbin",
+    "Benjamin W. Glazer",
+    "David P. Strauss"
+   ],
+   "DIS": [
+    "Robert A. Iger",
+    "Hugh F. Johnston",
+    "Horacio E. Gutierrez",
+    "Sonia L. Coleman",
+    "Kristina K. Schake"
+   ],
+   "GILD": [
+    "Daniel P. O’Day",
+    "Andrew D. Dickinson",
+    "Johanna Mercier",
+    "Dietmar Berger, M.D., Ph.D.",
+    "Deborah H. Telman"
+   ],
+   "DELL": [
+    "Michael S. Dell",
+    "David Kennedy",
+    "Jeffrey W. Clarke",
+    "Richard J. Rothberg",
+    "William F. Scannell",
+    "Yvonne McGill"
+   ],
+   "AXP": [],
+   "VZ": [
+    "Daniel Schulman",
+    "Anthony Skiadas",
+    "Sowmyanarayan Sampath",
+    "Kyle Malady",
+    "Vandana Venkatesh",
+    "Hans Vestberg"
+   ],
+   "MCD": [
+    "Christopher Kempczinski",
+    "Ian Borden",
+    "Gillian McDonald",
+    "Joseph Erlinger",
+    "Manuel JM Steijaert"
+   ],
+   "GEV": [
+    "Scott Strazik",
+    "Ken Parks",
+    "Maví Zingoni",
+    "Philippe Piron",
+    "Steven Baert",
+    "Rachel Gonzalez"
+   ],
+   "C": [
+    "Jane Fraser",
+    "Mark Mason",
+    "Viswas Raghavan",
+    "Andrew Morton",
+    "Ernesto Torres Cantú"
+   ],
+   "PEP": [],
+   "WELL": [
+    "Shankh Mitra",
+    "Timothy G. McHugh",
+    "Nikhil Chaudhri",
+    "John F. Burkart",
+    "Matthew G. McQueen"
+   ],
+   "APH": [],
+   "ABT": [
+    "Robert B. Ford",
+    "Philip P. Boudreau",
+    "Lisa D. Earnhardt",
+    "Daniel G. Salvadori",
+    "Christopher J. Scoggins",
+    "Hubert L. Allen"
+   ],
+   "KLAC": [
+    "Richard Wallace",
+    "Bren Higgins",
+    "Ahmad Khan",
+    "Brian Lorig",
+    "Mary Beth Wilkinson"
+   ],
+   "NEE": [],
+   "TMUS": [
+    "G. Michael Sievert",
+    "Peter Osvaldik",
+    "Michael J. Katz",
+    "Jonathan A. Freier",
+    "Mark W. Nelson",
+    "Callie R. Field"
+   ],
+   "UNP": [
+    "V. James Vena",
+    "Jennifer L. Hamann",
+    "Eric J. Gehringer",
+    "Kenny G. Rocker",
+    "Rahul Jalali",
+    "Elizabeth F. Whited"
+   ],
+   "QCOM": [],
+   "PFE": [],
+   "ADI": [],
+   "COP": [],
+   "SCHW": [
+    "Richard A. Wurster",
+    "Michael D. Verdeschi",
+    "Walter W. Bettinger II",
+    "Charles R. Schwab",
+    "Jonathan M. Craig"
+   ],
+   "TJX": [],
+   "ACN": [
+    "Julie Sweet",
+    "Angie Park",
+    "Manish Sharma",
+    "John Walsh",
+    "Mauro Macchi",
+    "KC McClure"
+   ],
+   "CB": [],
+   "ISRG": [],
+   "CRM": [],
+   "LMT": [],
+   "VRTX": [],
+   "SPGI": [],
+   "PGR": [
+    "Susan Patricia Griffith",
+    "John P. Sauerland",
+    "Patrick K. Callahan",
+    "Karen B. Bailo",
+    "John Murphy"
+   ],
+   "LOW": [
+    "Marvin R. Ellison",
+    "Brandon J. Sink",
+    "Joseph M. McFarland III",
+    "William P. Boltz",
+    "Seemantini Godbole"
+   ],
+   "BMY": [
+    "Christopher S. Boerner, Ph.D.",
+    "David V. Elkins",
+    "Cristian Massacesi(7), M.D.",
+    "Adam Lenkowsky",
+    "Greg Meyers",
+    "Samit Hirawat(8), M.D."
+   ]
+  }
+ },
+ "C": {
+  "read_at": "2026-12-14T08:56:49+00:00",
+  "tables": 26,
+  "rows": 221,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 139,
+  "names_after": 137,
+  "changed": {
+   "APD": [
+    {
+     "year": 2026,
+     "before": "Kurt LefevereGroup",
+     "after": "Kurt Lefevere",
+     "title": "Group President, Americas"
+    },
+    {
+     "year": 2026,
+     "before": "Francesco MaioneGroup",
+     "after": "Francesco Maione",
+     "title": "Group President, EMEA and Asia"
+    }
+   ],
+   "CSX": [
+    {
+     "year": 2025,
+     "before": "Diana B. Sorfleet(1)Retired Executive",
+     "after": "Diana B. Sorfleet",
+     "title": "Retired ExecutiveVice President andChief AdministrativeOfficer"
+    }
+   ],
+   "FAST": [
+    {
+     "year": 2023,
+     "before": "Accounting Officer and Treasurer",
+     "after": "Sheryl A. Lisowski",
+     "title": "Executive Vice President - Chief Accounting Officer and Treasurer"
+    }
+   ],
+   "HCA": [
+    {
+     "year": 2023,
+     "before": "– Chief Legal and",
+     "after": "Michael R. McAlevey",
+     "title": "Executive Vice President – Chief Legal and Administrative Officer"
+    }
+   ]
+  },
+  "names": {
+   "ADP": [
+    "Maria Black",
+    "Peter J. Hadley",
+    "Michael A. Bonarti",
+    "Joseph DeSilva",
+    "Sreeni Kutam"
+   ],
+   "ALL": [
+    "Thomas J. Wilson",
+    "John Dugenske",
+    "Jesse Merten",
+    "Mario Rizzo",
+    "Andréa Carter",
+    "Zulfikar Jeevanjee"
+   ],
+   "AMT": [
+    "Steven O. Vondran",
+    "Rodney M. Smith",
+    "Olivier Puech",
+    "Ruth T. Dowling",
+    "Eugene M. Noel"
+   ],
+   "APD": [
+    "Eduardo Menezes",
+    "Melissa N. Schaeffer",
+    "Kurt Lefevere",
+    "Matthew Lepore",
+    "Francesco Maione"
+   ],
+   "APO": [
+    "Marc Rowan",
+    "Martin Kelly",
+    "James Belardi",
+    "John Zito",
+    "Whitney Chatterjee"
+   ],
+   "BA": [
+    "Stephanie F. Pope",
+    "Brett C. Gerry",
+    "Brian J. West"
+   ],
+   "BKNG": [],
+   "CAH": [
+    "Jason M. Hollar",
+    "Aaron E. Alt",
+    "Stephen M. Mason",
+    "Deborah L. Weitzman",
+    "Jessica L. Mayer"
+   ],
+   "CDNS": [
+    "Anirudh Devgan",
+    "John M. Wall",
+    "Paul Scannell",
+    "Paul Cunningham",
+    "Chin-Chi Teng"
+   ],
+   "CI": [
+    "David M. Cordani",
+    "Ann M. Dennison",
+    "Brian C. Evanko",
+    "Nicole S. Jones",
+    "Everett Neville"
+   ],
+   "CL": [
+    "Noel Wallace",
+    "Stanley J. Sutula III",
+    "Jennifer M. Daniels",
+    "Shane Grant",
+    "Panagiotis Tsourapas"
+   ],
+   "CSX": [
+    "Stephen F. Angel",
+    "Kevin S. Boone",
+    "Michael A. Cory",
+    "Stephen Fortune",
+    "Diana B. Sorfleet",
+    "Joseph R. Hinrichs",
+    "Sean R. Pelkey"
+   ],
+   "CVS": [
+    "J. David Joyner",
+    "Brian O. Newman",
+    "Tilak Mandadi",
+    "Steven H. Nelson",
+    "Prem S. Shah",
+    "Thomas F. Cowhey"
+   ],
+   "ELV": [
+    "Gail Boudreaux",
+    "Mark Kaye",
+    "Peter Haytaian",
+    "Felicia Norwood",
+    "Morgan Kendrick"
+   ],
+   "EMR": [],
+   "EPD": [
+    "A. James Teague",
+    "W. Randall Fowler",
+    "Graham W. Bacon",
+    "Brent B. Secrest",
+    "Christian M. Nelly"
+   ],
+   "EQIX": [
+    "Adaire Fox-Martin",
+    "Keith Taylor",
+    "Raouf Abdel",
+    "Jon Lin",
+    "Shane Paladin"
+   ],
+   "EW": [
+    "Mr. Zovighian",
+    "Mr. Ullem",
+    "Mr. Bobo",
+    "Ms. Brüls",
+    "Mr. Chopra",
+    "Mr. Wood"
+   ],
+   "FAST": [
+    "Daniel L. Florness",
+    "Max H. Tunnicliff",
+    "Sheryl A. Lisowski",
+    "Jeffery M. Watts",
+    "Charles S. Miller",
+    "John L. Soderberg",
+    "Holden Lewis"
+   ],
+   "FCX": [
+    "Kathleen L. Quirk",
+    "Richard C. Adkerson",
+    "Maree E. Robertson",
+    "Stephen T. Higgins",
+    "Douglas N. Currault II"
+   ],
+   "FDX": [],
+   "FTNT": [
+    "Ken Xie",
+    "Michael Xie",
+    "Christiane Ohlgart",
+    "Keith Jensen",
+    "John Whittle"
+   ],
+   "GD": [
+    "Phebe N. Novakovic",
+    "Kimberly A. Kuryea",
+    "Jason W. Aiken",
+    "Mark L. Burns",
+    "Danny Deep"
+   ],
+   "GWW": [
+    "D.G. Macpherson",
+    "Deidra C. Merriwether",
+    "Paige K. Robbins",
+    "Nancy L. Berardinelli-Krantz",
+    "Melanie J. Tinto"
+   ],
+   "HCA": [
+    "Samuel N. Hazen",
+    "Michael A. Marks",
+    "Jon M. Foster",
+    "Michael R. McAlevey",
+    "Michael S. Cuffe, M.D."
+   ],
+   "HLT": [
+    "Christopher J. Nassetta",
+    "Kevin J. Jacobs",
+    "Christopher W. Silcock",
+    "Christian H. Charnaux",
+    "Laura A. Fuentes"
+   ],
+   "HON": [
+    "Vimal Kapur",
+    "Michal Stepniak",
+    "James Currier",
+    "James Masso",
+    "Billal Hammoud",
+    "Gregory P. Lewis",
+    "Lucian Boldea"
+   ],
+   "ITW": [
+    "Christopher A. O’Herlihy",
+    "Michael M. Larsen",
+    "Axel R.J. Beck",
+    "T. Kenneth Escoe",
+    "Mary K. Lawler"
+   ],
+   "KMI": [
+    "Kimberly A. Dang",
+    "David P. Michels",
+    "Dax A. Sanders",
+    "Sital K. Mody",
+    "John W. Schlosser"
+   ]
+  }
+ },
+ "D": {
+  "read_at": "2026-12-14T11:06:29+00:00",
+  "tables": 48,
+  "rows": 436,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 259,
+  "names_after": 257,
+  "changed": {
+   "AEE": [
+    {
+     "year": 2024,
+     "before": "Michael L. Moehn Group",
+     "after": "Michael L. Moehn",
+     "title": "Group President, Ameren Utilities, Ameren"
+    },
+    {
+     "year": 2023,
+     "before": "Michael L. Moehn Group",
+     "after": "Michael L. Moehn",
+     "title": "Group President, Ameren Utilities, Ameren"
+    }
+   ],
+   "ODFL": [
+    {
+     "year": 2023,
+     "before": "Affairs",
+     "after": "Ross H. Parr",
+     "title": "Senior Vice President - Legal Affairs, General Counsel and Secretary"
+    }
+   ],
+   "TER": [
+    {
+     "year": 2023,
+     "before": "Counsel and Secretary",
+     "after": "Ryan Driscoll",
+     "title": "Vice President, General Counsel and Secretary"
+    }
+   ]
+  },
+  "names": {
+   "ADM": [
+    "J. R. LUCIANO",
+    "M. PATOLAWALA",
+    "G. A. MORRIS",
+    "C. M. CUDDY",
+    "I. PINNER"
+   ],
+   "AEE": [
+    "Martin J. Lyons, Jr.",
+    "Michael L. Moehn",
+    "Leonard P. Singh",
+    "Mark C. Birk"
+   ],
+   "AIG": [
+    "Peter Zaffino",
+    "Keith Walsh",
+    "Rose Marie Glazer",
+    "Jonathan Hancock",
+    "Claude Wade"
+   ],
+   "ALAB": [
+    "Jitendra Mohan,Co-Founder",
+    "Sanjay Gajendra,Co-Founder",
+    "Philip Mazzara",
+    "Michael Tate"
+   ],
+   "ATI": [
+    "Kimberly A. Fields",
+    "Donald P. Newman",
+    "Vaishali S. Bhatia",
+    "Timothy J. Harris",
+    "Robert S. Wetherbee"
+   ],
+   "ATO": [
+    "J. Kevin Akers",
+    "Christopher T. Forsythe",
+    "Jessica W. Bateman",
+    "John S. McDill",
+    "Karen E. Hartsfield"
+   ],
+   "AXON": [
+    "Patrick Smith",
+    "Joshua Isner",
+    "Brittany Bagley",
+    "Jeffrey Kunins",
+    "Cameron Brooks"
+   ],
+   "BIIB": [
+    "Christopher A. Viehbacher",
+    "Robin C. Kramer",
+    "Susan H. Alexander",
+    "Priya A. Singhal",
+    "Nicole C. Murphy",
+    "Michael R. McDonnell"
+   ],
+   "CARR": [],
+   "CASY": [
+    "Darren M. Rebelez",
+    "Stephen P. Bramlage, Jr.",
+    "Ena Williams",
+    "Thomas P. Brennan, Jr.",
+    "Chad M. Frazell"
+   ],
+   "CBOE": [],
+   "CHD": [],
+   "CIEN": [
+    "Gary B. Smith",
+    "Marc D. Graff",
+    "James E. Moylan, Jr.",
+    "Dino DiPerna",
+    "Jason M. Phipps",
+    "David M. Rothenstein"
+   ],
+   "CINF": [
+    "Stephen M. Spray",
+    "Michael J. Sewell",
+    "Steven J. Johnston",
+    "John S. Kellington",
+    "Teresa C. Cracas"
+   ],
+   "CNC": [
+    "Sarah M. London",
+    "Andrew L. Asher",
+    "Christopher A. Koster",
+    "Tanya McNally",
+    "Susan R. Smith"
+   ],
+   "COHR": [
+    "James R. Anderson",
+    "Sherri Luther",
+    "Rob Beard",
+    "Julie Eng",
+    "Jeffrey Place",
+    "Giovanni Barbarossa"
+   ],
+   "CPRT": [],
+   "CTSH": [
+    "Ravi Kumar",
+    "Jatin Dalal",
+    "Surya Gummadi",
+    "John Kim",
+    "Balu Ganesh Ayyar"
+   ],
+   "DG": [],
+   "DLTR": [
+    "Michael C. Creedon, Jr.",
+    "Stewart Glendinning",
+    "Jeffrey Davis",
+    "Richard McNeely",
+    "Robert Aflatooni",
+    "Steven Schumacher"
+   ],
+   "DOV": [
+    "Richard J. Tobin",
+    "Chris B. Woenker",
+    "Brad M. Cerepak",
+    "Ivonne M. Cabrera",
+    "Girish Juneja",
+    "Jeffrey C. Yehle"
+   ],
+   "DRI": [
+    "Ricardo Cardenas",
+    "Rajesh Vennam",
+    "Todd A. Burrowes",
+    "M. John Martin",
+    "Sarah H. King",
+    "Matthew R. Broad"
+   ],
+   "ED": [
+    "Timothy P. Cawley",
+    "Kirkland Andrews",
+    "Matthew Ketschke",
+    "Kamran Ziaee",
+    "Deneen L. Donnley"
+   ],
+   "EME": [
+    "Anthony J. Guzzi",
+    "Maxine L. Mauricio",
+    "Jason R. Nalbandian"
+   ],
+   "EQT": [],
+   "ES": [
+    "Joseph R. Nolan, Jr.",
+    "John M. Moreira",
+    "Paul W. Chodak III",
+    "Gregory B. Butler",
+    "James W. Hunt, III"
+   ],
+   "EXPD": [
+    "Daniel R. Wall",
+    "Jeffrey S. Musser",
+    "Blake R. Bell",
+    "Kelly K. Blacker",
+    "Geographies",
+    "Roberto A. Martinez",
+    "David A. Hackett",
+    "Bradley S. Powell"
+   ],
+   "FISV": [
+    "Michael P. Lyons",
+    "Paul M. Todd",
+    "Panagiotis (Takis) Georgakopoulos",
+    "Dhivya Suryadevara",
+    "Adam L. Rosman",
+    "Frank J. Bisignano",
+    "Guy Chiarello",
+    "John Gibbons",
+    "Robert W. Hau"
+   ],
+   "FIX": [
+    "Brian Lane",
+    "William George",
+    "Trent McKenna",
+    "Laura Howell",
+    "Terrence Reed"
+   ],
+   "GEHC": [
+    "Peter J. Arduini",
+    "VP and",
+    "Taha Kass-Hout",
+    "Frank Jimenez",
+    "Jeannette Bankes"
+   ],
+   "HPQ": [
+    "Enrique J. Lores",
+    "Karen Parkhill",
+    "Alex Cho",
+    "David McQuarrie",
+    "Julie Jacobs"
+   ],
+   "ILMN": [
+    "Jacob Thaysen",
+    "Ankur Dhingra",
+    "Steve Barnard",
+    "Kevin Pegels",
+    "Everett Cunningham"
+   ],
+   "INSM": [
+    "William H. Lewis",
+    "Sara Bonstein",
+    "Roger Adsett",
+    "Martina Flammer, M.D.",
+    "Michael A. Smith"
+   ],
+   "IQV": [],
+   "IR": [
+    "Vicente Reynal",
+    "Vikram Kini",
+    "Michael Weatherred",
+    "Andrew Schiesl",
+    "Kathleen Keene"
+   ],
+   "IRM": [
+    "William L. Meaney",
+    "Barry Hytinen",
+    "Mark Kidd",
+    "Greg McIntosh",
+    "Mithu Bhargava"
+   ],
+   "KHC": [
+    "Carlos Abrams-Rivera",
+    "Andre Maciel",
+    "Pedro Navio",
+    "Cory Onell",
+    "Angel Willis"
+   ],
+   "KR": [
+    "Ronald L. Sargent",
+    "David J.C. Kennerley",
+    "Mary Ellen Adcock",
+    "Yael Cosset",
+    "Timothy A. Massa",
+    "Todd A. Foley",
+    "W. Rodney McMullen"
+   ],
+   "LH": [
+    "ADAM H. SCHECHTER",
+    "JULIA A. WANG",
+    "MEGAN D. BAILEY",
+    "BRIAN J. CAVENEY",
+    "MARK S. SCHROEDER"
+   ],
+   "LYV": [
+    "Michael Rapino",
+    "Joe Berchtold",
+    "Brian Capo",
+    "John Hopmans",
+    "Michael Rowles"
+   ],
+   "MTB": [],
+   "MTD": [
+    "Patrick Kaltenbach",
+    "Shawn P. Vadala",
+    "Marc de La Guéronnière",
+    "Susan Graham-Bryce",
+    "Richard Wong"
+   ],
+   "NTAP": [
+    "George Kurian",
+    "Wissam Jabre",
+    "Syam Nair",
+    "Cesar Cernuda",
+    "Elizabeth M. O’Callahan"
+   ],
+   "NTRS": [
+    "MICHAEL G. O’GRADYChairman and",
+    "DAVID W. FOX, JR.",
+    "JASON J. TYLER"
+   ],
+   "ODFL": [
+    "Kevin M. Freeman",
+    "Adam N. Satterfield",
+    "Gregory B. Plemmons",
+    "Cecil E. Overbey, Jr.",
+    "Strategic Development",
+    "Ross H. Parr"
+   ],
+   "OTIS": [],
+   "P": [],
+   "PAYX": [],
+   "PCG": [
+    "Patricia K. Poppe",
+    "Jason M. Glickman",
+    "Marlene M. Santos",
+    "Sumeet Singh",
+    "Carolyn J. Burke",
+    "Stephanie N. WilliamsVP and Controller, PG&E Corporation and VP",
+    "John R. Simon",
+    "Kaled H. Awada",
+    "Alejandro T. Vallejo",
+    "Ajay Waghray"
+   ],
+   "PPG": [
+    "T. M. Knavish",
+    "V. J. Morales",
+    "A. M. Foulkes",
+    "K. H. Bergström",
+    "K. D. Braun"
+   ],
+   "RJF": [
+    "Paul M. Shoukry",
+    "Paul C. Reilly",
+    "Jonathan W. Oorlog, Jr.",
+    "James E. Bunn",
+    "Scott A. Curtis",
+    "Tashtego S. Elwyn"
+   ],
+   "RKLB": [
+    "Peter Beck",
+    "Adam Spice",
+    "Arjun Kampani",
+    "Frank Klein"
+   ],
+   "RMD": [
+    "Michael Farrell",
+    "Aaron Bloomer",
+    "Justin Leong",
+    "Michael Rider",
+    "Brett Sandercock"
+   ],
+   "ROK": [
+    "Blake D. Moret",
+    "Christian E. Rothe",
+    "Matthew W. Fordenwalt",
+    "Scott A. Genereux",
+    "Rebecca W. House"
+   ],
+   "RVMD": [
+    "Mark A. Goldsmith, M.D., Ph.D.",
+    "Jack Anders",
+    "Stephen M. Kelsey, M.D., FRCP, FRCPath",
+    "Margaret Horn, J.D.",
+    "Jeffrey Cislini"
+   ],
+   "STT": [
+    "Ronald P. O’Hanley",
+    "John F. Woods",
+    "Mark R. Keating",
+    "Eric W. Aboaf",
+    "Joerg Ambrosius",
+    "Yie-Hsin Hung",
+    "Mostapha Tahiri"
+   ],
+   "SUNB": [],
+   "TDY": [
+    "George C. Bobb III",
+    "Edwin Roks",
+    "Stephen F. Blackwood",
+    "Robert Mehrabian",
+    "Jason VanWees",
+    "Melanie S. Cibik"
+   ],
+   "TER": [
+    "Gregory S. Smith",
+    "Sanjay Mehta",
+    "Michelle Turner",
+    "Ryan Driscoll",
+    "Shannon Poulin",
+    "Test",
+    "Regan Mills"
+   ],
+   "UI": [
+    "Robert J. Pera",
+    "Kevin Radigan"
+   ]
+  }
+ }
+}

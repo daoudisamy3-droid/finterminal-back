@@ -928,6 +928,12 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     # D181 : l'appel de note suivi d'une virgule, ou fait de deux numéros.
     ("John W. Ketchum(2), Chairman, President and CEO", "John W. Ketchum"),
     ("Bradley D. Kohn10, 11 Former Senior Vice President", "Bradley D. Kohn"),
+    # D185 : « Exec VP » (EQT), parenthèse (AR), chiffre romain collé (COO).
+    ("J.E.B. BolenExec VP Operations", "J.E.B. Bolen"),
+    ("Michael N. Kennedy (Chief Executive Officer)", "Michael N. Kennedy"),
+    ("Gerard H. Warner IIIPresident, CooperVision, Inc.", "Gerard H. Warner III"),
+    ("Paul M. Rady (Chairman Emeritus, Former Chairman)", "Paul M. Rady"),
+    ("Robert (Chip) Smith", "Robert (Chip) Smith"),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor

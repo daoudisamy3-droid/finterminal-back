@@ -1196,7 +1196,10 @@ class EDGARService:
     #
     # v17 (D184) : « Stock Options » est lue. Un payload v16 d'UTHR ne porte
     # aucune option d'administrateur.
-    _GOVERNANCE_CACHE_VERSION = "v17"
+    #
+    # v18 (D185) : « Exec VP », les parenthèses et « III » collés. Un payload v17
+    # d'AR sert « Michael N. Kennedy (Chief » comme un nom.
+    _GOVERNANCE_CACHE_VERSION = "v18"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

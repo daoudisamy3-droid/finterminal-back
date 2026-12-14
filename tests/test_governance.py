@@ -427,6 +427,46 @@ def test_pay_ratio_keeps_the_median_without_ratio_or_text():
     assert _median(192, None, 100, 32530984, None) == (100.0, None)
 
 
+@pytest.mark.parametrize(
+    ("ratio", "median", "total", "section", "served"),
+    [
+        # D176, C : la virgule des milliers coupe la lecture d'edgartools.
+        (17, 73145, 95_747_000, "the ratio ... was 1,309 to 1.", 1309),
+        # AVGO : le supplémentaire (93) est lu, le requis est publié plus haut.
+        (93, 378281, 205_278_006, "is 543 to 1. Supplemental: 93 to 1.", 543),
+        # RDDT : « 11.3:1 » lu 3.
+        (3, 274953, 3_101_009, "was approximately 11.3:1.", 11.3),
+        # WM : la tournure inversée, lue 1.
+        (1, 100067, 19_048_786, "was $19,048,786, for a ratio of 1:190.", 190),
+        # SCCO : « 27.49 to 1 » lu 49, moins d'un facteur deux mais écrit nulle part.
+        (49, 47246, 1_298_630, "compensation is 27.49 to 1.", 27.49),
+    ],
+)
+def test_pay_ratio_serves_the_published_ratio_that_matches_total_over_median(
+    ratio, median, total, section, served
+):
+    result = governance.build_pay_ratio(ratio, total, median, total, ratio_section=section)
+    assert result["ratio"] == served
+    assert result["consistent"] is True
+    assert result["median_employee_compensation"] == median
+
+
+@pytest.mark.parametrize(
+    ("ratio", "total", "section"),
+    [
+        # Aucun nombre publié ne vaut total / médiane : rien n'est calculé.
+        (17, 95_747_000, "the ratio was 17 to 1."),
+        # Moins d'un facteur deux : paie annualisée, le ratio publié reste.
+        (1000, 95_747_000, "was 1,000 to 1; on the reported total, 1,309 to 1."),
+        # Deux nombres publiés à 1 % du rapport : on ne choisit pas.
+        (17, 95_747_000, "was 1,309 to 1 ... or 1,310 to 1."),
+    ],
+)
+def test_pay_ratio_keeps_the_read_ratio_when_the_text_does_not_settle(ratio, total, section):
+    result = governance.build_pay_ratio(ratio, None, 73145, total, ratio_section=section)
+    assert result["ratio"] == ratio
+
+
 def test_coerce_ratio_keeps_integers_integral():
     """Un ratio n'est pas un montant : 533, pas 533.0."""
     assert governance.coerce_ratio(533) == 533

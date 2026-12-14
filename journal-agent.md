@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 08:37 UTC — pilote local (Sonnet) : F133, la raison du salaire médian retiré (`front#285`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `front#285`, CI verte, non fusionnée (le pilote s'en charge).
+- **Vérifié** : D173 tient en production, `ticker_governance("RS")` sert médiane `null`, `ratio_mismatch`.
+- **Poste** : sous charge, un test lent échoue (`shell`, puis `clotureManquanteFiche`) ; au calme 1 173 sur 1 173.
+- **Suite** : après fusion de `front#285`, PR back qui passe F133 à `LIVRÉ` ; D174 ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir.
+
 ## 2026-12-14 07:49 UTC — pilote local (Sonnet) : D173, le faux salaire médian (`#1109`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

@@ -24,9 +24,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.db.database import _RECREATED_WHEN_EMPTY
-from app.db.models import Base, FundPosition, FundProposal, FundValuation
+from app.db.models import Base, FundPosition, FundProposal, FundRefusal, FundValuation
 
-FUND_TABLES = ("fund_proposal", "fund_position", "fund_valuation")
+FUND_TABLES = ("fund_proposal", "fund_refusal", "fund_position", "fund_valuation")
 
 
 def run(coro: Any) -> Any:
@@ -87,7 +87,7 @@ def test_une_proposition_n_a_PAS_de_colonne_de_modification():
 
 
 @pytest.mark.parametrize(
-    "model", [FundProposal, FundPosition, FundValuation]
+    "model", [FundProposal, FundPosition, FundRefusal, FundValuation]
 )
 def test_to_dict_couvre_TOUTES_les_colonnes_de_sa_table(model: Any):
     """Sauf `status`, qui n'est pas une colonne — et c'est le point.

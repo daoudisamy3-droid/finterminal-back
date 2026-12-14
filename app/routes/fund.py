@@ -39,7 +39,9 @@ from app.services.fund_book import (
     benchmark_price_returns,
     build_book_payload,
     build_journal_payload,
+    build_refusals_payload,
     build_scorecard_payload,
+    read_refusals,
     read_rows,
 )
 from app.services.risk import last_closed_session_date, parse_closes
@@ -85,13 +87,19 @@ async def get_fund_proposals(
     un consommateur doit pouvoir constater, sans lire le dépôt, qu'il n'existe
     ni route ni outil d'écriture et que l'horodatage vient de l'horloge du
     serveur de base.
+
+    `refusals` : les achats que la porte de conformité a refusés (R90,
+    `#1091`), avec leurs motifs et leur date. Un refus n'est pas une
+    proposition : il n'ouvre aucune ligne et n'entre dans aucune note.
     """
     try:
         proposals, _, _ = await read_rows(db_module.AsyncSessionLocal)
+        refusals = await read_refusals(db_module.AsyncSessionLocal)
     except Exception as e:  # noqa: BLE001
         logger.warning("fund/proposals : lecture impossible : %s", e)
         return _unavailable()
     data = build_journal_payload(proposals, role=role, symbol=symbol, limit=limit)
+    data["refusals"] = build_refusals_payload(refusals, role=role, symbol=symbol, limit=limit)
     return {"source": "fund_journal", "data": data, "family": FAMILY}
 
 

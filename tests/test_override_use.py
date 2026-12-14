@@ -5,8 +5,9 @@ un ticker et un montant maximal. Ces tests vérifient la règle pure
 (`compliance_override.check_use`), puis le chemin entier sur SQLite :
 demande, approbation, saisie avec `--override-id`, liaison chaînée.
 
-Fonds de test vide : 10 000 € de capital (#714), aucun univers ni opération,
+Fonds de test vide : 10 000 € de capital (#714), aucun secteur ni opération,
 donc secteur et frais inconnus (REVIEW) — seule la limite de LIGNE bloque.
+RIO et EOG passent la porte de conformité (R90), qu'aucune dérogation ne lève.
 """
 
 from __future__ import annotations
@@ -23,10 +24,17 @@ from scripts import record_proposal, request_override
 from tests.test_compliance_override import (
     NOW,
     _approve,
-    _Engine,
+    _Engine as _BareEngine,
     _request,
     _request_args,
 )
+from tests.test_fund_scripts import _seed_compliant
+
+
+class _Engine(_BareEngine):
+    async def _create(self) -> None:
+        await super()._create()
+        await _seed_compliant(self.factory, "RIO", "EOG")
 
 
 def _gate(*codes: str, verdict: str = "BLOCK") -> dict[str, Any]:

@@ -50,7 +50,13 @@ Garanties :
   une proposition sans ligne, ou une ligne sans proposition, n'existe jamais ;
 - un `EXIT` exige une ligne ouverte du MÊME poste sur ce symbole, et refuse
   d'en solder une deuxième fois ;
-- un `BUY` passe d'abord la **porte de limites** (lot 15-1,
+- un `BUY` passe d'abord la **porte de conformité** (R90,
+  `app/services/fund_compliance.py`, décision de Daoudi sur `#1091`) : titre sur
+  une liste d'exclusion, ou statut charia absent, non conforme ou périmé → la
+  proposition n'est pas écrite, le REFUS l'est (`fund_refusal`, motif et date),
+  code 2. Aucune dérogation ne la lève (`#716`). Un `EXIT` ne la passe pas :
+  sortir d'un titre devenu exclu doit rester possible ;
+- il passe ensuite la **porte de limites** (lot 15-1,
   `app/services/fund_limits.py`, décision de Daoudi sur `#714`) : BLOCK →
   rien n'est écrit, code 2 ; REVIEW → écrit, et les raisons sont affichées ;
 - `--override-id N` (lot 16-2b, `#716`) : un BUY bloqué par une LIMITE passe
@@ -85,10 +91,15 @@ from app.db.models import (
     ComplianceOverrideUse,
     FundPosition,
     FundProposal,
+    FundRefusal,
     FundValuation,
     Transaction,
+    Universe,
 )
+from app.routes.exclusions import check_exclusions
+from app.routes.halal import get_halal_status
 from app.services.compliance_override import ComplianceOverrideError, check_use
+from app.services.fund_compliance import refusal_reasons
 from app.services.fund_limits import BLOCK, check_proposal, fund_snapshot
 from app.services.order_ticket import compute_order_ticket
 from app.services.portfolio_service import load_sector_map
@@ -120,6 +131,24 @@ def _render(fields: dict[str, Any], quote_symbol: str) -> None:
     print(f"  thesis          : {fields['thesis']}")
     print(f"  notes           : {fields['notes']}")
     print("  recorded_at     : posé par la BASE à l'insertion (jamais ici)")
+
+
+async def _refusal(
+    session: Any, fields: dict[str, Any], quote_symbol: str
+) -> list[dict[str, str]]:
+    """Les raisons de la porte de conformité (R90, `#1091`), `[]` si elle s'ouvre.
+
+    Les deux lectures sont celles que l'écran sert, appelées telles quelles :
+    une seconde requête sur les listes finirait par donner une autre réponse.
+    """
+    exclusions = await check_exclusions(quote_symbol)
+    status = await get_halal_status(fields["symbol"])
+    in_universe = (
+        await session.execute(select(Universe.symbol).where(Universe.symbol == quote_symbol))
+    ).scalar_one_or_none()
+    return refusal_reasons(
+        quote_symbol, exclusions["data"], status["data"], in_universe is not None
+    )
 
 
 async def _gate(session: Any, fields: dict[str, Any]) -> dict[str, Any]:
@@ -248,6 +277,24 @@ async def _write(
             logger.error("--override-id ne lève qu'un BUY bloqué : rien n'est écrit.")
             return 2
         if fields["action"] == ACTION_BUY:
+            refused = await _refusal(session, fields, quote_symbol)
+            if refused:
+                await session.execute(
+                    insert(FundRefusal).values(
+                        symbol=fields["symbol"],
+                        role=fields["role"],
+                        notional_eur=fields["notional_eur"],
+                        motifs=",".join(r["motif"] for r in refused),
+                        detail=" | ".join(r["detail"] for r in refused),
+                    )
+                )
+                await session.commit()
+                print("\n--- porte de conformité : REFUS, inscrit au journal des refus ---")
+                for reason in refused:
+                    # Un nom de liste peut sortir du jeu de la console (cp1252).
+                    print(f"  {reason['motif']} : {ascii(reason['detail'])}")
+                logger.error("porte de conformite : achat refuse, aucune proposition ecrite.")
+                return 2
             gate = await _gate(session, fields)
             _render_gate(gate)
             if override_id is not None:

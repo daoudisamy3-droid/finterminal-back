@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14 20:45 UTC",
-      "reveil_precedent": "D191 : la paie des dirigeants et des administrateurs d'EOG est lue (#1128)",
-      "reveil_prochain": "D145 (suite de la collecte) et D146 dans la nuit ; D192",
+      "mis_a_jour": "2026-12-14 23:40 UTC",
+      "reveil_precedent": "R90 : le fonds fictif refuse un achat exclu ou sans statut charia (#1130)",
+      "reveil_prochain": "F134 (les refus à l'écran), R87 ; D145 et D146 selon leurs collectes",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 516 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 544 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 517 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -747,9 +747,11 @@
     { "ref": "F131", "type": "lot", "titre": "Front : achats de dirigeants, dire quelle période a été lue", "etat": "LIVRÉ", "pr": "front#283", "note": "Fiche d'une action, Détention, Initiés : l'écran dit sur combien de jours il a cherché, à part des dates des opérations trouvées." },
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
     { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." },
-    { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." },
+    { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Tu as dit oui. Le compte demande ton e-mail et un code sur ton téléphone : il attend que tu le crées (ticket #1093)." },
     { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
-    { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." },
+    { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "PRÊT", "pr": "—", "note": "Tu as dit oui, pour ton usage seulement : auteur, millésime et lien seront affichés. Ses conditions sont relues d'abord." },
+    { "ref": "R90", "type": "lot", "titre": "Fonds fictif : refuser un achat exclu ou sans statut charia", "etat": "LIVRÉ", "pr": "#1130", "note": "Chaque refus est gardé avec son motif et sa date. Aucune dérogation possible. Rien à l'écran avant F134." },
+    { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "PRÊT", "pr": "—", "note": "Après la mise en ligne de R90." },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
     { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "LIVRÉ", "pr": "#1108", "note": "Les actions publiées sont lues, pour les administrateurs comme pour les dirigeants (CrowdStrike compris)." },
@@ -779,6 +781,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 23:40 UTC", "etape": "Fonds fictif : refuser un achat exclu ou sans statut charia (R90)", "resultat": "Ta décision est appliquée : l'achat n'est pas inscrit, le refus est gardé avec son motif et sa date. Rien à l'écran encore.", "suite": "F134 : l'écran des refus ; R87." },
     { "date": "2026-12-14 20:45 UTC", "etape": "Gouvernance : chez EOG, les tableaux de paie étaient vides (D191)", "resultat": "Corrigé : EOG est lu en entier, et environ 300 sociétés retrouvent un tableau. ServiceTitan reste à faire.", "suite": "D145 et D146 dans la nuit ; D192." },
     { "date": "2026-12-14 20:55 UTC", "etape": "Gouvernance : des paies étaient rangées sous un bout de poste (D190)", "resultat": "Corrigé ; aucun montant perdu ni changé, huit lignes retrouvées. Restes notés (D194).", "suite": "D145 et D146 selon leurs heures de lecture ; D191." },
     { "date": "2026-12-14 19:05 UTC", "etape": "Gouvernance : les années précédentes de la paie des dirigeants se perdaient (D189)", "resultat": "Corrigé : 2 562 lignes retrouvées, aucun montant changé. Un défaut de noms noté (D193).", "suite": "D145 et D146 selon leurs heures de lecture ; D190, D191." },

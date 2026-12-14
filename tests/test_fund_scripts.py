@@ -13,6 +13,7 @@ elle qui fait de la table un journal.
 from __future__ import annotations
 
 import asyncio
+from datetime import date
 from typing import Any
 
 import pytest
@@ -20,7 +21,16 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.db import database as db_module
-from app.db.models import Base, FundPosition, FundProposal
+from app.db.models import (
+    Base,
+    ExclusionEntry,
+    FundPosition,
+    FundProposal,
+    HalalStatus,
+    Universe,
+)
+from app.services.exclusion_sources import SOURCE_KEYS
+from app.services.ticker_mapping import resolve_quote_ticker
 from scripts import record_proposal, value_fund_book
 
 BUY_ARGS = [
@@ -31,6 +41,34 @@ BUY_ARGS = [
     "--horizon-days", "180",
     "--thesis", "Marge brute en hausse six trimestres.",
 ]
+
+
+async def _seed_compliant(factory: Any, *symbols: str) -> None:
+    """Ce que la porte de conformité (R90) exige avant tout achat : les sept
+    listes lues, le titre dans l'univers, un statut charia saisi et frais."""
+    today = date.today()
+    async with factory() as session:
+        for key in SOURCE_KEYS:
+            session.add(
+                ExclusionEntry(
+                    source=key, snapshot_date=today, company_name="Temoin",
+                    name_clean="temoin", evidence_url="https://example.org",
+                )
+            )
+        for symbol in symbols:
+            session.add(
+                Universe(
+                    symbol=resolve_quote_ticker(symbol), snapshot_date=today,
+                    snapshot_date_source="test",
+                )
+            )
+            session.add(
+                HalalStatus(
+                    symbol=symbol, verdict="COMPLIANT", verified_source="test",
+                    verified_at=today, valid_for_days=90,
+                )
+            )
+        await session.commit()
 
 
 class _Engine:
@@ -55,6 +93,7 @@ class _Engine:
     async def _create(self) -> None:
         async with self.engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
+        await _seed_compliant(self.factory, "MPWR", "AIXA")
 
     def rows(self, model: Any) -> list[dict[str, Any]]:
         async def _read() -> list[dict[str, Any]]:
@@ -186,7 +225,7 @@ def test_la_porte_juge_un_BUY_contre_les_lignes_DEJA_inscrites():
 
 
 def test_un_REVIEW_s_inscrit_et_dit_pourquoi(capsys: pytest.CaptureFixture[str]):
-    """Base de test sans univers ni opérations : secteur et frais inconnus."""
+    """Base de test sans secteur ni opérations : secteur et frais inconnus."""
     with _Engine() as db:
         assert record_proposal.main(BUY_ARGS) == 0
         assert len(db.rows(FundProposal)) == 1

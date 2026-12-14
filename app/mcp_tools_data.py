@@ -3465,6 +3465,14 @@ def register_discovery(server: FastMCP) -> None:
         côté : un journal tronqué en silence ferait croire à un comité moins
         actif qu'il n'est.
 
+        `refusals` liste les achats REFUSÉS avant inscription, avec leur date
+        et leurs `motifs` : `exclu` (sur une liste d'exclusion publiée),
+        `statut_absent`, `statut_non_conforme`, `statut_perime`,
+        `statut_douteux` (statut charia saisi par l'utilisateur), et
+        `exclusion_non_verifiable` ou `statut_illisible` quand on n'a pas pu
+        regarder — ce n'est alors PAS une accusation. Un refus n'est pas une
+        proposition et n'entre dans aucune note. Aucune dérogation ne le lève.
+
         Base injoignable → `source: "none"` et `unavailable_reason:
         "store_unreachable"`. « Je n'ai pas pu regarder » n'est pas « il n'y a
         rien ».

@@ -7,9 +7,9 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 |---|---|
 | Routes HTTP | 161 |
 | Outils MCP (`list_tools()`) | 141 |
-| Modules de `app/services/` | 183 |
+| Modules de `app/services/` | 184 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
-| Tables (`app/db/models.py`) | 43 |
+| Tables (`app/db/models.py`) | 44 |
 | Modules sans fiche de décision (`docs/*.md`) | 0 |
 
 ## Routes HTTP
@@ -401,6 +401,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.fred` |
 | `app.services.fred_search` |
 | `app.services.fund_book` |
+| `app.services.fund_compliance` |
 | `app.services.fund_journal` |
 | `app.services.fund_limits` |
 | `app.services.fund_scorecard` |
@@ -565,6 +566,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `foreign_reports` | `ForeignReport` |
 | `fund_position` | `FundPosition` |
 | `fund_proposal` | `FundProposal` |
+| `fund_refusal` | `FundRefusal` |
 | `fund_valuation` | `FundValuation` |
 | `halal_status_history` | `HalalStatusHistory` |
 | `halal_status` | `HalalStatus` |

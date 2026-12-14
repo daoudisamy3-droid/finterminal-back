@@ -1181,7 +1181,10 @@ class EDGARService:
     #
     # v12 (D179) : « Restricted Stock Units » est lue. Un payload v11 de CAT ne
     # porte aucune action d'administrateur.
-    _GOVERNANCE_CACHE_VERSION = "v12"
+    #
+    # v13 (D180) : un ratio tronqué est relu entier. Un payload v12 de HOOD
+    # sert 5 au lieu de 15,5.
+    _GOVERNANCE_CACHE_VERSION = "v13"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2328,6 +2331,8 @@ def _fetch_governance_sync(
         degraded.append("ceo_compensation")
     if pay_ratio.get("median_unavailable_reason"):
         degraded.append("median_employee_compensation")
+    if pay_ratio.get("ratio_unavailable_reason"):
+        degraded.append("pay_ratio")
 
     logger.info(
         "edgar governance %s : proxy %s, %d exercices PvP, %d dirigeants, "

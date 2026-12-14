@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 19:08 UTC — pilote local (Sonnet) : D189, les exercices antérieurs de la paie (`#1126`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1126`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v22`. D188 vérifiée en production (`UTHR` : 12 lignes).
+- **Mesuré** : 2 562 lignes retrouvées sur 963 tableaux, 0 montant changé. Deux durcissements écrits après la première mesure, dits dans la PR.
+- **Ouvert** : D193 (paies servies sous le mauvais nom : `FELE`, `RNST` ; `SPHR`).
+- **Suite** : après déploiement relire `ticker_governance` (`NAVN` : lignes 2025, `AM`) ; **D145 : collecte avant 21:00 UTC ce 14/12 jusqu'au 15/12 02:00, poste hors veille** (gel : `gel/d145-2026-12-14`), pas lancée par ce réveil (trop longue pour une session) ; D146 après 22:00 UTC ; D190.
+
 ## 2026-12-14 18:36 UTC — pilote local (Sonnet) : D188, la paie des dirigeants introuvable (`#1125`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

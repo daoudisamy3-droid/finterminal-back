@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 09:00 UTC — pilote local (Sonnet) : F133 inscrite `LIVRÉ` (`#1110`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `front#285` fusionnée à 08:38 ; `#1110` passe F133 à `LIVRÉ` (`etat` vert), non fusionnée (le pilote s'en charge).
+- **Vérifié** : `ticker_governance("RS")` au MCP, médiane `null`, `ratio_mismatch`, ratio 180.
+- **Suite** : D174 (back) ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir.
+
 ## 2026-12-14 08:37 UTC — pilote local (Sonnet) : F133, la raison du salaire médian retiré (`front#285`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

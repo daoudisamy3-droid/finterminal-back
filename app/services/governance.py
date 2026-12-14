@@ -744,8 +744,12 @@ _GLUED_TITLE = re.compile(
     r"(?:(?<=\S )|(?<=[a-zà-ÿ).,*\d]))"
     r"(?:Former|Interim|Senior|Executive\b|Vice Chair|Vice President|Chief |President|"
     r"Chair(?:man|woman|person)?\b|Managing Director|Head of |Board\b|General Counsel|"
-    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|VP |Founder\b|Retired |Group (?=President))"
-    r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)[a-z ])"
+    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|VP |Founder\b|Retired |Group (?=President)|"
+    # D185 : EQT « BolenExec VP ».
+    r"Exec\.? (?=VP\b|Vice ))"
+    # D185 : AR, l'intitulé entre parenthèses ; « (Chip) » est un surnom.
+    r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|Former|Interim|CEO|CFO)\b)"
+    r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)(?:[a-z ,]|$))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
 )
 # L'appel de note, seul ou suivi d'un autre (MLM « Kohn10, 11 »).

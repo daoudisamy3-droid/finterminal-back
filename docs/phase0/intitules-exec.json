@@ -1,0 +1,176 @@
+{
+ "vu": {
+  "tables": 400,
+  "rows": 4084,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 2104,
+  "names_after": 2104,
+  "changed": {
+   "vu annee-decalee-brut IQV": [
+    [
+     2025,
+     "W. Richard Staub",
+     "W. Richard Staub, III"
+    ],
+    [
+     2024,
+     "W. Richard Staub",
+     "W. Richard Staub, III"
+    ],
+    [
+     2023,
+     "W. Richard Staub",
+     "W. Richard Staub, III"
+    ]
+   ],
+   "vu intitules-colles-brut AR": [
+    [
+     2025,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2024,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2023,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2025,
+     "Yvette K. Schultz (Chief Compliance Officer, Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2024,
+     "Yvette K. Schultz (Chief Compliance Officer, Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2023,
+     "Yvette K. Schultz (Chief Compliance Officer, Sr.",
+     "Yvette K. Schultz"
+    ],
+    [
+     2025,
+     "Brendan E. Krueger (Chief Financial Officer",
+     "Brendan E. Krueger"
+    ],
+    [
+     2024,
+     "Brendan E. Krueger (Chief Financial Officer",
+     "Brendan E. Krueger"
+    ],
+    [
+     2023,
+     "Brendan E. Krueger (Chief Financial Officer",
+     "Brendan E. Krueger"
+    ],
+    [
+     2025,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ],
+    [
+     2024,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ],
+    [
+     2023,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ]
+   ],
+   "vu intitules-colles-brut COO": [
+    [
+     2025,
+     "Gerard H. Warner IIIPresident",
+     "Gerard H. Warner III"
+    ]
+   ],
+   "vu intitules-restants-d-brut EQT": [
+    [
+     2025,
+     "J.E.B. BolenExec",
+     "J.E.B. Bolen"
+    ],
+    [
+     2025,
+     "Sarah FentonExec",
+     "Sarah Fenton"
+    ]
+   ]
+  }
+ },
+ "F": {
+  "tables": 54,
+  "rows": 538,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 279,
+  "names_after": 279,
+  "changed": {
+   "F intitules-exec-brut AM": [
+    [
+     2025,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2000,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2023,
+     "Michael N. Kennedy (Chief",
+     "Michael N. Kennedy"
+    ],
+    [
+     2025,
+     "Justin J. Agnew (Chief Financial Officer",
+     "Justin J. Agnew"
+    ],
+    [
+     2025,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ],
+    [
+     2024,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ],
+    [
+     2023,
+     "Paul M. Rady (Chairman Emeritus",
+     "Paul M. Rady"
+    ]
+   ],
+   "F intitules-exec-brut SCI": [
+    [
+     2025,
+     "Sumner J. Waring",
+     "Sumner J. Waring, III"
+    ],
+    [
+     2024,
+     "Sumner J. Waring",
+     "Sumner J. Waring, III"
+    ],
+    [
+     2023,
+     "Sumner J. Waring",
+     "Sumner J. Waring, III"
+    ]
+   ]
+  }
+ }
+}

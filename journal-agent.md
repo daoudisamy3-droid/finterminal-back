@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 16:22 UTC — pilote local (Sonnet) : D184, la colonne « Stock Options » (`#1121`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1121`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v17`. `UTHR`, `HCA`, `LH`, `L`, `MAS`, `GEHC` gagnent, aucune valeur perdue.
+- **D145** : trois tours lus de 15:59 à 16:19 UTC, gelés sur la branche `gel/d145-2026-12-14` (sans PR). **La collecte des ouvertures (21:00 → 02:00 UTC) reste à faire** : reprendre le gel par `git checkout origin/gel/d145-2026-12-14 -- docs/phase0/veille-indices.json` puis relancer par tranches.
+- **D146** : lectures ce soir entre 22:00 et 05:00 UTC (une avant 01:00, une après), référence le 15/12 après 05:00.
+- **Suite** : après déploiement relire `ticker_governance("UTHR")` ; D145 ou D146 si le réveil tombe dans la fenêtre, sinon D185.
+
 ## 2026-12-14 15:57 UTC — pilote local (Sonnet) : D183, les exercices manquants de JPM et IQV (`#1120`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

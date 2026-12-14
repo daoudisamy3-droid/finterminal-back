@@ -1202,7 +1202,10 @@ class EDGARService:
     #
     # v19 (D186) : la seconde ligne d'en-tête de BRK-B est replacée. Un payload
     # v18 sert les 100 000 $ de salaire en prime.
-    _GOVERNANCE_CACHE_VERSION = "v19"
+    #
+    # v20 (D187) : « SEVP », « Corporate », « CCO »… ne sont plus des noms. Un
+    # payload v19 de FHN sert quatre paies sous le nom du directeur général.
+    _GOVERNANCE_CACHE_VERSION = "v20"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

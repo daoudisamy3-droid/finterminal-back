@@ -845,6 +845,25 @@ def test_the_third_line_of_a_title_is_never_a_person(monkeypatch, symbol, served
     assert [r.year for r in rows if r.name == person] == [2025, 2024, 2023]
 
 
+@pytest.mark.parametrize("gel, symbol, names", [
+    # D187 : FHN servait quatre paies 2025 sous le nom du directeur général.
+    ("intitules-exec-brut", "FHN", ["D.B. Jordan", "H. Dmuchowski", "A.J. Restel",
+                                    "T.S. LoCascio", "D.T. Popwell"]),
+    ("intitules-exec-brut", "CVLT", ["Sanjay Mirchandani", "Gary Merrill",
+                                     "Danielle Abrahamsen", "Jen DiRico"]),
+    # L'intitulé au-dessus finit par une virgule : « Bruker BioSpin Group » le suit.
+    ("exercices-manquants-brut", "BRKR", [
+        "Frank H. Laukien, Ph.D.", "Gerald N. Herman", "Falko Busse, Ph.D.",
+        "Mark R. Munch, Ph.D.", "Juergen W. Srega"]),
+    # « Wilsonb » : la note « b » cite « Mr. Wilson ».
+    ("cases-voisines-brut", "MKL", ["Thomas S. Gayner", "Michael R. Heaton", "Simon Wilson",
+                                    "Richard R. Grinnan", "Brian J. Costanzo"]),
+])
+def test_every_name_served_is_a_person(monkeypatch, gel, symbol, names):
+    rows = _frozen_executives(monkeypatch, symbol, f"{gel}.json")
+    assert list(dict.fromkeys(r.name for r in rows)) == names
+
+
 def test_a_colleague_s_pay_is_not_read_under_the_name_above(monkeypatch):
     # D181 : « CHERECWICHChief Operating Officer » passait pour la suite de
     # l'intitulé du dirigeant d'avant, qui recevait sa rémunération.
@@ -934,6 +953,19 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     ("Gerard H. Warner IIIPresident, CooperVision, Inc.", "Gerard H. Warner III"),
     ("Paul M. Rady (Chairman Emeritus, Former Chairman)", "Paul M. Rady"),
     ("Robert (Chip) Smith", "Robert (Chip) Smith"),
+    # D187 : SEVP, (Sr., Special Advisor, Business Group, Director, Corporate, former.
+    ("H. DmuchowskiSEVP—Chief Financial Officer", "H. Dmuchowski"),
+    ("Yvette K. Schultz (Sr. Vice President—Legal, Director)", "Yvette K. Schultz"),
+    ("Gary D. FieldsSpecial Advisor to the Board", "Gary D. Fields"),
+    ("Alvin C. Collins Business Group President,Mission Solutions", "Alvin C. Collins"),
+    ("Jason MurrayDirector, Co-Founder, Chief Executive Officer", "Jason Murray"),
+    ("James P. Winters(9)Corporate Vice President, Manufacturing", "James P. Winters"),
+    ("Michael R. Heatonformer Executive Vice President", "Michael R. Heaton"),
+    ("CCO", ""),
+    ("CAO and Treasurer", ""),
+    ("Head of Corporate M&A", ""),
+    ("Cao Wei", "Cao Wei"),  # un nom, pas le sigle
+    ("Ann Lee Sr.", "Ann Lee Sr."),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor

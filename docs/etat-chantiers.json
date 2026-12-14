@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T11:00:00Z",
-      "reveil_precedent": "Gouvernance : les ratios de paie mal lus (D176)",
+      "mis_a_jour": "2026-12-14T11:45:00Z",
+      "reveil_precedent": "Gouvernance : des intitulés de poste pris pour des noms (D177)",
       "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D178",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -757,14 +757,16 @@
     { "ref": "D174", "type": "dette", "titre": "Gouvernance : un intitulé de poste affiché à la place du nom d'un dirigeant", "etat": "LIVRÉ", "pr": "#1111", "note": "Les noms des dirigeants sont lus ; les intitulés de poste ne les remplacent plus." },
     { "ref": "D175", "type": "dette", "titre": "Gouvernance : des montants publiés restent vides chez quelques sociétés", "etat": "LIVRÉ", "pr": "#1112", "note": "Les administrateurs de Reliance (suivi) et TransMedics (détenu) sont servis." },
     { "ref": "D176", "type": "dette", "titre": "Gouvernance : le rapport entre la paie du dirigeant et celle d'un salarié est mal lu", "etat": "LIVRÉ", "pr": "#1113", "note": "Citigroup affiche 1 309 au lieu de 17 ; six autres sociétés corrigées." },
-    { "ref": "D177", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms", "etat": "PRÊT", "pr": "—", "note": "Cinq sociétés ; aucune détenue ni suivie." },
+    { "ref": "D177", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms", "etat": "LIVRÉ", "pr": "#1114", "note": "Un bout d'intitulé n'est plus pris pour un dirigeant ; les salaires reviennent à la bonne personne." },
     { "ref": "D178", "type": "dette", "titre": "Gouvernance : la paie 2025 des dirigeants de TransMedics manque", "etat": "PRÊT", "pr": "—", "note": "Titre détenu : la ligne entière de 2025 est écartée." },
     { "ref": "D179", "type": "dette", "titre": "Gouvernance : une colonne d'actions au titre inhabituel n'est pas lue", "etat": "PRÊT", "pr": "—", "note": "Caterpillar ; ni détenu ni suivi." },
     { "ref": "D180", "type": "dette", "titre": "Gouvernance : quelques rapports de paie restent mal lus", "etat": "PRÊT", "pr": "—", "note": "Quatre sociétés ; aucune détenue ni suivie." },
+    { "ref": "D181", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms (suite)", "etat": "PRÊT", "pr": "—", "note": "Sept sociétés ; aucune détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 11:45 UTC", "etape": "Gouvernance : des bouts d'intitulé de poste étaient pris pour des noms (D177)", "resultat": "Corrigé : les salaires reviennent à la bonne personne ; une ligne ajoutée pour sept sociétés restantes.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D179, D180." },
     { "date": "2026-12-14 11:00 UTC", "etape": "Gouvernance : le rapport entre la paie du patron et celle d'un salarié était mal lu (D176)", "resultat": "Corrigé : sept sociétés affichent le chiffre qu'elles publient ; une ligne ajoutée pour les quatre restantes.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D177, D179." },
     { "date": "2026-12-14 10:03 UTC", "etape": "Gouvernance : des montants publiés restaient vides (D175)", "resultat": "Corrigé : 125 lignes d'administrateurs retrouvées, aucun montant changé.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D176, D177." },
     { "date": "2026-12-14 09:40 UTC", "etape": "Gouvernance : un intitulé de poste affiché à la place du nom (D174)", "resultat": "Corrigé : les noms des dirigeants sont lus, aucun montant changé.", "suite": "D145 et D146 lundi 14/12 au soir ; D175, D176, D177." },

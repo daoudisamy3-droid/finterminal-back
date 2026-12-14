@@ -1,0 +1,396 @@
+{
+ "C0_control": {
+  "bonus_equals_stock_without_R": 4,
+  "bonus_equals_stock_with_R": 0
+ },
+ "seen": {
+  "grids": 608,
+  "rows": 5334,
+  "rows_tying_before": 4734,
+  "rows_tying_after": 4757,
+  "values_removed": [
+   [
+    "BRK-B",
+    "executives",
+    "Warren E. Buffett",
+    2025,
+    "salary",
+    2025,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Warren E. Buffett",
+    2024,
+    "salary",
+    2024,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Warren E. Buffett",
+    2023,
+    "salary",
+    2023,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Gregory E. Abel",
+    2025,
+    "salary",
+    2025,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Gregory E. Abel",
+    2024,
+    "salary",
+    2024,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Gregory E. Abel",
+    2023,
+    "salary",
+    2023,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Ajit Jain",
+    2025,
+    "salary",
+    2025,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Ajit Jain",
+    2024,
+    "salary",
+    2024,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Ajit Jain",
+    2023,
+    "salary",
+    2023,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Marc D. Hamburg",
+    2025,
+    "salary",
+    2025,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Marc D. Hamburg",
+    2024,
+    "salary",
+    2024,
+    null
+   ],
+   [
+    "BRK-B",
+    "executives",
+    "Marc D. Hamburg",
+    2023,
+    "salary",
+    2023,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Ronald L. Sargent",
+    2025,
+    "bonus",
+    10000077,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Ronald L. Sargent",
+    2025,
+    "pension_change",
+    62016,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "David J.C. Kennerley",
+    2025,
+    "pension_change",
+    434419,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Mary Ellen Adcock",
+    2025,
+    "bonus",
+    3399986,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Mary Ellen Adcock",
+    2025,
+    "pension_change",
+    173269,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Yael Cosset",
+    2025,
+    "bonus",
+    4080023,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Yael Cosset",
+    2025,
+    "pension_change",
+    208751,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Timothy A. Massa",
+    2025,
+    "pension_change",
+    172317,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Todd A. Foley",
+    2025,
+    "bonus",
+    749971,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Todd A. Foley",
+    2025,
+    "option_awards",
+    268876,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "Todd A. Foley",
+    2025,
+    "pension_change",
+    54584,
+    null
+   ],
+   [
+    "KR",
+    "executives",
+    "W. Rodney McMullen",
+    2025,
+    "non_equity_incentive",
+    562587,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Jamie A. Beggs",
+    null,
+    "fees_earned",
+    346988,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Christopher M. Connor",
+    null,
+    "fees_earned",
+    377003,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Anders Gustafsson",
+    null,
+    "fees_earned",
+    361996,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Jacqueline C. Hinman",
+    null,
+    "fees_earned",
+    356993,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Clinton A. Lewis, Jr.",
+    null,
+    "fees_earned",
+    356993,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Scott A. Tozier",
+    null,
+    "fees_earned",
+    346988,
+    null
+   ],
+   [
+    "IP",
+    "directors",
+    "Anton V. Vincent",
+    null,
+    "fees_earned",
+    336983,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Manuel P. Alvarez",
+    null,
+    "other_compensation",
+    267500,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Peter Babej",
+    null,
+    "other_compensation",
+    133750,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Molly Campbell",
+    null,
+    "other_compensation",
+    267500,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Archana Deskus",
+    null,
+    "other_compensation",
+    267500,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Serge Dumont",
+    null,
+    "other_compensation",
+    267500,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Mark Hutchins",
+    null,
+    "other_compensation",
+    295000,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Paul H. Irving",
+    null,
+    "other_compensation",
+    290000,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Sabrina Kay",
+    null,
+    "other_compensation",
+    267500,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Jack C. Liu",
+    null,
+    "other_compensation",
+    295000,
+    null
+   ],
+   [
+    "EWBC",
+    "directors",
+    "Lester M. Sussman",
+    null,
+    "other_compensation",
+    335000,
+    null
+   ]
+  ],
+  "values_changed": [],
+  "removed_not_a_copy": [],
+  "rows_no_longer_tying": []
+ },
+ "new": {
+  "grids": 3,
+  "rows": 22,
+  "rows_tying_before": 17,
+  "rows_tying_after": 17,
+  "values_removed": [],
+  "values_changed": [],
+  "removed_not_a_copy": [],
+  "rows_no_longer_tying": []
+ }
+}

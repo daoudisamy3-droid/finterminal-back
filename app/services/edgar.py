@@ -1184,7 +1184,13 @@ class EDGARService:
     #
     # v13 (D180) : un ratio tronqué est relu entier. Un payload v12 de HOOD
     # sert 5 au lieu de 15,5.
-    _GOVERNANCE_CACHE_VERSION = "v14"
+    #
+    # v14 (D181) : les intitulés collés aux noms sont coupés. Un payload v13 de
+    # NTRS porte une paie au nom d'un collègue.
+    #
+    # v15 (D182) : une case vide ne recopie plus sa voisine. Un payload v14 de KR
+    # sert en prime le montant des actions.
+    _GOVERNANCE_CACHE_VERSION = "v15"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2166,6 +2172,7 @@ def _fetch_governance_sync(
 
     governance.relax_proxy_headers(html_extractor)  # D172
     governance.read_people_names(html_extractor)  # D174
+    governance.read_own_cells(html_extractor)  # D182, avant D175
     governance.read_offset_amounts(html_extractor)  # D175
     governance.read_shifted_years(html_extractor)  # D178
     governance.read_restricted_units(html_extractor)  # D179

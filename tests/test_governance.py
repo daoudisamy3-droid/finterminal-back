@@ -1537,3 +1537,50 @@ def test_governance_family_is_registered_in_both_routing_plans():
 
     assert get_data_sources("AAPL")["governance"] == ["edgar"]
     assert get_data_sources("AIXA.DE")["governance"] == []
+
+
+def test_an_empty_cell_does_not_copy_the_next_column(monkeypatch):
+    """D182 : chez KR les colonnes se touchent, et la prime vide de 2025 reprenait
+    les actions, la retraite vide les autres avantages."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_get_dollar_from_row", "_reads_own_cells", "_reads_offset_amounts"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    frozen = json.loads(
+        Path("docs/phase0/annee-decalee-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"]["KR"]["grids"]["executives"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_own_cells(html_extractor)
+    governance.read_own_cells(html_extractor)  # rejouer ne change rien
+    governance.read_offset_amounts(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    rows = html_extractor.extract_summary_compensation(True)
+    row = next(r for r in rows if r.total == 6035094)
+    assert (row.bonus, row.pension_change) == (None, None)
+    assert (row.stock_awards, row.other_compensation) == (3399986, 173269)
+    # Une prime réellement publiée reste servie.
+    assert next(r for r in rows if r.total == 10353230).bonus == 850000
+
+
+def test_fetch_governance_sync_reads_own_cells(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_own_cells", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+def test_an_empty_salary_does_not_read_the_year(monkeypatch):
+    """D182 : BRK-B servait `salary: 2025`, l'année lue dans la colonne voisine."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_get_dollar_from_row", "_reads_own_cells"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.read_own_cells(html_extractor)
+    col_map = {"name": 0, "salary": 1, "year": 2, "bonus": 6}
+    row = ["Ann", "", "2025", "", "", "$", "100,000"]
+    assert html_extractor._get_dollar_from_row(row, col_map, "salary") is None

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T07:05:00Z",
-      "reveil_precedent": "Gouvernance : les actions des administrateurs et des dirigeants ne sont plus vides (D172)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D173, D174",
+      "mis_a_jour": "2026-12-14T07:29:00Z",
+      "reveil_precedent": "Gouvernance : un faux salaire médian n'est plus affiché (D173)",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; F133, D174",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 515 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 543 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 544 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -753,12 +753,15 @@
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
     { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "LIVRÉ", "pr": "#1108", "note": "Les actions publiées sont lues, pour les administrateurs comme pour les dirigeants (CrowdStrike compris)." },
-    { "ref": "D173", "type": "dette", "titre": "Gouvernance : le salaire médian d'un employé d'AbbVie affiché à 100 $", "etat": "PRÊT", "pr": "—", "note": "La société publie 169 019 $ ; la valeur affichée n'a aucun contrôle." },
+    { "ref": "D173", "type": "dette", "titre": "Gouvernance : le salaire médian d'un employé d'AbbVie affiché à 100 $", "etat": "LIVRÉ", "pr": "#1109", "note": "AbbVie (100 $) et RS (9 977 089 $ au lieu de 74 489) : le faux salaire médian n'est plus affiché." },
     { "ref": "D174", "type": "dette", "titre": "Gouvernance : un intitulé de poste affiché à la place du nom d'un dirigeant", "etat": "PRÊT", "pr": "—", "note": "Vu chez Monolithic Power et CrowdStrike." },
     { "ref": "D175", "type": "dette", "titre": "Gouvernance : des montants publiés restent vides chez quelques sociétés", "etat": "PRÊT", "pr": "—", "note": "Johnson & Johnson, GE, Broadcom, Philip Morris ; aucune détenue ni suivie." },
+    { "ref": "D176", "type": "dette", "titre": "Gouvernance : le rapport entre la paie du dirigeant et celle d'un salarié est mal lu", "etat": "PRÊT", "note": "Citigroup : 17 affiché au lieu de 1 309 ; Broadcom et Reddit aussi.", "pr": "—" },
+    { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "PRÊT", "note": "Aujourd'hui un tiret sans explication.", "pr": "—" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 07:29 UTC", "etape": "Gouvernance : le salaire médian d'un employé affiché à 100 $ (D173)", "resultat": "Corrigé : AbbVie et RS n'affichent plus un faux chiffre ; deux lignes ajoutées.", "suite": "D145 et D146 lundi 14/12 au soir ; F133, D174." },
     { "date": "2026-12-14 07:05 UTC", "etape": "Gouvernance : les actions des administrateurs ne sont pas lues (D172)", "resultat": "Corrigé : 169 montants retrouvés sur 50 sociétés, aucun changé ; les actions des dirigeants de CrowdStrike reviennent aussi.", "suite": "D145 et D146 lundi 14/12 au soir ; D173, D174, D175." },
     { "date": "2026-12-14 06:43 UTC", "etape": "Gouvernance : dire les années où deux dirigeants ont été payés", "resultat": "Livré : chaque dirigeant est nommé avec ses montants, au lieu d'une année vide.", "suite": "D172, D173 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 06:10 UTC", "etape": "Corriger la rémunération du dirigeant (onglet Gouvernance)", "resultat": "Trois sociétés montraient 0 $ à tort et onze cachaient l'un de leurs deux dirigeants ; corrigé sur 44 circulaires lues.", "suite": "F132, D172 ; D145 et D146 lundi 14/12 au soir." },

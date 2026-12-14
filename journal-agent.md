@@ -1,4 +1,12 @@
 # Journal de la routine — le plus récent en tête
+
+## 2026-12-14 00:15 UTC — pilote local (Sonnet) : R86, GDELT écarté (`#1098`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1098`, critères poussés avant lecture, sonde `scripts/measure_gdelt.py`, R86 close sans code. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 17 requêtes ratées sur 22 à 6 s d'écart (16 × 429) ; une requête isolée ensuite : 429. `ticker_news` non relu (rien à comparer).
+- **Suite** : D145 et D146 le 14/12 au soir (D145 : collecte à lancer avant 21:00 UTC) ; R72-1 le 29/12 ; rien d'autre à prendre avant ces dates.
+
 ## 2026-12-14 00:00 UTC — pilote local (Sonnet) : la file complétée (`#1097`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091` et `#1093` sans réponse, aucune PR ouverte.

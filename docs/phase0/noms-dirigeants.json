@@ -1,0 +1,2117 @@
+{
+ "A": {
+  "read_at": "2026-12-14T06:45:51+00:00",
+  "tables": 22,
+  "rows": 190,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 139,
+  "names_after": 110,
+  "symbols_changed": [
+   "TMDX",
+   "CRWD",
+   "ADBE",
+   "PODD",
+   "NAVN",
+   "MPWR",
+   "AAPL",
+   "GOOGL",
+   "MSFT",
+   "META",
+   "AVGO",
+   "TSLA",
+   "LLY",
+   "BRK-B",
+   "JPM",
+   "AMD",
+   "MA",
+   "COST",
+   "CVX",
+   "BAC",
+   "INTC"
+  ],
+  "symbols": {
+   "TMDX": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Waleed H. Hassanein",
+     "Gerardo Hernandez",
+     "Tamer Khayal",
+     "Nicholas Corcoran Senior Vice",
+     "Anil Ranganath Former Senior Vice President"
+    ],
+    "names_after": [
+     "Waleed H. Hassanein, M.D.",
+     "Gerardo Hernandez",
+     "Tamer Khayal, M.D.",
+     "Nicholas Corcoran",
+     "Anil Ranganath"
+    ]
+   },
+   "TTAN": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "CRWD": {
+    "rows_before": 8,
+    "rows_after": 8,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "George KurtzChief Executive Officer",
+     "Michael Sentonas",
+     "Burt Podbere",
+     "Shawn Henry Former"
+    ],
+    "names_after": [
+     "George Kurtz",
+     "Michael Sentonas",
+     "Burt Podbere",
+     "Shawn Henry"
+    ]
+   },
+   "ADBE": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Shantanu Narayen",
+     "CHAIR OF THE BOARD AND CEO",
+     "Daniel Durn",
+     "CFO AND EXECUTIVE VICE PRESIDENT, FINANCE, TECHNOLOGY, SECURITY AND OPERATIONS",
+     "Anil Chakravarthy",
+     "PRESIDENT, CUSTOMER EXPERIENCE ORCHESTRATION BUSINESS",
+     "David Wadhwani",
+     "PRESIDENT, CREATIVITY AND PRODUCTIVITY BUSINESS",
+     "Louise Pentland(4)"
+    ],
+    "names_after": [
+     "Shantanu Narayen",
+     "Daniel Durn",
+     "Anil Chakravarthy",
+     "David Wadhwani",
+     "Louise Pentland"
+    ]
+   },
+   "PODD": {
+    "rows_before": 8,
+    "rows_after": 8,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Ashley McEvoyPresident and",
+     "Flavia PeaseExecutive Vice President",
+     "Eric BenjaminExecutive Vice President",
+     "John Kapples Senior Vice President",
+     "Prem SinghSenior Vice",
+     "James Hollingshead Former President and",
+     "Ana ChadwickFormer Executive Vice President",
+     "Mark FieldFormer Senior Vice President"
+    ],
+    "names_after": [
+     "Ashley McEvoy",
+     "Flavia Pease",
+     "Eric Benjamin",
+     "John Kapples",
+     "Prem Singh",
+     "James Hollingshead",
+     "Ana Chadwick",
+     "Mark Field"
+    ]
+   },
+   "NAVN": {
+    "rows_before": 4,
+    "rows_after": 4,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Ariel Cohen",
+     "Ilan Twig(6)",
+     "Anne Giviskos(7)Former Interim",
+     "Amy Butte(7)Former"
+    ],
+    "names_after": [
+     "Ariel Cohen",
+     "Ilan Twig",
+     "Anne Giviskos",
+     "Amy Butte"
+    ]
+   },
+   "RS": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "MPWR": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 3,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Michael Hsing",
+     "Chairman of the Board",
+     "Chief Executive Officer",
+     "Bernie Blegen",
+     "Executive Vice",
+     "Chief Financial Officer",
+     "Deming Xiao",
+     "Global Operations",
+     "Maurice Sciammas",
+     "Worldwide Sales and Marketing",
+     "Saria Tseng",
+     "Development"
+    ],
+    "names_after": [
+     "Michael Hsing",
+     "Bernie Blegen",
+     "Deming Xiao",
+     "Maurice Sciammas",
+     "Saria Tseng"
+    ]
+   },
+   "AAPL": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Tim Cook",
+     "Kevan Parekh Senior Vice President",
+     "Kate Adams Senior Vice President",
+     "Sabih Khan Senior Vice President",
+     "Luca Maestri Former Senior Vice President",
+     "Deirdre O’Brien Senior Vice"
+    ],
+    "names_after": [
+     "Tim Cook",
+     "Kevan Parekh",
+     "Kate Adams",
+     "Sabih Khan",
+     "Luca Maestri",
+     "Deirdre O’Brien"
+    ]
+   },
+   "GOOGL": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Sundar PichaiChief Executive Officer",
+     "Anat AshkenaziSenior Vice President",
+     "Ruth M. Porat",
+     "Philipp SchindlerSenior Vice President",
+     "Kent WalkerPresident"
+    ],
+    "names_after": [
+     "Sundar Pichai",
+     "Anat Ashkenazi",
+     "Ruth M. Porat",
+     "Philipp Schindler",
+     "Kent Walker"
+    ]
+   },
+   "MSFT": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Satya Nadella Chairman and",
+     "Amy E. Hood Executive Vice President and",
+     "Judson B. Althoff",
+     "Takeshi Numoto Executive Vice President and",
+     "Bradford L. Smith Vice Chair and"
+    ],
+    "names_after": [
+     "Satya Nadella",
+     "Amy E. Hood",
+     "Judson B. Althoff",
+     "Takeshi Numoto",
+     "Bradford L. Smith"
+    ]
+   },
+   "NVDA": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "AMZN": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "META": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Mark Zuckerberg",
+     "Chief Executive Officer",
+     "Susan Li",
+     "Chief Financial Officer",
+     "Christopher K. Cox",
+     "Chief Product Officer",
+     "Javier Olivan",
+     "Chief Operating Officer",
+     "Andrew Bosworth",
+     "Chief Technology Officer"
+    ],
+    "names_after": [
+     "Mark Zuckerberg",
+     "Susan Li",
+     "Christopher K. Cox",
+     "Javier Olivan",
+     "Andrew Bosworth"
+    ]
+   },
+   "AVGO": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Hock E. Tan President and",
+     "Kirsten M. Spears",
+     "Mark D. Brazeal",
+     "Charlie B. Kawwas"
+    ],
+    "names_after": [
+     "Hock E. Tan",
+     "Kirsten M. Spears",
+     "Mark D. Brazeal",
+     "Charlie B. Kawwas, Ph.D."
+    ]
+   },
+   "TSLA": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Elon Musk Technoking of Tesla and",
+     "Vaibhav Taneja",
+     "Tom Zhu SVP, APAC and Global Vehicle Manufacturing"
+    ],
+    "names_after": [
+     "Elon Musk",
+     "Vaibhav Taneja",
+     "Tom Zhu"
+    ]
+   },
+   "LLY": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "David A. Ricks",
+     "Chair",
+     "Lucas Montarce",
+     "Executive Vice President and",
+     "Daniel M. Skovronsky, M.D., Ph.D.",
+     "Executive Vice President",
+     "Anat Hakim",
+     "Jake Van Naarden",
+     "Executive Vice"
+    ],
+    "names_after": [
+     "David A. Ricks",
+     "Lucas Montarce",
+     "Daniel M. Skovronsky, M.D., Ph.D.",
+     "Anat Hakim",
+     "Jake Van Naarden"
+    ]
+   },
+   "BRK-B": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Warren E. Buffett(1)",
+     "Chief Executive Officer/Chairman",
+     "Gregory E. Abel(1)",
+     "Vice Chairman-Non Insurance Operations",
+     "Ajit Jain",
+     "Vice Chairman-Insurance Operations",
+     "Marc D. Hamburg",
+     "Senior Vice"
+    ],
+    "names_after": [
+     "Warren E. Buffett",
+     "Gregory E. Abel",
+     "Ajit Jain",
+     "Marc D. Hamburg"
+    ]
+   },
+   "JPM": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "James DimonChairman and CEO",
+     "Mary Callahan ErdoesCEO, AWM",
+     "Troy Rohrbaugh7Co-CEO, CIB",
+     "Douglas Petno9Co-CEO, CIB",
+     "Jeremy Barnum",
+     "Daniel Pinto11Vice Chair; Former"
+    ],
+    "names_after": [
+     "James Dimon",
+     "Mary Callahan Erdoes",
+     "Troy Rohrbaugh",
+     "Douglas Petno",
+     "Jeremy Barnum",
+     "Daniel Pinto"
+    ]
+   },
+   "AMD": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Chair",
+     "Executive Vice President",
+     "Executive Vice",
+     "Executive Vice President and"
+    ],
+    "names_after": [
+     "Lisa T. Su",
+     "Jean Hu",
+     "Darren Grasby",
+     "Forrest Norrod",
+     "Mark Papermaster"
+    ]
+   },
+   "JNJ": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "MA": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Michael MiebachPresident and",
+     "Sachin Mehra",
+     "Craig Vosburg",
+     "Timothy MurphyVice Chair (formerly",
+     "Edward McLaughlin",
+     "Linda Kirkpatrick"
+    ],
+    "names_after": [
+     "Michael Miebach",
+     "Sachin Mehra",
+     "Craig Vosburg",
+     "Timothy Murphy",
+     "Edward McLaughlin",
+     "Linda Kirkpatrick"
+    ]
+   },
+   "COST": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "amounts_changed": 0,
+    "duplicates_before": 2,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Ron M. Vachris",
+     "Chief Executive Officer",
+     "Gary Millerchip",
+     "Executive Vice President",
+     "Caton Frates",
+     "Pierre Riel6",
+     "Javier Polit"
+    ],
+    "names_after": [
+     "Ron M. Vachris",
+     "Gary Millerchip",
+     "Caton Frates",
+     "Pierre Riel",
+     "Javier Polit"
+    ]
+   },
+   "PLTR": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Alexander Karp",
+     "Stephen Cohen",
+     "Shyam Sankar",
+     "David Glazer",
+     "Ryan Taylor"
+    ],
+    "names_after": [
+     "Alexander Karp",
+     "Stephen Cohen",
+     "Shyam Sankar",
+     "David Glazer",
+     "Ryan Taylor"
+    ]
+   },
+   "CVX": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "M.K. Wirth Chairman and",
+     "E.P. Bonner",
+     "M.A. Nelson Vice Chairman",
+     "R.H. Pate"
+    ],
+    "names_after": [
+     "M.K. Wirth",
+     "E.P. Bonner",
+     "M.A. Nelson",
+     "R.H. Pate"
+    ]
+   },
+   "HD": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "UNH": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "BAC": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Brian T. Moynihan Chair and",
+     "Alastair M. Borthwick Executive Vice President and",
+     "Dean C. Athanasia Co-",
+     "James P. DeMare Co-",
+     "Matthew M. Koder"
+    ],
+    "names_after": [
+     "Brian T. Moynihan",
+     "Alastair M. Borthwick",
+     "Dean C. Athanasia",
+     "James P. DeMare",
+     "Matthew M. Koder"
+    ]
+   },
+   "INTC": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Lip-Bu Tan",
+     "David A. Zinsner",
+     "EVP and CFO",
+     "Naga Chandrasekaran",
+     "April Miller Boise",
+     "EVP and CLO",
+     "Michelle Johnston Holthaus",
+     "Former CEO Intel Products",
+     "Christoph Schell",
+     "Former EVP and CCO, and GM, SMG"
+    ],
+    "names_after": [
+     "Lip-Bu Tan",
+     "David A. Zinsner",
+     "Naga Chandrasekaran",
+     "April Miller Boise",
+     "Michelle Johnston Holthaus",
+     "Christoph Schell"
+    ]
+   },
+   "ORCL": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   }
+  }
+ },
+ "B": {
+  "read_at": "2026-12-14T08:52:52+00:00",
+  "tables": 25,
+  "rows": 229,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 157,
+  "names_after": 137,
+  "symbols_changed": [
+   "RTX",
+   "TMO",
+   "AMGN",
+   "TXN",
+   "AMAT",
+   "NFLX",
+   "ANET",
+   "LIN",
+   "DIS",
+   "GILD",
+   "DELL",
+   "VZ",
+   "MCD",
+   "C",
+   "WELL",
+   "KLAC",
+   "TMUS",
+   "UNP",
+   "SCHW",
+   "ACN",
+   "PGR",
+   "LOW",
+   "BMY"
+  ],
+  "symbols": {
+   "RTX": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "amounts_changed": 0,
+    "duplicates_before": 9,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "2025",
+     "2024",
+     "2023"
+    ],
+    "names_after": [
+     "Christopher T. Calio",
+     "Neil G. Mitchill, Jr.",
+     "Philip J. Jasper",
+     "Shane G. Eddy",
+     "Troy D. Brunk"
+    ]
+   },
+   "TMO": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Marc N. Casper Chairman",
+     "Stephen Williamson Senior Vice President and",
+     "Michel Lagarde Executive Vice President and",
+     "Gianluca Pettiti Executive Vice",
+     "Frederick Lowery Executive Vice"
+    ],
+    "names_after": [
+     "Marc N. Casper",
+     "Stephen Williamson",
+     "Michel Lagarde",
+     "Gianluca Pettiti",
+     "Frederick Lowery"
+    ]
+   },
+   "AMGN": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Robert A. Bradway",
+     "Peter H. Griffith Executive Vice President and",
+     "Murdo Gordon Executive Vice",
+     "David M. Reese Executive Vice President and",
+     "James E. Bradner Executive Vice"
+    ],
+    "names_after": [
+     "Robert A. Bradway",
+     "Peter H. Griffith",
+     "Murdo Gordon",
+     "David M. Reese",
+     "James E. Bradner"
+    ]
+   },
+   "IBM": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "TXN": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 3,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Haviv Ilan",
+     "Director",
+     "Chief Executive Officer",
+     "Rafael Lizardi",
+     "Senior Vice",
+     "Chief Financial Officer",
+     "Richard Templeton",
+     "Chairman of the board",
+     "Hagop Kozanian",
+     "Amichai Ron"
+    ],
+    "names_after": [
+     "Haviv Ilan",
+     "Rafael Lizardi",
+     "Richard Templeton",
+     "Hagop Kozanian",
+     "Amichai Ron"
+    ]
+   },
+   "AMAT": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Gary E. DickersonPresident and",
+     "Brice Hill Senior Vice President",
+     "Prabu G. RajaPresident",
+     "Timothy M. DeaneSenior Vice",
+     "Omkaram Nalamasu Senior Vice President"
+    ],
+    "names_after": [
+     "Gary E. Dickerson",
+     "Brice Hill",
+     "Prabu G. Raja",
+     "Timothy M. Deane",
+     "Omkaram Nalamasu"
+    ]
+   },
+   "NFLX": {
+    "rows_before": 16,
+    "rows_after": 16,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "TED SARANDOS co-",
+     "GREG PETERS co-",
+     "REED HASTINGS(7) Former Executive Chairman of the Board",
+     "SPENCER NEUMANN",
+     "DAVID HYMAN",
+     "CLETE WILLEMS(11)"
+    ],
+    "names_after": [
+     "TED SARANDOS",
+     "GREG PETERS",
+     "REED HASTINGS",
+     "SPENCER NEUMANN",
+     "DAVID HYMAN",
+     "CLETE WILLEMS"
+    ]
+   },
+   "ANET": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Jayshree Ullal",
+     "Chantelle Breithaupt",
+     "Kenneth Duda President",
+     "Marc Taxay Former Senior Vice President"
+    ],
+    "names_after": [
+     "Jayshree Ullal",
+     "Chantelle Breithaupt",
+     "Kenneth Duda",
+     "Marc Taxay"
+    ]
+   },
+   "LIN": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Sanjiv Lamba,",
+     "Chief Executive Officer",
+     "Matthew J. White,",
+     "Executive Vice",
+     "Chief Financial Officer",
+     "Guillermo Bichara",
+     "Chief Legal Officer",
+     "Sean F. Durbin",
+     "Chief Operating Officer",
+     "Benjamin W. Glazer (6)",
+     "David P. Strauss",
+     "Former Executive Vice"
+    ],
+    "names_after": [
+     "Sanjiv Lamba",
+     "Matthew J. White",
+     "Guillermo Bichara",
+     "Sean F. Durbin",
+     "Benjamin W. Glazer",
+     "David P. Strauss"
+    ]
+   },
+   "DIS": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Robert A. Iger2",
+     "Hugh F. Johnston3Senior Executive Vice President and",
+     "Horacio E. GutierrezSenior Executive Vice President",
+     "Sonia L. ColemanSenior Executive Vice President and",
+     "Kristina K. SchakeSenior Executive Vice President and"
+    ],
+    "names_after": [
+     "Robert A. Iger",
+     "Hugh F. Johnston",
+     "Horacio E. Gutierrez",
+     "Sonia L. Coleman",
+     "Kristina K. Schake"
+    ]
+   },
+   "GILD": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Daniel P. O’Day Chairman and",
+     "Andrew D. Dickinson",
+     "Johanna Mercier",
+     "Dietmar Berger",
+     "Deborah H. Telman(7) Former Executive Vice President"
+    ],
+    "names_after": [
+     "Daniel P. O’Day",
+     "Andrew D. Dickinson",
+     "Johanna Mercier",
+     "Dietmar Berger, M.D., Ph.D.",
+     "Deborah H. Telman"
+    ]
+   },
+   "DELL": {
+    "rows_before": 16,
+    "rows_after": 16,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Michael S. Dell Chairman and",
+     "David Kennedy",
+     "Jeffrey W. Clarke",
+     "Richard J. Rothberg",
+     "William F. Scannell",
+     "Yvonne McGill Former"
+    ],
+    "names_after": [
+     "Michael S. Dell",
+     "David Kennedy",
+     "Jeffrey W. Clarke",
+     "Richard J. Rothberg",
+     "William F. Scannell",
+     "Yvonne McGill"
+    ]
+   },
+   "AXP": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "VZ": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Daniel Schulman*",
+     "Anthony Skiadas Executive Vice President and",
+     "Sowmyanarayan Sampath** Former Executive Vice",
+     "Kyle Malady Executive Vice",
+     "Vandana Venkatesh Executive Vice President and",
+     "Hans Vestberg* Former Chairman and"
+    ],
+    "names_after": [
+     "Daniel Schulman",
+     "Anthony Skiadas",
+     "Sowmyanarayan Sampath",
+     "Kyle Malady",
+     "Vandana Venkatesh",
+     "Hans Vestberg"
+    ]
+   },
+   "MCD": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Christopher Kempczinski",
+     "Chairman",
+     "Ian Borden",
+     "Executive Vice",
+     "Gillian McDonald(5)",
+     "Executive Vice President",
+     "Restaurant Experience Officer",
+     "Joseph Erlinger",
+     "President, McDonald’s USA",
+     "Manuel JM Steijaert(5)"
+    ],
+    "names_after": [
+     "Christopher Kempczinski",
+     "Ian Borden",
+     "Gillian McDonald",
+     "Joseph Erlinger",
+     "Manuel JM Steijaert"
+    ]
+   },
+   "GEV": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Scott Strazik",
+     "Ken Parks",
+     "Maví Zingoni",
+     "Philippe Piron",
+     "Steven Baert",
+     "Rachel Gonzalez"
+    ],
+    "names_after": [
+     "Scott Strazik",
+     "Ken Parks",
+     "Maví Zingoni",
+     "Philippe Piron",
+     "Steven Baert",
+     "Rachel Gonzalez"
+    ]
+   },
+   "C": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Jane Fraser CEO",
+     "Mark Mason CFO",
+     "Viswas Raghavan(8) Head of Banking",
+     "Andrew Morton Head of Markets",
+     "Ernesto Torres Cantú(8)Head of International"
+    ],
+    "names_after": [
+     "Jane Fraser",
+     "Mark Mason",
+     "Viswas Raghavan",
+     "Andrew Morton",
+     "Ernesto Torres Cantú"
+    ]
+   },
+   "PEP": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "WELL": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Shankh Mitra",
+     "Chief Executive Officer",
+     "Timothy G. McHugh",
+     "Co-President and",
+     "Nikhil Chaudhri",
+     "John F. Burkart",
+     "Vice Chairman and",
+     "Matthew G. McQueen",
+     "Chief Legal Officer and"
+    ],
+    "names_after": [
+     "Shankh Mitra",
+     "Timothy G. McHugh",
+     "Nikhil Chaudhri",
+     "John F. Burkart",
+     "Matthew G. McQueen"
+    ]
+   },
+   "APH": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "ABT": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Robert B. Ford",
+     "Philip P. Boudreau",
+     "Lisa D. Earnhardt",
+     "Daniel G. Salvadori",
+     "Christopher J. Scoggins",
+     "Hubert L. Allen"
+    ],
+    "names_after": [
+     "Robert B. Ford",
+     "Philip P. Boudreau",
+     "Lisa D. Earnhardt",
+     "Daniel G. Salvadori",
+     "Christopher J. Scoggins",
+     "Hubert L. Allen"
+    ]
+   },
+   "KLAC": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Richard Wallace",
+     "Bren Higgins Executive Vice President &",
+     "Ahmad Khan President",
+     "Brian Lorig Executive Vice",
+     "Mary Beth Wilkinson Executive Vice President"
+    ],
+    "names_after": [
+     "Richard Wallace",
+     "Bren Higgins",
+     "Ahmad Khan",
+     "Brian Lorig",
+     "Mary Beth Wilkinson"
+    ]
+   },
+   "NEE": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "TMUS": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "G. Michael Sievert Vice Chairman (Former President and",
+     "Peter Osvaldik",
+     "Michael J. Katz",
+     "Jonathan A. Freier",
+     "Mark W. Nelson",
+     "Callie R. Field Former President"
+    ],
+    "names_after": [
+     "G. Michael Sievert",
+     "Peter Osvaldik",
+     "Michael J. Katz",
+     "Jonathan A. Freier",
+     "Mark W. Nelson",
+     "Callie R. Field"
+    ]
+   },
+   "UNP": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "V. James Vena",
+     "Jennifer L. Hamann EVP &",
+     "Eric J. Gehringer EVP Operations",
+     "Kenny G. Rocker EVP Marketing & Sales",
+     "Rahul Jalali EVP &",
+     "Elizabeth F. Whited Former"
+    ],
+    "names_after": [
+     "V. James Vena",
+     "Jennifer L. Hamann",
+     "Eric J. Gehringer",
+     "Kenny G. Rocker",
+     "Rahul Jalali",
+     "Elizabeth F. Whited"
+    ]
+   },
+   "QCOM": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "PFE": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "ADI": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "COP": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "SCHW": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Richard A. Wurster President and",
+     "Michael D. Verdeschi Managing Director and",
+     "Walter W. Bettinger II Co-Chairman",
+     "Charles R. Schwab5 Co-Chairman",
+     "Jonathan M. Craig Managing Director and Head of Investor Services"
+    ],
+    "names_after": [
+     "Richard A. Wurster",
+     "Michael D. Verdeschi",
+     "Walter W. Bettinger II",
+     "Charles R. Schwab",
+     "Jonathan M. Craig"
+    ]
+   },
+   "TJX": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "ACN": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "amounts_changed": 0,
+    "duplicates_before": 10,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "2025",
+     "2024",
+     "2023"
+    ],
+    "names_after": [
+     "Julie Sweet",
+     "Angie Park",
+     "Manish Sharma",
+     "John Walsh",
+     "Mauro Macchi",
+     "KC McClure"
+    ]
+   },
+   "CB": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "ISRG": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "CRM": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "LMT": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "VRTX": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "SPGI": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "PGR": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Susan Patricia Griffith",
+     "President and",
+     "John P. Sauerland",
+     "Vice President and",
+     "Patrick K. Callahan",
+     "Personal Lines",
+     "Karen B. Bailo",
+     "Commercial Lines",
+     "John Murphy",
+     "Claims"
+    ],
+    "names_after": [
+     "Susan Patricia Griffith",
+     "John P. Sauerland",
+     "Patrick K. Callahan",
+     "Personal Lines",
+     "Karen B. Bailo",
+     "Commercial Lines",
+     "John Murphy",
+     "Claims"
+    ]
+   },
+   "LOW": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 2,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Marvin R. Ellison",
+     "Chairman",
+     "Brandon J. Sink",
+     "Executive Vice President",
+     "Joseph M. McFarland III",
+     "Executive Vice",
+     "William P. Boltz",
+     "Seemantini Godbole"
+    ],
+    "names_after": [
+     "Marvin R. Ellison",
+     "Brandon J. Sink",
+     "Joseph M. McFarland III",
+     "William P. Boltz",
+     "Seemantini Godbole"
+    ]
+   },
+   "BMY": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Christopher S. Boerner",
+     "David V. ElkinsEVP and",
+     "Cristian Massacesi(7)",
+     "Adam Lenkowsky EVP",
+     "Greg MeyersEVP",
+     "Samit Hirawat(8)"
+    ],
+    "names_after": [
+     "Christopher S. Boerner, Ph.D.",
+     "David V. Elkins",
+     "Cristian Massacesi(7), M.D.",
+     "Adam Lenkowsky",
+     "Greg Meyers",
+     "Samit Hirawat(8), M.D."
+    ]
+   }
+  }
+ },
+ "C": {
+  "read_at": "2026-12-14T08:56:49+00:00",
+  "tables": 26,
+  "rows": 221,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 172,
+  "names_after": 139,
+  "symbols_changed": [
+   "ADP",
+   "ALL",
+   "AMT",
+   "APD",
+   "APO",
+   "BA",
+   "CAH",
+   "CDNS",
+   "CI",
+   "CL",
+   "CSX",
+   "CVS",
+   "ELV",
+   "EQIX",
+   "EW",
+   "FAST",
+   "FCX",
+   "FTNT",
+   "GD",
+   "GWW",
+   "HCA",
+   "HLT",
+   "HON",
+   "ITW",
+   "KMI"
+  ],
+  "symbols": {
+   "ADP": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Maria Black President and",
+     "Peter J. Hadley",
+     "Michael A. Bonarti",
+     "Joseph DeSilva EVP",
+     "Sreeni Kutam"
+    ],
+    "names_after": [
+     "Maria Black",
+     "Peter J. Hadley",
+     "Michael A. Bonarti",
+     "Joseph DeSilva",
+     "Sreeni Kutam"
+    ]
+   },
+   "ALL": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Thomas J. WilsonChair",
+     "John Dugenske",
+     "Jesse MertenExecutive Vice President; President",
+     "Mario RizzoExecutive Vice President;",
+     "Andréa Carter Executive Vice President",
+     "Zulfikar JeevanjeeExecutive Vice President;"
+    ],
+    "names_after": [
+     "Thomas J. Wilson",
+     "John Dugenske",
+     "Jesse Merten",
+     "Mario Rizzo",
+     "Andréa Carter",
+     "Zulfikar Jeevanjee"
+    ]
+   },
+   "AMT": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Steven O. Vondran",
+     "Rodney M. SmithExecutive Vice President",
+     "Olivier PuechExecutive Vice",
+     "Ruth T. Dowling(4)Executive Vice President",
+     "Eugene M. Noel(5)Executive Vice President and"
+    ],
+    "names_after": [
+     "Steven O. Vondran",
+     "Rodney M. Smith",
+     "Olivier Puech",
+     "Ruth T. Dowling",
+     "Eugene M. Noel"
+    ]
+   },
+   "APD": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Eduardo Menezes",
+     "Melissa N. SchaefferExecutive Vice President and",
+     "Kurt LefevereGroup",
+     "Matthew LeporeExecutive Vice President",
+     "Francesco MaioneGroup"
+    ],
+    "names_after": [
+     "Eduardo Menezes",
+     "Melissa N. Schaeffer",
+     "Kurt LefevereGroup",
+     "Matthew Lepore",
+     "Francesco MaioneGroup"
+    ]
+   },
+   "APO": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Marc Rowan",
+     "Martin Kelly",
+     "James Belardi",
+     "John Zito",
+     "Whitney Chatterjee,",
+     "Chief Legal Officer"
+    ],
+    "names_after": [
+     "Marc Rowan",
+     "Martin Kelly",
+     "James Belardi",
+     "John Zito",
+     "Whitney Chatterjee"
+    ]
+   },
+   "BA": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Stephanie F. Pope President and",
+     "Brett C. Gerry",
+     "Brian J. West Former"
+    ],
+    "names_after": [
+     "Stephanie F. Pope",
+     "Brett C. Gerry",
+     "Brian J. West"
+    ]
+   },
+   "BKNG": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "CAH": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Jason M. Hollar",
+     "Chief Executive Officer",
+     "Aaron E. Alt",
+     "Chief Financial Officer",
+     "Stephen M. Mason",
+     "Chief Executive Officer, Global Medical Products and Distribution Segment",
+     "Deborah L. Weitzman",
+     "Chief Executive Officer, Pharmaceutical and Specialty Solutions Segment",
+     "Jessica L. Mayer",
+     "Chief Legal and Compliance Officer"
+    ],
+    "names_after": [
+     "Jason M. Hollar",
+     "Aaron E. Alt",
+     "Stephen M. Mason",
+     "Deborah L. Weitzman",
+     "Jessica L. Mayer"
+    ]
+   },
+   "CDNS": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Anirudh Devgan President and",
+     "John M. Wall Senior Vice President and",
+     "Paul Scannell Senior Vice",
+     "Paul Cunningham Senior Vice",
+     "Chin-Chi Teng Senior Vice"
+    ],
+    "names_after": [
+     "Anirudh Devgan",
+     "John M. Wall",
+     "Paul Scannell",
+     "Paul Cunningham",
+     "Chin-Chi Teng"
+    ]
+   },
+   "CI": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "David M. Cordani Chair and",
+     "Ann M. Dennison Executive Vice President",
+     "Brian C. Evanko President and",
+     "Nicole S. Jones Executive Vice President",
+     "Everett NevilleExecutive Vice"
+    ],
+    "names_after": [
+     "David M. Cordani",
+     "Ann M. Dennison",
+     "Brian C. Evanko",
+     "Nicole S. Jones",
+     "Everett Neville"
+    ]
+   },
+   "CL": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Noel Wallace Chairman",
+     "Stanley J. Sutula III",
+     "Jennifer M. Daniels",
+     "Shane Grant",
+     "Panagiotis Tsourapas"
+    ],
+    "names_after": [
+     "Noel Wallace",
+     "Stanley J. Sutula III",
+     "Jennifer M. Daniels",
+     "Shane Grant",
+     "Panagiotis Tsourapas"
+    ]
+   },
+   "CSX": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Stephen F. Angel(1)President and",
+     "Kevin S. BooneExecutive VicePresident and",
+     "Michael A. Cory(1)Executive VicePresident and",
+     "Stephen FortuneExecutive VicePresident and",
+     "Diana B. Sorfleet(1)Retired ExecutiveVice President and",
+     "Joseph R. Hinrichs(2)Former Presidentand",
+     "Sean R. Pelkey(2)Former ExecutiveVice President and"
+    ],
+    "names_after": [
+     "Stephen F. Angel",
+     "Kevin S. Boone",
+     "Michael A. Cory",
+     "Stephen Fortune",
+     "Diana B. Sorfleet(1)Retired Executive",
+     "Joseph R. Hinrichs",
+     "Sean R. Pelkey"
+    ]
+   },
+   "CVS": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "J. David Joyner President and",
+     "Brian O. Newman Executive Vice President and",
+     "Tilak Mandadi Executive Vice President",
+     "Steven H. Nelson Executive Vice",
+     "Prem S. Shah Executive Vice",
+     "Thomas F. Cowhey Former Executive Vice President and"
+    ],
+    "names_after": [
+     "J. David Joyner",
+     "Brian O. Newman",
+     "Tilak Mandadi",
+     "Steven H. Nelson",
+     "Prem S. Shah",
+     "Thomas F. Cowhey"
+    ]
+   },
+   "ELV": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Gail BoudreauxPresident and",
+     "Mark KayeEVP and",
+     "Peter HaytaianEVP and",
+     "Felicia NorwoodEVP and",
+     "Morgan Kendrick EVP and"
+    ],
+    "names_after": [
+     "Gail Boudreaux",
+     "Mark Kaye",
+     "Peter Haytaian",
+     "Felicia Norwood",
+     "Morgan Kendrick"
+    ]
+   },
+   "EMR": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "EPD": {
+    "rows_before": 14,
+    "rows_after": 14,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "A. James Teague",
+     "W. Randall Fowler",
+     "Graham W. Bacon",
+     "Brent B. Secrest",
+     "Christian M. Nelly"
+    ],
+    "names_after": [
+     "A. James Teague",
+     "W. Randall Fowler",
+     "Graham W. Bacon",
+     "Brent B. Secrest",
+     "Christian M. Nelly"
+    ]
+   },
+   "EQIX": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Adaire Fox-Martin",
+     "Keith Taylor",
+     "Raouf AbdelEVP, Global Operations",
+     "Jon Lin",
+     "Shane Paladin"
+    ],
+    "names_after": [
+     "Adaire Fox-Martin",
+     "Keith Taylor",
+     "Raouf Abdel",
+     "Jon Lin",
+     "Shane Paladin"
+    ]
+   },
+   "EW": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Mr. Zovighian",
+     "Chief Executive Officer and Director",
+     "Mr. Ullem",
+     "Corporate Vice President",
+     "Mr. Bobo",
+     "Corporate Vice",
+     "Ms. Brüls",
+     "Mr. Chopra",
+     "Mr. Wood (7)",
+     "Former Corporate Vice"
+    ],
+    "names_after": [
+     "Mr. Zovighian",
+     "Mr. Ullem",
+     "Mr. Bobo",
+     "Ms. Brüls",
+     "Mr. Chopra",
+     "Mr. Wood"
+    ]
+   },
+   "FAST": {
+    "rows_before": 19,
+    "rows_after": 19,
+    "amounts_changed": 0,
+    "duplicates_before": 1,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Daniel L. Florness",
+     "Chief Executive Officer",
+     "Max H. Tunnicliff (6)",
+     "Sheryl A. Lisowski (7)",
+     "Executive Vice",
+     "Accounting Officer and Treasurer",
+     "Jeffery M. Watts (8)",
+     "President and",
+     "Chief Sales Officer",
+     "Charles S. Miller",
+     "Senior",
+     "President - Sales",
+     "John L. Soderberg",
+     "President - Information Technology",
+     "Holden Lewis (9)",
+     "Former Senior Executive Vice",
+     "and"
+    ],
+    "names_after": [
+     "Daniel L. Florness",
+     "Max H. Tunnicliff",
+     "Sheryl A. Lisowski",
+     "Accounting Officer and Treasurer",
+     "Jeffery M. Watts",
+     "Charles S. Miller",
+     "John L. Soderberg",
+     "Holden Lewis"
+    ]
+   },
+   "FCX": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Kathleen L. Quirk President and",
+     "Richard C. Adkerson Chairman of the Board",
+     "Maree E. Robertson Executive Vice President and",
+     "Stephen T. Higgins Executive Vice President and",
+     "Douglas N. Currault II Executive Vice"
+    ],
+    "names_after": [
+     "Kathleen L. Quirk",
+     "Richard C. Adkerson",
+     "Maree E. Robertson",
+     "Stephen T. Higgins",
+     "Douglas N. Currault II"
+    ]
+   },
+   "FDX": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [],
+    "names_after": []
+   },
+   "FTNT": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Ken Xie",
+     "Chief Executive Officer",
+     "Michael Xie",
+     "President and",
+     "Officer",
+     "Christiane Ohlgart",
+     "Keith Jensen",
+     "Former",
+     "John Whittle",
+     "Chief Operating Officer"
+    ],
+    "names_after": [
+     "Ken Xie",
+     "Michael Xie",
+     "Christiane Ohlgart",
+     "Keith Jensen",
+     "John Whittle"
+    ]
+   },
+   "GD": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Phebe N. Novakovic Chairman and",
+     "Kimberly A. Kuryea Senior Vice President",
+     "Jason W. Aiken Executive Vice",
+     "Mark L. Burns Executive Vice",
+     "Danny Deep"
+    ],
+    "names_after": [
+     "Phebe N. Novakovic",
+     "Kimberly A. Kuryea",
+     "Jason W. Aiken",
+     "Mark L. Burns",
+     "Danny Deep"
+    ]
+   },
+   "GWW": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "D.G. Macpherson Chairman of the Board &",
+     "Deidra C. Merriwether Senior Vice President &",
+     "Paige K. Robbins Senior Vice",
+     "Nancy L. Berardinelli-Krantz Senior Vice President &",
+     "Melanie J. Tinto Senior Vice President &"
+    ],
+    "names_after": [
+     "D.G. Macpherson",
+     "Deidra C. Merriwether",
+     "Paige K. Robbins",
+     "Nancy L. Berardinelli-Krantz",
+     "Melanie J. Tinto"
+    ]
+   },
+   "HCA": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "amounts_changed": 0,
+    "duplicates_before": 3,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Samuel N. Hazen",
+     "Chief Executive",
+     "Officer",
+     "Michael A. Marks",
+     "Executive Vice",
+     "Jon M. Foster",
+     "and",
+     "Michael R. McAlevey",
+     "– Chief Legal and",
+     "Michael S. Cuffe, M.D."
+    ],
+    "names_after": [
+     "Samuel N. Hazen",
+     "Michael A. Marks",
+     "Jon M. Foster",
+     "Michael R. McAlevey",
+     "– Chief Legal and",
+     "Michael S. Cuffe, M.D."
+    ]
+   },
+   "HLT": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Christopher J. NassettaPresident &",
+     "Kevin J. JacobsEVP",
+     "Christopher W. Silcock(7)",
+     "Christian H. CharnauxEVP",
+     "Laura A. FuentesEVP"
+    ],
+    "names_after": [
+     "Christopher J. Nassetta",
+     "Kevin J. Jacobs",
+     "Christopher W. Silcock",
+     "Christian H. Charnaux",
+     "Laura A. Fuentes"
+    ]
+   },
+   "HON": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Vimal KapurChairman and",
+     "Michal StepniakSenior VicePresident and",
+     "James CurrierPresident and",
+     "James Masso(3)President and",
+     "Billal Hammoud(4)President and",
+     "Gregory P. LewisFormer Senior Vice President and",
+     "Lucian BoldeaFormer President and"
+    ],
+    "names_after": [
+     "Vimal Kapur",
+     "Michal Stepniak",
+     "James Currier",
+     "James Masso",
+     "Billal Hammoud",
+     "Gregory P. Lewis",
+     "Lucian Boldea"
+    ]
+   },
+   "ITW": {
+    "rows_before": 14,
+    "rows_after": 14,
+    "amounts_changed": 0,
+    "duplicates_before": 2,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Christopher A. O’Herlihy",
+     "President &",
+     "Michael M. Larsen",
+     "Senior Vice",
+     "Chief Financial Officer",
+     "Axel R.J. Beck(1)",
+     "Executive Vice",
+     "T. Kenneth Escoe",
+     "Mary K. Lawler",
+     "Chief Human Resources Officer"
+    ],
+    "names_after": [
+     "Christopher A. O’Herlihy",
+     "Michael M. Larsen",
+     "Axel R.J. Beck",
+     "T. Kenneth Escoe",
+     "Mary K. Lawler"
+    ]
+   },
+   "KMI": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "amounts_changed": 0,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "names_not_printed": [],
+    "names_before": [
+     "Kimberly A. Dang",
+     "David P. MichelsVice President and",
+     "Dax A. Sanders(e)Executive Vice",
+     "Sital K. Mody(f)Vice",
+     "John W. Schlosser(f)Vice"
+    ],
+    "names_after": [
+     "Kimberly A. Dang",
+     "David P. Michels",
+     "Dax A. Sanders",
+     "Sital K. Mody",
+     "John W. Schlosser"
+    ]
+   }
+  }
+ },
+ "C0_control": {
+  "MPWR": true,
+  "CRWD": true
+ }
+}

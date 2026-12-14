@@ -40,7 +40,9 @@ from __future__ import annotations
 
 import html
 import re
+import threading
 import unicodedata
+from dataclasses import replace
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -596,6 +598,84 @@ def relax_proxy_headers(extractor: Any) -> None:
             ))
             for column, p in patterns
         ]
+
+
+# Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
+_TITLE_LINE = re.compile(
+    r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
+    r"corporate|cto|development|director|evp|executive|finance|financial|former|"
+    r"general|global|group|interim|legal|marketing|officer|operations|president|"
+    r"sales|secretary|senior|svp|technology|treasurer|vice|worldwide)(?![a-z]))",
+    re.I,
+)
+# Une ligne d'intitulé peut aussi finir ainsi (MCD « Restaurant Experience Officer »).
+_TITLE_END = re.compile(r"\bOfficer(?: and)?$")
+# Là où un intitulé commence quand il est collé à la suite du nom. « co- » exige
+# une espace ou une majuscule : « Franco-Lopez » n'est pas un intitulé.
+_GLUED_TITLE = re.compile(
+    r"(?:(?<=\S )|(?<=[a-zà-ÿ).,*\d]))"
+    r"(?:Former|Interim|Senior|Executive\b|Vice Chair|Vice President|Chief |President|"
+    r"Chair(?:man|woman|person)?\b|Managing Director|Head of |Board\b|General Counsel|"
+    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO)"
+    r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d)])Co-(?=[A-Z]|$)"
+)
+_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|\s*\d{1,2}|\*)+$")
+
+
+def read_people_names(extractor: Any) -> None:
+    """D174 : un intitulé de poste n'est plus servi comme le nom d'un dirigeant.
+
+    Le tableau publie le nom sur la première ligne d'un bloc et l'intitulé sur
+    les suivantes, dans la même colonne ; edgartools prend toute cellule non vide
+    pour une nouvelle personne (MPWR « Executive Vice », AMD sans aucun nom).
+    Une ligne d'intitulé laisse la personne en place et complète sa fonction ;
+    un intitulé collé au nom est coupé. Rien n'est déduit : chaque nom est un
+    morceau d'une cellule publiée (`docs/phase0/noms-dirigeants.md`). Posé une
+    fois par processus ; l'état d'une lecture est propre à son fil.
+    """
+    if getattr(extractor, "_reads_people_names", False):
+        return
+    split = extractor._split_name_title
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def split_name_title(cell: str) -> tuple[str, str]:
+        text = " ".join(cell.replace("​", "").split())
+        person = getattr(reading, "person", "")
+        cut = _GLUED_TITLE.search(text)
+        if cut and len(text[: cut.start()].split()) < 2:
+            cut = None
+        if _TITLE_LINE.match(text) or (
+            not cut and "," not in text and _TITLE_END.search(text)
+        ):
+            if not person:
+                return split(cell)
+            lines = reading.titles.setdefault(person, [])
+            if text not in lines:
+                lines.append(text)
+            return "", ""  # edgartools garde alors la personne en cours
+        if cut:
+            name, title = text[: cut.start()], text[cut.start():]
+        else:
+            name, title = split(cell)
+        name = _NOTE_AFTER_NAME.sub("", name.strip()).strip(" ,")
+        # La même condition qu'edgartools pour changer de personne en cours.
+        if name and not any(word in name.lower() for word in ("total", "footnote", "note")):
+            reading.person = name
+        return name, title
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.person, reading.titles = "", {}
+        entries = extract(tree)
+        return entries and [
+            replace(e, title=" ".join(filter(None, [e.title, *reading.titles[e.name]])))
+            if e.name in reading.titles else e
+            for e in entries
+        ]
+
+    extractor._split_name_title = split_name_title
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_people_names = True
 
 
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:

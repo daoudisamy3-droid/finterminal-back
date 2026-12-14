@@ -1163,7 +1163,10 @@ class EDGARService:
     #
     # v6 (D173) : une médiane contredite sort à `null`. Un payload v5 d'ABBV
     # sert encore 100 $.
-    _GOVERNANCE_CACHE_VERSION = "v6"
+    #
+    # v7 (D174) : les intitulés ne sont plus servis comme des noms. Un payload
+    # v6 d'AMD ne nomme aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v7"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2144,6 +2147,7 @@ def _fetch_governance_sync(
     from edgar.proxy import html_extractor
 
     governance.relax_proxy_headers(html_extractor)  # D172
+    governance.read_people_names(html_extractor)  # D174
 
     if selection is None:
         limiter.acquire_sync()

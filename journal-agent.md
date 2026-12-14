@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 10:00 UTC — pilote local (Sonnet) : D174, les noms des dirigeants (`#1111`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1111` ouverte, CI verte, à fusionner par le pilote ; cache gouvernance `v7`.
+- **Mesuré** : 73 tableaux, 0 montant changé ; panel lu à l'aveugle : 172 noms servis → 139, dont 5 intitulés restants (D177).
+- **À relire après déploiement** : `ticker_governance` de `CRWD` et `MPWR` au MCP.
+- **Suite** : D175, D176, D177 ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir.
+
 ## 2026-12-14 09:00 UTC — pilote local (Sonnet) : F133 inscrite `LIVRÉ` (`#1110`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

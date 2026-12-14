@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 07:49 UTC — pilote local (Sonnet) : D173, le faux salaire médian (`#1109`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1109`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge).
+- **Mesuré** : « ratio + total » seuls refusée (`AVGO`, `C`, `RDDT` : médiane juste, ratio mal lu) ; avec le texte en troisième témoin, `ABBV` (100 $) et `RS` suivi (9 977 089 $ pour 74 489) sortent à `null`. 56 circulaires neuves.
+- **Poste** : suite locale 8 983 verts, 2 rouges connus de `test_governance.py`.
+- **Ouvert** : D176 (ratio mal lu : `C`, `AVGO`, `RDDT`), F133 (l'écran ne dit pas la raison du tiret). Vu sans ligne : chez `RS`, des intitulés de résolutions coupés.
+- **Suite** : après déploiement, relire `ticker_governance("RS")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; F133 (ligne front), D174.
+
 ## 2026-12-14 07:05 UTC — pilote local (Sonnet) : D172, les actions des administrateurs (`#1108`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

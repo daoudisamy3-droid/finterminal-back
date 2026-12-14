@@ -728,8 +728,10 @@ def read_option_headers(extractor: Any) -> None:
 
 
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
+# D190 : « Sr. » (WSBC), un tiret (PARR), des diplômes seuls (ARQT).
 _TITLE_LINE = re.compile(
-    r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
+    r"^(?:co-|[-–—]|sr\.|(?:(?:M\.D\.|Ph\.D\.|J\.D\.)[, ]*)+$|"
+    r"(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
     r"general|global|group|head of|interim|legal|marketing|officer|operations|president|"
     r"sales|secretary|senior|svp|technology|treasurer|vice|vp|worldwide)(?![a-z]))",
@@ -750,18 +752,23 @@ _GLUED_TITLE = re.compile(
     # D185 : EQT « BolenExec VP ».
     r"Exec\.? (?=VP\b|Vice )|"
     # D187 : FHN, AAON, FLR, TFX.
-    r"SEVP|Special Advisor|Business Group|Corporate (?=Vice President))"
+    r"SEVP|Special Advisor|Business Group|Corporate (?=Vice President)|"
+    # D190 : RNST, APPN, MMS.
+    r"Principal (?=Executive|Financial|Accounting)|General Manager\b|GM (?=U\.S\.))"
+    # D190 : CWK « ,Global President », HAL et QLYS « Director, President ».
+    r"|(?<=,)Global (?=President)"
+    r"|(?<=\S )Director(?=, (?:President|Executive|Chief|Chair))"
     # D187 : PACS « MurrayDirector », MKL « Heatonformer Executive ».
     r"|(?<=[a-zà-ÿ)\d])Director\b"
     r"|(?<=[a-zà-ÿ)\d])former (?=Executive|Chief|President|Senior|Vice|Chair|Interim)"
     # D185 : AR, l'intitulé entre parenthèses ; « (Chip) » est un surnom.
     r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|Former|Interim|CEO|CFO|"
-    r"Sr\. Vice|Senior|Executive|Vice|EVP|SVP)\b)"
+    r"Sr\. Vice|Senior|Executive|Vice|EVP|SVP|General Counsel)\b)"
     r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)(?:[a-z ,]|$))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
 )
 # L'appel de note, seul ou suivi d'un autre (MLM « Kohn10, 11 »).
-_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|(?:\s*,)?\s*\d{1,2}|\*)+$")
+_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|(?:\s*,)?\s*\d{1,2}/?|\*)+$")
 _FUNCTION_WORD = re.compile(
     r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )

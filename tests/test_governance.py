@@ -858,6 +858,15 @@ def test_the_third_line_of_a_title_is_never_a_person(monkeypatch, symbol, served
     # « Wilsonb » : la note « b » cite « Mr. Wilson ».
     ("cases-voisines-brut", "MKL", ["Thomas S. Gayner", "Michael R. Heaton", "Simon Wilson",
                                     "Richard R. Grinnan", "Brian J. Costanzo"]),
+    ("intitules-suite-brut", "WSBC", [
+        "Jeffrey H. Jackson", "Daniel K. Weiss, Jr.", "Jayson M. Zatta", "Michael L. Perkins",
+        "Jan M. Pattishall-Krupinski", "Brent E. Richmond"]),
+    ("intitules-suite-brut", "APPN", [
+        "Matthew Calkins", "Srdjan Tanjga", "Mark Lynch", "Robert Kramer", "Mark Dorsey",
+        "Pavel Zamudio-Ramirez"]),
+    ("intitules-suite-brut", "ARQT", [
+        "Todd Franklin Watanabe", "Latha Vairavan", "Patrick E. Burnett", "L. Todd Edwards",
+        "Masaru Matsuda, J.D.", "David Topper"]),
 ])
 def test_every_name_served_is_a_person(monkeypatch, gel, symbol, names):
     rows = _frozen_executives(monkeypatch, symbol, f"{gel}.json")
@@ -966,6 +975,20 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     ("Head of Corporate M&A", ""),
     ("Cao Wei", "Cao Wei"),  # un nom, pas le sigle
     ("Ann Lee Sr.", "Ann Lee Sr."),
+    # D190 : « Sr. », un tiret ou des diplômes en tête ; « Principal », « General
+    # Manager », « GM », « Global », « Director, » collés ; appel « 5/ ».
+    ("Sr. Executive Vice", ""),
+    ("–President and Chief Executive Officer", ""),
+    ("– Senior Vice President,", ""),
+    ("M.D., Ph.D.", ""),
+    ("Kevin D. Chapman(1) Principal Executive Officer", "Kevin D. Chapman"),
+    ("Robert Kramer(5)General Manager", "Robert Kramer"),
+    ("Ilene R. BaylinsonGM U.S. Services", "Ilene R. Baylinson"),
+    ("ANDREW MCDONALD,Global President & COO", "ANDREW MCDONALD"),
+    ("J. Shannon Slocum Director, Executive Vice President", "J. Shannon Slocum"),
+    ("Heng W. Chen 5/ Former Executive Vice President", "Heng W. Chen"),
+    ("Michele Weisbaum (General Counsel)", "Michele Weisbaum"),
+    ("Masaru Matsuda, J.D.", "Masaru Matsuda, J.D."),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor
@@ -1164,12 +1187,30 @@ def test_a_short_row_that_cannot_be_checked_is_left_alone(row):
 
 
 def test_a_table_that_would_give_someone_two_rows_a_year_is_not_moved_back():
-    """D189 : RNST, un nom non reconnu ; reculer ses lignes les donnerait à un autre."""
+    """D189 : SPHR, une période de transition ; reculer ses lignes ferait un doublon."""
+    from scripts.measure_intitules_colles import frozen
+    from scripts.measure_salaire_decale import read
+
+    grid = next(g for key, g in frozen().items() if key.endswith(" SPHR"))
+    keys = [(r["name"], r["year"]) for r in read("executives", grid, True)]
+    assert keys and len(keys) == len(set(keys))
+
+
+def test_a_name_followed_by_principal_officer_recovers_the_earlier_years():
+    """D190 : RNST, « Principal » collé ; D189 ne pouvait pas y reculer les lignes.
+
+    Mabry recevait sa paie sous « Chapman ». Les huit lignes retrouvées retombent
+    sur leur total publié (`docs/phase0/intitules-reste.md`).
+    """
     from scripts.measure_salaire_decale import read
 
     frozen = json.loads(Path("docs/phase0/intitules-suite-brut.json").read_text(encoding="utf-8"))
     rows = read("executives", frozen["symbols"]["RNST"]["grids"]["executives"], True)
-    assert not [r for r in rows if r["year"] < 2025]
+    pay = {(r["name"], r["year"]): r["salary"] for r in rows}
+    assert pay["C. Mitchell Waycaster", 2024] == 765000
+    assert pay["Kevin D. Chapman", 2024] == 630000
+    assert pay["James C. Mabry IV", 2024] == 560000
+    assert pay["James C. Mabry IV", 2023] == 560000
 
 
 def test_an_amount_in_the_year_column_is_never_read_as_a_year():

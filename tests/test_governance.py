@@ -8,6 +8,8 @@ valeurs cassées : ce sont elles que le module doit intercepter.
 from __future__ import annotations
 
 import asyncio
+import json
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -558,6 +560,52 @@ def test_fetch_governance_sync_reads_the_peo_person_by_person(monkeypatch):
     assert payload["counters"]["degraded_fields"] == ["ceo_compensation"]
 
 
+@pytest.mark.parametrize(
+    "symbol, table, name, column, expected",
+    [
+        ("TTAN", "directors", "Michael Brown", "stock_awards", 199765),  # « Stockawards($)(2) »
+        ("PODD", "directors", "Luciana Borio", "stock_awards", 249738),  # « StockAwards(1) »
+        # Le nom collé à la fonction est celui qu'edgartools sert aujourd'hui.
+        ("CRWD", "executives", "George KurtzChief Executive Officer", "stock_awards", 31850681),
+    ],
+)
+def test_collated_proxy_headers_are_read_as_published_columns(
+    monkeypatch, symbol, table, name, column, expected
+):
+    """D172 : les grilles RÉELLES gelées, lues par le vrai lecteur d'edgartools."""
+    from edgar.proxy import html_extractor
+
+    frozen = json.loads(
+        Path("docs/phase0/actions-administrateurs-brut.json").read_text(encoding="utf-8")
+    )
+    grid = frozen["symbols"][symbol]["grids"][table]
+    governance.relax_proxy_headers(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    extract = (html_extractor.extract_director_compensation if table == "directors"
+               else html_extractor.extract_summary_compensation)
+    row = next(r for r in extract(True) if r.name == name)
+    assert getattr(row, column) == expected
+
+
+def test_relaxing_proxy_headers_twice_changes_nothing():
+    from edgar.proxy import html_extractor
+
+    governance.relax_proxy_headers(html_extractor)
+    once = [p.pattern for _, p in html_extractor._DIR_COMP_COLUMN_PATTERNS]
+    governance.relax_proxy_headers(html_extractor)
+    assert [p.pattern for _, p in html_extractor._DIR_COMP_COLUMN_PATTERNS] == once
+    assert not any(r"\s+" in pattern for pattern in once)
+
+
+def test_fetch_governance_sync_relaxes_the_headers_before_reading(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "relax_proxy_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_pvp_years_sorts_out_of_order_input():
     years = governance.build_pvp_years(list(reversed(AAPL_PVP_ROWS)), AAPL_EXEC_COMP_ROWS)
     assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]
@@ -838,6 +886,11 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         Filing=lambda **kwargs: _Filing(statement),
     )
     monkeypatch.setitem(sys.modules, "edgar", module)
+    # D172 : le bloc sync importe aussi le lecteur de tableaux ; des listes vides
+    # suffisent, la règle elle-même est jugée sur le vrai module plus haut.
+    extractor = SimpleNamespace(_SCT_COLUMN_PATTERNS=[], _DIR_COMP_COLUMN_PATTERNS=[])
+    monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
+    monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
 
 
 def test_fetch_governance_sync_builds_a_full_payload(monkeypatch):

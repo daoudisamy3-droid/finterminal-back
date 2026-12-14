@@ -1157,7 +1157,10 @@ class EDGARService:
     # v4 (D171) : la rémunération du dirigeant est lue personne par personne
     # (`peos`, `peo_unavailable_reason`). Un payload v3 de PODD garde cinq `0`
     # fabriqués et la médiane des salariés comme salaire du CEO.
-    _GOVERNANCE_CACHE_VERSION = "v4"
+    #
+    # v5 (D172) : les colonnes à en-tête collé sont lues. Un payload v4 de TTAN
+    # garde `stock_awards` à `null` sur ses cinq administrateurs.
+    _GOVERNANCE_CACHE_VERSION = "v5"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2135,6 +2138,9 @@ def _fetch_governance_sync(
     survit à tout et reste le recours du lecteur.
     """
     from edgar import Company, Filing  # import local : pas d'edgartools au boot.
+    from edgar.proxy import html_extractor
+
+    governance.relax_proxy_headers(html_extractor)  # D172
 
     if selection is None:
         limiter.acquire_sync()

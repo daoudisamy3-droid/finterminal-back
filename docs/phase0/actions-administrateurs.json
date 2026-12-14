@@ -1,0 +1,1109 @@
+{
+ "read_at": "2026-12-14T06:45:51+00:00",
+ "C0_control": {
+  "TTAN": true,
+  "PODD": true
+ },
+ "tables": {
+  "directors": {
+   "symbols_with_table": 24,
+   "rows_after": 240,
+   "symbols_gaining": [
+    "TTAN",
+    "PODD",
+    "GOOGL",
+    "V",
+    "MA",
+    "COST",
+    "PLTR",
+    "INTC",
+    "PM"
+   ],
+   "values_gained": 76,
+   "values_lost": 0,
+   "sum_broken": 2,
+   "symbols_unexplained_before": [
+    "TTAN",
+    "PODD",
+    "GOOGL",
+    "V",
+    "JNJ",
+    "MA",
+    "COST",
+    "PLTR",
+    "GE",
+    "INTC",
+    "PM"
+   ],
+   "symbols_unexplained_after": [
+    "JNJ",
+    "GE"
+   ]
+  },
+  "executives": {
+   "symbols_with_table": 22,
+   "rows_after": 190,
+   "symbols_gaining": [
+    "TMDX",
+    "CRWD",
+    "AVGO",
+    "AMD",
+    "MA",
+    "COST",
+    "PLTR",
+    "CVX",
+    "INTC"
+   ],
+   "values_gained": 93,
+   "values_lost": 0,
+   "sum_broken": 4,
+   "symbols_unexplained_before": [
+    "TMDX"
+   ],
+   "symbols_unexplained_after": []
+  }
+ },
+ "symbols": {
+  "EOG": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "TMDX": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {
+     "stock_awards": 8,
+     "option_awards": 8
+    },
+    "sum_broken": [],
+    "unexplained_before": 1,
+    "unexplained_after": 0
+   }
+  },
+  "TTAN": {
+   "directors": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "lost": [],
+    "gained": {
+     "stock_awards": 5
+    },
+    "sum_broken": [],
+    "unexplained_before": 5,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "CRWD": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 8,
+    "rows_after": 8,
+    "lost": [],
+    "gained": {
+     "stock_awards": 7
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "BSX": {
+   "directors": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "ADBE": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "PODD": {
+   "directors": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {
+     "stock_awards": 9
+    },
+    "sum_broken": [
+     {
+      "row": [
+       "Robert L. Huffines",
+       null
+      ],
+      "total": 149306,
+      "sum": 163749,
+      "values": {
+       "fees_earned": 14443,
+       "stock_awards": 149306,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": null
+      }
+     }
+    ],
+    "unexplained_before": 9,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 8,
+    "rows_after": 8,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "NAVN": {
+   "directors": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 4,
+    "rows_after": 4,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "RS": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "MPWR": {
+   "directors": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "AAPL": {
+   "directors": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "GOOGL": {
+   "directors": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {
+     "stock_awards": 7
+    },
+    "sum_broken": [],
+    "unexplained_before": 7,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "MSFT": {
+   "directors": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "NVDA": {
+   "directors": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "AMZN": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "META": {
+   "directors": {
+    "rows_before": 14,
+    "rows_after": 14,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 15,
+    "rows_after": 15,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "AVGO": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {
+     "stock_awards": 9
+    },
+    "sum_broken": [
+     {
+      "row": [
+       "Kirsten M. Spears",
+       2023
+      ],
+      "total": 15242125,
+      "sum": 14741850,
+      "values": {
+       "salary": 412000,
+       "bonus": null,
+       "stock_awards": 14310050,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": 19800
+      }
+     },
+     {
+      "row": [
+       "Mark D. Brazeal",
+       2024
+      ],
+      "total": 28981943,
+      "sum": 28278119,
+      "values": {
+       "salary": 526319,
+       "bonus": null,
+       "stock_awards": 27731100,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": 20700
+      }
+     },
+     {
+      "row": [
+       "Mark D. Brazeal",
+       2023
+      ],
+      "total": 15494834,
+      "sum": 14844850,
+      "values": {
+       "salary": 515000,
+       "bonus": null,
+       "stock_awards": 14310050,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": 19800
+      }
+     },
+     {
+      "row": [
+       "Charlie B. Kawwas",
+       2023
+      ],
+      "total": 49684515,
+      "sum": 48902800,
+      "values": {
+       "salary": 721000,
+       "bonus": null,
+       "stock_awards": 48162000,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": 19800
+      }
+     }
+    ],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "TSLA": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "LLY": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "BRK-B": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "WMT": {
+   "directors": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "SKHY": {
+   "no_proxy": true
+  },
+  "JPM": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "V": {
+   "directors": {
+    "rows_before": 11,
+    "rows_after": 11,
+    "lost": [],
+    "gained": {
+     "stock_awards": 10
+    },
+    "sum_broken": [],
+    "unexplained_before": 1,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "MU": {
+   "directors": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "AMD": {
+   "directors": {
+    "rows_before": 8,
+    "rows_after": 8,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "lost": [],
+    "gained": {
+     "option_awards": 13
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "XOM": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "JNJ": {
+   "directors": {
+    "rows_before": 13,
+    "rows_after": 13,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 13,
+    "unexplained_after": 13
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "MA": {
+   "directors": {
+    "rows_before": 11,
+    "rows_after": 11,
+    "lost": [],
+    "gained": {
+     "stock_awards": 11
+    },
+    "sum_broken": [],
+    "unexplained_before": 4,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 6,
+    "rows_after": 6,
+    "lost": [],
+    "gained": {
+     "stock_awards": 6,
+     "option_awards": 6
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "ASML": {
+   "no_proxy": true
+  },
+  "ABBV": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "COST": {
+   "directors": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {
+     "stock_awards": 9
+    },
+    "sum_broken": [],
+    "unexplained_before": 9,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 9,
+    "rows_after": 9,
+    "lost": [],
+    "gained": {
+     "stock_awards": 9
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "CSCO": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "PLTR": {
+   "directors": {
+    "rows_before": 4,
+    "rows_after": 4,
+    "lost": [],
+    "gained": {
+     "stock_awards": 4
+    },
+    "sum_broken": [],
+    "unexplained_before": 4,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 5,
+    "rows_after": 5,
+    "lost": [],
+    "gained": {
+     "stock_awards": 2
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "KO": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "CVX": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 7,
+    "rows_after": 7,
+    "lost": [],
+    "gained": {
+     "stock_awards": 7,
+     "option_awards": 7
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "PG": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "PANW": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "HD": {
+   "directors": {
+    "rows_before": 11,
+    "rows_after": 11,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "MRK": {
+   "directors": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "GE": {
+   "directors": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 10,
+    "unexplained_after": 10
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "UNH": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "BAC": {
+   "directors": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "NVS": {
+   "no_proxy": true
+  },
+  "PCCYF": {
+   "no_proxy": true
+  },
+  "INTC": {
+   "directors": {
+    "rows_before": 14,
+    "rows_after": 14,
+    "lost": [],
+    "gained": {
+     "stock_awards": 10
+    },
+    "sum_broken": [],
+    "unexplained_before": 9,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 10,
+    "rows_after": 10,
+    "lost": [],
+    "gained": {
+     "stock_awards": 10,
+     "option_awards": 1
+    },
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "PM": {
+   "directors": {
+    "rows_before": 11,
+    "rows_after": 11,
+    "lost": [],
+    "gained": {
+     "stock_awards": 11
+    },
+    "sum_broken": [
+     {
+      "row": [
+       "André Calantzopoulos",
+       null
+      ],
+      "total": 744711,
+      "sum": 700170,
+      "values": {
+       "fees_earned": 525000,
+       "stock_awards": 175170,
+       "option_awards": null,
+       "non_equity_incentive": null,
+       "pension_change": null,
+       "other_compensation": null
+      }
+     }
+    ],
+    "unexplained_before": 1,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "AZN": {
+   "no_proxy": true
+  },
+  "ORCL": {
+   "directors": {
+    "rows_before": 12,
+    "rows_after": 12,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   },
+   "executives": {
+    "rows_before": 0,
+    "rows_after": 0,
+    "lost": [],
+    "gained": {},
+    "sum_broken": [],
+    "unexplained_before": 0,
+    "unexplained_after": 0
+   }
+  },
+  "HSBC": {
+   "no_proxy": true
+  }
+ }
+}

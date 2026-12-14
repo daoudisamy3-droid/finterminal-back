@@ -1,0 +1,219 @@
+{
+ "vu": {
+  "tables": 257,
+  "rows": 2622,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 1371,
+  "names_after": 1368,
+  "changed": {
+   "vu actions-administrateurs-brut AMZN": [
+    [
+     2025,
+     "Jeffrey P. Bezos Founder and",
+     "Jeffrey P. Bezos"
+    ],
+    [
+     2024,
+     "Jeffrey P. Bezos Founder and",
+     "Jeffrey P. Bezos"
+    ],
+    [
+     2023,
+     "Jeffrey P. Bezos Founder and",
+     "Jeffrey P. Bezos"
+    ]
+   ],
+   "vu annee-decalee-brut MLM": [
+    [
+     2025,
+     "Bradley D. Kohn10",
+     "Bradley D. Kohn"
+    ]
+   ],
+   "vu annee-decalee-brut GEHC": [
+    [
+     2025,
+     "VP and",
+     "James Saccaro"
+    ]
+   ],
+   "vu annee-decalee-brut ODFL": [
+    [
+     2023,
+     "Strategic Development",
+     "Cecil E. Overbey, Jr."
+    ]
+   ],
+   "vu intitules-restants-d-brut ALAB": [
+    [
+     2025,
+     "Jitendra Mohan,Co-Founder",
+     "Jitendra Mohan"
+    ],
+    [
+     2025,
+     "Sanjay Gajendra,Co-Founder",
+     "Sanjay Gajendra"
+    ]
+   ],
+   "vu intitules-restants-d-brut EQT": [
+    [
+     2025,
+     "J.E.B. BolenExec VP Operations",
+     "J.E.B. BolenExec"
+    ],
+    [
+     2025,
+     "Sarah FentonExec VP Upstream",
+     "Sarah FentonExec"
+    ]
+   ],
+   "vu intitules-restants-d-brut EXPD": [
+    [
+     2023,
+     "Geographies",
+     "Kelly K. Blacker"
+    ]
+   ],
+   "vu intitules-restants-d-brut NTRS": [
+    [
+     2025,
+     "MICHAEL G. O’GRADYChairman and",
+     "MICHAEL G. O’GRADY"
+    ],
+    [
+     2025,
+     "DAVID W. FOX, JR.",
+     "PETER B. CHERECWICH"
+    ],
+    [
+     2025,
+     "JASON J. TYLER",
+     "THOMAS A. SOUTH"
+    ]
+   ],
+   "vu intitules-restants-d-brut PCG": [
+    [
+     2025,
+     "Stephanie N. WilliamsVP and Controller, PG&E Corporation and VP",
+     "Stephanie N. Williams"
+    ]
+   ],
+   "vu intitules-restants-d-brut TER": [
+    [
+     2023,
+     "Test",
+     "Shannon Poulin"
+    ]
+   ],
+   "vu montants-decales-brut NEE": [
+    [
+     2025,
+     "John W. Ketchum(2)",
+     "John W. Ketchum"
+    ],
+    [
+     2024,
+     "John W. Ketchum(2)",
+     "John W. Ketchum"
+    ]
+   ],
+   "vu unites-restreintes-2-brut DOW": [
+    [
+     2023,
+     "Research & Development",
+     "A. N. Sreeram"
+    ]
+   ],
+   "vu unites-restreintes-2-brut PFGC": [
+    [
+     2026,
+     "SCOTT E. MCPHERSONChief",
+     "SCOTT E. MCPHERSON"
+    ],
+    [
+     2025,
+     "SCOTT E. MCPHERSONChief",
+     "SCOTT E. MCPHERSON"
+    ],
+    [
+     2024,
+     "SCOTT E. MCPHERSONChief",
+     "SCOTT E. MCPHERSON"
+    ]
+   ],
+   "vu unites-restreintes-brut WRB": [
+    [
+     2023,
+     "Investments",
+     "James G. Shiel"
+    ]
+   ]
+  }
+ },
+ "E": {
+  "tables": 51,
+  "rows": 505,
+  "amounts_changed": 0,
+  "duplicates_created": [],
+  "names_not_printed": {},
+  "names_before": 270,
+  "names_after": 266,
+  "changed": {
+   "E intitules-colles-brut CLH": [
+    [
+     2023,
+     "Sustainability Solutions",
+     "Brian P. Weber"
+    ]
+   ],
+   "E intitules-colles-brut COO": [
+    [
+     2025,
+     "Albert G. White IIIPresident & Chief",
+     "Albert G. White III"
+    ]
+   ],
+   "E intitules-colles-brut CSGP": [
+    [
+     2025,
+     "Andrew C. Florance Founder and Chief",
+     "Andrew C. Florance"
+    ],
+    [
+     2024,
+     "Andrew C. Florance Founder and Chief",
+     "Andrew C. Florance"
+    ],
+    [
+     2023,
+     "Andrew C. Florance Founder and Chief",
+     "Andrew C. Florance"
+    ]
+   ],
+   "E intitules-colles-brut DINO": [
+    [
+     2023,
+     "Commercial",
+     "Steven C. Ledbetter"
+    ]
+   ],
+   "E intitules-colles-brut ENSG": [
+    [
+     2023,
+     "Ensign Services, Inc.",
+     "Spencer W. Burton"
+    ]
+   ],
+   "E intitules-colles-brut IVZ": [
+    [
+     2023,
+     "Head of the Americas and EMEA",
+     "Douglas J. Sharp"
+    ]
+   ]
+  }
+ }
+}

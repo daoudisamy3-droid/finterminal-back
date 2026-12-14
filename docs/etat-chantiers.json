@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T13:15:00Z",
-      "reveil_precedent": "Gouvernance : ratios de paie coupés en chemin (D180)",
+      "mis_a_jour": "2026-12-14T14:20:00Z",
+      "reveil_precedent": "Gouvernance : des intitulés de poste restaient mêlés aux noms (D181)",
       "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D182",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -761,14 +761,16 @@
     { "ref": "D178", "type": "dette", "titre": "Gouvernance : la paie 2025 des dirigeants de TransMedics manque", "etat": "LIVRÉ", "pr": "#1115", "note": "La paie 2025 des dirigeants de TransMedics s'affiche, et celle d'autres sociétés qui manquait pour la même raison." },
     { "ref": "D179", "type": "dette", "titre": "Gouvernance : une colonne d'actions au titre inhabituel n'est pas lue", "etat": "LIVRÉ", "pr": "#1116", "note": "Caterpillar ; ni détenu ni suivi." },
     { "ref": "D180", "type": "dette", "titre": "Gouvernance : quelques rapports de paie restent mal lus", "etat": "LIVRÉ", "pr": "#1117", "note": "Le ratio de paie coupé en chemin est relu entier." },
-    { "ref": "D181", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms (suite)", "etat": "PRÊT", "pr": "—", "note": "Sept sociétés ; aucune détenue ni suivie." },
+    { "ref": "D181", "type": "dette", "titre": "Gouvernance : quelques intitulés de poste restent mêlés aux noms (suite)", "etat": "LIVRÉ", "pr": "#1118", "note": "Les noms des dirigeants sont débarrassés des bouts d'intitulé ; aucun montant changé." },
     { "ref": "D182", "type": "dette", "titre": "Gouvernance : chez Kroger, une case vide recopie le montant d'à côté", "etat": "PRÊT", "pr": "—", "note": "Sept lignes ; titre ni détenu ni suivi." },
     { "ref": "D183", "type": "dette", "titre": "Gouvernance : chez JPMorgan et IQVIA, des exercices manquent encore", "etat": "PRÊT", "pr": "—", "note": "Titres ni détenus ni suivis." },
     { "ref": "D184", "type": "dette", "titre": "Gouvernance : une colonne « Stock Options » n'est pas reconnue", "etat": "PRÊT", "pr": "—", "note": "Titre ni détenu ni suivi." },
+    { "ref": "D185", "type": "dette", "titre": "Gouvernance : quatre noms gardent un bout d'intitulé", "etat": "PRÊT", "pr": "—", "note": "Trois sociétés ; aucune détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-14 14:20 UTC", "etape": "Gouvernance : des bouts d'intitulé restaient mêlés aux noms (D181)", "resultat": "Corrigé ; chez Northern Trust, deux rémunérations étaient au nom d'un collègue et reviennent à la bonne personne.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184, D185." },
     { "date": "2026-12-14 13:15 UTC", "etape": "Gouvernance : des ratios de paie patron / salarié étaient coupés en chemin (D180)", "resultat": "Corrigé : neuf sociétés sur un nouveau lot de 67 affichaient un chiffre faux.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184." },
     { "date": "2026-12-14 13:00 UTC", "etape": "Gouvernance : les actions des administrateurs restaient vides chez certaines sociétés (D179)", "resultat": "Corrigé chez cinq sociétés, dont une qui les affichait à tort comme des options.", "suite": "D145 et D146 lundi 14/12 au soir ; D180, D182, D183." },
     { "date": "2026-12-14 12:45 UTC", "etape": "Gouvernance : la paie 2025 des dirigeants de TransMedics manquait (D178)", "resultat": "Corrigé, ainsi que la même absence chez d'autres sociétés, dont CrowdStrike 2026.", "suite": "D145 et D146 lundi 14/12 au soir ; D179, D180, D182, D183." },

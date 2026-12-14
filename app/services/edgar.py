@@ -1184,7 +1184,7 @@ class EDGARService:
     #
     # v13 (D180) : un ratio tronqué est relu entier. Un payload v12 de HOOD
     # sert 5 au lieu de 15,5.
-    _GOVERNANCE_CACHE_VERSION = "v13"
+    _GOVERNANCE_CACHE_VERSION = "v14"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

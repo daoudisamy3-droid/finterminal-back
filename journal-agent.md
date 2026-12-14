@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 15:57 UTC — pilote local (Sonnet) : D183, les exercices manquants de JPM et IQV (`#1120`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1120`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v16`. D182 vérifiée en production (`BRK-B` : salaire `null`).
+- **Mesuré** : 611 grilles, 0 ligne perdue ou changée ; `JPM` 6 → 15, `IQV` 0 → 13, `OTIS` 0 → 15.
+- **Suite** : après déploiement relire `ticker_governance("JPM")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, jusqu'au 15/12 02:00, poste hors veille** ; D146 le soir (après 22:00 UTC) ; D184.
+
 ## 2026-12-14 15:40 UTC — pilote local (Sonnet) : D182, les montants recopiés de la case voisine (`#1119`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

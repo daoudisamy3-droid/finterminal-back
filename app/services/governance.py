@@ -1160,6 +1160,82 @@ def read_rowspan_headers(extractor: Any) -> None:
     extractor._reads_rowspan_headers = True
 
 
+# Le passage EST le titre du tableau, pas une phrase qui le cite.
+_YEARS = r"(?:(?:fiscal(?:\s*years?)?|fy)\s*)?(?:20\d\d(?:\s*(?:,|and|&|through|to|[-–—])\s*)?)*"
+_SCT_TITLE = re.compile(
+    rf"(?:[\divx]+\s*[.)]\s*)?{_YEARS}\s*summary\s*compensation\s*tables?"
+    rf"(?:\s*(?:for|in|[-–—:|])?\s*{_YEARS})?(?:\s*\(continued\))?(?:\s*\(\w{{1,2}}\))?[\s.*]*"
+)
+_SCT_HEADERS = ("year", "salary", "total")
+
+
+def _titled_sct_table(extractor: Any, tree: Any) -> Any:
+    """Le premier tableau de rémunération qui suit un passage qui en est le titre."""
+    for in_table in (False, True):
+        for el in tree.iter():
+            if el.tag not in extractor._HEADING_TAGS:
+                continue
+            text = " ".join((el.text_content() or "").replace("\u200b", "").split()).lower()
+            if (len(text) > 150 or not _SCT_TITLE.fullmatch(text)
+                    or extractor._is_inside_link(el)
+                    or extractor._is_inside_table(el) is not in_table):
+                continue
+            found = []
+            for table in extractor._iter_following_tables(el, limit=10):
+                trs = list(table.iter("tr"))
+                head = " ".join(
+                    (cell.text_content() or "").strip()
+                    for tr in trs[:3] for cell in tr if cell.tag in ("td", "th")
+                ).lower()
+                score, valid = extractor._score_sct_table(head)
+                if (len(trs) >= 3 and valid and all(w in head for w in _SCT_HEADERS)
+                        and ("name" in head or "principal" in head)):
+                    found.append((score, len(trs), table))
+            if found:
+                return max(found, key=lambda item: item[:2])[2]
+    return None
+
+
+def _ties_to_total(entry: Any) -> bool:
+    parts = sum(getattr(entry, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total")
+    return entry.total is not None and abs(parts - entry.total) <= 2
+
+
+def read_far_table(extractor: Any) -> None:
+    """D188 : un tableau loin de la première mention n'est plus perdu.
+
+    edgartools s'arrête au premier passage qui cite « summary compensation
+    table » et ne note que les dix tableaux suivants : chez UTHR c'est une
+    phrase, et le tableau est 160 tableaux plus loin. Ne joue que quand il ne
+    trouve RIEN, et le tableau n'est servi que si chaque ligne retombe sur son
+    total publié (`docs/phase0/tableau-lointain.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_far_table", False):
+        return
+    find = extractor._find_section_table
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def find_section_table(tree: Any, anchors: Any, rejects: Any, scorer: Any,
+                           *args: Any, **kwargs: Any) -> Any:
+        table = find(tree, anchors, rejects, scorer, *args, **kwargs)
+        if table is None and tree is not None and scorer is extractor._score_sct_table:
+            table = _titled_sct_table(extractor, tree)
+            reading.far = table is not None
+        return table
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.far = False
+        entries = extract(tree)
+        if reading.far and entries and not all(map(_ties_to_total, entries)):
+            return None
+        return entries
+
+    extractor._find_section_table = find_section_table
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_far_table = True
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

@@ -8,7 +8,7 @@ puis la route qui sert le journal.
 from __future__ import annotations
 
 import asyncio
-from datetime import date, timedelta
+from datetime import date
 from typing import Any
 
 import pytest
@@ -107,9 +107,9 @@ def test_un_statut_jamais_saisi_est_refuse():
     [
         ({"verdict": "NON_COMPLIANT"}, ["statut_non_conforme"]),
         ({"verdict": "QUESTIONABLE"}, ["statut_douteux"]),
-        ({"verified_at": date.today() - timedelta(days=200)}, ["statut_perime"]),
+        ({"verified_at": date(2020, 1, 1)}, ["statut_perime"]),
         (
-            {"verdict": "NON_COMPLIANT", "verified_at": date.today() - timedelta(days=200)},
+            {"verdict": "NON_COMPLIANT", "verified_at": date(2020, 1, 1)},
             ["statut_non_conforme", "statut_perime"],
         ),
     ],

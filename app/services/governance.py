@@ -267,6 +267,7 @@ def build_pay_ratio(
     ceo_compensation: Any,
     median_employee_compensation: Any,
     peo_total_comp: Any,
+    peo_totals: list[float] | None = None,
 ) -> dict[str, Any]:
     """Bloc pay ratio, recoupé avant d'être servi.
 
@@ -293,15 +294,20 @@ def build_pay_ratio(
     valeur sort telle qu'elle est déposée — y compris un `peo_total_comp` de
     442 (SMCI). Une heuristique d'invraisemblance supprimerait de la vraie
     donnée sur des émetteurs qu'on ne peut pas tester un par un.
+
+    `peo_totals` (D171) porte les totaux non nuls de CHAQUE dirigeant du
+    dernier exercice : `ceo` doit recouper l'un d'eux. Sans lui, le `0` qu'
+    edgartools lit chez PODD désarmait la garde, et la médiane des salariés
+    (94 703 $) sortait comme rémunération du CEO.
     """
     ratio_value = coerce_ratio(ratio)
     ceo = coerce_money(ceo_compensation)
     median = coerce_money(median_employee_compensation)
-    peo_total = coerce_money(peo_total_comp)
+    witnesses = [w for w in peo_totals or [coerce_money(peo_total_comp)] if w]
 
     degraded_reason: str | None = None
-    if ceo is not None and peo_total is not None and peo_total != 0:
-        if abs(ceo - peo_total) / abs(peo_total) > CEO_COMP_TOLERANCE:
+    if ceo is not None and witnesses:
+        if all(abs(ceo - w) / abs(w) > CEO_COMP_TOLERANCE for w in witnesses):
             ceo = None
             degraded_reason = "ceo_comp_mismatch"
 
@@ -343,7 +349,81 @@ _PVP_COLUMNS = (
 _COMPENSATION_TOTALS = ("peo_total_comp", "neo_avg_total_comp")
 
 
-def build_pvp_years(records: Any, compensation_records: Any = None) -> list[dict[str, Any]]:
+# D171 : les deux montants du dirigeant, un fait par PERSONNE et par exercice.
+_PEO_CONCEPTS = {
+    "peo_total_comp": "ecd:PeoTotalCompAmt",
+    "peo_actually_paid_comp": "ecd:PeoActuallyPaidCompAmt",
+}
+_PEO_PERSON_COLUMN = "dim_ecd_IndividualAxis"
+
+
+def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
+    """Rémunération du dirigeant par exercice, lue personne par personne.
+
+    edgartools garde UN fait par fin d'exercice (`drop_duplicates`) sans
+    regarder qui il concerne. Mesuré le 2026-12-14 sur 44 circulaires
+    (`docs/phase0/remuneration-dirigeant.md`) : `0` servi chez PODD, V et HD
+    (le « — » d'un dirigeant qui n'était pas en poste), et l'un des deux
+    montants pris sans le dire les années de transition (AMZN 2021 : 1,7 M$
+    pour Bezos, 212,7 M$ pour Jassy).
+
+    Une seule personne non nulle : ses montants. Plusieurs : `null`, et
+    `peos` les porte tous — ni somme, ni choix. Une personne SEULE à `0` est
+    un fait et le reste.
+    """
+    amounts: dict[str, dict[str | None, dict[str, float]]] = {}
+    conflicts: set[str] = set()
+    columns = {concept: column for column, concept in _PEO_CONCEPTS.items()}
+    for record in records or []:
+        column = columns.get(record.get("concept")) if isinstance(record, dict) else None
+        end = None if column is None else _present(record.get("period_end"))
+        value = None if end is None else coerce_money(_present(record.get("numeric_value")))
+        if value is None:
+            continue
+        key = str(end)[:10]
+        member = _present(record.get(_PEO_PERSON_COLUMN))
+        person = amounts.setdefault(key, {}).setdefault(
+            None if member is None else str(member), {}
+        )
+        known = person.setdefault(column, value)
+        # AVGO balise 2 268 000 000 dans le tableau et 2 267 505 200 dans sa
+        # note : le même montant, arrondi. Au-delà de 1 %, on ne tranche pas.
+        if abs(known - value) > CEO_COMP_TOLERANCE * abs(known):
+            conflicts.add(key)
+
+    years: dict[str, dict[str, Any]] = {}
+    for key, people in amounts.items():
+        paid = {who: a for who, a in people.items() if any(a.values())}
+        year: dict[str, Any] = {**dict.fromkeys(_PEO_CONCEPTS), "peos": None,
+                                "peo_unavailable_reason": None}
+        if key in conflicts or (len(people) > 1 and not paid):
+            year["peo_unavailable_reason"] = "ambiguous_peo"
+        elif len(paid) > 1:
+            year["peo_unavailable_reason"] = "several_peos"
+            year["peos"] = [
+                {"executive_member": who, **{c: a.get(c) for c in _PEO_CONCEPTS}}
+                for who, a in sorted(paid.items(), key=lambda item: item[0] or "")
+            ]
+        else:
+            year.update(next(iter((paid or people).values())))
+        years[key] = year
+    return years
+
+
+def latest_peo_totals(peo_years: dict[str, dict[str, Any]]) -> list[float]:
+    """Totaux non nuls des dirigeants du dernier exercice, témoins du pay ratio."""
+    if not peo_years:
+        return []
+    last = peo_years[max(peo_years)]
+    rows = last["peos"] or [last]
+    return [row["peo_total_comp"] for row in rows if row["peo_total_comp"]]
+
+
+def build_pvp_years(
+    records: Any,
+    compensation_records: Any = None,
+    peo_years: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     """Séries pay-vs-performance, un élément par exercice.
 
     Le bloc le plus fiable de tout le chantier : rempli sur **19/19** des
@@ -382,6 +462,12 @@ def build_pvp_years(records: Any, compensation_records: Any = None) -> list[dict
         source = totals.get(end or "", {})
         for column in _COMPENSATION_TOTALS:
             year[column] = coerce_money(source.get(column))
+        # D171 : la lecture par personne remplace celle d'edgartools, qui n'en
+        # garde qu'une au hasard de l'ordre du tableau.
+        year.update(
+            (peo_years or {}).get((end or "")[:10])
+            or {"peos": None, "peo_unavailable_reason": None}
+        )
         years.append(year)
     # Ordre chronologique : le tableau d'origine l'est déjà, mais rien ne le
     # garantit sur un émetteur non testé, et une série de valeurs à l'envers

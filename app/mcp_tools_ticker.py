@@ -1432,7 +1432,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         ENTRE CHAMPS, jamais une impression d'invraisemblance.
 
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
-        exercices, `pay_ratio` un seul. Pas de proxy déposé -> 200 avec des
+        exercices, `pay_ratio` un seul. Deux dirigeants la même année :
+        `peo_total_comp` et `peo_actually_paid_comp` sont `null`
+        (`peo_unavailable_reason: "several_peos"`) et `peos` porte les
+        montants de chacun ; ne pas les additionner. Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

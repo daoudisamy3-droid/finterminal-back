@@ -1,0 +1,450 @@
+{
+ "read_at": "2026-12-14T05:35:03+00:00",
+ "titles_read": 44,
+ "not_read": {
+  "SKHY": {
+   "no_proxy": true
+  },
+  "ASML": {
+   "no_proxy": true
+  },
+  "NVS": {
+   "no_proxy": true
+  },
+  "PCCYF": {
+   "no_proxy": true
+  },
+  "AZN": {
+   "no_proxy": true
+  },
+  "HSBC": {
+   "no_proxy": true
+  }
+ },
+ "C0_control": {
+  "zeros": 10,
+  "ceo": 94703
+ },
+ "C1_zero_years": 18,
+ "C1_not_explained": [],
+ "zero_titles": [
+  "HD",
+  "PODD",
+  "V"
+ ],
+ "C2_single": "357/358",
+ "C2_broken": [
+  "AVGO 2025-11-02 peo_actually_paid_comp"
+ ],
+ "C3_changed": [
+  {
+   "key": "PODD 2021-12-31 peo_total_comp",
+   "today": 0.0,
+   "rule": 9723273.0,
+   "in_page_table": null
+  },
+  {
+   "key": "PODD 2021-12-31 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 9120882.0,
+   "in_page_table": null
+  },
+  {
+   "key": "PODD 2023-12-31 peo_total_comp",
+   "today": 0.0,
+   "rule": 12379765.0,
+   "in_page_table": null
+  },
+  {
+   "key": "PODD 2023-12-31 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 12803863.0,
+   "in_page_table": null
+  },
+  {
+   "key": "PODD 2024-12-31 peo_total_comp",
+   "today": 0.0,
+   "rule": 13302350.0,
+   "in_page_table": null
+  },
+  {
+   "key": "PODD 2024-12-31 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 32707769.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2024-09-30 peo_total_comp",
+   "today": 0.0,
+   "rule": 25999293.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2024-09-30 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 37464375.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2025-09-30 peo_total_comp",
+   "today": 0.0,
+   "rule": 31560660.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2025-09-30 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 55819305.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2026-09-30 peo_total_comp",
+   "today": 0.0,
+   "rule": 36721661.0,
+   "in_page_table": null
+  },
+  {
+   "key": "V 2026-09-30 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 49528069.0,
+   "in_page_table": null
+  },
+  {
+   "key": "HD 2026-02-01 peo_total_comp",
+   "today": 0.0,
+   "rule": 16191127.0,
+   "in_page_table": null
+  },
+  {
+   "key": "HD 2026-02-01 peo_actually_paid_comp",
+   "today": 0.0,
+   "rule": 12120694.0,
+   "in_page_table": null
+  }
+ ],
+ "C3_contradictions": [],
+ "several": [
+  {
+   "key": "EOG 2021-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 8602291.0,
+   "people": {
+    "eog:Mr.ThomasMember": 8602291.0,
+    "eog:Mr.YacobMember": 9752887.0
+   }
+  },
+  {
+   "key": "EOG 2021-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 23431751.0,
+   "people": {
+    "eog:Mr.ThomasMember": 23431751.0,
+    "eog:Mr.YacobMember": 13893824.0
+   }
+  },
+  {
+   "key": "PODD 2022-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 0.0,
+   "people": {
+    "podd:JamesHollingsheadMember": 10817028.0,
+    "podd:ShaceyPetrovicMember": 15711252.0
+   }
+  },
+  {
+   "key": "PODD 2022-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 0.0,
+   "people": {
+    "podd:JamesHollingsheadMember": 16062320.0,
+    "podd:ShaceyPetrovicMember": 13495700.0
+   }
+  },
+  {
+   "key": "PODD 2025-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 0.0,
+   "people": {
+    "podd:AshleyMcEvoyMember": 18858968.0,
+    "podd:JamesHollingsheadMember": 13224270.0
+   }
+  },
+  {
+   "key": "PODD 2025-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 0.0,
+   "people": {
+    "podd:AshleyMcEvoyMember": 25206415.0,
+    "podd:JamesHollingsheadMember": -32119390.0
+   }
+  },
+  {
+   "key": "AMZN 2021-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 1681840.0,
+   "people": {
+    "amzn:BezosMember": 1681840.0,
+    "amzn:JassyMember": 212701169.0
+   }
+  },
+  {
+   "key": "AMZN 2021-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 1681840.0,
+   "people": {
+    "amzn:BezosMember": 1681840.0,
+    "amzn:JassyMember": 208002373.0
+   }
+  },
+  {
+   "key": "AVGO 2025-11-02 peo_actually_paid_comp",
+   "reason": "ambiguous_peo",
+   "today": 2268000000.0,
+   "people": {}
+  },
+  {
+   "key": "V 2023-09-30 peo_total_comp",
+   "reason": "several_peos",
+   "today": 29722432.0,
+   "people": {
+    "v:KellyMember": 29722432.0,
+    "v:MclnerneyMember": 22604568.0
+   }
+  },
+  {
+   "key": "V 2023-09-30 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 52828948.0,
+   "people": {
+    "v:KellyMember": 52828948.0,
+    "v:MclnerneyMember": 37908528.0
+   }
+  },
+  {
+   "key": "ABBV 2024-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 18492517.0,
+   "people": {
+    "abbv:MichaelMember": 18492517.0,
+    "abbv:GonzalezMember": 28502888.0
+   }
+  },
+  {
+   "key": "ABBV 2024-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 33323947.0,
+   "people": {
+    "abbv:MichaelMember": 33323947.0,
+    "abbv:GonzalezMember": 67567568.0
+   }
+  },
+  {
+   "key": "COST 2024-09-01 peo_total_comp",
+   "reason": "several_peos",
+   "today": 12229741.0,
+   "people": {
+    "cost:RonM.VachrisMember": 12229741.0,
+    "cost:W.CraigJelinekMember": 16049870.0
+   }
+  },
+  {
+   "key": "COST 2024-09-01 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 18702319.0,
+   "people": {
+    "cost:RonM.VachrisMember": 18702319.0,
+    "cost:W.CraigJelinekMember": 29445370.0
+   }
+  },
+  {
+   "key": "PG 2022-06-30 peo_total_comp",
+   "reason": "several_peos",
+   "today": 18595382.0,
+   "people": {
+    "pg:DavidTaylorMember": 18595382.0,
+    "pg:Mr.MoellerMember": 17716015.0
+   }
+  },
+  {
+   "key": "PG 2022-06-30 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 34333232.0,
+   "people": {
+    "pg:DavidTaylorMember": 34333232.0,
+    "pg:Mr.MoellerMember": 30332659.0
+   }
+  },
+  {
+   "key": "PG 2026-06-30 peo_total_comp",
+   "reason": "several_peos",
+   "today": 18976742.0,
+   "people": {
+    "pg:MrJejurikarMember": 18976742.0,
+    "pg:Mr.MoellerMember": 19073909.0
+   }
+  },
+  {
+   "key": "PG 2026-06-30 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 10804041.0,
+   "people": {
+    "pg:MrJejurikarMember": 10804041.0,
+    "pg:Mr.MoellerMember": 2707148.0
+   }
+  },
+  {
+   "key": "HD 2023-01-29 peo_total_comp",
+   "reason": "several_peos",
+   "today": 14619789.0,
+   "people": {
+    "hd:TedDeckerMember": 14619789.0,
+    "hd:CraigAMenearMember": 9020862.0
+   }
+  },
+  {
+   "key": "HD 2023-01-29 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 7501985.0,
+   "people": {
+    "hd:TedDeckerMember": 7501985.0,
+    "hd:CraigAMenearMember": -2905659.0
+   }
+  },
+  {
+   "key": "MRK 2021-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 13722121.0,
+   "people": {
+    "mrk:Mr.DavisMember": 13722121.0,
+    "mrk:Mr.FrazierMember": 15196920.0
+   }
+  },
+  {
+   "key": "MRK 2021-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 14390893.0,
+   "people": {
+    "mrk:Mr.DavisMember": 14390893.0,
+    "mrk:Mr.FrazierMember": 13328924.0
+   }
+  },
+  {
+   "key": "UNH 2021-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 18433143.0,
+   "people": {
+    "unh:AndrewWittyMember": 18433143.0,
+    "unh:DaveWichmannMember": 11221093.0
+   }
+  },
+  {
+   "key": "UNH 2021-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 55452750.0,
+   "people": {
+    "unh:AndrewWittyMember": 55452750.0,
+    "unh:DaveWichmannMember": 36611403.0
+   }
+  },
+  {
+   "key": "UNH 2025-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 60938062.0,
+   "people": {
+    "unh:StephenHemsleyMember": 60938062.0,
+    "unh:AndrewWittyMember": 24599372.0
+   }
+  },
+  {
+   "key": "UNH 2025-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 56498799.0,
+   "people": {
+    "unh:StephenHemsleyMember": 56498799.0,
+    "unh:AndrewWittyMember": -7126246.0
+   }
+  },
+  {
+   "key": "PM 2021-12-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 15349110.0,
+   "people": {
+    "pmi:Mr.CalantzopoulosMember": 15349110.0,
+    "pmi:Mr.OlczakMember": 10557568.0
+   }
+  },
+  {
+   "key": "PM 2021-12-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 30404029.0,
+   "people": {
+    "pmi:Mr.CalantzopoulosMember": 30404029.0,
+    "pmi:Mr.OlczakMember": 15485410.0
+   }
+  },
+  {
+   "key": "ORCL 2026-05-31 peo_total_comp",
+   "reason": "several_peos",
+   "today": 627472419.0,
+   "people": {
+    "orcl:ClaytonMMagouyrkMember": 627472419.0,
+    "orcl:MichaelDSiciliaMember": 256606752.0,
+    "orcl:SafraACatzMember": 10141063.0
+   }
+  },
+  {
+   "key": "ORCL 2026-05-31 peo_actually_paid_comp",
+   "reason": "several_peos",
+   "today": 413038464.0,
+   "people": {
+    "orcl:ClaytonMMagouyrkMember": 413038464.0,
+    "orcl:MichaelDSiciliaMember": 193783100.0,
+    "orcl:SafraACatzMember": 256974411.0
+   }
+  }
+ ],
+ "C4_unwitnessed": [],
+ "ceo_mismatch": [
+  {
+   "symbol": "CRWD",
+   "ratio": 1391,
+   "ceo": 24757914,
+   "median": null,
+   "witnesses": [
+    247579143.0
+   ],
+   "served_last_total": "247579143.0"
+  },
+  {
+   "symbol": "PODD",
+   "ratio": 213,
+   "ceo": 94703,
+   "median": null,
+   "witnesses": [
+    13224270.0,
+    18858968.0
+   ],
+   "served_last_total": "0.0"
+  },
+  {
+   "symbol": "NVDA",
+   "ratio": 129,
+   "ceo": 282050,
+   "median": null,
+   "witnesses": [
+    36343830.0
+   ],
+   "served_last_total": "36343830.0"
+  },
+  {
+   "symbol": "ABBV",
+   "ratio": 192,
+   "ceo": 169019,
+   "median": 100,
+   "witnesses": [
+    32530984.0
+   ],
+   "served_last_total": "32530984.0"
+  }
+ ]
+}

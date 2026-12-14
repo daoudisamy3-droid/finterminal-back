@@ -999,6 +999,45 @@ def test_a_recovered_row_reads_each_amount_under_its_own_header(monkeypatch):
     assert (row.salary, row.stock_awards, row.total) == (3000000, 58088946, 74609802)
 
 
+def _read_exercises(monkeypatch, symbol, gel):
+    from edgar.proxy import html_extractor
+
+    for name in ("_split_header_data", "extract_summary_compensation",
+                 "_reads_shifted_years"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_shifted_years(html_extractor)
+    return _frozen_executives(monkeypatch, symbol, gel)
+
+
+def test_a_year_left_of_its_header_keeps_the_prior_exercises(monkeypatch):
+    """D183 : chez JPM l'année 2024 et 2023 tombe dans la colonne du nom, et un
+    appel de note sans parenthèses vidait les montants 2025 du directeur général."""
+    rows = _read_exercises(monkeypatch, "JPM", "actions-administrateurs-brut.json")
+    dimon = {r.year: (r.salary, r.total) for r in rows if r.name == "James Dimon"}
+    assert dimon == {2025: (1500000, 40632724), 2024: (1500000, 37683462),
+                     2023: (1500000, 35960259)}
+
+
+def test_a_name_on_its_own_line_is_read_when_no_column_holds_names(monkeypatch):
+    """D183 : IQV n'a pas de colonne de noms, et ne servait aucune ligne."""
+    rows = _read_exercises(monkeypatch, "IQV", "annee-decalee-brut.json")
+    assert len(rows) == 13
+    assert (rows[0].name, rows[0].year, rows[0].total) == ("Ari Bousbib", 2025, 28128245)
+    assert rows[-1].name == "Eric M. Sherbet"
+
+
+def test_a_bare_number_before_the_amount_stays_ambiguous():
+    """D183 : seul un petit entier écrit APRÈS le montant est un appel de note."""
+    columns = {"name": 0, "salary": 2, "total": 7}
+    note = ["Ann", "", "100", "6", "", "", "", "100"]
+    before = ["Ann", "6", "100", "", "", "", "", "100"]
+    assert governance._block_amounts(note, columns)["salary"] == "100"
+    assert governance._block_amounts(before, columns) is None
+
+
 @pytest.mark.parametrize("cells", [
     # La somme ne tombe pas sur le total publié : la ligne reste écartée.
     ["", "", "", "", "2025", "", "100", "", "999"],

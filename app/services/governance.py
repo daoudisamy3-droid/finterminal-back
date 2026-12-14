@@ -842,6 +842,8 @@ def read_people_names(extractor: Any) -> None:
 _CELL_NOTES = re.compile(r"(?:\s*\(\w{1,2}\)|\*)+$")
 _AMOUNT = re.compile(r"\(?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?|[‒-―−-]+")
 _BARE_YEAR = re.compile(r"20\d\d")
+# Un appel de note écrit sans parenthèses, dans sa propre case (JPM « 6 »).
+_BARE_NOTE = re.compile(r"\d{1,2}")
 
 
 def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
@@ -859,6 +861,7 @@ def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
         cells = (_CELL_NOTES.sub("", c.replace("$", "").strip()).strip()
                  for c in row[max(start - 1, 0):end])
         found = [c for c in cells if _AMOUNT.fullmatch(c) and not _BARE_YEAR.fullmatch(c)]
+        found[1:] = [c for c in found[1:] if not _BARE_NOTE.fullmatch(c)]  # D183
         if len(found) > 1:
             return None
         read[column] = found[0] if found else None
@@ -895,6 +898,11 @@ def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[
     years = [c for c in (_CELL_NOTES.sub("", c.strip()).strip()
                          for c in row[max(start - 1, 0):end])
              if _BARE_YEAR.fullmatch(c)]
+    left = [i for i, c in enumerate(row[:max(start - 1, 0)]) if c.strip()]
+    # D183 : JPM écrit l'année des exercices antérieurs dans la case du nom.
+    moved = not years and len(left) == 1 and _BARE_YEAR.fullmatch(row[left[0]].strip())
+    if moved:
+        years = [row[left[0]].strip()]
     if len(years) != 1 or _offset_reading(row, col_map, parse) is None:
         return None
     first = max(min(money.values()) - 1, 0)
@@ -902,7 +910,36 @@ def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[
     for column, cell in _block_amounts(row, col_map).items():
         # « — » sur une colonne vide : edgartools lirait sinon la case voisine (KR).
         placed[col_map[column]] = cell or "—"
+    if moved:
+        placed[left[0]] = ""
     placed[start] = years[0]
+    return placed
+
+
+def _name_lines(rows: list, col_map: dict[str, int]) -> list:
+    """D183 : sans colonne de noms, le nom occupe une ligne à lui (IQV).
+
+    Elle est reconnue quand aucune ligne n'écrit rien dans la première colonne,
+    que sa seule case est dans le bloc de l'année, porte au moins deux mots et
+    précède une ligne à année ; elle est alors remise en première colonne.
+    """
+    if "name" in col_map or any(row and row[0].strip() for row in rows):
+        return rows
+    start = col_map["year"]
+    end = min((i - 1 for c, i in col_map.items() if c != "year" and i > start), default=start + 2)
+    block = slice(max(start - 1, 0), end)
+
+    def dated(row: list[str]) -> bool:
+        return any(_BARE_YEAR.fullmatch(_CELL_NOTES.sub("", c.strip()).strip())
+                   for c in row[block])
+
+    placed = []
+    for row, below in zip(rows, [*rows[1:], []]):
+        cells = [c for c in row if c.strip()]
+        if (len(cells) == 1 and cells[0] in row[block] and len(cells[0].split()) > 1
+                and dated(below)):
+            row = [cells[0], *[""] * (len(row) - 1)]
+        placed.append(row)
     return placed
 
 
@@ -931,7 +968,7 @@ def read_shifted_years(extractor: Any) -> None:
         return headers, [
             columns["year"] < len(row)
             and _unshifted_row(row, columns, extractor._parse_comp_dollar) or row
-            for row in rows
+            for row in _name_lines(rows, columns)
         ]
 
     def extract_summary_compensation(tree: Any) -> Any:

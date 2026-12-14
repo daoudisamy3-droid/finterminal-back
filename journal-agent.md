@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 23:20 UTC — pilote local (Sonnet) : réponses de Daoudi lues, escalade Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou de 21:42 périmé (91 min, non rafraîchi), repris. Collectes D145 et D146 **encore en train d'écrire** à 23:12 UTC (`mesures/d145-veille.json`, `d146-soir.json`) : ne pas les relancer en double.
+- **Réponses de Daoudi** (commentaire du 14/12 21:14 sur `#1091`, qui couvre `#1091`, `#1093`, `#1096` ; `#1095` à part) : **à appliquer, rien de codé**. `#1091` oui, refuser et loguer (motif, date), chantier prioritaire ; `#1093` créer le compte (le pilote n'a ni navigateur ni messagerie) ; `#1095` recopier avec `personal_only`, auteur, millésime, fichier, lien, lire « About Data ».
+- **Fait** : réponse sur `#1096` (lecture de la page refusée, message exact).
+- **Attention** : branche `parallele/file-15-12` (autre session, non fusionnée) passe déjà R87 à `PRÊT`.
+- **Suite** : Opus, `#1091`.
+
 ## 2026-12-14 20:48 UTC — pilote local (Opus) : D191, la paie d'EOG (`#1128`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte. D190 vérifiée en production (`WSBC`).

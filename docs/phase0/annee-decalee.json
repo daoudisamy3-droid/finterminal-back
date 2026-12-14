@@ -1,0 +1,1212 @@
+{
+ "C0_control": {
+  "2025_without_R": 0,
+  "2025_with_R": [
+   [
+    "Waleed H. Hassanein, M.D.",
+    10915533
+   ],
+   [
+    "Gerardo Hernandez",
+    1570572
+   ],
+   [
+    "Tamer Khayal, M.D.",
+    3750144
+   ],
+   [
+    "Nicholas Corcoran",
+    2819576
+   ],
+   [
+    "Anil Ranganath",
+    1503075
+   ]
+  ]
+ },
+ "seen": {
+  "tables_with_rows": 46,
+  "rows_before": 357,
+  "rows_after": 501,
+  "rows_lost": [],
+  "rows_gained": {
+   "TMDX": [
+    [
+     "Waleed H. Hassanein, M.D.",
+     2025,
+     10915533
+    ],
+    [
+     "Gerardo Hernandez",
+     2025,
+     1570572
+    ],
+    [
+     "Tamer Khayal, M.D.",
+     2025,
+     3750144
+    ],
+    [
+     "Nicholas Corcoran",
+     2025,
+     2819576
+    ],
+    [
+     "Anil Ranganath",
+     2025,
+     1503075
+    ]
+   ],
+   "CRWD": [
+    [
+     "George Kurtz",
+     2026,
+     247579143
+    ],
+    [
+     "Michael Sentonas",
+     2026,
+     33634645
+    ],
+    [
+     "Burt Podbere",
+     2026,
+     17375400
+    ],
+    [
+     "Shawn Henry",
+     2026,
+     625701
+    ]
+   ],
+   "RS": [
+    [
+     "Karla R. Lewis",
+     2025,
+     13374389
+    ],
+    [
+     "Karla R. Lewis",
+     2024,
+     13476433
+    ],
+    [
+     "Karla R. Lewis",
+     2023,
+     14319273
+    ],
+    [
+     "Arthur Ajemyan",
+     2025,
+     3818552
+    ],
+    [
+     "Arthur Ajemyan",
+     2024,
+     4099791
+    ],
+    [
+     "Arthur Ajemyan",
+     2023,
+     4230451
+    ],
+    [
+     "Stephen P. Koch",
+     2025,
+     6575116
+    ],
+    [
+     "Stephen P. Koch",
+     2024,
+     6789873
+    ],
+    [
+     "Stephen P. Koch",
+     2023,
+     7064045
+    ],
+    [
+     "William A. Smith II",
+     2025,
+     3455161
+    ],
+    [
+     "William A. Smith II",
+     2024,
+     3736407
+    ],
+    [
+     "William A. Smith II",
+     2023,
+     4215510
+    ]
+   ],
+   "AAPL": [
+    [
+     "Tim Cook",
+     2024,
+     74609802
+    ],
+    [
+     "Tim Cook",
+     2023,
+     63209845
+    ],
+    [
+     "Kate Adams",
+     2024,
+     27179257
+    ],
+    [
+     "Kate Adams",
+     2023,
+     26941705
+    ],
+    [
+     "Luca Maestri",
+     2024,
+     27179257
+    ],
+    [
+     "Luca Maestri",
+     2023,
+     26935883
+    ],
+    [
+     "Deirdre O’Brien",
+     2024,
+     27179257
+    ],
+    [
+     "Deirdre O’Brien",
+     2023,
+     26937010
+    ]
+   ],
+   "MSFT": [
+    [
+     "Satya Nadella",
+     2025,
+     96496790
+    ],
+    [
+     "Satya Nadella",
+     2024,
+     79106183
+    ],
+    [
+     "Amy E. Hood",
+     2025,
+     29481551
+    ],
+    [
+     "Amy E. Hood",
+     2024,
+     25799206
+    ],
+    [
+     "Judson B. Althoff",
+     2025,
+     28198734
+    ],
+    [
+     "Judson B. Althoff",
+     2024,
+     23050327
+    ],
+    [
+     "Takeshi Numoto",
+     2025,
+     11876630
+    ],
+    [
+     "Bradford L. Smith",
+     2025,
+     28267295
+    ],
+    [
+     "Bradford L. Smith",
+     2024,
+     23439793
+    ]
+   ],
+   "AMZN": [
+    [
+     "Andrew R. Jassy",
+     2025,
+     2069861
+    ],
+    [
+     "Andrew R. Jassy",
+     2024,
+     1596889
+    ],
+    [
+     "Andrew R. Jassy",
+     2023,
+     1357764
+    ],
+    [
+     "Jeffrey P. Bezos Founder and",
+     2025,
+     1681840
+    ],
+    [
+     "Jeffrey P. Bezos Founder and",
+     2024,
+     1681840
+    ],
+    [
+     "Jeffrey P. Bezos Founder and",
+     2023,
+     1681840
+    ],
+    [
+     "Brian T. Olsavsky",
+     2025,
+     372000
+    ],
+    [
+     "Brian T. Olsavsky",
+     2024,
+     25717606
+    ],
+    [
+     "Brian T. Olsavsky",
+     2023,
+     371600
+    ],
+    [
+     "Matthew S. Garman",
+     2025,
+     617281
+    ],
+    [
+     "Matthew S. Garman",
+     2024,
+     33180619
+    ],
+    [
+     "Douglas J. Herrington",
+     2025,
+     425365
+    ],
+    [
+     "Douglas J. Herrington",
+     2024,
+     34193958
+    ],
+    [
+     "Douglas J. Herrington",
+     2023,
+     394231
+    ],
+    [
+     "David A. Zapolsky",
+     2025,
+     372000
+    ],
+    [
+     "David A. Zapolsky",
+     2024,
+     25717606
+    ],
+    [
+     "David A. Zapolsky",
+     2023,
+     371600
+    ]
+   ],
+   "TSLA": [
+    [
+     "Elon Musk",
+     2025,
+     158359009867
+    ],
+    [
+     "Vaibhav Taneja",
+     2025,
+     403000
+    ],
+    [
+     "Tom Zhu",
+     2025,
+     376322
+    ]
+   ],
+   "CVX": [
+    [
+     "M.K. Wirth",
+     2025,
+     26828240
+    ],
+    [
+     "E.P. Bonner",
+     2025,
+     7526063
+    ],
+    [
+     "M.A. Nelson",
+     2025,
+     11048147
+    ],
+    [
+     "R.H. Pate",
+     2025,
+     9106849
+    ],
+    [
+     "R.C. Neff",
+     2025,
+     9227166
+    ]
+   ],
+   "UNH": [
+    [
+     "Stephen Hemsley",
+     2025,
+     60938062
+    ],
+    [
+     "Wayne DeVeydt",
+     2025,
+     14582684
+    ],
+    [
+     "Timothy Noel",
+     2025,
+     20201746
+    ],
+    [
+     "Patrick Conway, M.D.",
+     2025,
+     19922610
+    ],
+    [
+     "Christopher Zaetta",
+     2025,
+     15792307
+    ],
+    [
+     "Christopher Zaetta",
+     2024,
+     6873295
+    ],
+    [
+     "Andrew Witty",
+     2025,
+     24599372
+    ],
+    [
+     "Andrew Witty",
+     2024,
+     26339215
+    ],
+    [
+     "Andrew Witty",
+     2023,
+     23534936
+    ],
+    [
+     "John Rex",
+     2025,
+     24475981
+    ],
+    [
+     "John Rex",
+     2024,
+     18731183
+    ],
+    [
+     "John Rex",
+     2023,
+     16074137
+    ]
+   ],
+   "BAC": [
+    [
+     "Brian T. Moynihan",
+     2025,
+     33711521
+    ],
+    [
+     "Alastair M. Borthwick",
+     2025,
+     15981884
+    ],
+    [
+     "Dean C. Athanasia",
+     2025,
+     19390842
+    ],
+    [
+     "James P. DeMare",
+     2025,
+     25982736
+    ],
+    [
+     "Matthew M. Koder",
+     2025,
+     19440860
+    ]
+   ],
+   "TMO": [
+    [
+     "Marc N. Casper",
+     2024,
+     30449599
+    ],
+    [
+     "Marc N. Casper",
+     2023,
+     18976669
+    ],
+    [
+     "Stephen Williamson",
+     2024,
+     11087581
+    ],
+    [
+     "Stephen Williamson",
+     2023,
+     6240259
+    ],
+    [
+     "Michel Lagarde",
+     2024,
+     12778317
+    ],
+    [
+     "Michel Lagarde",
+     2023,
+     7248891
+    ],
+    [
+     "Gianluca Pettiti",
+     2024,
+     11340424
+    ],
+    [
+     "Gianluca Pettiti",
+     2023,
+     5731883
+    ],
+    [
+     "Frederick Lowery",
+     2024,
+     8529377
+    ]
+   ],
+   "ANET": [
+    [
+     "Jayshree Ullal",
+     2025,
+     2872145
+    ],
+    [
+     "Chantelle Breithaupt",
+     2025,
+     7244070
+    ],
+    [
+     "Kenneth Duda",
+     2025,
+     7212028
+    ],
+    [
+     "Todd Nightingale",
+     2025,
+     52289323
+    ],
+    [
+     "Marc Taxay",
+     2025,
+     1674724
+    ]
+   ],
+   "GILD": [
+    [
+     "Daniel P. O’Day",
+     2024,
+     23689392
+    ],
+    [
+     "Daniel P. O’Day",
+     2023,
+     22607690
+    ],
+    [
+     "Andrew D. Dickinson",
+     2024,
+     8109758
+    ],
+    [
+     "Andrew D. Dickinson",
+     2023,
+     8107823
+    ],
+    [
+     "Johanna Mercier",
+     2024,
+     8609065
+    ],
+    [
+     "Johanna Mercier",
+     2023,
+     8586754
+    ],
+    [
+     "Deborah H. Telman",
+     2024,
+     6071879
+    ],
+    [
+     "Deborah H. Telman",
+     2023,
+     5271228
+    ]
+   ],
+   "AXP": [
+    [
+     "S.J. Squeri",
+     2025,
+     46239805
+    ],
+    [
+     "S.J. Squeri",
+     2024,
+     37164405
+    ],
+    [
+     "S.J. Squeri",
+     2023,
+     35676905
+    ],
+    [
+     "C.Y. Le Caillec",
+     2025,
+     13090458
+    ],
+    [
+     "C.Y. Le Caillec",
+     2024,
+     9643143
+    ],
+    [
+     "C.Y. Le Caillec",
+     2023,
+     6245154
+    ],
+    [
+     "D.E. Buckminster",
+     2025,
+     15575770
+    ],
+    [
+     "D.E. Buckminster",
+     2024,
+     16048203
+    ],
+    [
+     "D.E. Buckminster",
+     2023,
+     15611578
+    ],
+    [
+     "H.M. Grosfield",
+     2025,
+     13077645
+    ],
+    [
+     "R.D. Joabar",
+     2025,
+     12582817
+    ]
+   ],
+   "VZ": [
+    [
+     "Anthony Skiadas",
+     2024,
+     11250054
+    ],
+    [
+     "Anthony Skiadas",
+     2023,
+     8931313
+    ],
+    [
+     "Sowmyanarayan Sampath",
+     2024,
+     13275815
+    ],
+    [
+     "Sowmyanarayan Sampath",
+     2023,
+     11379962
+    ],
+    [
+     "Kyle Malady",
+     2024,
+     12300177
+    ],
+    [
+     "Kyle Malady",
+     2023,
+     10810203
+    ],
+    [
+     "Vandana Venkatesh",
+     2024,
+     6435134
+    ],
+    [
+     "Hans Vestberg",
+     2024,
+     24160024
+    ],
+    [
+     "Hans Vestberg",
+     2023,
+     24129317
+    ]
+   ],
+   "C": [
+    [
+     "Jane Fraser",
+     2024,
+     31127500
+    ],
+    [
+     "Jane Fraser",
+     2023,
+     25458313
+    ],
+    [
+     "Mark Mason",
+     2024,
+     15207077
+    ],
+    [
+     "Mark Mason",
+     2023,
+     14488496
+    ],
+    [
+     "Viswas Raghavan",
+     2024,
+     49140108
+    ],
+    [
+     "Andrew Morton",
+     2024,
+     24422163
+    ],
+    [
+     "Andrew Morton",
+     2023,
+     24589465
+    ]
+   ],
+   "APH": [
+    [
+     "R.A. Norwitt",
+     2025,
+     22351288
+    ],
+    [
+     "C.A. Lampo",
+     2025,
+     6526027
+    ],
+    [
+     "L. Walter.",
+     2025,
+     5831540
+    ],
+    [
+     "W.J. Doherty",
+     2025,
+     5657569
+    ],
+    [
+     "P.J. Straub",
+     2025,
+     5170746
+    ]
+   ],
+   "NEE": [
+    [
+     "John W. Ketchum(2)",
+     2025,
+     24192607
+    ],
+    [
+     "John W. Ketchum(2)",
+     2024,
+     21603598
+    ],
+    [
+     "Michael H. Dunne",
+     2025,
+     5352343
+    ],
+    [
+     "Brian W. Bolster",
+     2025,
+     9168701
+    ],
+    [
+     "Brian W. Bolster",
+     2024,
+     9614410
+    ],
+    [
+     "Armando Pimentel, Jr.",
+     2025,
+     12235768
+    ],
+    [
+     "Armando Pimentel, Jr.",
+     2024,
+     11351157
+    ],
+    [
+     "Armando Pimentel, Jr.",
+     2023,
+     10563407
+    ],
+    [
+     "Charles E. Sieving",
+     2025,
+     7781167
+    ],
+    [
+     "Charles E. Sieving",
+     2024,
+     7085272
+    ]
+   ]
+  },
+  "controlled_rows_still_dropped": {
+   "JPM": [
+    37683462,
+    35960259,
+    27806960,
+    26134183,
+    23559903,
+    16095582,
+    13221257,
+    30072089,
+    28597037
+   ]
+  }
+ },
+ "new": {
+  "tables_with_rows": 27,
+  "rows_before": 192,
+  "rows_after": 265,
+  "rows_lost": [],
+  "rows_gained": {
+   "BIIB": [
+    [
+     "Christopher A. Viehbacher",
+     2024,
+     24166665
+    ],
+    [
+     "Christopher A. Viehbacher",
+     2023,
+     4069913
+    ],
+    [
+     "Susan H. Alexander",
+     2024,
+     6505829
+    ],
+    [
+     "Susan H. Alexander",
+     2023,
+     6703852
+    ],
+    [
+     "Priya A. Singhal",
+     2024,
+     6387663
+    ],
+    [
+     "Nicole C. Murphy",
+     2024,
+     5740359
+    ],
+    [
+     "Nicole C. Murphy",
+     2023,
+     5714319
+    ],
+    [
+     "Michael R. McDonnell",
+     2024,
+     6826734
+    ],
+    [
+     "Michael R. McDonnell",
+     2023,
+     7167601
+    ]
+   ],
+   "ROK": [
+    [
+     "Blake D. Moret",
+     2024,
+     16430804
+    ],
+    [
+     "Blake D. Moret",
+     2023,
+     16765020
+    ],
+    [
+     "Christian E. Rothe",
+     2024,
+     2632641
+    ],
+    [
+     "Scott A. Genereux",
+     2024,
+     2942112
+    ],
+    [
+     "Scott A. Genereux",
+     2023,
+     4055823
+    ],
+    [
+     "Rebecca W. House",
+     2024,
+     2948953
+    ],
+    [
+     "Rebecca W. House",
+     2023,
+     4594120
+    ]
+   ],
+   "KR": [
+    [
+     "Mary Ellen Adcock",
+     2024,
+     6737886
+    ],
+    [
+     "Yael Cosset",
+     2024,
+     7486266
+    ],
+    [
+     "Yael Cosset",
+     2023,
+     5673262
+    ],
+    [
+     "Timothy A. Massa",
+     2024,
+     6362073
+    ],
+    [
+     "Timothy A. Massa",
+     2023,
+     4341136
+    ],
+    [
+     "W. Rodney McMullen",
+     2024,
+     15631028
+    ],
+    [
+     "W. Rodney McMullen",
+     2023,
+     15710572
+    ]
+   ],
+   "EL": [
+    [
+     "Stéphane de La Faverie",
+     2026,
+     20585784
+    ],
+    [
+     "Akhil Shrivastava",
+     2026,
+     5106914
+    ],
+    [
+     "Jane Hertzmark Hudis",
+     2026,
+     11301256
+    ],
+    [
+     "Rashida La Lande",
+     2026,
+     7649663
+    ],
+    [
+     "Roberto Canevari",
+     2026,
+     6474923
+    ]
+   ],
+   "WDAY": [
+    [
+     "Aneel Bhusri",
+     2026,
+     19231325
+    ],
+    [
+     "Aneel Bhusri",
+     2025,
+     18104519
+    ],
+    [
+     "Aneel Bhusri",
+     2024,
+     47334656
+    ],
+    [
+     "Carl M. Eschenbach",
+     2026,
+     26031706
+    ],
+    [
+     "Carl M. Eschenbach",
+     2025,
+     26173192
+    ],
+    [
+     "Carl M. Eschenbach",
+     2024,
+     2521664
+    ],
+    [
+     "Zane Rowe",
+     2026,
+     11147080
+    ],
+    [
+     "Zane Rowe",
+     2025,
+     13456614
+    ],
+    [
+     "Zane Rowe",
+     2024,
+     38436623
+    ],
+    [
+     "Gerrit Kazmaier",
+     2026,
+     28390724
+    ],
+    [
+     "Richard H. Sauer",
+     2026,
+     7823130
+    ],
+    [
+     "Richard H. Sauer",
+     2025,
+     8882151
+    ],
+    [
+     "Richard H. Sauer",
+     2024,
+     9114178
+    ]
+   ],
+   "TKO": [
+    [
+     "Ariel Emanuel",
+     2024,
+     18129271
+    ],
+    [
+     "Ariel Emanuel",
+     2023,
+     64912560
+    ],
+    [
+     "Andrew Schleimer",
+     2024,
+     7758446
+    ],
+    [
+     "Andrew Schleimer",
+     2023,
+     8765262
+    ],
+    [
+     "Mark Shapiro",
+     2024,
+     31964172
+    ],
+    [
+     "Mark Shapiro",
+     2023,
+     16083330
+    ],
+    [
+     "Seth Krauss",
+     2024,
+     9881036
+    ],
+    [
+     "Seth Krauss",
+     2023,
+     457092
+    ]
+   ],
+   "FIX": [
+    [
+     "Brian Lane",
+     2024,
+     8176738
+    ],
+    [
+     "Brian Lane",
+     2023,
+     6635459
+    ],
+    [
+     "William George",
+     2024,
+     3658454
+    ],
+    [
+     "William George",
+     2023,
+     7991657
+    ],
+    [
+     "Trent McKenna",
+     2024,
+     2662948
+    ],
+    [
+     "Trent McKenna",
+     2023,
+     2200252
+    ],
+    [
+     "Laura Howell",
+     2024,
+     1856878
+    ],
+    [
+     "Laura Howell",
+     2023,
+     1480738
+    ]
+   ],
+   "MLM": [
+    [
+     "C. Howard Nye",
+     2025,
+     14264065
+    ],
+    [
+     "Michael J. Petro",
+     2025,
+     3431606
+    ],
+    [
+     "Robert J. Cardin",
+     2025,
+     4840305
+    ],
+    [
+     "James A. J. Nickolas",
+     2025,
+     302245
+    ],
+    [
+     "Donald A. McCunniff",
+     2025,
+     3779706
+    ],
+    [
+     "Jason P. Flynn",
+     2025,
+     1845783
+    ],
+    [
+     "Bradley D. Kohn10",
+     2025,
+     2318008
+    ]
+   ],
+   "QSR": [
+    [
+     "Joshua Kobza",
+     2025,
+     15159780
+    ],
+    [
+     "Joshua Kobza",
+     2024,
+     14469867
+    ],
+    [
+     "Joshua Kobza",
+     2023,
+     28967541
+    ],
+    [
+     "Sami Siddiqui",
+     2025,
+     13144462
+    ],
+    [
+     "Sami Siddiqui",
+     2024,
+     5933725
+    ],
+    [
+     "Axel Schwan",
+     2025,
+     6847195
+    ],
+    [
+     "Thomas Curtis",
+     2025,
+     5996275
+    ],
+    [
+     "Jill Granat",
+     2025,
+     5089390
+    ],
+    [
+     "Jill Granat",
+     2024,
+     5045797
+    ]
+   ]
+  },
+  "controlled_rows_still_dropped": {
+   "IQV": [
+    28128245,
+    26732998,
+    29151752,
+    11444200,
+    8370435,
+    8564048,
+    8828979,
+    10744113,
+    1927926,
+    9704506,
+    5500798,
+    4173822,
+    3973148
+   ]
+  }
+ }
+}

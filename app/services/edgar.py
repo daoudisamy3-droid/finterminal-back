@@ -1175,7 +1175,10 @@ class EDGARService:
     #
     # v10 (D177) : la fin d'un intitulé n'est plus servie comme une personne.
     # Un payload v9 de PGR nomme un dirigeant « Claims ».
-    _GOVERNANCE_CACHE_VERSION = "v10"
+    #
+    # v11 (D178) : une année décalée ne fait plus perdre la ligne. Un payload
+    # v10 de TMDX n'a aucune rémunération 2025.
+    _GOVERNANCE_CACHE_VERSION = "v11"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2158,6 +2161,7 @@ def _fetch_governance_sync(
     governance.relax_proxy_headers(html_extractor)  # D172
     governance.read_people_names(html_extractor)  # D174
     governance.read_offset_amounts(html_extractor)  # D175
+    governance.read_shifted_years(html_extractor)  # D178
 
     if selection is None:
         limiter.acquire_sync()

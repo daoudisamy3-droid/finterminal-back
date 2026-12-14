@@ -1208,7 +1208,10 @@ class EDGARService:
     #
     # v21 (D188) : un tableau de paie loin de sa première mention est lu. Un
     # payload v20 d'UTHR ou d'EOG le sert vide.
-    _GOVERNANCE_CACHE_VERSION = "v21"
+    #
+    # v22 (D189) : les exercices antérieurs sans case de nom sont lus, et un
+    # salaire n'est plus lu comme une année. Un payload v21 d'AM sert 2000.
+    _GOVERNANCE_CACHE_VERSION = "v22"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

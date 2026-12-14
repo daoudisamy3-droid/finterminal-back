@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T05:25:00Z",
-      "reveil_precedent": "File complétée : deux défauts de l'onglet Gouvernance (D171, D172)",
-      "reveil_prochain": "D171 ; D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-14T06:10:00Z",
+      "reveil_precedent": "D171 : la rémunération du dirigeant lue personne par personne",
+      "reveil_prochain": "F132 ; D172 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 514 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 542 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 543 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -751,10 +751,13 @@
     { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
-    { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "PRÊT", "pr": "—", "note": "94 703 $ affichés (sans doute le salaire d'un employé médian) au lieu d'environ 19 M$, et un total à 0 sur cinq ans." },
-    { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "PRÊT", "pr": "—", "note": "Vide pour Insulet et ServiceTitan, alors que le total les contient." }
+    { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
+    { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "PRÊT", "pr": "—", "note": "Vide pour Insulet et ServiceTitan, alors que le total les contient." },
+    { "ref": "D173", "type": "dette", "titre": "Gouvernance : le salaire médian d'un employé d'AbbVie affiché à 100 $", "etat": "PRÊT", "pr": "—", "note": "La société publie 169 019 $ ; la valeur affichée n'a aucun contrôle." },
+    { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "PRÊT", "pr": "—", "note": "Fiche d'une action, Gouvernance : nommer chacun et ses montants au lieu de laisser l'année vide." }
   ],
   "journal": [
+    { "date": "2026-12-14 06:10 UTC", "etape": "Corriger la rémunération du dirigeant (onglet Gouvernance)", "resultat": "Trois sociétés montraient 0 $ à tort et onze cachaient l'un de leurs deux dirigeants ; corrigé sur 44 circulaires lues.", "suite": "F132, D172 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 05:25 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Deux lignes ajoutées sur l'onglet Gouvernance : salaire du patron faux chez Insulet, actions des administrateurs non lues.", "suite": "D171, D172 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 03:50 UTC", "etape": "Achats de dirigeants : dire quelle période a été lue", "resultat": "Livré : l'écran sépare les 180 jours examinés des dates des opérations trouvées.", "suite": "D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 02:55 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Une ligne ajoutée : sur les achats et ventes de dirigeants, l'écran montre les dates des transactions comme si c'était la période examinée.", "suite": "F131 ; D145 et D146 lundi 14/12 au soir." },

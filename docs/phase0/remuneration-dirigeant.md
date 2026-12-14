@@ -64,3 +64,46 @@ un faux (C4).
 
 C0 à C3 tenus : la règle va dans `app/`. C3 échoué : les exercices à plusieurs
 personnes sortent tous à `null`.
+
+## 5. Résultat (lecture du 2026-12-14, 05:35 UTC)
+
+50 titres, **44 circulaires lues**, 6 sociétés sans DEF 14A (`SKHY`, `ASML`,
+`NVS`, `PCCYF`, `AZN`, `HSBC`), 0 erreur.
+
+| critère | résultat |
+|---|---|
+| C0 | tenu : les dix `0` de `PODD` (cinq exercices, deux colonnes) et 94 703 |
+| C1 | tenu : 18 zéros servis (`PODD` 10, `V` 6, `HD` 2), tous à côté d'un montant non nul d'une autre personne |
+| C2 | **357/358** : `AVGO` 2025, versé, une personne et deux faits, 2 268 000 000 (tableau, en millions) et 2 267 505 200 (note) |
+| C3 | 14 valeurs changées, **0 contradiction, mais 0 recoupement par le tableau de la page** : edgartools n'y lit pas ces exercices. Recoupé autrement, ci-dessous |
+| C4 | aucun `ceo_compensation` sans témoin dans ce panel |
+
+**Le défaut est plus large que les zéros.** Sur 12 titres (`EOG`, `PODD`,
+`AMZN`, `V`, `ABBV`, `COST`, `PG`, `HD`, `MRK`, `UNH`, `PM`, `ORCL`), deux ou trois dirigeants ont été payés la même
+année ; `PODD` sortait à 0, les 11 autres n'en montraient qu'un sans le dire : `AMZN` 2021 montrait 1 681 840 $
+(Bezos) quand Jassy a reçu 212 701 169 $.
+
+**Recoupement de C3**, faute du tableau de la page : les noms `ecd:PeoName`
+publiés par `PODD` (Petrovic seule en 2021, Hollingshead seul en 2023 et 2024)
+et par `V` (McInerney seul de 2024 à 2026) désignent bien une seule personne ces
+années-là ; `HD` 2026, 16 191 127 $, est au dollar près le montant lu dans le
+texte du pay ratio ; `V` 2026, 36 721 661 $, rend 244,7 fois la médiane publiée
+pour un ratio publié de 245.
+
+**94 703 $ chez `PODD`** : 18 858 968 / 94 703 = 199, et la circulaire dit
+annualiser la paie de la dirigeante arrivée en avril, ce qui mène au ratio
+publié de 213. C'est donc très vraisemblablement la médiane, mais le passage
+figé s'arrête avant le chiffre : il sort à `null`, il n'est **pas** réattribué.
+
+## 6. Amendement écrit APRÈS lecture
+
+Règle 5 de R : deux valeurs de la même personne à 1 % près sont le même montant
+arrondi, la première du dépôt est gardée (celle du tableau chez `AVGO`, valeur
+servie jusqu'ici). Au-delà, `null`. Avec cet amendement C2 passe à 358/358, ce
+qui n'est pas une preuve : il a été écrit en voyant ce cas.
+
+## 7. Vu sans y toucher
+
+`ABBV` : `median_employee_compensation` servi à **100 $** (ratio 192, total du
+dirigeant 32 530 984 $ ; le texte publie 169 019 $). Ligne D173 de la file.
+`AVGO` et `V` : `ceo_compensation` reste `null`, absence de lecture du texte.

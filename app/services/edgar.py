@@ -1169,7 +1169,10 @@ class EDGARService:
     #
     # v8 (D175) : les montants décalés de leur en-tête sont lus. Un payload v7
     # d'AVGO ne porte aucun administrateur.
-    _GOVERNANCE_CACHE_VERSION = "v8"
+    #
+    # v9 (D176) : un ratio mal lu est relu dans le texte. Un payload v8 de C
+    # sert 17 au lieu de 1 309.
+    _GOVERNANCE_CACHE_VERSION = "v9"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

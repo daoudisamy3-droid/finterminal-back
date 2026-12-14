@@ -267,14 +267,48 @@ def edgar_index_url(cik: Any, accession: Any) -> str | None:
 _PUBLISHED_RATIO = re.compile(
     r"(\d[\d,]*(?:\.\d+)?)\s*(?::|to\s|-to-)\s*(?:1(?![\d.,]\d)|one\b)"
 )
+# « 1:190 » (WM), « 1-to-474 » (MAR).
+_INVERTED_RATIO = re.compile(
+    r"(?<![\d.,:])1\s*(?::|to\s|-to-)\s*(\d(?:[\d,]*\d)?(?:\.\d+)?)"
+)
+
+
+def published_ratios(text: str) -> set[float]:
+    """Les N des « N to 1 » / « N:1 » et des « 1 to N » / « 1:N » du passage."""
+    found = _PUBLISHED_RATIO.findall(text) + _INVERTED_RATIO.findall(text)
+    return {float(n.replace(",", "")) for n in found}
 
 
 def ratio_in_text(text: str, implied: float) -> bool:
     """Le passage publie-t-il « N to 1 » avec N à 1 % près du rapport impliqué ?"""
     return any(
-        abs(float(n.replace(",", "")) - implied) <= CEO_COMP_TOLERANCE * implied
-        for n in _PUBLISHED_RATIO.findall(text)
+        abs(n - implied) <= CEO_COMP_TOLERANCE * implied
+        for n in published_ratios(text)
     )
+
+
+def reread_ratio(
+    ratio: float, median: float | None, witnesses: list[float], section: str | None
+) -> float:
+    """D176 : le ratio lu, ou celui que le texte publie quand il est mal lu.
+
+    edgartools prend la première tournure qu'un motif attrape : 17 pour
+    « 1,309 to 1 » (C), 3 pour « 11.3:1 » (RDDT), le ratio supplémentaire chez
+    AVGO. Il n'est remplacé que s'il n'est écrit nulle part ou s'écarte de plus
+    d'un facteur deux de chaque `total / médiane`, et qu'UN seul nombre publié
+    est à 1 % de l'un d'eux. Rien n'est calculé (`docs/phase0/ratio-mal-lu.md`).
+    """
+    if not (section and ratio > 0 and median and median > 0 and witnesses):
+        return ratio
+    implied = [w / median for w in witnesses]
+    published = published_ratios(section)
+    if ratio in published and any(0.5 <= q / ratio <= 2 for q in implied):
+        return ratio
+    matches = {
+        n for n in published
+        if any(abs(n - q) <= CEO_COMP_TOLERANCE * q for q in implied)
+    }
+    return matches.pop() if len(matches) == 1 else ratio
 
 
 def build_pay_ratio(
@@ -333,6 +367,11 @@ def build_pay_ratio(
         if all(abs(ceo - w) / abs(w) > CEO_COMP_TOLERANCE for w in witnesses):
             ceo = None
             degraded_reason = "ceo_comp_mismatch"
+
+    if ratio_value:
+        ratio_value = coerce_ratio(
+            reread_ratio(ratio_value, median, witnesses, ratio_section)
+        )
 
     median_reason: str | None = None
     if ratio_section and ratio_value and ratio_value > 0 and median and median > 0 and witnesses:

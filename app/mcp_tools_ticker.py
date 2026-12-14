@@ -1435,8 +1435,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (`median_unavailable_reason: "ratio_mismatch"`) quand le ratio publié et
         le total du dirigeant la contredisent ensemble d'un facteur deux et que
         le texte ne publie pas leur quotient (ABBV, 100 $ lus). Aucun chiffre
-        n'est réattribué. Le `ratio` lui-même peut être mal lu (`consistent:
-        false`).
+        n'est réattribué. Un `ratio` mal lu est remplacé par celui que le texte
+        publie quand il vaut ce quotient à 1 % près (C : 1 309, pas 17) ; sinon
+        il peut rester mal lu (`consistent: false`).
 
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :

@@ -708,21 +708,24 @@ _TITLE_LINE = re.compile(
     r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
     r"general|global|group|interim|legal|marketing|officer|operations|president|"
-    r"sales|secretary|senior|svp|technology|treasurer|vice|worldwide)(?![a-z]))",
+    r"sales|secretary|senior|svp|technology|treasurer|vice|vp|worldwide)(?![a-z]))",
     re.I,
 )
 # Une ligne d'intitulé peut aussi finir ainsi (MCD « Restaurant Experience Officer »).
 _TITLE_END = re.compile(r"\bOfficer(?: and)?$")
 # Là où un intitulé commence quand il est collé à la suite du nom. « co- » exige
-# une espace ou une majuscule : « Franco-Lopez » n'est pas un intitulé.
+# une espace ou une majuscule : « Franco-Lopez » n'est pas un intitulé. Un nom en
+# capitales (NTRS « O’GRADYChairman ») colle après deux majuscules.
 _GLUED_TITLE = re.compile(
     r"(?:(?<=\S )|(?<=[a-zà-ÿ).,*\d]))"
     r"(?:Former|Interim|Senior|Executive\b|Vice Chair|Vice President|Chief |President|"
     r"Chair(?:man|woman|person)?\b|Managing Director|Head of |Board\b|General Counsel|"
-    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|Retired |Group (?=President))"
-    r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d)])Co-(?=[A-Z]|$)"
+    r"Technoking|SVP|EVP|CEO|CFO|COO|CTO|VP |Founder\b|Retired |Group (?=President))"
+    r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)[a-z ])"
+    r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
 )
-_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|\s*\d{1,2}|\*)+$")
+# L'appel de note, seul ou suivi d'un autre (MLM « Kohn10, 11 »).
+_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|(?:\s*,)?\s*\d{1,2}|\*)+$")
 _FUNCTION_WORD = re.compile(
     r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )
@@ -741,6 +744,10 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     la ligne d'avant, écrit avec un mot de fonction sur cette même ligne, reste
     à la personne en cours. Rien ne bouge si le tableau n'est pas rangé du plus
     récent au plus ancien (`docs/phase0/intitules-restants.md`).
+
+    D181 : à partir de la troisième ligne du bloc, le mot de fonction n'est plus
+    exigé (EXPD « Geographies », TER « Test ») — une personne nouvelle commence
+    par le dernier exercice.
     """
     if not entries or entries[0].year != max(e.year for e in entries):
         return entries
@@ -754,7 +761,7 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
             ), "")
             if moved.get(entry.name) != above.name and (
                 entry.year == above.year - 1 and entry.year < latest
-                and _FUNCTION_WORD.search(cell)
+                and (above.year < latest and cell or _FUNCTION_WORD.search(cell))
             ):
                 moved[entry.name] = above.name
                 lines = titles.setdefault(above.name, [])
@@ -803,7 +810,8 @@ def read_people_names(extractor: Any) -> None:
             name, title = text[: cut.start()], text[cut.start():]
         else:
             name, title = split(cell)
-        name = _NOTE_AFTER_NAME.sub("", name.strip()).strip(" ,")
+        # La virgule d'abord : NEE « Ketchum(2), » cachait l'appel de note.
+        name = _NOTE_AFTER_NAME.sub("", name.strip(" ,")).strip(" ,")
         # La même condition qu'edgartools pour changer de personne en cours.
         if name and not any(word in name.lower() for word in ("total", "footnote", "note")):
             reading.person = name

@@ -793,6 +793,27 @@ def test_the_end_of_a_title_is_never_served_as_a_person(monkeypatch, gel, symbol
     assert list(dict.fromkeys(r.name for r in rows)) == names
 
 
+@pytest.mark.parametrize("symbol, served, person", [
+    # D181 : la troisième ligne d'un intitulé, sans mot de fonction.
+    ("EXPD", "Geographies", "Kelly K. Blacker"),
+    ("TER", "Test", "Shannon Poulin"),
+])
+def test_the_third_line_of_a_title_is_never_a_person(monkeypatch, symbol, served, person):
+    rows = _frozen_executives(monkeypatch, symbol, "intitules-restants-d-brut.json")
+    names = [r.name for r in rows]
+    assert served not in names
+    assert [r.year for r in rows if r.name == person] == [2025, 2024, 2023]
+
+
+def test_a_colleague_s_pay_is_not_read_under_the_name_above(monkeypatch):
+    # D181 : « CHERECWICHChief Operating Officer » passait pour la suite de
+    # l'intitulé du dirigeant d'avant, qui recevait sa rémunération.
+    rows = _frozen_executives(monkeypatch, "NTRS", "intitules-restants-d-brut.json")
+    assert list(dict.fromkeys(r.name for r in rows)) == [
+        "MICHAEL G. O’GRADY", "DAVID W. FOX, JR.", "PETER B. CHERECWICH",
+        "JASON J. TYLER", "THOMAS A. SOUTH"]
+
+
 @pytest.mark.parametrize("grid", [
     # Rangé du plus ancien au plus récent : un nom sur un exercice antérieur
     # est bien une autre personne.
@@ -858,6 +879,15 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     ("Co-President and", ""),
     ("2025", ""),  # RTX, ACN : l'exercice, dans la colonne du nom
     ("Restaurant Experience Officer", ""),
+    # D181 : « VP », « Founder », « Co- » après une virgule, noms en capitales.
+    ("VP and CFO", ""),
+    ("Stephanie N. WilliamsVP and Controller", "Stephanie N. Williams"),
+    ("Jeffrey P. Bezos Founder and Executive Chair", "Jeffrey P. Bezos"),
+    ("Jitendra Mohan,Co-Founder,Chief Executive Officer", "Jitendra Mohan"),
+    ("MICHAEL G. O’GRADYChairman and", "MICHAEL G. O’GRADY"),
+    # D181 : l'appel de note suivi d'une virgule, ou fait de deux numéros.
+    ("John W. Ketchum(2), Chairman, President and CEO", "John W. Ketchum"),
+    ("Bradley D. Kohn10, 11 Former Senior Vice President", "Bradley D. Kohn"),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor

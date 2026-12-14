@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 06:35 UTC — pilote local (Sonnet) : F132, les années à deux dirigeants (`front#284`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Vérifié** : D171 tient en production, `ticker_governance("PODD")` sert `peos` en 2022 et 2025 et `ceo_compensation` `null`.
+- **Fait** : `front#284`, CI verte, non fusionnée. Années sans barre nommées, chaque dirigeant et ses deux montants ; nom retiré du titre.
+- **Poste** : `check:unit` deux fois rouge sous charge (délai dépassé, puis fichier illisible), verts au rejeu.
+- **Suite** : après fusion, PR back pour passer F132 à `LIVRÉ` (`front#284`) ; D145 le 14/12, collecte avant 21:00 UTC ; D146 le soir ; D172, D173.
+
 ## 2026-12-14 05:54 UTC — pilote local (Opus) : D171, la rémunération du dirigeant (`#1106`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

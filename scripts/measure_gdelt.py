@@ -174,9 +174,14 @@ def analyse() -> int:
         langues.update(a["language"] for a in n)
         pays.update(a["sourcecountry"] for a in n)
         print(f"{ticker:8} lus {bloc['lus']:4} retenus {len(bloc['retenus']):4} "
-              f"neufs {len(n):4} ticker_news {len(gel.get('ticker_news', {}).get(ticker, [])):4}")
-    print(f"C2 emetteurs avec >= 3 neufs : {assez}/{len(PANEL)} -> "
-          f"{'tenu' if assez >= 6 else 'MANQUE'}")
+              f"neufs {len(n):4} ticker_news "
+              f"{'non lu' if ticker in manquants else len(gel['ticker_news'][ticker])}")
+    # Un emetteur sans reponse peut encore atteindre le seuil : C2 ne se juge pas.
+    sans_reponse = len(PANEL) - len(gel["titres"])
+    verdict = ("tenu" if assez >= 6 else
+               "non mesurable" if assez + sans_reponse >= 6 else "MANQUE")
+    print(f"C2 emetteurs avec >= 3 neufs : {assez}/{len(PANEL)}, "
+          f"{sans_reponse} sans reponse -> {verdict}")
     print("langues des neufs :", dict(langues.most_common(8)))
     print("pays des neufs :", len(pays))
     if not LECTURE.exists():

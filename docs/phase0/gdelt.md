@@ -55,3 +55,31 @@ redistribution of the data must include a citation to the GDELT Project » et un
 lien vers le site. La page parle des **jeux de données**, pas nommément de la
 réponse de l'API, et ne porte aucune date de mise à jour. **C0 tenu**, avec la
 citation et le lien obligatoires.
+
+## Résultat — lu le 2026-12-14 à 00:04 UTC, depuis le poste (gel `gdelt.json`)
+
+**C1 manqué : la ligne R86 se clôt sans code.**
+
+| critère | mesuré | verdict |
+| --- | --- | --- |
+| C0 | usage gratuit, citation et lien obligatoires | tenu |
+| C1 | **17 requêtes ratées sur 22** (16 refus 429, 1 panne réseau), à 6 s d'écart | **manqué** (seuil 5 %) |
+| C2 | 6 émetteurs sur 11 sans aucune réponse | non mesurable |
+| C3 | — | non lu |
+
+- Une requête **isolée**, quelques instants après la collecte, rend encore 429. Le
+  texte du refus redit « one every 5 seconds » et renvoie les gros usagers vers un
+  jeu de n-grammes (autre produit, non mesuré ici).
+- Cinq réponses réussies : `Adobe` 33 articles, **quatre à zéro article** sur une
+  semaine (`EOG Resources`, `Insulet`, `ServiceTitan`, `Monolithic Power`). Le
+  corps n'a pas été gardé : rien ne dit si ce sont des absences réelles ou des
+  réponses vides sous la limite. Une route ne saurait pas le dire non plus.
+- `Adobe` : **1 article sur 33** porte le nom dans son titre (en néerlandais) ; les
+  32 autres, dont 21 en anglais, sont écartés par la règle du titre.
+- `ticker_news` n'a pas été relu : sans réponses, il n'y avait rien à comparer.
+  Les homonymes n'ont donc pas été comptés.
+
+**Limite de la mesure** : une seule fenêtre de six minutes, depuis l'adresse du
+poste. P19 avait déjà relevé deux 429 sur trois appels le 2026-12-11. Une adresse
+de serveur n'a pas été mesurée. Rouvrir seulement si une mesure neuve, critères
+écrits d'avance, tient C1 (autre cadence, ou depuis le serveur).

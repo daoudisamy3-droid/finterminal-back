@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 23:16 UTC — pilote local (Opus) : R90, le fonds fictif refuse un achat non conforme (`#1130`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte. Réponses de Daoudi appliquées : `#1091` (codée, fermée), `#1095` (R87 `PRÊT`, fermée), `#1093` (oui, mais le compte demande son téléphone : reste ouvert, attend `EDINET_API_KEY`). `#1096` : attend l'accès à la page.
+- **Fait** : porte de conformité avant la porte de limites, refus datés dans `fund_refusal`, servis par `fund_proposals` (bloc `refusals`). Non fusionnée (le pilote s'en charge).
+- **Lu au MCP** : `NVO` jamais vérifié, `BA` sur AFSC et KLP, sept listes lues, `ohchr` non revérifiée depuis 36 jours (ne bloque pas).
+- **Choisi sans ordre, dit à Daoudi** : « douteux » et « pas pu vérifier » refusent aussi.
+- **Suite** : après déploiement `fund_proposals` → `refusals.rows_available: 0` ; F134 (front), puis R87 (lire « About Data » d'abord). D145 et D146 : lire les collectes, jamais deux à la fois. R88 à R101 manquent dans `etat-chantiers.json` sauf R90.
+
 ## 2026-12-14 23:20 UTC — pilote local (Sonnet) : réponses de Daoudi lues, escalade Opus
 
 - **Entrée** : pas de `PAUSE` ; verrou de 21:42 périmé (91 min, non rafraîchi), repris. Collectes D145 et D146 **encore en train d'écrire** à 23:12 UTC (`mesures/d145-veille.json`, `d146-soir.json`) : ne pas les relancer en double.

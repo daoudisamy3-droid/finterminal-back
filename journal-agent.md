@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 18:36 UTC — pilote local (Sonnet) : D188, la paie des dirigeants introuvable (`#1125`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1125`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v21`.
+- **Mesuré** : 277 sociétés sur 1 149 sans tableau ; 112 le retrouvent (1 084 lignes), 103 totaux sur 103 recoupés.
+- **Ouvert** : D191 (`EOG`, détenu : en-tête sur six lignes, tableau toujours vide), D192 (29 tableaux refusés, 19 sans ligne).
+- **Suite** : après déploiement relire `ticker_governance("UTHR")` ; **D145 : collecte avant 21:00 UTC ce 14/12 et jusqu'au 15/12 02:00, poste hors veille** (gel : `gel/d145-2026-12-14`) ; D146 après 22:00 UTC ; D191.
+
 ## 2026-12-14 17:45 UTC — pilote local (Opus) : D187, la paie de First Horizon sous le bon nom (`#1124`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

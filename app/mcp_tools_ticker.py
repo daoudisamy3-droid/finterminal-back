@@ -1431,6 +1431,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         La limite est aussi une règle : on ne flagge que des CONTRADICTIONS
         ENTRE CHAMPS, jamais une impression d'invraisemblance.
 
+        `median_employee_compensation` sort à `null`
+        (`median_unavailable_reason: "ratio_mismatch"`) quand le ratio publié et
+        le total du dirigeant la contredisent ensemble d'un facteur deux et que
+        le texte ne publie pas leur quotient (ABBV, 100 $ lus). Aucun chiffre
+        n'est réattribué. Le `ratio` lui-même peut être mal lu (`consistent:
+        false`).
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

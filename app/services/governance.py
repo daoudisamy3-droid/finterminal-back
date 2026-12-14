@@ -262,12 +262,26 @@ def edgar_index_url(cik: Any, accession: Any) -> str | None:
     )
 
 
+_PUBLISHED_RATIO = re.compile(
+    r"(\d[\d,]*(?:\.\d+)?)\s*(?::|to\s|-to-)\s*(?:1(?![\d.,]\d)|one\b)"
+)
+
+
+def ratio_in_text(text: str, implied: float) -> bool:
+    """Le passage publie-t-il « N to 1 » avec N à 1 % près du rapport impliqué ?"""
+    return any(
+        abs(float(n.replace(",", "")) - implied) <= CEO_COMP_TOLERANCE * implied
+        for n in _PUBLISHED_RATIO.findall(text)
+    )
+
+
 def build_pay_ratio(
     ratio: Any,
     ceo_compensation: Any,
     median_employee_compensation: Any,
     peo_total_comp: Any,
     peo_totals: list[float] | None = None,
+    ratio_section: str | None = None,
 ) -> dict[str, Any]:
     """Bloc pay ratio, recoupé avant d'être servi.
 
@@ -299,6 +313,13 @@ def build_pay_ratio(
     dernier exercice : `ceo` doit recouper l'un d'eux. Sans lui, le `0` qu'
     edgartools lit chez PODD désarmait la garde, et la médiane des salariés
     (94 703 $) sortait comme rémunération du CEO.
+
+    La médiane sort à `null` (D173) quand le ratio publié et le total du
+    dirigeant la contredisent ensemble d'un facteur deux **et** que le passage
+    ne publie pas `total / médiane` : ABBV 100 $ au lieu de 169 019, RS
+    9 977 089 au lieu de 74 489. Sans la seconde condition, les médianes justes
+    d'AVGO, C et RDDT, dont c'est le RATIO qui est mal lu, disparaissaient
+    (`docs/phase0/mediane-salarie.md`).
     """
     ratio_value = coerce_ratio(ratio)
     ceo = coerce_money(ceo_compensation)
@@ -310,6 +331,15 @@ def build_pay_ratio(
         if all(abs(ceo - w) / abs(w) > CEO_COMP_TOLERANCE for w in witnesses):
             ceo = None
             degraded_reason = "ceo_comp_mismatch"
+
+    median_reason: str | None = None
+    if ratio_section and ratio_value and ratio_value > 0 and median and median > 0 and witnesses:
+        implied = [w / median for w in witnesses]
+        if all(not 0.5 <= q / ratio_value <= 2 for q in implied) and not any(
+            ratio_in_text(ratio_section, q) for q in implied
+        ):
+            median = None
+            median_reason = "ratio_mismatch"
 
     # `consistent` reste None quand le calcul est impossible — un `false` par
     # défaut accuserait à tort les émetteurs qui ne publient pas de médiane
@@ -324,6 +354,7 @@ def build_pay_ratio(
         "ratio": ratio_value,
         "ceo_compensation": ceo,
         "median_employee_compensation": median,
+        "median_unavailable_reason": median_reason,
         "consistent": consistent,
         "degraded_reason": degraded_reason,
     }

@@ -1160,7 +1160,10 @@ class EDGARService:
     #
     # v5 (D172) : les colonnes à en-tête collé sont lues. Un payload v4 de TTAN
     # garde `stock_awards` à `null` sur ses cinq administrateurs.
-    _GOVERNANCE_CACHE_VERSION = "v5"
+    #
+    # v6 (D173) : une médiane contredite sort à `null`. Un payload v5 d'ABBV
+    # sert encore 100 $.
+    _GOVERNANCE_CACHE_VERSION = "v6"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2229,6 +2232,22 @@ def _fetch_governance_sync(
 
     peo_total = read("peo_total_comp")
     raw_ratio = read("ceo_pay_ratio")
+    # D173 : le passage qu'edgartools a lu (texte déjà en cache, aucune lecture
+    # SEC de plus). Introuvable = None, et la médiane reste telle que lue.
+    ratio_section = None
+    try:
+        filing_text = getattr(statement, "_filing_text", None)
+        if filing_text:
+            from edgar.proxy.html_extractor import _find_pay_ratio_section
+
+            ratio_section = _find_pay_ratio_section(filing_text.replace("\xa0", " "))
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("pay_ratio_section")
+        logger.warning(
+            "edgar governance %s : passage du pay ratio illisible : %s: %s",
+            symbol, type(e).__name__, e,
+        )
     pay_ratio = governance.build_pay_ratio(
         ratio=getattr(raw_ratio, "ratio", None),
         ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
@@ -2237,6 +2256,7 @@ def _fetch_governance_sync(
         ),
         peo_total_comp=peo_total,
         peo_totals=governance.latest_peo_totals(peo_years),
+        ratio_section=ratio_section,
     )
 
     # Les deux tableaux se complètent : `pay_vs_performance` porte les
@@ -2284,6 +2304,8 @@ def _fetch_governance_sync(
 
     if pay_ratio.get("degraded_reason"):
         degraded.append("ceo_compensation")
+    if pay_ratio.get("median_unavailable_reason"):
+        degraded.append("median_employee_compensation")
 
     logger.info(
         "edgar governance %s : proxy %s, %d exercices PvP, %d dirigeants, "

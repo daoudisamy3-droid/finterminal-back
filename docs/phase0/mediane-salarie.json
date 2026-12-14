@@ -1,0 +1,163 @@
+{
+ "panel_d171": {
+  "read_at": "2026-12-14T05:35:03+00:00",
+  "titles_read": 44,
+  "medians_read": 25,
+  "judged": 24,
+  "not_judged": [
+   {
+    "symbol": "JNJ",
+    "median": 83000.0,
+    "ratio": null,
+    "witnesses": [
+     32758111.0
+    ]
+   }
+  ],
+  "removed_by_M": [
+   {
+    "symbol": "RS",
+    "median": 9977089.0,
+    "ratio": 180,
+    "witnesses": [
+     13374389.0
+    ],
+    "implied_over_published": [
+     0.0074
+    ],
+    "ratio_in_text": false
+   },
+   {
+    "symbol": "AVGO",
+    "median": 378281.0,
+    "ratio": 93,
+    "witnesses": [
+     205278006.0
+    ],
+    "implied_over_published": [
+     5.8351
+    ],
+    "ratio_in_text": true
+   },
+   {
+    "symbol": "ABBV",
+    "median": 100.0,
+    "ratio": 192,
+    "witnesses": [
+     32530984.0
+    ],
+    "implied_over_published": [
+     1694.3221
+    ],
+    "ratio_in_text": false
+   }
+  ],
+  "removed_by_M2": [
+   "RS",
+   "ABBV"
+  ],
+  "kept_off_by_more_than_5pct": []
+ },
+ "panel_neuf": {
+  "read_at": "2026-12-14T07:14:44+00:00",
+  "titles_read": 56,
+  "medians_read": 22,
+  "judged": 19,
+  "not_judged": [
+   {
+    "symbol": "DE",
+    "median": 147019.0,
+    "ratio": null,
+    "witnesses": [
+     27925424.0
+    ]
+   },
+   {
+    "symbol": "ADI",
+    "median": 51411.0,
+    "ratio": null,
+    "witnesses": [
+     27456265.0
+    ]
+   },
+   {
+    "symbol": "LMT",
+    "median": 130614.0,
+    "ratio": null,
+    "witnesses": [
+     23453308.0
+    ]
+   }
+  ],
+  "removed_by_M": [
+   {
+    "symbol": "ABBV",
+    "median": 100.0,
+    "ratio": 192,
+    "witnesses": [
+     32530984.0
+    ],
+    "implied_over_published": [
+     1694.3221
+    ],
+    "ratio_in_text": false
+   },
+   {
+    "symbol": "RS",
+    "median": 9977089.0,
+    "ratio": 180,
+    "witnesses": [
+     13374389.0
+    ],
+    "implied_over_published": [
+     0.0074
+    ],
+    "ratio_in_text": false
+   },
+   {
+    "symbol": "AVGO",
+    "median": 378281.0,
+    "ratio": 93,
+    "witnesses": [
+     205278006.0
+    ],
+    "implied_over_published": [
+     5.8351
+    ],
+    "ratio_in_text": true
+   },
+   {
+    "symbol": "C",
+    "median": 73145.0,
+    "ratio": 17,
+    "witnesses": [
+     95757800.0
+    ],
+    "implied_over_published": [
+     77.0088
+    ],
+    "ratio_in_text": true
+   }
+  ],
+  "removed_by_M2": [
+   "ABBV",
+   "RS"
+  ],
+  "kept_off_by_more_than_5pct": [
+   {
+    "symbol": "TMUS",
+    "median": 76141.0,
+    "ratio": 499,
+    "witnesses": [
+     35439421.0,
+     50408096.0
+    ],
+    "implied_over_published": [
+     0.9328,
+     1.3267
+    ],
+    "ratio_in_text": false
+   }
+  ]
+ }
+}

@@ -383,6 +383,50 @@ def test_pay_ratio_without_cross_check_relays_as_filed():
     assert result["degraded_reason"] is None
 
 
+def _median(ratio, ceo, median, total, section):
+    result = governance.build_pay_ratio(
+        ratio=ratio, ceo_compensation=ceo, median_employee_compensation=median,
+        peo_total_comp=total, ratio_section=section,
+    )
+    return result["median_employee_compensation"], result["median_unavailable_reason"]
+
+
+def test_pay_ratio_drops_a_median_that_ratio_and_total_both_contradict():
+    """D173, ABBV : médiane lue à 100 $, ratio 192, total 32 530 984."""
+    result = governance.build_pay_ratio(
+        ratio=192, ceo_compensation=169019, median_employee_compensation=100,
+        peo_total_comp=32530984, ratio_section="... was 192:1. ... was $169,019.",
+    )
+    assert result["median_employee_compensation"] is None
+    assert result["median_unavailable_reason"] == "ratio_mismatch"
+    # Rien n'est réattribué, et aucun verdict sans médiane.
+    assert result["ceo_compensation"] is None
+    assert result["consistent"] is None
+
+
+def test_pay_ratio_keeps_the_median_when_the_text_publishes_total_over_median():
+    """AVGO : le ratio lu (93) est le supplémentaire, le texte publie 543 to 1."""
+    assert _median(93, None, 378281, 205278006, "Therefore, the Ratio is 543 to 1.") == (
+        378281.0, None)
+
+
+def test_pay_ratio_keeps_the_median_when_only_the_ratio_is_misread():
+    """RDDT : ratio lu 3, le texte publie 11.3:1 = 3 101 009 / 274 953."""
+    assert _median(3, 3101009, 274953, 3101009, "was approximately 11.3:1. Next") == (
+        274953.0, None)
+
+
+def test_pay_ratio_keeps_a_median_within_a_factor_of_two():
+    """Dirigeant arrivé en cours d'année : sa paie est annualisée dans le ratio."""
+    assert _median(213, None, 94703, 13_000_000, "was 213:1.") == (94703.0, None)
+
+
+def test_pay_ratio_keeps_the_median_without_ratio_or_text():
+    assert _median(None, None, 83000, 32758111, "...") == (83000.0, None)
+    assert _median(192, None, 100, None, "was 192:1.") == (100.0, None)
+    assert _median(192, None, 100, 32530984, None) == (100.0, None)
+
+
 def test_coerce_ratio_keeps_integers_integral():
     """Un ratio n'est pas un montant : 533, pas 533.0."""
     assert governance.coerce_ratio(533) == 533
@@ -399,6 +443,7 @@ def test_pay_ratio_missing_everywhere_is_all_null_not_zero():
         "ratio": None,
         "ceo_compensation": None,
         "median_employee_compensation": None,
+        "median_unavailable_reason": None,
         "consistent": None,
         "degraded_reason": None,
     }

@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T13:45:00Z",
+      "mis_a_jour": "2026-12-14T13:15:00Z",
       "reveil_precedent": "Gouvernance : ratios de paie coupés en chemin (D180)",
       "reveil_prochain": "D145 et D146 lundi 14/12 au soir ; D182",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -769,7 +769,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
-    { "date": "2026-12-14 13:45 UTC", "etape": "Gouvernance : des ratios de paie patron / salarié étaient coupés en chemin (D180)", "resultat": "Corrigé : neuf sociétés sur un nouveau lot de 67 affichaient un chiffre faux.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184." },
+    { "date": "2026-12-14 13:15 UTC", "etape": "Gouvernance : des ratios de paie patron / salarié étaient coupés en chemin (D180)", "resultat": "Corrigé : neuf sociétés sur un nouveau lot de 67 affichaient un chiffre faux.", "suite": "D145 et D146 lundi 14/12 au soir ; D182, D183, D184." },
     { "date": "2026-12-14 13:00 UTC", "etape": "Gouvernance : les actions des administrateurs restaient vides chez certaines sociétés (D179)", "resultat": "Corrigé chez cinq sociétés, dont une qui les affichait à tort comme des options.", "suite": "D145 et D146 lundi 14/12 au soir ; D180, D182, D183." },
     { "date": "2026-12-14 12:45 UTC", "etape": "Gouvernance : la paie 2025 des dirigeants de TransMedics manquait (D178)", "resultat": "Corrigé, ainsi que la même absence chez d'autres sociétés, dont CrowdStrike 2026.", "suite": "D145 et D146 lundi 14/12 au soir ; D179, D180, D182, D183." },
     { "date": "2026-12-14 11:45 UTC", "etape": "Gouvernance : des bouts d'intitulé de poste étaient pris pour des noms (D177)", "resultat": "Corrigé : les salaires reviennent à la bonne personne ; une ligne ajoutée pour sept sociétés restantes.", "suite": "D145 et D146 lundi 14/12 au soir ; D178, D179, D180." },

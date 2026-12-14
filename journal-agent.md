@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 20:48 UTC — pilote local (Opus) : D191, la paie d'EOG (`#1128`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte. D190 vérifiée en production (`WSBC`).
+- **Fait** : `#1128`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v24`.
+- **Mesuré** : 125 sociétés retrouvent leurs dirigeants et 175 leurs administrateurs sur 651 ; panel neuf de 300 : 13 et 24, 12 totaux sur 12. Règle durcie après la première lecture, rejugée sur le panel neuf.
+- **D145, À FAIRE EN PREMIER** : la collecte a tourné de 19:52 à 20:42 UTC au moins (tranche prévue jusqu'à 21:50, peut s'arrêter avec ce réveil). Lire le dernier `read_at` de `mesures/d145-veille.json` ; s'il a plus de 12 minutes, relancer en arrière-plan `.venv/Scripts/python mesures/d145_collecte.py 2026-12-14T23:45:00Z` (délai 7200000), et ainsi de suite jusqu'à 02:00 UTC. Jamais deux collectes à la fois. Les ouvertures de Wellington (21:00) et Sydney (23:00) sont ce qu'on cherche.
+- **Suite** : après déploiement relire `ticker_governance` (`EOG`, `ADBE`) ; D146 entre 22:00 et 05:00 UTC ; D192, `TTAN` (détenu) en premier.
+
 ## 2026-12-14 21:00 UTC — pilote local (Sonnet) : D190, des paies sous un intitulé (`#1127`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

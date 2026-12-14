@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 07:05 UTC — pilote local (Sonnet) : D172, les actions des administrateurs (`#1108`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1108`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge).
+- **Mesuré** : 50 circulaires ; en-têtes collés (« StockAwards »), 76 montants d'administrateurs et 93 de dirigeants retrouvés, 0 changé. `CRWD` (détenu) avait les actions de ses dirigeants vides.
+- **Ouvert** : D174 (intitulés de poste servis comme noms), D175 (colonnes décalées, `JNJ`, `GE`, `AVGO`, `PM`).
+- **Suite** : après déploiement, relire `ticker_governance("CRWD")` et `("TTAN")` au MCP ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** (non lancée : elle court jusqu'au 15/12 à 02:00) ; D146 le soir ; D173.
+
 ## 2026-12-14 06:45 UTC — pilote local (Opus) : F132 passée à `LIVRÉ` (`#1107`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 02:55 UTC — pilote local (Opus) : D170, refusée sur mesure (`#1102`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1102`, critères poussés avant lecture, rien dans `app/`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : émises moins propres égale un nombre déposé à la même clôture chez 85,9 % de 261 émetteurs jugés, pour 95 % requis ; signe Piotroski identique à 99,1 %. 43 des 54 écarts viennent du juge (actions émises), vu après lecture donc sans effet.
+- **À savoir** : D170 reposait une question déjà refusée par D159 et D160 ; relire ces deux-là avant de rouvrir un nombre d'actions. Réouverture : rapports déposés après le 2026-11-23 seulement.
+- **Suite** : D145 le 14/12, collecte à lancer avant 21:00 UTC (22h Paris) ; D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-14 02:12 UTC — pilote local (Sonnet) : la file complétée, D170 (`#1101`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

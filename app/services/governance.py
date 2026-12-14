@@ -287,6 +287,42 @@ def ratio_in_text(text: str, implied: float) -> bool:
     )
 
 
+# « 15.5 times that of » (HOOD).
+_TIMES_RATIO = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s+times\s+that\s+of")
+
+
+def written_ratios(text: str) -> set[float]:
+    """`published_ratios`, plus les « N times that of »."""
+    times = {float(n.replace(",", "")) for n in _TIMES_RATIO.findall(text)}
+    return published_ratios(text) | times
+
+
+def repair_ratio(ratio: float, section: str | None) -> tuple[float | None, str | None]:
+    """D180 : un ratio lu qui n'est qu'un morceau du nombre publié, et sa raison.
+
+    Les motifs d'edgartools gardent les décimales seules (« 15.5 » lu 5) ou le
+    « 1: 1 » de « 1:178 » (USB). Ne touche qu'un ratio entier écrit nulle part ;
+    une borne (« less than 0.00001 ») n'est pas une valeur
+    (`docs/phase0/ratio-tronque.md`).
+    """
+    if not section or ratio != int(ratio) or float(ratio) in written_ratios(section):
+        return ratio, None
+    tails: dict[float, bool] = {}  # nombre publié -> est-ce une borne
+    for pattern in (_PUBLISHED_RATIO, _INVERTED_RATIO, _TIMES_RATIO):
+        for match in pattern.finditer(section):
+            number = match.group(1).replace(",", "")
+            if "." in number and int(number.split(".")[1]) == ratio:
+                bounded = section[: match.start(1)].rstrip().endswith("less than")
+                tails[float(number)] = tails.get(float(number), False) or bounded
+    if len(tails) == 1:
+        value, bounded = tails.popitem()
+        return (None, "published_as_bound") if bounded else (value, None)
+    inverted = {float(n.replace(",", "")) for n in _INVERTED_RATIO.findall(section)}
+    if ratio == 1 and len(inverted) == 1:
+        return inverted.pop(), None
+    return ratio, None
+
+
 def reread_ratio(
     ratio: float, median: float | None, witnesses: list[float], section: str | None
 ) -> float:
@@ -368,6 +404,10 @@ def build_pay_ratio(
             ceo = None
             degraded_reason = "ceo_comp_mismatch"
 
+    ratio_reason: str | None = None
+    if ratio_value:
+        repaired, ratio_reason = repair_ratio(ratio_value, ratio_section)
+        ratio_value = coerce_ratio(repaired)
     if ratio_value:
         ratio_value = coerce_ratio(
             reread_ratio(ratio_value, median, witnesses, ratio_section)
@@ -393,6 +433,7 @@ def build_pay_ratio(
 
     return {
         "ratio": ratio_value,
+        "ratio_unavailable_reason": ratio_reason,
         "ceo_compensation": ceo,
         "median_employee_compensation": median,
         "median_unavailable_reason": median_reason,

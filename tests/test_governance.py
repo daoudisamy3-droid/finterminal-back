@@ -467,6 +467,30 @@ def test_pay_ratio_keeps_the_read_ratio_when_the_text_does_not_settle(ratio, tot
     assert result["ratio"] == ratio
 
 
+@pytest.mark.parametrize(
+    ("ratio", "section", "served", "reason"),
+    [
+        # D180, HOOD et BE : edgartools ne garde que les décimales.
+        (5, "was approximately 15.5 times that of our median employee.", 15.5, None),
+        (6, "was estimated to be 35.6 to 1.", 35.6, None),
+        # XYZ : « less than » est une borne, pas une valeur.
+        (1, "was less than 0.00001 times that of the median.", None, "published_as_bound"),
+        # USB : « 1:178 » lu 1.
+        (1, "of our CEO for 2025 is 1:178. The ratio", 178, None),
+        # Un ratio écrit dans le passage ne bouge pas, même s'il est aussi une décimale.
+        (5, "was 5 to 1; the supplemental ratio was 15.5 to 1.", 5, None),
+        (281, "was 281 times that of our median employee.", 281, None),
+        # Deux nombres finissent par le ratio lu : on ne choisit pas.
+        (5, "was 15.5 to 1, or 12.5 to 1 excluding it.", 5, None),
+        (1, "is 1:178, or 1:190 on the reported total.", 1, None),
+    ],
+)
+def test_pay_ratio_repairs_a_ratio_that_edgartools_truncates(ratio, section, served, reason):
+    result = governance.build_pay_ratio(ratio, None, None, None, ratio_section=section)
+    assert result["ratio"] == served
+    assert result["ratio_unavailable_reason"] == reason
+
+
 def test_coerce_ratio_keeps_integers_integral():
     """Un ratio n'est pas un montant : 533, pas 533.0."""
     assert governance.coerce_ratio(533) == 533
@@ -481,6 +505,7 @@ def test_pay_ratio_missing_everywhere_is_all_null_not_zero():
     result = governance.build_pay_ratio(None, None, None, None)
     assert result == {
         "ratio": None,
+        "ratio_unavailable_reason": None,
         "ceo_compensation": None,
         "median_employee_compensation": None,
         "median_unavailable_reason": None,

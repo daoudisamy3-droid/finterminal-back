@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 17:45 UTC — pilote local (Opus) : D187, la paie de First Horizon sous le bon nom (`#1124`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1124`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v20`. D186 vérifiée en production (`CRWD` : 8 administrateurs, `BRK-B` : salaire 100 000 $).
+- **Mesuré** : `FHN` servait quatre paies 2025 sous le nom du directeur général. 7 252 lignes, 0 montant changé ; le panel neuf ne contient aucun cas (régression seulement).
+- **Ouvert** : D189 (exercices antérieurs perdus, exercice 2000 servi), D190 (`WSBC`, `PARR` : paies sous un intitulé).
+- **Suite** : après déploiement relire `ticker_governance("FHN")` ; **D145 : collecte avant 21:00 UTC ce 14/12 et jusqu'au 15/12 02:00, poste hors veille** (gel : `gel/d145-2026-12-14`) ; D146 après 22:00 UTC ; D188.
+
 ## 2026-12-14 17:18 UTC — pilote local (Sonnet) : D186, Berkshire et les administrateurs de CrowdStrike (`#1123`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

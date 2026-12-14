@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T02:50:00Z",
-      "reveil_precedent": "EOG : le nombre d'actions en fin d'année, mesuré et écarté (D170)",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-14T02:55:00Z",
+      "reveil_precedent": "Une ligne ajoutée : dire quelle période a été lue pour les achats de dirigeants (F131)",
+      "reveil_prochain": "F131, puis D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 513 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 541 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 542 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -744,6 +744,7 @@
     { "ref": "R82-3", "type": "lot", "titre": "Ce que les industries ont fait pendant les récessions : le calcul servi", "etat": "LIVRÉ", "pr": "#1089", "note": "Douze industries, 14 récessions, une ligne par récession. Rien à l'écran avant F130." },
     { "ref": "F129", "type": "lot", "titre": "Front : une action autour de ses événements", "etat": "LIVRÉ", "pr": "front#280", "note": "Fiche d'une action, Événements, Réactions : ses mouvements autour de ses résultats, dividendes, réunions de la Fed et dépôts SEC." },
     { "ref": "F130", "type": "lot", "titre": "Front : douze industries pendant les récessions", "etat": "LIVRÉ", "pr": "front#281", "note": "Marchés, Secteurs, en bas de page : ce que chaque industrie a fait pendant les récessions, face au marché." },
+    { "ref": "F131", "type": "lot", "titre": "Front : achats de dirigeants, dire quelle période a été lue", "etat": "PRÊT", "pr": "—", "note": "Sur Insulet, l'écran affiche « du 21/08 au 21/08 » alors que 180 jours ont été lus." },
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
     { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." },
     { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." },
@@ -752,6 +753,7 @@
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." }
   ],
   "journal": [
+    { "date": "2026-12-14 02:55 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Une ligne ajoutée : sur les achats et ventes de dirigeants, l'écran montre les dates des transactions comme si c'était la période examinée.", "suite": "F131 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 02:50 UTC", "etape": "EOG : retrouver le nombre d'actions en fin d'année", "resultat": "Écarté : émises moins rachetées retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG ne change pas. Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 01:20 UTC", "etape": "Onglet Qualité : dire la vraie raison quand le cours n'est pas utilisé", "resultat": "Une société américaine n'est plus expliquée comme une société étrangère. Sur les titres que tu suis ou détiens, seul ServiceTitan était concerné.", "suite": "D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 00:45 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Une ligne ajoutée : sur Boeing et Visa, l'onglet Qualité donne la raison prévue pour les sociétés étrangères.", "suite": "D169 ; D145 et D146 lundi 14/12 au soir." },

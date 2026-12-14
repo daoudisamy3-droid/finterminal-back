@@ -38,3 +38,23 @@ liste, pour les deux tableaux. Un en-tête qui dit autre chose (« (#) », « he
   est relue dans la grille ; une seule valeur mal rangée et R est refusée.
 - **C3** (portée) : compter les titres qui gagnent, sur les deux panels. Zéro gain
   sur le panel neuf est un résultat admis : il est dit.
+
+## 5. Premier panel neuf (rangs 441 à 600, 160 sociétés) : C1 échoue tel qu'écrit
+
+- **C0 tenu**. `CAT` gagne 8 valeurs ; `RMD`, `LH`, `UTHR` gagnent aussi.
+- **C1 échoué** sur `RMD`. Relu dans la grille : sans R, la valeur publiée sous
+  « Restricted stock units » est servie comme des **options** (la colonne
+  « Option awards » est vide sur la ligne et le lecteur par blocs de D175 prend le
+  montant voisin). R la rend aux actions, et deux lignes écartées reviennent, ce
+  qui décale l'appariement par position. Aucune valeur publiée n'est perdue.
+- **C2** : cinq lignes d'`UTHR` ne tombent pas sur le total, l'écart est
+  exactement la colonne « Stock Options », que le lecteur ne connaît pas (D184).
+
+## 6. Critère réécrit APRÈS cette lecture, et jugé sur un second panel neuf
+
+- **C1 bis** : lignes appariées par NOM. Aucune ligne ne disparaît ; chaque valeur
+  non nulle sans R sort identique, **ou** passe à `stock_awards` au même montant
+  depuis une autre colonne, et la grille le montre sous l'en-tête « Restricted
+  Stock Units ». Tout autre écart refuse R.
+- **Panel** : rangs 601 à 760 de `company_tickers.json`, gel
+  `unites-restreintes-2-brut.json`. C2 inchangé.

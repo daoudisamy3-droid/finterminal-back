@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T00:00:00Z",
-      "reveil_precedent": "File complétée : R86 et R87",
-      "reveil_prochain": "R86, puis D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-14T00:15:00Z",
+      "reveil_precedent": "R86 : la base mondiale d'articles refuse la plupart des demandes, close sans code",
+      "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 512 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 513 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 541 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -746,10 +746,11 @@
     { "ref": "R83", "type": "lot", "titre": "Une grille pour juger les outils extérieurs", "etat": "LIVRÉ", "pr": "#1090", "note": "Une note sur 20 pour juger un outil extérieur avant de l'adopter. Rien à l'écran." },
     { "ref": "R84", "type": "lot", "titre": "Ce que le terminal sait déjà faire, type de placement par type de placement", "etat": "LIVRÉ", "pr": "#1092", "note": "Inventaire de huit types de placement. Aucune obligation à l'unité. Rien à l'écran." },
     { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." },
-    { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "PRÊT", "pr": "—", "note": "Vérifier si une base mondiale gratuite d'articles apporte quelque chose de plus que les actualités actuelles." },
+    { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." }
   ],
   "journal": [
+    { "date": "2026-12-14", "etape": "R86 : une base mondiale d'articles (GDELT)", "resultat": "Écartée : 17 demandes sur 22 refusées ou ratées.", "suite": "D145 et D146 lundi 14/12 au soir" },
     { "date": "2026-12-14 00:00 UTC", "etape": "Remettre du travail dans la file", "resultat": "Deux lignes ajoutées et deux questions posées (tickets #1095 et #1096). Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir ; R86." },
     { "date": "2026-12-13 23:55 UTC", "etape": "Regarder ce qu'il faut pour lire les dépôts japonais", "resultat": "La réutilisation est autorisée, mais il faut un compte avec e-mail et téléphone. Aucune de tes valeurs n'est japonaise : question posée. Rien à l'écran.", "suite": "Ta réponse au ticket #1093 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-13 23:35 UTC", "etape": "Recenser ce que le terminal sert déjà, type de placement par type de placement", "resultat": "Aucune obligation à l'unité. Le fonds fictif ne contrôle ni les exclusions ni le statut charia avant un achat : question posée à Daoudi. Rien à l'écran.", "suite": "La réponse sur le contrôle du fonds ; D145 et D146 lundi 14/12 au soir." },

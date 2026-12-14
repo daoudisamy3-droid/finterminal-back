@@ -1515,6 +1515,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _get_dollar_from_row=None,  # D175
         _split_header_data=None,  # D177
         _find_section_table=None,  # D188
+        _extract_table_grid=None, extract_director_compensation=None,  # D191
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -1909,3 +1910,118 @@ def test_fetch_governance_sync_reads_the_far_table(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+def _eog_page(total: str = "424,891") -> Any:
+    """La forme d'EOG : six lignes d'en-tête, le sens sous la quatrième."""
+    import lxml.html
+
+    def table(*rows: list[str]) -> str:
+        return "<table>" + "".join(
+            "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows
+        ) + "</table>"
+
+    directors = table(
+        [""] * 5, ["\u200b"] * 5, ["", "Fees", "", "", ""], ["", "Earned", "", "", ""],
+        ["", "or Paid in", "Stock", "All Other", ""],
+        ["", "Cash", "Awards", "Compensation", "Total"],
+        ["Name", "($)(a)", "($)(b)", "($)(c)", "($)"],
+        ["Janet F. Clark(d)", "115,000", "209,891", "100,000", total],
+        ["Charles R. Crisp", "105,000", "209,891", "103,160", "418,051"])
+    executives = table(
+        [""] * 5, ["\u200b"] * 5, [""] * 5, ["", "", "", "Stock", ""],
+        ["Name and", "Fiscal", "Salary", "Awards", "Total"],
+        ["Principal Position", "Year", "($)(a)", "($)(b)", "($)"],
+        ["EZRA Y. YACOB", "2025", "1,434,615", "12,729,628", "14,164,243"],
+        ["Chairman of the Board and", "2024", "1,326,923", "11,439,317", "12,766,240"],
+        ["Chief Executive Officer", "2023", "1,169,231", "10,496,402", "11,665,633"])
+    return lxml.html.fromstring(
+        f"<html><body><div>Director Compensation Table</div>{directors}"
+        f"<div>Summary Compensation Table</div>{executives}</body></html>")
+
+
+@pytest.fixture
+def stacked_extractor(monkeypatch):
+    from edgar.proxy import html_extractor
+
+    for name, value in list(vars(html_extractor).items()):
+        monkeypatch.setattr(html_extractor, name,
+                            list(value) if name in governance._EXTRACTOR_PATTERNS else value)
+    for name in ("_reads_people_names", "_reads_far_table", "_reads_stacked_headers"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_people_names(html_extractor)
+    governance.read_far_table(html_extractor)
+    governance.read_stacked_headers(html_extractor)
+    governance.read_stacked_headers(html_extractor)  # rejouer ne change rien
+    return html_extractor
+
+
+def test_a_header_spread_over_six_lines_no_longer_hides_the_tables(stacked_extractor):
+    """D191 : EOG (détenu) ne servait ni dirigeants ni administrateurs."""
+    page = _eog_page()
+    directors = stacked_extractor.extract_director_compensation(page)
+    assert [(d.name, d.fees_earned, d.stock_awards, d.other_compensation, d.total)
+            for d in directors] == [
+        ("Janet F. Clark", 115000, 209891, 100000, 424891),
+        ("Charles R. Crisp", 105000, 209891, 103160, 418051)]
+    executives = stacked_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.stock_awards, e.total) for e in executives] == [
+        ("EZRA Y. YACOB", 2025, 1434615, 12729628, 14164243),
+        ("EZRA Y. YACOB", 2024, 1326923, 11439317, 12766240),
+        ("EZRA Y. YACOB", 2023, 1169231, 10496402, 11665633)]
+
+
+def test_a_spread_header_that_does_not_tie_is_not_served(stacked_extractor):
+    assert not stacked_extractor.extract_director_compensation(_eog_page(total="999,999"))
+
+
+def test_a_table_already_read_is_never_read_again(monkeypatch):
+    """D191 : la seconde lecture ne joue que sur un tableau vide."""
+    served = [SimpleNamespace(name="Ann Smith")]
+    extractor = SimpleNamespace(
+        _find_section_table=None, _extract_table_grid=None,
+        extract_summary_compensation=lambda tree: served,
+        extract_director_compensation=lambda tree: served)
+    monkeypatch.setattr(governance, "_titled_grids",
+                        lambda *a: pytest.fail("relu alors qu'il est servi"))
+    governance.read_stacked_headers(extractor)
+    assert extractor.extract_summary_compensation(object()) is served
+    assert extractor.extract_director_compensation(object()) is served
+
+
+def test_fetch_governance_sync_reads_stacked_headers(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_stacked_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+_STACKED = [["Name and Principal Position", "Year", "Salary", "Bonus", "Total"]]
+
+
+def test_a_name_alone_on_its_line_is_not_part_of_the_header():
+    """D191 : RDN et CEG, le premier dirigeant est seul sur la ligne sous l'en-tête."""
+    grid = [*_STACKED, ["Ann Smith", "", "", "", ""],
+            ["", "2025", "1,000,000", "2,000", "1,002,000"]]
+    assert governance._stacked_grid(grid, directors=False) == grid
+
+
+@pytest.mark.parametrize("rows, line", [
+    # Une ligne payée du tableau n'est pas servie (RDN, MCHP) : tout ou rien.
+    ([("Ann Smith", 1000000, 2000, 1002000)], ["Bob Lee", "2025", "900,000", "1,000", "901,000"]),
+    # Un intitulé à la place du nom (UNM).
+    ([("President and Chief", 1000000, 2000, 1002000)], []),
+    # Un total qui ne tombe pas.
+    ([("Ann Smith", 1000000, 2000, 1500000)], []),
+])
+def test_a_stacked_table_is_served_whole_or_not_at_all(rows, line):
+    read = [dict(zip(("name", "salary", "bonus", "total"), r)) for r in rows]
+    grid = [*_STACKED, ["Ann Smith", "2025", "1,000,000", "2,000", f"{rows[0][3]:,}"], line]
+    assert not governance._stacked_rows_hold(read, grid, governance._COMPENSATION_COLUMNS)
+    whole = [{"name": "Ann Smith", "salary": 1000000, "bonus": 2000, "total": 1002000}]
+    assert governance._stacked_rows_hold(
+        whole, [*_STACKED, ["Ann Smith", "2025", "1,000,000", "2,000", "1,002,000"]],
+        governance._COMPENSATION_COLUMNS)

@@ -1300,6 +1300,131 @@ def read_far_table(extractor: Any) -> None:
     extractor._reads_far_table = True
 
 
+MAX_HEADER_ROWS = 8
+_LEADERS = re.compile(r"[\s.]*\.{3,}$")  # AMG « Marcy Engel ....... »
+
+
+def _amount_cells(row: list[str]) -> set[str]:
+    cells = {c.replace("$", "").strip() for c in row}
+    return {c for c in cells if _GROUPED_AMOUNT.fullmatch(c)}
+
+
+def _stacked_grid(grid: list[list[str]], directors: bool) -> list[list[str]] | None:
+    """La grille dont les lignes d'en-tête sont empilées en une, ou `None`.
+
+    L'en-tête finit à la dernière ligne de trois intitulés avant les données : un
+    nom seul sur sa ligne (RDN, CEG) est une personne, pas un intitulé.
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1]) if _amount_cells(row)
+                  and (directors or any(map(_is_bare_year, row)))), 0)
+    end = next((i for i in range(first, 0, -1)
+                if sum(bool(re.search(r"[A-Za-z$]", c)) for c in grid[i - 1]) >= 3), 0)
+    if not end:
+        return None
+    header = [
+        " ".join(filter(None, (_flat_cell(row[i]) for row in grid[:end] if i < len(row))))
+        for i in range(max(map(len, grid[:end])))
+    ]
+    head = " ".join(header).lower()
+    if directors:
+        valid = ("total" in head and "salary" not in head
+                 and ("fees" in head or "retainer" in head)
+                 and ("name" in head or "director" in head))
+    else:
+        valid = (all(w in head for w in _SCT_HEADERS)
+                 and ("name" in head or "principal" in head))
+    return [header, *grid[end:]] if valid else None
+
+
+def _titled_grids(extractor: Any, tree: Any, directors: bool) -> Any:
+    """Les grilles des tableaux qui suivent un passage-titre, une fois chacune."""
+    seen: set[Any] = set()
+    for el in tree.iter():
+        if el.tag not in extractor._HEADING_TAGS:
+            continue
+        text = " ".join((el.text_content() or "").replace("\u200b", "").split()).lower()
+        if not text or len(text) > 150:
+            continue
+        if directors:
+            titled = (any(a in text for a in extractor._DIR_COMP_HEADING_ANCHORS)
+                      and not any(r in text for r in extractor._DIR_COMP_HEADING_REJECTS))
+        else:
+            titled = _SCT_TITLE.fullmatch(text)
+        if not titled or extractor._is_inside_link(el):
+            continue
+        for table in extractor._iter_following_tables(el, limit=10):
+            if table not in seen:
+                seen.add(table)
+                yield extractor._extract_table_grid(table)
+
+
+def _stacked_rows_hold(rows: list[dict], grid: list[list[str]], columns: tuple[str, ...]) -> bool:
+    """Chaque ligne retombe sur son total, aucune ligne payée ne manque, aucun intitulé."""
+    amounts = [[row.get(c) or 0 for c in columns if c != "total"] for row in rows]
+    if not any(sum(map(bool, parts)) > 1 for parts in amounts) or any(
+        row["total"] is None or abs(sum(parts) - row["total"]) > 2 or _TITLE_LINE.match(row["name"])
+        for row, parts in zip(rows, amounts)
+    ):
+        return False
+    totals = {f"{row['total']:,}" for row in rows}
+    return all(
+        cells & totals or next(c for c in row if c.strip()).lower().startswith("total")
+        for row in grid[1:] if len(cells := _amount_cells(row)) > 1
+    )
+
+
+def read_stacked_headers(extractor: Any) -> None:
+    """D191 : un en-tête étalé sur cinq ou six lignes ne cache plus le tableau.
+
+    Chez EOG, « Fees / Earned / or Paid in / Cash / ($)(a) » : edgartools ne
+    cherche l'en-tête que dans les trois ou quatre premières lignes, et ni les
+    dirigeants ni les administrateurs n'étaient servis. Ne joue que quand la
+    lecture ne rend RIEN, et le tableau n'est servi que s'il tient tout entier
+    (`_stacked_rows_hold`, `docs/phase0/entete-etale.md`). Posé après D188.
+    """
+    if getattr(extractor, "_reads_stacked_headers", False):
+        return
+    find, extract_grid = extractor._find_section_table, extractor._extract_table_grid
+    reading = threading.local()
+
+    def find_section_table(*args: Any, **kwargs: Any) -> Any:
+        return True if getattr(reading, "grid", None) else find(*args, **kwargs)
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        return getattr(reading, "grid", None) or extract_grid(table)
+
+    def reread(extract: Any, columns: tuple[str, ...], directors: bool) -> Any:
+        def extract_people(tree: Any) -> Any:
+            entries = extract(tree)
+            if entries or tree is None:
+                return entries
+            for raw in _titled_grids(extractor, tree, directors):
+                grid = _stacked_grid(raw, directors)
+                if grid is None:
+                    continue
+                reading.grid = grid
+                try:
+                    found = extract(tree)
+                finally:
+                    reading.grid = None
+                if _stacked_rows_hold([vars(e) for e in found or []], grid, columns):
+                    return [
+                        replace(e, name=_NOTE_AFTER_NAME.sub("", _LEADERS.sub("", e.name)).strip())
+                        for e in found
+                    ]
+            return entries
+
+        return extract_people
+
+    extractor._find_section_table = find_section_table
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_summary_compensation = reread(
+        extractor.extract_summary_compensation, _COMPENSATION_COLUMNS, False)
+    extractor.extract_director_compensation = reread(
+        extractor.extract_director_compensation, _DIRECTOR_COLUMNS, True)
+    extractor._reads_stacked_headers = True
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

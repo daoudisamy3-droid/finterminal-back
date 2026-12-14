@@ -1,0 +1,381 @@
+{
+ "panel": 277,
+ "errors": [],
+ "found_today": 0,
+ "no_proxy_or_tree": 0,
+ "companies_served": 112,
+ "rows_served": 1084,
+ "no_title_found": 117,
+ "title_found_no_rows": [
+  "AMCR",
+  "BURL",
+  "CCL",
+  "CFG",
+  "CSCO",
+  "EQH",
+  "FIS",
+  "FTDR",
+  "GAP",
+  "INTU",
+  "LION",
+  "LRCX",
+  "MAT",
+  "MIDD",
+  "NTNX",
+  "OKTA",
+  "PCTY",
+  "SYY",
+  "TTWO"
+ ],
+ "refused_not_tying": [
+  [
+   "ACHC",
+   6,
+   2
+  ],
+  [
+   "APLD",
+   12,
+   8
+  ],
+  [
+   "CAT",
+   6,
+   0
+  ],
+  [
+   "CCC",
+   5,
+   0
+  ],
+  [
+   "COF",
+   15,
+   5
+  ],
+  [
+   "EXEL",
+   17,
+   16
+  ],
+  [
+   "FCN",
+   18,
+   16
+  ],
+  [
+   "FIVE",
+   16,
+   14
+  ],
+  [
+   "FLS",
+   16,
+   15
+  ],
+  [
+   "GM",
+   12,
+   10
+  ],
+  [
+   "GS",
+   13,
+   12
+  ],
+  [
+   "GVA",
+   6,
+   0
+  ],
+  [
+   "IDA",
+   6,
+   0
+  ],
+  [
+   "IP",
+   6,
+   5
+  ],
+  [
+   "JAZZ",
+   6,
+   5
+  ],
+  [
+   "KEY",
+   13,
+   5
+  ],
+  [
+   "MKTX",
+   18,
+   14
+  ],
+  [
+   "MRK",
+   15,
+   13
+  ],
+  [
+   "MYRG",
+   5,
+   0
+  ],
+  [
+   "PEG",
+   15,
+   13
+  ],
+  [
+   "PHM",
+   14,
+   6
+  ],
+  [
+   "PLMR",
+   14,
+   13
+  ],
+  [
+   "PRI",
+   9,
+   8
+  ],
+  [
+   "RF",
+   5,
+   0
+  ],
+  [
+   "ROL",
+   13,
+   1
+  ],
+  [
+   "SKT",
+   5,
+   0
+  ],
+  [
+   "WEC",
+   5,
+   0
+  ],
+  [
+   "WFC",
+   5,
+   0
+  ],
+  [
+   "WY",
+   5,
+   2
+  ]
+ ],
+ "C2_matched": 103,
+ "C2_unmatched": [],
+ "C2_untagged": [
+  "ALGM",
+  "ALLY",
+  "LOGI",
+  "LPLA",
+  "NPO",
+  "QLYS",
+  "RHP",
+  "TWLO",
+  "V"
+ ],
+ "C3_rows": 1084,
+ "C3_title_names": [
+  [
+   "HAL",
+   "J. Shannon Slocum Director"
+  ],
+  [
+   "HAL",
+   "J. Shannon Slocum Director"
+  ],
+  [
+   "QLYS",
+   "Sumedh S. Thakar Director"
+  ]
+ ],
+ "control": [
+  [
+   "Martine Rothblatt",
+   2025,
+   18038972
+  ],
+  [
+   "Martine Rothblatt",
+   2024,
+   23009609
+  ],
+  [
+   "Martine Rothblatt",
+   2023,
+   16958057
+  ],
+  [
+   "James Edgemond",
+   2025,
+   8348367
+  ],
+  [
+   "James Edgemond",
+   2024,
+   9164549
+  ],
+  [
+   "James Edgemond",
+   2023,
+   6054484
+  ],
+  [
+   "Michael Benkowitz",
+   2025,
+   14385655
+  ],
+  [
+   "Michael Benkowitz",
+   2024,
+   13893389
+  ],
+  [
+   "Michael Benkowitz",
+   2023,
+   9806551
+  ],
+  [
+   "Paul Mahon",
+   2025,
+   5531313
+  ],
+  [
+   "Paul Mahon",
+   2024,
+   6963308
+  ],
+  [
+   "Paul Mahon",
+   2023,
+   5153601
+  ]
+ ],
+ "served": {
+  "ACM": 12,
+  "ACT": 5,
+  "AJG": 14,
+  "ALGM": 11,
+  "ALLY": 11,
+  "ALV": 14,
+  "AMH": 9,
+  "ANF": 10,
+  "ARE": 15,
+  "AVTR": 11,
+  "AYI": 12,
+  "AZZ": 5,
+  "BCPC": 5,
+  "BEN": 5,
+  "BFH": 14,
+  "BG": 12,
+  "BILL": 6,
+  "BLK": 10,
+  "BMRN": 5,
+  "BSX": 12,
+  "CART": 8,
+  "CAVA": 6,
+  "CCI": 16,
+  "CE": 5,
+  "CELC": 6,
+  "CG": 9,
+  "CGON": 12,
+  "CHYM": 5,
+  "CLS": 5,
+  "CLX": 13,
+  "CPAY": 6,
+  "CPT": 4,
+  "CRCL": 13,
+  "CRDO": 14,
+  "CROX": 6,
+  "DGX": 6,
+  "DHI": 12,
+  "DHR": 5,
+  "DOCU": 5,
+  "DXCM": 6,
+  "ECL": 5,
+  "ENS": 18,
+  "ENTG": 6,
+  "ESI": 5,
+  "EWBC": 15,
+  "FAF": 15,
+  "FBP": 5,
+  "FNB": 16,
+  "FTV": 18,
+  "GE": 12,
+  "GEF": 5,
+  "GFF": 12,
+  "GLW": 16,
+  "GOLF": 5,
+  "HAL": 14,
+  "HAS": 14,
+  "HAYW": 14,
+  "HGTY": 10,
+  "HHH": 14,
+  "HIG": 6,
+  "HST": 18,
+  "HWM": 15,
+  "IBRX": 10,
+  "ICE": 15,
+  "INGR": 13,
+  "IONQ": 11,
+  "IRDM": 5,
+  "LAD": 6,
+  "LGND": 6,
+  "LOGI": 8,
+  "LPLA": 13,
+  "LSTR": 12,
+  "LYFT": 8,
+  "MHO": 9,
+  "MKC": 5,
+  "MRVL": 15,
+  "MS": 5,
+  "MTCH": 11,
+  "MTH": 18,
+  "MU": 15,
+  "NPO": 13,
+  "OPLN": 6,
+  "PANW": 5,
+  "PM": 13,
+  "PNW": 7,
+  "PTC": 5,
+  "QLYS": 3,
+  "RAL": 8,
+  "RELY": 5,
+  "RHP": 5,
+  "RNR": 15,
+  "SAIA": 14,
+  "SAIC": 15,
+  "SEIC": 11,
+  "SPXC": 5,
+  "SSD": 5,
+  "STE": 16,
+  "T": 15,
+  "TNL": 6,
+  "TTMI": 14,
+  "TW": 13,
+  "TWLO": 2,
+  "TXCP": 14,
+  "UTHR": 12,
+  "V": 5,
+  "VLTO": 5,
+  "VMC": 5,
+  "VOYA": 9,
+  "VST": 5,
+  "WSM": 10,
+  "ZG": 10,
+  "ZS": 5
+ }
+}

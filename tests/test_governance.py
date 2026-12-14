@@ -1424,6 +1424,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _split_name_title=None, extract_summary_compensation=None,  # D174
         _get_dollar_from_row=None,  # D175
         _split_header_data=None,  # D177
+        _find_section_table=None,  # D188
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -1771,3 +1772,50 @@ def test_an_empty_salary_does_not_read_the_year(monkeypatch):
     col_map = {"name": 0, "salary": 1, "year": 2, "bonus": 6}
     row = ["Ann", "", "2025", "", "", "$", "100,000"]
     assert html_extractor._get_dollar_from_row(row, col_map, "salary") is None
+
+
+def _proxy_with_a_far_table(total: str = "1,000,100"):
+    """La forme d'UTHR : une phrase cite le tableau bien avant son titre."""
+    import lxml.html
+
+    filler = "<table><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>" * 12
+    row = ("<tr><td>Ann Smith</td><td>2025</td><td>1,000,000</td><td>100</td>"
+           f"<td>{total}</td></tr>")
+    return lxml.html.fromstring(
+        "<html><body><div>See the Summary Compensation Table below.</div>"
+        f"{filler}<div>Summary Compensation Table</div><table>"
+        "<tr><td>Name and Principal Position</td><td>Year</td><td>Salary ($)</td>"
+        "<td>Bonus ($)</td><td>Total ($)</td></tr>"
+        f"{row}{row.replace('2025', '2024')}</table></body></html>")
+
+
+@pytest.fixture
+def far_extractor(monkeypatch):
+    from edgar.proxy import html_extractor
+
+    for name in ("_find_section_table", "extract_summary_compensation", "_reads_far_table"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    monkeypatch.setattr(html_extractor, "_reads_far_table", False)
+    governance.read_far_table(html_extractor)
+    return html_extractor
+
+
+def test_a_table_far_from_the_first_mention_is_found_under_its_title(far_extractor):
+    """D188 : UTHR servait `rows: []`, le tableau est 160 tableaux plus loin."""
+    rows = far_extractor.extract_summary_compensation(_proxy_with_a_far_table())
+    assert [(r.name, r.year, r.total) for r in rows] == [
+        ("Ann Smith", 2025, 1000100), ("Ann Smith", 2024, 1000100)]
+
+
+def test_a_far_table_that_does_not_tie_to_its_total_is_not_served(far_extractor):
+    assert far_extractor.extract_summary_compensation(
+        _proxy_with_a_far_table(total="2,000,000")) is None
+
+
+def test_fetch_governance_sync_reads_the_far_table(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_far_table", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

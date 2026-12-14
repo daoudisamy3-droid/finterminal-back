@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T02:10:00Z",
-      "reveil_precedent": "File complétée : le nombre d'actions d'EOG (D170)",
+      "mis_a_jour": "2026-12-14T02:50:00Z",
+      "reveil_precedent": "EOG : le nombre d'actions en fin d'année, mesuré et écarté (D170)",
       "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 513 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 541 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -749,9 +749,10 @@
     { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Demande un compte avec ton téléphone ; aucune de tes valeurs n'est japonaise. Ta décision : ticket #1093." },
     { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." },
-    { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "PRÊT", "pr": "—", "note": "La note de solidité comptable d'EOG est calculée sur 7 critères sur 9 ; les actions émises et rachetées, publiées, donnent le nombre manquant à 0,2 % près. À mesurer sur d'autres sociétés avant de corriger." }
+    { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." }
   ],
   "journal": [
+    { "date": "2026-12-14 02:50 UTC", "etape": "EOG : retrouver le nombre d'actions en fin d'année", "resultat": "Écarté : émises moins rachetées retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG ne change pas. Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 01:20 UTC", "etape": "Onglet Qualité : dire la vraie raison quand le cours n'est pas utilisé", "resultat": "Une société américaine n'est plus expliquée comme une société étrangère. Sur les titres que tu suis ou détiens, seul ServiceTitan était concerné.", "suite": "D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14 00:45 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Une ligne ajoutée : sur Boeing et Visa, l'onglet Qualité donne la raison prévue pour les sociétés étrangères.", "suite": "D169 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14", "etape": "R86 : une base mondiale d'articles (GDELT)", "resultat": "Écartée : 17 demandes sur 22 refusées ou ratées.", "suite": "D145 et D146 lundi 14/12 au soir" },

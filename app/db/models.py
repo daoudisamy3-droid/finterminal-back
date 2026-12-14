@@ -1542,6 +1542,46 @@ class FundProposal(Base):
         }
 
 
+class FundRefusal(Base):
+    """Un achat REFUSÉ par la porte de conformité, daté (R90, `#1091`).
+
+    « Logue chaque refus avec le motif et la date. » Une table à part et non
+    une proposition marquée refusée : `fund_proposal` est ce qui a été inscrit,
+    et tout ce qui la lit (livre, notation) compterait un refus comme un achat.
+
+    En ajout seul par son unique écrivain, `scripts.record_proposal`, et HORS
+    de la piste d'audit : l'y chaîner redemanderait un DDL à la main, et une
+    ligne écrite avant ce DDL resterait hors chaîne pour toujours, donc
+    `audit_trail_verify` en échec. Table neuve : `create_all` suffit.
+    """
+
+    __tablename__ = "fund_refusal"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, comme la proposition.
+    refused_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    role = Column(String, nullable=False)
+    notional_eur = Column(Float, nullable=False)
+    # Un ou plusieurs motifs de `fund_compliance.MOTIFS`, séparés par une virgule.
+    motifs = Column(String, nullable=False)
+    # La preuve au moment du refus : la liste, son motif publié, sa date.
+    detail = Column(Text, nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "refused_at": self.refused_at.isoformat() if self.refused_at else None,
+            "symbol": self.symbol,
+            "role": self.role,
+            "notional_eur": self.notional_eur,
+            "motifs": self.motifs.split(",") if self.motifs else [],
+            "detail": self.detail,
+        }
+
+
 class FundPosition(Base):
     """Une ligne du livre fictif. L'entrée et la sortie sont GELÉES À L'ÉCRITURE.
 

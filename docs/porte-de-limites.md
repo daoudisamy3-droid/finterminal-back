@@ -10,6 +10,8 @@ capital de départ de 10 000 €. Contrôle après l'achat, frais de 1 % compris
 ligne ≤ 20 %, secteur ≤ 40 %. La lecture littérale (20 % de la valeur du livre)
 fermait le livre : 0 proposition admise sur 10 (§3).
 
+- La **porte de conformité** (`docs/porte-de-conformite.md`) passe avant
+  celle-ci : un titre qu'elle refuse n'arrive jamais ici.
 - Les limites sont dans le code, pas dans les arguments du script : les changer
   est un commit.
 - **La porte ne vend jamais.** Une ligne ou un secteur passé au-dessus par la

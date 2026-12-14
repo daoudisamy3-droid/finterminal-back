@@ -54,7 +54,7 @@ from typing import Any, Mapping, Sequence
 from sqlalchemy import insert, select, update
 
 from app.config_portfolio import PORTFOLIO_BENCHMARK
-from app.db.models import FundPosition, FundProposal, FundValuation
+from app.db.models import FundPosition, FundProposal, FundRefusal, FundValuation
 from app.services.fund_journal import (
     BOOK_CURRENCIES,
     PENDING_REASON_FX_UNSUPPORTED,
@@ -77,7 +77,9 @@ __all__ = [
     "benchmark_price_returns",
     "build_book_payload",
     "build_journal_payload",
+    "build_refusals_payload",
     "build_scorecard_payload",
+    "read_refusals",
     "read_rows",
 ]
 
@@ -139,6 +141,38 @@ async def read_rows(session_factory: Any) -> tuple[list[dict], list[dict], list[
         [row.to_dict() for row in positions],
         [row.to_dict() for row in valuations],
     )
+
+
+async def read_refusals(session_factory: Any) -> list[dict]:
+    """Les achats refusés par la porte de conformité (R90). Lève si la base est muette."""
+    if session_factory is None:
+        raise RuntimeError("DATABASE_URL absente")
+    async with session_factory() as session:
+        rows = (await session.execute(select(FundRefusal).order_by(FundRefusal.id))).scalars().all()
+    return [row.to_dict() for row in rows]
+
+
+def build_refusals_payload(
+    refusals: Sequence[Mapping[str, Any]],
+    *,
+    role: str | None = None,
+    symbol: str | None = None,
+    limit: int | None = None,
+) -> dict[str, Any]:
+    """Les refus, du plus récent au plus ancien, sous les mêmes filtres que le journal."""
+    rows = [
+        r
+        for r in refusals
+        if (role is None or r["role"] == role) and (symbol is None or r["symbol"] == symbol.upper())
+    ]
+    rows.sort(key=lambda r: r["id"], reverse=True)
+    served = rows if limit is None else rows[:limit]
+    return {
+        "rows": served,
+        "rows_available": len(rows),
+        "rows_served": len(served),
+        "truncated": len(served) < len(rows),
+    }
 
 
 def _as_date(raw: Any) -> date | None:

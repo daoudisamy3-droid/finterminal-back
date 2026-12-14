@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 02:12 UTC — pilote local (Sonnet) : la file complétée, D170 (`#1101`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1101` ajoute D170 (`PRÊT`), CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : `EOG`, `CommonStockSharesOutstanding` arrêté en 2012 ; émises moins propres au 31/12/2025 = 537 670 216, à 0,22 % de la page de garde. Piotroski à 7 critères sur 9.
+- **Relu sans défaut** : multiples `EOG` (`market_cap_check` 1,05) ; passif total absent, choix déjà écrit.
+- **Suite** : D170 (Phase 0) ; D145 le 14/12, collecte à lancer avant 21:00 UTC (22h Paris) ; D146 le 14/12 au soir ; R72-1 le 29/12.
+
 ## 2026-12-14 01:48 UTC — pilote local (Sonnet) : D169 livrée (`#1100`, `front#282`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

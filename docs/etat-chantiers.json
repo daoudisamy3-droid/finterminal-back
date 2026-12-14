@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14T00:15:00Z",
-      "reveil_precedent": "R86 : la base mondiale d'articles refuse la plupart des demandes, close sans code",
-      "reveil_prochain": "D145 et D146 lundi 14/12 au soir",
+      "mis_a_jour": "2026-12-14T00:45:00Z",
+      "reveil_precedent": "File complétée : une raison fausse dans l'onglet Qualité (D169)",
+      "reveil_prochain": "D169 ; D145 et D146 lundi 14/12 au soir",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 513 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 541 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 9 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -731,6 +731,7 @@
     { "ref": "D167", "type": "dette", "titre": "Comparaison au secteur : un « — » sans explication", "etat": "LIVRÉ", "pr": "#1077", "note": "La cause du « — » est maintenant transmise ; elle s'affichera à l'écran avec F127." },
     { "ref": "F127", "type": "lot", "titre": "Front : dire pourquoi une case est vide face au secteur", "etat": "LIVRÉ", "pr": "front#278", "note": "Sous une case vide de la comparaison au secteur, l'écran dit que le poste n'est pas publié ou pas lu." },
     { "ref": "D168", "type": "dette", "titre": "Le taux de distribution nomme un chiffre manquant qu'il n'utilise pas", "etat": "LIVRÉ", "pr": "#1080", "note": "La cause détaillée cite à tort les rachats d'actions." },
+    { "ref": "D169", "type": "dette", "titre": "Une société américaine expliquée comme une société étrangère dans l'onglet Qualité", "etat": "PRÊT", "pr": null, "note": "Sur Boeing et Visa, la raison affichée pour l'absence de cours est fausse. Aucun chiffre n'est faux." },
     { "ref": "R78", "type": "lot", "titre": "Jusqu'où remonte l'histoire des secteurs en bourse", "etat": "LIVRÉ", "pr": "#1081", "note": "Secteurs cotés depuis 1998, moyennes par industrie depuis 1926. Rien à l'écran pour l'instant." },
     { "ref": "R79", "type": "lot", "titre": "Un secteur en détail depuis sa cotation", "etat": "LIVRÉ", "pr": "#1082", "note": "Pour chacun des onze secteurs américains : sa courbe, ses pires baisses, ses rendements sur 1 à 10 ans. L'écran suit avec F128." },
     { "ref": "F128", "type": "lot", "titre": "Front : la vue détaillée d'un secteur", "etat": "LIVRÉ", "pr": "front#279", "note": "Un clic sur un secteur ouvre sa courbe, ses pires baisses et ses rendements sur plusieurs années." },
@@ -750,6 +751,7 @@
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "BLOQUÉ", "pr": "—", "note": "Aucune condition d'utilisation publiée. Ta décision : ticket #1095 (sans réponse, on n'affiche rien de plus)." }
   ],
   "journal": [
+    { "date": "2026-12-14 00:45 UTC", "etape": "Chercher le prochain défaut à corriger", "resultat": "Une ligne ajoutée : sur Boeing et Visa, l'onglet Qualité donne la raison prévue pour les sociétés étrangères.", "suite": "D169 ; D145 et D146 lundi 14/12 au soir." },
     { "date": "2026-12-14", "etape": "R86 : une base mondiale d'articles (GDELT)", "resultat": "Écartée : 17 demandes sur 22 refusées ou ratées.", "suite": "D145 et D146 lundi 14/12 au soir" },
     { "date": "2026-12-14 00:00 UTC", "etape": "Remettre du travail dans la file", "resultat": "Deux lignes ajoutées et deux questions posées (tickets #1095 et #1096). Rien à l'écran.", "suite": "D145 et D146 lundi 14/12 au soir ; R86." },
     { "date": "2026-12-13 23:55 UTC", "etape": "Regarder ce qu'il faut pour lire les dépôts japonais", "resultat": "La réutilisation est autorisée, mais il faut un compte avec e-mail et téléphone. Aucune de tes valeurs n'est japonaise : question posée. Rien à l'écran.", "suite": "Ta réponse au ticket #1093 ; D145 et D146 lundi 14/12 au soir." },

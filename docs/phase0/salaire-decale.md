@@ -57,3 +57,16 @@ Réécriture, écrite sans avoir lu une grille du panel neuf, qui les juge :
   composantes lues.
 - **C2 bis** : aucune ligne perdue ; des lignes ne s'ajoutent que dans un
   tableau qui n'en servait aucune, et chacune tombe sur son total publié.
+
+## 6. Panel neuf : C2 bis tombe. Troisième panel
+
+Sur 168 sociétés (180 grilles, 1 433 lignes) : C1 bis et C3 tenus. C2 bis tombe
+chez `VICR` : un sixième administrateur apparaît dans un tableau qui en servait
+cinq. Lu sur la grille : ligne publiée, sans jeton de présence, 107 224 $ égal à
+son total ; sans total reconnu, il ne restait qu'un montant et la ligne était
+écartée. Le critère interdisait trop, mais il n'est pas tenu.
+
+Réécrit avant d'avoir lu le troisième panel (rangs 1401 à 1600), qui le juge :
+
+- **C2 ter** : aucune ligne perdue, et toute ligne ajoutée tombe sur son total
+  publié.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 10:55 UTC — pilote local (Sonnet) : D176, les ratios de paie mal lus (`#1113`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1113`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v9`.
+- **Mesuré** : deux panels neufs de 120 rangs ; `C` 17 → 1 309, `AVGO` 93 → 543, `WM` 1 → 190, `ADSK` 5 → 203,5. Aucune valeur fausse à la relecture.
+- **Manqué** : `USB` reste à 1 (critère C4) ; ligne D180 avec `BE`, `HOOD`, `XYZ`.
+- **Suite** : après déploiement relire `ticker_governance("C")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; D178.
+
 ## 2026-12-14 10:17 UTC — pilote local (Sonnet) : D175, les montants décalés (`#1112`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

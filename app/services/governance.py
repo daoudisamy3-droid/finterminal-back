@@ -703,6 +703,30 @@ def read_restricted_units(extractor: Any) -> None:
             patterns.append(_RESTRICTED_UNITS)
 
 
+# L'en-tête ENTIER, là aussi : « Stock Options (#) » ou « RSUs/Options » non.
+_OPTION_HEADERS = (
+    "option_awards",
+    re.compile(
+        r"^\s*(?:(?:non-?qualified\s*)?stock\s*options?(?:\s*awards?)?"
+        r"|options?\s*awards?|options?\s*/\s*sars?\s*awards?)"
+        r"(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$",
+        re.I,
+    ),
+)
+
+
+def read_option_headers(extractor: Any) -> None:
+    """D184 : « Stock Options » et « Option/SAR Awards » sont des options.
+
+    edgartools ne connaît que `option award` : chez UTHR, les options des
+    administrateurs sortaient à `null` (`docs/phase0/options-intitulees.md`).
+    """
+    for name in _EXTRACTOR_PATTERNS:
+        patterns = getattr(extractor, name)
+        if _OPTION_HEADERS not in patterns:
+            patterns.append(_OPTION_HEADERS)
+
+
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
 _TITLE_LINE = re.compile(
     r"^(?:co-|(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"

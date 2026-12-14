@@ -750,6 +750,46 @@ def test_restricted_stock_units_are_served_as_stock_awards(
     assert row.stock_awards and row.option_awards == options
 
 
+@pytest.mark.parametrize("header, expected", [
+    ("StockOptions(2)", "option_awards"),  # UTHR
+    ("Non-QualifiedStockOptions(3)", "option_awards"),  # LH
+    ("Option/SARAwards ($)(2)", "option_awards"),  # HCA
+    ("StockOptions(3)($)", "option_awards"),  # GEHC
+    # Ni un nombre de titres, ni une colonne mêlée.
+    ("Stock Options (#)", None),
+    ("Stock Options Outstanding", None),
+    ("RSUs/Options", None),
+])
+def test_a_stock_options_header_is_an_option_award(header, expected):
+    """D184."""
+    from edgar.proxy import html_extractor
+
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_option_headers(html_extractor)
+    governance.read_option_headers(html_extractor)  # rejouer ne change rien
+    assert html_extractor._classify_dir_comp_column(header) == expected
+    assert html_extractor._classify_sct_column(header) == expected
+
+
+def test_stock_options_of_directors_are_served_and_tie_to_the_total(monkeypatch):
+    from edgar.proxy import html_extractor
+
+    frozen = json.loads(
+        Path("docs/phase0/unites-restreintes-brut.json").read_text(encoding="utf-8"))
+    grid = frozen["symbols"]["UTHR"]["grids"]["directors"]
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_restricted_units(html_extractor)
+    governance.read_option_headers(html_extractor)
+    monkeypatch.setattr(html_extractor, "_find_section_table", lambda *a, **k: True)
+    monkeypatch.setattr(html_extractor, "_extract_table_grid", lambda _table: grid)
+    rows = [r for r in html_extractor.extract_director_compensation(True) if r.option_awards]
+    assert rows
+    for row in rows:
+        parts = sum(getattr(row, c) or 0 for c in governance._DIRECTOR_COLUMNS[:-1])
+        assert abs(parts - row.total) <= 2
+
+
 def test_fetch_governance_sync_relaxes_the_headers_before_reading(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "relax_proxy_headers", seen.append)

@@ -1066,6 +1066,75 @@ def read_offset_amounts(extractor: Any) -> None:
     extractor._reads_offset_amounts = True
 
 
+# « TotalCompensation » collé : `\btotal\b` ne le voit pas (BRK-B).
+_GLUED_TOTAL = (
+    "total",
+    re.compile(r"^\s*total\s*compensation(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$", re.I),
+)
+
+
+def _realigned_headers(headers: list[str], first: list[str], classify: Any) -> list[str] | None:
+    """La seconde ligne d'en-tête replacée dans la première, ou `None`.
+
+    Des intitulés de montants à gauche de « Year » ne se lisent pas autrement que
+    comme des sous-titres dont les cellules fusionnées au-dessus manquent.
+    """
+    named = [(i, c) for i, c in enumerate(first) if c.strip()]
+    year = next((i for i, c in enumerate(headers) if classify(c) == "year"), None)
+    if year is None or len(named) < 2 or named[0][0] >= year:
+        return None
+    if any(classify(c) in (None, "name", "year") for _, c in named):
+        return None
+    group = next((i for i in range(year + 1, len(headers)) if headers[i].strip()), None)
+    if group is None:
+        return None
+    shift = group - named[0][0]
+    placed = list(headers)
+    for i, cell in named:
+        target = i + shift
+        if target >= len(placed) or (target != group and placed[target].strip()):
+            return None
+        placed[target] = cell
+    return placed
+
+
+def read_rowspan_headers(extractor: Any) -> None:
+    """D186 : chez Berkshire, le salaire était servi comme une prime.
+
+    « Salary » et « Bonus » sont sur une seconde ligne d'en-tête qui glisse à
+    gauche (`docs/phase0/salaire-decale.md`). Elle n'est replacée que si chaque
+    exercice tombe alors sur son total publié. Posé AVANT D178, qui lit les
+    colonnes replacées.
+    """
+    if getattr(extractor, "_reads_rowspan_headers", False):
+        return
+    for name in _EXTRACTOR_PATTERNS:
+        getattr(extractor, name).append(_GLUED_TOTAL)
+    split_header = extractor._split_header_data
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        classify = extractor._classify_sct_column
+        placed = rows and _realigned_headers(headers, rows[0], classify)
+        if not placed:
+            return headers, rows
+        columns = extractor._build_column_map(placed, rows[1:], classify, min_columns=4)
+        if "year" not in columns or "total" not in columns:
+            return headers, rows
+        year = columns["year"]
+        dated = [
+            row for row in rows[1:]
+            if any(_BARE_YEAR.fullmatch(c.strip()) for c in row[year:year + 2])
+        ]
+        parse = extractor._parse_comp_dollar
+        if not dated or any(_offset_reading(row, columns, parse) is None for row in dated):
+            return headers, rows
+        return placed, rows[1:]
+
+    extractor._split_header_data = split_header_data
+    extractor._reads_rowspan_headers = True
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

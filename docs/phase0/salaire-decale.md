@@ -70,3 +70,23 @@ Réécrit avant d'avoir lu le troisième panel (rangs 1401 à 1600), qui le juge
 
 - **C2 ter** : aucune ligne perdue, et toute ligne ajoutée tombe sur son total
   publié.
+
+## 7. Résultat (2026-12-14)
+
+| | vu | neuf | troisième |
+|---|---|---|---|
+| grilles | 929 | 180 | 232 |
+| lignes | 7 930 | 1 433 | 1 746 |
+| lignes dont la somme tombe sur le total, avant / après | 7 136 / 7 289 | 1 351 / 1 366 | 1 505 / 1 505 |
+| sociétés dont une ligne change | 13 | 2 (`MMSI`, `VICR`) | 0 |
+
+- **C0 tenu** : `BRK-B` sert 100 000 $ de salaire au directeur général, sans
+  prime, total 389 488 $ (2025).
+- **C1 bis, C2 ter, C3 tenus** sur les trois jeux.
+- `CRWD` (détenu) passe de 0 à 8 administrateurs, `VICR` de 5 à 6.
+- Le troisième panel ne contient aucun cas : il ne juge que l'absence de
+  régression. Le jury de C2 ter sur une ligne ajoutée reste donc les lignes déjà
+  lues (`CRWD`, `VICR`), et il a été écrit après elles.
+- Vu en passant, non corrigé (D187) : `MKL` (lettres d'appel de note collées aux
+  montants et aux noms), `BRKR` (nom de division servi comme une personne),
+  `CGNX` (intitulé servi comme un nom).

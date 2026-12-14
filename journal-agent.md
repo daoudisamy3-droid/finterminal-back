@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 21:00 UTC — pilote local (Sonnet) : D190, des paies sous un intitulé (`#1127`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1127`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v23`.
+- **Mesuré** : 0 montant perdu ou changé sur 963 tableaux vus et 199 neufs ; 8 lignes retrouvées (`RNST`). `PARR` garde une ligne sous un intitulé. Panel neuf élargi à 1801-2400 (1801-2000 illisible).
+- **Ouvert** : D194 (restes d'intitulés ; `WSBC` sans aucun salaire, `PARR` sans la paie 2025 du directeur général).
+- **Suite** : après déploiement relire `ticker_governance("WSBC")` ; D145 (collecte du soir **non lancée**, fenêtre du 14/12 passée pour ce réveil) ; D146 après 22:00 UTC ; D191.
+
 ## 2026-12-14 19:08 UTC — pilote local (Sonnet) : D189, les exercices antérieurs de la paie (`#1126`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

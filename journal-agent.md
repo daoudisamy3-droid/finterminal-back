@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 13:15 UTC — pilote local (Sonnet) : D180, les ratios de paie tronqués (`#1117`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1117` (non fusionnée, le pilote s'en charge) ; cache gouvernance `v13`.
+- **Mesuré** : edgartools gardait les décimales seules ; neuf sociétés fausses sur 67 ratios d'un panel neuf (`RBLX` 2 au lieu de 62,2), toutes relues.
+- **Suite** : après déploiement relire `ticker_governance("RBLX")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; D182.
+
 ## 2026-12-14 12:49 UTC — pilote local (Sonnet) : D179, les actions des administrateurs (`#1116`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

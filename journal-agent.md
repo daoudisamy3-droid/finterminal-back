@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 03:50 UTC — pilote local (Sonnet) : F131 `LIVRÉ` (`#1104`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `front#283` fusionnée à 03:39 UTC (CI de `main` verte), file et état mis à jour par `#1104`, verte, non fusionnée. BSX relu au MCP : 31/07 → 25/08 pour 180 jours lus. Écran en ligne non relu (test du pilote).
+- **Suite** : D145, collecte à lancer avant 21:00 UTC le 14/12 ; D146 le 14/12 au soir ; R72-1 après le 28/12. Aucune autre ligne prenable avant.
+
 ## 2026-12-14 03:40 UTC — pilote local (Sonnet) : F131, la période lue des initiés
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

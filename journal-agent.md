@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 11:38 UTC — pilote local (Sonnet) : D177, les intitulés pris pour des noms (`#1114`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1114`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v10`.
+- **Mesuré** : panel neuf de 48 tableaux, 4 lignes rendues à la bonne personne, 0 montant changé. `PGR` sert encore « Claims » en production avant fusion.
+- **Ouvert** : D181 (sept sociétés, ni détenues ni suivies).
+- **Suite** : après déploiement relire `ticker_governance("PGR")` ; **D145 : collecte à lancer avant 21:00 UTC ce 14/12, poste hors veille** ; D146 le soir ; D178.
+
 ## 2026-12-14 10:55 UTC — pilote local (Sonnet) : D176, les ratios de paie mal lus (`#1113`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

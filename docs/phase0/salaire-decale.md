@@ -37,3 +37,23 @@ nom, « Bonus » sous la colonne des salaires. Le total, écrit
 - **C2** : aucune ligne perdue ni ajoutée.
 - **C3** : toute ligne qui tombait sur son total publié y tombe encore, avec les
   mêmes montants.
+
+## 5. C1 et C2 réécrits APRÈS la lecture du panel vu, avant le panel neuf
+
+La règle 4 a un effet bien plus large que `BRK-B` : « TotalCompensation » collé
+laissait le total vide chez beaucoup d'émetteurs, et chez `CRWD` (détenu) le
+tableau des administrateurs sortait vide. Deux critères tombent sur le panel vu :
+
+- C2 : 8 lignes d'administrateurs apparaissent chez `CRWD`, qui n'en servait
+  aucune. Chacune tombe sur son total publié.
+- C1 : une ligne de `MKL` reçoit son total (juste) sans tomber dessus, parce que
+  son salaire et sa prime, suivis d'une lettre d'appel de note, restent non lus
+  avec ou sans R.
+
+Réécriture, écrite sans avoir lu une grille du panel neuf, qui les juge :
+
+- **C1 bis** : toute ligne qui change tombe sur son total publié, ou bien le
+  seul changement est un total jusque-là vide, au moins égal à la somme des
+  composantes lues.
+- **C2 bis** : aucune ligne perdue ; des lignes ne s'ajoutent que dans un
+  tableau qui n'en servait aucune, et chacune tombe sur son total publié.

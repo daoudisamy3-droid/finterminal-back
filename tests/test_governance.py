@@ -1129,6 +1129,55 @@ def test_a_shifted_year_that_cannot_be_checked_drops_the_row(cells):
     assert governance._unshifted_row(cells, columns, html_extractor._parse_comp_dollar) is None
 
 
+@pytest.mark.parametrize("symbol, gel, name, year, salary, total", [
+    # AM : le salaire « 200,075 » tombait sous « Year », servi comme l'exercice 2000.
+    ("AM", "intitules-exec-brut.json", "Michael N. Kennedy", 2024, 200075, 4770609),
+    ("TFX", "intitules-exec-brut.json", "Liam J. Kelly", 2024, 1106950, 9204397),
+    ("MKL", "cases-voisines-brut.json", "Thomas S. Gayner", 2023, 1050000, 8068291),
+    # MKL : un salaire suivi d'une lettre d'appel de note (« $859,896c »).
+    ("MKL", "cases-voisines-brut.json", "Simon Wilson", 2025, 859896, 4772772),
+])
+def test_a_row_without_its_name_cell_keeps_the_prior_exercise(
+    symbol, gel, name, year, salary, total
+):
+    """D189 : la case du nom n'est pas répétée, la ligne glisse à gauche."""
+    from scripts.measure_salaire_decale import read  # la chaîne de production
+
+    frozen = json.loads(Path(f"docs/phase0/{gel}").read_text(encoding="utf-8"))
+    rows = read("executives", frozen["symbols"][symbol]["grids"]["executives"], True)
+    row = next(r for r in rows if r["name"] == name and r["year"] == year)
+    assert (row["salary"], row["total"]) == (salary, total)
+    assert all(r["year"] != 2000 for r in rows)
+
+
+@pytest.mark.parametrize("row", [
+    # La somme ne tombe pas sur le total publié.
+    ["2024", "", "100", "", "999"],
+    # Aucune année ne tombe dans la colonne « Year » une fois la ligne reculée.
+    ["", "2024", "100", "", "100"],
+])
+def test_a_short_row_that_cannot_be_checked_is_left_alone(row):
+    from edgar.proxy import html_extractor
+
+    columns = {"name": 0, "year": 2, "salary": 4, "total": 6}
+    assert governance._indented_row(row, 7, columns, html_extractor._get_dollar_from_row) is None
+
+
+def test_a_table_that_would_give_someone_two_rows_a_year_is_not_moved_back():
+    """D189 : RNST, un nom non reconnu ; reculer ses lignes les donnerait à un autre."""
+    from scripts.measure_salaire_decale import read
+
+    frozen = json.loads(Path("docs/phase0/intitules-suite-brut.json").read_text(encoding="utf-8"))
+    rows = read("executives", frozen["symbols"]["RNST"]["grids"]["executives"], True)
+    assert not [r for r in rows if r["year"] < 2025]
+
+
+def test_an_amount_in_the_year_column_is_never_read_as_a_year():
+    columns = {"name": 0, "year": 2, "salary": 4, "total": 6}
+    row = ["Ann", "", "200,075", "", "100", "", "100"]
+    assert governance._without_amount_years(row, columns)[2] == ""
+
+
 def test_fetch_governance_sync_reads_shifted_years(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_shifted_years", seen.append)

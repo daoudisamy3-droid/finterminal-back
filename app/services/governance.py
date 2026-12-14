@@ -897,6 +897,9 @@ _AMOUNT = re.compile(r"\(?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?|[‒-―−-]+
 _BARE_YEAR = re.compile(r"20\d\d")
 # Un appel de note écrit sans parenthèses, dans sa propre case (JPM « 6 »).
 _BARE_NOTE = re.compile(r"\d{1,2}")
+_GROUPED_AMOUNT = re.compile(r"\d{1,3}(?:,\d{3})+")
+# D189 : MKL « $859,896c », un appel de note en lettre collé au montant.
+_LETTER_NOTE = re.compile(r"(?<=,\d{3})[a-z]$")
 
 
 def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
@@ -911,7 +914,7 @@ def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
     for (column, start), end in zip(columns, ends):
         if column in ("name", "year"):
             continue
-        cells = (_CELL_NOTES.sub("", c.replace("$", "").strip()).strip()
+        cells = (_LETTER_NOTE.sub("", _CELL_NOTES.sub("", c.replace("$", "").strip()).strip())
                  for c in row[max(start - 1, 0):end])
         found = [c for c in cells if _AMOUNT.fullmatch(c) and not _BARE_YEAR.fullmatch(c)]
         found[1:] = [c for c in found[1:] if not _BARE_NOTE.fullmatch(c)]  # D183
@@ -969,6 +972,48 @@ def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[
     return placed
 
 
+def _is_bare_year(cell: str) -> bool:
+    return bool(_BARE_YEAR.fullmatch(_CELL_NOTES.sub("", cell.strip()).strip()))
+
+
+def _indented_row(
+    row: list[str], width: int, col_map: dict[str, int], read: Any
+) -> list[str] | None:
+    """D189 : la ligne d'un bloc où la case du nom n'est pas répétée, reculée.
+
+    Plus courte que l'en-tête, tout y glisse à gauche (MKL six cases, TFX trois,
+    AM une). Reculée seulement si elle commence par son année, si celle-ci tombe
+    alors sous « Year » et si ce qui sera SERVI retombe sur le total publié :
+    168 lignes d'un tableau à colonne non reconnue ne le font pas
+    (`docs/phase0/exercices-decales.md`).
+    """
+    start, gap = col_map["year"], width - len(row)
+    if gap <= 0 or not _is_bare_year(next((c for c in row if c.strip()), "")):
+        return None
+    if any(_is_bare_year(c) for c in row[start:start + 2]):
+        return None
+    placed = [""] * gap + row
+    if start >= len(placed) or not _is_bare_year(placed[start]):
+        return None
+    amounts = {c: read(placed, col_map, c) for c in col_map if c not in ("name", "year")}
+    total = amounts.pop("total", None)
+    tied = total and abs(sum(v or 0 for v in amounts.values()) - total) <= 2
+    return placed if tied else None
+
+
+def _without_amount_years(row: list[str], col_map: dict[str, int]) -> list[str]:
+    """D189 : « 200,075 » sous « Year » n'est pas l'exercice 2000 (AM, PACS)."""
+    start = col_map["year"]
+    if start < len(row) and _is_bare_year(row[start]):
+        return row
+    return [
+        "" if i in (start, start + 1)
+        and _GROUPED_AMOUNT.fullmatch(_CELL_NOTES.sub("", c.replace("$", "").strip()).strip())
+        else c
+        for i, c in enumerate(row)
+    ]
+
+
 def _name_lines(rows: list, col_map: dict[str, int]) -> list:
     """D183 : sans colonne de noms, le nom occupe une ligne à lui (IQV).
 
@@ -1018,16 +1063,28 @@ def read_shifted_years(extractor: Any) -> None:
             headers, rows, extractor._classify_sct_column, min_columns=4)
         if "year" not in columns:
             return headers, rows
+        parse, width = extractor._parse_comp_dollar, len(headers)
         return headers, [
-            columns["year"] < len(row)
-            and _unshifted_row(row, columns, extractor._parse_comp_dollar) or row
+            _without_amount_years(
+                reading.indent
+                and _indented_row(row, width, columns, extractor._get_dollar_from_row)
+                or columns["year"] < len(row) and _unshifted_row(row, columns, parse) or row,
+                columns,
+            )
             for row in _name_lines(rows, columns)
         ]
 
     def extract_summary_compensation(tree: Any) -> Any:
-        reading.summary = True
+        reading.summary = reading.indent = True
         try:
-            return extract(tree)
+            entries = extract(tree)
+            keys = [(e.name, e.year) for e in entries or []]
+            if len(keys) != len(set(keys)):
+                # D189 : quelqu'un deux fois sur un exercice (RNST, un nom non
+                # reconnu ; SPHR, une période de transition) : lu sans recul.
+                reading.indent = False
+                entries = extract(tree)
+            return entries
         finally:
             reading.summary = False
 

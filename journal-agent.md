@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 17:18 UTC — pilote local (Sonnet) : D186, Berkshire et les administrateurs de CrowdStrike (`#1123`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Fait** : `#1123`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache gouvernance `v19`.
+- **Mesuré** : « TotalCompensation » collé vidait le total ; `CRWD` 0 → 8 administrateurs. C1/C2 réécrits après lecture, dit dans la PR.
+- **Suite** : après déploiement relire `ticker_governance` (`CRWD`, `BRK-B`) ; **D145 : collecte avant 21:00 UTC ce 14/12 et jusqu'au 15/12 02:00, poste hors veille** (gel : `gel/d145-2026-12-14`) ; D146 après 22:00 UTC ; D187.
+
 ## 2026-12-14 16:46 UTC — pilote local (Sonnet) : D185, les bouts d'intitulé dans les noms (`#1122`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

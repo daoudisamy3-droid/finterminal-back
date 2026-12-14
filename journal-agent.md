@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-14 06:45 UTC — pilote local (Opus) : F132 passée à `LIVRÉ` (`#1107`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.
+- **Constaté** : `front#284` fusionnée à 06:34 UTC ; `ticker_governance("PODD")` relu au MCP, 2022 et 2025 en `several_peos`. Écran en ligne non relu (test navigateur du pilote).
+- **Fait** : `#1107`, la file et l'état seulement, aucun code ; non fusionnée (le pilote s'en charge).
+- **Suite** : D172 (ligne back, la dernière livrée est une ligne front), puis D173 ; D145 le 14/12, collecte à lancer avant 21:00 UTC ; D146 le soir même.
+
 ## 2026-12-14 06:35 UTC — pilote local (Sonnet) : F132, les années à deux dirigeants (`front#284`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1091`, `#1093`, `#1095`, `#1096` sans réponse, aucune PR ouverte.

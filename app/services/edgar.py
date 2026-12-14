@@ -1153,7 +1153,11 @@ class EDGARService:
     # `insider_trading_policy`, `award_timing`, `peer_group_composition`. Sans
     # bump, un ticker chaud les servirait absents (donc lus comme « non
     # balisé ») pendant les 7 jours du TTL.
-    _GOVERNANCE_CACHE_VERSION = "v3"
+    #
+    # v4 (D171) : la rémunération du dirigeant est lue personne par personne
+    # (`peos`, `peo_unavailable_reason`). Un payload v3 de PODD garde cinq `0`
+    # fabriqués et la médiane des salariés comme salaire du CEO.
+    _GOVERNANCE_CACHE_VERSION = "v4"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2201,6 +2205,22 @@ def _fetch_governance_sync(
             )
             return default
 
+    # R42-1a et D171 : les faits `ecd:` de l'instance, dont `_facts_dataframe`
+    # est mis en cache par edgartools : aucune lecture SEC de plus. Pas
+    # d'instance (proxy sans XBRL) = liste vide ; instance illisible = None.
+    try:
+        frame = statement._facts_dataframe
+        fact_records = [] if frame is None else frame.to_dict("records")
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("circular_facts")
+        fact_records = None
+        logger.warning(
+            "edgar governance %s : faits de la circulaire illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
+    peo_years = governance.build_peo_years(fact_records)
+
     peo_total = read("peo_total_comp")
     raw_ratio = read("ceo_pay_ratio")
     pay_ratio = governance.build_pay_ratio(
@@ -2210,6 +2230,7 @@ def _fetch_governance_sync(
             raw_ratio, "median_employee_compensation", None
         ),
         peo_total_comp=peo_total,
+        peo_totals=governance.latest_peo_totals(peo_years),
     )
 
     # Les deux tableaux se complètent : `pay_vs_performance` porte les
@@ -2218,6 +2239,7 @@ def _fetch_governance_sync(
     pvp_years = governance.build_pvp_years(
         _records(read("pay_vs_performance")),
         _records(read("executive_compensation")),
+        peo_years,
     )
     pay_vs_performance = {
         "peo_name": governance.clean_text(read("peo_name")),
@@ -2242,15 +2264,9 @@ def _fetch_governance_sync(
     )
     proposals, with_reco = governance.build_proposals(read("voting_proposals"))
 
-    # R42-1a : les faits `ecd:` de la MÊME instance, que `pay_vs_performance`
-    # vient de charger (`_facts_dataframe` est mis en cache par edgartools) :
-    # aucune lecture SEC de plus. Pas d'instance (proxy sans XBRL) = rien de
-    # balisé ; instance illisible = bloc à null, nommé.
+    # Rien de balisé = liste vide ; instance illisible = bloc à null, nommé.
     try:
-        frame = statement._facts_dataframe
-        circular = governance.build_circular_fields(
-            governance.circular_facts([] if frame is None else frame.to_dict("records"))
-        )
+        circular = governance.build_circular_fields(governance.circular_facts(fact_records))
     except Exception as e:  # noqa: BLE001
         parse_failed += 1
         degraded.append("circular_facts")

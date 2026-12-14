@@ -441,6 +441,123 @@ def test_pvp_years_join_ignores_a_year_absent_from_the_totals_table():
     assert years[1]["peo_total_comp"] == 74294811.0
 
 
+def _peo_fact(concept: str, end: str, value: float, member: str | None = None) -> dict[str, Any]:
+    """Une ligne du DataFrame des faits, l'absent en NaN comme edgartools le rend."""
+    return {
+        "concept": concept, "period_end": end, "numeric_value": value,
+        "dim_ecd_IndividualAxis": float("nan") if member is None else member,
+    }
+
+
+_TOTAL, _PAID = "ecd:PeoTotalCompAmt", "ecd:PeoActuallyPaidCompAmt"
+_PODD = ("podd:AshleyMcEvoyMember", "podd:JamesHollingsheadMember", "podd:ShaceyPetrovicMember")
+# Circulaire de PODD du 2026-04-06, telle que balisée (docs/phase0/remuneration-dirigeant.md).
+PODD_PEO_FACTS = [
+    _peo_fact(concept, end, value, member)
+    for concept, end, values in (
+        (_TOTAL, "2024-12-31", (0, 13302350, 0)),
+        (_PAID, "2024-12-31", (0, 32707769, 0)),
+        (_TOTAL, "2025-12-31", (18858968, 13224270, 0)),
+        (_PAID, "2025-12-31", (25206415, -32119390, 0)),
+    )
+    for member, value in zip(_PODD, values)
+]
+
+
+def test_peo_years_drop_the_dash_of_those_who_were_not_in_office():
+    """PODD 2024 : edgartools servait `0`, le « — » d'un autre dirigeant."""
+    year = governance.build_peo_years(PODD_PEO_FACTS)["2024-12-31"]
+    assert year == {
+        "peo_total_comp": 13302350.0, "peo_actually_paid_comp": 32707769.0,
+        "peos": None, "peo_unavailable_reason": None,
+    }
+
+
+def test_peo_years_with_two_people_choose_neither():
+    year = governance.build_peo_years(PODD_PEO_FACTS)["2025-12-31"]
+    assert year["peo_total_comp"] is None and year["peo_actually_paid_comp"] is None
+    assert year["peo_unavailable_reason"] == "several_peos"
+    assert year["peos"] == [
+        {"executive_member": _PODD[0], "peo_total_comp": 18858968.0,
+         "peo_actually_paid_comp": 25206415.0},
+        {"executive_member": _PODD[1], "peo_total_comp": 13224270.0,
+         "peo_actually_paid_comp": -32119390.0},
+    ]
+
+
+def test_peo_years_keep_a_lone_zero_and_refuse_an_all_zero_group():
+    """Un dirigeant seul à 0 $ est un fait ; trois « — » ne désignent personne."""
+    alone = governance.build_peo_years([_peo_fact(_TOTAL, "2025-12-31", 0)])["2025-12-31"]
+    assert alone["peo_total_comp"] == 0.0 and alone["peo_unavailable_reason"] is None
+    group = governance.build_peo_years(
+        [_peo_fact(_TOTAL, "2025-12-31", 0, member) for member in _PODD]
+    )["2025-12-31"]
+    assert group["peo_total_comp"] is None
+    assert group["peo_unavailable_reason"] == "ambiguous_peo"
+
+
+def test_peo_years_accept_a_rounded_double_and_refuse_a_contradiction():
+    """AVGO 2025 : le tableau dit 2 268 M$, la note 2 267 505 200 $."""
+    rounded = governance.build_peo_years([
+        _peo_fact(_PAID, "2025-11-02", 2268000000), _peo_fact(_PAID, "2025-11-02", 2267505200),
+    ])["2025-11-02"]
+    assert rounded["peo_actually_paid_comp"] == 2268000000.0
+    conflict = governance.build_peo_years([
+        _peo_fact(_PAID, "2025-11-02", 2268000000), _peo_fact(_PAID, "2025-11-02", 50000000),
+    ])["2025-11-02"]
+    assert conflict["peo_actually_paid_comp"] is None
+    assert conflict["peo_unavailable_reason"] == "ambiguous_peo"
+
+
+def test_pay_ratio_refuses_the_median_served_as_the_ceo_pay_of_podd():
+    """94 703 $ ne recoupe aucun des deux dirigeants de 2025."""
+    totals = governance.latest_peo_totals(governance.build_peo_years(PODD_PEO_FACTS))
+    assert sorted(totals) == [13224270.0, 18858968.0]
+    result = governance.build_pay_ratio(213, 94703, None, 0.0, totals)
+    assert result["ceo_compensation"] is None
+    assert result["degraded_reason"] == "ceo_comp_mismatch"
+    # L'un des deux suffit à confirmer.
+    assert governance.build_pay_ratio(213, 18858968, None, 0.0, totals)[
+        "ceo_compensation"] == 18858968.0
+
+
+def test_pvp_years_take_the_reading_by_person():
+    records = [{"fiscal_year_end": "2024-12-31", "peo_actually_paid_comp": 0}]
+    totals = [{"fiscal_year_end": "2024-12-31", "peo_total_comp": 0, "neo_avg_total_comp": 3341659}]
+    year = governance.build_pvp_years(
+        records, totals, governance.build_peo_years(PODD_PEO_FACTS))[0]
+    assert year["peo_total_comp"] == 13302350.0
+    assert year["peo_actually_paid_comp"] == 32707769.0
+    assert year["neo_avg_total_comp"] == 3341659.0
+
+
+def test_fetch_governance_sync_reads_the_peo_person_by_person(monkeypatch):
+    """Le chemin réel, de l'instance au payload : les zéros d'edgartools n'y sont plus."""
+    statement = SimpleNamespace(
+        peo_total_comp=0.0,
+        ceo_pay_ratio=SimpleNamespace(
+            ratio=213, ceo_compensation=94703, median_employee_compensation=None),
+        pay_vs_performance=_Frame([
+            {"fiscal_year_end": "2024-12-31", "peo_actually_paid_comp": 0},
+            {"fiscal_year_end": "2025-12-31", "peo_actually_paid_comp": 0},
+        ]),
+        executive_compensation=_Frame([
+            {"fiscal_year_end": "2024-12-31", "peo_total_comp": 0},
+            {"fiscal_year_end": "2025-12-31", "peo_total_comp": 0},
+        ]),
+        peo_name="Ashley McEvoy", company_selected_measure=None, performance_measures=[],
+        summary_compensation_table=None, director_compensation_table=None,
+        voting_proposals=[], _facts_dataframe=_Frame(PODD_PEO_FACTS),
+    )
+    _patch_edgar(monkeypatch, statement)
+    payload = _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    years = payload["pay_vs_performance"]["years"]
+    assert [y["peo_total_comp"] for y in years] == [13302350.0, None]
+    assert len(years[1]["peos"]) == 2
+    assert payload["pay_ratio"]["ceo_compensation"] is None
+    assert payload["counters"]["degraded_fields"] == ["ceo_compensation"]
+
+
 def test_pvp_years_sorts_out_of_order_input():
     years = governance.build_pvp_years(list(reversed(AAPL_PVP_ROWS)), AAPL_EXEC_COMP_ROWS)
     assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]

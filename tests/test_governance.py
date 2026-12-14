@@ -869,6 +869,61 @@ def test_fetch_governance_sync_reads_shifted_amounts(monkeypatch):
     assert seen
 
 
+def test_a_year_shifted_from_its_header_keeps_the_row(monkeypatch):
+    """D178 : la grille RÉELLE de TMDX, dont la ligne 2025 sortait de la réponse."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_split_header_data", "extract_summary_compensation",
+                 "_reads_shifted_years"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_shifted_years(html_extractor)
+    governance.read_shifted_years(html_extractor)  # rejouer ne change rien
+    rows = _frozen_executives(monkeypatch, "TMDX")
+    assert [(r.total, r.salary) for r in rows if r.year == 2025][0] == (10915533, 776923)
+    assert len([r for r in rows if r.year == 2025]) == 5  # quatre en poste, un parti
+
+
+def test_a_recovered_row_reads_each_amount_under_its_own_header(monkeypatch):
+    """D178 : AAPL 2024 est décalée d'une case à GAUCHE ; lue sans la remettre en
+    place, les actions sortaient en salaire (58 088 946)."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_split_header_data", "extract_summary_compensation",
+                 "_reads_shifted_years"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_offset_amounts(html_extractor)
+    governance.read_shifted_years(html_extractor)
+    row = next(r for r in _frozen_executives(monkeypatch, "AAPL")
+               if r.name == "Tim Cook" and r.year == 2024)
+    assert (row.salary, row.stock_awards, row.total) == (3000000, 58088946, 74609802)
+
+
+@pytest.mark.parametrize("cells", [
+    # La somme ne tombe pas sur le total publié : la ligne reste écartée.
+    ["", "", "", "", "2025", "", "100", "", "999"],
+    # Deux années dans le bloc : on ne choisit pas.
+    ["", "", "", "2024", "2025", "", "100", "", "100"],
+])
+def test_a_shifted_year_that_cannot_be_checked_drops_the_row(cells):
+    columns = {"name": 0, "year": 2, "salary": 6, "total": 8}
+    from edgar.proxy import html_extractor
+
+    assert governance._unshifted_row(cells, columns, html_extractor._parse_comp_dollar) is None
+
+
+def test_fetch_governance_sync_reads_shifted_years(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_shifted_years", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_pvp_years_sorts_out_of_order_input():
     years = governance.build_pvp_years(list(reversed(AAPL_PVP_ROWS)), AAPL_EXEC_COMP_ROWS)
     assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]

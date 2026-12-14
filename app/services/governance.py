@@ -772,15 +772,15 @@ _AMOUNT = re.compile(r"\(?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?|[‒-―−-]+
 _BARE_YEAR = re.compile(r"20\d\d")
 
 
-def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict | None:
-    """La ligne lue par blocs, ou `None` si elle ne se contrôle pas.
+def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
+    """Le seul montant écrit dans le bloc de chaque colonne, ou `None` si ambigu.
 
     Le bloc d'une colonne va d'une cellule à gauche de son en-tête à une cellule
-    à gauche de l'en-tête suivant ; sa valeur est son seul montant.
+    à gauche de l'en-tête suivant.
     """
     columns = sorted(col_map.items(), key=lambda item: item[1])
     ends = [index - 1 for _, index in columns[1:]] + [len(row)]
-    read: dict[str, int | None] = {}
+    read: dict[str, str | None] = {}
     for (column, start), end in zip(columns, ends):
         if column in ("name", "year"):
             continue
@@ -789,11 +789,89 @@ def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict
         found = [c for c in cells if _AMOUNT.fullmatch(c) and not _BARE_YEAR.fullmatch(c)]
         if len(found) > 1:
             return None
-        read[column] = parse(found[0]) if found else None
+        read[column] = found[0] if found else None
+    return read
+
+
+def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict | None:
+    """La ligne lue par blocs, ou `None` si elle ne se contrôle pas."""
+    cells = _block_amounts(row, col_map)
+    if cells is None:
+        return None
+    read = {column: parse(cell) if cell else None for column, cell in cells.items()}
     total = read.get("total")
     parts = sum(v or 0 for column, v in read.items() if column != "total")
     # La somme CONTRÔLE, elle ne remplit rien.
     return read if total is not None and abs(parts - total) <= 2 else None
+
+
+def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[str] | None:
+    """La ligne qu'edgartools écarte faute de lire son année, remise en place.
+
+    L'année est la seule écrite seule dans le bloc de sa colonne, et la ligne
+    doit être tenue par la somme de D175 : rien n'est pris d'une ligne voisine.
+    Les montants reviennent eux aussi sous leur en-tête : sur une ligne décalée,
+    la lecture d'edgartools rangeait chez AAPL les actions dans le salaire.
+    """
+    start = col_map["year"]
+    for cell in row[start:start + 2]:  # ce qu'edgartools lit
+        digits = re.sub(r"[^\d]", "", cell)[:4]
+        if digits and 2000 <= int(digits) <= 2100:
+            return None
+    money = {c: i for c, i in col_map.items() if c not in ("name", "year")}
+    end = min((i - 1 for i in money.values() if i > start), default=len(row))
+    years = [c for c in (_CELL_NOTES.sub("", c.strip()).strip()
+                         for c in row[max(start - 1, 0):end])
+             if _BARE_YEAR.fullmatch(c)]
+    if len(years) != 1 or _offset_reading(row, col_map, parse) is None:
+        return None
+    first = max(min(money.values()) - 1, 0)
+    placed = row[:first] + [""] * (max(len(row), max(money.values()) + 1) - first)
+    for column, cell in _block_amounts(row, col_map).items():
+        # « — » sur une colonne vide : edgartools lirait sinon la case voisine (KR).
+        placed[col_map[column]] = cell or "—"
+    placed[start] = years[0]
+    return placed
+
+
+def read_shifted_years(extractor: Any) -> None:
+    """D178 : une année décalée de son en-tête ne fait plus perdre la ligne.
+
+    Chez TMDX, la ligne 2025 de chaque dirigeant porte l'année deux cases après
+    l'en-tête ; edgartools n'en regarde qu'une et jetait la ligne, montants
+    compris (`docs/phase0/annee-decalee.md`). La ligne est remise sous ses
+    en-têtes avant la lecture d'edgartools, qui ne change pas.
+    """
+    if getattr(extractor, "_reads_shifted_years", False):
+        return
+    split_header = extractor._split_header_data
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        if not getattr(reading, "summary", False):  # ce lecteur sert d'autres tableaux
+            return headers, rows
+        columns = extractor._build_column_map(
+            headers, rows, extractor._classify_sct_column, min_columns=4)
+        if "year" not in columns:
+            return headers, rows
+        return headers, [
+            columns["year"] < len(row)
+            and _unshifted_row(row, columns, extractor._parse_comp_dollar) or row
+            for row in rows
+        ]
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.summary = True
+        try:
+            return extract(tree)
+        finally:
+            reading.summary = False
+
+    extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_shifted_years = True
 
 
 def read_offset_amounts(extractor: Any) -> None:

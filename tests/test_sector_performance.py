@@ -198,7 +198,8 @@ def client():
     sectors = _sectors()
 
     class _YF:
-        async def get_history(self, symbol: str, period: str = "max", interval: str = "1d"):
+        async def get_history(self, symbol: str, period: str = "max", interval: str = "1d",
+                              *, settled_day: date | None = None):
             state["asked"].append((symbol, period))
             if symbol in state["down"]:
                 raise SourceUnavailableError("yfinance", "panne simulee")

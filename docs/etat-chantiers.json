@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 04:05 UTC",
-      "reveil_precedent": "D194 : des noms de dirigeants débarrassés des bouts de poste",
-      "reveil_prochain": "D146 (référence après 05:00 UTC), D145 le 15 au soir",
+      "mis_a_jour": "2026-12-15 05:10 UTC",
+      "reveil_precedent": "D146 : la séance du jour sur la carte des secteurs, le soir",
+      "reveil_prochain": "D145 le 15 au soir, D195, D194-2",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 518 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -627,7 +627,7 @@
     { "ref": "D143-2", "type": "dette", "titre": "Division d'actions : la même vérification dans les mouvements du jour", "etat": "LIVRÉ", "pr": "#1007", "note": "Vérifié le 11/12 sur les cinq regroupements d'actions américains du jour : la variation affichée est juste sur les cinq. Rien à corriger, fermé sans code." },
     { "ref": "D144", "type": "dette", "titre": "Valorisation : des ratios faux le jour où une société divise ou regroupe ses actions", "etat": "LIVRÉ", "pr": "#989", "note": "Le jour où une société divise ou regroupe ses actions, la source change l'échelle de ses cours avant d'enregistrer la division : la valeur en bourse sortait fausse du rapport (Ready Capital à 725 M$ au lieu de 80). FinTerminal refuse maintenant ce prix et dit pourquoi, au lieu de servir un chiffre faux pendant 24 h. Ce vendredi avant l'ouverture : Blink (regroupement 1 pour 30) et quatre autres refusés, RIO, EOG, CRWD et NVO servis normalement. La phrase à l'écran suit (F108)." },
     { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "PRÊT", "pr": null, "note": "Lundi soir lu : le défaut ne s'est pas montré, donc rien à corriger ce soir-là et rien n'est mis en ligne. La correction est prête ; elle se juge sur la soirée du mardi 15/12." },
-    { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "PRÊT", "pr": null, "note": "Relevé le 11/12 à 04:52 UTC : la technologie s'affichait à +0,83 % (séance du 09/12) alors que celle du 10/12, close depuis huit heures, était à −4,15 %. Soir du 11/12 lu : la source perd la séance du jour pendant plus d'une heure, sans jamais la donner fausse. Une règle qui en tient compte est à vérifier lundi 14/12 avant de corriger." },
+    { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "LIVRÉ", "pr": "#PR", "note": "Le soir, la colonne « Séance » montre maintenant la séance du jour, une heure après la clôture de New York, quand la source la donne. Lundi soir lu : 132 lectures, aucune fausse." },
     { "ref": "D147", "type": "dette", "titre": "Graphique : le matin, la séance de la veille d'un titre européen n'a aucun cours", "etat": "LIVRÉ", "pr": "#1002", "note": "Le matin avant l'ouverture, la séance de la veille d'un titre européen sortait vide (AIXTRON le 11/12 : indicateurs arrêtés au 09/12 alors que la séance du 10 avait fini à 28,45 €). Elle est maintenant complétée par le cours de clôture, vérifié juste 26 fois sur 26 ; quand ce cours ne prouve pas la séance (Stockholm), elle reste vide avec sa raison." },
     { "ref": "D148", "type": "dette", "titre": "Matières premières : la source se trompe de contrat et les performances mêlent deux échéances", "etat": "LIVRÉ", "pr": "#1004", "note": "Quand la source nomme un contrat et en cote un autre, la carte n'affiche plus de performance fausse : le Brent montrait −8,9 % sur cinq séances le 11/12, contre environ −7,1 % sur le contrat de février. Le cours du jour reste affiché." },
     { "ref": "F95", "type": "lot", "titre": "Front : les bougies par semaine et par mois sur le graphique des prix", "etat": "LIVRÉ", "pr": "front#245", "note": "Le graphique des cours propose maintenant une bougie par semaine (10 ans) ou par mois (20 ans), la période en cours grisée : sur EOG en « Mois », novembre part de 162,35 $, descend à 144,14 $ et finit à 151,52 $." },
@@ -784,6 +784,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 05:10", "etape": "D146 — secteurs, la séance du soir", "resultat": "Règle tenue sur lundi 14/12 (132 lectures, 0 fausse) ; correction dans #PR.", "suite": "D145 le 15 au soir, D195, D194-2" },
     { "date": "2026-12-15 04:05 UTC", "etape": "Gouvernance : des bouts de poste collés aux noms (D194)", "resultat": "Corrigé : les noms des dirigeants sont propres, aucun montant n'a bougé.", "suite": "D146 après 05:00 UTC, D145 mardi soir." },
     { "date": "2026-12-15 04:00 UTC", "etape": "Gouvernance : des salaires à des milliards de milliards (D196)", "resultat": "Corrigé : plus de montant fabriqué, et une centaine de lignes de paie retrouvées. Aucune de tes sociétés n'était touchée dans les relevés.", "suite": "D146 après 05:00 UTC, D145 mardi soir, puis D194." },
     { "date": "2026-12-15 02:25 UTC", "etape": "Gouvernance : des paies sous le nom d'un autre dirigeant (D193)", "resultat": "Corrigé chez deux sociétés que tu ne détiens pas ; une année reste illisible chez l'une, laissée vide.", "suite": "D146 après 05:00 UTC, D145 mardi soir, puis R87." },

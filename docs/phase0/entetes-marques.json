@@ -1,0 +1,453 @@
+{
+ "vu": {
+  "tables": 2882,
+  "rows": 27177,
+  "changed_tables": 31,
+  "tying_before": 24963,
+  "tying_after": 25307,
+  "pension_is_total_before": 35,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C3_broken": [],
+  "C5_untied_new": [
+   [
+    "FIG",
+    "executives",
+    "Dylan Field",
+    2025,
+    [
+     "total"
+    ]
+   ],
+   [
+    "FIG",
+    "executives",
+    "Kris Rasmussen",
+    2025,
+    [
+     "total"
+    ]
+   ],
+   [
+    "FIG",
+    "executives",
+    "Shaunt Voskanian",
+    2025,
+    [
+     "total"
+    ]
+   ],
+   [
+    "CCBG",
+    "executives",
+    "William G. Smith, Jr.",
+    2025,
+    [
+     "pension_change"
+    ]
+   ],
+   [
+    "CCBG",
+    "executives",
+    "Thomas A. Barron",
+    2025,
+    [
+     "pension_change"
+    ]
+   ],
+   [
+    "CCBG",
+    "executives",
+    "Bethany H. Corum",
+    2025,
+    [
+     "pension_change"
+    ]
+   ],
+   [
+    "CCBG",
+    "executives",
+    "Jeptha E. Larkin",
+    2025,
+    [
+     "pension_change"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "Nancy\n    E. Cooper",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "David\n    C. Everitt",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "Reginald\n    Fils-Aimé",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "Lauren\n    P. Flaherty",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "Joseph\n    W. McClanathan",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "David\n    V. Singer",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "J.\n    Steven Whisler",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "Roger\n    J. Wood",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "BC",
+    "directors",
+    "MaryAnn\n    Wright",
+    null,
+    [
+     "total"
+    ]
+   ],
+   [
+    "PJT",
+    "executives",
+    "Ji-Yeun LeeManaging Partner",
+    2025,
+    [
+     "bonus"
+    ]
+   ],
+   [
+    "PJT",
+    "executives",
+    "Helen T. Meates",
+    2025,
+    [
+     "bonus"
+    ]
+   ],
+   [
+    "PJT",
+    "executives",
+    "David A. Travin",
+    2025,
+    [
+     "bonus"
+    ]
+   ]
+  ],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "ED",
+    "executives",
+    5,
+    12,
+    0,
+    12
+   ],
+   [
+    "QMCO",
+    "executives",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "WDFC",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "MGEE",
+    "executives",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "TTEK",
+    "executives",
+    12,
+    15,
+    8,
+    15
+   ],
+   [
+    "FIG",
+    "executives",
+    3,
+    7,
+    0,
+    4
+   ],
+   [
+    "TTC",
+    "executives",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "FSUN",
+    "executives",
+    7,
+    7,
+    2,
+    7
+   ],
+   [
+    "AWR",
+    "executives",
+    5,
+    15,
+    0,
+    15
+   ],
+   [
+    "WSBC",
+    "executives",
+    18,
+    18,
+    0,
+    15
+   ],
+   [
+    "ABT",
+    "executives",
+    6,
+    6,
+    0,
+    0
+   ],
+   [
+    "PGR",
+    "executives",
+    10,
+    15,
+    0,
+    15
+   ],
+   [
+    "ALL",
+    "executives",
+    6,
+    14,
+    0,
+    14
+   ],
+   [
+    "CCBG",
+    "executives",
+    4,
+    4,
+    0,
+    0
+   ],
+   [
+    "BC",
+    "directors",
+    9,
+    9,
+    0,
+    0
+   ],
+   [
+    "BC",
+    "executives",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "PJT",
+    "executives",
+    4,
+    4,
+    0,
+    0
+   ],
+   [
+    "CAT",
+    "executives",
+    6,
+    16,
+    0,
+    16
+   ],
+   [
+    "CCC",
+    "executives",
+    5,
+    12,
+    0,
+    12
+   ],
+   [
+    "IDA",
+    "executives",
+    6,
+    14,
+    0,
+    14
+   ],
+   [
+    "RF",
+    "executives",
+    5,
+    12,
+    0,
+    12
+   ],
+   [
+    "WEC",
+    "executives",
+    5,
+    14,
+    0,
+    14
+   ],
+   [
+    "WFC",
+    "executives",
+    9,
+    10,
+    4,
+    10
+   ],
+   [
+    "DOW",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "RGA",
+    "executives",
+    5,
+    12,
+    0,
+    12
+   ],
+   [
+    "RBA",
+    "executives",
+    7,
+    17,
+    0,
+    17
+   ],
+   [
+    "FE",
+    "executives",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "PPL",
+    "executives",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "FTI",
+    "executives",
+    5,
+    15,
+    0,
+    15
+   ],
+   [
+    "PFG",
+    "executives",
+    6,
+    15,
+    0,
+    15
+   ],
+   [
+    "RL",
+    "executives",
+    6,
+    15,
+    0,
+    15
+   ]
+  ]
+ },
+ "neuf": {
+  "tables": 199,
+  "rows": 1533,
+  "changed_tables": 0,
+  "tying_before": 1398,
+  "tying_after": 1398,
+  "pension_is_total_before": 0,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C3_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": []
+ }
+}

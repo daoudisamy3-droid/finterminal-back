@@ -1226,7 +1226,10 @@ class EDGARService:
     #
     # v28 (D194) : une fonction n'est plus servie comme une personne ni collée
     # au nom. Un payload v27 de DNOW sert « Raymond Chang VP ».
-    _GOVERNANCE_CACHE_VERSION = "v28"
+    #
+    # v29 (D195-1) : « Salary1 » est le salaire, et « Total Without Change in
+    # Pension Value » n'est plus servi en retraite. Un payload v28 de CAT le sert.
+    _GOVERNANCE_CACHE_VERSION = "v29"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2208,6 +2211,8 @@ def _fetch_governance_sync(
 
     governance.relax_proxy_headers(html_extractor)  # D172
     governance.read_people_names(html_extractor)  # D174
+    # D195-1, après D174 (qui repart de zéro à chaque relecture) et avant D192.
+    governance.read_marked_headers(html_extractor)
     governance.read_own_cells(html_extractor)  # D182, avant D175
     governance.read_offset_amounts(html_extractor)  # D175
     governance.read_rowspan_headers(html_extractor)  # D186, avant D178

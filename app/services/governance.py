@@ -804,6 +804,59 @@ def read_named_headers(extractor: Any) -> None:
     extractor._reads_named_headers = True
 
 
+# L'en-tête ENTIER : « Share Awards (#) » est un nombre d'actions, pas un montant.
+_AWARD_SYNONYMS = tuple(
+    (column, re.compile(
+        rf"^\s*(?:{words})\s*(?:\(\$\)|\$|\(\w{{1,2}}\)|\d{{1,2}}\b|\s)*$", re.I,
+    ))
+    for column, words in (
+        ("stock_awards",
+         r"(?:(?:ltip\s*|restricted\s*)?shares?(?:-?\s*based)?|rsus?|dsus?"
+         r"|(?:deferred\s*|restricted\s*)?stock\s*units?"
+         r"|(?:restricted\s*)?stock\s*(?:/|&|and)\s*(?:rsus?|units?)"
+         r"|shares?\s*/\s*units?)\s*awards?(?:\(s\))?"
+         r"|restricted\s*stock\s*units?\s*\(rsus?\)"),
+        ("option_awards", r"options?\s*-?\s*based\s*awards?"),
+    )
+)
+
+
+_AWARD_WORD = re.compile(r"awards?(?![a-z])|\(rsus?\)", re.I)
+
+
+def read_award_synonyms(extractor: Any) -> None:
+    """D198 : « Share Awards » ou « RSU Awards » est la colonne des actions.
+
+    edgartools ne connaît que `stock award` : chez APLE, AGO et WTW les actions
+    sortaient à `null` alors que le total les comprend. Ne joue que si le champ
+    n'a pas déjà sa colonne, et si aucune autre attribution n'est laissée de côté :
+    FTAI (« RSU Awards ») et FOXF (« PSU Award ») en portent une seconde, et un
+    morceau serait servi comme le tout. Une colonne sous-titrée « # » compte des
+    actions (GDRZF) (`docs/phase0/actions-autres-intitules.md`).
+    """
+    if getattr(extractor, "_reads_award_synonyms", False):
+        return
+    build = extractor._build_column_map
+
+    def build_column_map(headers: list[str], data_rows: list[list[str]], classifier: Any,
+                         *args: Any, **kwargs: Any) -> dict[str, int]:
+        columns = build(headers, data_rows, classifier, *args, **kwargs)
+        unread = {_flat_cell(h): i for i, h in enumerate(headers)
+                  if _AWARD_WORD.search(h) and classifier(h) is None}
+        for column, pattern in _AWARD_SYNONYMS:
+            found = [(h, i) for h, i in unread.items() if pattern.match(h)]
+            others = [h for h in unread if not any(p.match(h) for _, p in _AWARD_SYNONYMS)]
+            if column in columns or len(found) != 1 or others:
+                continue
+            index = found[0][1]
+            if not any(row[index:index + 1] == ["#"] for row in data_rows[:2]):
+                columns[column] = index
+        return columns
+
+    extractor._build_column_map = build_column_map
+    extractor._reads_award_synonyms = True
+
+
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
 # D190 : « Sr. » (WSBC), un tiret (PARR), des diplômes seuls (ARQT).
 _TITLE_LINE = re.compile(

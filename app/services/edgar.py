@@ -1238,7 +1238,10 @@ class EDGARService:
     #
     # v32 (D197-1) : le poste écrit dans sa colonne, ou « SEVP », n'est plus une
     # personne. Un payload v31 de APLE donne quatre paies à « Investments ».
-    _GOVERNANCE_CACHE_VERSION = "v32"
+    #
+    # v33 (D198) : « Share Awards », « RSU Awards »… sont les actions. Un payload
+    # v32 de APLE ou de WTW les sert à `null`.
+    _GOVERNANCE_CACHE_VERSION = "v33"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2232,6 +2235,7 @@ def _fetch_governance_sync(
     governance.read_restricted_units(html_extractor)  # D179
     governance.read_option_headers(html_extractor)  # D184
     governance.read_named_headers(html_extractor)  # D195-2
+    governance.read_award_synonyms(html_extractor)  # D198
     governance.read_far_table(html_extractor)  # D188, après les autres
     governance.read_stacked_headers(html_extractor)  # D191
     governance.read_glued_year(html_extractor)  # D192, en dernier

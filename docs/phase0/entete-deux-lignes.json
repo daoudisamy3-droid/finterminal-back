@@ -1,0 +1,1128 @@
+{
+ "vu": {
+  "tables": 4171,
+  "rows": 36069,
+  "changed_tables": 82,
+  "tying_before": 33819,
+  "tying_after": 34445,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "EFSI",
+    "directors",
+    11,
+    11,
+    0,
+    11
+   ],
+   [
+    "BCYC",
+    "directors",
+    11,
+    11,
+    0,
+    11
+   ],
+   [
+    "FCAP",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "AEYE",
+    "executives",
+    4,
+    4,
+    1,
+    4
+   ],
+   [
+    "EPSN",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "EPM",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "FOCL",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "RMTX",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "CAPR",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "CAPR",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "PGC",
+    "directors",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "OLMA",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "CIX",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "FCEL",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "VPG",
+    "directors",
+    9,
+    9,
+    0,
+    6
+   ],
+   [
+    "PFIS",
+    "directors",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "SAFE",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "WEYS",
+    "directors",
+    6,
+    6,
+    1,
+    6
+   ],
+   [
+    "LPTH",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "BMRC",
+    "directors",
+    11,
+    11,
+    0,
+    11
+   ],
+   [
+    "UNTY",
+    "directors",
+    9,
+    9,
+    1,
+    9
+   ],
+   [
+    "BWB",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "ATER",
+    "executives",
+    6,
+    6,
+    0,
+    5
+   ],
+   [
+    "RZLT",
+    "executives",
+    8,
+    8,
+    0,
+    7
+   ],
+   [
+    "VHI",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "CBAN",
+    "executives",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "PPLI",
+    "executives",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "CECO",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "IOVA",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "ARCB",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "VVX",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "ATR",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "ARW",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "AXTI",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "CNXN",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "KMT",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "MCRI",
+    "executives",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "NLST",
+    "executives",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "HTH",
+    "directors",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "SAFT",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "AEHR",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "PDFS",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "SPRY",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "AVBH",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "USNA",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "CFFI",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "RIG",
+    "directors",
+    10,
+    10,
+    1,
+    10
+   ],
+   [
+    "TGTX",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "GKOS",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "OHI",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "ZBRA",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "DOC",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "UDR",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "MCBS",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "CFFN",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "SWBI",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "WINA",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "KRO",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "PSIX",
+    "executives",
+    8,
+    8,
+    0,
+    7
+   ],
+   [
+    "CYDY",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "JMSB",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "ELA",
+    "executives",
+    4,
+    4,
+    0,
+    2
+   ],
+   [
+    "CMTV",
+    "executives",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "PLX",
+    "executives",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "SHOE",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "CLNE",
+    "directors",
+    6,
+    6,
+    2,
+    6
+   ],
+   [
+    "FUNC",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "MEC",
+    "directors",
+    7,
+    7,
+    1,
+    7
+   ],
+   [
+    "IMSR",
+    "executives",
+    8,
+    8,
+    0,
+    5
+   ],
+   [
+    "PTCT",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "M",
+    "directors",
+    13,
+    13,
+    1,
+    13
+   ],
+   [
+    "AROC",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "BMI",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "AGX",
+    "executives",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "RIOT",
+    "directors",
+    6,
+    6,
+    2,
+    6
+   ],
+   [
+    "MATX",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "NSTS",
+    "executives",
+    12,
+    12,
+    0,
+    12
+   ],
+   [
+    "GVA",
+    "executives",
+    6,
+    16,
+    0,
+    16
+   ],
+   [
+    "ALLE",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "STLD",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "WST",
+    "directors",
+    11,
+    11,
+    0,
+    11
+   ],
+   [
+    "XYL",
+    "directors",
+    9,
+    9,
+    1,
+    9
+   ]
+  ],
+  "C0_control": [
+   [
+    [
+     "Linda Connly",
+     220257
+    ],
+    [
+     "Nelda Connors",
+     220257
+    ],
+    [
+     "Satish Dhanasekaran",
+     220257
+    ],
+    [
+     "Anders Gustafsson",
+     220257
+    ],
+    [
+     "Ross Manire",
+     220257
+    ],
+    [
+     "Mary McDowell",
+     179810
+    ],
+    [
+     "Kenneth Miller",
+     220257
+    ],
+    [
+     "Frank Modruson",
+     220257
+    ],
+    [
+     "Janice Roberts",
+     220257
+    ],
+    [
+     "Michael Smith",
+     220257
+    ]
+   ]
+  ],
+  "C3_value_changed": [],
+  "gained": {
+   "EFSI directors": {
+    "fees_earned": 11
+   },
+   "BCYC directors": {
+    "stock_awards": 11,
+    "option_awards": 11
+   },
+   "FCAP executives": {
+    "stock_awards": 6,
+    "non_equity_incentive": 6,
+    "other_compensation": 6
+   },
+   "AEYE executives": {
+    "stock_awards": 3
+   },
+   "EPSN directors": {
+    "stock_awards": 5
+   },
+   "EPM executives": {
+    "stock_awards": 6,
+    "non_equity_incentive": 6,
+    "other_compensation": 6
+   },
+   "FOCL directors": {
+    "fees_earned": 4
+   },
+   "RMTX directors": {
+    "option_awards": 7
+   },
+   "CAPR directors": {
+    "other_compensation": 1,
+    "fees_earned": 6
+   },
+   "CAPR executives": {
+    "option_awards": 6,
+    "other_compensation": 6,
+    "stock_awards": 1
+   },
+   "PGC directors": {
+    "fees_earned": 13
+   },
+   "OLMA directors": {
+    "fees_earned": 9
+   },
+   "CIX directors": {
+    "fees_earned": 6
+   },
+   "FCEL directors": {
+    "total": 7
+   },
+   "VPG directors": {
+    "stock_awards": 6
+   },
+   "PFIS directors": {
+    "fees_earned": 15,
+    "stock_awards": 15
+   },
+   "SAFE directors": {
+    "fees_earned": 4,
+    "other_compensation": 4
+   },
+   "WEYS directors": {
+    "stock_awards": 5
+   },
+   "LPTH directors": {
+    "stock_awards": 7
+   },
+   "BMRC directors": {
+    "fees_earned": 10,
+    "stock_awards": 11
+   },
+   "UNTY directors": {
+    "stock_awards": 8
+   },
+   "BWB directors": {
+    "stock_awards": 8,
+    "fees_earned": 3
+   },
+   "ATER executives": {
+    "stock_awards": 5,
+    "other_compensation": 5
+   },
+   "RZLT executives": {
+    "stock_awards": 7,
+    "option_awards": 7,
+    "other_compensation": 7
+   },
+   "VHI directors": {
+    "fees_earned": 6
+   },
+   "CBAN executives": {
+    "stock_awards": 5,
+    "other_compensation": 5
+   },
+   "PPLI executives": {
+    "salary": 15,
+    "bonus": 14,
+    "other_compensation": 15,
+    "total": 15,
+    "stock_awards": 7
+   },
+   "CECO directors": {
+    "fees_earned": 7
+   },
+   "IOVA directors": {
+    "fees_earned": 6
+   },
+   "ARCB directors": {
+    "stock_awards": 10
+   },
+   "VVX directors": {
+    "fees_earned": 6
+   },
+   "ATR directors": {
+    "fees_earned": 9,
+    "other_compensation": 4
+   },
+   "ARW directors": {
+    "fees_earned": 8
+   },
+   "AXTI directors": {
+    "stock_awards": 4
+   },
+   "CNXN directors": {
+    "fees_earned": 5
+   },
+   "KMT directors": {
+    "stock_awards": 10
+   },
+   "MCRI executives": {
+    "option_awards": 9,
+    "other_compensation": 9
+   },
+   "NLST executives": {
+    "stock_awards": 4,
+    "other_compensation": 4
+   },
+   "HTH directors": {
+    "stock_awards": 14
+   },
+   "SAFT directors": {
+    "stock_awards": 6,
+    "fees_earned": 5
+   },
+   "AEHR directors": {
+    "stock_awards": 5
+   },
+   "PDFS directors": {
+    "fees_earned": 6,
+    "stock_awards": 6
+   },
+   "SPRY directors": {
+    "option_awards": 9
+   },
+   "AVBH directors": {
+    "fees_earned": 9
+   },
+   "USNA directors": {
+    "stock_awards": 8
+   },
+   "CFFI directors": {
+    "fees_earned": 10,
+    "stock_awards": 10
+   },
+   "RIG directors": {
+    "stock_awards": 9
+   },
+   "TGTX directors": {
+    "fees_earned": 5,
+    "stock_awards": 5
+   },
+   "GKOS directors": {
+    "stock_awards": 7,
+    "option_awards": 7
+   },
+   "OHI directors": {
+    "fees_earned": 7
+   },
+   "ZBRA directors": {
+    "stock_awards": 10
+   },
+   "DOC directors": {
+    "stock_awards": 10
+   },
+   "UDR directors": {
+    "fees_earned": 10,
+    "stock_awards": 10,
+    "option_awards": 1
+   },
+   "MCBS directors": {
+    "fees_earned": 10
+   },
+   "CFFN directors": {
+    "fees_earned": 7
+   },
+   "SWBI directors": {
+    "fees_earned": 6,
+    "stock_awards": 6
+   },
+   "WINA directors": {
+    "fees_earned": 7
+   },
+   "KRO directors": {
+    "fees_earned": 6
+   },
+   "PSIX executives": {
+    "non_equity_incentive": 6,
+    "other_compensation": 7
+   },
+   "CYDY directors": {
+    "option_awards": 5
+   },
+   "JMSB directors": {
+    "stock_awards": 7,
+    "total": 8
+   },
+   "ELA executives": {
+    "total": 2
+   },
+   "CMTV executives": {
+    "non_equity_incentive": 4,
+    "other_compensation": 4
+   },
+   "PLX executives": {
+    "stock_awards": 6,
+    "option_awards": 7,
+    "other_compensation": 7
+   },
+   "SHOE directors": {
+    "other_compensation": 4
+   },
+   "CLNE directors": {
+    "stock_awards": 4,
+    "option_awards": 4
+   },
+   "FUNC directors": {
+    "stock_awards": 9
+   },
+   "MEC directors": {
+    "stock_awards": 6
+   },
+   "IMSR executives": {
+    "stock_awards": 2,
+    "other_compensation": 4,
+    "option_awards": 3
+   },
+   "PTCT directors": {
+    "stock_awards": 9,
+    "option_awards": 9
+   },
+   "M directors": {
+    "stock_awards": 12
+   },
+   "AROC directors": {
+    "stock_awards": 8
+   },
+   "BMI executives": {
+    "non_equity_incentive": 13,
+    "pension_change": 13
+   },
+   "AGX executives": {
+    "stock_awards": 8,
+    "option_awards": 8
+   },
+   "RIOT directors": {
+    "stock_awards": 4
+   },
+   "MATX directors": {
+    "fees_earned": 6,
+    "other_compensation": 6
+   },
+   "NSTS executives": {
+    "other_compensation": 12,
+    "stock_awards": 4,
+    "option_awards": 4
+   },
+   "GVA executives": {
+    "stock_awards": 6,
+    "non_equity_incentive": 6,
+    "other_compensation": 6
+   },
+   "ALLE directors": {
+    "fees_earned": 8,
+    "other_compensation": 8
+   },
+   "STLD directors": {
+    "fees_earned": 8
+   },
+   "WST directors": {
+    "fees_earned": 11,
+    "other_compensation": 8
+   },
+   "XYL directors": {
+    "stock_awards": 8
+   }
+  }
+ },
+ "neuf": {
+  "tables": 204,
+  "rows": 1096,
+  "changed_tables": 8,
+  "tying_before": 960,
+  "tying_after": 998,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "VIRC",
+    "directors",
+    5,
+    5,
+    1,
+    5
+   ],
+   [
+    "HSDT",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "RFIL",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "SAMG",
+    "directors",
+    3,
+    3,
+    0,
+    3
+   ],
+   [
+    "CLST",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "CLST",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "RC",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "BOLD",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ]
+  ],
+  "C0_control": [],
+  "C3_value_changed": [],
+  "gained": {
+   "VIRC directors": {
+    "fees_earned": 4,
+    "stock_awards": 4
+   },
+   "HSDT directors": {
+    "fees_earned": 4,
+    "option_awards": 4
+   },
+   "RFIL directors": {
+    "fees_earned": 4,
+    "stock_awards": 4
+   },
+   "SAMG directors": {
+    "stock_awards": 3,
+    "other_compensation": 1
+   },
+   "CLST directors": {
+    "stock_awards": 6,
+    "option_awards": 6
+   },
+   "CLST executives": {
+    "stock_awards": 3,
+    "option_awards": 3,
+    "other_compensation": 6
+   },
+   "RC directors": {
+    "fees_earned": 5
+   },
+   "BOLD directors": {
+    "fees_earned": 6,
+    "option_awards": 6
+   }
+  }
+ }
+}

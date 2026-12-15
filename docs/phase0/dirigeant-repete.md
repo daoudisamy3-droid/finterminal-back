@@ -57,5 +57,19 @@ Le reste de D171 est inchangé. Le nom du membre n'est jamais lu pour décider.
 - **C4** : tout exercice encore en `several_peos` dont deux lignes portent les
   mêmes montants, ou une seule colonne égale à la moyenne, est listé et nommé.
 
+### Amendement écrit après le panel dev, avant d'ouvrir le panel neuf
+
+1. **La répétition joue dans les deux sens** : le fait sans membre et un membre
+   sont la même personne quand ils sont égaux sur toutes les colonnes qu'ils
+   remplissent TOUS LES DEUX (une au moins) ; leurs colonnes se complètent.
+   `GME` ne balise sans membre que le total, `Manhattan Bridge` ne balise sous
+   `ecd:PeoMember` que le versé.
+2. **La moyenne peut être la ligne sans membre** : `ZBRA` balise ainsi celle des
+   autres dirigeants, sur cinq exercices. Elle n'est retirée que s'il reste une
+   personne qui, elle, ne vaut pas la moyenne.
+3. Deux membres balisés restent deux, même quand l'un est le générique
+   `ecd:PeoMember` (`ENOV`) : rien dans les montants ne distingue ce cas de deux
+   codirecteurs payés pareil (`RILY`, Riley et Kelleher).
+
 C2 et C3 se jugent aussi sur le panel neuf, sans retouche. Si une partie de R n'y
 trouve aucun cas, c'est dit : elle n'y est pas prouvée, seulement sans dégât.

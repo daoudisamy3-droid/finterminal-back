@@ -148,20 +148,46 @@ def averages(facts: list[dict], end: str) -> dict[str, list[float]]:
 
 def analyse(raw: dict) -> dict:
     read = {s: r for s, r in raw["symbols"].items() if r.get("facts")}
-    several, totals = [], 0
+    broken, changed, left, total, several = [], [], [], 0, 0
     for symbol, row in read.items():
         for end, year in sorted(governance.build_peo_years(records(row["facts"])).items()):
-            totals += 1
+            total += 1
             who = people(row["facts"], end)
-            if len(who) > 1:
-                several.append({"symbol": symbol, "end": end, "served": year,
-                                "people": {str(k): v for k, v in who.items()},
-                                "averages": averages(row["facts"], end)})
-    return {"panel": raw["panel"], "read_at": raw["read_at"], "with_facts": len(read),
+            if year["peo_unavailable_reason"] == "ambiguous_peo":
+                continue
+            if len(who) < 2:
+                # Un montant servi hier l'est a l'identique aujourd'hui.
+                for amounts in who.values():
+                    for column, concept in governance._PEO_CONCEPTS.items():
+                        if year[column] != amounts.get(concept):
+                            broken.append(f"{symbol} {end} {column}")
+                continue
+            several += 1
+            kept = year["peos"] or [year]
+            line = {"key": f"{symbol} {end}", "before": {str(k): list(v.values())
+                                                         for k, v in who.items()},
+                    "averages": averages(row["facts"], end),
+                    "after": [[p.get("executive_member"), p["peo_total_comp"],
+                               p["peo_actually_paid_comp"]] for p in kept]}
+            if len(kept) < len(who):
+                changed.append(line)
+            elif _suspect(line):
+                left.append(line)
+    return {"panel": raw["panel"], "read_at": raw["read_at"], "filings": len(raw["symbols"]),
+            "with_facts": len(read),
             "no_instance": sum(1 for r in raw["symbols"].values() if r.get("no_instance")),
             "no_fact": sum(1 for r in raw["symbols"].values() if r.get("facts") == []),
             "errors": {s: r["_error"] for s, r in raw["symbols"].items() if "_error" in r},
-            "years": totals, "several": several}
+            "years": total, "years_with_several_lines": several, "C2_broken": broken,
+            "C3_companies": sorted({c["key"].rsplit(" ", 1)[0] for c in changed}),
+            "C3_changed": changed, "C4_left": left}
+
+
+def _suspect(line: dict) -> bool:
+    """C4 : deux lignes gardees se ressemblent encore, ou l'une vaut une moyenne."""
+    rows = [tuple(r[1:]) for r in line["after"]]
+    mean = {v for values in line["averages"].values() for v in values}
+    return len(set(rows)) < len(rows) or any(v in mean for r in rows for v in r if v)
 
 
 def main(argv: list[str] | None = None) -> int:

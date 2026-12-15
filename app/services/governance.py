@@ -477,6 +477,39 @@ _PEO_CONCEPTS = {
     "peo_actually_paid_comp": "ecd:PeoActuallyPaidCompAmt",
 }
 _PEO_PERSON_COLUMN = "dim_ecd_IndividualAxis"
+# D206 : la moyenne des AUTRES dirigeants, sur les mêmes deux colonnes.
+_NEO_AVERAGE_CONCEPTS = {
+    "ecd:NonPeoNeoAvgTotalCompAmt": "peo_total_comp",
+    "ecd:NonPeoNeoAvgCompActuallyPaidAmt": "peo_actually_paid_comp",
+}
+
+
+def _distinct_peos(
+    paid: dict[str | None, dict[str, float]], averages: dict[str, set[float]]
+) -> dict[str | None, dict[str, float]]:
+    """Les dirigeants réellement distincts d'un exercice (D206).
+
+    Deux lignes balisées ne sont pas deux personnes. GME, MYGN ou ENTX balisent
+    le même montant avec et sans membre ; ZBRA et ENTX balisent la moyenne des
+    autres dirigeants avec le concept du directeur général. Mesuré :
+    `docs/phase0/dirigeant-repete.md`. Deux membres NOMMÉS aux montants égaux
+    restent deux : les codirecteurs de RILY sont payés au même dollar.
+    """
+    people = dict(paid)
+    untagged = people.get(None)
+    if untagged:
+        for who, amounts in people.items():
+            shared = untagged.keys() & amounts.keys()
+            if who is not None and shared and all(untagged[c] == amounts[c] for c in shared):
+                people[who] = {**untagged, **amounts}
+                del people[None]
+                break
+    # Les DEUX colonnes : une seule égale peut être une coïncidence.
+    others = {
+        who: amounts for who, amounts in people.items()
+        if not all(amounts.get(c) in averages.get(c, ()) for c in _PEO_CONCEPTS)
+    }
+    return others or people
 
 
 def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
@@ -491,18 +524,24 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
 
     Une seule personne non nulle : ses montants. Plusieurs : `null`, et
     `peos` les porte tous — ni somme, ni choix. Une personne SEULE à `0` est
-    un fait et le reste.
+    un fait et le reste. Une répétition ou la moyenne des autres dirigeants
+    n'est pas une personne (`_distinct_peos`).
     """
     amounts: dict[str, dict[str | None, dict[str, float]]] = {}
+    averages: dict[str, dict[str, set[float]]] = {}
     conflicts: set[str] = set()
     columns = {concept: column for column, concept in _PEO_CONCEPTS.items()}
     for record in records or []:
-        column = columns.get(record.get("concept")) if isinstance(record, dict) else None
+        concept = record.get("concept") if isinstance(record, dict) else None
+        column = columns.get(concept) or _NEO_AVERAGE_CONCEPTS.get(concept)
         end = None if column is None else _present(record.get("period_end"))
         value = None if end is None else coerce_money(_present(record.get("numeric_value")))
         if value is None:
             continue
         key = str(end)[:10]
+        if concept in _NEO_AVERAGE_CONCEPTS:
+            averages.setdefault(key, {}).setdefault(column, set()).add(value)
+            continue
         member = _present(record.get(_PEO_PERSON_COLUMN))
         person = amounts.setdefault(key, {}).setdefault(
             None if member is None else str(member), {}
@@ -515,7 +554,10 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
 
     years: dict[str, dict[str, Any]] = {}
     for key, people in amounts.items():
-        paid = {who: a for who, a in people.items() if any(a.values())}
+        paid = _distinct_peos(
+            {who: a for who, a in people.items() if any(a.values())},
+            averages.get(key, {}),
+        )
         year: dict[str, Any] = {**dict.fromkeys(_PEO_CONCEPTS), "peos": None,
                                 "peo_unavailable_reason": None}
         if key in conflicts or (len(people) > 1 and not paid):

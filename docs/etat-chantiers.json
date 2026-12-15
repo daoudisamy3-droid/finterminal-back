@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 10:50 UTC",
-      "reveil_precedent": "D201 : la paie des dirigeants manquait (Cirrus Logic, HubSpot)",
-      "reveil_prochain": "D145 le 15 au soir, D199, D200, D197-2, D203, puis R87",
+      "mis_a_jour": "2026-12-15 11:45 UTC",
+      "reveil_precedent": "D200 : des paies de dirigeants affichées mille fois trop petites",
+      "reveil_prochain": "D145 le 15 au soir, D204, D206, D199, D205, D197-2, D203, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 518 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 14 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -781,7 +781,10 @@
     { "ref": "D197", "type": "dette", "titre": "Gouvernance : des postes servis comme des personnes", "etat": "LIVRÉ", "pr": "#1140", "note": "Dix sociétés corrigées (Ryder, Apple Hospitality, Columbia Financial…), aucun montant changé ; aucune détenue ni suivie." },
     { "ref": "D198", "type": "dette", "titre": "Gouvernance : les actions reçues manquent sous l'intitulé « Share Awards »", "etat": "LIVRÉ", "pr": "#1141", "note": "Une quarantaine de sociétés retrouvent les actions reçues ; aucune détenue ni suivie." },
     { "ref": "D199", "type": "dette", "titre": "Gouvernance : les actions manquent encore quand l'intitulé est sur deux lignes", "etat": "PRÊT", "pr": "—", "note": "Vu sur Zebra ; une quarantaine de tableaux, aucune société détenue ni suivie." },
-    { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "PRÊT", "pr": "—", "note": "Vu sur Entera Bio, à confirmer en production." },
+    { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
+    { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "PRÊT", "pr": "—", "note": "Hilton Grand Vacations : 5 256 au lieu de 415 334 $." },
+    { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "PRÊT", "pr": "—", "note": "Trois exercices par case, en milliers." },
+    { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "PRÊT", "pr": "—", "note": "Vu sur Entera Bio." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "PRÊT", "pr": "—", "note": "Cal-Maine d'abord : deux paies sous un faux nom. Aucune société détenue ni suivie." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
@@ -794,6 +797,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 11:45 UTC", "etape": "Gouvernance : des paies mille fois trop petites (D200)", "resultat": "Corrigé sur sept sociétés qui publient en milliers de dollars : chez Essential Properties, 9 634 $ devient 9 634 000 $.", "suite": "D145 mardi soir, D204, D206, D199, D205, D197-2, D203, puis R87." },
     { "date": "2026-12-15 10:50 UTC", "etape": "Gouvernance : la paie des dirigeants manquait (D201)", "resultat": "Corrigé sur seize sociétés : Cirrus Logic, HubSpot et NRG affichaient un tableau vide.", "suite": "D145 mardi soir, D199, D200, D197-2, D203, puis R87." },
     { "date": "2026-12-15 09:40 UTC", "etape": "Gouvernance : des tableaux de paie vides ou faux (D195-3)", "resultat": "Corrigé : Goldman Sachs et Merck retrouvent la paie de leurs dirigeants, huit autres sociétés des montants d'actions entiers.", "suite": "D145 mardi soir, D201, D199, D200, D197-2, puis R87." },
     { "date": "2026-12-15 08:40 UTC", "etape": "Gouvernance : les actions reçues par les dirigeants (D198)", "resultat": "Corrigé : 462 lignes de paie de plus retombent sur leur total publié (Apple Hospitality, Willis Towers Watson, Invesco…).", "suite": "D145 mardi soir, D199, D200, D197-2, puis R87." },

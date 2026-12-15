@@ -10,6 +10,11 @@ un faux 0,50), les honoraires d'audit (unité indécidable), les dirigeants
 nommés (champs vides). Les vrais pourcentages de détention sont dans
 `/ownership-filings`.
 
+**Unité des paies** : tout est servi en dollars. Un tableau publié en milliers est
+multiplié par mille et porte `published_in_thousands: true`, seulement si
+l'émetteur le dit (montant balisé, ou unité écrite juste avant le tableau). Un
+petit montant seul ne prouve rien : `docs/phase0/paies-en-milliers.md`.
+
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun
 « adopté » ni « rejeté », aucun seuil. Un libellé n'est repris du texte que s'il

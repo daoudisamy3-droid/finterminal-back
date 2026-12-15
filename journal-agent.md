@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 05:43 UTC — pilote local (Sonnet) : D195-1, salaires manquants et retraites inventées (`#1137`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.
+- **Trouvé** : « Salary1 » n'était pas lu (salaire `null`) ; « Total Without Change in Pension Value » était servi en retraite (35 lignes, CAT, ED, ALL, DOW…).
+- **Fait** : `#1137`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v29`. 344 lignes de plus tombent sur leur total. Suite locale 9 211 passés, 2 échecs connus de `test_governance.py`.
+- **À faire** : relire `ticker_governance("CAT")` après déploiement (`rows` vide aujourd'hui) ; D145 le 15 au soir, D195-2, D194-2, puis R87.
+
 ## 2026-12-15 05:10 UTC — pilote local (Sonnet) : D146, la séance du jour sur les secteurs (`#1136`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.

@@ -2116,3 +2116,23 @@ def test_a_stacked_table_is_served_whole_or_not_at_all(rows, line):
     assert governance._stacked_rows_hold(
         whole, [*_STACKED, ["Ann Smith", "2025", "1,000,000", "2,000", "1,002,000"]],
         governance._COMPENSATION_COLUMNS)
+
+
+@pytest.mark.parametrize("symbol, printed", [
+    ("KALU", "Blain A. Tiffany"), ("BL", "Therese Tucker"), ("QCRH", "Larry J. Helling"),
+    ("RDW", "Jonathan E. Baliff"), ("RXRX", "Najat Khan"), ("WEN", "Kirk Tanner"),
+    ("ONDS", "Patrick Huston"), ("DXPE", "Kent Yee"), ("TRMK", "Thomas C. Owens"),
+    ("TRMK", "Granville Tate, Jr."), ("NWN", "Megan H. Berge"), ("DNOW", "Raymond Chang"),
+    ("VIR", "Jason O’Byrne, MBA"), ("TBBK", "Martin Egan"), ("CBL", "Stephen D. Lebovitz"),
+    ("EFOR", "Theodore S. Hanson"),
+])
+def test_a_function_is_no_longer_served_as_part_of_a_name(symbol, printed):
+    """D194-1 : seize noms sur des tableaux gelés (`docs/phase0/noms-colles-d194.md`)."""
+    from scripts.measure_intitules_colles import frozen
+    from scripts.measure_salaire_decale import read
+
+    grid = next(g for key, g in frozen().items() if key.endswith(f" {symbol}"))
+    names = {r["name"] for r in read("executives", grid, True)}
+    assert printed in names
+    assert not {n for n in names if n != printed and n.startswith(printed)}
+    assert not {n for n in names if n.startswith(("Advisor to", "Founder"))}

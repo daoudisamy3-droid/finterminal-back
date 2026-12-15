@@ -730,7 +730,8 @@ def read_option_headers(extractor: Any) -> None:
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
 # D190 : « Sr. » (WSBC), un tiret (PARR), des diplômes seuls (ARQT).
 _TITLE_LINE = re.compile(
-    r"^(?:co-|[-–—]|sr\.|(?:(?:M\.D\.|Ph\.D\.|J\.D\.)[, ]*)+$|"
+    # D194 : KALU « Advisor to the CEO; Former », BL « Founder & former Co-CEO ».
+    r"^(?:co-|[-–—]|sr\.|advisor to |founder\b|(?:(?:M\.D\.|Ph\.D\.|J\.D\.)[, ]*)+$|"
     r"(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
     r"general|global|group|head of|interim|legal|marketing|officer|operations|president|"
@@ -757,12 +758,20 @@ _GLUED_TITLE = re.compile(
     r"Principal (?=Executive|Financial|Accounting)|General Manager\b|GM (?=U\.S\.))"
     # D190 : CWK « ,Global President », HAL et QLYS « Director, President ».
     r"|(?<=,)Global (?=President)"
-    r"|(?<=\S )Director(?=, (?:President|Executive|Chief|Chair))"
+    r"|(?:(?<=\S )|(?<=,))Director(?=, (?:President|Executive|Chief|Chair))"
+    # D194 : barre verticale (EFOR), « , former » et « ,current » (QCRH, RXRX),
+    # « Secretary » (DXPE, TRMK), début d'intitulé resté au nom (TRMK, NWN,
+    # DNOW, TBBK, VIR).
+    r"|(?<=\S )\|"
+    r"|(?<=,) ?(?=(?:former|current) )"
+    r"|(?<=[a-zà-ÿ])Secretary\b|(?<=Jr\. )Secretary\b"
+    r"|(?<=\S )(?:Treasurer and (?=Principal)|Deputy (?=General Counsel)|VP(?=,))"
+    r"|(?<=\) )MD(?=,)|(?<=MBA)(?=Executive )"
     # D187 : PACS « MurrayDirector », MKL « Heatonformer Executive ».
     r"|(?<=[a-zà-ÿ)\d])Director\b"
     r"|(?<=[a-zà-ÿ)\d])former (?=Executive|Chief|President|Senior|Vice|Chair|Interim)"
     # D185 : AR, l'intitulé entre parenthèses ; « (Chip) » est un surnom.
-    r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|Former|Interim|CEO|CFO|"
+    r"|(?<=\S )\((?=(?:Chief|Chair(?:man|woman|person)?|President|[Ff]ormer|Interim|CEO|CFO|COO|"
     r"Sr\. Vice|Senior|Executive|Vice|EVP|SVP|General Counsel)\b)"
     r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)(?:[a-z ,]|$))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
@@ -870,7 +879,7 @@ def read_people_names(extractor: Any) -> None:
                 lines.append(text)
             return "", ""  # edgartools garde alors la personne en cours
         if cut:
-            name, title = text[: cut.start()], text[cut.start():]
+            name, title = text[: cut.start()], text[cut.start():].lstrip("| ")
         else:
             name, title = split(cell)
         # La virgule d'abord : NEE « Ketchum(2), » cachait l'appel de note.

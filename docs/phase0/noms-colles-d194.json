@@ -1,0 +1,187 @@
+{
+ "vu": {
+  "tables": 1580,
+  "changed": {
+   "vu exercices-decales-brut ATRO": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Nancy L. Hedges VP -> Nancy L. Hedges"
+    ]
+   },
+   "vu intitules-reste-brut ONDS": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Patrick Huston(6) (COO -> Patrick Huston"
+    ]
+   },
+   "vu intitules-reste-brut DXPE": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Kent YeeSecretary -> Kent Yee"
+    ]
+   },
+   "vu intitules-reste-brut DNOW": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Raymond Chang VP -> Raymond Chang"
+    ]
+   },
+   "vu intitules-reste-brut TRMK": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Granville Tate, Jr. Secretary, Trustmark Corporation -> Granville Tate, Jr.",
+     "Thomas C. Owens Treasurer and -> Thomas C. Owens"
+    ]
+   },
+   "vu intitules-reste-brut NWN": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Megan H. Berge Deputy -> Megan H. Berge"
+    ]
+   },
+   "vu intitules-reste-brut VIR": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Jason O’Byrne, MBAExecutive -> Jason O’Byrne, MBA"
+    ]
+   },
+   "vu intitules-reste-brut TBBK": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Martin Egan(3) MD -> Martin Egan"
+    ]
+   },
+   "vu intitules-reste-brut WEN": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Kirk Tanner (9) (former -> Kirk Tanner"
+    ]
+   },
+   "vu intitules-reste-brut RXRX": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Christopher Gibson, former -> Christopher Gibson",
+     "Najat Khan,current -> Najat Khan"
+    ]
+   },
+   "vu intitules-reste-brut RDW": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Jonathan E. Baliff, former -> Jonathan E. Baliff"
+    ]
+   },
+   "vu intitules-reste-brut KALU": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Advisor to the -> Blain A. Tiffany"
+    ]
+   },
+   "vu intitules-reste-brut EFOR": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Jennifer H. Painter | -> Jennifer H. Painter",
+     "Marie L. Perry | -> Marie L. Perry",
+     "Randolph C. Blazer | -> Randolph C. Blazer",
+     "Rose L. Cunningham | -> Rose L. Cunningham",
+     "Sadasivam (Shiv) Iyer | -> Sadasivam (Shiv) Iyer",
+     "Theodore S. Hanson | -> Theodore S. Hanson"
+    ]
+   },
+   "vu intitules-reste-brut CBL": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Stephen D. Lebovitz,Director -> Stephen D. Lebovitz"
+    ]
+   },
+   "vu intitules-reste-brut QCRH": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Larry J. Helling, former -> Larry J. Helling"
+    ]
+   },
+   "vu intitules-reste-brut BL": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Founder & former -> Therese Tucker"
+    ]
+   },
+   "vu paies-mauvais-nom-brut SXC": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "John F. Quanci VP -> John F. Quanci"
+    ]
+   },
+   "vu salaire-decale-3-brut FELE": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Jonathan M. Grandon, VP, CAO -> Jonathan M. Grandon"
+    ]
+   },
+   "vu salaire-decale-brut TXNM": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Elisabeth A. Eden, former -> Elisabeth A. Eden"
+    ]
+   },
+   "vu salaire-decale-brut SEZL": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Karen Hartje, former -> Karen Hartje"
+    ]
+   },
+   "vu unites-restreintes-2-brut TSN": {
+    "amounts_or_rows_changed": false,
+    "duplicates_created": false,
+    "names_not_printed": [],
+    "names": [
+     "Brady Stewart, former -> Brady Stewart",
+     "Wes Morris, former -> Wes Morris"
+    ]
+   }
+  }
+ },
+ "J": {
+  "tables": 24,
+  "changed": {}
+ }
+}

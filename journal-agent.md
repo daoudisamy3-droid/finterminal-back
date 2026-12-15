@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 02:40 UTC — pilote local (Sonnet) : D193, des paies sous le mauvais nom (`#1133`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve.
+- **Fait** : `#1133`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v26`. `TTAN` relu au MCP : 9 lignes servies (D192 en ligne).
+- **Mesuré** : 1 378 grilles, 2 changent (`FELE`, `SPHR`) ; panel neuf de 103, aucune. Contrôle non tenu : `FELE` Ruzynski 2024 reste illisible (deux colonnes d'actions), ajouté à D195.
+- **À faire** : relire `SPHR` et `FELE` au MCP après déploiement ; D146 après 05:00 UTC ; D145 le 15 au soir ; puis R87, D194, D195.
+
 ## 2026-12-15 02:15 UTC — pilote local (Sonnet) : D145, la nuit de lundi lue (`#1132`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve.

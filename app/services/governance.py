@@ -680,6 +680,50 @@ def relax_proxy_headers(extractor: Any) -> None:
         ]
 
 
+# « Salary1 », « Bonus3, 4, 5 » : un appel de note collé au mot.
+_GLUED_NOTE = re.compile(r"(?<=[A-Za-z]{4})\d{1,2}(?:\s*,\s*\d{1,2})*\b")
+_TOTAL_WITHOUT = re.compile(r"total\s*(?:compensation\s*)?(?:without|excluding)", re.I)
+
+
+def read_marked_headers(extractor: Any) -> None:
+    """D195-1 : une note collée ou un « total hors retraite » ne fausse plus la colonne.
+
+    « Salary1($) » n'était pas reconnu et le salaire sortait à `null` ; « Total
+    Without Change in Pension Value » était classé en retraite parce qu'il la
+    cite, et le total y était servi comme un montant
+    (`docs/phase0/entetes-marques.md`). Un tableau des dirigeants qui n'existait
+    pas sans la règle est servi entier ou pas du tout : chez BB il sortait avec
+    la paie d'une personne sous le nom d'une autre.
+    """
+    if getattr(extractor, "_reads_marked_headers", False):
+        return
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+    for name in ("_classify_sct_column", "_classify_dir_comp_column"):
+        def classify(header: str, original: Any = getattr(extractor, name)) -> Any:
+            if getattr(reading, "off", False):
+                return original(header)
+            if _TOTAL_WITHOUT.search(header):
+                return None
+            return original(_GLUED_NOTE.sub("", header))
+
+        setattr(extractor, name, classify)
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        found = extract(tree)
+        if not found or all(map(_served_whole, found)):
+            return found
+        reading.off = True
+        try:
+            before = extract(tree)
+        finally:
+            reading.off = False
+        return found if before else before
+
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_marked_headers = True
+
+
 # L'en-tête ENTIER : « Stock Units (#) » ou « Fees taken as RSUs » ne sont pas un
 # montant d'actions.
 _RESTRICTED_UNITS = (

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 05:10 UTC",
-      "reveil_precedent": "D146 : la séance du jour sur la carte des secteurs, le soir",
-      "reveil_prochain": "D145 le 15 au soir, D195, D194-2",
+      "mis_a_jour": "2026-12-15 05:30 UTC",
+      "reveil_precedent": "D195 : salaires manquants et montants de retraite inventés",
+      "reveil_prochain": "D145 le 15 au soir, D195-2, D194-2",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -778,12 +778,14 @@
     { "ref": "D193", "type": "dette", "titre": "Gouvernance : des paies restent servies sous le nom d'un autre dirigeant", "etat": "LIVRÉ", "pr": "#1133", "note": "Deux sociétés corrigées, aucune détenue ni suivie." },
     { "ref": "D194", "type": "dette", "titre": "Gouvernance : des bouts de poste restaient collés aux noms", "etat": "LIVRÉ", "pr": "#1135", "note": "Les noms sont propres. Aucune société détenue ni suivie." },
     { "ref": "D194-2", "type": "dette", "titre": "Gouvernance : des paies restent non lues", "etat": "PRÊT", "pr": "—", "note": "PARR, WSBC ; aucune détenue ni suivie." },
-    { "ref": "D195", "type": "dette", "titre": "Gouvernance : des tableaux de paie restent vides faute de total retrouvé", "etat": "PRÊT", "pr": "—", "note": "GM, GS, MRK, CAT, WFC, CSCO ; aucune détenue" },
+    { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
+    { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "GS, MRK, CSCO et d'autres ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 05:30 UTC", "etape": "Gouvernance : salaires manquants et retraites inventées (D195)", "resultat": "Corrigé : 344 lignes de paie de plus sont justes, 35 montants de retraite faux disparaissent. Aucune de tes sociétés dans les relevés.", "suite": "D145 mardi soir, D195-2, D194-2, puis R87." },
     { "date": "2026-12-15 05:10", "etape": "D146 — secteurs, la séance du soir", "resultat": "Règle tenue sur lundi 14/12 (132 lectures, 0 fausse) ; correction dans #1136.", "suite": "D145 le 15 au soir, D195, D194-2" },
     { "date": "2026-12-15 04:05 UTC", "etape": "Gouvernance : des bouts de poste collés aux noms (D194)", "resultat": "Corrigé : les noms des dirigeants sont propres, aucun montant n'a bougé.", "suite": "D146 après 05:00 UTC, D145 mardi soir." },
     { "date": "2026-12-15 04:00 UTC", "etape": "Gouvernance : des salaires à des milliards de milliards (D196)", "resultat": "Corrigé : plus de montant fabriqué, et une centaine de lignes de paie retrouvées. Aucune de tes sociétés n'était touchée dans les relevés.", "suite": "D146 après 05:00 UTC, D145 mardi soir, puis D194." },

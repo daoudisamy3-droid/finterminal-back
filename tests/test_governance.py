@@ -1538,6 +1538,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _extract_table_grid=None, extract_director_compensation=None,  # D191
         _classify_sct_column=None,  # D192
         _parse_comp_dollar=None,  # D196
+        _classify_dir_comp_column=None,  # D195-1
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -2118,8 +2119,82 @@ def test_a_stacked_table_is_served_whole_or_not_at_all(rows, line):
         governance._COMPENSATION_COLUMNS)
 
 
+@pytest.mark.parametrize("header, expected", [
+    ("Salary1($)", "salary"),  # QMCO
+    ("Bonus1($)", "bonus"),  # WFC
+    ("Bonus3, 4, 5 ($)", "bonus"),  # BB
+    ("SALARY1", "salary"),  # CCC
+    ("Total1 ($)", "total"),
+    ("Total Without Change inPensionValue(6)", None),  # CAT : servi en retraite
+    ("TotalWithoutChange inPension($)", None),  # DOW
+    ("Total ExcludingChange in Pension Value($)(8)", None),  # AWR
+    ("Change in Pension Value", "pension_change"),
+    ("Total ($)", "total"),
+    ("401(k) Total", "total"),
+])
+def test_a_footnote_or_a_total_without_pension_does_not_move_a_column(
+    monkeypatch, header, expected
+):
+    """D195-1 (`docs/phase0/entetes-marques.md`)."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_classify_sct_column", "_classify_dir_comp_column",
+                 "extract_summary_compensation", "_reads_marked_headers"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_marked_headers(html_extractor)
+    governance.read_marked_headers(html_extractor)  # rejouer ne change rien
+    assert html_extractor._classify_sct_column(header) == expected
+
+
+@pytest.mark.parametrize("gel, symbol, total", [
+    ("tableau-lointain-brut", "CAT", 22191496),
+    ("tableau-lointain-brut", "WFC", 94522642),
+])
+def test_marked_headers_let_the_row_tie_to_its_total(gel, symbol, total):
+    from scripts.measure_entetes_marques import read
+
+    frozen = json.loads(Path(f"docs/phase0/{gel}.json").read_text(encoding="utf-8"))
+    grid = frozen["symbols"][symbol]["grids"]["executives"]
+    row = next(r for r in read("executives", grid, True) if r["total"] == total)
+    parts = [row[c] or 0 for c in governance._COMPENSATION_COLUMNS if c != "total"]
+    assert sum(parts) == total
+
+
+@pytest.mark.parametrize("salary, existed, served", [
+    (100, False, True),  # neuf et juste : servi
+    (90, False, False),  # neuf et faux d'une ligne : rien (BB)
+    (90, True, True),  # existait sans la règle : on le garde
+])
+def test_a_table_the_rule_creates_is_served_whole_or_not_at_all(salary, existed, served):
+    """D195-1 : BB rendait la paie d'une personne sous le nom d'une autre."""
+    row = SimpleNamespace(name="Ann Smith", salary=salary, total=100, **{
+        c: None for c in governance._COMPENSATION_COLUMNS if c not in ("salary", "total")})
+
+    def extract(tree):
+        read = extractor._classify_sct_column("Salary1") == "salary"
+        return [row] if read or existed else []
+
+    extractor = SimpleNamespace(
+        _classify_sct_column=lambda h: "salary" if h == "Salary" else None,
+        _classify_dir_comp_column=lambda h: None,
+        extract_summary_compensation=extract,
+    )
+    governance.read_marked_headers(extractor)
+    assert extractor.extract_summary_compensation(True) == ([row] if served else [])
+
+
+def test_fetch_governance_sync_reads_marked_headers(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_marked_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 @pytest.mark.parametrize("symbol, printed", [
-    ("KALU", "Blain A. Tiffany"), ("BL", "Therese Tucker"), ("QCRH", "Larry J. Helling"),
+    ("KALU", "Blain A. Tiffany"),("BL", "Therese Tucker"), ("QCRH", "Larry J. Helling"),
     ("RDW", "Jonathan E. Baliff"), ("RXRX", "Najat Khan"), ("WEN", "Kirk Tanner"),
     ("ONDS", "Patrick Huston"), ("DXPE", "Kent Yee"), ("TRMK", "Thomas C. Owens"),
     ("TRMK", "Granville Tate, Jr."), ("NWN", "Megan H. Berge"), ("DNOW", "Raymond Chang"),

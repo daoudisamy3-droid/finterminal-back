@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 04:05 UTC — pilote local (Sonnet) : D196, des salaires à 18 chiffres (`#1134`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.
+- **Trouvé** en lisant les grilles de D194 : `DNOW` sert en production un salaire de 999 173 977 952 947 100 $ ; 22 tableaux gelés sur 2 642 servaient des valeurs fabriquées. Pris avant D194, comme nouvelle ligne D196.
+- **Fait** : `#1134`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v27`. 101 lignes retrouvées, panel neuf de 192 sans différence.
+- **À faire** : relire `DNOW` et `AMGN` au MCP après déploiement (et `SPHR`, `FELE` de D193). D146 après 05:00 UTC (référence puis bloc `r2`), D145 le 15 au soir, puis D194, D195, R87.
+
 ## 2026-12-15 02:40 UTC — pilote local (Sonnet) : D193, des paies sous le mauvais nom (`#1133`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve.

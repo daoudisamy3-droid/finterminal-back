@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 04:26 UTC — pilote local (Sonnet) : D194-1, des bouts de poste collés aux noms (`#1135`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.
+- **Fait** : `#1135`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v28`. D194 découpée : D194-2 (paies `PARR`, `WSBC`) en `PRÊT`.
+- **Mesuré** : 1 580 tableaux gelés, 21 changent, noms seuls ; panel neuf de 24, aucun. `DNOW` relu au MCP : D196 est en ligne.
+- **D146** : lecture de 03:29 UTC prise (407 lectures, `mesures/d146-soir.json`), la séance du 14 a ses deux créneaux du soir. Reste la référence après 05:00 UTC puis le bloc `r2`.
+- **À faire** : relire `ticker_governance("DNOW")` après déploiement (« Raymond Chang ») ; D146 (verdict), D145 le 15 au soir, D194-2, D195, R87.
+
 ## 2026-12-15 04:05 UTC — pilote local (Sonnet) : D196, des salaires à 18 chiffres (`#1134`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.

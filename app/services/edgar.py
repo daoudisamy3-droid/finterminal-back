@@ -1217,7 +1217,10 @@ class EDGARService:
     #
     # v25 (D192) : un en-tête « FiscalYear » est l'année. Un payload v24 de TTAN
     # ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v25"
+    #
+    # v26 (D193) : la paie d'un dirigeant n'est plus servie sous le nom d'un
+    # autre (FELE), ni une période de transition comme un exercice (SPHR).
+    _GOVERNANCE_CACHE_VERSION = "v26"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

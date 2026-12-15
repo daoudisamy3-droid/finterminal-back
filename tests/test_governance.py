@@ -1130,6 +1130,26 @@ def test_a_name_on_its_own_line_is_read_when_no_column_holds_names(monkeypatch):
     assert rows[-1].name == "Eric M. Sherbet"
 
 
+def test_a_named_director_is_never_merged_into_the_one_above(monkeypatch):
+    """D193 : chez FELE « Gregg C. Sengstack, … Chairperson » passait pour la fin
+    de l'intitulé de Ruzynski, qui recevait sa paie 2024."""
+    rows = _read_exercises(monkeypatch, "FELE", "salaire-decale-3-brut.json")
+    paid = {(r.name, r.year): r.total for r in rows}
+    assert paid["Gregg C. Sengstack", 2024] == 7926384
+    # Ses propres années antérieures restent illisibles (deux colonnes d'actions,
+    # D195) : absentes, jamais remplacées par celles d'un autre.
+    assert paid.get(("Joseph A. Ruzynski", 2024)) is None
+
+
+def test_a_transition_period_is_not_served_as_a_fiscal_year(monkeypatch):
+    """D193 : SPHR servait « TP 2024 » comme l'exercice 2024."""
+    rows = _read_exercises(monkeypatch, "SPHR", "salaire-decale-3-brut.json")
+    paid = {(r.name, r.year): r.total for r in rows}
+    assert paid["James L. Dolan", 2024] == 27441193
+    assert paid["James L. Dolan", 2023] == 16310205
+    assert 17997716 not in paid.values()
+
+
 def test_a_bare_number_before_the_amount_stays_ambiguous():
     """D183 : seul un petit entier écrit APRÈS le montant est un appel de note."""
     columns = {"name": 0, "salary": 2, "total": 7}

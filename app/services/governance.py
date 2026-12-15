@@ -772,6 +772,9 @@ _NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|(?:\s*,)?\s*\d{1,2}/?|\*)+$")
 _FUNCTION_WORD = re.compile(
     r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )
+# D193 : FELE « Gregg C. Sengstack, … Chairperson » porte un mot de fonction
+# sans être la fin de l'intitulé au-dessus : une initiale dit une personne.
+_INITIALLED_NAME = re.compile(r"[A-Z][a-zà-ÿ]+ [A-Z]\. [A-ZÀ-Þ]")
 
 
 def _flat_cell(cell: str) -> str:
@@ -812,7 +815,8 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     latest, joined, moved = entries[0].year, [], {}
     for entry in entries:
         above = joined[-1] if joined else None
-        if above and entry.name != above.name and entry.year < above.year:
+        if (above and entry.name != above.name and entry.year < above.year
+                and not _INITIALLED_NAME.match(entry.name)):
             cell = next((
                 text for row in rows if any(str(entry.year) in c for c in row)
                 for text in map(_flat_cell, row) if text.startswith(entry.name)
@@ -905,6 +909,8 @@ _BARE_YEAR = re.compile(r"20\d\d")
 # Un appel de note écrit sans parenthèses, dans sa propre case (JPM « 6 »).
 _BARE_NOTE = re.compile(r"\d{1,2}")
 _GROUPED_AMOUNT = re.compile(r"\d{1,3}(?:,\d{3})+")
+# D193 : SPHR « TP 2024 », une période de transition, n'est pas un exercice.
+_TRANSITION_PERIOD = re.compile(r"\s*TP\s*20\d\d")
 # D189 : MKL « $859,896c », un appel de note en lettre collé au montant.
 _LETTER_NOTE = re.compile(r"(?<=,\d{3})[a-z]$")
 
@@ -1071,7 +1077,7 @@ def read_shifted_years(extractor: Any) -> None:
         if "year" not in columns:
             return headers, rows
         parse, width = extractor._parse_comp_dollar, len(headers)
-        return headers, [
+        placed = (
             _without_amount_years(
                 reading.indent
                 and _indented_row(row, width, columns, extractor._get_dollar_from_row)
@@ -1079,6 +1085,9 @@ def read_shifted_years(extractor: Any) -> None:
                 columns,
             )
             for row in _name_lines(rows, columns)
+        )
+        return headers, [
+            ["" if _TRANSITION_PERIOD.match(c) else c for c in row] for row in placed
         ]
 
     def extract_summary_compensation(tree: Any) -> Any:

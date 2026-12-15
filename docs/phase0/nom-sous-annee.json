@@ -1,0 +1,102 @@
+{
+ "vu": {
+  "executive_tables": 1785,
+  "rows_before": 18996,
+  "rows_after": 18999,
+  "C1_lost_or_changed": [],
+  "C2_older_added": [],
+  "C3_duplicates": [],
+  "changed": [
+   {
+    "symbol": "TIPT",
+    "before": 14,
+    "after": 15,
+    "moved": [
+     [
+      2025,
+      8215284,
+      null,
+      "Michael G. Barnes"
+     ],
+     [
+      2025,
+      10278460,
+      "Michael G. Barnes",
+      "Jonathan Ilany"
+     ],
+     [
+      2025,
+      2361583,
+      "Jonathan Ilany",
+      "Randy Maultsby"
+     ],
+     [
+      2025,
+      1761583,
+      "Randy Maultsby",
+      "Scott McKinney"
+     ]
+    ]
+   },
+   {
+    "symbol": "PARR",
+    "before": 13,
+    "after": 14,
+    "moved": [
+     [
+      2025,
+      4414054,
+      null,
+      "William Monteleone"
+     ],
+     [
+      2023,
+      1643992,
+      "Refining and Logistics",
+      "Richard Creamer"
+     ]
+    ]
+   },
+   {
+    "symbol": "GS",
+    "before": 13,
+    "after": 14,
+    "moved": [
+     [
+      2025,
+      118891684,
+      null,
+      "David Solomon"
+     ],
+     [
+      2025,
+      118135674,
+      "David Solomon",
+      "John Waldron"
+     ],
+     [
+      2025,
+      26564925,
+      "John Waldron",
+      "Denis Coleman"
+     ],
+     [
+      2025,
+      22288701,
+      "Denis Coleman",
+      "Kathryn Ruemmler"
+     ]
+    ]
+   }
+  ]
+ },
+ "neuf": {
+  "executive_tables": 70,
+  "rows_before": 522,
+  "rows_after": 522,
+  "C1_lost_or_changed": [],
+  "C2_older_added": [],
+  "C3_duplicates": [],
+  "changed": []
+ }
+}

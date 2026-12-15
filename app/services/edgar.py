@@ -1232,7 +1232,10 @@ class EDGARService:
     #
     # v30 (D195-2) : « SARs Awards » et « Stock-based Awards » sont lus, « Total
     # as Adjusted » n'est plus le total. Un payload v29 de CSCO n'a aucune ligne.
-    _GOVERNANCE_CACHE_VERSION = "v30"
+    #
+    # v31 (D194-2) : le nom écrit sous le dernier exercice tient sa ligne. Un
+    # payload v30 de TIPT donne à chaque dirigeant la paie 2025 du suivant.
+    _GOVERNANCE_CACHE_VERSION = "v31"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2221,6 +2224,7 @@ def _fetch_governance_sync(
     governance.read_rowspan_headers(html_extractor)  # D186, avant D178
     governance.read_stacked_cells(html_extractor)  # D196, avant D178
     governance.read_shifted_years(html_extractor)  # D178
+    governance.read_names_below(html_extractor)  # D194-2, après D178
     governance.read_restricted_units(html_extractor)  # D179
     governance.read_option_headers(html_extractor)  # D184
     governance.read_named_headers(html_extractor)  # D195-2

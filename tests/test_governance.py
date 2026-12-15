@@ -2265,3 +2265,68 @@ def test_fetch_governance_sync_reads_named_headers(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+def _raised(*rows):
+    columns = {"name": 0, "year": 1, "total": 2}
+    return [row[0] for row in governance._raised_names([list(r) for r in rows], columns)]
+
+
+def test_a_name_under_its_latest_year_is_raised():
+    """D194-2 : TIPT, PARR et GS centrent le nom dans son bloc."""
+    assert _raised(
+        ("", "", ""), ("", "2025", "8"), ("Ann Smith(4)", "2024", "7"), ("Chairman", "2023", "6"),
+        ("", "", ""), ("", "2025(1)", "5"), ("Bob Lee", "2024", "4"), ("Cy Roe", "2025", "3"),
+    ) == ["", "Ann Smith(4)", "", "Chairman", "", "Bob Lee", "", "Cy Roe"]
+
+
+@pytest.mark.parametrize("rows", [
+    # MRVL, NBIX : du plus ancien au plus récent, 2025 est la paie d'Ann.
+    [("Ann Smith", "2024", "7"), ("", "2025", "8"), ("Bob Lee", "2024", "4"), ("", "2025", "5")],
+    # HD, AES : le nom est sur une ligne à part, au-dessus.
+    [("Ann Smith", "", ""), ("", "2025", "8"), ("Bob Lee", "2024", "7")],
+    # Un intitulé sous la ligne sans nom n'est pas une personne.
+    [("", "2025", "8"), ("President and Chief", "2024", "7")],
+    # La ligne du dessous est déjà le dernier exercice de quelqu'un d'autre.
+    [("", "2025", "8"), ("Bob Lee", "2025", "7")],
+])
+def test_a_name_is_not_raised_from_another_layout(rows):
+    assert _raised(*rows) == [row[0] for row in rows]
+
+
+@pytest.mark.parametrize("symbol, total, person, served_before", [
+    ("TIPT", 8215284, "Michael G. Barnes", None),
+    ("TIPT", 10278460, "Jonathan Ilany", "Michael G. Barnes"),
+    ("TIPT", 1761583, "Scott McKinney", "Randy Maultsby"),
+    ("PARR", 4414054, "William Monteleone", None),
+    ("PARR", 1643992, "Richard Creamer", "Refining and Logistics"),
+    ("GS", 118891684, "David Solomon", None),
+    ("GS", 118135674, "John Waldron", "David Solomon"),
+])
+def test_a_pay_is_served_under_the_name_of_its_block(symbol, total, person, served_before):
+    """D194-2, sur les tableaux gelés (`docs/phase0/nom-sous-annee.md`)."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_nom_sous_annee import read
+
+    # Une lecture déjà posée par un test voisin (flags `_reads_*`) sauterait des étapes.
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == "executives")
+
+    def holder(rule):
+        rows = read("executives", grid, rule)
+        return next((r["name"] for r in rows if r["total"] == total), None)
+
+    assert (holder(False), holder(True)) == (served_before, person)
+
+
+def test_fetch_governance_sync_reads_names_below(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_names_below", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

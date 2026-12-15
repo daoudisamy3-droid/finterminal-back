@@ -1,0 +1,775 @@
+{
+ "vu": {
+  "executive_tables": 1855,
+  "rows": 19521,
+  "C1_money_or_rows": [],
+  "C2_not_printed": [],
+  "C2_function_word": [],
+  "C3_duplicates": [],
+  "changed": [
+   {
+    "symbol": "ABX",
+    "rows": [
+     [
+      2025,
+      6884578,
+      "Chief ExecutiveOfficer",
+      "",
+      "Jay Jackson",
+      "Chief ExecutiveOfficer"
+     ],
+     [
+      2024,
+      1538157,
+      "Chief ExecutiveOfficer",
+      "",
+      "Jay Jackson",
+      "Chief ExecutiveOfficer"
+     ],
+     [
+      2025,
+      3774121,
+      "Chief FinancialOfficer",
+      "",
+      "William McCauley",
+      "Chief FinancialOfficer"
+     ],
+     [
+      2024,
+      2436307,
+      "Chief FinancialOfficer",
+      "",
+      "William McCauley",
+      "Chief FinancialOfficer"
+     ],
+     [
+      2025,
+      2461928,
+      "President",
+      "",
+      "Sean McNealy",
+      "President"
+     ],
+     [
+      2024,
+      1536192,
+      "President",
+      "",
+      "Sean McNealy",
+      "President"
+     ]
+    ]
+   },
+   {
+    "symbol": "KRNY",
+    "rows": [
+     [
+      2026,
+      898936,
+      "Keith Suchodolski",
+      "",
+      "Keith Suchodolski",
+      "SEVP and COO"
+     ],
+     [
+      2025,
+      788571,
+      "SEVP and",
+      "COO",
+      "Keith Suchodolski",
+      "SEVP and COO"
+     ],
+     [
+      2024,
+      799884,
+      "SEVP and",
+      "COO",
+      "Keith Suchodolski",
+      "SEVP and COO"
+     ]
+    ]
+   },
+   {
+    "symbol": "ARVN",
+    "rows": [
+     [
+      2025,
+      903389,
+      "Ian Taylor, Ph.D.",
+      "Former President of",
+      "Ian Taylor, Ph.D.",
+      "Former President of Research and Development (8)"
+     ],
+     [
+      2024,
+      4219660,
+      "Research and",
+      "Development (8)",
+      "Ian Taylor, Ph.D.",
+      "Former President of Research and Development (8)"
+     ],
+     [
+      2023,
+      2732885,
+      "Research and",
+      "Development (8)",
+      "Ian Taylor, Ph.D.",
+      "Former President of Research and Development (8)"
+     ]
+    ]
+   },
+   {
+    "symbol": "ACAD",
+    "rows": [
+     [
+      2025,
+      8256518,
+      "Catherine Owen",
+      "",
+      "Catherine Owen Adams",
+      "Chief Executive Officer"
+     ],
+     [
+      2024,
+      7594107,
+      "Adams",
+      "",
+      "Catherine Owen Adams",
+      "Chief Executive Officer"
+     ],
+     [
+      2023,
+      null,
+      "Adams",
+      "",
+      "Catherine Owen Adams",
+      "Chief Executive Officer"
+     ],
+     [
+      2025,
+      3119408,
+      "Mark C.",
+      "",
+      "Mark C. Schneyer",
+      "Executive Vice President, Chief Financial Officer"
+     ],
+     [
+      2024,
+      2517513,
+      "Schneyer",
+      "",
+      "Mark C. Schneyer",
+      "Executive Vice President, Chief Financial Officer"
+     ],
+     [
+      2023,
+      2591204,
+      "Schneyer",
+      "",
+      "Mark C. Schneyer",
+      "Executive Vice President, Chief Financial Officer"
+     ],
+     [
+      2025,
+      2927897,
+      "Jennifer J.",
+      "",
+      "Jennifer J. Rhodes",
+      "Executive Vice President, Chief Legal Officer and Secretary"
+     ],
+     [
+      2024,
+      3267348,
+      "Rhodes",
+      "",
+      "Jennifer J. Rhodes",
+      "Executive Vice President, Chief Legal Officer and Secretary"
+     ],
+     [
+      2023,
+      null,
+      "Rhodes",
+      "",
+      "Jennifer J. Rhodes",
+      "Executive Vice President, Chief Legal Officer and Secretary"
+     ],
+     [
+      2025,
+      2888383,
+      "Elizabeth H.Z.",
+      "",
+      "Elizabeth H.Z. Thompson",
+      "Executive Vice President, Head of Research and Development"
+     ],
+     [
+      2024,
+      4261944,
+      "Thompson",
+      "",
+      "Elizabeth H.Z. Thompson",
+      "Executive Vice President, Head of Research and Development"
+     ],
+     [
+      2023,
+      null,
+      "Thompson",
+      "",
+      "Elizabeth H.Z. Thompson",
+      "Executive Vice President, Head of Research and Development"
+     ],
+     [
+      2025,
+      857023,
+      "Thomas Garner",
+      "",
+      "Thomas Garner",
+      "Executive Vice President, Chief Commercial Officer"
+     ],
+     [
+      2024,
+      3670951,
+      "Thomas Garner",
+      "",
+      "Thomas Garner",
+      "Executive Vice President, Chief Commercial Officer"
+     ],
+     [
+      2023,
+      null,
+      "Thomas Garner",
+      "",
+      "Thomas Garner",
+      "Executive Vice President, Chief Commercial Officer"
+     ]
+    ]
+   },
+   {
+    "symbol": "VERX",
+    "rows": [
+     [
+      2025,
+      25615909,
+      "President and",
+      "CEO",
+      "Christopher Young",
+      "President and Chief Executive Officer"
+     ],
+     [
+      2025,
+      10325361,
+      "President and",
+      "CEO",
+      "David DeStefano",
+      "President and Chief Executive Officer"
+     ],
+     [
+      2024,
+      8403506,
+      "President and",
+      "CEO",
+      "David DeStefano",
+      "President and Chief Executive Officer"
+     ],
+     [
+      2023,
+      7531591,
+      "President and",
+      "CEO",
+      "David DeStefano",
+      "President and Chief Executive Officer"
+     ],
+     [
+      2025,
+      3664765,
+      "Chief Financial Officer",
+      "",
+      "John Schwab",
+      "Chief Financial Officer"
+     ],
+     [
+      2024,
+      3296327,
+      "Chief Financial Officer",
+      "",
+      "John Schwab",
+      "Chief Financial Officer"
+     ],
+     [
+      2023,
+      2696539,
+      "Chief Financial Officer",
+      "",
+      "John Schwab",
+      "Chief Financial Officer"
+     ],
+     [
+      2025,
+      1059428,
+      "Senior Vice President",
+      "General Counsel",
+      "Bryan Rowland",
+      "Senior Vice President, General Counsel and Secretary"
+     ],
+     [
+      2024,
+      981714,
+      "Senior Vice President",
+      "General Counsel",
+      "Bryan Rowland",
+      "Senior Vice President, General Counsel and Secretary"
+     ],
+     [
+      2023,
+      904009,
+      "Senior Vice President",
+      "General Counsel",
+      "Bryan Rowland",
+      "Senior Vice President, General Counsel and Secretary"
+     ]
+    ]
+   },
+   {
+    "symbol": "CLBK",
+    "rows": [
+     [
+      2024,
+      1254850,
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Financial Officer",
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Operating Officer"
+     ],
+     [
+      2023,
+      1656253,
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Financial Officer",
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Operating Officer"
+     ],
+     [
+      2022,
+      941991,
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Financial Officer",
+      "E. Thomas Allen, Jr.",
+      "SEVP, Chief Operating Officer"
+     ],
+     [
+      2024,
+      857637,
+      "John Klimowich",
+      "SEVP, Chief Financial Officer",
+      "John Klimowich",
+      "SEVP, Chief Risk Officer"
+     ],
+     [
+      2023,
+      1411757,
+      "John Klimowich",
+      "SEVP, Chief Financial Officer",
+      "John Klimowich",
+      "SEVP, Chief Risk Officer"
+     ],
+     [
+      2022,
+      649693,
+      "John Klimowich",
+      "SEVP, Chief Financial Officer",
+      "John Klimowich",
+      "SEVP, Chief Risk Officer"
+     ],
+     [
+      2024,
+      860392,
+      "Allyson Schlesinger",
+      "",
+      "Allyson Schlesinger",
+      "SEVP, Head of Consumer Banking"
+     ],
+     [
+      2023,
+      937443,
+      "SEVP, Head of Consumer Banking",
+      "",
+      "Allyson Schlesinger",
+      "SEVP, Head of Consumer Banking"
+     ],
+     [
+      2022,
+      701521,
+      "SEVP, Head of Consumer Banking",
+      "",
+      "Allyson Schlesinger",
+      "SEVP, Head of Consumer Banking"
+     ]
+    ]
+   },
+   {
+    "symbol": "R",
+    "rows": [
+     [
+      2025,
+      10178386,
+      "Board Chair and CEO",
+      "",
+      "Robert E. Sanchez",
+      "Board Chair and CEO"
+     ],
+     [
+      2024,
+      9283808,
+      "Board Chair and CEO",
+      "",
+      "Robert E. Sanchez",
+      "Board Chair and CEO"
+     ],
+     [
+      2023,
+      9205982,
+      "Board Chair and CEO",
+      "",
+      "Robert E. Sanchez",
+      "Board Chair and CEO"
+     ],
+     [
+      2025,
+      3050250,
+      "EVP and CFO",
+      "",
+      "Cristina Gallo-Aquino",
+      "EVP and CFO"
+     ],
+     [
+      2025,
+      4879233,
+      "President and COO",
+      "",
+      "John J. Diez",
+      "President and COO"
+     ],
+     [
+      2024,
+      3716665,
+      "President and COO",
+      "",
+      "John J. Diez",
+      "President and COO"
+     ],
+     [
+      2023,
+      4056137,
+      "President and COO",
+      "",
+      "John J. Diez",
+      "President and COO"
+     ],
+     [
+      2025,
+      3925432,
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions",
+      "",
+      "J. Steven Sensing",
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions"
+     ],
+     [
+      2024,
+      3670031,
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions",
+      "",
+      "J. Steven Sensing",
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions"
+     ],
+     [
+      2023,
+      3653860,
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions",
+      "",
+      "J. Steven Sensing",
+      "President, Supply Chain Solutions and Dedicated Transportation Solutions"
+     ],
+     [
+      2025,
+      3764861,
+      "President, Fleet Management Solutions",
+      "",
+      "Thomas M. Havens",
+      "President, Fleet Management Solutions"
+     ],
+     [
+      2024,
+      3516095,
+      "President, Fleet Management Solutions",
+      "",
+      "Thomas M. Havens",
+      "President, Fleet Management Solutions"
+     ],
+     [
+      2023,
+      3255106,
+      "President, Fleet Management Solutions",
+      "",
+      "Thomas M. Havens",
+      "President, Fleet Management Solutions"
+     ]
+    ]
+   },
+   {
+    "symbol": "UHAL",
+    "rows": [
+     [
+      2026,
+      725839,
+      "Samuel J. Shoen",
+      "Vice Chairman of U-Haul Holding Company and",
+      "Samuel J. Shoen",
+      "Vice Chairman of U-Haul Holding Company and U-Box Project Manager"
+     ],
+     [
+      2025,
+      726516,
+      "U-Box Project Manager",
+      "",
+      "Samuel J. Shoen",
+      "Vice Chairman of U-Haul Holding Company and U-Box Project Manager"
+     ],
+     [
+      2024,
+      726920,
+      "U-Box Project Manager",
+      "",
+      "Samuel J. Shoen",
+      "Vice Chairman of U-Haul Holding Company and U-Box Project Manager"
+     ]
+    ]
+   },
+   {
+    "symbol": "APLE",
+    "rows": [
+     [
+      2025,
+      5075148,
+      "Chief Executive Officer",
+      "",
+      "Justin G. Knight",
+      "Chief Executive Officer"
+     ],
+     [
+      2024,
+      5788558,
+      "Chief Executive Officer",
+      "",
+      "Justin G. Knight",
+      "Chief Executive Officer"
+     ],
+     [
+      2023,
+      6973468,
+      "Chief Executive Officer",
+      "",
+      "Justin G. Knight",
+      "Chief Executive Officer"
+     ],
+     [
+      2025,
+      2513895,
+      "President, Real Estate and",
+      "",
+      "Nelson G. Knight",
+      "President, Real Estate and Investments"
+     ],
+     [
+      2024,
+      2707458,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Nelson G. Knight",
+      "President, Real Estate and Investments"
+     ],
+     [
+      2023,
+      3136493,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Nelson G. Knight",
+      "President, Real Estate and Investments"
+     ],
+     [
+      2025,
+      2487743,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Elizabeth S. Perkins",
+      "Senior Vice President and Chief Financial Officer"
+     ],
+     [
+      2024,
+      2681799,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Elizabeth S. Perkins",
+      "Senior Vice President and Chief Financial Officer"
+     ],
+     [
+      2023,
+      3106959,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Elizabeth S. Perkins",
+      "Senior Vice President and Chief Financial Officer"
+     ],
+     [
+      2025,
+      2321484,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Karen C. Gallagher",
+      "Senior Vice President and Chief Operating Officer"
+     ],
+     [
+      2024,
+      2502178,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Karen C. Gallagher",
+      "Senior Vice President and Chief Operating Officer"
+     ],
+     [
+      2023,
+      2901677,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Karen C. Gallagher",
+      "Senior Vice President and Chief Operating Officer"
+     ],
+     [
+      2025,
+      1674996,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Rachel S. Labrecque",
+      "Senior Vice President and Chief Accounting Officer"
+     ],
+     [
+      2024,
+      1781217,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Rachel S. Labrecque",
+      "Senior Vice President and Chief Accounting Officer"
+     ],
+     [
+      2023,
+      2035933,
+      "Investments",
+      "Senior Vice President and Chief Financial Officer Chief Operating Officer Chief Accounting Officer",
+      "Rachel S. Labrecque",
+      "Senior Vice President and Chief Accounting Officer"
+     ]
+    ]
+   },
+   {
+    "symbol": "TXCP",
+    "rows": [
+     [
+      2025,
+      2555016,
+      "J. Matthew Scurlock",
+      "",
+      "J. Matthew Scurlock",
+      "MD & CFO of the Company and Texas Capital Bank"
+     ],
+     [
+      2024,
+      2993479,
+      "MD &",
+      "CFO of the Company and Texas Capital Bank",
+      "J. Matthew Scurlock",
+      "MD & CFO of the Company and Texas Capital Bank"
+     ],
+     [
+      2023,
+      1428153,
+      "MD &",
+      "CFO of the Company and Texas Capital Bank",
+      "J. Matthew Scurlock",
+      "MD & CFO of the Company and Texas Capital Bank"
+     ],
+     [
+      2025,
+      1731447,
+      "John W. Cummings",
+      "",
+      "John W. Cummings",
+      "MD & CAO of the Company and Texas Capital Bank"
+     ],
+     [
+      2024,
+      2014071,
+      "MD & CAO of the Company and",
+      "Texas Capital Bank",
+      "John W. Cummings",
+      "MD & CAO of the Company and Texas Capital Bank"
+     ],
+     [
+      2023,
+      1463623,
+      "MD & CAO of the Company and",
+      "Texas Capital Bank",
+      "John W. Cummings",
+      "MD & CAO of the Company and Texas Capital Bank"
+     ],
+     [
+      2025,
+      1655973,
+      "David W. Oman",
+      "",
+      "David W. Oman",
+      "MD & CRO of the Company and Texas Capital Bank"
+     ],
+     [
+      2024,
+      1679501,
+      "MD & CRO of the Company",
+      "and Texas Capital Bank",
+      "David W. Oman",
+      "MD & CRO of the Company and Texas Capital Bank"
+     ],
+     [
+      2025,
+      1628357,
+      "Anna M. Alvarado-Pearce",
+      "",
+      "Anna M. Alvarado-Pearce",
+      "MD, CLO and Secretary of the Company and Texas Capital Bank"
+     ],
+     [
+      2024,
+      2010907,
+      "MD",
+      "CLO and Secretary of the Company and Texas Capital Bank",
+      "Anna M. Alvarado-Pearce",
+      "MD, CLO and Secretary of the Company and Texas Capital Bank"
+     ],
+     [
+      2023,
+      1362875,
+      "MD",
+      "CLO and Secretary of the Company and Texas Capital Bank",
+      "Anna M. Alvarado-Pearce",
+      "MD, CLO and Secretary of the Company and Texas Capital Bank"
+     ]
+    ]
+   }
+  ]
+ },
+ "neuf": {
+  "executive_tables": 112,
+  "rows": 806,
+  "C1_money_or_rows": [],
+  "C2_not_printed": [],
+  "C2_function_word": [],
+  "C3_duplicates": [],
+  "changed": []
+ }
+}

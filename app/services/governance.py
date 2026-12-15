@@ -812,7 +812,9 @@ _TITLE_LINE = re.compile(
     r"(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
     r"general|global|group|head of|interim|legal|marketing|officer|operations|president|"
-    r"sales|secretary|senior|svp|technology|treasurer|vice|vp|worldwide)(?![a-z]))",
+    # D197 : CLBK « SEVP, Chief Operating Officer », TXCP « MD & CFO of the ».
+    r"sales|secretary|senior|sevp|svp|technology|treasurer|vice|vp|worldwide|"
+    r"md(?= &|,| and\b))(?![a-z]))",
     re.I,
 )
 # D187 : CVLT « CCO ». En capitales : « Cao » est aussi un nom.
@@ -861,6 +863,8 @@ _FUNCTION_WORD = re.compile(
 # D193 : FELE « Gregg C. Sengstack, … Chairperson » porte un mot de fonction
 # sans être la fin de l'intitulé au-dessus : une initiale dit une personne.
 _INITIALLED_NAME = re.compile(r"[A-Z][a-zà-ÿ]+ [A-Z]\. [A-ZÀ-Þ]")
+# D187, D197 : un intitulé ainsi coupé continue sur la ligne suivante.
+_TITLE_GOES_ON = re.compile(r"(?:,|\b(?:and|of)|&)$")
 
 
 def _flat_cell(cell: str) -> str:
@@ -894,7 +898,8 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     par le dernier exercice.
 
     D187 : il ne l'est pas non plus quand l'intitulé au-dessus finit par une
-    virgule (BRKR « President, » puis « Bruker BioSpin Group »).
+    virgule (BRKR « President, » puis « Bruker BioSpin Group »), ni par « of »
+    (D197, ARVN « Former President of » puis « Research and »).
     """
     if not entries or entries[0].year != max(e.year for e in entries):
         return entries
@@ -910,7 +915,8 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
             if moved.get(entry.name) != above.name and (
                 entry.year == above.year - 1 and entry.year < latest
                 and (above.year < latest and cell or _FUNCTION_WORD.search(cell)
-                     or cell and [above.title, *titles.get(above.name, [])][-1].endswith(","))
+                     or cell and _TITLE_GOES_ON.search(
+                         [above.title, *titles.get(above.name, [])][-1]))
             ):
                 moved[entry.name] = above.name
                 lines = titles.setdefault(above.name, [])
@@ -1354,6 +1360,95 @@ def read_names_below(extractor: Any) -> None:
     extractor._split_header_data = split_header_data
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_names_below = True
+
+
+_POSITION_HEADER = re.compile(r"\b(?:\w*position|title|occupation)s?\b", re.I)
+_NAME_HEADER = re.compile(r"^names?\b", re.I)
+
+
+def _position_column(headers: list[str], year: int) -> tuple[int, int] | None:
+    """La colonne des noms et celle des postes, quand le tableau les sépare."""
+    cells = [_flat_cell(c) for c in headers[:year]]
+    names = [i for i, c in enumerate(cells) if _NAME_HEADER.search(c)
+             and not _POSITION_HEADER.search(c)]
+    positions = [i for i, c in enumerate(cells) if _POSITION_HEADER.search(c)
+                 and not _NAME_HEADER.search(c)]
+    if len(names) == len(positions) == 1 and names[0] < positions[0]:
+        return names[0], positions[0]
+    return None
+
+
+def _person_blocks(rows: list, name: int, position: int, year: int) -> tuple[list, dict]:
+    """Le nom entier sur la première ligne du bloc, et le poste de chacun."""
+    def text(row: list[str], column: int) -> str:
+        cell = _flat_cell(row[column]) if column < len(row) else ""
+        return _NOTE_AFTER_NAME.sub("", cell) if re.match(r"[^\W\d_]", cell) else ""
+
+    def dated(row: list[str]) -> int:
+        cells = (_CELL_NOTES.sub("", c.strip()).strip() for c in row[year:year + 2])
+        return next((int(c) for c in cells if _BARE_YEAR.fullmatch(c)), 0)
+
+    placed, lines, head = [], {}, None
+    for row in map(list, rows):
+        person, role = text(row, name), text(row, position)
+        if person:
+            # ACAD « Mark C. » puis « Schneyer(5) » : un mot seul finit le nom.
+            if (head is not None and " " not in person and " " in placed[head][name]
+                    and 0 < dated(row) < dated(placed[head])):
+                placed[head][name] += f" {person}"
+                row[name] = ""
+            else:
+                head, row[name] = len(placed), person
+        if role:
+            row[position] = ""
+            if head is not None:
+                lines.setdefault(head, []).append(role)
+        placed.append(row)
+    return placed, {placed[i][name]: " ".join(roles) for i, roles in lines.items()}
+
+
+def read_position_column(extractor: Any) -> None:
+    """D197 : le poste écrit dans sa colonne n'est plus servi comme une personne.
+
+    edgartools range « Name » et « Principal Position » dans le même champ, et la
+    dernière colonne l'emporte : chez APLE, « Investments » portait la paie de
+    quatre dirigeants (`docs/phase0/poste-a-part.md`). Posé APRÈS D178, qui remet
+    l'année sous son en-tête.
+    """
+    if getattr(extractor, "_reads_position_column", False):
+        return
+    split_header = extractor._split_header_data
+    split_name = extractor._split_name_title
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        if not getattr(reading, "summary", False):  # ce lecteur sert d'autres tableaux
+            return headers, rows
+        columns = extractor._build_column_map(
+            headers, rows, extractor._classify_sct_column, min_columns=4)
+        found = "year" in columns and _position_column(headers, columns["year"])
+        if not found:
+            return headers, rows
+        rows, reading.positions = _person_blocks(rows, *found, columns["year"])
+        return ["" if i == found[1] else c for i, c in enumerate(headers)], rows
+
+    def split_name_title(cell: str) -> tuple[str, str]:
+        name, title = split_name(cell)
+        return name, getattr(reading, "positions", {}).get(cell, title)
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.summary, reading.positions = True, {}
+        try:
+            return extract(tree)
+        finally:
+            reading.summary, reading.positions = False, {}
+
+    extractor._split_header_data = split_header_data
+    extractor._split_name_title = split_name_title
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_position_column = True
 
 
 def read_own_cells(extractor: Any) -> None:

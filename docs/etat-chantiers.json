@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 07:15 UTC",
-      "reveil_precedent": "D194-2 : des paies données au mauvais dirigeant",
-      "reveil_prochain": "D145 le 15 au soir, D197, D195-3, puis R87",
+      "mis_a_jour": "2026-12-15 07:40 UTC",
+      "reveil_precedent": "D197-1 : des postes servis comme des personnes",
+      "reveil_prochain": "D145 le 15 au soir, D198, D197-2, D195-3, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 518 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -778,7 +778,9 @@
     { "ref": "D193", "type": "dette", "titre": "Gouvernance : des paies restent servies sous le nom d'un autre dirigeant", "etat": "LIVRÉ", "pr": "#1133", "note": "Deux sociétés corrigées, aucune détenue ni suivie." },
     { "ref": "D194", "type": "dette", "titre": "Gouvernance : des bouts de poste restaient collés aux noms", "etat": "LIVRÉ", "pr": "#1135", "note": "Les noms sont propres. Aucune société détenue ni suivie." },
     { "ref": "D194-2", "type": "dette", "titre": "Gouvernance : des paies données au mauvais dirigeant", "etat": "LIVRÉ", "pr": "#1139", "note": "Chez Tiptree, chacun portait la paie 2025 du suivant ; corrigé. Aucune société détenue ni suivie." },
-    { "ref": "D197", "type": "dette", "titre": "Gouvernance : des postes servis comme des personnes, des noms mal coupés", "etat": "PRÊT", "pr": "—", "note": "Ryder, Apple Hospitality, Columbia Financial et d'autres ; aucune détenue ni suivie." },
+    { "ref": "D197", "type": "dette", "titre": "Gouvernance : des postes servis comme des personnes", "etat": "LIVRÉ", "pr": "#PR", "note": "Dix sociétés corrigées (Ryder, Apple Hospitality, Columbia Financial…), aucun montant changé ; aucune détenue ni suivie." },
+    { "ref": "D198", "type": "dette", "titre": "Gouvernance : les actions reçues manquent sous l'intitulé « Share Awards »", "etat": "PRÊT", "pr": "—", "note": "Vu sur Apple Hospitality ; seize autres sociétés à confirmer." },
+    { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "PRÊT", "pr": "—", "note": "Cal-Maine d'abord : deux paies sous un faux nom. Aucune société détenue ni suivie." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
     { "ref": "D195-3", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "GS, MRK, GEN et d'autres ; aucune détenue ni suivie." },
@@ -787,6 +789,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 07:40 UTC", "etape": "Gouvernance : des postes servis comme des personnes (D197-1)", "resultat": "Corrigé sur dix sociétés : chez Apple Hospitality, « Investments » portait la paie de quatre dirigeants.", "suite": "D145 mardi soir, D198, D197-2, D195-3, puis R87." },
     { "date": "2026-12-15 07:15 UTC", "etape": "Gouvernance : des paies données au mauvais dirigeant (D194-2)", "resultat": "Corrigé : chez Tiptree, chaque dirigeant portait la paie 2025 du suivant ; chez Par Pacific, celle du patron manquait.", "suite": "D145 mardi soir, D197, D195-3, puis R87." },
     { "date": "2026-12-15 06:55 UTC", "etape": "Gouvernance : trois tableaux de paie vides (D195-2)", "resultat": "Corrigé : la paie des dirigeants de Cisco, AGM et Paylocity s'affiche, chaque ligne retombe sur son total.", "suite": "D145 mardi soir, D194-2, D195-3, puis R87." },
     { "date": "2026-12-15 05:30 UTC", "etape": "Gouvernance : salaires manquants et retraites inventées (D195)", "resultat": "Corrigé : 344 lignes de paie de plus sont justes, 35 montants de retraite faux disparaissent. Aucune de tes sociétés dans les relevés.", "suite": "D145 mardi soir, D195-2, D194-2, puis R87." },

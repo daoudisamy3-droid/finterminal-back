@@ -2330,3 +2330,70 @@ def test_fetch_governance_sync_reads_names_below(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+@pytest.mark.parametrize("symbol, total, person, title", [
+    ("APLE", 2487743, "Elizabeth S. Perkins", "Senior Vice President and Chief Financial Officer"),
+    ("APLE", 2707458, "Nelson G. Knight", "President, Real Estate and Investments"),
+    ("R", 3050250, "Cristina Gallo-Aquino", "EVP and CFO"),
+    ("R", 4056137, "John J. Diez", "President and COO"),
+    ("ABX", 1536192, "Sean McNealy", "President"),
+    ("VERX", 25615909, "Christopher Young", "President and Chief Executive Officer"),
+    ("ACAD", 2517513, "Mark C. Schneyer", "Executive Vice President, Chief Financial Officer"),
+    ("CLBK", 1254850, "E. Thomas Allen, Jr.", "SEVP, Chief Operating Officer"),
+    ("CLBK", 701521, "Allyson Schlesinger", "SEVP, Head of Consumer Banking"),
+    ("KRNY", 788571, "Keith Suchodolski", "SEVP and COO"),
+    ("TXCP", 2993479, "J. Matthew Scurlock",
+     "MD & CFO of the Company and Texas Capital Bank"),
+    ("ARVN", 4219660, "Ian Taylor, Ph.D.", "Former President of Research and Development (8)"),
+])
+def test_a_position_is_not_served_as_a_person(symbol, total, person, title):
+    """D197-1, sur les tableaux gelés (`docs/phase0/poste-a-part.md`)."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_poste_a_part import read
+
+    # Une lecture déjà posée par un test voisin (flags `_reads_*`) sauterait des étapes.
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grids = [g for s, t, g in cases._seen() if s == symbol and t == "executives"]
+
+    def holder(rule):
+        return {(r["name"], r["title"]) for g in grids for r in read("executives", g, rule)
+                if r["total"] == total}
+
+    assert holder(True) == {(person, title)}
+    assert holder(False) != {(person, title)}
+
+
+@pytest.mark.parametrize("headers, found", [
+    (["Name", "", "Principal Position", "Year"], (0, 2)),
+    (["Name", "PrincipalPosition", "Year"], (0, 1)),
+    (["Name", "Title", "Year"], (0, 1)),
+    (["Name and Principal Position", "", "Year"], None),
+    # L'en-tête fusionné est recopié sur deux cases : une seule colonne de noms.
+    (["Name and Principal Position", "Name and Principal Position", "Year"], None),
+    (["Name", "Year"], None),
+])
+def test_the_position_column_is_only_found_when_apart(headers, found):
+    assert governance._position_column(headers, headers.index("Year")) == found
+
+
+def test_a_person_with_one_word_only_continues_an_unfinished_name():
+    rows = [["Ann B.", "Chief", "2025"], ["Lee (1)", "Officer", "2024"],
+            ["Cher", "President", "2025"], ["Bo Ray", "Former CFO", "2024"]]
+    placed, positions = governance._person_blocks(rows, 0, 1, 2)
+    assert [r[0] for r in placed] == ["Ann B. Lee", "", "Cher", "Bo Ray"]
+    assert positions == {"Ann B. Lee": "Chief Officer", "Cher": "President",
+                         "Bo Ray": "Former CFO"}
+
+
+def test_fetch_governance_sync_reads_the_position_column(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_position_column", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

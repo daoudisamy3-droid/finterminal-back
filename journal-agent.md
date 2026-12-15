@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 00:20 UTC — pilote local (Sonnet) : F134, les achats refusés sur la page Fonds (`front#286`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse (ils attendent Daoudi).
+- **Fait** : `front#286`, 134 étapes (build, `check:*`, smoke) en code 0, CI verte, `clean`, non fusionnée (le pilote s'en charge).
+- **Vérifié** : `#1130` est déployée, `fund_proposals` sert `refusals` (0 ligne).
+- **D145** : collecte reprise de 23:49 à 00:19 UTC (2 343 lectures, `mesures/d145-veille.json`), puis arrêtée. D146 : dernière lecture 23:30 UTC.
+- **Suite** : après fusion de `front#286`, PR back qui passe F134 à `LIVRÉ` (`front#286`) dans la file et l'état ; puis la première ligne back `PRÊT` (D192, `TTAN` détenu, en premier).
+
 ## 2026-12-14 23:16 UTC — pilote local (Opus) : R90, le fonds fictif refuse un achat non conforme (`#1130`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte. Réponses de Daoudi appliquées : `#1091` (codée, fermée), `#1095` (R87 `PRÊT`, fermée), `#1093` (oui, mais le compte demande son téléphone : reste ouvert, attend `EDINET_API_KEY`). `#1096` : attend l'accès à la page.

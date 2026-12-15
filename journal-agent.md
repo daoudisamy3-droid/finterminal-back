@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 20:30 UTC — pilote local (Opus) : D199, des colonnes de paie perdues par un en-tête sur deux lignes (`#1159`)
+
+- **Entrée** : pas de `PAUSE` ; verrou de 13:14 périmé, repris. Aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **D145** : collecte du mardi soir lancée à 20:01 UTC, première tranche jusqu'à 21:55, dans `mesures/d145-veille.json`. **Pas de verdict ce réveil.** À 20:01 l'écran servait encore les bonnes veilles d'Asie.
+- **Trouvé (D199)** : edgartools ne garde qu'une ligne d'en-tête ; la colonne disparaissait sans un mot, et pas seulement celle des actions.
+- **Fait** : `#1159`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache `v41`. 4 171 tableaux gelés, 82 changent, 626 lignes de plus sur leur total ; panel neuf de 204, 8 changent ; aucun montant servi ne change. Règle élargie une fois (exercices perdus de `GVA`), avant lecture du panel neuf.
+- **Tests** : `test_governance.py` 399 passés, 2 échecs connus (D106). Suite locale complète non terminée (39 %), la CI fait foi.
+- **Relu en production** : `GME` est juste (D206 : 1 760 467 ; D207 : plus aucun « contre »). `NKE` et `MA` non relus.
+- **Ouvert** : D208 (« Equity Awards », « Stock Grants », « RSUs » : intitulés non reconnus ; le premier peut mêler actions et options).
+- **À faire** : d'abord D145 : regarder si la collecte écrit encore (un tour toutes les 10 min), sinon la relancer, `.venv/Scripts/python mesures/d145_collecte.py <fin ISO>`, jusqu'à 2026-12-16T01:00Z ; puis `analyse`, bloc `effet` (E1 à E3) ; tenus, livrer `fix/d145-veille-indices` (à remettre sur `main`). Après déploiement, relire `ZBRA` (Connly, actions 220 257). Puis D205, D197-2, D203, D208, R87.
+
 ## 2026-12-15 13:10 UTC — pilote local (Opus) : D206, un directeur général compté deux fois (`#1156`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

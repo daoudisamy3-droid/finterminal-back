@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 09:15 UTC — pilote local (Opus) : D195-3, des tableaux de paie vides (`#1142`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : des actions publiées sur plusieurs colonnes. `ticker_governance("GS")` sert `rows: []` ; `MRK` sortait vide pour deux exercices de tirets.
+- **Fait** : `#1142`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache `v34`. 2 121 tableaux gelés, 9 changent, 89 lignes de plus sur leur total ; panel neuf de 103, aucun cas (il prouve l'absence de régression, pas le gain). Première version refusée à la relecture : 25 tableaux justes perdaient leurs exercices « — » (`TSLA`). Suite locale 9 298 passés, 2 échecs connus.
+- **Relu en production** : `APLE` (D198 et D197-1) et `TIPT` (D194-2) sont justes. `PARR`, `CSCO`, `CAT` non relus.
+- **Ouvert** : D201 (`CRUS`, un tableau de cibles lu à la place de la paie), D202 (`TIPT`, la paie d'un dirigeant servie comme salaire médian des employés) ; D200 confirmée sur `ENTX`, avec son arbitre (`peos`).
+- **À faire** : après déploiement, relire `GS` (Solomon 2025, actions 105 287 875 ; premier appel lent, 503 possible) et `MRK` (13 lignes). Puis D145 le 15 au soir, D201, D202, D199, D200, D197-2, R87. L'heure écrite dans l'état (09:40) est en avance d'environ 25 min.
+
 ## 2026-12-15 09:00 UTC — pilote local (Opus) : D198, les actions reçues par les dirigeants (`#1141`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

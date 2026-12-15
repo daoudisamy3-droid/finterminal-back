@@ -45,9 +45,11 @@ tolère un délai — et le **registre des dérogations**.
 
 ## Ce qui bloque, et ce que ça bloque
 
-**Le capital est contradictoire, d'un facteur dix** — `100 000 €` dans le lot P10 de l'artefact,
+**Le capital était contradictoire, d'un facteur dix** — `100 000 €` dans le lot P10 de l'artefact,
 `10 000 €` dans la décision `#714` appliquée par `fund_limits.py:15`. Ouvert en arbitrage
 `#1160`, parce que le capital du fonds est l'un des sept cas qui demandent le « go » de Daoudi.
+**Tranché par Daoudi le 2026-12-15 : 10 000 €.** `fund_limits.py` et `porte-limites.md` n'ont rien
+à reprendre ; l'artefact Parallèle (`lots.md`, `specs.md`) est corrigé, titre de P10 compris.
 
 **Et le livre n'a pas de trésorerie.** Trois tables seulement : `fund_proposal`,
 `fund_position`, `fund_valuation`. `grep -i "cash\|trésorerie\|liquidit"` sur `fund_book.py` et

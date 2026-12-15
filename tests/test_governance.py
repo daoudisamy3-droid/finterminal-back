@@ -608,6 +608,104 @@ def test_peo_years_keep_a_lone_zero_and_refuse_an_all_zero_group():
     assert group["peo_unavailable_reason"] == "ambiguous_peo"
 
 
+_AVG_TOTAL, _AVG_PAID = "ecd:NonPeoNeoAvgTotalCompAmt", "ecd:NonPeoNeoAvgCompActuallyPaidAmt"
+_ENTX_CEO = "entx:PrincipalExecutiveOfficerMember"
+_ENTX_AVERAGE = "entx:NonPrincipalExecutiveOfficerAndNonExecutiveOfficerMember"
+# Circulaire d'ENTX du 2026-10-14, exercice 2025, telle que balisée (D206).
+ENTX_PEO_FACTS = [
+    _peo_fact(_TOTAL, "2025-12-31", 1482000), _peo_fact(_PAID, "2025-12-31", 1351000),
+    _peo_fact(_TOTAL, "2025-12-31", 1482000, _ENTX_CEO),
+    _peo_fact(_PAID, "2025-12-31", 1351000, _ENTX_CEO),
+    _peo_fact(_TOTAL, "2025-12-31", 518000, _ENTX_AVERAGE),
+    _peo_fact(_PAID, "2025-12-31", 437000, _ENTX_AVERAGE),
+    _peo_fact(_AVG_TOTAL, "2025-12-31", 518000), _peo_fact(_AVG_PAID, "2025-12-31", 437000),
+]
+
+
+def test_peo_years_count_neither_the_repeat_nor_the_average_of_the_others():
+    """ENTX : une seule directrice générale, trois `peos` servis (D206)."""
+    assert governance.build_peo_years(ENTX_PEO_FACTS)["2025-12-31"] == {
+        "peo_total_comp": 1482000.0, "peo_actually_paid_comp": 1351000.0,
+        "peos": None, "peo_unavailable_reason": None,
+    }
+
+
+def test_peo_years_drop_the_average_tagged_without_a_member():
+    """ZBRA 2025 : Burns seul, et la moyenne des autres sans membre."""
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2025-12-31", 13890300, "zbra:WilliamBurnsMember"),
+        _peo_fact(_PAID, "2025-12-31", 6427632, "zbra:WilliamBurnsMember"),
+        _peo_fact(_TOTAL, "2025-12-31", 4123239), _peo_fact(_PAID, "2025-12-31", 1647313),
+        _peo_fact(_AVG_TOTAL, "2025-12-31", 4123239), _peo_fact(_AVG_PAID, "2025-12-31", 1647313),
+    ])["2025-12-31"]
+    assert year["peo_total_comp"] == 13890300.0 and year["peos"] is None
+
+
+@pytest.mark.parametrize("partial", [None, "ecd:PeoMember"])
+def test_peo_years_complete_a_partial_repeat(partial):
+    """GME répète le total sans membre, Manhattan Bridge le versé sous un membre."""
+    whole = "gme:RyanCohenMember" if partial is None else None
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2026-01-31", 1760467, whole),
+        _peo_fact(_PAID, "2026-01-31", 1500000, whole),
+        _peo_fact(_PAID, "2026-01-31", 1500000, partial),
+    ])["2026-01-31"]
+    assert year == {"peo_total_comp": 1760467.0, "peo_actually_paid_comp": 1500000.0,
+                    "peos": None, "peo_unavailable_reason": None}
+
+
+_MA_2024 = [_peo_fact(_TOTAL, "2024-12-31", 30099482, "ma:MiebachMember"),
+            _peo_fact(_PAID, "2024-12-31", 53750011)]
+
+
+def test_peo_years_complete_the_only_named_person():
+    """MA 2024 : le total sous Miebach, le versé sans membre."""
+    year = governance.build_peo_years(_MA_2024)["2024-12-31"]
+    assert year == {"peo_total_comp": 30099482.0, "peo_actually_paid_comp": 53750011.0,
+                    "peos": None, "peo_unavailable_reason": None}
+
+
+@pytest.mark.parametrize("extra", [
+    _peo_fact(_TOTAL, "2024-12-31", 5000000, "ma:OtherMember"),
+    _peo_fact(_AVG_PAID, "2024-12-31", 53750011),
+])
+def test_peo_years_do_not_guess_whom_an_untagged_amount_completes(extra):
+    """Deux nommés, ou un montant qui est la moyenne des autres : on ne tranche pas."""
+    year = governance.build_peo_years([*_MA_2024, extra])["2024-12-31"]
+    assert year["peo_unavailable_reason"] == "several_peos"
+
+
+def test_peo_years_keep_the_only_person_who_is_also_the_average():
+    year = governance.build_peo_years(ENTX_PEO_FACTS[4:])["2025-12-31"]
+    assert year["peo_total_comp"] == 518000.0
+
+
+def test_peo_years_keep_two_named_people_paid_the_same():
+    """Deux codirecteurs payés au même dollar sont deux personnes."""
+    year = governance.build_peo_years([
+        _peo_fact(concept, "2025-12-31", value, member)
+        for concept, value in ((_TOTAL, 900000), (_PAID, 800000))
+        for member in ("x:AMember", "x:BMember")
+    ])["2025-12-31"]
+    assert year["peo_unavailable_reason"] == "several_peos" and len(year["peos"]) == 2
+
+
+def test_peo_years_keep_a_member_matching_the_average_on_one_column_only():
+    facts = [f for f in ENTX_PEO_FACTS if f["concept"] != _AVG_PAID]
+    year = governance.build_peo_years(
+        facts + [_peo_fact(_AVG_PAID, "2025-12-31", 437001)])["2025-12-31"]
+    assert [p["executive_member"] for p in year["peos"]] == [_ENTX_AVERAGE, _ENTX_CEO]
+
+
+def test_peo_years_keep_an_untagged_person_whose_amounts_differ():
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2025-12-31", 1482000), _peo_fact(_PAID, "2025-12-31", 1351000),
+        _peo_fact(_TOTAL, "2025-12-31", 1482000, _ENTX_CEO),
+        _peo_fact(_PAID, "2025-12-31", 900000, _ENTX_CEO),
+    ])["2025-12-31"]
+    assert len(year["peos"]) == 2
+
+
 def test_peo_years_accept_a_rounded_double_and_refuse_a_contradiction():
     """AVGO 2025 : le tableau dit 2 268 M$, la note 2 267 505 200 $."""
     rounded = governance.build_peo_years([

@@ -1256,7 +1256,11 @@ class EDGARService:
     #
     # v38 (D204) : de deux colonnes « Total … », la paie est celle qui vaut la
     # somme. Un payload v37 de HGV sert un nombre d'actions, celui d'ES un ajusté.
-    _GOVERNANCE_CACHE_VERSION = "v38"
+    #
+    # v39 (D206) : une répétition, ou la moyenne des autres dirigeants, n'est
+    # plus un second directeur général. Un payload v38 d'ENTX ou de ZBRA en
+    # compte deux ou trois, et laisse l'année sans montant.
+    _GOVERNANCE_CACHE_VERSION = "v39"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

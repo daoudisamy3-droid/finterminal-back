@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 12:20 UTC",
-      "reveil_precedent": "D204 : des paies de dirigeants remplacées par un autre total",
-      "reveil_prochain": "D145 le 15 au soir, D206, D199, D205, D197-2, D203, puis R87",
+      "mis_a_jour": "2026-12-15 12:55 UTC",
+      "reveil_precedent": "D206 : un directeur général compté deux fois",
+      "reveil_prochain": "D145 le 15 au soir, D207, D199, D205, D197-2, D203, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -784,7 +784,8 @@
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "PRÊT", "pr": "—", "note": "Trois exercices par case, en milliers." },
-    { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "PRÊT", "pr": "—", "note": "Vu sur Entera Bio." },
+    { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
+    { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "PRÊT", "pr": "—", "note": "Vu sur GameStop : le conseil recommande de voter pour." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "PRÊT", "pr": "—", "note": "Cal-Maine d'abord : deux paies sous un faux nom. Aucune société détenue ni suivie." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
@@ -797,6 +798,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 12:55 UTC", "etape": "Gouvernance : un directeur général compté deux fois (D206)", "resultat": "Corrigé sur quinze sociétés : chez Nike, la paie 2026 (36 340 876 $) s'affiche au lieu d'un blanc.", "suite": "D145 mardi soir, D207, D199, D205, D197-2, D203, puis R87." },
     { "date": "2026-12-15 12:20 UTC", "etape": "Gouvernance : un autre total lu à la place de la paie (D204)", "resultat": "Corrigé sur sept sociétés : chez Dominion Energy, 9 089 038 $ devient 16 037 850 $.", "suite": "D145 mardi soir, D206, D199, D205, D197-2, D203, puis R87." },
     { "date": "2026-12-15 11:45 UTC", "etape": "Gouvernance : des paies mille fois trop petites (D200)", "resultat": "Corrigé sur sept sociétés qui publient en milliers de dollars : chez Essential Properties, 9 634 $ devient 9 634 000 $.", "suite": "D145 mardi soir, D204, D206, D199, D205, D197-2, D203, puis R87." },
     { "date": "2026-12-15 10:50 UTC", "etape": "Gouvernance : la paie des dirigeants manquait (D201)", "resultat": "Corrigé sur seize sociétés : Cirrus Logic, HubSpot et NRG affichaient un tableau vide.", "suite": "D145 mardi soir, D199, D200, D197-2, D203, puis R87." },

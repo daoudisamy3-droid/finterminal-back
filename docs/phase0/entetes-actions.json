@@ -1,0 +1,57 @@
+{
+ "vu": {
+  "tables": 3081,
+  "rows": 28752,
+  "changed_tables": 3,
+  "tying_before": 26705,
+  "tying_after": 26747,
+  "pension_is_total_before": 0,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C3_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "AGM",
+    "executives",
+    0,
+    16,
+    0,
+    16
+   ],
+   [
+    "CSCO",
+    "executives",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "PCTY",
+    "executives",
+    0,
+    14,
+    0,
+    14
+   ]
+  ]
+ },
+ "neuf": {
+  "tables": 164,
+  "rows": 1149,
+  "changed_tables": 0,
+  "tying_before": 1076,
+  "tying_after": 1076,
+  "pension_is_total_before": 0,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C3_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": []
+ }
+}

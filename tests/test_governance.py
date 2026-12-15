@@ -2211,3 +2211,57 @@ def test_a_function_is_no_longer_served_as_part_of_a_name(symbol, printed):
     assert printed in names
     assert not {n for n in names if n != printed and n.startswith(printed)}
     assert not {n for n in names if n.startswith(("Advisor to", "Founder"))}
+
+
+@pytest.mark.parametrize("header, expected", [
+    ("SARsAwards2", "option_awards"),
+    ("SARs Awards ($)", "option_awards"),
+    ("Stock-basedAwards(2)", "stock_awards"),
+    ("Total asAdjusted forAlternativeStock AwardValues($)(5)", None),
+    ("Total($)", "total"),
+    ("SARs Granted (#)", None),
+    ("Stockand RSUAwards1", "stock_awards"),
+])
+def test_named_headers_of_the_pay_columns(monkeypatch, header, expected):
+    """D195-2 (`docs/phase0/entetes-actions.md`)."""
+    from edgar.proxy import html_extractor
+
+    for name in ("_classify_sct_column", "_classify_dir_comp_column", "_reads_named_headers"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    for name in governance._EXTRACTOR_PATTERNS:
+        monkeypatch.setattr(html_extractor, name, list(getattr(html_extractor, name)))
+    governance.relax_proxy_headers(html_extractor)
+    governance.read_named_headers(html_extractor)
+    governance.read_named_headers(html_extractor)  # rejouer ne change rien
+    assert html_extractor._classify_sct_column(header) == expected
+
+
+@pytest.mark.parametrize("gel, symbol, total", [
+    ("intitules-reste-brut", "AGM", 4025608),
+    ("tableau-lointain-brut", "CSCO", 48527813),
+    ("tableau-lointain-brut", "PCTY", 23473564),
+])
+def test_named_headers_fill_an_empty_pay_table(gel, symbol, total):
+    """D195-2 : ces trois tableaux sortaient sans aucune ligne."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts.measure_entetes_actions import read
+
+    # Une lecture déjà posée par un test voisin (flags `_reads_*`) sauterait des étapes.
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    frozen = json.loads(Path(f"docs/phase0/{gel}.json").read_text(encoding="utf-8"))
+    rows = read("executives", frozen["symbols"][symbol]["grids"]["executives"], True)
+    row = next(r for r in rows if r["total"] == total)
+    assert sum(row[c] or 0 for c in governance._COMPENSATION_COLUMNS if c != "total") == total
+
+
+def test_fetch_governance_sync_reads_named_headers(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_named_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

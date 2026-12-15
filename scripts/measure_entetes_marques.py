@@ -29,15 +29,16 @@ CHAIN = (
 )
 
 
-def read(table: str, grid: list, rule: bool) -> list[dict]:
+def read(table: str, grid: list, rule: bool, tested: str = "read_marked_headers",
+         chain: tuple[str, ...] = CHAIN) -> list[dict]:
     """La chaine de lecture de l'application, avec ou sans la regle, puis remise a nu."""
     from edgar.proxy import html_extractor as h
 
     saved = dict(vars(h))
     patterns = {n: list(getattr(h, n)) for n in governance._EXTRACTOR_PATTERNS}
     try:
-        for step in CHAIN:
-            if rule or step != "read_marked_headers":
+        for step in chain:
+            if rule or step != tested:
                 getattr(governance, step)(h)
         h._find_section_table = lambda *a, **k: True
         h._extract_table_grid = lambda _table: grid
@@ -59,13 +60,13 @@ def _pension_is_total(row: dict, columns: tuple[str, ...]) -> bool:
     )
 
 
-def analyse(grids: list[tuple[str, str, list]]) -> dict:
+def analyse(grids: list[tuple[str, str, list]], reader=read) -> dict:
     changed, broke_c1, broke_c2, broke_c3, untied_new = [], [], [], [], []
     doubled, partial = [], []
     rows = tying_before = tying_after = pension_before = 0
     for symbol, table, grid in grids:
         columns = TABLES[table]
-        before, after = read(table, grid, False), read(table, grid, True)
+        before, after = reader(table, grid, False), reader(table, grid, True)
         rows += len(after)
         ties_before = sum(cases._ties(r, columns) for r in before)
         ties_after = sum(cases._ties(r, columns) for r in after)

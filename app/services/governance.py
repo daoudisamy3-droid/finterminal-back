@@ -771,6 +771,39 @@ def read_option_headers(extractor: Any) -> None:
             patterns.append(_OPTION_HEADERS)
 
 
+# L'en-tête ENTIER : « SARs Granted (#) » reste un nombre, pas un montant.
+_NAMED_HEADERS = tuple(
+    (column, re.compile(
+        rf"^\s*(?:{words})(?:\s*awards?)(?:\s*\(\$\)|\s*\$|\s*\(?\d{{1,2}}\)?|\s*\(\w{{1,2}}\))*\s*$",
+        re.I,
+    ))
+    for column, words in (
+        ("option_awards", r"sars?"),
+        ("stock_awards", r"stock-?\s*based|stock\s*and\s*rsus?"),
+    )
+)
+_TOTAL_ADJUSTED = re.compile(r"total\s*as\s*adjusted", re.I)
+
+
+def read_named_headers(extractor: Any) -> None:
+    """D195-2 : « SARs Awards », « Stock-based Awards » et « Total as Adjusted ».
+
+    Les deux premiers n'étaient pas reconnus, ni « Stock and RSU Awards » ; le troisième, un second total,
+    prenait la place du vrai. Chez AGM, PCTY et CSCO le tableau sortait alors
+    sans aucune ligne (`docs/phase0/entetes-actions.md`).
+    """
+    if getattr(extractor, "_reads_named_headers", False):
+        return
+    for name in _EXTRACTOR_PATTERNS:
+        getattr(extractor, name).extend(_NAMED_HEADERS)
+    for name in ("_classify_sct_column", "_classify_dir_comp_column"):
+        def classify(header: str, original: Any = getattr(extractor, name)) -> Any:
+            return None if _TOTAL_ADJUSTED.search(header) else original(header)
+
+        setattr(extractor, name, classify)
+    extractor._reads_named_headers = True
+
+
 # Une cellule qui COMMENCE ainsi est un intitulé : aucun prénom du panel.
 # D190 : « Sr. » (WSBC), un tiret (PARR), des diplômes seuls (ARQT).
 _TITLE_LINE = re.compile(

@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 12:02 UTC — pilote local (Opus) : D200, des paies mille fois trop petites (`#1154`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` sans réponse neuve (il attend la clé de Daoudi, pas une décision). Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Choix** : D200 avant D203 et D199, parce qu'elle sert un montant faux, les autres une case vide.
+- **Trouvé** : `ticker_governance("EPRT")` sert 9 634 $ pour une paie de 9 634 000 $, `ENTX` 1 482 $ pour 1 482 000 $.
+- **Fait** : `#1154`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache `v37`. Sept sociétés corrigées, aucune à tort sur 133 circulaires. Un seuil aurait été faux : cinq sociétés paient vraiment 2 500 à 16 000 $. Le panel prévu ne rendait que 3 titres, un second de 120 a été ajouté sans toucher à la règle.
+- **Tests** : suite locale 9 322 passés, 2 échecs connus (D106).
+- **Relu en production** : `CRUS` (D201) est juste. `HUBS` et `GS` non relus.
+- **Ouvert** : D204 (`HGV`, un nombre d'actions servi comme paie totale), D205 (`WU`, cinq dirigeants sans montant), D206 (`ENTX`, une moyenne comptée comme un dirigeant).
+- **À faire** : après déploiement, relire `EPRT` (Mavoides 2025 : 9 634 000) et `ENTX` (Toledano 2025 : 1 482 000). Puis D145 le 15 au soir, D204, D206, D199, D205, D197-2, D203, R87. La liste de Daoudi (`docs/parallele/roadmap.md`) met R107 et R106 en tête des lots neufs.
+
 ## 2026-12-15 11:00 UTC — pilote local (Opus) : D201, des tableaux de paie vides (`#1153`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir. `#1146` à `#1152` sont d'une autre session (recherche « Parallèle »), non touchées.

@@ -1073,6 +1073,8 @@ _GROUPED_AMOUNT = re.compile(r"\d{1,3}(?:,\d{3})+")
 _TRANSITION_PERIOD = re.compile(r"\s*TP\s*20\d\d")
 # D189 : MKL « $859,896c », un appel de note en lettre collé au montant.
 _LETTER_NOTE = re.compile(r"(?<=,\d{3})[a-z]$")
+# D204 : une colonne « Total … » qui n'est pas la paie ; elle borne, elle n'est pas servie.
+_OTHER_TOTAL = "other_total"
 
 
 def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
@@ -1104,7 +1106,7 @@ def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict
         return None
     read = {column: parse(cell) if cell else None for column, cell in cells.items()}
     total = read.get("total")
-    parts = sum(v or 0 for column, v in read.items() if column != "total")
+    parts = sum(v or 0 for column, v in read.items() if column not in ("total", _OTHER_TOTAL))
     # La somme CONTRÔLE, elle ne remplit rien.
     return read if total is not None and abs(parts - total) <= 2 else None
 
@@ -1145,6 +1147,46 @@ def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[
     return placed
 
 
+def read_two_totals(extractor: Any) -> None:
+    """D204 : de deux colonnes « Total … », celle qui vaut la somme est la paie.
+
+    edgartools garde la dernière : HGV servait 5 256 actions pour une paie de
+    415 334 $, ES un total « ajusté ». Ni le rang ni le libellé ne tranchent (PPL
+    publie un sous-total d'abord) ; son choix tient tant qu'aucune autre colonne ne
+    retombe sur plus de lignes (`docs/phase0/second-total.md`). Posé APRÈS D198,
+    qui ajoute des composantes à la somme.
+    """
+    if getattr(extractor, "_reads_two_totals", False):
+        return
+    build = extractor._build_column_map
+
+    def build_column_map(headers: list[str], data_rows: list[list[str]], classifier: Any,
+                         *args: Any, **kwargs: Any) -> dict[str, int]:
+        columns = build(headers, data_rows, classifier, *args, **kwargs)
+        totals = [i for i, h in enumerate(headers) if classifier(h) == "total"]
+        if len(totals) < 2 or columns.get("total") != totals[-1]:
+            return columns
+
+        def tying(candidate: dict[str, int]) -> int:
+            parts = [c for c in candidate if c not in ("name", "year", "total", _OTHER_TOTAL)]
+            read, count = extractor._get_dollar_from_row, 0  # ce qui sera servi
+            for row in data_rows:
+                total = read(row, candidate, "total")
+                count += bool(total) and abs(
+                    sum(read(row, candidate, c) or 0 for c in parts) - total) <= 2
+            return count
+
+        # `max` garde le premier à égalité : le choix d'edgartools.
+        return max(
+            [columns, *({**columns, "total": i, _OTHER_TOTAL: after}
+                        for i, after in zip(totals, totals[1:]))],
+            key=tying,
+        )
+
+    extractor._build_column_map = build_column_map
+    extractor._reads_two_totals = True
+
+
 def _is_bare_year(cell: str) -> bool:
     return bool(_BARE_YEAR.fullmatch(_CELL_NOTES.sub("", cell.strip()).strip()))
 
@@ -1168,7 +1210,8 @@ def _indented_row(
     placed = [""] * gap + row
     if start >= len(placed) or not _is_bare_year(placed[start]):
         return None
-    amounts = {c: read(placed, col_map, c) for c in col_map if c not in ("name", "year")}
+    amounts = {c: read(placed, col_map, c) for c in col_map
+               if c not in ("name", "year", _OTHER_TOTAL)}
     total = amounts.pop("total", None)
     tied = total and abs(sum(v or 0 for v in amounts.values()) - total) <= 2
     return placed if tied else None

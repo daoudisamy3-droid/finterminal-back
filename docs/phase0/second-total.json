@@ -1,0 +1,567 @@
+{
+ "vu": {
+  "tables": 4110,
+  "rows": 35740,
+  "changed_tables": 6,
+  "tying_before": 33489,
+  "tying_after": 33535,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "FSK",
+    "directors",
+    2,
+    11,
+    2,
+    11
+   ],
+   [
+    "ES",
+    "executives",
+    9,
+    14,
+    2,
+    14
+   ],
+   [
+    "OTF",
+    "directors",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "HGV",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "FSCO",
+    "directors",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "OBDC",
+    "directors",
+    0,
+    5,
+    0,
+    5
+   ]
+  ],
+  "before_after_ties": {
+   "FSK directors": [
+    [
+     "Michael C. Forman",
+     null,
+     0,
+     0,
+     true
+    ],
+    [
+     "Daniel Pietrzak",
+     null,
+     0,
+     0,
+     true
+    ],
+    [
+     "Barbara Adams",
+     null,
+     null,
+     175105,
+     true
+    ],
+    [
+     "Brian R. Ford",
+     null,
+     null,
+     195950,
+     true
+    ],
+    [
+     "Richard Goldstein",
+     null,
+     null,
+     175105,
+     true
+    ],
+    [
+     "Michael J. Hagan",
+     null,
+     null,
+     195950,
+     true
+    ],
+    [
+     "Jeffrey K. Harrow",
+     null,
+     null,
+     179273,
+     true
+    ],
+    [
+     "Jerel A. Hopkins",
+     null,
+     null,
+     175105,
+     true
+    ],
+    [
+     "Osagie Imasogie",
+     null,
+     null,
+     183443,
+     true
+    ],
+    [
+     "James H. Kropp",
+     null,
+     null,
+     204288,
+     true
+    ],
+    [
+     "Elizabeth Sandler",
+     null,
+     null,
+     175105,
+     true
+    ]
+   ],
+   "ES executives": [
+    [
+     "Joseph R. Nolan, Jr.",
+     2025,
+     null,
+     14987168,
+     true
+    ],
+    [
+     "Joseph R. Nolan, Jr.",
+     2024,
+     11389421,
+     13578154,
+     true
+    ],
+    [
+     "Joseph R. Nolan, Jr.",
+     2023,
+     11053105,
+     18885577,
+     true
+    ],
+    [
+     "John M. Moreira",
+     2025,
+     null,
+     5757862,
+     true
+    ],
+    [
+     "John M. Moreira",
+     2024,
+     3936479,
+     4791221,
+     true
+    ],
+    [
+     "John M. Moreira",
+     2023,
+     3227617,
+     4208753,
+     true
+    ],
+    [
+     "Paul W. Chodak III",
+     2025,
+     null,
+     4217111,
+     true
+    ],
+    [
+     "Paul W. Chodak III",
+     2024,
+     4018424,
+     4018424,
+     true
+    ],
+    [
+     "Gregory B. Butler",
+     2025,
+     null,
+     2969012,
+     true
+    ],
+    [
+     "Gregory B. Butler",
+     2024,
+     2557096,
+     2557096,
+     true
+    ],
+    [
+     "Gregory B. Butler",
+     2023,
+     2546852,
+     2602071,
+     true
+    ],
+    [
+     "James W. Hunt, III",
+     2025,
+     null,
+     2638583,
+     true
+    ],
+    [
+     "James W. Hunt, III",
+     2024,
+     1998557,
+     2182798,
+     true
+    ],
+    [
+     "James W. Hunt, III",
+     2023,
+     1826590,
+     2057432,
+     true
+    ]
+   ],
+   "OTF directors": [
+    [
+     "Edward D’Alelio",
+     null,
+     null,
+     290000,
+     true
+    ],
+    [
+     "Christopher M. Temple",
+     null,
+     null,
+     285000,
+     true
+    ],
+    [
+     "Eric Kaye",
+     null,
+     null,
+     280000,
+     true
+    ],
+    [
+     "Melissa Weiler",
+     null,
+     null,
+     275000,
+     true
+    ],
+    [
+     "Victor Woolridge",
+     null,
+     null,
+     275000,
+     true
+    ]
+   ],
+   "HGV directors": [
+    [
+     "Leonard A. Potter",
+     null,
+     5256,
+     415334,
+     true
+    ],
+    [
+     "Brenda J. Bacon",
+     null,
+     5256,
+     292834,
+     true
+    ],
+    [
+     "Christine Cahill",
+     null,
+     null,
+     290000,
+     true
+    ],
+    [
+     "David W. Johnson",
+     null,
+     5256,
+     295334,
+     true
+    ],
+    [
+     "Mark H. Lazarus",
+     null,
+     5256,
+     277834,
+     true
+    ],
+    [
+     "Gail L. Mandel",
+     null,
+     5256,
+     286383,
+     true
+    ],
+    [
+     "Pamela H. Patsley",
+     null,
+     5256,
+     300334,
+     true
+    ],
+    [
+     "David Sambur",
+     null,
+     null,
+     290000,
+     true
+    ],
+    [
+     "Paul W. Whetsell",
+     null,
+     5256,
+     300334,
+     true
+    ]
+   ],
+   "FSCO directors": [
+    [
+     "Keith Bethel",
+     null,
+     null,
+     110000,
+     true
+    ],
+    [
+     "Walter W. Buckley, III",
+     null,
+     null,
+     135000,
+     true
+    ],
+    [
+     "Della Clark",
+     null,
+     null,
+     110000,
+     true
+    ],
+    [
+     "Barbara J. Fouss",
+     null,
+     null,
+     114000,
+     true
+    ],
+    [
+     "Philip E. Hughes, Jr.",
+     null,
+     null,
+     134000,
+     true
+    ],
+    [
+     "Robert N.C. Nix, III",
+     null,
+     null,
+     129000,
+     true
+    ]
+   ],
+   "OBDC directors": [
+    [
+     "Edward D’Alelio",
+     null,
+     null,
+     340000,
+     true
+    ],
+    [
+     "Christopher M. Temple",
+     null,
+     null,
+     335000,
+     true
+    ],
+    [
+     "Eric Kaye",
+     null,
+     null,
+     330000,
+     true
+    ],
+    [
+     "Melissa Weiler",
+     null,
+     null,
+     325000,
+     true
+    ],
+    [
+     "Victor Woolridge",
+     null,
+     null,
+     325000,
+     true
+    ]
+   ]
+  }
+ },
+ "neuf": {
+  "search": [
+   {
+    "query": "\"total compensation from the fund complex\"",
+    "hits": 29,
+    "unseen": 6,
+    "kept": 6
+   },
+   {
+    "query": "\"summary compensation table\" \"SEC total\"",
+    "hits": 17,
+    "unseen": 2,
+    "kept": 2
+   },
+   {
+    "query": "\"director compensation\" \"total number of outstanding\"",
+    "hits": 225,
+    "unseen": 95,
+    "kept": 40
+   }
+  ],
+  "titles": 48,
+  "errors": [],
+  "tables": 61,
+  "rows": 319,
+  "changed_tables": 1,
+  "tying_before": 271,
+  "tying_after": 284,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "D",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ]
+  ],
+  "before_after_ties": {
+   "D executives": [
+    [
+     "Robert M. Blue",
+     2025,
+     9089038,
+     16037850,
+     true
+    ],
+    [
+     "Robert M. Blue",
+     2024,
+     6510494,
+     12904625,
+     true
+    ],
+    [
+     "Robert M. Blue",
+     2023,
+     5988985,
+     6278835,
+     true
+    ],
+    [
+     "Steven D. Ridge",
+     2025,
+     2095573,
+     4320422,
+     true
+    ],
+    [
+     "Steven D. Ridge",
+     2024,
+     1810170,
+     3307146,
+     true
+    ],
+    [
+     "Steven D. Ridge",
+     2023,
+     1485595,
+     2320822,
+     true
+    ],
+    [
+     "Carlos M. Brown",
+     2025,
+     2838345,
+     5050716,
+     true
+    ],
+    [
+     "Carlos M. Brown",
+     2024,
+     2117090,
+     3535701,
+     true
+    ],
+    [
+     "Carlos M. Brown",
+     2023,
+     1744832,
+     1886514,
+     true
+    ],
+    [
+     "Edward H. Baine",
+     2025,
+     2367782,
+     3672869,
+     true
+    ],
+    [
+     "Edward H. Baine",
+     2024,
+     1599183,
+     2463414,
+     true
+    ],
+    [
+     "Edward H. Baine",
+     2023,
+     1810469,
+     1913109,
+     true
+    ],
+    [
+     "Eric S. Carr",
+     2025,
+     2105040,
+     3003597,
+     true
+    ]
+   ]
+  }
+ }
+}

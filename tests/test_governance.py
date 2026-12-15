@@ -2492,8 +2492,64 @@ def test_fetch_governance_sync_reads_award_synonyms(monkeypatch):
     assert seen
 
 
+def _two_totals(headers, rows):
+    """La colonne de paie retenue, sur une copie neuve du lecteur d'edgartools."""
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    governance.read_two_totals(h)
+    governance.read_two_totals(h)  # rejouer ne change rien
+    return h._build_column_map(headers, rows, h._classify_dir_comp_column)
+
+
+@pytest.mark.parametrize("headers, row, total", [
+    # HGV : la seconde compte des actions.
+    (["Name", "Fees Earned ($)", "Stock Awards ($)", "Total($)", "Total Number of Awards"],
+     ["Leonard A. Potter", "$240,000", "$175,334", "$415,334", "5,256"], 3),
+    # PPL : la première n'est qu'un sous-total.
+    (["Name", "Fees Earned", "Total", "Stock Awards", "Total"],
+     ["Raja Rajamannar", "125,000", "", "170,000", "295,000"], 4),
+    # Rien ne retombe sur la somme : le choix d'edgartools reste.
+    (["Name", "Fees Earned", "Stock Awards", "Total", "Total"],
+     ["A B", "1,000", "2,000", "4,000", "5,000"], 4),
+])
+def test_of_two_totals_the_one_that_adds_up_is_the_pay(headers, row, total):
+    """D204 (`docs/phase0/second-total.md`)."""
+    assert _two_totals(headers, [row])["total"] == total
+
+
+@pytest.mark.parametrize("symbol, table, total, wrong", [
+    ("HGV", "directors", 415334, 5256),
+    ("ES", "executives", 13578154, 11389421),
+])
+def test_the_published_pay_is_served_on_frozen_tables(symbol, table, total, wrong):
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_second_total import read
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == table)
+    served = {r["total"] for r in read(table, grid, True)}
+    assert total in served and wrong not in served
+    assert wrong in {r["total"] for r in read(table, grid, False)}
+
+
+def test_fetch_governance_sync_reads_two_totals(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_two_totals", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 @pytest.mark.parametrize("symbol, rows, total, before, after", [
-    ("GS", 14, 118891684, 25287776, 105287875),  # le total publié des sous-colonnes
+    ("GS", 14,118891684, 25287776, 105287875),  # le total publié des sous-colonnes
     ("GEN", 9, 83582308, None, 80495844),  # idem, ligne d'en-tête glissée
     ("FELE", 18, 5072064, 1749954, 2624984),  # 875 030 + 1 749 954
     ("IONS", 18, 13350777, 4297208, 8444838),

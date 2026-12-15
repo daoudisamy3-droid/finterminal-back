@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 12:30 UTC — pilote local (Opus) : D204, un autre total servi à la place de la paie (`#1155`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : le défaut ne touchait pas que `HGV`. `ES` et `D` servaient un faux total de dirigeant : `D` 9 089 038 $ pour 16 037 850 $ balisés dans la même réponse.
+- **Fait** : `#1155`, cache `v38`, non fusionnée (le pilote s'en charge). De deux colonnes « Total », la paie est celle qui vaut la somme de ses composantes. 4 110 tableaux gelés, 6 changent ; 61 neufs, 1 change ; aucune ligne juste perdue.
+- **Retouche** : un test a montré que la première version ne voyait pas les grilles à une case par colonne ; corrigée avant la lecture du panel neuf.
+- **Relu en production** : `EPRT` (D200) est juste (Mavoides 2025 : 9 634 000). `ENTX`, `HUBS` et `GS` non relus.
+- **À faire** : après déploiement, relire `D` (Blue 2025 : 16 037 850) et `HGV` (Potter : 415 334). Puis D145 le 15 au soir, D206, D199, D205, D197-2, D203, R87.
+
 ## 2026-12-15 12:02 UTC — pilote local (Opus) : D200, des paies mille fois trop petites (`#1154`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` sans réponse neuve (il attend la clé de Daoudi, pas une décision). Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

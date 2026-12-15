@@ -354,6 +354,7 @@ def build_pay_ratio(
     peo_total_comp: Any,
     peo_totals: list[float] | None = None,
     ratio_section: str | None = None,
+    executive_totals: list[float] | None = None,
 ) -> dict[str, Any]:
     """Bloc pay ratio, recoupé avant d'être servi.
 
@@ -414,7 +415,13 @@ def build_pay_ratio(
         )
 
     median_reason: str | None = None
-    if ratio_section and ratio_value and ratio_value > 0 and median and median > 0 and witnesses:
+    # D202 : une médiane égale au dollar près au total d'un dirigeant servi est
+    # une paie de la grille, pas celle d'un salarié (TIPT : 8 215 284 = Barnes
+    # 2025, ratio non publié donc aucune autre garde). Retirée, jamais remplacée.
+    if median and any(abs(median - t) < 1 for t in executive_totals or []):
+        median = None
+        median_reason = "executive_total"
+    if median and ratio_section and ratio_value and ratio_value > 0 and median and median > 0 and witnesses:
         implied = [w / median for w in witnesses]
         if all(not 0.5 <= q / ratio_value <= 2 for q in implied) and not any(
             ratio_in_text(ratio_section, q) for q in implied

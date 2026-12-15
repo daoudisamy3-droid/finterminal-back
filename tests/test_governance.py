@@ -2573,3 +2573,22 @@ def test_fetch_governance_sync_reads_split_awards(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+def test_median_equal_to_an_executive_total_is_withdrawn():
+    """D202, TIPT : sans ratio publie, la mediane etait la paie de Barnes (8 215 284)."""
+    result = governance.build_pay_ratio(
+        None, 10278460, 8215284, None, [10278460.0],
+        executive_totals=[8215284, 10278460, 2361583],
+    )
+    assert result["median_employee_compensation"] is None
+    assert result["median_unavailable_reason"] == "executive_total"
+    assert result["ceo_compensation"] == 10278460
+
+
+def test_median_close_to_but_not_equal_to_a_total_is_kept():
+    result = governance.build_pay_ratio(
+        None, 10278460, 8215000, None, [10278460.0], executive_totals=[8215284],
+    )
+    assert result["median_employee_compensation"] == 8215000
+    assert result["median_unavailable_reason"] is None

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 05:10 UTC — pilote local (Sonnet) : D146, la séance du jour sur les secteurs (`#1136`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.
+- **Mesuré** : R2a tenue sur le 14/12 (132 lectures du soir, 0 absente, 0 fausse, référence à 05:00 UTC).
+- **Fait** : `#1136`, non fusionnée (le pilote s'en charge) ; suite locale 9 197 passés, 2 échecs connus de `test_governance.py`.
+- **À faire** : relire `markets_sector_performance` un soir entre 22:00 et 05:00 UTC après déploiement ; D145 le 15 au soir, D195, D194-2.
+
 ## 2026-12-15 04:26 UTC — pilote local (Sonnet) : D194-1, des bouts de poste collés aux noms (`#1135`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.

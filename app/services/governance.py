@@ -43,6 +43,7 @@ import itertools
 import re
 import threading
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import replace
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -538,6 +539,12 @@ def latest_peo_totals(peo_years: dict[str, dict[str, Any]]) -> list[float]:
     last = peo_years[max(peo_years)]
     rows = last["peos"] or [last]
     return [row["peo_total_comp"] for row in rows if row["peo_total_comp"]]
+
+
+def tagged_peo_totals(peo_years: dict[str, dict[str, Any]]) -> list[float]:
+    """Totaux non nuls des dirigeants, tous exercices balisés (D200)."""
+    return [row["peo_total_comp"] for year in peo_years.values()
+            for row in (year["peos"] or [year]) if row["peo_total_comp"]]
 
 
 def build_pvp_years(
@@ -2048,6 +2055,52 @@ def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     )
 
 
+# D200 : l'unité telle que la circulaire l'écrit. « $2,187 thousand » n'en est pas une.
+_IN_THOUSANDS = re.compile(
+    r"\bin\s+(?:u\.?s\.?\s+)?(?:\$\s*)?(?:thousands\b|0{3}['’]?s)|\(\s*\$?\s*0{3}['’]?s?\s*\)", re.I
+)
+_UNIT_REACH = 1000  # caractères entre l'unité et la ligne : 480 chez INRE
+_THOUSANDS_CEILING = 100_000  # en milliers, 100 M$ : au-delà, le tableau est en dollars
+
+
+def published_in_thousands(
+    rows: list[dict[str, Any]], text: str | None, tagged_totals: Iterable[float] = ()
+) -> bool:
+    """Vrai si la circulaire publie CE tableau en milliers de dollars (D200).
+
+    ENTX servait 1 482 $ pour une paie de 1 482 000 $. Un petit montant ne prouve
+    rien : les administrateurs de PTBS touchent vraiment 13 220 $. Il faut que
+    l'émetteur le dise, par son montant balisé (qui tranche dans les deux sens)
+    ou par l'unité écrite juste avant une ligne du tableau.
+    Mesures : `docs/phase0/paies-en-milliers.md`.
+    """
+    paid = [row for row in rows if row.get("total")]
+    totals = [row["total"] for row in paid]
+    if not totals or max(totals) >= _THOUSANDS_CEILING:
+        return False
+    tagged = list(tagged_totals)
+    if any(abs(total - tag) <= 1 for total in totals for tag in tagged):
+        return False
+    if any(abs(total * 1000 - tag) < 1000 for total in totals for tag in tagged):
+        return True
+    flat = re.sub(r"\s+", " ", text or "")
+    for unit in _IN_THOUSANDS.finditer(flat):
+        reach = flat[unit.end():unit.end() + _UNIT_REACH]
+        for row in paid:
+            _, found, after = reach.partition(row["name"])
+            amount = re.escape(f"{row['total']:,}".removesuffix(".0"))
+            if found and re.search(rf"(?<![\d,.]){amount}(?![\d,]|\.\d)", after):
+                return True
+    return False
+
+
+def in_dollars(rows: list[dict[str, Any]], columns: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Les mêmes lignes, montants en milliers rendus en dollars. `null` reste `null`."""
+    return [
+        {**row, **{c: round(row[c] * 1000) for c in columns if row[c] is not None}} for row in rows
+    ]
+
+
 def build_proposals(proposals: Any) -> tuple[list[dict[str, Any]], int]:
     """Résolutions soumises au vote. Rend (lignes, nb_avec_recommandation).
 
@@ -2298,6 +2351,8 @@ def build_payload(
     degraded_fields: list[str] | None = None,
     unavailable_reason: str | None = None,
     circular: dict[str, Any] | None = None,
+    compensation_in_thousands: bool = False,
+    directors_in_thousands: bool = False,
 ) -> dict[str, Any]:
     """Assemble la réponse. Chaque bloc porte SA profondeur et SON null.
 
@@ -2328,8 +2383,12 @@ def build_payload(
         "executive_compensation": {
             "years": sorted({row["year"] for row in compensation_rows if row.get("year")}),
             "rows": compensation_rows,
+            "published_in_thousands": compensation_in_thousands,
         },
-        "director_compensation": {"rows": director_rows},
+        "director_compensation": {
+            "rows": director_rows,
+            "published_in_thousands": directors_in_thousands,
+        },
         "voting_proposals": proposals,
         "insider_trading_policy": circular.get("insider_trading_policy"),
         "award_timing": award_timing,

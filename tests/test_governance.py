@@ -2665,3 +2665,67 @@ def test_amounts_that_were_not_read_still_refuse_the_table():
     rows = [{"name": "Ann Lee", "salary": 100000, "bonus": 2000, "total": 102000},
             {"name": "Ann Lee", "salary": None, "bonus": None, "total": None}]
     assert not governance._stacked_rows_hold(rows, grid, governance._COMPENSATION_COLUMNS)
+
+
+def _pay(name, total, **amounts):
+    return {"name": name, "title": None, "year": 2025, "salary": None, **amounts, "total": total}
+
+
+_ENTX_TEXT = (
+    "The below figures are represented in thousands.\n Name and PrincipalPosition Year "
+    "Salary ($) Total ($) Miranda\n        Toledano 2025 490 - 590 330 72 1,482"
+)
+
+
+@pytest.mark.parametrize("text", [
+    _ENTX_TEXT,
+    "2023 (dollar amounts in thousands): Name Total Miranda Toledano 2025 $ 1,482",
+    "Name Fees($000s) Total($000s) Miranda Toledano $ 1,482",
+    "Name SALARY ($000)(1) Miranda Toledano 2025 1,482",
+])
+def test_a_table_published_in_thousands_is_recognised(text):
+    """D200 : ENTX, EPRT (deux ecritures), WU."""
+    assert governance.published_in_thousands([_pay("Miranda Toledano", 1482.0)], text)
+
+
+@pytest.mark.parametrize("total, text", [
+    (13220.0, "Name ($) Miranda Toledano 13,220"),  # PTBS : une vraie petite paie
+    (1482.0, "Audit fees (in thousands) $ 359 Miranda Toledano, director"),  # sans son total
+    (1482.0, "in thousands Miranda Toledano 21,482"),
+    (1482.0, "our loss was $1,898 thousand. Miranda Toledano 1,482"),
+    (350000.0, "(in thousands) Miranda Toledano 350,000"),
+    (1482.0, "(in thousands) " + "x" * 1000 + " Miranda Toledano 1,482"),
+    (1482.0, None),
+    (None, _ENTX_TEXT),
+])
+def test_a_small_amount_alone_is_never_multiplied(total, text):
+    assert not governance.published_in_thousands([_pay("Miranda Toledano", total)], text)
+
+
+def test_the_tagged_total_settles_the_unit_both_ways():
+    """FF dit son unite 19 500 caracteres plus haut ; son total balise suffit."""
+    rows = [_pay("Roeland Polet", 531.0)]
+    assert governance.published_in_thousands(rows, None, [699000.0, 531000.0])
+    assert governance.published_in_thousands(rows, None, [531412.0])
+    assert not governance.published_in_thousands(rows, None, [699000.0])
+    rows = [_pay("Miranda Toledano", 1482.0)]
+    assert not governance.published_in_thousands(rows, _ENTX_TEXT, [1482.0])
+
+
+def test_fetch_governance_sync_serves_thousands_in_dollars(monkeypatch):
+    """Du tableau au payload : dirigeants convertis, administrateurs en dollars intacts."""
+    statement = _Statement()
+    statement._html_tree = SimpleNamespace(text_content=lambda: _ENTX_TEXT)
+    statement.summary_compensation_table = _Frame(
+        [_pay("Miranda Toledano", 1482, salary=490, stock_awards=330)])
+    statement.director_compensation_table = _Frame(
+        [{"name": "Keith Berkeley", "fees_earned": 13220, "total": 13220}])
+    _patch_edgar(monkeypatch, statement)
+    payload = _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    pay = payload["executive_compensation"]
+    assert pay["published_in_thousands"] is True
+    assert (pay["rows"][0]["salary"], pay["rows"][0]["total"]) == (490000, 1482000)
+    assert pay["rows"][0]["bonus"] is None and pay["rows"][0]["year"] == 2025
+    directors = payload["director_compensation"]
+    assert directors["published_in_thousands"] is False
+    assert directors["rows"][0]["total"] == 13220

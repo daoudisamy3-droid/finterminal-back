@@ -1442,6 +1442,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         borne (« less than »), il sort à `null`
         (`ratio_unavailable_reason: "published_as_bound"`).
 
+        Tous les montants de paie sont en DOLLARS. `published_in_thousands:
+        true` (dirigeants, administrateurs) : l'émetteur publie ce tableau en
+        milliers, les montants ont été multipliés par mille (ENTX, EPRT).
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

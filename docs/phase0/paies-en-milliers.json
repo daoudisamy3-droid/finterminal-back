@@ -1,0 +1,166 @@
+{
+ "search": {
+  "neuf": {
+   "query": "\"summary compensation table\" \"dollar amounts in thousands\"",
+   "hits": 21,
+   "unseen": 3
+  },
+  "neuf_2": {
+   "query": "\"summary compensation table\" \"in thousands\"",
+   "hits": 1744,
+   "unseen": 256
+  }
+ },
+ "vu": {
+  "titles": 11,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 11,
+  "with_rows": {
+   "executives": 10,
+   "directors": 7
+  },
+  "slowest_seconds": 0.047,
+  "converted": {
+   "ENTX executives": {
+    "totals": [
+     1482.0,
+     1149.0,
+     531.0,
+     531.0
+    ],
+    "tagged": true
+   },
+   "EPRT executives": {
+    "totals": [
+     9634.0,
+     8339.0,
+     7302.0,
+     2155.0
+    ],
+    "tagged": true
+   },
+   "EPRT directors": {
+    "totals": [
+     204.0,
+     327.0,
+     207.0,
+     203.0
+    ],
+    "tagged": false
+   },
+   "FF executives": {
+    "totals": [
+     531.0,
+     5104.0,
+     386.0,
+     430.0
+    ],
+    "tagged": true
+   },
+   "INRE directors": {
+    "totals": [
+     155.0,
+     150.0,
+     155.0,
+     150.0
+    ],
+    "tagged": false
+   }
+  },
+  "C3_small_not_converted": {
+   "PTBS directors": [
+    13220.0,
+    13540.0,
+    12550.0,
+    13210.0
+   ],
+   "ACBT directors": [
+    15975.0,
+    15969.0,
+    15964.0,
+    15959.0
+   ],
+   "HGV directors": [
+    5256.0,
+    5256.0,
+    5256.0,
+    5256.0
+   ]
+  }
+ },
+ "neuf": {
+  "titles": 3,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 3,
+  "with_rows": {
+   "executives": 3,
+   "directors": 2
+  },
+  "slowest_seconds": 0.046,
+  "converted": {
+   "POLA executives": {
+    "totals": [
+     275.0,
+     275.0,
+     200.0,
+     178.0
+    ],
+    "tagged": false
+   }
+  },
+  "C3_small_not_converted": {}
+ },
+ "neuf_2": {
+  "titles": 120,
+  "errors": [
+   "TPH"
+  ],
+  "no_proxy": 0,
+  "read": 119,
+  "with_rows": {
+   "executives": 103,
+   "directors": 85
+  },
+  "slowest_seconds": 0.117,
+  "converted": {
+   "MRAI executives": {
+    "totals": [
+     1206.0,
+     362.0,
+     763.0,
+     250.0
+    ],
+    "tagged": true
+   },
+   "AMBO directors": {
+    "totals": [
+     21.0,
+     21.0,
+     32.0
+    ],
+    "tagged": false
+   }
+  },
+  "C3_small_not_converted": {
+   "LEDS directors": [
+    6400.0,
+    6400.0,
+    6400.0
+   ],
+   "WVVI directors": [
+    15028.0,
+    6464.0,
+    5500.0,
+    5850.0
+   ],
+   "UUU directors": [
+    2500.0,
+    10000.0,
+    10000.0
+   ]
+  }
+ },
+ "C0_C1_pass": true
+}

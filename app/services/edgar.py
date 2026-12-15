@@ -1250,7 +1250,10 @@ class EDGARService:
     #
     # v36 (D201) : le tableau de paie est servi quand un autre était lu à sa
     # place. Un payload v35 de CRUS ou de NRG n'a aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v36"
+    #
+    # v37 (D200) : une paie publiée en milliers est servie en dollars. Un payload
+    # v36 d'ENTX ou d'EPRT la sert mille fois trop petite.
+    _GOVERNANCE_CACHE_VERSION = "v37"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2356,6 +2359,29 @@ def _fetch_governance_sync(
     comp_rows, comp_empty = governance.build_compensation_rows(
         _records(read("summary_compensation_table"))
     )
+    dir_rows, dir_empty = governance.build_director_rows(
+        _records(read("director_compensation_table"))
+    )
+    # D200, avant le pay ratio qui lit ces totaux. L'arbre est déjà en cache.
+    text = None
+    try:
+        tree = getattr(statement, "_html_tree", None)
+        text = None if tree is None else tree.text_content()
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("amounts_unit")
+        logger.warning(
+            "edgar governance %s : texte de la circulaire illisible : %s: %s",
+            symbol, type(e).__name__, e,
+        )
+    comp_thousands = governance.published_in_thousands(
+        comp_rows, text, governance.tagged_peo_totals(peo_years)
+    )
+    if comp_thousands:
+        comp_rows = governance.in_dollars(comp_rows, governance._COMPENSATION_COLUMNS)
+    dir_thousands = governance.published_in_thousands(dir_rows, text)
+    if dir_thousands:
+        dir_rows = governance.in_dollars(dir_rows, governance._DIRECTOR_COLUMNS)
     pay_ratio = governance.build_pay_ratio(
         ratio=getattr(raw_ratio, "ratio", None),
         ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
@@ -2392,9 +2418,6 @@ def _fetch_governance_sync(
         "years": pvp_years,
     }
 
-    dir_rows, dir_empty = governance.build_director_rows(
-        _records(read("director_compensation_table"))
-    )
     proposals, with_reco = governance.build_proposals(read("voting_proposals"))
 
     # Rien de balisé = liste vide ; instance illisible = bloc à null, nommé.
@@ -2436,4 +2459,6 @@ def _fetch_governance_sync(
         parse_failed=parse_failed,
         degraded_fields=degraded,
         circular=circular,
+        compensation_in_thousands=comp_thousands,
+        directors_in_thousands=dir_thousands,
     )

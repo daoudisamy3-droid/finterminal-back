@@ -116,6 +116,22 @@ def test_une_ligne_reecrite_apres_sa_seance_est_comptee():
     assert analyse([avant, apres])["lignes_reecrites"] == {"^NZ50": ["2026-12-08"]}
 
 
+def test_l_effet_compte_les_corrections_face_a_la_veille_annoncee():
+    veille = {**ASX, "read_at": "2026-12-15T07:00:00Z", "regularMarketTime": 1796623200,
+              "regularMarketPrice": 9142.1, "previousClose": 9161.9,
+              "regularMarketChangePercent": -0.216, "session_start": 1796684400,
+              "rows": [["2026-12-04", 9161.9], ["2026-12-07", 9142.1]]}
+    soir = {**ASX, "read_at": "2026-12-15T07:10:00Z"}
+    r = analyse([veille, soir])["effet"]
+    assert (r["corrigees"], r["degradees"], r["indices_corriges"]) == (1, 0, ["^AXJO"])
+    assert (r["e1"], r["e2"], r["e3"]) == (True, False, True)
+
+
+def test_l_effet_ignore_les_lectures_d_avant_ses_criteres():
+    assert analyse([ASX])["effet"]["jugees"] == 0
+    assert analyse([ASX])["effet"]["e1"] is False
+
+
 def test_une_lecture_incomplete_est_nommee():
     r = analyse([{**ASX, "regularMarketChangePercent": None}, {"symbol": "^HSI", "error": "X"}])
     assert (r["unjudged"], r["errors"]) == (["^AXJO"], 1)

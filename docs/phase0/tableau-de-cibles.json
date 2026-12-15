@@ -1,0 +1,143 @@
+{
+ "vu": {
+  "titles": 128,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 128,
+  "slowest_seconds": 1.26,
+  "executives": {
+   "served_before": 93,
+   "served_after": 101,
+   "gained_rows": {
+    "AIRO": 5,
+    "BCTF": 4,
+    "CRUS": 13,
+    "ISTR": 6,
+    "NRG": 13,
+    "OLMA": 6,
+    "SAIL": 15,
+    "SHOE": 14
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 115,
+   "served_after": 115,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "AIRO": null,
+   "BCTF": null,
+   "CRUS": [
+    10769395.0
+   ],
+   "ISTR": [
+    1484431.0
+   ],
+   "NRG": [],
+   "OLMA": [
+    3178990.0
+   ],
+   "SAIL": [
+    80100892.0
+   ],
+   "SHOE": [
+    4058347.0
+   ]
+  }
+ },
+ "neuf": {
+  "titles": 152,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 152,
+  "slowest_seconds": 4.34,
+  "executives": {
+   "served_before": 36,
+   "served_after": 42,
+   "gained_rows": {
+    "BETRF": 6,
+    "HUBS": 15,
+    "IPAR": 15,
+    "TR": 15,
+    "URG": 8,
+    "VVX": 18
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 57,
+   "served_after": 57,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "BETRF": null,
+   "HUBS": [
+    20126620.0
+   ],
+   "IPAR": [
+    2097316.0
+   ],
+   "TR": [
+    7150512.0
+   ],
+   "URG": [
+    1327195.0
+   ],
+   "VVX": [
+    7980782.0
+   ]
+  }
+ },
+ "neuf_2": {
+  "titles": 152,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 152,
+  "slowest_seconds": 2.87,
+  "executives": {
+   "served_before": 39,
+   "served_after": 41,
+   "gained_rows": {
+    "FIBK": 18,
+    "TG": 9
+   },
+   "C1_changed_while_served": [
+    "ORBS"
+   ],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 58,
+   "served_after": 58,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "FIBK": [
+    4615009.0
+   ],
+   "ORBS": null,
+   "TG": [
+    984438.0
+   ]
+  }
+ },
+ "C0_control": {
+  "CRUS": 13,
+  "NRG": 13,
+  "AIRO": 5,
+  "OLMA": 6,
+  "SAIL": 15,
+  "SHOE": 14,
+  "ISTR": 6,
+  "BCTF": 4
+ }
+}

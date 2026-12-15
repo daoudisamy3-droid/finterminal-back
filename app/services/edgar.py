@@ -1223,7 +1223,10 @@ class EDGARService:
     #
     # v27 (D196) : des exercices empilés dans une case ne font plus un seul
     # montant. Un payload v26 de DNOW sert un salaire à 999 millions de milliards.
-    _GOVERNANCE_CACHE_VERSION = "v27"
+    #
+    # v28 (D194) : une fonction n'est plus servie comme une personne ni collée
+    # au nom. Un payload v27 de DNOW sert « Raymond Chang VP ».
+    _GOVERNANCE_CACHE_VERSION = "v28"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

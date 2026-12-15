@@ -2729,6 +2729,74 @@ def test_fetch_governance_sync_reads_split_awards(monkeypatch):
     assert seen
 
 
+@pytest.mark.parametrize("symbol, table, rows, total, gained", [
+    ("ZBRA", "directors", 10, 335257, ("stock_awards", 220257)),
+    ("GVA", "executives", 16, 9861425, ("stock_awards", 7178777)),  # 6 lignes avant
+    ("AGX", "executives", 8, 2668098, ("option_awards", 86500)),
+])
+def test_a_column_named_over_two_header_lines_is_served(symbol, table, rows, total, gained):
+    """D199 (`docs/phase0/entete-deux-lignes.md`)."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_entete_deux_lignes import read
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == table)
+    column, amount = gained
+
+    def value(served):
+        return next(r[column] for r in served if r["total"] == total)
+
+    assert value(read(table, grid, False)) is None
+    served = read(table, grid, True)
+    assert len(served) == rows and value(served) == amount
+
+
+_TWO_LINES = [["", "Fees", "Stock", "All Other", ""],
+              ["", "Earned", "Awards", "Compensation", "Total"],
+              ["Name", "($)", "($)(1)", "($)", "($)"]]
+
+
+def _two_line_reading(rows):
+    """La lecture d'un petit tableau par la seule règle, avant et après, remise à nu."""
+    from edgar.proxy import html_extractor as h
+
+    saved = dict(vars(h))
+    try:
+        h._reads_header_lines = False
+        h._find_section_table = lambda *a, **k: True
+        h._extract_table_grid = lambda _table: [*_TWO_LINES, *rows]
+        before = h.extract_director_compensation(True)
+        governance.read_header_lines(h)
+        governance.read_header_lines(h)  # rejouer ne change rien
+        return before, h.extract_director_compensation(True)
+    finally:
+        for name in set(vars(h)) - set(saved):
+            delattr(h, name)
+        for name, value in saved.items():
+            setattr(h, name, value)
+
+
+def test_one_gained_amount_off_its_total_leaves_the_whole_table_as_it_was():
+    rows = [["Ann Lee", "100,000", "20,000", "5,000", "125,000"],
+            ["Bo Ray", "100,000", "20,000", "5,000", "999,000"]]
+    before, after = _two_line_reading(rows)
+    assert before and after == before
+    assert [e.stock_awards for e in _two_line_reading(rows[:1])[1]] == [20000]
+
+
+def test_fetch_governance_sync_reads_header_lines(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_header_lines", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_median_equal_to_an_executive_total_is_withdrawn():
     """D202, TIPT : sans ratio publie, la mediane etait la paie de Barnes (8 215 284)."""
     result = governance.build_pay_ratio(

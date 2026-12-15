@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-15 12:55 UTC",
-      "reveil_precedent": "D207 : une recommandation « contre » servie à tort",
-      "reveil_prochain": "D145 le 15 au soir, D199, D205, D197-2, D203, puis R87",
+      "mis_a_jour": "2026-12-15 20:20 UTC",
+      "reveil_precedent": "D199 : des actions manquantes dans la paie des dirigeants et administrateurs",
+      "reveil_prochain": "D145 (verdict), D205, D197-2, D203, D208, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -780,7 +780,8 @@
     { "ref": "D194-2", "type": "dette", "titre": "Gouvernance : des paies données au mauvais dirigeant", "etat": "LIVRÉ", "pr": "#1139", "note": "Chez Tiptree, chacun portait la paie 2025 du suivant ; corrigé. Aucune société détenue ni suivie." },
     { "ref": "D197", "type": "dette", "titre": "Gouvernance : des postes servis comme des personnes", "etat": "LIVRÉ", "pr": "#1140", "note": "Dix sociétés corrigées (Ryder, Apple Hospitality, Columbia Financial…), aucun montant changé ; aucune détenue ni suivie." },
     { "ref": "D198", "type": "dette", "titre": "Gouvernance : les actions reçues manquent sous l'intitulé « Share Awards »", "etat": "LIVRÉ", "pr": "#1141", "note": "Une quarantaine de sociétés retrouvent les actions reçues ; aucune détenue ni suivie." },
-    { "ref": "D199", "type": "dette", "titre": "Gouvernance : les actions manquent encore quand l'intitulé est sur deux lignes", "etat": "PRÊT", "pr": "—", "note": "Vu sur Zebra ; une quarantaine de tableaux, aucune société détenue ni suivie." },
+    { "ref": "D199", "type": "dette", "titre": "Gouvernance : les actions manquent encore quand l'intitulé est sur deux lignes", "etat": "LIVRÉ", "pr": "#1159", "note": "Zebra, Macy's, Granite et 79 autres tableaux complétés. Aucune société détenue ni suivie." },
+    { "ref": "D208", "type": "dette", "titre": "Gouvernance : les actions manquent quand la colonne a un autre nom", "etat": "PRÊT", "pr": "—", "note": "« Equity Awards » peut mêler actions et options : lire les notes d'abord. Aucune société détenue ni suivie." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "PRÊT", "pr": "—", "note": "Trois exercices par case, en milliers." },

@@ -1263,7 +1263,10 @@ class EDGARService:
     #
     # v40 (D207) : une recommandation du conseil est une phrase du conseil. Un
     # payload v39 de GME sert « AGAINST » sur ses cinq résolutions.
-    _GOVERNANCE_CACHE_VERSION = "v40"
+    #
+    # v41 (D199) : une colonne intitulée sur deux lignes d'en-tête est lue. Un
+    # payload v40 de ZBRA sert les actions de ses administrateurs à `null`.
+    _GOVERNANCE_CACHE_VERSION = "v41"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2263,6 +2266,7 @@ def _fetch_governance_sync(
     governance.read_stacked_headers(html_extractor)  # D191
     governance.read_glued_year(html_extractor)  # D192
     governance.read_split_awards(html_extractor)  # D195-3
+    governance.read_header_lines(html_extractor)  # D199, après D195-3
     governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 
     if selection is None:

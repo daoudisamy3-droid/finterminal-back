@@ -2135,6 +2135,74 @@ def read_split_awards(extractor: Any) -> None:
     extractor._reads_split_awards = True
 
 
+def _on_total(entry: Any, columns: tuple[str, ...]) -> bool:
+    parts = sum(getattr(entry, c) or 0 for c in columns if c != "total")
+    return entry.total is not None and abs(parts - entry.total) <= 2
+
+
+def _only_gains(before: list, after: list, columns: tuple[str, ...]) -> bool:
+    """Aucune ligne perdue, aucun montant changé ; ce qui est ajouté tombe sur son total.
+
+    Une ligne de plus est un autre exercice d'une personne déjà servie (GVA).
+    """
+    served = {(e.name, getattr(e, "year", None)): e for e in before}
+    found = {(e.name, getattr(e, "year", None)): e for e in after}
+    if len(served) != len(before) or len(found) != len(after) or not served.keys() <= found.keys():
+        return False
+    people = {name for name, _ in served}
+    for key, new in found.items():
+        old = served.get(key)
+        fields = [c for c in columns if getattr(old, c, None) != getattr(new, c)]
+        if any(getattr(old, c, None) is not None for c in fields):
+            return False
+        if (old is None or fields) and not (key[0] in people and _on_total(new, columns)):
+            return False
+    return True
+
+
+def read_header_lines(extractor: Any) -> None:
+    """D199 : « Stock » et « Awards » sur deux lignes d'en-tête sont une colonne.
+
+    edgartools ne garde qu'une ligne d'en-tête : chez ZBRA, les actions des dix
+    administrateurs sortaient à `null` alors que le total les comprend. D191 ne
+    joue que quand RIEN n'est servi ; ici le tableau sort, une colonne en moins.
+    Relu avec ses lignes empilées quand une ligne ne tombe pas sur son total, et
+    gardé seulement s'il ne fait que gagner des montants
+    (`docs/phase0/entete-deux-lignes.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_header_lines", False):
+        return
+    split_header = extractor._split_header_data
+    reading = threading.local()
+
+    def split_header_data(grid: list[list[str]], *args: Any, **kwargs: Any) -> Any:
+        directors = getattr(reading, "directors", None)
+        if directors is not None:
+            grid = _stacked_grid(grid, directors) or grid
+        return split_header(grid, *args, **kwargs)
+
+    def reread(extract: Any, columns: tuple[str, ...], directors: bool) -> Any:
+        def extract_people(tree: Any) -> Any:
+            entries = extract(tree)
+            if not entries or all(_on_total(e, columns) for e in entries):
+                return entries
+            reading.directors = directors
+            try:
+                found = extract(tree)
+            finally:
+                reading.directors = None
+            return found if found and _only_gains(entries, found, columns) else entries
+
+        return extract_people
+
+    extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = reread(
+        extractor.extract_summary_compensation, _COMPENSATION_COLUMNS, False)
+    extractor.extract_director_compensation = reread(
+        extractor.extract_director_compensation, _DIRECTOR_COLUMNS, True)
+    extractor._reads_header_lines = True
+
+
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _BOARD_SAYS = (
     re.compile(

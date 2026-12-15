@@ -20,12 +20,22 @@ ainsi. L'etape 2 extrait « tous les depots, outils, sites et noms cites »
 **depuis la video**, l'etape 4 les analyse ensuite. **L'extraction n'a pas
 encore eu lieu**, donc la table est vide a bon droit.
 
-**CORRIGE le 11/12/2026 : l'extraction A DEJA EU LIEU.** Ce paragraphe disait
-que les reels Instagram « restent non analyses, et c'est dit ». C'etait faux, et
-il suffisait de regarder le disque : `~/claude-watch/library/` porte **43
-dossiers, dont 36 reels traites le 24/10/2026**. L'etape 2 du protocole V2 avait
-ete faite, et ses notes etaient la depuis sept semaines. J'ai conclu a une
-impossibilite au lieu de mesurer.
+**CORRIGE le 11/12/2026, PUIS RECORRIGE LE 15/12/2026 — et la deuxieme correction
+annule la premiere.** Ce paragraphe a dit deux choses fausses de suite. D'abord que
+les reels « restent non analyses » (conclusion a une impossibilite sans mesurer).
+Puis, le 11/12, que « l'extraction A DEJA EU LIEU » parce que `~/claude-watch/library/`
+porte **43 dossiers, dont 36 reels traites le 24/10/2026**. **Cette seconde affirmation
+est fausse aussi** : l'existence de 43 dossiers ne dit rien de la liste de l'artefact.
+
+**Mesure du 15/12/2026**, faite en lisant `meta.source` de chaque dossier et en le
+comparant cle par cle aux 116 liens : **9 liens sur 116 sont traites**, soit **7,8 %**.
+Les 36 reels du 24/10 sont **un autre lot** — **27 d'entre eux ne figurent meme pas dans
+l'artefact**. Il reste **107 liens jamais traites** (90 Instagram, 17 YouTube).
+
+**La lecon, et c'est la troisieme fois sur ce dossier : les deux fois, la conclusion a
+precede la mesure.** Un dossier qui existe ne prouve pas qu'une liste est traitee ; seule
+la comparaison cle par cle le prouve. Meme famille que « un 200 ne prouve rien ».
+Detail : [`veille.md`](veille.md).
 
 Ces notes nomment **huit depots**, dont deux deja ecartes par l'Arborescence. Le
 plus instructif est `bashtage/arch` : **il est deja une dependance de production
@@ -39,6 +49,20 @@ grille P0, **aucun n'est encore mesure** », et d'une recherche GitHub.
 
 - Mesures des depots : [`docs/phase0/parallele-veille-depots.md`](../phase0/parallele-veille-depots.md)
 - Mesures des positions vendeuses hors US : [`docs/phase0/parallele-positions-vendeuses-hors-us.md`](../phase0/parallele-positions-vendeuses-hors-us.md)
+
+## La transcription de l'artefact, pour que le moteur puisse la lire
+
+Posee le 2026-12-15 (ligne **R95**, ticket `#1096`). Le moteur du pilote **n'a pas acces aux
+artefacts** : le ticket porte l'erreur obtenue mot pour mot. Tant que les lots ne vivaient que
+dans la page, ils n'avancaient **que quand une session les portait**, et la file s'epuisait.
+
+| fichier | contenu |
+| --- | --- |
+| [`lots.md`](lots.md) | Les **26 lots** P0 a P25, avec leurs candidats, leurs statuts, leur livrable et leur signe de fin. Plus les cinq arbitrages et la table « deja en place ». |
+| [`specs.md`](specs.md) | Les **23 specifications** S1 a S23, formules comprises. |
+| [`veille.md`](veille.md) | Les **116 liens**, les dix depots GH-1 a GH-10, les sujets GH-11 a GH-31, les services payants, et les protocoles V2 et V3. |
+
+**La page reste la source de verite** : en cas de divergence, elle gagne et la copie est refaite.
 
 ## L'artefact porte VINGT-ET-UN lots, pas treize
 

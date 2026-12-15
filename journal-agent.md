@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 23:35 UTC — pilote local (Sonnet) : le capital du fonds fictif tranché à 10 000 € (`#1160`, PR `#1162`)
+
+- **Entrée** : pas de `PAUSE` ; verrou de 21:51 périmé (94 min), repris. Un ticket `arbitrage` ouvert, avec la réponse de Daoudi à 22:48 : « Prends à 10 000€ ».
+- **Appliqué** : l'artefact Parallèle est corrigé (`lots.md`, `specs.md`, `p10-specs.md`), `fund_limits.py` ne change pas. Ticket fermé avec commentaire.
+- **File** : R114 passe de `BLOQUÉ` à `PRÊT` ; reste la trésorerie du livre fictif (Phase 0, DDL à la main).
+- **PR `#1162`** : docs seulement, CI en cours à l'écriture. Non fusionnée (le pilote s'en charge).
+- **À faire** : D145 d'abord si la collecte tourne (voir l'entrée précédente), puis R114 (trésorerie).
+
 ## 2026-12-15 20:30 UTC — pilote local (Opus) : D199, des colonnes de paie perdues par un en-tête sur deux lignes (`#1159`)
 
 - **Entrée** : pas de `PAUSE` ; verrou de 13:14 périmé, repris. Aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

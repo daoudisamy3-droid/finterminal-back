@@ -1539,6 +1539,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _classify_sct_column=None,  # D192
         _parse_comp_dollar=None,  # D196
         _classify_dir_comp_column=None,  # D195-1
+        _build_column_map=None,  # D198
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -2394,6 +2395,98 @@ def test_a_person_with_one_word_only_continues_an_unfinished_name():
 def test_fetch_governance_sync_reads_the_position_column(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_position_column", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+def _award_columns(headers, rows=()):
+    """Les colonnes lues par la chaîne, posée puis retirée."""
+    from edgar.proxy import html_extractor
+
+    saved = {n: getattr(html_extractor, n, None)
+             for n in ("_build_column_map", "_reads_award_synonyms")}
+    html_extractor._reads_award_synonyms = False
+    try:
+        governance.read_award_synonyms(html_extractor)
+        governance.read_award_synonyms(html_extractor)  # rejouer ne change rien
+        return html_extractor._build_column_map(
+            headers, list(rows), html_extractor._classify_sct_column, min_columns=1)
+    finally:
+        for name, value in saved.items():
+            setattr(html_extractor, name, value)
+
+
+@pytest.mark.parametrize("header, column", [
+    ("ShareAwards (1)", "stock_awards"),
+    ("Shareawards ($)3", "stock_awards"),
+    ("LTIP Share Awards (1)($)", "stock_awards"),
+    ("RESTRICTED SHARE AWARDS(1) ($)", "stock_awards"),
+    ("Share-BasedAwards($)(2)", "stock_awards"),
+    ("RSUAWARD(5)(6)($)", "stock_awards"),
+    ("RSUsAward(s)($)(2)", "stock_awards"),
+    ("DSU AWARDS(2)(3)", "stock_awards"),
+    ("Deferred StockUnit Awards($)(1)", "stock_awards"),
+    ("Stock/RSUAwards$(2)", "stock_awards"),
+    ("Stock  & RSUAwards ($)(1)(2)", "stock_awards"),
+    ("Stock/ UnitAwards(2) ($)", "stock_awards"),
+    ("Share/Unit Awards(2)($)", "stock_awards"),
+    ("Restricted Stock Units (RSUs)($)(1)(2)", "stock_awards"),
+    ("Option-BasedAwards(2)", "option_awards"),
+    ("Share Awards (#)", None),
+    ("Equity Awards ($)(1)", None),
+    ("Non-Share-Based Awards ($)", None),
+    ("Fees taken as RSUs", None),
+])
+def test_award_synonyms(header, column):
+    """D198 (`docs/phase0/actions-autres-intitules.md`)."""
+    assert _award_columns(["Year", header]) == {"year": 0, **({column: 1} if column else {})}
+
+
+@pytest.mark.parametrize("headers, rows", [
+    (["Year", "Share Awards", "RSU Awards"], []),  # FTAI
+    (["Year", "RSU Award", "PSU Award(4)"], []),  # FOXF
+    (["Year", "Share Awards (3)"], [["", "#"]]),  # GDRZF
+])
+def test_a_part_of_the_awards_is_never_served_as_the_whole(headers, rows):
+    assert _award_columns(headers, rows) == {"year": 0}
+
+
+def test_a_stock_awards_column_keeps_its_place():
+    assert _award_columns(["Year", "Stock Awards ($)", "RSU Awards ($)"]) == {
+        "year": 0, "stock_awards": 1}
+
+
+@pytest.mark.parametrize("symbol, table, total, stock", [
+    ("APLE", "executives", 5075148, 3800578),
+    ("APLE", "directors", 214996, 114996),
+    ("SKT", "directors", 251262, 175025),
+    ("CBRL", "executives", 6928561, 3476187),
+    ("FLEX", "executives", 44391138, 38446348),
+])
+def test_share_awards_are_served_on_frozen_tables(symbol, table, total, stock):
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_actions_autres_intitules import read
+
+    # Une lecture déjà posée par un test voisin (flags `_reads_*`) sauterait des étapes.
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == table)
+
+    def served(rule):
+        return {r["stock_awards"] for r in read(table, grid, rule) if r["total"] == total}
+
+    assert served(True) == {stock}
+    assert served(False) != {stock}
+
+
+def test_fetch_governance_sync_reads_award_synonyms(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_award_synonyms", seen.append)
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen

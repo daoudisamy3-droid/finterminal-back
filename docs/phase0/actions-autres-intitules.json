@@ -1,0 +1,784 @@
+{
+ "vu": {
+  "tables": 3608,
+  "rows": 32480,
+  "changed_tables": 51,
+  "tying_before": 30035,
+  "tying_after": 30497,
+  "pension_is_total_before": 0,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [
+   [
+    "BLZE",
+    "executives",
+    "Tina Cessna",
+    2025,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "BDN",
+    "executives",
+    "Gerard H. Sweeney",
+    2023,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "BDN",
+    "executives",
+    "Thomas E. Wirth",
+    2023,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Anne Olson",
+    2025,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Anne Olson",
+    2024,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Anne Olson",
+    2023,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Bhairav Patel",
+    2025,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Bhairav Patel",
+    2024,
+    [
+     "stock_awards"
+    ]
+   ],
+   [
+    "CSR",
+    "executives",
+    "Bhairav Patel",
+    2023,
+    [
+     "stock_awards"
+    ]
+   ]
+  ],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "WCN",
+    "executives",
+    0,
+    13,
+    0,
+    13
+   ],
+   [
+    "MFA",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "ENTX",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "LAC",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "FBIZ",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "PZZA",
+    "directors",
+    8,
+    8,
+    1,
+    8
+   ],
+   [
+    "BLZE",
+    "executives",
+    3,
+    7,
+    0,
+    6
+   ],
+   [
+    "SHEN",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "BDN",
+    "executives",
+    15,
+    15,
+    0,
+    13
+   ],
+   [
+    "SPNT",
+    "directors",
+    8,
+    8,
+    1,
+    8
+   ],
+   [
+    "SPNT",
+    "executives",
+    5,
+    12,
+    0,
+    12
+   ],
+   [
+    "AGO",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "AGO",
+    "executives",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "NMIH",
+    "directors",
+    8,
+    8,
+    1,
+    8
+   ],
+   [
+    "PTON",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "PEB",
+    "executives",
+    3,
+    9,
+    0,
+    9
+   ],
+   [
+    "FROG",
+    "executives",
+    11,
+    11,
+    0,
+    11
+   ],
+   [
+    "IVZ",
+    "executives",
+    18,
+    18,
+    0,
+    18
+   ],
+   [
+    "SAM",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "BHVN",
+    "executives",
+    12,
+    12,
+    8,
+    12
+   ],
+   [
+    "RLJ",
+    "executives",
+    0,
+    17,
+    0,
+    17
+   ],
+   [
+    "CSR",
+    "executives",
+    6,
+    6,
+    0,
+    0
+   ],
+   [
+    "MQ",
+    "directors",
+    11,
+    11,
+    3,
+    11
+   ],
+   [
+    "CBRL",
+    "executives",
+    8,
+    14,
+    0,
+    14
+   ],
+   [
+    "UUUU",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "UUUU",
+    "executives",
+    5,
+    5,
+    0,
+    1
+   ],
+   [
+    "THO",
+    "executives",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "FIP",
+    "directors",
+    3,
+    3,
+    2,
+    3
+   ],
+   [
+    "VNDA",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "NXT",
+    "executives",
+    0,
+    14,
+    0,
+    14
+   ],
+   [
+    "EG",
+    "directors",
+    12,
+    12,
+    0,
+    12
+   ],
+   [
+    "BF-B",
+    "directors",
+    10,
+    10,
+    1,
+    10
+   ],
+   [
+    "CLDT",
+    "executives",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "ORRF",
+    "executives",
+    15,
+    15,
+    0,
+    13
+   ],
+   [
+    "SSRM",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "APLE",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "APLE",
+    "executives",
+    15,
+    15,
+    0,
+    15
+   ],
+   [
+    "EPR",
+    "executives",
+    10,
+    14,
+    0,
+    14
+   ],
+   [
+    "SKT",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "CRSP",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "ARX",
+    "directors",
+    3,
+    3,
+    0,
+    3
+   ],
+   [
+    "ARX",
+    "executives",
+    5,
+    5,
+    4,
+    5
+   ],
+   [
+    "WING",
+    "executives",
+    5,
+    14,
+    0,
+    14
+   ],
+   [
+    "TTMI",
+    "directors",
+    8,
+    8,
+    1,
+    8
+   ],
+   [
+    "SKT",
+    "executives",
+    5,
+    13,
+    0,
+    13
+   ],
+   [
+    "SSNC",
+    "directors",
+    7,
+    7,
+    0,
+    7
+   ],
+   [
+    "ACGL",
+    "directors",
+    12,
+    12,
+    2,
+    12
+   ],
+   [
+    "WTW",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "WTW",
+    "executives",
+    14,
+    14,
+    0,
+    14
+   ],
+   [
+    "FLEX",
+    "executives",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "PHM",
+    "directors",
+    10,
+    10,
+    1,
+    10
+   ]
+  ],
+  "C3_value_changed": [],
+  "C3_other_field_filled": [
+   [
+    "SKT",
+    "directors",
+    "Jeffrey B. Citrin",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "David B. Henry",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Sandeep L. Mathrani",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Thomas J. Reddin",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Bridget M. Ryan-Berman",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Susan E. Skerritt",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Sonia Syngal",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Steven B. Tanger",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "directors",
+    "Luis A. Ubiñas",
+    null,
+    [
+     "fees_earned",
+     "stock_awards",
+     "other_compensation"
+    ]
+   ],
+   [
+    "SKT",
+    "executives",
+    "Stephen Yalof",
+    2025,
+    [
+     "stock_awards",
+     "non_equity_incentive"
+    ]
+   ],
+   [
+    "SKT",
+    "executives",
+    "Michael J. Bilerman",
+    2025,
+    [
+     "stock_awards",
+     "non_equity_incentive"
+    ]
+   ],
+   [
+    "SKT",
+    "executives",
+    "Leslie A. Swanson",
+    2025,
+    [
+     "stock_awards",
+     "non_equity_incentive"
+    ]
+   ],
+   [
+    "SKT",
+    "executives",
+    "Jessica K. Norman",
+    2025,
+    [
+     "stock_awards",
+     "non_equity_incentive"
+    ]
+   ],
+   [
+    "SKT",
+    "executives",
+    "Justin C. Stein",
+    2025,
+    [
+     "stock_awards",
+     "non_equity_incentive"
+    ]
+   ]
+  ],
+  "names_of_grown_tables": {
+   "WCN executives": [
+    "Domenico D. “Dan” Pio",
+    "James M. Little",
+    "Mary Anne Whitney",
+    "Patrick J. Shea",
+    "Ronald J. Mittelstaedt"
+   ],
+   "BLZE executives": [
+    "Gleb Budman",
+    "Marc Suidan",
+    "Tina Cessna"
+   ],
+   "SPNT executives": [
+    "David E. Govrin",
+    "James J. McKinney",
+    "Rob Gibbs",
+    "Scott Egan",
+    "Thomas Leonardo Global"
+   ],
+   "PEB executives": [
+    "Jon E. Bortz",
+    "Raymond D. Martz",
+    "Thomas C. Fisher"
+   ],
+   "RLJ executives": [
+    "Chad D. Perry",
+    "Frederick D. McKalip",
+    "Leslie D. Hale",
+    "Nikhil Bhalla",
+    "Robert L. Johnson",
+    "Sean M. Mahoney",
+    "Thomas Bardenett"
+   ],
+   "CBRL executives": [
+    "Bruce Hoffmeister",
+    "Craig Pommells",
+    "Donna Roberts",
+    "Douglas Hisel",
+    "Julie Masino",
+    "Richard Wolfson"
+   ],
+   "NXT executives": [
+    "Bruce Ledesma",
+    "Charles Boynton",
+    "Daniel Shugar",
+    "Howard Wenger",
+    "Nicholas (Marco) Miller"
+   ],
+   "EPR executives": [
+    "Gregory E. Zimmerman",
+    "Gregory K. Silvers",
+    "Mark A. Peterson",
+    "Paul R. Turvey",
+    "Tonya L. Mater"
+   ],
+   "WING executives": [
+    "Alex R. Kaleida",
+    "Donnie S. Upshaw",
+    "Marisa J. Carona",
+    "Michael J. Skipworth",
+    "Rajneesh Kapoor"
+   ],
+   "SKT executives": [
+    "Jessica K. Norman",
+    "Justin C. Stein",
+    "Leslie A. Swanson",
+    "Michael J. Bilerman",
+    "Stephen Yalof"
+   ]
+  }
+ },
+ "neuf": {
+  "tables": 293,
+  "rows": 1955,
+  "changed_tables": 3,
+  "tying_before": 1792,
+  "tying_after": 1811,
+  "pension_is_total_before": 0,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "DGXX",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "DGXX",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "CYPH",
+    "directors",
+    0,
+    9,
+    0,
+    9
+   ]
+  ],
+  "C3_value_changed": [],
+  "C3_other_field_filled": [],
+  "names_of_grown_tables": {
+   "CYPH directors": [
+    "Christian Richard",
+    "James Cavanaugh",
+    "Joseph Loscalzo",
+    "Khing Oei",
+    "Nissim Mashiach",
+    "Patricia Martin",
+    "Richard Schilsky",
+    "Thomas Dietz",
+    "William Li"
+   ]
+  }
+ }
+}

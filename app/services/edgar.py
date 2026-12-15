@@ -1244,7 +1244,10 @@ class EDGARService:
     #
     # v34 (D195-3) : des actions publiées sur plusieurs colonnes sont lues
     # entières. Un payload v33 de GS ou de MRK n'a aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v34"
+    #
+    # v35 (D202) : une médiane égale au total d'un dirigeant sort à `null`.
+    # Un payload v34 de TIPT sert la paie de Barnes comme salaire médian.
+    _GOVERNANCE_CACHE_VERSION = "v35"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2347,6 +2350,9 @@ def _fetch_governance_sync(
             "edgar governance %s : passage du pay ratio illisible : %s: %s",
             symbol, type(e).__name__, e,
         )
+    comp_rows, comp_empty = governance.build_compensation_rows(
+        _records(read("summary_compensation_table"))
+    )
     pay_ratio = governance.build_pay_ratio(
         ratio=getattr(raw_ratio, "ratio", None),
         ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
@@ -2356,6 +2362,8 @@ def _fetch_governance_sync(
         peo_total_comp=peo_total,
         peo_totals=governance.latest_peo_totals(peo_years),
         ratio_section=ratio_section,
+        executive_totals=[r["total"] for r in comp_rows if r.get("total")]
+        + governance.latest_peo_totals(peo_years),
     )
 
     # Les deux tableaux se complètent : `pay_vs_performance` porte les
@@ -2381,9 +2389,6 @@ def _fetch_governance_sync(
         "years": pvp_years,
     }
 
-    comp_rows, comp_empty = governance.build_compensation_rows(
-        _records(read("summary_compensation_table"))
-    )
     dir_rows, dir_empty = governance.build_director_rows(
         _records(read("director_compensation_table"))
     )

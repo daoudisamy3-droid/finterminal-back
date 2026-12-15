@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 07:35 UTC — pilote local (Sonnet) : D195-2, trois tableaux de paie vides (`#1138`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : trois intitulés non lus vidaient `AGM` (« SARsAwards », « Stockand RSUAwards »), `PCTY` (« Stock-basedAwards ») et `CSCO` (« Total asAdjusted » pris pour le total). `ticker_governance("CSCO")` sert `rows: []` avant déploiement.
+- **Fait** : `#1138`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache `v30`. 42 lignes retrouvées, toutes justes ; panel neuf de 164 tableaux, aucun changement. Suite locale 9 222 passés, 2 échecs connus.
+- **À faire** : relire `ticker_governance("CSCO")` après déploiement (12 lignes, Robbins 48 527 813) ; relire `CAT` (D195-1) ; D145 le 15 au soir, D194-2, D195-3, R87.
+
 ## 2026-12-15 05:43 UTC — pilote local (Sonnet) : D195-1, salaires manquants et retraites inventées (`#1137`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`.

@@ -5,7 +5,7 @@
       "chantier": "—",
       "mis_a_jour": "2026-12-15 09:40 UTC",
       "reveil_precedent": "D195-3 : des tableaux de paie vides (Goldman Sachs, Merck)",
-      "reveil_prochain": "D145 le 15 au soir, D201, D199, D200, D197-2, puis R87",
+      "reveil_prochain": "D145 le 15 au soir, D201, D202, D199, D200, D197-2, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 518 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -787,6 +787,7 @@
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
     { "ref": "D195-3", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1142", "note": "Goldman Sachs, Merck, Gen Digital et sept autres sont complets ; aucune détenue ni suivie." },
     { "ref": "D201", "type": "dette", "titre": "Gouvernance : un tableau de cibles est lu à la place du tableau de paie", "etat": "PRÊT", "pr": "—", "note": "Vu sur Cirrus Logic, dont les dirigeants sortent vides." },
+    { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "PRÊT", "pr": "—", "note": "Vu sur Tiptree ; nombre de sociétés à compter." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }

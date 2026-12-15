@@ -1,0 +1,132 @@
+{
+ "vu": {
+  "tables": 1378,
+  "changed": {
+   "vu salaire-decale-3-brut SPHR": {
+    "gone": [
+     [
+      "James L. Dolan",
+      2024,
+      17997716
+     ],
+     [
+      "Jennifer Koester",
+      2024,
+      4449889
+     ],
+     [
+      "David Granville-Smith",
+      2024,
+      1743811
+     ],
+     [
+      "Andrea Greenberg",
+      2024,
+      3082446
+     ],
+     [
+      "Gregory Brunner",
+      2024,
+      499279
+     ]
+    ],
+    "new": [
+     [
+      "James L. Dolan",
+      2024,
+      27441193
+     ],
+     [
+      "James L. Dolan",
+      2023,
+      16310205
+     ],
+     [
+      "Jennifer Koester",
+      2024,
+      13012833
+     ],
+     [
+      "David Granville-Smith",
+      2024,
+      3930355
+     ],
+     [
+      "David Granville-Smith",
+      2023,
+      4850402
+     ],
+     [
+      "Andrea Greenberg",
+      2024,
+      6550636
+     ],
+     [
+      "Andrea Greenberg",
+      2023,
+      6443602
+     ],
+     [
+      "Gregory Brunner",
+      2024,
+      1029191
+     ],
+     [
+      "Gregory Brunner",
+      2023,
+      176054
+     ]
+    ],
+    "new_untied": [],
+    "rows": [
+     13,
+     17
+    ]
+   },
+   "vu salaire-decale-3-brut FELE": {
+    "gone": [
+     [
+      "Joseph A. Ruzynski",
+      2025,
+      5072064
+     ],
+     [
+      "Joseph A. Ruzynski",
+      2024,
+      7926384
+     ]
+    ],
+    "new": [
+     [
+      "Joseph A. Ruzynski",
+      2025,
+      5072064
+     ],
+     [
+      "Gregg C. Sengstack",
+      2024,
+      7926384
+     ]
+    ],
+    "new_untied": [
+     [
+      "Joseph A. Ruzynski",
+      2025
+     ],
+     [
+      "Gregg C. Sengstack",
+      2024
+     ]
+    ],
+    "rows": [
+     9,
+     9
+    ]
+   }
+  }
+ },
+ "I": {
+  "tables": 103,
+  "changed": {}
+ }
+}

@@ -1,0 +1,2053 @@
+{
+ "read_at": "2026-12-15T13:51:16+00:00",
+ "panel": "dev",
+ "symbols": {
+  "GME (controle)": {
+   "accession": "0001193125-26-235130",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": " Against Abstain 01 - Ryan Cohen 02 - Alain (Alan) Attal 03 - Lawrence (Larry) Cheng 04 - James (Jim) Grube 05 - Nathaniel (Nat) Turner THE BOARD OF DIRECTORS RECOMMENDS A VOTE FOR PROPOSALS 2 THROUGH 5:. For Against Abstain For Against Abs"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "nt or represented by proxy and entitled to vote at the annual meeting on this proposal. Abstentions (if any) will have the same effect as a vote “against” this proposal. Broker non-votes (if any) will have no effect on this prop"
+      },
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "ny’s compensation philosophy and the factors that the Compensation Committee considered in making compensation decisions. |  | Accordingly, the Board recommends that stockholders vote FOR the following resolution: |  | “RESOLVED, that the Company’s st"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "NDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR FISCAL 2026. PROXIES SOLICITED BY THIS PROXY STATEMENT WILL BE VOTED FOR THIS PROPOSAL UNLESS A VOTE AGAINST THE PROPOSAL OR ABSTENTION IS SPECIFICALLY INDICATED. |  | Change in Indepen"
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL OF CEO PERFORMANCE AWARD",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "ally empowered to vote in the absence of voting instructions from the beneficial owner. Abstentions (if any) will have the same effect as a vote “against” this proposal. |  |  11. Who Counts the Votes? |  | We have engaged Computershare"
+      },
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "ny’s compensation philosophy and the factors that the Compensation Committee considered in making compensation decisions. |  | Accordingly, the Board recommends that stockholders vote FOR the following resolution: |  | “RESOLVED, that the Company’s st"
+      }
+     ]
+    },
+    {
+     "number": 5,
+     "description": "APPROVAL OF AMENDMENT NO. 2 TO OUR CERTIFICATE OF INCORPORATION TO INCREASE AUTHORIZED SHARES OF COMMON STOCK",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "OTE FOR THE APPROVAL OF THE AUTHORIZED SHARES AMENDMENT. PROXIES SOLICITED BY THIS PROXY STATEMENT WILL BE VOTED FOR THIS PROPOSAL UNLESS A VOTE AGAINST THE PROPOSAL OR AN ABSTENTION IS SPECIFICALLY INDICATED. |  | Purpose of the"
+      }
+     ]
+    }
+   ]
+  },
+  "Unum Group (5513)": {
+   "accession": "0000005513-26-000026",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of the 11 Director Nominees Named in this Proxy Statement FOR each nominee",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Advisory Vote to Approve Executive Compensation FOR",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": []
+    },
+    {
+     "number": 3,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm FOR",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": []
+    }
+   ]
+  },
+  "Valaris Ltd (314808)": {
+   "accession": "0000314808-26-000085",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "POWER INTEGRATIONS INC (833640)": {
+   "accession": "0000833640-26-000065",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 2,
+       "valeur": "FOR",
+       "extrait": "the Nominating and Governance Committee will act to determine whether to accept the director’s conditional resignation and will submit such recommendation for prompt consideration by the Board, and the Board will act o"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "AMEND THE 2016 INCENTIVE AWARD PLAN TO INCREASE THE NUMBER OF SHARES RESERVED FOR ISSUANCE THEREUNDER",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": "AGAINST"
+    },
+    {
+     "number": 5,
+     "description": "Important Notice Regarding the Availability of Proxy Materials for the Annual Meeting of Stockholders to Be Held on",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": "AGAINST"
+    }
+   ]
+  },
+  "BELDEN INC. (913142)": {
+   "accession": "0000913142-26-000011",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "BXP, Inc. (1037540)": {
+   "accession": "0001037540-26-000010",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "/ Election of Directors",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "/ Advisory Vote on Named Executive Officer Compensation",
+     "type": "say_on_pay",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "Abstentions shall be included in determining the number of shares present and entitled to vote on the proposal, thus having the effect of a vote against the proposal. Broker non-votes, if any, are not counted in determining t"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "/ Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "ake a statement if he or she desires to do so and will be available to respond to appropriate questions. |  |  Recommendation of the Board |  The Board of Directors unanimously recommends a vote “FOR” the ratification of the appointment of PricewaterhouseCoop"
+      }
+     ]
+    }
+   ]
+  },
+  "ALIGN TECHNOLOGY INC (1097149)": {
+   "accession": "0001097149-26-000023",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Advisory Vote to Approve the Compensation of our Named Executive Officers",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "Ratification of Special Meeting Provision in our Bylaws",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 7,
+     "description": "“Management’s Discussion and Analysis of Financial Condition and Results of Operations,” and in particular, the risks",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Howmet Aerospace Inc. (4281)": {
+   "accession": "0001104659-26-039940",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": []
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": []
+    },
+    {
+     "number": 3,
+     "description": "ADVISORY APPROVAL OF EXECUTIVE COMPENSATION",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": []
+    }
+   ]
+  },
+  "PIPER SANDLER COMPANIES (1230245)": {
+   "accession": "0001104659-26-041101",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "Roblox Corp (1315098)": {
+   "accession": "0001104659-26-044362",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Class II Directors",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Advisory Vote on the Compensation of Our Named Executive Officers",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Ratification of the Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 7,
+     "description": "Management’s Discussion and Analysis of Financial Condition and Results of Operations from pages 71-72 in our Annual",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": []
+    }
+   ]
+  },
+  "ELUTIA INC. (1708527)": {
+   "accession": "0001104659-26-046897",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "APPROVAL OF THE FIRST AMENDMENT TO THE ELUTIA INC.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL, ON AN ADVISORY, NON-BINDING BASIS, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "Approve, on an advisory and non-binding basis, the frequency of future advisory say-on-pay votes (“say-on-frequency",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "uniQure N.V. (1590560)": {
+   "accession": "0001104659-26-048969",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ADOPTION OF THE 2025 DUTCH STATUTORY ANNUAL ACCOUNTS",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "DISCHARGE OF LIABILITY OF THE MEMBERS OF THE BOARD OF DIRECTORS",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": " Proposal No. 15) |  XVI. Any other business that may properly come before the meeting or any adjournment of the meeting |  XVII. Closing |  |  | Our Board recommends that you vote “FOR” the voting proposals above and “ONE YEAR” for Proposal No."
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "t considered to be votes cast and, accordingly, will have no effect on the outcome of the vote on this proposal. |  | BOARD RECOMMENDATION |  | The Board unanimously recommends that Shareholders vote “FOR” the grant of discharge of liability of the members of the "
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "“FOR” reappointment of Madhavan Balachandran as non-executive director.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "“FOR” reappointment of Jack Kaye as non-executive director.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "“FOR” reappointment of Leonard Post, Ph.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 6,
+     "description": "DESIGNATION OF THE BOARD AS THE COMPETENT BODY TO ISSUE ORDINARY SHARES AND GRANT RIGHTS TO SUBSCRIBE FOR ORDINARY",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 7,
+     "description": "“FOR” designation of the Board as the competent body to exclude or limit pre-emptive rights upon the issuance of",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": " Proposal No. 15) |  XVI. Any other business that may properly come before the meeting or any adjournment of the meeting |  XVII. Closing |  |  | Our Board recommends that you vote “FOR” the voting proposals above and “ONE YEAR” for Proposal No."
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "icient to adopt this proposal. Abstentions and broker non-votes will have no effect on the outcome of this vote. |  | BOARD RECOMMENDATION |  | The Board unanimously recommends that Shareholders vote “FOR” the designation of the Board as the competent body to excl"
+      }
+     ]
+    },
+    {
+     "number": 8,
+     "description": "REAUTHORIZATION OF THE BOARD TO REPURCHASE ORDINARY SHARES",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": " Proposal No. 15) |  XVI. Any other business that may properly come before the meeting or any adjournment of the meeting |  XVII. Closing |  |  | Our Board recommends that you vote “FOR” the voting proposals above and “ONE YEAR” for Proposal No."
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "t considered to be votes cast and, accordingly, will have no effect on the outcome of the vote on this proposal. |  | BOARD RECOMMENDATION |  | The Board unanimously recommends that Shareholders vote “FOR” the authorization of the Board to repurchase fully paid-up"
+      }
+     ]
+    },
+    {
+     "number": 9,
+     "description": "APPOINTMENT OF KPMG ACCOUNTANTS N.V.",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 10,
+     "description": "APPROVAL, ON AN ADVISORY BASIS, OF THE COMPENSATION OF THE NAMED EXECUTIVE OFFICERS OF THE COMPANY",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 11,
+     "description": "Several of the agenda items above are presented to the 2026 Annual Meeting because the Company is organized under the",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 12,
+     "description": "AMENDMENT AND RESTATEMENT OF THE 2014 PLAN TO INCREASE THE NUMBER OF SHARES AVAILABLE FOR ISSUANCE UNDER THE 2014 PLAN",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 13,
+     "description": "AMENDMENT TO THE COMPANY’S ARTICLES OF ASSOCIATION TO REFLECT LARGE COMPANY REGIME AND AUTHORIZATION TO IMPLEMENT SUCH",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 14,
+     "description": "AMENDMENT TO THE COMPANY’S THE ARTICLES OF ASSOCIATION TO INCREASE THE AUTHORIZED SHARE CAPITAL AND NUMBER OF ORDINARY",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 15,
+     "description": "“FOR” the amendment to the Articles of Association to include a federal forum selection provision.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Fidelity National Financial, Inc. (1331875)": {
+   "accession": "0001104659-26-051485",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "independent |  registered public accounting firm for the 2026 fiscal year. |  | HOW DOES THE BOARD RECOMMEND THAT I VOTE | ON THESE PROPOSALS? |  | The board | recommends that you vote \"FOR ALL\" director nominees in Proposal 1, and \"FOR\" Proposals 2"
+      },
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "esented and entitled |  to vote at the meeting is required for approval. Abstentions and broker non-votes, if any, |  will have the effect of a vote against this proposal. Because this proposal is considered |  a \"routine\" matter un"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "Amend Our Articles of Incorporation to Implement Annual Elections of Directors",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "independent |  registered public accounting firm for the 2026 fiscal year. |  | HOW DOES THE BOARD RECOMMEND THAT I VOTE | ON THESE PROPOSALS? |  | The board | recommends that you vote \"FOR ALL\" director nominees in Proposal 1, and \"FOR\" Proposals 2"
+      },
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "esented and entitled |  to vote at the meeting is required for approval. Abstentions and broker non-votes, if any, |  will have the effect of a vote against this proposal. Because this proposal is considered |  a \"routine\" matter un"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote on Executive Compensation",
+     "type": "say_on_pay",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "independent |  registered public accounting firm for the 2026 fiscal year. |  | HOW DOES THE BOARD RECOMMEND THAT I VOTE | ON THESE PROPOSALS? |  | The board | recommends that you vote \"FOR ALL\" director nominees in Proposal 1, and \"FOR\" Proposals 2"
+      },
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "esented and entitled |  to vote at the meeting is required for approval. Abstentions and broker non-votes, if any, |  will have the effect of a vote against this proposal. Because this proposal is considered |  a \"routine\" matter un"
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "Ratification of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "independent |  registered public accounting firm for the 2026 fiscal year. |  | HOW DOES THE BOARD RECOMMEND THAT I VOTE | ON THESE PROPOSALS? |  | The board | recommends that you vote \"FOR ALL\" director nominees in Proposal 1, and \"FOR\" Proposals 2"
+      },
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "esented and entitled |  to vote at the meeting is required for approval. Abstentions and broker non-votes, if any, |  will have the effect of a vote against this proposal. Because this proposal is considered |  a \"routine\" matter un"
+      }
+     ]
+    }
+   ]
+  },
+  "Morgan Stanley Emerging Markets Domestic Debt Fund, Inc. (1388141)": {
+   "accession": "0001104659-26-055970",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "NLIGHT, INC. (1124796)": {
+   "accession": "0001124796-26-000018",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "ed to vote thereon. Abstentions are considered votes present and entitled to vote on this proposal, and thus will have the same effect as a vote “AGAINST” the proposal. Broker non-votes will have no effect on the outcome of thi"
+      },
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "ted by proxy at the Annual Meeting and entitled to vote thereon to be approved. Broker non-votes will have no effect on this proposal. |  | THE BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” THE NOMINEE NAMED ABOVE. |  | Table of Contents |  |  PROPOSAL NO."
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "ed to vote thereon. Abstentions are considered votes present and entitled to vote on this proposal, and thus will have the same effect as a vote “AGAINST” the proposal. Broker non-votes will have no effect on the outcome of thi"
+      },
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "thereon. Abstentions will have the effect of a vote \"AGAINST\" this proposal and broker non-votes will have no effect on this proposal. |  | THE BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” THE RATIFICATION OF THE APPOINTMENT OF KPMG LLP. |  | Table of"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "ADVISORY VOTE ON COMPENSATION OF NAMED EXECUTIVE OFFICERS",
+     "type": "say_on_pay",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "ed to vote thereon. Abstentions are considered votes present and entitled to vote on this proposal, and thus will have the same effect as a vote \"AGAINST\" the proposal. Broker non-votes will have no effect on the outcome of thi"
+      },
+      {
+       "motif": 0,
+       "valeur": "FOR",
+       "extrait": "thereon. Abstentions will have the effect of a vote \"AGAINST\" this proposal and broker non-votes will have no effect on this proposal. |  | THE BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” |  | THE APPROVAL ON AN ADVISORY, NON-BINDING BASIS OF THE COM"
+      }
+     ]
+    }
+   ]
+  },
+  "Dorman Products, Inc. (868780)": {
+   "accession": "0001140361-26-013339",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors” for biographical information for each of these directors that supports the Board’s determination",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 7,
+     "description": "Management’s Discussion and Analysis of Financial Condition and Results of Operations - Results of Operations” of our",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Backblaze, Inc. (1462056)": {
+   "accession": "0001140361-26-014778",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "ICF International, Inc. (1362004)": {
+   "accession": "0001140361-26-016102",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Elect three (3) directors to the Board to serve for a term expiring at our annual meeting of stockholders in 2029.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Provide an advisory vote regarding ICF International’s overall pay-for-performance named executive officer compensation",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "Approve the ICF International, Inc. 2026 Omnibus Incentive Plan (the “2026 Incentive Plan”) Page 16 FOR Majority of the",
+     "type": "equity_plan",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "Ratify the selection of Grant Thornton LLP (“Grant Thornton”) as our independent registered public accounting firm for",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "STANDARD BIOTOOLS INC. (1162194)": {
+   "accession": "0001140361-26-017100",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Class I Directors",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "e counted as votes cast and will result in the applicable nominee(s) receiving fewer votes cast “FOR” such nominee(s). |  | RECOMMENDATION |  | Our Board unanimously recommends a vote “FOR” the election of each of our Board’s nominees, Michael Egho"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "Advisory Vote on the Compensation of Our Named Executive Officers as Disclosed in this Proxy Statement",
+     "type": "say_on_pay",
+     "recommendation": "AGAINST",
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "s as disclosed in this proxy statement. You may vote “FOR,” “AGAINST,” or “ABSTAIN” on this proposal. Abstentions have the same effect as a vote against this proposal. Broker non-votes are not included in the tabulation of vot"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Ratification of the Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "ated as votes against this proposal. Broker non-votes, if any, will not affect the outcome of voting on this proposal. |  | Recommendation |  | Our Board unanimously recommends a vote “FOR” the ratification of the appointment of PwC as our independ"
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "Approval of our 2026 Equity Incentive Plan",
+     "type": "equity_plan",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "Approval of an Amendment to our Amended and Restated 2017 Employee Stock Purchase Plan",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": []
+    }
+   ]
+  },
+  "P3 Health Partners Inc. (1832511)": {
+   "accession": "0001140361-26-018240",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "tes cast and, accordingly, will have no effect on the outcome of the vote on this proposal. |  | Recommendation of the Board of Directors |  |  The Board of Directors unanimously recommends a vote FOR the election of each of the below Class II Director nominee"
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "tes cast and, accordingly, will have no effect on the outcome of the vote on this proposal. |  | Recommendation of the Board of Directors |  |  The Board of Directors unanimously recommends a vote FOR the election of each of the below Class II Director nominee"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Approval, on an Advisory (Non-Binding) Basis, of the Compensation of our Named Executive Officers (“Say-on-Pay Vote”)",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "y of the votes cast. Abstentions and broker non-votes will have no effect on this proposal. |  | Recommendation of the Board of Directors |  |  The Board of Directors unanimously recommends a vote FOR the approval, on an advisory (non-binding) basis, of the co"
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "Approval, in accordance with Nasdaq Listing Rule 5635(d), of the issuance of up to 3,341,130 shares of Class A common",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 7,
+     "description": "“Management’s Discussion and Analysis of Financial Condition and Results of Operations-Liquidity and Capital Resources”",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "CREDITRISKMONITOR COM INC (315958)": {
+   "accession": "0001140361-26-026642",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF THE APPOINTMENT OF COHNREZNICK LLP",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "mmittee is to pre-approve the engagement of the Company’s independent auditors and the furnishing of all audit and non-audit services. |  | The Board unanimously recommends a vote “FOR” ratification of CohnReznick LLP as the Company’s independe"
+      }
+     ]
+    }
+   ]
+  },
+  "DIODES INC /DEL/ (29002)": {
+   "accession": "0001193125-26-138028",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "Kraft Heinz Co (1637459)": {
+   "accession": "0001193125-26-141397",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "Hyperfine, Inc. (1833769)": {
+   "accession": "0001193125-26-147623",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "ClearPoint Neuro, Inc. (1285550)": {
+   "accession": "0001193125-26-151345",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": []
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF THE APPOINTMENT OF OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "g power of the shares present in person or represented by proxy at the Annual Meeting and entitled to vote generally on the subject matter, vote “FOR” the proposal. You may vote “FOR,” “AGAINST” or “ABSTAIN” from |  | voting on"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "ADVISORY (NON-BINDING) VOTE TO APPROVE EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL OF THE SEVENTH AMENDED AND RESTATED 2013 INCENTIVE COMPENSATION PLAN",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Third Coast Bancshares, Inc. (1781730)": {
+   "accession": "0001193125-26-159039",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      },
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "APPROVAL OF AMENDED AND RESTATED THIRD COAST BANCSHARES, INC. 2019 OMNIBUS INCENTIVE PLAN",
+     "type": "equity_plan",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      },
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      },
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "cshares, Inc. 2019 Omnibus Incentive Plan (Proposal 2) and the proposal to ratify the appointment of Whitley Penn LLP (Proposal 3), you may vote for the proposal, against the proposal or abstain from voting on the proposa"
+      }
+     ]
+    }
+   ]
+  },
+  "PennyMac Financial Services, Inc. (1745916)": {
+   "accession": "0001193125-26-164086",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "ADVISORY (NON-BINDING) VOTE TO APPROVE EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Palladyne AI Corp. (1826681)": {
+   "accession": "0001193125-26-170401",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Class II Director",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Approval of the Palladyne AI Corp. 2021 Equity Incentive Plan, as Amended and Restated, to Increase the Number of",
+     "type": "equity_plan",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "Approval of Restricted Stock Unit Awards To Our Senior Executives",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "WATSCO INC (105016)": {
+   "accession": "0001193125-26-174970",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Advisory Resolution Regarding the Compensation of our Named Executive Officers",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "Ratification of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Green Thumb Industries Inc. (1795139)": {
+   "accession": "0001193125-26-178679",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "Slide Insurance Holdings, Inc. (1886428)": {
+   "accession": "0001193125-26-187126",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "PROPOSAL NO. 1 |  |  |  ELECTION OF DIRECTORS |  THE BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE ELECTION OF EACH OF THE BELOW DIRECTOR NOMINEES |  | Our B"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTANTS FOR 2026 FISCAL YEAR",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "PROPOSAL NO. 2 |  |  |  RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTANTS FOR 2026 FISCAL YEAR |  THE BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE RATIFICATION OF OUR INDEPENDENT REGISTERED PUBLIC ACCO"
+      },
+      {
+       "motif": 4,
+       "valeur": "FOR",
+       "extrait": "2. Ratification of the appointment of Forvis Mazars, LLP as Slide’s independent registered public accounting firm for the 2026 fiscal year. For Against Abstain Note: To transact such other business that may properly com"
+      }
+     ]
+    }
+   ]
+  },
+  "Evercore Inc. (1360901)": {
+   "accession": "0001193125-26-191911",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "NON-BINDING, ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "roposal |  |  What is being voted on. An advisory vote to approve the 2025 compensation of our NEOs (“Say on Pay”). |  |  Board recommendation. Our Board unanimously recommends that you vote “FOR” the resolution approving the 2025 compensation of our NEOs"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "val of the Fourth Amended and Restated 2016 Evercore Inc. Stock Incentive Plan (the “Fourth Amended 2016 Plan”). |  | Board recommendation. Our Board unanimously recommends that you vote “FOR” the approval of the Fourth Amended 2016 Plan. |  | Importance "
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL OF THE FOURTH AMENDED AND RESTATED 2016 EVERCORE INC.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Heritage Insurance Holdings, Inc. (1598665)": {
+   "accession": "0001193125-26-197339",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Elect six members of the Board of Directors to serve until the 2027 Annual Meeting of Stockholders or until their",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Ratify the appointment of Plante & Moran, PLLC as our independent registered public accounting firm for the fiscal year",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Approve, on an advisory basis, the compensation of our named executive officers, which we refer to as “Say on Pay” FOR",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "Approve, on an advisory basis, the frequency of future advisory votes on the compensation of our named executive",
+     "type": "say_on_pay_frequency",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Coya Therapeutics, Inc. (1835022)": {
+   "accession": "0001193125-26-220688",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "TO ELECT TWO CLASS I DIRECTORS TO SERVE UNTIL THE 2029 ANNUAL MEETING AND UNTIL THEIR SUCCESSORS HAVE BEEN DULY ELECTED",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF THE APPOINTMENT OF WEAVER AND TIDWELL, L.L.P.",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "BlackRock Enhanced Global Dividend Trust (1320375)": {
+   "accession": "0001193125-26-253640",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "To consider and vote upon the nominees to the Board (defined below) of your Fund(s) named in the accompanying joint",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Invesco California Value Municipal Income Trust (895531)": {
+   "accession": "0001193125-26-271417",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Trustees",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "FOR” the Nominee, but will be counted for purposes of determining whether a quorum is present, and will therefore have the same effect as | a vote “against” the Nominee. |  | An unfavorable vote for a Nominee by the shareholders of "
+      }
+     ]
+    }
+   ]
+  },
+  "CORVEL CORP (874866)": {
+   "accession": "0001193125-26-285509",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Requires a plurality vote of the shares present, in person or by proxy, at the Annual Meeting (assuming that a quorum",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Abstentions will have the same effect as a vote “AGAINST” this proposal.",
+     "type": "company_proposal",
+     "recommendation": "AGAINST",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "March 31, 2027, and it is submitting its selection to the stockholders for ratification. The Board unanimously recommends that stockholders vote “FOR” this proposal. |  | Non-Binding Advisory Vote on the Compensation of Our Name"
+      },
+      {
+       "motif": 3,
+       "valeur": "AGAINST",
+       "extrait": "STAIN” vote will be included in the total number of shares present and entitled to vote on this proposal and will have the same effect as a vote “AGAINST” this proposal. Because a bank, broker, dealer or other nominee may genera"
+      }
+     ]
+    }
+   ]
+  },
+  "Pluri Inc. (1158780)": {
+   "accession": "0001213900-26-047070",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "(as noted above, because Proposal",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF THE SELECTION OF Kesselman & Kesselman, Certified Public Accountants (Isr.), a member firm of",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "OSR Holdings, Inc. (1840425)": {
+   "accession": "0001213900-26-061078",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Director Proposal: A proposal to elect seven directors to the Company’s Board of Directors (the “Board”), each to serve",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Independent Auditor: A proposal to ratify the appointment of the Company’s independent registered",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Executive Compensation Proposal: A proposal to approve, on a non-binding advisory basis, the compensation of the",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "Omnibus Plan Amendment Proposal: A proposal to approve an amendment to the Company’s 2025 Omnibus Incentive Plan (the",
+     "type": "equity_plan",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 5,
+     "description": "Corporate Name Change Proposal: A proposal to approve an amendment to the Company’s Certificate of Incorporation to",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 9,
+     "description": "PROPOSAL TWO: RATIFICATION OF INDEPENDENT AUDITOR",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 13,
+     "description": "PROPOSAL FOUR: OMNIBUS PLAN AMENDMENT PROPOSAL",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 17,
+     "description": "SECURITY OWNERSHIP OF MANAGEMENT AND CERTAIN BENEFICIAL OWNERS",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "CareDx, Inc. (1217234)": {
+   "accession": "0001217234-26-000028",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election Of Directors .....................",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote on Executive Compensation",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "Advisory Vote on Frequency of Advisory",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "Approval of an Amendment to 2024 Equity",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "ANTERO RESOURCES Corp (1433270)": {
+   "accession": "0001308179-26-000330",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "GREENLIGHT CAPITAL RE, LTD. (1385613)": {
+   "accession": "0001385613-26-000057",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "FS Bancorp, Inc. (1530249)": {
+   "accession": "0001437749-26-011384",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of two directors to each serve for a three-year term.",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Advisory (non-binding) approval of the compensation of our named executive officers as disclosed in this proxy",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "ast, in person or by proxy, at the annual meeting. Abstentions and broker non-votes will have no effect on the outcome of the proposal. Our Board of Directors unanimously recommends that you vote FOR approval of the compensation of our named executive officer"
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "of management and shareholders. Our Board of Directors believes that our compensation policies and procedures achieve these objectives. The Board of Directors unanimously recommends that you vote FOR approval of the compensation of our named executive officer"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Adoption of the FS Bancorp, Inc. 2026 Equity Incentive Plan.",
+     "type": "equity_plan",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": " on the outcome of this proposal. Broker non-votes do not constitute votes cast and will have no effect on the outcome of the proposal. Our Board of Directors unanimously recommends that you vote FOR adoption of the 2026 Equity Incentive Plan. |  | Vote Required "
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "Ratification of the Audit Committee’s appointment of Baker Tilly US, LLP as our independent registered public",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "jority of the votes cast, in person or by proxy, at the annual meeting. Abstentions will have no effect on the outcome of the proposal. Our Board of Directors unanimously recommends that you vote FOR the ratification of the appointment of the independent regi"
+      },
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "at the annual meeting to respond to shareholders’ questions and will have the opportunity to make a statement if he or she so desires. |  | The Board of Directors unanimously recommends that you vote FOR the ratification of the appointment of Baker Tilly as our i"
+      }
+     ]
+    }
+   ]
+  },
+  "TUCOWS INC /PA/ (909494)": {
+   "accession": "0001437749-26-013073",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "NON-BINDING ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "to make a statement, if he or she desires to do so, and to respond to appropriate questions. |  | Recommendation of the Board of Directors |  | The Board unanimously recommends a vote FOR ratification of the appointment of Deloitte LLP as our inde"
+      }
+     ]
+    }
+   ]
+  },
+  "NRC HEALTH (70487)": {
+   "accession": "0001437749-26-015775",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Ratification of the Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "Non-Binding, Advisory Vote on Executive Compensation",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 4,
+     "description": "Approval of Charter Amendment to Remove Certain Supermajority Voting Requirements in Article 6, Along with Certain",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "Approval of Charter Amendment to Delete Restrictions on Removal of Directors Without Cause, Along with Certain",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 6,
+     "description": "Approval of Charter Amendment to Change the Voting Requirement for Stockholder Action by Written Consent in lieu of a",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Cosmos Health Inc. (1474167)": {
+   "accession": "0001477932-26-003588",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF THE APPOINTMENT OF THE COMPANY’S INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "APPROVAL OF THE COMPANY’S 2026 EQUITY INCENTIVE PLAN",
+     "type": "equity_plan",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL OF DESIGNATION AND ISSUANCE OF SERIES B PREFERRED STOCK",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Mobile Infrastructure Corp (1847874)": {
+   "accession": "0001493152-26-018714",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "ed. |  | What | vote is required to approve each matter? |  | (Proposal | 1, Election of Directors) : With regard to the election of directors, you may vote “FOR” | each director nominee or you may “WITHHOLD” from voting on any of the dir"
+      },
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "Proposal | 1, Election of Directors) : With regard to the election of directors, you may vote “FOR” | each director nominee or you may “WITHHOLD” from voting on any of the dir"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "ed. |  | What | vote is required to approve each matter? |  | (Proposal | 1, Election of Directors) : With regard to the election of directors, you may vote “FOR” | each director nominee or you may “WITHHOLD” from voting on any of the dir"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Approval of the Amended and Restated Incentive Award Plan",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "ed. |  | What | vote is required to approve each matter? |  | (Proposal | 1, Election of Directors) : With regard to the election of directors, you may vote “FOR” | each director nominee or you may “WITHHOLD” from voting on any of the dir"
+      }
+     ]
+    }
+   ]
+  },
+  "MANHATTAN BRIDGE CAPITAL, INC (1080340)": {
+   "accession": "0001493152-26-021832",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "American Assets Trust, Inc. (1500217)": {
+   "accession": "0001500217-26-000023",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Nominees for Election to the Board",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote on Executive Compensation",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "NEXTNAV INC. (1865631)": {
+   "accession": "0001554855-26-000536",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": [
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "stockholders on or about April 8, 2026. Stockholders as of the Record Date are entitled to vote. Each share of common stock is entitled one vote for each director nominee and one vote for the other proposal to be voted on."
+      },
+      {
+       "motif": 3,
+       "valeur": "FOR",
+       "extrait": "stockholders on or about April 8, 2026. Stockholders as of the Record Date are entitled to vote. Each share of common stock is entitled one vote for each director nominee and one vote for the other proposal to be voted on."
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF ERNST & YOUNG LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR 2026",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Synchrony Financial (1601712)": {
+   "accession": "0001601712-26-000017",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Selection of KPMG LLP as Independent Registered Public Accounting Firm of the Company for 2026",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": null,
+     "extraits": []
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote to Approve Named Executive Officer Compensation",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "CASTLE BIOSCIENCES INC (1447362)": {
+   "accession": "0001628280-26-024166",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "ADVISORY VOTE ON NAMED EXECUTIVE OFFICER COMPENSATION",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL OF THE COMPANY’S NON-EMPLOYEE DIRECTOR COMPENSATION POLICY",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Abacus Global Management, Inc. (1814287)": {
+   "accession": "0001628280-26-026261",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "Brilliant Earth Group, Inc. (1866757)": {
+   "accession": "0001628280-26-027577",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Ready Capital Corp (1527590)": {
+   "accession": "0001628280-26-039531",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "w York 10020 |  |  Ready Capital 2026 Proxy 1 |  Ready Capital 2026 Proxy 1 |  Ready Capital 2026 Proxy 1 |  |  | PROPOSAL 1: ELECTION OF DIRECTORS |  |  Our board of directors unanimously recommends a vote FOR the election of each of the director nominees. |  Our board o"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF APPOINTMENT OF",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "APPROVAL, ON AN ADVISORY BASIS, OF THE",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 4,
+     "description": "APPROVAL AND ADOPTION OF THE READY",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "Medpace Holdings, Inc. (1668397)": {
+   "accession": "0001668397-26-000012",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election of Directors",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "ns that the five nominees receiving the highest number of affirmative “FOR” votes will be elected as Class I and Class III Directors. |  |  The Board of Directors unanimously recommends a vote FOR the election of the following Class I and Class III Directo"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": " requires the affirmative vote of the holders of a majority in voting power of the shares present and entitled to vote on the matter. |  |  The Board of Directors unanimously recommends a vote FOR the ratification of the appointment of Deloitte & Touche LL"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote on the Compensation of Our Named Executive Officers",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": "FOR",
+     "extraits": [
+      {
+       "motif": 5,
+       "valeur": "FOR",
+       "extrait": "e holders of a majority in voting power of the shares present virtually or represented by proxy and entitled to vote on the proposal. |  |  The Board of Directors unanimously recommends a vote FOR the approval, on an advisory basis, of the compensation of "
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "description": "Advisory Vote on the Frequency of Future Advisory Votes on the Compensation of our Named Executive Officers",
+     "type": "say_on_pay_frequency",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 5,
+     "description": "Amendment of Certificate of Incorporation to Remove Supermajority Voting Requirements",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 6,
+     "description": "Approval of Amendment of Certificate of Incorporation to Remove the Limitation on Stockholders Calling Special Meetings",
+     "type": "company_proposal",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 7,
+     "description": "Advisory Vote on a Stockholder Proposal",
+     "type": "shareholder_proposal",
+     "recommendation": "AGAINST",
+     "apres": "AGAINST"
+    }
+   ]
+  },
+  "Reddit, Inc. (1713445)": {
+   "accession": "0001713445-26-000060",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Election Of Directors",
+     "type": "director_election",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 2,
+     "description": "Ratification Of Appointment Of Independent Registered Public Accounting Firm",
+     "type": "auditor_ratification",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    },
+    {
+     "number": 3,
+     "description": "Advisory Vote On The Compensation Of Our Named Executive Officers",
+     "type": "say_on_pay",
+     "recommendation": "FOR",
+     "apres": "FOR"
+    }
+   ]
+  },
+  "ChargePoint Holdings, Inc. (1777393)": {
+   "accession": "0001777393-26-000022",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "YOUR VOTE IS IMPORTANT.",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "Amalgamated Financial Corp. (1823608)": {
+   "accession": "0001823608-26-000098",
+   "form": "DEF 14A",
+   "proposals": []
+  },
+  "OLAPLEX HOLDINGS, INC. (1868726)": {
+   "accession": "0001868726-26-000044",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "ELECTION OF DIRECTORS",
+     "type": "director_election",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 2,
+     "description": "ADVISORY VOTE TO APPROVE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+     "type": "say_on_pay",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "type": "auditor_ratification",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  },
+  "T. Rowe Price Tax-Exempt Money Fund, Inc. (315748)": {
+   "accession": "0001999371-26-007567",
+   "form": "DEF 14A",
+   "proposals": [
+    {
+     "number": 1,
+     "description": "Diversification Policy Change",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    },
+    {
+     "number": 3,
+     "description": "AMT Fundamental Policy Elimination",
+     "type": "company_proposal",
+     "recommendation": null,
+     "apres": null
+    }
+   ]
+  }
+ }
+}

@@ -2135,6 +2135,74 @@ def read_split_awards(extractor: Any) -> None:
     extractor._reads_split_awards = True
 
 
+# D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
+_BOARD_SAYS = (
+    re.compile(
+        r"board(?:\s+of\s+directors)?\s+(?:(?:unanimously|strongly|also)\s+)?recommends\s+"
+        r"(?:that\s+(?:you|shareholders?|stockholders?)\s+vote\s+|a\s+vote\s+)?"
+        r"[\"“]?(FOR|AGAINST|ABSTAIN)\b",
+        re.I,
+    ),
+    re.compile(r"recommendation\s*:\s*[\"“]?(FOR|AGAINST|ABSTAIN)\b", re.I),
+)
+
+
+def read_board_sentence(extractor: Any) -> None:
+    """D207 : sans phrase du conseil, pas de recommandation.
+
+    edgartools essaie en dernier « vote AGAINST this proposal » et l'en-tête
+    « For Against Abstain » de la carte de vote. Le premier décrit l'effet d'une
+    abstention (GME : cinq résolutions servies « contre » pour un conseil qui
+    recommande « pour »), le second ne dit rien du conseil. Seules restent les
+    phrases où le conseil recommande (`docs/phase0/recommandation-conseil.md`).
+    """
+    if getattr(extractor, "_reads_board_sentence", False):
+        return
+    extractor._RECOMMENDATION_PATTERNS = list(_BOARD_SAYS)
+
+    def extract_recommendation(text: str) -> str | None:
+        text = text.replace(" ", " ")
+        lead = _PROPOSAL_LEAD.match(text)
+        for pattern in _BOARD_SAYS:
+            for hit in pattern.finditer(text):
+                sentence = _SENTENCE_END.split(text[hit.start():hit.start() + 260], 1)[0]
+                if _FOR.search(sentence) and _AGAINST.search(sentence):
+                    continue  # « pour 1 à 4 et contre 5 » : une phrase, deux avis
+                named = _named_proposals(sentence)
+                if lead and named and int(lead.group(1)) not in named:
+                    continue  # la phrase nomme d'autres résolutions que celle-ci
+                return hit.group(1).upper()
+        return None
+
+    extractor._extract_recommendation = extract_recommendation
+    extractor._reads_board_sentence = True
+
+
+_PROPOSAL_LEAD = re.compile(r"\s*(?:proposal\s+(?:no\.?\s*)?|item\s+)(\d+)\b", re.I)
+_SENTENCE_END = re.compile(r"\.\s|\n")
+_FOR = re.compile(r"\bFOR\b|[\"“]for[\"”]")  # le « for » minuscule est une préposition
+_AGAINST = re.compile(r"\bagainst\b", re.I)
+_PROPOSAL_REFS = re.compile(
+    r"proposals?\s+(?:no\.?\s*)?\d+(?:(?:\s*,\s*(?:(?:and|or|&)\s+)?|\s+(?:and|or|&|through|to)\s+|\s*-\s*)"
+    r"(?:no\.?\s*)?\d+)*", re.I)
+_NUMBER_OR_RANGE = re.compile(r"(\d+)|\b(?:through|to)\b|-", re.I)
+
+
+def _named_proposals(sentence: str) -> set[int]:
+    """Les numéros que la phrase nomme (« Proposals 1, 2 through 4 and 6 »)."""
+    named: set[int] = set()
+    for ref in _PROPOSAL_REFS.finditer(sentence):
+        previous, ranged = None, False
+        for token in _NUMBER_OR_RANGE.finditer(ref.group(0)):
+            if not token.group(1):
+                ranged = previous is not None
+                continue
+            number = int(token.group(1))
+            named.update(range(previous, number + 1) if ranged else (number,))
+            previous, ranged = number, False
+    return named
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

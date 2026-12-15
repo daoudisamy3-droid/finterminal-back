@@ -1260,7 +1260,10 @@ class EDGARService:
     # v39 (D206) : une répétition, ou la moyenne des autres dirigeants, n'est
     # plus un second directeur général. Un payload v38 d'ENTX ou de ZBRA en
     # compte deux ou trois, et laisse l'année sans montant.
-    _GOVERNANCE_CACHE_VERSION = "v39"
+    #
+    # v40 (D207) : une recommandation du conseil est une phrase du conseil. Un
+    # payload v39 de GME sert « AGAINST » sur ses cinq résolutions.
+    _GOVERNANCE_CACHE_VERSION = "v40"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2259,7 +2262,8 @@ def _fetch_governance_sync(
     governance.read_far_table(html_extractor)  # D188, après les autres
     governance.read_stacked_headers(html_extractor)  # D191
     governance.read_glued_year(html_extractor)  # D192
-    governance.read_split_awards(html_extractor)  # D195-3, en dernier
+    governance.read_split_awards(html_extractor)  # D195-3
+    governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 
     if selection is None:
         limiter.acquire_sync()

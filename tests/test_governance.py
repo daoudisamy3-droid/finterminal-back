@@ -2883,3 +2883,80 @@ def test_fetch_governance_sync_serves_thousands_in_dollars(monkeypatch):
     directors = payload["director_compensation"]
     assert directors["published_in_thousands"] is False
     assert directors["rows"][0]["total"] == 13220
+
+
+def _board_sentence(text):
+    """Les résolutions lues sur une copie neuve du lecteur d'edgartools."""
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    governance.read_board_sentence(h)
+    governance.read_board_sentence(h)  # rejouer ne change rien
+    return {p.number: p.board_recommendation for p in h.extract_voting_proposals(text)}
+
+
+_EFFECT = (
+    "Abstentions will have the same effect as a vote “against” this proposal. "
+    "Proxies will be voted FOR this proposal unless a vote AGAINST the proposal is indicated. "
+)
+_CARD = "For Against Abstain For Against Abstain 2. To approve the plan."
+
+
+def test_a_recommendation_is_a_sentence_of_the_board():
+    """D207 (`docs/phase0/recommandation-conseil.md`) : GME servait cinq « contre »."""
+    text = (
+        "Proposal 1: Election of five directors to serve one year.\n"
+        "The Board of Directors unanimously recommends a vote FOR each nominee.\n"
+        "Proposal 2: Advisory vote on executive compensation.\n" + _EFFECT +
+        "The Board recommends that stockholders vote FOR the following resolution.\n"
+        "Proposal 3: Stockholder proposal on a report on lobbying.\n" + _EFFECT +
+        "Our Board recommends AGAINST this proposal. "
+    )
+    assert _board_sentence(text) == {1: "FOR", 2: "FOR", 3: "AGAINST"}
+
+
+def test_a_sentence_naming_other_proposals_is_not_lent_to_this_one():
+    """Power Integrations : « contre 5 » était lu comme l'avis du conseil sur la 4."""
+    text = (
+        "Proposal 1: Election of five directors to serve one year.\n"
+        "The Board recommends a vote FOR each nominee.\n"
+        "Proposal 4: Amend the incentive award plan to increase the shares reserved.\n"
+        "The Board recommends that you vote FOR Proposals 1, 2, 3, and 4 identified above. "
+        "The Board recommends that you vote AGAINST Proposal 5.\n"
+        "Proposal 5: Stockholder proposal on a report on lobbying.\n"
+        "The Board recommends that you vote AGAINST Proposal 5.\n"
+    )
+    assert _board_sentence(text) == {1: "FOR", 4: "FOR", 5: "AGAINST"}
+
+
+@pytest.mark.parametrize("sentence, named", [
+    ("vote FOR Proposals 1, 2 through 4 and 6", {1, 2, 3, 4, 6}),
+    ("FOR ALL in Proposal 1, and FOR Proposals 2, 3, and 4", {1, 2, 3, 4}),
+    ("A VOTE FOR PROPOSALS 2 THROUGH 5:", {2, 3, 4, 5}),
+    ("vote FOR each nominee", set()),
+])
+def test_the_proposals_a_sentence_names(sentence, named):
+    assert governance._named_proposals(sentence) == named
+
+
+def test_a_sentence_with_two_verdicts_decides_nothing():
+    text = (
+        "Proposal 1: Election of five directors to serve one year.\n"
+        "The Board recommends that you vote FOR Proposal 1 and AGAINST Proposal 2.\n"
+    )
+    assert _board_sentence(text) == {1: None}
+
+
+def test_the_effect_of_an_abstention_and_the_card_header_recommend_nothing():
+    text = "Proposal 1: Election of five directors to serve one year. " + _EFFECT + _CARD
+    assert _board_sentence(text) == {1: None}
+
+
+def test_fetch_governance_sync_reads_the_board_sentence(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_board_sentence", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

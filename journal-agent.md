@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 11:00 UTC — pilote local (Opus) : D201, des tableaux de paie vides (`#1153`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir. `#1146` à `#1152` sont d'une autre session (recherche « Parallèle »), non touchées.
+- **Trouvé** : 128 titres gelés ont une autre grille à la place de la paie ; D191 en rattrapait 93, 35 sortaient vides (`CRUS` relu au MCP : `rows: []`).
+- **Fait** : `#1153`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache `v36`. 16 titres gagnés (8 vus, 8 sur deux panels neufs de 152), aucun montant déjà servi ne change. Une règle resserrée après le premier panel neuf (`BCAL` y perdait un dirigeant), d'où le second.
+- **Tests** : suite locale 9 307 passés, 2 échecs connus (D106) ; lancée avant la dernière retouche, la CI fait foi.
+- **Relu en production** : `TIPT` (D202) et `MRK` (D195-3) sont justes. `GS` non relu.
+- **Ouvert** : D203 (27 titres encore vides, `PEP` d'abord). `NRG` publie 21 788 422 $ dans son tableau et balise 20 131 942 $ pour 2025, cause non cherchée.
+- **À faire** : après déploiement, relire `CRUS` (Forsyth 2026 : 10 769 395) et `HUBS` (Rangan 2025 : 20 126 620). Puis D145 le 15 au soir, D199, D200, D197-2, D203, R87. `#1147` touche aussi `docs/chantiers.md` : conflit possible selon l'ordre de fusion.
+
 ## 2026-12-15 09:35 UTC — pilote local (Sonnet) : D202, une médiane qui était la paie d'un dirigeant (`#1143`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse de Daoudi. Aucune ligne front `PRÊT` ; première dette `PRÊT` du tableau : D202.

@@ -2490,3 +2490,86 @@ def test_fetch_governance_sync_reads_award_synonyms(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+@pytest.mark.parametrize("symbol, rows, total, before, after", [
+    ("GS", 14, 118891684, 25287776, 105287875),  # le total publié des sous-colonnes
+    ("GEN", 9, 83582308, None, 80495844),  # idem, ligne d'en-tête glissée
+    ("FELE", 18, 5072064, 1749954, 2624984),  # 875 030 + 1 749 954
+    ("IONS", 18, 13350777, 4297208, 8444838),
+])
+def test_awards_on_several_columns_are_served_whole(symbol, rows, total, before, after):
+    """D195-3 (`docs/phase0/actions-plusieurs-colonnes.md`)."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_actions_plusieurs_colonnes import read
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == "executives")
+
+    def stock(served):
+        return next((r["stock_awards"] for r in served if r["total"] == total), None)
+
+    assert stock(read("executives", grid, False)) == before
+    served = read("executives", grid, True)
+    assert len(served) == rows and stock(served) == after
+    assert all(cases._ties(r, cases.TABLES["executives"]) for r in served)
+
+
+_SPLIT_HEADERS = ["Name", "Year", "Salary", "Time Stock Awards", "PSU Stock Awards", "Total"]
+
+
+def _split_reading(rows):
+    """La lecture d'un petit tableau par la seule règle, avant et après, remise à nu."""
+    from edgar.proxy import html_extractor as h
+
+    saved = dict(vars(h))
+    try:
+        h._reads_split_awards = False
+        h._find_section_table = lambda *a, **k: True
+        h._extract_table_grid = lambda _table: [_SPLIT_HEADERS, *rows]
+        before = h.extract_summary_compensation(True)
+        governance.read_split_awards(h)
+        governance.read_split_awards(h)  # rejouer ne change rien
+        return before, h.extract_summary_compensation(True)
+    finally:
+        for name in set(vars(h)) - set(saved):
+            delattr(h, name)
+        for name, value in saved.items():
+            setattr(h, name, value)
+
+
+def test_a_sum_that_misses_one_published_total_changes_nothing():
+    rows = [["Ann Lee", "2025", "100", "20", "30", "150"],
+            ["Bo Ray", "2025", "100", "20", "30", "999"]]
+    before, after = _split_reading(rows)
+    assert after == before
+    assert [e.stock_awards for e in _split_reading(rows[:1])[1]] == [50]
+
+
+def test_dash_years_of_a_right_table_stay_served():
+    rows = [["Ann Lee", "2025", "100", "—", "30", "130"], ["", "2024", "—", "—", "—", "—"]]
+    before, after = _split_reading(rows)
+    assert after == before and [e.year for e in after] == [2025, 2024]
+
+
+@pytest.mark.parametrize("row, kept", [
+    (["", "2024", "(8)", "—", "", "—"], False),  # MRK
+    (["", "2024", "", "—", "0", "—"], True),  # un zéro publié est une mesure
+    (["Ann Lee", "2024", "", "—", "", "—"], True),  # la ligne porte un nom
+    (["", "2024", "", "", "", ""], True),  # rien n'y est publié, pas même un tiret
+])
+def test_only_a_nameless_year_of_dashes_is_left_out(row, kept):
+    assert governance._without_dash_years([row]) == ([row] if kept else [])
+
+
+def test_fetch_governance_sync_reads_split_awards(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_split_awards", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen

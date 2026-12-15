@@ -1845,7 +1845,7 @@ def read_glued_year(extractor: Any) -> None:
     et les neuf lignes étaient jetées. Ne joue que quand la lecture ne rend
     RIEN, et le tableau est servi entier ou pas du tout : reconnue partout, la
     colonne rendait aussi 32 lignes qui ne tombent pas sur leur total
-    (`docs/phase0/annee-collee.md`). Posé en DERNIER.
+    (`docs/phase0/annee-collee.md`). Posé avant D195-3, qui la rejoue.
     """
     if getattr(extractor, "_reads_glued_year", False):
         return
@@ -1873,6 +1873,130 @@ def read_glued_year(extractor: Any) -> None:
     extractor._classify_sct_column = classify_sct_column
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_glued_year = True
+
+
+_SCT_KEYWORDS = ("salary", "total", "year", "name")  # ceux d'edgartools
+
+
+def _award_columns(
+    headers: list[str], below: list[str], classify: Any
+) -> tuple[list[int], int | None, bool]:
+    """Les colonnes d'actions, celle de leur total publié, et si `below` est un sous-titre."""
+    stock = [i for i, c in enumerate(headers) if classify(c) == "stock_awards"]
+    if len(stock) != 1:
+        total = [i for i in stock if re.match(r"\s*total\b", headers[i], re.I)]
+        return stock, total[0] if len(total) == 1 else None, False
+    if _amount_cells(below) or any(map(_is_bare_year, below)):
+        return [], None, False
+    start = stock[0]
+    end = next((i for i in range(start + 1, len(headers)) if headers[i].strip()), len(headers))
+    named = [(i, c) for i, c in enumerate(below)
+             if re.search(r"[A-Za-z]", c) and classify(c) != "name"]
+    under = [(i, c) for i, c in named if start <= i < end]
+    if not under and named and named[-1][0] < start:
+        # GEN : les cellules fusionnées au-dessus manquent, la ligne glisse à gauche (D186).
+        under = [(i + start - named[0][0], c) for i, c in named]
+    if len(under) < 2 or under[0][0] != start or under[-1][0] >= end:
+        return [], None, False
+    total = [i for i, c in under if re.match(r"\s*total\b", c, re.I)]
+    return [i for i, _ in under], total[0] if len(total) == 1 else None, True
+
+
+def _without_dash_years(rows: list[list[str]]) -> list[list[str]]:
+    """MRK : un exercice sans nom dont chaque montant est un tiret n'est pas une paie."""
+    def blank(row: list[str]) -> bool:
+        cells = [c for c in (_CELL_NOTES.sub("", c.replace("$", "").strip()).strip()
+                             for c in row) if c]
+        years = [c for c in cells if _BARE_YEAR.fullmatch(c)]
+        return len(years) == 1 and len(cells) > 1 and all(
+            re.fullmatch(r"[‒-―−-]+", c) for c in cells if c != years[0])
+
+    return [row for row in rows if not blank(row)]
+
+
+def _single_award_grid(grid: list[list[str]], classify: Any, parse: Any) -> list[list[str]]:
+    """La grille dont les actions tiennent dans une colonne, sans exercice de tirets."""
+    head = next((i for i, row in enumerate(grid[:4])
+                 if sum(w in " ".join(row).lower() for w in _SCT_KEYWORDS) >= 2), None)
+    if head is None:
+        return grid
+    headers, rows = list(grid[head]), _without_dash_years(grid[head + 1:])
+    columns, total, subtitled = _award_columns(headers, rows[0] if rows else [], classify)
+    if len(columns) < 2:
+        return [*grid[:head + 1], *rows]
+    starts = sorted({*columns, *(i for i, c in enumerate(headers) if c.strip()), len(headers)})
+    blocks = {i: range(i, starts[starts.index(i) + 1]) for i in columns}
+
+    def merged(row: list[str]) -> list[str]:
+        # Sans la case du nom, la ligne glisse à gauche (D189).
+        gap = len(headers) - len(row)
+        if gap < 0 or not _is_bare_year(next((c for c in row if c.strip()), "")):
+            gap = 0
+        values = {}
+        for i, block in blocks.items():
+            cells = (_CELL_NOTES.sub("", row[j - gap].replace("$", "").strip()).strip()
+                     for j in block if 0 <= j - gap < len(row))
+            values[i] = next((parse(c) for c in cells if _AMOUNT.fullmatch(c)), None)
+        read = [values[total]] if total is not None else list(values.values())
+        amount = sum(v or 0 for v in read) if any(v is not None for v in read) else None
+        placed = list(row)
+        for j in (j - gap for block in blocks.values() for j in block):
+            if 0 <= j < len(placed):
+                placed[j] = ""
+        if 0 <= columns[0] - gap < len(placed):
+            placed[columns[0] - gap] = "—" if amount is None else f"{amount:,}"
+        return placed
+
+    if subtitled:
+        rows = rows[1:]
+    for i in columns:
+        headers[i] = ""
+    headers[columns[0]] = "Stock Awards ($)"
+    return [*grid[:head], headers, *map(merged, rows)]
+
+
+def read_split_awards(extractor: Any) -> None:
+    """D195-3 : des actions publiées sur plusieurs colonnes ne vident plus le tableau.
+
+    GS et GEN les coiffent d'un « Total » publié, qui est lu ; FELE n'en a pas, et
+    la somme des deux colonnes est servie. Une ligne de tirets (MRK) ne fait plus
+    refuser les autres. Ne joue que quand la lecture ne rend rien ou qu'une ligne
+    ne tombe pas sur son total, et le tableau relu est servi entier ou pas du tout
+    (`docs/phase0/actions-plusieurs-colonnes.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_split_awards", False):
+        return
+    extract_grid = extractor._extract_table_grid
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        grid = extract_grid(table)
+        if not getattr(reading, "single", False):
+            return grid
+        return _single_award_grid(
+            grid, extractor._classify_sct_column, extractor._parse_comp_dollar)
+
+    def paid(entries: Any) -> dict[tuple[str, int], Any]:
+        return {(e.name, e.year): e for e in entries or []
+                if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)}
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        # Les exercices de tirets d'un tableau déjà juste restent servis (TSLA).
+        if tree is None or entries and all(map(_ties_to_total, paid(entries).values())):
+            return entries
+        reading.single = True
+        try:
+            found = extract(tree)
+        finally:
+            reading.single = False
+        whole = found and all(map(_served_whole, found)) and paid(entries).keys() <= paid(found).keys()
+        return found if whole else entries
+
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_split_awards = True
 
 
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:

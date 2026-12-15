@@ -1,0 +1,776 @@
+{
+ "vu": {
+  "tables": 2121,
+  "rows": 21568,
+  "changed_tables": 9,
+  "tying_before": 20408,
+  "tying_after": 20497,
+  "C1_broken": [],
+  "C2_broken": [
+   [
+    "NESR",
+    "executives",
+    15,
+    14,
+    6,
+    14
+   ]
+  ],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "CTEV",
+    "executives",
+    5,
+    11,
+    0,
+    11
+   ],
+   [
+    "NESR",
+    "executives",
+    15,
+    14,
+    6,
+    14
+   ],
+   [
+    "BL",
+    "executives",
+    14,
+    16,
+    1,
+    16
+   ],
+   [
+    "LRMR",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "MLP",
+    "executives",
+    4,
+    4,
+    1,
+    4
+   ],
+   [
+    "IONS",
+    "executives",
+    6,
+    18,
+    0,
+    18
+   ],
+   [
+    "FELE",
+    "executives",
+    9,
+    18,
+    1,
+    18
+   ],
+   [
+    "GS",
+    "executives",
+    14,
+    14,
+    12,
+    14
+   ],
+   [
+    "GEN",
+    "executives",
+    0,
+    9,
+    0,
+    9
+   ]
+  ],
+  "C0_rows_and_tying": {
+   "FELE": [
+    [
+     18,
+     18
+    ]
+   ],
+   "GS": [
+    [
+     14,
+     14
+    ]
+   ],
+   "MRK": [
+    [
+     15,
+     13
+    ]
+   ],
+   "GEN": [
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  "C2_rows_gone_was_paid": [
+   [
+    "NESR",
+    "Jennifer Howard",
+    2023,
+    false
+   ]
+  ],
+  "C3_values_changed": [
+   [
+    "CTEV",
+    "Mr. Dalton",
+    2025,
+    {
+     "stock_awards": [
+      5564542,
+      8234542
+     ]
+    }
+   ],
+   [
+    "CTEV",
+    "Mr. Garis",
+    2025,
+    {
+     "stock_awards": [
+      744250,
+      1814250
+     ]
+    }
+   ],
+   [
+    "CTEV",
+    "Mr. Hogge",
+    2025,
+    {
+     "stock_awards": [
+      695559,
+      1695559
+     ]
+    }
+   ],
+   [
+    "CTEV",
+    "Mr. Kim",
+    2025,
+    {
+     "stock_awards": [
+      387002,
+      943939
+     ]
+    }
+   ],
+   [
+    "CTEV",
+    "Ms. Misencik",
+    2025,
+    {
+     "stock_awards": [
+      295606,
+      720606
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Stefan Angeli",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      689000
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Stefan Angeli",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      2730000
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Stefan Angeli",
+    2023,
+    {
+     "stock_awards": [
+      null,
+      850000
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Jennifer Howard",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      206700
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Chokri Ben Amor",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      344500
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Chokri Ben Amor",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      875000
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Naif Al- Hadrami",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      413400
+     ]
+    }
+   ],
+   [
+    "NESR",
+    "Naif Al- Hadrami",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      787500
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Owen Ryan",
+    2025,
+    {
+     "stock_awards": [
+      4908126,
+      10603067
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Owen Ryan",
+    2024,
+    {
+     "stock_awards": [
+      5147281,
+      9307567
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Owen Ryan",
+    2023,
+    {
+     "stock_awards": [
+      1564591,
+      6258431
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Therese Tucker",
+    2025,
+    {
+     "stock_awards": [
+      4908126,
+      8677926
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Therese Tucker",
+    2024,
+    {
+     "stock_awards": [
+      5147281,
+      9307567
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Therese Tucker",
+    2023,
+    {
+     "stock_awards": [
+      1564591,
+      7851384
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Patrick Villanova",
+    2025,
+    {
+     "stock_awards": [
+      1679678,
+      3438753
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Mark Partin",
+    2024,
+    {
+     "stock_awards": [
+      3891169,
+      6719822
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Karole Morgan-Prager",
+    2025,
+    {
+     "stock_awards": [
+      1928002,
+      3651544
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Karole Morgan-Prager",
+    2024,
+    {
+     "stock_awards": [
+      2344911,
+      4064417
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Jeremy Ung",
+    2025,
+    {
+     "stock_awards": [
+      1958024,
+      3827421
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Jeremy Ung",
+    2024,
+    {
+     "stock_awards": [
+      2886052,
+      6243606
+     ]
+    }
+   ],
+   [
+    "BL",
+    "Stuart Van Houten",
+    2025,
+    {
+     "stock_awards": [
+      2519572,
+      5535412
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Carole S. Ben-Maimon, M.D.",
+    2025,
+    {
+     "stock_awards": [
+      346000,
+      660860
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Carole S. Ben-Maimon, M.D.",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      278386
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Michael Celano",
+    2025,
+    {
+     "stock_awards": [
+      173000,
+      291280
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Michael Celano",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      131563
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Gopi Shankar, Ph.D., MBA, FAAPS",
+    2025,
+    {
+     "stock_awards": [
+      86500,
+      167139
+     ]
+    }
+   ],
+   [
+    "LRMR",
+    "Gopi Shankar, Ph.D., MBA, FAAPS",
+    2024,
+    {
+     "stock_awards": [
+      null,
+      94725
+     ]
+    }
+   ],
+   [
+    "MLP",
+    "Race A. Randle",
+    2025,
+    {
+     "stock_awards": [
+      413438,
+      826876
+     ]
+    }
+   ],
+   [
+    "MLP",
+    "Wade K. Kodama",
+    2025,
+    {
+     "stock_awards": [
+      123375,
+      246750
+     ]
+    }
+   ],
+   [
+    "MLP",
+    "Wade K. Kodama",
+    2024,
+    {
+     "stock_awards": [
+      73500,
+      147000
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Brett P. Monia",
+    2025,
+    {
+     "stock_awards": [
+      4297208,
+      8444838
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Elizabeth L. Hougen",
+    2025,
+    {
+     "stock_awards": [
+      1544265,
+      2300820
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Richard S. Geary",
+    2025,
+    {
+     "stock_awards": [
+      1095930,
+      1632840
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Brian Birchler",
+    2025,
+    {
+     "stock_awards": [
+      1095930,
+      1632840
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Eric Swayze",
+    2025,
+    {
+     "stock_awards": [
+      1095930,
+      1632840
+     ]
+    }
+   ],
+   [
+    "IONS",
+    "Patrick R. O’Neil",
+    2025,
+    {
+     "stock_awards": [
+      1095930,
+      1632840
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Joseph A. Ruzynski",
+    2025,
+    {
+     "stock_awards": [
+      1749954,
+      2624984
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Gregg C. Sengstack",
+    2024,
+    {
+     "stock_awards": [
+      2250017,
+      3374976
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Jennifer A. Wolfenbarger",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      1100061
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Russell D. Fleeger II",
+    2025,
+    {
+     "stock_awards": [
+      null,
+      156880
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Jonathan M. Grandon",
+    2025,
+    {
+     "stock_awards": [
+      359976,
+      539964
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "DeLancey W. Davis",
+    2025,
+    {
+     "stock_awards": [
+      304962,
+      457496
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Gregory M. Levine",
+    2025,
+    {
+     "stock_awards": [
+      290016,
+      435024
+     ]
+    }
+   ],
+   [
+    "FELE",
+    "Jay J. Walsh",
+    2023,
+    {
+     "stock_awards": [
+      218747,
+      328121
+     ]
+    }
+   ],
+   [
+    "GS",
+    "David Solomon",
+    2025,
+    {
+     "stock_awards": [
+      25287776,
+      105287875
+     ]
+    }
+   ],
+   [
+    "GS",
+    "John Waldron",
+    2025,
+    {
+     "stock_awards": [
+      21177285,
+      101177384
+     ]
+    }
+   ]
+  ],
+  "names": {
+   "CTEV": [
+    "Mr. Dalton",
+    "Mr. Garis",
+    "Mr. Hogge",
+    "Mr. Kim",
+    "Ms. Misencik"
+   ],
+   "NESR": [
+    "Chokri Ben Amor",
+    "Jennifer Howard",
+    "Naif Al- Hadrami",
+    "Sherif Foda",
+    "Stefan Angeli"
+   ],
+   "BL": [
+    "Jeremy Ung",
+    "Karole Morgan-Prager",
+    "Mark Partin",
+    "Owen Ryan",
+    "Patrick Villanova",
+    "Stuart Van Houten",
+    "Therese Tucker"
+   ],
+   "LRMR": [
+    "Carole S. Ben-Maimon, M.D.",
+    "Gopi Shankar, Ph.D., MBA, FAAPS",
+    "Michael Celano"
+   ],
+   "MLP": [
+    "Race A. Randle",
+    "Wade K. Kodama"
+   ],
+   "IONS": [
+    "Brett P. Monia",
+    "Brian Birchler",
+    "Elizabeth L. Hougen",
+    "Eric Swayze",
+    "Patrick R. O’Neil",
+    "Richard S. Geary"
+   ],
+   "FELE": [
+    "DeLancey W. Davis",
+    "Gregg C. Sengstack",
+    "Gregory M. Levine",
+    "Jay J. Walsh",
+    "Jeffery L. Taylor",
+    "Jennifer A. Wolfenbarger",
+    "Jonathan M. Grandon",
+    "Joseph A. Ruzynski",
+    "Russell D. Fleeger II"
+   ],
+   "GS": [
+    "David Solomon",
+    "Denis Coleman",
+    "John Rogers",
+    "John Waldron",
+    "Kathryn Ruemmler"
+   ],
+   "GEN": [
+    "Bryan S. Ko",
+    "Natalie M. Derse",
+    "Vincent Pilette"
+   ]
+  }
+ },
+ "neuf": {
+  "tables": 103,
+  "rows": 663,
+  "changed_tables": 0,
+  "tying_before": 603,
+  "tying_after": 603,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [],
+  "C0_rows_and_tying": {},
+  "C2_rows_gone_was_paid": [],
+  "C3_values_changed": [],
+  "names": {}
+ }
+}

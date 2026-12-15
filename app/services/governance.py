@@ -1290,6 +1290,72 @@ def read_shifted_years(extractor: Any) -> None:
     extractor._reads_shifted_years = True
 
 
+def _raised_names(rows: list, col_map: dict[str, int]) -> list:
+    """D194-2 : le nom écrit sous le dernier exercice, remonté sur sa ligne."""
+    name, start = col_map["name"], col_map["year"]
+
+    def text(row: list[str]) -> str:
+        return _flat_cell(row[name]) if name < len(row) else ""
+
+    def year(row: list[str]) -> int:
+        cells = (_CELL_NOTES.sub("", c.strip()).strip() for c in row[start:start + 2])
+        return next((int(c) for c in cells if _BARE_YEAR.fullmatch(c)), 0)
+
+    filled = [i for i, row in enumerate(rows) if any(c.strip() for c in row)]
+    latest = max((year(rows[i]) for i in filled), default=0)
+    # MRVL, rangé du plus ancien au plus récent, nomme sa première ligne ; HD
+    # écrit le nom sur une ligne à part. « (a) » numérote les colonnes.
+    first = next((i for i in filled if year(rows[i])
+                  or re.search(r"[A-Za-z]", text(rows[i])) and not text(rows[i]).startswith("(")),
+                 None)
+    if first is None or text(rows[first]):
+        return rows
+    raised = list(rows)
+    for i, below in zip(filled, filled[1:]):
+        cell = text(rows[below])
+        if (not text(rows[i]) and year(rows[i]) == latest and year(rows[below]) == latest - 1
+                and cell and not _TITLE_LINE.match(cell) and not _TITLE_ACRONYM.match(cell)):
+            raised[i], raised[below] = list(rows[i]), list(rows[below])
+            raised[i][name], raised[below][name] = rows[below][name], ""
+    return raised
+
+
+def read_names_below(extractor: Any) -> None:
+    """D194-2 : une paie n'est plus servie sous le nom du dirigeant d'avant.
+
+    TIPT, GS et PARR centrent le nom dans son bloc, sous le dernier exercice ;
+    edgartools garde la personne en cours devant une case vide. Chez TIPT chacun
+    portait la paie 2025 du suivant (`docs/phase0/nom-sous-annee.md`). Posé APRÈS
+    D178, qui remet l'année sous son en-tête.
+    """
+    if getattr(extractor, "_reads_names_below", False):
+        return
+    split_header = extractor._split_header_data
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        if not getattr(reading, "summary", False):  # ce lecteur sert d'autres tableaux
+            return headers, rows
+        columns = extractor._build_column_map(
+            headers, rows, extractor._classify_sct_column, min_columns=4)
+        if "year" not in columns or "name" not in columns:
+            return headers, rows
+        return headers, _raised_names(rows, columns)
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.summary = True
+        try:
+            return extract(tree)
+        finally:
+            reading.summary = False
+
+    extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_names_below = True
+
+
 def read_own_cells(extractor: Any) -> None:
     """D182 : une case vide ne recopie plus le montant d'à côté.
 

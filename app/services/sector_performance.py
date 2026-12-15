@@ -1,8 +1,9 @@
 """Performances des onze secteurs, lues sur les ETF SPDR (F12-1).
 
 Protocole et mesures : `docs/phase0/performances-sectorielles.md` (F12-0).
-Module PUR : il reçoit les séries et les secteurs déjà lus, n'appelle rien, et
-l'horloge s'injecte. La route `/markets/sector-performance` fait les lectures.
+Module sans réseau : il reçoit les séries et les secteurs déjà lus, et
+l'horloge s'injecte (calendrier publié, local). La route
+`/markets/sector-performance` fait les lectures.
 
 Ce que la Phase 0 a tranché, et que ce module applique :
 
@@ -26,8 +27,14 @@ Aucun classement, aucune couleur, aucun mot de jugement : des nombres datés.
 from __future__ import annotations
 
 import calendar
-from datetime import date, timedelta
+import logging
+from datetime import date, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
+
+from app.services.closing_quote import last_closed_session
+
+logger = logging.getLogger(__name__)
 
 #: Protocole §1 : les onze ETF sectoriels SPDR, un par secteur GICS, avec le
 #: nom GICS du secteur qu'ils suivent. Aucun choix : il n'y en a pas d'autre.
@@ -53,6 +60,27 @@ BASIS = "rendement, distributions réinvesties"
 WEIGHT_LABEL = "part du marché US, taxonomie Yahoo"
 
 HORIZONS: tuple[str, ...] = ("day", "week", "month", "year")
+
+#: D146, règle R2 (`docs/phase0/ligne-du-soir.md`) : sous une heure après la
+#: cloche, rien n'a été jugé.
+SETTLE_DELAY = timedelta(minutes=60)
+
+
+def settled_evening(now: datetime) -> date | None:
+    """La séance XNYS du jour (à New York), close depuis une heure au moins.
+
+    `None` en séance, dans l'heure qui suit la cloche, un jour sans cotation,
+    après minuit à New York (la bougie n'y est plus nommée en cours) ou si le
+    calendrier ne répond pas.
+    """
+    try:
+        found = last_closed_session("XNYS", now - SETTLE_DELAY)
+    except Exception as e:  # noqa: BLE001 — l'exclusion d'avant reste
+        logger.warning("Secteurs : calendrier XNYS illisible (%s)", e)
+        return None
+    if found is None or found[0] != now.astimezone(ZoneInfo("America/New_York")).date():
+        return None
+    return found[0]
 
 
 def minus_months(d: date, months: int) -> date:
@@ -252,7 +280,8 @@ def build(
         },
         "d_definition": (
             "dernière séance COMPLÈTE servie ; la bougie nommée en cours par "
-            "partial_candles est écartée (excluded_partial)"
+            "partial_candles est écartée (excluded_partial), sauf à partir "
+            "d'une heure après la cloche du calendrier XNYS publié"
         ),
         "weight_label": WEIGHT_LABEL,
         "pairing": {

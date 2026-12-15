@@ -4,8 +4,8 @@ Le soir, Marchés › Secteurs montre la séance d'avant : la ligne du jour est
 nommée « en cours » jusqu'à minuit à New York et la route l'écarte. La servir
 suppose qu'elle ne bouge plus. C'est ce que cette Phase 0 mesure.
 
-**État au 2026-12-12 : C1 échoué, rien de changé dans `app/`. La règle R2 attend
-la séance du lundi 14/12.**
+**État au 2026-12-15 : R2a tenue sur la séance du 14/12, la route sert la séance
+du jour une heure après la cloche.**
 
 ## Mesurer
 
@@ -50,6 +50,23 @@ séance d'avant, avec sa date). Une ligne absente ne fabrique aucune valeur.
 Lundi 14/12 : une lecture entre 22:00 et 01:00 UTC, une entre 01:00 et 05:00, la
 référence le 15/12 après 05:00 ; puis `python -m scripts.measure_ligne_du_soir`
 (bloc `r2`). R2a tenue : la route change. R2a refusée : D146 passe non servable.
+
+## Lu le 14 et le 15/12 (418 lectures au total, 0 erreur), séance du 14/12
+
+132 lectures du soir, de 22:00 à 03:28 UTC (+60 à +388 minutes), référence à
+05:00 UTC : **aucune ligne absente, aucune fausse**. R2a tenue. Le trou du 11/12
+ne s'est pas reproduit ; la branche « ligne absente » reste, elle a été vue.
+
+## Ce qui est en ligne
+
+- `/markets/sector-performance` sert la séance D quand la cloche XNYS publiée est
+  passée d'une heure, que D est la date du jour à New York et que la source porte
+  la ligne. Sinon la réponse est celle d'avant (séance précédente, datée).
+- La lecture du soir a sa propre entrée de cache (`_settled_<D>`) : une série lue
+  à 16:05 ne sert pas de clôture à 18:00. Sans la ligne D, elle vit 10 minutes et
+  non 24 h.
+- Non jugé : une séance écourtée (la règle suit la cloche publiée) ni un soir de
+  rééquilibrage ; R2 n'a été jugée que sur une soirée.
 
 ## Au même passage
 

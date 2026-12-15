@@ -585,6 +585,7 @@ class YFinanceService:
         interval: str = "1d",
         *,
         auto_adjust: bool = True,
+        settled_day: date | None = None,
     ) -> list[dict[str, Any]]:
         """Séries OHLCV. `auto_adjust=False` rend le prix RÉELLEMENT COTÉ.
 
@@ -736,6 +737,9 @@ class YFinanceService:
             session=session,
             now=datetime.now(timezone.utc),
         )
+        if settled_day:
+            # D146 : une entrée lue avant la clôture + 1 h ne vaut pas clôture.
+            namespace += f"_settled_{settled_day.isoformat()}"
         ttl = _HISTORY_TTL_KEY.get(interval) or (
             "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
         )
@@ -748,7 +752,11 @@ class YFinanceService:
             ttl,
             _fetch,
             ttl_key_of=lambda rows: (
-                "ohlcv_daily" if last_row_is_closed(rows, session) else "ohlcv_daily_open"
+                "ohlcv_daily"
+                if last_row_is_closed(rows, session)
+                # La ligne du soir disparaît parfois une heure chez la source.
+                and (not settled_day or str(rows[-1].get("Date"))[:10] == settled_day.isoformat())
+                else "ohlcv_daily_open"
             ),
         )
 

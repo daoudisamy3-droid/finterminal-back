@@ -46,7 +46,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -218,12 +218,23 @@ async def get_industry(key: str, request: Request) -> dict[str, Any]:
 # --- Performances des onze secteurs (ETF SPDR) -------------------------------
 
 
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 async def _etf_series(
-    yfsvc: Any, symbol: str, period: str = sector_performance.HISTORY_PERIOD
+    yfsvc: Any,
+    symbol: str,
+    period: str = sector_performance.HISTORY_PERIOD,
+    *,
+    settled_day: date | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     """Les séances d'un ETF et sa bougie en cours, ou la raison de son absence."""
     try:
-        bars = await yfsvc.get_history(symbol, period=period)
+        bars = await yfsvc.get_history(
+            symbol, period=period, **({"settled_day": settled_day} if settled_day else {})
+        )
     except TickerNotFoundError:
         return {"unavailable_reason": "ticker_not_found"}
     except RateLimitError:
@@ -232,8 +243,11 @@ async def _etf_series(
         return {"unavailable_reason": "yfinance_unreachable"}
     if not bars:
         return {"unavailable_reason": "empty_series"}
-    last = (partial_candles(bars, "1d", window_start=None).get("last") or {})
-    return {"rows": bars, "partial_last": last.get("bucket_start")}
+    last = (partial_candles(bars, "1d", window_start=None, now=now).get("last") or {})
+    partial = last.get("bucket_start")
+    if settled_day and partial == settled_day.isoformat():
+        partial = None  # D146 : close depuis une heure, lue après
+    return {"rows": bars, "partial_last": partial}
 
 
 @router.get("/markets/sector-performance")
@@ -243,8 +257,9 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
 
     Mesures : `docs/phase0/performances-sectorielles.md`. Serie lue en `2y`
     (le `1y` de Yahoo s'arrete deux jours avant la borne d'un an), `D` = derniere
-    seance COMPLETE, horizons calendaires, `null` nomme sans seance de
-    reference. Le poids n'est servi que si les onze secteurs Yahoo repondent et
+    seance COMPLETE (celle du jour une heure apres la cloche publiee, D146),
+    horizons calendaires, `null` nomme sans seance de reference. Le poids n'est
+    servi que si les onze secteurs Yahoo repondent et
     que la bijection `top_etfs` tient : jamais un appariement devine.
 
     Toujours 200 : un ETF muet est une ligne `served: false` avec sa raison ;
@@ -254,7 +269,11 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
     if yfsvc is None:
         return _unavailable("yfinance_not_configured")
     symbols = list(sector_performance.PANEL)
-    series_list = await asyncio.gather(*(_etf_series(yfsvc, s) for s in symbols))
+    now = _utcnow()
+    settled = sector_performance.settled_evening(now)
+    series_list = await asyncio.gather(
+        *(_etf_series(yfsvc, s, settled_day=settled, now=now) for s in symbols)
+    )
     svc = _svc(request)
     if svc is None:
         sectors: dict[str, Any] = {k: None for k in yahoo_discovery.SECTOR_KEYS}

@@ -2771,7 +2771,8 @@ def register_discovery(server: FastMCP) -> None:
 
         `D` (`d`, et `as_of` quand les onze la partagent) est la dernière
         séance COMPLÈTE : la bougie du jour, nommée en cours jusqu'à minuit
-        heure de New York, est écartée et dite (`excluded_partial`). Horizons
+        heure de New York, est écartée et dite (`excluded_partial`) jusqu'à une
+        heure après la cloche publiée, puis servie si la source la porte. Horizons
         CALENDAIRES : `R` = dernière séance au plus tard à D − 7 jours, D − 1
         mois, D − 1 an ; chaque horizon porte sa `ref_date`. Pas de `R` ->
         `value: null` et `unavailable_reason`, jamais la séance d'après. La

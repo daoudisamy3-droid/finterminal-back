@@ -1241,7 +1241,10 @@ class EDGARService:
     #
     # v33 (D198) : « Share Awards », « RSU Awards »… sont les actions. Un payload
     # v32 de APLE ou de WTW les sert à `null`.
-    _GOVERNANCE_CACHE_VERSION = "v33"
+    #
+    # v34 (D195-3) : des actions publiées sur plusieurs colonnes sont lues
+    # entières. Un payload v33 de GS ou de MRK n'a aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v34"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2238,7 +2241,8 @@ def _fetch_governance_sync(
     governance.read_award_synonyms(html_extractor)  # D198
     governance.read_far_table(html_extractor)  # D188, après les autres
     governance.read_stacked_headers(html_extractor)  # D191
-    governance.read_glued_year(html_extractor)  # D192, en dernier
+    governance.read_glued_year(html_extractor)  # D192
+    governance.read_split_awards(html_extractor)  # D195-3, en dernier
 
     if selection is None:
         limiter.acquire_sync()

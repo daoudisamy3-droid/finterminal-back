@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 07:50 UTC — pilote local (Opus) : D197-1, des postes servis comme des personnes (`#1140`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : quand nom et poste ont chacun leur colonne, seul le poste était lu. `ticker_governance("APLE")` sert quatre paies sous « Investments ».
+- **Fait** : `#1140`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache `v32`. 1 855 tableaux gelés, 10 changent, aucun montant modifié ; panel neuf de 112, aucun changement. Suite locale 9 258 passés, 2 échecs connus.
+- **Ouvert** : D198 (colonne « Share Awards » non lue : `APLE`, seize autres à confirmer), D197-2 (noms mal coupés, `CALM` d'abord).
+- **À faire** : après déploiement, relire `ticker_governance("APLE")` (Perkins 2025 : 2 487 743). `TIPT` relu vers 07:15 UTC servait encore l'ancien contenu (`#1139` fusionnée à 07:07) : à refaire (Barnes 2025 : 8 215 284). `PARR`, `CSCO`, `CAT` non relus. Puis D145 le 15 au soir, D198, D197-2, D195-3, R87.
+
 ## 2026-12-15 07:07 UTC — pilote local (Opus) : D194-2, des paies au mauvais dirigeant (`#1139`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir. (L'entrée précédente est datée 07:35 : heure de Paris approchée, pas UTC.)

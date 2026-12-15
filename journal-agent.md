@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 09:35 UTC — pilote local (Sonnet) : D202, une médiane qui était la paie d'un dirigeant (`#1143`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse de Daoudi. Aucune ligne front `PRÊT` ; première dette `PRÊT` du tableau : D202.
+- **Mesuré** : `ticker_governance("TIPT")` sert une médiane 8 215 284 égale au total 2025 de Barnes, ratio `null`. Les gels (44 médianes, 38 avec grille) ne contiennent aucun cas égal : la règle n'y retire rien à tort.
+- **Fait** : `#1143` (égalité à moins d'un dollar avec un total de dirigeant : médiane à `null`, raison `executive_total`), cache `v35`, deux tests. Les deux échecs locaux de `test_governance.py` sont ceux de D106 (réseau).
+- **À faire** : après déploiement, relire `ticker_governance("TIPT")`. Puis D201, D199, D200, D197-2.
+
 ## 2026-12-15 09:15 UTC — pilote local (Opus) : D195-3, des tableaux de paie vides (`#1142`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

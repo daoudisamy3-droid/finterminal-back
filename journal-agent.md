@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 13:10 UTC — pilote local (Opus) : D206, un directeur général compté deux fois (`#1156`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : le défaut dépassait `ENTX`. Quinze sociétés, dont `NKE`, `GME`, `ZBRA` et `MA`, sortaient sans paie du dirigeant une ou plusieurs années.
+- **Fait** : `#1156`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache `v39`. 1 371 exercices lus, 30 corrigés, aucun montant déjà servi ne change. `MA` corrigée par une règle ajoutée après l'ouverture des panels : elle repose sur cette seule société.
+- **Non corrigé** : Enovis et `XAIR` 2026, une personne balisée sous deux noms.
+- **Relu en production** : `ENTX` (D200) et `HGV` (D204) sont justes. `D`, `EPRT`, `HUBS` et `GS` non relus.
+- **Ouvert** : D207, `GME` sert « AGAINST » sur ses cinq résolutions quand sa circulaire dit « FOR » (deux relues dans le texte).
+- **À faire** : après déploiement, relire `NKE` (36 340 876), `GME` (1 760 467) et `MA` (2024 : 30 099 482 et 53 750 011). Puis D145 le 15 au soir, D207, D199, D205, D197-2, D203, R87.
+
 ## 2026-12-15 12:30 UTC — pilote local (Opus) : D204, un autre total servi à la place de la paie (`#1155`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

@@ -1214,7 +1214,10 @@ class EDGARService:
     #
     # v23 (D190) : des intitulés ne sont plus servis comme des personnes (WSBC,
     # PARR, RNST…). Un payload v22 de WSBC sert « Sr. ».
-    _GOVERNANCE_CACHE_VERSION = "v24"
+    #
+    # v25 (D192) : un en-tête « FiscalYear » est l'année. Un payload v24 de TTAN
+    # ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v25"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2203,7 +2206,8 @@ def _fetch_governance_sync(
     governance.read_restricted_units(html_extractor)  # D179
     governance.read_option_headers(html_extractor)  # D184
     governance.read_far_table(html_extractor)  # D188, après les autres
-    governance.read_stacked_headers(html_extractor)  # D191, en dernier
+    governance.read_stacked_headers(html_extractor)  # D191
+    governance.read_glued_year(html_extractor)  # D192, en dernier
 
     if selection is None:
         limiter.acquire_sync()

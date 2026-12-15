@@ -1425,6 +1425,52 @@ def read_stacked_headers(extractor: Any) -> None:
     extractor._reads_stacked_headers = True
 
 
+_GLUED_YEAR = re.compile(r"\bfiscalyear\b", re.I)
+
+
+def _served_whole(entry: Any) -> bool:
+    name = entry.name
+    return (_ties_to_total(entry) and len(name.split()) > 1
+            and not _TITLE_LINE.match(name) and not _FUNCTION_WORD.search(name))
+
+
+def read_glued_year(extractor: Any) -> None:
+    """D192 : « FiscalYear » en un mot est la colonne de l'année.
+
+    edgartools cherche `\\byear\\b` : chez TTAN la colonne n'était pas reconnue
+    et les neuf lignes étaient jetées. Ne joue que quand la lecture ne rend
+    RIEN, et le tableau est servi entier ou pas du tout : reconnue partout, la
+    colonne rendait aussi 32 lignes qui ne tombent pas sur leur total
+    (`docs/phase0/annee-collee.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_glued_year", False):
+        return
+    classify = extractor._classify_sct_column
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def classify_sct_column(header: str) -> Any:
+        column = classify(header)
+        if column is None and getattr(reading, "glued", False) and _GLUED_YEAR.search(header):
+            return "year"
+        return column
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if entries or tree is None:
+            return entries
+        reading.glued = True
+        try:
+            found = extract(tree)
+        finally:
+            reading.glued = False
+        return found if found and all(map(_served_whole, found)) else entries
+
+    extractor._classify_sct_column = classify_sct_column
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_glued_year = True
+
+
 def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     """Rémunération des administrateurs.
 

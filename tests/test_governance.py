@@ -1516,6 +1516,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _split_header_data=None,  # D177
         _find_section_table=None,  # D188
         _extract_table_grid=None, extract_director_compensation=None,  # D191
+        _classify_sct_column=None,  # D192
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -1994,6 +1995,29 @@ def test_a_table_already_read_is_never_read_again(monkeypatch):
 def test_fetch_governance_sync_reads_stacked_headers(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_stacked_headers", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+def test_a_year_header_glued_into_one_word_is_still_the_year():
+    """D192 : TTAN (détenu) titre « FiscalYear » et ne servait aucun dirigeant."""
+    from scripts import measure_annee_collee as measure
+
+    frozen = json.loads(
+        (Path(__file__).parent.parent / "docs/phase0/entete-etale-brut.json").read_text("utf-8"))
+    row = frozen["symbols"]["TTAN"]
+    assert measure._rows(row, False) == []
+    rows = measure._rows(row, True)
+    assert len(rows) == 9
+    assert [(r["name"], r["year"], r["total"]) for r in rows[:2]] == [
+        ("Ara Mahdessian", 2026, 1629802), ("Ara Mahdessian", 2025, 133409208)]
+    assert all(measure._ties(r) for r in rows)
+
+
+def test_fetch_governance_sync_reads_a_glued_year(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_glued_year", seen.append)
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen

@@ -1,0 +1,222 @@
+{
+ "vu": {
+  "tables": 2642,
+  "tables_with_multiple_cells": [
+   "SBCF executives",
+   "APAM executives",
+   "BELFA executives",
+   "AOS executives",
+   "COMP directors",
+   "GGG executives",
+   "AWI executives",
+   "CHE executives",
+   "TRNO executives",
+   "ARDT executives",
+   "DNOW executives",
+   "TALO directors",
+   "MBIN executives",
+   "WU executives",
+   "GABC executives",
+   "WERN directors",
+   "ARHS executives",
+   "QCRH executives",
+   "UUUU executives",
+   "SLG executives",
+   "HG directors",
+   "HG executives",
+   "CWK directors",
+   "CWK executives",
+   "AMGN executives",
+   "AMAT executives",
+   "SCHW executives",
+   "UNM executives",
+   "SSRM executives",
+   "VSNT directors",
+   "PAY executives",
+   "SLGN executives",
+   "PVH executives",
+   "MP directors",
+   "CLF directors",
+   "NOV executives",
+   "OMF directors",
+   "SIGI executives",
+   "UBSI executives",
+   "SBRA executives",
+   "ORA directors",
+   "ACHC executives",
+   "CART executives",
+   "WY executives",
+   "PKG executives",
+   "ON executives"
+  ],
+  "rows_before": 24275,
+  "rows_after": 24376,
+  "not_printed_before": {
+   "SBCF executives": 21,
+   "GGG executives": 5,
+   "AWI executives": 25,
+   "KNX executives": 5,
+   "TRNO executives": 18,
+   "DNOW executives": 21,
+   "MBIN executives": 6,
+   "IOSP executives": 1,
+   "AIN executives": 2,
+   "ARHS executives": 15,
+   "UUUU executives": 12,
+   "HTFL executives": 1,
+   "BFH directors": 1,
+   "AMGN executives": 31,
+   "AMAT executives": 27,
+   "SCHW executives": 29,
+   "SLGN executives": 4,
+   "MGNI directors": 1,
+   "SBRA executives": 12,
+   "CE executives": 2,
+   "WY executives": 18,
+   "MTB directors": 24
+  },
+  "not_printed_after": {
+   "IOSP executives": 1,
+   "BFH directors": 1,
+   "CE executives": 2,
+   "MTB directors": 24
+  },
+  "changed_without_multiple_cell": [
+   "KNX executives",
+   "AIN executives",
+   "HTFL executives",
+   "MGNI directors"
+  ],
+  "lost_printed": {
+   "MBIN executives": [
+    [
+     "Sean A. Sievers",
+     2025,
+     "non_equity_incentive",
+     -96346
+    ]
+   ]
+  },
+  "added_untied": {},
+  "changed": {
+   "SBCF executives": {
+    "before": 5,
+    "after": 5,
+    "tying": 0
+   },
+   "GGG executives": {
+    "before": 10,
+    "after": 11,
+    "tying": 11
+   },
+   "AWI executives": {
+    "before": 6,
+    "after": 14,
+    "tying": 14
+   },
+   "KNX executives": {
+    "before": 14,
+    "after": 14,
+    "tying": 9
+   },
+   "TRNO executives": {
+    "before": 4,
+    "after": 12,
+    "tying": 12
+   },
+   "DNOW executives": {
+    "before": 6,
+    "after": 16,
+    "tying": 16
+   },
+   "MBIN executives": {
+    "before": 5,
+    "after": 14,
+    "tying": 14
+   },
+   "AIN executives": {
+    "before": 8,
+    "after": 8,
+    "tying": 6
+   },
+   "ARHS executives": {
+    "before": 8,
+    "after": 17,
+    "tying": 17
+   },
+   "UUUU executives": {
+    "before": 5,
+    "after": 5,
+    "tying": 0
+   },
+   "HTFL executives": {
+    "before": 6,
+    "after": 6,
+    "tying": 5
+   },
+   "AMGN executives": {
+    "before": 5,
+    "after": 14,
+    "tying": 14
+   },
+   "AMAT executives": {
+    "before": 5,
+    "after": 15,
+    "tying": 15
+   },
+   "SCHW executives": {
+    "before": 5,
+    "after": 13,
+    "tying": 13
+   },
+   "SLGN executives": {
+    "before": 6,
+    "after": 10,
+    "tying": 9
+   },
+   "MGNI directors": {
+    "before": 8,
+    "after": 8,
+    "tying": 7
+   },
+   "NOV executives": {
+    "before": 6,
+    "after": 14,
+    "tying": 14
+   },
+   "SBRA executives": {
+    "before": 3,
+    "after": 9,
+    "tying": 9
+   },
+   "ACHC executives": {
+    "before": 6,
+    "after": 11,
+    "tying": 10
+   },
+   "WY executives": {
+    "before": 5,
+    "after": 11,
+    "tying": 11
+   }
+  }
+ },
+ "J": {
+  "tables": 192,
+  "tables_with_multiple_cells": [
+   "HTB directors",
+   "HTB executives",
+   "BHB executives",
+   "QMCO directors",
+   "QMCO executives"
+  ],
+  "rows_before": 1464,
+  "rows_after": 1464,
+  "not_printed_before": {},
+  "not_printed_after": {},
+  "changed_without_multiple_cell": [],
+  "lost_printed": {},
+  "added_untied": {},
+  "changed": {}
+ }
+}

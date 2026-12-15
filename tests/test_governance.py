@@ -1537,6 +1537,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _find_section_table=None,  # D188
         _extract_table_grid=None, extract_director_compensation=None,  # D191
         _classify_sct_column=None,  # D192
+        _parse_comp_dollar=None,  # D196
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -2038,6 +2039,52 @@ def test_a_year_header_glued_into_one_word_is_still_the_year():
 def test_fetch_governance_sync_reads_a_glued_year(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_glued_year", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
+def _read_frozen(symbol: str, gel: str, table: str = "executives"):
+    from scripts import measure_cases_multiples as measure
+
+    frozen = json.loads(
+        (Path(__file__).parent.parent / "docs/phase0" / gel).read_text("utf-8"))
+    return measure.read(table, frozen["symbols"][symbol]["grids"][table])
+
+
+def test_exercises_stacked_in_one_cell_are_split_not_glued_into_one_amount():
+    """D196 : DNOW servait un salaire de 999 173 977 952 947 100 $."""
+    rows = _read_frozen("DNOW", "intitules-reste-brut.json")
+    paid = [(r["year"], r["salary"], r["total"]) for r in rows
+            if r["name"] == "David Cherechinsky"]
+    assert paid == [(2025, 999173, 7118605), (2024, 977952, 6081037),
+                    (2023, 947116, 5580418)]
+
+
+@pytest.mark.parametrize("cell, amount", [
+    ("$999,173$977,952 $947,116", None),
+    ("3,242,6673", None),  # KNX : appel de note collé, lu 32 426 673
+    ("1,199,99", None),
+    ("$  141,199", 141199),
+    ("(1,234)", -1234),
+    ("-1,234", -1234),
+    ("142,500.00", 142500),
+    ("$154,658(5)", 154658),
+])
+def test_only_a_well_formed_amount_is_a_number(monkeypatch, cell, amount):
+    from edgar.proxy import html_extractor
+
+    for name in ("_parse_comp_dollar", "_split_header_data",
+                 "extract_summary_compensation", "_reads_stacked_cells"):
+        monkeypatch.setattr(html_extractor, name,
+                            getattr(html_extractor, name, False), raising=False)
+    governance.read_stacked_cells(html_extractor)
+    assert html_extractor._parse_comp_dollar(cell) == amount
+
+
+def test_fetch_governance_sync_reads_stacked_cells(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_stacked_cells", seen.append)
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen

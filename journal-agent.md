@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 00:50 UTC — pilote local (Sonnet) : D192, la paie des dirigeants de `TTAN` (`#1131`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse. `front#286` fusionnée à 00:19 : F134 passée à `LIVRÉ` dans `#1131`.
+- **Fait** : `#1131`, CI verte (`pytest`, `etat`), `clean`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v25`.
+- **Mesuré** : « FiscalYear » en un mot vidait le tableau ; reconnu partout il rendait 32 lignes hors total, donc seulement sur une lecture vide et tableau entier. 0 ligne changée, 121 lectures de société retrouvent leur tableau ; `TTAN` relu en direct à la SEC.
+- **Ouvert** : D195 (`GM`, `GS`, `MRK`, `CAT`, `WFC`, `CSCO`). Vu au passage, non traité : `test_a_glued_total_header_gives_back_the_directors_table` échoue quand il tourne seul, sur `main` aussi.
+- **D145** : collecte arrêtée à 00:44 UTC (2 442 lectures, fin prévue à 02:00) ; analyse à faire sur `mesures/d145-veille.json`. **D146** : dernier tour 00:48 ; référence après 05:00 UTC le 15/12.
+- **Suite** : après déploiement relire `ticker_governance("TTAN")` ; D145 (analyse), D146 (référence puis verdict `r2`), R87.
+
 ## 2026-12-15 00:20 UTC — pilote local (Sonnet) : F134, les achats refusés sur la page Fonds (`front#286`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse (ils attendent Daoudi).

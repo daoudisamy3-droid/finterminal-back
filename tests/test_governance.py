@@ -654,6 +654,27 @@ def test_peo_years_complete_a_partial_repeat(partial):
                     "peos": None, "peo_unavailable_reason": None}
 
 
+_MA_2024 = [_peo_fact(_TOTAL, "2024-12-31", 30099482, "ma:MiebachMember"),
+            _peo_fact(_PAID, "2024-12-31", 53750011)]
+
+
+def test_peo_years_complete_the_only_named_person():
+    """MA 2024 : le total sous Miebach, le versé sans membre."""
+    year = governance.build_peo_years(_MA_2024)["2024-12-31"]
+    assert year == {"peo_total_comp": 30099482.0, "peo_actually_paid_comp": 53750011.0,
+                    "peos": None, "peo_unavailable_reason": None}
+
+
+@pytest.mark.parametrize("extra", [
+    _peo_fact(_TOTAL, "2024-12-31", 5000000, "ma:OtherMember"),
+    _peo_fact(_AVG_PAID, "2024-12-31", 53750011),
+])
+def test_peo_years_do_not_guess_whom_an_untagged_amount_completes(extra):
+    """Deux nommés, ou un montant qui est la moyenne des autres : on ne tranche pas."""
+    year = governance.build_peo_years([*_MA_2024, extra])["2024-12-31"]
+    assert year["peo_unavailable_reason"] == "several_peos"
+
+
 def test_peo_years_keep_the_only_person_who_is_also_the_average():
     year = governance.build_peo_years(ENTX_PEO_FACTS[4:])["2025-12-31"]
     assert year["peo_total_comp"] == 518000.0

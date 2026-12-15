@@ -498,9 +498,16 @@ def _distinct_peos(
     people = dict(paid)
     untagged = people.get(None)
     if untagged:
+        # MA balise le total sous Miebach et le versé sans membre : sans colonne
+        # commune, ils ne se complètent que si lui seul est nommé.
+        completes = len(people) == 2 and not any(
+            v in averages.get(c, ()) for c, v in untagged.items()
+        )
         for who, amounts in people.items():
             shared = untagged.keys() & amounts.keys()
-            if who is not None and shared and all(untagged[c] == amounts[c] for c in shared):
+            if who is not None and (shared or completes) and all(
+                untagged[c] == amounts[c] for c in shared
+            ):
                 people[who] = {**untagged, **amounts}
                 del people[None]
                 break

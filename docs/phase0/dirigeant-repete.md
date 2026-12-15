@@ -73,3 +73,39 @@ Le reste de D171 est inchangé. Le nom du membre n'est jamais lu pour décider.
 
 C2 et C3 se jugent aussi sur le panel neuf, sans retouche. Si une partie de R n'y
 trouve aucun cas, c'est dit : elle n'y est pas prouvée, seulement sans dégât.
+
+## 5. Résultat (lecture du 2026-12-15)
+
+| | dev | neuf |
+|---|---|---|
+| dépôts lus | 302 | 300 |
+| sans instance XBRL / sans ce tableau | 27 / 57 | 126 / 54 |
+| avec montants, exercices | 218, 921 | 120, 452 |
+| exercices à plusieurs lignes non nulles | 142 | 75 |
+| **exercices corrigés (sociétés)** | **25 (10)** | **7 (5, dont `ENTX` déjà vue)** |
+| C2, montants déjà servis qui changent | 0 | 0 |
+
+- **C0, C1 tenus** : `ENTX` rend 1 149 000 puis 1 482 000 ; `PODD` 2025 garde
+  ses deux dirigeants.
+- **C3 tenu** : les 32 exercices (30 distincts, `ENTX` étant dans les deux panels) relus un par un, aucune personne réelle perdue.
+  Dev : `ENTX`, HBT, Myriad, OneSpan, `ZBRA`, `GME`, OptimizeRx, NRC Health,
+  Manhattan Bridge, ChargePoint. Neuf : `NKE` 2026 (36 340 876 $), `YEXT`,
+  `LW`, Beyond Air.
+- **C4** : restent deux lignes égales chez `RILY`, `IREN` et `TEAM`, qui ont
+  vraiment deux codirecteurs payés au même dollar : la règle 3 est juste. Chez
+  Enovis (`ecd:PeoMember` et `Peo2Member`) et Beyond Air 2026 (`PeoS.Lisi` et
+  `StevenALisi`), c'est une seule personne balisée deux fois : **non corrigé**,
+  les montants seuls ne les distinguent pas des codirecteurs.
+
+**Ce que le panel neuf ne prouve pas** : il ne porte la moyenne (règle 2) que
+chez `ENTX`, déjà vue. Elle y est sans dégât, pas confirmée sur une société neuve.
+
+## 6. Troisième forme, ajoutée APRÈS l'ouverture des deux panels
+
+`MA`, vue en relisant le gel de D171 : de 2021 à 2024 le total est balisé sous
+Miebach et le versé sans membre. Aucune colonne commune, donc rien à comparer :
+deux « dirigeants » à un montant chacun étaient servis. Le fait sans membre
+complète la personne quand elle est la SEULE nommée et que ce montant n'est pas
+la moyenne des autres. Recoupé au tableau de paie du payload MCP : 25 746 498 $
+en 2023 et 30 099 482 $ en 2024, Miebach seul directeur général. Ni dev ni neuf
+n'ont ce cas : la règle repose sur **une seule société**, et n'y change rien.

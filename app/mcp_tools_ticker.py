@@ -1450,7 +1450,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`
         (`peo_unavailable_reason: "several_peos"`) et `peos` porte les
-        montants de chacun ; ne pas les additionner. Pas de proxy déposé -> 200 avec des
+        montants de chacun ; ne pas les additionner. Un montant balisé deux
+        fois, ou la moyenne des autres dirigeants balisée comme celle du
+        directeur général, n'y compte pas (ENTX, ZBRA). Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

@@ -75,6 +75,20 @@ la valeur change après leur séance. Cette référence étant écrite après le
 
 Un symbole illisible est noté `error` à cette lecture, jamais remplacé. Sortie
 3, rien d'écrit, si aucune lecture n'aboutit.
+
+Critères `effet`, écrits le 2026-12-15 vers 02:10 UTC APRÈS la nuit du 14 au 15
+et AVANT toute lecture du soir du 15. Le lundi n'a montré aucune veille
+d'avant-hier (R2 n'y a rien corrigé) et sa seule lecture fausse (Shanghai à
+l'ouverture) est une lecture où R2 sert la même valeur qu'aujourd'hui : R2a et
+C5 ne disent rien de ce que le code changerait. Jugés sur les seules lectures
+d'après `EFFET_FROM`, contre la référence `r2_cours`, et comparés à ce qui est
+servi aujourd'hui (la veille annoncée) :
+
+- E1 : 0 lecture où R2 remplace une veille juste par une valeur fausse ;
+- E2 : au moins 50 lectures corrigées, sur au moins 5 indices ;
+- E3 : `null` à la place d'une veille juste sur 0,5 % des lectures au plus.
+
+E1 à E3 tenus : le code (branche `fix/d145-veille-indices`) se livre.
 """
 
 from __future__ import annotations
@@ -98,6 +112,7 @@ NEUFS = (
     "FTSEMIB.MI", "^GSPTSE", "^BVSP", "^MXX",
 )
 R2_FROM = "2026-12-09T14:00:00Z"
+EFFET_FROM = "2026-12-15T06:00:00Z"
 EVERY_SECONDS = 600
 SAME_RATIO = 1e-6
 GAP_PCT = 0.02
@@ -283,6 +298,39 @@ def r2(reads: list[dict], kept: list[dict], by_price: bool = False) -> dict:
             "r2a": not out["apres"]["faux"], "r2b": len(out["apres"]["ligne_manquante"]) >= 2}
 
 
+def effet(reads: list[dict], kept: list[dict], since: str = EFFET_FROM) -> dict:
+    """Ce que R2 change face à la veille annoncée, sur les lectures dès `since`."""
+    union = references(reads, by_price=True)
+    n = {"jugees": 0, "corrigees": 0, "degradees": 0, "null_au_lieu_de_juste": 0,
+         "inchangees_fausses": 0}
+    fixed: set[str] = set()
+    for j in kept:
+        if j["read_at"] < since:
+            continue
+        true_date = max(d for d in union[j["symbol"]] if d < j["day"])
+        if true_date < previous_weekday(j["day"]):
+            continue
+        truth, base = union[j["symbol"]][true_date], r2_base(j)
+        today_ok = agree(j["prev"], truth)
+        n["jugees"] += 1
+        if base == j["prev"]:
+            n["inchangees_fausses"] += not today_ok
+        elif base is None:
+            n["null_au_lieu_de_juste"] += today_ok
+        elif agree(base, truth):
+            if not today_ok:
+                n["corrigees"] += 1
+                fixed.add(j["symbol"])
+        else:
+            n["degradees"] += today_ok
+    return {
+        **n, "indices_corriges": sorted(fixed),
+        "e1": n["jugees"] > 0 and not n["degradees"],
+        "e2": n["corrigees"] >= 50 and len(fixed) >= 5,
+        "e3": n["jugees"] > 0 and n["null_au_lieu_de_juste"] <= 0.005 * n["jugees"],
+    }
+
+
 def analyse(reads: list[dict]) -> dict:
     errors = sum("error" in r for r in reads)
     judged = [judge(r) for r in reads if "error" not in r]
@@ -316,6 +364,7 @@ def analyse(reads: list[dict]) -> dict:
         "c5": [days, len(days) >= 2 and any(date.fromisoformat(d).weekday() == 0 for d in days)],
         "r2": r2(reads, kept),
         "r2_cours": r2(reads, kept, by_price=True),
+        "effet": effet(reads, kept),
         "lignes_reecrites": rewritten_rows(reads),
     }
 

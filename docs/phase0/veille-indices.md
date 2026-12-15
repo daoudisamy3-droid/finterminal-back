@@ -2,7 +2,8 @@
 
 Sonde : `scripts/measure_veille_indices.py`, critères écrits et poussés **avant**
 toute lecture des vingt indices neufs. Gel : `docs/phase0/veille-indices.json`.
-**Mesure en cours : un soir sur deux au moins, le lundi manque. Rien n'est codé.**
+**Lundi 14/12 lu (dernière section) : rien à corriger ce soir-là, rien n'est codé
+dans `main` ; la règle se juge sur la soirée du 15/12.**
 **Depuis 21:21 UTC le 08/12, C2 et C3 échouent sur `^NZ50` à son ouverture :
 la règle « ligne précédente » n'est plus acquise (section « Suite du premier soir »).**
 **La nuit du 08 au 09/12, Sydney fait de même à 23:00 UTC : la règle R2 (deux
@@ -219,6 +220,43 @@ pas réfutée ; elle se juge sur le lundi 14/12 avec `r2_cours`, référence fig
 avant cette lecture. Le cas « cours de la veille horodaté du jour » à
 l'ouverture est à regarder ce soir-là aussi : s'il revient, R2 devra comparer le
 cours à la veille avant de suivre le pourcentage publié.
+
+## Nuit du lundi 14 au mardi 15/12 : de 15:59 à 01:50 UTC
+
+Le gel porte désormais **2 673 lectures, 0 erreur**. Sur les 1 386 du lundi :
+
+| | mesuré |
+|---|---|
+| veille d'avant-hier sur un cours daté du lundi | **aucune** (C5 non tenu : jours décrochés 08, 09, 10, 11 et 15/12) |
+| ligne de la veille disparue aux ouvertures | oui, douze indices et plus (R2b passe) |
+| lectures où R2 servirait autre chose qu'aujourd'hui | **0** |
+| R2a, `r2_cours` | **1 fausse** : `000001.SS` à 01:40 |
+
+La fausse est le cas annoncé : à l'ouverture de Shanghai, le cours est encore la
+clôture du 14 (3 632,585) mais horodaté du 15, et les trois témoins désignent
+tous la clôture du 11 (3 629,10). R2 y sert exactement ce qui est servi
+aujourd'hui ; comparer le cours à la veille n'y suffirait pas, la ligne du 14
+ayant disparu.
+
+**Rien n'est codé dans `main`** : R2a échoue telle qu'écrite, C5 aussi, et la
+nuit de lundi n'a rien donné à corriger. Le défaut, lui, est réel (nuits du 08
+au 11/12). La règle est prête sur la branche `fix/d145-veille-indices`
+(`build_enriched_quote`, indices seulement, cinq tests).
+
+### Critères du prochain passage, écrits avant de le lire
+
+Bloc `effet` de la sonde, lectures d'après le 2026-12-15 06:00 UTC seulement :
+E1, aucune veille juste remplacée par une fausse ; E2, au moins 50 lectures
+corrigées sur 5 indices ; E3, `null` à la place d'une veille juste sur 0,5 % des
+lectures au plus. Ils remplacent R2a et C5, qui jugeaient la référence et non ce
+que le code change.
+
+À faire : le mardi 15/12 au soir, `collecte --jusqua 2026-12-16T01:00:00Z`
+lancée avant 21:00 UTC si un réveil le permet (sinon à toute heure avant
+01:00), puis le verdict. E1 à E3 tenus : livrer la branche.
+
+Pour mémoire, **non jugeant** (lectures d'après le 09/12 14:00 UTC, avant les
+critères) : 159 corrigées, 0 dégradée, 1 `null` à la place d'une juste.
 
 ## Ce que ça suggère, sans l'établir
 

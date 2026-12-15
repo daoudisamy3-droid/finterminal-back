@@ -1220,7 +1220,10 @@ class EDGARService:
     #
     # v26 (D193) : la paie d'un dirigeant n'est plus servie sous le nom d'un
     # autre (FELE), ni une période de transition comme un exercice (SPHR).
-    _GOVERNANCE_CACHE_VERSION = "v26"
+    #
+    # v27 (D196) : des exercices empilés dans une case ne font plus un seul
+    # montant. Un payload v26 de DNOW sert un salaire à 999 millions de milliards.
+    _GOVERNANCE_CACHE_VERSION = "v27"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2205,6 +2208,7 @@ def _fetch_governance_sync(
     governance.read_own_cells(html_extractor)  # D182, avant D175
     governance.read_offset_amounts(html_extractor)  # D175
     governance.read_rowspan_headers(html_extractor)  # D186, avant D178
+    governance.read_stacked_cells(html_extractor)  # D196, avant D178
     governance.read_shifted_years(html_extractor)  # D178
     governance.read_restricted_units(html_extractor)  # D179
     governance.read_option_headers(html_extractor)  # D184

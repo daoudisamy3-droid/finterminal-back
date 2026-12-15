@@ -1054,6 +1054,101 @@ def _name_lines(rows: list, col_map: dict[str, int]) -> list:
     return placed
 
 
+_WELL_FORMED = re.compile(r"\(?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?")
+_STACKED_YEARS = re.compile(r"(?:\s*20\d\d){2,}\s*")
+# Une valeur d'une case empilée ; « $ » et les espaces séparent sans compter.
+_STACKED_VALUE = re.compile(r"\d{1,3}(?:,\d{3})+|Nil|\d+|[—–-]")
+_STACKED_NOTE = re.compile(r"\(\d{1,2}\)")
+
+
+def _unstacked_rows(row: list[str], col_map: dict[str, int], parse: Any) -> list[list[str]]:
+    """D196 : la ligne qui empile N exercices, rendue en N lignes, ou telle quelle.
+
+    Chaque case est vide ou porte N valeurs exactement, et chaque exercice doit
+    retomber sur son total publié : sinon rien n'est découpé.
+    """
+    year, name = col_map["year"], col_map.get("name", 0)
+    index = next((i for i in (year, year + 1)
+                  if i < len(row) and _STACKED_YEARS.fullmatch(row[i])), None)
+    if index is None:
+        return [row]
+    years = re.findall(r"20\d\d", row[index])
+    if years != sorted(set(years), reverse=True):
+        return [row]
+    columns = {}
+    for i, cell in enumerate(row):
+        if i in (index, name):
+            continue
+        text = _STACKED_NOTE.sub(" ", cell)
+        values = _STACKED_VALUE.findall(text)
+        if _STACKED_VALUE.sub("", text).replace("$", "").strip():
+            return [row]
+        if not any(v.isdigit() or "," in v for v in values):
+            values = []  # SBCF « ------ » : des tirets ne disent aucune valeur
+        if values and len(values) != len(years):
+            return [row]
+        columns[i] = values
+    rows = []
+    for position, fiscal_year in enumerate(years):
+        split = [columns[i][position] if columns.get(i) else "" for i in range(len(row))]
+        split[index] = fiscal_year
+        if position == 0 and name < len(row):
+            split[name] = row[name]
+        if _offset_reading(split, col_map, parse) is None:
+            return [row]
+        rows.append(split)
+    return rows
+
+
+def read_stacked_cells(extractor: Any) -> None:
+    """D196 : plusieurs exercices dans une case ne font plus un seul montant.
+
+    edgartools ôte « $ », virgules et espaces avant de convertir : chez DNOW
+    « $999,173$977,952 $947,116 » devenait un salaire de 999 173 977 952 947 116.
+    Un texte à virgules mal formé n'est plus un nombre, et les exercices empilés
+    sont rendus ligne par ligne (`docs/phase0/cases-multiples.md`). Posé AVANT
+    D178, qui lit les lignes découpées.
+    """
+    if getattr(extractor, "_reads_stacked_cells", False):
+        return
+    parse = extractor._parse_comp_dollar
+    split_header = extractor._split_header_data
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def parse_comp_dollar(text: str) -> int | None:
+        bare = _STACKED_NOTE.sub("", text).replace("$", "").replace("*", "")
+        bare = _LETTER_NOTE.sub("", "".join(bare.replace("​", "").split()))
+        if "," in bare and not _WELL_FORMED.fullmatch(bare):
+            return None
+        return parse(text)
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        if not getattr(reading, "summary", False):  # ce lecteur sert d'autres tableaux
+            return headers, rows
+        columns = extractor._build_column_map(
+            headers, rows, extractor._classify_sct_column, min_columns=4)
+        if "year" not in columns:
+            return headers, rows
+        return headers, [
+            split for row in rows
+            for split in _unstacked_rows(row, columns, extractor._parse_comp_dollar)
+        ]
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        reading.summary = True
+        try:
+            return extract(tree)
+        finally:
+            reading.summary = False
+
+    extractor._parse_comp_dollar = parse_comp_dollar
+    extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_stacked_cells = True
+
+
 def read_shifted_years(extractor: Any) -> None:
     """D178 : une année décalée de son en-tête ne fait plus perdre la ligne.
 

@@ -46,7 +46,7 @@ Les huit lignes ont été vérifiées dans le code le 11/12/2026 par `list_tools
 
 | Idée | Ce qui existe | Où | Ce qui manque encore |
 | --- | --- | --- | --- |
-| Investissement fictif | Portefeuille fictif noté : chaque proposition entre au prix de la première clôture après elle, prix gelé, registre en ajout seul, scorecard | back `#177`, outils `fund_book`, `fund_proposals`, `fund_scorecard` | Un capital à gérer : trésorerie de 100 000 €, ventes, frais, change, dividendes (P10) |
+| Investissement fictif | Portefeuille fictif noté : chaque proposition entre au prix de la première clôture après elle, prix gelé, registre en ajout seul, scorecard | back `#177`, outils `fund_book`, `fund_proposals`, `fund_scorecard` | Un capital à gérer : trésorerie de 10 000 €, ventes, frais, change, dividendes (P10) |
 | Équipe du fonds | 16 postes, organigramme, logigramme, Ishikawa, deux vetos, comité noté en production | artefact Équipe du fonds, outils `fund_committee*` | La matrice poste × outil × filtre et les fiches de caractère (P8) |
 | Dark pools | Volumes hors bourse hebdomadaires FINRA (ATS) par titre, défauts de livraison, short interest | `ticker_off_exchange_volume`, `ticker_fails_to_deliver`, `ticker_short_interest` | Le volume short quotidien et un DIX recalculé (P7) |
 | Initiés et gros porteurs | Form 4 avec plans 10b5-1, achats groupés d'initiés, 13F, Form 144 | back `#173`, outils `ticker_insiders`, `screener_insider_cluster_buys`, `ticker_holders` | Le bloc 13D/G est déjà une feuille : ne pas le dupliquer |
@@ -195,7 +195,12 @@ transformés en feuilles. Matière : R1, R2, R4, R9 ; spécifications S5, S6 et 
 
 ---
 
-## P10 · Simulation continue à 100 000 € — *maintenant*
+## P10 · Simulation continue à 10 000 € — *maintenant*
+
+> **Capital tranché par Daoudi le 2026-12-15 (ticket `#1160`) : 10 000 €**, celui de la décision
+> `#714` appliquée par `app/services/fund_limits.py`. Le « 100 000 € » de l'artefact d'origine est
+> corrigé ici ; seul le solde par défaut d'Alpaca (100 000 $, option B) reste, parce que c'est le
+> chiffre d'un tiers.
 
 **Pourquoi** : faire tourner l'équipe sur un vrai compte fictif et la juger sur la durée.
 
@@ -204,7 +209,7 @@ taille de position et de fiche d'ordre existent.
 
 | Option | Statut | Ce qu'elle apporte |
 | --- | --- | --- |
-| **A. Registre maison étendu** (recommandé) | à analyser | Compte fictif à 100 000 €, trésorerie, positions, frais XTB observés, change EUR/USD, dividendes. Mêmes données que le terminal, toutes places couvertes. |
+| **A. Registre maison étendu** (recommandé) | à analyser | Compte fictif à 10 000 €, trésorerie, positions, frais XTB observés, change EUR/USD, dividendes. Mêmes données que le terminal, toutes places couvertes. |
 | B. Alpaca paper trading, second témoin | vérifié | Gratuit, ouvert à tous les pays, solde de 100 000 $ par défaut, même API que le réel. **Limites : données temps réel IEX seulement, dividendes non simulés, actions US uniquement — AIXA.DE et RIO.L hors champ.** |
 | C. LEAN (QuantConnect) | vérifié | Moteur open source en C#, stratégies en Python ou C#, pour backtester la charte avant de la laisser tourner. C'est la seule porte d'entrée de C# dans le projet (arbitrage 5). |
 

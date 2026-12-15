@@ -83,7 +83,7 @@ correcte un vendredi et un jour férié ; correction par annulation qui laisse l
    opération, et chaque opération a une proposition.
 2. **Positions** : positions stockées contre positions recalculées depuis l'ensemble des
    opérations et des opérations sur titres.
-3. **Cash** : solde stocké contre 100 000 € + somme des flux (achats, ventes, frais, dividendes).
+3. **Cash** : solde stocké contre 10 000 € + somme des flux (achats, ventes, frais, dividendes).
 4. **Prix** : chaque ligne valorisée avec une clôture de la séance attendue, sinon prix figé
    signalé.
 

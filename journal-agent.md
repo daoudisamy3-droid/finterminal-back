@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 09:00 UTC — pilote local (Opus) : D198, les actions reçues par les dirigeants (`#1141`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.
+- **Trouvé** : « Share Awards », « RSU Awards » et voisins n'étaient pas lus. `ticker_governance("APLE")` sert `stock_awards: null` sur ses 22 lignes.
+- **Fait** : `#1141`, non fusionnée (le pilote s'en charge) ; cache `v33`. 3 608 tableaux gelés, 51 changent, 462 lignes de plus sur leur total, aucun montant changé ; panel neuf de 293, 19 lignes gagnées, toutes justes. Première version refusée à la relecture (`FOXF`, un morceau servi comme le tout ; `GDRZF`, un nombre d'actions en dollars) et resserrée avant le panel neuf.
+- **Tests** : suite locale 9 270 passés, 19 échecs, 17 dus au faux module de test, corrigé ; `test_governance.py` rejoué seul, restent les 2 connus.
+- **Ouvert** : D199 (en-tête « Stock / Awards » sur deux lignes, `ZBRA` vu en production ; « Equity Awards »), D200 (`ENTX`, milliers servis en dollars, à confirmer au MCP).
+- **À faire** : après déploiement, relire `ticker_governance("APLE")` (vers 07:55 UTC il servait encore l'ancien contenu, « Investments ») : Justin G. Knight 2025, actions 3 800 578. `TIPT`, `PARR`, `CSCO`, `CAT` toujours non relus. Puis D145 le 15 au soir, D199, D200, D197-2, D195-3, R87.
+
 ## 2026-12-15 07:50 UTC — pilote local (Opus) : D197-1, des postes servis comme des personnes (`#1140`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve. Aucune ligne front `PRÊT`. D145 attend la collecte du 15 au soir.

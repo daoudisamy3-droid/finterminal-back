@@ -2592,3 +2592,76 @@ def test_median_close_to_but_not_equal_to_a_total_is_kept():
     )
     assert result["median_employee_compensation"] == 8215000
     assert result["median_unavailable_reason"] is None
+
+
+def _page_with_targets(*rows, title="Summary Compensation Table", inside=False):
+    """CRUS : les salaires CIBLES suivent une phrase qui cite le tableau de paie."""
+    import lxml.html
+
+    def table(*lines):
+        return "<table>" + "".join(
+            "<tr>" + "".join(f"<td>{c}</td>" for c in line) + "</tr>" for line in lines
+        ) + "</table>"
+
+    targets = table(["Named Executive Officer", "Base Salary (FY26)", "Target Bonus",
+                     "Target Total Cash"],
+                    ["Ann Lee", "100,000", "50,000", "150,000"],
+                    ["Bo Ray", "100,000", "50,000", "150,000"])
+    heading = f"<div>{title}</div>"
+    pay = table(*([[heading]] if inside else []),
+                ["Name and Principal Position", "Year", "Salary", "Bonus", "Total"], *rows)
+    return lxml.html.fromstring(
+        "<html><body><div>See the Summary Compensation Table below.</div>"
+        f"{targets * 10}{'' if inside else heading}{pay}</body></html>")
+
+
+_ANN_2026 = ["Ann Lee", "2026", "100,000", "2,000", "102,000"]
+
+
+@pytest.mark.parametrize("rows, options, served", [
+    # SAIL : un exercice de tirets ne fait plus refuser les autres.
+    ([_ANN_2026, ["Chief Legal Officer", "2025", "—", "—", "—"]], {}, [102000, None]),
+    # CRUS : « (6) » seul dans la case du nom.
+    ([_ANN_2026, ["(6)", "2025", "90,000", "1,000", "91,000"]], {}, [102000, 91000]),
+    # NRG.
+    ([_ANN_2026], {"title": "Summary Compensation Table for Fiscal Year Ended December 31, 2025"},
+     [102000]),
+    # ISTR : le titre est dans le tableau.
+    ([_ANN_2026], {"inside": True}, [102000]),
+])
+def test_the_pay_table_is_served_when_another_was_read(stacked_extractor, rows, options, served):
+    """D201 (`docs/phase0/tableau-de-cibles.md`)."""
+    entries = stacked_extractor.extract_summary_compensation(_page_with_targets(*rows, **options))
+    assert [(e.name, e.total) for e in entries] == [("Ann Lee", t) for t in served]
+
+
+@pytest.mark.parametrize("rows", [
+    [_ANN_2026, ["", "2025", "90,000", "1,000", "99,000"]],  # ne tombe pas sur son total
+    [["Ann Lee", "2026", "—", "—", "—"]],  # que des tirets : rien n'est démontré
+])
+def test_targets_are_never_served_as_pay(stacked_extractor, rows):
+    assert not stacked_extractor.extract_summary_compensation(_page_with_targets(*rows))
+
+
+def test_a_table_split_under_two_titles_keeps_the_half_already_served(stacked_extractor):
+    """BCAL : le titre écrit dans un tableau ne passe pas devant ceux qui le suivent."""
+    import lxml.html
+
+    def half(name):
+        return ("<table><tr><td><div>Summary Compensation Table</div></td></tr>"
+                "<tr><td>Name</td><td>Year</td><td>Salary</td><td>Bonus</td><td>Total</td></tr>"
+                f"<tr><td>{name}</td><td>2025</td><td>100,000</td><td>2,000</td>"
+                "<td>102,000</td></tr></table>")
+
+    page = lxml.html.fromstring(f"<html><body>{half('Ann Lee')}{half('Bo Ray')}</body></html>")
+    grids = list(governance._titled_grids(stacked_extractor, page, False))
+    assert [g[2][0] for g in grids] == ["Bo Ray", "Ann Lee"]
+
+
+def test_amounts_that_were_not_read_still_refuse_the_table():
+    """Une ligne lue vide alors que la page y publie des montants n'est pas « de tirets »."""
+    grid = [*_STACKED, ["Ann Lee", "2026", "100,000", "2,000", "102,000"],
+            ["", "2025", "90,000", "1,000", "91,000"]]
+    rows = [{"name": "Ann Lee", "salary": 100000, "bonus": 2000, "total": 102000},
+            {"name": "Ann Lee", "salary": None, "bonus": None, "total": None}]
+    assert not governance._stacked_rows_hold(rows, grid, governance._COMPENSATION_COLUMNS)

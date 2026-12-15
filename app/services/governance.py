@@ -39,6 +39,7 @@ de rémunération du dirigeant sur toute la profondeur du dépôt.
 from __future__ import annotations
 
 import html
+import itertools
 import re
 import threading
 import unicodedata
@@ -1637,9 +1638,11 @@ def read_rowspan_headers(extractor: Any) -> None:
 
 # Le passage EST le titre du tableau, pas une phrase qui le cite.
 _YEARS = r"(?:(?:fiscal(?:\s*years?)?|fy)\s*)?(?:20\d\d(?:\s*(?:,|and|&|through|to|[-–—])\s*)?)*"
+# D201, NRG : « for Fiscal Year Ended December 31, 2025 ».
+_YEAR_ENDED = r"(?:the\s*)?(?:fiscal\s*)?years?\s*ended\s*[a-z]+\s*\d{1,2}\s*,\s*"
 _SCT_TITLE = re.compile(
     rf"(?:[\divx]+\s*[.)]\s*)?{_YEARS}\s*summary\s*compensation\s*tables?"
-    rf"(?:\s*(?:for|in|[-–—:|])?\s*{_YEARS})?(?:\s*\(continued\))?(?:\s*\(\w{{1,2}}\))?[\s.*]*"
+    rf"(?:\s*(?:for|in|[-–—:|])?\s*(?:{_YEAR_ENDED})?{_YEARS})?(?:\s*\(continued\))?(?:\s*\(\w{{1,2}}\))?[\s.*]*"
 )
 _SCT_HEADERS = ("year", "salary", "total")
 
@@ -1744,12 +1747,26 @@ def _stacked_grid(grid: list[list[str]], directors: bool) -> list[list[str]] | N
     else:
         valid = (all(w in head for w in _SCT_HEADERS)
                  and ("name" in head or "principal" in head))
-    return [header, *grid[end:]] if valid else None
+    return [header, *map(_without_lone_note, grid[end:])] if valid else None
+
+
+def _without_lone_note(row: list[str]) -> list[str]:
+    """CRUS : « (6) » seul dans la case du nom, devant l'année, n'est pas un nom."""
+    first = next((i for i, c in enumerate(row) if c.strip()), None)
+    if first is None or not _CELL_NOTES.fullmatch(row[first].strip()):
+        return row
+    return [*row[:first], "", *row[first + 1:]]
 
 
 def _titled_grids(extractor: Any, tree: Any, directors: bool) -> Any:
-    """Les grilles des tableaux qui suivent un passage-titre, une fois chacune."""
+    """Les grilles des tableaux qui suivent un passage-titre, puis de ceux qui le portent.
+
+    Chez ISTR, le titre est la première ligne du tableau lui-même (D201). Ces
+    tableaux viennent en DERNIER : BCAL coupe le sien en deux sous le même titre, et
+    les essayer d'abord remplaçait une moitié servie par l'autre.
+    """
     seen: set[Any] = set()
+    holders: list[Any] = []
     for el in tree.iter():
         if el.tag not in extractor._HEADING_TAGS:
             continue
@@ -1763,17 +1780,30 @@ def _titled_grids(extractor: Any, tree: Any, directors: bool) -> Any:
             titled = _SCT_TITLE.fullmatch(text)
         if not titled or extractor._is_inside_link(el):
             continue
+        if not directors:
+            holders += itertools.islice(el.iterancestors("table"), 1)
         for table in extractor._iter_following_tables(el, limit=10):
             if table not in seen:
                 seen.add(table)
                 yield extractor._extract_table_grid(table)
+    for table in holders:
+        if table not in seen:
+            seen.add(table)
+            yield extractor._extract_table_grid(table)
 
 
 def _stacked_rows_hold(rows: list[dict], grid: list[list[str]], columns: tuple[str, ...]) -> bool:
-    """Chaque ligne retombe sur son total, aucune ligne payée ne manque, aucun intitulé."""
+    """Chaque ligne retombe sur son total, aucune ligne payée ne manque, aucun intitulé.
+
+    Une ligne de tirets (D201, SAIL) n'a pas de total : elle est servie vide, et des
+    montants qu'on n'aurait pas lus la feraient refuser plus bas.
+    """
+    if any(_TITLE_LINE.match(row["name"]) for row in rows):
+        return False
+    rows = [row for row in rows if any(row.get(c) is not None for c in columns)]
     amounts = [[row.get(c) or 0 for c in columns if c != "total"] for row in rows]
     if not any(sum(map(bool, parts)) > 1 for parts in amounts) or any(
-        row["total"] is None or abs(sum(parts) - row["total"]) > 2 or _TITLE_LINE.match(row["name"])
+        row["total"] is None or abs(sum(parts) - row["total"]) > 2
         for row, parts in zip(rows, amounts)
     ):
         return False

@@ -1247,7 +1247,10 @@ class EDGARService:
     #
     # v35 (D202) : une médiane égale au total d'un dirigeant sort à `null`.
     # Un payload v34 de TIPT sert la paie de Barnes comme salaire médian.
-    _GOVERNANCE_CACHE_VERSION = "v35"
+    #
+    # v36 (D201) : le tableau de paie est servi quand un autre était lu à sa
+    # place. Un payload v35 de CRUS ou de NRG n'a aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v36"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-14 23:40 UTC",
-      "reveil_precedent": "R90 : le fonds fictif refuse un achat exclu ou sans statut charia (#1130)",
-      "reveil_prochain": "F134 (les refus à l'écran), R87 ; D145 et D146 selon leurs collectes",
+      "mis_a_jour": "2026-12-15 00:35 UTC",
+      "reveil_precedent": "D192 : la paie des dirigeants de ServiceTitan est lue (F134 notée livrée)",
+      "reveil_prochain": "D145 (collecte close à 02:00 UTC, à analyser), D146 (référence après 05:00 UTC), R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 517 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 518 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 546 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -751,7 +751,7 @@
     { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "PRÊT", "pr": "—", "note": "Tu as dit oui, pour ton usage seulement : auteur, millésime et lien seront affichés. Ses conditions sont relues d'abord." },
     { "ref": "R90", "type": "lot", "titre": "Fonds fictif : refuser un achat exclu ou sans statut charia", "etat": "LIVRÉ", "pr": "#1130", "note": "Chaque refus est gardé avec son motif et sa date. Aucune dérogation possible. Rien à l'écran avant F134." },
-    { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "PRÊT", "pr": "—", "note": "Après la mise en ligne de R90." },
+    { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
     { "ref": "D171", "type": "dette", "titre": "Gouvernance : le salaire du patron d'Insulet affiché est faux", "etat": "LIVRÉ", "pr": "#1106", "note": "Chaque dirigeant est lu séparément : les totaux à 0 d'Insulet, Visa et Home Depot sont corrigés, et le faux salaire de 94 703 $ n'est plus servi." },
     { "ref": "D172", "type": "dette", "titre": "Gouvernance : les actions données aux administrateurs ne sont pas lues", "etat": "LIVRÉ", "pr": "#1108", "note": "Les actions publiées sont lues, pour les administrateurs comme pour les dirigeants (CrowdStrike compris)." },
@@ -774,13 +774,15 @@
     { "ref": "D189", "type": "dette", "titre": "Gouvernance : des exercices antérieurs sont perdus, et un exercice 2000 est servi", "etat": "LIVRÉ", "pr": "#1126", "note": "Les années précédentes de la paie des dirigeants s'affichent, et un salaire n'est plus lu comme une année." },
     { "ref": "D190", "type": "dette", "titre": "Gouvernance : chez WesBanco et Par Pacific, des paies sont servies sous un intitulé", "etat": "LIVRÉ", "pr": "#1127", "note": "Des paies n'apparaissent plus sous un bout de poste à la place d'un nom." },
     { "ref": "D191", "type": "dette", "titre": "Gouvernance : chez EOG, aucun tableau de paie n'est servi", "etat": "LIVRÉ", "pr": "#1128", "note": "Titre détenu : la paie des dirigeants et des administrateurs d'EOG s'affiche, comme celle de 300 autres sociétés environ." },
-    { "ref": "D192", "type": "dette", "titre": "Gouvernance : des tableaux de paie trouvés restent vides", "etat": "PRÊT", "pr": "—", "note": "ServiceTitan (TTAN), détenu, est concerné : à prendre en premier." },
+    { "ref": "D192", "type": "dette", "titre": "Gouvernance : la paie des dirigeants de ServiceTitan est lue", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "« FiscalYear » en un mot vidait le tableau ; 121 lectures de société retrouvent le leur" },
     { "ref": "D193", "type": "dette", "titre": "Gouvernance : des paies restent servies sous le nom d'un autre dirigeant", "etat": "PRÊT", "pr": "—", "note": "Aucune société détenue ni suivie." },
     { "ref": "D194", "type": "dette", "titre": "Gouvernance : quelques intitulés et des paies restent mal lus", "etat": "PRÊT", "pr": "—", "note": "Aucune société détenue ni suivie." },
+    { "ref": "D195", "type": "dette", "titre": "Gouvernance : des tableaux de paie restent vides faute de total retrouvé", "etat": "PRÊT", "pr": "—", "note": "GM, GS, MRK, CAT, WFC, CSCO ; aucune détenue" },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-15 00:35 UTC", "etape": "Gouvernance : la paie des dirigeants de ServiceTitan (D192)", "resultat": "Le tableau sort : neuf lignes. Des dizaines d'autres sociétés le retrouvent aussi. Les achats refusés sont visibles page Fonds.", "suite": "D145 et D146 selon leurs relevés, puis R87." },
     { "date": "2026-12-14 23:40 UTC", "etape": "Fonds fictif : refuser un achat exclu ou sans statut charia (R90)", "resultat": "Ta décision est appliquée : l'achat n'est pas inscrit, le refus est gardé avec son motif et sa date. Rien à l'écran encore.", "suite": "F134 : l'écran des refus ; R87." },
     { "date": "2026-12-14 20:45 UTC", "etape": "Gouvernance : chez EOG, les tableaux de paie étaient vides (D191)", "resultat": "Corrigé : EOG est lu en entier, et environ 300 sociétés retrouvent un tableau. ServiceTitan reste à faire.", "suite": "D145 et D146 dans la nuit ; D192." },
     { "date": "2026-12-14 20:55 UTC", "etape": "Gouvernance : des paies étaient rangées sous un bout de poste (D190)", "resultat": "Corrigé ; aucun montant perdu ni changé, huit lignes retrouvées. Restes notés (D194).", "suite": "D145 et D146 selon leurs heures de lecture ; D191." },

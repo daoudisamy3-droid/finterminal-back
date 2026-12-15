@@ -1253,7 +1253,10 @@ class EDGARService:
     #
     # v37 (D200) : une paie publiée en milliers est servie en dollars. Un payload
     # v36 d'ENTX ou d'EPRT la sert mille fois trop petite.
-    _GOVERNANCE_CACHE_VERSION = "v37"
+    #
+    # v38 (D204) : de deux colonnes « Total … », la paie est celle qui vaut la
+    # somme. Un payload v37 de HGV sert un nombre d'actions, celui d'ES un ajusté.
+    _GOVERNANCE_CACHE_VERSION = "v38"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2248,6 +2251,7 @@ def _fetch_governance_sync(
     governance.read_option_headers(html_extractor)  # D184
     governance.read_named_headers(html_extractor)  # D195-2
     governance.read_award_synonyms(html_extractor)  # D198
+    governance.read_two_totals(html_extractor)  # D204, après D198
     governance.read_far_table(html_extractor)  # D188, après les autres
     governance.read_stacked_headers(html_extractor)  # D191
     governance.read_glued_year(html_extractor)  # D192

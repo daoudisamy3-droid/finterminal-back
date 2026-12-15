@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-15 02:15 UTC — pilote local (Sonnet) : D145, la nuit de lundi lue (`#1132`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse neuve.
+- **Mesuré** : 2 673 lectures. Aucune veille d'avant-hier sur un cours du lundi ; R2 n'y changerait rien ; R2a échoue d'une lecture (Shanghai à l'ouverture, même valeur qu'aujourd'hui). Rien dans `main`.
+- **Fait** : `#1132` (mesure, critères `effet` E1-E3 écrits avant le soir du 15), CI verte, `clean`, non fusionnée. Colonne d'état de D192 corrigée. Code prêt et testé sur la branche `fix/d145-veille-indices`, sans PR.
+- **À faire le 15 au soir** : `python -m scripts.measure_veille_indices collecte --jusqua 2026-12-16T01:00:00Z`, puis le bloc `effet` ; E1-E3 tenus, livrer la branche (et ajouter au front le libellé de `previous_close_contradicted`).
+- **D146** : dernière lecture du soir 00:48 UTC ; référence après 05:00 UTC le 15, puis bloc `r2`.
+- **Suite** : D146 (verdict) après 05:00, puis R87 (lire « About Data » d'abord) ou R95 (bloqué : lecture de la page refusée).
+
 ## 2026-12-15 00:50 UTC — pilote local (Sonnet) : D192, la paie des dirigeants de `TTAN` (`#1131`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, `#1093` et `#1096` sans réponse. `front#286` fusionnée à 00:19 : F134 passée à `LIVRÉ` dans `#1131`.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 13:35 UTC — pilote local (Sonnet) : F137 notée livrée (`#1180`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#289` fusionnée à 13:19 UTC.
+- **Relu en production** : `WU` `not_read` (ratio 293), `TMDX` 127 304. Écran en ligne non relu (test du pilote).
+- **Fait** : `#1180` (file et état seulement), CI verte (`etat` ; `pytest` sauté), non fusionnée.
+- **À faire** : D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87.
+
 ## 2026-12-16 13:20 UTC — pilote local (Sonnet) : F137, Gouvernance dit pourquoi le salaire médian manque (`front#289`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; alternance : D213 (back) puis F137.

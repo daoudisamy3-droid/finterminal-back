@@ -18,6 +18,7 @@ petit montant seul ne prouve rien : `docs/phase0/paies-en-milliers.md`.
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun
 « adopté » ni « rejeté », aucun seuil. Un libellé n'est repris du texte que s'il
-nomme la résolution sans en donner l'issue, sinon `null`.
+nomme la résolution sans en donner l'issue, sinon `null`. Un tableau de votes
+vu mais refusé est compté (`tables_not_read`) : `docs/phase0/votes-non-lus.md`.
 
 Voir aussi `docs/courses-aux-procurations.md` et `docs/cik-cinq-familles.md`.

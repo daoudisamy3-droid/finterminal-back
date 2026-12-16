@@ -186,7 +186,7 @@ def upper_bound_bytes() -> int:
                  "accession_number": "0000000000-00-000000", "items": ["5.07"] * 10,
                  "edgar_url": "u" * 120, "document_url": "u" * 200}
     block, _ = mv.build_block(selection, {"results": [row] * 100, "frequency": [freq] * 10,
-                                          "rows_not_read": 999})
+                                          "rows_not_read": 999, "tables_not_read": 99})
     wrapper = {"meeting_votes": block,
                "meeting_votes_unavailable_reason": mv.REASON_NOT_IN_RECENT}
     return len(json.dumps(wrapper, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))

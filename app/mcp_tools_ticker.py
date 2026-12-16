@@ -1492,8 +1492,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         item 5.07 : date, lien, et chaque résultat tel que publié — `for`,
         `against` ou `withheld`, `abstain`, `broker_non_votes` (`null` si la
         colonne n'existe pas, 0 publié reste 0), `pct_published` seulement
-        s'il est publié. `label_source` : `table`, ou `text_before_table`
-        (le sujet de la phrase, coupé AVANT « was ratified » : l'issue n'est
+        s'il est publié, et c'est la part des voix POUR (KO : 95,76), jamais
+        celle des voix contre ni des actions émises. `label_source` :
+        `table`, ou `text_before_table` (le sujet de la phrase, coupé AVANT « was ratified » : l'issue n'est
         jamais recopiée) ; `label: null` quand le texte ne nomme la
         résolution qu'en jugeant (« The shareholders approved … »). `group` :
         la liste d'un scrutin disputé (« Elliott's Nominees »). `frequency` :
@@ -1503,7 +1504,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         nommée par `meeting_votes_unavailable_reason` : `no_8k_filed`
         (émetteur étranger), `no_item_507_8k_filed`,
         `no_item_507_8k_in_recent_index` (on ne sait pas),
-        `source_unavailable`. ≈ 3 Ko au pire titre mesuré (DIS), jusqu'à
+        `source_unavailable`. ≈ 5 Ko au pire titre mesuré (KO), jusqu'à
         55 Ko au total par borne calculée.
 
         COURSES AUX PROCURATIONS (`proxy_contests`, à côté de `data`), lues

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 08:58 UTC",
-      "reveil_precedent": "D208-2 : des attributions ni actions ni options manquaient chez 25 sociétés",
-      "reveil_prochain": "F136, puis D212, D210-2, D203-2, D208-3, R87",
+      "mis_a_jour": "2026-12-16 10:30 UTC",
+      "reveil_precedent": "D212 : des voix « contre » fausses chez Coca-Cola, et des résolutions absentes",
+      "reveil_prochain": "D212-2, D213, D214, D210-2, D203-2, D208-3, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 520 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 548 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -786,7 +786,9 @@
     { "ref": "D208", "type": "dette", "titre": "Gouvernance : les actions manquent quand la colonne a un autre nom", "etat": "LIVRÉ", "pr": "#1170", "note": "23 tableaux corrigés ; chez huit sociétés, des honoraires payés en actions s'affichaient comme du numéraire. Aucune détenue ni suivie." },
     { "ref": "D208-2", "type": "dette", "titre": "Gouvernance : « Equity Awards », une colonne qui ne dit pas actions ou options", "etat": "LIVRÉ", "pr": "#1175", "note": "25 sociétés, dont Old Republic et Bruker : le montant manquant est lu. L'écran suit avec F136. Aucune détenue ni suivie." },
     { "ref": "D208-3", "type": "dette", "titre": "Gouvernance : les attributions d'Enterprise Products et de Rollins restent vides", "etat": "PRÊT", "pr": "—", "note": "Une poignée de mises en page à part. Aucune détenue ni suivie." },
-    { "ref": "D212", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, 4,24 voix « contre » un administrateur", "etat": "PRÊT", "pr": "—", "note": "Sans doute un pourcentage lu comme un nombre de voix. Ni détenu ni suivi." },
+    { "ref": "D212", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, 4,24 voix « contre » un administrateur", "etat": "LIVRÉ", "pr": "#1177", "note": "C'était un pourcentage : 135 974 332 voix contre Herb Allen. Quinze sociétés, dont IBM et PayPal, retrouvent des résolutions absentes. Aucune détenue ni suivie." },
+    { "ref": "D212-2", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, un avis « contre » ses auditeurs et aucun dirigeant", "etat": "PRÊT", "pr": "—", "note": "L'avis du conseil est à relire dans le document. Ni détenu ni suivi." },
+    { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "PRÊT", "pr": "—", "note": "Treize sociétés sur 732 assemblées lues, dont Pfizer et Target. Aucune détenue ni suivie." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
@@ -810,6 +812,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 10:30 UTC", "etape": "Gouvernance : des voix « contre » fausses (D212)", "resultat": "Chez Coca-Cola, Herb Allen affichait 4,24 voix contre : c'était un pourcentage, le compte rendu en publie 135 974 332. Les sept résolutions absentes sont lues aussi.", "suite": "D212-2, D213, D214, D210-2, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 08:58 UTC", "etape": "Gouvernance : une colonne qui ne dit pas actions ou options (D208-2)", "resultat": "Lue sur 25 sociétés : chez Old Republic, les 75 000 $ de Barbara A. Adachi ne manquent plus à son total de 270 000 $. Rien à l'écran avant F136.", "suite": "F136, puis D212, D210-2, D203-2, D208-3, R87." },
     { "date": "2026-12-16 08:35 UTC", "etape": "Gouvernance : la paie des administrateurs manquait (D210)", "resultat": "Corrigé sur 80 des 520 sociétés relues : chez Coca-Cola, onze administrateurs s'affichent avec leur paie (311 229 $ pour Herb Allen) au lieu d'un tableau vide.", "suite": "D208-2, D210-2, D203-2, puis R87." },
     { "date": "2026-12-16 06:30 UTC", "etape": "Gouvernance : des actions manquantes ou prises pour du numéraire (D208)", "resultat": "Corrigé sur 23 tableaux : chez SkyWest, le directeur général affiche 3 055 000 $ d'actions reçues en 2025 au lieu de 917 000 $.", "suite": "D210, D208-2, D203-2, puis R87." },

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 14:45 UTC — pilote local (Opus) : D214, des votes d'actionnaires manquaient (`#1182`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D215 est juste pour `DASH` (ratio 12, médiane 36 373).
+- **Trouvé** : 133 tableaux de votes sur 2 502 ne rendaient rien, bien au-delà des treize sociétés de la dette (`CVX`, `C`, `SHOP`, `SBUX`).
+- **Fait** : `#1182`, CI verte, non fusionnée (le pilote s'en charge) ; cache des votes `v3`. 120 sociétés sur 1 475 gagnent 744 résultats, aucune voix déjà servie ne change ; titres détenus et suivis identiques.
+- **Critère manqué puis rejugé** : 66 % de tableaux récupérés au premier panel neuf pour 80 % demandés ; 81 % au second. Deux pourcentages d'`ULTA`, faux, corrigés après cette lecture par une garde qui ne peut que retirer.
+- **Reste refusé, et compté** (`tables_not_read`) : `NEM`, `ADPT`, `MRCY`, `CCL`. `HR` ne l'est pas.
+- **À faire** : après déploiement, relire `CVX` (président indépendant : 203 629 621 voix pour, 14,5 %). Puis F138 (front, alternance), D210-2, D212-3, D203-2, D208-3, R87.
+
 ## 2026-12-16 14:00 UTC — pilote local (Sonnet) : D215, DoorDash ratio 1 servi pour 12 (`#1181`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; F137 livrée, donc une ligne back.

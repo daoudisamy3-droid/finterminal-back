@@ -1305,7 +1305,10 @@ class EDGARService:
     #
     # v54 (D212-4) : une phrase du mode d'emploi n'est plus un intitulé. Un payload v53 de
     # MPWR sert « A broker non-vote occurs… » pour l'élection des administrateurs.
-    _GOVERNANCE_CACHE_VERSION = "v54"
+    #
+    # v55 (D212-6) : « ELECTION OF DIRECTORS (Proposal 1) » est un titre. Un payload v54 de
+    # CHDN ne sert qu'une résolution sur trois.
+    _GOVERNANCE_CACHE_VERSION = "v55"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

@@ -3044,7 +3044,8 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
     d'un sommaire, seulement si elle en dit le sujet.
     """
     text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " "))
-    sections = _proposal_sections(text)
+    sections = sorted(_proposal_sections(text)
+                      + [s for s in _titles_before_number(text) if s[2]], key=lambda s: s[0])
     advice: dict[int, list[tuple[str, str]]] = {}
     for hit in _BOARD_SAYS.finditer(text):
         rest = text[hit.end():hit.end() + 400]
@@ -3161,6 +3162,39 @@ def _title_elsewhere(text: str, number: int, clean: Any) -> str | None:
     return next((clean(t).rstrip(" ,;") for t in found if not _names_no_subject(t)), None)
 
 
+# D212-6 : le numéro écrit APRÈS l'intitulé, seul en fin de ligne (« (Proposal 2) 39 »).
+_NUMBER_AFTER = re.compile(
+    rf"^([^\n]*?)[(\[]\s*(proposal\s+{_NUMBER})\s*[)\]][ \t]*(:|\d{{1,3}})?[ \t]*$", re.I | re.M)
+
+
+def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
+    """Les titres suivis de leur numéro, sous la forme de `_proposal_sections`.
+
+    L'intitulé tient sur la ligne du numéro (CHDN) ou sur celles du dessus (AMSC), et l'on
+    ne remonte que tant qu'il continue : ni phrase, ni filet, ni page. Illisible, il est vide.
+    """
+    found = []
+    for m in _NUMBER_AFTER.finditer(text):
+        title, blank = m.group(1).strip(" \t•·*-–—|"), False
+        above = ("\n" + text[:m.start()])[-_TITLE_REACH:].split("\n")[1:]
+        for line in [] if title else map(str.strip, reversed(above)):
+            if not line:
+                blank = True
+                continue
+            if not re.search(r"[A-Za-z]{3}", line) or re.search(
+                    r"[.;:?!”\"|]$|\bvoted (?:up)?on$", line, re.I):  # « PROPOSALS TO BE VOTED ON » (IDCC)
+                break
+            if title and not (_UNFINISHED.search(line) or re.match(r"(?:of|and|for|to)\b", title, re.I)
+                              ) and (_ACTION.match(title) or blank and not (line + title).isupper()):
+                break
+            title, blank = f"{line} {title}".strip(), False
+        title = re.sub(r"^\d{1,3}\s+", "", title)  # la page, en tête chez NTST
+        if title and (not _is_title(title) or _names_no_subject(title)):
+            title = ""
+        found.append((m.end(), _named_proposals(m.group(2)), title, bool(m.group(3))))
+    return found
+
+
 def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], set[int]]:
     """Par numéro, son intitulé recevable ; les numéros vus ; ceux d'un titre « Proposal ».
 
@@ -3197,6 +3231,12 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
     # Le corps avant le sommaire : celui d'Abacus nomme encore le plan de 2024.
     for _, number, title in sorted(found, key=lambda f: f[0]):
         titles.setdefault(number, title)
+    for _, numbers, title, _ in sorted(_titles_before_number(text), key=lambda f: f[3]):
+        seen |= numbers
+        if title:
+            headed |= numbers
+            for number in numbers:
+                titles.setdefault(number, clean(title))
     return titles, seen, headed
 
 

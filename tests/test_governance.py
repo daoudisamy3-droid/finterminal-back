@@ -3560,6 +3560,48 @@ def test_a_title_written_before_its_number_is_read():
         1: "ELECTION OF DIRECTORS"}
 
 
+def test_every_number_written_after_its_title_is_read():
+    """D212-6, CHDN (`docs/phase0/numero-apres-titre.md`) : une résolution servie sur trois."""
+    text = _FILL.join(("", "Election of Directors (Proposal No. 1)",
+                       "PROPOSAL TO RATIFY THE APPOINTMENT OF AUDITORS (Proposal No. 2)",
+                       "Advisory Vote to Approve Executive Compensation (Proposal No. 3)", ""))
+    assert _every_proposal(text) == {
+        1: "Election of Directors", 2: "PROPOSAL TO RATIFY THE APPOINTMENT OF AUDITORS",
+        3: "Advisory Vote to Approve Executive Compensation"}
+
+
+@pytest.mark.parametrize("above, title", [
+    ("52\n\n\nRATIFICATION OF INDEPENDENT REGISTERED PUBLIC\nACCOUNTING FIRM",  # AMSC
+     "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"),
+    ("AMENDMENTS TO THE AMENDED AND RESTATED\n\n2007 DIRECTOR STOCK PLAN",
+     "AMENDMENTS TO THE AMENDED AND RESTATED 2007 DIRECTOR STOCK PLAN"),
+    ("EACH OF THE NOMINEES.\n\nRatification of Appointment of\n\nIndependent Public Accountants",
+     "Ratification of Appointment of Independent Public Accountants"),  # IDCC
+    ("PROPOSALS TO BE VOTED ON\n\nElection of Directors", "Election of Directors"),
+])
+def test_the_title_may_sit_on_the_lines_above_its_number(above, title):
+    assert _every_proposal(_FILL + above + "\n\n(Proposal 1)" + _FILL) == {1: title}
+
+
+def test_a_reference_at_the_end_of_a_sentence_is_not_a_title():
+    text = _FILL + "The Board asks for your vote on the election of directors (Proposal 1)" + _FILL
+    assert _every_proposal(text) == {}
+
+
+def test_nothing_is_served_when_one_title_above_its_number_is_unread():
+    text = _FILL + "ELECTION OF DIRECTORS (Proposal 1)" + _FILL + "─────\n(Proposal 2)" + _FILL
+    assert _every_proposal(text) == {}
+
+
+def test_the_board_is_quoted_under_a_title_followed_by_its_number():
+    text = ("ELECTION OF DIRECTORS\n\n(Proposal 1)\n\nThe Board recommends a vote FOR each "
+            "nominee." + _FILL + "STOCKHOLDER PROPOSAL ON POLITICAL SPENDING\n\n(Proposal 2)\n\n"
+            "The Board recommends a vote AGAINST this proposal." + _FILL)
+    advice = governance.board_advice(text)
+    assert {n: {verdict for verdict, _ in said} for n, said in advice.items()} == {
+        1: {"FOR"}, 2: {"AGAINST"}}
+
+
 def test_the_opening_list_names_the_proposal():
     """IESC : la liste d'ouverture dit le sujet, en phrase. SLDB : tiret cp1252 non décodé."""
     for sep in (": ", "\x97"):

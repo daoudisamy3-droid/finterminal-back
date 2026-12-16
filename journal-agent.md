@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 16:56 UTC — pilote local (Opus) : D212-3, des résolutions soumises au vote manquaient (`#1185`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. D212-3 prise avant D203-2 : elle servait un intitulé faux, pas seulement un vide.
+- **Trouvé** : sur 422 circulaires, 80 ne servaient aucune résolution (« PROPOSAL ONE » non lu), et « Item 7 » du rapport annuel passait pour une résolution.
+- **Fait** : `#1185`, CI verte, non fusionnée (le pilote s'en charge) ; cache gouvernance `v53`. Il reste 44 circulaires vides ; 135 résolutions ajoutées, 35 fausses retirées. `KO` 8, `NEM` 3, `MPWR` (suivi) 3.
+- **Critères manqués puis rejugés** : C1 et C4 au premier panel neuf ; les quatre tenus au second, vierge.
+- **Reste faux** : `MPWR` n° 1 a une phrase du mode d'emploi pour intitulé, déjà servie avant : D212-4.
+- **À faire** : après déploiement, relire `KO`, `NEM`, `MPWR`. Puis D212-4, D203-2, D208-3, D210-3, D212-5, R87.
+
 ## 2026-12-16 16:10 UTC — pilote local (Opus) : D210-2, la paie des administrateurs de Procter & Gamble (`#1184`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; F138 livrée, donc une ligne back.

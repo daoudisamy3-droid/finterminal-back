@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 15:30 UTC — pilote local (Sonnet) : F138 notée livrée (`#1183`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#290` fusionnée à 15:20 UTC.
+- **Relu en production** : `ADPT` sert 0 résultat et `tables_not_read: 4`. Écran en ligne non relu (test du pilote).
+- **Fait** : `#1183` (file et état seulement), CI verte (`etat` ; `pytest` sauté), non fusionnée.
+- **À faire** : D210-2, D212-3, D203-2, D208-3, puis R87.
+
 ## 2026-12-16 15:20 UTC — pilote local (Sonnet) : F138, des votes vus mais pas lus (`front#290`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; D214 livrée, donc une ligne front.

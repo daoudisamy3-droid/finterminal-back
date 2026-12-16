@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 13:20 UTC — pilote local (Sonnet) : F137, Gouvernance dit pourquoi le salaire médian manque (`front#289`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; alternance : D213 (back) puis F137.
+- **Relu en production** : `#1179` en ligne pour `TIPT` (`executive_total`) ; `TMDX` et `WU` servaient encore l'ancien cache à 12:33. Vraie route : `TMDX` 127 304, `WU` `not_read`, `TIPT` `executive_total`.
+- **Fait** : `front#289`, CI verte, non fusionnée.
+- **Tests du poste** : `check:unit` complet en échec trois fois sur un fichier différent (attente dépassée, erreur de lecture disque) ; les fichiers relancés seuls passent.
+- **À faire** : après fusion de `front#289`, PR back qui passe F137 à `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`). Puis D215, D214, D210-2, D212-3, D203-2, D208-3, R87.
+
 ## 2026-12-16 12:35 UTC — pilote local (Opus) : D213, le salaire médian absent à côté du ratio de paie (`#1179`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

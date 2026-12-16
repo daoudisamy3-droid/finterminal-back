@@ -50,3 +50,57 @@ def test_every_state_is_one_of_the_known_words():
     known = {"LIVRÉ", "PRÊT", "EN COURS", "OUVERTE", "BLOQUÉ", "À LIRE"}
     for row in _data()["chantiers"]:
         assert row["etat"] in known, f"{row['ref']} porte l'état {row['etat']!r}"
+
+
+def _lignes_de_file() -> list[str]:
+    chemin = f.ETAT.parent / "chantiers.md"
+    return chemin.read_text(encoding="utf-8").splitlines()
+
+
+def _cellules(ligne: str) -> list[str]:
+    """`\\|` est un pipe DANS une cellule, pas un séparateur."""
+    return ligne.replace("\\|", "\x00").split("|")
+
+
+def test_every_queue_row_has_its_header_s_columns():
+    """Une ligne qui porte un pipe nu gagne une colonne, donc DÉCALE son état.
+
+    Mesuré le 2026-12-16 : 24 lignes sur 805 ne tombaient pas sur leur en-tête.
+    Sept en portaient trop — `agent|samy` (16-2), deux `|| 0` de JavaScript
+    (F104), `|W − V|` (D14-b), `/ |base|` (D100), et trois lignes à cinq
+    colonnes (F135, F127, D173). Conséquence : `D100` rendait l'état `base` et
+    `D173` l'état `Fait`, alors que les deux sont LIVRÉES. Le pilote lit cette
+    colonne pour annoncer le prochain chantier à Daoudi.
+    """
+    attendu, mauvaises = None, []
+    for numero, ligne in enumerate(_lignes_de_file(), 1):
+        if not ligne.startswith("|"):
+            continue
+        cases = _cellules(ligne)
+        noms = [c.replace("*", "").strip().lower() for c in cases]
+        if "état" in noms:
+            attendu = len(cases)
+            continue
+        if attendu is None:
+            continue
+        if set(c.strip("-: ") for c in cases if c.strip()) == set():
+            continue  # la ligne de séparation du tableau
+        if len(cases) != attendu:
+            mauvaises.append(f"ligne {numero} ({cases[1].strip()}) : "
+                             f"{len(cases) - 2} colonnes au lieu de {attendu - 2}")
+    assert mauvaises == [], "\n".join(mauvaises)
+
+
+def test_the_state_column_is_named_by_its_header():
+    """Les tableaux de lots sont `| N° | Lot | État | … |`, celui des dettes
+    `| Id | Dette | Symptôme | État |` : l'état n'est pas au même rang. Lire la
+    troisième cellule de force, c'est lire le symptôme d'une dette."""
+    entetes = [
+        [c.replace("*", "").strip().lower() for c in _cellules(l)]
+        for l in _lignes_de_file()
+        if l.startswith("|") and "état" in
+        [c.replace("*", "").strip().lower() for c in _cellules(l)]
+    ]
+    assert entetes, "aucun en-tête trouvé"
+    rangs = {e.index("état") for e in entetes}
+    assert rangs == {3, 4}, f"rangs de la colonne État : {sorted(rangs)}"

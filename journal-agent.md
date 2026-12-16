@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 15:20 UTC — pilote local (Sonnet) : F138, des votes vus mais pas lus (`front#290`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; D214 livrée, donc une ligne front.
+- **Relu en production** : `ADPT` sert `tables_not_read: 4` (D214 déployée).
+- **Fait** : `front#290`, CI verte, non fusionnée (le pilote s'en charge). Compte des tableaux non lus, aussi liste vide ; « aucun tableau » ne s'affiche plus quand des tableaux ou des lignes sont refusés.
+- **Limite** : écran non regardé avec des données (test navigateur du pilote, `/ticker/ADPT/detention/gouvernance`).
+- **À faire** : après la fusion, PR back qui passe F138 à `LIVRÉ`. Puis D210-2, D212-3, D203-2, D208-3, R87.
+
 ## 2026-12-16 14:45 UTC — pilote local (Opus) : D214, des votes d'actionnaires manquaient (`#1182`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

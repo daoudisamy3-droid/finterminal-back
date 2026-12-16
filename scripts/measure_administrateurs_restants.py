@@ -152,7 +152,7 @@ def analyse(rows: dict[str, dict], extractor) -> dict:
                 value = getattr(e, column)
                 if not value or value in amounts:
                     continue
-                sums = {a + b for a, b in itertools.combinations(amounts, 2)}
+                sums = {sum(c) for n in (2, 3) for c in itertools.combinations(amounts, n)}
                 (summed if column in ("fees_earned", "stock_awards") and value in sums else off_row).append(
                     [symbol, e.name, column, value])
         # Une ligne payee commence par un nom : ni total, ni « 2024 Fees | 2025 Fees » (AQB).

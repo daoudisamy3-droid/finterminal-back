@@ -2727,6 +2727,8 @@ _ROLE_AFTER_NAME = re.compile(
     r"(?:,\s*|\s*\()(?:(?:lead|board|independent)\s+)*(?:chair(?:man|woman|person)?|director|trustee)\)?$",
     re.I,
 )
+# NESR compte au total des honoraires auxquels l'administrateur a renoncé : pas une paie.
+_WAIVED = re.compile(r"\b(?:waived|for(?:e)?gone|declined)\b", re.I)
 _GENERAL = re.compile(r"General (?=[A-Z][a-z]+ [A-Z]\. [A-Z])")  # ACM : un grade
 # Sans intitulé au-dessus des noms, un barème passerait pour une personne.
 _NOT_A_PERSON = re.compile(
@@ -2793,7 +2795,8 @@ def _grouped_director_grid(
     header = [row for row in rows[:first]
               if not (len(row) == 1 and re.search("compensation", row[0][2], re.I))]
     words = " ".join(text for row in header for _, _, text in row)
-    if not header or not _FEE_WORD.search(words) or re.search("salary", words, re.I):
+    if (not header or not _FEE_WORD.search(words) or _WAIVED.search(words)
+            or re.search("salary", words, re.I)):
         return None, 1
     unit = 1000 if _IN_THOUSANDS.search(words) else 1
     titles = _column_titles(header)

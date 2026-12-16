@@ -74,3 +74,43 @@ grille, moins ceux que D210 a lus), figé avec la chaîne d'avant le lot et jama
 - **Refus** : un montant mal rangé, une personne qui n'est pas administrateur, ou un tableau qui
   n'est pas celui de leur paie. Aucune règle n'est retouchée après lecture du panel neuf sans un
   panel de plus (rangs `[3::6]`).
+
+## Résultats (`scripts/measure_administrateurs_restants.py`, 2026-12-16)
+
+| | panel de travail | premier panel neuf | second panel neuf |
+|---|---|---|---|
+| circulaires lues (aucun administrateur avant le lot, ou déjà servies) | 268 | 194 | 188 |
+| avec un tableau qui parle d'honoraires | 50 | 13 | 19 |
+| tableaux gagnés | 31 | 6, puis 9 avec R7 et R8 | 12, puis 11 avec la garde |
+| montants hors de la ligne de la personne | 0 | 0 | 0 |
+| lignes payées manquantes | 0 | 0 | 0 |
+
+- **C0 tenu**, sur la circulaire entière relue en direct : `PG` sert quatorze administrateurs,
+  Amy L. Chang à 140 000 $, 220 000 $ et 360 000 $. `FDX` en sert dix, `PPG` onze, `TKO` huit.
+- **C1 tenu** : les règles ne jouent que quand rien n'est servi. Vérifié en direct, avant et
+  après, sur `TMDX`, `PODD`, `EOG`, `CRWD`, `MSFT`, `KO`, `WU` et `EPD` : identiques.
+- **C2 et C4 tenus** sur les trois panels. Les sommes d'honoraires (`PPG`, `FRT`, `AMP`, `CAL`) et
+  d'actions (`FDX`) sont faites de cases de la même ligne, sous le même groupe d'intitulés.
+- **C3 : un refus au second panel neuf.** `NESR` publie des « Waived Fees Earned » : Yousef
+  Al Nowais a renoncé à 50 000 $ d'honoraires et 68 900 $ d'actions, que le total compte, et
+  nous les aurions servis comme touchés. Garde ajoutée **après** cette lecture : un en-tête
+  qui dit « waived », « forgone » ou « declined » fait refuser le tableau. Elle ne peut que
+  retirer, elle n'a donc pas été rejugée sur un panel de plus. Les onze autres tableaux sont
+  justes : intitulés, noms et montants relus.
+- **C5 tenu** : 0,15 s de plus au pire (`KSS`) ; 1,0 s pour la plus longue, `CITR`, comme avant.
+- **C6 manqué puis tenu** : 6 sur 13 (46 %) au premier panel neuf ; 11 sur 18 (61 %) au second,
+  garde comprise (`WTG` n'est pas un tableau de paie).
+
+## Limites
+
+- Le second panel neuf n'a servi qu'à juger : aucun refus n'y a été corrigé. Ceux dont la cause
+  est lisible sont laissés à D210-3 : deux notes derrière un nom (`RHEP`, « (1) (4) »),
+  « Non-qualified » avec un tiret (`BCTF`), « Totals » (`LUCD`), noms de famille seuls (`SYF`,
+  `SR`), notes collées au montant (`FG`, « 89,0003 » ; `BFST`, « 25,024² »), et `PRKA`.
+- Refusés à raison, le total publié ne tombant pas sur ses cases : `BIRD`, `NVTS`, `GNLX`,
+  `SCNX`, `TAOX`, `IRT`, et `UE`, `PTN`, `PAVM` (« 124.995 » écrit pour 124 995). `NNE` publie
+  plusieurs exercices par personne, `NMFC` une ligne fausse.
+- Chez `CAL`, des honoraires versés en actions sont sous « Fees Earned or Paid in Cash » : c'est
+  l'intitulé de la société, il est gardé.
+- Un administrateur sans aucun montant n'est pas servi (`TKO`, Dwayne Johnson), comme avant.
+- La dette disait « deux noms dans l'en-tête » pour `PRKA` : c'était faux, l'en-tête est normal.

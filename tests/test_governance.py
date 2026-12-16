@@ -3756,6 +3756,15 @@ def test_equity_awards_are_served_apart_when_they_complete_the_table(untitled_ex
     assert titles == ["Equity Award"]
 
 
+def test_fees_a_director_waived_are_never_served_as_paid(untitled_extractor):
+    """D210-2, NESR : 50 000 $ auxquels l'administrateur a renoncé, comptés dans le total."""
+    page = _board_page(
+        ["Name", "Fees Earned", "Waived Fees Earned", "Stock Awards", "Total (Earned or Awarded)"],
+        ["Yousef Al Nowais(1)", "-", "50,000", "68,900", "118,900"],
+        ["Lisa Pollina(4)", "25,000", "-", "34,450", "59,450"])
+    assert _board(untitled_extractor, page) == []
+
+
 def test_directors_already_served_are_never_read_again(monkeypatch):
     served = [SimpleNamespace(name="Ann Lee")]
     extractor = SimpleNamespace(_find_section_table=None, _extract_table_grid=None,

@@ -1302,7 +1302,10 @@ class EDGARService:
     #
     # v53 (D212-3) : la liste des résolutions suit leur numérotation. Un payload v52 de
     # NEM n'en sert aucune, et KO saute la n° 7.
-    _GOVERNANCE_CACHE_VERSION = "v53"
+    #
+    # v54 (D212-4) : une phrase du mode d'emploi n'est plus un intitulé. Un payload v53 de
+    # MPWR sert « A broker non-vote occurs… » pour l'élection des administrateurs.
+    _GOVERNANCE_CACHE_VERSION = "v54"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

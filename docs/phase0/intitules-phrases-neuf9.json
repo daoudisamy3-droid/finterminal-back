@@ -1,0 +1,279 @@
+{
+ "count": {
+  "depots": 120,
+  "resolutions": 314,
+  "phrases": 15,
+  "remplacees": 12,
+  "nulles": 3
+ },
+ "changees": [
+  [
+   "TEMPLETON EMERGING MARKETS INCOME FUND (909112)",
+   "0000909112-22-000005",
+   2,
+   "Broker non-votes are not expected since these are routine",
+   "RATIFICATION OF THE SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+  ],
+  [
+   "BlackRock Capital Investment Corp (1326003)",
+   "0000950123-22-003494",
+   1,
+   "Because brokers will have discretionary authority to vote for the ratification of the selection of the Company's",
+   null
+  ],
+  [
+   "BlackRock Capital Investment Corp (1326003)",
+   "0000950123-22-003494",
+   2,
+   "All properly executed proxies received prior to the Annual Meeting will be voted at the Annual Meeting in accordance",
+   null
+  ],
+  [
+   "HEARTLAND GROUP INC (809586)",
+   "0001104659-22-004360",
+   1,
+   "This proposal relates to the election of directors",
+   "ELECTION OF DIRECTORS"
+  ],
+  [
+   "HEARTLAND GROUP INC (809586)",
+   "0001104659-22-004360",
+   2,
+   "This proposal relates to the approval of a new",
+   "APPROVAL OF A NEW INVESTMENT ADVISORY AGREEMENT BETWEEN THE COMPANY AND HEARTLAND ADVISORS"
+  ],
+  [
+   "CASS INFORMATION SYSTEMS INC (708781)",
+   "0001174947-22-000343",
+   3,
+   "KPMG LLP has served as the Company’s independent",
+   null
+  ],
+  [
+   "PGIM Global High Yield Fund, Inc. (1554697)",
+   "0001193125-22-012302",
+   2,
+   "Broker-dealer firms or other",
+   "TO RATIFY THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+  ],
+  [
+   "GENUINE PARTS CO (40987)",
+   "0001193125-22-059901",
+   2,
+   " Advisory Vote on Executive Compensation, and such shares and will not affect the outcome of these votes.",
+   "ADVISORY VOTE ON EXECUTIVE COMPENSATION"
+  ],
+  [
+   "WELLS FARGO & COMPANY/MN (72971)",
+   "0001193125-22-074612",
+   3,
+   "(Approve the Companys 2022 Long-Term Incentive Plan), our equity incentive plan will now contain an upper",
+   " Approve the Companys 2022 Long-Term Incentive Plan"
+  ],
+  [
+   "SALEM MEDIA GROUP, INC. /DE/ (1050606)",
+   "0001193125-22-082664",
+   3,
+   "THE BOARD OF DIRECTORS UNANIMOUSLY",
+   "AN ADVISORY (NON-BINDING) VOTE ON A RESOLUTION"
+  ],
+  [
+   "Singularity Future Technology Ltd. (1422892)",
+   "0001213900-22-010809",
+   2,
+   "ON THE PROXY CARD)",
+   "The ratification of the appointment of Audit Alliance LLP as the Company’s independent registered public accounting"
+  ],
+  [
+   "Bluestone Community Development Fund (1582138)",
+   "0001398344-22-000536",
+   1,
+   "This proposal relates to the Fund’s fundamental",
+   "APPROVAL OF CHANGE TO FUNDAMENTAL"
+  ],
+  [
+   "Bluestone Community Development Fund (1582138)",
+   "0001398344-22-000536",
+   2,
+   "This proposal relates to the election by shareholders",
+   "TRUSTEE ELECTION"
+  ],
+  [
+   "Aravive, Inc. (1513818)",
+   "0001437749-22-003152",
+   2,
+   "Adjournment Proposal. Approval of the adjournment of the 2022 Special Meeting requires the affirmative vote of a",
+   "ADJOURNMENT PROPOSAL"
+  ],
+  [
+   "RAND CAPITAL CORP (81955)",
+   "0001493152-22-007089",
+   1,
+   "(Election of Directors) are to be elected by a plurality of the votes cast (meaning that the director nominees who",
+   "ELECTION OF DIRECTORS"
+  ]
+ ],
+ "gardees": [
+  [
+   "MICROPAC INDUSTRIES INC (65759)",
+   1,
+   "To elect six directors to serve"
+  ],
+  [
+   "US BANCORP \\DE\\ (36104)",
+   1,
+   "Election of directors"
+  ],
+  [
+   "US BANCORP \\DE\\ (36104)",
+   2,
+   "Ratification of selection of independent auditor"
+  ],
+  [
+   "US BANCORP \\DE\\ (36104)",
+   3,
+   "Advisory vote on executive compensation"
+  ],
+  [
+   "CARLISLE COMPANIES INC (790051)",
+   1,
+   "Election of Directors” for a more detailed description of the Company’s director resignation policy."
+  ],
+  [
+   "Innoviva, Inc. (1080014)",
+   1,
+   "To elect six directors to serve for the ensuing year."
+  ],
+  [
+   "Innoviva, Inc. (1080014)",
+   2,
+   "To approve a non-binding advisory resolution regarding executive compensation."
+  ],
+  [
+   "Cigna Corp (1739940)",
+   1,
+   "Election of eleven director nominees named in this Proxy Statement for one-year terms to expire at the FOR the election"
+  ],
+  [
+   "Cigna Corp (1739940)",
+   2,
+   "Advisory approval of executive compensation."
+  ],
+  [
+   "Cigna Corp (1739940)",
+   3,
+   "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered FOR"
+  ],
+  [
+   "Cigna Corp (1739940)",
+   4,
+   "Shareholder Proposal – Special shareholder meeting improvement, if properly presented."
+  ],
+  [
+   "Cigna Corp (1739940)",
+   5,
+   "Shareholder Proposal – Gender pay gap report, if properly presented."
+  ],
+  [
+   "Cigna Corp (1739940)",
+   6,
+   "Shareholder Proposal – Political contributions report, if properly presented."
+  ],
+  [
+   "TREDEGAR CORP (850429)",
+   1,
+   "Election of Directors FOR each director nominee"
+  ],
+  [
+   "TREDEGAR CORP (850429)",
+   2,
+   "Approval, on an advisory basis, of the compensation FOR"
+  ],
+  [
+   "FARMERS & MERCHANTS BANCORP (1085913)",
+   1,
+   "Elect seven (7) director nominees named in this proxy statement each for a term of one year."
+  ],
+  [
+   "GENUINE PARTS CO (40987)",
+   3,
+   " Ratification of Selection of Independent Auditors if you do not provide voting instructions."
+  ],
+  [
+   "FIFTH THIRD BANCORP (35527)",
+   1,
+   "Independent External Audit Firm (Item 2 on Proxy Card)"
+  ],
+  [
+   "FIFTH THIRD BANCORP (35527)",
+   2,
+   "Advisory Vote on Executive Compensation (Item 3 on Proxy Card)"
+  ],
+  [
+   "Horizon Therapeutics Public Ltd Co (1492426)",
+   1,
+   "To elect, by separate resolutions, the three nominees for Class II directors named herein to hold"
+  ],
+  [
+   "Horizon Therapeutics Public Ltd Co (1492426)",
+   4,
+   "To authorize us and/or any of our subsidiaries to make market purchases or overseas market purchases"
+  ],
+  [
+   "AIR LEASE CORP (1487712)",
+   1,
+   "Election of Nine Director Nominees See pages 17 to 26 ✓ FOR Each Director Nominee"
+  ],
+  [
+   "PULTEGROUP INC/MI/ (822416)",
+   1,
+   " Election of ten nominees for director named in this Proxy Statement"
+  ],
+  [
+   "PULTEGROUP INC/MI/ (822416)",
+   4,
+   " Approval of an amendment to extend"
+  ],
+  [
+   "SALEM MEDIA GROUP, INC. /DE/ (1050606)",
+   2,
+   "Ratification of the appointment of Moss Adams LLP as our independent registered public accounting firm for the"
+  ],
+  [
+   "DRIL-QUIP INC (1042893)",
+   2,
+   "(approval of the appointment of independent registered public accounting firm)."
+  ],
+  [
+   "IQVIA HOLDINGS INC. (1478242)",
+   1,
+   "Elect the four Class III director nominees named in the accompanying Proxy Statement for a three-year term"
+  ],
+  [
+   "IQVIA HOLDINGS INC. (1478242)",
+   3,
+   "Approve an advisory (non-binding) resolution to approve executive compensation (say-on-pay)"
+  ],
+  [
+   "IQVIA HOLDINGS INC. (1478242)",
+   4,
+   "Consider a stockholder proposal, if properly presented"
+  ],
+  [
+   "IQVIA HOLDINGS INC. (1478242)",
+   5,
+   "Ratify our Audit Committee’s appointment of PricewaterhouseCoopers LLP as our independent registered public accounting"
+  ],
+  [
+   "Ally Financial Inc. (40729)",
+   1,
+   "FOR the election of each of the 12 nominees to our Board."
+  ],
+  [
+   "Ally Financial Inc. (40729)",
+   2,
+   "FOR the advisory resolution approving the compensation paid to our named executive officers."
+  ]
+ ],
+ "illisibles": []
+}

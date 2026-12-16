@@ -3544,6 +3544,78 @@ def test_a_condition_on_another_proposal_stays_in_the_title():
     assert _every_proposal(text)[2] == title
 
 
+_NON_VOTE = ("Abstentions will have no effect on Proposal 1. Broker non-votes occur when a "
+             "nominee holding shares for a beneficial owner does not vote.\n\n")
+
+
+def test_a_sentence_of_the_instructions_gives_way_to_the_title():
+    """D212-4, MPWR n° 1 (`docs/phase0/intitules-phrases.md`)."""
+    assert _every_proposal(_NON_VOTE + "PROPOSAL ONE\n\nELECTION OF DIRECTORS" + _FILL) == {
+        1: "ELECTION OF DIRECTORS"}
+
+
+def test_a_title_written_before_its_number_is_read():
+    """PRK : « ELECTION OF DIRECTORS (Proposal 1) »."""
+    assert _every_proposal(_NON_VOTE + "ELECTION OF DIRECTORS (Proposal 1)" + _FILL) == {
+        1: "ELECTION OF DIRECTORS"}
+
+
+def test_the_opening_list_names_the_proposal():
+    """IESC : la liste d'ouverture dit le sujet, en phrase. SLDB : tiret cp1252 non décodé."""
+    for sep in (": ", "\x97"):
+        text = _NON_VOTE + f"• Proposal 1{sep}The election of eight directors;" + _FILL
+        assert _every_proposal(text) == {1: "The election of eight directors"}
+
+
+@pytest.mark.parametrize("line", [
+    "How do I change or revoke my proxy?",  # POSH
+    "Please mark votes as indicated in this example",  # VCKA
+    "Proposal 2: Ratification of Independent Auditors",  # INFN : le texte d'une autre
+    "─" * 60,
+])
+def test_a_line_without_any_subject_is_not_a_title(line):
+    assert governance._names_no_subject(line)
+
+
+def test_an_item_of_the_card_does_not_name_the_proposal_of_the_same_number():
+    """FITB : « Proposal 1 » est l'« Item 2 » du bulletin, et son sujet suffit."""
+    title = "Independent External Audit Firm (Item 2 on Proxy Card)"
+    text = f"\nProposal 1: {title}\n" + _FILL + "Election of Directors (Item 1)" + _FILL
+    assert _every_proposal(text) == {1: title}
+    assert governance._title_elsewhere(text, 1, str) is None
+
+
+def test_the_parenthesis_that_names_the_proposal_is_served():
+    """TDC n° 5 : le sujet n'est écrit que dans la parenthèse."""
+    text = ("\nProposal 1 (the approval of the Stock Purchase Plan), the affirmative vote of a "
+            "majority is required.\n" + _FILL)
+    assert _every_proposal(text) == {1: "the approval of the Stock Purchase Plan"}
+
+
+def test_without_any_title_the_sentence_is_null_and_the_number_stays():
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    governance.read_every_proposal(h)
+    governance.read_board_sentence(h)
+    rows, _ = governance.build_proposals(h.extract_voting_proposals(_NON_VOTE + _FILL))
+    assert rows == [{"number": "1", "description": None, "proposal_type": None,
+                     "board_recommendation": None}]
+
+
+@pytest.mark.parametrize("title", [
+    "Election of directors Majority of votes cast FOR EACH NOMINEE",  # BBWI
+    "To elect two directors, each to serve until their successors have been duly elected",
+    "If necessary, to adjourn the Meeting to permit further solicitation of proxies",
+    "Election of Board Members, under which shareholders are being asked to elect nominees",
+    "Ratification of the appointment of auditors for the year ending May 31, 2027",
+])
+def test_a_title_in_a_sentence_is_left_alone(title):
+    assert _every_proposal(f"\nProposal 1: {title}\n" + _FILL) == {1: title}
+
+
 @pytest.mark.parametrize("line", [
     "The affirmative vote of the holders of a majority of the shares",
     "Election of Directors requires Majority Approval",

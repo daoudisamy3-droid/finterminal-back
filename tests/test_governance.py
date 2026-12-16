@@ -3647,6 +3647,124 @@ def test_a_severance_table_is_not_the_directors_pay(untitled_extractor):
     assert _board(untitled_extractor, page) == []
 
 
+def _board_html(*rows):
+    import lxml.html
+
+    return lxml.html.fromstring(
+        "<html><body><table>" + "".join(f"<tr>{r}</tr>" for r in rows) + "</table></body></html>")
+
+
+def test_fees_in_several_columns_under_merged_cells_are_read_by_their_total(untitled_extractor):
+    """D210-2, PG : les cases fusionnées de l'en-tête faisaient glisser « Stock Awards »."""
+    cell = "<td colspan='3'>{}</td>".format
+    page = _board_html(
+        "<td colspan='20'>Director Compensation</td>",
+        "<td></td><td></td><td colspan='9'>Fees</td><td colspan='9'></td>",
+        "<td></td><td></td><td colspan='3'></td><td colspan='3' rowspan='3'>CommitteeChair Fees</td>"
+        "<td colspan='3' rowspan='3'>Total FeesEarned orPaid inCash1</td><td colspan='9'></td>",
+        "<td></td><td></td><td colspan='3' rowspan='2'>AnnualRetainer</td>"
+        "<td colspan='3' rowspan='2'>StockAwards2</td><td colspan='3' rowspan='2'>All OtherCompensation3</td>"
+        "<td colspan='3'></td>",
+        "<td></td><td></td><td colspan='3'>Total</td>",
+        "<td>Name</td><td></td>" + cell("($)") * 6,
+        "<td>Amy L. Chang</td><td></td>" + "".join(
+            map(cell, ("120,000", "20,000", "140,000", "220,000", "—", "360,000"))),
+        "<td>Terry J. Lundgren*</td><td></td>" + "".join(
+            map(cell, ("34,565", "4,959", "39,524", "—", "—", "39,524"))))
+    assert _board(untitled_extractor, page) == [
+        ("Amy L. Chang", 140000, 220000, 360000), ("Terry J. Lundgren", 39524, None, 39524)]
+
+
+def test_fees_without_a_published_total_are_summed(untitled_extractor):
+    """D210-2, PPG : retraite annuelle et présidence de comité, 160 000 $ d'honoraires."""
+    page = _board_page(
+        ["NAME", "ANNUALRETAINER FEES ($)", "COMMITTEECHAIRPERSONFEES", "STOCKAWARDS ($)(2)", "TOTAL ($)"],
+        ["M. L. Healey", "135,000", "25,000", "185,074", "345,074"])
+    assert _board(untitled_extractor, page) == [("M. L. Healey", 160000, 185074, 345074)]
+
+
+_NO_NAME = ["", "Fees Earned or Paid in Cash ($)(1)", "Stock Awards ($)(2)", "Total ($)"]
+
+
+def test_a_column_of_names_without_a_title_is_still_names(untitled_extractor):
+    """D210-2, BRT : rien n'est écrit au-dessus des noms, la note est collée au montant."""
+    page = _board_page(_NO_NAME, ["Carol Cicero", "31,675", "72,335", "104,010"],
+                       ["Israel Rosenzweig", "282,225(3)", "155,866(4)", "438,090"])
+    assert _board(untitled_extractor, page) == [
+        ("Carol Cicero", 31675, 72335, 104010), ("Israel Rosenzweig", 282225, 155866, 438090)]
+
+
+@pytest.mark.parametrize("label", ["Audit Committee", "Annual Retainer", "Preferred Income Fund", "Board Member"])
+def test_a_fee_schedule_is_not_a_list_of_people(untitled_extractor, label):
+    page = _board_page(_NO_NAME, ["Ann Lee", "50,000", "100,000", "150,000"],
+                       [label, "50,000", "100,000", "150,000"])
+    assert _board(untitled_extractor, page) == []
+
+
+def test_the_same_person_twice_is_not_served(untitled_extractor):
+    """NNE publie deux exercices par personne : on ne choisit pas."""
+    page = _board_page(_NO_NAME, ["Ann Lee", "50,000", "100,000", "150,000"],
+                       ["Ann Lee", "40,000", "90,000", "130,000"])
+    assert _board(untitled_extractor, page) == []
+
+
+@pytest.mark.parametrize("published, name", [
+    ("David Stinnett, Chairman2", "David Stinnett"),  # KRMN
+    ("Linda Pace, Director(2)", "Linda Pace"),  # CGBD
+    ("Darren Throop (Board Chair)", "Darren Throop"),  # IMAX
+    ("General Janet C. Wolfenbarger", "Janet C. Wolfenbarger"),  # ACM
+    ("Guoquan (Paul) Huang", "Guoquan (Paul) Huang"),  # MSGM
+    ("General Counsel", "General Counsel"),
+])
+def test_a_role_written_with_the_name_is_removed(published, name):
+    assert governance._person_name(published) == name
+
+
+def test_nothing_is_read_after_the_total(untitled_extractor):
+    """D210-2, RGCO : « Total Fees » est le total, et les actions détenues n'en sont pas."""
+    page = _board_page(
+        ["Name", "Fees paid in cash", "Fees paid in Restricted Stock1", "Total Fees",
+         "Shares of Restricted Stock as of 9/30/26"],
+        ["T. Joe Crawford", "45,480", "30,320", "75,800", "20,214"])
+    assert _board(untitled_extractor, page) == [("T. Joe Crawford", 45480, 30320, 75800)]
+
+
+def test_words_glued_in_capitals_are_still_fees_and_stock(untitled_extractor):
+    """D210-2, FDX : deux colonnes d'actions, et « FEESEARNEDOR » en un mot."""
+    page = _board_page(
+        ["NAME", "FEESEARNEDOR PAIDIN CASH($)(1)", "STOCKAWARDSIN LIEUOF CASHRETAINER($)(2)",
+         "RSUAWARDS($)(3)(4)", "ALL OTHERCOMPENSATION($)(5)", "TOTAL($)"],
+        ["S. Davila(6)", "70,468", "69,881", "194,956", "10,798", "346,103"])
+    assert _board(untitled_extractor, page) == [("S. Davila", 70468, 264837, 346103)]
+
+
+def test_equity_awards_are_served_apart_when_they_complete_the_table(untitled_extractor):
+    """D210-2, KSS et VIRT : ni actions ni options, et les montants à droite de l'intitulé."""
+    import lxml.html
+
+    head = "".join(f"<td colspan='3'>{c}</td>" for c in (
+        "Name", "Fees Earned or Paid in Cash ($)(1)", "Equity Award(s)(2)(3)", "Total ($)"))
+    paid = "<td colspan='3'>John D. Nixon</td>" + "".join(
+        f"<td></td><td></td><td>{c}</td>" for c in ("185,000", "150,000", "335,000"))
+    page = lxml.html.fromstring(
+        f"<html><body><table><tr>{head}</tr><tr>{paid}</tr></table></body></html>")
+    assert _board(untitled_extractor, page) == [("John D. Nixon", 185000, None, 335000)]
+    rows, _ = governance.build_director_rows([
+        vars(e) for e in untitled_extractor.extract_director_compensation(page)])
+    served, titles = governance.add_unsettled_awards(rows, untitled_extractor, page, True)
+    assert [r["equity_awards"] for r in served] == [150000]
+    assert titles == ["Equity Award"]
+
+
+def test_fees_a_director_waived_are_never_served_as_paid(untitled_extractor):
+    """D210-2, NESR : 50 000 $ auxquels l'administrateur a renoncé, comptés dans le total."""
+    page = _board_page(
+        ["Name", "Fees Earned", "Waived Fees Earned", "Stock Awards", "Total (Earned or Awarded)"],
+        ["Yousef Al Nowais(1)", "-", "50,000", "68,900", "118,900"],
+        ["Lisa Pollina(4)", "25,000", "-", "34,450", "59,450"])
+    assert _board(untitled_extractor, page) == []
+
+
 def test_directors_already_served_are_never_read_again(monkeypatch):
     served = [SimpleNamespace(name="Ann Lee")]
     extractor = SimpleNamespace(_find_section_table=None, _extract_table_grid=None,

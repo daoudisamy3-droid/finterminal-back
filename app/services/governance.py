@@ -2916,8 +2916,13 @@ _FEE_WORD = re.compile(r"fees?(?:(?![a-z])|\s*(?:earned|paid))|retainer", re.I) 
 _SHARES_AND_UNITS = re.compile(r"(?:common\s*)?(?:share|stock)s?\s*and\s*units?\s*awards?", re.I)  # KRG
 _PAID_IN_STOCK = re.compile(r"paid\s*in\s*(?:\w+\s*)?(?:stock|shares)", re.I)
 # KRMN « David Stinnett, Chairman », CGBD « Linda Pace, Director », IMAX « (Board Chair) ».
+# D210-4 : `NRT` colle la fonction par un TIRET ENTOURÉ D'ESPACES — « Ahron H. Haspel -
+# Trustee, Audit Committee Chairperson » — et la fonction peut continuer après une virgule.
+# Les espaces sont exigés : sans elles, « Gabai-Pinsky » et « Bousquet-Chavanne » (IPAR)
+# perdraient leur seconde moitié.
 _ROLE_AFTER_NAME = re.compile(
-    r"(?:,\s*|\s*\()(?:(?:lead|board|independent)\s+)*(?:chair(?:man|woman|person)?|director|trustee)\)?$",
+    r"(?:,\s*|\s*\(|\s+[-–—]\s+)(?:(?:lead|board|independent|managing)\s+)*"
+    r"(?:chair(?:man|woman|person)?|director|trustee)(?:[,\s][^()]*)?\)?$",
     re.I,
 )
 # NESR compte au total des honoraires auxquels l'administrateur a renoncé : pas une paie.
@@ -3052,11 +3057,31 @@ def _without_note_calls(rows: list[list[str]]) -> list[list[str]]:
              for c in row] for row in rows]
 
 
+# D210-4 : un nom de famille SEUL est une personne — `SYF` « Aguirre », `SR` « Borer »,
+# `IPAR` « Kappauf ». La garde exigeait deux mots parce qu'un INTITULÉ n'en porte qu'un.
+# Mesuré sur les cinq panels : sept tableaux portent un nom d'un seul mot, et ils se
+# séparent en deux familles — trois vrais noms de famille, et quatre DÉBRIS de lecture
+# (« $ », « $— », la chaîne vide chez `PG`, `RMNI`, `GECC`, `THO`). Lever la garde en bloc
+# ferait entrer les quatre, et `PG` comme `RMNI` sont déjà servis par un AUTRE candidat,
+# retenu APRÈS le refus de celui-là. Le critère sépare les deux familles : un mot
+# capitalisé qui porte une minuscule, et qui n'est ni un total, ni une moyenne.
+_LONE_SURNAME = re.compile(r"[A-ZÀ-Þ][\w’\'.-]*[a-zà-ÿ][\w’\'.-]*")
+_NOT_A_SURNAME = re.compile(
+    r"(?:sub|sous[- ]?)?totals?|average|median|aggregate|non-?employees?", re.I)
+
+
+def _is_person_name(name: str) -> bool:
+    """Deux mots, ou un nom de famille seul (D210-4)."""
+    if len(name.split()) > 1:
+        return True
+    return bool(_LONE_SURNAME.fullmatch(name)) and not _NOT_A_SURNAME.fullmatch(name)
+
+
 def _whole_director_table(entries: list, grid: list[list[str]]) -> bool:
     """Chaque ligne payée est servie, retombe sur son total, et porte un nom de personne."""
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
     if not paid or not all(
-        _on_total(e, _DIRECTOR_COLUMNS) and len(e.name.split()) > 1
+        _on_total(e, _DIRECTOR_COLUMNS) and _is_person_name(e.name)
         and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name) for e in paid
     ):
         return False
@@ -3145,6 +3170,10 @@ def read_director_tables(extractor: Any) -> None:
         ("pension_change", re.compile(r"non[-\s]qualified\s*deferred", re.I)))
     extractor._DIR_COMP_COLUMN_PATTERNS.append(
         ("total", re.compile(r"^\s*totals(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$", re.I)))
+    # D210-4 : `VENU` intitule « Option or Warrant Awards » ; `option\s*award` exige les
+    # deux mots collés, donc la colonne n'est pas lue et aucune ligne ne tombe sur son total.
+    extractor._DIR_COMP_COLUMN_PATTERNS.append(
+        ("option_awards", re.compile(r"options?\s+or\s+\w+s?\s+awards?", re.I)))
     extractor._reads_director_tables = True
 
 

@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 12:35 UTC — pilote local (Opus) : D213, le salaire médian absent à côté du ratio de paie (`#1179`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D212-2 est juste pour `TMDX` (n1, n2, n4 `FOR`). `KO` non relu.
+- **Trouvé** : le défaut n'est pas propre à `WU` : 206 ratios sur 400 sans médiane, `TMDX` comprise. `IBM`, `DAKT` et `VEEV` en servaient une fausse (`VEEV` : la paie du dirigeant).
+- **Fait** : `#1179`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v50`. 186 médianes retrouvées sur 206, toutes relues ; 92 % sur le panel neuf.
+- **Reste vide, avec sa raison** : `WU` (« $36 thousand »), `PM`, `BAC`, `LSTR`, `PPG`.
+- **Tests** : gouvernance, inventaire, état, MCP ; 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **Ouvert** : F137 (l'écran ne dit rien de `not_read`) ; D215 (`DASH`, ratio 1 pour « 1:12 »).
+- **À faire** : après déploiement, relire `TMDX` (127 304), `RS` (74 489), `WU` (`not_read`). Puis F137 (front, alternance), D215, D214, D210-2, D212-3, D203-2, D208-3, R87.
+
 ## 2026-12-16 11:50 UTC — pilote local (Opus) : D212-2, l'avis du conseil prêté à la résolution d'à côté (`#1178`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

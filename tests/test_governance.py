@@ -3164,7 +3164,8 @@ def test_the_tagged_total_settles_the_unit_both_ways():
 def test_fetch_governance_sync_serves_thousands_in_dollars(monkeypatch):
     """Du tableau au payload : dirigeants convertis, administrateurs en dollars intacts."""
     statement = _Statement()
-    statement._html_tree = SimpleNamespace(text_content=lambda: _ENTX_TEXT)
+    statement._html_tree = SimpleNamespace(
+        text_content=lambda: _ENTX_TEXT, itertext=lambda: [_ENTX_TEXT])
     statement.summary_compensation_table = _Frame(
         [_pay("Miranda Toledano", 1482, salary=490, stock_awards=330)])
     statement.director_compensation_table = _Frame(
@@ -3187,7 +3188,7 @@ def test_fetch_governance_sync_serves_thousands_in_dollars(monkeypatch):
 def test_a_decimal_is_kept_until_the_unit_is_known(monkeypatch, text, total):
     """D205 : 10 697,8 milliers arrondis avant conversion feraient 10 698 000 $."""
     statement = _Statement()
-    statement._html_tree = SimpleNamespace(text_content=lambda: text)
+    statement._html_tree = SimpleNamespace(text_content=lambda: text, itertext=lambda: [text])
     statement.summary_compensation_table = _Frame([_pay("Miranda Toledano", 10697.8)])
     _patch_edgar(monkeypatch, statement)
     payload = _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
@@ -3367,3 +3368,109 @@ def test_untitled_tables_are_only_read_when_nothing_is_served(monkeypatch):
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header
+
+
+def _board_page(*rows, title="Compensation of Directors"):
+    import lxml.html
+
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return lxml.html.fromstring(
+        f"<html><body><div>{title}</div><table>{body}</table></body></html>")
+
+
+_BOARD = ["Name", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "Total ($)"]
+
+
+def _board(extractor, page):
+    return [(e.name, e.fees_earned, e.stock_awards, e.total)
+            for e in extractor.extract_director_compensation(page) or []]
+
+
+@pytest.mark.parametrize("title", [
+    "2025 Compensation of Directors",  # ON
+    "Fiscal Year 2025 Trustee Compensation",  # SEVN
+    "",  # VAC : aucun titre
+])
+def test_the_directors_table_is_known_by_its_header_not_its_title(untitled_extractor, title):
+    """D210 : l'en-tête est fixé par le règlement, le titre ne l'est pas."""
+    page = _board_page(_BOARD, ["Alan Campbell (3)", "262,500", "225,004", "487,504"],
+                       ["Christina Lampe", "180,451", "—", "180,451"], title=title)
+    assert _board(untitled_extractor, page) == [
+        ("Alan Campbell", 262500, 225004, 487504), ("Christina Lampe", 180451, None, 180451)]
+
+
+def test_a_table_bearing_its_own_title_in_thousands_is_read_in_its_unit(untitled_extractor):
+    """D210, WU : titre DANS le tableau, montants en milliers à une décimale."""
+    page = _board_page(
+        ["2025 Director Compensation", "", "", ""],
+        ["NAME", "FEES EARNED OR PAID IN CASH ($000)(1)", "STOCK AWARDS ($000)(2)", "TOTAL ($000)"],
+        ["Martin I. Cole", "105.0", "200.0", "305.0"], ["Jan Siegmund", "130.0", "200.5", "330.5"])
+    rows = _board(untitled_extractor, page)
+    assert rows == [("Martin I. Cole", 105.0, 200.0, 305.0), ("Jan Siegmund", 130.0, 200.5, 330.5)]
+    served = [{"name": name, "total": total} for name, _, _, total in rows]
+    assert governance.published_in_thousands(served, " ".join(page.itertext()))
+
+
+def test_thousands_are_recognised_even_when_the_cells_touch(monkeypatch):
+    """D210 : sans cela, 305 000 $ sortaient à 305 $."""
+    import pandas as pd
+
+    page = _board_page(
+        ["NAME", "FEES EARNED OR PAID IN CASH ($000)", "STOCK AWARDS ($000)", "TOTAL ($000)"],
+        ["Martin I. Cole", "105.0", "200.0", "305.0"])
+    statement = _Statement()
+    statement._html_tree = page
+    statement.director_compensation_table = pd.DataFrame([{
+        "name": "Martin I. Cole", "fees_earned": 105.0, "stock_awards": 200.0, "total": 305.0}])
+    _patch_edgar(monkeypatch, statement)
+    payload = _fetch_governance_sync("WU", dict(SELECTION), _Limiter())
+    directors = payload["director_compensation"]
+    assert directors["published_in_thousands"] is True
+    assert [r["total"] for r in directors["rows"]] == [305000]
+
+
+def test_a_header_of_seven_lines_under_two_blank_ones_is_read(untitled_extractor):
+    """D210, KO : l'en-tête finit à la dixième ligne."""
+    blank = ["", "", "", ""]
+    page = _board_page(
+        blank, blank, ["", "", "Change in", ""], ["", "", "Pension Value", ""],
+        ["", "", "and Nonqualified", ""], ["", "Fees", "Deferred", ""],
+        ["", "Earned or", "Compensation", ""], ["", "Paid in Cash", "Earnings", "Total"],
+        ["Name(1)", "($)", "($)", "($)"], ["(a)", "(b)", "(f)", "(h)"],
+        ["Herb Allen", "110,000", "1,229", "111,229"], ["Ana Lee", "90,000", "0", "90,000"])
+    found = untitled_extractor.extract_director_compensation(page)
+    assert [(e.name, e.fees_earned, e.pension_change, e.total) for e in found] == [
+        ("Herb Allen", 110000, 1229, 111229), ("Ana Lee", 90000, 0, 90000)]
+
+
+def test_fee_in_the_singular_and_a_lone_other_column_are_read(untitled_extractor):
+    page = _board_page(["Name", "Fee Earned ($)", "Other ($)(2)", "Total ($)"],  # LFCR, PHIO
+                       ["Ann Lee", "50,000", "1,200", "51,200"])
+    found = untitled_extractor.extract_director_compensation(page)
+    assert [(e.fees_earned, e.other_compensation, e.total) for e in found] == [(50000, 1200, 51200)]
+
+
+@pytest.mark.parametrize("row", [
+    ["Bo Ray", "90,000", "100,000", "125,800"],  # BIRD : l'émetteur additionne mal
+    ["Lead Director", "90,000", "100,000", "190,000"],  # un barème, pas une personne
+    ["Ray", "90,000", "100,000", "190,000"],
+])
+def test_a_directors_table_is_served_whole_or_not_at_all(untitled_extractor, row):
+    page = _board_page(_BOARD, ["Ann Lee", "50,000", "100,000", "150,000"], row)
+    assert _board(untitled_extractor, page) == []
+
+
+def test_a_severance_table_is_not_the_directors_pay(untitled_extractor):
+    page = _board_page(["Name", "Cash Severance ($)", "Stock Awards ($)", "Total ($)"],
+                       ["Ann Lee", "50,000", "100,000", "150,000"])
+    assert _board(untitled_extractor, page) == []
+
+
+def test_directors_already_served_are_never_read_again(monkeypatch):
+    served = [SimpleNamespace(name="Ann Lee")]
+    extractor = SimpleNamespace(_find_section_table=None, _extract_table_grid=None,
+                                extract_director_compensation=lambda tree: served)
+    monkeypatch.setattr(governance, "_director_grid",
+                        lambda *a: pytest.fail("relu alors qu'il est servi"))
+    governance.read_director_tables(extractor)
+    assert extractor.extract_director_compensation(object()) is served

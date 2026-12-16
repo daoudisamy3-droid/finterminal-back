@@ -2530,6 +2530,103 @@ def read_untitled_tables(extractor: Any) -> None:
     extractor._reads_untitled_tables = True
 
 
+# D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.
+_FEES_TITLE = re.compile(r"fees?\s*(?:earned|paid)", re.I)
+_LONE_FEE = re.compile(r"\bfee\b", re.I)  # KRMN « Fee Earned in Cash »
+_LONE_OTHER = re.compile(r"other\W*(?:\(\$\)\W*)?(?:\(\w{1,2}\))?", re.I)  # BIRD, PHIO
+_WHOLE_AMOUNT = re.compile(r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d)?")
+
+
+def _cell_in_dollars(cell: str) -> str:
+    """« 115.0 », publié en milliers, devient « 115,000 » ; tout autre texte reste tel quel."""
+    bare = cell.replace("$", "").strip()
+    return f"{round(float(bare.replace(',', '')) * 1000):,}" if _WHOLE_AMOUNT.fullmatch(bare) else cell
+
+
+def _director_grid(raw: list[list[str]]) -> tuple[list[list[str]] | None, int]:
+    """La grille d'un tableau d'administrateurs, en dollars, et l'unité publiée ; ou `None`."""
+    raw = [row for row in raw if any(map(_flat_cell, row))]  # KO : deux lignes vides en tête
+    head = " ".join(c for row in raw[:MAX_HEADER_ROWS] for c in row)
+    if not re.search(r"\bfees?", head, re.I):
+        return None, 1
+    unit = 1000 if _IN_THOUSANDS.search(head) else 1
+    raw = [[_LONE_FEE.sub("Fees", c) for c in row] for row in raw]
+    if unit > 1:
+        raw = [[_cell_in_dollars(c) for c in row] for row in raw]
+    grid = _stacked_grid(raw, True)
+    if grid is None or not any(map(_FEES_TITLE.search, grid[0])):
+        return None, 1
+    header = ["All Other Compensation" if _LONE_OTHER.fullmatch(c.strip()) else c for c in grid[0]]
+    return [header, *grid[1:]], unit
+
+
+def _whole_director_table(entries: list, grid: list[list[str]]) -> bool:
+    """Chaque ligne payée est servie, retombe sur son total, et porte un nom de personne."""
+    paid = [e for e in entries if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
+    if not paid or not all(
+        _on_total(e, _DIRECTOR_COLUMNS) and len(e.name.split()) > 1
+        and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name) for e in paid
+    ):
+        return False
+    published = [
+        row for row in grid[1:]
+        if sum(bool(_amount_cells([c])) for c in row) > 1
+        and re.search(r"[A-Za-z]{2}", first := next(c for c in row if c.strip()))
+        and not first.strip().lower().startswith("total")
+    ]
+    return len(published) <= len(paid)
+
+
+def read_director_tables(extractor: Any) -> None:
+    """D210 : le tableau des administrateurs est reconnu à son en-tête, plus à son titre.
+
+    edgartools cherche « director compensation » devant le tableau. WU l'écrit
+    DEDANS, ON et CTAS « Compensation of Directors », SEVN « Trustee Compensation » :
+    aucun n'était servi. Ne joue que quand toutes les autres lectures ne rendent
+    RIEN, et le tableau est servi entier ou pas du tout
+    (`docs/phase0/administrateurs-sans-titre.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_director_tables", False):
+        return
+    find, extract_grid = extractor._find_section_table, extractor._extract_table_grid
+    extract = extractor.extract_director_compensation
+    reading = threading.local()
+
+    def find_section_table(*args: Any, **kwargs: Any) -> Any:
+        return True if getattr(reading, "grid", None) else find(*args, **kwargs)
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        return getattr(reading, "grid", None) or extract_grid(table)
+
+    def extract_director_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if entries or tree is None:
+            return entries
+        for table in tree.iter("table"):
+            grid, unit = _director_grid(extract_grid(table))
+            if grid is None:
+                continue
+            reading.grid = grid
+            try:
+                # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
+                found = extract(tree.makeelement("html")) or []
+            finally:
+                reading.grid = None
+            found = [replace(e, name=_NOTE_AFTER_NAME.sub(
+                         "", _LEADERS.sub("", _flat_cell(e.name))).strip()) for e in found]
+            if _whole_director_table(found, grid):
+                # L'unité publiée est rendue telle quelle : D200 la reconnaît et convertit.
+                return found if unit == 1 else [
+                    replace(e, **{c: v / unit for c in _DIRECTOR_COLUMNS
+                                  if (v := getattr(e, c)) is not None}) for e in found]
+        return entries
+
+    extractor._find_section_table = find_section_table
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_director_tables = True
+
+
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _BOARD_SAYS = (
     re.compile(
@@ -2644,7 +2741,7 @@ def published_in_thousands(
         for row in paid:
             _, found, after = reach.partition(row["name"])
             amount = re.escape(f"{row['total']:,}".removesuffix(".0"))
-            if found and re.search(rf"(?<![\d,.]){amount}(?![\d,]|\.\d)", after):
+            if found and re.search(rf"(?<![\d,.]){amount}(?:\.0)?(?![\d,]|\.\d)", after):
                 return True
     return False
 

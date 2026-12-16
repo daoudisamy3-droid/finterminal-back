@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 19:15 UTC — pilote local (Opus) : D212-6, des résolutions dont le numéro suit le titre (`#1187`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-2 : une liste d'une seule résolution se lit comme complète.
+- **Relu en production** : `MPWR` n° 1 sert « ELECTION OF DIRECTORS » (D212-4 confirmée).
+- **Fait** : `#1187`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v55`. 26 résolutions retrouvées chez dix sociétés sur 1 074 circulaires ; `CHDN` 1 à 3, `PRK` 1 à 5.
+- **Critère manqué** : C4. Le panel neuf (294) ne portait que deux circulaires de cette forme : une lue, l'autre, Dollar General, écrit « ITEM 1 ON THE BALLOT ». D212-7. La preuve hors panels de travail tient donc à un seul cas.
+- **Tests** : 2 échecs connus sur le poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `CHDN` (trois) et `PRK` (cinq). Puis D203-2, D208-3, D210-3, D212-5, D212-7, R87.
+
 ## 2026-12-16 18:05 UTC — pilote local (Opus) : D212-4, une phrase du mode d'emploi pour titre (`#1186`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `MPWR` relu au MCP : titre faux encore servi.

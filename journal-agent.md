@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 05:16 UTC — pilote local (Opus) : D203, la paie des dirigeants de PepsiCo manquait (`#1168`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D197-2 est juste pour `ORCL` (14 lignes, Magouyrk 2026 à 627 472 419). `SSB` et `CALM` n'ont pas été relus.
+- **Fait** : `#1168`, non fusionnée (le pilote s'en charge) ; cache `v44`. `PEP`, `KEX`, `PBH`, `SRI`, `RPAY`, `PATK`, et `SBET` trouvé sur un panel neuf de 297 circulaires. Total balisé du dirigeant principal retrouvé chez les sept, aucun titre déjà servi ne change.
+- **Critère non tenu tel qu'écrit** : `GPN` devait être servi ; son tableau n'écrit aucune année, il reste vide.
+- **Ouvert** : D203-2, 22 titres, les lignes décalées d'abord (`BW`, `CWT`, `NWL`, `GERN`).
+- **À faire** : après déploiement, relire `PEP` (Laguarta 2025, 23 903 545, intéressement 5 771 000), `KEX` (15 lignes), `SSB` et `CALM`. Puis D211, D208, D210, D203-2, R87.
+
 ## 2026-12-16 04:30 UTC — pilote local (Opus) : D197-2, des paies sous un faux nom, et Oracle sans dirigeant (`#1167`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

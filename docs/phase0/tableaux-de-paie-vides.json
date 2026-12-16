@@ -1,0 +1,88 @@
+{
+ "vu": {
+  "titles": 28,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 28,
+  "slowest_seconds": 1.44,
+  "executives": {
+   "served_before": 1,
+   "served_after": 7,
+   "gained_rows": {
+    "PEP": 15,
+    "KEX": 15,
+    "PBH": 15,
+    "SRI": 12,
+    "RPAY": 15,
+    "PATK": 12
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 22,
+   "served_after": 22,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "PEP": [
+    23903545.0
+   ],
+   "KEX": [
+    6735134.0
+   ],
+   "PBH": [
+    6004547.0
+   ],
+   "SRI": [
+    3593069.0
+   ],
+   "RPAY": [
+    8614814.0
+   ],
+   "PATK": [
+    10140372.0
+   ]
+  }
+ },
+ "neuf": {
+  "titles": 297,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 297,
+  "slowest_seconds": 4.36,
+  "executives": {
+   "served_before": 78,
+   "served_after": 79,
+   "gained_rows": {
+    "SBET": 5
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 104,
+   "served_after": 104,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "SBET": [
+    5374711.0,
+    10453756.0,
+    11025001.0
+   ]
+  }
+ },
+ "C0_control": {
+  "PEP": 15,
+  "KEX": 15,
+  "PBH": 15,
+  "SRI": 12,
+  "RPAY": 15,
+  "PATK": 12
+ }
+}

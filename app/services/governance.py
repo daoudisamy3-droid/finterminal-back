@@ -1927,7 +1927,7 @@ def _without_lone_note(row: list[str]) -> list[str]:
     return [*row[:first], "", *row[first + 1:]]
 
 
-def _titled_grids(extractor: Any, tree: Any, directors: bool) -> Any:
+def _titled_grids(extractor: Any, tree: Any, directors: bool, loose: bool = False) -> Any:
     """Les grilles des tableaux qui suivent un passage-titre, puis de ceux qui le portent.
 
     Chez ISTR, le titre est la première ligne du tableau lui-même (D201). Ces
@@ -1946,7 +1946,8 @@ def _titled_grids(extractor: Any, tree: Any, directors: bool) -> Any:
             titled = (any(a in text for a in extractor._DIR_COMP_HEADING_ANCHORS)
                       and not any(r in text for r in extractor._DIR_COMP_HEADING_REJECTS))
         else:
-            titled = _SCT_TITLE.fullmatch(text)
+            titled = (_SCT_TITLE.fullmatch(text)
+                      or loose and _LOOSE_TITLE.fullmatch(text))
         if not titled or extractor._is_inside_link(el):
             continue
         if not directors:
@@ -2271,6 +2272,100 @@ def read_header_lines(extractor: Any) -> None:
     extractor.extract_director_compensation = reread(
         extractor.extract_director_compensation, _DIRECTOR_COLUMNS, True)
     extractor._reads_header_lines = True
+
+
+# D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
+_LOOSE_TITLE = re.compile(
+    r"s?ummary executive compensation table"
+    r"|the following summary compensation table sets forth\b.*"
+)
+_UNTITLED_YEAR = re.compile(r"(?:fiscal)?", re.I)
+_SUBTOTAL = re.compile(r"\bsub-?total", re.I)
+_TOTAL_FOR = re.compile(r"\s*total\s*for", re.I)
+
+
+def _with_titled_columns(grid: list[list[str]]) -> list[list[str]]:
+    """Les colonnes de l'année et du nom, intitulées quand l'émetteur ne l'a pas fait.
+
+    La première ligne payée dit où elles sont : KEX laisse l'année sans intitulé,
+    SRI le nom, PBH écrit « Fiscal ».
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), None)
+    head = next((i for i, row in enumerate(grid[:first or 0])
+                 if "salary" in " ".join(row).lower()), None)
+    if head is None:
+        return grid
+    paid, header = grid[first], list(grid[head])
+    year = next(i for i, c in enumerate(paid) if _is_bare_year(c))
+    name = next((i for i, c in enumerate(paid[:year]) if re.search(r"[A-Za-z]{2}", c)), None)
+    words = " ".join(c for row in grid[:first] for c in row).lower()
+    if name is None or year >= len(header):
+        return grid
+    if not re.search(r"\byear", words) and _UNTITLED_YEAR.fullmatch(header[year].strip()):
+        header[year] = "Year"
+    if not re.search(r"\bname|principal", words) and not header[name].strip():
+        header[name] = "Name"
+    return [*grid[:head], header, *grid[head + 1:]]
+
+
+def _with_one_incentive(header: list[str]) -> list[str]:
+    """PEP : deux « Subtotal … » puis leur « Total for … » sont une colonne, celle du total."""
+    subtotals = [i for i, c in enumerate(header) if _SUBTOTAL.search(c)]
+    if len(subtotals) < 2:
+        return header
+    total = next((i for i in range(subtotals[-1] + 1, len(header)) if header[i].strip()), None)
+    title = _SUBTOTAL.split(header[subtotals[0]])[0].strip()
+    if total is None or not title or not _TOTAL_FOR.match(header[total]):
+        return header
+    return [title if i == total else "" if i in subtotals else c for i, c in enumerate(header)]
+
+
+def read_untitled_tables(extractor: Any) -> None:
+    """D203 : un tableau de paie mal intitulé n'est plus perdu.
+
+    PEP publie son intéressement en sous-totaux, KEX, PBH et SRI oublient un
+    intitulé, RPAY et PATK titrent autrement. Ne joue que quand toutes les autres
+    lectures ne rendent RIEN, et le tableau est servi entier ou pas du tout
+    (`docs/phase0/tableaux-de-paie-vides.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_untitled_tables", False):
+        return
+    find, extract_grid = extractor._find_section_table, extractor._extract_table_grid
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def find_section_table(*args: Any, **kwargs: Any) -> Any:
+        return True if getattr(reading, "grid", None) else find(*args, **kwargs)
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        return getattr(reading, "grid", None) or extract_grid(table)
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if entries or tree is None:
+            return entries
+        for raw in _titled_grids(extractor, tree, False, loose=True):
+            grid = _stacked_grid(_with_titled_columns(raw), False)
+            if grid is None:
+                continue
+            grid[0] = _with_one_incentive(grid[0])
+            reading.grid = grid
+            try:
+                # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
+                found = extract(tree.makeelement("html")) or []
+            finally:
+                reading.grid = None
+            people = {e.name for e in found}
+            if (_stacked_rows_hold([vars(e) for e in found], grid, _COMPENSATION_COLUMNS)
+                    and all(len(n.split()) > 1 and not _FUNCTION_WORD.search(n) for n in people)):
+                return found
+        return entries
+
+    extractor._find_section_table = find_section_table
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_untitled_tables = True
 
 
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.

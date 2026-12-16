@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 06:25 UTC — pilote local (Opus) : D208, des honoraires payés en actions servis comme du numéraire (`#1170`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre. D211 (`#1169`) fusionnée à 05:51, pas encore relue en production.
+- **Trouvé** : le défaut servait aussi des montants faux. Vu en production : `ULH` (Belanger, 14 987 d'honoraires pour 58 346 publiés) et `SKYW` (Childs 2025, 917 000 d'actions pour 3 055 000).
+- **Fait** : `#1170`, non fusionnée (le pilote s'en charge) ; cache `v46`. 23 tableaux gelés sur 4 945, 153 lignes de plus sur leur total.
+- **Panel neuf sans aucun cas** (209 tableaux) : il prouve l'absence de casse, pas la justesse ailleurs. C1 et C3 ont été réécrits avec la règle R4, avant sa lecture.
+- **Tests** : gouvernance et état seulement, 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **Ouvert** : D208-2, « Equity Awards », qui demande un champ neuf.
+- **À faire** : après déploiement, relire `ULH` (58 346 et 14 987), `SKYW` (3 055 000), et pour D211 `UG` (Hiltunen 2024, 232 872) et `SSB` (Brooks, 60 000 et 12 800 000). Puis D210, D208-2, D203-2, R87.
+
 ## 2026-12-16 05:40 UTC — pilote local (Opus) : D211, un poste ou la moitié d'un nom portait une paie (`#1169`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre (F135 est livrée, un `PRÊT` oublié traîne en fin de sa ligne).

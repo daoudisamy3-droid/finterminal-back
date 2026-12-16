@@ -1,0 +1,1176 @@
+{
+ "vu": {
+  "filings": 365,
+  "tables": 1264,
+  "results_before": 3238,
+  "results_after": 3268,
+  "C1_changed_symbols": [
+   "AXTI",
+   "ESE",
+   "HIW",
+   "KO"
+  ],
+  "C1_changed": [
+   [
+    "ESE",
+    "Patrick M. Dewar",
+    {
+     "pct_published": [
+      87.9,
+      96.4
+     ]
+    }
+   ],
+   [
+    "ESE",
+    "Vinod M. Khilnani",
+    {
+     "pct_published": [
+      88.1,
+      96.6
+     ]
+    }
+   ],
+   [
+    "ESE",
+    "Robert J. Phillippy",
+    {
+     "pct_published": [
+      79.7,
+      87.4
+     ]
+    }
+   ],
+   [
+    "ESE",
+    null,
+    {
+     "pct_published": [
+      89.6,
+      98.3
+     ]
+    }
+   ],
+   [
+    "ESE",
+    null,
+    {
+     "pct_published": [
+      90.2,
+      99.0
+     ]
+    }
+   ],
+   [
+    "ESE",
+    null,
+    {
+     "pct_published": [
+      93.6,
+      99.8
+     ]
+    }
+   ],
+   [
+    "HIW",
+    "Advisory vote on executive compensation",
+    {
+     "for": [
+      2,
+      93787107
+     ],
+     "against": [
+      99990150,
+      2057316
+     ],
+     "withheld": [
+      785813,
+      82707
+     ],
+     "broker_non_votes": [
+      52368,
+      4901201
+     ]
+    }
+   ],
+   [
+    "AXTI",
+    "Dr. Morris Young",
+    {
+     "pct_published": [
+      1.74,
+      98.26
+     ]
+    }
+   ],
+   [
+    "AXTI",
+    "Dr. David Chang",
+    {
+     "pct_published": [
+      14.98,
+      85.02
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Herb Allen",
+    {
+     "against": [
+      4.24,
+      135974332
+     ],
+     "pct_published": [
+      null,
+      95.76
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Bela Bajaria",
+    {
+     "against": [
+      0.95,
+      30433567
+     ],
+     "pct_published": [
+      null,
+      99.05
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Ana Botín",
+    {
+     "against": [
+      2.09,
+      67007690
+     ],
+     "pct_published": [
+      null,
+      97.91
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Henrique Braun",
+    {
+     "against": [
+      0.16,
+      5078771
+     ],
+     "pct_published": [
+      null,
+      99.84
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Christopher C. Davis",
+    {
+     "against": [
+      5.14,
+      164902725
+     ],
+     "pct_published": [
+      null,
+      94.86
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Carolyn Everson",
+    {
+     "against": [
+      1.88,
+      60360828
+     ],
+     "pct_published": [
+      null,
+      98.12
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Thomas S. Gayner",
+    {
+     "against": [
+      24.0,
+      770081008
+     ],
+     "pct_published": [
+      null,
+      76.0
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Max Levchin",
+    {
+     "against": [
+      1.02,
+      32652507
+     ],
+     "pct_published": [
+      null,
+      98.98
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Amity Millhiser",
+    {
+     "against": [
+      2.84,
+      90986006
+     ],
+     "pct_published": [
+      null,
+      97.16
+     ]
+    }
+   ],
+   [
+    "KO",
+    "James Quincey",
+    {
+     "against": [
+      2.0,
+      64283428
+     ],
+     "pct_published": [
+      null,
+      98.0
+     ]
+    }
+   ],
+   [
+    "KO",
+    "Caroline J. Tsay",
+    {
+     "against": [
+      1.8,
+      57677917
+     ],
+     "pct_published": [
+      null,
+      98.2
+     ]
+    }
+   ],
+   [
+    "KO",
+    "David B. Weinberg",
+    {
+     "against": [
+      3.23,
+      103708472
+     ],
+     "pct_published": [
+      null,
+      96.77
+     ]
+    }
+   ]
+  ],
+  "C2_not_in_table": [],
+  "C3_row_count_differs": [
+   [
+    "PFG",
+    0,
+    3,
+    0,
+    []
+   ]
+  ],
+  "C4_decimal_under_100": [],
+  "gained_symbols": {
+   "BC": 2,
+   "ALK": 2,
+   "AMC": 10,
+   "NEO": 3,
+   "RBCAA": 1,
+   "HOPE": 2,
+   "KO": 7
+  },
+  "gained_first": {
+   "BC": [
+    [
+     [
+      "Number of Shares"
+     ],
+     [
+      "For",
+      "57,458,140"
+     ],
+     [
+      "Against",
+      "1,842,560"
+     ],
+     [
+      "Abstain",
+      "199,162"
+     ],
+     [
+      "Broker Non-votes",
+      "2,333,738"
+     ]
+    ],
+    [
+     {
+      "for": 57458140,
+      "against": 1842560,
+      "withheld": null,
+      "abstain": 199162,
+      "broker_non_votes": 2333738,
+      "pct_published": null
+     }
+    ]
+   ],
+   "ALK": [
+    [
+     [
+      "Number of Votes"
+     ],
+     [
+      "For",
+      "71,795,621"
+     ],
+     [
+      "Against",
+      "7,301,516"
+     ],
+     [
+      "Abstain",
+      "224,407"
+     ],
+     [
+      "Broker Non-votes",
+      "13,479,868"
+     ]
+    ],
+    [
+     {
+      "for": 71795621,
+      "against": 7301516,
+      "withheld": null,
+      "abstain": 224407,
+      "broker_non_votes": 13479868,
+      "pct_published": null
+     }
+    ]
+   ],
+   "AMC": [
+    [
+     [
+      "Shares",
+      "% Votes Cast",
+      "% Shares Outstanding"
+     ],
+     [
+      "For",
+      "361,713,796",
+      "97.4%",
+      "40.5%"
+     ],
+     [
+      "Against",
+      "9,803,639",
+      "2.6%",
+      "1.1%"
+     ],
+     [
+      "Abstain",
+      "908,304",
+      "0.1%"
+     ],
+     [
+      "Broker Non-Votes",
+      "180,463,416",
+      "20.2%"
+     ]
+    ],
+    [
+     {
+      "for": 361713796,
+      "against": 9803639,
+      "withheld": null,
+      "abstain": 908304,
+      "broker_non_votes": 180463416,
+      "pct_published": 97.4
+     }
+    ]
+   ],
+   "NEO": [
+    [
+     [
+      "Number of Votes",
+      "Outstanding %",
+      "Voted %"
+     ],
+     [
+      "For",
+      "91,781,833",
+      "70.52%",
+      "83.19%"
+     ],
+     [
+      "Against",
+      "18,534,236",
+      "14.24%",
+      "16.80%"
+     ],
+     [
+      "Abstentions",
+      "56,118",
+      "0.04%",
+      "0.05%"
+     ],
+     [
+      "Broker Non-Votes",
+      "6,257,933"
+     ]
+    ],
+    [
+     {
+      "for": 91781833,
+      "against": 18534236,
+      "withheld": null,
+      "abstain": 56118,
+      "broker_non_votes": 6257933,
+      "pct_published": 83.19
+     }
+    ]
+   ],
+   "RBCAA": [
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "35,141,356"
+     ],
+     [
+      "Votes Against",
+      "​",
+      "16,037"
+     ],
+     [
+      "Votes Abstained",
+      "​",
+      "12,647"
+     ]
+    ],
+    [
+     {
+      "for": 35141356,
+      "against": 16037,
+      "withheld": null,
+      "abstain": 12647,
+      "broker_non_votes": null,
+      "pct_published": null
+     }
+    ]
+   ],
+   "HOPE": [
+    [
+     [
+      "Total Shares"
+     ],
+     [
+      "For:",
+      "109,712,291"
+     ],
+     [
+      "Against:",
+      "3,522,166"
+     ],
+     [
+      "Abstain:",
+      "32,642"
+     ],
+     [
+      "Broker Non-Votes:",
+      "—"
+     ]
+    ],
+    [
+     {
+      "for": 109712291,
+      "against": 3522166,
+      "withheld": null,
+      "abstain": 32642,
+      "broker_non_votes": null,
+      "pct_published": null
+     }
+    ]
+   ],
+   "KO": [
+    [
+     [
+      "Votes Cast For:",
+      "2,906,500,165",
+      "90.84",
+      "%"
+     ],
+     [
+      "Votes Cast Against:",
+      "293,071,998",
+      "9.16",
+      "%"
+     ],
+     [
+      "Abstentions:",
+      "14,455,974"
+     ],
+     [
+      "Broker Non-Votes:",
+      "463,652,223"
+     ]
+    ],
+    [
+     {
+      "for": 2906500165,
+      "against": 293071998,
+      "withheld": null,
+      "abstain": 14455974,
+      "broker_non_votes": 463652223,
+      "pct_published": 90.84
+     }
+    ]
+   ]
+  },
+  "tables_still_unread": {
+   "PFE": 2,
+   "VLO": 4,
+   "TGT": 6,
+   "IMO": 1,
+   "CCL": 1,
+   "NWSA": 2,
+   "WTS": 2,
+   "DIOD": 2,
+   "DXPE": 2
+  }
+ },
+ "neuf": {
+  "filings": 367,
+  "tables": 1238,
+  "results_before": 3212,
+  "results_after": 3240,
+  "C1_changed_symbols": [
+   "MSFT",
+   "POST"
+  ],
+  "C1_changed": [
+   [
+    "MSFT",
+    "John Collison Elected",
+    {
+     "pct_published": [
+      null,
+      99.7
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Carmine Di Sibio Elected",
+    {
+     "pct_published": [
+      null,
+      99.66
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Teri L. List Re-elected",
+    {
+     "pct_published": [
+      null,
+      95.58
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Catherine MacGregor Re-elected",
+    {
+     "pct_published": [
+      null,
+      97.2
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Mark A. L. Mason Re-elected",
+    {
+     "pct_published": [
+      null,
+      98.91
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Satya Nadella Re-elected",
+    {
+     "pct_published": [
+      null,
+      95.46
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Sandra E. Peterson Re-elected",
+    {
+     "pct_published": [
+      null,
+      96.16
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Penny S. Pritzker Re-elected",
+    {
+     "pct_published": [
+      null,
+      99.41
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "John David Rainey Re-elected",
+    {
+     "pct_published": [
+      null,
+      99.7
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Charles W. Scharf Re-elected",
+    {
+     "pct_published": [
+      null,
+      97.22
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "John W. Stanton Re-elected",
+    {
+     "pct_published": [
+      null,
+      96.89
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Approved",
+    {
+     "pct_published": [
+      null,
+      88.53
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Approved",
+    {
+     "pct_published": [
+      null,
+      92.93
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    {
+     "pct_published": [
+      null,
+      21.66
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    {
+     "pct_published": [
+      null,
+      12.08
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    {
+     "pct_published": [
+      null,
+      12.42
+     ]
+    }
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    {
+     "pct_published": [
+      null,
+      22.68
+     ]
+    }
+   ],
+   [
+    "POST",
+    null,
+    {
+     "pct_published": [
+      90.68,
+      null
+     ]
+    }
+   ],
+   [
+    "POST",
+    null,
+    {
+     "pct_published": [
+      90.65,
+      null
+     ]
+    }
+   ],
+   [
+    "POST",
+    null,
+    {
+     "pct_published": [
+      90.65,
+      null
+     ]
+    }
+   ]
+  ],
+  "C2_not_in_table": [],
+  "C3_row_count_differs": [
+   [
+    "BY",
+    0,
+    10,
+    0,
+    []
+   ]
+  ],
+  "C4_decimal_under_100": [],
+  "gained_symbols": {
+   "IBM": 7,
+   "PYPL": 5,
+   "AOS": 2,
+   "PEGA": 1,
+   "CRVL": 2,
+   "IMKTA": 1
+  },
+  "gained_first": {
+   "IBM": [
+    [
+     [
+      "For",
+      "696,575,072",
+      "94.0",
+      "%"
+     ],
+     [
+      "Against",
+      "44,126,730",
+      "6.0",
+      "%"
+     ],
+     [
+      "Abstain",
+      "3,639,595"
+     ]
+    ],
+    [
+     {
+      "for": 696575072,
+      "against": 44126730,
+      "withheld": null,
+      "abstain": 3639595,
+      "broker_non_votes": null,
+      "pct_published": 94.0
+     }
+    ]
+   ],
+   "PYPL": [
+    [
+     [
+      "Votes For",
+      "489,234,017",
+      "90.2",
+      "%"
+     ],
+     [
+      "Votes Against",
+      "51,332,440",
+      "9.5",
+      "%"
+     ],
+     [
+      "Abstentions",
+      "1,993,271",
+      "0.4",
+      "%"
+     ],
+     [
+      "Broker Non-Votes",
+      "146,472,262"
+     ]
+    ],
+    [
+     {
+      "for": 489234017,
+      "against": 51332440,
+      "withheld": null,
+      "abstain": 1993271,
+      "broker_non_votes": 146472262,
+      "pct_published": 90.2
+     }
+    ]
+   ],
+   "AOS": [
+    [
+     [
+      "Total Votes"
+     ],
+     [
+      "For",
+      "33,953,726"
+     ],
+     [
+      "Against",
+      "814,753"
+     ],
+     [
+      "Abstain",
+      "251,885"
+     ],
+     [
+      "Broker Non-Votes",
+      "695,774"
+     ]
+    ],
+    [
+     {
+      "for": 33953726,
+      "against": 814753,
+      "withheld": null,
+      "abstain": 251885,
+      "broker_non_votes": 695774,
+      "pct_published": null
+     }
+    ]
+   ],
+   "PEGA": [
+    [
+     [
+      "Auditors"
+     ],
+     [
+      "FOR",
+      "157,745,439"
+     ],
+     [
+      "AGAINST",
+      "1,927,638"
+     ],
+     [
+      "ABSTAIN",
+      "42,661"
+     ]
+    ],
+    [
+     {
+      "for": 157745439,
+      "against": 1927638,
+      "withheld": null,
+      "abstain": 42661,
+      "broker_non_votes": null,
+      "pct_published": null
+     }
+    ]
+   ],
+   "CRVL": [
+    [
+     [
+      "Shares Voted"
+     ],
+     [
+      "For",
+      "48,565,751"
+     ],
+     [
+      "Against",
+      "414,690"
+     ],
+     [
+      "Abstain",
+      "18,593"
+     ],
+     [
+      "Broker Non-Votes",
+      "0"
+     ]
+    ],
+    [
+     {
+      "for": 48565751,
+      "against": 414690,
+      "withheld": null,
+      "abstain": 18593,
+      "broker_non_votes": 0,
+      "pct_published": null
+     }
+    ]
+   ],
+   "IMKTA": [
+    [
+     [
+      "Class A & B *"
+     ],
+     [
+      "For",
+      "51,861,483"
+     ],
+     [
+      "Against",
+      "5,001,102"
+     ],
+     [
+      "Abstain/Withheld",
+      "76,100"
+     ],
+     [
+      "Broker Non-Votes",
+      "0"
+     ]
+    ],
+    [
+     {
+      "for": 51861483,
+      "against": 5001102,
+      "withheld": 76100,
+      "abstain": null,
+      "broker_non_votes": 0,
+      "pct_published": null
+     }
+    ]
+   ]
+  },
+  "tables_still_unread": {
+   "DE": 5,
+   "EME": 1,
+   "DTE": 1,
+   "JBHT": 2,
+   "PEGA": 2,
+   "PRGS": 1
+  }
+ },
+ "C0_control": [
+  {
+   "label": "Herb Allen",
+   "for": 3070951760,
+   "against": 135974332,
+   "withheld": null,
+   "abstain": 7088305,
+   "broker_non_votes": 463652223,
+   "pct_published": 95.76
+  },
+  {
+   "label": "Bela Bajaria",
+   "for": 3178560395,
+   "against": 30433567,
+   "withheld": null,
+   "abstain": 5022733,
+   "broker_non_votes": 463652223,
+   "pct_published": 99.05
+  },
+  {
+   "label": "Ana Botín",
+   "for": 3142319991,
+   "against": 67007690,
+   "withheld": null,
+   "abstain": 4668652,
+   "broker_non_votes": 463652223,
+   "pct_published": 97.91
+  },
+  {
+   "label": "Henrique Braun",
+   "for": 3203953804,
+   "against": 5078771,
+   "withheld": null,
+   "abstain": 4985022,
+   "broker_non_votes": 463652223,
+   "pct_published": 99.84
+  },
+  {
+   "label": "Christopher C. Davis",
+   "for": 3044263740,
+   "against": 164902725,
+   "withheld": null,
+   "abstain": 4851132,
+   "broker_non_votes": 463652223,
+   "pct_published": 94.86
+  },
+  {
+   "label": "Carolyn Everson",
+   "for": 3148791385,
+   "against": 60360828,
+   "withheld": null,
+   "abstain": 4865384,
+   "broker_non_votes": 463652223,
+   "pct_published": 98.12
+  },
+  {
+   "label": "Thomas S. Gayner",
+   "for": 2438766678,
+   "against": 770081008,
+   "withheld": null,
+   "abstain": 5180451,
+   "broker_non_votes": 463652223,
+   "pct_published": 76.0
+  },
+  {
+   "label": "Max Levchin",
+   "for": 3176167552,
+   "against": 32652507,
+   "withheld": null,
+   "abstain": 5211278,
+   "broker_non_votes": 463652223,
+   "pct_published": 98.98
+  },
+  {
+   "label": "Amity Millhiser",
+   "for": 3118147038,
+   "against": 90986006,
+   "withheld": null,
+   "abstain": 4898104,
+   "broker_non_votes": 463652223,
+   "pct_published": 97.16
+  },
+  {
+   "label": "James Quincey",
+   "for": 3144443152,
+   "against": 64283428,
+   "withheld": null,
+   "abstain": 5304568,
+   "broker_non_votes": 463652223,
+   "pct_published": 98.0
+  },
+  {
+   "label": "Caroline J. Tsay",
+   "for": 3151127216,
+   "against": 57677917,
+   "withheld": null,
+   "abstain": 5226204,
+   "broker_non_votes": 463652223,
+   "pct_published": 98.2
+  },
+  {
+   "label": "David B. Weinberg",
+   "for": 3105146920,
+   "against": 103708472,
+   "withheld": null,
+   "abstain": 5175895,
+   "broker_non_votes": 463652223,
+   "pct_published": 96.77
+  },
+  {
+   "label": null,
+   "for": 2906500165,
+   "against": 293071998,
+   "withheld": null,
+   "abstain": 14455974,
+   "broker_non_votes": 463652223,
+   "pct_published": 90.84
+  },
+  {
+   "label": null,
+   "for": 3435467152,
+   "against": 236395960,
+   "withheld": null,
+   "abstain": 5820375,
+   "broker_non_votes": null,
+   "pct_published": 93.56
+  },
+  {
+   "label": null,
+   "for": 27802908,
+   "against": 3155848505,
+   "withheld": null,
+   "abstain": 30378038,
+   "broker_non_votes": 463652223,
+   "pct_published": 0.87
+  },
+  {
+   "label": null,
+   "for": 25722443,
+   "against": 3165079075,
+   "withheld": null,
+   "abstain": 23226971,
+   "broker_non_votes": 463652223,
+   "pct_published": 0.81
+  },
+  {
+   "label": null,
+   "for": 358483570,
+   "against": 2823426583,
+   "withheld": null,
+   "abstain": 32118353,
+   "broker_non_votes": 463652223,
+   "pct_published": 11.27
+  },
+  {
+   "label": null,
+   "for": 362312002,
+   "against": 2823970923,
+   "withheld": null,
+   "abstain": 27748405,
+   "broker_non_votes": 463652223,
+   "pct_published": 11.37
+  },
+  {
+   "label": null,
+   "for": 711641137,
+   "against": 2478506619,
+   "withheld": null,
+   "abstain": 23883407,
+   "broker_non_votes": 463652223,
+   "pct_published": 22.31
+  }
+ ]
+}

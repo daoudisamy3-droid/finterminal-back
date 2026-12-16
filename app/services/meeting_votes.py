@@ -69,11 +69,19 @@ NOTE = (
 )
 
 _NULL_CELLS = {"-", "—", "–", "n/a", "na", "*", "?", "​"}
-_NUMBER = re.compile(r"^\(?\$?\s*([\d,]+(?:\.\d+)?)\s*\)?$")
-_PERCENT = re.compile(r"^([\d.]+)\s*%$")
+# Un chiffre d'abord : « , » seul dans une cellule (HOPE, page de garde) n'est
+# pas un nombre, et `int("")` ferait perdre tout le document.
+_NUMBER = re.compile(r"^\(?\$?\s*(\d[\d,]*(?:\.\d+)?)\s*\)?$")
+_PERCENT = re.compile(r"^(\d*\.?\d+)\s*%$")
 # Gel R43-0, RS : l'en-tête du libellé est « Nominee for director ». Lu comme
 # une colonne `for`, il décalait les neuf lignes d'un cran (C3 rendu 89/98).
 _LABEL_HEADER = re.compile(r"nominee|director|proposal|name|matter", re.I)
+# « (2) » ou « 2. » devant le libellé (D212, HIW) : un rang, pas des voix.
+_ROW_NUMBER = re.compile(r"^\(?\d{1,2}[.)]?$")
+# Un pourcentage d'une autre sorte de voix, ou de toutes les actions émises (ESE).
+_OTHER_PERCENT = re.compile(r"against|withh|abst|outstanding", re.I)
+_ZERO_WIDTH = "\u200b"
+_UNSERVED = "unserved"
 _VOTE_KINDS = ("for", "against", "withheld", "abstain", "broker_non_votes")
 _FREQUENCY_KINDS = ("one_year", "two_years", "three_years", "abstain", "broker_non_votes")
 
@@ -165,6 +173,10 @@ def select_filing(submissions: Any) -> tuple[dict[str, Any] | None, str | None]:
 
 def _kind(cell: str) -> str | None:
     h = cell.lower()
+    # D212, KO : « % AGAINST » porte les deux mots. Lu « against », ses 4,24
+    # remplaçaient les 135 974 332 voix de la colonne voisine.
+    if "%" in h or "percent" in h:
+        return "pct_published"
     if "withh" in h:
         return "withheld"
     if "against" in h:
@@ -173,8 +185,6 @@ def _kind(cell: str) -> str | None:
         return "abstain"
     if "broker" in h or "non-vote" in h:
         return "broker_non_votes"
-    if "%" in h or "percent" in h:
-        return "pct_published"
     if _LABEL_HEADER.search(h):
         return None
     if re.search(r"\bfor\b", h):
@@ -235,17 +245,36 @@ def _empty_result() -> dict[str, Any]:
 
 
 def _transposed(rows: list[list[str]]) -> dict[str, Any] | None:
-    """Gel R43-0, KEX : une ligne par sorte de voix, « For | 49,138,056 »."""
+    """Gel R43-0, KEX : une ligne par sorte de voix, « For | 49,138,056 ».
+
+    D212 : une ligne de titre peut précéder (ALK, « Number of Votes ») et des
+    pourcentages suivre le nombre (KO, AMC). De plusieurs, la ligne de titre
+    dit lequel porte sur les voix (NEO : « Outstanding % | Voted % ») ; sans
+    elle, aucun n'est servi. Une sorte lue deux fois (DIOD, PFE) est une
+    seconde résolution : rien n'est servi.
+    """
+    rows = [_merge_percent_signs([c for c in r if c != _ZERO_WIDTH]) for r in rows]
+    rows = [r for r in rows if r]
+    title: list[str] = []
+    if rows and all(_value(c) is None for c in rows[0]):
+        title, rows = rows[0], rows[1:]
     res = _empty_result()
-    seen = 0
+    seen: set[str] = set()
     for r in rows:
-        if len(r) != 2 or _kind(r[0]) is None or _value(r[1]) is None:
+        kind = _kind(r[0])
+        values = [_value(c) for c in r[1:]]
+        if kind not in _VOTE_KINDS or kind in seen or not values or values[0] is None:
             return None
-        kind, v = _kind(r[0]), _value(r[1])
-        if v[0] == "n" and kind in _VOTE_KINDS:
-            res[kind] = v[1]
-        seen += 1
-    if seen < 2 or res["for"] is None:
+        if values[0][0] == "p" or any(v is None or v[0] == "n" for v in values[1:]):
+            return None
+        res[kind] = values[0][1]
+        if kind == "for":
+            shares = [v[1] for v in values[1:] if v[0] == "p"]
+            if len(title) == len(values) == len(shares) + 1:
+                shares = [x for x, c in zip(shares, title[1:]) if not _OTHER_PERCENT.search(c)][:1]
+            res["pct_published"] = shares[0] if len(shares) == 1 else None
+        seen.add(kind)
+    if len(seen) < 2 or res["for"] is None:
         return None
     return {"kind": "votes", "results": [res], "unaligned": 0}
 
@@ -279,12 +308,14 @@ def read_table(rows: list[list[str]]) -> dict[str, Any] | None:
             out.append(row)
         return {"kind": "frequency", "rows": out}
 
-    cols = [k for k in (_kind(c) for c in header) if k]
+    cols = _columns(header)
     results: list[dict[str, Any]] = []
     group = None
     unaligned = 0
     for r in rows[head + 1:]:
         cells = _merge_percent_signs(r)
+        if len(cells) > 1 and _ROW_NUMBER.match(cells[0]) and _value(cells[1]) is None:
+            cells = cells[1:]
         values = [_value(c) for c in cells if _value(c) is not None]
         labels = [c for c in cells if _value(c) is None]
         if not any(v[0] in ("n", "p") for v in values):
@@ -304,11 +335,29 @@ def read_table(rows: list[list[str]]) -> dict[str, Any] | None:
         res["group"] = group
         for k, v in zip(cols, values):
             if k == "pct_published":
-                res[k] = v[1] if v[0] == "p" else None
-            elif v[0] == "n":
+                # KO n'écrit le signe % que dans l'intitulé.
+                res[k] = v[1] if v[0] == "p" or (v[0] == "n" and v[1] <= 100) else None
+            elif k != _UNSERVED and v[0] == "n":
                 res[k] = v[1]
         results.append(res)
     return {"kind": "votes", "results": results, "unaligned": unaligned}
+
+
+def _columns(header: list[str]) -> list[str]:
+    """La sorte de chaque colonne chiffrée, chacune une seule fois.
+
+    Le pourcentage servi est le premier qui ne nomme ni une autre sorte de
+    voix ni les actions émises (AXTI : « For | % | Withheld | % »). Les
+    colonnes en trop gardent leur place, sans être servies.
+    """
+    cols: list[str] = []
+    for cell in header:
+        kind = _kind(cell)
+        if kind is None:
+            continue
+        other = kind == "pct_published" and _OTHER_PERCENT.search(cell)
+        cols.append(_UNSERVED if other or kind in cols else kind)
+    return cols
 
 
 def _rows_of(table: Any) -> list[list[str]]:

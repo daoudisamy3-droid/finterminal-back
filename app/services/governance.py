@@ -2171,6 +2171,13 @@ def _single_award_grid(grid: list[list[str]], classify: Any, parse: Any) -> list
     columns, total, subtitled = _award_columns(headers, rows[0] if rows else [], classify)
     if len(columns) < 2:
         return [*grid[:head + 1], *rows]
+    return [*grid[:head], *_merged_awards(
+        headers, rows[1:] if subtitled else rows, columns, total, parse)]
+
+
+def _merged_awards(headers: list[str], rows: list[list[str]], columns: list[int],
+                   total: int | None, parse: Any) -> list[list[str]]:
+    """L'en-tête et les lignes, `columns` réunies en une : leur total publié, sinon leur somme."""
     starts = sorted({*columns, *(i for i, c in enumerate(headers) if c.strip()), len(headers)})
     blocks = {i: range(i, starts[starts.index(i) + 1]) for i in columns}
 
@@ -2194,12 +2201,9 @@ def _single_award_grid(grid: list[list[str]], classify: Any, parse: Any) -> list
             placed[columns[0] - gap] = "—" if amount is None else f"{amount:,}"
         return placed
 
-    if subtitled:
-        rows = rows[1:]
-    for i in columns:
-        headers[i] = ""
-    headers[columns[0]] = "Stock Awards ($)"
-    return [*grid[:head], headers, *map(merged, rows)]
+    titled = ["" if i in columns else c for i, c in enumerate(headers)]
+    titled[columns[0]] = "Stock Awards ($)"
+    return [titled, *map(merged, rows)]
 
 
 def read_split_awards(extractor: Any) -> None:
@@ -2327,6 +2331,109 @@ def read_header_lines(extractor: Any) -> None:
     extractor.extract_director_compensation = reread(
         extractor.extract_director_compensation, _DIRECTOR_COLUMNS, True)
     extractor._reads_header_lines = True
+
+
+# D208 : l'intitulé ENTIER, notes et « ($) » ôtés. « Equity Awards » n'y est pas : il
+# peut mêler actions et options.
+_UNITS = r"(?:(?:ltip|phantom|restricted|performance|deferred|time)[\s-]*(?:based\s*)?)"
+_STOCK_TITLE = re.compile(
+    rf"(?:{_UNITS}?(?:common\s*)?(?:stocks?|shares?|units?|(?:stock|share)\s*units?)\s*(?:a\s?wards?|grants?)"
+    rf"|{_UNITS}(?:stock|shares?|(?:stock|share)\s*units?)"
+    r"|(?:rs|ps|ds)us?(?:\s*(?:and|&|/)\s*(?:rs|ps|ds)us?)?(?:\s*awards?)?"
+    r"|fees\s*(?:earned\s*)?(?:or\s*)?(?:-\s*)?paid\s*in\s*(?:stock|shares)"
+    r"|equity\s*retainer\s*stock\s*grants?)",
+    re.I,
+)
+_TITLE_NOTES = re.compile(r"(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))+\s*$")
+
+
+def _with_stock_titles(grid: list[list[str]], classify: Any, parse: Any) -> list[list[str]] | None:
+    """La grille dont chaque colonne d'actions, quel que soit son intitulé, tient en une."""
+    head = next((i for i, row in enumerate(grid[:4])
+                 if sum(w in " ".join(row).lower() for w in _SCT_KEYWORDS) >= 2), None)
+    if head is None:
+        return None
+    headers = grid[head]
+    titled = [i for i, c in enumerate(headers)
+              if _STOCK_TITLE.fullmatch(_TITLE_NOTES.sub("", _flat_cell(c)).strip())]
+    columns = sorted({*titled, *(i for i, c in enumerate(headers) if classify(c) == "stock_awards")})
+    if not titled:
+        return None
+    return [*grid[:head], *_merged_awards(headers, grid[head + 1:], columns, None, parse)]
+
+
+def _all_tie_at_last(before: list, after: list, columns: tuple[str, ...]) -> bool:
+    """Les mêmes lignes et totaux, et CHAQUE ligne retombe enfin sur le sien.
+
+    Seuls les honoraires et les actions peuvent changer, et la somme d'une ligne ne
+    baisse jamais : NWBI publie 999 848 $ d'actions hors de son total, les taire
+    ferait tomber la ligne juste.
+    """
+    served = {(e.name, getattr(e, "year", None)): e for e in before}
+    found = {(e.name, getattr(e, "year", None)): e for e in after}
+    if served.keys() != found.keys() or not len(served) == len(before) == len(after):
+        return False
+    parts = [c for c in columns if c != "total"]
+    return all(_on_total(new, columns) and new.total == served[key].total
+               and sum(getattr(new, c) or 0 for c in parts)
+               >= sum(getattr(served[key], c) or 0 for c in parts)
+               and all(getattr(served[key], c) in (None, getattr(new, c))
+                       for c in parts if c not in ("fees_earned", "stock_awards"))
+               for key, new in found.items())
+
+
+def read_stock_titles(extractor: Any) -> None:
+    """D208 : « RSUs », « Stock Grants » ou « Fees Paid in Stock » sont des actions.
+
+    Chez VTRS et RXO les actions sortaient à `null` ; chez FTAI et ALLO elles
+    tiennent sur deux colonnes, et leur somme est servie. Ne joue que quand une
+    ligne ne tombe pas sur son total, et n'est gardé que s'il ne fait que gagner
+    des montants. ULH servait ses honoraires payés en actions (14 987 $) à la place
+    de ceux payés en numéraire (58 346 $) : un montant servi ne change que si tout
+    le tableau retombe alors sur ses totaux
+    (`docs/phase0/actions-intitules-restants.md`). Posé après D199.
+    """
+    if getattr(extractor, "_reads_stock_titles", False):
+        return
+    split_header = extractor._split_header_data
+    reading = threading.local()
+
+    def split_header_data(grid: list[list[str]], *args: Any, **kwargs: Any) -> Any:
+        mode = getattr(reading, "mode", None)
+        if mode is None:
+            return split_header(grid, *args, **kwargs)
+        directors, stacked = mode
+        laid = _stacked_grid(grid, directors) if stacked else grid
+        classify = (extractor._classify_dir_comp_column if directors
+                    else extractor._classify_sct_column)
+        found = laid and _with_stock_titles(laid, classify, extractor._parse_comp_dollar)
+        return split_header(found or grid, *args, **kwargs)
+
+    def reread(extract: Any, columns: tuple[str, ...], directors: bool) -> Any:
+        def extract_people(tree: Any) -> Any:
+            entries = extract(tree)
+            if not entries or all(_on_total(e, columns) for e in entries):
+                return entries
+            for stacked in (False, True):
+                reading.mode = directors, stacked
+                try:
+                    found = extract(tree)
+                finally:
+                    reading.mode = None
+                if found and found != entries and (
+                        _only_gains(entries, found, columns)
+                        or _all_tie_at_last(entries, found, columns)):
+                    return found
+            return entries
+
+        return extract_people
+
+    extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = reread(
+        extractor.extract_summary_compensation, _COMPENSATION_COLUMNS, False)
+    extractor.extract_director_compensation = reread(
+        extractor.extract_director_compensation, _DIRECTOR_COLUMNS, True)
+    extractor._reads_stock_titles = True
 
 
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.

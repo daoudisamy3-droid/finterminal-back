@@ -1278,7 +1278,10 @@ class EDGARService:
     #
     # v45 (D211) : un poste ou la moitié d'un nom ne porte plus une paie. Un payload
     # v44 d'UG sert « Production Manager » à la place de Peter A. Hiltunen.
-    _GOVERNANCE_CACHE_VERSION = "v45"
+    #
+    # v46 (D208) : les actions intitulées « RSUs » ou « Fees Paid in Stock » sont lues.
+    # Un payload v45 d'ULH sert des honoraires payés en actions comme du numéraire.
+    _GOVERNANCE_CACHE_VERSION = "v46"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2279,6 +2282,7 @@ def _fetch_governance_sync(
     governance.read_glued_year(html_extractor)  # D192
     governance.read_split_awards(html_extractor)  # D195-3
     governance.read_header_lines(html_extractor)  # D199, après D195-3
+    governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 

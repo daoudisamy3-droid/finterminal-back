@@ -2956,6 +2956,74 @@ def test_fetch_governance_sync_reads_header_lines(monkeypatch):
     assert seen
 
 
+def _stock_titles_reading(symbol, table):
+    """Le tableau gelé d'un titre, sans puis avec D208."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_actions_intitules_restants import read
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grid = next(g for s, t, g in cases._seen() if s == symbol and t == table)
+    return read(table, grid, False), read(table, grid, True)
+
+
+@pytest.mark.parametrize("symbol, table, total, fees, stock", [
+    ("VTRS", "directors", 395007, 150000, 225007),  # « RSUs »
+    ("RXO", "executives", 7589549, None, 6339646),  # « Stock Grants »
+    ("FTAI", "directors", 201972, None, 201972),  # deux colonnes, leur somme
+    ("ULH", "directors", 73333, 58346, 14987),  # « Fees Earned or Paid in Stock »
+    ("WNEB", "directors", 51296, 31000, 20000),  # « Equity Retainer Stock Grant »
+    ("FENC", "executives", 1722154, None, 887100),  # en-tête sur deux lignes
+])
+def test_a_stock_column_under_another_title_is_served(symbol, table, total, fees, stock):
+    """D208 (`docs/phase0/actions-intitules-restants.md`)."""
+    before, after = _stock_titles_reading(symbol, table)
+
+    def amounts(rows):
+        row = next(r for r in rows if r["total"] == total)
+        return row.get("fees_earned"), row["stock_awards"]
+
+    assert amounts(before) != (fees, stock)
+    assert amounts(after) == (fees, stock)
+
+
+@pytest.mark.parametrize("symbol, table", [
+    ("ORI", "directors"),  # « Equity Awards » peut mêler actions et options (D208-2)
+    ("NWBI", "executives"),  # 999 848 $ publiés hors du total : jamais tus
+    ("CPHI", "executives"),
+    ("VNOM", "executives"),  # une colonne laissée de côté
+])
+def test_a_table_the_titles_do_not_settle_is_left_as_it_was(symbol, table):
+    before, after = _stock_titles_reading(symbol, table)
+    assert before and after == before
+
+
+@pytest.mark.parametrize("title, stock", [
+    ("RSUs($)4", True), ("Stock Grants($)(1)", True), ("Restricted Shares (2)", True),
+    ("Fees Paid in Stock ($)2", True), ("Stock A wards ($)(2)", True),
+    ("Performance Share Unit Awards ($)", True),
+    ("Equity Awards($)", False), ("Stock Options", False), ("Stock Awards (#)", False),
+    ("Option Awards", False), ("Profits Units Awards ($)", False), ("Stock Compensation", False),
+    ("Fees Paid in Cash ($)1", False), ("Performance-Based Awards ($)(2)", False),
+    ("Stock", False), ("Shares", False),
+])
+def test_only_a_title_that_says_stock_is_a_stock_column(title, stock):
+    bare = governance._TITLE_NOTES.sub("", title).strip()
+    assert bool(governance._STOCK_TITLE.fullmatch(bare)) is stock
+
+
+def test_fetch_governance_sync_reads_stock_titles(monkeypatch):
+    seen: list[Any] = []
+    monkeypatch.setattr(governance, "read_stock_titles", seen.append)
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen
+
+
 def test_median_equal_to_an_executive_total_is_withdrawn():
     """D202, TIPT : sans ratio publie, la mediane etait la paie de Barnes (8 215 284)."""
     result = governance.build_pay_ratio(

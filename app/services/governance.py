@@ -2230,7 +2230,8 @@ def _single_award_grid(grid: list[list[str]], classify: Any, parse: Any) -> list
 
 
 def _merged_awards(headers: list[str], rows: list[list[str]], columns: list[int],
-                   total: int | None, parse: Any) -> list[list[str]]:
+                   total: int | None, parse: Any,
+                   title: str = "Stock Awards ($)") -> list[list[str]]:
     """L'en-tête et les lignes, `columns` réunies en une : leur total publié, sinon leur somme."""
     starts = sorted({*columns, *(i for i, c in enumerate(headers) if c.strip()), len(headers)})
     blocks = {i: range(i, starts[starts.index(i) + 1]) for i in columns}
@@ -2256,7 +2257,7 @@ def _merged_awards(headers: list[str], rows: list[list[str]], columns: list[int]
         return placed
 
     titled = ["" if i in columns else c for i, c in enumerate(headers)]
-    titled[columns[0]] = "Stock Awards ($)"
+    titled[columns[0]] = title
     return [titled, *map(merged, rows)]
 
 
@@ -2716,6 +2717,126 @@ def _director_grid(raw: list[list[str]]) -> tuple[list[list[str]] | None, int]:
     return [header, *grid[1:]], unit
 
 
+# D210-2 (`docs/phase0/administrateurs-restants.md`).
+_PEOPLE_TITLE = re.compile(r"name|director|trustee", re.I)
+_FEE_WORD = re.compile(r"fees?(?![a-z])|retainer", re.I)
+_PAID_IN_STOCK = re.compile(r"paid\s*in\s*(?:\w+\s*)?(?:stock|shares)", re.I)
+# KRMN « David Stinnett, Chairman », CGBD « Linda Pace, Director », IMAX « (Board Chair) ».
+_ROLE_AFTER_NAME = re.compile(
+    r"(?:,\s*|\s*\()(?:(?:lead|board|independent)\s+)*(?:chair(?:man|woman|person)?|director|trustee)\)?$",
+    re.I,
+)
+_GENERAL = re.compile(r"General (?=[A-Z][a-z]+ [A-Z]\. [A-Z])")  # ACM : un grade
+# Sans intitulé au-dessus des noms, un barème passerait pour une personne.
+_NOT_A_PERSON = re.compile(
+    r"\b(?:annual|board|cash|committees?|equity|fees?|fund|inc|llc|meetings?|members?|"
+    r"retainers?|stock|trust)\b", re.I)
+
+
+def _spanned_rows(table: Any) -> list[list[tuple[int, int, str]]]:
+    """Les cellules écrites de chaque ligne : colonne de départ, largeur, texte.
+
+    edgartools ignore `rowspan` : chez PG, « Stock Awards » glissait de la onzième
+    colonne à la septième.
+    """
+    rows, busy = [], {}
+    for tr in table.iter("tr"):
+        row, column = [], 0
+        for cell in tr:
+            if cell.tag not in ("td", "th"):
+                continue
+            while busy.get(column):
+                column += 1
+            width, height = (int(v) if (v := cell.get(k, "1")).isdigit() and 0 < int(v) < 1000 else 1
+                             for k in ("colspan", "rowspan"))
+            if text := _flat_cell(cell.text_content() or ""):
+                row.append((column, width, text))
+            for i in range(column, column + width):
+                busy[i] = height
+            column += width
+        busy = {i: left - 1 for i, left in busy.items() if left > 1}
+        if row:
+            rows.append(row)
+    return rows
+
+
+def _column_titles(header: list[list[tuple[int, int, str]]]) -> dict[int, str]:
+    """L'intitulé entier de chaque colonne, celui du groupe qui la coiffe compris."""
+    titles: dict[int, list[str]] = {}
+    for start in sorted({c for row in header for c, _, _ in row}):
+        own = max(i for i, row in enumerate(header) if any(c == start for c, _, _ in row))
+        width = next(w for c, w, _ in header[own] if c == start)
+        if any(start < c < start + width for row in header[own + 1:] for c, _, _ in row):
+            continue  # un groupe, pas une colonne
+        titles[start] = [text for i, row in enumerate(header) for c, w, text in row
+                         if c == start or i < own and c < start < c + w]
+    return {start: " ".join(parts) for start, parts in titles.items()}
+
+
+def _is_paid_row(row: list[tuple[int, int, str]]) -> bool:
+    cells = [_CELL_NOTES.sub("", text.replace("$", "")).strip() for _, _, text in row]
+    return (any(map(_GROUPED_AMOUNT.fullmatch, cells))
+            or sum(bool(_AMOUNT.fullmatch(c)) and not _BARE_YEAR.fullmatch(c) for c in cells) > 1)
+
+
+def _grouped_director_grid(
+    table: Any, classify: Any, parse: Any
+) -> tuple[list[list[str]] | None, int]:
+    """La grille d'un tableau dont les noms ou les honoraires ne sont pas intitulés seuls.
+
+    BRT n'écrit rien au-dessus des noms. PG, PPG et RMNI publient les honoraires en
+    plusieurs colonnes : leur total publié est lu, sinon leur somme.
+    """
+    rows = _spanned_rows(table)
+    first = next((i for i, row in enumerate(rows) if _is_paid_row(row)), 0)
+    header = [row for row in rows[:first]
+              if not (len(row) == 1 and re.search("compensation", row[0][2], re.I))]
+    words = " ".join(text for row in header for _, _, text in row)
+    if not header or not _FEE_WORD.search(words) or re.search("salary", words, re.I):
+        return None, 1
+    unit = 1000 if _IN_THOUSANDS.search(words) else 1
+    titles = _column_titles(header)
+    name = next((c for c, _, text in rows[first] if re.search(r"[A-Za-z]{2}", text)), None)
+    if name is None or not _PEOPLE_TITLE.search(titles.get(name, "name")):
+        return None, 1
+    amounts = {c: t for c, t in titles.items() if c > name}
+    totals = [c for c, t in amounts.items() if classify(t) == "total"]
+    total = next((c for c in totals if not _FEE_WORD.search(amounts[c])), totals[-1] if totals else None)
+    if total is None:
+        return None, 1
+    amounts = {c: t for c, t in amounts.items() if c < total}  # au-delà : d'autres comptes
+    stock = [c for c, t in amounts.items() if _PAID_IN_STOCK.search(t) or classify(t) == "stock_awards"
+             or _STOCK_TITLE.fullmatch(_TITLE_NOTES.sub("", t).strip())]
+    fees = [c for c, t in amounts.items() if c not in stock and _FEE_WORD.search(t)]
+    subtotal = [c for c in fees if re.search(r"\btotal", amounts[c], re.I)]
+    if not fees or len(subtotal) > 1:
+        return None, 1
+    size = max(c + w for row in rows for c, w, _ in row)
+    grid = [[""] * size for _ in range(len(rows) - first + 1)]
+    for c, title in amounts.items():
+        grid[0][c] = "All Other Compensation" if _LONE_OTHER.fullmatch(title) else title
+    grid[0][name], grid[0][total] = "Name", "Total ($)"
+    for line, row in zip(grid[1:], rows[first:]):
+        for c, _, text in row:
+            bare = _CELL_NOTES.sub("", text).strip()
+            amount = _AMOUNT.fullmatch(bare.replace("$", "").strip())
+            line[c] = (_cell_in_dollars(bare) if unit > 1 else bare) if amount or not bare else text
+    for columns, title, whole in (
+            (fees, "Fees Earned or Paid in Cash ($)", subtotal[0] if subtotal else None),
+            (stock, "Stock Awards ($)", None)):
+        if columns:
+            grid = _merged_awards(grid[0], grid[1:], columns, whole, parse, title)
+    # Après le total, des actions détenues ou un autre fonds : rien à lire.
+    after = min((c for c in titles if c > total), default=size)
+    return [row[:after] for row in grid], unit
+
+
+def _person_name(name: str) -> str:
+    for pattern in (_NOTE_AFTER_NAME, _ROLE_AFTER_NAME, _GENERAL, _NOTE_AFTER_NAME):
+        name = pattern.sub("", name).strip()
+    return name
+
+
 def _whole_director_table(entries: list, grid: list[list[str]]) -> bool:
     """Chaque ligne payée est servie, retombe sur son total, et porte un nom de personne."""
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
@@ -2741,6 +2862,9 @@ def read_director_tables(extractor: Any) -> None:
     aucun n'était servi. Ne joue que quand toutes les autres lectures ne rendent
     RIEN, et le tableau est servi entier ou pas du tout
     (`docs/phase0/administrateurs-sans-titre.md`). Posé en DERNIER.
+
+    D210-2 : sinon, chaque tableau est relu en groupes de colonnes. BRT, CXW et TKO
+    n'intitulent pas la colonne des noms, PG étale ses honoraires sur trois colonnes.
     """
     if getattr(extractor, "_reads_director_tables", False):
         return
@@ -2758,8 +2882,11 @@ def read_director_tables(extractor: Any) -> None:
         entries = extract(tree)
         if entries or tree is None:
             return entries
-        for table in tree.iter("table"):
-            grid, unit = _director_grid(extract_grid(table))
+        tables = [(table, extract_grid(table)) for table in tree.iter("table")]
+        for grouped, (table, raw) in itertools.product((False, True), tables):
+            grid, unit = _grouped_director_grid(
+                table, extractor._classify_dir_comp_column, extractor._parse_comp_dollar
+            ) if grouped else _director_grid(raw)
             if grid is None:
                 continue
             reading.grid = grid
@@ -2770,6 +2897,11 @@ def read_director_tables(extractor: Any) -> None:
                 reading.grid = None
             found = [replace(e, name=_NOTE_AFTER_NAME.sub(
                          "", _LEADERS.sub("", _flat_cell(e.name))).strip()) for e in found]
+            if grouped:
+                found = [replace(e, name=_person_name(e.name)) for e in found]
+                if (len({e.name for e in found}) < len(found)
+                        or any(_NOT_A_PERSON.search(e.name) for e in found)):
+                    continue
             if _whole_director_table(found, grid):
                 # L'unité publiée est rendue telle quelle : D200 la reconnaît et convertit.
                 return found if unit == 1 else [

@@ -1503,7 +1503,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         la liste d'un scrutin disputé (« Elliott's Nominees »). `frequency` :
         le vote de fréquence, à part. `tables_only: true` : une résolution
         dont les voix sont écrites en phrases N'EST PAS servie (RS : 9
-        résultats servis sur 12 publiés). Aucune issue, aucun seuil. Absence
+        résultats servis sur 12 publiés). `rows_not_read` et
+        `tables_not_read` : lignes et tableaux de votes vus mais refusés, la
+        liste est alors incomplète. Aucune issue, aucun seuil. Absence
         nommée par `meeting_votes_unavailable_reason` : `no_8k_filed`
         (émetteur étranger), `no_item_507_8k_filed`,
         `no_item_507_8k_in_recent_index` (on ne sait pas),

@@ -1410,7 +1410,8 @@ class EDGARService:
 
     # Version de FORME du bloc de votes caché. v1 = R43-1.
     # v2 (D212) : un bloc v1 peut porter un pourcentage comme nombre de voix (KO).
-    _MEETING_VOTES_CACHE_VERSION = "v2"
+    # v3 (D214) : un bloc v2 peut manquer des tableaux entiers (C, SHOP, SBUX).
+    _MEETING_VOTES_CACHE_VERSION = "v3"
 
     async def _meeting_votes_fields(
         self, symbol: str, submissions: Any

@@ -48,7 +48,8 @@ def _serve(row: dict, pattern: re.Pattern) -> dict:
             peo_total_comp=None,
             peo_totals=witnesses,
             ratio_section=row.get("ratio_excerpt"),
-            executive_totals=[t["total"] for t in row.get("table", []) if t.get("total")]
+            executive_totals=[governance.coerce_money(t["total"]) for t in row.get("table", [])
+                              if governance.coerce_money(t.get("total"))]
             + witnesses,
         )
     finally:

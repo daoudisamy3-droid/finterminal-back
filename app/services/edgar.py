@@ -1293,7 +1293,10 @@ class EDGARService:
     #
     # v50 (D213) : la médiane publiée est lue, ou son absence est nommée. Un payload
     # v49 de TMDX sert un ratio de 86 sans médiane ni raison.
-    _GOVERNANCE_CACHE_VERSION = "v50"
+    #
+    # v51 (D215) : « 1:12 » n'est plus lu « 1: 1 ». Un payload v50 de DASH sert un
+    # ratio de 1 et retire la médiane juste.
+    _GOVERNANCE_CACHE_VERSION = "v51"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

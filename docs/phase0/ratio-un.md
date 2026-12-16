@@ -31,3 +31,15 @@ avant et après.
 - **C3** (à nommer) : les ratios encore servis à 1 sont listés et relus.
 
 Panel neuf : les sociétés de rang **481 à 600** de `company_tickers.json`.
+
+## 4. Verdict (lecture du 2026-12-16) : règle retenue
+
+- **C0, C1** tenus : `DASH` 1 sans médiane (`ratio_mismatch`) → 12 et 36 373.
+- **C2** tenu. Sur les six gels (431 passages, un même titre peut être dans
+  plusieurs), deux passages changent : `DASH` (le « 1 » de « 1:12 ») et `C`,
+  où « pages 17 to 19 » se lisait « 17 to 1 » (rien de servi ne change). Seul
+  `DASH` change de valeur servie.
+- **Panel neuf** : aucun cas hors le contrôle `DASH`. La règle n'y est donc
+  pas éprouvée sur un second titre ; elle montre seulement qu'elle ne casse rien
+  sur les 83 passages lus.
+- **C3** : aucun ratio servi à 1 ne reste dans les gels.

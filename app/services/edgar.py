@@ -2313,6 +2313,7 @@ def _fetch_governance_sync(
     governance.read_header_lines(html_extractor)  # D199, après D195-3
     governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
+    governance.read_rows_under_year(html_extractor)  # D203-2, après D203
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis

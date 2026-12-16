@@ -2687,6 +2687,120 @@ def read_untitled_tables(extractor: Any) -> None:
     extractor._reads_untitled_tables = True
 
 
+# D203-2 : trois intitulés qu'edgartools ne connaît pas, lus seulement à la relecture.
+_NEAR_TITLES = (
+    ("year", re.compile(r"\s*(?:fiscal|calendar)?\s*years?(?![a-df-z])[^$]*", re.I)),  # DLTH « Years »
+    ("salary", re.compile(r"\s*(?:annual|base|paid)\s*salary\b", re.I)),  # CHDN « BaseSalary »
+    ("pension_change", re.compile(r"(?:change\s*in\s*)?non-?\s*qualified\s*deferred\s*comp", re.I)),
+)
+
+
+def _rows_under_year(grid: list[list[str]]) -> list[list[str]]:
+    """Chaque ligne payée glissée d'un bloc pour que son exercice tombe sous « Year ».
+
+    L'exercice est la seule case qui se reconnaisse à coup sûr : chez CWT la
+    première ligne de chacun est deux cases trop à droite, les suivantes deux trop
+    à gauche. Ce qui précède l'exercice (le nom) ne bouge pas.
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), None)
+    titles = [i for row in grid[:first or 0] for i, c in enumerate(row)
+              if re.search(r"\byear", c, re.I) and len(c) < 40]
+    if not titles:
+        return grid
+    start, placed = titles[-1], []
+    for row in grid[first:]:
+        years = [i for i, c in enumerate(row) if _is_bare_year(c)]
+        if len(years) == 1 and years[0] != start and _amount_cells(row):
+            left, right = row[:years[0]][:start], row[years[0]:]
+            if not any(c.strip() for c in row[start:years[0]]):
+                row = [*left, *[""] * (start - len(left)), *right]
+        placed.append(row)
+    return [*grid[:first], *placed]
+
+
+def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
+    """Le tableau peut être servi alors que rien ne l'était.
+
+    Chaque nom est une personne, et chaque ligne payée est lue et tombe sur son
+    total. Une ligne sur quatre au plus peut le DÉPASSER quand huit autres prouvent
+    les colonnes, comme en D211 (BW : 60 $ d'écart chez l'émetteur) ; une somme
+    inférieure dit une colonne laissée de côté (GERN), et tout est refusé.
+    """
+    if any(len(e.name.split()) < 2 or _TITLE_LINE.match(e.name) or _FUNCTION_WORD.search(e.name)
+           for e in entries):
+        return False
+    paid = [e for e in entries if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)]
+    tying = [e for e in paid if _on_total(e, _COMPENSATION_COLUMNS)]
+    off = [e for e in paid if e not in tying]
+    if off and (len(tying) < MIN_TYING_GAINS or len(off) * 3 > len(tying)):
+        return False
+    if any(e.total is None or sum(
+            getattr(e, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total") < e.total for e in off):
+        return False
+    totals = {f"{e.total:,}" for e in off}
+    return any(
+        _stacked_rows_hold([vars(e) for e in entries if e not in off],
+                           [row for row in stacked if not _amount_cells(row) & totals],
+                           _COMPENSATION_COLUMNS)
+        for grid in grids if (stacked := _stacked_grid(grid, False)))
+
+
+def read_rows_under_year(extractor: Any) -> None:
+    """D203-2 : une ligne glissée de plusieurs cases n'est plus perdue.
+
+    Posé en DERNIER des lectures de dirigeants. Relu quand rien n'est servi, ou
+    quand une ligne ne tombe pas sur son total, avec les intitulés de
+    `_NEAR_TITLES` ; gardé si le tableau tient tout entier, ou s'il ne fait que
+    gagner (`docs/phase0/lignes-glissees.md`).
+    """
+    if getattr(extractor, "_reads_rows_under_year", False):
+        return
+    extract_grid = extractor._extract_table_grid
+    classify, get_dollar = extractor._classify_sct_column, extractor._get_dollar_from_row
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        grid = extract_grid(table)
+        if getattr(reading, "aligned", False):
+            grid = _rows_under_year(grid)
+            reading.grids.append(grid)
+        return grid
+
+    def get_dollar_from_row(row: list[str], col_map: dict[str, int], col_name: str) -> int | None:
+        # NWL : le montant est une case à GAUCHE de son intitulé, celui d'à côté sous le sien.
+        if getattr(reading, "aligned", False) and (
+                read := _offset_reading(row, col_map, extractor._parse_comp_dollar)):
+            return read.get(col_name)
+        return get_dollar(row, col_map, col_name)
+
+    def classify_sct_column(header: str) -> Any:
+        column = classify(header)
+        if column is None and getattr(reading, "aligned", False):
+            return next((c for c, title in _NEAR_TITLES if title.match(header)), None)
+        return column
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if tree is None or entries and all(_on_total(e, _COMPENSATION_COLUMNS) for e in entries):
+            return entries
+        reading.aligned, reading.grids = True, []
+        try:
+            found = extract(tree) or []
+        finally:
+            reading.aligned = False
+        if entries:
+            return found if _only_gains(entries, found, _COMPENSATION_COLUMNS) else entries
+        return found if found and _proven_table(found, reading.grids) else entries
+
+    extractor._extract_table_grid = extract_table_grid
+    extractor._get_dollar_from_row = get_dollar_from_row
+    extractor._classify_sct_column = classify_sct_column
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_rows_under_year = True
+
+
 # D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.
 _FEES_TITLE = re.compile(r"fees?\s*(?:earned|paid)", re.I)
 _LONE_FEE = re.compile(r"\bfee\b", re.I)  # KRMN « Fee Earned in Cash »

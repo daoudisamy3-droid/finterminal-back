@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 09:05 UTC — pilote local (Opus) : D208-2, une colonne qui ne dit pas actions ou options (`#1175`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre.
+- **Relu en production** : D210 est juste pour `WU` (Cameron-Doe à 315 000) et `KO` (11 administrateurs, Herb Allen à 311 229).
+- **Fait** : `#1175`, non fusionnée (le pilote s'en charge) ; cache `v48`. Champ neuf `equity_awards` et intitulé publié, lus à côté. 25 tableaux gelés sur 5 154 gagnent 143 lignes sur leur total, 1 sur un panel neuf de 156 (`NIXX`). Aucun montant servi ne change.
+- **Critère non tenu** : `EPD`, pris comme témoin, reste vide parce que son salaire n'est pas lu non plus. Règle non assouplie.
+- **Tests** : gouvernance, inventaire, état et MCP seulement, 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **Ouvert** : D208-3 (`ROL`, `EPD`, administrateurs d'`AHRT`) ; F136, l'écran ; D212, vue sur `KO` : 4,24 voix « contre » Herb Allen, sans doute un pourcentage.
+- **À faire** : après déploiement, relire `ORI` (Adachi, 75 000) et `BRKR` (Anderson, 165 032). Puis F136 (front, alternance), D212, D210-2, D203-2, D208-3, R87.
+
 ## 2026-12-16 08:45 UTC — pilote local (Opus) : D210, la paie des administrateurs manquait chez Coca-Cola et d'autres (`#1173`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre. `#1171` et `#1172` (file seulement) sont arrivées pendant le réveil, d'une autre session.

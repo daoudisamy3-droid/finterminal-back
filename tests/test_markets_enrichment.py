@@ -665,6 +665,77 @@ def test_two_witnesses_rule_is_for_indices_only():
     assert out["previous_close"] == 9161.9
 
 
+# D209 — la séance absente des lignes (`docs/phase0/seance-manquante.md`).
+
+_KOSPI_SESSIONS = ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
+                   "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]
+_KOSPI_CLOSES = [
+    ("2026-12-08", 5328.41015625), ("2026-12-09", 5260.8798828125),
+    ("2026-12-10", 5351.08984375), ("2026-12-11", 5064.31982421875),
+    ("2026-12-14", 5131.240234375),
+]
+
+
+def _kospi(closes=_KOSPI_CLOSES, **overrides):
+    """Séoul le 2026-12-16 à 01:58 UTC, tel que servi : la ligne du 15 manque."""
+    quote = {
+        "price": 4958.87, "previous_close": 5010.04, "change_percent": -1.02135,
+        "time": 1797386300, "session_start": 1797379200, "timezone": "Asia/Seoul",
+        "instrument_type": "INDEX", "sessions": _KOSPI_SESSIONS, **overrides,
+    }
+    return build_enriched_quote("^KS11", closes, "KRW", quote)
+
+
+def test_missing_previous_session_is_filled_with_the_official_previous_close():
+    out = _kospi()
+    assert out["price_date"] == "2026-12-16"
+    assert out["filled_session"] == {"date": "2026-12-15", "value": 5010.04}
+    assert out["sparkline_30d"][-3:] == [5131.240234375, 5010.04, 4958.87]
+    # Cinq séances avant le 16 : le 09, et non le 08.
+    assert out["perf_5d_pct"] == pytest.approx((4958.87 / 5260.8798828125 - 1) * 100)
+    assert out["performance_unavailable_reason"] is None
+
+
+def test_complete_rows_are_not_filled():
+    out = _kospi(closes=[*_KOSPI_CLOSES, ("2026-12-15", 5010.0400390625)])
+    assert out["filled_session"] is None
+    assert out["sparkline_30d"][-2:] == [5010.0400390625, 4958.87]
+
+
+def test_two_missing_sessions_give_null_performances_with_a_reason():
+    out = _kospi(closes=_KOSPI_CLOSES[:-1])
+    assert out["filled_session"] is None
+    assert (out["perf_5d_pct"], out["perf_1mo_pct"]) == (None, None)
+    assert out["performance_unavailable_reason"] == "previous_session_missing"
+    assert out["percent_change"] == pytest.approx(-1.0213, abs=1e-3)
+
+
+@pytest.mark.parametrize("overrides", [
+    {"change_percent": None},
+    {"change_percent": 0.4},  # les métadonnées parlent encore d'une autre séance
+    {"price": 5010.04, "change_percent": 0.0},  # veille confondue avec le cours
+])
+def test_unconfirmed_previous_close_never_fills_a_session(overrides):
+    out = _kospi(**overrides)
+    assert out["filled_session"] is None
+    assert out["perf_5d_pct"] is None
+    assert out["performance_unavailable_reason"] == "previous_session_missing"
+
+
+def test_day_closed_by_the_exchange_but_open_in_the_calendar_changes_nothing():
+    """^KS11, 2026-07-17 : fermé par KRX, la veille officielle est la dernière ligne."""
+    out = _kospi(previous_close=5131.24, change_percent=-3.35923)
+    assert out["filled_session"] is None
+    assert out["performance_unavailable_reason"] is None
+    assert out["perf_5d_pct"] is not None
+
+
+def test_quote_without_sessions_is_unchanged():
+    out = _kospi(sessions=None)
+    assert out["filled_session"] is None
+    assert out["performance_unavailable_reason"] is None
+
+
 def test_future_before_its_session_keeps_the_yahoo_percent():
     """D120 n'est pas touchée : le contrat à terme garde le pourcentage publié."""
     out = _natgas(session_start=1796600000)

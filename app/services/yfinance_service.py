@@ -28,6 +28,7 @@ from app.exceptions import (
 )
 from app.services import (
     closing_quote,
+    exchange_sessions,
     markets_enrichment,
     truncated_history,
     yf_fundamentals,
@@ -386,6 +387,15 @@ class YFinanceService:
         "HANG_SENG": "^HSI",
         "KOSPI": "^KS11",
         "ASX200": "^AXJO",
+    }
+
+    # D209 : calendrier (`exchange_calendars`) des séances de chaque indice.
+    # ^VIX cote quelques jours fériés de New York : ces lignes en plus ne
+    # gênent pas, seule une séance absente est cherchée.
+    INDEX_CALENDARS: dict[str, str] = {
+        "^GSPC": "XNYS", "^IXIC": "XNYS", "^DJI": "XNYS", "^RUT": "XNYS", "^VIX": "XNYS",
+        "^FCHI": "XPAR", "^GDAXI": "XETR", "^FTSE": "XLON", "^STOXX50E": "XETR",
+        "^N225": "XTKS", "^HSI": "XHKG", "^KS11": "XKRX", "^AXJO": "XASX",
     }
 
     # Forex via yfinance (format SYMBOL=X).
@@ -1731,6 +1741,10 @@ class YFinanceService:
             "timezone": meta.get("exchangeTimezoneName"),
             "instrument_type": meta.get("instrumentType"),
         }
+        if yahoo_ticker in self.INDEX_CALENDARS:
+            quote["sessions"] = exchange_sessions.recent_sessions(
+                self.INDEX_CALENDARS[yahoo_ticker], datetime.now(timezone.utc).date()
+            )
         # D105 : la « clôture » quotidienne du change est une ouverture ; ses
         # lignes viennent des barres d'une heure d'un an (une requête de plus
         # par paire, ~0,15 s et ~6 200 barres mesurées le 2026-12-05).

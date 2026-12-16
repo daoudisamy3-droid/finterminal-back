@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 01:05 UTC",
-      "reveil_precedent": "D145 : la variation du soir des indices de Sydney et Hong Kong",
-      "reveil_prochain": "F135, puis D209, D205, D197-2, D203, D208, R87",
+      "mis_a_jour": "2026-12-16 02:30 UTC",
+      "reveil_precedent": "D209 : les performances des indices d'Asie à leur ouverture",
+      "reveil_prochain": "D205, D197-2, D203, D208, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 519 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 547 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -627,7 +627,7 @@
     { "ref": "D143-2", "type": "dette", "titre": "Division d'actions : la même vérification dans les mouvements du jour", "etat": "LIVRÉ", "pr": "#1007", "note": "Vérifié le 11/12 sur les cinq regroupements d'actions américains du jour : la variation affichée est juste sur les cinq. Rien à corriger, fermé sans code." },
     { "ref": "D144", "type": "dette", "titre": "Valorisation : des ratios faux le jour où une société divise ou regroupe ses actions", "etat": "LIVRÉ", "pr": "#989", "note": "Le jour où une société divise ou regroupe ses actions, la source change l'échelle de ses cours avant d'enregistrer la division : la valeur en bourse sortait fausse du rapport (Ready Capital à 725 M$ au lieu de 80). FinTerminal refuse maintenant ce prix et dit pourquoi, au lieu de servir un chiffre faux pendant 24 h. Ce vendredi avant l'ouverture : Blink (regroupement 1 pour 30) et quatre autres refusés, RIO, EOG, CRWD et NVO servis normalement. La phrase à l'écran suit (F108)." },
     { "ref": "D145", "type": "dette", "titre": "Indices : le soir, Sydney et Hong Kong comparent leur séance à celle d'avant-hier", "etat": "LIVRÉ", "pr": "#1163", "note": "Mardi soir, Hong Kong s'affichait à −0,45 % pour une séance à −0,92 %. La clôture de comparaison est maintenant recoupée avant d'être utilisée." },
-    { "ref": "D209", "type": "dette", "titre": "Indices : à l'ouverture, la performance sur cinq jours saute une séance", "etat": "PRÊT", "pr": null, "note": "Vu sur Sydney le 16/12 : −4,40 % affiché sur cinq jours au lieu de −3,86 %." },
+    { "ref": "D209", "type": "dette", "titre": "Indices : à l'ouverture, la performance sur cinq jours saute une séance", "etat": "LIVRÉ", "pr": "#1165", "note": "Le 16/12, Séoul s'affichait à −6,3 % sur un mois pour une baisse de −2,8 %. La journée manquante est remise ; si elle ne peut pas l'être, la case reste vide." },
     { "ref": "F135", "type": "lot", "titre": "Front : Marchés, dire pourquoi la variation d'un indice manque", "etat": "LIVRÉ", "pr": "front#287", "note": "Un libellé à ajouter pour un cas rare, jamais vu sur les indices affichés." },
     { "ref": "D146", "type": "dette", "titre": "Marchés : le soir, la carte des secteurs montre encore la séance d'avant", "etat": "LIVRÉ", "pr": "#1136", "note": "Le soir, la colonne « Séance » montre maintenant la séance du jour, une heure après la clôture de New York, quand la source la donne. Lundi soir lu : 132 lectures, aucune fausse." },
     { "ref": "D147", "type": "dette", "titre": "Graphique : le matin, la séance de la veille d'un titre européen n'a aucun cours", "etat": "LIVRÉ", "pr": "#1002", "note": "Le matin avant l'ouverture, la séance de la veille d'un titre européen sortait vide (AIXTRON le 11/12 : indicateurs arrêtés au 09/12 alors que la séance du 10 avait fini à 28,45 €). Elle est maintenant complétée par le cours de clôture, vérifié juste 26 fois sur 26 ; quand ce cours ne prouve pas la séance (Stockholm), elle reste vide avec sa raison." },
@@ -801,6 +801,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 02:30 UTC", "etape": "Indices : une journée sautée à l'ouverture en Asie (D209)", "resultat": "Corrigé : Séoul s'affichait à −6,3 % sur un mois au lieu de −2,8 %. 99 journées remises sur les indices affichés, toutes justes.", "suite": "D205, D197-2, D203, D208, puis R87." },
     { "date": "2026-12-16 01:05 UTC", "etape": "Indices : la variation du soir en Asie (D145)", "resultat": "Corrigé : mardi soir, Hong Kong s'affichait à −0,45 % au lieu de −0,92 %. 1 056 relevés ce soir-là, aucun faussé par la correction.", "suite": "F135, puis D209, D205, D197-2, D203, D208, R87." },
     { "date": "2026-12-15 12:55 UTC", "etape": "Gouvernance : un directeur général compté deux fois (D206)", "resultat": "Corrigé sur quinze sociétés : chez Nike, la paie 2026 (36 340 876 $) s'affiche au lieu d'un blanc.", "suite": "D145 mardi soir, D207, D199, D205, D197-2, D203, puis R87." },
     { "date": "2026-12-15 12:20 UTC", "etape": "Gouvernance : un autre total lu à la place de la paie (D204)", "resultat": "Corrigé sur sept sociétés : chez Dominion Energy, 9 089 038 $ devient 16 037 850 $.", "suite": "D145 mardi soir, D206, D199, D205, D197-2, D203, puis R87." },

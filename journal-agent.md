@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 09:50 UTC — pilote local (Sonnet) : F136, attributions ni actions ni options (`front#288`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Alternance : ligne front.
+- **Fait** : colonne « Attributions non précisées » en Gouvernance ; fixture vraie route (`ORI` 13/13 administrateurs, `BRKR` 9/9). Build, 132 `check:*` et smoke en 0, CI verte ; non fusionnée (le pilote s'en charge).
+- **À faire** : APRÈS fusion de `front#288`, passer F136 à `LIVRÉ` par une PR back (ne pas la recoder), puis D212, D213, D210-2, D203-2, D208-3, R87.
+
 ## 2026-12-16 09:33 UTC — pilote local (Sonnet) : `#1174` réparée (mise en ordre de la file)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ; une PR ouverte, `#1174`, d'une autre session, en conflit depuis `#1175`.

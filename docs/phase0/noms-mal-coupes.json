@@ -1,0 +1,1192 @@
+{
+ "vu": {
+  "tables": 4575,
+  "rows": 38349,
+  "C1_money_or_rows": [
+   "ORCL",
+   "OKTA"
+  ],
+  "C1_directors": [],
+  "C2_not_printed": [],
+  "C3_duplicates": [],
+  "changed_tables": 86,
+  "changed_names": 146,
+  "changed": [
+   {
+    "symbol": "ORCL",
+    "names": {}
+   },
+   {
+    "symbol": "TMQ",
+    "names": {
+     "Elaine Sanders, Vice": [
+      "Elaine Sanders",
+      "President and Chief Financial Officer",
+      "Vice President and Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "AIV",
+    "names": {
+     "Wes Powell —": [
+      "Wes Powell",
+      "President and Chief Executive Officer",
+      "President and Chief Executive Officer"
+     ],
+     "H. Lynn C. Stanfield —": [
+      "H. Lynn C. Stanfield",
+      "Executive Vice President and Chief Financial Officer",
+      "Executive Vice President and Chief Financial Officer"
+     ],
+     "Jennifer Johnson —": [
+      "Jennifer Johnson",
+      "Executive Vice President, Chief Administrative Officer and General Counsel",
+      "Executive Vice President, Chief Administrative Officer and General Counsel"
+     ]
+    }
+   },
+   {
+    "symbol": "MRBK",
+    "names": {
+     "Christopher J. Annas -": [
+      "Christopher J. Annas",
+      "Chairman, President and CEO",
+      "Chairman, President and CEO"
+     ],
+     "Denise Lindsay –": [
+      "Denise Lindsay",
+      "Chief Financial Officer and EVP",
+      "Chief Financial Officer and EVP"
+     ],
+     "Clarence A. Martindell -": [
+      "Clarence A. Martindell",
+      "EVP, Commercial Real Estate Lending",
+      "EVP, Commercial Real Estate Lending"
+     ]
+    }
+   },
+   {
+    "symbol": "SBFG",
+    "names": {
+     "of the Company and State Bank": [
+      "Mark A. Klein",
+      "",
+      "Chairman, President & CEO of the Company and State Bank"
+     ]
+    }
+   },
+   {
+    "symbol": "SFDL",
+    "names": {}
+   },
+   {
+    "symbol": "ONEW",
+    "names": {
+     "P. Austin Singleton (Founder": [
+      "P. Austin Singleton",
+      "Executive Chairman and Director)",
+      "(Founder, Executive Chairman and Director)"
+     ]
+    }
+   },
+   {
+    "symbol": "FREVS",
+    "names": {
+     "Allan Tubin, Treasurer and": [
+      "Allan Tubin",
+      "Chief Financial Officer",
+      "Treasurer and Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "SHIM",
+    "names": {
+     "Ural Yal -": [
+      "Ural Yal",
+      "Chief Executive Officer(1)",
+      "Chief Executive Officer(1)"
+     ],
+     "Todd Yoder -": [
+      "Todd Yoder",
+      "Chief Financial Officer(2)",
+      "Chief Financial Officer(2)"
+     ],
+     "Mitchell B. Goldsteen -": [
+      "Mitchell B. Goldsteen",
+      "Executive Chairman",
+      "Executive Chairman"
+     ]
+    }
+   },
+   {
+    "symbol": "HURC",
+    "names": {
+     "HaiQuynh Jamison Corporate Controller and": [
+      "HaiQuynh Jamison",
+      "Principal Accounting Officer",
+      "Corporate Controller and Principal Accounting Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "FF",
+    "names": {
+     "Roeland Polet (a)": [
+      "Roeland Polet",
+      "Chief Executive Officer",
+      "Chief Executive Officer"
+     ],
+     "Rose M. Sparks (a)": [
+      "Rose M. Sparks",
+      "Chief Financial Officer, principal financial officer, and treasurer, FutureFuel Corp. and FutureFuel Chemical Company",
+      "Chief Financial Officer, principal financial officer, and treasurer, FutureFuel Corp. and FutureFuel Chemical Company"
+     ],
+     "Charles Lyon (a)": [
+      "Charles Lyon",
+      "Chief Commercial Officer FutureFuel Corp.",
+      "Chief Commercial Officer FutureFuel Corp."
+     ],
+     "Kyle Gaither (a)": [
+      "Kyle Gaither",
+      "Chief Operations Officer FutureFuel Corp. and FutureFuel Chemical Company",
+      "Chief Operations Officer FutureFuel Corp. and FutureFuel Chemical Company"
+     ]
+    }
+   },
+   {
+    "symbol": "MNSB",
+    "names": {
+     "Abdul Hersiburane Bank": [
+      "Abdul Hersiburane",
+      "President",
+      "Bank President"
+     ]
+    }
+   },
+   {
+    "symbol": "UWHR",
+    "names": {}
+   },
+   {
+    "symbol": "TLS",
+    "names": {
+     "Malcolm G. Cooke(3)V.P.": [
+      "Malcolm G. Cooke",
+      "Chief Information Technology Officer",
+      "V.P., Chief Information Technology Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "AEBI",
+    "names": {
+     "Barend Fruithof(7) Group": [
+      "Barend Fruithof",
+      "Chief Executive Officer",
+      "Group Chief Executive Officer"
+     ],
+     "Marco PortmannGroup": [
+      "Marco Portmann",
+      "Chief Financial Officer",
+      "Group Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "GRML",
+    "names": {
+     "Joseph Sinkule –": [
+      "Joseph Sinkule",
+      "Chief Executive Officer",
+      "Chief Executive Officer"
+     ],
+     "Jeffrey LeBlanc –": [
+      "Jeffrey LeBlanc",
+      "Chief Financial Officer",
+      "Chief Financial Officer"
+     ],
+     "Peter Moriarty –": [
+      "Peter Moriarty",
+      "Former Chief Business Officer",
+      "Former Chief Business Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "TZOO",
+    "names": {
+     "Holger Bartel(1)Global": [
+      "Holger Bartel",
+      "Chief Executive Officer Head of Strategy",
+      "Global Chief Executive Officer Head of Strategy"
+     ]
+    }
+   },
+   {
+    "symbol": "ALDX",
+    "names": {
+     "Stephen G. Machatha, Ph.D. (5).": [
+      "Stephen G. Machatha, Ph.D.",
+      "Chief Development Officer",
+      "Chief Development Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "HRTX",
+    "names": {
+     "Craig Collard (4)": [
+      "Craig Collard",
+      "Chief Executive Officer",
+      "Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "NRT",
+    "names": {
+     "John R. Van Kirk -": [
+      "John R. Van Kirk",
+      "Managing Director",
+      "Managing Director"
+     ]
+    }
+   },
+   {
+    "symbol": "CIZN",
+    "names": {
+     "Phillip R. Branch Treasurer and": [
+      "Phillip R. Branch",
+      "Chief Financial Officer",
+      "Treasurer and Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "RDI",
+    "names": {
+     "Ellen M. Cotter ‎Chief": [
+      "Ellen M. Cotter",
+      "Executive Officer & President",
+      "Chief Executive Officer & President"
+     ],
+     "Margaret Cotter‎EVP, Real Estate Management & Development": [
+      "Margaret Cotter",
+      "",
+      "EVP, Real Estate Management & Development"
+     ],
+     "S. Craig Tompkins‎EVP": [
+      "S. Craig Tompkins",
+      "General Counsel",
+      "EVP, General Counsel"
+     ]
+    }
+   },
+   {
+    "symbol": "ASRV",
+    "names": {
+     "Jeffrey A. Stopko, age": [
+      "Jeffrey A. Stopko",
+      "President and CEO of ASRV and AmeriServ Financial Bank",
+      "President and CEO of ASRV and AmeriServ Financial Bank"
+     ],
+     "Michael D. Lynch, age": [
+      "Michael D. Lynch",
+      "Former Executive Vice President, CFO, Chief Investment Officer, & Chief Risk Officer of ASRV and AmeriServ Financial Bank(2)",
+      "Former Executive Vice President, CFO, Chief Investment Officer, & Chief Risk Officer of ASRV and AmeriServ Financial Bank(2)"
+     ],
+     "David A. Finui, age": [
+      "David A. Finui",
+      "President of Wealth Management of AmeriServ Financial Bank",
+      "President of Wealth Management of AmeriServ Financial Bank"
+     ]
+    }
+   },
+   {
+    "symbol": "EU",
+    "names": {
+     "WILLIAM M. SHERIFFDirector and": [
+      "WILLIAM M. SHERIFF",
+      "Executive Chairman",
+      "Director and Executive Chairman"
+     ]
+    }
+   },
+   {
+    "symbol": "SRTA",
+    "names": {
+     "Robert S. Wiesenthal Non-Executive": [
+      "Robert S. Wiesenthal",
+      "Chairman of the Board and Former Chief Executive Officer",
+      "Non-Executive Chairman of the Board and Former Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "SATL",
+    "names": {
+     "Emiliano Kargieman -": [
+      "Emiliano Kargieman",
+      "Chief Executive Officer",
+      "Chief Executive Officer"
+     ],
+     "Rick Dunn -": [
+      "Rick Dunn",
+      "Chief Financial Officer",
+      "Chief Financial Officer"
+     ],
+     "Matt Tirman –": [
+      "Matt Tirman",
+      "Former President (9)",
+      "Former President (9)"
+     ]
+    }
+   },
+   {
+    "symbol": "CIVB",
+    "names": {
+     "Richard J. Dutton Sr.": [
+      "Richard J. Dutton",
+      "Vice President",
+      "Sr. Vice President"
+     ],
+     "Lance A. Morrison Sr.": [
+      "Lance A. Morrison",
+      "Vice President, Corporate Secretary and General Counsel",
+      "Sr. Vice President, Corporate Secretary and General Counsel"
+     ],
+     "Ian Whinnem (6) Sr.": [
+      "Ian Whinnem",
+      "Vice President, Treasurer and CFO",
+      "Sr. Vice President, Treasurer and CFO"
+     ]
+    }
+   },
+   {
+    "symbol": "TBLA",
+    "names": {
+     "Adam Singolda;": [
+      "Adam Singolda",
+      "Founder and CEO",
+      "Founder and CEO"
+     ],
+     "Stephen Walker;": [
+      "Stephen Walker",
+      "CFO",
+      "CFO"
+     ],
+     "Eldad Maniv;": [
+      "Eldad Maniv",
+      "President and COO",
+      "President and COO"
+     ],
+     "Lior Golan;CTO": [
+      "Lior Golan",
+      "",
+      "CTO"
+     ],
+     "Kristy Sundjaja;CPO": [
+      "Kristy Sundjaja",
+      "",
+      "CPO"
+     ]
+    }
+   },
+   {
+    "symbol": "AQST",
+    "names": {
+     "Lori J. BraenderCorporate Secretary": [
+      "Lori J. Braender",
+      "Former Chief Legal Officer and Chief Compliance Officer*",
+      "Corporate Secretary, Former Chief Legal Officer and Chief Compliance Officer*"
+     ]
+    }
+   },
+   {
+    "symbol": "GLRE",
+    "names": {
+     "Thomas Curnock, Group": [
+      "Thomas Curnock",
+      "Chief Underwriting Officer & Chief Risk Officer",
+      "Group Chief Underwriting Officer & Chief Risk Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "OTTR",
+    "names": {
+     "Timothy J. RogelstadSr.": [
+      "Timothy J. Rogelstad",
+      "Vice President, Electric Platform; President, Otter Tail Power Company",
+      "Sr. Vice President, Electric Platform; President, Otter Tail Power Company"
+     ],
+     "John S. AbbottSr.": [
+      "John S. Abbott",
+      "Vice President, Manufacturing Platform; President, Varistar Corporation",
+      "Sr. Vice President, Manufacturing Platform; President, Varistar Corporation"
+     ],
+     "Jennifer O. SmestadSr.": [
+      "Jennifer O. Smestad",
+      "Vice President, General Counsel and Corporate Secretary",
+      "Sr. Vice President, General Counsel and Corporate Secretary"
+     ]
+    }
+   },
+   {
+    "symbol": "CALM",
+    "names": {
+     "Max P. Bowman, VP/": [
+      "Max P. Bowman",
+      "CFO/ Treasurer/ Secretary",
+      "VP/ CFO/ Treasurer/ Secretary"
+     ],
+     "Jr., VP/General": [
+      "Robert L. Holladay",
+      "Counsel",
+      "VP/General Counsel"
+     ]
+    }
+   },
+   {
+    "symbol": "WDFC",
+    "names": {
+     "Phenix Q. Kiamilev†": [
+      "Phenix Q. Kiamilev",
+      "VP, General Counsel",
+      "VP, General Counsel"
+     ]
+    }
+   },
+   {
+    "symbol": "SPNT",
+    "names": {
+     "Thomas Leonardo Global": [
+      "Thomas Leonardo",
+      "Head of Accident and Health",
+      "Global Head of Accident and Health"
+     ]
+    }
+   },
+   {
+    "symbol": "BOH",
+    "names": {}
+   },
+   {
+    "symbol": "FRT",
+    "names": {
+     "Donald C. Wood (PEO)": [
+      "Donald C. Wood",
+      "Chief Executive Officer and President",
+      "(PEO) Chief Executive Officer and President"
+     ],
+     "Daniel Guglielmone (PFO)": [
+      "Daniel Guglielmone",
+      "Executive Vice President- Chief Financial Officer & Treasurer",
+      "(PFO) Executive Vice President- Chief Financial Officer & Treasurer"
+     ]
+    }
+   },
+   {
+    "symbol": "DRS",
+    "names": {
+     "William J. Lynn IIIFormer": [
+      "William J. Lynn III",
+      "Chairman and CEO",
+      "Former Chairman and CEO"
+     ]
+    }
+   },
+   {
+    "symbol": "SSB",
+    "names": {
+     "John C. Corbett": [
+      "William E. Matthews V",
+      "Chief Executive Officer William E. Matthews VChief Financial Officer",
+      "Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "HL",
+    "names": {
+     "Carlos Aguiar Sr.": [
+      "Carlos Aguiar",
+      "Vice President – Chief Operating Officer",
+      "Sr. Vice President – Chief Operating Officer"
+     ],
+     "Russell D. Lawlar Sr.": [
+      "Russell D. Lawlar",
+      "Vice President – Chief Financial Officer",
+      "Sr. Vice President – Chief Financial Officer"
+     ],
+     "David C. Sienko Sr.": [
+      "David C. Sienko",
+      "Vice President – General Counsel and Secretary",
+      "Sr. Vice President – General Counsel and Secretary"
+     ]
+    }
+   },
+   {
+    "symbol": "CBC",
+    "names": {
+     "Robert M. Robuck (6, 7)": [
+      "Robert M. Robuck",
+      "Vice Chairman",
+      "Vice Chairman"
+     ]
+    }
+   },
+   {
+    "symbol": "TTC",
+    "names": {
+     "Peter D. Moeller, Group": [
+      "Peter D. Moeller",
+      "Vice President,Underground and Specialty Construction + International7",
+      "Group Vice President,Underground and Specialty Construction + International7"
+     ],
+     "Gregory S. Janey, Group": [
+      "Gregory S. Janey",
+      "Vice President, Landscapes and Contractor7",
+      "Group Vice President, Landscapes and Contractor7"
+     ]
+    }
+   },
+   {
+    "symbol": "DRVN",
+    "names": {
+     "Jonathan FitzpatrickNon-Executive": [
+      "Jonathan Fitzpatrick",
+      "Chair of the Board and Former President and Chief Executive Officer",
+      "Non-Executive Chair of the Board and Former President and Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "INRE",
+    "names": {
+     "Jerry Kyriazis, Treasurer and": [
+      "Jerry Kyriazis",
+      "Chief Financial Officer(2)",
+      "Treasurer and Chief Financial Officer(2)"
+     ]
+    }
+   },
+   {
+    "symbol": "CAL",
+    "names": {
+     "Brian P. Costello Division": [
+      "Brian P. Costello",
+      "President— Famous Footwear",
+      "Division President— Famous Footwear"
+     ]
+    }
+   },
+   {
+    "symbol": "HY",
+    "names": {
+     "Rajiv K. Prasad;": [
+      "Rajiv K. Prasad",
+      "President and CEO - Hyster-Yale",
+      "President and CEO - Hyster-Yale"
+     ],
+     "Alfred M. Rankin, Jr.;": [
+      "Alfred M. Rankin, Jr.",
+      "Executive Chairman - Hyster-Yale",
+      "Executive Chairman - Hyster-Yale"
+     ],
+     "Scott A. Minder:": [
+      "Scott A. Minder",
+      "Former Senior Vice President, Chief Financial Officer and Treasurer - Hyster-Yale",
+      "Former Senior Vice President, Chief Financial Officer and Treasurer - Hyster-Yale"
+     ],
+     "Anthony J. Salgado;": [
+      "Anthony J. Salgado",
+      "President and Chief Executive Officer, HYMH - Hyster-Yale (7)",
+      "President and Chief Executive Officer, HYMH - Hyster-Yale (7)"
+     ],
+     "Charles F. Pascarelli;": [
+      "Charles F. Pascarelli",
+      "Senior Vice President, President, Americas - HYMH",
+      "Senior Vice President, President, Americas - HYMH"
+     ]
+    }
+   },
+   {
+    "symbol": "SMRT",
+    "names": {
+     "Michael Shane Paladin(1) former": [
+      "Michael Shane Paladin",
+      "Chief Executive Officer",
+      "former Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "GSAT",
+    "names": {
+     "L. Barbee Ponder IVGeneral Counsel and": [
+      "L. Barbee Ponder IV",
+      "Vice President of Regulatory Affairs",
+      "General Counsel and Vice President of Regulatory Affairs"
+     ]
+    }
+   },
+   {
+    "symbol": "OGE",
+    "names": {}
+   },
+   {
+    "symbol": "COP",
+    "names": {
+     "W.L. Bullock, Jr. (retired)": [
+      "W.L. Bullock, Jr.",
+      "Executive Vice President and Chief Financial Officer",
+      "(retired)(7) Executive Vice President and Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "REG",
+    "names": {
+     "Alan T. Roth East Region": [
+      "Alan T. Roth",
+      "President and Chief Operating Officer",
+      "East Region President and Chief Operating Officer"
+     ],
+     "Nicholas A. Wibbenmeyer West Region": [
+      "Nicholas A. Wibbenmeyer",
+      "President and Chief Investment Officer",
+      "West Region President and Chief Investment Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "HIPO",
+    "names": {
+     "Michael Stienstra, GM &": [
+      "Michael Stienstra",
+      "Chief Insurance Officer, HHIP",
+      "GM & Chief Insurance Officer, HHIP"
+     ]
+    }
+   },
+   {
+    "symbol": "RGR",
+    "names": {
+     "Kevin B. Reid, Sr.": [
+      "Kevin B. Reid",
+      "Vice President, General Counsel",
+      "Sr. Vice President, General Counsel"
+     ]
+    }
+   },
+   {
+    "symbol": "CLMB",
+    "names": {
+     "Dale Foster Director and": [
+      "Dale Foster",
+      "Chief Executive Officer",
+      "Director and Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "HTLD",
+    "names": {
+     "Mr. David P. Millis, Director and Millis Transfer": [
+      "Mr. David P. Millis",
+      "President",
+      "Director and Millis Transfer President"
+     ]
+    }
+   },
+   {
+    "symbol": "GSBC",
+    "names": {}
+   },
+   {
+    "symbol": "CTO",
+    "names": {
+     "Steven R. Greathouse Sr.": [
+      "Steven R. Greathouse",
+      "Vice President & Chief Investment Officer",
+      "Sr. Vice President & Chief Investment Officer"
+     ],
+     "Philip R. Mays(1) Sr.": [
+      "Philip R. Mays",
+      "Vice President, Chief Financial Officer & Treasurer",
+      "Sr. Vice President, Chief Financial Officer & Treasurer"
+     ],
+     "Daniel E. Smith Sr.": [
+      "Daniel E. Smith",
+      "Vice President, General Counsel & Corporate Secretary",
+      "Sr. Vice President, General Counsel & Corporate Secretary"
+     ],
+     "Lisa M. Vorakoun Sr.": [
+      "Lisa M. Vorakoun",
+      "Vice President & Chief Accounting Officer",
+      "Sr. Vice President & Chief Accounting Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "PLXS",
+    "names": {
+     "Victor (Pang Hau) TanRegional": [
+      "Victor (Pang Hau) Tan",
+      "President - APAC",
+      "Regional President - APAC"
+     ]
+    }
+   },
+   {
+    "symbol": "ABCB",
+    "names": {
+     "Nicole S. Stokes Corporate": [
+      "Nicole S. Stokes",
+      "EVP andChief Financial Officer",
+      "Corporate EVP andChief Financial Officer"
+     ],
+     "Lawton E. Bassett, III Corporate": [
+      "Lawton E. Bassett, III",
+      "EVP and Banking Group President",
+      "Corporate EVP and Banking Group President"
+     ],
+     "James A. LaHaise Corporate": [
+      "James A. LaHaise",
+      "EVP and Chief Strategy Officer",
+      "Corporate EVP and Chief Strategy Officer"
+     ],
+     "Ross L. Creasy Corporate": [
+      "Ross L. Creasy",
+      "EVP and Chief Information Officer",
+      "Corporate EVP and Chief Information Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "FND",
+    "names": {
+     "Thomas V. Taylor –": [
+      "Thomas V. Taylor",
+      "Executive Chair, former Chief Executive Officer(1)",
+      "Executive Chair, former Chief Executive Officer(1)"
+     ],
+     "Bradley S. Paulsen –": [
+      "Bradley S. Paulsen",
+      "Chief Executive Officer, former President(2)",
+      "Chief Executive Officer, former President(2)"
+     ],
+     "Bryan H. Langley –": [
+      "Bryan H. Langley",
+      "Executive Vice President and Chief Financial Officer",
+      "Executive Vice President and Chief Financial Officer"
+     ],
+     "David V. Christopherson –": [
+      "David V. Christopherson",
+      "Executive Vice President, Chief Administrative Officer and Chief Legal Officer",
+      "Executive Vice President, Chief Administrative Officer and Chief Legal Officer"
+     ],
+     "Ersan Sayman –": [
+      "Ersan Sayman",
+      "Executive Vice President, Merchandising(3)",
+      "Executive Vice President, Merchandising(3)"
+     ]
+    }
+   },
+   {
+    "symbol": "CAR",
+    "names": {
+     "Ferraro, Joseph AFormer": [
+      "Ferraro, Joseph A",
+      "President and CEO*",
+      "Former President and CEO*"
+     ]
+    }
+   },
+   {
+    "symbol": "BLLN",
+    "names": {
+     "Oguzhan Atay, PhDChief": [
+      "Oguzhan Atay, PhD",
+      "Executive Officer",
+      "Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "EQPT",
+    "names": {
+     "William J. Schlacks IVFounder and": [
+      "William J. Schlacks IV",
+      "President",
+      "Founder and President"
+     ]
+    }
+   },
+   {
+    "symbol": "PIPR",
+    "names": {
+     "James P. Baker Global": [
+      "James P. Baker",
+      "Co-Head of Investment Banking and Capital Markets",
+      "Global Co-Head of Investment Banking and Capital Markets"
+     ],
+     "Michael R. Dillahunt Global": [
+      "Michael R. Dillahunt",
+      "Co-Head of Investment Banking and Capital Markets",
+      "Global Co-Head of Investment Banking and Capital Markets"
+     ]
+    }
+   },
+   {
+    "symbol": "PVH",
+    "names": {
+     "Lea Rytz Goldman6Global Brand": [
+      "Lea Rytz Goldman",
+      "President,Tommy Hilfiger",
+      "Global Brand President,Tommy Hilfiger"
+     ],
+     "David SavmanGlobal Brand": [
+      "David Savman",
+      "President, Calvin Klein",
+      "Global Brand President, Calvin Klein"
+     ]
+    }
+   },
+   {
+    "symbol": "SEI",
+    "names": {
+     "Cynthia M. Durrett Director and": [
+      "Cynthia M. Durrett",
+      "Chief Administrative Officer",
+      "Director and Chief Administrative Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "PJT",
+    "names": {
+     "Ji-Yeun LeeManaging Partner": [
+      "Ji-Yeun Lee",
+      "",
+      "Managing Partner"
+     ]
+    }
+   },
+   {
+    "symbol": "AMCR",
+    "names": {
+     "Jean-Marc Galvez(1)Division": [
+      "Jean-Marc Galvez",
+      "President, Global Rigid Packaging Solutions (\"GRPS\")",
+      "Division President, Global Rigid Packaging Solutions (\"GRPS\")"
+     ]
+    }
+   },
+   {
+    "symbol": "AMH",
+    "names": {
+     "Sara Vogt-LowellCAO/CLO": [
+      "Sara Vogt-Lowell",
+      "",
+      "CAO/CLO"
+     ]
+    }
+   },
+   {
+    "symbol": "CGON",
+    "names": {
+     "Robert Lapetina (Prior": [
+      "Robert Lapetina",
+      "Interim Principal Financial and Accounting Officer) (10)",
+      "(Prior Interim Principal Financial and Accounting Officer) (10)"
+     ]
+    }
+   },
+   {
+    "symbol": "FIS",
+    "names": {
+     "James KehoeCorporate Executive": [
+      "James Kehoe",
+      "Vice President andChief Financial Officer",
+      "Corporate ExecutiveVice President andChief Financial Officer"
+     ],
+     "Robert TooheyCorporate": [
+      "Robert Toohey",
+      "Executive Vice President and Chief People Officer",
+      "Corporate Executive Vice President and Chief People Officer"
+     ],
+     "Caroline TsaiCorporate": [
+      "Caroline Tsai",
+      "Executive Vice President andChief Legal & Corporate Affairs Officer & CorporateSecretary",
+      "Corporate Executive Vice President andChief Legal & Corporate Affairs Officer & CorporateSecretary"
+     ]
+    }
+   },
+   {
+    "symbol": "GLW",
+    "names": {
+     "A. Hal Nelson IIIExecutive": [
+      "A. Hal Nelson III",
+      "Vice President and Chief Operating Officer",
+      "Executive Vice President and Chief Operating Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "HST",
+    "names": {
+     "Richard E. Marriott (*)": [
+      "Richard E. Marriott",
+      "Chairman of the Board",
+      "Chairman of the Board"
+     ]
+    }
+   },
+   {
+    "symbol": "JAZZ",
+    "names": {
+     "Robert Iannone, M.D., M.S.C.EExecutive": [
+      "Robert Iannone, M.D., M.S.C.E",
+      "Vice President,Global Head of R&D",
+      "Executive Vice President,Global Head of R&D"
+     ]
+    }
+   },
+   {
+    "symbol": "LPLA",
+    "names": {
+     "Matthew Enyedi Group": [
+      "Matthew Enyedi",
+      "Managing Director, Chief Client Officer",
+      "Group Managing Director, Chief Client Officer"
+     ],
+     "Greg Gates Group": [
+      "Greg Gates",
+      "Managing Director, Chief Technology and Information Officer",
+      "Group Managing Director, Chief Technology and Information Officer"
+     ],
+     "Aneri Jambusaria Group": [
+      "Aneri Jambusaria",
+      "Managing Director, Chief Wealth Officer",
+      "Group Managing Director, Chief Wealth Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "OKTA",
+    "names": {}
+   },
+   {
+    "symbol": "PHM",
+    "names": {
+     "TODD N. SHELDONEVP GC & Corp Secretary": [
+      "TODD N. SHELDON",
+      "",
+      "EVP GC & Corp Secretary"
+     ],
+     "ROBERT T. O’SHAUGHNESSYFormer": [
+      "ROBERT T. O’SHAUGHNESSY",
+      "EVP & CFO",
+      "Former EVP & CFO"
+     ]
+    }
+   },
+   {
+    "symbol": "SPXC",
+    "names": {
+     "Sean McClenaghanSegment": [
+      "Sean McClenaghan",
+      "President, HVAC",
+      "Segment President, HVAC"
+     ],
+     "John W. Swann, IIISegment": [
+      "John W. Swann, III",
+      "President, Detection & Measurement",
+      "Segment President, Detection & Measurement"
+     ]
+    }
+   },
+   {
+    "symbol": "SYY",
+    "names": {
+     "Greg D. BertrandStrategic Advisor and": [
+      "Greg D. Bertrand",
+      "Former Executive Vice President and Global Chief Operating Officer",
+      "Strategic Advisor and Former Executive Vice President and Global Chief Operating Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "T",
+    "names": {
+     "L. LEE GMO & Sr.": [
+      "L. LEE",
+      "Exec. Vice Pres. -International",
+      "GMO & Sr. Exec. Vice Pres. -International"
+     ]
+    }
+   },
+   {
+    "symbol": "VLTO",
+    "names": {
+     "Lesley Beneteau(6,7)": [
+      "Lesley Beneteau",
+      "Senior Vice President and Chief Human Resources Officer",
+      "Senior Vice President and Chief Human Resources Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "ESS",
+    "names": {
+     "RYLAN K. BURNS,CIO AND": [
+      "RYLAN K. BURNS",
+      "EVP",
+      "CIO AND EVP"
+     ],
+     "ANNE MORRISON,CAO": [
+      "ANNE MORRISON",
+      "General Counsel and EVP",
+      "CAO, General Counsel and EVP"
+     ]
+    }
+   },
+   {
+    "symbol": "PR",
+    "names": {
+     "William M. Hickey III Co‑Chief": [
+      "William M. Hickey III",
+      "Executive Officer",
+      "Co‑Chief Executive Officer"
+     ],
+     "James H. Walter Co‑Chief": [
+      "James H. Walter",
+      "Executive Officer",
+      "Co‑Chief Executive Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "PFGC",
+    "names": {
+     "GEORGE L. HOLMExecutive": [
+      "GEORGE L. HOLM",
+      "Chair",
+      "Executive Chair"
+     ],
+     "H. PATRICK HATCHEREVP &": [
+      "H. PATRICK HATCHER",
+      "Chief Financial Officer",
+      "EVP & Chief Financial Officer"
+     ],
+     "ERIKA T. DAVISEVP &": [
+      "ERIKA T. DAVIS",
+      "Chief Human Resources Officer",
+      "EVP & Chief Human Resources Officer"
+     ],
+     "A. BRENT KINGEVP": [
+      "A. BRENT KING",
+      "General Counsel & Secretary",
+      "EVP, General Counsel & Secretary"
+     ],
+     "DONALD S. BULMEREVP &": [
+      "DONALD S. BULMER",
+      "Chief Information Officer",
+      "EVP & Chief Information Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "CW",
+    "names": {
+     "Lynn M. Bamford –": [
+      "Lynn M. Bamford",
+      "Chair and Chief Executive Officer",
+      "Chair and Chief Executive Officer"
+     ],
+     "K. Christopher Farkas –": [
+      "K. Christopher Farkas",
+      "Vice President and Chief Financial Officer",
+      "Vice President and Chief Financial Officer"
+     ],
+     "Kevin M. Rayment –": [
+      "Kevin M. Rayment",
+      "Vice President and Chief Operating Officer",
+      "Vice President and Chief Operating Officer"
+     ],
+     "George P. McDonald –": [
+      "George P. McDonald",
+      "Vice President, General Counsel, and Corporate Secretary",
+      "Vice President, General Counsel, and Corporate Secretary"
+     ],
+     "John C. Watts –": [
+      "John C. Watts",
+      "Vice President, Strategy and Corporate Development",
+      "Vice President, Strategy and Corporate Development"
+     ]
+    }
+   },
+   {
+    "symbol": "CRL",
+    "names": {
+     "Birgit Girshick Corporate": [
+      "Birgit Girshick",
+      "Executive Vice President, Chief Operating Officer",
+      "Corporate Executive Vice President, Chief Operating Officer"
+     ],
+     "Joseph LaPlume Corporate": [
+      "Joseph LaPlume",
+      "Executive Vice President Corporate Development and Strategy",
+      "Corporate Executive Vice President Corporate Development and Strategy"
+     ],
+     "Victoria Creamer Corporate": [
+      "Victoria Creamer",
+      "Executive Vice President, Chief People Officer",
+      "Corporate Executive Vice President, Chief People Officer"
+     ],
+     "Flavia H. Pease Corporate": [
+      "Flavia H. Pease",
+      "Executive Vice President, Chief Financial Officer",
+      "Corporate Executive Vice President, Chief Financial Officer"
+     ]
+    }
+   },
+   {
+    "symbol": "FLEX",
+    "names": {
+     "Scott Offer Executive": [
+      "Scott Offer",
+      "Vice President, General Counsel",
+      "ExecutiveVice President, General Counsel"
+     ]
+    }
+   }
+  ]
+ },
+ "neuf": {
+  "tables": 192,
+  "rows": 993,
+  "C1_money_or_rows": [],
+  "C1_directors": [],
+  "C2_not_printed": [],
+  "C3_duplicates": [],
+  "changed_tables": 1,
+  "changed_names": 1,
+  "changed": [
+   {
+    "symbol": "IPWR",
+    "names": {
+     "David Somo(4)": [
+      "David Somo",
+      "President and Chief Executive Officer",
+      "President and Chief Executive Officer"
+     ]
+    }
+   }
+  ]
+ }
+}

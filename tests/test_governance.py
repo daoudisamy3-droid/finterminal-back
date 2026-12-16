@@ -3971,7 +3971,13 @@ def test_fee_in_the_singular_and_a_lone_other_column_are_read(untitled_extractor
 @pytest.mark.parametrize("row", [
     ["Bo Ray", "90,000", "100,000", "125,800"],  # BIRD : l'émetteur additionne mal
     ["Lead Director", "90,000", "100,000", "190,000"],  # un barème, pas une personne
-    ["Ray", "90,000", "100,000", "190,000"],
+    # D210-4 : « Ray » ÉTAIT ici, pour dire qu'un seul mot ne prouve pas une personne.
+    # La mesure a démenti la règle, pas le test : sur les cinq panels, trois tableaux
+    # publient de VRAIS noms de famille seuls (`SYF`, `SR`, `IPAR`) et quatre des débris
+    # de lecture. « Ray » est désormais servi, et
+    # `test_a_lone_surname_is_a_person_but_parse_debris_is_not` tient les deux bouts.
+    # Ce qu'il fallait vraiment refuser est ici : un agrégat, qui n'est pas une personne.
+    ["Average", "90,000", "100,000", "190,000"],
 ])
 def test_a_directors_table_is_served_whole_or_not_at_all(untitled_extractor, row):
     page = _board_page(_BOARD, ["Ann Lee", "50,000", "100,000", "150,000"], row)
@@ -4173,6 +4179,68 @@ def test_a_total_column_written_Totals_is_still_the_total(untitled_extractor):
     assert _board(untitled_extractor, page) == [
         ("Stanley N. Lapidus", 62500, 168072, 230572),
         ("Debra J. White", 80000, 168072, 248072)]
+
+
+def test_a_lone_surname_is_a_person_but_parse_debris_is_not(untitled_extractor):
+    """D210-4 : `SYF` « Aguirre », `SR` « Borer », `IPAR` « Kappauf ».
+
+    La garde exigeait deux mots parce qu'un INTITULÉ n'en porte qu'un. Mesuré sur les
+    cinq panels, sept tableaux portent un nom d'un seul mot et ils se séparent en deux
+    familles : trois vrais noms de famille, et quatre DÉBRIS de lecture (« $ », « $— »,
+    la chaîne vide chez `PG` et `RMNI`). Lever la garde en bloc ferait entrer les
+    quatre — et `PG` comme `RMNI` sont déjà servis par un AUTRE candidat, retenu APRÈS
+    le refus de celui-là. C'est ce test-ci qui dit que la garde n'a pas été ouverte.
+    """
+    assert [governance._is_person_name(n) for n in
+            ("Aguirre", "Borer", "Kappauf", "Naylor", "Jane Doe")] == [True] * 5
+    assert [governance._is_person_name(n) for n in
+            ("$", "$—", "", "—", "(1)", "2024")] == [False] * 6
+    assert [governance._is_person_name(n) for n in
+            ("Total", "Totals", "Subtotal", "Average", "Median", "Nonemployee")] == [False] * 6
+    page = _board_page(
+        ["Name of Director", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "Total"],
+        ["Aguirre", "$155,000", "$220,193", "$375,193"],
+        ["Naylor (Chair)", "$245,000", "$345,330", "$590,330"])
+    assert _board(untitled_extractor, page) == [
+        ("Aguirre", 155000, 220193, 375193),
+        ("Naylor", 245000, 345330, 590330)]
+
+
+def test_a_role_glued_by_a_dash_leaves_the_name_whole(untitled_extractor):
+    """D210-4, `NRT` : « Ahron H. Haspel - Trustee, Audit Committee Chairperson ».
+
+    La fonction restait dans le nom, donc `_FUNCTION_WORD` refusait la ligne. Les
+    ESPACES autour du tiret sont exigées : sans elles, « Gabai-Pinsky » et
+    « Bousquet-Chavanne » (`IPAR`) perdraient leur seconde moitié, et « McCollister, Jr. »
+    son suffixe.
+    """
+    assert [governance._person_name(n) for n in (
+        "Ahron H. Haspel - Trustee, Audit Committee Chairperson",
+        "Nancy J. Floyd Prue - Managing Trustee",
+        "Veronique Gabai-Pinsky", "Patrick Bousquet-Chavanne",
+        "Rolfe H. McCollister, Jr.", "James J. Buquet, III")] == [
+        "Ahron H. Haspel", "Nancy J. Floyd Prue",
+        "Veronique Gabai-Pinsky", "Patrick Bousquet-Chavanne",
+        "Rolfe H. McCollister, Jr.", "James J. Buquet, III"]
+    page = _board_page(
+        ["Name", "Trustee Fees Paid ($)", "All Other Compensation ($)", "Total Compensation ($)"],
+        ["Ahron H. Haspel - Trustee, Audit Committee Chairperson", "$32,683", "$0", "$32,683"],
+        ["Richard P. Howard - Trustee", "$11,763", "$0", "$11,763"])
+    assert [(n, f, t) for n, f, _, t in _board(untitled_extractor, page)] == [
+        ("Ahron H. Haspel", 32683, 32683), ("Richard P. Howard", 11763, 11763)]
+
+
+def test_an_option_column_with_a_word_between_is_still_option_awards(untitled_extractor):
+    """D210-4, `VENU` : « Option or Warrant Awards » — `option\\s*award` exige les deux mots
+    collés, donc la colonne n'était pas lue et aucune ligne ne tombait sur son total."""
+    page = _board_page(
+        ["Name", "Fees Earned or Paid in Cash ($)", "Option or Warrant Awards ($)", "Total ($)"],
+        ["Steve Cominsky", "$5,000", "$57,388", "$62,388"],
+        ["Dave Lavigne", "$5,000", "$56,880", "$61,880"])
+    found = untitled_extractor.extract_director_compensation(page) or []
+    assert [(e.name, e.fees_earned, e.option_awards, e.total) for e in found] == [
+        ("Steve Cominsky", 5000, 57388, 62388),
+        ("Dave Lavigne", 5000, 56880, 61880)]
 
 
 def test_directors_already_served_are_never_read_again(monkeypatch):

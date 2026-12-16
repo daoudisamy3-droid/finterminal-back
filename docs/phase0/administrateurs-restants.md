@@ -210,3 +210,74 @@ en sont, 1 est gagné et 7 sont refusés pour des causes neuves, toutes lisibles
   la lever demande sa propre mesure. Laissés à D210-4 avec les sept ci-dessus.
 - Les deux panels neufs rendent peu de tableaux (4 et 7 contre 13 et 19) : les rangs précédents
   ont consommé les circulaires qui en portaient. Un troisième rang ne jugerait pas mieux.
+
+## D210-4 — le nom de famille seul, et deux variantes d'intitulé (2026-12-16)
+
+### Ce que la garde des deux mots protégeait vraiment
+
+`_whole_director_table` exigeait deux mots dans un nom, parce qu'un INTITULÉ n'en porte
+qu'un (« Lead Director »). Mesuré sur les cinq panels — 93 tableaux d'honoraires — **sept
+tableaux portent un nom d'un seul mot, et ils se séparent en deux familles** :
+
+| famille | tableaux | ce que porte le « nom » |
+|---|---|---|
+| de vrais noms de famille | `SYF` (10 sur 11), `SR` (tous), `IPAR` (1 sur 6) | « Aguirre », « Borer », « Kappauf » |
+| des **débris de lecture** | `PG`, `RMNI`, `GECC`, `THO` | la chaîne vide, « $ », « $— » |
+
+Lever la garde en bloc ferait entrer les quatre seconds — et **`PG` comme `RMNI` sont déjà
+servis**, par un AUTRE candidat retenu APRÈS le refus de celui-là. Le critère retenu sépare
+les deux : un mot capitalisé qui porte une minuscule, et qui n'est ni un total, ni un
+sous-total, ni une moyenne, ni une médiane, ni un agrégat, ni « non-employee ». Vérifié —
+16 noms sur 16 acceptés, 0 débris sur 8, 0 mot piège sur 16.
+
+**Un test existant disait le contraire, et c'est la règle qu'il encodait qui était fausse.**
+`test_a_directors_table_is_served_whole_or_not_at_all` portait un cas « Ray », posé pour dire
+qu'un seul mot ne prouve pas une personne. « Ray » est désormais servi ; le cas a été remplacé
+par « Average », qui est ce qu'il fallait vraiment refuser, et le nouveau test tient les deux
+bouts. Ce n'est pas une attente contournée, c'est une attente démentie par la mesure.
+
+### Les deux autres causes
+
+- `NRT` colle la fonction au nom par un **tiret entouré d'espaces** : « Ahron H. Haspel -
+  Trustee, Audit Committee Chairperson ». Les espaces sont exigées dans le motif, sans quoi
+  « Gabai-Pinsky » et « Bousquet-Chavanne » (`IPAR`) perdraient leur seconde moitié et
+  « McCollister, Jr. » son suffixe. Vérifié sur les six formes.
+- `VENU` intitule « Option or Warrant Awards » ; `option\s*award` exige les deux mots collés.
+
+### Résultats
+
+| | panel de travail | 1er neuf | 2e neuf | 3e neuf | 4e neuf | **5e neuf (rang 6)** |
+|---|---|---|---|---|---|---|
+| circulaires lues | 268 | 194 | 188 | 184 | 178 | **181** |
+| avec un tableau d'honoraires | 50 | 13 | 19 | 4 | 7 | **11** |
+| tableaux gagnés | 32 → **33** | 9 | 15 → **16** | 0 → **1** | 1 → **3** | **0** |
+| hors ligne / hors total / perdues | 0 | 0 | 0 | 0 | 0 | **0** |
+
+**Cinq tableaux gagnés** : `SR`, `SYF`, `IPAR` (noms de famille), `NRT` (le tiret), `VENU`
+(la colonne d'options). **Tous les tableaux déjà servis sont inchangés** — contrôle sur les
+93, `PG`, `RMNI`, `GECC`, `THO`, `FDX` et `PPG` compris, ligne par ligne.
+
+Arithmétique relue : Borer 131 667 + 139 843 + 15 076 = 286 586 ; Naylor 245 000 + 345 330
+= 590 330 ; Kappauf 15 000 + 30 770 = 45 770 ; Heilbronn 26 000 + 30 770 + 110 019 = 166 789.
+
+**C6 MANQUÉ, pour la deuxième fois : 0 tableau gagné sur 11** au rang 6, 181 circulaires
+jamais lues. La leçon de D210-3 se répète et doit être écrite comme telle : **fermer des
+causes nommées une par une ne fait pas progresser la couverture sur des circulaires neuves.**
+
+### La carte des onze refus du rang 6 — et une famille qui SE RÉPÈTE
+
+C'est le premier panel où une cause revient deux fois sur des circulaires jamais lues :
+
+| cause | tableaux |
+|---|---|
+| **une colonne qui compte des TITRES à côté d'une colonne en dollars** | **`GLPI`** (« Stock Awards (#) » 8 203 contre « Stock Awards($) » 395 056) et **`RGR`** (« Number of Shares Underlying » 2 944 contre « Stock Awards ($) » 127 667) |
+| **des lignes de SECTION entre les noms, et des totaux « fonds »** | **`OXLC`** et **`SLRC`** (« Interested Directors », « Independent Directors », « Total Compensation from the Fund Complex ») |
+| la colonne des noms s'intitule « Board Members » | `MRVL` — ni *name*, ni *director*, ni *trustee* |
+| des lignes de CLASSE d'actions entre les personnes | `LBTYA` (« Liberty Global Class A », « Class C ») |
+| un en-tête coupé sur deux lignes | `PARR` (« Fees Earned or / Paid in Cash ») |
+| une ligne entièrement en tirets | `ATRO` (Peter J. Gundermann) |
+| **le total publié ne tombe pas sur ses cases — refusés à raison** | `CSBB` (217 $ d'écart), `SKYA` (130 $) |
+| **ce n'est pas un tableau de paie** | `FNFI` (un tableau de FLUX DE TRÉSORERIE) |
+
+La colonne en nombre de titres est à prendre en premier à D210-5 : c'est la seule qui, sur un
+tableau sans total publié pour l'arrêter, ferait **additionner des actions à des dollars**.

@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 08:45 UTC — pilote local (Opus) : D210, la paie des administrateurs manquait chez Coca-Cola et d'autres (`#1173`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre. `#1171` et `#1172` (file seulement) sont arrivées pendant le réveil, d'une autre session.
+- **Relu en production** : D208 est juste pour `ULH` (Belanger, 58 346 et 14 987). `SKYW`, `UG` et `SSB` non relus.
+- **Trouvé** : le défaut dépassait `WU`. 1 535 sociétés gelées n'ont aucun tableau d'administrateurs trouvé ; beaucoup n'en publient pas, les autres le titrent à leur façon.
+- **Fait** : `#1173`, non fusionnée (le pilote s'en charge) ; cache `v47`. Reconnu à l'en-tête et non au titre : 47 titres sur 264, puis 33 sur un panel neuf de 256 (`D`, `MKC`, `FITB`). Aucun titre déjà servi ne change.
+- **Retouche pendant le gel, hors des règles** : l'unité « en milliers » se cherche aussi dans le texte aux cases séparées.
+- **Tests** : gouvernance et état seulement, 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **Ouvert** : D210-2 (`PG` d'abord). Un millier de sociétés gelées n'ont pas été relues.
+- **À faire** : après déploiement, relire `WU` (Cameron-Doe 315 000, en milliers) et `KO` (Herb Allen 311 229). Puis D208-2, D210-2, D203-2, R87.
+
 ## 2026-12-16 06:25 UTC — pilote local (Opus) : D208, des honoraires payés en actions servis comme du numéraire (`#1170`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre. D211 (`#1169`) fusionnée à 05:51, pas encore relue en production.

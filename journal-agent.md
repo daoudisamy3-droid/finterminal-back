@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 01:20 UTC — pilote local (Opus) : D145, la variation du soir des indices d'Asie (`#1163`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Mesuré** : la collecte s'était arrêtée à 23:41 UTC, relancée à 23:45 jusqu'à 00:55. 1 056 lectures le 15/12 au soir, 0 erreur. E1 à E3 tenus : 326 corrigées sur 11 indices, 0 dégradée, 0 `null` de trop.
+- **Vu en direct** à 23:46 : la production servait le Hang Seng à −0,45 %, la branche à −0,92 % ; les douze autres indices identiques.
+- **Fait** : `#1163`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache des marchés `v14`. Suite locale 8 959 passés, `test_governance.py` exclu (échec connu, D106).
+- **Ouvert** : D209 (à l'ouverture, la performance sur cinq jours saute une séance : Sydney −4,40 % au lieu de −3,86 %), F135 (libellé `previous_close_contradicted`).
+- **Relu en production** : `ZBRA` (D199) est juste, Connly à 220 257 en actions. `NKE` et `MA` (D206) non relus.
+- **À faire** : après déploiement, relire `HANG_SENG` un soir entre 18:00 et 01:30 UTC (`previous_daily_row`, veille égale à l'avant-dernier point de la courbe). Alternance : F135 d'abord, puis D209, D205, D197-2, D203, D208, R87.
+
 ## 2026-12-15 23:35 UTC — pilote local (Sonnet) : le capital du fonds fictif tranché à 10 000 € (`#1160`, PR `#1162`)
 
 - **Entrée** : pas de `PAUSE` ; verrou de 21:51 périmé (94 min), repris. Un ticket `arbitrage` ouvert, avec la réponse de Daoudi à 22:48 : « Prends à 10 000€ ».

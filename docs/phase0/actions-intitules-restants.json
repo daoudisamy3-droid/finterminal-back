@@ -1,0 +1,1192 @@
+{
+ "vu": {
+  "tables": 4945,
+  "rows": 40323,
+  "changed_tables": 23,
+  "tying_before": 38492,
+  "tying_after": 38645,
+  "C1_broken": [
+   [
+    "CNNE",
+    "directors",
+    "Mona Aboelnaga Kanaan4",
+    null
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Chérie L. Schaible4",
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Alan Gardner",
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Claire Gulmi",
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Lawrence Van Horn",
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Cathrine Cotman",
+    null
+   ],
+   [
+    "GNE",
+    "directors",
+    "Wes Perry",
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Pamela Braden",
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Peter Cannito",
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Kirk Konert",
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Jeffrey Hart",
+    null
+   ]
+  ],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "KRMD",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "OSS",
+    "directors",
+    7,
+    7,
+    3,
+    7
+   ],
+   [
+    "WLKP",
+    "directors",
+    4,
+    4,
+    1,
+    4
+   ],
+   [
+    "ULH",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "CNNE",
+    "directors",
+    13,
+    13,
+    2,
+    13
+   ],
+   [
+    "CHCT",
+    "directors",
+    5,
+    5,
+    4,
+    5
+   ],
+   [
+    "FENC",
+    "executives",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "GNE",
+    "directors",
+    3,
+    3,
+    1,
+    3
+   ],
+   [
+    "SKYW",
+    "executives",
+    13,
+    13,
+    0,
+    13
+   ],
+   [
+    "ARLP",
+    "directors",
+    4,
+    4,
+    0,
+    4
+   ],
+   [
+    "FIG",
+    "executives",
+    7,
+    7,
+    4,
+    6
+   ],
+   [
+    "VSTS",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "OCFC",
+    "executives",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "KG",
+    "directors",
+    5,
+    5,
+    0,
+    5
+   ],
+   [
+    "MCS",
+    "directors",
+    10,
+    10,
+    0,
+    10
+   ],
+   [
+    "BBAI",
+    "directors",
+    8,
+    8,
+    4,
+    8
+   ],
+   [
+    "CCBG",
+    "executives",
+    4,
+    10,
+    0,
+    10
+   ],
+   [
+    "HSTM",
+    "directors",
+    9,
+    9,
+    0,
+    9
+   ],
+   [
+    "WNEB",
+    "directors",
+    8,
+    8,
+    0,
+    8
+   ],
+   [
+    "RXO",
+    "executives",
+    3,
+    9,
+    0,
+    9
+   ],
+   [
+    "HIT",
+    "executives",
+    6,
+    6,
+    2,
+    5
+   ],
+   [
+    "FTAI",
+    "directors",
+    6,
+    6,
+    0,
+    6
+   ],
+   [
+    "VTRS",
+    "directors",
+    14,
+    14,
+    0,
+    14
+   ]
+  ],
+  "C0_control": [
+   [
+    "RXO",
+    "directors",
+    "Brad Jacobs",
+    183324
+   ],
+   [
+    "RXO",
+    "executives",
+    "Drew Wilkerson",
+    6339646
+   ],
+   [
+    "FTAI",
+    "directors",
+    "Shyam Gidumal",
+    201972
+   ],
+   [
+    "FTAI",
+    "executives",
+    "Joseph. P. Adams, Jr.",
+    2647254
+   ],
+   [
+    "VTRS",
+    "directors",
+    "W. Don Cornwell",
+    225007
+   ],
+   [
+    "VTRS",
+    "executives",
+    "Scott A. Smith",
+    10150013
+   ]
+  ],
+  "C3_value_changed": [
+   [
+    "KRMD",
+    "directors",
+    "R. John Fletcher\nChairman of the Board\nNominating and Governance Committee Chair",
+    null,
+    "fees_earned",
+    90000,
+    50000
+   ],
+   [
+    "KRMD",
+    "directors",
+    "Robert A. Cascella\nAudit Committee Chair",
+    null,
+    "fees_earned",
+    60000,
+    65000
+   ],
+   [
+    "KRMD",
+    "directors",
+    "Donna French",
+    null,
+    "fees_earned",
+    60000,
+    50000
+   ],
+   [
+    "KRMD",
+    "directors",
+    "Joseph M. Manko, Jr.\nCompensation Committee Chair",
+    null,
+    "fees_earned",
+    60000,
+    55750
+   ],
+   [
+    "KRMD",
+    "directors",
+    "Shahriar (Shar) Matin",
+    null,
+    "fees_earned",
+    60000,
+    55750
+   ],
+   [
+    "KRMD",
+    "directors",
+    "Edward Wholihan",
+    null,
+    "fees_earned",
+    60000,
+    50000
+   ],
+   [
+    "ULH",
+    "directors",
+    "Grant E. Belanger",
+    null,
+    "fees_earned",
+    14987,
+    58346
+   ],
+   [
+    "ULH",
+    "directors",
+    "Matthew J. Moroun",
+    null,
+    "fees_earned",
+    14987,
+    35013
+   ],
+   [
+    "ULH",
+    "directors",
+    "Matthew T. Moroun",
+    null,
+    "fees_earned",
+    14987,
+    85013
+   ],
+   [
+    "ULH",
+    "directors",
+    "Michael A. Regan",
+    null,
+    "fees_earned",
+    7999,
+    42001
+   ],
+   [
+    "ULH",
+    "directors",
+    "Richard P. Urban",
+    null,
+    "fees_earned",
+    9999,
+    48334
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Mona Aboelnaga Kanaan4",
+    null,
+    "fees_earned",
+    75010,
+    null
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Doug K. Ammerman",
+    null,
+    "fees_earned",
+    507500,
+    94986
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Hugh R. Harris",
+    null,
+    "fees_earned",
+    190010,
+    65000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "C. Malcolm Holland",
+    null,
+    "fees_earned",
+    125010,
+    115000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Mark D. Linehan",
+    null,
+    "fees_earned",
+    125010,
+    125000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Frank R. Martire",
+    null,
+    "fees_earned",
+    150010,
+    75000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Erika Meinhardt5",
+    null,
+    "fees_earned",
+    192510,
+    67500
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Barry B. Moullet",
+    null,
+    "fees_earned",
+    125010,
+    150000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "William Royan6",
+    null,
+    "fees_earned",
+    125010,
+    44876
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Chérie L. Schaible4",
+    null,
+    "fees_earned",
+    75010,
+    null
+   ],
+   [
+    "CNNE",
+    "directors",
+    "James B. Stallings Jr",
+    null,
+    "fees_earned",
+    125010,
+    135000
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Woodrow Tyler6",
+    null,
+    "fees_earned",
+    145786,
+    20776
+   ],
+   [
+    "CNNE",
+    "directors",
+    "Frank P. Willey5",
+    null,
+    "fees_earned",
+    125010,
+    125000
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Alan Gardner",
+    null,
+    "fees_earned",
+    165000,
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Alan Gardner",
+    null,
+    "stock_awards",
+    205181,
+    370181
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Claire Gulmi",
+    null,
+    "fees_earned",
+    82500,
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Claire Gulmi",
+    null,
+    "stock_awards",
+    157596,
+    240096
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Robert Hensley",
+    null,
+    "fees_earned",
+    65000,
+    20000
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Robert Hensley",
+    null,
+    "stock_awards",
+    147495,
+    212495
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Lawrence Van Horn",
+    null,
+    "fees_earned",
+    82500,
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Lawrence Van Horn",
+    null,
+    "stock_awards",
+    157596,
+    240096
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Cathrine Cotman",
+    null,
+    "fees_earned",
+    65000,
+    null
+   ],
+   [
+    "CHCT",
+    "directors",
+    "Cathrine Cotman",
+    null,
+    "stock_awards",
+    147495,
+    212495
+   ],
+   [
+    "GNE",
+    "directors",
+    "Wes Perry",
+    null,
+    "fees_earned",
+    50000,
+    null
+   ],
+   [
+    "GNE",
+    "directors",
+    "Wes Perry",
+    null,
+    "stock_awards",
+    45129,
+    95129
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Russell A. Childs",
+    2025,
+    "stock_awards",
+    917000,
+    3055000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Russell A. Childs",
+    2024,
+    "stock_awards",
+    950000,
+    3167000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Robert J. Simmons",
+    2025,
+    "stock_awards",
+    324000,
+    1080000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Robert J. Simmons",
+    2024,
+    "stock_awards",
+    334000,
+    1112000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Wade J. Steel",
+    2025,
+    "stock_awards",
+    324000,
+    1080000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Wade J. Steel",
+    2024,
+    "stock_awards",
+    334000,
+    1112000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Greg S. Wooley",
+    2025,
+    "stock_awards",
+    192000,
+    640000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Greg S. Wooley",
+    2024,
+    "stock_awards",
+    202000,
+    673000
+   ],
+   [
+    "SKYW",
+    "executives",
+    "Dale T. Hansen",
+    2025,
+    "stock_awards",
+    142000,
+    474000
+   ],
+   [
+    "OCFC",
+    "executives",
+    "Christopher D. Maher",
+    2025,
+    "stock_awards",
+    516102,
+    1036159
+   ],
+   [
+    "OCFC",
+    "executives",
+    "Patrick S. Barrett",
+    2025,
+    "stock_awards",
+    272935,
+    547984
+   ],
+   [
+    "OCFC",
+    "executives",
+    "Joseph J. Lebel lll",
+    2025,
+    "stock_awards",
+    471440,
+    946472
+   ],
+   [
+    "OCFC",
+    "executives",
+    "Michele B. Estep",
+    2025,
+    "stock_awards",
+    248125,
+    498176
+   ],
+   [
+    "OCFC",
+    "executives",
+    "Steven J. Tsimbinos",
+    2025,
+    "stock_awards",
+    248125,
+    498176
+   ],
+   [
+    "MCS",
+    "directors",
+    "Diane Marcus Gershowitz",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Allan H. Selig",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Timothy E. Hoeksema",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Philip L. Milstein",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Brian J. Stark",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Bruce J. Olson",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Katherine M. Gehl",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Austin M. Ramirez",
+    null,
+    "stock_awards",
+    64739,
+    89732
+   ],
+   [
+    "MCS",
+    "directors",
+    "Paul. A. Leff",
+    null,
+    "stock_awards",
+    64739,
+    81647
+   ],
+   [
+    "MCS",
+    "directors",
+    "David J. Marcus",
+    null,
+    "stock_awards",
+    64739,
+    78778
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Pamela Braden",
+    null,
+    "fees_earned",
+    95646,
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Pamela Braden",
+    null,
+    "stock_awards",
+    129998,
+    225644
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Peter Cannito",
+    null,
+    "fees_earned",
+    114774,
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Peter Cannito",
+    null,
+    "stock_awards",
+    129998,
+    244772
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Paul Fulchino",
+    null,
+    "fees_earned",
+    50341,
+    50000
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Paul Fulchino",
+    null,
+    "stock_awards",
+    129998,
+    180339
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Kirk Konert",
+    null,
+    "fees_earned",
+    98164,
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Kirk Konert",
+    null,
+    "stock_awards",
+    129998,
+    228162
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Jeffrey Hart",
+    null,
+    "fees_earned",
+    72492,
+    null
+   ],
+   [
+    "BBAI",
+    "directors",
+    "Jeffrey Hart",
+    null,
+    "stock_awards",
+    129998,
+    202490
+   ],
+   [
+    "HSTM",
+    "directors",
+    "Frank Gordon",
+    null,
+    "fees_earned",
+    32743,
+    null
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Laura Benoit",
+    null,
+    "fees_earned",
+    20000,
+    31000
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Donna J. Damon",
+    null,
+    "fees_earned",
+    20000,
+    33500
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Gary G. Fitzgerald",
+    null,
+    "fees_earned",
+    20000,
+    35300
+   ],
+   [
+    "WNEB",
+    "directors",
+    "William D. Masse",
+    null,
+    "fees_earned",
+    20000,
+    35000
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Lisa G. McMahon",
+    null,
+    "fees_earned",
+    20000,
+    73300
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Paul C. Picknelly",
+    null,
+    "fees_earned",
+    20000,
+    30000
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Steven G. Richter",
+    null,
+    "fees_earned",
+    20000,
+    50800
+   ],
+   [
+    "WNEB",
+    "directors",
+    "Philip R. Smith",
+    null,
+    "fees_earned",
+    20000,
+    48800
+   ]
+  ],
+  "gained": {
+   "KRMD directors": {
+    "stock_awards": 6,
+    "titles": [
+     "Fees earned or paid in stock ($)"
+    ]
+   },
+   "OSS directors": {
+    "stock_awards": 4,
+    "titles": [
+     "RSUawards ($)",
+     "Stockawards ($)"
+    ]
+   },
+   "WLKP directors": {
+    "stock_awards": 3,
+    "titles": [
+     "Phantom Unit Awards ($)(1)"
+    ]
+   },
+   "ULH directors": {
+    "stock_awards": 5,
+    "fees_earned": 5,
+    "titles": [
+     "Fees Earned or Paid in Stock($) (2)"
+    ]
+   },
+   "CNNE directors": {
+    "stock_awards": 13,
+    "titles": [
+     "Fees Paid in Stock ($)2"
+    ]
+   },
+   "CHCT directors": {
+    "titles": [
+     "Fees Paid in Stock(2)($)",
+     "Stock Awards(3)($)"
+    ]
+   },
+   "FENC executives": {
+    "stock_awards": 4,
+    "option_awards": 5,
+    "titles": [
+     "Performance Share",
+     "Performance Share Unit Awards ($)",
+     "Restricted Share",
+     "Restricted Share Unit Awards ($)",
+     "Unit Awards ($)"
+    ]
+   },
+   "GNE directors": {
+    "fees_earned": 2,
+    "titles": [
+     "Fees Earned or Paid in Stock(2)($)",
+     "Stock Awards ($)"
+    ]
+   },
+   "SKYW executives": {
+    "stock_awards": 4,
+    "titles": [
+     "Performance Shares ($)(2)",
+     "Restricted Stock Units($)(2)",
+     "Stock Awards"
+    ]
+   },
+   "ARLP directors": {
+    "stock_awards": 2,
+    "total": 4,
+    "titles": [
+     "Unit Awards ($) (2)(3)"
+    ]
+   },
+   "FIG executives": {
+    "stock_awards": 2,
+    "titles": [
+     "StockAwards($)(2)"
+    ]
+   },
+   "VSTS directors": {
+    "fees_earned": 8,
+    "titles": [
+     "Fees Earned or Paid in Stock",
+     "StockAwards (2)(3)"
+    ]
+   },
+   "OCFC executives": {
+    "pension_change": 1,
+    "titles": [
+     "Performance-basedStock Awards ($)(2)",
+     "Stock Awards",
+     "Time-basedStockAwards ($)(1)"
+    ]
+   },
+   "KG directors": {
+    "stock_awards": 5,
+    "titles": [
+     "Restricted Shares (2)"
+    ]
+   },
+   "MCS directors": {
+    "titles": [
+     "RestrictedStockAwards(2)",
+     "StockAwards(1)"
+    ]
+   },
+   "BBAI directors": {
+    "fees_earned": 3,
+    "titles": [
+     "Fees Earned or Paid in Stock ($)(2)",
+     "Stock Awards ($)(3)"
+    ]
+   },
+   "CCBG executives": {
+    "stock_awards": 4,
+    "titles": [
+     "Stock A wards ($)(2)"
+    ]
+   },
+   "HSTM directors": {
+    "fees_earned": 7,
+    "stock_awards": 9,
+    "titles": [
+     "Fees Earned - Paid in Stock ($) (1)",
+     "Stock Awards ($) (2)"
+    ]
+   },
+   "WNEB directors": {
+    "stock_awards": 8,
+    "titles": [
+     "Equity Retainer Stock Grant(3) ($)"
+    ]
+   },
+   "RXO executives": {
+    "stock_awards": 3,
+    "titles": [
+     "Stock Grants($)(1)"
+    ]
+   },
+   "HIT executives": {
+    "stock_awards": 3,
+    "titles": [
+     "Stocks Award($)"
+    ]
+   },
+   "FTAI directors": {
+    "stock_awards": 6,
+    "titles": [
+     "RSUAwards",
+     "Share Awards"
+    ]
+   },
+   "VTRS directors": {
+    "stock_awards": 14,
+    "titles": [
+     "RSUs($)4"
+    ]
+   }
+  }
+ },
+ "neuf": {
+  "tables": 209,
+  "rows": 996,
+  "changed_tables": 0,
+  "tying_before": 913,
+  "tying_after": 913,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [],
+  "C0_control": [],
+  "C3_value_changed": [],
+  "gained": {}
+ }
+}

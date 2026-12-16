@@ -30,7 +30,7 @@ CHAIN = (
 
 
 def read(table: str, grid: list, rule: bool, tested: str = "read_marked_headers",
-         chain: tuple[str, ...] = CHAIN) -> list[dict]:
+         chain: tuple[str, ...] = CHAIN, frozen_grid: bool = True) -> list[dict]:
     """La chaine de lecture de l'application, avec ou sans la regle, puis remise a nu."""
     from edgar.proxy import html_extractor as h
 
@@ -40,8 +40,9 @@ def read(table: str, grid: list, rule: bool, tested: str = "read_marked_headers"
         for step in chain:
             if rule or step != tested:
                 getattr(governance, step)(h)
-        h._find_section_table = lambda *a, **k: True
-        h._extract_table_grid = lambda _table: grid
+        if frozen_grid:
+            h._find_section_table = lambda *a, **k: True
+            h._extract_table_grid = lambda _table: grid
         entries = (h.extract_director_compensation if table == "directors"
                    else h.extract_summary_compensation)(True)
         return [dict(vars(entry)) for entry in entries or []]

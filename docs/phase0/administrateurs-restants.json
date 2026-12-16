@@ -3,11 +3,10 @@
   "read": 268,
   "errors": 1,
   "with_fee_table": 50,
-  "gained": 31,
+  "gained": 32,
   "refused": [
    "AEI",
    "AWF",
-   "BFST",
    "BIRD",
    "CITR",
    "DFP",
@@ -78,7 +77,7 @@
   ],
   "off_total": [],
   "C4_rows_lost": [],
-  "slowest_seconds": 0.13,
+  "slowest_seconds": 0.03,
   "rows": {
    "ACM": [
     {
@@ -268,6 +267,206 @@
      "pension_change": null,
      "other_compensation": null,
      "total": 90000,
+     "equity_awards": null
+    }
+   ],
+   "BFST": [
+    {
+     "name": "James J. Buquet, III",
+     "fees_earned": 14744,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 14744,
+     "equity_awards": null
+    },
+    {
+     "name": "Carol M. Calkins",
+     "fees_earned": 32994,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 58018,
+     "equity_awards": null
+    },
+    {
+     "name": "Ricky D. Day",
+     "fees_earned": 35161,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 60185,
+     "equity_awards": null
+    },
+    {
+     "name": "John Ducrest",
+     "fees_earned": 38161,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 63185,
+     "equity_awards": null
+    },
+    {
+     "name": "Mark Folse",
+     "fees_earned": 65523,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 90547,
+     "equity_awards": null
+    },
+    {
+     "name": "William Hall",
+     "fees_earned": 33750,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 33750,
+     "equity_awards": null
+    },
+    {
+     "name": "J. Vernon Johnson",
+     "fees_earned": 35828,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 60852,
+     "equity_awards": null
+    },
+    {
+     "name": "Rolfe H. McCollister, Jr.",
+     "fees_earned": 63828,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 88852,
+     "equity_awards": null
+    },
+    {
+     "name": "Andrew D. McLindon",
+     "fees_earned": 14328,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 14328,
+     "equity_awards": null
+    },
+    {
+     "name": "Patrick E. Mockler",
+     "fees_earned": 41157,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 66181,
+     "equity_awards": null
+    },
+    {
+     "name": "David A. Montgomery, Jr.",
+     "fees_earned": 43761,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 68785,
+     "equity_awards": null
+    },
+    {
+     "name": "Arthur J. Price",
+     "fees_earned": 41661,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 66685,
+     "equity_awards": null
+    },
+    {
+     "name": "Aimee Quirk",
+     "fees_earned": 28578,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 53602,
+     "equity_awards": null
+    },
+    {
+     "name": "Alejandro Sanchez",
+     "fees_earned": 21250,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 46274,
+     "equity_awards": null
+    },
+    {
+     "name": "Zeenat Sidi",
+     "fees_earned": 32342,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 57366,
+     "equity_awards": null
+    },
+    {
+     "name": "Kenneth Wm. Smith",
+     "fees_earned": 31885,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 31885,
+     "equity_awards": null
+    },
+    {
+     "name": "Keith A. Tillage",
+     "fees_earned": 31161,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 56185,
+     "equity_awards": null
+    },
+    {
+     "name": "Steven G. White",
+     "fees_earned": 40794,
+     "stock_awards": 25024,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 65818,
      "equity_awards": null
     }
    ],
@@ -3527,14 +3726,10 @@
   "read": 188,
   "errors": 1,
   "with_fee_table": 19,
-  "gained": 11,
+  "gained": 15,
   "refused": [
-   "BCTF",
-   "FG",
    "IRT",
-   "LUCD",
    "NESR",
-   "RHEP",
    "SYF",
    "WTG"
   ],
@@ -3587,6 +3782,12 @@
     "Ward M. Klein",
     "fees_earned",
     259828
+   ],
+   [
+    "FG",
+    "Douglas K. Ammerman",
+    "stock_awards",
+    347082
    ]
   ],
   "off_total": [],
@@ -3907,6 +4108,74 @@
      "equity_awards": null
     }
    ],
+   "BCTF": [
+    {
+     "name": "Randal Rabon",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": 3105,
+     "other_compensation": 1056,
+     "total": 40161,
+     "equity_awards": null
+    },
+    {
+     "name": "William Burt",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": 1830,
+     "total": 37830,
+     "equity_awards": null
+    },
+    {
+     "name": "Wortham A. Cook",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": 1628,
+     "other_compensation": 413,
+     "total": 38041,
+     "equity_awards": null
+    },
+    {
+     "name": "James Harris",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": 1932,
+     "total": 37932,
+     "equity_awards": null
+    },
+    {
+     "name": "Elaine E. Ralls",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": 3343,
+     "other_compensation": 413,
+     "total": 39756,
+     "equity_awards": null
+    },
+    {
+     "name": "Don P. Van Winkle",
+     "fees_earned": 36000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": 413,
+     "total": 36413,
+     "equity_awards": null
+    }
+   ],
    "CAL": [
     {
      "name": "Lisa A. Flavin",
@@ -4144,6 +4413,74 @@
      "equity_awards": null
     }
    ],
+   "FG": [
+    {
+     "name": "Douglas K. Ammerman",
+     "fees_earned": 89000,
+     "stock_awards": 347082,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 436082,
+     "equity_awards": null
+    },
+    {
+     "name": "Michael J. Nolan",
+     "fees_earned": null,
+     "stock_awards": 312578,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 312578,
+     "equity_awards": null
+    },
+    {
+     "name": "Raymond R. Quirk",
+     "fees_earned": null,
+     "stock_awards": 312578,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 312578,
+     "equity_awards": null
+    },
+    {
+     "name": "John D. Rood",
+     "fees_earned": 180000,
+     "stock_awards": 210007,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 390007,
+     "equity_awards": null
+    },
+    {
+     "name": "J. Douglas Martinez",
+     "fees_earned": 135000,
+     "stock_awards": 210007,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 345007,
+     "equity_awards": null
+    },
+    {
+     "name": "Celina J. Wang Doka",
+     "fees_earned": 135000,
+     "stock_awards": 210007,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 345007,
+     "equity_awards": null
+    }
+   ],
    "LITS": [
     {
      "name": "Charles V. Baltic III",
@@ -4209,6 +4546,85 @@
      "pension_change": null,
      "other_compensation": null,
      "total": 60304,
+     "equity_awards": null
+    }
+   ],
+   "LUCD": [
+    {
+     "name": "Stanley N. Lapidus",
+     "fees_earned": 62500,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 230572,
+     "equity_awards": null
+    },
+    {
+     "name": "James L. Cox, M.D.",
+     "fees_earned": 70000,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 238072,
+     "equity_awards": null
+    },
+    {
+     "name": "Dennis A. Matheis",
+     "fees_earned": 85500,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 253572,
+     "equity_awards": null
+    },
+    {
+     "name": "John R. Palumbo",
+     "fees_earned": 21087,
+     "stock_awards": null,
+     "option_awards": 139750,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 160837,
+     "equity_awards": null
+    },
+    {
+     "name": "Jacque J. Sokolov, M.D.",
+     "fees_earned": 100000,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 268072,
+     "equity_awards": null
+    },
+    {
+     "name": "Ronald M. Sparks",
+     "fees_earned": 110000,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 278072,
+     "equity_awards": null
+    },
+    {
+     "name": "Debra J. White",
+     "fees_earned": 80000,
+     "stock_awards": 168072,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 248072,
      "equity_awards": null
     }
    ],
@@ -4299,6 +4715,85 @@
      "pension_change": null,
      "other_compensation": null,
      "total": 328496,
+     "equity_awards": null
+    }
+   ],
+   "RHEP": [
+    {
+     "name": "Dr. Steven J. Baileys",
+     "fees_earned": 20833,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 20833,
+     "equity_awards": null
+    },
+    {
+     "name": "Gene E. Burleson",
+     "fees_earned": 25000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 25000,
+     "equity_awards": null
+    },
+    {
+     "name": "F. Scott Kellman",
+     "fees_earned": 25000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 25000,
+     "equity_awards": null
+    },
+    {
+     "name": "Steven L. Martin",
+     "fees_earned": 39292,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 39292,
+     "equity_awards": null
+    },
+    {
+     "name": "Kenneth W. Taylor",
+     "fees_earned": 49708,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 49708,
+     "equity_awards": null
+    },
+    {
+     "name": "David A. Tenwick",
+     "fees_earned": 28875,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 28875,
+     "equity_awards": null
+    },
+    {
+     "name": "C. Christian Winkle",
+     "fees_earned": 22917,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 22917,
      "equity_awards": null
     }
    ],
@@ -4536,6 +5031,168 @@
      "pension_change": null,
      "other_compensation": 47061,
      "total": 326643,
+     "equity_awards": null
+    }
+   ]
+  }
+ },
+ "neuf_3": {
+  "read": 184,
+  "errors": 0,
+  "with_fee_table": 4,
+  "gained": 0,
+  "refused": [
+   "ACOG",
+   "DUNXF",
+   "IPAR",
+   "IVDA"
+  ],
+  "C2_off_row": [],
+  "C2_summed": [],
+  "off_total": [],
+  "C4_rows_lost": [],
+  "slowest_seconds": 0.03,
+  "rows": {}
+ },
+ "neuf_4": {
+  "read": 178,
+  "errors": 0,
+  "with_fee_table": 7,
+  "gained": 1,
+  "refused": [
+   "DAR",
+   "MGYR",
+   "NRT",
+   "PETV",
+   "SRCE",
+   "VENU"
+  ],
+  "C2_off_row": [],
+  "C2_summed": [],
+  "off_total": [],
+  "C4_rows_lost": [],
+  "slowest_seconds": 0.03,
+  "rows": {
+   "FKYS": [
+    {
+     "name": "John E. Arndt",
+     "fees_earned": 49700,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 49700,
+     "equity_awards": null
+    },
+    {
+     "name": "D. Matthew Bower",
+     "fees_earned": 47200,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 47200,
+     "equity_awards": null
+    },
+    {
+     "name": "Robert A. Bull",
+     "fees_earned": 53200,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 53200,
+     "equity_awards": null
+    },
+    {
+     "name": "Joseph B. Conahan, Jr.",
+     "fees_earned": 3500,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 3500,
+     "equity_awards": null
+    },
+    {
+     "name": "Jerome F. Fabian",
+     "fees_earned": 11500,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 11500,
+     "equity_awards": null
+    },
+    {
+     "name": "John G. Gerlach",
+     "fees_earned": 1000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 1000,
+     "equity_awards": null
+    },
+    {
+     "name": "Whitney B. Holloway",
+     "fees_earned": 46000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 46000,
+     "equity_awards": null
+    },
+    {
+     "name": "Michael L. Jezewski",
+     "fees_earned": 46000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 46000,
+     "equity_awards": null
+    },
+    {
+     "name": "Nancy J. Marr",
+     "fees_earned": 46000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 46000,
+     "equity_awards": null
+    },
+    {
+     "name": "William E. Rinehart",
+     "fees_earned": 46000,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 46000,
+     "equity_awards": null
+    },
+    {
+     "name": "David R. Saracino",
+     "fees_earned": 48700,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": 1064,
+     "other_compensation": 29587,
+     "total": 79351,
      "equity_awards": null
     }
    ]

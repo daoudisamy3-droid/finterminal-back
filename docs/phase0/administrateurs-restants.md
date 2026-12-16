@@ -114,3 +114,99 @@ grille, moins ceux que D210 a lus), figé avec la chaîne d'avant le lot et jama
   l'intitulé de la société, il est gardé.
 - Un administrateur sans aucun montant n'est pas servi (`TKO`, Dwayne Johnson), comme avant.
 - La dette disait « deux noms dans l'en-tête » pour `PRKA` : c'était faux, l'en-tête est normal.
+
+## D210-3 — les causes mesurées, avant le correctif (2026-12-16)
+
+Les huit refus que D210-2 a laissés sont relus un par un dans les gels. Trois ne disaient pas
+ce que la dette annonçait, et `PRKA` n'avait pas de cause du tout : la voici.
+
+| symbole | ce qui refuse, mesuré |
+|---|---|
+| `RHEP` | deux appels de note derrière le nom, « C. Christian Winkle (1) (4) » : edgartools laisse tomber la LIGNE ENTIÈRE. Six payées pour sept publiées, donc tableau refusé. Avec un seul appel, les sept sont servies |
+| `BCTF` | « Non-qualified deferred compensation earnings » n'est pas classé : le motif du fournisseur s'écrit `nonqualified\s*deferred`, SANS tiret. Les 3 105 $ de Randal Rabon manquent, son total ne tombe plus |
+| `FG` | « 89,0003 » et « —3 » : le chiffre de note est collé au montant, donc la case n'est plus un montant et les honoraires manquent sur trois lignes |
+| `BFST` | « 25,024² » : même défaut en exposant. Treize lignes sur dix-huit sont hors total, de 25 024 $ chaque fois |
+| `LUCD` | « Totals » : `\btotal\b` ne le voit pas, aucune colonne n'est le total, la grille n'est pas bâtie |
+| `SYF`, `SR` | des noms de famille seuls (« Aguirre », « Borer ») : la garde exige deux mots, parce qu'un intitulé en porte un seul. Autre famille, laissée à part |
+| `PRKA` | chaque administrateur a une ligne de suite qui ne porte que « $ — », et Matthew Hansen n'a pas de total. Trois payées pour deux publiées. Autre famille, laissée à part |
+
+### Critères, posés AVANT la lecture du panel neuf
+
+- **C0** — un tableau gagné est servi ENTIER, relu sur la circulaire en direct et non sur le gel.
+- **C1** — les règles ne jouent que quand rien n'est servi : les circulaires déjà servies ne bougent
+  pas d'un montant.
+- **C2** — aucun montant lu hors de la ligne de la personne.
+- **C3** — aucun montant que la société n'attribue pas à la personne (garde « waived »).
+- **C4** — aucune ligne payée perdue.
+- **C5** — pas plus d'une seconde de lecture en plus au pire.
+- **C6** — la part des tableaux d'honoraires gagnés monte sur un panel neuf (rangs `[4::6]`).
+
+Deux critères propres à ce lot, parce que c'est là qu'un correctif peut fabriquer un faux chiffre :
+
+- **C7** — une note collée à un montant n'est retirée que si elle ne peut pas être un chiffre du
+  montant : au-delà d'un groupe de trois complet (« 89,0003 » donne 89 000, « 1 234 » reste 1 234),
+  derrière un tiret (« —3 »), ou en exposant (« 25,024² »). Un montant sans virgule n'est jamais
+  raccourci.
+- **C8** — retirer les appels de note du nom ne change pas le nom servi : `read` les retirait déjà
+  en sortie. Le gain est que le fournisseur ne jette plus la ligne.
+
+### Résultats du correctif (2026-12-16)
+
+| | panel de travail | 1er neuf | 2e neuf | **3e neuf (rang 4)** | **4e neuf (rang 5)** |
+|---|---|---|---|---|---|
+| circulaires lues | 268 | 194 | 188 | **184** | **178** |
+| avec un tableau qui parle d'honoraires | 50 | 13 | 19 | **4** | **7** |
+| tableaux gagnés | 31 → **32** | 9 | 11 → **15** | **0** | **1** |
+| montants hors de la ligne de la personne | 0 | 0 | 0 | **0** | **0** |
+| lignes payées manquantes | 0 | 0 | 0 | **0** | **0** |
+
+**Cinq tableaux gagnés, un par cause** : `BFST` (panel de travail), `RHEP`, `BCTF`, `FG` et `LUCD`
+(2e panel neuf). Quarante-quatre administrateurs servis, chacun tombant sur son total publié —
+Rabon 36 000 + 3 105 + 1 056 = 40 161, Calkins 32 994 + 25 024 = 58 018, Palumbo
+21 087 + 139 750 = 160 837.
+
+- **C0 tenu**, sur les circulaires relues EN DIRECT et non sur les gels : 0 → 7 (`RHEP`), 0 → 6
+  (`BCTF`), 0 → 6 (`FG`), 0 → 7 (`LUCD`), 0 → 18 (`BFST`).
+- **C1 tenu** : `PG`, `FDX`, `PPG`, `TKO`, `EOG`, `CRWD`, `MSFT`, `KO`, `WU` et `EPD` relus en
+  direct avant et après — **identiques au montant près**, 100 administrateurs.
+- **C2, C3, C4 tenus** sur les cinq panels : 0 montant hors ligne, 0 ligne payée perdue, aucune
+  garde « waived » franchie. Une somme de plus au 2e panel neuf, `FG` Ammerman
+  137 075 + 210 007 = 347 082 : deux cases de la MÊME ligne, voir les limites.
+- **C5 tenu** : 0,04 s au pire, contre 0,13 s avant.
+- **C7 et C8 tenus**, chacun verrouillé par un test dont le rouge a été vérifié : aucun montant
+  bien formé n'est raccourci (« 1234 », « 1,234 », « 1,234,567 », « 2024 » intacts), et le nom
+  servi ne change pas.
+- **C6 MANQUÉ : 1 tableau gagné sur 11** aux deux panels neufs. Le seul est `FKYS`, dont la
+  colonne « Non-qualified » est lue pour la première fois (Saracino 48 700 + 1 064 + 29 587
+  = 79 351). Le correctif ne généralise donc presque pas : il ferme cinq causes nommées, il
+  n'ouvre pas une famille.
+
+### Pourquoi C6 est manqué, mesuré et non supposé
+
+Sur les 11 tableaux des deux panels neufs, **3 ne sont pas des tableaux d'administrateurs** :
+`DUNXF`, `MGYR` et `SRCE` sont des annexes de la paie des DIRIGEANTS, retenues par le filtre
+parce qu'une de leurs colonnes s'appelle « Directors Fees ». Même cas que `WTG`. Sur les 8 qui
+en sont, 1 est gagné et 7 sont refusés pour des causes neuves, toutes lisibles :
+
+| symbole | cause |
+|---|---|
+| `ACOG` | le total publié ne tombe pas sur ses cases (Len Mertz : 280 000 contre 285 000) — refusé à raison |
+| `IPAR` | un nom de famille seul (« Kappauf »), comme `SYF` et `SR` |
+| `IVDA` | l'appel de note est dans sa PROPRE case après le montant (« 71,000 | (1) ») |
+| `DAR` | une seconde colonne d'honoraires (« paid in deferred stock ») et une ligne décalée d'une case |
+| `NRT` | la fonction est collée au nom par un tiret (« Ahron H. Haspel - Trustee, Audit Committee Chairperson ») |
+| `PETV` | une ligne hors total (`Dave Deming`), cause non cherchée |
+| `VENU` | « Option or Warrant Awards » n'est pas classé : `option\s*award` ne voit pas le mot intercalé |
+
+### Limites
+
+- **`FG` : la colonne « Fees Earned or Paid in Stock » est servie sous `stock_awards`, pas sous
+  `fees_earned`.** C'est la règle `_PAID_IN_STOCK` de D210-2, et elle suit le règlement : l'Item
+  402(k) réserve « Fees Earned or Paid in Cash » aux honoraires en NUMÉRAIRE et range la valeur
+  des titres sous « Stock Awards ». Le total tombe (89 000 + 347 082 = 436 082), mais le partage
+  entre honoraires et actions est le nôtre, pas celui de la société.
+- `SYF`, `SR`, `IPAR` (noms de famille seuls) et `PRKA` (une ligne de suite « $ — » par personne)
+  ne sont PAS traités ici : la garde des deux mots existe parce qu'un intitulé n'en porte qu'un,
+  la lever demande sa propre mesure. Laissés à D210-4 avec les sept ci-dessus.
+- Les deux panels neufs rendent peu de tableaux (4 et 7 contre 13 et 19) : les rangs précédents
+  ont consommé les circulaires qui en portaient. Un troisième rang ne jugerait pas mieux.

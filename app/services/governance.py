@@ -1218,7 +1218,15 @@ def read_people_names(extractor: Any) -> None:
     extractor._reads_people_names = True
 
 
-_CELL_NOTES = re.compile(r"(?:\s*\(\w{1,2}\)|\*)+$")
+# D210-3 : la note peut aussi être COLLÉE au montant — `FG` « 89,0003 » et « —3 »,
+# `BFST` « 25,024² ». Un chiffre nu n'est une note que s'il ne peut pas être un
+# chiffre du montant : au-delà d'un groupe de trois complet, ou derrière un tiret.
+# Sans cette condition « 1234 » perdrait son 4 (critère C7 de
+# `docs/phase0/administrateurs-restants.md`).
+_CELL_NOTES = re.compile(
+    r"(?:\s*\(\w{1,2}\)|\*|[¹²³⁰⁴-⁹]"
+    r"|(?<=,\d{3})\d{1,2}|(?<=[‒-―−-])\d{1,2})+$"
+)
 _AMOUNT = re.compile(r"\(?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?|[‒-―−-]+")
 _BARE_YEAR = re.compile(r"20\d\d")
 # Un appel de note écrit sans parenthèses, dans sa propre case (JPM « 6 »).
@@ -2961,6 +2969,18 @@ def _person_name(name: str) -> str:
     return name
 
 
+def _without_note_calls(rows: list[list[str]]) -> list[list[str]]:
+    """Les lignes, nom débarrassé de ses appels de note.
+
+    D210-3 : deux notes derrière un nom — `RHEP` « C. Christian Winkle (1) (4) » —
+    et edgartools laisse tomber la LIGNE ENTIÈRE, six payées pour sept publiées,
+    donc tableau refusé. Le nom servi ne change pas : `read` retirait déjà la note
+    en sortie (critère C8).
+    """
+    return [[_CELL_NOTES.sub("", c).strip() if re.search(r"[A-Za-z]{2}", c) else c
+             for c in row] for row in rows]
+
+
 def _whole_director_table(entries: list, grid: list[list[str]]) -> bool:
     """Chaque ligne payée est servie, retombe sur son total, et porte un nom de personne."""
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
@@ -3003,7 +3023,7 @@ def read_director_tables(extractor: Any) -> None:
         return getattr(reading, "grid", None) or extract_grid(table)
 
     def read(tree: Any, grid: list[list[str]], grouped: bool) -> list:
-        reading.grid = grid
+        reading.grid = [grid[0], *_without_note_calls(grid[1:])] if grid else grid
         try:
             # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
             found = extract(tree.makeelement("html")) or []
@@ -3046,6 +3066,14 @@ def read_director_tables(extractor: Any) -> None:
     extractor._find_section_table = find_section_table
     extractor._extract_table_grid = extract_table_grid
     extractor.extract_director_compensation = extract_director_compensation
+    # D210-3 : les motifs du fournisseur s'écrivent `nonqualified\s*deferred` et
+    # `\btotal\b`. Ni l'un ni l'autre ne voit sa variante : `BCTF` écrit
+    # « Non-qualified » avec un tiret, `LUCD` écrit « Totals » — et sans colonne de
+    # total la grille n'est pas bâtie du tout.
+    extractor._DIR_COMP_COLUMN_PATTERNS.append(
+        ("pension_change", re.compile(r"non[-\s]qualified\s*deferred", re.I)))
+    extractor._DIR_COMP_COLUMN_PATTERNS.append(
+        ("total", re.compile(r"^\s*totals(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$", re.I)))
     extractor._reads_director_tables = True
 
 

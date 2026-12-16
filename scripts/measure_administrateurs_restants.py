@@ -31,8 +31,9 @@ from scripts.measure_actions_administrateurs import ROOT
 from scripts.measure_remuneration_dirigeant import ATTEMPTS
 
 OPEN = ("PG", "RMNI", "FRT", "KRMN", "PRKA", "GECC", "BIRD")
-RANKS = {"neuf": 2, "neuf_2": 3}
-BEFORE = "7790c32a"
+RANKS = {"neuf": 2, "neuf_2": 3, "neuf_3": 4, "neuf_4": 5}
+# D210-3 juge sur les rangs 4 et 5 : le rang 4 n'a rendu que quatre tableaux d'honoraires.
+BEFORE = "e4fb7d26"  # D210-3 : le dernier main avant le correctif
 HEAD_ROWS = 14
 OUT = ROOT / "administrateurs-restants.json"
 

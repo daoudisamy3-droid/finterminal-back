@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 05:40 UTC — pilote local (Opus) : D211, un poste ou la moitié d'un nom portait une paie (`#1169`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre (F135 est livrée, un `PRÊT` oublié traîne en fin de sa ligne).
+- **Relu en production** : D203 est juste. `PEP` (Laguarta 2025, 23 903 545, intéressement 5 771 000) et `KEX`, 15 lignes chacun ; `SSB` (Matthews 2025, 2 547 283) aussi. `CALM` non relu.
+- **Fait** : `#1169`, non fusionnée (le pilote s'en charge) ; cache `v45`. `UG`, `REA`, `UFI`, `LOAR`, `AP`, `SCIA`, `THFF`, et les administrateurs de `SSB` et `FNMA`. 9 tableaux gelés sur 4 767, aucun sur un panel neuf de 178, aucun montant servi ne change.
+- **Règle resserrée après le premier passage sur les gels, avant le panel neuf** : elle aurait servi chez `VNOM` une partie des actions comme le tout.
+- **Tests** : gouvernance et état seulement, 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `UG` (Hiltunen 2024, 232 872) et `SSB` (Brooks : 60 000 et 12 800 000). Puis D208 (avec `VNOM`), D210, D203-2, R87.
+
 ## 2026-12-16 05:16 UTC — pilote local (Opus) : D203, la paie des dirigeants de PepsiCo manquait (`#1168`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

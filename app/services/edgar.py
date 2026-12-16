@@ -1308,7 +1308,10 @@ class EDGARService:
     #
     # v55 (D212-6) : « ELECTION OF DIRECTORS (Proposal 1) » est un titre. Un payload v54 de
     # CHDN ne sert qu'une résolution sur trois.
-    _GOVERNANCE_CACHE_VERSION = "v55"
+    #
+    # v56 (D203-2) : « BaseSalary » est un salaire, une ligne glissée est lue. Un payload
+    # v55 de CHDN sert quinze paies sans salaire, NWL ou HQY aucune paie.
+    _GOVERNANCE_CACHE_VERSION = "v56"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2313,6 +2316,7 @@ def _fetch_governance_sync(
     governance.read_header_lines(html_extractor)  # D199, après D195-3
     governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
+    governance.read_rows_under_year(html_extractor)  # D203-2, après D203
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis

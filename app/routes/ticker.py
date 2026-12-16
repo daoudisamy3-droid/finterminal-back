@@ -1370,8 +1370,10 @@ async def get_governance(
     Le pay ratio est **recoupé avant d'être servi** : `ceo_compensation` sort à
     `null` avec sa raison quand il contredit `peo_total_comp`, et `consistent`
     dit si le ratio publié recoupe ses propres composantes. La médiane des
-    salariés sort à `null` avec `median_unavailable_reason` quand le ratio et le
-    total du dirigeant la contredisent ensemble (D173).
+    salariés est celle que le passage publie et que le ratio vérifie (D213) ;
+    sinon elle sort à `null` avec `median_unavailable_reason` quand le ratio et
+    le total du dirigeant la contredisent ensemble (D173), ou `not_read` quand
+    un ratio est servi sans que nous ayons su la lire.
 
     La même circulaire sert aussi (R42-1a) la politique de trading des
     initiés, les drapeaux du calendrier des attributions (règle 402(x)), les

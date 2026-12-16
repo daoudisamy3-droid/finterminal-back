@@ -2399,7 +2399,7 @@ def _fetch_governance_sync(
             plain = filing_text.replace("\xa0", " ")
             ratio_section = _find_pay_ratio_section(plain)
             if ratio_section:
-                # D213 : BAC et HD publient la médiane au-delà des 3 000 caractères.
+                # D213 : HD et PODD publient la médiane au-delà des 3 000 caractères.
                 start = plain.index(ratio_section)
                 median_section = plain[start:start + governance.MEDIAN_SECTION_CHARS]
     except Exception as e:  # noqa: BLE001

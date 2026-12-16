@@ -58,3 +58,42 @@ Le panel dev a rendu 51 médianes sur 61, toutes justes, et deux surprises :
 Panels. **Dev** : textes « dev » de D212-2, gels de D171 et D173. **Neuf** : textes
 « neuf », « neuf2 », « neuf3 » de D212-2, gels de D176 (deux) et de D180, jamais
 lus pour la médiane ; seuls leurs comptes d'absences (27, 39 et 31) sont connus.
+
+## 4. Verdict (2026-12-16) : règle retenue
+
+| panel | ratios servis | médianes absentes avant | retrouvées | déjà servies | confirmées | remplacées |
+|---|---|---|---|---|---|---|
+| dev | 117 | 61 | 53 | 56 | 49 | 2 |
+| neuf | 283 | 145 | 133 | 138 | 136 | 1 |
+| neuf, sans les 13 dépôts déjà dans dev | 270 | 139 | 127 | 131 | 129 | 1 |
+
+- **C0** tenu : `TMDX` 127 304, `RS` 74 489, `ABBV` 169 019.
+- **C1** tenu : les 186 médianes retrouvées ont été relues une à une dans leur
+  passage (`mediane-publiee-dev.json`, `mediane-publiee-neuf.json`), aucune fausse.
+- **C2** tenu : trois remplacées, trois étaient fausses. `IBM` et `DAKT` servaient
+  un salaire de base ; **`VEEV` servait la paie du dirigeant**, 470 833 $, comme
+  salaire médian (140 473 $ : « was $470,833 and $140,473, respectively »).
+- **C3** : 185 médianes déjà servies sur 194 confirmées ; les six autres ne sont ni
+  confirmées ni contredites, et restent.
+- **C4** tenu : 92 % sur le panel neuf (la moitié était exigée).
+- En direct à la SEC, par la chaîne de l'application : `TMDX` 127 304, `RS`
+  74 489, `IBM` 49 630, `VEEV` 140 473, `HD` 37 881, `PODD` 94 703, `ORI` 83 798,
+  `CRWD` 178 015 ; `EOG`, `KO`, `AAPL` inchangés.
+
+Après ce verdict, une garde de plus, trouvée en relisant le code : un montant ne se
+vérifie pas par lui-même (`A / A` = 1, pour un ratio lu 1). Les deux panels rejoués
+rendent les mêmes comptes.
+
+## 5. Ce que la règle laisse, nommé `not_read`
+
+- **`WU`, la société de la dette** : « $36 thousand » et « $10.7 million ». L'arrondi
+  est trop gros pour que le ratio le vérifie (297 pour 293).
+- `PM` : médiane en francs suisses, ajustée du pouvoir d'achat ; `BAC` : montants
+  absents du texte rendu ; `LSTR` : tableau sans signe dollar.
+- `PPG` et d'autres : le ratio publié ne retombe pas sur les montants du texte
+  (`PPG` 14 885 022 / 47 032 = 316 pour 352 ; `NXPI` 275 pour 268 ; `COOP` 282 pour
+  291). C'est l'émetteur qui se contredit, ou un autre total : rien n'est choisi.
+- `FSBW` : ratio tronqué (24,9 publié 24).
+
+Vu au passage, non traité : `DASH` publie « 1:12 » et nous servons un ratio de
+**1**, la limite annoncée par D180. C'est la dette D215.

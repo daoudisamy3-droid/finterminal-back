@@ -1,0 +1,1343 @@
+{
+ "count": {
+  "depots": 333,
+  "ratios_servis": 283,
+  "absentes_avant": 145,
+  "retrouvees": 133,
+  "servies_avant": 138,
+  "confirmees": 136,
+  "remplacees": 1
+ },
+ "remplacees": [
+  {
+   "titre": "VEEV",
+   "depot": "0001140361-26-018796",
+   "ratio": 3.4,
+   "lue": 470833,
+   "avant": 470833.0,
+   "servie": 140473.0,
+   "passage": "Pay Ratio For fiscal 2026, the annual total compensation for Mr. Gassner and our median employee was $470,833 and $140,473, respectively. Accordingly, the "
+  }
+ ],
+ "retrouvees": [
+  {
+   "titre": "DANAHER CORP /DE/ (313616)",
+   "depot": "0000313616-26-000101",
+   "ratio": 343,
+   "lue": null,
+   "avant": null,
+   "servie": 69440.0,
+   "passage": "5, our last completed fiscal year: • the annual total compensation of Mr. Blair, as reported in the 2025 Summary Compensation Table on page 52, was $23,795,280; • the annual total compensation of the median of all Danaher employees (other than Mr. Blair) was $69,440; and • the ratio of the annual to"
+  },
+  {
+   "titre": "KEMPER Corp (860748)",
+   "depot": "0000860748-26-000030",
+   "ratio": 127,
+   "lue": null,
+   "avant": null,
+   "servie": 66248.0,
+   "passage": "ull-time and part-time employees. The median employee’s compensation was determined as of October 1, 2025, in accordance with the methodology and components used in the Summary Compensation Table for our NEOs. The 2025 total compensation was determined to be $66,248 for our median employee, ($63,214"
+  },
+  {
+   "titre": "Bridgewater Bancshares Inc (1341317)",
+   "depot": "0001104659-26-028272",
+   "ratio": 13.6,
+   "lue": null,
+   "avant": null,
+   "servie": 99039.0,
+   "passage": "in 2025, as reflected in the Summary Compensation Table included in this proxy statement. The median employee annual total compensation for 2025, using the methodology that was used to calculate Mr. Baack's compensation in the Summary Compensation Table, was $99,039. As a result, the CEO pay ratio i"
+  },
+  {
+   "titre": "National Healthcare Properties, Inc. (1561032)",
+   "depot": "0001140361-26-012359",
+   "ratio": 42,
+   "lue": null,
+   "avant": null,
+   "servie": 154192.0,
+   "passage": "ulated in a manner consistent with Item 402(u) of Regulation S-K. For 2025, the annual total compensation of Mr. Anderson, as provided in the Summary Compensation Table below, was $6,490,000. The annual total compensation of our median full-time employee was $154,192 for 2025, which was calculated u"
+  },
+  {
+   "titre": "WHIRLPOOL CORP /DE/ (106640)",
+   "depot": "0001193125-26-100387",
+   "ratio": 429,
+   "lue": null,
+   "avant": null,
+   "servie": 29782.0,
+   "passage": "ed elements, we expect that our pay ratio disclosure will fluctuate year-to-year based on our performance against the pre-established performance goals. For 2025, The median of the annual total compensation of all of our employees, other than Mr. Bitzer, was $29,782. Mr. Bitzer’s annual total compen"
+  },
+  {
+   "titre": "D",
+   "depot": "0001193125-26-115180",
+   "ratio": 107,
+   "lue": null,
+   "avant": null,
+   "servie": 149396.0,
+   "passage": "ratio of (ii) to (i), which is referred to as the “CEO pay ratio.” Mr. Blue had 2025 annual total compensation of $16,037,850 as reflected in the SEC Total column of the Summary Compensation Table. Our median employee’s annual total compensation for 2025 was $149,396. As a result, we estimate that t"
+  },
+  {
+   "titre": "Frontdoor, Inc. (1727263)",
+   "depot": "0001193125-26-131742",
+   "ratio": 99,
+   "lue": null,
+   "avant": null,
+   "servie": 92376.0,
+   "passage": "art-time employees who did not work the full fiscal 2024 year. We believe this consistently applied compensation measure reasonably reflects annualized compensation across our employee base. Our median employee’s annual total compensation for fiscal 2025 was $92,376, which includes, among other thin"
+  },
+  {
+   "titre": "Core Laboratories Inc. /DE/ (1958086)",
+   "depot": "0001193125-26-134986",
+   "ratio": 120,
+   "lue": null,
+   "avant": null,
+   "servie": 46614.0,
+   "passage": "t the annual total compensation of our CEO, Mr. Bruno, for 2025 was $5,604,877.20 for the purpose of the CEO pay ratio calculation. We determined that the median of the annual total compensation from the population of our employees (other than Mr. Bruno) was $46,614; therefore, the ratio of these tw"
+  },
+  {
+   "titre": "TDG",
+   "depot": "0001260221-26-000009",
+   "ratio": 369,
+   "lue": null,
+   "avant": null,
+   "servie": 68247.0,
+   "passage": "ach case, with annual total compensation calculated in accordance with SEC rules applicable to the Fiscal 2025 Summary Compensation Table). In FY 2025, Mr. Stein’s annual total compensation was $25,188,430. Our median employee’s annual total compensation was $68,247. The ratio of Mr. Stein’s annual "
+  },
+  {
+   "titre": "MRNA",
+   "depot": "0001308179-26-000081",
+   "ratio": 89,
+   "lue": null,
+   "avant": null,
+   "servie": 225053.0,
+   "passage": "32,217, which reflects all elements of his compensation as determined under Item 402 of Regulation S-K. The 2025 annual total compensation as determined under Item 402 of Regulation S-K for our median employee, who is employed in the U.S. as an engineer, was $225,053. The ratio of Mr. Bancel’s total"
+  },
+  {
+   "titre": "HERC HOLDINGS INC (1364479)",
+   "depot": "0001364479-26-000076",
+   "ratio": 84,
+   "lue": null,
+   "avant": null,
+   "servie": 98269.0,
+   "passage": "ructures vary amongst employees based on position and geographic location, with significant consideration given to competitive market practices. Ratio For 2025, • The median of the annual total compensation of all of our employees, other than Mr. Silber, was $98,269. • Mr. Silber’s annual total comp"
+  },
+  {
+   "titre": "TEXTRON INC (217346)",
+   "depot": "0001552781-26-000084",
+   "ratio": 190,
+   "lue": null,
+   "avant": null,
+   "servie": 111269.0,
+   "passage": "r other types of non-fixed compensation). Using this methodology for 2025, we determined that the “median employee” was a full-time, salaried employee located in the U.S. Total compensation for the median employee in the 2025 fiscal year was in the amount of $111,269. “Annual total compensation” of "
+  },
+  {
+   "titre": "AVIENT CORP (1122976)",
+   "depot": "0001628280-26-021576",
+   "ratio": 85,
+   "lue": null,
+   "avant": null,
+   "servie": 68829.0,
+   "passage": "rules requiring annual disclosure of the ratio of the median employee’s annual total compensation to the annual total compensation of the CEO. CEO (Khandpur) Annual Total Compensation for 2025 - $5,818,257 Median Employee Annual Total Compensation for 2025 - $68,829 Ratio of CEO (Khandpur) to Median"
+  },
+  {
+   "titre": "ETR",
+   "depot": "0000065984-26-000211",
+   "ratio": 88,
+   "lue": null,
+   "avant": null,
+   "servie": 189374.0,
+   "passage": "disclosure about the relationship of the annual total compensation of our employees to the annual total compensation of Andrew S. Marsh, our CEO. Ratio For 2025: • The median of the annual total compensation of all of our employees, other than Mr. Marsh, was $189,374. • Mr. Marsh's annual total comp"
+  },
+  {
+   "titre": "TEXAS INSTRUMENTS INC (97476)",
+   "depot": "0000097476-26-000078",
+   "ratio": 272,
+   "lue": null,
+   "avant": null,
+   "servie": 83617.0,
+   "passage": "Pay ratio For 2025, the median of annual total compensation of all employees of our company (other than our CEO) was $83,617. The annual total compensation of"
+  },
+  {
+   "titre": "PARK NATIONAL CORP /OH/ (805676)",
+   "depot": "0000805676-26-000021",
+   "ratio": 38.98,
+   "lue": null,
+   "avant": null,
+   "servie": 76376.0,
+   "passage": "ompensation of Park’s Chairman/CEO, as reported in the Summary Compensation Table for 2025, which was $2,977,449; • the annual total compensation of the median employee of all employees of Park and our subsidiaries (other than Park’s Chairman/CEO), which was $76,376; and • the ratio of (i) the annua"
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "ratio": 292,
+   "lue": null,
+   "avant": null,
+   "servie": 101639.0,
+   "passage": "ian employee. For fiscal 2025, our last completed fiscal year: • the annual total compensation of our CEO, as shown in the Summary Compensation Table, was $29,701,097; • the annual total compensation of our median employee, calculated as described below, was $101,639; and • the resulting ratio was 2"
+  },
+  {
+   "titre": "CF Industries Holdings, Inc. (1324404)",
+   "depot": "0001104659-26-029482",
+   "ratio": 88,
+   "lue": null,
+   "avant": null,
+   "servie": 155394.0,
+   "passage": "l compensation for our median employee using the same methodology we use for our named executive officers as required to be set forth in the Summary Compensation Table included in this Proxy Statement. Our median employee’s 2025 annual total compensation was $155,394. As a result, we estimate that M"
+  },
+  {
+   "titre": "CENTRAL PACIFIC FINANCIAL CORP (701347)",
+   "depot": "0001140361-26-008251",
+   "ratio": 36.1,
+   "lue": null,
+   "avant": null,
+   "servie": 76473.0,
+   "passage": "sation for Mr. Martines includes base salary, restricted stock grants, non-equity incentive compensation, and other compensation, which includes the Company matching contributions described above. For 2025, our median employee’s annual total compensation was $76,473. The annual total compensation of"
+  },
+  {
+   "titre": "NISOURCE INC. (1111711)",
+   "depot": "0001140361-26-011851",
+   "ratio": 106,
+   "lue": null,
+   "avant": null,
+   "servie": 125021.0,
+   "passage": "ying the “median employee.” Once we identified our median employee, we combined all of the elements of such employee’s compensation for 2025 in accordance with the requirements of Item 402(c)(2)(x) of Regulation S-K, resulting in annual total compensation of $125,021. For the year ended December 31,"
+  },
+  {
+   "titre": "FAIR ISAAC CORP (814547)",
+   "depot": "0001193125-26-024403",
+   "ratio": 368,
+   "lue": null,
+   "avant": null,
+   "servie": 98000.0,
+   "passage": "an of the annual total compensation of all our employees and the annual total compensation of our Chief Executive Officer, William Lansing (our “CEO”): For fiscal 2025: the median of the annual total compensation of all our employees, other than our CEO, was $98,000; the annual total compensation of"
+  },
+  {
+   "titre": "Terreno Realty Corp (1476150)",
+   "depot": "0001193125-26-116759",
+   "ratio": 17.2,
+   "lue": null,
+   "avant": null,
+   "servie": 314660.0,
+   "passage": "mployee pay for the 2025 fiscal year was 17.2 to 1. Compensation of Each of Chairman and Chief Executive Officer and the President Base Salary $ 800,000 160,680 Bonus — 75,000 Stock Awards 4,603,498 72,000 All other compensation 10,500 6,980 Total $ 5,413,998 314,660 As permitted by SEC rules, we us"
+  },
+  {
+   "titre": "Graham Holdings Co (104889)",
+   "depot": "0001193125-26-120813",
+   "ratio": 83,
+   "lue": null,
+   "avant": null,
+   "servie": 48092.0,
+   "passage": "Pay Ratio”). The Company’s median employee compensation in 2025, calculated using Summary Compensation Table requirements, was $48,092 and its Chief Executive Officer’s"
+  },
+  {
+   "titre": "Ovintiv Inc. (1792580)",
+   "depot": "0001193125-26-124351",
+   "ratio": 70.6,
+   "lue": null,
+   "avant": null,
+   "servie": 194016.0,
+   "passage": "nnual total compensation for 2025 calculated in accordance with Item 402 of Regulation S-K (which includes 2025 base salary, grant date fair value of LTI awards, annual bonus, Company contributions to retirement plan, annual allowance and other benefits) was $194,016. As a result, in accordance with"
+  },
+  {
+   "titre": "TER",
+   "depot": "0001193125-26-127504",
+   "ratio": 120,
+   "lue": null,
+   "avant": null,
+   "servie": 117600.0,
+   "passage": " a reasonable estimate calculated in a manner consistent with Item 402(u) of Regulation S-K. For 2025, Teradyne’s last completed fiscal year: • the median of the annual total compensation of all Teradyne employees (other than the Chief Executive Officer) was $117,600; • the annual total compensation"
+  },
+  {
+   "titre": "INSTEEL INDUSTRIES INC (764401)",
+   "depot": "0001308179-26-000001",
+   "ratio": 46,
+   "lue": null,
+   "avant": null,
+   "servie": 75515.0,
+   "passage": "al compensation of our CEO for fiscal 2025 was $3,447,259, as shown in the Summary Compensation Table on page 30, and the annual total compensation for our median employee, calculated in accordance with the requirements of the Summary Compensation Table, was $75,515, resulting in a pay ratio of 46 t"
+  },
+  {
+   "titre": "CNX Resources Corp (1070412)",
+   "depot": "0001308179-26-000153",
+   "ratio": 42,
+   "lue": null,
+   "avant": null,
+   "servie": 174876.0,
+   "passage": "nual total compensation calculated in accordance with SEC rules applicable to the Summary Compensation Table). For fiscal year 2025, the values are as follows: Mr. DeIuliis’ annual total compensation — $7,420,318 Median employee’s annual total compensation — $174,876 Ratio of Mr. DeIuliis’ annual to"
+  },
+  {
+   "titre": "First Internet Bancorp (1562463)",
+   "depot": "0001562463-26-000031",
+   "ratio": 16.5,
+   "lue": null,
+   "avant": null,
+   "servie": 90407.0,
+   "passage": "Pay Ratio The annual total compensation for our Chief Executive Officer for 2025 was $1,492,001, as reflected in the Summary Compensation Table appearing above. We estimate that the median employee’s annual total compensation was $90,407 for 2025. This comparison results"
+  },
+  {
+   "titre": "i3 Verticals, Inc. (1728688)",
+   "depot": "0001728688-26-000009",
+   "ratio": 4.39,
+   "lue": null,
+   "avant": null,
+   "servie": 80000.0,
+   "passage": "he median employee as set forth above, which was also the same methodology we use for our named executive officers as set forth in the 2025 Summary Compensation Table included in this Proxy Statement. The total annual compensation calculated was $351,182 and $80,000 for our CEO and our median employ"
+  },
+  {
+   "titre": "Everus Construction Group, Inc. (2015845)",
+   "depot": "0002015845-26-000019",
+   "ratio": 52,
+   "lue": null,
+   "avant": null,
+   "servie": 93574.0,
+   "passage": "ual total compensation of our employees and annual total compensation of our CEO, Mr. Thiede. The 2025 annual total compensation for Mr. Thiede was $4,862,601, and the median of the 2025 annual total compensation of all our employees (other than the CEO) was $93,574. Accordingly, the ratio of the an"
+  },
+  {
+   "titre": "Valaris Ltd (314808)",
+   "depot": "0000314808-25-000063",
+   "ratio": 68,
+   "lue": null,
+   "avant": null,
+   "servie": 113707.0,
+   "passage": "Pay Ratio We determined that, for the year ended December 31, 2024, (1) the annual total compensation of our \"median employee\" was $113,707; (2) the annual total compensati"
+  },
+  {
+   "titre": "Meritage Homes CORP (833079)",
+   "depot": "0000833079-25-000081",
+   "ratio": 88,
+   "lue": null,
+   "avant": null,
+   "servie": 135529.0,
+   "passage": "e annual total compensation of the individual identified as the median paid employee (other than the CEO) to the annual total compensation of the CEO. Our pay ratio disclosure is presented below: Median Employee annual total compensation (other than the CEO) $135,529 CEO annual total compensation $1"
+  },
+  {
+   "titre": "QuantumScape Corp (1811414)",
+   "depot": "0000950170-25-058125",
+   "ratio": 92,
+   "lue": null,
+   "avant": null,
+   "servie": 216222.0,
+   "passage": ". Singh and Dr. Sivaram). For our last completed fiscal year, which ended December 31, 2024: • The median of the total annual compensation of all employees of our Company, including temporary employees and interns and excluding Mr. Singh and Dr. Sivaram, was $216,222. • Mr. Singh’s annual total comp"
+  },
+  {
+   "titre": "Nuvalent, Inc. (1861560)",
+   "depot": "0000950170-25-059295",
+   "ratio": 25,
+   "lue": null,
+   "avant": null,
+   "servie": 688370.0,
+   "passage": " all our employees, excluding our Chief Executive Officer, and the annual total compensation of our Chief Executive Officer. CEO Pay Ratio for 2024 • The median of the annual total compensation of all our employees, excluding our Chief Executive Officer, was $688,370. • The annual total compensation"
+  },
+  {
+   "titre": "IRON MOUNTAIN INC (1020569)",
+   "depot": "0001020569-25-000094",
+   "ratio": 495,
+   "lue": null,
+   "avant": null,
+   "servie": 37085.0,
+   "passage": "ould result in a significant change to our pay ratio disclosure; therefore, we used the median employee identified as of December 31, 2023 to complete the calculation for the year ended December 31, 2024: ▲ The median employee’s annual total compensation was $37,085; ▲ The annual total compensation "
+  },
+  {
+   "titre": "AMPHENOL CORP /DE/ (820313)",
+   "depot": "0001104659-25-032005",
+   "ratio": 969,
+   "lue": null,
+   "avant": null,
+   "servie": 17712.0,
+   "passage": "vailing wage rates in the local markets in which we operate. For 2024, our last completed fiscal year: • The annual total compensation of the employee identified at the median compensation level (the “Median Employee”) of the Company, other than the CEO, was $17,712. • The annual total compensation "
+  },
+  {
+   "titre": "Mersana Therapeutics, Inc. (1442836)",
+   "depot": "0001104659-25-040448",
+   "ratio": 5,
+   "lue": null,
+   "avant": null,
+   "servie": 316460.0,
+   "passage": "dian employee was identified, we calculated the median employee’s annual total compensation in accordance with the rules applicable to the Summary Compensation Table. The total compensation for 2024 for our median employee, identified as discussed above, was $316,460. Our Chief Executive Officer’s c"
+  },
+  {
+   "titre": "NORTHROP GRUMMAN CORP /DE/ (1133421)",
+   "depot": "0001133421-25-000016",
+   "ratio": 222,
+   "lue": null,
+   "avant": null,
+   "servie": 109782.0,
+   "passage": "t change to our pay ratio. We calculated the median employee’s annual total compensation in the same manner as the CEO’s annual total compensation as calculated in the Summary Compensation Table on page 70. The median employee’s annual total compensation was $109,782, which includes other forms of c"
+  },
+  {
+   "titre": "MRC GLOBAL INC. (1439095)",
+   "depot": "0001193125-25-083481",
+   "ratio": 70,
+   "lue": null,
+   "avant": null,
+   "servie": 85979.0,
+   "passage": "─────────────────────────────────────── Base Salary or Pay $860,000 $73,763 Annual Incentive Compensation $658,657 $2,720 Long Term Equity Awards $4,446,383 $0 All Other Compensation $27,554 $1,471 Benefits Not Reported in SCT* $9,653 $8,025 Total $6,002,247 $85,979 CEO to Median Employee Pay Ratio "
+  },
+  {
+   "titre": "SEACOR Marine Holdings Inc. (1690334)",
+   "depot": "0001193125-25-091402",
+   "ratio": 67,
+   "lue": null,
+   "avant": null,
+   "servie": 56429.0,
+   "passage": "t, our CEO, relative to the annual total compensation of our median employee. For the fiscal year ended December 31, 2024: the annual total compensation paid to the individual who was identified as the median employee of our company (other than our CEO), was $56,429; the annual total compensation of"
+  },
+  {
+   "titre": "LyondellBasell Industries N.V. (1489393)",
+   "depot": "0001308179-25-000443",
+   "ratio": 152,
+   "lue": null,
+   "avant": null,
+   "servie": 111898.0,
+   "passage": "Pay Ratio Pursuant to SEC rules, we are required to provide the following information with respect to fiscal 2024: The annual total compensation of the global median employee of our company (other than Mr. Vanacker, our CEO), was $111,898; The annual total compensation o"
+  },
+  {
+   "titre": "INTERFACE INC (715787)",
+   "depot": "0001437749-25-010491",
+   "ratio": 92,
+   "lue": null,
+   "avant": null,
+   "servie": 60557.51,
+   "passage": "ployee, both the CEO and median employee’s annual total compensation are calculated consistent with the disclosure requirements of executive compensation under Item 402(c)(2)(x) of Regulation S-K. For 2024, the median employee’s annual total compensation was $60,557.51, and the total annual compensa"
+  },
+  {
+   "titre": "Carlyle Group Inc. (1527166)",
+   "depot": "0001527166-25-000032",
+   "ratio": 110,
+   "lue": null,
+   "avant": null,
+   "servie": 269443.0,
+   "passage": " for purposes of calculating our CEO Pay Ratio for 2024. 2024 Pay Ratio For 2024, the total compensation for Mr. Schwartz, our principal executive officer as of December 31, 2024, was $29,590,176. For 2024, our median employee’s annual total compensation was $269,443. Based on the aggregate principa"
+  },
+  {
+   "titre": "Commercial Vehicle Group, Inc. (1290900)",
+   "depot": "0001628280-25-017895",
+   "ratio": 101,
+   "lue": null,
+   "avant": null,
+   "servie": 19646.0,
+   "passage": "Griffin, interim President and CEO, and Mr. Bevis, former President and CEO, to the annual total compensation of our median employee: For 2024, our last completed fiscal year: • the median compensation of our employees (other than our President and CEO), was $19,646; and • the annual total compensat"
+  },
+  {
+   "titre": "Surgery Partners, Inc. (1638833)",
+   "depot": "0001638833-25-000084",
+   "ratio": 119,
+   "lue": null,
+   "avant": null,
+   "servie": 54265.0,
+   "passage": " total compensation of all our employees (other than the Chief Executive Officer) (the \"CEO Pay Ratio\"). For 2024: • Total annual compensation for Mr. Evans: $6,461,203 • Median annual total compensation of all employees (other than Chief Executive Officer): $54,265 • Ratio of the annual total compe"
+  },
+  {
+   "titre": "ETN",
+   "depot": "0001193125-26-105117",
+   "ratio": 128,
+   "lue": null,
+   "avant": null,
+   "servie": 61945.0,
+   "passage": "mployees outside the United States were converted to United States Dollars by applying the applicable exchange rates in effect on the measurement date. No cost of living adjustments were applied in our methodology. Our median employee’s total compensation of $61,945 was calculated in the same manner"
+  },
+  {
+   "titre": "PLD",
+   "depot": "0001193125-26-115132",
+   "ratio": 177,
+   "lue": null,
+   "avant": null,
+   "servie": 141121.0,
+   "passage": "on of our employees and the annual total compensation of our CEO, Mr. Moghadam: For 2025, our last completed fiscal year: l the annual total compensation of the employee identified at the median of our company as of December 31, 2025 (other than the CEO) was $141,121; and l the annual total compensa"
+  },
+  {
+   "titre": "SO",
+   "depot": "0000092122-26-000028",
+   "ratio": 163,
+   "lue": null,
+   "avant": null,
+   "servie": 173100.0,
+   "passage": "Statement Executive Compensation Tables 4 The annual total compensation of the median employee, calculated in accordance with the Summary Compensation Table requirements and including amounts paid under nondiscriminatory health and welfare benefit plans, was $173,100. The median employee is an Elect"
+  },
+  {
+   "titre": "ENB",
+   "depot": "0001193125-19-088225",
+   "ratio": 86,
+   "lue": null,
+   "avant": null,
+   "servie": 111341.0,
+   "passage": "he annual total compensation of our President & Chief Executive Officer, Mr. Monaco, and the ratio of those two values: The 2018 annual total compensation of the median employee of Enbridge (other than our President & Chief Executive Officer, Mr. Monaco) was $111,341; The 2018 annual total compensat"
+  },
+  {
+   "titre": "REGN",
+   "depot": "0001308179-26-000340",
+   "ratio": 42,
+   "lue": null,
+   "avant": null,
+   "servie": 174138.0,
+   "passage": "compensation of our principal executive officer, Dr. Schleifer, and the ratio of these two amounts. We have determined the total compensation of our median employee (based on the 2025 annual total compensation of our employees, excluding Dr. Schleifer) to be $174,138. The total 2025 compensation of "
+  },
+  {
+   "titre": "DUK",
+   "depot": "0001104659-26-032443",
+   "ratio": 106,
+   "lue": null,
+   "avant": null,
+   "servie": 132604.0,
+   "passage": " annual total compensation of Harry Sideris, our CEO, to the annual total compensation of our median employee. We estimated the median of the 2025 annual total compensation of our employees, using the rules applicable to the Summary Compensation Table, to be $132,604. The annual total compensation o"
+  },
+  {
+   "titre": "SNOW",
+   "depot": "0001640147-26-000019",
+   "ratio": 67,
+   "lue": null,
+   "avant": null,
+   "servie": 330699.0,
+   "passage": "oyee whose compensation was at the median of the compensation of all of our employees (median employee), referred to as “pay ratio” disclosure. For Fiscal Year 2026, the median of the annual total compensation of all of our employees (other than the CEO) was $330,699 and the annual total compensatio"
+  },
+  {
+   "titre": "MPC",
+   "depot": "0001510295-26-000023",
+   "ratio": 102,
+   "lue": null,
+   "avant": null,
+   "servie": 186132.0,
+   "passage": "................ $19,016,261 Ms. Mannen’s total compensation as CEO .................................................................... $19,016,261 Median employee’s annual total compensation ................................................................. $186,132 Median employee’s annual total c"
+  },
+  {
+   "titre": "ICE",
+   "depot": "0001193125-26-134700",
+   "ratio": 196,
+   "lue": null,
+   "avant": null,
+   "servie": 112902.0,
+   "passage": "the median employee. Mr. Sprecher had 2025 annual total compensation of $22,133,386, as reflected in the 2025 Summary Compensation Table above. Our identified median employee’s annual total compensation for 2025, as calculated using the same methodology, was $112,902. As a result, we estimate that M"
+  },
+  {
+   "titre": "MMM",
+   "depot": "0000066740-26-000151",
+   "ratio": 316,
+   "lue": null,
+   "avant": null,
+   "servie": 66524.0,
+   "passage": "ees (whether pursuant to the de minimis exemption for foreign employees or any other permitted exclusion) when making this determination. As determined in accordance with Item 402 of Regulation S-K, the 2025 total compensation was $21,005,009 for our CEO and $66,524 for our median employee. Among ot"
+  },
+  {
+   "titre": "PSX",
+   "depot": "0001534701-26-000010",
+   "ratio": 145,
+   "lue": null,
+   "avant": null,
+   "servie": 159592.0,
+   "passage": "cer, Mr. Lashier. For 2025, the annual total compensation of our Chief Executive Officer was 145 times that of the median of the annual total compensation of all employees, based on annual total compensation of $23,143,982 for the Chief Executive Officer and $159,592 for the median employee. For 202"
+  },
+  {
+   "titre": "BNY",
+   "depot": "0001193125-26-092500",
+   "ratio": 1018,
+   "lue": null,
+   "avant": null,
+   "servie": 81987.0,
+   "passage": " Ratio Pay Ratio set forth below is the annual total compensation of our median employee, the annual total compensation of Mr. Vince, and the ratio of those two values: The 2025 annual total compensation of the median employee of BNY (other than our CEO) was $81,9871.; The 2025 annual total compensa"
+  },
+  {
+   "titre": "CSX",
+   "depot": "0001628280-26-021944",
+   "ratio": 123,
+   "lue": null,
+   "avant": null,
+   "servie": 122362.0,
+   "passage": "ion is a reasonable estimate calculated in a manner consistent with Item 402(u) of Regulation S-K. For 2025, the last completed fiscal year: uThe annual total compensation of the individual identified as the Company’s median employee, other than the CEO, was $122,362. This represents a decrease of $"
+  },
+  {
+   "titre": "MSI",
+   "depot": "0001193125-26-139004",
+   "ratio": 322,
+   "lue": null,
+   "avant": null,
+   "servie": 106940.0,
+   "passage": " increase from 2024 primarily due to the Board’s decision to increase Mr. Brown’s 2025 LTI opportunity by 20% from $22.865 million in 2024 to $27.365 million in 2025. The median of the annual total compensation of all our employees (other than Mr. Brown) was $106,940 in 2025. In order to determine t"
+  },
+  {
+   "titre": "WMB",
+   "depot": "0001193125-26-112643",
+   "ratio": 61,
+   "lue": null,
+   "avant": null,
+   "servie": 143269.0,
+   "passage": "depiction of total earnings for the purpose of identifying our median employee. We then calculated the median employee’s compensation in the same manner as the named executive officers in the Summary Compensation Table. Our median employee’s compensation was $143,269. Our CEO’s disclosed compensatio"
+  },
+  {
+   "titre": "EMR",
+   "depot": "0000032604-26-000059",
+   "ratio": 616,
+   "lue": 34049755,
+   "avant": null,
+   "servie": 55252.0,
+   "passage": "compensation measure, then selected an employee from within that group. We determined that the 2026 Summary Compensation Table total compensation and value of nondiscriminatory medical and dental benefits for our CEO and median employee were $34,049,755, and $55,252 respectively, which includes $25,"
+  },
+  {
+   "titre": "CMCSA",
+   "depot": "0001193125-26-177138",
+   "ratio": 381,
+   "lue": null,
+   "avant": null,
+   "servie": 92390.0,
+   "passage": "hereto, should not be compared on an “apples-to-apples” basis. We have estimated that our pay ratio for 2025 is 381 to 1, calculated by dividing Mr. Roberts’ 2025 total compensation set forth in the Summary Compensation Table, adjusted as described below, by $92,390, which represents the annual tota"
+  },
+  {
+   "titre": "TT",
+   "depot": "0001628280-26-026679",
+   "ratio": 402,
+   "lue": null,
+   "avant": null,
+   "servie": 67812.0,
+   "passage": "ble estimate of annual compensation of our employees. We calculated the median employee’s total annual compensation in accordance with the requirements of the Summary Compensation Table. Based on such calculation, our median employee’s total compensation was $67,812, while our CEO’s compensation was"
+  },
+  {
+   "titre": "AMT",
+   "depot": "0001053507-26-000088",
+   "ratio": 164,
+   "lue": null,
+   "avant": null,
+   "servie": 90534.0,
+   "passage": "p between the annual total compensation of our median employee and Steven O. Vondran, our CEO: For 2025, our last completed fiscal year: • The annual total compensation of the employee identified as the median employee of our Company (other than our CEO) was $90,534; and • The annual total compensat"
+  },
+  {
+   "titre": "SHW",
+   "depot": "0000089800-26-000025",
+   "ratio": 248,
+   "lue": null,
+   "avant": null,
+   "servie": 60049.0,
+   "passage": "lated the annual total compensation for both Ms. Petz and our median employee using the same methodology that is used for the Summary Compensation Table. • Ms. Petz’s annual total compensation - $14,914,317 • Our median employee’s annual total compensation - $60,049 • Ratio of Ms. Petz’s annual tota"
+  },
+  {
+   "titre": "RCL",
+   "depot": "0000884887-26-000017",
+   "ratio": 1260,
+   "lue": null,
+   "avant": null,
+   "servie": 19027.0,
+   "passage": "sation) to identify our median employee. We did not annualize the pay for our employees when identifying our median. We determined that this person was a crew member whose total compensation for 2025, calculated consistent with Item 402(c) of Regulation, was $19,027. This figure includes shipboard p"
+  },
+  {
+   "titre": "ELV",
+   "depot": "0001156039-26-000031",
+   "ratio": 286,
+   "lue": null,
+   "avant": null,
+   "servie": 79007.0,
+   "passage": "stent with the Summary Compensation Table executive compensation disclosure requirements, plus the value of employer-paid health insurance contributions. For 2025: • The annual total compensation of the median employee of our Company, as described below, was $79,007. • The annual total compensation "
+  },
+  {
+   "titre": "HLT",
+   "depot": "0001585689-26-000023",
+   "ratio": 549,
+   "lue": null,
+   "avant": null,
+   "servie": 50461.0,
+   "passage": "PAY RATIO For the fiscal year ended December 31, 2025, we estimate that the ratio of the 2025 annual total compensation of our CEO, which was $27,692,276(1), to the 2025 annual total compensation of our median employee, which was $50,461(2), was 549:1. In accordance with"
+  },
+  {
+   "titre": "CVNA",
+   "depot": "0001690820-26-000024",
+   "ratio": 194,
+   "lue": null,
+   "avant": null,
+   "servie": 43236.0,
+   "passage": "PAY RATIO The 2025 annual total compensation of our median-compensated employee other than Mr. Garcia was $43,236. We identified our median-compens"
+  },
+  {
+   "titre": "NOC",
+   "depot": "0001133421-26-000007",
+   "ratio": 224,
+   "lue": null,
+   "avant": null,
+   "servie": 112998.0,
+   "passage": "t change to our pay ratio. We calculated the median employee’s annual total compensation in the same manner as the CEO’s annual total compensation as calculated in the Summary Compensation Table on page 70. The median employee’s annual total compensation was $112,998, which includes other forms of c"
+  },
+  {
+   "titre": "EPD",
+   "depot": "0001193125-22-267594",
+   "ratio": 92,
+   "lue": null,
+   "avant": null,
+   "servie": 112858.0,
+   "passage": "Pay Ratio Disclosure The median of the total annual compensation of all employees of EPCO, other than our Co-CEOs, was $112,858 for the year ended December 31, "
+  },
+  {
+   "titre": "NSC",
+   "depot": "0001193125-26-127620",
+   "ratio": 137,
+   "lue": null,
+   "avant": null,
+   "servie": 118895.0,
+   "passage": " CEO: ■ We calculated each element of the median employee’s compensation for 2025 in accordance with the SEC rules for reporting compensation in the Summary Compensation Table of the proxy. Under this calculation, the median employee's total compensation was $118,895. ■ For the annual total compensa"
+  },
+  {
+   "titre": "ORLY",
+   "depot": "0000898173-26-000014",
+   "ratio": 128,
+   "lue": null,
+   "avant": null,
+   "servie": 33054.0,
+   "passage": "─────────────────────────────────────────────────────── Annual total compensation, as determined under the Rule, for the Company’s Chief Executive Officer $ 4,231,108 Annual total compensation, as determined under the Rule, for the Company’s median employee $ 33,054 CEO-to-median employee pay ratio "
+  },
+  {
+   "titre": "AON",
+   "depot": "0001193125-26-187428",
+   "ratio": 826,
+   "lue": null,
+   "avant": null,
+   "servie": 89327.0,
+   "passage": " between the annual total compensation of our median employee and the annual total compensation of our Chief Executive Officer, Mr. Case. For 2025, our last completed fiscal year, the median annual total compensation of our employees (excluding Mr. Case) was $89,327, and the annual total compensatio"
+  },
+  {
+   "titre": "CI",
+   "depot": "0001739940-26-000023",
+   "ratio": 310,
+   "lue": null,
+   "avant": null,
+   "servie": 73674.0,
+   "passage": " total annual compensation in accordance with the requirements of the Summary Compensation Table. Based on our calculation for 2025, our CEO’s annual total compensation for 2025 was $22,866,134 and our median employee’s annual total compensation for 2025 was $73,674. Accordingly, we estimated our CE"
+  },
+  {
+   "titre": "APO",
+   "depot": "0001193125-26-177321",
+   "ratio": 5,
+   "lue": null,
+   "avant": null,
+   "servie": 189150.0,
+   "passage": " of the principal executive officer (“PEO”) to the total annual compensation of the median employee (calculated excluding the PEO), and our ratio is as follows: Mr. Rowan’s total annual compensation as PEO: $913,367 Median employee total annual compensation: $189,150 Ratio of PEO to median employee "
+  },
+  {
+   "titre": "GWW",
+   "depot": "0001104659-26-025575",
+   "ratio": 172,
+   "lue": null,
+   "avant": null,
+   "servie": 67858.0,
+   "passage": "o disclosure calculation is $11,622,917, which differs from the total compensation described in the Summary Compensation Table on page 58 by the amount of his estimated health and wellness benefits. The median employee’s estimated 2025 total compensation was $67,858 (which includes compensation of $"
+  },
+  {
+   "titre": "COR",
+   "depot": "0001628280-26-003061",
+   "ratio": 198,
+   "lue": null,
+   "avant": null,
+   "servie": 92438.0,
+   "passage": " Using a Consistently Applied Compensation Measure (“CACM”), as more fully set forth below, we determined that the annual total compensation of our median employee of those employed as of August 1, 2024, other than the CEO and certain non-U.S. employees, was $92,438. Our CEO’s fiscal 2025 total comp"
+  },
+  {
+   "titre": "VRT",
+   "depot": "0001193125-26-174898",
+   "ratio": 658,
+   "lue": null,
+   "avant": null,
+   "servie": 27811.0,
+   "passage": "rial assumptions: Pay was annualized for employees who worked a partial year. Foreign currencies were converted into U.S. dollars. Total compensation for 2025 for Mr. Albertazzi was $18,311,719. Our median employee’s estimated total compensation for 2025 was $27,811. Therefore, the ratio of our 2025"
+  },
+  {
+   "titre": "BSX",
+   "depot": "0000885725-26-000025",
+   "ratio": 348,
+   "lue": null,
+   "avant": null,
+   "servie": 67539.0,
+   "passage": "el F. Mahoney, our CEO. The following paragraphs describe our methodology and the resulting CEO Pay Ratio. For 2025, our last completed fiscal year: • the annual total compensation of the employee identified at median of our Company (other than our CEO), was $67,539; and • the annual total compensat"
+  },
+  {
+   "titre": "PSA",
+   "depot": "0001193125-26-128991",
+   "ratio": 255,
+   "lue": 140102,
+   "avant": null,
+   "servie": 38819.0,
+   "passage": " our median employee is one of our 4,836 employees who work at one of our self-storage facilities serving our customers. This employee is paid on an hourly basis. The 2025 annual total compensation for our median employee as determined based on SEC rules was $38,819. The 2025 annual total compensati"
+  },
+  {
+   "titre": "DDOG",
+   "depot": "0001628280-26-028118",
+   "ratio": 131,
+   "lue": null,
+   "avant": null,
+   "servie": 206250.0,
+   "passage": "ned under Item 402 of Regulation S-K for our Chief Executive Officer was $27,055,481, as reported in the 2025 Summary Compensation Table. The annual total compensation as determined under Item 402 of Regulation S-K of our median employee for fiscal 2025 was $$206,250. The ratio of our Chief Executiv"
+  },
+  {
+   "titre": "CAH",
+   "depot": "0001308179-26-000402",
+   "ratio": 288,
+   "lue": null,
+   "avant": null,
+   "servie": 78316.0,
+   "passage": "nd SEC rules require us to provide the ratio of the annual total compensation of Mr. Hollar, our CEO, to the annual total compensation of our median employee. For fiscal 2026, the median annual total compensation of all our employees (other than the CEO) was $78,316. Mr. Hollar’s annual total compen"
+  },
+  {
+   "titre": "EW",
+   "depot": "0001099800-26-000015",
+   "ratio": 194,
+   "lue": null,
+   "avant": null,
+   "servie": 89827.0,
+   "passage": ". Based on SEC rules for this disclosure and applying the methodology described below, we have determined that our CEO’s total compensation for 2025 was 17,454,255, and the median of the total 2025 compensation of all of our employees (excluding our CEO) was $89,827. We estimate the ratio of our CEO"
+  },
+  {
+   "titre": "HOOD",
+   "depot": "0001783879-26-000053",
+   "ratio": 15.5,
+   "lue": null,
+   "avant": null,
+   "servie": 194162.0,
+   "passage": "mpensation Table included in this proxy statement. • Mr. Tenev’s annual total compensation for 2025 was $3,004,978, as reported in the Summary Compensation Table included in this proxy statement. • Our median employee’s annual total compensation for 2025 was $194,162. • For 2025, Mr. Tenev’s annual "
+  },
+  {
+   "titre": "BDX",
+   "depot": "0001628280-25-057846",
+   "ratio": 374,
+   "lue": null,
+   "avant": null,
+   "servie": 45831.0,
+   "passage": "uired to disclose the ratio of our CEO’s annual total compensation to the median of the annual total compensation of all our other worldwide employees. For fiscal year 2025, the median annual total compensation of all our employees (other than Mr. Polen) was $45,831 and Mr. Polen’s annual total comp"
+  },
+  {
+   "titre": "BE",
+   "depot": "0001628280-26-024237",
+   "ratio": 35.6,
+   "lue": null,
+   "avant": null,
+   "servie": 98317.0,
+   "passage": "oyees. We believe that this measure reflects the annual compensation of our employees. Cost of living adjustments were not made. For 2025, we identified the median employee to be a full-time employee in the U.S. paid in U.S. Dollars whose total earnings were $98,317. Dr. Sridhar’s annual total compe"
+  },
+  {
+   "titre": "TFC",
+   "depot": "0001193125-26-107144",
+   "ratio": 137,
+   "lue": null,
+   "avant": null,
+   "servie": 104397.0,
+   "passage": "atio of the annual total compensation of our Chief Executive Officer to the annual total compensation of our median employee (teammate). For 2025, Mr. Rogers’s annual total compensation was $14,333,032, and our median teammate’s annual total compensation was $104,397. These amounts are determined in"
+  },
+  {
+   "titre": "GRMN",
+   "depot": "0001308179-26-000318",
+   "ratio": 167,
+   "lue": null,
+   "avant": null,
+   "servie": 46356.0,
+   "passage": ", the respective annual total compensation for our median employee and for Mr. Pemble, and the ratio of Mr. Pemble’s annual total compensation to the median employee’s annual total compensation, are set forth below. Median employee annual total compensation: $46,356. Mr. Pemble (PEO) annual total co"
+  },
+  {
+   "titre": "AME",
+   "depot": "0001037868-26-000062",
+   "ratio": 258,
+   "lue": null,
+   "avant": null,
+   "servie": 63719.0,
+   "passage": "logy we use for our named executive officers as set forth in the Summary Compensation Table - 2025 on page 36. The 2025 annual total compensation for our CEO was $16,462,630. The 2025 annual total compensation for our median employee, including overtime, was $63,719. The ratio of our CEO’s annual to"
+  },
+  {
+   "titre": "DAL",
+   "depot": "0001308179-26-000345",
+   "ratio": 190,
+   "lue": null,
+   "avant": null,
+   "servie": 100976.0,
+   "passage": "on paid to our median employee as well as the ratio of the pay of our Chief Executive Officer to the median employee. For 2025: the annual total compensation of the employee identified at median of all our employees other than our Chief Executive Officer was $100,976; the annual total compensation o"
+  },
+  {
+   "titre": "XEL",
+   "depot": "0000072903-26-000063",
+   "ratio": 108,
+   "lue": null,
+   "avant": null,
+   "servie": 147664.0,
+   "passage": "n practices as of December 1, 2025 that could reasonably result in a change in pay ratio. For 2025, our median employee’s annual total compensation, calculated using the same methodology that we used to determine the annual total compensation of the CEO, was $147,664. Comparing the annual total CEO "
+  },
+  {
+   "titre": "ONC",
+   "depot": "0001104659-26-049655",
+   "ratio": 218,
+   "lue": null,
+   "avant": null,
+   "servie": 82226.0,
+   "passage": "ied, we calculated the median employee’s annual target total direct compensation in accordance with the requirements of the Summary Compensation Table. Our median employee compensation in 2025 as calculated using Summary Compensation Table requirements was US$82,226. Our Chief Executive Officer’s co"
+  },
+  {
+   "titre": "FANG",
+   "depot": "0001308179-26-000242",
+   "ratio": 89,
+   "lue": null,
+   "avant": null,
+   "servie": 168095.0,
+   "passage": "tio is calculated in a manner consistent with Item 402(u) of Regulation S-K. For the year ended December 31, 2025, our last completed fiscal year: The median of the annual total compensation of all of our employees, other than our Chief Executive Officer, is $168,095. The annual total compensation o"
+  },
+  {
+   "titre": "LITE",
+   "depot": "0001308179-26-000420",
+   "ratio": 1478,
+   "lue": null,
+   "avant": null,
+   "servie": 10412.0,
+   "passage": "e ratio of our CEO’s annual total compensation to the median of the annual total compensation of all employees other than the CEO. CEO annual total compensation as reported in Summary Compensation Table: $15,392,731 Median employee annual total compensation: $10,412 Ratio of our CEO to median employ"
+  },
+  {
+   "titre": "KDP",
+   "depot": "0001193125-26-177266",
+   "ratio": 127,
+   "lue": null,
+   "avant": null,
+   "servie": 64534.0,
+   "passage": "n employee’s compensation using the same methodology used to calculate the total annual compensation of our CEO. Based on this data and process, we determined that our median employee was a full-time, hourly employee with annual total compensation in 2025 of $64,534. With respect to the annual total"
+  },
+  {
+   "titre": "HEI",
+   "depot": "0001140361-26-003023",
+   "ratio": 211,
+   "lue": 12889041,
+   "avant": null,
+   "servie": 61694.0,
+   "passage": "calculated the elements of that employee’s fiscal 2025 compensation in accordance with the requirements of Item 402(c)(2)(x) of Regulation S-K. Based on this methodology, we determined that the fiscal 2025 total annual compensation of our median employee was $61,694. As reported in the Summary Compe"
+  },
+  {
+   "titre": "WAB",
+   "depot": "0001628280-26-022197",
+   "ratio": 509,
+   "lue": null,
+   "avant": null,
+   "servie": 51471.0,
+   "passage": "annual total compensation of our employees and the annual total compensation of Mr. Santana, our Chief Executive Officer. For 2025, our last completed fiscal year: • the annual total compensation of our median employee of our company (other than our CEO) was $51,471; and • the annual total compensat"
+  },
+  {
+   "titre": "LHX",
+   "depot": "0001104659-26-038170",
+   "ratio": 229,
+   "lue": null,
+   "avant": null,
+   "servie": 111832.0,
+   "passage": "ur fiscal year 2023 CEO pay ratio was used since there has not been a change in our employee population or employee compensation arrangements that would significantly change the pay ratio disclosure. We calculated such median employee’s total compensation of $111,832 for fiscal 2025 in the same mann"
+  },
+  {
+   "titre": "F",
+   "depot": "0001552781-26-000164",
+   "ratio": 295,
+   "lue": null,
+   "avant": null,
+   "servie": 93397.0,
+   "passage": "pay ratio information for the 2025 fiscal year: the median of the annual total compensation of all our employees (other than the CEO) was $93,397; the total compensation of our Ch"
+  },
+  {
+   "titre": "ROP",
+   "depot": "0001193125-26-145481",
+   "ratio": 260,
+   "lue": null,
+   "avant": null,
+   "servie": 100901.0,
+   "passage": "ensation because inclusion of such would have had no impact on the determination of the median employee). We annualized the compensation for our full-time and part-time employees who were newly-hired in 2025. Our median employee’s total 2025 compensation was $100,901 and our CEO’s was $26,227,020 ($"
+  },
+  {
+   "titre": "PYPL",
+   "depot": "0001193125-26-145721",
+   "ratio": 221,
+   "lue": null,
+   "avant": null,
+   "servie": 114331.0,
+   "passage": "t the pay ratio disclosed below is a reasonable estimate calculated in a manner consistent with Item 402(u) of Regulation S-K. For 2025, our last completed fiscal year, the median of the annual total compensation of all our employees (other than our CEO) was $114,331. The total compensation of our C"
+  },
+  {
+   "titre": "EBAY",
+   "depot": "0001552781-26-000285",
+   "ratio": 158,
+   "lue": null,
+   "avant": null,
+   "servie": 180276.0,
+   "passage": " program in the locations we operate. As a result, our compensation program varies by local market in order to allow us to provide a competitive total compensation package. 2025 Ratio Calculation This year, the median employee’s annual total compensation was $180,276. Mr. Iannone’s annual total comp"
+  },
+  {
+   "titre": "BKR",
+   "depot": "0001193125-26-130309",
+   "ratio": 310,
+   "lue": null,
+   "avant": null,
+   "servie": 68720.0,
+   "passage": "ee used for the fiscal year 2023 pay ratio calculations was used for the fiscal year 2025 pay ratio calculation, as permitted by the Pay Ratio Rule. We have estimated the median of the 2025 annual total compensation of our employees, excluding our CEO, to be $68,720. The 2025 annualized total compen"
+  },
+  {
+   "titre": "COHR",
+   "depot": "0001104659-26-114847",
+   "ratio": 1381,
+   "lue": null,
+   "avant": null,
+   "servie": 20527.0,
+   "passage": "yees is provided below. Mr. Anderson’s fiscal year 2026 annual total compensation was $28,349,672 as reported in the Summary Compensation Table and the annual total compensation of our median compensated employee, also referred to as our median employee, was $20,527, and the ratio of these amounts i"
+  },
+  {
+   "titre": "RBLX",
+   "depot": "0001104659-26-044362",
+   "ratio": 62.2,
+   "lue": null,
+   "avant": null,
+   "servie": 394921.0,
+   "passage": "last completed fiscal year, which ended December 31, 2025: As set forth in the Summary Compensation Table for Fiscal Year 2025, Mr. Baszucki’s annual total compensation for fiscal year 2025 was $24,565,995. Our median employee’s annual total compensation was $394,921, resulting in a CEO pay ratio of"
+  },
+  {
+   "titre": "WCN",
+   "depot": "0001104659-26-039146",
+   "ratio": 130,
+   "lue": null,
+   "avant": null,
+   "servie": 74945.0,
+   "passage": "n was $9,757,565, as reflected in the Summary Compensation Table included in this Proxy Statement. Our median employee was determined in accordance with the methodology described below to be a sales representative whose annual total compensation for 2025 was $74,945. The resulting ratio of our CEO’s"
+  },
+  {
+   "titre": "ED",
+   "depot": "0001047862-26-000078",
+   "ratio": 96,
+   "lue": 5768724,
+   "avant": null,
+   "servie": 207199.0,
+   "passage": "ogy used in the past to identify the Company’s median employee. The Company is using the same median employee for 2025. For 2025, the annual total compensation of the Company’s median employee, as calculated using Summary Compensation Table requirements, was $207,199 and the annual total compensatio"
+  },
+  {
+   "titre": "ZS",
+   "depot": "0001713683-26-000223",
+   "ratio": 0.43,
+   "lue": 7436,
+   "avant": null,
+   "servie": 171441.0,
+   "passage": "f Executive Officer and Chairman of our board, Jay Chaudhry, and the annual total compensation of our median employee, or our CEO pay ratio. For fiscal 2026, the median of the annual total compensation of all employees of our Company (other than our CEO) was $171,441 and the annual total compensatio"
+  },
+  {
+   "titre": "NTRA",
+   "depot": "0001104659-26-047770",
+   "ratio": 101,
+   "lue": 14957319,
+   "avant": null,
+   "servie": 148726.0,
+   "passage": "pensation for fiscal 2025 for our median employee using the same methodology we used for our NEOs as set forth in the Summary Compensation Table above. For fiscal 2025, the annual total compensation for Mr. Chapman and our median employee was $14,957,319 and $148,726, respectively. Accordingly, the "
+  },
+  {
+   "titre": "TTWO",
+   "depot": "0001628280-26-049813",
+   "ratio": 4.65,
+   "lue": null,
+   "avant": null,
+   "servie": 86683.0,
+   "passage": "in this Proxy Statement, the total maximum amount of compensation Mr. Zelnick was eligible to receive was $40,493,819. • The annual total compensation of the median employee (excluding Mr. Zelnick) of the Company (including our consolidated subsidiaries) was $86,683. • Based on the above, for fiscal"
+  },
+  {
+   "titre": "BIIB",
+   "depot": "0001193125-26-187303",
+   "ratio": 113,
+   "lue": null,
+   "avant": null,
+   "servie": 208335.0,
+   "passage": "ount included in the “Total” column of the Summary Compensation Table, which results in an annual total compensation for 2025 of $23,646,004. The annual total compensation of the median employee, as determined in accordance with the SEC’s rules, for 2025 was $208,335. Based on the foregoing, our est"
+  },
+  {
+   "titre": "RKT",
+   "depot": "0001805284-26-000056",
+   "ratio": 469,
+   "lue": null,
+   "avant": null,
+   "servie": 112820.0,
+   "passage": "on paid to our median employee and the resulting CEO pay ratio. Pay ratio After applying the methodology described below, we concluded that our median employee in 2025 worked in Rocket Experience at Rocket Mortgage, LLC with 2025 annual total compensation of $112,820. The median employee’s compensat"
+  },
+  {
+   "titre": "AMP",
+   "depot": "0001104659-26-032725",
+   "ratio": 232,
+   "lue": null,
+   "avant": null,
+   "servie": 133001.0,
+   "passage": "2. We then added the value of Company-provided insurance. This is consistent with how we communicate with our employees through our My Ameriprise employee value proposition. Using this methodology, our median employee’s annual total compensation for 2025 was $133,001. We also added the value of Comp"
+  },
+  {
+   "titre": "RPRX",
+   "depot": "0001140361-26-014239",
+   "ratio": 4,
+   "lue": null,
+   "avant": null,
+   "servie": 349893.0,
+   "passage": " compensation for each employee (excluding our CEO) from lowest to highest and identified the employee who was paid the median 2025 annual total compensation amount. Using this methodology, we identified our median employee, whose 2025 total compensation was $349,893. As disclosed above, our CEO’s 2"
+  },
+  {
+   "titre": "EL",
+   "depot": "0001104659-26-112176",
+   "ratio": 601,
+   "lue": null,
+   "avant": null,
+   "servie": 34255.0,
+   "passage": "l total compensation of our CEO Stéphane de La Faverie to that of our median employee, with April 1, 2026, serving as the date for identifying our median employee: • The median of the total compensation of our employees for fiscal 2026 other than our CEO was $34,255; • the total compensation of our "
+  },
+  {
+   "titre": "SN",
+   "depot": "0001957132-26-000022",
+   "ratio": 190,
+   "lue": null,
+   "avant": null,
+   "servie": 94076.0,
+   "passage": "ensation of the Company’s Chief Executive Officer, in each case, for fiscal year 2025: • The annual total compensation of the median employee (other than the Company’s Chief Executive Officer), calculated in accordance with Item 402(c) of Regulation S-K, was $94,076 for fiscal year 2025. • The annua"
+  },
+  {
+   "titre": "QSR",
+   "depot": "0001193125-26-171760",
+   "ratio": 1369,
+   "lue": null,
+   "avant": null,
+   "servie": 11075.0,
+   "passage": "ion of our CEO for 2025 was $15,159,780 (including $10,666,947 arising from the grant date fair value of PSUs). The total annual compensation for our median employee, a part-time restaurant crew member at a company owned Burger King location in the U.S., was $11,075. The ratio of our CEO’s annual to"
+  },
+  {
+   "titre": "CCI",
+   "depot": "0001051470-26-000039",
+   "ratio": 113,
+   "lue": null,
+   "avant": null,
+   "servie": 149323.0,
+   "passage": "y ratio disclosure presented by other companies. Year CEO Annual Total Compensation Median Employee Annual Total Compensation Pay Ratio ───────────────────────────────────────────────────────────────────────────────────────────────────────── 2025 $16,864,557 $149,323 113:1 CEO Pay Ratio Methodology "
+  },
+  {
+   "titre": "HSY",
+   "depot": "0001628280-26-021065",
+   "ratio": 389,
+   "lue": null,
+   "avant": null,
+   "servie": 64007.0,
+   "passage": "e role on August 18, 2025, and we represented all other compensation for our current CEO by utilizing an annualized salary methodology as well. The median of the annual total compensation for all employees, excluding the current CEO, for fiscal year 2025 was $64,007. As a result, we estimate that th"
+  },
+  {
+   "titre": "RKLB",
+   "depot": "0001628280-26-023922",
+   "ratio": 88,
+   "lue": null,
+   "avant": null,
+   "servie": 78031.0,
+   "passage": "an Mr. Beck) for fiscal year 2025: • Mr. Beck’s annual total compensation for fiscal 2025, as reported in the “Summary Compensation Table” included in this Proxy Statement, was $6,830,680. • Our median employee's annual total compensation for fiscal 2025 was $78,031. Based on the above, the ratio of"
+  },
+  {
+   "titre": "ACGL",
+   "depot": "0000947484-26-000038",
+   "ratio": 105,
+   "lue": 13840692,
+   "avant": null,
+   "servie": 132527.0,
+   "passage": " total compensation as set forth in the “2025 Summary Compensation Table,” and then added the estimated value of the median employee’s health plan benefits. Based on the foregoing, the annual total compensation calculated for the median employee for 2025 was $132,527. For purposes of the pay ratio r"
+  },
+  {
+   "titre": "ZTS",
+   "depot": "0001555280-26-000015",
+   "ratio": 236,
+   "lue": null,
+   "avant": null,
+   "servie": 80592.0,
+   "passage": "rkforce. Then we selected an individual whose base pay as of October 12, 2023 was at or near that value. For 2025, our median employee’s annual total compensation (determined in a manner consistent with that of Ms. Peck in the Summary Compensation Table) was $80,592. Ms. Peck’s total annual compensa"
+  },
+  {
+   "titre": "MTD",
+   "depot": "0001174947-26-000389",
+   "ratio": 118,
+   "lue": null,
+   "avant": null,
+   "servie": 56972.0,
+   "passage": "mpensation Program Elements - Long-Term Incentives section above, was $6,741,212, as disclosed in the Summary Compensation Table below. Our median employee’s annual total compensation, calculated consistent with Summary Compensation Table rules, for 2025 was $56,972. Accordingly, the ratio of our CE"
+  },
+  {
+   "titre": "IR",
+   "depot": "0001140361-26-016726",
+   "ratio": 215,
+   "lue": null,
+   "avant": null,
+   "servie": 75422.0,
+   "passage": " Officer (“CEO”) to the median all of our employees (except Mr. Reynal), calculated in a manner consistent with Item 402(u). For 2025, our last completed fiscal year: The median of the annual total compensation of all of our employees, excluding our CEO, was $75,422. The annual total compensation of"
+  },
+  {
+   "titre": "TEAM",
+   "depot": "0001650372-26-000044",
+   "ratio": 0.23,
+   "lue": null,
+   "avant": null,
+   "servie": 252071.0,
+   "passage": "Pay Ratio The fiscal year 2026 total compensation of the median employee, based on the compensation of all employees who were employed as of June 30, 2026, other than our CEO, was $252,071. Mr. Cannon-Brookes’s fiscal yea"
+  },
+  {
+   "titre": "RMD",
+   "depot": "0000943819-26-000080",
+   "ratio": 199,
+   "lue": null,
+   "avant": null,
+   "servie": 81585.0,
+   "passage": "-time, part-time and temporary employees as of that date, consisting of 11,370 individuals. The median employee reported is the same employee reported in 2025. The annual total compensation of the median employee for the fiscal year ending June 30, 2026, was $81,585; and the annual total compensatio"
+  },
+  {
+   "titre": "MCHP",
+   "depot": "0000827054-26-000026",
+   "ratio": 698,
+   "lue": null,
+   "avant": null,
+   "servie": 58020.0,
+   "passage": "nnual total compensation of our CEO, as reported in the \"Summary Compensation Table\" presented on page 62 of this proxy statement, was $40,501,951. • The estimated median of the annual total compensation of all our worldwide employees, excluding our CEO, was $58,020. The ratio of the annual total co"
+  },
+  {
+   "titre": "STLD",
+   "depot": "0001104659-26-035826",
+   "ratio": 115,
+   "lue": null,
+   "avant": null,
+   "servie": 104530.0,
+   "passage": "pal executive officer is Mr. Mark Millett, Chairman and Chief Executive Officer. Mr. Millett had annual total compensation of $12,059,908 in 2025, as reported in the 2025 Summary Compensation Table. Our median employee’s annual total compensation in 2025 was $104,530. Therefore, we estimate that Mr."
+  },
+  {
+   "titre": "EQT",
+   "depot": "0001104659-26-020027",
+   "ratio": 103,
+   "lue": null,
+   "avant": null,
+   "servie": 155823.0,
+   "passage": "nsistent with Item 402(u) of Regulation S-K. Mr. Rice’s annual total compensation for 2025, calculated pursuant to SEC rules, was $16,087,233. The annual total compensation of the median employee of the Company for 2025, calculated pursuant to SEC rules, was $155,823. Accordingly, the ratio of the a"
+  },
+  {
+   "titre": "CNC",
+   "depot": "0001071739-26-000077",
+   "ratio": 206,
+   "lue": null,
+   "avant": null,
+   "servie": 94800.0,
+   "passage": "$19,516,298, which reflects the amount reported in the Summary Compensation Table, plus $10,000 of the Company-paid portion of Ms. London's medical plan premiums. The annual total compensation for the median employee for the year ending December 31, 2025 was $94,800, inclusive of $10,000 of the Comp"
+  },
+  {
+   "titre": "IRM",
+   "depot": "0001020569-26-000026",
+   "ratio": 449,
+   "lue": null,
+   "avant": null,
+   "servie": 37949.0,
+   "passage": "ould result in a significant change to our pay ratio disclosure; therefore, we used the median employee identified as of December 31, 2023 to complete the calculation for the year ended December 31, 2025: ▲ The median employee’s annual total compensation was $37,949; ▲ The annual total compensation "
+  },
+  {
+   "titre": "ADM",
+   "depot": "0001193125-26-126218",
+   "ratio": 280,
+   "lue": null,
+   "avant": null,
+   "servie": 85460.0,
+   "passage": "n employee for pay ratio analysis purposes over three years ago. Therefore, we completed a review of our global employee population as detailed below to determine a new median employee. Our median employee’s annual total compensation for fiscal year 2025 was $85,460. The annual total compensation of"
+  }
+ ],
+ "laissees": [
+  {
+   "titre": "PPG INDUSTRIES INC (79879)",
+   "depot": "0000079879-26-000088",
+   "ratio": 352,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_single_amount_matches_ratio"
+  },
+  {
+   "titre": "COGENT COMMUNICATIONS HOLDINGS, INC. (1158324)",
+   "depot": "0001104659-26-032744",
+   "ratio": 259,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_single_amount_matches_ratio"
+  },
+  {
+   "titre": "LANDSTAR SYSTEM INC (853816)",
+   "depot": "0001193125-26-118697",
+   "ratio": 84.2,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "Mr. Cooper Group Inc. (933136)",
+   "depot": "0001193125-25-077327",
+   "ratio": 291,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_single_amount_matches_ratio"
+  },
+  {
+   "titre": "DASH",
+   "depot": "0001792789-26-000018",
+   "ratio": 1,
+   "lue": 36373,
+   "avant": null,
+   "servie": null,
+   "raison": "ratio_mismatch",
+   "cause": "no_single_amount_matches_ratio"
+  },
+  {
+   "titre": "SLB",
+   "depot": "0001308179-26-000024",
+   "ratio": 123,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "NXPI",
+   "depot": "0001413447-26-000026",
+   "ratio": 268,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_single_amount_matches_ratio"
+  },
+  {
+   "titre": "CRH",
+   "depot": "0001628280-26-021560",
+   "ratio": 303,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "PCAR",
+   "depot": "0001193125-26-113876",
+   "ratio": 189,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "AZO",
+   "depot": "0001104659-26-119175",
+   "ratio": 381,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "PAYX",
+   "depot": "0001193125-26-382805",
+   "ratio": 143,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  },
+  {
+   "titre": "CIEN",
+   "depot": "0001193125-26-047977",
+   "ratio": 166,
+   "lue": null,
+   "avant": null,
+   "servie": null,
+   "raison": "not_read",
+   "cause": "no_amount_near_median"
+  }
+ ]
+}

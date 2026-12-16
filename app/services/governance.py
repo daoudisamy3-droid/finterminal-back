@@ -379,7 +379,9 @@ def written_median(
         amount for m, amount in written
         if amount > 0
         and "median" in low[max(0, m.start() - 300): m.end() + 100]
-        and any(abs(total / amount - ratio) <= tolerance for total in totals)
+        # Un montant ne se vérifie pas par lui-même : A / A = 1 (DASH, « 1:12 » lu 1).
+        and any(total != amount and abs(total / amount - ratio) <= tolerance
+                for total in totals)
     }
     return found.pop() if len(found) == 1 else None
 
@@ -433,9 +435,9 @@ def build_pay_ratio(
     (`docs/phase0/mediane-salarie.md`).
 
     La médiane que le passage publie et que le ratio vérifie l'emporte (D213,
-    `written_median`), lue dans `median_section`, plus long. Si un ratio est servi sans elle, la raison n'est jamais
-    vide : `not_read` dit que nous ne l'avons pas lue, pas qu'elle n'est pas
-    publiée — le règlement l'impose avec le ratio.
+    `written_median`), lue dans `median_section`, plus long. Si un ratio est servi
+    sans elle, la raison n'est jamais vide : `not_read` dit que nous ne l'avons
+    pas lue, pas qu'elle n'est pas publiée — le règlement l'impose avec le ratio.
     """
     ratio_value = coerce_ratio(ratio)
     ceo = coerce_money(ceo_compensation)

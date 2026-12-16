@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 04:30 UTC — pilote local (Opus) : D197-2, des paies sous un faux nom, et Oracle sans dirigeant (`#1167`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D205 est juste. `WU` sert 13 lignes (McGranahan 2025 à 10 697 800), `PVH` 15.
+- **Trouvé** : le défaut dépassait les noms. `SSB` servait les paies de son directeur financier sous le nom du directeur général ; `ORCL` et `OKTA` ne servaient aucun dirigeant.
+- **Fait** : `#1167`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache `v43`. 146 noms corrigés dans 86 tableaux gelés sur 4 575, 1 sur un panel neuf de 192, aucun montant déjà servi ne change. Neuf sociétés lues en direct.
+- **Critère non tenu tel qu'écrit** : « aucune ligne ne change » ; `ORCL` et `OKTA` gagnent les leurs.
+- **Ouvert** : D211 (`UG`, `REA`, `THFF`, `AP`, `UFI`, `LOAR`, et les administrateurs de `SSB`).
+- **Vu, non traité** : `WU` sert un résultat net de 499 600 à côté de paies en dollars ; sans doute balisé en milliers, non vérifié.
+- **À faire** : après déploiement, relire `ORCL` (Magouyrk 2026, 627 472 419), `SSB` (Matthews 2025, 2 547 283) et `CALM` (Holladay). Puis D203, D211, D208, D210, R87.
+
 ## 2026-12-16 03:25 UTC — pilote local (Opus) : D205, des années de paie absentes chez quatorze sociétés (`#1166`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

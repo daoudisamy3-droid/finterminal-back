@@ -349,6 +349,41 @@ def reread_ratio(
     return matches.pop() if len(matches) == 1 else ratio
 
 
+MEDIAN_SECTION_CHARS = 8000
+# « $ 2,398,755 » ; un appel de note collé (« $111,9052 ») reste dehors.
+_WRITTEN_DOLLARS = re.compile(r"\$\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)")
+
+
+def written_median(
+    ratio: float, witnesses: list[float], section: str | None
+) -> float | None:
+    """D213 : la médiane que le passage publie, quand edgartools l'a manquée.
+
+    « our median employee's annual total compensation was $127,304 » (TMDX)
+    échappe à ses tournures, et chez IBM il prend le salaire de base (48 001) pour
+    la médiane publiée (49 630). Un montant voisin du mot « median » est retenu si un
+    total du dirigeant, balisé ou écrit dans le passage, divisé par lui redonne le
+    ratio publié. Le ratio vérifie, il ne calcule rien ; deux montants possibles =
+    aucun (`docs/phase0/mediane-publiee.md`).
+    """
+    if not section or not ratio or ratio <= 0:
+        return None
+    text = " ".join(section.split())
+    low = text.lower()
+    written = [(m, float(m.group(1).replace(",", "")))
+               for m in _WRITTEN_DOLLARS.finditer(text)]
+    totals = {amount for _, amount in written} | set(witnesses)
+    decimals = len(str(ratio).partition(".")[2])
+    tolerance = max(CEO_COMP_TOLERANCE * ratio, 0.5 * 10 ** -decimals)
+    found = {
+        amount for m, amount in written
+        if amount > 0
+        and "median" in low[max(0, m.start() - 300): m.end() + 100]
+        and any(abs(total / amount - ratio) <= tolerance for total in totals)
+    }
+    return found.pop() if len(found) == 1 else None
+
+
 def build_pay_ratio(
     ratio: Any,
     ceo_compensation: Any,
@@ -357,6 +392,7 @@ def build_pay_ratio(
     peo_totals: list[float] | None = None,
     ratio_section: str | None = None,
     executive_totals: list[float] | None = None,
+    median_section: str | None = None,
 ) -> dict[str, Any]:
     """Bloc pay ratio, recoupé avant d'être servi.
 
@@ -395,6 +431,11 @@ def build_pay_ratio(
     9 977 089 au lieu de 74 489. Sans la seconde condition, les médianes justes
     d'AVGO, C et RDDT, dont c'est le RATIO qui est mal lu, disparaissaient
     (`docs/phase0/mediane-salarie.md`).
+
+    La médiane que le passage publie et que le ratio vérifie l'emporte (D213,
+    `written_median`), lue dans `median_section`, plus long. Si un ratio est servi sans elle, la raison n'est jamais
+    vide : `not_read` dit que nous ne l'avons pas lue, pas qu'elle n'est pas
+    publiée — le règlement l'impose avec le ratio.
     """
     ratio_value = coerce_ratio(ratio)
     ceo = coerce_money(ceo_compensation)
@@ -430,6 +471,15 @@ def build_pay_ratio(
         ):
             median = None
             median_reason = "ratio_mismatch"
+    if ratio_value:
+        written = written_median(ratio_value, witnesses, median_section or ratio_section)
+        if written and all(abs(written - t) >= 1 for t in executive_totals or []):
+            # edgartools coupe les centimes (41 539 pour 41 539,33) : même lecture.
+            if median is None or abs(written - median) >= 1:
+                median = written
+            median_reason = None
+        elif median is None:
+            median_reason = median_reason or "not_read"
 
     # `consistent` reste None quand le calcul est impossible — un `false` par
     # défaut accuserait à tort les émetteurs qui ne publient pas de médiane

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 18:05 UTC — pilote local (Opus) : D212-4, une phrase du mode d'emploi pour titre (`#1186`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `MPWR` relu au MCP : titre faux encore servi.
+- **Trouvé** : sur 780 circulaires et 2 317 résolutions, 114 intitulés sont faux ou sans sujet. `BSX` (suivi) n° 6 aussi.
+- **Fait** : `#1186`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v54`. 98 remplacés par le vrai, 16 vides.
+- **Critères manqués** : C3 sur trois panels neufs, d'où une règle inversée ; au dernier panel, un faux remplacement sur seize (`FITB`), corrigé par une garde qui ne peut que retirer, sans rouvrir de panel.
+- **Reste faux** : `CHDN` et `PRK` ne montrent que leur première résolution : D212-6.
+- **Tests** : 2 échecs connus sur le poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `MPWR` (n° 1) et `BSX` (n° 6). Puis D203-2, D208-3, D210-3, D212-5, D212-6, R87.
+
 ## 2026-12-16 16:56 UTC — pilote local (Opus) : D212-3, des résolutions soumises au vote manquaient (`#1185`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. D212-3 prise avant D203-2 : elle servait un intitulé faux, pas seulement un vide.

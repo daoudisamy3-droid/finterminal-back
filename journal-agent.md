@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 09:33 UTC — pilote local (Sonnet) : `#1174` réparée (mise en ordre de la file)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ; une PR ouverte, `#1174`, d'une autre session, en conflit depuis `#1175`.
+- **Trouvé** : deux dettes différentes numérotées D212. Celle de `#1174` (ratio de paie Western Union) devient **D213**.
+- **Fait** : `main` fusionnée dans la branche, compteurs recalculés (519/548, 12 dettes), CI verte, non fusionnée (le pilote s'en charge).
+- **À faire** : après fusion, F136 (front, alternance), puis D212, D213, D210-2, D203-2, D208-3, R87. Relire aussi `ORI` et `BRKR` en production.
+
 ## 2026-12-16 09:05 UTC — pilote local (Opus) : D208-2, une colonne qui ne dit pas actions ou options (`#1175`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front à prendre.

@@ -1287,7 +1287,10 @@ class EDGARService:
     #
     # v48 (D208-2) : « Equity Awards » sort dans `equity_awards`. Un payload v47 n'a pas
     # ce champ, et laisse ORI ou BRKR sous leur total sans le dire.
-    _GOVERNANCE_CACHE_VERSION = "v48"
+    #
+    # v49 (D212-2) : l'avis du conseil est attribué au numéro qu'il vise. Un payload v48
+    # de KO sert « AGAINST » sur la ratification de ses propres auditeurs.
+    _GOVERNANCE_CACHE_VERSION = "v49"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2293,7 +2296,7 @@ def _fetch_governance_sync(
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
-    governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
+    governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux
 
     if selection is None:
         limiter.acquire_sync()

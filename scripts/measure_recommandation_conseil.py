@@ -70,14 +70,14 @@ def _read(text: str, ruled: bool) -> list[dict]:
 
     from app.services import governance
 
-    saved = (html_extractor._RECOMMENDATION_PATTERNS, html_extractor._extract_recommendation,
+    saved = (html_extractor.extract_voting_proposals,
              getattr(html_extractor, "_reads_board_sentence", False))
     if ruled:
         governance.read_board_sentence(html_extractor)
     try:
         found = html_extractor.extract_voting_proposals(text)
     finally:
-        (html_extractor._RECOMMENDATION_PATTERNS, html_extractor._extract_recommendation,
+        (html_extractor.extract_voting_proposals,
          html_extractor._reads_board_sentence) = saved
     return [{"number": p.number, "description": p.description, "type": p.proposal_type,
              "recommendation": p.board_recommendation} for p in found]
@@ -117,7 +117,7 @@ def fetch_one(accession: str) -> dict:
         row["apres"] = keyed.get(row["number"], {}).get("recommendation")
         if row["apres"] != row["recommendation"]:
             row["extraits"] = _extract(
-                text, row["description"], row["number"], [*old, *governance._BOARD_SAYS])
+                text, row["description"], row["number"], [*old, governance._BOARD_SAYS])
     return {"accession": accession, "form": filing.form, "proposals": served}
 
 

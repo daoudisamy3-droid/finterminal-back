@@ -2730,56 +2730,148 @@ def read_director_tables(extractor: Any) -> None:
 
 
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
-_BOARD_SAYS = (
-    re.compile(
-        r"board(?:\s+of\s+directors)?\s+(?:(?:unanimously|strongly|also)\s+)?recommends\s+"
-        r"(?:that\s+(?:you|shareholders?|stockholders?)\s+vote\s+|a\s+vote\s+)?"
-        r"[\"“]?(FOR|AGAINST|ABSTAIN)\b",
-        re.I,
-    ),
-    re.compile(r"recommendation\s*:\s*[\"“]?(FOR|AGAINST|ABSTAIN)\b", re.I),
+_HOLDERS = r"(?:share|stock)(?:holder|owner)s?"
+_BOARD_SAYS = re.compile(
+    r"(?:board(?:\s+of\s+directors)?\s+(?:(?:unanimously|strongly|also)\s+)?recommends\s+"
+    rf"(?:(?:that\s+)?(?:you|(?:our\s+)?{_HOLDERS})\s+vote\s+|a\s+vote\s+)?"
+    r"|recommendation\s*:\s*)[\"“]?(FOR|AGAINST|ABSTAIN)\b",
+    re.I,
 )
 
 
 def read_board_sentence(extractor: Any) -> None:
-    """D207 : sans phrase du conseil, pas de recommandation.
+    """D207 puis D212-2 : une phrase du conseil, attribuée au numéro qu'elle vise.
 
-    edgartools essaie en dernier « vote AGAINST this proposal » et l'en-tête
-    « For Against Abstain » de la carte de vote. Le premier décrit l'effet d'une
-    abstention (GME : cinq résolutions servies « contre » pour un conseil qui
-    recommande « pour »), le second ne dit rien du conseil. Seules restent les
-    phrases où le conseil recommande (`docs/phase0/recommandation-conseil.md`).
+    edgartools lit l'avis dans les 5 000 caractères qui suivent un titre, et
+    prend en dernier « vote AGAINST this proposal », qui décrit l'effet d'une
+    abstention (GME : cinq « contre » pour un conseil qui dit « pour »). Même
+    réduite aux phrases du conseil, la fenêtre prête à une résolution l'avis
+    d'une autre : KO servait « contre » ses propres auditeurs, lu dans « AGAINST
+    Proposals 4 through 8 ». L'avis se lit donc sur tout le document, par numéro
+    (`docs/phase0/recommandation-conseil.md`, `docs/phase0/avis-conseil-numero.md`).
     """
     if getattr(extractor, "_reads_board_sentence", False):
         return
-    extractor._RECOMMENDATION_PATTERNS = list(_BOARD_SAYS)
+    extract = extractor.extract_voting_proposals
 
-    def extract_recommendation(text: str) -> str | None:
-        text = text.replace(" ", " ")
-        lead = _PROPOSAL_LEAD.match(text)
-        for pattern in _BOARD_SAYS:
-            for hit in pattern.finditer(text):
-                sentence = _SENTENCE_END.split(text[hit.start():hit.start() + 260], 1)[0]
-                if _FOR.search(sentence) and _AGAINST.search(sentence):
-                    continue  # « pour 1 à 4 et contre 5 » : une phrase, deux avis
-                named = _named_proposals(sentence)
-                if lead and named and int(lead.group(1)) not in named:
-                    continue  # la phrase nomme d'autres résolutions que celle-ci
-                return hit.group(1).upper()
-        return None
+    def extract_voting_proposals(text: str) -> list[Any]:
+        found = extract(text)
+        advice = board_advice(text) if found else {}
+        read = []
+        for proposal in found:
+            verdicts = {verdict for verdict, _ in advice.get(proposal.number, ())}
+            # Deux avis contraires pour un numéro : on ne tranche pas.
+            read.append(replace(
+                proposal, board_recommendation=verdicts.pop() if len(verdicts) == 1 else None))
+        return read
 
-    extractor._extract_recommendation = extract_recommendation
+    extractor.extract_voting_proposals = extract_voting_proposals
     extractor._reads_board_sentence = True
 
 
-_PROPOSAL_LEAD = re.compile(r"\s*(?:proposal\s+(?:no\.?\s*)?|item\s+)(\d+)\b", re.I)
-_SENTENCE_END = re.compile(r"\.\s|\n")
-_FOR = re.compile(r"\bFOR\b|[\"“]for[\"”]")  # le « for » minuscule est une préposition
-_AGAINST = re.compile(r"\bagainst\b", re.I)
+_HEADING_REACH = 5000  # au-delà, la phrase doit dire le sujet du titre
+_THIS_REACH = 10_000  # ou « this proposal » (ADBE : 8 700) ; plus loin, c'est un résumé (D)
+_LISTED = 250  # deux titres plus proches, sans avis entre eux : un sommaire
+_NUMBER_WORDS = {w: n for n, w in enumerate(
+    "one two three four five six seven eight nine ten".split(), start=1)}
+# « proposals 2, 3 and 5 and 1 year on proposal 4 » (NTLA) : le 1 est une durée.
+_NUMBER = (rf"(?:no\.?\s*)?(?:\d+(?!\d)|(?:{'|'.join(_NUMBER_WORDS)})\b)"
+           r"(?![\"”]?\s+years?\b)")
 _PROPOSAL_REFS = re.compile(
-    r"proposals?\s+(?:no\.?\s*)?\d+(?:(?:\s*,\s*(?:(?:and|or|&)\s+)?|\s+(?:and|or|&|through|to)\s+|\s*-\s*)"
-    r"(?:no\.?\s*)?\d+)*", re.I)
-_NUMBER_OR_RANGE = re.compile(r"(\d+)|\b(?:through|to)\b|-", re.I)
+    rf"\b(?:pro\s?posals?|items?)\s+(?:nos\.?\s*)?{_NUMBER}(?:(?:\s*,\s*(?:(?:and|or|&)\s+)?"
+    rf"|\s+(?:and|or|&|through|to)\s+|\s*[-–]\s*){_NUMBER})*", re.I)
+# « Item 5 of our Form 10-K » et « Item 402(v) » ne sont pas des titres de résolution.
+_PROPOSAL_HEADING = re.compile(
+    rf"^[^\w\n]*(?:voting\s+)?({_PROPOSAL_REFS.pattern})(?![\d(]|\.\d)"
+    r"(?=\s*[:.|\n–—-]|\s*(?-i:[A-Z“\"]))", re.I | re.M)
+# Le point de « Proposal No. 1 » ne finit pas la phrase ; une condition, si : « FOR the
+# adjournment in the event that […] to approve Proposal 1 » ne vise pas la 1.
+_SENTENCE_END = re.compile(
+    r"\b(?:in\s+the\s+event|if\s+(?:there|necessary))\b"
+    rf"|(?<!\bno)(?<!\bnos)\.\s|:\s*\n|\n\s*\n|\n(?=[ \t]*{_PROPOSAL_REFS.pattern})", re.I)
+# Le « for » minuscule sans guillemets est une préposition. « ONE YEAR FOR Proposal 5 »
+# répond au vote de fréquence : ni pour ni contre.
+_VERDICT_OR_REFS = re.compile(
+    r"(?P<years>\b(?:one|two|three|1|2|3)\s+years?\b[\"”]?(?:\s+for\b)?)"
+    r"|(?P<said>(?-i:\bFOR\b)|[\"“]for\b|\bagainst\b|(?-i:\bABSTAIN\b))"
+    rf"|{_PROPOSAL_REFS.pattern}", re.I)
+_HOLDER_PROPOSALS = re.compile(rf"{_HOLDERS}\s+proposals\b", re.I)
+# « …, FOR the auditor » : un second avis. « FOR THE FISCAL YEAR », en capitales : non.
+_SECOND_VERDICT = re.compile(r"(?:[,;]|\band)\s+[\"“]?(?:FOR|AGAINST)\b|\b(?:ONE|1|THREE|3) YEARS?\b")
+_CARD_HEADER = re.compile(r"\bFor\s*(?:Against|Withhold)\s*(?:Abstain)?\b", re.I)  # WHR
+_THIS_PROPOSAL = re.compile(r"\bthis\s+(?:proposal|item)\b", re.I)
+# « FOR the following: 1. To elect … » : la carte de vote, loin de tout titre (TTAN).
+_CARD_LIST = re.compile(r"\bfollowing\b[^.:]{0,40}:\W*\d", re.I)
+# Présents dans tout titre ou toute phrase du conseil, ils ne disent aucun sujet.
+_NO_SUBJECT = {"propos", "board", "compan", "stockh", "shareh", "shareo", "approv", "vote",
+               "voting", "annual", "meetin", "resolu", "recomm"}
+
+
+def _subject(text: str) -> set[str]:
+    # « Request for the Board of Directors to … » ne parle pas d'élire les administrateurs (D).
+    text = re.sub(r"board\s+of\s+directors", "", text.lower()).replace("nominee", "director")
+    return {w[:6] for w in re.findall(r"[a-z]{5,}", text)} - _NO_SUBJECT
+
+
+def _proposal_sections(text: str) -> list[tuple[int, set[int], str, bool]]:
+    """Les titres numérotés : position, numéros, intitulé, et s'ils suivent un sommaire."""
+    sections: list[tuple[int, set[int], str, bool]] = []
+    previous, previous_numbers = -_LISTED, set()
+    for m in _PROPOSAL_HEADING.finditer(text):
+        numbers = _named_proposals(m.group(1))
+        listed = (numbers != previous_numbers and m.end() - previous < _LISTED
+                  and not _BOARD_SAYS.search(text, previous, m.start()))
+        # Une ligne de sommaire finit avec sa ligne, un titre à la première ligne vide (ALGN).
+        title = text[m.end():m.end() + 120].lstrip(" \t\n:.|–—-")
+        title = re.split(r"\n" if listed else r"\n\s*\n", title, maxsplit=1)[0]
+        sections.append((m.end(), numbers, title, listed))
+        previous, previous_numbers = m.end(), numbers
+    return sections
+
+
+def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
+    """Par numéro de résolution, les avis du conseil et la phrase de chacun.
+
+    Une phrase qui nomme des résolutions ne vaut que pour elles, chacune sous le
+    mot qui la précède. Une phrase qui n'en nomme aucune va au dernier titre
+    numéroté qui la précède ; loin de lui, ou s'il peut n'être que la dernière ligne
+    d'un sommaire, seulement si elle en dit le sujet.
+    """
+    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " "))
+    sections = _proposal_sections(text)
+    advice: dict[int, list[tuple[str, str]]] = {}
+    for hit in _BOARD_SAYS.finditer(text):
+        rest = text[hit.end():hit.end() + 400]
+        rest = _CARD_HEADER.sub("", _SENTENCE_END.split(rest, maxsplit=1)[0])
+        verdict, named, names = hit.group(1).upper(), {}, False
+        for token in _VERDICT_OR_REFS.finditer(rest):
+            if token["years"] or token["said"]:
+                verdict = token["said"] and token["said"].strip("\"“").upper()
+            else:
+                # « pursuant to Item 402 of Regulation S-K » ne nomme aucune résolution (BSX).
+                numbers = _named_proposals(token.group(0))
+                names = names or bool(numbers)
+                if verdict:
+                    named.update(dict.fromkeys(numbers, verdict))
+        if not names and (_SECOND_VERDICT.search(rest) or _CARD_LIST.search(rest)):
+            continue  # « FOR each nominee, FOR the auditor » : un résumé, sans numéro
+        if not names:
+            at, numbers, title, listed = next(
+                (s for s in reversed(sections) if s[0] <= hit.start()), (0, set(), "", False))
+            reach = _THIS_REACH if _THIS_PROPOSAL.search(rest) else _HEADING_REACH
+            title = title[:hit.start() - at]  # jamais la phrase elle-même
+            if (listed or hit.start() - at > reach) and not _subject(rest) & _subject(title):
+                continue
+            if len(numbers) == 1 and _HOLDER_PROPOSALS.search(rest):
+                continue  # « contre les propositions d'actionnaires » sous le titre d'une autre
+            named = dict.fromkeys(numbers, hit.group(1).upper())
+        for number, said in named.items():
+            advice.setdefault(number, []).append((said, hit.group(0) + rest))
+    return advice
+
+
+_NUMBER_OR_RANGE = re.compile(
+    rf"(\d+|\b(?:{'|'.join(_NUMBER_WORDS)})\b)|\b(?:through|to)\b|[-–]", re.I)
 
 
 def _named_proposals(sentence: str) -> set[int]:
@@ -2791,7 +2883,10 @@ def _named_proposals(sentence: str) -> set[int]:
             if not token.group(1):
                 ranged = previous is not None
                 continue
-            number = int(token.group(1))
+            word = token.group(1).lower()
+            number = _NUMBER_WORDS.get(word) or int(word)
+            if number > 30:  # une page, une année : la borne d'edgartools
+                continue
             named.update(range(previous, number + 1) if ranged else (number,))
             previous, ranged = number, False
     return named

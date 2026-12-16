@@ -83,7 +83,7 @@ def test_every_queue_row_has_its_header_s_columns():
             continue
         if attendu is None:
             continue
-        if set(c.strip("-: ") for c in cases if c.strip()) == set():
+        if not any(c.strip("-: ") for c in cases):
             continue  # la ligne de séparation du tableau
         if len(cases) != attendu:
             mauvaises.append(f"ligne {numero} ({cases[1].strip()}) : "
@@ -104,3 +104,34 @@ def test_the_state_column_is_named_by_its_header():
     assert entetes, "aucun en-tête trouvé"
     rangs = {e.index("état") for e in entetes}
     assert rangs == {3, 4}, f"rangs de la colonne État : {sorted(rangs)}"
+
+
+def test_every_queue_state_begins_with_a_known_word():
+    """Le même contrôle que sur le JSON, mais sur la FILE — et le Markdown était
+    le menteur des deux.
+
+    Mesuré le 2026-12-16 : `D100` commençait par « base », `D173` par « Fait »
+    et `D5` par « traitée », alors que `docs/etat-chantiers.json` portait déjà
+    les trois en LIVRÉ. Un état qui ne commence pas par son mot se lit comme
+    non livré — et le pilote ne reconnaît `PRÊT` que par le DÉBUT de la cellule.
+    """
+    connus = ("LIVRÉ", "LIVRÉE", "PRÊT", "EN COURS", "OUVERTE", "BLOQUÉ", "À LIRE")
+    attendu, fautives = None, []
+    for numero, ligne in enumerate(_lignes_de_file(), 1):
+        if not ligne.startswith("|"):
+            continue
+        cases = _cellules(ligne)
+        noms = [c.replace("*", "").strip().lower() for c in cases]
+        if "état" in noms:
+            attendu = noms.index("état")
+            continue
+        if attendu is None or attendu >= len(cases) - 1:
+            continue
+        if not any(c.strip("-: ") for c in cases):
+            continue
+        etat = cases[attendu].replace("*", "").strip()
+        if not etat:
+            continue
+        if not etat.startswith(connus):
+            fautives.append(f"ligne {numero} ({cases[1].strip()}) : état « {etat[:40]} »")
+    assert fautives == [], "\n".join(fautives)

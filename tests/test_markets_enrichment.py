@@ -606,6 +606,65 @@ def test_index_without_previous_row_is_null_not_zero():
     assert out["change_unavailable_reason"] == "previous_close_unavailable"
 
 
+# D145 — deux témoins sur trois (`docs/phase0/veille-indices.md`).
+
+_ASX_CLOSES = [("2026-12-04", 9161.900390625), ("2026-12-07", 9142.099609375)]
+
+
+def _asx(symbol="^AXJO", closes=_ASX_CLOSES, **overrides):
+    quote = {
+        "price": 9135.8,
+        "previous_close": 9161.9,  # la clôture d'avant-hier
+        "change_percent": -0.0689,
+        "time": 1796707200,  # mardi 2026-12-08, 16:20 à Sydney
+        "session_start": 1796770800,
+        "timezone": "Australia/Sydney",
+        "instrument_type": "INDEX",
+        **overrides,
+    }
+    return build_enriched_quote(symbol, closes, "AUD", quote)
+
+
+def test_index_with_a_two_days_old_previous_close_reads_the_previous_row():
+    """ASX 200 servi à -0,285 % quand sa séance a perdu 0,069 %."""
+    out = _asx()
+    assert out["previous_close"] == 9142.099609375
+    assert out["percent_change"] == pytest.approx(-0.0689, abs=1e-3)
+    assert out["change_basis"] == "previous_daily_row"
+    assert out["change_unavailable_reason"] is None
+
+
+def test_index_keeps_the_previous_close_when_the_previous_row_is_missing():
+    """La ligne de la veille disparaît à l'ouverture : veille et publié s'accordent."""
+    out = _asx(previous_close=9142.1, closes=[("2026-12-03", 9100.0), _ASX_CLOSES[0]])
+    assert out["previous_close"] == 9142.1
+    assert out["change_basis"] == "previous_close"
+
+
+def test_index_with_three_disagreeing_witnesses_is_null_and_named():
+    """^NZ50 le 08/12 : 14 125,00, 14 024,28 et 13 991,82, aucun arbitre."""
+    out = _asx(
+        closes=[("2026-12-04", 14125.0), ("2026-12-07", 13991.82)],
+        price=14045.18, previous_close=14125.0, change_percent=0.149,
+    )
+    assert (out["change"], out["percent_change"], out["previous_close"]) == (None, None, None)
+    assert out["change_basis"] is None
+    assert out["change_unavailable_reason"] == "previous_close_contradicted"
+
+
+def test_index_without_published_percent_keeps_the_previous_close():
+    """Deux témoins seulement : rien n'arbitre, rien ne change."""
+    out = _asx(change_percent=None)
+    assert out["previous_close"] == 9161.9
+    assert out["change_basis"] == "previous_close"
+
+
+def test_two_witnesses_rule_is_for_indices_only():
+    """La règle n'est mesurée que sur les indices."""
+    out = _asx(instrument_type="FUTURE")
+    assert out["previous_close"] == 9161.9
+
+
 def test_future_before_its_session_keeps_the_yahoo_percent():
     """D120 n'est pas touchée : le contrat à terme garde le pourcentage publié."""
     out = _natgas(session_start=1796600000)

@@ -210,6 +210,11 @@ def fx_daily_closes(bars: Sequence[tuple[datetime, float]]) -> list[tuple[str, f
     return [(day, out[day][1]) for day in sorted(out)]
 
 
+def _same_close(a: float, b: float) -> bool:
+    """Le même niveau à 0,02 % près (seuil de D126 et de la mesure D145)."""
+    return bool(a and b) and abs(a / b - 1) <= 0.0002
+
+
 def build_enriched_quote(
     symbol: str,
     closes: list[tuple[str, float]],
@@ -260,6 +265,11 @@ def build_enriched_quote(
     (`awaiting_first_price`) a la veille confondue ET un pourcentage nul ; sa
     variation se lit contre la ligne quotidienne précédente
     (`change_basis: "previous_daily_row"`), `null` sans elle.
+
+    D145, mesuré du 08 au 15/12 (`docs/phase0/veille-indices.md`) : quand la
+    veille d'un INDICE ne s'accorde ni à la veille publiée ni à la ligne
+    précédente, la ligne sert si le publié la confirme
+    (`previous_daily_row`), sinon `null` (`previous_close_contradicted`).
 
     D133 : `high_52w` / `low_52w` sont les extrêmes des CLÔTURES (cours du
     moment compris), pas ceux de séance que sert `/quote` : 2,97 % d'écart sur
@@ -317,6 +327,24 @@ def build_enriched_quote(
         reason = "previous_close_unavailable"
         prev = None
     change_basis = "previous_close" if prev else None
+    # D145 : après la séance, 13 indices d'Asie-Pacifique sur 16 portent en
+    # `previousClose` la clôture d'avant-hier ; à l'ouverture, la ligne de la
+    # veille disparaît. Deux témoins sur trois : veille, veille publiée, ligne.
+    published_pct = official.get("change_percent")
+    if (
+        official.get("instrument_type") == "INDEX"
+        and prev
+        and published_pct is not None
+        and len(closes) > 1
+        and not math.isclose(last, prev, rel_tol=1e-6)
+    ):
+        published = last / (1 + published_pct / 100.0)
+        row = closes[-2][1]
+        if not (_same_close(prev, published) or _same_close(prev, row)):
+            if _same_close(published, row):
+                prev, change_basis = row, "previous_daily_row"
+            else:
+                prev, change_basis, reason = None, None, "previous_close_contradicted"
     percent_change = (last - prev) / prev * 100.0 if prev else None
     if prev and math.isclose(last, prev, rel_tol=1e-6):
         # Un pourcentage nul est une mesure : 0 reste servi.

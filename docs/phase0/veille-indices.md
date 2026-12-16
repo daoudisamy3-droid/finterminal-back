@@ -2,8 +2,9 @@
 
 Sonde : `scripts/measure_veille_indices.py`, critères écrits et poussés **avant**
 toute lecture des vingt indices neufs. Gel : `docs/phase0/veille-indices.json`.
-**Lundi 14/12 lu (dernière section) : rien à corriger ce soir-là, rien n'est codé
-dans `main` ; la règle se juge sur la soirée du 15/12.**
+**Verdict le 2026-12-16 : E1, E2 et E3 tenus sur la soirée du 15/12, la règle R2
+est codée (section « Soirée du mardi 15/12 »). Les paragraphes ci-dessous gardent
+l'ordre où les choses ont été sues.**
 **Depuis 21:21 UTC le 08/12, C2 et C3 échouent sur `^NZ50` à son ouverture :
 la règle « ligne précédente » n'est plus acquise (section « Suite du premier soir »).**
 **La nuit du 08 au 09/12, Sydney fait de même à 23:00 UTC : la règle R2 (deux
@@ -258,6 +259,43 @@ lancée avant 21:00 UTC si un réveil le permet (sinon à toute heure avant
 Pour mémoire, **non jugeant** (lectures d'après le 09/12 14:00 UTC, avant les
 critères) : 159 corrigées, 0 dégradée, 1 `null` à la place d'une juste.
 
+## Soirée du mardi 15/12 : de 20:01 à 00:55 UTC, le verdict
+
+**3 729 lectures au total, 0 erreur**, dont 1 056 ce soir-là (33 indices, 32
+tours). Bloc `effet`, critères écrits la veille :
+
+| critère | mesuré | état |
+|---|---|---|
+| E1, aucune veille juste remplacée par une fausse | 0 sur 1 056 | **passe** |
+| E2, au moins 50 lectures corrigées sur 5 indices | 326, sur 11 indices | **passe** |
+| E3, `null` à la place d'une juste, 0,5 % au plus | 0 | **passe** |
+
+| indice | variation servie | contre la bonne veille |
+|---|---|---|
+| `^HSI` (servi) | −0,455 % | **−0,922 %** |
+| `^AXJO` (servi) | −0,411 % | **−0,309 %** |
+| `^TWII` | −1,935 % | −2,501 % |
+| `^KQ11` | +4,611 % | +0,865 % |
+| `^HSCE` | +0,029 % | **−0,687 %**, le signe change |
+
+Sydney sert la mauvaise veille jusqu'à son ouverture (dernière lecture à 23:11),
+Hong Kong encore à 00:55. À l'ouverture de Tokyo et de Séoul, la ligne de la
+veille manque et la règle garde la veille annoncée, juste.
+
+**Vu sur la vraie route** à 23:46 UTC : la production sert le Hang Seng à
+−0,4546 % contre 22 227,40 ; la branche, −0,9225 % contre 22 332,37
+(`previous_daily_row`). Les douze autres indices servis sont identiques.
+
+Ce que la règle ne corrige pas : `^MXX` (non servi), 32 lectures où veille et
+publié s'accordent à 0,03 % de la ligne quotidienne, servies comme aujourd'hui ;
+`^NZ50` (non servi), huit lectures sans accord, `null` là où la veille servie
+était fausse ; et la première lecture d'ouverture de Shanghai (non servi), vue
+les 11 et 15/12. Les critères d'origine R2a et C5 restent non tenus : ils ont été
+remplacés le 15/12 avant cette lecture, pour la raison écrite plus haut.
+
+Vu au passage, non traité : à l'ouverture, la ligne manquante décale aussi les
+performances (dette D209).
+
 ## Ce que ça suggère, sans l'établir
 
 Les treize veilles décrochées portent toutes un cours antérieur à la séance que
@@ -275,10 +313,4 @@ Trois titres, pas un panel : rien n'y montre le défaut.
 
 ## Ce qu'il reste à lire
 
-1. ~~La nuit du 08 au 09/12~~ lue jusqu'à 23:21 seulement (ci-dessus).
-2. ~~Le soir du 09/12~~ non lu ; la nuit du 10 au 11/12 lue de 23:05 à 01:45
-   (ci-dessus), sans Wellington à sa clôture.
-3. Le lundi 14/12, de 18:00 UTC à 02:00 UTC le 15/12 (Wellington rouvre à 21:00 UTC :
-   commencer avant pour voir sa clôture) : la ligne
-   précédente est alors celle d'un vendredi (C5), et premier jugement de R2a et
-   R2b avec `r2_cours`. Le poste ne doit pas se mettre en veille.
+Rien : le verdict est rendu (soirée du 15/12).

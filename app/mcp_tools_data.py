@@ -2169,7 +2169,9 @@ def register(server: FastMCP) -> None:
         est son pourcentage publié, `previous_close` s'en déduit (arrondi).
         `"previous_daily_row"` : l'indice attend le premier cours de sa
         séance ; variation de la séance de `price_date`, contre la clôture
-        quotidienne précédente.
+        quotidienne précédente. La même base sert quand la veille de Yahoo est
+        démentie par son pourcentage publié ET par cette clôture (l'Asie le
+        soir) ; trois valeurs différentes : `previous_close_contradicted`.
         `high_52w` / `low_52w` : `high_low_52w_basis: "close"` = extrêmes des
         CLÔTURES, cours du moment compris, pas ceux de séance de
         `ticker_quote` (^KS11 9 114,55 contre 9 385,59). `null` : les lignes ne

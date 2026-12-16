@@ -1,0 +1,11772 @@
+{
+ "travail": {
+  "filings": 731,
+  "tables": 2499,
+  "unread_before": 133,
+  "unread_after": 6,
+  "results_before": 6504,
+  "results_after": 6843,
+  "share_checked": 242,
+  "total_checked": 16,
+  "C1_lost": [
+   [
+    "BNY",
+    null,
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    []
+   ],
+   [
+    "BNY",
+    null,
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    []
+   ]
+  ],
+  "C1_changed": [
+   [
+    "BNY",
+    null,
+    [
+     317099734,
+     253650298,
+     null,
+     1796676,
+     50748197,
+     null
+    ],
+    [
+     [
+      317099734,
+      253650298,
+      null,
+      1796676,
+      50748197,
+      55.56
+     ]
+    ]
+   ],
+   [
+    "BNY",
+    null,
+    [
+     610876407,
+     11747746,
+     null,
+     670752,
+     null,
+     null
+    ],
+    [
+     [
+      610876407,
+      11747746,
+      null,
+      670752,
+      null,
+      98.11
+     ]
+    ]
+   ]
+  ],
+  "C2_not_written": [],
+  "C3_share": [
+   [
+    "DXPE",
+    null,
+    14267667,
+    16971,
+    null,
+    5831,
+    null,
+    99.0
+   ],
+   [
+    "UNH",
+    null,
+    559434838,
+    117731618,
+    null,
+    1163998,
+    89736263,
+    82.74
+   ],
+   [
+    "CME",
+    "Class B-1",
+    174,
+    92,
+    null,
+    3,
+    null,
+    27.84
+   ],
+   [
+    "CME",
+    "Classes A and B",
+    291250517,
+    2439875,
+    null,
+    1503078,
+    null,
+    80.27
+   ],
+   [
+    "CME",
+    "Class B-2",
+    190,
+    115,
+    null,
+    4,
+    null,
+    23.37
+   ],
+   [
+    "CME",
+    "Classes A and B",
+    291226600,
+    2461395,
+    null,
+    1505475,
+    null,
+    80.27
+   ],
+   [
+    "CME",
+    "Classes A and B",
+    291324525,
+    2267873,
+    null,
+    1601072,
+    null,
+    80.29
+   ]
+  ],
+  "C3_total": [],
+  "labels_changed": [
+   [
+    "SYF",
+    null,
+    "Advisory Vote to Approve Named Executive Officer Compensation"
+   ],
+   [
+    "IDA",
+    null,
+    "Advisory resolution to approve executive compensation"
+   ],
+   [
+    "IDA",
+    null,
+    "Proposal to ratify the appointment of Deloitte & Touche LLP as IDACORP's independent registered public accounting firm for the year ending December 31, 2026"
+   ],
+   [
+    "DXPE",
+    "David R. Little Re-elected",
+    "David R. Little"
+   ],
+   [
+    "DXPE",
+    "Kent Yee Re-elected",
+    "Kent Yee"
+   ],
+   [
+    "DXPE",
+    "Joseph R. Mannes Re-elected",
+    "Joseph R. Mannes"
+   ],
+   [
+    "DXPE",
+    "Timothy P. Halter Re-elected",
+    "Timothy P. Halter"
+   ],
+   [
+    "DXPE",
+    "David Patton Re-elected",
+    "David Patton"
+   ],
+   [
+    "DXPE",
+    "Karen Hoffman Re-elected",
+    "Karen Hoffman"
+   ],
+   [
+    "ORI",
+    "Shares Voted",
+    null
+   ],
+   [
+    "ORI",
+    "Shares Voted",
+    null
+   ],
+   [
+    "MSFT",
+    "John Collison Elected",
+    "John Collison"
+   ],
+   [
+    "MSFT",
+    "Carmine Di Sibio Elected",
+    "Carmine Di Sibio"
+   ],
+   [
+    "MSFT",
+    "Teri L. List Re-elected",
+    "Teri L. List"
+   ],
+   [
+    "MSFT",
+    "Catherine MacGregor Re-elected",
+    "Catherine MacGregor"
+   ],
+   [
+    "MSFT",
+    "Mark A. L. Mason Re-elected",
+    "Mark A. L. Mason"
+   ],
+   [
+    "MSFT",
+    "Satya Nadella Re-elected",
+    "Satya Nadella"
+   ],
+   [
+    "MSFT",
+    "Sandra E. Peterson Re-elected",
+    "Sandra E. Peterson"
+   ],
+   [
+    "MSFT",
+    "Penny S. Pritzker Re-elected",
+    "Penny S. Pritzker"
+   ],
+   [
+    "MSFT",
+    "John David Rainey Re-elected",
+    "John David Rainey"
+   ],
+   [
+    "MSFT",
+    "Charles W. Scharf Re-elected",
+    "Charles W. Scharf"
+   ],
+   [
+    "MSFT",
+    "John W. Stanton Re-elected",
+    "John W. Stanton"
+   ],
+   [
+    "MSFT",
+    "Approved",
+    null
+   ],
+   [
+    "MSFT",
+    "Approved",
+    null
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    null
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    null
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    null
+   ],
+   [
+    "MSFT",
+    "Not approved",
+    null
+   ],
+   [
+    "PEGA",
+    null,
+    "Auditors"
+   ],
+   [
+    "ALX",
+    "Votes Cast",
+    null
+   ],
+   [
+    "ALX",
+    "Votes Cast",
+    null
+   ],
+   [
+    "ALX",
+    "Votes Cast",
+    null
+   ]
+  ],
+  "gained": [
+   [
+    "SHOP",
+    [
+     [
+      "Name of Nominee",
+      "Votes For",
+      "Votes Against",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "Tobias Lütke",
+      "1,657,446,737",
+      "97.72%",
+      "38,629,744",
+      "2.28%",
+      "76,273,736"
+     ]
+    ],
+    [
+     [
+      "Tobias Lütke",
+      1657446737,
+      38629744,
+      null,
+      null,
+      76273736,
+      97.72
+     ],
+     [
+      "Lulu Cheng Meservey",
+      1691141695,
+      4934787,
+      null,
+      null,
+      76273736,
+      99.71
+     ],
+     [
+      "Jeanne DeWitt Grosser",
+      1684061536,
+      12014945,
+      null,
+      null,
+      76273736,
+      99.29
+     ]
+    ]
+   ],
+   [
+    "SHOP",
+    [
+     [
+      "Votes For",
+      "Votes Withheld"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage"
+     ],
+     [
+      "1,762,083,817",
+      "99.42%",
+      "10,266,401",
+      "0.58%"
+     ]
+    ],
+    [
+     [
+      null,
+      1762083817,
+      null,
+      10266401,
+      null,
+      null,
+      99.42
+     ]
+    ]
+   ],
+   [
+    "SHOP",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "1,377,881,961",
+      "81.24%",
+      "318,194,521",
+      "18.76%",
+      "76,273,736"
+     ]
+    ],
+    [
+     [
+      null,
+      1377881961,
+      318194521,
+      null,
+      null,
+      76273736,
+      81.24
+     ]
+    ]
+   ],
+   [
+    "SHOP",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "235,153,526",
+      "13.86%",
+      "1,460,922,955",
+      "86.14%",
+      "76,273,736"
+     ]
+    ],
+    [
+     [
+      null,
+      235153526,
+      1460922955,
+      null,
+      null,
+      76273736,
+      13.86
+     ]
+    ]
+   ],
+   [
+    "PFE",
+    [
+     [
+      "2. The proposal to ratify the selection of KPMG LLP as the Company’s independent registered public accounting firm for the 2026 fiscal year was approved based upon the following votes:"
+     ],
+     [
+      "Votes for approval",
+      "4,160,827,231"
+     ],
+     [
+      "Votes against",
+      "321,979,096"
+     ]
+    ],
+    [
+     [
+      "2. The proposal to ratify the selection of KPMG LLP as the Company's independent registered public accounting firm for the 2026 fiscal year",
+      4160827231,
+      321979096,
+      null,
+      15214720,
+      null,
+      null
+     ],
+     [
+      "3. The proposal to approve the Pfizer Inc. 2019 Stock Plan, as amended April 2026",
+      3227692578,
+      305428376,
+      null,
+      23507956,
+      941392137,
+      null
+     ]
+    ]
+   ],
+   [
+    "PFE",
+    [
+     [
+      "4. The proposal to approve, on an advisory basis, the 2026 compensation of the Company's Named Executive Officers was approved based upon the following votes:"
+     ],
+     [
+      "Votes for approval",
+      "3,099,249,442"
+     ],
+     [
+      "Votes against",
+      "423,935,881"
+     ]
+    ],
+    [
+     [
+      "4. The proposal to approve, on an advisory basis, the 2026 compensation of the Company's Named Executive Officers",
+      3099249442,
+      423935881,
+      null,
+      33443287,
+      941392137,
+      null
+     ],
+     [
+      "5. The shareholder proposal to Adopt Adopt An Independent Chair Policy",
+      1015206372,
+      2509042021,
+      null,
+      32354566,
+      941392137,
+      null
+     ]
+    ]
+   ],
+   [
+    "ACN",
+    [
+     [
+      "Proposals",
+      "For",
+      "Against",
+      "Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "1.",
+      "To appoint the following directors:"
+     ],
+     [
+      "Martin Brudermüller",
+      "457,078,682",
+      "99.68",
+      "%",
+      "1,485,942",
+      "0.32",
+      "%",
+      "779,718",
+      "45,621,294"
+     ]
+    ],
+    [
+     [
+      "Martin Brudermüller",
+      457078682,
+      1485942,
+      null,
+      779718,
+      45621294,
+      99.68
+     ],
+     [
+      "Alan Jope",
+      452499353,
+      6003912,
+      null,
+      841077,
+      45621294,
+      98.69
+     ],
+     [
+      "Nancy McKinstry",
+      418613377,
+      39968281,
+      null,
+      762684,
+      45621294,
+      91.28
+     ]
+    ]
+   ],
+   [
+    "VLO",
+    [
+     [
+      "Fred M. Diaz",
+      "shares voted",
+      "required vote *",
+      "vote received"
+     ],
+     [
+      "for",
+      "235,395,943",
+      ">50.0",
+      "%",
+      "99.17",
+      "%"
+     ],
+     [
+      "against",
+      "1,968,115"
+     ]
+    ],
+    [
+     [
+      "Fred M. Diaz",
+      235395943,
+      1968115,
+      null,
+      365473,
+      32350874,
+      99.17
+     ],
+     [
+      "H. Paulett Eberhart",
+      227805828,
+      9568953,
+      null,
+      354750,
+      32350874,
+      95.96
+     ],
+     [
+      "Marie A. Ffolkes",
+      235148172,
+      2237440,
+      null,
+      343919,
+      32350874,
+      99.05
+     ]
+    ]
+   ],
+   [
+    "VLO",
+    [
+     [
+      "Deborah P. Majoras",
+      "shares voted",
+      "required vote *",
+      "vote received"
+     ],
+     [
+      "for",
+      "224,554,250",
+      ">50.0",
+      "%",
+      "94.59",
+      "%"
+     ],
+     [
+      "against",
+      "12,826,398"
+     ]
+    ],
+    [
+     [
+      "Deborah P. Majoras",
+      224554250,
+      12826398,
+      null,
+      348883,
+      32350874,
+      94.59
+     ],
+     [
+      "Eric D. Mullins",
+      235492696,
+      1876549,
+      null,
+      360286,
+      32350874,
+      99.2
+     ],
+     [
+      "Robert L. Reymond",
+      236298023,
+      1064736,
+      null,
+      366772,
+      32350874,
+      99.55
+     ]
+    ]
+   ],
+   [
+    "VLO",
+    [
+     [
+      "Proposal 2",
+      "shares voted",
+      "required vote *",
+      "vote received"
+     ],
+     [
+      "for",
+      "219,278,133",
+      ">50.0",
+      "%",
+      "92.23",
+      "%"
+     ],
+     [
+      "against",
+      "17,564,158"
+     ]
+    ],
+    [
+     [
+      "Proposal 2",
+      219278133,
+      17564158,
+      null,
+      887240,
+      32350874,
+      92.23
+     ]
+    ]
+   ],
+   [
+    "VLO",
+    [
+     [
+      "Proposal 3",
+      "shares voted",
+      "required vote *",
+      "vote received"
+     ],
+     [
+      "for",
+      "260,740,157",
+      ">50.0",
+      "%",
+      "96.54",
+      "%"
+     ],
+     [
+      "against",
+      "8,874,264"
+     ]
+    ],
+    [
+     [
+      "Proposal 3",
+      260740157,
+      8874264,
+      null,
+      465984,
+      null,
+      96.54
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For",
+      "Against",
+      "Broker"
+     ],
+     [
+      "Nominee",
+      "Shares",
+      "%",
+      "Shares",
+      "%",
+      "Abstain",
+      "Non-Votes"
+     ],
+     [
+      "David P. Abney",
+      "327,624,367",
+      "97.5",
+      "8,496,692",
+      "2.5",
+      "871,117",
+      "55,551,812"
+     ]
+    ],
+    [
+     [
+      "David P. Abney",
+      327624367,
+      8496692,
+      null,
+      871117,
+      55551812,
+      97.5
+     ],
+     [
+      "George S. Barrett",
+      302029550,
+      34062789,
+      null,
+      899837,
+      55551812,
+      89.9
+     ],
+     [
+      "Gail K. Boudreaux",
+      325913152,
+      10068744,
+      null,
+      1010280,
+      55551812,
+      97.0
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "366,896,337"
+     ],
+     [
+      "%",
+      "93.5"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "24,917,538"
+     ]
+    ],
+    [
+     [
+      null,
+      366896337,
+      24917538,
+      null,
+      730113,
+      null,
+      93.5
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "298,234,525"
+     ],
+     [
+      "%",
+      "89.0"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "36,795,522"
+     ]
+    ],
+    [
+     [
+      null,
+      298234525,
+      36795522,
+      null,
+      1962129,
+      55551812,
+      89.0
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "320,173,395"
+     ],
+     [
+      "%",
+      "95.0"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "14,595,917"
+     ]
+    ],
+    [
+     [
+      null,
+      320173395,
+      14595917,
+      null,
+      2222864,
+      55551812,
+      95.0
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "128,544,372"
+     ],
+     [
+      "%",
+      "38.1"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "206,796,796"
+     ]
+    ],
+    [
+     [
+      null,
+      128544372,
+      206796796,
+      null,
+      1651008,
+      55551812,
+      38.1
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "56,984,003"
+     ],
+     [
+      "%",
+      "16.9"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "275,003,485"
+     ]
+    ],
+    [
+     [
+      null,
+      56984003,
+      275003485,
+      null,
+      5004688,
+      55551812,
+      16.9
+     ]
+    ]
+   ],
+   [
+    "TGT",
+    [
+     [
+      "For:",
+      "Shares",
+      "62,007,169"
+     ],
+     [
+      "%",
+      "18.4"
+     ],
+     [
+      "Against:",
+      "Shares",
+      "270,654,883"
+     ]
+    ],
+    [
+     [
+      null,
+      62007169,
+      270654883,
+      null,
+      4330124,
+      55551812,
+      18.4
+     ]
+    ]
+   ],
+   [
+    "SYF",
+    [
+     [
+      "Ratification of Selection of KPMG LLP as Independent Registered Public Accounting Firm of the Company for 2026",
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "305,208,523",
+      "4,899,874",
+      "116,965",
+      "0"
+     ]
+    ],
+    [
+     [
+      "Ratification of Selection of KPMG LLP as Independent Registered Public Accounting Firm of the Company for 2026",
+      305208523,
+      4899874,
+      null,
+      116965,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "NWSA",
+    [
+     [
+      "For:",
+      "145,814,371"
+     ],
+     [
+      "98.8%"
+     ],
+     [
+      "Against:",
+      "1,731,964"
+     ]
+    ],
+    [
+     [
+      null,
+      145814371,
+      1731964,
+      null,
+      7381,
+      0,
+      98.8
+     ]
+    ]
+   ],
+   [
+    "NWSA",
+    [
+     [
+      "For:",
+      "138,558,006"
+     ],
+     [
+      "95.8%"
+     ],
+     [
+      "Against:",
+      "6,079,512"
+     ]
+    ],
+    [
+     [
+      null,
+      138558006,
+      6079512,
+      null,
+      80450,
+      2835748,
+      95.8
+     ]
+    ]
+   ],
+   [
+    "UDR",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Name",
+      "​",
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Richard B. Clark",
+      "​",
+      "308,200,868",
+      "​",
+      "​",
+      "2,256,985",
+      "​",
+      "​",
+      "50,006",
+      "​",
+      "​",
+      "8,459,602",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Richard B. Clark",
+      308200868,
+      2256985,
+      null,
+      50006,
+      8459602,
+      null
+     ],
+     [
+      "Ellen M. Goitia",
+      308625886,
+      1829196,
+      null,
+      52777,
+      8459602,
+      null
+     ],
+     [
+      "Jon A. Grove",
+      286050649,
+      24397773,
+      null,
+      59437,
+      8459602,
+      null
+     ]
+    ]
+   ],
+   [
+    "UDR",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "213,004,891",
+      "​",
+      "97,164,665",
+      "​",
+      "338,303",
+      "​",
+      "8,459,602"
+     ]
+    ],
+    [
+     [
+      null,
+      213004891,
+      97164665,
+      null,
+      338303,
+      8459602,
+      null
+     ]
+    ]
+   ],
+   [
+    "UDR",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "304,753,929",
+      "​",
+      "14,149,801",
+      "​",
+      "63,731",
+      "​",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      304753929,
+      14149801,
+      null,
+      63731,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WTS",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Number of votes cast for the proposal:",
+      "82,418,117"
+     ],
+     [
+      "​",
+      "Number of votes cast against the proposal:",
+      "1,393,242"
+     ]
+    ],
+    [
+     [
+      null,
+      82418117,
+      1393242,
+      null,
+      106277,
+      996522,
+      null
+     ]
+    ]
+   ],
+   [
+    "WTS",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Number of votes cast for the proposal:",
+      "82,385,073"
+     ],
+     [
+      "​",
+      "Number of votes cast against the proposal:",
+      "2,506,809"
+     ]
+    ],
+    [
+     [
+      null,
+      82385073,
+      2506809,
+      null,
+      22276,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "UGI",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "DIRECTOR NOMINEES",
+      "FOR",
+      "​",
+      "AGAINST",
+      "​",
+      "ABSTENTIONS",
+      "​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "​ Mario Longhi, Chair",
+      "170,030,055",
+      "​",
+      "1,854,250",
+      "​",
+      "392,179",
+      "​",
+      "19,783,453"
+     ]
+    ],
+    [
+     [
+      "Mario Longhi, Chair",
+      170030055,
+      1854250,
+      null,
+      392179,
+      19783453,
+      null
+     ],
+     [
+      "David Bingenheimer",
+      170564014,
+      1023068,
+      null,
+      689402,
+      19783453,
+      null
+     ],
+     [
+      "M. Shawn Bort",
+      169013505,
+      2936516,
+      null,
+      326463,
+      19783453,
+      null
+     ]
+    ]
+   ],
+   [
+    "UGI",
+    [
+     [
+      "153,828,391",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "FOR",
+      "​",
+      "AGAINST",
+      "​",
+      "ABSTENTIONS",
+      "​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "162,770,981",
+      "​",
+      "8,703,819",
+      "​",
+      "801,684",
+      "​",
+      "19,783,453"
+     ]
+    ],
+    [
+     [
+      null,
+      162770981,
+      8703819,
+      null,
+      801684,
+      19783453,
+      null
+     ]
+    ]
+   ],
+   [
+    "UGI",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "FOR",
+      "​",
+      "AGAINST",
+      "​",
+      "ABSTENTIONS",
+      "​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "191,337,687",
+      "​",
+      "354,039",
+      "​",
+      "368,211",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      191337687,
+      354039,
+      null,
+      368211,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOOT",
+    [
+     [
+      "Directors",
+      "For",
+      "Withheld",
+      "Broker Non-Vote"
+     ],
+     [
+      "Chris Bruzzo",
+      "​",
+      "26,766,432",
+      "​",
+      "627,251",
+      "​",
+      "1,380,791",
+      "​"
+     ],
+     [
+      "Eddie Burt",
+      "​",
+      "26,843,591",
+      "​",
+      "550,092",
+      "​",
+      "1,380,791",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Chris Bruzzo",
+      26766432,
+      null,
+      627251,
+      null,
+      1380791,
+      null
+     ],
+     [
+      "Eddie Burt",
+      26843591,
+      null,
+      550092,
+      null,
+      1380791,
+      null
+     ],
+     [
+      "John Hazen",
+      27122376,
+      null,
+      271307,
+      null,
+      1380791,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOOT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "27,036,041",
+      "​",
+      "334,861",
+      "​",
+      "22,781",
+      "​",
+      "1,380,791"
+     ]
+    ],
+    [
+     [
+      null,
+      27036041,
+      334861,
+      null,
+      22781,
+      1380791,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOOT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "26,485,729",
+      "​",
+      "902,584",
+      "​",
+      "5,370",
+      "​",
+      "1,380,791"
+     ]
+    ],
+    [
+     [
+      null,
+      26485729,
+      902584,
+      null,
+      5370,
+      1380791,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOOT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "28,153,209",
+      "​",
+      "611,986",
+      "​",
+      "9,279",
+      "​",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      28153209,
+      611986,
+      null,
+      9279,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "CDP",
+    [
+     [
+      "Votes Cast",
+      "Broker Non-Votes"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstain"
+     ],
+     [
+      "Proposal 2: Advisory Vote to Approve Compensation of Named Executive Officers",
+      "102,933,753",
+      "3,358,289",
+      "50,096",
+      "1,640,004"
+     ]
+    ],
+    [
+     [
+      "Proposal 2: Advisory Vote to Approve Compensation of Named Executive Officers",
+      102933753,
+      3358289,
+      null,
+      50096,
+      1640004,
+      null
+     ]
+    ]
+   ],
+   [
+    "CDP",
+    [
+     [
+      "Votes Cast",
+      "Broker Non-Votes"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstain"
+     ],
+     [
+      "Proposal 3: Ratification of the Appointment of PricewaterhouseCoopers LLP as Independent Registered Public Accounting Firm for the Current Fiscal Year",
+      "100,935,697",
+      "7,015,739",
+      "30,706",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      "Proposal 3: Ratification of the Appointment of PricewaterhouseCoopers LLP as Independent Registered Public Accounting Firm for the Current Fiscal Year",
+      100935697,
+      7015739,
+      null,
+      30706,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DIOD",
+    [
+     [
+      "Elizabeth Bull",
+      "For:",
+      "41,527,713.36"
+     ],
+     [
+      "Withhold:",
+      "100,550.00"
+     ],
+     [
+      "Broker Non-Votes:",
+      "2,168,205.00"
+     ]
+    ],
+    [
+     [
+      "Elizabeth Bull",
+      41527713.36,
+      null,
+      100550.0,
+      null,
+      2168205.0,
+      null
+     ],
+     [
+      "Angie Chen Button",
+      38060164.36,
+      null,
+      3568099.0,
+      null,
+      2168205.0,
+      null
+     ],
+     [
+      "Warren Chen",
+      41395960.36,
+      null,
+      232303.0,
+      null,
+      2168205.0,
+      null
+     ]
+    ]
+   ],
+   [
+    "DIOD",
+    [
+     [
+      "Huey-Jen (Jenny) Su",
+      "For:",
+      "37,365,134.36"
+     ],
+     [
+      "Withhold:",
+      "4,263,129.00"
+     ],
+     [
+      "Broker Non-Votes:",
+      "2,168,205.00"
+     ]
+    ],
+    [
+     [
+      "Huey-Jen (Jenny) Su",
+      37365134.36,
+      null,
+      4263129.0,
+      null,
+      2168205.0,
+      null
+     ],
+     [
+      "Gary Yu",
+      41508262.36,
+      null,
+      120001.0,
+      null,
+      2168205.0,
+      null
+     ]
+    ]
+   ],
+   [
+    "CVBF",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "114,187,433",
+      "403,538",
+      "105,783",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      114187433,
+      403538,
+      null,
+      105783,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "LIF",
+    [
+     [
+      "Name",
+      "Votes For",
+      "Votes Withheld",
+      "Broker Non-Votes",
+      "Uncast *"
+     ],
+     [
+      "Lauren Antonoff",
+      "53,945,853",
+      "152,637",
+      "3,969,021",
+      "-"
+     ],
+     [
+      "Mark Goines",
+      "46,677,291",
+      "7,421,199",
+      "3,969,021",
+      "-"
+     ]
+    ],
+    [
+     [
+      "Lauren Antonoff",
+      53945853,
+      null,
+      152637,
+      null,
+      3969021,
+      null
+     ],
+     [
+      "Mark Goines",
+      46677291,
+      null,
+      7421199,
+      null,
+      3969021,
+      null
+     ],
+     [
+      "Alex Haro",
+      53468431,
+      null,
+      630059,
+      null,
+      3969021,
+      null
+     ]
+    ]
+   ],
+   [
+    "LIF",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes",
+      "Uncast *"
+     ],
+     [
+      "42,763,262",
+      "11,245,014",
+      "90,214",
+      "3,969,021",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      42763262,
+      11245014,
+      null,
+      90214,
+      3969021,
+      null
+     ]
+    ]
+   ],
+   [
+    "LIF",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes",
+      "Uncast *"
+     ],
+     [
+      "57,817,068",
+      "177,466",
+      "72,977",
+      "-",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      57817068,
+      177466,
+      null,
+      72977,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "PFS",
+    [
+     [
+      "Shares Voted For",
+      "Shares Voted Against",
+      "Shares Voted Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "107,878,073",
+      "2,278,483",
+      "327,654",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      107878073,
+      2278483,
+      null,
+      327654,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "DXPE",
+    [
+     [
+      "For",
+      "13,230,682"
+     ],
+     [
+      "% For",
+      "97.6%"
+     ],
+     [
+      "Against",
+      "313,927"
+     ]
+    ],
+    [
+     [
+      null,
+      13230682,
+      313927,
+      null,
+      17023,
+      728837,
+      97.6
+     ]
+    ]
+   ],
+   [
+    "DXPE",
+    [
+     [
+      "For",
+      "14,267,667"
+     ],
+     [
+      "% For",
+      "99.0%"
+     ],
+     [
+      "Against",
+      "16,971"
+     ]
+    ],
+    [
+     [
+      null,
+      14267667,
+      16971,
+      null,
+      5831,
+      null,
+      99.0
+     ]
+    ]
+   ],
+   [
+    "SHO",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "W. Blake Baird",
+      "​",
+      "149,914,689",
+      "​",
+      "16,338,177",
+      "​",
+      "350,329",
+      "​",
+      "8,093,655"
+     ]
+    ],
+    [
+     [
+      "W. Blake Baird",
+      149914689,
+      16338177,
+      null,
+      350329,
+      8093655,
+      null
+     ],
+     [
+      "Michael Barnello",
+      165830933,
+      428153,
+      null,
+      344109,
+      8093655,
+      null
+     ],
+     [
+      "Andrew Batinovich",
+      158482101,
+      7770796,
+      null,
+      350298,
+      8093655,
+      null
+     ]
+    ]
+   ],
+   [
+    "SHO",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "168,223,073",
+      "​",
+      "6,473,298",
+      "​",
+      "479",
+      "​",
+      "—"
+     ]
+    ],
+    [
+     [
+      null,
+      168223073,
+      6473298,
+      null,
+      479,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SHO",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "161,854,678",
+      "​",
+      "4,706,502",
+      "​",
+      "42,015",
+      "​",
+      "8,093,655"
+     ]
+    ],
+    [
+     [
+      null,
+      161854678,
+      4706502,
+      null,
+      42015,
+      8093655,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Nominee",
+      "Votes For",
+      "Votes Withheld",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "J. Jonathan Ayers",
+      "41,870,376",
+      "629,223",
+      "4,365",
+      "4,284,021"
+     ],
+     [
+      "William F. Carpenter III",
+      "41,528,141",
+      "688,509",
+      "287,313",
+      "4,284,021"
+     ]
+    ],
+    [
+     [
+      "J. Jonathan Ayers",
+      41870376,
+      null,
+      629223,
+      4365,
+      4284021,
+      null
+     ],
+     [
+      "William F. Carpenter III",
+      41528141,
+      null,
+      688509,
+      287313,
+      4284021,
+      null
+     ],
+     [
+      "Agenia W. Clark",
+      42363238,
+      null,
+      132000,
+      8725,
+      4284021,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "35,996,763",
+      "6,468,949",
+      "38,252",
+      "4,284,021"
+     ]
+    ],
+    [
+     [
+      null,
+      35996763,
+      6468949,
+      null,
+      38252,
+      4284021,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "42,450,293",
+      "28,116",
+      "25,555",
+      "4,284,021"
+     ]
+    ],
+    [
+     [
+      null,
+      42450293,
+      28116,
+      null,
+      25555,
+      4284021,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "42,018,053",
+      "446,203",
+      "39,708",
+      "4,284,021"
+     ]
+    ],
+    [
+     [
+      null,
+      42018053,
+      446203,
+      null,
+      39708,
+      4284021,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "35,384,224",
+      "37,445",
+      "7,082,294",
+      "4,284,021"
+     ]
+    ],
+    [
+     [
+      null,
+      35384224,
+      37445,
+      null,
+      7082294,
+      4284021,
+      null
+     ]
+    ]
+   ],
+   [
+    "FBK",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "46,249,513",
+      "480,409",
+      "58,062",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      46249513,
+      480409,
+      null,
+      58062,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "SYBT",
+    [
+     [
+      "Proposal",
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Broker Non-votes"
+     ],
+     [
+      "2",
+      "24,983,466",
+      "362,560",
+      "25,121",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      24983466,
+      362560,
+      null,
+      25121,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SYBT",
+    [
+     [
+      "Proposal",
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Broker Non-votes"
+     ],
+     [
+      "3",
+      "19,027,253",
+      "744,722",
+      "155,359",
+      "5,443,813"
+     ]
+    ],
+    [
+     [
+      null,
+      19027253,
+      744722,
+      null,
+      155359,
+      5443813,
+      null
+     ]
+    ]
+   ],
+   [
+    "CPRI",
+    [
+     [
+      "NAME",
+      "NUMBER OF SHARES VOTED",
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "John D. Idol",
+      "89,120,037",
+      "80,171,077",
+      "8,904,682",
+      "44,278",
+      "7,655,513"
+     ],
+     [
+      "Robin Freestone",
+      "89,120,037",
+      "80,491,858",
+      "8,581,236",
+      "46,943",
+      "7,655,513"
+     ]
+    ],
+    [
+     [
+      "John D. Idol",
+      80171077,
+      8904682,
+      null,
+      44278,
+      7655513,
+      null
+     ],
+     [
+      "Robin Freestone",
+      80491858,
+      8581236,
+      null,
+      46943,
+      7655513,
+      null
+     ],
+     [
+      "Mahesh Madhavan",
+      78979824,
+      10093673,
+      null,
+      46540,
+      7655513,
+      null
+     ]
+    ]
+   ],
+   [
+    "CPRI",
+    [
+     [
+      "NUMBER OF SHARES VOTED",
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "96,775,550",
+      "96,054,116",
+      "661,788",
+      "59,646",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      96054116,
+      661788,
+      null,
+      59646,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "CPRI",
+    [
+     [
+      "NUMBER OF SHARES VOTED",
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "89,120,037",
+      "69,191,540",
+      "19,868,018",
+      "60,479",
+      "7,655,513"
+     ]
+    ],
+    [
+     [
+      null,
+      69191540,
+      19868018,
+      null,
+      60479,
+      7655513,
+      null
+     ]
+    ]
+   ],
+   [
+    "CPRI",
+    [
+     [
+      "NUMBER OF SHARES VOTED",
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "89,120,037",
+      "87,846,733",
+      "1,224,104",
+      "49,200",
+      "7,655,513"
+     ]
+    ],
+    [
+     [
+      null,
+      87846733,
+      1224104,
+      null,
+      49200,
+      7655513,
+      null
+     ]
+    ]
+   ],
+   [
+    "BPRE",
+    [
+     [
+      "FOR",
+      "WITHHOLD"
+     ],
+     [
+      "Shares Voted",
+      "% of Voted Shares",
+      "% of Outstanding Shares",
+      "Shares Voted",
+      "% of Voted Shares",
+      "% of Outstanding Shares"
+     ],
+     [
+      "I. Bobby Majumder",
+      "97,895,209",
+      "90.14%",
+      "68.44%",
+      "10,709,923",
+      "9.86%",
+      "7.49%"
+     ]
+    ],
+    [
+     [
+      "I. Bobby Majumder",
+      97895209,
+      null,
+      10709923,
+      null,
+      null,
+      90.14
+     ],
+     [
+      "Romano Tio",
+      97819936,
+      null,
+      10785196,
+      null,
+      null,
+      90.07
+     ]
+    ]
+   ],
+   [
+    "BPRE",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN"
+     ],
+     [
+      "Shares Voted",
+      "% of Voted Shares",
+      "% of Outstanding Shares",
+      "Shares Voted",
+      "% of Voted Shares",
+      "% of Outstanding Shares",
+      "Shares Voted",
+      "% of Voted Shares",
+      "% of Outstanding Shares"
+     ],
+     [
+      "106,837,774",
+      "98.37%",
+      "74.69%",
+      "915,928",
+      "0.84%",
+      "0.64%",
+      "851,431",
+      "0.78%",
+      "0.60%"
+     ]
+    ],
+    [
+     [
+      null,
+      106837774,
+      915928,
+      null,
+      851431,
+      null,
+      98.37
+     ]
+    ]
+   ],
+   [
+    "RBCAA",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "Votes",
+      "​",
+      "Broker"
+     ],
+     [
+      "Nominee",
+      "​",
+      "Votes For",
+      "​",
+      "Withheld",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      "Yoania Cannon",
+      32501954,
+      null,
+      1853836,
+      null,
+      1814250,
+      null
+     ],
+     [
+      "Jennifer N. Green",
+      32482664,
+      null,
+      1873126,
+      null,
+      1814250,
+      null
+     ],
+     [
+      "Heather V. Howell",
+      32461113,
+      null,
+      1894677,
+      null,
+      1814250,
+      null
+     ]
+    ]
+   ],
+   [
+    "GNL",
+    [
+     [
+      "Broker"
+     ],
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Non-Votes"
+     ],
+     [
+      "179,564,468",
+      "1,151,933",
+      "436,602",
+      "̶"
+     ]
+    ],
+    [
+     [
+      null,
+      179564468,
+      1151933,
+      null,
+      436602,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WABC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non-Votes"
+     ],
+     [
+      "20,502,455",
+      "239,365",
+      "120,954",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      20502455,
+      239365,
+      null,
+      120954,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "RH",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "NAME",
+      "​",
+      "FOR",
+      "​",
+      "WITHHELD",
+      "​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "Hilary Krane",
+      "​",
+      "12,847,999",
+      "​",
+      "159,668",
+      "​",
+      "3,010,640"
+     ]
+    ],
+    [
+     [
+      "Hilary Krane",
+      12847999,
+      null,
+      159668,
+      null,
+      3010640,
+      null
+     ],
+     [
+      "Katie Mitic",
+      12536423,
+      null,
+      471244,
+      null,
+      3010640,
+      null
+     ],
+     [
+      "Ali Rowghani",
+      12297821,
+      null,
+      709846,
+      null,
+      3010640,
+      null
+     ]
+    ]
+   ],
+   [
+    "RH",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "FOR",
+      "​",
+      "AGAINST",
+      "​",
+      "ABSTAIN",
+      "​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "12,428,182",
+      "​",
+      "567,693",
+      "​",
+      "11,792",
+      "​",
+      "3,010,640"
+     ]
+    ],
+    [
+     [
+      null,
+      12428182,
+      567693,
+      null,
+      11792,
+      3010640,
+      null
+     ]
+    ]
+   ],
+   [
+    "RH",
+    [
+     [
+      "​",
+      "​"
+     ],
+     [
+      "FOR",
+      "​",
+      "AGAINST",
+      "​",
+      "ABSTAIN"
+     ],
+     [
+      "15,981,644",
+      "​",
+      "30,035",
+      "​",
+      "6,628"
+     ]
+    ],
+    [
+     [
+      null,
+      15981644,
+      30035,
+      null,
+      6628,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "C",
+    [
+     [
+      "​ ​"
+     ],
+     [
+      "(1) Election of Directors Nominees",
+      "​ ​ ​",
+      "FOR",
+      "​ ​ ​",
+      "AGAINST",
+      "​ ​ ​",
+      "ABSTAINED",
+      "​ ​ ​",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Titi Cole",
+      1244689777,
+      20880382,
+      null,
+      2908737,
+      162993405,
+      null
+     ],
+     [
+      "Ellen M. Costello",
+      1247268629,
+      18471266,
+      null,
+      2739002,
+      162993405,
+      null
+     ],
+     [
+      "Grace E. Dailey",
+      1260540857,
+      5142049,
+      null,
+      2795991,
+      162993405,
+      null
+     ]
+    ]
+   ],
+   [
+    "DE",
+    [
+     [
+      "Shares Voted For Proposal",
+      "Shares Voted Against Proposal",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "190,345,717",
+      "16,140,154",
+      "694,694",
+      "30,832,733"
+     ]
+    ],
+    [
+     [
+      null,
+      190345717,
+      16140154,
+      null,
+      694694,
+      30832733,
+      null
+     ]
+    ]
+   ],
+   [
+    "DE",
+    [
+     [
+      "Shares Voted For Proposal",
+      "Shares Voted Against Proposal",
+      "Abstain"
+     ],
+     [
+      "225,438,196",
+      "12,070,053",
+      "505,049"
+     ]
+    ],
+    [
+     [
+      null,
+      225438196,
+      12070053,
+      null,
+      505049,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DE",
+    [
+     [
+      "Shares Voted For Proposal",
+      "Shares Voted Against Proposal",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "2,065,023",
+      "202,929,899",
+      "2,185,643",
+      "30,832,733"
+     ]
+    ],
+    [
+     [
+      null,
+      2065023,
+      202929899,
+      null,
+      2185643,
+      30832733,
+      null
+     ]
+    ]
+   ],
+   [
+    "DE",
+    [
+     [
+      "Shares Voted For Proposal",
+      "Shares Voted Against Proposal",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "79,390,748",
+      "126,866,664",
+      "923,153",
+      "30,832,733"
+     ]
+    ],
+    [
+     [
+      null,
+      79390748,
+      126866664,
+      null,
+      923153,
+      30832733,
+      null
+     ]
+    ]
+   ],
+   [
+    "DE",
+    [
+     [
+      "Shares Voted For Proposal",
+      "Shares Voted Against Proposal",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "1,313,347",
+      "203,198,068",
+      "2,669,150",
+      "30,832,733"
+     ]
+    ],
+    [
+     [
+      null,
+      1313347,
+      203198068,
+      null,
+      2669150,
+      30832733,
+      null
+     ]
+    ]
+   ],
+   [
+    "MRVL",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BNV",
+      "TOTAL"
+     ],
+     [
+      "Sara Andrews",
+      "587,110,703",
+      "404,366",
+      "477,816",
+      "122,479,860",
+      "710,472,745"
+     ],
+     [
+      "Brad W. Buss",
+      "560,588,961",
+      "26,919,345",
+      "484,579",
+      "122,479,860",
+      "710,472,745"
+     ]
+    ],
+    [
+     [
+      "Sara Andrews",
+      587110703,
+      404366,
+      null,
+      477816,
+      122479860,
+      null
+     ],
+     [
+      "Brad W. Buss",
+      560588961,
+      26919345,
+      null,
+      484579,
+      122479860,
+      null
+     ],
+     [
+      "Rebecca W. House",
+      582699531,
+      4844294,
+      null,
+      449060,
+      122479860,
+      null
+     ]
+    ]
+   ],
+   [
+    "MRVL",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTE",
+      "TOTAL"
+     ],
+     [
+      "327,552,779",
+      "258,555,897",
+      "1,884,209",
+      "122,479,860",
+      "710,472,745"
+     ]
+    ],
+    [
+     [
+      null,
+      327552779,
+      258555897,
+      null,
+      1884209,
+      122479860,
+      null
+     ]
+    ]
+   ],
+   [
+    "MRVL",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "TOTAL"
+     ],
+     [
+      "706,475,236",
+      "2,920,281",
+      "1,077,228",
+      "710,472,745"
+     ]
+    ],
+    [
+     [
+      null,
+      706475236,
+      2920281,
+      null,
+      1077228,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "MRVL",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTE",
+      "TOTAL"
+     ],
+     [
+      "215,860,927",
+      "369,216,217",
+      "2,915,741",
+      "122,479,860",
+      "710,472,745"
+     ]
+    ],
+    [
+     [
+      null,
+      215860927,
+      369216217,
+      null,
+      2915741,
+      122479860,
+      null
+     ]
+    ]
+   ],
+   [
+    "SBUX",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "965,325,253",
+      "38,304,225",
+      "1,213,184",
+      "——"
+     ]
+    ],
+    [
+     [
+      null,
+      965325253,
+      38304225,
+      null,
+      1213184,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "CP",
+    [
+     [
+      "Name",
+      "For",
+      "Against",
+      "Withheld/Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "Hon. John Baird, P.C.",
+      "680,112,841 (96.01%",
+      ")",
+      "28,300,259 (3.99%",
+      ")",
+      "0",
+      "(0%)",
+      "20,897,211"
+     ],
+     [
+      "Isabelle Courville",
+      "695,931,998 (98.24%",
+      ")",
+      "12,481,102 (1.76%",
+      ")",
+      "0",
+      "(0%)",
+      "20,897,211"
+     ]
+    ],
+    [
+     [
+      "Hon. John Baird, P.C.",
+      680112841,
+      28300259,
+      0,
+      null,
+      20897211,
+      96.01
+     ],
+     [
+      "Isabelle Courville",
+      695931998,
+      12481102,
+      0,
+      null,
+      20897211,
+      98.24
+     ],
+     [
+      "Keith Creel",
+      705982913,
+      2430186,
+      0,
+      null,
+      20897212,
+      99.66
+     ]
+    ]
+   ],
+   [
+    "ORLY",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "Number of Shares"
+     ],
+     [
+      "Name of Nominee",
+      "​",
+      "Voted For",
+      "​",
+      "Voted Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ]
+    ],
+    [
+     [
+      "Greg Henslee",
+      648415986,
+      20791455,
+      null,
+      603428,
+      71176543,
+      null
+     ],
+     [
+      "David O'Reilly",
+      657799298,
+      11417507,
+      null,
+      594064,
+      71176543,
+      null
+     ],
+     [
+      "Thomas T. Hendrickson",
+      618655349,
+      50170330,
+      null,
+      985190,
+      71176543,
+      null
+     ]
+    ]
+   ],
+   [
+    "ORLY",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Number of Shares"
+     ],
+     [
+      "Voted For",
+      "​",
+      "Voted Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ]
+    ],
+    [
+     [
+      null,
+      613777069,
+      53995103,
+      null,
+      2038697,
+      71176543,
+      null
+     ]
+    ]
+   ],
+   [
+    "ORLY",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Number of Shares"
+     ],
+     [
+      "Voted For",
+      "​",
+      "Voted Against",
+      "​",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      695116311,
+      45241655,
+      null,
+      629446,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "ORLY",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Number of Shares"
+     ],
+     [
+      "Voted For",
+      "​",
+      "Voted Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ]
+    ],
+    [
+     [
+      null,
+      292670896,
+      369391768,
+      null,
+      7748205,
+      71176543,
+      null
+     ]
+    ]
+   ],
+   [
+    "APD",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "180,121,816 (96.25% of the votes cast)",
+      "7,002,770",
+      "438,188",
+      "15,064,481"
+     ]
+    ],
+    [
+     [
+      null,
+      180121816,
+      7002770,
+      null,
+      438188,
+      15064481,
+      96.25
+     ]
+    ]
+   ],
+   [
+    "APD",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "201,791,258 (99.68% of the votes cast)",
+      "641,813",
+      "194,184",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      201791258,
+      641813,
+      null,
+      194184,
+      0,
+      99.68
+     ]
+    ]
+   ],
+   [
+    "DAL",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "567,469,129",
+      "24,576,694",
+      "374,978",
+      "Not Applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      567469129,
+      24576694,
+      null,
+      374978,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "HUM",
+    [
+     [
+      "For",
+      "Against",
+      "Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "102,433,686",
+      "5,381,161",
+      "126,926",
+      "Not Applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      102433686,
+      5381161,
+      null,
+      126926,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SYY",
+    [
+     [
+      "Name",
+      "Votes For",
+      "Votes Against",
+      "Votes Cast",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Daniel J. Brutto",
+      "361,703,012",
+      "9,750,712",
+      "371,453,724",
+      "463,640",
+      "50,128,581"
+     ],
+     [
+      "Francesca DeBiase",
+      "368,543,110",
+      "2,952,209",
+      "371,495,319",
+      "422,045",
+      "50,128,581"
+     ]
+    ],
+    [
+     [
+      "Daniel J. Brutto",
+      361703012,
+      9750712,
+      null,
+      463640,
+      50128581,
+      null
+     ],
+     [
+      "Francesca DeBiase",
+      368543110,
+      2952209,
+      null,
+      422045,
+      50128581,
+      null
+     ],
+     [
+      "Ali Dibadj",
+      368208157,
+      3225902,
+      null,
+      483305,
+      50128581,
+      null
+     ]
+    ]
+   ],
+   [
+    "SYY",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Cast",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "331,098,763",
+      "39,773,150",
+      "370,871,913",
+      "1,045,451",
+      "50,128,581"
+     ]
+    ],
+    [
+     [
+      null,
+      331098763,
+      39773150,
+      null,
+      1045451,
+      50128581,
+      null
+     ]
+    ]
+   ],
+   [
+    "SYY",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Cast",
+      "Abstentions"
+     ],
+     [
+      "401,207,949",
+      "20,268,716",
+      "421,476,665",
+      "569,280"
+     ]
+    ],
+    [
+     [
+      null,
+      401207949,
+      20268716,
+      null,
+      569280,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "EME",
+    [
+     [
+      "Shares For",
+      "36,270,830"
+     ],
+     [
+      "Shares Against",
+      "3,248,493"
+     ],
+     [
+      "Shares Abstaining",
+      "17,910"
+     ]
+    ],
+    [
+     [
+      null,
+      36270830,
+      3248493,
+      null,
+      17910,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DTE",
+    [
+     [
+      "Total Votes For Each Director",
+      "Total Votes Withheld From Each Director",
+      "Broker Non-Votes"
+     ],
+     [
+      "Nicholas K. Akins",
+      "154,583,005",
+      "1,034,061",
+      "20,539,866"
+     ],
+     [
+      "David A. Brandon",
+      "151,086,773",
+      "4,530,293",
+      "20,539,866"
+     ]
+    ],
+    [
+     [
+      "Nicholas K. Akins",
+      154583005,
+      null,
+      1034061,
+      null,
+      20539866,
+      null
+     ],
+     [
+      "David A. Brandon",
+      151086773,
+      null,
+      4530293,
+      null,
+      20539866,
+      null
+     ],
+     [
+      "Deborah L. Byers",
+      155125594,
+      null,
+      491472,
+      null,
+      20539866,
+      null
+     ]
+    ]
+   ],
+   [
+    "JBHT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "Brett Biggs",
+      "81,443,754",
+      "1,097,576",
+      "112,239",
+      "5,586,663"
+     ],
+     [
+      "Francesca M. Edwardson",
+      "77,749,311",
+      "4,873,222",
+      "31,035",
+      "5,586,663"
+     ]
+    ],
+    [
+     [
+      "Brett Biggs",
+      81443754,
+      1097576,
+      null,
+      112239,
+      5586663,
+      null
+     ],
+     [
+      "Francesca M. Edwardson",
+      77749311,
+      4873222,
+      null,
+      31035,
+      5586663,
+      null
+     ],
+     [
+      "Sharilyn S. Gasaway",
+      76414341,
+      6207369,
+      null,
+      31859,
+      5586663,
+      null
+     ]
+    ]
+   ],
+   [
+    "JBHT",
+    [
+     [
+      "For",
+      "77,169,925"
+     ],
+     [
+      "Against",
+      "5,396,316"
+     ],
+     [
+      "Abstain",
+      "87,328"
+     ]
+    ],
+    [
+     [
+      null,
+      77169925,
+      5396316,
+      null,
+      87328,
+      5586663,
+      null
+     ]
+    ]
+   ],
+   [
+    "JBHT",
+    [
+     [
+      "For",
+      "88,052,214"
+     ],
+     [
+      "Against",
+      "51,551"
+     ],
+     [
+      "Abstain",
+      "136,467"
+     ]
+    ],
+    [
+     [
+      null,
+      88052214,
+      51551,
+      null,
+      136467,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "HALO",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "103,197,579",
+      "849,433",
+      "91,232",
+      "---"
+     ]
+    ],
+    [
+     [
+      null,
+      103197579,
+      849433,
+      null,
+      91232,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SCI",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "115,572,960",
+      "12,441,106",
+      "2,261,122",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      115572960,
+      12441106,
+      null,
+      2261122,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "SCI",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "126,961,652",
+      "3,185,842",
+      "127,694",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      126961652,
+      3185842,
+      null,
+      127694,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Nominee",
+      "​ ​ ​",
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Stephen R. Biggar",
+      "​",
+      "37,474,114",
+      "​",
+      "11,999,916",
+      "​",
+      "13,825",
+      "​",
+      "4,425,771"
+     ],
+     [
+      "G. Bradley Cole",
+      "​",
+      "48,299,818",
+      "​",
+      "1,174,991",
+      "​",
+      "13,046",
+      "​",
+      "4,425,771"
+     ]
+    ],
+    [
+     [
+      "Stephen R. Biggar",
+      37474114,
+      11999916,
+      null,
+      13825,
+      4425771,
+      null
+     ],
+     [
+      "G. Bradley Cole",
+      48299818,
+      1174991,
+      null,
+      13046,
+      4425771,
+      null
+     ],
+     [
+      "Barry D. Quart",
+      48061571,
+      1413338,
+      null,
+      12946,
+      4425771,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "53,857,053",
+      "​",
+      "48,432",
+      "​",
+      "8,141",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      53857053,
+      48432,
+      null,
+      8141,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "53,857,126",
+      "​",
+      "48,355",
+      "​",
+      "8,145",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      53857126,
+      48355,
+      null,
+      8145,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "53,890,585",
+      "​",
+      "12,498",
+      "​",
+      "10,543",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      53890585,
+      12498,
+      null,
+      10543,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "53,611,179",
+      "​",
+      "2,032",
+      "​",
+      "300,415",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      53611179,
+      2032,
+      null,
+      300415,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "48,353,142",
+      "​",
+      "1,104,811",
+      "​",
+      "29,902",
+      "​",
+      "4,425,771"
+     ]
+    ],
+    [
+     [
+      null,
+      48353142,
+      1104811,
+      null,
+      29902,
+      4425771,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "48,633,937",
+      "​",
+      "824,799",
+      "​",
+      "29,119",
+      "​",
+      "4,425,771"
+     ]
+    ],
+    [
+     [
+      null,
+      48633937,
+      824799,
+      null,
+      29119,
+      4425771,
+      null
+     ]
+    ]
+   ],
+   [
+    "KNSA",
+    [
+     [
+      "Votes FOR",
+      "​ ​ ​",
+      "Votes AGAINST",
+      "​ ​ ​",
+      "Votes ABSTAINED",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "48,145,082",
+      "​",
+      "1,334,278",
+      "​",
+      "8,495",
+      "​",
+      "4,425,771"
+     ]
+    ],
+    [
+     [
+      null,
+      48145082,
+      1334278,
+      null,
+      8495,
+      4425771,
+      null
+     ]
+    ]
+   ],
+   [
+    "SPXC",
+    [
+     [
+      "Director Nominee",
+      "Term Expiring",
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Ricky D. Puckett",
+      "2027",
+      "46,077,470",
+      "471,357",
+      "35,502",
+      "1,711,274"
+     ],
+     [
+      "Meenal A. Sethna",
+      "2027",
+      "45,770,431",
+      "771,676",
+      "42,222",
+      "1,711,274"
+     ]
+    ],
+    [
+     [
+      "Ricky D. Puckett",
+      46077470,
+      471357,
+      null,
+      35502,
+      1711274,
+      null
+     ],
+     [
+      "Meenal A. Sethna",
+      45770431,
+      771676,
+      null,
+      42222,
+      1711274,
+      null
+     ],
+     [
+      "Tana L. Utley",
+      46192240,
+      311113,
+      null,
+      80976,
+      1711274,
+      null
+     ]
+    ]
+   ],
+   [
+    "IESC",
+    [
+     [
+      "18,780,073",
+      "116,678",
+      "10,933",
+      "N/A"
+     ],
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTE"
+     ]
+    ],
+    [
+     [
+      null,
+      18780073,
+      116678,
+      null,
+      10933,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "IESC",
+    [
+     [
+      "16,424,769",
+      "1,275,174",
+      "9,569",
+      "1,198,172"
+     ],
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTE"
+     ]
+    ],
+    [
+     [
+      null,
+      16424769,
+      1275174,
+      null,
+      9569,
+      1198172,
+      null
+     ]
+    ]
+   ],
+   [
+    "CBSH",
+    [
+     [
+      "Name of Director",
+      "Votes For",
+      "Votes Withheld",
+      "Uncast",
+      "Broker Non-Votes"
+     ],
+     [
+      "Blackford F. Brauer",
+      "99,672,349",
+      "1,909,507",
+      "—",
+      "24,327,697"
+     ],
+     [
+      "W. Kyle Chapman",
+      "99,007,611",
+      "2,573,509",
+      "736",
+      "24,327,697"
+     ]
+    ],
+    [
+     [
+      "Blackford F. Brauer",
+      99672349,
+      null,
+      1909507,
+      null,
+      24327697,
+      null
+     ],
+     [
+      "W. Kyle Chapman",
+      99007611,
+      null,
+      2573509,
+      null,
+      24327697,
+      null
+     ],
+     [
+      "Karen L. Daniel",
+      94222104,
+      null,
+      7359752,
+      null,
+      24327697,
+      null
+     ]
+    ]
+   ],
+   [
+    "CAG",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "146,934,886",
+      "​",
+      "142,473,328",
+      "​",
+      "2,540,018",
+      "​",
+      "92,362,465"
+     ]
+    ],
+    [
+     [
+      null,
+      146934886,
+      142473328,
+      null,
+      2540018,
+      92362465,
+      null
+     ]
+    ]
+   ],
+   [
+    "CAG",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "​"
+     ],
+     [
+      "374,109,142",
+      "​",
+      "8,902,178",
+      "​",
+      "1,299,377",
+      "​",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      374109142,
+      8902178,
+      null,
+      1299377,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "CAG",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "178,684,044",
+      "​",
+      "110,924,886",
+      "​",
+      "2,339,302",
+      "​",
+      "92,362,465"
+     ]
+    ],
+    [
+     [
+      null,
+      178684044,
+      110924886,
+      null,
+      2339302,
+      92362465,
+      null
+     ]
+    ]
+   ],
+   [
+    "PEGA",
+    [
+     [
+      "Rohit Ghai",
+      "Peter Gyenes",
+      "Richard Jones",
+      "Christopher Lafond",
+      "Dianne Ledingham",
+      "Sharon Rowlands",
+      "Alan Trefler",
+      "Larry Weber"
+     ],
+     [
+      "FOR",
+      "150,432,891",
+      "146,066,850",
+      "137,639,729",
+      "149,823,034",
+      "150,780,400",
+      "150,407,707",
+      "150,568,692",
+      "140,482,353"
+     ],
+     [
+      "AGAINST",
+      "2,135,048",
+      "6,492,055",
+      "14,938,293",
+      "2,759,124",
+      "1,740,511",
+      "2,112,488",
+      "2,004,945",
+      "12,085,685"
+     ]
+    ],
+    [
+     [
+      "Rohit Ghai",
+      150432891,
+      2135048,
+      null,
+      56437,
+      7091361,
+      null
+     ],
+     [
+      "Peter Gyenes",
+      146066850,
+      6492055,
+      null,
+      65471,
+      7091361,
+      null
+     ],
+     [
+      "Richard Jones",
+      137639729,
+      14938293,
+      null,
+      46354,
+      7091361,
+      null
+     ]
+    ]
+   ],
+   [
+    "PEGA",
+    [
+     [
+      "Executive Compensation"
+     ],
+     [
+      "FOR",
+      "148,608,236"
+     ],
+     [
+      "AGAINST",
+      "3,960,275"
+     ]
+    ],
+    [
+     [
+      "Executive Compensation",
+      148608236,
+      3960275,
+      null,
+      55865,
+      7091361,
+      null
+     ]
+    ]
+   ],
+   [
+    "UFPI",
+    [
+     [
+      "​",
+      "​"
+     ],
+     [
+      "Nominee",
+      "​",
+      "For",
+      "​",
+      "Against",
+      "Abstain",
+      "Broker Non - Votes"
+     ],
+     [
+      "Mary Tuuk Kuras",
+      "​",
+      "45,368,099",
+      "​",
+      "4,172,095",
+      "29,644",
+      "3,116,987"
+     ]
+    ],
+    [
+     [
+      "Mary Tuuk Kuras",
+      45368099,
+      4172095,
+      null,
+      29644,
+      3116987,
+      null
+     ]
+    ]
+   ],
+   [
+    "UFPI",
+    [
+     [
+      "​",
+      "​"
+     ],
+     [
+      "Nominee",
+      "​",
+      "For",
+      "​",
+      "Against",
+      "Abstain",
+      "Broker Non - Votes"
+     ],
+     [
+      "Ronald K. Grubbs, Jr.",
+      "​",
+      "47,673,622",
+      "​",
+      "1,850,575",
+      "45,641",
+      "3,116,987"
+     ]
+    ],
+    [
+     [
+      "Ronald K. Grubbs, Jr.",
+      47673622,
+      1850575,
+      null,
+      45641,
+      3116987,
+      null
+     ],
+     [
+      "Benjamin J. McLean.",
+      45592715,
+      3950773,
+      null,
+      26350,
+      3116987,
+      null
+     ],
+     [
+      "Michael G. Wooldridge",
+      39311848,
+      10238391,
+      null,
+      19599,
+      3116987,
+      null
+     ]
+    ]
+   ],
+   [
+    "WK",
+    [
+     [
+      "Director",
+      "Term Expiring",
+      "For",
+      "Withhold",
+      "Broker Non-Votes"
+     ],
+     [
+      "Michael M. Crow, Ph.D.",
+      "2029",
+      "57,647,311",
+      "16,396,024",
+      "4,805,109"
+     ],
+     [
+      "R. Scott Herren",
+      "2029",
+      "73,726,838",
+      "316,497",
+      "4,805,109"
+     ]
+    ],
+    [
+     [
+      "Michael M. Crow, Ph.D.",
+      57647311,
+      null,
+      16396024,
+      null,
+      4805109,
+      null
+     ],
+     [
+      "R. Scott Herren",
+      73726838,
+      null,
+      316497,
+      null,
+      4805109,
+      null
+     ],
+     [
+      "Julie Iskow",
+      53595260,
+      null,
+      20448075,
+      null,
+      4805109,
+      null
+     ]
+    ]
+   ],
+   [
+    "UNF",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "47,458,203",
+      "10,251",
+      "17,219",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      47458203,
+      10251,
+      null,
+      17219,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "UNF",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "40,345,244",
+      "7,077,010",
+      "63,419",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      40345244,
+      7077010,
+      null,
+      63419,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "LTC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "38,142,277",
+      "1,191,990",
+      "95,221",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      38142277,
+      1191990,
+      null,
+      95221,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "PRGS",
+    [
+     [
+      "Total Vote For Each Director",
+      "Total Vote Withheld From Each Director",
+      "Broker Non-Votes"
+     ],
+     [
+      "Paul T. Dacier",
+      "31,169,530",
+      "2,038,865",
+      "3,894,436"
+     ],
+     [
+      "John R. Egan",
+      "31,124,676",
+      "2,083,719",
+      "3,894,436"
+     ]
+    ],
+    [
+     [
+      "Paul T. Dacier",
+      31169530,
+      null,
+      2038865,
+      null,
+      3894436,
+      null
+     ],
+     [
+      "John R. Egan",
+      31124676,
+      null,
+      2083719,
+      null,
+      3894436,
+      null
+     ],
+     [
+      "Rainer Gawlick",
+      32295438,
+      null,
+      912957,
+      null,
+      3894436,
+      null
+     ]
+    ]
+   ],
+   [
+    "ICFI",
+    [
+     [
+      "Name",
+      "Votes For",
+      "Votes Withheld",
+      "Abstain",
+      "Broker Non-Votes 1",
+      "Total"
+     ],
+     [
+      "Marilyn Crouther",
+      "14,365,015",
+      "216,212",
+      "19,757",
+      "1,671,221",
+      "16,272,205"
+     ],
+     [
+      "Michael J. Van Handel",
+      "14,124,745",
+      "455,210",
+      "21,029",
+      "1,671,221",
+      "16,272,205"
+     ]
+    ],
+    [
+     [
+      "Marilyn Crouther",
+      14365015,
+      null,
+      216212,
+      19757,
+      1671221,
+      null
+     ],
+     [
+      "Michael J. Van Handel",
+      14124745,
+      null,
+      455210,
+      21029,
+      1671221,
+      null
+     ],
+     [
+      "Michelle A. Williams",
+      14452878,
+      null,
+      127550,
+      20556,
+      1671221,
+      null
+     ]
+    ]
+   ],
+   [
+    "ICFI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes 1",
+      "Total"
+     ],
+     [
+      "13,867,460",
+      "403,857",
+      "329,667",
+      "1,671,221",
+      "16,272,205"
+     ]
+    ],
+    [
+     [
+      null,
+      13867460,
+      403857,
+      null,
+      329667,
+      1671221,
+      null
+     ]
+    ]
+   ],
+   [
+    "ICFI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes 1",
+      "Total"
+     ],
+     [
+      "13,949,756",
+      "323,716",
+      "327,512",
+      "1,671,221",
+      "16,272,205"
+     ]
+    ],
+    [
+     [
+      null,
+      13949756,
+      323716,
+      null,
+      327512,
+      1671221,
+      null
+     ]
+    ]
+   ],
+   [
+    "ICFI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes 1",
+      "Total"
+     ],
+     [
+      "15,910,378",
+      "269,998",
+      "91,829",
+      "0",
+      "16,272,205"
+     ]
+    ],
+    [
+     [
+      null,
+      15910378,
+      269998,
+      null,
+      91829,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "DGICB",
+    [
+     [
+      "Number of Votes"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "8,116,587",
+      "48,443",
+      "394",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      8116587,
+      48443,
+      null,
+      394,
+      null,
+      null
+     ]
+    ]
+   ]
+  ],
+  "still_unread": [
+   [
+    "IMO",
+    [
+     [
+      "Item 5.07",
+      "Submission of Matters to a Vote of Security Holders"
+     ],
+     [
+      "At the annual meeting of shareholders on May 4, 2026, each of the seven nominees proposed as directors of Imperial Oil Limited (the “Company”) were elected to hold office until the close of the next annual meeting. The votes for the directors were: T.T. Bryja 437,918,186 shares for and 6,234,192 shares against, S.R. Driscoll 441,335,843 shares for and 2,816,535 shares against, J.N. Floren 434,436,089 shares for and 9,716,290 shares against, G.J. Goldberg 437,487,501 shares for and 6,664,878 shares against, N.A. Hansen 432,855,020 shares for and 11,297,359 shares against, M.C. Hubbs 409,772,988 shares for and 34,379,391 shares against, and J.R. Whelan 434,445,453 shares for and 9,706,926 shares against. At the same annual meeting of shareholders, PricewaterhouseCoopers LLP was reappointed as the auditor of the Company by a vote of 437,529,788 shares for and 10,505,899 shares withheld."
+     ],
+     [
+      "Item 7.01",
+      "Regulation FD Disclosure"
+     ],
+     [
+      "On May 4, 2026, Imperial Oil Limited (the “Company”) by means of a press release announced the voting results for the election of directors displayed in accordance with Canadian requirements. A copy of the press release is attached as Exhibit 99.1 to this report."
+     ]
+    ]
+   ],
+   [
+    "CCL",
+    [
+     [
+      "Scheme Shareholders who voted*",
+      "Scheme Shares voted",
+      "Number of Scheme Shares voted as a percentage of Scheme Shares entitled to vote on the Scheme**"
+     ],
+     [
+      "Number",
+      "Percentage**",
+      "Number",
+      "Percentage**"
+     ],
+     [
+      "FOR",
+      "1,362",
+      "81.46",
+      "67,041,711",
+      "94.97",
+      "45.88"
+     ],
+     [
+      "AGAINST",
+      "310",
+      "18.54",
+      "3,547,156",
+      "5.03",
+      "2.43"
+     ]
+    ]
+   ],
+   [
+    "BPOP",
+    [
+     [
+      "For",
+      "Against",
+      "Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "56,946,975",
+      "1,904,232",
+      "87,857"
+     ]
+    ]
+   ],
+   [
+    "KALU",
+    [
+     [
+      "Nominee Name",
+      "Votes For",
+      "Votes Withheld",
+      "Broker Non-Votes"
+     ],
+     [
+      "James D. Hoffman",
+      "13,600,788.963056",
+      "796.383000",
+      "722.574.000000"
+     ],
+     [
+      "Glenda J. Minor",
+      "14,118,306.174456",
+      "278,865.788600",
+      "722.574.000000"
+     ],
+     [
+      "Brett E. Wilcox",
+      "13,838,262.963056",
+      "558,909.000000",
+      "722.574.000000"
+     ]
+    ]
+   ],
+   [
+    "KALU",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "14,207,656.775510",
+      "171,450.243473",
+      "18,088.486942",
+      "722.574.000000"
+     ]
+    ]
+   ],
+   [
+    "KALU",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "13,595,325.653799",
+      "785,562.439006",
+      "16,307.413120",
+      "722.574.000000"
+     ]
+    ]
+   ]
+  ]
+ },
+ "neuf": {
+  "filings": 376,
+  "tables": 1307,
+  "unread_before": 82,
+  "unread_after": 5,
+  "results_before": 3393,
+  "results_after": 3621,
+  "share_checked": 135,
+  "total_checked": 7,
+  "C1_lost": [
+   [
+    "STT",
+    null,
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    []
+   ],
+   [
+    "STT",
+    null,
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    []
+   ]
+  ],
+  "C1_changed": [],
+  "C2_not_written": [],
+  "C3_share": [],
+  "C3_total": [],
+  "labels_changed": [
+   [
+    "BAC",
+    null,
+    "2. Approving the Corporation's executive compensation (an advisory, non-binding \"Say on Pay\" resolution):"
+   ],
+   [
+    "BAC",
+    null,
+    "3. Ratifying the appointment of the Corporation's independent registered public accounting firm for 2026:"
+   ],
+   [
+    "BAC",
+    null,
+    "4. Shareholder proposal - requesting independent board chair:"
+   ],
+   [
+    "BAC",
+    null,
+    "5. Shareholder proposal - requesting report on board oversight of risks related to animal welfare:"
+   ],
+   [
+    "TTC",
+    null,
+    "Proposal Two—Ratification of the selection of KPMG LLP as TTC's independent registered public accounting firm for TTC's fiscal year ending October 31, 2026"
+   ],
+   [
+    "TTC",
+    null,
+    "Proposal Three— Approval of, on an advisory basis, TTC's executive compensation"
+   ],
+   [
+    "TTC",
+    null,
+    "Proposal Four—Approval of The Toro Company 2026 Equity Plan"
+   ],
+   [
+    "TTC",
+    null,
+    "Proposal Five— Approval of an amendment to the Company's Restated Certificate of Incorporation to eliminate or limit the liability of officers as provided under"
+   ],
+   [
+    "TTC",
+    null,
+    "Proposal Six—Approval of an amendment to the Company's Restated Certificate of Incorporation to change the par value of all capital stock from $1.00 to $0.01 pe"
+   ],
+   [
+    "VNO",
+    "Votes Cast",
+    null
+   ],
+   [
+    "VNO",
+    "Votes Cast",
+    null
+   ],
+   [
+    "VNO",
+    "Votes Cast",
+    null
+   ],
+   [
+    "EXTR",
+    "Votes",
+    null
+   ],
+   [
+    "EXTR",
+    "Votes",
+    null
+   ],
+   [
+    "EXTR",
+    "Votes",
+    null
+   ],
+   [
+    "FCPT",
+    "William H. Lenehan Re-elected",
+    "William H. Lenehan"
+   ],
+   [
+    "FCPT",
+    "Michael Friedland Re-elected",
+    "Michael Friedland"
+   ],
+   [
+    "FCPT",
+    "Douglas B. Hansen Re-elected",
+    "Douglas B. Hansen"
+   ],
+   [
+    "FCPT",
+    "Charles L. Jemley Re-elected",
+    "Charles L. Jemley"
+   ],
+   [
+    "FCPT",
+    "Barbara Jesuele Re-elected",
+    "Barbara Jesuele"
+   ],
+   [
+    "FCPT",
+    "Marran H. Ogilvie Re-elected",
+    "Marran H. Ogilvie"
+   ],
+   [
+    "FCPT",
+    "Toni Steele Re-elected",
+    "Toni Steele"
+   ],
+   [
+    "FCPT",
+    "Liz Tennican Re-elected",
+    "Liz Tennican"
+   ],
+   [
+    "FCPT",
+    "Approved",
+    null
+   ],
+   [
+    "FCPT",
+    "Approved",
+    null
+   ]
+  ],
+  "gained": [
+   [
+    "CVX",
+    [
+     [
+      "(1)",
+      "All nominees for election to the Chevron Board of Directors (“Board”) were elected, each for a one-year term, based upon the following votes:"
+     ],
+     [
+      "Nominee",
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Wanda M. Austin",
+      "1,399,685,005",
+      "98.8%",
+      "17,578,001",
+      "2,396,516",
+      "281,811,391"
+     ]
+    ],
+    [
+     [
+      "Wanda M. Austin",
+      1399685005,
+      17578001,
+      null,
+      2396516,
+      281811391,
+      98.8
+     ],
+     [
+      "John B. Frank",
+      1362260278,
+      54867996,
+      null,
+      2531248,
+      281811391,
+      96.1
+     ],
+     [
+      "Enrique Hernandez, Jr.",
+      1344578915,
+      72523736,
+      null,
+      2556871,
+      281811391,
+      94.9
+     ]
+    ]
+   ],
+   [
+    "CVX",
+    [
+     [
+      "(2)",
+      "The Board’s proposal to ratify the appointment of PricewaterhouseCoopers LLP as Chevron’s independent registered public accounting firm for 2026 was approved based upon the following votes:"
+     ],
+     [
+      "Votes For",
+      "1,634,506,920",
+      "96.25%"
+     ],
+     [
+      "Votes Against",
+      "63,632,611",
+      "3.75%"
+     ]
+    ],
+    [
+     [
+      "The Board's proposal to ratify the appointment of PricewaterhouseCoopers LLP as Chevron's independent registered public accounting firm for 2026",
+      1634506920,
+      63632611,
+      null,
+      3331382,
+      null,
+      96.25
+     ]
+    ]
+   ],
+   [
+    "CVX",
+    [
+     [
+      "(3)",
+      "The Board’s proposal for stockholders to approve, on an advisory basis, the compensation of Chevron’s named executive officers was approved based upon the following votes:"
+     ],
+     [
+      "Votes For",
+      "1,370,288,108",
+      "97.0%"
+     ],
+     [
+      "Votes Against",
+      "42,907,510",
+      "3.0%"
+     ]
+    ],
+    [
+     [
+      "The Board's proposal for stockholders to approve, on an advisory basis, the compensation of Chevron's named executive officers",
+      1370288108,
+      42907510,
+      null,
+      6463904,
+      281811391,
+      97.0
+     ]
+    ]
+   ],
+   [
+    "CVX",
+    [
+     [
+      "(4)",
+      "The stockholder proposal regarding an independent chair was not approved based upon the following votes:"
+     ],
+     [
+      "Votes For",
+      "203,629,621",
+      "14.5%"
+     ],
+     [
+      "Votes Against",
+      "1,202,445,396",
+      "85.5%"
+     ]
+    ],
+    [
+     [
+      "The stockholder proposal regarding an independent chair",
+      203629621,
+      1202445396,
+      null,
+      13584505,
+      281811391,
+      14.5
+     ]
+    ]
+   ],
+   [
+    "CVX",
+    [
+     [
+      "(5)",
+      "The stockholder proposal to publish a report on indigenous peoples’ rights was not approved based upon the following votes:"
+     ],
+     [
+      "Votes For",
+      "125,818,083",
+      "9.0%"
+     ],
+     [
+      "Votes Against",
+      "1,276,887,604",
+      "91.0%"
+     ]
+    ],
+    [
+     [
+      "The stockholder proposal to publish a report on indigenous peoples' rights",
+      125818083,
+      1276887604,
+      null,
+      16953835,
+      281811391,
+      9.0
+     ]
+    ]
+   ],
+   [
+    "CVX",
+    [
+     [
+      "(6)",
+      "The stockholder proposal to commission a third-party report on human rights processes was not approved based upon the following votes:"
+     ],
+     [
+      "Votes For",
+      "124,228,704",
+      "8.9%"
+     ],
+     [
+      "Votes Against",
+      "1,277,523,292",
+      "91.1%"
+     ]
+    ],
+    [
+     [
+      "The stockholder proposal to commission a third-party report on human rights processes",
+      124228704,
+      1277523292,
+      null,
+      17907526,
+      281811391,
+      8.9
+     ]
+    ]
+   ],
+   [
+    "PGR",
+    [
+     [
+      "Director",
+      "Term Expires",
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Philip Bleser",
+      "2027",
+      "467,116,033",
+      "16,239,055",
+      "325,459",
+      "34,449,589"
+     ],
+     [
+      "Stuart B. Burgdoerfer",
+      "2027",
+      "460,819,208",
+      "22,534,287",
+      "327,052",
+      "34,449,589"
+     ]
+    ],
+    [
+     [
+      "Philip Bleser",
+      467116033,
+      16239055,
+      null,
+      325459,
+      34449589,
+      null
+     ],
+     [
+      "Stuart B. Burgdoerfer",
+      460819208,
+      22534287,
+      null,
+      327052,
+      34449589,
+      null
+     ],
+     [
+      "Pamela J. Craig",
+      482812646,
+      516965,
+      null,
+      350936,
+      34449589,
+      null
+     ]
+    ]
+   ],
+   [
+    "URI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "52,466,522",
+      "4,121,197",
+      "29,385",
+      "not applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      52466522,
+      4121197,
+      null,
+      29385,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BE",
+    [
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "229,281,657",
+      "121,226",
+      "196,141",
+      "–––"
+     ]
+    ],
+    [
+     [
+      null,
+      229281657,
+      121226,
+      null,
+      196141,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BE",
+    [
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "229,109,304",
+      "164,213",
+      "325,507",
+      "–––"
+     ]
+    ],
+    [
+     [
+      null,
+      229109304,
+      164213,
+      null,
+      325507,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "STT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "221,395,564",
+      "19,494,699",
+      "86,986*",
+      "**"
+     ],
+     [
+      "91.9%",
+      "8.1%",
+      "*",
+      "**"
+     ]
+    ],
+    [
+     [
+      null,
+      221395564,
+      19494699,
+      null,
+      86986,
+      null,
+      91.9
+     ]
+    ]
+   ],
+   [
+    "SW",
+    [
+     [
+      "Proposals",
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "1.",
+      "Elect the following director nominees to the Board of Directors:"
+     ],
+     [
+      "Irial Finan",
+      "427,761,616",
+      "98.21",
+      "%",
+      "7,789,671",
+      "1.79",
+      "%",
+      "97,721",
+      "16,398,374"
+     ]
+    ],
+    [
+     [
+      "Irial Finan",
+      427761616,
+      7789671,
+      null,
+      97721,
+      16398374,
+      98.21
+     ],
+     [
+      "Anthony Smurfit",
+      434333554,
+      1185306,
+      null,
+      130148,
+      16398374,
+      99.73
+     ],
+     [
+      "Ken Bowles",
+      431467484,
+      3946980,
+      null,
+      234544,
+      16398374,
+      99.09
+     ]
+    ]
+   ],
+   [
+    "BALL",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "1.",
+      "Election of Directors.",
+      "​"
+     ],
+     [
+      "​"
+     ]
+    ],
+    [
+     [
+      "John A. Bryant",
+      205731107,
+      8778677,
+      null,
+      158538,
+      13922962,
+      null
+     ],
+     [
+      "Aaron M. Erter",
+      202624799,
+      11882070,
+      null,
+      161453,
+      13922962,
+      null
+     ],
+     [
+      "Ronald J. Lewis",
+      214216910,
+      293188,
+      null,
+      158224,
+      13922962,
+      null
+     ]
+    ]
+   ],
+   [
+    "TXRH",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Name",
+      "​",
+      "For",
+      "​",
+      "Withheld",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Jane Grote Abell",
+      "​",
+      "55,594,664",
+      "​",
+      "347,564",
+      "​",
+      "27,247",
+      "​",
+      "4,624,954"
+     ]
+    ],
+    [
+     [
+      "Jane Grote Abell",
+      55594664,
+      null,
+      347564,
+      27247,
+      4624954,
+      null
+     ],
+     [
+      "Hugh J. Carroll",
+      55690485,
+      null,
+      251638,
+      27352,
+      4624954,
+      null
+     ],
+     [
+      "Michael A. Crawford",
+      55358029,
+      null,
+      583796,
+      27650,
+      4624954,
+      null
+     ]
+    ]
+   ],
+   [
+    "TXRH",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "59,265,718",
+      "​",
+      "1,303,270",
+      "​",
+      "25,441",
+      "​",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      59265718,
+      1303270,
+      null,
+      25441,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "TXRH",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "54,319,888",
+      "​",
+      "1,606,486",
+      "​",
+      "43,101",
+      "​",
+      "4,624,954"
+     ]
+    ],
+    [
+     [
+      null,
+      54319888,
+      1606486,
+      null,
+      43101,
+      4624954,
+      null
+     ]
+    ]
+   ],
+   [
+    "NYT",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "148,898,115",
+      "2,633,409",
+      "540,212",
+      "Not Applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      148898115,
+      2633409,
+      null,
+      540212,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DTM",
+    [
+     [
+      "Total Votes For Each Director",
+      "Total Votes Withheld From Each Director",
+      "Broker Non-Votes"
+     ],
+     [
+      "Angela Archon",
+      "75,287,436",
+      "4,805,849",
+      "10,904,208"
+     ],
+     [
+      "Stephen Baker",
+      "78,959,305",
+      "1,133,980",
+      "10,904,208"
+     ]
+    ],
+    [
+     [
+      "Angela Archon",
+      75287436,
+      null,
+      4805849,
+      null,
+      10904208,
+      null
+     ],
+     [
+      "Stephen Baker",
+      78959305,
+      null,
+      1133980,
+      null,
+      10904208,
+      null
+     ],
+     [
+      "Elaine Pickle",
+      79571862,
+      null,
+      521423,
+      null,
+      10904208,
+      null
+     ]
+    ]
+   ],
+   [
+    "AGNC",
+    [
+     [
+      "Nominee",
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "Donna J. Blank",
+      "364,750,524",
+      "6,491,867",
+      "4,372,377",
+      "376,450,856"
+     ],
+     [
+      "Morris A. Davis",
+      "363,020,655",
+      "7,961,835",
+      "4,632,278",
+      "376,450,856"
+     ]
+    ],
+    [
+     [
+      "Donna J. Blank",
+      364750524,
+      6491867,
+      null,
+      4372377,
+      376450856,
+      null
+     ],
+     [
+      "Morris A. Davis",
+      363020655,
+      7961835,
+      null,
+      4632278,
+      376450856,
+      null
+     ],
+     [
+      "Peter J. Federico",
+      365268028,
+      6413975,
+      null,
+      3932765,
+      376450856,
+      null
+     ]
+    ]
+   ],
+   [
+    "AGNC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "346,691,940",
+      "21,761,823",
+      "7,161,005",
+      "376,450,856"
+     ]
+    ],
+    [
+     [
+      null,
+      346691940,
+      21761823,
+      null,
+      7161005,
+      376450856,
+      null
+     ]
+    ]
+   ],
+   [
+    "AGNC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "735,367,412",
+      "9,448,398",
+      "7,249,814",
+      "—"
+     ]
+    ],
+    [
+     [
+      null,
+      735367412,
+      9448398,
+      null,
+      7249814,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "TGTX",
+    [
+     [
+      "Total Votes For",
+      "Total Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "112,329,330",
+      "531,758",
+      "142,326",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      112329330,
+      531758,
+      null,
+      142326,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SSB",
+    [
+     [
+      "​"
+     ],
+     [
+      "Voting For",
+      "76,476,826"
+     ],
+     [
+      "Voting Against",
+      "3,844,185"
+     ]
+    ],
+    [
+     [
+      null,
+      76476826,
+      3844185,
+      null,
+      93479,
+      8698131,
+      null
+     ]
+    ]
+   ],
+   [
+    "SSB",
+    [
+     [
+      "​"
+     ],
+     [
+      "Voting For",
+      "88,261,917"
+     ],
+     [
+      "Voting Against",
+      "785,208"
+     ]
+    ],
+    [
+     [
+      null,
+      88261917,
+      785208,
+      null,
+      65496,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "ESI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "232,667,940",
+      "722,764",
+      "154,046",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      232667940,
+      722764,
+      null,
+      154046,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "AVT",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "Broker"
+     ],
+     [
+      "Director Nominees",
+      "​",
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      "Rodney C. Adkins",
+      65635210,
+      2320512,
+      null,
+      37640,
+      3909781,
+      null
+     ],
+     [
+      "Brenda L. Freeman",
+      65570859,
+      2385430,
+      null,
+      37073,
+      3909781,
+      null
+     ],
+     [
+      "Philip R. Gallagher",
+      67408098,
+      547369,
+      null,
+      37895,
+      3909781,
+      null
+     ]
+    ]
+   ],
+   [
+    "AVT",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "Broker"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      null,
+      65613760,
+      2319468,
+      null,
+      60134,
+      3909781,
+      null
+     ]
+    ]
+   ],
+   [
+    "AVT",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      71458797,
+      407529,
+      null,
+      36817,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "AVT",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "Broker"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      null,
+      46127004,
+      21815484,
+      null,
+      50874,
+      3909781,
+      null
+     ]
+    ]
+   ],
+   [
+    "AVT",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "Broker"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      null,
+      27950210,
+      39869142,
+      null,
+      174010,
+      3909781,
+      null
+     ]
+    ]
+   ],
+   [
+    "RLI",
+    [
+     [
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Election of Directors:",
+      "—",
+      "—",
+      "⸺",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Michael E. Angelina",
+      78507328,
+      1612913,
+      null,
+      206427,
+      5878022,
+      null
+     ],
+     [
+      "David B. Duclos",
+      76323589,
+      3345034,
+      null,
+      658045,
+      5878022,
+      null
+     ],
+     [
+      "Susan S. Fleming",
+      78840889,
+      927465,
+      null,
+      558314,
+      5878022,
+      null
+     ]
+    ]
+   ],
+   [
+    "RLI",
+    [
+     [
+      "Broker"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Non-Votes"
+     ],
+     [
+      "73,994,515",
+      "​",
+      "4,360,524",
+      "​",
+      "1,971,629",
+      "​",
+      "5,878,022"
+     ]
+    ],
+    [
+     [
+      null,
+      73994515,
+      4360524,
+      null,
+      1971629,
+      5878022,
+      null
+     ]
+    ]
+   ],
+   [
+    "RLI",
+    [
+     [
+      "Broker"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Non-Votes"
+     ],
+     [
+      "85,861,465",
+      "​",
+      "219,582",
+      "​",
+      "123,643",
+      "​",
+      "⸺"
+     ]
+    ],
+    [
+     [
+      null,
+      85861465,
+      219582,
+      null,
+      123643,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WH",
+    [
+     [
+      "Votes for Approval:",
+      "69,010,644"
+     ],
+     [
+      "Votes Against:",
+      "428,101"
+     ],
+     [
+      "Abstentions:",
+      "26,593"
+     ]
+    ],
+    [
+     [
+      null,
+      69010644,
+      428101,
+      null,
+      26593,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "HOMB",
+    [
+     [
+      "Total Vote For Each Director",
+      "Total Vote Withheld For Each Director",
+      "Total Broker Non-Vote For Each Director"
+     ],
+     [
+      "John W. Allison",
+      "146,023,229",
+      "1,636,271",
+      "26,543,594"
+     ],
+     [
+      "Brian S. Davis",
+      "141,750,651",
+      "5,917,850",
+      "26,543,594"
+     ]
+    ],
+    [
+     [
+      "John W. Allison",
+      146023229,
+      null,
+      1636271,
+      null,
+      26543594,
+      null
+     ],
+     [
+      "Brian S. Davis",
+      141750651,
+      null,
+      5917850,
+      null,
+      26543594,
+      null
+     ],
+     [
+      "Milburn Adams",
+      145550640,
+      null,
+      2117861,
+      null,
+      26543594,
+      null
+     ]
+    ]
+   ],
+   [
+    "AROC",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Directors",
+      "​ ​ ​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Withheld",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Anne-Marie N. Ainsworth",
+      "​",
+      "135,412,040",
+      "​",
+      "13,561,753",
+      "​",
+      "9,604,372"
+     ]
+    ],
+    [
+     [
+      "Anne-Marie N. Ainsworth",
+      135412040,
+      null,
+      13561753,
+      null,
+      9604372,
+      null
+     ],
+     [
+      "D. Bradley Childers",
+      142285573,
+      null,
+      6688220,
+      null,
+      9604372,
+      null
+     ],
+     [
+      "Gordon T. Hall",
+      139766425,
+      null,
+      9207368,
+      null,
+      9604372,
+      null
+     ]
+    ]
+   ],
+   [
+    "AROC",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Abstentions",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "151,795,016",
+      "​",
+      "6,678,242",
+      "​",
+      "104,907",
+      "​",
+      "n/a"
+     ]
+    ],
+    [
+     [
+      null,
+      151795016,
+      6678242,
+      null,
+      104907,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "AROC",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Abstentions",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "146,383,133",
+      "​",
+      "2,398,197",
+      "​",
+      "192,463",
+      "​",
+      "9,604,372"
+     ]
+    ],
+    [
+     [
+      null,
+      146383133,
+      2398197,
+      null,
+      192463,
+      9604372,
+      null
+     ]
+    ]
+   ],
+   [
+    "MGNI",
+    [
+     [
+      "FOR",
+      "AGAINST",
+      "ABSTAIN",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "125,139,432",
+      "311,677",
+      "2,182,957",
+      "---"
+     ]
+    ],
+    [
+     [
+      null,
+      125139432,
+      311677,
+      null,
+      2182957,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,147,196",
+      "For"
+     ],
+     [
+      "133,556",
+      "Against"
+     ],
+     [
+      "7,681",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34147196,
+      133556,
+      null,
+      7681,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,218,396",
+      "For"
+     ],
+     [
+      "62,228",
+      "Against"
+     ]
+    ],
+    [
+     [
+      null,
+      34218396,
+      62228,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,024,883",
+      "For"
+     ],
+     [
+      "255,432",
+      "Against"
+     ],
+     [
+      "8,118",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34024883,
+      255432,
+      null,
+      8118,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,241,651",
+      "For"
+     ],
+     [
+      "32,194",
+      "Against"
+     ],
+     [
+      "14,588",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34241651,
+      32194,
+      null,
+      14588,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "33,998,473",
+      "For"
+     ],
+     [
+      "281,302",
+      "Against"
+     ],
+     [
+      "8,658",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      33998473,
+      281302,
+      null,
+      8658,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,261,613",
+      "For"
+     ],
+     [
+      "19,165",
+      "Against"
+     ],
+     [
+      "7,655",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34261613,
+      19165,
+      null,
+      7655,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,141,303",
+      "For"
+     ],
+     [
+      "139,063",
+      "Against"
+     ],
+     [
+      "8,067",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34141303,
+      139063,
+      null,
+      8067,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "33,855,221",
+      "For"
+     ],
+     [
+      "425,581",
+      "Against"
+     ],
+     [
+      "7,631",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      33855221,
+      425581,
+      null,
+      7631,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "33,874,190",
+      "For"
+     ],
+     [
+      "406,562",
+      "Against"
+     ],
+     [
+      "7,681",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      33874190,
+      406562,
+      null,
+      7681,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "31,508,096",
+      "For"
+     ],
+     [
+      "2,754,478",
+      "Against"
+     ],
+     [
+      "25,859",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      31508096,
+      2754478,
+      null,
+      25859,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "34,219,041",
+      "For"
+     ],
+     [
+      "55,969",
+      "Against"
+     ],
+     [
+      "13,423",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      34219041,
+      55969,
+      null,
+      13423,
+      3552752,
+      null
+     ]
+    ]
+   ],
+   [
+    "BFH",
+    [
+     [
+      "36,998,194",
+      "For"
+     ],
+     [
+      "822,956",
+      "Against"
+     ],
+     [
+      "20,035",
+      "Abstain"
+     ]
+    ],
+    [
+     [
+      null,
+      36998194,
+      822956,
+      null,
+      20035,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "CRK",
+    [
+     [
+      "Name of Nominee",
+      "Number of Votes Voted For",
+      "Number of Votes Withheld",
+      "Broker Non-Votes",
+      "Total"
+     ],
+     [
+      "M. Jay Allison",
+      "264,394,396",
+      "1,073,400",
+      "13,354,680",
+      "278,822,476"
+     ],
+     [
+      "Roland O. Burns",
+      "263,030,985",
+      "2,436,811",
+      "13,354,680",
+      "278,822,476"
+     ]
+    ],
+    [
+     [
+      "M. Jay Allison",
+      264394396,
+      null,
+      1073400,
+      null,
+      13354680,
+      null
+     ],
+     [
+      "Roland O. Burns",
+      263030985,
+      null,
+      2436811,
+      null,
+      13354680,
+      null
+     ],
+     [
+      "Elizabeth B. Davis",
+      262713318,
+      null,
+      2754478,
+      null,
+      13354680,
+      null
+     ]
+    ]
+   ],
+   [
+    "CRK",
+    [
+     [
+      "Number of Votes Voted For",
+      "Number of Votes Voted Against",
+      "Number of Votes Abstaining",
+      "Total"
+     ],
+     [
+      "277,902,269",
+      "530,123",
+      "390,084",
+      "278,822,476"
+     ]
+    ],
+    [
+     [
+      null,
+      277902269,
+      530123,
+      null,
+      390084,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "CRK",
+    [
+     [
+      "Number of Votes Voted For",
+      "Number of Votes Voted Against",
+      "Number of Votes Abstaining",
+      "Broker Non-Votes",
+      "Total"
+     ],
+     [
+      "264,508,945",
+      "526,507",
+      "432,344",
+      "13,354,680",
+      "278,822,476"
+     ]
+    ],
+    [
+     [
+      null,
+      264508945,
+      526507,
+      null,
+      432344,
+      13354680,
+      null
+     ]
+    ]
+   ],
+   [
+    "SKYW",
+    [
+     [
+      "​"
+     ],
+     [
+      "Name of Nominee",
+      "​ ​ ​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "James L. Welch",
+      "​",
+      "34,403,468",
+      "​",
+      "963,162",
+      "​",
+      "18,852",
+      "1,757,620",
+      "​"
+     ]
+    ],
+    [
+     [
+      "James L. Welch",
+      34403468,
+      963162,
+      null,
+      18852,
+      1757620,
+      null
+     ],
+     [
+      "Russell A. Childs",
+      35060860,
+      306496,
+      null,
+      18126,
+      1757620,
+      null
+     ],
+     [
+      "Smita Conjeevaram",
+      35103909,
+      262274,
+      null,
+      19299,
+      1757620,
+      null
+     ]
+    ]
+   ],
+   [
+    "SKYW",
+    [
+     [
+      "Votes for approval",
+      "​ ​ ​",
+      "36,623,631"
+     ],
+     [
+      "Votes against",
+      "​",
+      "499,581",
+      "​"
+     ],
+     [
+      "Abstentions",
+      "​",
+      "19,890",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      36623631,
+      499581,
+      null,
+      19890,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "SKYW",
+    [
+     [
+      "Votes for approval",
+      "​ ​ ​",
+      "9,473,101"
+     ],
+     [
+      "Votes against",
+      "​",
+      "25,775,259",
+      "​"
+     ],
+     [
+      "Abstentions",
+      "​",
+      "137,122",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      9473101,
+      25775259,
+      null,
+      137122,
+      1757620,
+      null
+     ]
+    ]
+   ],
+   [
+    "MGRC",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "20,572,569",
+      "942,106",
+      "13,065",
+      "None"
+     ]
+    ],
+    [
+     [
+      null,
+      20572569,
+      942106,
+      null,
+      13065,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "LOPE",
+    [
+     [
+      "Director",
+      "​ ​ ​",
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstain",
+      "​ ​ ​",
+      "Broker Non Votes"
+     ],
+     [
+      "Brian E. Mueller",
+      "​",
+      "22,792,914",
+      "​",
+      "553,176",
+      "​",
+      "6,304",
+      "​",
+      "860,011"
+     ],
+     [
+      "Sara Ward",
+      "​",
+      "22,220,488",
+      "​",
+      "1,125,608",
+      "​",
+      "6,298",
+      "​",
+      "860,011"
+     ]
+    ],
+    [
+     [
+      "Brian E. Mueller",
+      22792914,
+      553176,
+      null,
+      6304,
+      860011,
+      null
+     ],
+     [
+      "Sara Ward",
+      22220488,
+      1125608,
+      null,
+      6298,
+      860011,
+      null
+     ],
+     [
+      "Jack A. Henry",
+      22101546,
+      1244558,
+      null,
+      6290,
+      860011,
+      null
+     ]
+    ]
+   ],
+   [
+    "LOPE",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstain",
+      "​ ​ ​",
+      "Broker Non Votes"
+     ],
+     [
+      "22,777,063",
+      "​",
+      "563,227",
+      "​",
+      "12,104",
+      "​",
+      "860,011"
+     ]
+    ],
+    [
+     [
+      null,
+      22777063,
+      563227,
+      null,
+      12104,
+      860011,
+      null
+     ]
+    ]
+   ],
+   [
+    "LOPE",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstain",
+      "​ ​ ​",
+      "Broker Non Votes"
+     ],
+     [
+      "22,695,415",
+      "​",
+      "638,918",
+      "​",
+      "18,061",
+      "​",
+      "860,011"
+     ]
+    ],
+    [
+     [
+      null,
+      22695415,
+      638918,
+      null,
+      18061,
+      860011,
+      null
+     ]
+    ]
+   ],
+   [
+    "LOPE",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstain"
+     ],
+     [
+      "23,931,354",
+      "​",
+      "275,595",
+      "​",
+      "5,456"
+     ]
+    ],
+    [
+     [
+      null,
+      23931354,
+      275595,
+      null,
+      5456,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "TR",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Votes For",
+      "Votes Withheld",
+      "Broker Non-Votes",
+      "​",
+      "​"
+     ],
+     [
+      "Ellen R. Gordon Virginia L. Gordon",
+      "340,344,987 340,634,747",
+      "5,047,407 4,757,647",
+      "3,041,154 3,041,154",
+      "​",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Lana Jane Lewis-Brent",
+      337645235,
+      null,
+      7747159,
+      null,
+      3041154,
+      null
+     ],
+     [
+      "Karen G. Mills",
+      340952078,
+      null,
+      4440316,
+      null,
+      3041154,
+      null
+     ],
+     [
+      "Michael A. Chodos",
+      341171309,
+      null,
+      4221085,
+      null,
+      3041154,
+      null
+     ]
+    ]
+   ],
+   [
+    "CNXN",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​ ​ ​",
+      "For",
+      "​ ​ ​",
+      "Withheld",
+      "​ ​ ​",
+      "Broker Non-Vote"
+     ],
+     [
+      "Election of Patricia Gallup",
+      "​",
+      "19,709,432",
+      "​",
+      "3,514,023",
+      "​",
+      "477,236"
+     ]
+    ],
+    [
+     [
+      "Election of Patricia Gallup",
+      19709432,
+      null,
+      3514023,
+      null,
+      477236,
+      null
+     ],
+     [
+      "Election of David Beffa-Negrini",
+      20198324,
+      null,
+      3025131,
+      null,
+      477236,
+      null
+     ],
+     [
+      "Election of Jay Bothwick",
+      22905110,
+      null,
+      318345,
+      null,
+      477236,
+      null
+     ]
+    ]
+   ],
+   [
+    "CNXN",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstain",
+      "​ ​ ​",
+      "Broker Non-Vote"
+     ],
+     [
+      "23,559,144",
+      "​",
+      "133,268",
+      "​",
+      "8,279",
+      "​",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      23559144,
+      133268,
+      null,
+      8279,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BUSE",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "64,541,386",
+      "1,480,312",
+      "200,302",
+      "Not Applicable"
+     ],
+     [
+      "97.5%",
+      "2.2%",
+      "0.3%"
+     ]
+    ],
+    [
+     [
+      null,
+      64541386,
+      1480312,
+      null,
+      200302,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "MCRI",
+    [
+     [
+      "Director Nominee",
+      "For",
+      "Against",
+      "​",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "John Farahi",
+      "13,238,531",
+      "​",
+      "2,442,943",
+      "​",
+      "3,144",
+      "​",
+      "0"
+     ],
+     [
+      "Craig F. Sullivan",
+      "​",
+      "10,584,198",
+      "​",
+      "5,096,097",
+      "​",
+      "3,323",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      "John Farahi",
+      13238531,
+      2442943,
+      null,
+      3144,
+      0,
+      null
+     ],
+     [
+      "Craig F. Sullivan",
+      10584198,
+      5096097,
+      null,
+      3323,
+      0,
+      null
+     ],
+     [
+      "Paul Andrews",
+      15354829,
+      325465,
+      null,
+      3324,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "MCRI",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "For",
+      "​",
+      "Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Vote"
+     ],
+     [
+      "13,721,113",
+      "​",
+      "296,151",
+      "​",
+      "1,666,354",
+      "​",
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      13721113,
+      296151,
+      null,
+      1666354,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "AGM",
+    [
+     [
+      "Number of Votes"
+     ],
+     [
+      "For",
+      "1,132,859"
+     ],
+     [
+      "Against",
+      "108,540"
+     ]
+    ],
+    [
+     [
+      null,
+      1132859,
+      108540,
+      null,
+      63680,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DCOM",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "37,477,760",
+      "245,485",
+      "70,719",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      37477760,
+      245485,
+      null,
+      70719,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "DCOM",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "37,061,459",
+      "651,450",
+      "81,055",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      37061459,
+      651450,
+      null,
+      81055,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "GPCR",
+    [
+     [
+      "Name of Director Elected",
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Ted W. Love, M.D.",
+      "164,241,780",
+      "533,358",
+      "172,641",
+      "-0-"
+     ],
+     [
+      "Raymond Stevens, Ph.D.",
+      "164,373,741",
+      "400,929",
+      "173,109",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      "Ted W. Love, M.D.",
+      164241780,
+      533358,
+      null,
+      172641,
+      0,
+      null
+     ],
+     [
+      "Raymond Stevens, Ph.D.",
+      164373741,
+      400929,
+      null,
+      173109,
+      0,
+      null
+     ],
+     [
+      "Daniel G. Welch",
+      161336058,
+      3429342,
+      null,
+      182379,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "GPCR",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "164,767,215",
+      "20,784",
+      "159,780",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      164767215,
+      20784,
+      null,
+      159780,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "GPCR",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "158,547,441",
+      "6,187,647",
+      "212,691",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      158547441,
+      6187647,
+      null,
+      212691,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "BLBD",
+    [
+     [
+      "NOMINEE",
+      "TERM EXPIRES (at annual meeting of stockholders)",
+      "VOTES FOR",
+      "VOTES WITHHELD",
+      "ABSTENTIONS",
+      "BROKER NON-VOTES"
+     ],
+     [
+      "Douglas Grimm",
+      "2029",
+      "21,882,659",
+      "3,994,619",
+      "-",
+      "-"
+     ],
+     [
+      "Dan Thau",
+      "2029",
+      "24,588,619",
+      "1,288,659",
+      "-",
+      "-"
+     ]
+    ],
+    [
+     [
+      "Douglas Grimm",
+      21882659,
+      null,
+      3994619,
+      null,
+      null,
+      null
+     ],
+     [
+      "Dan Thau",
+      24588619,
+      null,
+      1288659,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BH-A",
+    [
+     [
+      "198,645",
+      "1,261",
+      "197"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstentions"
+     ]
+    ],
+    [
+     [
+      null,
+      198645,
+      1261,
+      null,
+      197,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "PEBO",
+    [
+     [
+      "Nominee",
+      "For",
+      "Withheld",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "S. Craig Beam",
+      "21,026,037",
+      "406,868",
+      "not applicable",
+      "6,274,277"
+     ],
+     [
+      "David F. Dierker",
+      "21,075,003",
+      "357,902",
+      "not applicable",
+      "6,274,277"
+     ]
+    ],
+    [
+     [
+      "S. Craig Beam",
+      21026037,
+      null,
+      406868,
+      null,
+      6274277,
+      null
+     ],
+     [
+      "David F. Dierker",
+      21075003,
+      null,
+      357902,
+      null,
+      6274277,
+      null
+     ],
+     [
+      "W. Glenn Hogan",
+      21258424,
+      null,
+      174481,
+      null,
+      6274277,
+      null
+     ]
+    ]
+   ]
+  ],
+  "still_unread": [
+   [
+    "NTAP",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Nonvotes"
+     ],
+     [
+      "157,046,423",
+      "20,499,433",
+      "309,500"
+     ]
+    ]
+   ],
+   [
+    "LEN",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Abstaining",
+      "Broker Non-votes"
+     ],
+     [
+      "482,154,444",
+      "11,175,791",
+      "104,804"
+     ]
+    ]
+   ],
+   [
+    "MANH",
+    [
+     [
+      "Proposals",
+      "Term Expires",
+      "Number of Votes"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "1. Election of Class I Directors"
+     ],
+     [
+      "Eddie Capel",
+      "2029",
+      "46,240,409",
+      "7,798,150",
+      "44,556",
+      "1,681,758"
+     ]
+    ]
+   ],
+   [
+    "GNTX",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "183,982,692",
+      "6,360,110",
+      "158,329"
+     ]
+    ]
+   ],
+   [
+    "EPC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "42,715,456",
+      "698,352",
+      "51,966"
+     ]
+    ]
+   ]
+  ]
+ },
+ "neuf2": {
+  "filings": 368,
+  "tables": 1311,
+  "unread_before": 84,
+  "unread_after": 16,
+  "results_before": 3321,
+  "results_after": 3498,
+  "share_checked": 110,
+  "total_checked": 6,
+  "C1_lost": [],
+  "C1_changed": [],
+  "C2_not_written": [],
+  "C3_share": [],
+  "C3_total": [
+   [
+    "IONQ",
+    [
+     [
+      "Votes For",
+      "Withhold",
+      "Broker Non-Votes",
+      "Total"
+     ],
+     [
+      "Kathryn K. Chou",
+      "61,583,731",
+      "24,740,136",
+      "80,624,504",
+      "166,948,371"
+     ],
+     [
+      "William F. Scannell",
+      "71,677,431",
+      "14,646,437",
+      "80,624,504",
+      "166,948,371"
+     ]
+    ]
+   ]
+  ],
+  "labels_changed": [
+   [
+    "NVDA",
+    null,
+    "a. Tench Coxe"
+   ],
+   [
+    "NVDA",
+    null,
+    "b. John O. Dabiri"
+   ],
+   [
+    "NVDA",
+    null,
+    "c. Jen-Hsun Huang"
+   ],
+   [
+    "NVDA",
+    null,
+    "d. Dawn Hudson"
+   ],
+   [
+    "NVDA",
+    null,
+    "e. Harvey C. Jones"
+   ],
+   [
+    "NVDA",
+    null,
+    "f. Melissa B. Lora"
+   ],
+   [
+    "NVDA",
+    null,
+    "g. Stephen C. Neal"
+   ],
+   [
+    "NVDA",
+    null,
+    "h. A. Brooke Seawell"
+   ],
+   [
+    "NVDA",
+    null,
+    "i. Aarti Shah"
+   ],
+   [
+    "NVDA",
+    null,
+    "j. Mark A. Stevens"
+   ],
+   [
+    "LRCX",
+    "Total Shares Voted",
+    null
+   ],
+   [
+    "LRCX",
+    "Total Shares Voted",
+    null
+   ],
+   [
+    "LRCX",
+    "Total Shares Voted",
+    null
+   ],
+   [
+    "RPM",
+    null,
+    "Julie A. Beck"
+   ],
+   [
+    "RPM",
+    null,
+    "Jenniffer D. Deckard"
+   ],
+   [
+    "RPM",
+    null,
+    "Salvatore D. Fazzolari"
+   ],
+   [
+    "RPM",
+    null,
+    "Thomas C. Gentile, III"
+   ],
+   [
+    "RPM",
+    null,
+    "Robert A. Livingston"
+   ],
+   [
+    "RPM",
+    null,
+    "Christopher L. Mapes"
+   ],
+   [
+    "RPM",
+    null,
+    "Craig S. Morford"
+   ],
+   [
+    "RPM",
+    null,
+    "Frederick R. Nance"
+   ],
+   [
+    "RPM",
+    null,
+    "Ellen M. Pawlikowski"
+   ],
+   [
+    "RPM",
+    null,
+    "Jeffrey D. Rowe"
+   ],
+   [
+    "RPM",
+    null,
+    "Frank C. Sullivan"
+   ],
+   [
+    "RPM",
+    null,
+    "Elizabeth F. Whited"
+   ],
+   [
+    "ELS",
+    "SHARES VOTED",
+    null
+   ],
+   [
+    "ELS",
+    "SHARES VOTED",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "CRSP",
+    "NUMBER",
+    null
+   ],
+   [
+    "UE",
+    "Votes Cast",
+    null
+   ],
+   [
+    "UE",
+    "Votes Cast",
+    null
+   ]
+  ],
+  "gained": [
+   [
+    "ENB",
+    [
+     [
+      "Name of Nominee",
+      "Votes For",
+      "Votes Against",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "M.M. (Mike) Ashar",
+      "1,227,334,733",
+      "99.09",
+      "%",
+      "11,251,294",
+      "0.91",
+      "%",
+      "185,696,705"
+     ]
+    ],
+    [
+     [
+      "M.M. (Mike) Ashar",
+      1227334733,
+      11251294,
+      null,
+      null,
+      185696705,
+      99.09
+     ],
+     [
+      "Gaurdie E. Banister",
+      1224342946,
+      14243066,
+      null,
+      null,
+      185696720,
+      98.85
+     ],
+     [
+      "Susan M. Cunningham",
+      1199514391,
+      39071616,
+      null,
+      null,
+      185696725,
+      96.85
+     ]
+    ]
+   ],
+   [
+    "ENB",
+    [
+     [
+      "Votes For",
+      "Votes Withheld",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "1,308,744,189",
+      "91.89",
+      "%",
+      "115,510,501",
+      "8.11",
+      "%",
+      "28,042"
+     ]
+    ],
+    [
+     [
+      null,
+      1308744189,
+      null,
+      115510501,
+      null,
+      28042,
+      91.89
+     ]
+    ]
+   ],
+   [
+    "ENB",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "1,183,803,375",
+      "95.58",
+      "%",
+      "49,202,692",
+      "3.97",
+      "%",
+      "5,580,025",
+      "0.45",
+      "%",
+      "185,696,640"
+     ]
+    ],
+    [
+     [
+      null,
+      1183803375,
+      49202692,
+      null,
+      5580025,
+      185696640,
+      95.58
+     ]
+    ]
+   ],
+   [
+    "ENB",
+    [
+     [
+      "Votes For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number",
+      "Percentage",
+      "Number"
+     ],
+     [
+      "1,186,823,722",
+      "95.82",
+      "%",
+      "48,909,704",
+      "3.95",
+      "%",
+      "2,852,678",
+      "0.23",
+      "%",
+      "185,696,628"
+     ]
+    ],
+    [
+     [
+      null,
+      1186823722,
+      48909704,
+      null,
+      2852678,
+      185696628,
+      95.82
+     ]
+    ]
+   ],
+   [
+    "DLR",
+    [
+     [
+      "Votes For",
+      "​ ​",
+      "Votes Against",
+      "​ ​",
+      "Abstentions",
+      "​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "280,134,935",
+      "​",
+      "32,164,890",
+      "​",
+      "961,133",
+      "​",
+      "13,738,495"
+     ]
+    ],
+    [
+     [
+      null,
+      280134935,
+      32164890,
+      null,
+      961133,
+      13738495,
+      null
+     ]
+    ]
+   ],
+   [
+    "DLR",
+    [
+     [
+      "Votes For",
+      "​ ​",
+      "Votes Against",
+      "​ ​",
+      "Abstentions",
+      "​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "69,757,155",
+      "​",
+      "240,748,354",
+      "​",
+      "2,755,449",
+      "​",
+      "13,738,495"
+     ]
+    ],
+    [
+     [
+      null,
+      69757155,
+      240748354,
+      null,
+      2755449,
+      13738495,
+      null
+     ]
+    ]
+   ],
+   [
+    "YUM",
+    [
+     [
+      "Votes for approval",
+      "231,597,167"
+     ],
+     [
+      "Votes against",
+      "14,177,562"
+     ],
+     [
+      "Abstentions",
+      "326,450"
+     ]
+    ],
+    [
+     [
+      null,
+      231597167,
+      14177562,
+      null,
+      326450,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "MTB",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "129,631,275",
+      "5,413,036",
+      "184,265",
+      "Not Applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      129631275,
+      5413036,
+      null,
+      184265,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "ECHO",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "Broker"
+     ],
+     [
+      "Election of directors:",
+      "​",
+      "For",
+      "​",
+      "Withheld",
+      "​",
+      "Non-Votes"
+     ]
+    ],
+    [
+     [
+      "George R. Brokaw",
+      1403017906,
+      null,
+      14640622,
+      null,
+      14470044,
+      null
+     ],
+     [
+      "James DeFranco",
+      1406182062,
+      null,
+      11476466,
+      null,
+      14470044,
+      null
+     ],
+     [
+      "R. Stanton Dodge",
+      1371668402,
+      null,
+      45990126,
+      null,
+      14470044,
+      null
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Name",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (2)",
+      "Votes",
+      "Percentage (2)"
+     ],
+     [
+      "Martin Brok",
+      "34,753,758",
+      "98.50%",
+      "528,513",
+      "1.50%",
+      "33,650",
+      "N/A",
+      "2,765,202",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      "Martin Brok",
+      34753758,
+      528513,
+      null,
+      33650,
+      2765202,
+      98.5
+     ],
+     [
+      "Kelly E. Garcia",
+      34755399,
+      527459,
+      null,
+      33063,
+      2765202,
+      98.51
+     ],
+     [
+      "Catherine A. Halligan",
+      34377238,
+      906108,
+      null,
+      32575,
+      2765202,
+      97.43
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage"
+     ],
+     [
+      "30,394,172",
+      "69.77%",
+      "4,878,646",
+      "11.20%",
+      "43,103",
+      "0.10%",
+      "2,765,202",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      30394172,
+      4878646,
+      null,
+      43103,
+      2765202,
+      null
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage (3)",
+      "Votes",
+      "Percentage"
+     ],
+     [
+      "31,053,673",
+      "71.29%",
+      "4,212,304",
+      "9.67%",
+      "49,944",
+      "0.11%",
+      "2,765,202",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      31053673,
+      4212304,
+      null,
+      49944,
+      2765202,
+      null
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain"
+     ],
+     [
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)"
+     ],
+     [
+      "33,540,095",
+      "88.08%",
+      "4,500,462",
+      "11.82%",
+      "40,566",
+      "0.11%"
+     ]
+    ],
+    [
+     [
+      null,
+      33540095,
+      4500462,
+      null,
+      40566,
+      null,
+      88.08
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (2)"
+     ],
+     [
+      "27,487,649",
+      "77.83%",
+      "7,777,149",
+      "22.02%",
+      "51,123",
+      "0.14%",
+      "2,765,202",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      27487649,
+      7777149,
+      null,
+      51123,
+      2765202,
+      77.83
+     ]
+    ]
+   ],
+   [
+    "ULTA",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (1)",
+      "Votes",
+      "Percentage (2)"
+     ],
+     [
+      "31,757,224",
+      "89.92%",
+      "3,514,995",
+      "9.95%",
+      "43,702",
+      "0.12%",
+      "2,765,202",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      null,
+      31757224,
+      3514995,
+      null,
+      43702,
+      2765202,
+      89.92
+     ]
+    ]
+   ],
+   [
+    "OHI",
+    [
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "240,521,117",
+      "14,949,017",
+      "456,156",
+      "Not applicable"
+     ]
+    ],
+    [
+     [
+      null,
+      240521117,
+      14949017,
+      null,
+      456156,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "IONQ",
+    [
+     [
+      "Votes For",
+      "Withhold",
+      "Broker Non-Votes",
+      "Total"
+     ],
+     [
+      "Kathryn K. Chou",
+      "61,583,731",
+      "24,740,136",
+      "80,624,504",
+      "166,948,371"
+     ],
+     [
+      "William F. Scannell",
+      "71,677,431",
+      "14,646,437",
+      "80,624,504",
+      "166,948,371"
+     ]
+    ],
+    [
+     [
+      "Kathryn K. Chou",
+      61583731,
+      null,
+      24740136,
+      null,
+      80624504,
+      null
+     ],
+     [
+      "William F. Scannell",
+      71677431,
+      null,
+      14646437,
+      null,
+      80624504,
+      null
+     ]
+    ]
+   ],
+   [
+    "IONQ",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstained",
+      "Total"
+     ],
+     [
+      "Ratification of appointment of Ernst & Young LLP",
+      "164,960,644",
+      "1,194,381",
+      "793,346",
+      "166,948,371"
+     ]
+    ],
+    [
+     [
+      "Ratification of appointment of Ernst & Young LLP",
+      164960644,
+      1194381,
+      null,
+      793346,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "IONQ",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstained",
+      "Broker Non-Votes",
+      "Total"
+     ],
+     [
+      "Advisory vote on the named executive officer compensation described in the definitive proxy statement",
+      "45,871,221",
+      "39,484,263",
+      "968,383",
+      "80,624,504",
+      "166,948,371"
+     ]
+    ],
+    [
+     [
+      "Advisory vote on the named executive officer compensation described in the definitive proxy statement",
+      45871221,
+      39484263,
+      null,
+      968383,
+      80624504,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSO",
+    [
+     [
+      "Nominee",
+      "Term Expires",
+      "Votes For",
+      "Votes Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Common Stock:"
+     ],
+     [
+      "Ana Lopez-Blazquez",
+      "2029",
+      "24,485,246",
+      "6,076,578",
+      "17,619",
+      "1,629,623"
+     ]
+    ],
+    [
+     [
+      "Ana Lopez-Blazquez",
+      24485246,
+      6076578,
+      null,
+      17619,
+      1629623,
+      null
+     ],
+     [
+      "Cesar L. Alvarez",
+      53231431,
+      111874,
+      null,
+      12375,
+      1240714,
+      null
+     ],
+     [
+      "Denise Dickins",
+      53242653,
+      113027,
+      null,
+      null,
+      1240714,
+      null
+     ]
+    ]
+   ],
+   [
+    "EVR",
+    [
+     [
+      "Roger C. Altman",
+      "For",
+      "34,441,446"
+     ],
+     [
+      "Against",
+      "601,205"
+     ],
+     [
+      "Abstain",
+      "9,459"
+     ]
+    ],
+    [
+     [
+      "Roger C. Altman",
+      34441446,
+      601205,
+      null,
+      9459,
+      2988968,
+      null
+     ],
+     [
+      "Pamela G. Carlton",
+      33968819,
+      1053923,
+      null,
+      29368,
+      2988968,
+      null
+     ],
+     [
+      "Ellen V. Futter",
+      34220876,
+      801906,
+      null,
+      29328,
+      2988968,
+      null
+     ]
+    ]
+   ],
+   [
+    "EVR",
+    [
+     [
+      "William J. Wheeler",
+      "For",
+      "34,359,188"
+     ],
+     [
+      "Against",
+      "683,375"
+     ],
+     [
+      "Abstain",
+      "9,547"
+     ]
+    ],
+    [
+     [
+      "William J. Wheeler",
+      34359188,
+      683375,
+      null,
+      9547,
+      2988968,
+      null
+     ],
+     [
+      "Sarah K. Williamson",
+      34805304,
+      237327,
+      null,
+      9479,
+      2988968,
+      null
+     ]
+    ]
+   ],
+   [
+    "HRL",
+    [
+     [
+      "FOR",
+      "AGAINST"
+     ],
+     [
+      "DIRECTOR :",
+      "Shares",
+      "%",
+      "Shares",
+      "%",
+      "ABSTAIN",
+      "BROKER NON-VOTE"
+     ],
+     [
+      "D. Scott Aakre",
+      "456,720,375",
+      "98.4%",
+      "7,418,587",
+      "1.6%",
+      "461,795",
+      "38,006,231"
+     ]
+    ],
+    [
+     [
+      "D. Scott Aakre",
+      456720375,
+      7418587,
+      null,
+      461795,
+      38006231,
+      98.4
+     ],
+     [
+      "Gary C. Bhojwani",
+      442630674,
+      21074441,
+      null,
+      895642,
+      38006231,
+      95.5
+     ],
+     [
+      "Jeffrey M. Ettinger",
+      461446910,
+      2738018,
+      null,
+      415829,
+      38006231,
+      99.4
+     ]
+    ]
+   ],
+   [
+    "HRL",
+    [
+     [
+      "FOR",
+      "Shares",
+      "489,509,320"
+     ],
+     [
+      "%",
+      "97.4",
+      "%"
+     ],
+     [
+      "AGAINST",
+      "Shares",
+      "12,559,931"
+     ]
+    ],
+    [
+     [
+      null,
+      489509320,
+      12559931,
+      null,
+      537737,
+      null,
+      97.4
+     ]
+    ]
+   ],
+   [
+    "HRL",
+    [
+     [
+      "FOR",
+      "Shares",
+      "439,276,932"
+     ],
+     [
+      "%",
+      "94.6",
+      "%"
+     ],
+     [
+      "AGAINST",
+      "Shares",
+      "24,227,832"
+     ]
+    ],
+    [
+     [
+      null,
+      439276932,
+      24227832,
+      null,
+      1095993,
+      38006231,
+      94.6
+     ]
+    ]
+   ],
+   [
+    "HRL",
+    [
+     [
+      "FOR",
+      "Shares",
+      "404,954,106"
+     ],
+     [
+      "%",
+      "87.2",
+      "%"
+     ],
+     [
+      "AGAINST",
+      "Shares",
+      "58,599,558"
+     ]
+    ],
+    [
+     [
+      null,
+      404954106,
+      58599558,
+      null,
+      1047093,
+      38006231,
+      87.2
+     ]
+    ]
+   ],
+   [
+    "TTEK",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non-Votes (1)"
+     ],
+     [
+      "212,448,506",
+      "19,813,032",
+      "206,586",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      212448506,
+      19813032,
+      null,
+      206586,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DDS",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Votes Abstained",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "Approval of (i) the Agreement and Plan of Merger, dated as of March 20, 2026, as amended on March 25, 2026 (including the plan of merger set forth therein, the “Merger Agreement”), by and among the Company, W.D. Company, Inc., an Arkansas corporation (“WDC”), and Alex Dillard, solely in his capacity as the Shareholder Representative, under which WDC will merge with and into the Company (the “Merger”), with the Company surviving the Merger, (ii) the Merger and (iii) the other transactions contemplated by the Merger Agreement",
+      "​",
+      "14,199,181",
+      "​",
+      "28,127",
+      "​",
+      "11,540",
+      "​",
+      "668,957"
+     ]
+    ],
+    [
+     [
+      "Approval of (i) the Agreement and Plan of Merger, dated as of March 20, 2026, as amended on March 25, 2026 (including the plan of merger set forth therein, the ",
+      14199181,
+      28127,
+      null,
+      11540,
+      668957,
+      null
+     ]
+    ]
+   ],
+   [
+    "DDS",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Votes Abstained",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "Approval of, for the purposes of complying with Section 312.03(b)(i), Section 312.03(b)(ii) and Section 312.03(c) of the New York Stock Exchange Listed Company Manual, the issuance of (i) up to 41,496 shares of Class A common stock, par value $0.01 per share, of the Company, and (ii) up to 3,985,776 shares of Class B common stock, par value $0.01 per share, of the Company, in connection with the Merger",
+      "​",
+      "14,193,025",
+      "​",
+      "35,654",
+      "​",
+      "10,169",
+      "​",
+      "668,957"
+     ]
+    ],
+    [
+     [
+      "Approval of, for the purposes of complying with Section 312.03(b)(i), Section 312.03(b)(ii) and Section 312.03(c) of the New York Stock Exchange Listed Company ",
+      14193025,
+      35654,
+      null,
+      10169,
+      668957,
+      null
+     ]
+    ]
+   ],
+   [
+    "DDS",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​ ​ ​",
+      "​",
+      "​ ​ ​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Withheld",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "Class A Nominees:",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ]
+    ],
+    [
+     [
+      "James I. Freeman",
+      9856266,
+      null,
+      396806,
+      null,
+      668957,
+      null
+     ],
+     [
+      "Rob C. Holmes",
+      10189050,
+      null,
+      64022,
+      null,
+      668957,
+      null
+     ],
+     [
+      "Reynie Rutledge",
+      10130821,
+      null,
+      122251,
+      null,
+      668957,
+      null
+     ]
+    ]
+   ],
+   [
+    "DDS",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​ ​ ​",
+      "​",
+      "​ ​ ​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Votes Abstained",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "Ratification of the selection of KPMG LLP as the Company's independent registered public accounting firm for 2026",
+      "​",
+      "14,892,872",
+      "​",
+      "6,730",
+      "​",
+      "8,203",
+      "​",
+      "-"
+     ]
+    ],
+    [
+     [
+      "Ratification of the selection of KPMG LLP as the Company's independent registered public accounting firm for 2026",
+      14892872,
+      6730,
+      null,
+      8203,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DDS",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "Votes For",
+      "​ ​ ​",
+      "Votes Against",
+      "​ ​ ​",
+      "Votes Abstained",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "Advisory approval of the compensation of the Company's named executive officers",
+      "​",
+      "14,058,830",
+      "​",
+      "169,693",
+      "​",
+      "10,325",
+      "​",
+      "668,957"
+     ]
+    ],
+    [
+     [
+      "Advisory approval of the compensation of the Company's named executive officers",
+      14058830,
+      169693,
+      null,
+      10325,
+      668957,
+      null
+     ]
+    ]
+   ],
+   [
+    "CYTK",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Vote"
+     ],
+     [
+      "115,468,025",
+      "269,258",
+      "388,447",
+      "-0-"
+     ]
+    ],
+    [
+     [
+      null,
+      115468025,
+      269258,
+      null,
+      388447,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "RIOT",
+    [
+     [
+      "Director Nominee",
+      "​ ​ ​",
+      "Director Class",
+      "​ ​ ​",
+      "Expiration of Term",
+      "​ ​ ​",
+      "For",
+      "​ ​ ​",
+      "Withheld",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Lance D’Ambrosio",
+      "​",
+      "Class II",
+      "​",
+      "2029 Annual Meeting",
+      "​",
+      "193,555,099",
+      "​",
+      "22,283,990",
+      "​",
+      "55,950,688",
+      "​"
+     ],
+     [
+      "Michael Turner",
+      "​",
+      "Class II",
+      "​",
+      "2029 Annual Meeting",
+      "​",
+      "203,597,300",
+      "​",
+      "12,241,789",
+      "​",
+      "55,950,688",
+      "​"
+     ]
+    ],
+    [
+     [
+      "Lance D'Ambrosio Class II 2029 Annual Meeting",
+      193555099,
+      null,
+      22283990,
+      null,
+      55950688,
+      null
+     ],
+     [
+      "Michael Turner Class II 2029 Annual Meeting",
+      203597300,
+      null,
+      12241789,
+      null,
+      55950688,
+      null
+     ]
+    ]
+   ],
+   [
+    "RIOT",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstaining",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "270,339,887",
+      "​",
+      "810,653",
+      "​",
+      "639,237",
+      "​",
+      "0",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      270339887,
+      810653,
+      null,
+      639237,
+      0,
+      null
+     ]
+    ]
+   ],
+   [
+    "RIOT",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstaining",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "210,538,101",
+      "​",
+      "4,343,765",
+      "​",
+      "957,223",
+      "​",
+      "55,950,688",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      210538101,
+      4343765,
+      null,
+      957223,
+      55950688,
+      null
+     ]
+    ]
+   ],
+   [
+    "RIOT",
+    [
+     [
+      "For",
+      "​ ​ ​",
+      "Against",
+      "​ ​ ​",
+      "Abstaining",
+      "​ ​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "210,658,327",
+      "​",
+      "4,308,923",
+      "​",
+      "871,839",
+      "​",
+      "55,950,688",
+      "​"
+     ]
+    ],
+    [
+     [
+      null,
+      210658327,
+      4308923,
+      null,
+      871839,
+      55950688,
+      null
+     ]
+    ]
+   ],
+   [
+    "SRRK",
+    [
+     [
+      "​",
+      "​"
+     ],
+     [
+      "Director Name",
+      "Votes For",
+      "​",
+      "Votes Withheld",
+      "​"
+     ],
+     [
+      "David Hallal",
+      "95,951,390",
+      "​",
+      "14,916,507",
+      "​"
+     ]
+    ],
+    [
+     [
+      "David Hallal",
+      95951390,
+      null,
+      14916507,
+      null,
+      null,
+      null
+     ],
+     [
+      "Kristina Burow",
+      90456354,
+      null,
+      20411543,
+      null,
+      null,
+      null
+     ],
+     [
+      "Michael Gilman, Ph.D.",
+      86753433,
+      null,
+      24114464,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "MRCY",
+    [
+     [
+      "Director Nominee",
+      "For",
+      "Withheld",
+      "Non-Votes",
+      "Uncast"
+     ],
+     [
+      "Jean Bua, Class II Director",
+      "50,797,517",
+      "5,243,040",
+      "2,062,269",
+      "0"
+     ],
+     [
+      "Gerard J. DeMuro, Class II Director",
+      "50,807,272",
+      "5,233,285",
+      "2,062,269",
+      "0"
+     ]
+    ],
+    [
+     [
+      "Jean Bua, Class II Director",
+      50797517,
+      null,
+      5243040,
+      null,
+      2062269,
+      null
+     ],
+     [
+      "Gerard J. DeMuro, Class II Director",
+      50807272,
+      null,
+      5233285,
+      null,
+      2062269,
+      null
+     ],
+     [
+      "Scott Ostfeld, Class II Director",
+      49338401,
+      null,
+      6702156,
+      null,
+      2062269,
+      null
+     ]
+    ]
+   ],
+   [
+    "DY",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "26,812,913",
+      "100,053",
+      "15,028",
+      "---"
+     ]
+    ],
+    [
+     [
+      null,
+      26812913,
+      100053,
+      null,
+      15028,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WTM",
+    [
+     [
+      "Votes FOR",
+      "Votes Against",
+      "Abstained",
+      "Broker Non-votes"
+     ],
+     [
+      "1,993,894 (98%)",
+      "36,706",
+      "3,718",
+      "223,336"
+     ]
+    ],
+    [
+     [
+      null,
+      1993894,
+      36706,
+      null,
+      3718,
+      223336,
+      98.0
+     ]
+    ]
+   ],
+   [
+    "AUB",
+    [
+     [
+      "​",
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Nominees",
+      "​",
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "Mona Abutaleb Stephenson",
+      "​",
+      "103,788,626",
+      "​",
+      "3,573,559",
+      "​",
+      "387,810",
+      "​",
+      "15,384,764"
+     ]
+    ],
+    [
+     [
+      "Mona Abutaleb Stephenson",
+      103788626,
+      3573559,
+      null,
+      387810,
+      15384764,
+      null
+     ],
+     [
+      "Nancy Howell Agee",
+      103007168,
+      4512470,
+      null,
+      230357,
+      15384764,
+      null
+     ],
+     [
+      "John C. Asbury",
+      103667233,
+      3989159,
+      null,
+      93603,
+      15384764,
+      null
+     ]
+    ]
+   ],
+   [
+    "AUB",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "107,041,503",
+      "​",
+      "443,365",
+      "​",
+      "265,128",
+      "​",
+      "15,384,764"
+     ]
+    ],
+    [
+     [
+      null,
+      107041503,
+      443365,
+      null,
+      265128,
+      15384764,
+      null
+     ]
+    ]
+   ],
+   [
+    "AUB",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "106,964,154",
+      "​",
+      "508,992",
+      "​",
+      "276,849",
+      "​",
+      "15,384,764"
+     ]
+    ],
+    [
+     [
+      null,
+      106964154,
+      508992,
+      null,
+      276849,
+      15384764,
+      null
+     ]
+    ]
+   ],
+   [
+    "AUB",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "121,995,223",
+      "​",
+      "960,212",
+      "​",
+      "179,323",
+      "​",
+      "—"
+     ]
+    ],
+    [
+     [
+      null,
+      121995223,
+      960212,
+      null,
+      179323,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "AUB",
+    [
+     [
+      "​",
+      "​",
+      "​"
+     ],
+     [
+      "Votes For",
+      "​",
+      "Votes Against",
+      "​",
+      "Abstain",
+      "​",
+      "Broker Non-Votes"
+     ],
+     [
+      "100,089,091",
+      "​",
+      "7,052,051",
+      "​",
+      "608,853",
+      "​",
+      "15,384,764"
+     ]
+    ],
+    [
+     [
+      null,
+      100089091,
+      7052051,
+      null,
+      608853,
+      15384764,
+      null
+     ]
+    ]
+   ],
+   [
+    "CSW",
+    [
+     [
+      "Nominee",
+      "Votes For",
+      "Votes Withheld",
+      "Broker Non-Votes"
+     ],
+     [
+      "Joseph B. Armes",
+      "13,901,276 (98.73%)",
+      "179,043 (1.27%)",
+      "814,945"
+     ],
+     [
+      "Darron K. Ash",
+      "14,046,281 (99.76%)",
+      "34,038 (0.24%)",
+      "814,945"
+     ]
+    ],
+    [
+     [
+      "Joseph B. Armes",
+      13901276,
+      null,
+      179043,
+      null,
+      814945,
+      98.73
+     ],
+     [
+      "Darron K. Ash",
+      14046281,
+      null,
+      34038,
+      null,
+      814945,
+      99.76
+     ],
+     [
+      "Michael R. Gambrell",
+      13340155,
+      null,
+      740164,
+      null,
+      814945,
+      94.74
+     ]
+    ]
+   ],
+   [
+    "CSW",
+    [
+     [
+      "Votes FOR:",
+      "13,611,391 (96.76%)"
+     ],
+     [
+      "Votes AGAINST:",
+      "454,538 (3.23%)"
+     ],
+     [
+      "Votes ABSTAINED:",
+      "14,390"
+     ]
+    ],
+    [
+     [
+      null,
+      13611391,
+      454538,
+      null,
+      14390,
+      814945,
+      96.76
+     ]
+    ]
+   ],
+   [
+    "CSW",
+    [
+     [
+      "Votes FOR:",
+      "14,811,160 (99.45%)"
+     ],
+     [
+      "Votes AGAINST:",
+      "81,396 (0.54%)"
+     ],
+     [
+      "Votes ABSTAINED:",
+      "2,708"
+     ]
+    ],
+    [
+     [
+      null,
+      14811160,
+      81396,
+      null,
+      2708,
+      0,
+      99.45
+     ]
+    ]
+   ],
+   [
+    "PK",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "166,324,640",
+      "866,633",
+      "195,623",
+      "-------"
+     ]
+    ],
+    [
+     [
+      null,
+      166324640,
+      866633,
+      null,
+      195623,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "DK",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "50,568,148",
+      "715,853",
+      "143,367",
+      "--"
+     ]
+    ],
+    [
+     [
+      null,
+      50568148,
+      715853,
+      null,
+      143367,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSBC",
+    [
+     [
+      "For",
+      "Withheld",
+      "Non Votes"
+     ],
+     [
+      "Louis M. Altman",
+      "69,877,848",
+      "1,707,033",
+      "11,506,105"
+     ],
+     [
+      "John L. Bookmyer",
+      "69,835,709",
+      "1,749,209",
+      "11,506,105"
+     ]
+    ],
+    [
+     [
+      "Louis M. Altman",
+      69877848,
+      null,
+      1707033,
+      null,
+      11506105,
+      null
+     ],
+     [
+      "John L. Bookmyer",
+      69835709,
+      null,
+      1749209,
+      null,
+      11506105,
+      null
+     ],
+     [
+      "Todd F. Clossin",
+      69576959,
+      null,
+      2007923,
+      null,
+      11506105,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSBC",
+    [
+     [
+      "For",
+      "Withheld",
+      "Non Votes"
+     ],
+     [
+      "Joseph R. Robinson",
+      "69,920,018",
+      "1,664,945",
+      "11,506,105"
+     ]
+    ],
+    [
+     [
+      "Joseph R. Robinson",
+      69920018,
+      null,
+      1664945,
+      null,
+      11506105,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSBC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "45,662,797",
+      "25,001,728",
+      "920,438",
+      "11,506,105"
+     ]
+    ],
+    [
+     [
+      null,
+      45662797,
+      25001728,
+      null,
+      920438,
+      11506105,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSBC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "81,673,016",
+      "1,086,711",
+      "331,341",
+      "-"
+     ]
+    ],
+    [
+     [
+      null,
+      81673016,
+      1086711,
+      null,
+      331341,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WSBC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Non Votes"
+     ],
+     [
+      "67,950,030",
+      "2,756,961",
+      "877,942",
+      "11,506,105"
+     ]
+    ],
+    [
+     [
+      null,
+      67950030,
+      2756961,
+      null,
+      877942,
+      11506105,
+      null
+     ]
+    ]
+   ],
+   [
+    "ACLS",
+    [
+     [
+      "Proposal 2",
+      "Number of Votes"
+     ],
+     [
+      "Broker",
+      "Percentage of"
+     ],
+     [
+      "Non-",
+      "Total Voted"
+     ]
+    ],
+    [
+     [
+      "Proposal to ratify the appointment of Ernst & Young LLP as the Company's independent registered public accounting firm to audit the Company's financial statemen",
+      25444085,
+      2266088,
+      null,
+      20435,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "ACLS",
+    [
+     [
+      "Proposal 3",
+      "Number of Votes"
+     ],
+     [
+      "Broker",
+      "Percentage of"
+     ],
+     [
+      "Non-",
+      "Total Voted"
+     ]
+    ],
+    [
+     [
+      "Proposal that the stockholders of the Company advise the Board of Directors that they approve the compensation paid to the Company's named executive officers fo",
+      22860849,
+      2381859,
+      null,
+      51140,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOH",
+    [
+     [
+      "Nominee",
+      "Votes Cast For",
+      "Votes Against",
+      "Abstentions",
+      "Uncast",
+      "Non-Votes"
+     ],
+     [
+      "John C. Erickson",
+      "28,829,553",
+      "181,171",
+      "414,849",
+      "–",
+      "4,003,386"
+     ],
+     [
+      "Joshua D. Feldman",
+      "28,761,698",
+      "256,016",
+      "407,859",
+      "–",
+      "4,003,386"
+     ]
+    ],
+    [
+     [
+      "John C. Erickson",
+      28829553,
+      181171,
+      null,
+      414849,
+      4003386,
+      null
+     ],
+     [
+      "Joshua D. Feldman",
+      28761698,
+      256016,
+      null,
+      407859,
+      4003386,
+      null
+     ],
+     [
+      "Michelle E. Hulst",
+      28705043,
+      302534,
+      null,
+      417996,
+      4003386,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOH",
+    [
+     [
+      "Votes Cast For",
+      "Votes Against",
+      "Abstentions",
+      "Uncast",
+      "Non-Votes"
+     ],
+     [
+      "17,274,193",
+      "11,632,570",
+      "518,810",
+      "–",
+      "4,003,386"
+     ]
+    ],
+    [
+     [
+      null,
+      17274193,
+      11632570,
+      null,
+      518810,
+      4003386,
+      null
+     ]
+    ]
+   ],
+   [
+    "BOH",
+    [
+     [
+      "Votes Cast For",
+      "Votes Against",
+      "Abstentions",
+      "Uncast",
+      "Non-Votes"
+     ],
+     [
+      "32,239,430",
+      "782,004",
+      "407,525",
+      "–",
+      "–"
+     ]
+    ],
+    [
+     [
+      null,
+      32239430,
+      782004,
+      null,
+      407525,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WAFD",
+    [
+     [
+      "Votes Cast",
+      "Votes",
+      "Total",
+      "Broker"
+     ],
+     [
+      "For",
+      "Against",
+      "Withheld",
+      "Votes Cast",
+      "Non-votes"
+     ],
+     [
+      "Election of Directors"
+     ]
+    ],
+    [
+     [
+      "Stephen M. Graham",
+      56759261,
+      null,
+      2064129,
+      null,
+      null,
+      null
+     ],
+     [
+      "Bradley M. Shuster",
+      56240093,
+      null,
+      2583297,
+      null,
+      null,
+      null
+     ],
+     [
+      "Randall H. Talbot",
+      49773954,
+      null,
+      9049436,
+      null,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "WAFD",
+    [
+     [
+      "Votes Cast",
+      "Total"
+     ],
+     [
+      "For",
+      "Against",
+      "Abstained",
+      "Votes Cast"
+     ],
+     [
+      "Non-binding advisory vote on"
+     ]
+    ],
+    [
+     [
+      "executive compensation",
+      56263771,
+      2300778,
+      null,
+      258841,
+      null,
+      null
+     ],
+     [
+      "Deloitte & Touche, LLP",
+      69293849,
+      1472617,
+      null,
+      150381,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "CBL",
+    [
+     [
+      "For",
+      "Against",
+      "Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "26,415,581",
+      "458,487",
+      "17,590",
+      "None"
+     ]
+    ],
+    [
+     [
+      null,
+      26415581,
+      458487,
+      null,
+      17590,
+      null,
+      null
+     ]
+    ]
+   ],
+   [
+    "PLPC",
+    [
+     [
+      "Term Expiring",
+      "Votes For",
+      "Votes Withheld/Abstentions",
+      "Broker Non-Votes"
+     ],
+     [
+      "Glenn E. Corlett",
+      "2028",
+      "3,580,616",
+      "1,611",
+      "335,623"
+     ],
+     [
+      "R. Steven Kestner",
+      "2028",
+      "3,742,065",
+      "1,596",
+      "335,623"
+     ]
+    ],
+    [
+     [
+      "Glenn E. Corlett",
+      3580616,
+      null,
+      1611,
+      null,
+      335623,
+      null
+     ],
+     [
+      "R. Steven Kestner",
+      3742065,
+      null,
+      1596,
+      null,
+      335623,
+      null
+     ],
+     [
+      "J. Ryan Ruhlman",
+      3725755,
+      null,
+      1699,
+      null,
+      335623,
+      null
+     ]
+    ]
+   ],
+   [
+    "INNV",
+    [
+     [
+      "Broker Non-"
+     ],
+     [
+      "Nominee",
+      "For",
+      "Withheld",
+      "Votes"
+     ],
+     [
+      "John Ellis Bush",
+      "124,090,096",
+      "849,213",
+      "3,361,595"
+     ]
+    ],
+    [
+     [
+      "John Ellis Bush",
+      124090096,
+      null,
+      849213,
+      null,
+      3361595,
+      null
+     ],
+     [
+      "Patricia Fontneau",
+      124090882,
+      null,
+      848427,
+      null,
+      3361595,
+      null
+     ],
+     [
+      "Ted Kennedy, Jr.",
+      117293911,
+      null,
+      7645398,
+      null,
+      3361595,
+      null
+     ]
+    ]
+   ],
+   [
+    "INNV",
+    [
+     [
+      "Broker Non-"
+     ],
+     [
+      "Nominee",
+      "For",
+      "Withheld",
+      "Votes"
+     ],
+     [
+      "Forrest Wilkinson",
+      "122,018,808",
+      "2,221,353",
+      "4,060,743"
+     ]
+    ],
+    [
+     [
+      "Forrest Wilkinson",
+      122018808,
+      null,
+      2221353,
+      null,
+      4060743,
+      null
+     ]
+    ]
+   ],
+   [
+    "UMH",
+    [
+     [
+      "Number of Votes"
+     ],
+     [
+      "For",
+      "76,139,709"
+     ],
+     [
+      "Against",
+      "765,450"
+     ]
+    ],
+    [
+     [
+      null,
+      76139709,
+      765450,
+      null,
+      852931,
+      0,
+      null
+     ]
+    ]
+   ]
+  ],
+  "still_unread": [
+   [
+    "NEM",
+    [
+     [
+      "% of Votes Cast on the Proposal"
+     ],
+     [
+      "Votes For",
+      "758,464,737",
+      "92.52"
+     ],
+     [
+      "Votes Against",
+      "59,301,720",
+      "7.23"
+     ],
+     [
+      "Abstentions",
+      "2,043,701",
+      "0.25"
+     ]
+    ]
+   ],
+   [
+    "NEM",
+    [
+     [
+      "% of Votes Cast at the Annual Meeting"
+     ],
+     [
+      "Votes For",
+      "864,356,225",
+      "98.25"
+     ],
+     [
+      "Votes Against",
+      "14,779,616",
+      "1.68"
+     ],
+     [
+      "Abstentions",
+      "636,951",
+      "0.07"
+     ]
+    ]
+   ],
+   [
+    "DLR",
+    [
+     [
+      "Votes For",
+      "​ ​",
+      "Votes Against",
+      "​ ​",
+      "Abstentions",
+      "​ ​",
+      "Broker Non-Votes"
+     ],
+     [
+      "310,501,955",
+      "​",
+      "16,369,312",
+      "​",
+      "128,186",
+      "​",
+      "None."
+     ]
+    ]
+   ],
+   [
+    "SNA",
+    [
+     [
+      "Votes for approval:",
+      "40,495,061",
+      "Votes against:",
+      "5,824,022",
+      "Abstentions:",
+      "45,342"
+     ],
+     [
+      "Broker non-votes:",
+      "0"
+     ]
+    ]
+   ],
+   [
+    "SNA",
+    [
+     [
+      "Votes for approval:",
+      "41,158,810",
+      "Votes against:",
+      "1,539,256",
+      "Abstentions:",
+      "192,464"
+     ],
+     [
+      "Broker non-votes:",
+      "3,473,896"
+     ]
+    ]
+   ],
+   [
+    "HR",
+    [
+     [
+      "Votes Cast in Favor",
+      "Votes Cast Against",
+      "Abstentions",
+      "Broker Non-Votes",
+      "Percent Voting For 1"
+     ],
+     [
+      "326,270,871",
+      "438,695",
+      "141,995",
+      "—",
+      "99.86%"
+     ]
+    ]
+   ],
+   [
+    "HR",
+    [
+     [
+      "Votes Cast in Favor",
+      "Votes Cast Against",
+      "Abstentions",
+      "Broker Non-Votes",
+      "Percent Voting For 1"
+     ],
+     [
+      "288,148,641",
+      "26,120,602",
+      "273,024",
+      "12,309,294",
+      "91.68%"
+     ]
+    ]
+   ],
+   [
+    "ERAS",
+    [
+     [
+      "For",
+      "264,569,118",
+      "Withheld",
+      "1,434,485",
+      "Against",
+      "70,303"
+     ]
+    ]
+   ],
+   [
+    "MRCY",
+    [
+     [
+      "For:",
+      "49,014,946"
+     ],
+     [
+      "Against:",
+      "7,002,993"
+     ],
+     [
+      "Abstain:",
+      "22,618"
+     ],
+     [
+      "Non-Votes:",
+      "2,062,269"
+     ]
+    ]
+   ],
+   [
+    "MRCY",
+    [
+     [
+      "For:",
+      "56,919,146"
+     ],
+     [
+      "Against:",
+      "1,168,395"
+     ],
+     [
+      "Abstain:",
+      "15,285"
+     ],
+     [
+      "Non-Votes:",
+      "0"
+     ]
+    ]
+   ],
+   [
+    "CRUS",
+    [
+     [
+      "Votes For",
+      "Votes Against",
+      "Votes Abstained",
+      "Broker Non-Votes"
+     ],
+     [
+      "42,641,138",
+      "3,275,224",
+      "35,687"
+     ]
+    ]
+   ],
+   [
+    "ADPT",
+    [
+     [
+      "Robert Hershberg PhD, MD",
+      "Votes Submitted",
+      "As % of Proposal Votes",
+      "Broker Non Vote"
+     ],
+     [
+      "For",
+      "93,188,652",
+      "71.81 %",
+      "13,570,859"
+     ],
+     [
+      "Against",
+      "-",
+      "-"
+     ],
+     [
+      "Withhold/Abstain",
+      "36,573,708",
+      "28.19 %"
+     ]
+    ]
+   ],
+   [
+    "ADPT",
+    [
+     [
+      "Katey Owen, PhD",
+      "Votes Submitted",
+      "As % of Proposal Votes",
+      "Broker Non Vote"
+     ],
+     [
+      "For",
+      "126,803,695",
+      "97.72 %",
+      "13,570,859"
+     ],
+     [
+      "Against",
+      "-",
+      "-"
+     ],
+     [
+      "Withhold/Abstain",
+      "2,958,666",
+      "2.28 %"
+     ]
+    ]
+   ],
+   [
+    "ADPT",
+    [
+     [
+      "Votes Submitted",
+      "As % of Proposal Votes",
+      "Broker Non Vote"
+     ],
+     [
+      "For",
+      "125,287,618",
+      "96.55 %",
+      "13,570,859"
+     ],
+     [
+      "Against",
+      "4,316,144",
+      "3.33 %"
+     ],
+     [
+      "Withhold/Abstain",
+      "158,599",
+      "0.12 %"
+     ]
+    ]
+   ],
+   [
+    "ADPT",
+    [
+     [
+      "Votes Submitted",
+      "As % of Proposal Votes",
+      "Broker Non Vote"
+     ],
+     [
+      "For",
+      "142,609,643",
+      "99.50 %",
+      "0"
+     ],
+     [
+      "Against",
+      "484,798",
+      "0.34 %"
+     ],
+     [
+      "Withhold/Abstain",
+      "238,779",
+      "0.17 %"
+     ]
+    ]
+   ],
+   [
+    "HTGC",
+    [
+     [
+      "For",
+      "Against",
+      "Abstain",
+      "Broker Non-Votes"
+     ],
+     [
+      "Proposal 6",
+      "126,724,716",
+      "1,631,996",
+      "1,400,529",
+      "−"
+     ]
+    ]
+   ]
+  ]
+ }
+}

@@ -204,4 +204,41 @@ def test_a_refused_ballot_is_counted():
     """CCL : porteurs et titres mêlés. Rien n'est servi, et le bloc le dit."""
     read = document(html([["FOR", "1,362", "81.46", "67,041,711"], ["AGAINST", "310", "18.54", "3,547,156"]]))
     assert read["results"] == [] and read["tables_not_read"] == 1
+    # ERAS : tout sur une seule ligne, lue comme un intitulé sans rien dessous.
+    eras = [["For", "264,569,118", "Withheld", "1,434,485", "Against", "70,303"]]
+    assert document(html(eras))["tables_not_read"] == 1
     assert document(html([["Revenue", "1,362"], ["Costs", "310"]]))["tables_not_read"] == 0
+
+
+def test_a_number_before_the_title_and_the_count_before_the_word():
+    """CVX : « (4) | The stockholder proposal … ». BFH : « 34,147,196 | For »."""
+    cvx = votes([["(4)", "The stockholder proposal regarding an independent chair was not approved based upon the following votes:"],
+                 ["Votes For", "203,629,621", "14.5%"], ["Votes Against", "1,202,445,396", "85.5%"]])[0]
+    assert (cvx["label"], cvx["for"], cvx["pct_published"]) == (
+        "The stockholder proposal regarding an independent chair", 203629621, 14.5)
+    bfh = votes([["34,147,196", "For"], ["133,556", "Against"], ["7,681", "Abstain"], ["3,552,752", "Broker Non-Votes"]])[0]
+    assert numbers(bfh) == (34147196, 133556, None, 7681, 3552752, None)
+
+
+def test_a_total_row_is_accepted_only_when_it_is_the_sum():
+    """SSB."""
+    rows = [["Voting For", "76,476,826"], ["Voting Against", "3,844,185"], ["Abstain from Voting", "93,479"],
+            ["Non-Votes", "8,698,131"]]
+    assert numbers(votes([*rows, [Z, "89,112,621"]])[0]) == (76476826, 3844185, None, 93479, 8698131, None)
+    assert votes([*rows, [Z, "89,112,622"]]) == []
+
+
+def test_two_nominees_in_one_row_are_counted_not_served():
+    """TR : « Ellen R. Gordon Virginia L. Gordon | 340,344,987 340,634,747 »."""
+    read = mv.read_table([["", "Votes For", "Votes Withheld"],
+                          ["Ellen R. Gordon Virginia L. Gordon", "340,344,987 340,634,747", "5,047,407 4,757,647"],
+                          ["Karen G. Mills", "340,952,078", "4,440,316"]])
+    assert [r["label"] for r in read["results"]] == ["Karen G. Mills"] and read["unaligned"] == 1
+
+
+def test_a_percentage_of_all_shares_hidden_in_a_footnote_is_not_served():
+    """ULTA : 69,77 % des actions émises, quand 86 % des voix exprimées sont pour."""
+    ulta = votes([["For", "Against", "Abstain", "Broker Non-Votes"],
+                  ["Votes", "Percentage (3)", "Votes", "Percentage (3)", "Votes", "Percentage (3)", "Votes", "Percentage"],
+                  ["30,394,172", "69.77%", "4,878,646", "11.20%", "43,103", "0.10%", "2,765,202", "N/A"]])[0]
+    assert numbers(ulta) == (30394172, 4878646, None, 43103, 2765202, None)

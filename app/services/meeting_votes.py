@@ -98,7 +98,7 @@ _EXTRA_COLUMN = re.compile(
 )
 # Une unité ou un mot de mise en page, jamais le nom d'une résolution.
 _UNIT = re.compile(
-    r"^(?:(?:total )?(?:number of )?(?:votes|shares)(?: voted| cast)?|number|"
+    r"^(?:(?:total )?(?:number of )?(?:votes|shares|units)(?: voted| cast)?|number|"
     r"vote results?|results?|(?:proposal|item|matter)s?(?: no\.?| number)?)\s*[*:.]*$",
     re.I,
 )
@@ -489,6 +489,8 @@ def read_table(rows: list[list[str]]) -> dict[str, Any] | None:
             res["label"], res["label_source"] = _label_text(label), "table"
         res["group"] = group
         res.update(row)
+        if (tiers or "pct_published" not in cols) and not _is_share_of_votes(res):
+            res["pct_published"] = None
         results.append(res)
     if len(results) == 1 and results[0]["label"] is None and len(header[0]) >= _NAME_MIN_CHARS:
         # SYF : « Ratification of Selection of KPMG LLP … | FOR | AGAINST ».
@@ -528,6 +530,20 @@ def _align(cells: list[str], cols: list[str]) -> dict[str, Any] | None:
         elif k != _UNSERVED and v[0] == "n":
             out[k] = v[1]
     return out
+
+
+def _is_share_of_votes(res: dict[str, Any]) -> bool:
+    """Un pourcentage sans intitulé clair retombe-t-il sur les voix de sa ligne ?
+
+    ULTA : « Percentage (3) », 69,77 %, porte sur toutes les actions émises, ce
+    que seule une note de bas de page dit.
+    """
+    if res["pct_published"] is None or not res["for"]:
+        return True
+    cast = res["for"] + (res["against"] or 0) + (res["withheld"] or 0)
+    bases = [cast, cast + (res["abstain"] or 0), cast + (res["abstain"] or 0) + (res["broker_non_votes"] or 0)]
+    # WTM publie « 98% », sans décimale.
+    return any(abs(100 * res["for"] / b - res["pct_published"]) <= 0.5 for b in bases)
 
 
 def _second_tier(header: list[str], below: list[str]) -> list[str] | None:
@@ -669,9 +685,10 @@ def parse_document(html: str) -> dict[str, Any]:
     for table in soup.find_all("table"):
         rows = _rows_of(table)
         read = read_table(rows)
+        empty = not read or not (read.get("results") or read.get("rows") or read.get("unaligned"))
         if read:
             parsed.append((table, read))
-        elif table.find("table") is None and _looks_like_votes(rows):
+        if empty and table.find("table") is None and _looks_like_votes(rows):
             not_read += 1
     vote_tables = {id(t) for t, _ in parsed}
     results: list[dict[str, Any]] = []

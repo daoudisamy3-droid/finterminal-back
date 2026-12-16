@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 23:20 UTC — pilote local (Opus) : D203-4, des années de paie manquaient sans que rien ne le dise (`#1191`)
+
+- **Entrée** : pas de `PAUSE`, verrou périmé (91 min) repris, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : `CHDN` sert ses salaires (D203-2) et trois résolutions (D212-6).
+- **Fait** : `#1191`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v57`. 82 grilles gelées sur 2 653 gagnent 258 lignes, 3 sociétés sur 275 circulaires neuves ; aucun montant servi ne change. `EL` 5 → 11 lignes, `SPGI` 7 → 14.
+- **Critère manqué** : C0 pour `HWM` (et `AZZ`) : tableau loin de son titre, refusé par D188. D203-5.
+- **Session parallèle** : `#1190` (D210-4) ouverte à 22:15 UTC par une autre session, CI verte, sans conflit. Ni elle ni `#1189` ne changent la version du cache : la fusionner avant `#1191`.
+- **Tests** : 2 échecs connus sur le poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `EL` (11 lignes), `SPGI` (14), `APH` (13). Puis D203-3, D203-5, D208-3, D212-5, D212-7, R87.
+
 ## 2026-12-16 19:15 UTC — pilote local (Opus) : D212-6, des résolutions dont le numéro suit le titre (`#1187`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-2 : une liste d'une seule résolution se lit comme complète.

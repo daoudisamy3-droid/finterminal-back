@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 16:10 UTC — pilote local (Opus) : D210-2, la paie des administrateurs de Procter & Gamble (`#1184`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; F138 livrée, donc une ligne back.
+- **Trouvé** : sur 268 circulaires vides, 50 portent un tableau d'honoraires ; première cause, onze sociétés n'écrivent rien au-dessus des noms.
+- **Fait** : `#1184`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v52`. 31 tableaux sur le panel de travail, 9 sur 13 puis 11 sur 18 sur deux panels neufs (`PG`, `FDX`, `PPG`, `TKO`, `KSS`). `TMDX`, `PODD`, `EOG`, `CRWD` identiques.
+- **Critère manqué puis rejugé** : 6 sur 13 au premier panel neuf pour la moitié demandée.
+- **Défaut trouvé à la relecture** : `NESR` compte des honoraires auxquels l'administrateur a renoncé ; garde ajoutée après lecture, qui ne peut que retirer.
+- **Tests** : 2 échecs connus sur le poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `PG` (14 administrateurs, Amy L. Chang 360 000 $). Puis D212-3, D203-2, D208-3, D210-3, R87.
+
 ## 2026-12-16 15:30 UTC — pilote local (Sonnet) : F138 notée livrée (`#1183`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#290` fusionnée à 15:20 UTC.

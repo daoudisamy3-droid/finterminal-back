@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 15:28 UTC",
-      "reveil_precedent": "F138 : l'écran dit quand des votes publiés n'ont pas pu être lus",
-      "reveil_prochain": "D210-2, D212-3, D203-2, D208-3, puis R87",
+      "mis_a_jour": "2026-12-16 15:54 UTC",
+      "reveil_precedent": "D210-2 : la paie des administrateurs, dont Procter & Gamble et FedEx",
+      "reveil_prochain": "D212-3, D203-2, D208-3, D210-3, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -797,7 +797,8 @@
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
     { "ref": "D210", "type": "dette", "titre": "Gouvernance : Western Union, aucun administrateur affiché", "etat": "LIVRÉ", "pr": "#1173", "note": "80 sociétés retrouvent la paie de leurs administrateurs, dont Coca-Cola, Dominion Energy et McCormick. Aucune détenue ni suivie." },
-    { "ref": "D210-2", "type": "dette", "titre": "Gouvernance : les administrateurs de Procter & Gamble restent vides", "etat": "PRÊT", "pr": "—", "note": "Sept sociétés aux tableaux mal rangés. Aucune détenue ni suivie." },
+    { "ref": "D210-2", "type": "dette", "titre": "Gouvernance : les administrateurs de Procter & Gamble restent vides", "etat": "LIVRÉ", "pr": "#1184", "note": "Procter & Gamble, FedEx, PPG et TKO retrouvent la paie de leurs administrateurs. Rien ne change pour les sociétés détenues ou suivies relues." },
+    { "ref": "D210-3", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs restent refusés", "etat": "PRÊT", "pr": "—", "note": "Petites causes connues. Aucune société détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
@@ -816,6 +817,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 15:54 UTC", "etape": "Gouvernance : la paie des administrateurs de Procter & Gamble (D210-2)", "resultat": "Quatorze administrateurs s'affichent chez Procter & Gamble, dix chez FedEx, où il n'y en avait aucun. Les sociétés déjà justes ne changent pas.", "suite": "D212-3, D203-2, D208-3, D210-3, puis R87." },
     { "date": "2026-12-16 15:28 UTC", "etape": "Gouvernance : l'écran dit quand des votes n'ont pas été lus (F138)", "resultat": "Sur Adaptive Biotechnologies, quatre tableaux de votes ne sont pas lus : l'écran le dit au lieu d'annoncer qu'il n'y en a pas.", "suite": "D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 14:29 UTC", "etape": "Gouvernance : des votes d'actionnaires manquaient (D214)", "resultat": "Une société sur douze retrouve des votes absents, dont Chevron, qui n'en montrait aucun. Les votes déjà affichés étaient justes et ne changent pas.", "suite": "F138 (écran), puis D210-2, D212-3, D203-2, D208-3, R87." },
     { "date": "2026-12-16 14:00 UTC", "etape": "Gouvernance : un rapport de paie faux chez DoorDash (D215)", "resultat": "DoorDash affichait 1 au lieu de 12 et cachait le salaire typique (36 373 $). Corrigé ; aucune autre société concernée parmi celles relues.", "suite": "D214, D210-2, D212-3, D203-2, D208-3, puis R87." },

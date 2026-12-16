@@ -3143,3 +3143,101 @@ def test_fetch_governance_sync_reads_the_board_sentence(monkeypatch):
     _patch_edgar(monkeypatch, _Statement())
     _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
     assert seen
+
+
+@pytest.fixture
+def untitled_extractor():
+    """Une copie neuve d'edgartools avec la chaîne de l'application, dans son ordre."""
+    import importlib.util
+    import inspect
+    import re
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    source = inspect.getsource(_fetch_governance_sync)
+    for step in re.findall(r"governance\.(\w+)\(html_extractor\)", source):
+        getattr(governance, step)(h)
+    governance.read_untitled_tables(h)  # rejouer ne change rien
+    return h
+
+
+def _pay_page(header, *rows, title="Summary Compensation Table"):
+    import lxml.html
+
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>"
+                   for row in (*header, *rows))
+    return lxml.html.fromstring(
+        "<html><body><div>See the Summary Compensation Table on page 69.</div>"
+        f"{'<table></table>' * 10}<div>{title}</div><table>{body}</table></body></html>")
+
+
+_PLAIN = ["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)", "Total ($)"]
+
+
+def test_published_subtotals_are_one_incentive_column(untitled_extractor):
+    """D203, PEP : deux sous-totaux et leur total ; le total publié est lu, rien n'est sommé."""
+    header = [
+        ["", "", "", "", "Non-Equity Incentive Plan Compensation ($)", "", "", ""],
+        ["Name and Principal Position", "Year", "Salary ($)", "Stock Awards ($)",
+         "Subtotalfor Annual Payouts ($)", "Subtotalfor Long-Term Payouts ($)",
+         "Total forAnnual and Long-Term Payouts ($)", "Total ($)"],
+    ]
+    rows = [["Ann Lee Chief Executive Officer", "2025", "1,000,000", "2,000,000",
+             "300,000", "200,000", "500,000", "3,500,000"],
+            ["Bo Ray Chief Financial Officer", "2025", "500,000", "600,000",
+             "100,000", "—", "100,000", "1,200,000"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page(header, *rows))
+    assert [(e.name, e.stock_awards, e.non_equity_incentive, e.total) for e in found] == [
+        ("Ann Lee", 2000000, 500000, 3500000), ("Bo Ray", 600000, 100000, 1200000)]
+
+
+@pytest.mark.parametrize("header", [
+    ["NAME", "", "SALARY", "BONUS", "TOTAL"],  # KEX
+    ["", "Fiscal", "Salary", "Bonus", "Total"],  # PBH
+    ["", "Year", "Salary ($)", "Bonus ($)", "Total ($)"],  # SRI
+])
+def test_a_column_without_its_title_is_found_by_what_it_holds(untitled_extractor, header):
+    rows = [["Ann Lee", "2026", "100,000", "2,000", "102,000"],
+            ["", "2025", "90,000", "1,000", "91,000"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page([header], *rows))
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == [
+        ("Ann Lee", 2026, 100000, 2000, 102000), ("Ann Lee", 2025, 90000, 1000, 91000)]
+
+
+_OTHER_TITLES = [
+    "Summary Executive Compensation Table",  # RPAY
+    "The following summary compensation table sets forth information about our NEOs",  # PATK
+]
+
+
+@pytest.mark.parametrize("title", _OTHER_TITLES)
+def test_another_wording_of_the_title_is_read(untitled_extractor, title):
+    page = _pay_page([_PLAIN], _ANN_2026, title=title)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.total) for e in found] == [("Ann Lee", 102000)]
+
+
+@pytest.mark.parametrize("row", [
+    ["Ann Lee", "2026", "100,000", "2,000", "999,000"],  # ne tombe pas sur son total
+    ["Vitas", "2026", "100,000", "2,000", "102,000"],  # CHE : une filiale, pas une personne
+])
+def test_an_untitled_table_is_served_whole_or_not_at_all(untitled_extractor, row):
+    page = _pay_page([["", "Fiscal", "Salary", "Bonus", "Total"]],
+                     ["Bo Ray", "2026", "90,000", "1,000", "91,000"], row)
+    assert not untitled_extractor.extract_summary_compensation(page)
+
+
+def test_untitled_tables_are_only_read_when_nothing_is_served(monkeypatch):
+    served = [SimpleNamespace(name="Ann Lee")]
+    extractor = SimpleNamespace(_find_section_table=None, _extract_table_grid=None,
+                                extract_summary_compensation=lambda tree: served)
+    monkeypatch.setattr(governance, "_titled_grids",
+                        lambda *a, **k: pytest.fail("relu alors qu'il est servi"))
+    governance.read_untitled_tables(extractor)
+    assert extractor.extract_summary_compensation(object()) is served
+
+
+def test_a_lone_subtotal_changes_no_header():
+    header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
+    assert governance._with_one_incentive(header) == header

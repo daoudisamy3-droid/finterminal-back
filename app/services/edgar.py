@@ -1272,7 +1272,10 @@ class EDGARService:
     #
     # v43 (D197-2) : un nom mal coupé ne porte plus la paie d'un autre. Un payload
     # v42 de SSB sert celle du directeur financier sous le nom du directeur général.
-    _GOVERNANCE_CACHE_VERSION = "v43"
+    #
+    # v44 (D203) : un tableau de paie mal intitulé est lu. Un payload v43 de PEP
+    # ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v44"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2273,6 +2276,7 @@ def _fetch_governance_sync(
     governance.read_glued_year(html_extractor)  # D192
     governance.read_split_awards(html_extractor)  # D195-3
     governance.read_header_lines(html_extractor)  # D199, après D195-3
+    governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 
     if selection is None:

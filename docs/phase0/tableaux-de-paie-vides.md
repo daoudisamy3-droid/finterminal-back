@@ -44,3 +44,39 @@ et `[3::5]` de la liste de D201 (aucun tableau de dirigeants trouvé), jamais lu
 - **Refus** : un montant mal rangé, une paie donnée à un autre, ou un tableau qui n'est pas
   celui de la paie. Aucune règle n'est retouchée après lecture du panel neuf sans un panel
   de plus.
+
+## Résultats (`scripts/measure_tableaux_vides.py`, 2026-12-16)
+
+| | 28 titres vus | panel neuf |
+|---|---|---|
+| circulaires lues | 28 | 297 |
+| dirigeants servis, avant → après | 1 → 7 | 78 → 79 |
+| administrateurs servis | 22 → 22 | 104 → 104 |
+| lignes payées hors de leur total | 0 | 0 |
+
+- **C0 n'est tenu que pour six titres sur sept.** `GPN` était mal classé : sa circulaire
+  n'écrit l'exercice dans aucune colonne, seulement dans la phrase qui précède le tableau.
+  R2 ne l'invente pas, il reste vide. `PEP` 15 lignes, `KEX` 15, `PBH` 15, `SRI` 12,
+  `RPAY` 15, `PATK` 12.
+- **C1 tenu** : aucun titre déjà servi ne change, sur les 325 circulaires.
+- **C2 tenu** : pour les 84 lignes des six titres et les 5 de `SBET`, tous les montants
+  servis sont sur la ligne publiée du même exercice ; noms et intitulés relus à la main.
+- **C3 tenu** chez les sept : le total balisé du dirigeant principal est retrouvé (`PEP`
+  23 903 545 $, `KEX` 6 735 134 $, `PATK` 10 140 372 $).
+- **C4 tenu** : sur les six circulaires les plus lentes, au plus 0,6 s de plus (`NMS`), dans
+  le bruit d'une relecture à l'autre.
+- **Une retouche avant le panel neuf** : « Total forAnnual » s'écrit sans espace chez `PEP`.
+- **Limite** : le panel neuf ne gagne que `SBET`. Il montre surtout l'absence de casse.
+- La chaîne refuse `CHE` à raison : « Vitas », une filiale, y serait servie comme une personne.
+
+## Restent (D203-2)
+
+- `CHE` : la colonne « Non-Qualified Deferred Compensation Earnings » n'est pas lue, et
+  « Vitas President » passe pour un nom ; `GPN`, `MAGN` et `PURR` n'ont pas de colonne
+  d'année ; `RLMD` écrit une date entière, « 12/31/2025 » ;
+- `BW`, `CWT`, `NWL`, `GERN` : des lignes glissent de plusieurs cases sous leurs intitulés ;
+- `EG` publie deux colonnes d'actions, `MARA` et `GTLB` des « Equity Awards », `NNE` des
+  « RSUs » (voir D208) ;
+- `ESE`, `GABC`, `PKG`, `UBSI`, `FBRT` empilent leurs exercices ; `BCAL` coupe son tableau
+  en deux ;
+- `LE`, `ARWR` et `ATNI` publient eux-mêmes un total qui ne tombe pas sur ses cases.

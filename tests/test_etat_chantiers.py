@@ -135,3 +135,55 @@ def test_every_queue_state_begins_with_a_known_word():
         if not etat.startswith(connus):
             fautives.append(f"ligne {numero} ({cases[1].strip()}) : état « {etat[:40]} »")
     assert fautives == [], "\n".join(fautives)
+
+
+def test_every_queue_row_sits_in_the_table_of_its_prefix():
+    """Un lot rangé dans le tableau des dettes PASSE DEVANT les dettes.
+
+    Mesuré le 2026-12-16 sur `main` : `F136`, une feuille du front, était PRÊT
+    **dans le tableau des dettes**, donc première de l'ordre que
+    `docs/reveil-agent.md` fait suivre — avant `D203-2`, `D208-3`, `D212`,
+    `D210-2` et `D213`. 32 lignes étaient dans le mauvais tableau, dont 31
+    livrées : le piège était armé, il n'attendait qu'un état `PRÊT`.
+
+    Le préfixe attendu d'un tableau est celui que ses propres lignes portent en
+    majorité, jamais une liste écrite ici — une liste se périme, un décompte non.
+    """
+    import re
+
+    tables, courant = [], None
+    for numero, ligne in enumerate(_lignes_de_file(), 1):
+        if not ligne.startswith("|"):
+            continue
+        cases = _cellules(ligne)
+        noms = [c.replace("*", "").strip().lower() for c in cases]
+        if "état" in noms:
+            courant = {"entete": numero, "comptes": {}, "lignes": []}
+            tables.append(courant)
+            continue
+        if courant is None:
+            continue
+        trouve = re.match(r"^([A-Z]+)\d", cases[1].strip())
+        if not trouve:
+            continue
+        prefixe = trouve.group(1)
+        courant["comptes"][prefixe] = courant["comptes"].get(prefixe, 0) + 1
+        courant["lignes"].append((numero, cases[1].strip(), prefixe))
+
+    connus = set()
+    for table in tables:
+        if table["comptes"]:
+            connus.add(max(table["comptes"], key=table["comptes"].get))
+
+    fautives = []
+    for table in tables:
+        if not table["comptes"]:
+            continue
+        attendu = max(table["comptes"], key=table["comptes"].get)
+        for numero, ident, prefixe in table["lignes"]:
+            if prefixe != attendu and prefixe in connus:
+                fautives.append(
+                    f"ligne {numero} ({ident}) : dans le tableau « {attendu} », "
+                    f"en-tête ligne {table['entete']}"
+                )
+    assert fautives == [], "\n".join(fautives)

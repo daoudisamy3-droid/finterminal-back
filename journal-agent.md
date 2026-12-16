@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 10:40 UTC — pilote local (Opus) : D212, un pourcentage servi comme des voix « contre » (`#1177`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `front#288` (F136) fusionnée à 10:11 : passée à `LIVRÉ` dans `#1177`, dans un commit à part. Alternance : ligne back.
+- **Relu en production** : D208-2 est juste pour `ORI` (13 administrateurs à 75 000). `BRKR` non relu.
+- **Trouvé** : chez `KO`, la colonne « % AGAINST » écrasait celle des voix contre (4,24 pour 135 974 332). Chez `HIW`, le numéro « (2) » passait pour 2 voix pour.
+- **Fait** : `#1177`, non fusionnée (le pilote s'en charge) ; cache des votes `v2`. 732 assemblées lues : deux sociétés servaient des voix fausses, aucune sur le panel neuf ; quinze retrouvent des résolutions absentes (`KO` 12 → 19, `IBM`, `PYPL`). Titres détenus et suivis : identiques.
+- **Évité** : une cellule « , » seule (page de garde de `HOPE`) faisait lever la lecture ; vu au gel, corrigé avant livraison.
+- **Tests** : votes, gouvernance, inventaire, état et MCP, 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **Ouvert** : D212-2 (`KO` : avis du conseil sur les auditeurs, dirigeants absents) ; D214 (treize sociétés aux votes encore non lus, libellés « Elected »).
+- **À faire** : après déploiement, relire `KO` (19 résultats). Puis une ligne front s'il y en a une, sinon D212-2, D213 (`ORI` montre le même cas que `WU` : ratio 98 sans médiane ni raison), D214, D210-2, D203-2, D208-3, R87.
+
 ## 2026-12-16 09:50 UTC — pilote local (Sonnet) : F136, attributions ni actions ni options (`front#288`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Alternance : ligne front.

@@ -2713,7 +2713,7 @@ def _rows_under_year(grid: list[list[str]]) -> list[list[str]]:
     first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
                   if _amount_cells(row) and any(map(_is_bare_year, row))), None)
     titles = [i for row in grid[:first or 0] for i, c in enumerate(row)
-              if re.search(r"\byear", c, re.I) and len(c) < 40]
+              if re.search(r"(?:\b|fiscal)year", c, re.I) and len(_flat_cell(c)) < 40]
     if not titles:
         return grid
     start, placed = titles[-1], []
@@ -2754,6 +2754,72 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
         for grid in grids if (stacked := _stacked_grid(grid, False)))
 
 
+def _published_amounts(row: list[str]) -> dict[int, str] | None:
+    """Les montants et tirets d'une ligne payée, par case, l'exercice exclu ; ou `None`.
+
+    Une case qui n'est ni un montant, ni un tiret, ni un appel de note (« 1,575.000 »
+    chez NEE, « Fiscal 2022 Equity Grant » chez JEF) rend la ligne illisible.
+    """
+    year = next((i for i, c in enumerate(row) if _is_bare_year(c)), None)
+    if year is None:
+        return None
+    found = {}
+    for i, cell in enumerate(row[year + 1:], year + 1):
+        bare = _CELL_NOTES.sub("", _flat_cell(cell).replace("$", "").strip()).strip()
+        if bare and not re.fullmatch(r"0|\d{1,3}(?:,\d{3})*|[‒-―−-]+", bare):
+            return None
+        if bare:
+            found[i] = bare
+    return found
+
+
+def _omits_paid_row(entries: list, grids: list[list[list[str]]]) -> bool:
+    """D203-4 : le tableau lu, celui qui porte un total servi, a une ligne payée non servie."""
+    totals = {f"{e.total:,}" for e in entries if e.total is not None}
+    for grid in grids:
+        paid = [_amount_cells([_CELL_NOTES.sub("", c) for c in row])
+                for row in grid if any(map(_is_bare_year, row))]
+        served = [bool(cells & totals) for cells in paid if len(cells) > 1]
+        if any(served) and not all(served):
+            return True
+    return False
+
+
+def _read_as_published(entry: Any, tying: list, grids: list[list[list[str]]]) -> bool:
+    """D203-4 : la ligne est servie telle que publiée, bien que l'émetteur l'additionne mal.
+
+    EAF imprime 1 966 150 sous des cases qui font 1 996 150. Les colonnes sont prouvées
+    quand la ligne remplit les mêmes cases qu'une ligne tombant sur son total, et que
+    chacun de ses montants est servi : une colonne non lue (CERT) fait refuser.
+    """
+    totals = {f"{e.total:,}" for e in tying}
+    values = sorted(v for c in _COMPENSATION_COLUMNS if (v := getattr(entry, c)))
+    for grid in grids:
+        rows = [(row, cells) for row in grid if (cells := _published_amounts(row))]
+        proven = {tuple(cells) for _, cells in rows if totals & set(cells.values())}
+        own = [cells for row, cells in rows if f"{entry.total:,}" in cells.values()
+               and any(_is_bare_year(c) and str(entry.year) in c for c in row)]
+        if len(own) == 1 and tuple(own[0]) in proven:
+            published = sorted(int(c.replace(",", "")) for c in own[0].values() if c[0].isdigit())
+            return [v for v in published if v] == values
+    return False
+
+
+def _with_omitted_rows(before: list, after: list, grids: list[list[list[str]]]) -> list | None:
+    """Le tableau déjà servi et les lignes qui lui manquaient, chacune prouvée ; ou `None`."""
+    served = {(e.name, e.year) for e in before}
+    if len({(e.name, e.year) for e in after}) != len(after):
+        return None
+    people = {e.name for e in before}
+    tying = [e for e in after if _on_total(e, _COMPENSATION_COLUMNS)]
+    kept = [e for e in after if (e.name, e.year) in served or (
+        e.name in people or len(e.name.split()) > 1
+        and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name)
+    ) and e.total and (e in tying or _read_as_published(e, tying, grids))]
+    sure = [e for e in kept if (e.name, e.year) in served or e.name in people and e in tying]
+    return kept if _only_gains(before, sure, _COMPENSATION_COLUMNS) else None
+
+
 def read_rows_under_year(extractor: Any) -> None:
     """D203-2 : une ligne glissée de plusieurs cases n'est plus perdue.
 
@@ -2773,6 +2839,7 @@ def read_rows_under_year(extractor: Any) -> None:
         grid = extract_grid(table)
         if getattr(reading, "aligned", False):
             grid = _rows_under_year(grid)
+        if getattr(reading, "grids", None) is not None:
             reading.grids.append(grid)
         return grid
 
@@ -2790,17 +2857,21 @@ def read_rows_under_year(extractor: Any) -> None:
         return column
 
     def extract_summary_compensation(tree: Any) -> Any:
-        entries = extract(tree)
-        if tree is None or entries and all(_on_total(e, _COMPENSATION_COLUMNS) for e in entries):
-            return entries
-        reading.aligned, reading.grids = True, []
+        reading.grids = []
         try:
+            entries = extract(tree)
+            if tree is None or entries and all(
+                    _on_total(e, _COMPENSATION_COLUMNS) for e in entries
+            ) and not _omits_paid_row(entries, reading.grids):
+                return entries
+            reading.aligned, reading.grids = True, []
             found = extract(tree) or []
+            grids = reading.grids
         finally:
-            reading.aligned = False
+            reading.aligned, reading.grids = False, None
         if entries:
-            return found if _only_gains(entries, found, _COMPENSATION_COLUMNS) else entries
-        return found if found and _proven_table(found, reading.grids) else entries
+            return _with_omitted_rows(entries, found, grids) or entries
+        return found if found and _proven_table(found, grids) else entries
 
     extractor._extract_table_grid = extract_table_grid
     extractor._get_dollar_from_row = get_dollar_from_row

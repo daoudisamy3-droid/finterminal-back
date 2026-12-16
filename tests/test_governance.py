@@ -3839,11 +3839,11 @@ def test_near_titles(title, column):
     assert next((c for c, t in governance._NEAR_TITLES if t.match(title)), None) == column
 
 
-def _years_page(*rows):
+def _years_page(*rows, header=("Name", "Years", "Salary ($)", "Bonus ($)", "Total ($)")):
     """Le tableau suit son titre : loin de lui, D188 exige que chaque ligne tombe juste."""
     import lxml.html
 
-    rows = (["Name", "Years", "Salary ($)", "Bonus ($)", "Total ($)"], *rows)
+    rows = (header, *rows)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
     return lxml.html.fromstring(
         f"<html><body><p>Summary Compensation Table</p><table>{body}</table></body></html>")
@@ -3881,6 +3881,66 @@ def test_a_tying_table_is_not_read_again(monkeypatch, untitled_extractor):
                         lambda grid: pytest.fail("relu alors que tout tombe juste"))
     page = _pay_page([_PLAIN], ["Ann Lee", "2026", "100,000", "2,000", "102,000"])
     assert len(untitled_extractor.extract_summary_compensation(page)) == 1
+
+
+def _named(shift, name, *cells):
+    row = _slid(shift, *cells)
+    row[0] = name
+    return row
+
+
+def _omitting(*earlier, header=_WIDE):
+    """EL : la premiere ligne de chacun est a sa place, les exercices anterieurs glissent a gauche."""
+    return _years_page(_named(0, "Ann Lee", "2025", "100,000", "2,000", "102,000"),
+                       _named(0, "Bo Ray", "2025", "90,000", "1,000", "91,000"),
+                       *[_slid(-3, *cells) for cells in earlier], header=header)
+
+
+@pytest.mark.parametrize("title", ["Year", "FiscalYear", "Year" + " \n" * 20 + "(b)"])
+def test_earlier_years_that_slide_are_served(untitled_extractor, title):
+    """D203-4, EL, CAKE, WTFC : seul le dernier exercice sortait, et il tombait juste."""
+    header = [title if c == "Year" else c for c in _WIDE]
+    page = _omitting(("2024", "80,000", "—", "80,000"), ("2023", "70,000", "500", "70,500"), header=header)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == [
+        ("Ann Lee", 2025, 100000, 2000, 102000), ("Bo Ray", 2025, 90000, 1000, 91000),
+        ("Bo Ray", 2024, 80000, None, 80000), ("Bo Ray", 2023, 70000, 500, 70500)]
+
+
+@pytest.mark.parametrize(("bonus", "served"), [
+    ("700", True),  # EAF : l'emetteur additionne mal, les cases sont celles des autres lignes
+    ("", False),  # une case de moins : rien ne prouve les colonnes
+    ("1,575.000", False),  # NEE : montant mal ecrit
+])
+def test_a_row_its_issuer_miscounts_does_not_lose_the_others(untitled_extractor, bonus, served):
+    page = _omitting(("2024", "80,000", "—", "80,000"), ("2023", "70,000", bonus, "99,000"))
+    found = {e.year: (e.salary, e.bonus, e.total)
+             for e in untitled_extractor.extract_summary_compensation(page) if e.name == "Bo Ray"}
+    assert found[2024] == (80000, None, 80000)
+    assert found.get(2023) == ((70000, 700, 99000) if served else None)
+
+
+def test_a_published_amount_left_unread_refuses_the_row():
+    """CERT : les actions ne sont pas lues ; servir la ligne les cacherait."""
+    from types import SimpleNamespace
+
+    def entry(year, **amounts):
+        return SimpleNamespace(year=year, **dict.fromkeys(governance._COMPENSATION_COLUMNS) | amounts)
+
+    grids = [[["Ann Lee", "2025", "100,000", "2,000", "102,000"], ["", "2024", "90,000", "5,000", "99,000"]]]
+    tying = [entry(2025, salary=100000, bonus=2000, total=102000)]
+    assert governance._read_as_published(entry(2024, salary=90000, bonus=5000, total=99000), tying, grids)
+    assert not governance._read_as_published(entry(2024, salary=90000, total=99000), tying, grids)
+
+
+def test_a_note_on_a_served_total_is_not_an_omission():
+    """VIRT, TBN : « 102,000 (3) » est le total servi."""
+    from types import SimpleNamespace
+
+    grids = [[["Ann Lee", "2025", "100,000", "102,000 (3)"], ["", "2024", "90,000", "91,000"]]]
+    both = [SimpleNamespace(total=102000), SimpleNamespace(total=91000)]
+    assert not governance._omits_paid_row(both, grids)
+    assert governance._omits_paid_row(both[:1], grids)
 
 
 def test_a_lone_subtotal_changes_no_header():

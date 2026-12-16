@@ -8,7 +8,7 @@ Format de sortie de `build_enriched_quote` :
      high_52w, low_52w, position_in_52w_pct, high_low_52w_basis,
      high_low_52w_basis_unavailable_reason,
      sparkline_30d, closes_basis, last_row, futures_contract, previous_close,
-     discarded_quote}
+     discarded_quote, filled_session, performance_unavailable_reason}
 """
 
 from __future__ import annotations
@@ -271,6 +271,14 @@ def build_enriched_quote(
     précédente, la ligne sert si le publié la confirme
     (`previous_daily_row`), sinon `null` (`previous_close_contradicted`).
 
+    D209, mesuré du 08 au 16/12 (`docs/phase0/seance-manquante.md`) : à
+    l'ouverture d'une place d'Asie-Pacifique, la ligne de la veille manque
+    pendant des heures, et les performances reculaient d'une séance de trop
+    (^KS11 à -6,11 % sur un mois pour -2,61 %). `quote["sessions"]` (dates de
+    séance de la place) dit laquelle manque ; la veille officielle confirmée
+    y est posée (`filled_session`), sinon les performances sur 5 et 22 séances
+    sortent `null` (`performance_unavailable_reason`).
+
     D133 : `high_52w` / `low_52w` sont les extrêmes des CLÔTURES (cours du
     moment compris), pas ceux de séance que sert `/quote` : 2,97 % d'écart sur
     ^KS11, 11,54 % sur ^VIX (`docs/phase0/base-52-semaines.md`).
@@ -345,6 +353,25 @@ def build_enriched_quote(
                 prev, change_basis = row, "previous_daily_row"
             else:
                 prev, change_basis, reason = None, None, "previous_close_contradicted"
+    filled_session: dict | None = None
+    perf_reason: str | None = None
+    if official.get("sessions") and moment is not None and len(closes) > 1:
+        before, row = closes[-2][0][:10], closes[-2][1]
+        missing = [d for d in official["sessions"] if before < d < price_date]
+        confirmed = bool(
+            change_basis == "previous_close"
+            and published_pct is not None
+            and not math.isclose(last, prev, rel_tol=1e-6)
+            and _same_close(prev, last / (1 + published_pct / 100.0))
+        )
+        # Veille confirmée et égale à la dernière ligne : c'est le calendrier
+        # qui ouvre un jour que la place a fermé (^KS11, 2026-07-17).
+        if missing and not (confirmed and _same_close(prev, row)):
+            if confirmed and len(missing) == 1:
+                filled_session = {"date": missing[0], "value": prev}
+                closes = [*closes[:-1], (missing[0], prev), closes[-1]]
+            else:
+                perf_reason = "previous_session_missing"
     percent_change = (last - prev) / prev * 100.0 if prev else None
     if prev and math.isclose(last, prev, rel_tol=1e-6):
         # Un pourcentage nul est une mesure : 0 reste servi.
@@ -382,8 +409,8 @@ def build_enriched_quote(
         "change_unavailable_reason": reason,
         "change_basis": change_basis,
         "currency": currency,
-        "perf_5d_pct": compute_perf_n_back(values, 5),
-        "perf_1mo_pct": compute_perf_n_back(values, 22),
+        "perf_5d_pct": None if perf_reason else compute_perf_n_back(values, 5),
+        "perf_1mo_pct": None if perf_reason else compute_perf_n_back(values, 22),
         "perf_ytd_pct": compute_perf_ytd(closes),
         "high_52w": high_52w,
         "low_52w": low_52w,
@@ -397,6 +424,8 @@ def build_enriched_quote(
         "futures_contract_refusal": (quote or {}).get("futures_contract_refusal"),
         "previous_close": prev,
         "discarded_quote": discarded,
+        "filled_session": filled_session,
+        "performance_unavailable_reason": perf_reason,
     }
     if closes_basis == CONTRACT_UNAVAILABLE:
         out.update(

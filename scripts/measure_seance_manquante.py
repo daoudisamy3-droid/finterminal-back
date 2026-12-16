@@ -38,6 +38,14 @@ et dernière lecture où la veille manque, par indice et par jour, donc la duré
 vue et les places d'Europe et d'Amérique touchées.
 
 Sortie 3, rien d'écrit, si aucune lecture n'aboutit.
+
+Ajout du 2026-12-16 vers 02:30 UTC, APRÈS lecture : bloc `servis`, le même
+compte sur les treize indices servis, et l'effet sur leurs performances à la
+dernière lecture. P1 échoue sur `^NZ50` seul (non servi), P4 sur `^VIX` (coté
+des jours fériés de New York). La règle codée diffère en un point de la
+candidate : veille confirmée ET égale à la dernière ligne -> rien ne change au
+lieu d'un refus, parce que le calendrier peut ouvrir un jour que la place ferme
+(`^KS11`, 2026-07-17) ou qu'une tempête l'a fermée.
 """
 
 from __future__ import annotations
@@ -125,6 +133,10 @@ def apply_rule(read: dict) -> dict | None:
     return {**out, "row": [missing[0], prev]}
 
 
+def perf(before: list[float], price: float, n: int) -> float:
+    return round((price / before[-n] - 1) * 100, 3)
+
+
 def analyse(reads: list[dict], year: list[dict]) -> dict:
     usable = [r for r in [*reads, *year] if "error" not in r and r["rows"]]
     found = [o for o in map(apply_rule, usable) if o]
@@ -154,7 +166,24 @@ def analyse(reads: list[dict], year: list[dict]) -> dict:
         if extra:
             closed_days[r["symbol"]] = extra
     judged = sorted({o["symbol"] for o in good})
+    servis: dict[str, dict] = {}
+    for verdict, group in (("juste", good), ("fausse", bad), ("sans_reference", no_ref),
+                           ("refusee", refused)):
+        for o in group:
+            if o["symbol"] in SERVIS:
+                count = servis.setdefault(o["symbol"], {})
+                count[verdict] = count.get(verdict, 0) + 1
+    for r in year:
+        o = apply_rule(r) if r["symbol"] in servis and "error" not in r else None
+        if o and "row" in o:
+            before = [c for d, c in r["rows"] if d < o["day"]]
+            price = r["regularMarketPrice"]
+            servis[r["symbol"]]["perf_5_et_22"] = {
+                "servie": [perf(before, price, n) for n in (5, 22)],
+                "completee": [perf([*before, o["row"][1]], price, n) for n in (5, 22)],
+            }
     return {
+        "servis": servis,
         "lectures": len(usable), "seance_manquante": len(found),
         "posees_justes": len(good), "indices": judged,
         "posees_fausses": [[o["symbol"], o["read_at"], o["row"]] for o in bad],

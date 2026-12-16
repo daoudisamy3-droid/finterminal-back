@@ -526,3 +526,24 @@ def test_index_session_start_is_read_from_metadata(monkeypatch):
     out = _run(YFinanceService(cache=FakeCache()).get_yahoo_quote_enriched("^HSI"))
     assert out["percent_change"] == pytest.approx(-1.1718, abs=1e-3)
     assert out["change_basis"] == "previous_daily_row"
+
+
+def test_every_served_index_has_a_calendar():
+    """D209 : un indice sans calendrier garderait ses séances sautées sans le dire."""
+    from datetime import date
+
+    from app.services.exchange_sessions import recent_sessions
+
+    assert set(YFinanceService.INDEX_CALENDARS) == set(YFinanceService.YAHOO_INDICES.values())
+    for mic in set(YFinanceService.INDEX_CALENDARS.values()):
+        found = recent_sessions(mic, date(2026, 12, 15))
+        assert found[0] >= "2026-11-15" and found[-2:] == ["2026-12-15", "2026-12-16"]
+
+
+def test_index_quote_carries_the_sessions_of_its_exchange(monkeypatch):
+    import app.services.yfinance_service as mod
+
+    monkeypatch.setattr(mod.yf, "Ticker", lambda *_a, **_k: _IndexTicker())
+    svc = YFinanceService(cache=FakeCache())
+    assert svc._sync_fetch_market_history("^HSI")["quote"]["sessions"]
+    assert "sessions" not in svc._sync_fetch_market_history("^TWII")["quote"]

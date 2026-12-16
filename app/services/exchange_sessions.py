@@ -39,6 +39,7 @@ ouverte, la minute de clôture est fermée.
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from importlib.metadata import version
 from typing import Any
 
@@ -87,6 +88,17 @@ UNSCHEDULED_CLOSURES = (
     "calendrier publié d'avance : l'état servi est celui du calendrier, pas une "
     "observation de la place."
 )
+
+
+def recent_sessions(mic: str, today: date, days: int = 30) -> list[str]:
+    """Dates de séance de la place autour d'aujourd'hui, de `days` jours avant à demain.
+
+    Demain compris : à Sydney, la séance du lendemain a commencé avant minuit UTC.
+    """
+    found = xcals.get_calendar(mic).sessions_in_range(
+        pd.Timestamp(today - timedelta(days=days)), pd.Timestamp(today + timedelta(days=1))
+    )
+    return [day.date().isoformat() for day in found]
 
 
 def _iso(ts: pd.Timestamp | None, tz: Any) -> dict[str, str] | None:

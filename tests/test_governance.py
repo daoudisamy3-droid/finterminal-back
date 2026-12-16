@@ -1679,6 +1679,7 @@ def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None
         _parse_comp_dollar=None,  # D196
         _classify_dir_comp_column=None,  # D195-1
         _build_column_map=None,  # D198
+        extract_voting_proposals=None,  # D212-2
     )
     monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
     monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
@@ -3246,17 +3247,118 @@ def test_a_sentence_naming_other_proposals_is_not_lent_to_this_one():
     ("FOR ALL in Proposal 1, and FOR Proposals 2, 3, and 4", {1, 2, 3, 4}),
     ("A VOTE FOR PROPOSALS 2 THROUGH 5:", {2, 3, 4, 5}),
     ("vote FOR each nominee", set()),
+    ("vote for proposals 2, 3 and 5 and 1 year on the last one", {2, 3, 5}),
+    ("FOR Proposal Two and Proposal No. 4", {2, 4}),
 ])
 def test_the_proposals_a_sentence_names(sentence, named):
     assert governance._named_proposals(sentence) == named
 
 
-def test_a_sentence_with_two_verdicts_decides_nothing():
+def test_a_sentence_with_two_verdicts_gives_each_number_its_own():
+    """D207 n'en tirait rien ; D212-2 rend à chaque numéro le mot qui le précède."""
     text = (
         "Proposal 1: Election of five directors to serve one year.\n"
+        "Proposal 2: Stockholder proposal on a report on lobbying.\n"
         "The Board recommends that you vote FOR Proposal 1 and AGAINST Proposal 2.\n"
     )
-    assert _board_sentence(text) == {1: None}
+    assert _board_sentence(text) == {1: "FOR", 2: "AGAINST"}
+
+
+def test_the_auditors_of_ko_are_not_lent_the_verdict_on_shareowner_proposals():
+    """D212-2 (`docs/phase0/avis-conseil-numero.md`) : « contre » ses auditeurs."""
+    text = (
+        "Item 1 Elect as Directors the 12 Director nominees named\n"
+        "Item 3 Ratify the appointment of Ernst & Young LLP as Independent Auditors\n"
+        "Item 4 Vote on a shareowner proposal requesting a by-law amendment\n" + "x " * 3000 +
+        "\nITEM 3\n\n\n  Ratification of the Appointment of Ernst & Young LLP\n"
+        "  Our Board recommends a vote FOR this item\n\n"
+        "  Items 4-8\n  Our Board recommends a vote AGAINST each of the shareowner proposals\n\n"
+        + "x " * 3000 +
+        "\nThe Board of Directors recommends a vote FOR all the nominees listed in Proposal 1 "
+        "and FOR Proposals 2 and 3:\n3. Ratify the appointment of Ernst &\nYoung LLP\n"
+        "The Board of Directors recommends a vote AGAINST Proposals 4 through 8:\n"
+    )
+    assert _board_sentence(text) == {1: "FOR", 3: "FOR", 4: "AGAINST"}
+
+
+@pytest.mark.parametrize("sentence", [
+    "The Board recommends a vote AGAINST each of the shareholder proposals.\n",
+    "The Board recommends a vote FOR this item.\nItem 1\n"
+    "The Board recommends a vote AGAINST this item.\n",
+    "x " * 3000 + "\nThe Board recommends a vote FOR each of the nominees.\n",
+    "x " * 200 + "\nItem 1 Ratification\nItem 2 Election of directors\n"
+    "The Board recommends a vote AGAINST the following.\n",
+])
+def test_a_verdict_without_a_sure_number_is_not_served(sentence):
+    """Pluriel sans numéro, avis contraires, autre sujet loin du titre, sommaire."""
+    text = "Item 1: Ratification of the appointment of the auditors.\n" + sentence
+    assert set(_board_sentence(text).values()) == {None}
+
+
+def test_a_number_the_verdict_does_not_aim_at_gets_nothing():
+    """IPOWER : l'ajournement « pour approuver la 1 ». ELUTIA : une fréquence n'est pas un « pour »."""
+    text = (
+        "Proposal 1: Approval of the issuance of common stock.\n" + "x " * 200 +
+        "\nProposal 4: Approval of the adjournment of the meeting.\n"
+        "The Board recommends a vote FOR the adjournment in the event that the number of shares "
+        "present or represented by proxy at the meeting is insufficient to approve Proposal No. 1\n"
+        + "x " * 200 + "\nProposal 5: Frequency of the advisory vote on compensation.\n"
+        "The Board recommends a vote “FOR” Proposal 4 and “ONE YEAR” FOR Proposal 5.\n"
+    )
+    assert _board_sentence(text) == {1: None, 4: "FOR", 5: None}
+
+
+def test_the_card_header_inside_a_sentence_is_not_the_verdict():
+    """WHIRLPOOL : « FOR For Against Abstain proposals 2 and 3 »."""
+    text = (
+        "Proposal 1: Election of five directors to serve one year.\n" + "x " * 200 +
+        "\nProposal 2: Advisory vote on executive compensation.\n"
+        "The Board recommends you vote FOR For Against Abstain proposals 1 and 2.\n"
+    )
+    assert _board_sentence(text) == {1: "FOR", 2: "FOR"}
+
+
+def test_a_summary_without_numbers_is_lent_to_no_title():
+    """PRUDENTIAL : le résumé « FOR … FOR … » contredisait le « contre » de la 4."""
+    text = (
+        "Proposal 1: Shareholder proposal on an independent chair.\n"
+        "The Board recommends a vote AGAINST this proposal.\n"
+        "The Board recommends that you vote “FOR” each nominee, “FOR” the auditor.\n"
+    )
+    assert _board_sentence(text) == {1: "AGAINST"}
+
+
+def test_the_list_of_the_voting_card_is_not_lent_to_the_last_title():
+    """TTAN, détenu : « FOR the following: 1. To elect » allait au vote de fréquence."""
+    text = (
+        "Proposal 3: Advisory vote on the frequency of future votes on directors.\n"
+        + "x " * 200 + "The Board recommends you vote FOR the following:!!!1. To elect directors\n"
+        + "\nProposal 1: Election of three directors.\n"
+    )
+    assert _board_sentence(text) == {1: None, 3: None}
+
+
+def test_a_regulation_item_names_no_proposal_and_a_split_title_is_read():
+    """BSX : « pursuant to Item 402 ». TTAN : « PRO POSAL NO. 2 ». ADBE : « this proposal »."""
+    text = (
+        "Proposal 1: Advisory vote to approve executive compensation.\n" + "x " * 4000 +
+        "\nThe Board recommends a vote FOR this proposal pursuant to Item 402 of Regulation S-K.\n"
+        "Proposal 2: Ratification of the appointment of the auditors.\n" + "x " * 4000 +
+        "\nPRO POSAL NO. 2 — RATIFICATION\nThe Board recommends a vote FOR it.\n"
+    )
+    assert _board_sentence(text) == {1: "FOR", 2: "FOR"}
+
+
+def test_a_verdict_far_below_its_title_is_read_by_its_subject():
+    """ORAMED : 38 000 caractères entre le titre et l'avis ; titres en toutes lettres."""
+    text = (
+        "Proposal 1: Election of five directors to serve one year.\n" + "x " * 4000 +
+        "\nThe Board recommends a vote FOR ALL of the nominees in Proposal No. 1, as listed.\n"
+        "Proposal 2: Approval of the 2026 incentive plan of the Company.\n" + "x " * 200 +
+        "\nPROPOSAL TWO: THE INCENTIVE PLAN\n" + "x " * 4000 +
+        "\nThe Board recommends a vote FOR the adoption of the incentive plan.\n"
+    )
+    assert _board_sentence(text) == {1: "FOR", 2: "FOR"}
 
 
 def test_the_effect_of_an_abstention_and_the_card_header_recommend_nothing():

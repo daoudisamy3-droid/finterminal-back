@@ -1,0 +1,914 @@
+{
+ "count": {
+  "depots": 60,
+  "resolutions": 162,
+  "avant": 72,
+  "apres": 121,
+  "contre_avant": 10,
+  "contre_apres": 9,
+  "gagnees": 58,
+  "perdues": 9,
+  "inversees": 1
+ },
+ "lignes": [
+  {
+   "titre": "COUSINS PROPERTIES INC (25232)",
+   "depot": "0000025232-26-000031",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "ADVISORY APPROVAL OF",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends that you vote “FOR” the approval, on an advisory basis, of executive compensation"
+   ]
+  },
+  {
+   "titre": "COUSINS PROPERTIES INC (25232)",
+   "depot": "0000025232-26-000031",
+   "numero": 3,
+   "type": "equity_plan",
+   "description": "Amended and Restated 2019 Omnibus Incentive Stock",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends that you vote “FOR” the approval of the adoption of the Amended and Restated"
+   ]
+  },
+  {
+   "titre": "COUSINS PROPERTIES INC (25232)",
+   "depot": "0000025232-26-000031",
+   "numero": 4,
+   "type": "company_proposal",
+   "description": "RATIFICATION OF",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends that you vote “FOR” the ratification of the appointment of the independent"
+   ]
+  },
+  {
+   "titre": "PARK NATIONAL CORP /OH/ (805676)",
+   "depot": "0000805676-26-000021",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "Common shares as to which the vote is expressed as a vote “AGAINST” or an “ABSTAIN” vote in voting instruction",
+   "avant": "FOR",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "SYNOPSYS INC (883241)",
+   "depot": "0000883241-26-000007",
+   "numero": 1,
+   "type": "director_election",
+   "description": "Election of Directors",
+   "avant": "AGAINST",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "SYNOPSYS INC (883241)",
+   "depot": "0000883241-26-000007",
+   "numero": 2,
+   "type": "equity_plan",
+   "description": "Approval of Our Amended and Restated Equity Incentive Plan",
+   "avant": "AGAINST",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "SYNOPSYS INC (883241)",
+   "depot": "0000883241-26-000007",
+   "numero": 3,
+   "type": "say_on_pay",
+   "description": "Advisory Vote to Approve Executive Compensation",
+   "avant": "AGAINST",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "SYNOPSYS INC (883241)",
+   "depot": "0000883241-26-000007",
+   "numero": 4,
+   "type": "auditor_ratification",
+   "description": "Ratification of Selection of Independent Registered Public Accounting Firm",
+   "avant": "AGAINST",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "SYNOPSYS INC (883241)",
+   "depot": "0000883241-26-000007",
+   "numero": 5,
+   "type": "company_proposal",
+   "description": "Shareholder Right to Act by Written Consent",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board recommends that stockholders vote AGAINST this proposal because the Board believes it is not in the best interests of Synopsys and our stockholders",
+    "Board unanimously recommends that you vote AGAINST Proposal 5 because it is not in the best interests of Synopsys’ stockholders and is unnecessary given Synopsys’ existing special meeting right and strong corporate governance practices, the lack of safeguards "
+   ]
+  },
+  {
+   "titre": "ALBEMARLE CORP (915913)",
+   "depot": "0000915913-26-000050",
+   "numero": 6,
+   "type": "shareholder_proposal",
+   "description": "SHAREHOLDER PROPOSAL",
+   "avant": "FOR",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board recommends a vote AGAINST this shareholder proposal",
+    "BOARD OF DIRECTORS RECOMMENDS THAT SHAREHOLDERS VOTE “AGAINST” THE SHAREHOLDER PROPOSAL REGARDING SHAREHOLDERS' ABILITY TO CALL FOR A SPECIAL SHAREHOLDER MEETING"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE “FOR” THE ELECTION OF EACH OF THE ABOVE DIRECTOR NOMINEES"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF SELECTION OF INDEPENDENT PUBLIC ACCOUNTANTS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE “FOR” THE SELECTION OF PRICEWATERHOUSECOOPERS LLP AS OUR INDEPENDENT PUBLIC ACCOUNTANTS FOR OUR FISCAL YEAR ENDING SEPTEMBER 27, 2026",
+    "Board of Directors recommends you vote FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 3,
+   "type": "company_proposal",
+   "description": "APPROVAL, ON AN ADVISORY BASIS,",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the following resolution",
+    "BOARD RECOMMENDS A VOTE “FOR” THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS FOR FISCAL 2025",
+    "Board of Directors recommends you vote FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 5,
+   "type": "company_proposal",
+   "description": "APPROVAL OF THE AMENDED AND RESTATED QUALCOMM INCORPORATED 2023 LONG-TERM INCENTIVE PLAN, INCLUDING AN INCREAS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE “FOR” APPROVAL OF THE AMENDED AND RESTATED QUALCOMM INCORPORATED 2023 LONG-TERM INCENTIVE PLAN, INCLUDING AN INCREASE IN THE SHARE RESERVE BY 24,000,000 SHARES",
+    "Board of Directors recommends you vote FOR Proposal 5"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 6,
+   "type": "shareholder_proposal",
+   "description": "STOCKHOLDER PROPOSAL — SHAREHOLDER ABILITY TO CALL FOR A SPECIAL SHAREHOLDER MEETING",
+   "avant": null,
+   "apres": "AGAINST",
+   "phrases": [
+    "Board recommends a vote “AGAINST” this proposal",
+    "Board recommends a vote “AGAINST” this proposal",
+    "BOARD RECOMMENDS A VOTE “AGAINST” THIS PROPOSAL"
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "numero": 7,
+   "type": "shareholder_proposal",
+   "description": "STOCKHOLDER PROPOSAL — REPORT ON RISK OF CHINA EXPOSURE",
+   "avant": null,
+   "apres": "AGAINST",
+   "phrases": [
+    "Board recommends a vote “AGAINST” this proposal",
+    "Board recommends a vote “AGAINST” this proposal",
+    "BOARD RECOMMENDS A VOTE “AGAINST” THIS PROPOSAL"
+   ]
+  },
+  {
+   "titre": "CENTERPOINT ENERGY INC (1130310)",
+   "depot": "0001104659-26-023457",
+   "numero": 1,
+   "type": "director_election",
+   "description": "Election of Directors in the Proxy Statement.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends a vote FOR the election of each of the nominees as directors"
+   ]
+  },
+  {
+   "titre": "CENTERPOINT ENERGY INC (1130310)",
+   "depot": "0001104659-26-023457",
+   "numero": 3,
+   "type": "say_on_pay",
+   "description": "Advisory Vote on Executive Compensation",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends a vote FOR the approval, on an advisory basis, of the compensation paid to our named executive officers as disclosed in this Proxy Statement"
+   ]
+  },
+  {
+   "titre": "CF Industries Holdings, Inc. (1324404)",
+   "depot": "0001104659-26-029482",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board unanimously recommends that you vote FOR the election of the nominees presented in Proposal 1"
+   ]
+  },
+  {
+   "titre": "CF Industries Holdings, Inc. (1324404)",
+   "depot": "0001104659-26-029482",
+   "numero": 2,
+   "type": "say_on_pay",
+   "description": "ADVISORY VOTE TO APPROVE COMPENSATION OF NAMED EXECUTIVE OFFICERS (“SAY ON PAY”)",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends you vote FOR proposal 2:2"
+   ]
+  },
+  {
+   "titre": "CF Industries Holdings, Inc. (1324404)",
+   "depot": "0001104659-26-029482",
+   "numero": 4,
+   "type": "shareholder_proposal",
+   "description": "SHAREHOLDER PROPOSAL REGARDING SHAREHOLDER APPROVAL REQUIREMENT FOR EXCESSIVE GOLDEN PARACHUTES",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board unanimously recommends a vote AGAINST this proposal",
+    "Board of Directors recommends you vote AGAINST proposal 4:4"
+   ]
+  },
+  {
+   "titre": "DIVERSIFIED HEALTHCARE TRUST (1075415)",
+   "depot": "0001104659-26-032082",
+   "numero": 2,
+   "type": "say_on_pay",
+   "description": "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that shareholders vote “FOR” the following resolution"
+   ]
+  },
+  {
+   "titre": "Clearway Energy, Inc. (1567683)",
+   "depot": "0001104659-26-033918",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the election to the Board of each of the foregoing nominees"
+   ]
+  },
+  {
+   "titre": "Clearway Energy, Inc. (1567683)",
+   "depot": "0001104659-26-033918",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s lead independent registered public accounting firm for the 2026 fiscal year",
+    "Board of Directors recommends you vote FOR proposals 2, 3 and 4: 01) Nathaniel Anschuetz 02) Jonathan Bram 03) Craig Cornelius 04) Brian R"
+   ]
+  },
+  {
+   "titre": "Clearway Energy, Inc. (1567683)",
+   "depot": "0001104659-26-033918",
+   "numero": 4,
+   "type": "company_proposal",
+   "description": "APPROVAL OF THE SECOND AMENDED AND RESTATED",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the approval of the Amended Charter as disclosed in this Proxy Statement",
+    "Board of Directors recommends you vote FOR proposals 2, 3 and 4: 01) Nathaniel Anschuetz 02) Jonathan Bram 03) Craig Cornelius 04) Brian R"
+   ]
+  },
+  {
+   "titre": "ARROW ELECTRONICS, INC. (7536)",
+   "depot": "0001104659-26-036516",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "Ratification of Appointment of independent Registered Public Accounting Firm",
+   "avant": "FOR",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "ARROW ELECTRONICS, INC. (7536)",
+   "depot": "0001104659-26-036516",
+   "numero": 6,
+   "type": "shareholder_proposal",
+   "description": "Shareholder Proposal to Provide Shareholders with the Ability to Call a Special Shareholder Meeting at a 10% O",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE “AGAINST” PROPOSAL 6"
+   ]
+  },
+  {
+   "titre": "Eaton Vance California Municipal Income Trust (1074692)",
+   "depot": "0001133228-26-000661",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "ELECTION OF TRUSTEES",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that shareholders vote FOR the election of the Trustee nominees of each Fund"
+   ]
+  },
+  {
+   "titre": "PBF Energy Inc. (1534504)",
+   "depot": "0001140361-26-009843",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF APPOINTMENT OF INDEPENDENT AUDITOR",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the proposal to ratify the appointment of KPMG as PBF’s independent registered public accounting firm for 2026"
+   ]
+  },
+  {
+   "titre": "PBF Energy Inc. (1534504)",
+   "depot": "0001140361-26-009843",
+   "numero": 4,
+   "type": "equity_plan",
+   "description": "AMENDMENT OF THE 2025 EQUITY INCENTIVE PLAN",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote “FOR” the approval of this proposal to adopt the Amendment to the 2025 Equity Incentive Plan"
+   ]
+  },
+  {
+   "titre": "PBF Energy Inc. (1534504)",
+   "depot": "0001140361-26-009843",
+   "numero": 7,
+   "type": "company_proposal",
+   "description": "Management’s Discussion and Analysis of Financial...",
+   "avant": "FOR",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "NISOURCE INC. (1111711)",
+   "depot": "0001140361-26-011851",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "avant": "FOR",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "Karyopharm Therapeutics Inc. (1503802)",
+   "depot": "0001193125-26-008939",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "AUTHORIZED SHARES PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” THE PROPOSAL TO AMEND OUR RESTATED CERTIFICATE OF INCORPORATION TO INCREASE THE NUMBER OF AUTHORIZED SHARES OF OUR CAPITAL STOCK AND COMMON STOCK"
+   ]
+  },
+  {
+   "titre": "Karyopharm Therapeutics Inc. (1503802)",
+   "depot": "0001193125-26-008939",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "ADJOURNMENT PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” THE ADJOURNMENT PROPOSAL"
+   ]
+  },
+  {
+   "titre": "FAIR ISAAC CORP (814547)",
+   "depot": "0001193125-26-024403",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "Ratification of Independent Registered Public Accounting Firm 85 FOR",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends you vote FOR proposals 2, 3, 4 and 5"
+   ]
+  },
+  {
+   "titre": "FAIR ISAAC CORP (814547)",
+   "depot": "0001193125-26-024403",
+   "numero": 4,
+   "type": "company_proposal",
+   "description": "What is the voting requirement to approve the amendment to the Company’s Restated Certificate of Incorporation",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote FOR this proposal",
+    "Board of Directors recommends you vote FOR proposals 2, 3, 4 and 5"
+   ]
+  },
+  {
+   "titre": "HCA Healthcare, Inc. (860730)",
+   "depot": "0001193125-26-106142",
+   "numero": 1,
+   "type": "director_election",
+   "description": "Election of Directors",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT YOU VOTE “FOR” EACH OF THE DIRECTOR NOMINEES"
+   ]
+  },
+  {
+   "titre": "HCA Healthcare, Inc. (860730)",
+   "depot": "0001193125-26-106142",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends you vote FOR proposals 2 and 3.2"
+   ]
+  },
+  {
+   "titre": "HCA Healthcare, Inc. (860730)",
+   "depot": "0001193125-26-106142",
+   "numero": 4,
+   "type": "shareholder_proposal",
+   "description": "Stockholder Proposal: Report on Healthcare Consequences",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board of Directors recommends you vote AGAINST proposals 4 and 5"
+   ]
+  },
+  {
+   "titre": "HCA Healthcare, Inc. (860730)",
+   "depot": "0001193125-26-106142",
+   "numero": 5,
+   "type": "shareholder_proposal",
+   "description": "Stockholder Proposal: Shareholders’ Right to Act by Written Consent",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board unanimously recommends a vote “Against” the proposal",
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT STOCKHOLDERS VOTE “AGAINST” THIS PROPOSAL",
+    "Board of Directors recommends you vote AGAINST proposals 4 and 5"
+   ]
+  },
+  {
+   "titre": "FIRST US BANCSHARES, INC. (717806)",
+   "depot": "0001193125-26-112728",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS THAT YOU VOTE FOR THE ELECTION OF THE 12 NOMINEES",
+    "Board of Directors recommends a vote FOR all of the nominees listed in Proposal 1 and FOR Proposals 2 and 3",
+    "Board of Directors recommends a vote FOR all of the nominees listed in Proposal 1 and FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "Terreno Realty Corp (1476150)",
+   "depot": "0001193125-26-116759",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "board of directors unanimously recommends a vote “FOR” each named nominee",
+    "Board of Directors unanimously recommends a vote FOR all of the nominees listed in Proposal 1 and FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "Terreno Realty Corp (1476150)",
+   "depot": "0001193125-26-116759",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "NON-BINDING, ADVISORY APPROVAL OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "board of directors unanimously recommends a vote FOR adoption of this resolution",
+    "Board of Directors unanimously recommends a vote FOR all of the nominees listed in Proposal 1 and FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "Terreno Realty Corp (1476150)",
+   "depot": "0001193125-26-116759",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED CERTIFIED PUBLIC ACCOUNTING FIRM",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors unanimously recommends a vote FOR all of the nominees listed in Proposal 1 and FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "Graham Holdings Co (104889)",
+   "depot": "0001193125-26-120813",
+   "numero": 1,
+   "type": "director_election",
+   "description": "Election of Directors.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE “FOR” THE ELECTION OF EACH OF THE NOMINATED DIRECTORS"
+   ]
+  },
+  {
+   "titre": "Morningstar, Inc. (1289419)",
+   "depot": "0001193125-26-129081",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "Proposal 2: Advisory Vote to Approve",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends a vote for the approval of the resolution relating to the executive compensation of our named executive officers as disclosed in this proxy statement"
+   ]
+  },
+  {
+   "titre": "SITE Centers Corp. (894315)",
+   "depot": "0001193125-26-134508",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "Approval of an amendment to the Company’s Amended and Restated Code of Regulations to increase Director terms ",
+   "avant": "FOR",
+   "apres": null,
+   "phrases": []
+  },
+  {
+   "titre": "ACTELIS NETWORKS INC (1141284)",
+   "depot": "0001213900-26-001967",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "ELOC ISSUANCE PROPOSAL.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends a vote “FOR” Proposal Nos. 1 and 2",
+    "BOARD OF DIRECTORS RECOMMENDS A VOTE FOR THE ELOC ISSUANCE PROPOSAL"
+   ]
+  },
+  {
+   "titre": "ACTELIS NETWORKS INC (1141284)",
+   "depot": "0001213900-26-001967",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "APPROVAL OF THE ADJOURNMENT",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends a vote “FOR” Proposal Nos. 1 and 2",
+    "BOARD OF DIRECTORS RECOMMENDS A VOTE FOR the ADJOURNMENT PROPOSAL"
+   ]
+  },
+  {
+   "titre": "SunPower Inc. (1838987)",
+   "depot": "0001213900-26-018830",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "If Proposal No. 1 is approved, we may issue an additional 6,666,666 shares of Common Stock pursuant the Sunder",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR”"
+   ]
+  },
+  {
+   "titre": "SunPower Inc. (1838987)",
+   "depot": "0001213900-26-018830",
+   "numero": 3,
+   "type": "company_proposal",
+   "description": "If Proposal No. 3 is approved, we may issue an additional 11,700,000(2) shares of Common Stock pursuant to the",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR”"
+   ]
+  },
+  {
+   "titre": "SunPower Inc. (1838987)",
+   "depot": "0001213900-26-018830",
+   "numero": 4,
+   "type": "company_proposal",
+   "description": "If Proposal No. 4 is approved, we may sell and issue an additional $25.0 million shares of Common Stock pursua",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” PROPOSAL NO. 4"
+   ]
+  },
+  {
+   "titre": "SunPower Inc. (1838987)",
+   "depot": "0001213900-26-018830",
+   "numero": 5,
+   "type": "company_proposal",
+   "description": "If Proposal No. 5 is approved, we may sell and issue shares of Common Stock and additional Promissory Notes to",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” PROPOSAL NO. 5"
+   ]
+  },
+  {
+   "titre": "SunPower Inc. (1838987)",
+   "depot": "0001213900-26-018830",
+   "numero": 6,
+   "type": "equity_plan",
+   "description": "If Proposal No. 6 is approved, we may issue additional equity awards pursuant to our 2023 Equity Incentive Pla",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” PROPOSAL NO. 6"
+   ]
+  },
+  {
+   "titre": "INSTEEL INDUSTRIES INC (764401)",
+   "depot": "0001308179-26-000001",
+   "numero": 2,
+   "type": "say_on_pay",
+   "description": "Advisory Vote on the compensation of our named executive officers Majority of the Votes Cast FOR",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends that you vote FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "INSTEEL INDUSTRIES INC (764401)",
+   "depot": "0001308179-26-000001",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "Ratification of the appointment of Grant Thornton LLP as our independent registered public accounting firm for",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE FOR RATIFICATION OF THE APPOINTMENT OF GRANT THORNTON LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR FISCAL YEAR 2026",
+    "Board of Directors recommends that you vote FOR Proposals 2 and 3"
+   ]
+  },
+  {
+   "titre": "CNX Resources Corp (1070412)",
+   "depot": "0001308179-26-000153",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "Election of Eight Director Nominees",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors Unanimously Recommends that You Vote “FOR” the Election of Each of the Eight Director Nominees"
+   ]
+  },
+  {
+   "titre": "DIAMOND HILL FUNDS (1032423)",
+   "depot": "0001398344-26-002249",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "The Company Act defines “majority of the outstanding voting share” to mean the vote: (i) of 67% or more of the",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote FOR Proposal 1 to approve the New Management Agreement and FOR Proposal 2 to elect the nine nominees to serve on the New Board"
+   ]
+  },
+  {
+   "titre": "DIAMOND HILL FUNDS (1032423)",
+   "depot": "0001398344-26-002249",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "With respect to Proposal 1, for each Fund, a quorum for the Meeting will exist if shareholders",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote FOR Proposal 1 to approve the New Management Agreement and FOR Proposal 2 to elect the nine nominees to serve on the New Board"
+   ]
+  },
+  {
+   "titre": "HUNTINGTON INGALLS INDUSTRIES, INC. (1501585)",
+   "depot": "0001501585-26-000014",
+   "numero": 4,
+   "type": "shareholder_proposal",
+   "description": "Proposal 4—Stockholder Proposal",
+   "avant": "AGAINST",
+   "apres": "AGAINST",
+   "phrases": [
+    "Board recommends a vote AGAINST this proposal"
+   ]
+  },
+  {
+   "titre": "First Internet Bancorp (1562463)",
+   "depot": "0001562463-26-000031",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends a vote “FOR” each of the nominees for director"
+   ]
+  },
+  {
+   "titre": "Cerence Inc. (1768267)",
+   "depot": "0001628280-26-000012",
+   "numero": 1,
+   "type": "director_election",
+   "description": "(Election of Directors), each nominee receiving a majority of the votes cast will be elected.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD UNANIMOUSLY RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” THE ELECTION OF THE SIX NOMINEES LISTED ABOVE TO SERVE AS DIRECTORS"
+   ]
+  },
+  {
+   "titre": "Cerence Inc. (1768267)",
+   "depot": "0001628280-26-000012",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "(Approval, on a non-binding, advisory basis, of the compensation of our named executive officers), an affirmat",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS THAT YOU VOTE “FOR” THE APPROVAL, ON A NON-BINDING, ADVISORY BASIS, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS, AS DISCLOSED IN THIS PROXY STATEMENT"
+   ]
+  },
+  {
+   "titre": "Cerence Inc. (1768267)",
+   "depot": "0001628280-26-000012",
+   "numero": 3,
+   "type": "auditor_ratification",
+   "description": "(Ratification of the appointment of BDO USA PC as the Company’s independent registered public accounting firm ",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD UNANIMOUSLY RECOMMENDS THAT STOCKHOLDERS VOTE “FOR”"
+   ]
+  },
+  {
+   "titre": "AUTONATION, INC. (350698)",
+   "depot": "0001628280-26-018696",
+   "numero": 1,
+   "type": "director_election",
+   "description": "Election of Directors",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote “FOR” the election of each of the persons nominated by the Board"
+   ]
+  },
+  {
+   "titre": "AUTONATION, INC. (350698)",
+   "depot": "0001628280-26-018696",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "Ratification of the Selection of Our Independent Registered Public Accounting Firm",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote “FOR” the ratification of the selection of KPMG as our independent registered public accounting firm for us and our subsidiaries for 2026"
+   ]
+  },
+  {
+   "titre": "AUTONATION, INC. (350698)",
+   "depot": "0001628280-26-018696",
+   "numero": 3,
+   "type": "say_on_pay",
+   "description": "Advisory Vote to Approve Named Executive Officer Compensation",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote “FOR” approval of the advisory resolution on named executive officer compensation set forth above"
+   ]
+  },
+  {
+   "titre": "JELD-WEN Holding, Inc. (1674335)",
+   "depot": "0001674335-26-000050",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "Election of Ten Directors",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board unanimously recommends that you vote “FOR” the election of all ten director"
+   ]
+  },
+  {
+   "titre": "JELD-WEN Holding, Inc. (1674335)",
+   "depot": "0001674335-26-000050",
+   "numero": 2,
+   "type": "company_proposal",
+   "description": "Advisory Vote to Approve",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote FOR our “say-on-pay” proposal",
+    "Board unanimously recommends that you vote “FOR” proposal 2 to approve, on an",
+    "Board unanimously recommends that you vote “FOR” proposal 2 to approve, on an"
+   ]
+  },
+  {
+   "titre": "JELD-WEN Holding, Inc. (1674335)",
+   "depot": "0001674335-26-000050",
+   "numero": 3,
+   "type": "company_proposal",
+   "description": "Ratification of Selection of",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote FOR the ratification of PwC as our independent auditor for 2026",
+    "Board of Directors recommends you vote FOR proposal 3",
+    "Board of Directors recommends you vote FOR proposal 3"
+   ]
+  },
+  {
+   "titre": "JELD-WEN Holding, Inc. (1674335)",
+   "depot": "0001674335-26-000050",
+   "numero": 4,
+   "type": "company_proposal",
+   "description": "Approve the 2026",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote FOR the 2026 Plan",
+    "Board of Directors recommends you vote FOR proposal 4",
+    "Board of Directors recommends you vote FOR proposal 4"
+   ]
+  },
+  {
+   "titre": "i3 Verticals, Inc. (1728688)",
+   "depot": "0001728688-26-000009",
+   "numero": 1,
+   "type": "director_election",
+   "description": "ELECTION OF DIRECTORS",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT YOU VOTE “FOR” EACH OF THE NOMINEES FOR ELECTION AS A DIRECTOR"
+   ]
+  },
+  {
+   "titre": "i3 Verticals, Inc. (1728688)",
+   "depot": "0001728688-26-000009",
+   "numero": 2,
+   "type": "auditor_ratification",
+   "description": "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT YOU VOTE “FOR” THE RATIFICATION OF THE APPOINTMENT OF DELOITTE & TOUCHE LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR THE FISCAL YEAR ENDING SEPTEMBER 30, 2026"
+   ]
+  },
+  {
+   "titre": "Barings Capital Investment Corp (1811972)",
+   "depot": "0001811972-26-000006",
+   "numero": 1,
+   "type": "company_proposal",
+   "description": "If you have additional questions and you are a Barings Capital Investment Corporation stockholder you may cont",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board of Directors recommends that you vote “FOR” the election of the nominee named in this proxy statement"
+   ]
+  }
+ ]
+}

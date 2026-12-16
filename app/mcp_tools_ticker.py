@@ -1446,6 +1446,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         true` (dirigeants, administrateurs) : l'émetteur publie ce tableau en
         milliers, les montants ont été multipliés par mille (ENTX, EPRT).
 
+        `equity_awards` (dirigeants, administrateurs) : une attribution dont
+        l'émetteur ne dit pas si ce sont des actions ou des options (« Equity
+        Awards » chez ORI, BRKR). `equity_awards_titles` porte l'intitulé
+        publié. Ne pas la compter comme des actions ; elle n'est servie que
+        si la ligne tombe alors sur son total, `null` sinon.
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

@@ -1,0 +1,443 @@
+{
+ "vu": {
+  "tables": 5154,
+  "rows": 41319,
+  "tying_before": 39558,
+  "tying_after": 39701,
+  "C0_control": {
+   "ORI directors": [
+    13,
+    13
+   ],
+   "ORI executives": [
+    0,
+    13
+   ],
+   "BRKR directors": [
+    9,
+    9
+   ],
+   "BRKR executives": [
+    0,
+    15
+   ],
+   "EPD executives": [
+    0,
+    14
+   ]
+  },
+  "C1_value_changed": [],
+  "C2_unpublished": [],
+  "C3_gained": [
+   [
+    "RCMT",
+    "directors",
+    3,
+    3,
+    [
+     "Equity Awards"
+    ],
+    "Chigozie O. Amadi",
+    45000,
+    100000.0
+   ],
+   [
+    "MRBK",
+    "executives",
+    8,
+    8,
+    [
+     "Equity-Based Awards"
+    ],
+    "Christopher J. Annas",
+    264000,
+    1677997.0
+   ],
+   [
+    "AHRT",
+    "executives",
+    3,
+    3,
+    [
+     "Equity Awards"
+    ],
+    "Shawn J. Tibbetts",
+    4411428,
+    6091906.0
+   ],
+   [
+    "AURX",
+    "executives",
+    2,
+    6,
+    [
+     "Option and Equity Awards"
+    ],
+    "David E. Jorden",
+    1786,
+    170536.0
+   ],
+   [
+    "ANNA",
+    "directors",
+    3,
+    3,
+    [
+     "Equity Awards"
+    ],
+    "Graham van't Hoff",
+    324407,
+    404407.0
+   ],
+   [
+    "DNUT",
+    "directors",
+    8,
+    14,
+    [
+     "Equity Grant"
+    ],
+    "Marissa Andrada",
+    130002,
+    208079.0
+   ],
+   [
+    "NMRK",
+    "executives",
+    2,
+    13,
+    [
+     "Equity Awards"
+    ],
+    "Barry M. Gosin",
+    20000000,
+    27659664.0
+   ],
+   [
+    "ORI",
+    "directors",
+    13,
+    13,
+    [
+     "Equity Awards"
+    ],
+    "Barbara A. Adachi",
+    75000,
+    270000.0
+   ],
+   [
+    "BRKR",
+    "directors",
+    9,
+    9,
+    [
+     "Equity Awards"
+    ],
+    "Bonnie H. Anderson",
+    165032,
+    258449.0
+   ],
+   [
+    "GLPI",
+    "executives",
+    10,
+    10,
+    [
+     "Service-Based Awards",
+     "Performance-BasedAwards"
+    ],
+    "Peter M. Carlino",
+    9034850,
+    14853214.0
+   ],
+   [
+    "EFC",
+    "directors",
+    4,
+    4,
+    [
+     "Equity Compensation Awards"
+    ],
+    "Ronald I. Simon, Ph.D.",
+    125001,
+    311658.0
+   ],
+   [
+    "CDP",
+    "executives",
+    9,
+    9,
+    [
+     "Equity-Based Compensation Awards"
+    ],
+    "Stephen E. Budorick",
+    5085417,
+    7582340.0
+   ],
+   [
+    "USNA",
+    "executives",
+    9,
+    10,
+    [
+     "Equity awards"
+    ],
+    "Jim H. Brown",
+    3147020,
+    4339625.0
+   ],
+   [
+    "AATC",
+    "executives",
+    4,
+    5,
+    [
+     "Stock- Based Compensation"
+    ],
+    "Chad A. Stelzig",
+    18174,
+    305148.0
+   ],
+   [
+    "AVX",
+    "directors",
+    8,
+    8,
+    [
+     "All Share-based compensation"
+    ],
+    "Xiao-Xiao Jichua Zhu",
+    75000,
+    75000.0
+   ],
+   [
+    "MDRR",
+    "executives",
+    3,
+    4,
+    [
+     "Equity Awards"
+    ],
+    "Francis P. Kavanaugh",
+    199060,
+    274060.0
+   ],
+   [
+    "SNFI",
+    "executives",
+    1,
+    6,
+    [
+     "Equity Compensation"
+    ],
+    "Alexander Matina",
+    84055,
+    311236.0
+   ],
+   [
+    "HPK",
+    "executives",
+    2,
+    12,
+    [
+     "Equity Awards"
+    ],
+    "Michael L. Hollis",
+    2100000,
+    4131987.0
+   ],
+   [
+    "REPX",
+    "executives",
+    11,
+    11,
+    [
+     "Time-Based Equity Awards",
+     "Performance-Based Equity Awards"
+    ],
+    "Bobby D. Riley",
+    3914725,
+    5782259.0
+   ],
+   [
+    "ORN",
+    "directors",
+    7,
+    7,
+    [
+     "Stock Compensation"
+    ],
+    "Thomas N. Amonett",
+    100000,
+    194409.0
+   ],
+   [
+    "GALT",
+    "executives",
+    3,
+    3,
+    [
+     "Stock Compensation Awards"
+    ],
+    "Joel Lewis",
+    182763,
+    1174782.0
+   ],
+   [
+    "REI",
+    "executives",
+    6,
+    6,
+    [
+     "EQUITY AWARDS"
+    ],
+    "Paul D. McKinney",
+    1473306,
+    2884957.0
+   ],
+   [
+    "NIQ",
+    "executives",
+    5,
+    9,
+    [
+     "EquityAwards"
+    ],
+    "James Peck",
+    4168954,
+    7277656.0
+   ],
+   [
+    "CACC",
+    "directors",
+    4,
+    4,
+    [
+     "Equity Awards"
+    ],
+    "Glenda J. Flanagan",
+    199691,
+    299691.0
+   ],
+   [
+    "BGC",
+    "executives",
+    6,
+    18,
+    [
+     "Equity Awards (Related to Prior Periods)"
+    ],
+    "John J. Abularrage",
+    1416057,
+    11066057.0
+   ]
+  ],
+  "C4_partial": [
+   [
+    "NMRK",
+    "executives",
+    [
+     [
+      "Luis A. Alvarado",
+      2024,
+      null
+     ]
+    ]
+   ],
+   [
+    "USNA",
+    "executives",
+    [
+     [
+      "G. Douglas Hekking",
+      2025,
+      1698709.0
+     ]
+    ]
+   ],
+   [
+    "AATC",
+    "executives",
+    [
+     [
+      "Andrew T. Berger",
+      2021,
+      null
+     ]
+    ]
+   ],
+   [
+    "SNFI",
+    "executives",
+    [
+     [
+      "Edward Hightower",
+      2025,
+      null
+     ]
+    ]
+   ],
+   [
+    "HPK",
+    "executives",
+    [
+     [
+      "Jack Hightower",
+      2023,
+      8972950.0
+     ]
+    ]
+   ],
+   [
+    "BGC",
+    "executives",
+    [
+     [
+      "John J. Abularrage",
+      2024,
+      null
+     ],
+     [
+      "John J. Abularrage",
+      2023,
+      null
+     ],
+     [
+      "JP Aubin",
+      2024,
+      null
+     ],
+     [
+      "JP Aubin",
+      2023,
+      null
+     ]
+    ]
+   ]
+  ]
+ },
+ "neuf": {
+  "tables": 156,
+  "rows": 724,
+  "tying_before": 618,
+  "tying_after": 622,
+  "C0_control": {},
+  "C1_value_changed": [],
+  "C2_unpublished": [],
+  "C3_gained": [
+   [
+    "NIXX",
+    "directors",
+    4,
+    4,
+    [
+     "Equity Awards"
+    ],
+    "Lillian Mbeki",
+    608000,
+    638000.0
+   ]
+  ],
+  "C4_partial": []
+ }
+}

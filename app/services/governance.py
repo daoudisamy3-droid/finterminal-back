@@ -2436,6 +2436,108 @@ def read_stock_titles(extractor: Any) -> None:
     extractor._reads_stock_titles = True
 
 
+# D208-2 : l'intitulé ENTIER qui ne dit pas si ce sont des actions ou des options.
+# « Awards » seul n'y est pas : souvent la moitié d'un intitulé coupé (SHO, NVTS).
+_UNSETTLED_TITLE = re.compile(
+    r"(?:"
+    r"(?:(?:performance|service|time)[\s-]*based\s*)?equity[\s-]*(?:based\s*)?(?:compensation\s*)?(?:awards?|grants?)"
+    r"|equity[\s-]*(?:based\s*)?compensation"
+    r"|(?:performance|service|time)[\s-]*based\s*awards?"
+    r"|(?:all\s*)?(?:stock|share)[\s-]*(?:based\s*)?compensation(?:\s*awards?)?"
+    r"|options?\s*and\s*equity\s*awards?"
+    r")(?:\s*\(related to prior periods\))?",
+    re.I,
+)
+
+
+def _with_unsettled_titles(
+    grid: list[list[str]], classify: Any, parse: Any
+) -> tuple[list[list[str]], list[str]] | None:
+    """La grille où la colonne d'actions n'est QUE celle qui ne tranche pas, et ses intitulés."""
+    head = next((i for i, row in enumerate(grid[:4])
+                 if sum(w in " ".join(row).lower() for w in _SCT_KEYWORDS) >= 2), None)
+    if head is None:
+        return None
+    headers = grid[head]
+    # NMRK et BGC écrivent la lettre du règlement devant : « (e)Equity Awards ».
+    bare = {i: re.sub(r"^\(\w\)\s*", "", _TITLE_NOTES.sub("", _flat_cell(c))).strip()
+            for i, c in enumerate(headers)}
+    columns = [i for i, title in bare.items() if _UNSETTLED_TITLE.fullmatch(title)]
+    if not columns:
+        return None
+    titled, *rows = _merged_awards(headers, grid[head + 1:], columns, None, parse)
+    titled = ["" if i != columns[0] and classify(c) == "stock_awards" else c
+              for i, c in enumerate(titled)]
+    return [*grid[:head], titled, *rows], list(dict.fromkeys(bare[i] for i in columns))
+
+
+def read_unsettled_awards(extractor: Any) -> None:
+    """D208-2 : pose `_unsettled_awards`, qui relit un tableau pour ses « Equity Awards ».
+
+    Une lecture À CÔTÉ : edgartools n'a pas de champ pour cette colonne, et l'écrire
+    dans `stock_awards` trancherait à la place de l'émetteur. Les montants déjà servis
+    n'en dépendent pas (`docs/phase0/attributions-non-precisees.md`). Posé en DERNIER.
+    """
+    if getattr(extractor, "_reads_unsettled_awards", False):
+        return
+    split_header = extractor._split_header_data
+    reading = threading.local()
+
+    def split_header_data(grid: list[list[str]], *args: Any, **kwargs: Any) -> Any:
+        mode = getattr(reading, "mode", None)
+        if mode is not None:
+            directors, titles = mode
+            classify = (extractor._classify_dir_comp_column if directors
+                        else extractor._classify_sct_column)
+            for laid in (_stacked_grid(grid, directors), grid):
+                found = laid and _with_unsettled_titles(
+                    laid, classify, extractor._parse_comp_dollar)
+                if found:
+                    grid, titles[:] = found
+                    break
+        return split_header(grid, *args, **kwargs)
+
+    def unsettled_awards(tree: Any, directors: bool) -> tuple[list, list[str]]:
+        titles: list[str] = []
+        reading.mode = directors, titles
+        try:
+            entries = (extractor.extract_director_compensation if directors
+                       else extractor.extract_summary_compensation)(tree)
+        finally:
+            reading.mode = None
+        return (entries or [], titles) if titles else ([], [])
+
+    extractor._split_header_data = split_header_data
+    extractor._unsettled_awards = unsettled_awards
+    extractor._reads_unsettled_awards = True
+
+
+def add_unsettled_awards(
+    rows: list[dict[str, Any]], extractor: Any, tree: Any, directors: bool
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Les lignes avec leur `equity_awards`, et les intitulés publiés.
+
+    Servi seulement si la ligne ne tombait pas sur son total et y tombe avec lui.
+    """
+    columns = _DIRECTOR_COLUMNS if directors else _COMPENSATION_COLUMNS
+
+    def missing(row: dict[str, Any]) -> float:
+        return (row["total"] or 0) - sum(row[c] or 0 for c in columns if c != "total")
+
+    awards: dict[tuple, Any] = {}
+    titles: list[str] = []
+    if tree is not None and any(missing(row) > 2 for row in rows):
+        entries, titles = extractor._unsettled_awards(tree, directors)
+        awards = {(clean_text(e.name), getattr(e, "year", None), e.total): e.stock_awards
+                  for e in entries}
+    served = []
+    for row in rows:
+        amount = awards.get((row["name"], row.get("year"), row["total"]))
+        ties = bool(amount) and missing(row) > 2 and abs(missing(row) - amount) <= 2
+        served.append({**row, "equity_awards": amount if ties else None})
+    return served, titles if any(row["equity_awards"] for row in served) else []
+
+
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
 _LOOSE_TITLE = re.compile(
     r"s?ummary executive compensation table"
@@ -3007,6 +3109,8 @@ def build_payload(
     circular: dict[str, Any] | None = None,
     compensation_in_thousands: bool = False,
     directors_in_thousands: bool = False,
+    compensation_equity_titles: list[str] | None = None,
+    directors_equity_titles: list[str] | None = None,
 ) -> dict[str, Any]:
     """Assemble la réponse. Chaque bloc porte SA profondeur et SON null.
 
@@ -3038,10 +3142,12 @@ def build_payload(
             "years": sorted({row["year"] for row in compensation_rows if row.get("year")}),
             "rows": compensation_rows,
             "published_in_thousands": compensation_in_thousands,
+            "equity_awards_titles": compensation_equity_titles or [],
         },
         "director_compensation": {
             "rows": director_rows,
             "published_in_thousands": directors_in_thousands,
+            "equity_awards_titles": directors_equity_titles or [],
         },
         "voting_proposals": proposals,
         "insider_trading_policy": circular.get("insider_trading_policy"),

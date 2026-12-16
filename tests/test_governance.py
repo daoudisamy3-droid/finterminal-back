@@ -3578,6 +3578,8 @@ def test_every_number_written_after_its_title_is_read():
     ("EACH OF THE NOMINEES.\n\nRatification of Appointment of\n\nIndependent Public Accountants",
      "Ratification of Appointment of Independent Public Accountants"),  # IDCC
     ("PROPOSALS TO BE VOTED ON\n\nElection of Directors", "Election of Directors"),
+    ("AMENDMENTS TO OUR CERTIFICATE TO 1\n\nDECLASSIFY THE BOARD OF DIRECTORS",  # BW : la page
+     "AMENDMENTS TO OUR CERTIFICATE TO DECLASSIFY THE BOARD OF DIRECTORS"),
 ])
 def test_the_title_may_sit_on_the_lines_above_its_number(above, title):
     assert _every_proposal(_FILL + above + "\n\n(Proposal 1)" + _FILL) == {1: title}

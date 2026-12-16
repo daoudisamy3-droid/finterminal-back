@@ -3175,7 +3175,7 @@ def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
     """
     found = []
     for m in _NUMBER_AFTER.finditer(text):
-        title, blank = m.group(1).strip(" \t•·*-–—|"), False
+        title, blank, paged = m.group(1).strip(" \t•·*-–—|"), False, bool(m.group(3))
         above = ("\n" + text[:m.start()])[-_TITLE_REACH:].split("\n")[1:]
         for line in [] if title else map(str.strip, reversed(above)):
             if not line:
@@ -3187,11 +3187,12 @@ def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
             if title and not (_UNFINISHED.search(line) or re.match(r"(?:of|and|for|to)\b", title, re.I)
                               ) and (_ACTION.match(title) or blank and not (line + title).isupper()):
                 break
-            title, blank = f"{line} {title}".strip(), False
+            whole = re.sub(r"\s+\d{1,3}$", "", line)  # la page, au milieu de l'intitulé (BW)
+            title, blank, paged = f"{whole} {title}".strip(), False, paged or whole != line
         title = re.sub(r"^\d{1,3}\s+", "", title)  # la page, en tête chez NTST
         if title and (not _is_title(title) or _names_no_subject(title)):
             title = ""
-        found.append((m.end(), _named_proposals(m.group(2)), title, bool(m.group(3))))
+        found.append((m.end(), _named_proposals(m.group(2)), title, paged))
     return found
 
 

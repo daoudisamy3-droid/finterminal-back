@@ -1,0 +1,1300 @@
+{
+ "dev": {
+  "count": {
+   "depots": 122,
+   "numero_apres": 6,
+   "touches": 2,
+   "ajoutees": 3,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 1
+  },
+  "lignes": [
+   {
+    "titre": "Morgan Stanley Emerging Markets Domestic Debt Fund, Inc. (1388141)",
+    "depot": "0001104659-26-055970",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ]
+    },
+    "numeros_apres": [
+     1
+    ]
+   },
+   {
+    "titre": "ICF International, Inc. (1362004)",
+    "depot": "0001140361-26-016102",
+    "avant": {
+     "1": [
+      "Elect three (3) directors to the Board to serve for a term expiring at our annual meeting of stockholders in 2029.",
+      "FOR"
+     ],
+     "2": [
+      "Provide an advisory vote regarding ICF International’s overall pay-for-performance named executive officer compensation",
+      "FOR"
+     ],
+     "3": [
+      "Approve the ICF International, Inc. 2026 Omnibus Incentive Plan (the “2026 Incentive Plan”) Page 16 FOR Majority of the",
+      "FOR"
+     ],
+     "4": [
+      "Ratify the selection of Grant Thornton LLP (“Grant Thornton”) as our independent registered public accounting firm for",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "CORVEL CORP (874866)",
+    "depot": "0001193125-26-285509",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "3": [
+      "NON-BINDING ADVISORY VOTE ON THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "BUTLER NATIONAL CORP (15847)",
+    "depot": "0000015847-26-000032",
+    "avant": {
+     "1": [
+      "Election of Directors.",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors.",
+      "FOR"
+     ],
+     "2": [
+      "INDEPENDENT PUBLIC ACCOUNTANTS",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "HIGH INCOME SECURITIES FUND (810943)",
+    "depot": "0001580642-26-007881",
+    "avant": {
+     "1": [
+      "To elect five Trustees to serve until the Fund’s Annual Meeting of Shareholders in 2027 and until their successors have",
+      null
+     ],
+     "2": [
+      "TO CONVERT THE FUND TO AN OPEN-END INVESTMENT COMPANY",
+      null
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1
+    ]
+   },
+   {
+    "titre": "DAKTRONICS INC /SD/ (915779)",
+    "depot": "0001628280-26-049957",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "ADVISORY (NON-BINDING) APPROVAL OF THE COMPENSATION OF THE NAMED EXECUTIVE OFFICERS",
+      null
+     ],
+     "3": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      null
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf": {
+  "count": {
+   "depots": 60,
+   "numero_apres": 4,
+   "touches": 2,
+   "ajoutees": 2,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 3
+  },
+  "lignes": [
+   {
+    "titre": "INDEPENDENT BANK CORP (776901)",
+    "depot": "0000776901-26-000079",
+    "avant": {
+     "1": [
+      "Elect James O. Morton, Daniel F. O’Brien and Leif O’Leary to serve as Class III Directors “FOR” all nominees Page",
+      null
+     ],
+     "2": [
+      "Ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm for 2026",
+      null
+     ],
+     "3": [
+      "Approve, on an advisory basis, the compensation of our named executive officers “FOR” Page",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Elect James O. Morton, Daniel F. O’Brien and Leif O’Leary to serve as Class III Directors “FOR” all nominees Page",
+      "FOR"
+     ],
+     "2": [
+      "Ratify the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm for 2026",
+      "FOR"
+     ],
+     "3": [
+      "Approve, on an advisory basis, the compensation of our named executive officers “FOR” Page",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "Churchill Downs Inc (20212)",
+    "depot": "0001193125-26-104118",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Proposal to Ratify the Appointment of PricewaterhouseCoopers LLP as the Company’s Independent Registered Public",
+      null
+     ],
+     "3": [
+      "Advisory Vote to Approve Executive Compensation",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "Farmers & Merchants Bancshares, Inc. (1698022)",
+    "depot": "0001437749-26-009965",
+    "avant": {
+     "1": [
+      "Election of Robert G. Pollokoff and Teresa L. Smack as Class IV directors to serve on the Company Board",
+      "FOR"
+     ],
+     "2": [
+      "NON-BINDING ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      "FOR"
+     ],
+     "3": [
+      "Ratify the appointment of YHB as the Company’s independent registered public accounting firm for 2026",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "Twist Bioscience Corp (1581280)",
+    "depot": "0001581280-26-000006",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "NON-BINDING, ADVISORY VOTE TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+      "FOR"
+     ],
+     "3": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf2": {
+  "count": {
+   "depots": 60,
+   "numero_apres": 2,
+   "touches": 1,
+   "ajoutees": 4,
+   "retirees": 0,
+   "renommees": 1,
+   "avis_changes": 1
+  },
+  "lignes": [
+   {
+    "titre": "PARK NATIONAL CORP /OH/ (805676)",
+    "depot": "0000805676-26-000021",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "VOTE ON APPROVAL OF NON-BINDING ADVISORY RESOLUTION TO APPROVE THE COMPENSATION OF PARK’S NAMED EXECUTIVE OFFICERS",
+      null
+     ],
+     "3": [
+      "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      null
+     ],
+     "4": [
+      "APPROVAL OF PARK NATIONAL CORPORATION 2026 LONG-TERM INCENTIVE PLAN FOR EMPLOYEES",
+      null
+     ],
+     "5": [
+      "APPROVAL OF PARK NATIONAL CORPORATION 2026 LONG-TERM INCENTIVE PLAN FOR NON-EMPLOYEE DIRECTORS",
+      null
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "titre": "HUNTINGTON INGALLS INDUSTRIES, INC. (1501585)",
+    "depot": "0001501585-26-000014",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Compensation of Named Executive Officers",
+      null
+     ],
+     "3": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT AUDITOR",
+      null
+     ],
+     "4": [
+      "STOCKHOLDER PROPOSAL",
+      "AGAINST"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf3": {
+  "count": {
+   "depots": 60,
+   "numero_apres": 3,
+   "touches": 1,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 1,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "Meritage Homes CORP (833079)",
+    "depot": "0000833079-25-000081",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Ratification of Independent Registered Public Accounting Firm",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote to Approve Compensation of our Named Executive Officers",
+      "FOR"
+     ],
+     "4": [
+      "(Vote to Approve an Amendment to the Company's Restated Articles of Incorporation to Declassify the Board of",
+      "FOR"
+     ],
+     "5": [
+      "Shareholder Proposal to Support Transparency in Political Spending",
+      "AGAINST"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "titre": "NORTHROP GRUMMAN CORP /DE/ (1133421)",
+    "depot": "0001133421-25-000016",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Advisory Vote on Compensation of Named Executive Officers",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of Appointment of Independent Auditor",
+      "FOR"
+     ],
+     "4": [
+      "Shareholder Proposal",
+      "AGAINST"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "INNOVATIVE FOOD HOLDINGS INC (312257)",
+    "depot": "0001185185-25-000402",
+    "avant": {
+     "1": [
+      "(Election of Directors) and",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF AUDITORS",
+      "FOR"
+     ],
+     "3": [
+      null,
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF AUDITORS",
+      "FOR"
+     ],
+     "3": [
+      null,
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf4": {
+  "count": {
+   "depots": 60,
+   "numero_apres": 1,
+   "touches": 1,
+   "ajoutees": 3,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "InterDigital, Inc. (1405495)",
+    "depot": "0001193125-24-107018",
+    "avant": {},
+    "apres": {
+     "1": [
+      "Election of Directors",
+      null
+     ],
+     "2": [
+      "Advisory Resolution to Approve Executive Compensation",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of Appointment of Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf5": {
+  "count": {
+   "depots": 60,
+   "numero_apres": 1,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "S&W Seed Co (1477246)",
+    "depot": "0000950170-24-105080",
+    "avant": {
+     "1": [
+      "Approval, pursuant to Nevada Revised Statutes 78.2055, of a reverse stock split of our common stock at a ratio in the",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf6": {
+  "count": {
+   "depots": 59,
+   "numero_apres": 2,
+   "touches": 1,
+   "ajoutees": 2,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "NVIDIA CORP (1045810)",
+    "depot": "0001045810-23-000080",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Advisory Approval of Executive Compensation",
+      null
+     ],
+     "3": [
+      "Approval of Frequency of Executive Compensation",
+      null
+     ],
+     "4": [
+      "Ratification of the Selection of Independent Registered Public Accounting Firm for Fiscal 2024",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "TABLE TRAC INC (1090396)",
+    "depot": "0001437749-23-009778",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2
+    ]
+   }
+  ],
+  "illisibles": [
+   [
+    "CHIMERA INVESTMENT CORP (1409493)",
+    "0001206774-23-000540"
+   ]
+  ]
+ },
+ "neuf7": {
+  "count": {
+   "depots": 59,
+   "numero_apres": 0,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": [],
+  "illisibles": [
+   [
+    "MATTEL INC /DE/ (63276)",
+    "0001628280-23-010153"
+   ]
+  ]
+ },
+ "neuf8": {
+  "count": {
+   "depots": 120,
+   "numero_apres": 6,
+   "touches": 4,
+   "ajoutees": 8,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 4
+  },
+  "lignes": [
+   {
+    "titre": "INNOVATE Corp. (1006837)",
+    "depot": "0001006837-22-000041",
+    "avant": {
+     "1": [
+      "Election of Directors FOR each nominee",
+      null
+     ],
+     "2": [
+      "Advisory vote on compensation of our named executive officers FOR",
+      null
+     ],
+     "3": [
+      "Approval of extending the Final Expiration Date of the Tax Benefit Preservation Plan adopted by the Board on August 30,",
+      null
+     ],
+     "4": [
+      "Ratification of appointment of independent registered public accounting firm FOR",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors FOR each nominee",
+      "FOR"
+     ],
+     "2": [
+      "Advisory vote on compensation of our named executive officers FOR",
+      null
+     ],
+     "3": [
+      "Approval of extending the Final Expiration Date of the Tax Benefit Preservation Plan adopted by the Board on August 30,",
+      "FOR"
+     ],
+     "4": [
+      "Ratification of appointment of independent registered public accounting firm FOR",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "ENCORE CAPITAL GROUP INC (1084961)",
+    "depot": "0001084961-22-000045",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      null
+     ],
+     "2": [
+      "Non-Binding Vote to Approve the Compensation of the Named Executive Officers",
+      null
+     ],
+     "3": [
+      "Ratification of Selection of Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Non-Binding Vote to Approve the Compensation of the Named Executive Officers",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of Selection of Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "NETSTREIT Corp. (1798100)",
+    "depot": "0001104659-22-042007",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "Ratification of Retention of Independent Registered Public Accounting Firm",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote on Executive Compensation",
+      "FOR"
+     ],
+     "4": [
+      "Advisory Vote on Frequency of Solicitation of Advisory Stockholder Approval of Executive Compensation",
+      null
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "SOUTHWEST AIRLINES CO (92380)",
+    "depot": "0001193125-22-099501",
+    "avant": {
+     "1": [
+      " ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      " ADVISORY VOTE TO APPROVE THE COMPENSATION OF THE COMPANYS",
+      "FOR"
+     ],
+     "3": [
+      " APPROVAL OF THE SOUTHWEST AIRLINES CO.",
+      null
+     ],
+     "4": [
+      "RATIFICATION OF THE SELECTION OF INDEPENDENT AUDITORS",
+      "FOR"
+     ],
+     "5": [
+      " Shareholder Right to Remove Directors without Cause",
+      "AGAINST"
+     ],
+     "6": [
+      " Shareholder Ratification of Termination Pay",
+      "AGAINST"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     5
+    ]
+   },
+   {
+    "titre": "AMERICAN SUPERCONDUCTOR CORP /DE/ (880807)",
+    "depot": "0001193125-22-180073",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF THE 2022 STOCK INCENTIVE PLAN",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF AMENDMENTS TO THE AMENDED AND RESTATED 2007 DIRECTOR STOCK PLAN",
+      "FOR"
+     ],
+     "4": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "BIMINI CAPITAL MANAGEMENT, INC. (1275477)",
+    "depot": "0001275477-22-000010",
+    "avant": {
+     "1": [
+      "Election of Class I Director",
+      "FOR"
+     ],
+     "2": [
+      "TO RATIFY THE SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf9": {
+  "count": {
+   "depots": 120,
+   "numero_apres": 4,
+   "touches": 2,
+   "ajoutees": 3,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 2
+  },
+  "lignes": [
+   {
+    "titre": "Cigna Corp (1739940)",
+    "depot": "0001140361-22-010160",
+    "avant": {
+     "1": [
+      "Election of eleven director nominees named in this Proxy Statement for one-year terms to expire at the FOR the election",
+      null
+     ],
+     "2": [
+      "Advisory approval of executive compensation.",
+      null
+     ],
+     "3": [
+      "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered FOR",
+      null
+     ],
+     "4": [
+      "Shareholder Proposal – Special shareholder meeting improvement, if properly presented.",
+      "AGAINST"
+     ],
+     "5": [
+      "Shareholder Proposal – Gender pay gap report, if properly presented.",
+      "AGAINST"
+     ],
+     "6": [
+      "Shareholder Proposal – Political contributions report, if properly presented.",
+      "AGAINST"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of eleven director nominees named in this Proxy Statement for one-year terms to expire at the FOR the election",
+      null
+     ],
+     "2": [
+      "Advisory approval of executive compensation.",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered FOR",
+      "FOR"
+     ],
+     "4": [
+      "Shareholder Proposal – Special shareholder meeting improvement, if properly presented.",
+      "AGAINST"
+     ],
+     "5": [
+      "Shareholder Proposal – Gender pay gap report, if properly presented.",
+      "AGAINST"
+     ],
+     "6": [
+      "Shareholder Proposal – Political contributions report, if properly presented.",
+      "AGAINST"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "titre": "Horizon Therapeutics Public Ltd Co (1492426)",
+    "depot": "0001193125-22-078281",
+    "avant": {
+     "1": [
+      "To elect, by separate resolutions, the three nominees for Class II directors named herein to hold",
+      null
+     ],
+     "2": [
+      "Appointment of Independent Registered Public Accounting Firm and Authorization of the Audit Committee to Determine the",
+      "FOR"
+     ],
+     "3": [
+      "Approval, on an Advisory Basis, of Executive Compensation",
+      "FOR"
+     ],
+     "4": [
+      "To authorize us and/or any of our subsidiaries to make market purchases or overseas market purchases",
+      "FOR"
+     ],
+     "5": [
+      "To approve the Amended and Restated 2020 Equity Incentive Plan.",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "titre": "MASONITE INTERNATIONAL CORP (893691)",
+    "depot": "0001193125-22-084684",
+    "avant": {},
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Advisory Vote on Executive Compensation",
+      "FOR"
+     ],
+     "3": [
+      "Appointment of Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "titre": "Bloomin' Brands, Inc. (1546417)",
+    "depot": "0001546417-22-000028",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF INDEPENDENT REGISTERED CERTIFIED PUBLIC ACCOUNTING FIRM",
+      null
+     ],
+     "3": [
+      "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      null
+     ],
+     "4": [
+      "APPROVAL OF AMENDMENTS TO THE COMPANY’S CHARTER TO REMOVE SUPERMAJORITY VOTING REQUIREMENTS",
+      null
+     ],
+     "5": [
+      "APPROVAL TO AMEND THE COMPANY’S CERTIFICATE OF INCORPORATION TO PROVIDE STOCKHOLDERS HOLDING 25% OR MORE OF OUR COMMON",
+      "AGAINST"
+     ],
+     "6": [
+      "STOCKHOLDER PROPOSAL REGARDING STOCKHOLDERS’ RIGHT TO REQUEST A SPECIAL MEETING",
+      "AGAINST"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "illisibles": []
+ },
+ "neuf10": {
+  "count": {
+   "depots": 294,
+   "numero_apres": 8,
+   "touches": 4,
+   "ajoutees": 1,
+   "retirees": 0,
+   "renommees": 1,
+   "avis_changes": 3
+  },
+  "lignes": [
+   {
+    "titre": "TMC the metals Co Inc. (1798562)",
+    "depot": "0001104659-25-036264",
+    "avant": {
+     "1": [
+      "Number of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Elect Directors The nominees for director who receive the most votes (also known as a “plurality” of the votes cast)",
+      "FOR"
+     ],
+     "3": [
+      "APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "4": [
+      "AMENDMENT TO ARTICLES OF THE COMPANY",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2
+    ]
+   },
+   {
+    "titre": "Babcock & Wilcox Enterprises, Inc. (1630805)",
+    "depot": "0001104659-25-036850",
+    "avant": {
+     "1": [
+      "ALL DIRECTORS BEGINNING AT THE 2027 ANNUAL MEETING OF STOCKHOLDERS",
+      "FOR"
+     ],
+     "2": [
+      null,
+      null
+     ],
+     "3": [
+      null,
+      null
+     ],
+     "4": [
+      "Approve amendments to our Certificate of Incorporation to remove provisions that require the affirmative vote of",
+      "FOR"
+     ],
+     "5": [
+      "Ratify our Audit and Finance Committee’s appointment of BDO USA.",
+      "FOR"
+     ],
+     "6": [
+      "As a result, abstentions will have the effect of a vote against this proposal.",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "APPROVAL OF AMENDMENTS TO OUR CERTIFICATE OF INCORPORATION TO DECLASSIFY THE BOARD OF DIRECTORS AND PROVIDE FOR ANNUAL",
+      "FOR"
+     ],
+     "2": [
+      null,
+      null
+     ],
+     "3": [
+      null,
+      null
+     ],
+     "4": [
+      "Approve amendments to our Certificate of Incorporation to remove provisions that require the affirmative vote of",
+      "FOR"
+     ],
+     "5": [
+      "Ratify our Audit and Finance Committee’s appointment of BDO USA.",
+      "FOR"
+     ],
+     "6": [
+      "As a result, abstentions will have the effect of a vote against this proposal.",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "titre": "Morgan Stanley China A Share Fund, Inc. (1368493)",
+    "depot": "0001104659-25-045101",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ]
+    },
+    "numeros_apres": [
+     1
+    ]
+   },
+   {
+    "titre": "Wingstop Inc. (1636222)",
+    "depot": "0001193125-25-072428",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION",
+      "FOR"
+     ],
+     "4": [
+      "APPROVE AN AMENDMENT TO THE CERTIFICATE OF INCORPORATION TO DECLASSIFY THE BOARD OF DIRECTORS",
+      "FOR"
+     ],
+     "5": [
+      "Approve an Amendment to the Certificate of Incorporation to Eliminate Supermajority Voting Provisions",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     4,
+     5
+    ]
+   },
+   {
+    "titre": "Black Stone Minerals, L.P. (1621434)",
+    "depot": "0001193125-25-107202",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "3": [
+      "NON-BINDING ADVISORY VOTE TO APPROVE NAMED EXECUTIVE OFFICER COMPENSATION",
+      "FOR"
+     ],
+     "4": [
+      "APPROVAL OF THE BLACK STONE MINERALS, L.P. 2025 LONG-TERM INCENTIVE PLAN",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "MOLSON COORS BEVERAGE CO (24545)",
+    "depot": "0001558370-25-004296",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "ADVISORY VOTE TO APPROVE NAMED EXECUTIVE OFFICER COMPENSATION (THE ADVISORY SAY-ON-PAY VOTE)",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF THE AMENDMENT AND RESTATEMENT OF THE MOLSON COORS BEVERAGE COMPANY INCENTIVE COMPENSATION PLAN",
+      "FOR"
+     ],
+     "4": [
+      "RATIFY APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR THE FISCAL YEAR ENDING DECEMBER 31, 2025",
+      "FOR"
+     ]
+    },
+    "apres": "identique",
+    "numeros_apres": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "AUDIOEYE INC (1362190)",
+    "depot": "0001558370-25-004670",
+    "avant": {
+     "1": [
+      "Election of Directors (page 6)",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation (page 28)",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote to Approve Frequency of Future Advisory Votes on Executive Compensation (page 29)",
+      null
+     ],
+     "4": [
+      "Ratification of the Appointment of MaloneBailey, LLP as AudioEye’s Independent Registered Public Accounting Firm (page",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors (page 6)",
+      "FOR"
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation (page 28)",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote to Approve Frequency of Future Advisory Votes on Executive Compensation (page 29)",
+      null
+     ],
+     "4": [
+      "Ratification of the Appointment of MaloneBailey, LLP as AudioEye’s Independent Registered Public Accounting Firm (page",
+      "FOR"
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "titre": "John Marshall Bancorp, Inc. (1710482)",
+    "depot": "0001558370-25-005745",
+    "avant": {
+     "1": [
+      "(Election of Directors).",
+      null
+     ],
+     "2": [
+      "(Ratification of the Appointment of Independent Registered Public Accounting Firm).",
+      null
+     ],
+     "3": [
+      "(Approval of Stock Incentive Plan).",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "(Election of Directors).",
+      "FOR"
+     ],
+     "2": [
+      "(Ratification of the Appointment of Independent Registered Public Accounting Firm).",
+      "FOR"
+     ],
+     "3": [
+      "(Approval of Stock Incentive Plan).",
+      null
+     ]
+    },
+    "numeros_apres": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "illisibles": []
+ }
+}

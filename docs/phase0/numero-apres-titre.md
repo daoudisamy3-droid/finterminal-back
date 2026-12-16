@@ -34,3 +34,32 @@ du tout chez `IDCC`, `AMSC`, `NTST`, `DOOR`, `TBTC` et un fonds de Morgan Stanle
 - Panel `neuf10` : 360 dépôts `DEF 14A` du deuxième trimestre **2025**, même tirage que
   D212-2, moins ceux déjà lus, ouvert une fois. Le défaut touche 1 circulaire sur 90 : un panel
   de 60 n'en montrerait pas. Un critère manqué est écrit ici, pas contourné.
+
+## 4. Panel `neuf10`, ouvert une fois : C4 manqué
+
+294 circulaires neuves lues (66 des 360 l'avaient déjà été), toutes lisibles au second essai.
+Le défaut y est plus rare qu'attendu : huit écrivent un numéro après un titre, deux seulement
+n'écrivent leurs numéros que là.
+
+- **C1 tenu, sur un seul cas** : un fonds de Morgan Stanley retrouve « ELECTION OF DIRECTORS ».
+  C'est peu pour juger la règle : les 25 autres résolutions ajoutées sont celles des panels déjà
+  lus, relues contre leur texte et justes, mais la règle a été écrite en les regardant.
+- **C2 tenu** : rien de retiré. Un intitulé change, chez `BW` n° 1 : la fin du titre (« ALL
+  DIRECTORS BEGINNING AT… ») laisse place au titre entier. Le premier passage y laissait le
+  numéro de page du sommaire (« TO 1 DECLASSIFY ») ; il est retiré depuis.
+- **C3 tenu** : trois avis ajoutés (`AEYE` n° 1, `JMSB` n° 1 et 2), chacun dans la phrase du
+  conseil qui parle de cette résolution.
+- **C4 manqué, une sur deux** : Dollar General ne sert toujours rien. Il écrit « Election of
+  Directors (ITEM 1 ON THE BALLOT) », une autre forme, que `FITB` emploie pour un numéro
+  **différent** de celui de la résolution. La lire demande sa propre garde et sa propre mesure :
+  D212-7.
+
+## 5. Résultat de la règle livrée
+
+1 074 circulaires sur onze panels : **26 résolutions retrouvées chez dix sociétés**, aucune
+retirée. `CHDN` en sert 3, `PRK` 5 (**C0**), `AMSC` et `NTST` 4, `IDCC`, `DOOR` et `BUKS` 3,
+`TBTC` 2. Quatorze avis du conseil apparaissent sous des résolutions déjà servies (`ECPG`, `CI`,
+`INDB`…), tous relus dans leur phrase, aucun n'en remplace un autre.
+
+Ce que ça ne fait pas : des avis du conseil restent `null`, cause non cherchée
+(`PRK` n° 2 à 5, `CHDN` n° 2) ; « ITEM 1 ON THE BALLOT » n'est pas lu.

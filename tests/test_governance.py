@@ -4001,9 +4001,85 @@ def test_fees_a_director_waived_are_never_served_as_paid(untitled_extractor):
     assert _board(untitled_extractor, page) == []
 
 
+def test_two_note_calls_behind_a_name_do_not_lose_the_row(untitled_extractor):
+    """D210-3, RHEP : « C. Christian Winkle (1) (4) ».
+
+    Avec deux appels de note, edgartools laisse tomber la LIGNE ENTIÈRE — six payées
+    pour sept publiées, donc tableau refusé. Le nom servi est le même qu'avec un seul
+    appel : la note était déjà retirée en sortie (critère C8).
+    """
+    page = _board_page(
+        _BOARD,
+        ["Kenneth W. Taylor", "49,708", "—", "49,708"],
+        ["C. Christian Winkle (1) (4)", "22,917", "—", "22,917"])
+    assert _board(untitled_extractor, page) == [
+        ("Kenneth W. Taylor", 49708, None, 49708),
+        ("C. Christian Winkle", 22917, None, 22917)]
+
+
+def test_non_qualified_written_with_a_hyphen_is_still_the_pension_column(untitled_extractor):
+    """D210-3, BCTF : le motif du fournisseur s'écrit `nonqualified\\s*deferred`, sans tiret.
+
+    Sans elle, les 3 105 $ de Randal Rabon manquent et son total ne tombe plus sur ses
+    cases, donc le tableau entier est refusé.
+    """
+    page = _board_page(
+        ["Name", "Fees earned or paid in cash ($)",
+         "Non-qualified deferred compensation earnings ($) (1)",
+         "All other compensation ($) (2)", "Total ($)"],
+        ["Randal Rabon", "36,000", "3,105", "1,056", "40,161"],
+        ["William Burt", "36,000", "—", "1,830", "37,830"])
+    found = untitled_extractor.extract_director_compensation(page) or []
+    assert [(e.name, e.fees_earned, e.pension_change, e.other_compensation, e.total)
+            for e in found] == [
+        ("Randal Rabon", 36000, 3105, 1056, 40161),
+        ("William Burt", 36000, None, 1830, 37830)]
+
+
+def test_a_note_glued_to_an_amount_is_never_taken_for_a_digit_of_it(untitled_extractor):
+    """D210-3, FG « 89,0003 » et « —3 », BFST « 25,024² » — et le critère C7 qui borne la règle.
+
+    Un chiffre nu n'est une note que s'il ne peut pas appartenir au montant : au-delà
+    d'un groupe de trois complet, ou derrière un tiret. Un montant sans virgule n'est
+    JAMAIS raccourci, sans quoi « 1234 » perdrait son 4 — un faux chiffre plausible,
+    exactement ce que le dépôt proscrit.
+    """
+    assert [governance._CELL_NOTES.sub("", c)
+            for c in ("89,0003", "—3", "25,024\u00b2", "137,0753")] == [
+        "89,000", "—", "25,024", "137,075"]
+    assert [governance._CELL_NOTES.sub("", c)
+            for c in ("1234", "12345", "2024", "1,234", "1,234,567")] == [
+        "1234", "12345", "2024", "1,234", "1,234,567"]
+    page = _board_page(
+        _BOARD,
+        ["Carol M. Calkins", "32,994", "25,024\u00b2", "58,018"],
+        ["William Hall", "33,750", "—", "33,750"])
+    assert _board(untitled_extractor, page) == [
+        ("Carol M. Calkins", 32994, 25024, 58018),
+        ("William Hall", 33750, None, 33750)]
+
+
+def test_a_total_column_written_Totals_is_still_the_total(untitled_extractor):
+    """D210-3, LUCD : `\\btotal\\b` ne voit pas le pluriel.
+
+    Aucune colonne n'étant le total, la grille n'est pas bâtie DU TOUT : le tableau
+    n'est pas « servi à moitié », il est absent.
+    """
+    page = _board_page(
+        ["Name", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "Totals"],
+        ["Stanley N. Lapidus", "62,500", "168,072", "230,572"],
+        ["Debra J. White", "80,000", "168,072", "248,072"])
+    assert _board(untitled_extractor, page) == [
+        ("Stanley N. Lapidus", 62500, 168072, 230572),
+        ("Debra J. White", 80000, 168072, 248072)]
+
+
 def test_directors_already_served_are_never_read_again(monkeypatch):
     served = [SimpleNamespace(name="Ann Lee")]
-    extractor = SimpleNamespace(_find_section_table=None, _extract_table_grid=None,
+    # D210-3 : le lecteur ajoute aussi deux motifs de colonne ; une liste vide
+    # suffit, les motifs eux-mêmes sont jugés sur le vrai module plus bas.
+    extractor = SimpleNamespace(_DIR_COMP_COLUMN_PATTERNS=[],
+                                _find_section_table=None, _extract_table_grid=None,
                                 extract_director_compensation=lambda tree: served)
     monkeypatch.setattr(governance, "_director_grid",
                         lambda *a: pytest.fail("relu alors qu'il est servi"))

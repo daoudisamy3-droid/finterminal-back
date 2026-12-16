@@ -1,0 +1,248 @@
+{
+ "vu": {
+  "titles": 264,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 264,
+  "slowest_seconds": 34.07,
+  "executives": {
+   "served_before": 140,
+   "served_after": 140,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 91,
+   "served_after": 138,
+   "gained_rows": {
+    "ACLS": 8,
+    "ACRE": 6,
+    "ARES": 6,
+    "AXR": 4,
+    "BCML": 6,
+    "BEEP": 4,
+    "BHE": 11,
+    "BPRN": 8,
+    "BSRR": 10,
+    "CBAT": 3,
+    "CTAS": 7,
+    "EACO": 3,
+    "ERIE": 15,
+    "ESOA": 7,
+    "FBYD": 3,
+    "FINW": 8,
+    "FNWD": 10,
+    "GAME": 6,
+    "HFBL": 4,
+    "HTLD": 5,
+    "INVE": 4,
+    "JRVR": 7,
+    "KO": 11,
+    "LARK": 11,
+    "LFCR": 8,
+    "LWLG": 5,
+    "MGRX": 3,
+    "MYPS": 4,
+    "NBBK": 12,
+    "NORD": 3,
+    "NTWK": 3,
+    "ON": 8,
+    "OPI": 9,
+    "ORGO": 7,
+    "PFG": 11,
+    "PFX": 4,
+    "PHIO": 5,
+    "QUIK": 6,
+    "REFI": 5,
+    "SEVN": 7,
+    "SINT": 9,
+    "TGLS": 5,
+    "USLM": 6,
+    "VAC": 12,
+    "WSBK": 12,
+    "WU": 10,
+    "XCUR": 10
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "slowest_directors_seconds": 7.18,
+  "C2_amount_off_its_row": [],
+  "C4_rows_lost": [
+   [
+    "NTWK",
+    4,
+    3
+   ]
+  ],
+  "C4_next_table": {
+   "ACLS": [
+    "Audit Fees",
+    "$",
+    "2,219,000",
+    "$",
+    "2,501,200"
+   ],
+   "ARES": [
+    "Ares Partners Holdco LLC(3)",
+    "111,306,084",
+    "34.11%(4)",
+    "1,000",
+    "100.00%",
+    "104,328,294",
+    "100.00%",
+    "80.39%(5)"
+   ],
+   "FBYD": [
+    "Equity Compensation Plans Approved by Security Holders",
+    "848,198",
+    "—",
+    "6,226,800"
+   ],
+   "INVE": [
+    "Audit Fees",
+    "$",
+    "731,650",
+    "$",
+    "781,024"
+   ]
+  }
+ },
+ "neuf": {
+  "titles": 256,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 256,
+  "slowest_seconds": 11.88,
+  "executives": {
+   "served_before": 134,
+   "served_after": 134,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 81,
+   "served_after": 114,
+   "gained_rows": {
+    "AAME": 5,
+    "AEIS": 9,
+    "AMTX": 5,
+    "BLNK": 5,
+    "CBNK": 11,
+    "CPSH": 5,
+    "CSPI": 6,
+    "CULL": 5,
+    "CVU": 6,
+    "D": 11,
+    "DNA": 7,
+    "EQH": 9,
+    "ETST": 3,
+    "FCAP": 12,
+    "FITB": 15,
+    "FSBW": 6,
+    "HWC": 15,
+    "IFF": 14,
+    "IHT": 3,
+    "MKC": 12,
+    "NLOP": 4,
+    "ONIT": 7,
+    "PRTH": 5,
+    "QXL": 7,
+    "REKR": 8,
+    "RMBS": 6,
+    "RPT": 3,
+    "RVP": 4,
+    "SCND": 5,
+    "SIRI": 10,
+    "TPST": 4,
+    "URBN": 8,
+    "WT": 8
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "slowest_directors_seconds": 3.49,
+  "C2_amount_off_its_row": [],
+  "C4_rows_lost": [],
+  "C4_next_table": {
+   "CBNK": [
+    "Edward F. BarryChief Executive Officer",
+    "2025",
+    "726,250",
+    "246,730",
+    "264,355",
+    "72,625",
+    "40,050",
+    "1,380,010"
+   ],
+   "DNA": [
+    "Christian Henry",
+    "54,868",
+    "4,395"
+   ],
+   "PRTH": [
+    "Thomas Priore",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "555,506",
+    "(a)",
+    "$",
+    "3,027,508"
+   ],
+   "WT": [
+    "Audit Fees(1)",
+    "$2,226",
+    "$1,904"
+   ]
+  }
+ },
+ "C0_control": [
+  [
+   "Julie M. Cameron-Doe",
+   315.0
+  ],
+  [
+   "Martin I. Cole",
+   305.0
+  ],
+  [
+   "Suzette M. Deering",
+   305.0
+  ],
+  [
+   "Betsy D. Holden",
+   330.0
+  ],
+  [
+   "Jeffrey A. Joerres",
+   485.0
+  ],
+  [
+   "Michael A. Miles, Jr.",
+   320.0
+  ],
+  [
+   "Timothy P. Murphy",
+   335.0
+  ],
+  [
+   "Jan Siegmund",
+   330.0
+  ],
+  [
+   "Angela A. Sun",
+   325.0
+  ],
+  [
+   "Solomon D. Trujillo",
+   315.0
+  ]
+ ]
+}

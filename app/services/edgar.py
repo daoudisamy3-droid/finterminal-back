@@ -1281,7 +1281,10 @@ class EDGARService:
     #
     # v46 (D208) : les actions intitulées « RSUs » ou « Fees Paid in Stock » sont lues.
     # Un payload v45 d'ULH sert des honoraires payés en actions comme du numéraire.
-    _GOVERNANCE_CACHE_VERSION = "v46"
+    #
+    # v47 (D210) : le tableau des administrateurs est reconnu à son en-tête. Un payload
+    # v46 de WU ou de KO n'en sert aucun.
+    _GOVERNANCE_CACHE_VERSION = "v47"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2284,6 +2287,7 @@ def _fetch_governance_sync(
     governance.read_header_lines(html_extractor)  # D199, après D195-3
     governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
+    governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 
     if selection is None:
@@ -2396,10 +2400,13 @@ def _fetch_governance_sync(
         _records(read("director_compensation_table"))
     )
     # D200, avant le pay ratio qui lit ces totaux. L'arbre est déjà en cache.
-    text = None
+    text = spaced = None
     try:
         tree = getattr(statement, "_html_tree", None)
-        text = None if tree is None else tree.text_content()
+        if tree is not None:
+            text = tree.text_content()
+            # D210 : sans espace entre deux cases, « 105.0200.0305.0 » cache le total.
+            spaced = " ".join(tree.itertext())
     except Exception as e:  # noqa: BLE001
         parse_failed += 1
         degraded.append("amounts_unit")
@@ -2413,7 +2420,9 @@ def _fetch_governance_sync(
     comp_rows = governance.in_dollars(
         comp_rows, governance._COMPENSATION_COLUMNS, 1000 if comp_thousands else 1
     )
-    dir_thousands = governance.published_in_thousands(dir_rows, text)
+    dir_thousands = any(
+        governance.published_in_thousands(dir_rows, t) for t in (text, spaced)
+    )
     if dir_thousands:
         dir_rows = governance.in_dollars(dir_rows, governance._DIRECTOR_COLUMNS)
     pay_ratio = governance.build_pay_ratio(

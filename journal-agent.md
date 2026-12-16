@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 02:55 UTC — pilote local (Opus) : D209, une journée sautée dans les performances des indices d'Asie (`#1165`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1093` attend la clé de Daoudi.
+- **Vu en production** à 02:18 : Tokyo, Hong Kong, Séoul et Sydney sans leur séance du 15/12. Séoul à −6,27 % sur un mois pour −2,78 %.
+- **Fait** : `#1165`, CI verte (`pytest`, `etat`), non fusionnée (le pilote s'en charge) ; cache des marchés `v15`. Le calendrier de la place dit quelle séance manque, la veille officielle confirmée y est remise, sinon `null` nommé.
+- **Mesuré** : 99 séances remises sur les indices servis, 99 justes. P1 et P4 échouent tels qu'écrits (Wellington, non servi ; jours fériés du VIX). Un point de la règle changé après lecture, dit dans `docs/phase0/seance-manquante.md`.
+- **Tests** : suite locale 9 368 passés, 2 échecs connus (D106).
+- **Non lu** : la fin du trou, et l'ouverture de l'Europe. Euro Stoxx 50 : trois séances absentes sur un an, ni comblées ni signalées.
+- **À faire** : après déploiement, relire `KOSPI` entre 02:00 et 06:00 UTC (`filled_session`). Puis D205, D197-2, D203, D208, R87.
+
 ## 2026-12-16 02:25 UTC — pilote local (Sonnet) : F135 marquée livrée (`#1164`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Alternance : après D145 (back), une ligne front.

@@ -1284,7 +1284,10 @@ class EDGARService:
     #
     # v47 (D210) : le tableau des administrateurs est reconnu à son en-tête. Un payload
     # v46 de WU ou de KO n'en sert aucun.
-    _GOVERNANCE_CACHE_VERSION = "v47"
+    #
+    # v48 (D208-2) : « Equity Awards » sort dans `equity_awards`. Un payload v47 n'a pas
+    # ce champ, et laisse ORI ou BRKR sous leur total sans le dire.
+    _GOVERNANCE_CACHE_VERSION = "v48"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2288,6 +2291,7 @@ def _fetch_governance_sync(
     governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
+    governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_board_sentence(html_extractor)  # D207, indépendant des tableaux
 
     if selection is None:
@@ -2400,7 +2404,7 @@ def _fetch_governance_sync(
         _records(read("director_compensation_table"))
     )
     # D200, avant le pay ratio qui lit ces totaux. L'arbre est déjà en cache.
-    text = spaced = None
+    text = spaced = tree = None
     try:
         tree = getattr(statement, "_html_tree", None)
         if tree is not None:
@@ -2414,17 +2418,35 @@ def _fetch_governance_sync(
             "edgar governance %s : texte de la circulaire illisible : %s: %s",
             symbol, type(e).__name__, e,
         )
+    # D208-2, avant la conversion en dollars : l'attribution est lue dans l'unité publiée.
+    unsettled: dict[bool, list[str]] = {}
+    for directors, rows in ((False, comp_rows), (True, dir_rows)):
+        try:
+            found, titles = governance.add_unsettled_awards(
+                rows, html_extractor, tree, directors)
+        except Exception as e:  # noqa: BLE001
+            parse_failed += 1
+            degraded.append("equity_awards")
+            found, titles = governance.add_unsettled_awards(
+                rows, html_extractor, None, directors)
+            logger.warning(
+                "edgar governance %s : attributions non précisées illisibles : %s: %s",
+                symbol, type(e).__name__, e,
+            )
+        rows[:], unsettled[directors] = found, titles
     comp_thousands = governance.published_in_thousands(
         comp_rows, text, governance.tagged_peo_totals(peo_years)
     )
     comp_rows = governance.in_dollars(
-        comp_rows, governance._COMPENSATION_COLUMNS, 1000 if comp_thousands else 1
+        comp_rows, (*governance._COMPENSATION_COLUMNS, "equity_awards"),
+        1000 if comp_thousands else 1,
     )
     dir_thousands = any(
         governance.published_in_thousands(dir_rows, t) for t in (text, spaced)
     )
     if dir_thousands:
-        dir_rows = governance.in_dollars(dir_rows, governance._DIRECTOR_COLUMNS)
+        dir_rows = governance.in_dollars(
+            dir_rows, (*governance._DIRECTOR_COLUMNS, "equity_awards"))
     pay_ratio = governance.build_pay_ratio(
         ratio=getattr(raw_ratio, "ratio", None),
         ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
@@ -2504,4 +2526,6 @@ def _fetch_governance_sync(
         circular=circular,
         compensation_in_thousands=comp_thousands,
         directors_in_thousands=dir_thousands,
+        compensation_equity_titles=unsettled[False],
+        directors_equity_titles=unsettled[True],
     )

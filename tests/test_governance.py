@@ -3474,3 +3474,93 @@ def test_directors_already_served_are_never_read_again(monkeypatch):
                         lambda *a: pytest.fail("relu alors qu'il est servi"))
     governance.read_director_tables(extractor)
     assert extractor.extract_director_compensation(object()) is served
+
+
+def _fresh_extractor():
+    import importlib
+
+    from edgar.proxy import html_extractor
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    return importlib.reload(html_extractor)
+
+
+def _unsettled_reading(symbol, table):
+    """Le tableau gelé d'un titre : lignes d'avant, d'après, intitulés (D208-2)."""
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_attributions_non_precisees import read
+
+    _fresh_extractor()
+    return read(table, next(g for s, t, g in cases._seen() if s == symbol and t == table))
+
+
+@pytest.mark.parametrize("symbol, table, total, amount, titles", [
+    ("ORI", "directors", 270000, 75000, ["Equity Awards"]),
+    ("BRKR", "directors", 258449, 165032, ["Equity Awards"]),
+    ("NMRK", "executives", 27659664, 20000000, ["Equity Awards"]),  # « (e)Equity Awards »
+    ("GLPI", "executives", 14853214, 9034850,  # deux colonnes, leur somme
+     ["Service-Based Awards", "Performance-BasedAwards"]),
+])
+def test_an_unsettled_award_has_its_own_field(symbol, table, total, amount, titles):
+    """`docs/phase0/attributions-non-precisees.md` : ni actions ni options."""
+    before, after, found = _unsettled_reading(symbol, table)
+    row = next(r for r in after if r["total"] == total)
+    assert (row["equity_awards"], found) == (amount, titles)
+    assert row["stock_awards"] is None
+    assert [{k: v for k, v in r.items() if k != "equity_awards"} for r in after] == before
+
+
+def test_an_award_that_does_not_settle_the_total_is_not_served():
+    """EPD : le salaire « CashSalary » n'est pas lu, rien ne prouve l'attribution."""
+    _, after, titles = _unsettled_reading("EPD", "executives")
+    assert after and not any(r["equity_awards"] for r in after) and titles == []
+    _, after, _ = _unsettled_reading("USNA", "executives")  # total imprimé faux de 100 $
+    amounts = {(r["name"], r["year"]): r["equity_awards"] for r in after}
+    assert amounts["G. Douglas Hekking", 2025] is None
+    assert amounts["G. Douglas Hekking", 2024] == 830787
+
+
+@pytest.mark.parametrize("title, unsettled", [
+    ("Equity Awards", True), ("Equity-Based Awards", True), ("Equity Grant", True),
+    ("Stock- Based Compensation", True), ("Service-Based Awards", True),
+    ("Option and Equity Awards", True),
+    ("Awards", False), ("Stock Awards", False), ("Option Awards", False),
+    ("Non-Equity Incentive Plan Compensation", False), ("Equity Awards (#)", False),
+    ("All Other Compensation", False), ("Performance-Based Non-Equity Compensation", False),
+])
+def test_only_a_title_that_settles_nothing_is_unsettled(title, unsettled):
+    assert bool(governance._UNSETTLED_TITLE.fullmatch(title)) is unsettled
+
+
+def test_the_payload_carries_the_award_in_dollars_and_its_title(monkeypatch):
+    """D208-2, de la page au payload, dans un tableau publié en milliers."""
+    import sys
+
+    import pandas as pd
+
+    extractor = _fresh_extractor()
+    page = _board_page(
+        ["Name", "Fees Earned or Paid in Cash ($)", "Equity Awards ($)(1)", "Total ($)"],
+        ["Ann Lee", "105", "200", "305"], ["Bo Ray", "130", "—", "130"],
+        title="Director Compensation (in thousands)")
+    statement = _Statement()
+    statement._html_tree = page
+    statement.director_compensation_table = pd.DataFrame([
+        {"name": "Ann Lee", "fees_earned": 105, "total": 305},
+        {"name": "Bo Ray", "fees_earned": 130, "total": 130}])
+    _patch_edgar(monkeypatch, statement)
+    monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
+    monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
+    try:
+        payload = _fetch_governance_sync("ORI", dict(SELECTION), _Limiter())
+    finally:
+        monkeypatch.undo()  # `reload` veut le vrai paquet
+        _fresh_extractor()
+    directors = payload["director_compensation"]
+    assert directors["published_in_thousands"] is True
+    assert [r["equity_awards"] for r in directors["rows"]] == [200000, None]
+    assert directors["equity_awards_titles"] == ["Equity Awards"]
+    executives = payload["executive_compensation"]
+    assert executives["equity_awards_titles"] == []
+    assert {r["equity_awards"] for r in executives["rows"]} == {None}

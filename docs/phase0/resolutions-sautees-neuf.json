@@ -1,0 +1,283 @@
+{
+ "count": {
+  "depots": 60,
+  "vides_avant": 7,
+  "vides_apres": 5,
+  "resolutions_avant": 183,
+  "resolutions_apres": 183,
+  "ajoutees": 5,
+  "retirees": 5,
+  "renommees": 9
+ },
+ "lignes": [
+  {
+   "titre": "DANAHER CORP /DE/ (313616)",
+   "depot": "0000313616-26-000101",
+   "avant_apres": {
+    "3": [
+     "Advisory Vote on Named",
+     "Advisory Vote on Named Executive Officer Compensation"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "COGENT COMMUNICATIONS HOLDINGS, INC. (1158324)",
+   "depot": "0001104659-26-032744",
+   "avant_apres": {
+    "1": [
+     "Election of Directors, FOR Proposal 2 - Approval of the Third Amended and Restated 2017 Incentive Award Plan, FOR",
+     "ELECTION OF DIRECTORS"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "RETRACTABLE TECHNOLOGIES INC (946563)",
+   "depot": "0001104659-26-036049",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "WESTWATER RESOURCES, INC. (839470)",
+   "depot": "0001104659-26-037799",
+   "avant_apres": {
+    "5": [
+     "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT",
+     "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTANTS"
+    ],
+    "6": [
+     "APPROVAL, FOR PURPOSES OF COMPLYING WITH NYSE AMERICAN RULE 713(A), OF THE",
+     "APPROVAL, FOR PURPOSES OF COMPLYING WITH NYSE AMERICAN RULE 713(A), OF THE ISSUANCE OF SHARES OF OUR COMMON STOCK"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "titre": "GETTY REALTY CORP /MD/ (1052752)",
+   "depot": "0001140361-26-009218",
+   "avant_apres": {
+    "7": [
+     "Management’s Discussion and Analysis of Financial Condition and Results of Operations in the Annual Report on our Form",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "MATTHEWS INTERNATIONAL CORP (63296)",
+   "depot": "0001193125-26-015869",
+   "avant_apres": {
+    "8": [
+     null,
+     "Approval of the Amendment of the Articles of Incorporation to Eliminate Certain Supermajority Voting Requirements (Page"
+    ],
+    "25": [
+     "(b) per Exchange Act Rules",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "titre": "Nuveen Credit Strategies Income Fund (1227476)",
+   "depot": "0001193125-26-088813",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Cohen & Steers Ltd Duration Preferred & Income Fund, Inc. (1548717)",
+   "depot": "0001193125-26-090317",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ]
+   },
+   "titres_vus": [
+    1
+   ]
+  },
+  {
+   "titre": "Churchill Downs Inc (20212)",
+   "depot": "0001193125-26-104118",
+   "avant_apres": {
+    "7": [
+     "Management’s Discussion and Analysis of Financial Condition and Results of Operations” in the Company’s Form 10-K for",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "LANDSTAR SYSTEM INC (853816)",
+   "depot": "0001193125-26-118697",
+   "avant_apres": {},
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Targa Resources Corp. (1389170)",
+   "depot": "0001193125-26-126280",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ],
+    "2": [
+     null,
+     "RATIFICATION OF SELECTION OF INDEPENDENT AUDITORS"
+    ],
+    "3": [
+     null,
+     "ADVISORY VOTE ON EXECUTIVE COMPENSATION"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Agape ATP Corp (1713210)",
+   "depot": "0001493152-26-001035",
+   "avant_apres": {
+    "2": [
+     "BY A RESOLUTION OF MEMBERS, TO APPROVE THE RE-APPOINTMENT OF FIVE DIRECTORS,",
+     "BY A RESOLUTION OF MEMBERS, TO APPROVE THE RE-APPOINTMENT OF FIVE DIRECTORS, HOW KOK CHOONG, WILFREDO FERNANDO CORTIZO,"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "titre": "SafeSpace Global Corp (1584693)",
+   "depot": "0001493152-26-007536",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "ALPHATIME ACQUISITION CORP (1889106)",
+   "depot": "0001493152-26-010341",
+   "avant_apres": {
+    "22": [
+     "NO. 1—THE EXTENSION AMENDMENT PROPOSAL",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    15,
+    22
+   ]
+  },
+  {
+   "titre": "Twist Bioscience Corp (1581280)",
+   "depot": "0001581280-26-000006",
+   "avant_apres": {
+    "2": [
+     "NON-BINDING, ADVISORY VOTE TO APPROVE THE COMPENSATION OF OUR",
+     "NON-BINDING, ADVISORY VOTE TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS"
+    ],
+    "3": [
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC",
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Onfolio Holdings, Inc (1825452)",
+   "depot": "0001654954-26-001191",
+   "avant_apres": {
+    "20": [
+     "PROPOSAL FOUR: THE AUTHORIZED SHARE INCREASE PROPOSAL",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "CARRIER GLOBAL Corp (1783180)",
+   "depot": "0001783180-26-000016",
+   "avant_apres": {
+    "1": [
+     "Election of Directors Our Board recommends a",
+     "Election of Directors"
+    ],
+    "3": [
+     "Ratify Appointment of Independent Auditor for 2026 Our Board recommends a",
+     "Ratify Appointment of Independent Auditor for 2026"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Picard Medical, Inc. (2030617)",
+   "depot": "0001829126-26-001453",
+   "avant_apres": {},
+   "titres_vus": []
+  }
+ ]
+}

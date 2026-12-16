@@ -3076,6 +3076,124 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
     return advice
 
 
+# D212-3 : un titre qui finit ainsi continue à la ligne suivante (« RATIFICATION OF »).
+_UNFINISHED = re.compile(
+    r"(?:[&,]|\b(?:of|on|the|for|and|to|in|a|an|by|our|as|with|independent|registered|public|named"
+    rf"|executive|eleven|twelve|{'|'.join(_NUMBER_WORDS)}))$", re.I)
+_TWO_PAGES = re.compile(r"\s\d{1,3}\s.*\s\d{1,3}\b")  # « DIRECTORS 7 CORPORATE GOVERNANCE 13 »
+# Une phrase sous le titre, ou la ligne d'un résumé qui porte déjà l'avis.
+_NOT_A_TITLE = re.compile(
+    r"^(?:table of contents|other matters|(?:the|our) board)\b|\brequires?\b|\bvote\s+[\"“]?for\b",
+    re.I)
+_PAGE_FIRST = re.compile(r"[^\w\n]*\d{1,3}\b(?!%)")  # « Proposal Three ...... 44 » (FIBK)
+_TITLE_REACH = 600
+# « IF PROPOSAL 1 IS APPROVED » est la fin d'un intitulé, pas une autre résolution (PR).
+_OTHER_PROPOSAL = re.compile(r"(?<!\bif )\bproposals?\s", re.I)
+_TITLE_CUT = 100  # au-delà, edgartools a pu couper lui-même au milieu d'une phrase
+
+
+def _too_short(title: str) -> bool:
+    return sum(map(len, re.findall(r"[A-Za-z]{4,}", title))) < 10
+
+
+def _is_title(title: str) -> bool:
+    """Un intitulé, pas une phrase sur la majorité requise ni une ligne de sommaire."""
+    words = re.findall(r"[A-Za-z]{4,}", title)
+    return (not _too_short(title) and not title[0].islower()
+            # KO n° 8 : « SHAREOWNER PROPOSAL requesting a report on … ».
+            and (sum(w[0].isupper() for w in words) >= 0.6 * len(words)
+                 or all(w.isupper() for w in words[:2]))
+            and not _PROPOSAL_REFS.search(title) and not _TWO_PAGES.search(title)
+            and not _NOT_A_TITLE.search(title))
+
+
+def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], set[int]]:
+    """Par numéro, son intitulé recevable ; les numéros vus ; ceux d'un titre « Proposal ».
+
+    « Item 7 » n'en est pas : c'est aussi le nom d'une rubrique du rapport annuel.
+    « Item No. 2 » en est (IMAX).
+    """
+    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " "))
+    found: list[tuple[bool, int, str]] = []
+    seen: set[int] = set()
+    headed: set[int] = set()
+    for at, numbers, _, listed in _proposal_sections(text):
+        if len(numbers) != 1:
+            continue
+        number = next(iter(numbers))
+        seen.add(number)
+        if not re.search(r"\bitem\s+(?!no)", text[text.rfind("\n", 0, at) + 1:at], re.I):
+            headed.add(number)
+        if _PAGE_FIRST.match(text, at):
+            continue
+        title, paged = "", listed
+        # Un sommaire finit avec sa ligne ; un titre peut laisser son premier mot seul (ACFN).
+        for line in text[at:at + _TITLE_REACH].split("\n")[:1 if listed else None]:
+            line = line.strip(" \t:.|–—-─_")
+            if re.search(r"[A-Za-z]{2}", line):
+                whole = re.sub(r"\s*\.{3,}.*|\s+\d{1,3}$", "", line)  # la page d'un sommaire
+                paged = paged or whole != line
+                title = f"{title} {whole}".strip()
+                if " " in title and not _too_short(title) and not _UNFINISHED.search(title):
+                    break
+        # Lu avant `clean`, qui coupe à 120 caractères n'importe où.
+        if title and _is_title(title) and not _UNFINISHED.search(title):
+            found.append((paged, number, clean(title)))
+    titles: dict[int, str] = {}
+    # Le corps avant le sommaire : celui d'Abacus nomme encore le plan de 2024.
+    for _, number, title in sorted(found, key=lambda f: f[0]):
+        titles.setdefault(number, title)
+    return titles, seen, headed
+
+
+def read_every_proposal(extractor: Any) -> None:
+    """D212-3 : la liste des résolutions suit la numérotation de la circulaire.
+
+    edgartools ne lit pas « PROPOSAL ONE » (NEM : aucune résolution), prend pour un
+    doublon deux intitulés qui commencent pareil (KO n° 7), un filet pour un titre
+    (KO n° 8), et la rubrique « Item 7 » du rapport annuel pour une résolution
+    (ALGN). Posé AVANT `read_board_sentence`, qui pose les avis
+    (`docs/phase0/resolutions-sautees.md`).
+    """
+    if getattr(extractor, "_reads_every_proposal", False):
+        return
+    extract = extractor.extract_voting_proposals
+
+    def extract_voting_proposals(text: str) -> list[Any]:
+        served = {p.number: p for p in extract(text)}
+        if not text:
+            return []
+        titles, seen, headed = _proposal_titles(text, extractor._clean_description)
+        advised = board_advice(text)
+
+        def titled(number: int) -> Any:
+            return extractor.VotingProposal(
+                number=number, description=titles[number],
+                proposal_type=extractor._classify_proposal(titles[number]))
+
+        read = {
+            n: titled(n) if n in titles and (
+                not re.search(r"[A-Za-z]{2}", p.description)
+                or len(p.description) < _TITLE_CUT and _UNFINISHED.search(p.description)
+                and not p.description.endswith(" FOR")  # l'avis, pas une coupe (WHR)
+                or _OTHER_PROPOSAL.search(p.description)
+                and _named_proposals(p.description) - {n}) else p
+            for n, p in served.items()}
+        for number in sorted(titles.keys() - read.keys()):
+            if (number == 1 or number - 1 in read) and (number in headed or number in advised):
+                read[number] = titled(number)
+        run = next(n for n in itertools.count(1) if n not in read)
+        if not served and (run in seen or any(n >= run for n in advised)):
+            return []  # entière ou pas du tout
+        # Après un trou, sans avis du conseil : une rubrique du rapport annuel, une page.
+        # Sauf juste après, sous un titre « Proposal » (SITE Centers n° 4).
+        return [read[n] for n in sorted(read)
+                if n < run or n in advised or n == run + 1 and n in headed]
+
+    extractor.extract_voting_proposals = extract_voting_proposals
+    extractor._reads_every_proposal = True
+
+
 _NUMBER_OR_RANGE = re.compile(
     rf"(\d+|\b(?:{'|'.join(_NUMBER_WORDS)})\b)|\b(?:through|to)\b|[-–]", re.I)
 

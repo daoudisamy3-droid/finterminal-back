@@ -1,0 +1,332 @@
+{
+ "count": {
+  "depots": 60,
+  "vides_avant": 7,
+  "vides_apres": 4,
+  "resolutions_avant": 199,
+  "resolutions_apres": 208,
+  "ajoutees": 14,
+  "retirees": 5,
+  "renommees": 12
+ },
+ "lignes": [
+  {
+   "titre": "AMERICAN INTERNATIONAL GROUP, INC. (5272)",
+   "depot": "0000005272-25-000025",
+   "avant_apres": {
+    "4": [
+     "Ratify Appointment of PwC to",
+     "Ratify Appointment of PwC to Serve as Independent Auditor for 2025"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "Valaris Ltd (314808)",
+   "depot": "0000314808-25-000063",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Meritage Homes CORP (833079)",
+   "depot": "0000833079-25-000081",
+   "avant_apres": {
+    "2": [
+     "(Ratification of Independent Registered Public Accounting Firm) and will not be able to vote your shares on Proposal 1",
+     "Ratification of Independent Registered Public Accounting Firm"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "titre": "AMPHENOL CORP /DE/ (820313)",
+   "depot": "0001104659-25-032005",
+   "avant_apres": {
+    "7": [
+     "Management’s Discussion and Analysis of Financial Condition and Results of Operations of the Company’s 2024 Annual",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "titre": "Calamos Global Dynamic Income Fund (1396277)",
+   "depot": "0001104659-25-047185",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "MAIA Biotechnology, Inc. (1878313)",
+   "depot": "0001140361-25-012689",
+   "avant_apres": {
+    "1": [
+     "Election of Directors,” FOR “Proposal 2 Ratification of the Appointment of Grant Thornton LLP as Our Independent",
+     "ELECTION OF DIRECTORS"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "CVRx, Inc. (1235912)",
+   "depot": "0001140361-25-015190",
+   "avant_apres": {
+    "2": [
+     "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC",
+     "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "CarParts.com, Inc. (1378950)",
+   "depot": "0001140361-25-016677",
+   "avant_apres": {
+    "1": [
+     null,
+     "Election of Directors"
+    ],
+    "2": [
+     null,
+     "Ratification of Appointment of Independent Registered Public Accounting Firm"
+    ],
+    "3": [
+     null,
+     "Advisory Vote on Executive Compensation"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "MRC GLOBAL INC. (1439095)",
+   "depot": "0001193125-25-083481",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Alto Ingredients, Inc. (778164)",
+   "depot": "0001213900-25-037629",
+   "avant_apres": {
+    "1": [
+     "Election to our Board of the six nominees named in",
+     "Election of Directors"
+    ],
+    "2": [
+     "“FOR” the approval of our executive",
+     "ADVISORY VOTE ON EXECUTIVE COMPENSATION"
+    ],
+    "3": [
+     "“FOR” for the approval of a",
+     "ADVISORY VOTE ON THE FREQUENCY"
+    ],
+    "4": [
+     "Ratification of the appointment of RSM US LLP as",
+     "Ratification of Appointment of Independent Registered Public Accounting Firm"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "LEMAITRE VASCULAR INC (1158895)",
+   "depot": "0001437749-25-012238",
+   "avant_apres": {
+    "3": [
+     "ADVISORY VOTE ON THE FREQUENCY OF",
+     "ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY VOTES ON EXECUTIVE COMPENSATION"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "Carlyle Group Inc. (1527166)",
+   "depot": "0001527166-25-000032",
+   "avant_apres": {
+    "2": [
+     "Ratification of Ernst & Young LLP as Our",
+     "Ratification of Ernst & Young LLP as Our Independent Registered Public Accounting Firm"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Weave Communications, Inc. (1609151)",
+   "depot": "0001609151-25-000037",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ],
+    "2": [
+     null,
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "Zai Lab Ltd (1704292)",
+   "depot": "0001628280-25-020478",
+   "avant_apres": {},
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "titre": "Bayview Acquisition Corp (1969475)",
+   "depot": "0001641172-25-009766",
+   "avant_apres": {
+    "22": [
+     "If the Extension Amendment Proposal is Not Approved",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "F&M BANK CORP (740806)",
+   "depot": "0001654954-25-004443",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ],
+    "2": [
+     null,
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ],
+    "3": [
+     null,
+     "ADVISORY (NON-BINDING) VOTE ON COMPENSATION OF THE NAMED EXECUTIVE OFFICERS"
+    ],
+    "4": [
+     null,
+     "ADVISORY (NON-BINDING) VOTE ON FREQUENCY OF FUTURE ADVISORY VOTES ON EXECUTIVE COMPENSATION"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "Heritage Distilling Holding Company, Inc. (1788230)",
+   "depot": "0001788230-25-000111",
+   "avant_apres": {
+    "1": [
+     "Director Proposal; Proposal 2 - Advisory Compensation Proposal; Proposal 3 - Advisory Vote Proposal; Proposal 4 - ELOC",
+     "DIRECTOR PROPOSAL"
+    ],
+    "2": [
+     null,
+     "ADVISORY COMPENSATION PROPOSAL"
+    ],
+    "5": [
+     null,
+     "SPA SHARE ISSUANCE PROPOSAL"
+    ],
+    "6": [
+     null,
+     "AUTHORIZED SHARE PROPOSAL"
+    ],
+    "7": [
+     "Incentive Plan Proposal; Proposal 8 - Auditor Proposal; and, Proposal 9 - Adjournment Proposal, as further described in",
+     "INCENTIVE PLAN PROPOSAL"
+    ],
+    "8": [
+     null,
+     "AUDITOR PROPOSAL"
+    ],
+    "9": [
+     null,
+     "ADJOURNMENT PROPOSAL"
+    ],
+    "16": [
+     "Proposal Two - Advisory Compensation Proposal",
+     null
+    ],
+    "22": [
+     "Proposal Four - ELOC Share Issuance Proposal",
+     null
+    ],
+    "29": [
+     "Proposal Six - Authorized Share Proposal",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ ]
+}

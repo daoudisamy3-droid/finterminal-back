@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 15:54 UTC",
-      "reveil_precedent": "D210-2 : la paie des administrateurs, dont Procter & Gamble et FedEx",
-      "reveil_prochain": "D212-3, D203-2, D208-3, D210-3, puis R87",
+      "mis_a_jour": "2026-12-16 16:40 UTC",
+      "reveil_precedent": "D212-3 : des résolutions absentes, dont Coca-Cola et Newmont",
+      "reveil_prochain": "D212-4, D203-2, D208-3, D210-3, D212-5, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 522 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 550 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -788,7 +788,9 @@
     { "ref": "D208-3", "type": "dette", "titre": "Gouvernance : les attributions d'Enterprise Products et de Rollins restent vides", "etat": "PRÊT", "pr": "—", "note": "Une poignée de mises en page à part. Aucune détenue ni suivie." },
     { "ref": "D212", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, 4,24 voix « contre » un administrateur", "etat": "LIVRÉ", "pr": "#1177", "note": "C'était un pourcentage : 135 974 332 voix contre Herb Allen. Quinze sociétés, dont IBM et PayPal, retrouvent des résolutions absentes. Aucune détenue ni suivie." },
     { "ref": "D212-2", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, un avis « contre » ses propres auditeurs", "etat": "LIVRÉ", "pr": "#1178", "note": "Dix avis « contre » faux retirés, dont Dominion Energy et Synopsys. TMDX retrouve trois avis sur quatre." },
-    { "ref": "D212-3", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, une résolution sans titre, une absente et aucun dirigeant", "etat": "PRÊT", "pr": "—", "note": "Deux titres qui commencent pareil passent pour un doublon. Ni détenu ni suivi." },
+    { "ref": "D212-3", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, une résolution sans titre, une absente et aucun dirigeant", "etat": "LIVRÉ", "pr": "#1185", "note": "135 résolutions retrouvées sur 422 sociétés lues, dont Newmont, qui n'en montrait aucune ; 35 fausses retirées. Monolithic Power, suivie, passe d'une à trois." },
+    { "ref": "D212-4", "type": "dette", "titre": "Gouvernance : une phrase du mode d'emploi à la place du titre d'une résolution", "etat": "PRÊT", "pr": "—", "note": "Monolithic Power, suivie, est concernée : sa première résolution est l'élection des administrateurs." },
+    { "ref": "D212-5", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Coca-Cola, et des résolutions en chiffres romains", "etat": "PRÊT", "pr": "—", "note": "Ni détenus ni suivis." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
@@ -817,6 +819,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 16:40 UTC", "etape": "Gouvernance : des résolutions soumises au vote manquaient (D212-3)", "resultat": "Coca-Cola affiche ses huit résolutions, Newmont trois au lieu d'aucune. Une rubrique du rapport annuel ne passe plus pour une résolution chez Align ou Roblox.", "suite": "D212-4, D203-2, D208-3, D210-3, D212-5, puis R87." },
     { "date": "2026-12-16 15:54 UTC", "etape": "Gouvernance : la paie des administrateurs de Procter & Gamble (D210-2)", "resultat": "Quatorze administrateurs s'affichent chez Procter & Gamble, dix chez FedEx, où il n'y en avait aucun. Les sociétés déjà justes ne changent pas.", "suite": "D212-3, D203-2, D208-3, D210-3, puis R87." },
     { "date": "2026-12-16 15:28 UTC", "etape": "Gouvernance : l'écran dit quand des votes n'ont pas été lus (F138)", "resultat": "Sur Adaptive Biotechnologies, quatre tableaux de votes ne sont pas lus : l'écran le dit au lieu d'annoncer qu'il n'y en a pas.", "suite": "D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 14:29 UTC", "etape": "Gouvernance : des votes d'actionnaires manquaient (D214)", "resultat": "Une société sur douze retrouve des votes absents, dont Chevron, qui n'en montrait aucun. Les votes déjà affichés étaient justes et ne changent pas.", "suite": "F138 (écran), puis D210-2, D212-3, D203-2, D208-3, R87." },

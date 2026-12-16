@@ -1,0 +1,661 @@
+{
+ "vu": {
+  "tables": 4767,
+  "rows": 39342,
+  "C1_lost": [],
+  "C2_not_printed": [],
+  "C3_duplicates": [],
+  "changed_tables": 9,
+  "changed": [
+   {
+    "symbol": "AP",
+    "table": "executives",
+    "rows": [
+     [
+      "J. Brett McBrayer",
+      2025,
+      {
+       "name": [
+        "PEO—J. Brett McBrayer",
+        "J. Brett McBrayer"
+       ]
+      }
+     ],
+     [
+      "J. Brett McBrayer",
+      2024,
+      {
+       "name": [
+        "PEO—J. Brett McBrayer",
+        "J. Brett McBrayer"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "UFI",
+    "table": "executives",
+    "rows": [
+     [
+      "Hongjun Ning",
+      2026,
+      {
+       "name": [
+        "Hongjun",
+        "Hongjun Ning"
+       ],
+       "title": [
+        "EVP, President of Ning",
+        "EVP, President of UTSC, and President of UAP"
+       ]
+      }
+     ],
+     [
+      "Hongjun Ning",
+      2025,
+      {
+       "name": [
+        "Hongjun",
+        "Hongjun Ning"
+       ],
+       "title": [
+        "EVP, President of Ning",
+        "EVP, President of UTSC, and President of UAP"
+       ]
+      }
+     ],
+     [
+      "Hongjun Ning",
+      2024,
+      {
+       "name": [
+        "Hongjun",
+        "Hongjun Ning"
+       ],
+       "title": [
+        "EVP, President of Ning",
+        "EVP, President of UTSC, and President of UAP"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "REA",
+    "table": "executives",
+    "rows": [
+     [
+      "Renato Aureo de Paula Gonzaga",
+      2025,
+      {
+       "title": [
+        "",
+        "Statutory Manager"
+       ]
+      }
+     ],
+     [
+      "Renato Aureo de Paula Gonzaga",
+      2024,
+      {
+       "name": [
+        "Statutory Manager",
+        "Renato Aureo de Paula Gonzaga"
+       ],
+       "title": [
+        "",
+        "Statutory Manager"
+       ]
+      }
+     ],
+     [
+      "João Paulo Agapito da Veiga",
+      2025,
+      {
+       "title": [
+        "",
+        "Statutory Manager"
+       ]
+      }
+     ],
+     [
+      "João Paulo Agapito da Veiga",
+      2024,
+      {
+       "name": [
+        "Statutory Manager",
+        "João Paulo Agapito da Veiga"
+       ],
+       "title": [
+        "",
+        "Statutory Manager"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "SSB",
+    "table": "directors",
+    "rows": [
+     [
+      "David R. Brooks",
+      null,
+      {
+       "fees_earned": [
+        null,
+        60000
+       ],
+       "other_compensation": [
+        null,
+        12800000
+       ]
+      }
+     ],
+     [
+      "Ronald M. Cofield, Sr.",
+      null,
+      {
+       "fees_earned": [
+        null,
+        119853
+       ]
+      }
+     ],
+     [
+      "Shantella E. Cooper",
+      null,
+      {
+       "fees_earned": [
+        null,
+        107083
+       ]
+      }
+     ],
+     [
+      "Jean E. Davis",
+      null,
+      {
+       "fees_earned": [
+        null,
+        57083
+       ]
+      }
+     ],
+     [
+      "Martin B. Davis",
+      null,
+      {
+       "fees_earned": [
+        null,
+        112500
+       ]
+      }
+     ],
+     [
+      "Janet P. Froetscher",
+      null,
+      {
+       "fees_earned": [
+        null,
+        70417
+       ]
+      }
+     ],
+     [
+      "Douglas J. Hertz",
+      null,
+      {
+       "fees_earned": [
+        null,
+        185000
+       ]
+      }
+     ],
+     [
+      "Merriann Metz",
+      null,
+      {
+       "fees_earned": [
+        null,
+        92917
+       ]
+      }
+     ],
+     [
+      "G. Ruffner Page Jr.",
+      null,
+      {
+       "fees_earned": [
+        null,
+        101667
+       ]
+      }
+     ],
+     [
+      "William Knox Pou, Jr.",
+      null,
+      {
+       "fees_earned": [
+        null,
+        107500
+       ]
+      }
+     ],
+     [
+      "James W. Roquemore",
+      null,
+      {
+       "fees_earned": [
+        null,
+        103750
+       ]
+      }
+     ],
+     [
+      "David G. Salyers",
+      null,
+      {
+       "fees_earned": [
+        null,
+        95000
+       ]
+      }
+     ],
+     [
+      "G. Stacy Smith",
+      null,
+      {
+       "fees_earned": [
+        null,
+        70417
+       ]
+      }
+     ],
+     [
+      "Joshua A. Snively",
+      null,
+      {
+       "fees_earned": [
+        null,
+        115000
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "LOAR",
+    "table": "executives",
+    "rows": [
+     [
+      "Dirkson Charles",
+      2025,
+      {
+       "name": [
+        "Charles",
+        "Dirkson Charles"
+       ]
+      }
+     ],
+     [
+      "Dirkson Charles",
+      2024,
+      {
+       "name": [
+        "Charles",
+        "Dirkson Charles"
+       ]
+      }
+     ],
+     [
+      "Dirkson Charles",
+      2023,
+      {
+       "name": [
+        "Charles",
+        "Dirkson Charles"
+       ]
+      }
+     ],
+     [
+      "Glenn D’Alessandro",
+      2025,
+      {
+       "name": [
+        "Glenn",
+        "Glenn D’Alessandro"
+       ],
+       "title": [
+        "",
+        "Treasurer and Chief Financial Officer"
+       ]
+      }
+     ],
+     [
+      "Glenn D’Alessandro",
+      2024,
+      {
+       "name": [
+        "D’Alessandro",
+        "Glenn D’Alessandro"
+       ]
+      }
+     ],
+     [
+      "Glenn D’Alessandro",
+      2023,
+      {
+       "name": [
+        "D’Alessandro",
+        "Glenn D’Alessandro"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "UG",
+    "table": "executives",
+    "rows": [
+     [
+      "Peter A. Hiltunen",
+      2025,
+      {
+       "title": [
+        "Senior Vice President",
+        "Senior Vice President Production Manager"
+       ]
+      }
+     ],
+     [
+      "Peter A. Hiltunen",
+      2024,
+      {
+       "name": [
+        "Production Manager",
+        "Peter A. Hiltunen"
+       ],
+       "title": [
+        "",
+        "Senior Vice President Production Manager"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "THFF",
+    "table": "executives",
+    "rows": [
+     [
+      "Norman D. Lowery",
+      2025,
+      {
+       "title": [
+        "Chief Executive Officer, First Financial Bank, N.A. and",
+        "Chief Executive Officer, First Financial Bank, N.A. and First Financial Corporation"
+       ]
+      }
+     ],
+     [
+      "Norman D. Lowery",
+      2024,
+      {
+       "title": [
+        "Chief Executive Officer, First Financial Bank, N.A. and",
+        "Chief Executive Officer, First Financial Bank, N.A. and First Financial Corporation"
+       ]
+      }
+     ],
+     [
+      "Norman D. Lowery",
+      2023,
+      {
+       "title": [
+        "Chief Executive Officer, First Financial Bank, N.A. and",
+        "Chief Executive Officer, First Financial Bank, N.A. and First Financial Corporation"
+       ]
+      }
+     ],
+     [
+      "Rodger A. McHargue",
+      2025,
+      {
+       "name": [
+        "First Financial CorporationRodger A. McHargue",
+        "Rodger A. McHargue"
+       ]
+      }
+     ],
+     [
+      "Rodger A. McHargue",
+      2024,
+      {
+       "name": [
+        "First Financial CorporationRodger A. McHargue",
+        "Rodger A. McHargue"
+       ]
+      }
+     ],
+     [
+      "Rodger A. McHargue",
+      2023,
+      {
+       "name": [
+        "First Financial CorporationRodger A. McHargue",
+        "Rodger A. McHargue"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "FNMA",
+    "table": "directors",
+    "rows": [
+     [
+      "Stephen B. Ashley",
+      null,
+      {
+       "stock_awards": [
+        null,
+        21802
+       ],
+       "option_awards": [
+        null,
+        17732
+       ]
+      }
+     ],
+     [
+      "Dennis R. Beresford",
+      null,
+      {
+       "stock_awards": [
+        null,
+        13980
+       ]
+      }
+     ],
+     [
+      "Kenneth M.\n    Duberstein",
+      null,
+      {
+       "option_awards": [
+        null,
+        24762
+       ]
+      }
+     ],
+     [
+      "Brenda J. Gaines",
+      null,
+      {
+       "stock_awards": [
+        null,
+        20317
+       ]
+      }
+     ],
+     [
+      "Karen N. Horn",
+      null,
+      {
+       "stock_awards": [
+        null,
+        20317
+       ]
+      }
+     ],
+     [
+      "Bridget A. Macaskill",
+      null,
+      {
+       "stock_awards": [
+        null,
+        8595
+       ]
+      }
+     ],
+     [
+      "Joe K.\n    Pickett",
+      null,
+      {
+       "stock_awards": [
+        null,
+        21802
+       ],
+       "option_awards": [
+        null,
+        17732
+       ]
+      }
+     ],
+     [
+      "Leslie Rahl",
+      null,
+      {
+       "stock_awards": [
+        null,
+        22510
+       ],
+       "option_awards": [
+        null,
+        17732
+       ]
+      }
+     ],
+     [
+      "Greg C. Smith",
+      null,
+      {
+       "stock_awards": [
+        null,
+        32926
+       ],
+       "option_awards": [
+        null,
+        2491
+       ]
+      }
+     ],
+     [
+      "H. Patrick Swygert",
+      null,
+      {
+       "stock_awards": [
+        null,
+        21802
+       ],
+       "option_awards": [
+        null,
+        17732
+       ]
+      }
+     ],
+     [
+      "John K. Wulff",
+      null,
+      {
+       "stock_awards": [
+        null,
+        18253
+       ],
+       "option_awards": [
+        null,
+        9038
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "symbol": "SCIA",
+    "table": "executives",
+    "rows": [
+     [
+      "Jeremiah R. Young",
+      2025,
+      {
+       "name": [
+        "PEO Jeremiah R. Young",
+        "Jeremiah R. Young"
+       ]
+      }
+     ],
+     [
+      "Jeremiah R. Young",
+      2024,
+      {
+       "name": [
+        "PEO Jeremiah R. Young",
+        "Jeremiah R. Young"
+       ]
+      }
+     ],
+     [
+      "Jeremiah R. Young",
+      2023,
+      {
+       "name": [
+        "PEO Jeremiah R. Young",
+        "Jeremiah R. Young"
+       ]
+      }
+     ],
+     [
+      "Gerald S. Blaskie",
+      2025,
+      {
+       "name": [
+        "PFO Gerald S. Blaskie",
+        "Gerald S. Blaskie"
+       ]
+      }
+     ],
+     [
+      "Gerald S. Blaskie",
+      2024,
+      {
+       "name": [
+        "PFO Gerald S. Blaskie",
+        "Gerald S. Blaskie"
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "neuf": {
+  "tables": 178,
+  "rows": 932,
+  "C1_lost": [],
+  "C2_not_printed": [],
+  "C3_duplicates": [],
+  "changed_tables": 0,
+  "changed": []
+ }
+}

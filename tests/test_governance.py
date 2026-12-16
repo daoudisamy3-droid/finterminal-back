@@ -1124,6 +1124,10 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     ("Andy (Kuo-Ting) Tsong", "Andy (Kuo-Ting) Tsong"),
     ("Melissa Kapity (formerly Aquino)", "Melissa Kapity (formerly Aquino)"),
     ("Randall Forner", "Randall Forner"),
+    # D211.
+    ("PFO Gerald S. Blaskie", "Gerald S. Blaskie"),
+    ("Statutory Manager (10)", ""),
+    ("Jane Doe Manager", "Jane Doe Manager"),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor
@@ -2411,6 +2415,60 @@ def test_a_pay_is_not_served_under_a_badly_cut_name(symbol, total, person, serve
         return next((r["name"] for r in rows if r["total"] == total), None)
 
     assert (holder(False), holder(True)) == (served_before, person)
+
+
+def _read_without_and_with(symbol, table):
+    """Les tableaux gelés d'un titre, sans puis avec les règles de D211."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_noms_restants import read
+
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grids = [g for s, t, g in cases._seen() if s == symbol and t == table]
+    assert grids
+    return [[r for g in grids for r in read(table, g, rule)] for rule in (False, True)]
+
+
+@pytest.mark.parametrize("symbol, total, person, served_before", [
+    ("UG", 232872, "Peter A. Hiltunen", "Production Manager"),
+    ("REA", 36109, "Renato Aureo de Paula Gonzaga", "Statutory Manager"),
+    ("REA", 14563, "João Paulo Agapito da Veiga", "Statutory Manager"),
+    ("UFI", 1096117, "Hongjun Ning", "Hongjun"),
+    ("LOAR", 3890915, "Dirkson Charles", "Charles"),
+    ("LOAR", 1441365, "Glenn D’Alessandro", "D’Alessandro"),
+    ("AP", 2065460, "J. Brett McBrayer", "PEO—J. Brett McBrayer"),
+    ("THFF", 885295, "Rodger A. McHargue", "First Financial CorporationRodger A. McHargue"),
+])
+def test_a_position_or_half_a_name_no_longer_holds_a_pay(symbol, total, person, served_before):
+    """D211, sur les tableaux gelés (`docs/phase0/noms-restants.md`)."""
+    before, after = _read_without_and_with(symbol, "executives")
+    assert [next(r["name"] for r in rows if r["total"] == total)
+            for rows in (before, after)] == [served_before, person]
+
+
+def test_surnames_alone_are_not_joined_into_one_person():
+    """FOSL ne publie que des noms de famille : Fogliato et Greben sont deux personnes."""
+    before, after = _read_without_and_with("FOSL", "executives")
+    assert before == after
+
+
+def test_a_column_is_kept_when_the_issuer_rows_exceed_their_total():
+    """SSB : trois administrateurs sur quatorze dépassent leur total publié."""
+    before, after = _read_without_and_with("SSB", "directors")
+    assert before[0]["fees_earned"] is None
+    assert (after[0]["name"], after[0]["fees_earned"], after[0]["other_compensation"]) == (
+        "David R. Brooks", 60000, 12800000)
+    assert [r["total"] for r in before] == [r["total"] for r in after]
+
+
+def test_a_column_left_out_is_still_refused():
+    """VNOM : 1 095 400 $ d'actions seraient servis en laissant 504 307 $ de côté."""
+    before, after = _read_without_and_with("VNOM", "executives")
+    assert before == after
 
 
 @pytest.mark.parametrize("header, expected", [

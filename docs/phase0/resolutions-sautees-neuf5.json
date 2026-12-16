@@ -1,0 +1,356 @@
+{
+ "count": {
+  "depots": 60,
+  "vides_avant": 15,
+  "vides_apres": 12,
+  "resolutions_avant": 148,
+  "resolutions_apres": 158,
+  "ajoutees": 17,
+  "retirees": 7,
+  "renommees": 5
+ },
+ "lignes": [
+  {
+   "titre": "Neuberger Berman Energy Infrastructure & Income Fund Inc. (1562051)",
+   "depot": "0000898432-24-000784",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "LOGITECH INTERNATIONAL S.A. (1032975)",
+   "depot": "0001032975-24-000052",
+   "avant_apres": {
+    "1": [
+     null,
+     "Approval of the Annual Report, the Consolidated Financial Statements and the Statutory Financial Statements of Logitech"
+    ],
+    "2": [
+     null,
+     "Advisory Vote to Approve Named Executive Officers Compensation for Fiscal Year 2024"
+    ],
+    "3": [
+     null,
+     "Advisory Vote on the Swiss Statutory Compensation Report for Fiscal Year 2024"
+    ],
+    "4": [
+     null,
+     "Advisory Vote on the Swiss Statutory Non-Financial Matters Report for Fiscal Year 2024"
+    ],
+    "5": [
+     null,
+     "Appropriation of Available Earnings and Declaration of Dividend"
+    ],
+    "6": [
+     null,
+     "Release of the Board of Directors and Executive Officers from Liability for Activities during Fiscal Year 2024"
+    ],
+    "7": [
+     null,
+     "Re-elections and Elections to the Board of Directors"
+    ],
+    "8": [
+     null,
+     "Election of the Chairperson of the Board"
+    ],
+    "9": [
+     null,
+     "Re-elections and Elections to the Compensation Committee"
+    ],
+    "10": [
+     null,
+     "Approval of Compensation for the Board of Directors for the 2024 to 2025 Board Year"
+    ],
+    "11": [
+     null,
+     "Approval of Compensation for the Group Management Team for Fiscal Year 2026"
+    ],
+    "12": [
+     null,
+     "Re-election of KPMG AG as Logitech’s Auditors and Ratification of the Appointment of KPMG LLP as Logitech’s Independent"
+    ],
+    "13": [
+     null,
+     "Re-election of Etude Regina Wenger & Sarah Keiser-Wüger as Independent Representative"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "titre": "Canopy Growth Corp (1737927)",
+   "depot": "0001104659-24-084685",
+   "avant_apres": {
+    "10": [
+     "No. 1 – Director Election Proposal",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "titre": "METHODE ELECTRONICS INC (65270)",
+   "depot": "0001140361-24-034662",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ],
+    "2": [
+     null,
+     "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ],
+    "3": [
+     null,
+     "ADVISORY VOTE ON EXECUTIVE COMPENSATION"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Apollo Realty Income Solutions, Inc. (1882850)",
+   "depot": "0001140361-24-040464",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Tilray Brands, Inc. (1731348)",
+   "depot": "0001140361-24-042191",
+   "avant_apres": {
+    "2": [
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT",
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "TCW Direct Lending VII LLC (1715933)",
+   "depot": "0001193125-24-191427",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "JPMORGAN TRUST II (763852)",
+   "depot": "0001193125-24-201115",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Atlantic Coastal Acquisition Corp. II (1893219)",
+   "depot": "0001193125-24-213079",
+   "avant_apres": {
+    "24": [
+     "UNITED STATES FEDERAL INCOME TAX CONSIDERATIONS",
+     null
+    ]
+   },
+   "titres_vus": []
+  },
+  {
+   "titre": "GOVERNMENT CASH MANAGEMENT PORTFOLIO (862064)",
+   "depot": "0001193125-24-222885",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "DEUTSCHE DWS VARIABLE SERIES II (810573)",
+   "depot": "0001193125-24-222887",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Planet Green Holdings Corp. (1117057)",
+   "depot": "0001213900-24-074808",
+   "avant_apres": {
+    "10": [
+     "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "TAKE TWO INTERACTIVE SOFTWARE INC (946581)",
+   "depot": "0001308179-24-000655",
+   "avant_apres": {
+    "3": [
+     "Ratification of Appointment of Independent Registered",
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "FRIEDMAN INDUSTRIES INC (39092)",
+   "depot": "0001437749-24-023617",
+   "avant_apres": {
+    "3": [
+     "RATIFICATION OF SELECTION OF",
+     "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "FIRST TRUST SENIOR FLOATING RATE INCOME FUND II (1282850)",
+   "depot": "0001445546-24-005332",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Trio Petroleum Corp. (1898766)",
+   "depot": "0001493152-24-025824",
+   "avant_apres": {
+    "12": [
+     "NO. 3 – THE 2022 PLAN AMENDMENTS PROPOSAL",
+     null
+    ],
+    "14": [
+     "NO. 4 — THE AUDITOR RATIFICATION PROPOSAL",
+     null
+    ],
+    "16": [
+     "NO. 5 — THE ADJOURNMENT PROPOSAL",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    14,
+    16
+   ]
+  },
+  {
+   "titre": "DIGITAL ALLY, INC. (1342958)",
+   "depot": "0001493152-24-028809",
+   "avant_apres": {
+    "1": [
+     null,
+     "APPROVAL OF THE NASDAQ PROPOSAL"
+    ]
+   },
+   "titres_vus": [
+    1
+   ]
+  },
+  {
+   "titre": "PHP Ventures Acquisition Corp. (1863460)",
+   "depot": "0001493152-24-031205",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "KENNAMETAL INC (55242)",
+   "depot": "0001558370-24-012834",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Federated Hermes Short-Intermediate Duration Municipal Trust (353101)",
+   "depot": "0001623632-24-001552",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Federated Hermes Index Trust (861469)",
+   "depot": "0001623632-24-001552",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Federated Hermes Premier Municipal Income Fund (1199004)",
+   "depot": "0001623632-24-001561",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "MFS SERIES TRUST IX (63075)",
+   "depot": "0001741773-24-003913",
+   "avant_apres": {
+    "1": [
+     "To elect, effective as of January 1, 2025,",
+     "To elect, effective as of January 1, 2025, Steven E."
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "Amcor plc (1748790)",
+   "depot": "0001748790-24-000027",
+   "avant_apres": {
+    "2": [
+     "Ratification of the Appointment of PricewaterhouseCoopers AG as Our Independent Registered Public",
+     "Ratification of the Appointment of PricewaterhouseCoopers AG as Our Independent Registered Public Accounting Firm for"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "Embrace Change Acquisition Corp. (1869601)",
+   "depot": "0001829126-24-005126",
+   "avant_apres": {
+    "21": [
+     "If the Extension Amendment Proposal is Not Approved",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  }
+ ]
+}

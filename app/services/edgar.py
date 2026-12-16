@@ -1299,7 +1299,10 @@ class EDGARService:
     #
     # v52 (D210-2) : les administrateurs de PG, PPG, FDX ou TKO sortent. Un payload v51
     # n'en sert aucun.
-    _GOVERNANCE_CACHE_VERSION = "v52"
+    #
+    # v53 (D212-3) : la liste des résolutions suit leur numérotation. Un payload v52 de
+    # NEM n'en sert aucune, et KO saute la n° 7.
+    _GOVERNANCE_CACHE_VERSION = "v53"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2306,6 +2309,7 @@ def _fetch_governance_sync(
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
+    governance.read_every_proposal(html_extractor)  # D212-3, avant les avis
     governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux
 
     if selection is None:

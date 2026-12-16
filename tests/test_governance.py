@@ -3445,6 +3445,126 @@ def test_the_effect_of_an_abstention_and_the_card_header_recommend_nothing():
     assert _board_sentence(text) == {1: None}
 
 
+def _every_proposal(text):
+    """Les intitulés servis par une copie neuve du lecteur d'edgartools."""
+    import importlib.util
+
+    spec = importlib.util.find_spec("edgar.proxy.html_extractor")
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    governance.read_every_proposal(h)
+    governance.read_every_proposal(h)  # rejouer ne change rien
+    return {p.number: p.description for p in h.extract_voting_proposals(text)}
+
+
+_FILL = "\n\n" + "x " * 200 + "\n\n"
+
+
+def test_ko_serves_the_skipped_proposal_and_the_one_under_a_rule():
+    """D212-3 (`docs/phase0/resolutions-sautees.md`) : la 7 manquait, la 8 était un filet."""
+    six = "SHAREOWNER PROPOSAL REQUESTING A REPORT ON DIVERSITY EFFORTS"
+    seven = "SHAREOWNER PROPOSAL REQUESTING A REPORT ON RISKS RELATED TO INGREDIENTS"
+    eight = "SHAREOWNER PROPOSAL requesting a report on sustainability disclosure"
+    against = "\n\nOur Board recommends a vote AGAINST this item.\n"
+    text = "".join(f"\nITEM {n}: {t}\n" for n, t in enumerate((
+        "Election of Directors", "Advisory Vote on Compensation", "Ratification of Auditors",
+        "Bylaw Amendment Request", "Plastics Packaging Report"), start=1))
+    text += (f"\nITEM 6:\n{six}{against}\nITEM 7:\n{seven}{against}"
+             f"\nITEM 8:\n{'─' * 300}\n{eight}{against}")
+    served = _every_proposal(text)
+    assert list(served) == [1, 2, 3, 4, 5, 6, 7, 8]
+    assert (served[7], served[8]) == (seven, eight)
+
+
+def test_a_number_written_in_letters_is_read():
+    """NEM, TRGP, AR : « PROPOSAL ONE » ne rendait aucune résolution."""
+    text = ("\nPROPOSAL ONE\n\nELECTION\nOF DIRECTORS" + _FILL +
+            "PROPOSAL TWO\n\nRATIFICATION OF APPOINTMENT OF INDEPENDENT\n\n"
+            "REGISTERED PUBLIC ACCOUNTING FIRM" + _FILL)
+    assert _every_proposal(text) == {
+        1: "ELECTION OF DIRECTORS",
+        2: "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"}
+
+
+def test_a_list_with_a_hole_is_refused_when_nothing_was_served():
+    text = ("\nPROPOSAL ONE\n\nELECTION OF DIRECTORS" + _FILL +
+            "PROPOSAL THREE\n\nADVISORY VOTE ON COMPENSATION\n"
+            "The Board recommends a vote FOR Proposal Three.\n")
+    assert _every_proposal(text) == {}
+
+
+def test_an_item_of_the_annual_report_is_not_a_proposal():
+    """ALGN, RBLX, APH servaient la rubrique 7 du rapport annuel comme une résolution."""
+    text = ("\nProposal 1: Election of Directors of the Company\n" + _FILL +
+            "Proposal 2: Ratification of Independent Auditors\n" + _FILL +
+            "See Part II, Item 7, Management’s Discussion and Analysis of Financial Condition\n")
+    assert list(_every_proposal(text)) == [1, 2]
+
+
+def test_a_real_proposal_after_a_hole_stays():
+    """SITE Centers : la 3 n'est pas lisible, la 4 est vraie."""
+    text = ("\nProposal 1: Election of Directors of the Company\n" + _FILL +
+            "Proposal 2: Ratification of Independent Auditors\n" + _FILL +
+            "Proposal 4: Approval of the Equity Incentive Plan\n")
+    assert list(_every_proposal(text)) == [1, 2, 4]
+
+
+def test_a_cut_title_is_completed_and_a_whole_one_is_left_alone():
+    text = ("\nProposal 1: Election of five directors for one year\n" + _FILL +
+            "Proposal 2: Ratification of Appointment of\nIndependent Auditors\n" + _FILL)
+    assert _every_proposal(text) == {
+        1: "Election of five directors for one year",
+        2: "Ratification of Appointment of Independent Auditors"}
+
+
+def test_the_neighbour_of_a_page_number_is_not_a_title():
+    """FIBK, sommaire en deux colonnes : la 3 recevait « Non-GAAP Financial Measures »."""
+    text = ("\nProposal One ....... 9 48\nProposal Two ....... 44 A-1\n\n"
+            "Non-GAAP Financial Measures\n" + _FILL +
+            "Proposal One\n\nElection of Directors" + _FILL +
+            "Proposal Two\n\nAdvisory Resolution on Executive\n\nCompensation" + _FILL)
+    assert _every_proposal(text) == {
+        1: "Election of Directors", 2: "Advisory Resolution on Executive Compensation"}
+
+
+def test_item_no_is_a_proposal_and_a_plain_item_needs_an_advice():
+    """IMAX écrit « Item No. 2 ». « Item Two » sans avis peut être une rubrique : liste refusée."""
+    body = "\n{} - ELECTION OF DIRECTORS" + _FILL + "{} - APPOINTMENT OF AUDITORS" + _FILL
+    assert list(_every_proposal(body.format("Item No. 1", "Item No. 2"))) == [1, 2]
+    plain = body.format("Item One", "Item Two") + "\nThe Board recommends a vote FOR Item {}.\n"
+    assert _every_proposal(plain.format("One")) == {}
+    assert list(_every_proposal(plain.format("1 and 2"))) == [1, 2]
+
+
+def test_a_condition_on_another_proposal_stays_in_the_title():
+    """Permian : « IF PROPOSAL 1 IS APPROVED » finit l'intitulé."""
+    title = "ELECTION OF ELEVEN DIRECTORS, IF PROPOSAL 1 IS APPROVED"
+    text = ("\nProposal 1: Approval of the Declassification\n" + _FILL +
+            f"Proposal 2: {title}\n" + _FILL + "Proposal 2\n\nElection of Directors" + _FILL)
+    assert _every_proposal(text)[2] == title
+
+
+@pytest.mark.parametrize("line", [
+    "The affirmative vote of the holders of a majority of the shares",
+    "Election of Directors requires Majority Approval",
+    "ELECTION OF DIRECTORS 7 CORPORATE GOVERNANCE 13",
+    "Election of Directors 21 Proposal Two Amendment of the Plan",
+    "Table of Contents and Definitions",
+    "The Board Recommends This Proposal",
+])
+def test_a_sentence_or_a_contents_line_is_not_a_title(line):
+    assert not governance._is_title(line)
+
+
+def test_fetch_governance_sync_reads_every_proposal_before_the_advice(monkeypatch):
+    seen: list[str] = []
+    for step in ("read_every_proposal", "read_board_sentence"):
+        monkeypatch.setattr(governance, step, lambda _, step=step: seen.append(step))
+    _patch_edgar(monkeypatch, _Statement())
+    _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert seen == ["read_every_proposal", "read_board_sentence"]
+
+
 def test_fetch_governance_sync_reads_the_board_sentence(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_board_sentence", seen.append)

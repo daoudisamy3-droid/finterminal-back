@@ -1,0 +1,436 @@
+{
+ "count": {
+  "depots": 60,
+  "vides_avant": 11,
+  "vides_apres": 7,
+  "resolutions_avant": 162,
+  "resolutions_apres": 178,
+  "ajoutees": 18,
+  "retirees": 2,
+  "renommees": 14
+ },
+ "lignes": [
+  {
+   "titre": "COUSINS PROPERTIES INC (25232)",
+   "depot": "0000025232-26-000031",
+   "avant_apres": {
+    "2": [
+     "ADVISORY APPROVAL OF",
+     "ADVISORY APPROVAL OF EXECUTIVE COMPENSATION"
+    ],
+    "4": [
+     "RATIFICATION OF",
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "TEXAS INSTRUMENTS INC (97476)",
+   "depot": "0000097476-26-000078",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "RENASANT CORP (715072)",
+   "depot": "0000715072-26-000030",
+   "avant_apres": {
+    "3": [
+     "Ratification of the Appointment of BDO USA, P.C. as Independent Registered Public Accountants for",
+     "Ratification of the Appointment of BDO USA, P.C. as Independent Registered Public Accountants for 2026"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "PARK NATIONAL CORP /OH/ (805676)",
+   "depot": "0000805676-26-000021",
+   "avant_apres": {
+    "8": [
+     "FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA” in Park’s 2025 Form 10-K for the assumptions used and additional",
+     null
+    ]
+   },
+   "titres_vus": []
+  },
+  {
+   "titre": "Mativ Holdings, Inc. (1000623)",
+   "depot": "0001000623-26-000021",
+   "avant_apres": {
+    "1": [
+     null,
+     "Election of Directors"
+    ],
+    "2": [
+     null,
+     "Ratification of Deloitte & Touche LLP as the Company’s Independent Registered Public Accounting Firm for 2026"
+    ],
+    "3": [
+     null,
+     "Non-Binding Advisory Vote to Approve Executive Compensation"
+    ],
+    "4": [
+     null,
+     "Approval of the Second Amendment to the Mativ Holdings, Inc. 2024 Equity and Incentive Plan"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "TEXAS CAPITAL BANCSHARES INC/TX (1077428)",
+   "depot": "0001077428-26-000040",
+   "avant_apres": {
+    "1": [
+     null,
+     "Election of Directors"
+    ],
+    "2": [
+     null,
+     "Ratification of the Appointment of Ernst & Young LLP as the Company’s Independent Registered Public Accounting Firm"
+    ],
+    "3": [
+     null,
+     "Advisory Approval of the Company’s Executive Compensation"
+    ],
+    "4": [
+     null,
+     "Approval of the Redomestication of the Company from Delaware to Texas by Conversion"
+    ],
+    "5": [
+     null,
+     "Advisory Approval of Increasing the Threshold Ownership to Submit Stockholder Proposals"
+    ],
+    "6": [
+     null,
+     "Adjournment of the Annual Meeting"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "titre": "QUALCOMM INC/DE (804328)",
+   "depot": "0001104659-26-005781",
+   "avant_apres": {
+    "3": [
+     "APPROVAL, ON AN ADVISORY BASIS,",
+     "APPROVAL, ON AN ADVISORY BASIS, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "titre": "NEWMONT Corp /DE/ (1164727)",
+   "depot": "0001104659-26-035211",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF DIRECTORS"
+    ],
+    "2": [
+     null,
+     "ADVISORY VOTE ON THE APPROVAL OF EXECUTIVE COMPENSATION"
+    ],
+    "3": [
+     null,
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "NORTH EUROPEAN OIL ROYALTY TRUST (72633)",
+   "depot": "0001140361-26-000503",
+   "avant_apres": {
+    "1": [
+     null,
+     "ELECTION OF TRUSTEES"
+    ],
+    "2": [
+     null,
+     "ADVISORY VOTE ON COMPENSATION OF THE TRUST’S MANAGING DIRECTOR"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "PBF Energy Inc. (1534504)",
+   "depot": "0001140361-26-009843",
+   "avant_apres": {
+    "7": [
+     "Management’s Discussion and Analysis of Financial...",
+     null
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "NOVAGOLD RESOURCES INC (1173420)",
+   "depot": "0001140361-26-010977",
+   "avant_apres": {
+    "5": [
+     null,
+     "Approve all unallocated entitlements under the Deferred Share Unit Plan"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "titre": "HARVARD BIOSCIENCE INC (1123494)",
+   "depot": "0001171843-26-000541",
+   "avant_apres": {
+    "1": [
+     "(the “Adjournment Proposal” or “Proposal 2”).",
+     "REVERSE STOCK SPLIT"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "Datadog, Inc. (1561550)",
+   "depot": "0001193125-26-079146",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Nuveen Real Asset Income & Growth Fund (1539337)",
+   "depot": "0001193125-26-088854",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "PCM FUND, INC. (908187)",
+   "depot": "0001193125-26-102147",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Morningstar, Inc. (1289419)",
+   "depot": "0001193125-26-129081",
+   "avant_apres": {
+    "3": [
+     "Proposal 3: Ratification of the Appointment of",
+     "Ratification of the Appointment of Independent Registered Public Accounting Firm"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "CNX Resources Corp (1070412)",
+   "depot": "0001308179-26-000153",
+   "avant_apres": {
+    "3": [
+     "Advisory Approval of CNX’s Named Executive",
+     "Advisory Approval of CNX’s Named Executive Officer Compensation"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "titre": "DIAMOND HILL FUNDS (1032423)",
+   "depot": "0001398344-26-002249",
+   "avant_apres": {
+    "2": [
+     "With respect to Proposal 1, for each Fund, a quorum for the Meeting will exist if shareholders",
+     "ELECT NINE TRUSTEES TO SERVE ON THE BOARD OF TRUSTEES OF THE TRUST"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "PARKE BANCORP, INC. (1315399)",
+   "depot": "0001437749-26-009139",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "First Trust Intermediate Duration Preferred & Income Fund (1567569)",
+   "depot": "0001445546-26-001864",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "Akari Therapeutics Plc (1541157)",
+   "depot": "0001493152-26-004754",
+   "avant_apres": {},
+   "titres_vus": []
+  },
+  {
+   "titre": "MOBIX LABS, INC (1855467)",
+   "depot": "0001493152-26-009114",
+   "avant_apres": {
+    "2": [
+     "Proposal to ratify the appointment of PricewaterhouseCoopers LLP (“PWC”) as",
+     "APPROVAL OF THE 2026 RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM PROPOSAL"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "HUNTINGTON INGALLS INDUSTRIES, INC. (1501585)",
+   "depot": "0001501585-26-000014",
+   "avant_apres": {
+    "3": [
+     "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+     "RATIFICATION OF APPOINTMENT OF INDEPENDENT AUDITOR"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "AUTONATION, INC. (350698)",
+   "depot": "0001628280-26-018696",
+   "avant_apres": {
+    "6": [
+     null,
+     "STOCKHOLDER PROPOSAL"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "titre": "TriSalus Life Sciences, Inc. (1826667)",
+   "depot": "0001628280-26-022124",
+   "avant_apres": {
+    "4": [
+     null,
+     "APPROVAL, ON AN ADVISORY BASIS, OF THE 2025 COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS (SAY-ON-PAY)"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "JELD-WEN Holding, Inc. (1674335)",
+   "depot": "0001674335-26-000050",
+   "avant_apres": {
+    "3": [
+     "Ratification of Selection of",
+     "Ratification of Selection of Independent Auditor for 2026"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "titre": "Golub Capital Private Credit Fund (1930087)",
+   "depot": "0001930087-26-000009",
+   "avant_apres": {
+    "1": [
+     "Proposal 2, the ratification of the selection of Ernst & Young LLP, is a routine matter.",
+     "ELECTION OF TRUSTEES"
+    ],
+    "2": [
+     "RATIFICATION OF",
+     "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2
+   ]
+  },
+  {
+   "titre": "Everus Construction Group, Inc. (2015845)",
+   "depot": "0002015845-26-000019",
+   "avant_apres": {
+    "3": [
+     "Ratification of the Appointment of",
+     "RATIFICATION OF THE APPOINTMENT OF KPMG LLP AS THE COMPANY’S INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR 2026"
+    ]
+   },
+   "titres_vus": [
+    1,
+    2,
+    3
+   ]
+  }
+ ]
+}

@@ -41,3 +41,38 @@ tout gel, non lu avant la retouche).
 - **C4** : un tableau où seule une partie des lignes gagne un montant est nommé et relu.
 - **Refus** : un montant neuf qui n'est pas celui de la colonne publiée. Aucune règle n'est
   retouchée après lecture du panel neuf.
+
+## Résultats (`scripts/measure_attributions_non_precisees.py`, 2026-12-16)
+
+| | gelés | panel neuf (rangs 6301 à 6700) |
+|---|---|---|
+| tableaux | 5 154 | 156 |
+| tableaux qui gagnent un montant | 25 | 1 (`NIXX`) |
+| lignes qui tombent sur leur total | 39 558 → 39 701 | 618 → 622 |
+
+- **C0 non tenu pour `EPD`** : `ORI` 13 lignes sur 13 et `BRKR` 9 sur 9, mais `EPD` 0 sur 14.
+  Son salaire, intitulé « CashSalary », n'est pas lu non plus : la ligne ne peut pas tomber
+  sur son total, et R3 refuse. Le critère était mal choisi, la règle n'a pas été assouplie.
+- **C1 et C2 tenus** sur les deux panels : aucun montant servi ne change, chaque montant neuf
+  est dans la grille.
+- **C3 tenu** : les intitulés retenus sont dans le JSON (`C3_gained`). Retouche après le
+  premier passage, avant le panel neuf : la lettre du règlement (« (e) ») est ôtée de
+  l'intitulé servi.
+- **C4** : six tableaux gagnent une partie de leurs lignes. Chez quatre, les autres n'ont pas
+  de total lu ; chez `USNA` (Hekking 2025), les cases publiées font 100 $ de moins que le
+  total publié, et l'attribution reste à `null` ; chez `HPK` (Jack Hightower 2023), l'écart
+  n'a pas été relu.
+- **Lu en direct à la SEC** par la chaîne de l'application, jusqu'au payload : `ORI`, `BRKR`,
+  `AHRT` (dirigeants) portent leur attribution ; `AAPL` est inchangé.
+
+## Limites
+
+- **Un seul cas sur le panel neuf** : il montre surtout l'absence de casse.
+- Restent vides, en D208-3 : les administrateurs d'`AHRT` (l'en-tête dit « Directors » et non
+  « Name », vu après la lecture du panel neuf, donc la règle n'a pas été retouchée), `EPD`
+  (salaire, et administrateurs), les dirigeants de `ROL` sur le gel (« Equity Awards »
+  coiffe « RSA » et « PSU », qui sont des actions ; en direct, aucun dirigeant n'est servi),
+  `CMMB` (unité dans l'intitulé), `JBHT` (« Restricted Share or Stock Option Awards »),
+  « Awards » seul (`GRML`, `FEMY`, `ARCT`).
+- Un tableau que seule la lecture de D210 trouve doit tomber sur ses totaux pour être servi :
+  avec une colonne « Equity Awards », il reste absent.

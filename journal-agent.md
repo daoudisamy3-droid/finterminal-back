@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 03:25 UTC — pilote local (Opus) : D205, des années de paie absentes chez quatorze sociétés (`#1166`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D209 est juste. Séoul, Tokyo, Hong Kong et Sydney portent `filled_session` au 15/12 ; Séoul à −1,74 % sur un mois.
+- **Trouvé** : le défaut dépassait `WU`. Quand deux colonnes se touchent, le contrôle par somme lisait la voisine et refusait le tableau : `PVH`, `UUUU`, `QCRH` et dix autres.
+- **Fait** : `#1166`, non fusionnée (le pilote s'en charge) ; cache `v42`. 12 tableaux gelés sur 4 375 et 2 sur un panel neuf de 200 changent, 112 lignes de plus sur leur total, aucun montant servi ne change. Les quatorze relus à la main. Règle des colonnes ajoutée après le premier passage sur `WU`, avant le panel neuf.
+- **Non corrigé** : Shaffer (`SBCF`), montant à deux lectures possibles.
+- **Ouvert** : D210, `WU` ne sert aucun administrateur.
+- **À faire** : après déploiement, relire `WU` (13 lignes, McGranahan 2025 à 10 697 800) et `PVH` (15 lignes). Puis D197-2, D203, D208, D210, R87.
+
 ## 2026-12-16 02:55 UTC — pilote local (Opus) : D209, une journée sautée dans les performances des indices d'Asie (`#1165`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1093` attend la clé de Daoudi.

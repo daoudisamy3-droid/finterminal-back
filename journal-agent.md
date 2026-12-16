@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 11:50 UTC — pilote local (Opus) : D212-2, l'avis du conseil prêté à la résolution d'à côté (`#1178`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : D212 est juste pour `KO` à 11:40 (19 résultats, 135 974 332 contre Herb Allen) ; `HIW` ne sert plus les 2 voix fausses. À 10:52, l'ancienne version répondait encore.
+- **Trouvé** : « AGAINST Proposals 4 through 8 » était lu comme l'avis sur la résolution 3 de `KO` (auditeurs).
+- **Fait** : `#1178`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v49`. 302 circulaires : dix « contre » faux retirés, 377 avis servis → 642.
+- **Le prix** : 39 avis deviennent vides (4,5 % ; 5,6 % sur un panel neuf, seuil 5 %). La dernière correction (Intellia) n'a pas été contrôlée sur un panel vierge.
+- **Tests** : gouvernance, votes, inventaire, état ; 2 échecs connus (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `KO` (n3 `FOR`, n4 à n6 `AGAINST`) et `TMDX` (n1, n2, n4 `FOR`). Puis une ligne front s'il y en a une, sinon D213, D214, D210-2, D212-3 (nouvelle : titres de `KO`), D203-2, D208-3, R87.
+
 ## 2026-12-16 10:40 UTC — pilote local (Opus) : D212, un pourcentage servi comme des voix « contre » (`#1177`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `front#288` (F136) fusionnée à 10:11 : passée à `LIVRÉ` dans `#1177`, dans un commit à part. Alternance : ligne back.

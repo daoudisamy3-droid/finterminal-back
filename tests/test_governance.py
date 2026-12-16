@@ -1087,6 +1087,43 @@ def test_a_title_glued_to_the_name_is_cut_off(monkeypatch, symbol, names):
     ("Heng W. Chen 5/ Former Executive Vice President", "Heng W. Chen"),
     ("Michele Weisbaum (General Counsel)", "Michele Weisbaum"),
     ("Masaru Matsuda, J.D.", "Masaru Matsuda, J.D."),
+    # D197-2 : la suite d'un nom ou d'un poste n'est pas une personne.
+    ("Jr., VP/General", ""),
+    ("of the Company and State Bank", ""),
+    # Séparateurs, appels de note en liste, points de conduite, signes invisibles.
+    ("Bradley S. Paulsen – Chief Executive Officer", "Bradley S. Paulsen"),
+    ("Wes Powell —", "Wes Powell"),
+    ("Derek J. Leathers –Chairman", "Derek J. Leathers"),
+    ("Lior Golan;CTO", "Lior Golan"),
+    ("Scott A. Minder: Former Senior Vice President", "Scott A. Minder"),
+    ("Jeffrey A. Stopko, age 63President and CEO", "Jeffrey A. Stopko"),
+    ("Charles Lyon (a), (d)", "Charles Lyon"),
+    ("Robert M. Robuck (6, 7)", "Robert M. Robuck"),
+    ("Jay C. Horgen ..........", "Jay C. Horgen"),
+    ("Phenix Q. Kiamilev†", "Phenix Q. Kiamilev"),
+    ("Ellen M. Cotter \u200eChief Executive Officer", "Ellen M. Cotter"),
+    # Un poste collé à une majuscule, ou dont le début n'était pas reconnu.
+    ("William E. Matthews VChief Financial Officer", "William E. Matthews V"),
+    ("William J. Lynn IIIFormer Chairman and CEO", "William J. Lynn III"),
+    ("GEORGE L. HOLMExecutive Chair", "GEORGE L. HOLM"),
+    ("ERIKA T. DAVISEVP & Chief Human Resources Officer", "ERIKA T. DAVIS"),
+    ("Oguzhan Atay, PhDChief Executive Officer", "Oguzhan Atay, PhD"),
+    ("Jon AddisonCRO", "Jon Addison"),
+    ("Birgit Girshick Corporate Executive Vice President", "Birgit Girshick"),
+    ("Greg Gates Group Managing Director", "Greg Gates"),
+    ("Alan T. Roth East Region President", "Alan T. Roth"),
+    ("Timothy J. RogelstadSr. Vice President", "Timothy J. Rogelstad"),
+    ("Elaine Sanders, Vice", "Elaine Sanders"),
+    ("Max P. Bowman, VP/", "Max P. Bowman"),
+    ("James H. Walter Co‑Chief Executive Officer", "James H. Walter"),
+    # Ce qui ressemble à un poste ou à un séparateur et n'en est pas un.
+    ("David Vice", "David Vice"),
+    ("Dean General", "Dean General"),
+    ("Ji-Yeun Lee", "Ji-Yeun Lee"),
+    ("Tae‑Sik Yoon", "Tae‑Sik Yoon"),
+    ("Andy (Kuo-Ting) Tsong", "Andy (Kuo-Ting) Tsong"),
+    ("Melissa Kapity (formerly Aquino)", "Melissa Kapity (formerly Aquino)"),
+    ("Randall Forner", "Randall Forner"),
 ])
 def test_one_name_cell(cell, name):
     from edgar.proxy import html_extractor
@@ -2342,6 +2379,38 @@ def test_a_function_is_no_longer_served_as_part_of_a_name(symbol, printed):
     assert printed in names
     assert not {n for n in names if n != printed and n.startswith(printed)}
     assert not {n for n in names if n.startswith(("Advisor to", "Founder"))}
+
+
+@pytest.mark.parametrize("symbol, total, person, served_before", [
+    ("CALM", 1128904, "Robert L. Holladay", "Jr., VP/General"),
+    ("CALM", 780058, "Robert L. Holladay", "Jr., VP/General"),
+    ("SSB", 2547283, "William E. Matthews V", "John C. Corbett"),
+    ("SSB", 1701809, "William E. Matthews V", "John C. Corbett"),
+    ("SSB", 7628421, "John C. Corbett", "John C. Corbett"),
+    # Un nom mal coupé faisait refuser tout le tableau.
+    ("ORCL", 627472419, "Clayton M. Magouyrk", None),
+    ("ORCL", 10141063, "Safra A. Catz", None),
+    ("OKTA", 12035425, "Larissa Schwartz", None),
+])
+def test_a_pay_is_not_served_under_a_badly_cut_name(symbol, total, person, served_before):
+    """D197-2, sur les tableaux gelés (`docs/phase0/noms-mal-coupes.md`)."""
+    import importlib
+
+    from edgar.proxy import html_extractor
+    from scripts import measure_cases_voisines as cases
+    from scripts.measure_noms_mal_coupes import read
+
+    # Une lecture déjà posée par un test voisin (flags `_reads_*`) sauterait des étapes.
+    for name in [n for n in vars(html_extractor) if n.startswith("_reads_")]:
+        delattr(html_extractor, name)
+    importlib.reload(html_extractor)
+    grids = [g for s, t, g in cases._seen() if s == symbol and t == "executives"]
+
+    def holder(rule):
+        rows = [r for g in grids for r in read("executives", g, rule)]
+        return next((r["name"] for r in rows if r["total"] == total), None)
+
+    assert (holder(False), holder(True)) == (served_before, person)
 
 
 @pytest.mark.parametrize("header, expected", [

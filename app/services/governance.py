@@ -925,7 +925,8 @@ def read_award_synonyms(extractor: Any) -> None:
 # D190 : « Sr. » (WSBC), un tiret (PARR), des diplômes seuls (ARQT).
 _TITLE_LINE = re.compile(
     # D194 : KALU « Advisor to the CEO; Former », BL « Founder & former Co-CEO ».
-    r"^(?:co-|[-–—]|sr\.|advisor to |founder\b|(?:(?:M\.D\.|Ph\.D\.|J\.D\.)[, ]*)+$|"
+    # D197-2 : CALM « Jr., VP/General », SBFG « of the Company and State Bank ».
+    r"^(?:co-|[-–—]|[js]r\.|of |advisor to |founder\b|(?:(?:M\.D\.|Ph\.D\.|J\.D\.)[, ]*)+$|"
     r"(?:and|board|business|ceo|cfo|chair(?:man|woman|person)?|chief|clo|coo|"
     r"corporate|cto|development|director|evp|executive|finance|financial|former|"
     r"general|global|group|head of|interim|legal|marketing|officer|operations|president|"
@@ -972,8 +973,35 @@ _GLUED_TITLE = re.compile(
     r"|(?<=[A-ZÀ-Þ]{2})(?=(?:Chair|Chief|President)(?:[a-z ,]|$))"
     r"|(?<=\S )[Cc]o-|(?<=[a-zà-ÿ\d),])Co-(?=[A-Z]|$)"
 )
-# L'appel de note, seul ou suivi d'un autre (MLM « Kohn10, 11 »).
-_NOTE_AFTER_NAME = re.compile(r"(?:\s*\(\w{1,2}\)|(?:\s*,)?\s*\d{1,2}/?|\*)+$")
+# D197-2 : là où finit un nom que `_GLUED_TITLE` laisse passer
+# (`docs/phase0/noms-mal-coupes.md`). Un mot qui peut être un nom (« Vice » chez
+# CHPT, « General » chez ADV) ne coupe jamais seul.
+_NAME_END = re.compile(
+    # Un séparateur : FND « Paulsen – », HY « Prasad; », ASRV « Stopko, age 63 ».
+    r"(?<=\S )[-–—](?=\s|$|[A-ZÀ-Þ])|[;:]|,(?= age \d)"
+    # Un poste collé à une majuscule : DRS « IIIFormer », PFGC « HOLMExecutive ».
+    r"|(?<=[A-ZÀ-Þ])(?=(?:Former|Executive|Chief|Founder|Director|Segment|General Counsel)\b)"
+    r"|(?<=[A-ZÀ-Þ]{2})(?=EVP\b)"
+    # Un début de poste, devant le mot qui en fait un poste.
+    r"|(?:(?<=\S )|(?<=[a-zà-ÿ).,\d]))(?:"
+    r"Corporate (?=EVP|Executive|Controller|Secretary)|"
+    r"Group (?=Vice|Managing|Chief)|Global (?=Brand|Chief|Co-|Head)|"
+    r"(?:Division|Segment|Regional|(?:East|West) Region|Bank) ?(?=President)|"
+    r"Non-Executive (?=Chair)|Executive(?=Vice )|Sr\. (?=Vice)|V\.P\.(?=,)|"
+    r"(?:Treasurer|Director|Secretary|Founder)(?= and\b)|Strategic Advisor\b|"
+    r"Managing Partner\b|GMO? (?=&)|(?:HEI|Hawaiian Electric) )"
+    r"|(?<=\S )former (?=Chief|Executive|President|Senior|Vice)|(?<=\) )Forner "
+    r"|(?:(?<=,)|(?<=[a-zà-ÿ]))C[A-Z]{1,3}O\b|(?<=, )Vice$|(?<= )VP(?=/)"
+    r"|(?<= )[Cc]o‑(?=Chief|President|Chair|Founder)"  # trait d'union insécable (PR)
+    r"|(?<=\S )\((?=(?:PEO|PFO|Founder|Prior|retired)\b)"
+)
+_TITLE_LEAD = re.compile(r"^(?:[|;:,–—\-\s]|age \d\d)+")
+_INVISIBLE = re.compile("[\u200e\u200f\u2060\ufeff]")
+# L'appel de note, seul ou suivi d'un autre (MLM « Kohn10, 11 », FF « (a), (d) »,
+# CBC « (6, 7) », WDFC « † »).
+_NOTE_AFTER_NAME = re.compile(
+    r"(?:(?:\s*,)?\s*\((?:\w{1,2}(?:, ?\d{1,2})*|\*)\)\.?|(?:\s*,)?\s*\d{1,2}/?|[*†‡])+$"
+)
 _FUNCTION_WORD = re.compile(
     r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )
@@ -1053,9 +1081,10 @@ def read_people_names(extractor: Any) -> None:
     les suivantes, dans la même colonne ; edgartools prend toute cellule non vide
     pour une nouvelle personne (MPWR « Executive Vice », AMD sans aucun nom).
     Une ligne d'intitulé laisse la personne en place et complète sa fonction ;
-    un intitulé collé au nom est coupé. Rien n'est déduit : chaque nom est un
-    morceau d'une cellule publiée (`docs/phase0/noms-dirigeants.md`). Posé une
-    fois par processus ; l'état d'une lecture est propre à son fil.
+    un intitulé collé au nom est coupé (D197-2 : `_NAME_END`). Rien n'est
+    déduit : chaque nom est un morceau d'une cellule publiée
+    (`docs/phase0/noms-dirigeants.md`). Posé une fois par processus ; l'état
+    d'une lecture est propre à son fil.
     """
     if getattr(extractor, "_reads_people_names", False):
         return
@@ -1065,25 +1094,31 @@ def read_people_names(extractor: Any) -> None:
 
     def split_name_title(cell: str) -> tuple[str, str]:
         text = " ".join(cell.replace("​", "").split())
+        text = _INVISIBLE.sub("", text)
         person = getattr(reading, "person", "")
         cut = _GLUED_TITLE.search(text)
         if cut and len(text[: cut.start()].split()) < 2:
             cut = None
+        end = next((m for m in _NAME_END.finditer(text)
+                    if len(text[: m.start()].split()) > 1), None)
+        if end and (not cut or end.start() < cut.start()):
+            cut = end
         if _TITLE_LINE.match(text) or _TITLE_ACRONYM.match(text) or (
             not cut and "," not in text and _TITLE_END.search(text)
         ):
             if not person:
                 return split(cell)
             lines = reading.titles.setdefault(person, [])
-            if text not in lines:
+            text = re.sub(r"^jr\.,?\s*", "", text, flags=re.I)
+            if text and text not in lines:
                 lines.append(text)
             return "", ""  # edgartools garde alors la personne en cours
         if cut:
-            name, title = text[: cut.start()], text[cut.start():].lstrip("| ")
+            name, title = text[: cut.start()], _TITLE_LEAD.sub("", text[cut.start():])
         else:
             name, title = split(cell)
         # La virgule d'abord : NEE « Ketchum(2), » cachait l'appel de note.
-        name = _NOTE_AFTER_NAME.sub("", name.strip(" ,")).strip(" ,")
+        name = _NOTE_AFTER_NAME.sub("", _LEADERS.sub("", name.strip(" ,"))).strip(" ,")
         name = _without_note_letter(name, getattr(reading, "rows", []))
         # La même condition qu'edgartools pour changer de personne en cours.
         if name and not any(word in name.lower() for word in ("total", "footnote", "note")):

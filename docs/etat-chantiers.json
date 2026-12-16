@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 03:20 UTC",
-      "reveil_precedent": "D205 : des années de paie absentes chez quatorze sociétés",
-      "reveil_prochain": "D197-2, D203, D208, D210, puis R87",
+      "mis_a_jour": "2026-12-16 04:06 UTC",
+      "reveil_precedent": "D197-2 : des paies sous un faux nom, et Oracle sans aucun dirigeant",
+      "reveil_prochain": "D203, D211, D208, D210, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -790,7 +790,8 @@
     { "ref": "D210", "type": "dette", "titre": "Gouvernance : Western Union, aucun administrateur affiché", "etat": "PRÊT", "pr": "—", "note": "Le tableau n'est pas trouvé dans la circulaire." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
-    { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "PRÊT", "pr": "—", "note": "Cal-Maine d'abord : deux paies sous un faux nom. Aucune société détenue ni suivie." },
+    { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
+    { "ref": "D211", "type": "dette", "titre": "Gouvernance : quelques noms encore remplacés par un poste ou une société", "etat": "PRÊT", "pr": "—", "note": "Six petites sociétés, et les administrateurs de SouthState. Aucune détenue ni suivie." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
     { "ref": "D195-3", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1142", "note": "Goldman Sachs, Merck, Gen Digital et sept autres sont complets ; aucune détenue ni suivie." },
@@ -802,6 +803,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 04:06 UTC", "etape": "Gouvernance : des paies sous un faux nom (D197-2)", "resultat": "Corrigé : 146 noms de dirigeants sont propres, et Oracle affiche de nouveau la paie de ses dirigeants (627 472 419 $ pour l'un des deux directeurs généraux).", "suite": "D203, D211, D208, D210, puis R87." },
     { "date": "2026-12-16 03:20 UTC", "etape": "Gouvernance : des années de paie absentes (D205)", "resultat": "Corrigé sur quatorze sociétés : chez Western Union, la paie 2025 du directeur général (10 697 800 $) s'affiche au lieu d'un blanc.", "suite": "D197-2, D203, D208, D210, puis R87." },
     { "date": "2026-12-16 02:30 UTC", "etape": "Indices : une journée sautée à l'ouverture en Asie (D209)", "resultat": "Corrigé : Séoul s'affichait à −6,3 % sur un mois au lieu de −2,8 %. 99 journées remises sur les indices affichés, toutes justes.", "suite": "D205, D197-2, D203, D208, puis R87." },
     { "date": "2026-12-16 01:05 UTC", "etape": "Indices : la variation du soir en Asie (D145)", "resultat": "Corrigé : mardi soir, Hong Kong s'affichait à −0,45 % au lieu de −0,92 %. 1 056 relevés ce soir-là, aucun faussé par la correction.", "suite": "F135, puis D209, D205, D197-2, D203, D208, R87." },

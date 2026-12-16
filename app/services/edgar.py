@@ -1269,7 +1269,10 @@ class EDGARService:
     #
     # v42 (D205) : des exercices empilés à une décimale, ou « N/A », sont lus. Un
     # payload v41 de WU sert cinq dirigeants sans aucun montant.
-    _GOVERNANCE_CACHE_VERSION = "v42"
+    #
+    # v43 (D197-2) : un nom mal coupé ne porte plus la paie d'un autre. Un payload
+    # v42 de SSB sert celle du directeur financier sous le nom du directeur général.
+    _GOVERNANCE_CACHE_VERSION = "v43"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

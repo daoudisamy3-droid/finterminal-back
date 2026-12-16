@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 14:00 UTC — pilote local (Sonnet) : D215, DoorDash ratio 1 servi pour 12 (`#1181`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; F137 livrée, donc une ligne back.
+- **Trouvé** : « 1:12 » comptait comme « 1:1 » ; aussi « pages 17 to 19 » (`C`) lu « 17 to 1 », sans effet servi.
+- **Fait** : `#1181`, CI verte, non fusionnée ; cache gouvernance `v51`. Seule valeur servie changée sur six gels : `DASH` 1 → 12, médiane 36 373.
+- **Limite** : aucun second cas sur le panel neuf.
+- **À faire** : après déploiement, relire `ticker_governance("DASH")`. Puis D214, D210-2, D212-3, D203-2, D208-3, R87.
+
 ## 2026-12-16 13:35 UTC — pilote local (Sonnet) : F137 notée livrée (`#1180`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#289` fusionnée à 13:19 UTC.

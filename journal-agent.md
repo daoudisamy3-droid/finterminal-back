@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-16 02:25 UTC — pilote local (Sonnet) : F135 marquée livrée (`#1164`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Alternance : après D145 (back), une ligne front.
+- **Constat** : la PR front `#287` (F135, libellé `previous_close_contradicted`) était déjà fusionnée dans le front ; il manquait la mise à jour de la file.
+- **Fait** : PR back `#1164`, état seulement (`chantiers.md`, `etat-chantiers.json`, lots livrés 519/547). CI en cours à l'écriture, non fusionnée (le pilote s'en charge).
+- **À faire** : D209, puis D205, D197-2, D203, D208, R87.
+
 ## 2026-12-16 01:20 UTC — pilote local (Opus) : D145, la variation du soir des indices d'Asie (`#1163`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

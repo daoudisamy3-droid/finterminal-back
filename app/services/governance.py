@@ -3107,6 +3107,60 @@ def _is_title(title: str) -> bool:
             and not _NOT_A_TITLE.search(title))
 
 
+# D212-4 : une phrase du mode d'emploi, que son premier mot ou son verbe conjugué trahit. Un
+# verbe après « if », « which »… est dans une incise (« which shareholders are asked to »).
+_SENTENCE = re.compile(
+    r"^\W*(?:if(?! necessary)|since|accordingly|therefore|otherwise|while|when|because|you|we|our"
+    r"|this|these|it|there|and|any proxy"
+    r"|abstentions?|(?:a )?broker non-votes?|to vote\b.*\bpress|on the proxy card"
+    r"|(?:an? )?(?:plurality|majority) of|a properly executed|as noted|that is|in the event)\b"
+    r"|^\W*the board of directors\b"
+    r"|^\W*(?:\([^)]*\)\W*)?(?:the|an) affirmative vote\b|\bas a vote\b"
+    r"|^(?:(?!\b(?:if|that|which|who|whom|whose|where|whereby|when|whether|as|until|event|why|how)\b).)*?"
+    r"\b(?:is|are|was|were|has|have|will|may(?!\s+\d)|requires?|occurs?|served|recommends?|believes?|defines?"
+    r"|apply|applies|entered into)\b", re.I | re.S)
+_ACTION = re.compile(
+    r"(?:the\s+)?(?:re-?)?(?:election|ratification|approval|adoption|appointment|amendment|advisory)\b"
+    r"|(?:to\s+)?(?:approve|elect|ratify|adopt|amend|authorize|consider)\b", re.I)
+# Ce qu'un vrai intitulé dit toujours, même en phrase. Sans l'un d'eux, ce n'en est pas un
+# (POSH : « How do I change or revoke my proxy? »).
+_SUBJECT_WORD = re.compile(
+    r"elect|ratif|approv|adopt|appoint|amend|advisory|compensation|proposal|adjourn|\bsay\b|frequency"
+    r"|business|authori[sz]|designat|issu|merger|convert|liquidat|continu|remov|reclassif|\breport\b"
+    r"|\baudit|accounting|directors?\b|trustee", re.I)
+
+
+def _names_no_subject(title: str) -> bool:
+    """Phrase du mode d'emploi, ligne sans sujet, ou intitulé d'un autre numéro (INFN)."""
+    return bool(_SENTENCE.search(title) or re.match(r"\W*proposals?\s+\d", title, re.I)
+                or not _is_title(title) and not _SUBJECT_WORD.search(title))
+
+
+# Tirets et guillemets cp1252 laissés tels quels dans le texte (SLDB).
+_CP1252 = {code: bytes([code]).decode("cp1252") for code in range(0x91, 0x98)}
+
+
+def _title_elsewhere(text: str, number: int, clean: Any) -> str | None:
+    """L'intitulé écrit avant son numéro (PRK), ou en phrase dans la liste d'ouverture (IESC)."""
+    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " ")).translate(_CP1252)
+    word = next((w for w, n in _NUMBER_WORDS.items() if n == number), number)
+    name = rf"proposal\s+(?:no\.?\s*)?(?:{number}|{word})\b"
+    if not re.search(name, text, re.I):  # FITB : « Proposal 1 » y est l'« Item 2 » du bulletin
+        name = name.replace("proposal", "item", 1)
+    found = [m.group(1) for m in re.finditer(
+        rf"(?:^|\n\s*\n)[^\w\n]*([^\n]+?)\s*\(\s*{name}\s*\)", text, re.I)
+        if _is_title(m.group(1))]
+    for m in re.finditer(rf"^[^\w\n]*{name}\s*[-:.–—]\s*((?:[^\n]+\n?){{1,3}})", text, re.I | re.M):
+        title = ""
+        for line in m.group(1).split("\n"):
+            title = f"{title} {line.strip()}".strip()
+            if not _UNFINISHED.search(title):
+                break
+        if _ACTION.match(title) and not _too_short(title):
+            found.append(re.sub(r"\s+\d{1,3}$|;$", "", title))  # la page d'un sommaire
+    return next((clean(t).rstrip(" ,;") for t in found if not _names_no_subject(t)), None)
+
+
 def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], set[int]]:
     """Par numéro, son intitulé recevable ; les numéros vus ; ceux d'un titre « Proposal ».
 
@@ -3179,6 +3233,19 @@ def read_every_proposal(extractor: Any) -> None:
                 or _OTHER_PROPOSAL.search(p.description)
                 and _named_proposals(p.description) - {n}) else p
             for n, p in served.items()}
+        for n, p in read.items():
+            # D212-4 : jamais une phrase du mode d'emploi, l'intitulé ou rien (MPWR n° 1).
+            if _names_no_subject(p.description):
+                title = titles.get(n)
+                if not title or _names_no_subject(title):
+                    title = _title_elsewhere(text, n, extractor._clean_description)
+                said = re.match(r"\W*\(([^)]+)\)", p.description)
+                if not title and said and _ACTION.match(said[1]) and not _too_short(said[1]):
+                    # « (the approval of the Plan), the affirmative vote… » (TDC)
+                    title = said[1].translate(_CP1252).strip(" “”")
+                read[n] = extractor.VotingProposal(
+                    number=n, description=title,
+                    proposal_type=title and extractor._classify_proposal(title))
         for number in sorted(titles.keys() - read.keys()):
             if (number == 1 or number - 1 in read) and (number in headed or number in advised):
                 read[number] = titled(number)

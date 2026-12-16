@@ -1275,7 +1275,10 @@ class EDGARService:
     #
     # v44 (D203) : un tableau de paie mal intitulé est lu. Un payload v43 de PEP
     # ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v44"
+    #
+    # v45 (D211) : un poste ou la moitié d'un nom ne porte plus une paie. Un payload
+    # v44 d'UG sert « Production Manager » à la place de Peter A. Hiltunen.
+    _GOVERNANCE_CACHE_VERSION = "v45"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

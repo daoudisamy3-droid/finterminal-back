@@ -1002,6 +1002,15 @@ _INVISIBLE = re.compile("[\u200e\u200f\u2060\ufeff]")
 _NOTE_AFTER_NAME = re.compile(
     r"(?:(?:\s*,)?\s*\((?:\w{1,2}(?:, ?\d{1,2})*|\*)\)\.?|(?:\s*,)?\s*\d{1,2}/?|[*†‡])+$"
 )
+# D211 (`docs/phase0/noms-restants.md`) : UG « Production Manager » est un poste ;
+# AP « PEO—J. Brett McBrayer » et THFF « First Financial CorporationRodger A. McHargue »
+# portent un sigle ou la société devant le nom ; UFI écrit « Hongjun » puis « Ning ».
+_LONE_MANAGER = re.compile(r"[\w-]+ Manager")
+_NAME_LEAD = re.compile(
+    r"(?:P[EF]O[\s—–-]+|(?P<company>[A-Z][\w.,& ]*(?:Corporation|Company|Inc\.)))"
+    r"(?=(?:[A-Z]\. )?[A-Z][a-z]+ [A-Z])"
+)
+_HALF_NAME = re.compile(r"[A-ZÀ-Þ][\w’'.-]+,?")
 _FUNCTION_WORD = re.compile(
     r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )
@@ -1096,6 +1105,11 @@ def read_people_names(extractor: Any) -> None:
         text = " ".join(cell.replace("​", "").split())
         text = _INVISIBLE.sub("", text)
         person = getattr(reading, "person", "")
+        lead = _NAME_LEAD.match(text)
+        if lead:
+            cell = text = text[lead.end():]
+            if lead["company"] and person:  # la fin du poste de la personne d'avant
+                reading.titles.setdefault(person, []).append(lead["company"])
         cut = _GLUED_TITLE.search(text)
         if cut and len(text[: cut.start()].split()) < 2:
             cut = None
@@ -1103,7 +1117,10 @@ def read_people_names(extractor: Any) -> None:
                     if len(text[: m.start()].split()) > 1), None)
         if end and (not cut or end.start() < cut.start()):
             cut = end
-        if _TITLE_LINE.match(text) or _TITLE_ACRONYM.match(text) or (
+        bare = _NOTE_AFTER_NAME.sub("", text)
+        if _LONE_MANAGER.fullmatch(bare):
+            cut, text = None, bare
+        if _LONE_MANAGER.fullmatch(text) or _TITLE_LINE.match(text) or _TITLE_ACRONYM.match(text) or (
             not cut and "," not in text and _TITLE_END.search(text)
         ):
             if not person:
@@ -1526,8 +1543,18 @@ def read_shifted_years(extractor: Any) -> None:
     extractor._reads_shifted_years = True
 
 
+def _half_name(cell: str) -> bool:
+    return bool(_HALF_NAME.fullmatch(cell)) and not (
+        _TITLE_LINE.match(cell) or _TITLE_ACRONYM.match(cell))
+
+
 def _raised_names(rows: list, col_map: dict[str, int]) -> list:
-    """D194-2 : le nom écrit sous le dernier exercice, remonté sur sa ligne."""
+    """D194-2 : le nom écrit sous le dernier exercice, remonté sur sa ligne.
+
+    D211 : un nom coupé en deux lignes d'un mot (LOAR « Dirkson » puis « Charles »)
+    est d'abord réuni. FOSL ne publie que des noms de famille, chacun sur le
+    dernier exercice : ils ne se suivent pas d'un exercice à l'autre.
+    """
     name, start = col_map["name"], col_map["year"]
 
     def text(row: list[str]) -> str:
@@ -1539,6 +1566,17 @@ def _raised_names(rows: list, col_map: dict[str, int]) -> list:
 
     filled = [i for i, row in enumerate(rows) if any(c.strip() for c in row)]
     latest = max((year(rows[i]) for i in filled), default=0)
+    rows = list(rows)
+    for i, below in zip(filled, filled[1:]):
+        first, second = text(rows[i]), text(rows[below])
+        if not (_half_name(first) and _half_name(second)):
+            continue
+        alone = sum(bool(c.strip()) for c in rows[i]) == 1 and year(rows[below]) == latest
+        if alone or year(rows[i]) == latest and year(rows[below]) == latest - 1:
+            kept, emptied = (below, i) if alone else (i, below)
+            for row, cell in ((kept, f"{first} {second}"), (emptied, "")):
+                rows[row] = list(rows[row])
+                rows[row][name] = cell
     # MRVL, rangé du plus ancien au plus récent, nomme sa première ligne ; HD
     # écrit le nom sur une ligne à part. « (a) » numérote les colonnes.
     first = next((i for i in filled if year(rows[i])
@@ -1623,7 +1661,9 @@ def _person_blocks(rows: list, name: int, position: int, year: int) -> tuple[lis
         person, role = text(row, name), text(row, position)
         if person:
             # ACAD « Mark C. » puis « Schneyer(5) » : un mot seul finit le nom.
-            if (head is not None and " " not in person and " " in placed[head][name]
+            # D211 : UFI « Hongjun » puis « Ning », un mot chacun.
+            if (head is not None and " " not in person
+                    and (" " in placed[head][name] or _half_name(placed[head][name]))
                     and 0 < dated(row) < dated(placed[head])):
                 placed[head][name] += f" {person}"
                 row[name] = ""
@@ -2211,24 +2251,39 @@ def _on_total(entry: Any, columns: tuple[str, ...]) -> bool:
     return entry.total is not None and abs(parts - entry.total) <= 2
 
 
+MIN_TYING_GAINS = 8
+
+
 def _only_gains(before: list, after: list, columns: tuple[str, ...]) -> bool:
     """Aucune ligne perdue, aucun montant changé ; ce qui est ajouté tombe sur son total.
 
     Une ligne de plus est un autre exercice d'une personne déjà servie (GVA).
+    D211 : SSB publie trois administrateurs sur quatorze dont les cases dépassent
+    leur total. Les onze autres prouvent les colonnes : une ligne complétée sur
+    quatre au plus peut le dépasser, servie telle que publiée. Une somme INFÉRIEURE
+    au total dit une colonne laissée de côté (VNOM) : tout est refusé.
     """
     served = {(e.name, getattr(e, "year", None)): e for e in before}
     found = {(e.name, getattr(e, "year", None)): e for e in after}
     if len(served) != len(before) or len(found) != len(after) or not served.keys() <= found.keys():
         return False
     people = {name for name, _ in served}
+    tying = off = 0
     for key, new in found.items():
         old = served.get(key)
         fields = [c for c in columns if getattr(old, c, None) != getattr(new, c)]
         if any(getattr(old, c, None) is not None for c in fields):
             return False
-        if (old is None or fields) and not (key[0] in people and _on_total(new, columns)):
+        if old is None and not (key[0] in people and _on_total(new, columns)):
             return False
-    return True
+        if fields and _on_total(new, columns):
+            tying += 1
+        elif fields:
+            off += 1
+            if new.total is None or sum(
+                    getattr(new, c) or 0 for c in columns if c != "total") < new.total:
+                return False
+    return not off or tying >= MIN_TYING_GAINS and off * 3 <= tying
 
 
 def read_header_lines(extractor: Any) -> None:

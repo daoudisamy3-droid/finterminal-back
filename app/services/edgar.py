@@ -1290,7 +1290,10 @@ class EDGARService:
     #
     # v49 (D212-2) : l'avis du conseil est attribué au numéro qu'il vise. Un payload v48
     # de KO sert « AGAINST » sur la ratification de ses propres auditeurs.
-    _GOVERNANCE_CACHE_VERSION = "v49"
+    #
+    # v50 (D213) : la médiane publiée est lue, ou son absence est nommée. Un payload
+    # v49 de TMDX sert un ratio de 86 sans médiane ni raison.
+    _GOVERNANCE_CACHE_VERSION = "v50"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2387,13 +2390,18 @@ def _fetch_governance_sync(
     raw_ratio = read("ceo_pay_ratio")
     # D173 : le passage qu'edgartools a lu (texte déjà en cache, aucune lecture
     # SEC de plus). Introuvable = None, et la médiane reste telle que lue.
-    ratio_section = None
+    ratio_section = median_section = None
     try:
         filing_text = getattr(statement, "_filing_text", None)
         if filing_text:
             from edgar.proxy.html_extractor import _find_pay_ratio_section
 
-            ratio_section = _find_pay_ratio_section(filing_text.replace("\xa0", " "))
+            plain = filing_text.replace("\xa0", " ")
+            ratio_section = _find_pay_ratio_section(plain)
+            if ratio_section:
+                # D213 : HD et PODD publient la médiane au-delà des 3 000 caractères.
+                start = plain.index(ratio_section)
+                median_section = plain[start:start + governance.MEDIAN_SECTION_CHARS]
     except Exception as e:  # noqa: BLE001
         parse_failed += 1
         degraded.append("pay_ratio_section")
@@ -2462,6 +2470,7 @@ def _fetch_governance_sync(
         ratio_section=ratio_section,
         executive_totals=[r["total"] for r in comp_rows if r.get("total")]
         + governance.latest_peo_totals(peo_years),
+        median_section=median_section,
     )
 
     # Les deux tableaux se complètent : `pay_vs_performance` porte les

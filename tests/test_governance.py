@@ -491,6 +491,78 @@ def test_pay_ratio_repairs_a_ratio_that_edgartools_truncates(ratio, section, ser
     assert result["ratio_unavailable_reason"] == reason
 
 
+# D213 : passages réels, raccourcis.
+_TMDX = ("We determined that the 2025 median of the annual total compensation of all of our "
+         "employees who were employed as of December 31, 2025, other than our CEO, was "
+         "$127,304. Dr. Hassanein's 2025 annual total compensation was $10,915,533. The "
+         "ratio was 86 to 1.")
+_IBM = ("The ratio is 765:1, based on annual total compensation of $37,989,685 for the CEO "
+        "and $49,630 for the median employee. The base salary for the median employee was "
+        "$48,001.")
+_VEEV = ("the annual total compensation for Mr. Gassner and our median employee was $470,833 "
+         "and $140,473, respectively. Accordingly, the ratio was 3.4:1.")
+
+
+@pytest.mark.parametrize(
+    ("ratio", "median", "total", "section", "served"),
+    [
+        # Absente : edgartools ne reconnaît pas la tournure.
+        (86, None, 10_915_533, _TMDX, 127304.0),
+        # Le total du dirigeant n'est écrit que dans le passage (paie annualisée).
+        (86, None, None, _TMDX, 127304.0),
+        # Fausse : le salaire de base, puis la paie du dirigeant.
+        (765, 48001, 37_989_685, _IBM, 49630.0),
+        (3.4, 470833, 470_833, _VEEV, 140473.0),
+        # Retirée par D173, puis lue : RS.
+        (180, 9977089, 13_374_389,
+         "compensation for our median employee was $74,489. ... was 180 to 1.", 74489.0),
+        # BELDEN publie les centimes ; un appel de note collé (BNY) reste dehors.
+        (184.12, None, 7_648_088, "The median compensation in 2025 was $41,539.33.", 41539.33),
+        (1018, None, 83_500_000, "of the median employee of BNY was $81,9871.;", 81987.0),
+    ],
+)
+def test_pay_ratio_serves_the_median_the_text_publishes(ratio, median, total, section, served):
+    assert _median(ratio, None, median, total, section) == (served, None)
+
+
+@pytest.mark.parametrize(
+    "section",
+    [
+        None,
+        # Aucun montant ne redonne le ratio : PPG publie 352 pour 316.
+        "Our median employee's compensation was $47,032. ... was 352:1.",
+        # Le bon quotient, mais loin du mot « median ».
+        "Our median employee. " + "x" * 400 + " a retainer of $42,287. " + "x" * 200,
+        # Deux montants possibles : on ne choisit pas.
+        "the median employee earned $42,287, or $42,300 with benefits.",
+    ],
+)
+def test_pay_ratio_names_a_median_it_could_not_read(section):
+    """Un ratio servi sans médiane ni raison se lisait comme « non publiée » (WU)."""
+    assert _median(352, None, None, 14_885_022, section) == (None, "not_read")
+
+
+def test_pay_ratio_never_checks_an_amount_against_itself():
+    """DASH : « 1:12 » lu 1 ; n'importe quel montant seul donnerait A / A = 1."""
+    section = "our median employee received a bonus of $5,000. The ratio was 1:12."
+    assert _median(1, None, None, 431_864, section) == (None, "not_read")
+
+
+def test_pay_ratio_reads_the_median_beyond_the_ratio_passage():
+    """HD et PODD la publient au-delà des 3 000 caractères que lisent les autres gardes."""
+    result = governance.build_pay_ratio(
+        86, None, None, 10_915_533, ratio_section="The ratio was 86 to 1.", median_section=_TMDX)
+    assert result["median_employee_compensation"] == 127304.0
+
+
+def test_pay_ratio_never_reads_an_executive_total_as_the_median():
+    """D202 tient aussi pour un montant relu : une paie de la grille reste dehors."""
+    result = governance.build_pay_ratio(
+        86, None, None, 10_915_533, ratio_section=_TMDX, executive_totals=[127304.0])
+    assert result["median_employee_compensation"] is None
+    assert result["median_unavailable_reason"] == "not_read"
+
+
 def test_coerce_ratio_keeps_integers_integral():
     """Un ratio n'est pas un montant : 533, pas 533.0."""
     assert governance.coerce_ratio(533) == 533
@@ -765,7 +837,9 @@ def test_fetch_governance_sync_reads_the_peo_person_by_person(monkeypatch):
     assert [y["peo_total_comp"] for y in years] == [13302350.0, None]
     assert len(years[1]["peos"]) == 2
     assert payload["pay_ratio"]["ceo_compensation"] is None
-    assert payload["counters"]["degraded_fields"] == ["ceo_compensation"]
+    # D213 : un ratio sans médiane est compté, il ne l'était pas.
+    assert payload["counters"]["degraded_fields"] == [
+        "ceo_compensation", "median_employee_compensation"]
 
 
 @pytest.mark.parametrize(

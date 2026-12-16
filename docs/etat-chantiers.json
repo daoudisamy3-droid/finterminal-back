@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 11:40 UTC",
-      "reveil_precedent": "D212-2 : l'avis du conseil était prêté à la mauvaise résolution",
-      "reveil_prochain": "D213, D214, D210-2, D212-3, D203-2, D208-3, puis R87",
+      "mis_a_jour": "2026-12-16 12:20 UTC",
+      "reveil_precedent": "D213 : le salaire médian publié manquait dans une société sur deux, dont TMDX",
+      "reveil_prochain": "F137 (écran), D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 520 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 548 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 549 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -791,6 +791,7 @@
     { "ref": "D212-3", "type": "dette", "titre": "Gouvernance : chez Coca-Cola, une résolution sans titre, une absente et aucun dirigeant", "etat": "PRÊT", "pr": "—", "note": "Deux titres qui commencent pareil passent pour un doublon. Ni détenu ni suivi." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "PRÊT", "pr": "—", "note": "Treize sociétés sur 732 assemblées lues, dont Pfizer et Target. Aucune détenue ni suivie." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
+    { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "PRÊT", "pr": "—", "note": "Deux phrases en français à ajouter sous le ratio de paie." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
@@ -800,7 +801,8 @@
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
     { "ref": "D211", "type": "dette", "titre": "Gouvernance : quelques noms encore remplacés par un poste ou une société", "etat": "LIVRÉ", "pr": "#1169", "note": "Sept petites sociétés, et les administrateurs de SouthState et de Fannie Mae. Aucune détenue ni suivie." },
-    { "ref": "D213", "type": "dette", "titre": "Gouvernance : un ratio de paie servi alors que le salaire médian qui le définit manque sans raison", "etat": "PRÊT", "pr": "", "note": "Chez Western Union, le rapport entre la paie du patron et celle d'un salarié médian est affiché, mais le salaire médian lui-même est vide et rien ne dit pourquoi. Aucune détenue ni suivie." },
+    { "ref": "D213", "type": "dette", "titre": "Gouvernance : le salaire médian manquait à côté du ratio de paie", "etat": "LIVRÉ", "pr": "#1179", "note": "TMDX affiche 127 304 $. 186 sociétés lues sur 206 le retrouvent ; IBM, Veeva et Daktronics en montraient un faux." },
+    { "ref": "D215", "type": "dette", "titre": "Gouvernance : DoorDash, un rapport de paie de 1 au lieu de 12", "etat": "PRÊT", "pr": "—", "note": "« 1:12 » est lu « 1:1 ». Ni détenu ni suivi." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
     { "ref": "D195-3", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1142", "note": "Goldman Sachs, Merck, Gen Digital et sept autres sont complets ; aucune détenue ni suivie." },
@@ -813,6 +815,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 12:20 UTC", "etape": "Gouvernance : le salaire médian à côté du ratio de paie (D213)", "resultat": "Le salaire médian manquait dans une société sur deux. TMDX l'affiche (127 304 $, pour un ratio de 86), et trois sociétés, dont IBM, n'en montrent plus un faux.", "suite": "F137 (écran), D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 11:40 UTC", "etape": "Gouvernance : l'avis du conseil sur la mauvaise résolution (D212-2)", "resultat": "Coca-Cola semblait s'opposer à ses propres auditeurs ; elle recommande de voter pour. Dix avis « contre » faux retirés sur 302 sociétés lues, et TMDX affiche trois avis qui manquaient.", "suite": "D213, D214, D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 10:30 UTC", "etape": "Gouvernance : des voix « contre » fausses (D212)", "resultat": "Chez Coca-Cola, Herb Allen affichait 4,24 voix contre : c'était un pourcentage, le compte rendu en publie 135 974 332. Les sept résolutions absentes sont lues aussi.", "suite": "D212-2, D213, D214, D210-2, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 08:58 UTC", "etape": "Gouvernance : une colonne qui ne dit pas actions ou options (D208-2)", "resultat": "Lue sur 25 sociétés : chez Old Republic, les 75 000 $ de Barbara A. Adachi ne manquent plus à son total de 270 000 $. Rien à l'écran avant F136.", "suite": "F136, puis D212, D210-2, D203-2, D208-3, R87." },

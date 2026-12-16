@@ -1431,11 +1431,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         La limite est aussi une règle : on ne flagge que des CONTRADICTIONS
         ENTRE CHAMPS, jamais une impression d'invraisemblance.
 
-        `median_employee_compensation` sort à `null`
-        (`median_unavailable_reason: "ratio_mismatch"`) quand le ratio publié et
-        le total du dirigeant la contredisent ensemble d'un facteur deux et que
-        le texte ne publie pas leur quotient (ABBV, 100 $ lus). Aucun chiffre
-        n'est réattribué. Un `ratio` mal lu est remplacé par celui que le texte
+        `median_employee_compensation` est le montant que le texte publie, vérifié
+        par le ratio (IBM : 49 630, pas son salaire de base 48 001).
+        `median_unavailable_reason: "not_read"` : un ratio est publié, donc la
+        médiane aussi, mais nous ne l'avons pas lue. Elle sort aussi à `null`
+        (`"ratio_mismatch"`) quand le ratio publié et le total du dirigeant la
+        contredisent ensemble d'un facteur deux, que le texte ne publie pas
+        leur quotient et qu'aucun montant écrit ne convient. Aucun chiffre
+        n'est calculé. Un `ratio` mal lu est remplacé par celui que le texte
         publie quand il vaut ce quotient à 1 % près (C : 1 309, pas 17) ; sinon
         il peut rester mal lu (`consistent: false`). Un ratio dont seul un
         morceau avait été lu est relu entier (HOOD : 15,5, pas 5) ; publié comme

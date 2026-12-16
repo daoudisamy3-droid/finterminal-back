@@ -1266,7 +1266,10 @@ class EDGARService:
     #
     # v41 (D199) : une colonne intitulée sur deux lignes d'en-tête est lue. Un
     # payload v40 de ZBRA sert les actions de ses administrateurs à `null`.
-    _GOVERNANCE_CACHE_VERSION = "v41"
+    #
+    # v42 (D205) : des exercices empilés à une décimale, ou « N/A », sont lus. Un
+    # payload v41 de WU sert cinq dirigeants sans aucun montant.
+    _GOVERNANCE_CACHE_VERSION = "v42"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2393,8 +2396,9 @@ def _fetch_governance_sync(
     comp_thousands = governance.published_in_thousands(
         comp_rows, text, governance.tagged_peo_totals(peo_years)
     )
-    if comp_thousands:
-        comp_rows = governance.in_dollars(comp_rows, governance._COMPENSATION_COLUMNS)
+    comp_rows = governance.in_dollars(
+        comp_rows, governance._COMPENSATION_COLUMNS, 1000 if comp_thousands else 1
+    )
     dir_thousands = governance.published_in_thousands(dir_rows, text)
     if dir_thousands:
         dir_rows = governance.in_dollars(dir_rows, governance._DIRECTOR_COLUMNS)

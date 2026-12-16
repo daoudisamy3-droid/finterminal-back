@@ -1148,7 +1148,9 @@ def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
     return read
 
 
-def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict | None:
+def _offset_reading(
+    row: list[str], col_map: dict[str, int], parse: Any, tolerance: float = 2
+) -> dict | None:
     """La ligne lue par blocs, ou `None` si elle ne se contrôle pas."""
     cells = _block_amounts(row, col_map)
     if cells is None:
@@ -1157,7 +1159,7 @@ def _offset_reading(row: list[str], col_map: dict[str, int], parse: Any) -> dict
     total = read.get("total")
     parts = sum(v or 0 for column, v in read.items() if column not in ("total", _OTHER_TOTAL))
     # La somme CONTRÔLE, elle ne remplit rien.
-    return read if total is not None and abs(parts - total) <= 2 else None
+    return read if total is not None and abs(parts - total) <= tolerance else None
 
 
 def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[str] | None:
@@ -1309,15 +1311,34 @@ def _name_lines(rows: list, col_map: dict[str, int]) -> list:
 _WELL_FORMED = re.compile(r"\(?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?")
 _STACKED_YEARS = re.compile(r"(?:\s*20\d\d){2,}\s*")
 # Une valeur d'une case empilée ; « $ » et les espaces séparent sans compter.
-_STACKED_VALUE = re.compile(r"\d{1,3}(?:,\d{3})+|Nil|\d+|[—–-]")
+# D205 : WU publie en milliers, une décimale, et tape « 1.386.9 » pour 1 386,9.
+_POINT_GROUPED = r"\d{1,3}(?:\.\d{3})+\.\d(?!\d)"
+_STACKED_VALUE = re.compile(
+    _POINT_GROUPED + r"|(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d(?!\d))?|Nil|N/A|[—–-]")
 _STACKED_NOTE = re.compile(r"\(\d{1,2}\)")
+_ONE_DECIMAL = re.compile(r"\(?-?(?:\d{1,3}(?:,\d{3})+|\d+)\.\d\)?")
+
+
+def _header_reading(
+    row: list[str], col_map: dict[str, int], parse: Any, tolerance: float
+) -> dict | None:
+    """D205 : la ligne lue sous ses en-têtes, ou `None` si elle ne se contrôle pas.
+
+    Sans case vide entre deux colonnes (WU), le bloc de D175 tombe sur la voisine.
+    """
+    read = {c: parse(row[i]) for c, i in col_map.items()
+            if c not in ("name", "year", _OTHER_TOTAL) and i < len(row)}
+    total = read.get("total")
+    parts = sum(v or 0 for c, v in read.items() if c != "total")
+    return read if total is not None and abs(parts - total) <= tolerance else None
 
 
 def _unstacked_rows(row: list[str], col_map: dict[str, int], parse: Any) -> list[list[str]]:
     """D196 : la ligne qui empile N exercices, rendue en N lignes, ou telle quelle.
 
     Chaque case est vide ou porte N valeurs exactement, et chaque exercice doit
-    retomber sur son total publié : sinon rien n'est découpé.
+    retomber sur son total publié : sinon rien n'est découpé. Un exercice dont
+    tout est « N/A » n'est pas rendu : la personne n'y était pas (D205, WU).
     """
     year, name = col_map["year"], col_map.get("name", 0)
     index = next((i for i in (year, year + 1)
@@ -1335,21 +1356,31 @@ def _unstacked_rows(row: list[str], col_map: dict[str, int], parse: Any) -> list
         values = _STACKED_VALUE.findall(text)
         if _STACKED_VALUE.sub("", text).replace("$", "").strip():
             return [row]
-        if not any(v.isdigit() or "," in v for v in values):
+        if not any(v[0].isdigit() for v in values):
             values = []  # SBCF « ------ » : des tirets ne disent aucune valeur
         if values and len(values) != len(years):
             return [row]
-        columns[i] = values
+        columns[i] = [
+            f"{v[:-2].replace('.', ',')}{v[-2:]}" if re.fullmatch(_POINT_GROUPED, v) else v
+            for v in values
+        ]
     rows = []
     for position, fiscal_year in enumerate(years):
         split = [columns[i][position] if columns.get(i) else "" for i in range(len(row))]
+        published = {cell for cell in split if cell}
+        if published == {"N/A"}:
+            continue
+        split = ["—" if cell == "N/A" else cell for cell in split]
         split[index] = fiscal_year
-        if position == 0 and name < len(row):
+        if not rows and name < len(row):
             split[name] = row[name]
-        if _offset_reading(split, col_map, parse) is None:
+        # En milliers, un écart de 2 ferait 2 000 $.
+        tolerance = 0.5 if any("." in cell for cell in published) else 2
+        if (_offset_reading(split, col_map, parse, tolerance)
+                or _header_reading(split, col_map, parse, tolerance)) is None:
             return [row]
         rows.append(split)
-    return rows
+    return rows or [row]
 
 
 def read_stacked_cells(extractor: Any) -> None:
@@ -1359,7 +1390,8 @@ def read_stacked_cells(extractor: Any) -> None:
     « $999,173$977,952 $947,116 » devenait un salaire de 999 173 977 952 947 116.
     Un texte à virgules mal formé n'est plus un nombre, et les exercices empilés
     sont rendus ligne par ligne (`docs/phase0/cases-multiples.md`). Posé AVANT
-    D178, qui lit les lignes découpées.
+    D178, qui lit les lignes découpées. Dans ce tableau, un montant à une décimale
+    la garde : l'arrondi attend l'unité (D205, `docs/phase0/decimales-empilees.md`).
     """
     if getattr(extractor, "_reads_stacked_cells", False):
         return
@@ -1368,11 +1400,14 @@ def read_stacked_cells(extractor: Any) -> None:
     extract = extractor.extract_summary_compensation
     reading = threading.local()
 
-    def parse_comp_dollar(text: str) -> int | None:
+    def parse_comp_dollar(text: str) -> float | None:
         bare = _STACKED_NOTE.sub("", text).replace("$", "").replace("*", "")
         bare = _LETTER_NOTE.sub("", "".join(bare.replace("​", "").split()))
         if "," in bare and not _WELL_FORMED.fullmatch(bare):
             return None
+        if getattr(reading, "summary", False) and _ONE_DECIMAL.fullmatch(bare):
+            amount = float(bare.strip("(-)").replace(",", ""))
+            return -amount if bare[0] in "(-" else amount
         return parse(text)
 
     def split_header_data(*args: Any, **kwargs: Any) -> Any:
@@ -2322,10 +2357,12 @@ def published_in_thousands(
     return False
 
 
-def in_dollars(rows: list[dict[str, Any]], columns: tuple[str, ...]) -> list[dict[str, Any]]:
-    """Les mêmes lignes, montants en milliers rendus en dollars. `null` reste `null`."""
+def in_dollars(
+    rows: list[dict[str, Any]], columns: tuple[str, ...], unit: int = 1000
+) -> list[dict[str, Any]]:
+    """Les mêmes lignes en dollars entiers, publiées en `unit` dollars. `null` reste `null`."""
     return [
-        {**row, **{c: round(row[c] * 1000) for c in columns if row[c] is not None}} for row in rows
+        {**row, **{c: round(row[c] * unit) for c in columns if row[c] is not None}} for row in rows
     ]
 
 

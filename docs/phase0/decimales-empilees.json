@@ -1,0 +1,224 @@
+{
+ "C0_control": [
+  [
+   "Devin McGranahan",
+   2025,
+   10697.8,
+   0.0
+  ],
+  [
+   "Devin McGranahan",
+   2024,
+   13272.7,
+   0.0
+  ],
+  [
+   "Devin McGranahan",
+   2023,
+   9966.9,
+   0.0
+  ],
+  [
+   "Matt Cagwin",
+   2025,
+   3349.1,
+   0.0
+  ],
+  [
+   "Matt Cagwin",
+   2024,
+   3328.5,
+   0.0
+  ],
+  [
+   "Matt Cagwin",
+   2023,
+   2741.0,
+   0.0
+  ],
+  [
+   "Benjamin Hawksworth",
+   2025,
+   2160.9,
+   0.0
+  ],
+  [
+   "Giovanni Angelini",
+   2025,
+   1828.1,
+   0.0
+  ],
+  [
+   "Giovanni Angelini",
+   2024,
+   2188.7,
+   0.0
+  ],
+  [
+   "Giovanni Angelini",
+   2023,
+   1658.0,
+   0.0
+  ],
+  [
+   "Benjamin Adams",
+   2025,
+   1769.3,
+   0.0
+  ],
+  [
+   "Benjamin Adams",
+   2024,
+   1985.1,
+   0.0
+  ],
+  [
+   "Benjamin Adams",
+   2023,
+   1799.5,
+   0.0
+  ]
+ ],
+ "vu": {
+  "tables": 4375,
+  "rows": 37225,
+  "changed_tables": 12,
+  "tying_before": 35443,
+  "tying_after": 35543,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "TAYD",
+    "executives",
+    2,
+    4,
+    0,
+    4
+   ],
+   [
+    "SOTK",
+    "executives",
+    3,
+    6,
+    0,
+    6
+   ],
+   [
+    "TKNO",
+    "executives",
+    3,
+    6,
+    0,
+    6
+   ],
+   [
+    "SBCF",
+    "executives",
+    5,
+    13,
+    0,
+    12
+   ],
+   [
+    "BELFA",
+    "executives",
+    6,
+    11,
+    2,
+    10
+   ],
+   [
+    "WU",
+    "executives",
+    5,
+    13,
+    0,
+    13
+   ],
+   [
+    "QCRH",
+    "executives",
+    6,
+    13,
+    2,
+    13
+   ],
+   [
+    "UUUU",
+    "executives",
+    5,
+    12,
+    1,
+    12
+   ],
+   [
+    "AVBC",
+    "executives",
+    3,
+    5,
+    1,
+    5
+   ],
+   [
+    "CZFS",
+    "executives",
+    5,
+    10,
+    2,
+    10
+   ],
+   [
+    "CDZI",
+    "executives",
+    4,
+    6,
+    2,
+    6
+   ],
+   [
+    "PVH",
+    "executives",
+    7,
+    15,
+    2,
+    15
+   ]
+  ],
+  "C3_value_changed": []
+ },
+ "neuf": {
+  "tables": 200,
+  "rows": 1097,
+  "changed_tables": 2,
+  "tying_before": 1012,
+  "tying_after": 1024,
+  "C1_broken": [],
+  "C2_broken": [],
+  "C5_untied_new": [],
+  "C6_new_partial_table": [],
+  "C7_new_duplicates": [],
+  "changed": [
+   [
+    "DTI",
+    "executives",
+    3,
+    6,
+    0,
+    6
+   ],
+   [
+    "CIZN",
+    "executives",
+    2,
+    6,
+    0,
+    6
+   ]
+  ],
+  "C3_value_changed": []
+ }
+}

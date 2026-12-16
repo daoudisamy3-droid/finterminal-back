@@ -36,7 +36,7 @@ MAX_RANK = 5000
 COLUMNS = governance._COMPENSATION_COLUMNS
 
 
-def panels() -> dict[str, list[str]]:
+def panels(known: tuple[str, ...] = OPEN, read_since: frozenset | set = frozenset()) -> dict[str, list[str]]:
     """`neuf` : tableau de dirigeants jamais gele, circulaire jamais relue par D201, D203 ni D203-2."""
     request = urllib.request.Request(
         "https://www.sec.gov/files/company_tickers.json",
@@ -53,19 +53,19 @@ def panels() -> dict[str, list[str]]:
             (frozen if "executives" in tables else absent).add(symbol)
     read = {s for raw in (base.RAW, empty.RAW, shifted.RAW)
             for rows in json.loads(raw.read_text(encoding="utf-8"))["panels"].values() for s in rows}
-    names = [s for s in ranked.values() if s not in frozen | read and s not in OPEN]
+    names = [s for s in ranked.values() if s not in frozen | read | read_since and s not in known]
     never = [s for s in list(ranked.values())[:MAX_RANK] if s in names and s not in absent]
-    return {"vu": list(OPEN), "neuf": [s for s in names if s in absent][::2] + never[::8]}
+    return {"vu": list(known), "neuf": [s for s in names if s in absent][::2] + never[::8]}
 
 
-def fetch() -> dict:
+def fetch(titles: dict[str, list[str]]) -> dict:
     # edgartools journalise en INFO le contact declare, en clair.
     logging.getLogger("edgar").setLevel(logging.ERROR)
     logging.getLogger("httpx").setLevel(logging.WARNING)
     base.BEFORE = BEFORE
     chains = base._extractor(base._governance_before()), base._extractor(governance)
     frozen: dict[str, dict] = {}
-    for panel, symbols in panels().items():
+    for panel, symbols in titles.items():
         rows = frozen[panel] = {}
         for symbol in symbols:
             for attempt in range(ATTEMPTS):
@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         if not os.environ.get("EDGAR_IDENTITY"):
             sys.stdout.write("EDGAR_IDENTITY absent : rien ecrit\n")
             return 3
-        raw = fetch()
+        raw = fetch(panels())
         if any(sum("_error" in r for r in rows.values()) > len(rows) // 4
                for rows in raw["panels"].values()):
             sys.stdout.write("panel illisible : rien ecrit\n")

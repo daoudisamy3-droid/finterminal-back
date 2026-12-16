@@ -1314,7 +1314,10 @@ class EDGARService:
     #
     # v57 (D203-4) : une ligne payée omise fait relire le tableau. Un payload v56 de EL
     # ne sert que le dernier exercice de chaque dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v57"
+    #
+    # v58 (D203-3) : l'exercice écrit dans la colonne du nom est lu. Un payload v57 de
+    # HD, IBM ou LMT ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v58"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

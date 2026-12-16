@@ -3749,9 +3749,66 @@ def test_a_column_without_its_title_is_found_by_what_it_holds(untitled_extractor
         ("Ann Lee", 2026, 100000, 2000, 102000), ("Ann Lee", 2025, 90000, 1000, 91000)]
 
 
+_IN_NAME = ["Name,Principal Position andYear", "Salary ($)", "Bonus ($)", "Total ($)"]
+_TWO_PEOPLE = [("Ann Lee", 2025, 100000, 2000, 102000), ("Ann Lee", 2024, 90000, 1000, 91000),
+               ("Bo Ray", 2025, 80000, None, 80000)]
+
+
+def _year_in_name(*names):
+    """HD : le nom seul sur sa ligne, puis l'exercice dans la même colonne."""
+    ann, bo = names
+    return [*[[n, "", "", ""] for n in ann], ["2025", "100,000", "2,000", "102,000"],
+            ["2024", "90,000", "1,000", "91,000"],
+            *[[n, "", "", ""] for n in bo], ["2025", "80,000", "—", "80,000"]]
+
+
+@pytest.mark.parametrize("names", [
+    (["Ann LeeChair and Chief Executive Officer"], ["Bo Ray, Chief Financial Officer"]),  # HD, IBM
+    (["Ann Lee", "Founder and Senior Chairman"], ["Bo Ray", "Chief Financial Officer"]),  # EVR
+])
+def test_a_year_in_the_name_column_is_read(untitled_extractor, names):
+    page = _pay_page([_IN_NAME], *_year_in_name(*names))
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == _TWO_PEOPLE
+    assert found[-1].title == "Chief Financial Officer"
+
+
+def test_a_year_title_under_the_name_title_is_read(untitled_extractor):
+    """LMT, NGS : « Year » et les exercices antérieurs glissent en première case."""
+    header = [["Name and Principal Position", "", "", "", "Salary", "", "Bonus", "", "Total"],
+              ["Year", "", "($)", "", "($)"]]
+    rows = [["Ann Lee Chief Executive Officer", "", "2025", "", "100,000", "", "2,000", "", "102,000"],
+            ["2024", "", "90,000", "", "1,000", "", "91,000"],
+            ["Bo Ray Chief Financial Officer", "", "2025", "", "80,000", "", "—", "", "80,000"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page(header, *rows))
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == _TWO_PEOPLE
+
+
+@pytest.mark.parametrize("rows", [
+    _year_in_name(["Ann Lee"], []),  # un exercice déjà servi revient : un nom manque
+    _year_in_name([], ["Bo Ray"]),  # aucun nom devant le premier exercice
+    _year_in_name(["Former Officers", "Ann Lee"], ["Bo Ray"]),  # une section, puis un nom
+])
+def test_a_year_without_its_person_is_refused(untitled_extractor, rows):
+    assert not untitled_extractor.extract_summary_compensation(_pay_page([_IN_NAME], *rows))
+
+
+def test_columns_of_one_regulation_letter_are_one(untitled_extractor):
+    """IBM : retraite, retenue et intérêts portent tous « (h) », et leur total les compte."""
+    header = ["Name and principal position(a)Year(b)", "Salary($)(c)", "Change in retention plan value($)(h)",
+              "Change in pension value($)(h)", "Nonqualified deferred compensation earnings($)(h)", "Total($)(j)"]
+    rows = [["A. Lee, Chairman and CEO", "", "", "", "", ""],
+            ["2025", "$1,500,000", "N/A", "$42,970", "$0", "$1,542,970"],
+            ["2024", "1,400,000", "3,543", "37,946", "0", "1,441,489"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page([header], *rows))
+    assert [(e.name, e.year, e.salary, e.pension_change, e.total) for e in found] == [
+        ("A. Lee", 2025, 1500000, 42970, 1542970), ("A. Lee", 2024, 1400000, 41489, 1441489)]
+
+
 _OTHER_TITLES = [
     "Summary Executive Compensation Table",  # RPAY
     "The following summary compensation table sets forth information about our NEOs",  # PATK
+    "2025 Summary compensation table and related narrative",  # IBM
 ]
 
 

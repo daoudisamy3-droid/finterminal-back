@@ -2602,8 +2602,10 @@ def add_unsettled_awards(
 
 
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
+# D203-3, IBM : « 2025 Summary compensation table and related narrative ».
 _LOOSE_TITLE = re.compile(
     r"s?ummary executive compensation table"
+    r"|(?:20\d\d )?summary compensation table and related narrative"
     r"|the following summary compensation table sets forth\b.*"
 )
 _UNTITLED_YEAR = re.compile(r"(?:fiscal)?", re.I)
@@ -2648,11 +2650,77 @@ def _with_one_incentive(header: list[str]) -> list[str]:
     return [title if i == total else "" if i in subtotals else c for i, c in enumerate(header)]
 
 
+_YEAR_TITLE = re.compile(r"(?:(?:fiscal|calendar)\s*)?years?(?:\s*\(\w{1,2}\))*", re.I)
+
+
+def _with_year_column(grid: list[list[str]]) -> list[list[str]]:
+    """D203-3 : l'exercice écrit dans la colonne du nom retrouve la sienne.
+
+    HD intitule une seule colonne « Name, Principal Position and Year » : une ligne
+    ne porte que le nom, les suivantes commencent par l'exercice. LMT imprime
+    « Year » sous « Name and Principal Position » : les exercices antérieurs, et
+    « Year » lui-même, glissent en première case. La grille est rendue telle quelle
+    dès qu'un exercice ne dit pas à qui il est.
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 3])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), None)
+    head = next((i for i, row in enumerate(grid[:first or 0])
+                 if "salary" in " ".join(row).lower()), None)
+    if head is None or not re.search(r"name|principal", grid[head][0], re.I):
+        return grid
+    start = next(i for i, c in enumerate(grid[first]) if _is_bare_year(c))
+    if start:
+        under = any(_YEAR_TITLE.fullmatch(_flat_cell(row[0])) for row in grid[head + 1:first] if row)
+        if not under or start >= len(grid[head]) or grid[head][start].strip():
+            return grid
+        return [[*[""] * start, *row] if row and (
+            _is_bare_year(row[0]) or _YEAR_TITLE.fullmatch(_flat_cell(row[0]))) else row
+            for row in grid]
+    placed = [[*row[:1], "Year" if i == head else "", *row[1:]] for i, row in enumerate(grid[:head + 1])]
+    lines: list[str] = []
+    years: set[str] = set()
+    for row in grid[head + 1:]:
+        cells = [c for c in row if c.strip()]
+        if row and _is_bare_year(row[0]):
+            if lines:
+                years = set()
+            if row[0] in years or not (lines or years):
+                return grid  # une personne dont le nom manque
+            years.add(row[0])
+            placed.append([_one_person(lines), *row])
+            lines = []
+        elif len(cells) == 1 and row[0].strip():
+            lines.append(_flat_cell(row[0]))
+            # EVR met le poste sous le nom ; toute autre ligne pourrait être un second nom.
+            if len(lines) > 1 and not (_TITLE_LINE.match(lines[-1]) or _FUNCTION_WORD.search(lines[-1])):
+                return grid
+        else:
+            placed.append([*row[:1], "", *row[1:]])
+    return placed
+
+
+def _one_person(lines: list[str]) -> str:
+    """Le nom et son poste dans une case, séparés comme l'émetteur les sépare ailleurs."""
+    if len(lines) < 2:
+        return "".join(lines)
+    comma = "" if "," in lines[0] or _GLUED_TITLE.search(lines[0]) else ","
+    return f"{lines[0]}{comma} {' '.join(lines[1:])}"
+
+
+def _with_one_pension(grid: list[list[str]], parse: Any) -> list[list[str]]:
+    """IBM : trois colonnes marquées « (h) », la lettre du règlement, sont une seule donnée."""
+    columns = [i for i, c in enumerate(grid[0]) if re.search(r"\(h\)\s*$", c)]
+    if len(columns) < 2:
+        return grid
+    return _merged_awards(grid[0], grid[1:], columns, None, parse, "Change in Pension Value ($)")
+
+
 def read_untitled_tables(extractor: Any) -> None:
     """D203 : un tableau de paie mal intitulé n'est plus perdu.
 
     PEP publie son intéressement en sous-totaux, KEX, PBH et SRI oublient un
-    intitulé, RPAY et PATK titrent autrement. Ne joue que quand toutes les autres
+    intitulé, RPAY et PATK titrent autrement ; HD, IBM et LMT mettent l'exercice
+    dans la colonne du nom (D203-3). Ne joue que quand toutes les autres
     lectures ne rendent RIEN, et le tableau est servi entier ou pas du tout
     (`docs/phase0/tableaux-de-paie-vides.md`). Posé en DERNIER.
     """
@@ -2673,10 +2741,11 @@ def read_untitled_tables(extractor: Any) -> None:
         if entries or tree is None:
             return entries
         for raw in _titled_grids(extractor, tree, False, loose=True):
-            grid = _stacked_grid(_with_titled_columns(raw), False)
+            grid = _stacked_grid(_with_year_column(_with_titled_columns(raw)), False)
             if grid is None:
                 continue
-            grid[0] = _with_one_incentive(grid[0])
+            grid = _with_one_pension(
+                [_with_one_incentive(grid[0]), *grid[1:]], extractor._parse_comp_dollar)
             reading.grid = grid
             try:
                 # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.

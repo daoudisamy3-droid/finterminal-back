@@ -2182,6 +2182,38 @@ def test_only_a_well_formed_amount_is_a_number(monkeypatch, cell, amount):
     assert html_extractor._parse_comp_dollar(cell) == amount
 
 
+def test_stacked_exercises_keep_their_decimal_and_skip_the_years_not_applicable():
+    """D205 : WU servait cinq dirigeants sans aucun montant."""
+    rows = _read_frozen("WU", "intitules-reste-brut.json")
+    assert len(rows) == 13
+    read = {(r["name"], r["year"]): r for r in rows}
+    assert [read["Devin McGranahan", y]["total"] for y in (2025, 2024, 2023)] == [
+        10697.8, 13272.7, 9966.9]
+    assert read["Matt Cagwin", 2023]["stock_awards"] == 1386.9  # « 1.386.9 »
+    assert [y for name, y in read if name == "Benjamin Hawksworth"] == [2025]
+
+
+_PAY_COLUMNS = {"name": 0, "year": 1, "salary": 2, "stock_awards": 4, "total": 6}
+
+
+@pytest.mark.parametrize("salary, stock, total, expected", [
+    ("N/A 450.6", "N/A 868.3", "N/A 1,318.9", ["2024"]),  # le nom suit la ligne servie
+    ("529.0 N/A", "829.8 868.3", "1,358.8 868.3", ["2025", "2024"]),
+    ("529.0 450.6", "829.8 868.3", "1,360.0 1,318.9", None),  # 1,2 millier d'écart
+    ("529.0 450.6", "1,749.963 868.3", "2,279.0 1,318.9", None),  # SBCF
+    ("N/A N/A", "N/A N/A", "N/A N/A", None),
+])
+def test_a_stacked_decimal_row_is_split_only_when_each_year_ties(salary, stock, total, expected):
+    row = ["Ann Lee", "2025 2024", salary, "", stock, "", total]
+    rows = governance._unstacked_rows(
+        row, _PAY_COLUMNS, lambda c: float(c.replace(",", "")) if c[:1].isdigit() else None)
+    if expected is None:
+        assert rows == [row]
+        return
+    assert [r[1] for r in rows] == expected
+    assert rows[0][0] == "Ann Lee"
+
+
 def test_fetch_governance_sync_reads_stacked_cells(monkeypatch):
     seen: list[Any] = []
     monkeypatch.setattr(governance, "read_stacked_cells", seen.append)
@@ -2951,6 +2983,20 @@ def test_fetch_governance_sync_serves_thousands_in_dollars(monkeypatch):
     directors = payload["director_compensation"]
     assert directors["published_in_thousands"] is False
     assert directors["rows"][0]["total"] == 13220
+
+
+@pytest.mark.parametrize("text, total", [
+    ("(in thousands) Miranda Toledano 2025 10,697.8", 10697800),  # WU, au dollar balisé près
+    ("Miranda Toledano 2025 $ 10,697.8", 10698),  # en dollars : servi à l'unité
+])
+def test_a_decimal_is_kept_until_the_unit_is_known(monkeypatch, text, total):
+    """D205 : 10 697,8 milliers arrondis avant conversion feraient 10 698 000 $."""
+    statement = _Statement()
+    statement._html_tree = SimpleNamespace(text_content=lambda: text)
+    statement.summary_compensation_table = _Frame([_pay("Miranda Toledano", 10697.8)])
+    _patch_edgar(monkeypatch, statement)
+    payload = _fetch_governance_sync("PODD", dict(SELECTION), _Limiter())
+    assert payload["executive_compensation"]["rows"][0]["total"] == total
 
 
 def _board_sentence(text):

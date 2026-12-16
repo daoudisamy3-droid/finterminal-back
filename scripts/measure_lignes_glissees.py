@@ -55,14 +55,6 @@ def panels() -> dict[str, list[str]]:
     return {"vu": list(OPEN), "neuf": [s for s in names if s in absent][::3] + never[::9]}
 
 
-def _fetch_one(symbol: str, before, after) -> dict:
-    """La ligne de D201, et la duree de la lecture d'avant."""
-    started = time.perf_counter()
-    row = base._fetch_one(symbol, before, after)
-    row["seconds"] = round(time.perf_counter() - started, 2)
-    return row
-
-
 def fetch() -> dict:
     # edgartools journalise en INFO le contact declare, en clair.
     logging.getLogger("edgar").setLevel(logging.ERROR)
@@ -77,7 +69,7 @@ def fetch() -> dict:
         for symbol in symbols:
             for attempt in range(ATTEMPTS):
                 try:
-                    rows[symbol] = _fetch_one(symbol, *chains)
+                    rows[symbol] = base._fetch_one(symbol, *chains)
                     break
                 except Exception as exc:  # noqa: BLE001 - la cause est figee, pas avalee
                     rows[symbol] = {"_error": type(exc).__name__}

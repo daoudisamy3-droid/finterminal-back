@@ -3782,6 +3782,107 @@ def test_untitled_tables_are_only_read_when_nothing_is_served(monkeypatch):
     assert extractor.extract_summary_compensation(object()) is served
 
 
+def _slid(shift, *cells):
+    """Une ligne dont chaque valeur est trois cases apres la precedente, glissee d'un bloc."""
+    row = [""] * 16
+    for i, cell in enumerate(cells):
+        row[3 + 3 * i + shift] = cell
+    return row
+
+
+_WIDE = [c for title in ["Name", "Year", "Salary ($)", "Bonus ($)", "Total ($)"]
+         for c in (title, "", "")]
+
+
+def test_a_row_sliding_with_its_year_is_read_under_its_header(untitled_extractor):
+    """D203-2, CWT : la premiere ligne glisse a droite, les suivantes a gauche."""
+    first = _slid(2, "2025", "100,000", "2,000", "102,000")
+    first[0] = "Ann Lee"
+    rows = [first, _slid(-2, "2024", "90,000", "1,000", "91,000"),
+            _slid(-2, "2023", "80,000", "—", "80,000")]
+    found = untitled_extractor.extract_summary_compensation(_pay_page([_WIDE], *rows))
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == [
+        ("Ann Lee", 2025, 100000, 2000, 102000), ("Ann Lee", 2024, 90000, 1000, 91000),
+        ("Ann Lee", 2023, 80000, None, 80000)]
+
+
+def test_a_row_already_under_its_year_does_not_move():
+    grid = [_WIDE, ["Ann Lee", "", "", "2025", "", "", "100,000"],
+            ["", "note", "2024", "", "", "", "90,000"]]
+    placed = governance._rows_under_year(grid)
+    assert placed[:2] == grid[:2]
+    assert placed[2][:4] == ["", "note", "", "2024"]
+    assert governance._rows_under_year([["Name"], ["Ann Lee", "2025"]]) == [["Name"], ["Ann Lee", "2025"]]
+
+
+def test_a_missing_salary_is_read_when_the_row_then_ties(untitled_extractor):
+    """CHDN, IT : « BaseSalary » en un mot ; le tableau sortait sans salaire."""
+    header = ["Name and Principal Position", "Year", "BaseSalary($)", "Bonus ($)",
+              "All Other Compensation ($)", "Total ($)"]
+    page = _pay_page([header], ["Ann Lee", "2026", "100,000", "2,000", "500", "102,500"],
+                     ["Bo Ray", "2026", "90,000", "1,000", "400", "91,400"])
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.salary, e.bonus, e.total) for e in found] == [
+        ("Ann Lee", 100000, 2000, 102500), ("Bo Ray", 90000, 1000, 91400)]
+
+
+@pytest.mark.parametrize(("title", "column"), [
+    ("Years", "year"), ("FiscalYear", "year"), ("FISCALYEAR", "year"),
+    ("Year_____(b)", "year"), ("YearEndedMarch 31", "year"), ("Years Ended March 31,", "year"),
+    ("BASESALARY ($)", "salary"), ("PaidSalary($)", "salary"),
+    ("Non-QualifiedDeferredCompensationEarnings($)(4)", "pension_change"),
+    ("Change inNon-qualifiedDeferredCompensationEarnings(6)", "pension_change"),
+    ("Yearly Retainer ($)", None), ("Multi-Year Award ($)", None), ("Change in retention plan value", None),
+    ("Deferred Cash Awards($)3", None),
+])
+def test_near_titles(title, column):
+    assert next((c for c, t in governance._NEAR_TITLES if t.match(title)), None) == column
+
+
+def _years_page(*rows):
+    """Le tableau suit son titre : loin de lui, D188 exige que chaque ligne tombe juste."""
+    import lxml.html
+
+    rows = (["Name", "Years", "Salary ($)", "Bonus ($)", "Total ($)"], *rows)
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return lxml.html.fromstring(
+        f"<html><body><p>Summary Compensation Table</p><table>{body}</table></body></html>")
+
+
+def test_a_year_of_dashes_does_not_lose_the_table(untitled_extractor):
+    """GLOO, FLY : un exercice sans paie est servi vide, les autres restent."""
+    found = untitled_extractor.extract_summary_compensation(_years_page(
+        ["Ann Lee", "2026", "100,000", "2,000", "102,000"], ["", "2025", "—", "—", "—"]))
+    assert [(e.year, e.salary, e.total) for e in found] == [(2026, 100000, 102000), (2025, None, None)]
+
+
+_TYING = [["Ann Lee" if y == 2026 else "", str(y), "100,000", "2,000", "102,000"]
+          for y in range(2026, 2018, -1)]
+
+
+@pytest.mark.parametrize(("total", "before", "count"), [
+    ("101,940", _TYING, 9),  # BARK : l'emetteur additionne mal, huit lignes prouvent les colonnes
+    ("101,940", _TYING[:7], 0),  # sept ne suffisent pas
+    ("150,000", _TYING, 0),  # GERN : il manque de l'argent, donc peut-etre une colonne
+])
+def test_a_miscounted_total_among_proven_rows(untitled_extractor, total, before, count):
+    page = _years_page(*before, ["Bo Ray", "2026", "100,000", "2,000", total])
+    assert len(untitled_extractor.extract_summary_compensation(page) or []) == count
+
+
+def test_a_table_where_a_paid_row_is_not_read_is_refused(untitled_extractor):
+    page = _years_page(["Ann Lee", "2026", "100,000", "2,000", "102,000"],
+                       ["Bo Ray", "Former", "90,000", "1,000", "91,000"])
+    assert not untitled_extractor.extract_summary_compensation(page)
+
+
+def test_a_tying_table_is_not_read_again(monkeypatch, untitled_extractor):
+    monkeypatch.setattr(governance, "_rows_under_year",
+                        lambda grid: pytest.fail("relu alors que tout tombe juste"))
+    page = _pay_page([_PLAIN], ["Ann Lee", "2026", "100,000", "2,000", "102,000"])
+    assert len(untitled_extractor.extract_summary_compensation(page)) == 1
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header

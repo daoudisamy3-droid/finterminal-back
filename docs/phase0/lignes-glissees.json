@@ -1,0 +1,194 @@
+{
+ "vu": {
+  "titles": 24,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 24,
+  "slowest_seconds": 8.22,
+  "executives": {
+   "served_before": 9,
+   "served_after": 21,
+   "gained_rows": {
+    "CWT": 13,
+    "NWL": 14,
+    "HQY": 16,
+    "ROG": 16,
+    "EXP": 15,
+    "PCOR": 15,
+    "CLDX": 14,
+    "PCVX": 13,
+    "BARK": 11,
+    "INVH": 18,
+    "HCSG": 14,
+    "MYRG": 14
+   },
+   "C1_changed_while_served": [
+    "CCOI",
+    "CHDN",
+    "CMCO",
+    "IMCR",
+    "IT",
+    "KRMN",
+    "TFX"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "PCVX",
+     "Mikhail Eydelman",
+     2025
+    ],
+    [
+     "BARK",
+     "Nari Sitaraman",
+     2022
+    ],
+    [
+     "KRMN",
+     "Tony Koblinski",
+     2025
+    ],
+    [
+     "KRMN",
+     "Michael Willis",
+     2025
+    ],
+    [
+     "CCOI",
+     "Thaddeus Weed",
+     2024
+    ],
+    [
+     "CCOI",
+     "Thaddeus Weed",
+     2023
+    ],
+    [
+     "CCOI",
+     "John Chang",
+     2024
+    ],
+    [
+     "CCOI",
+     "John Chang",
+     2023
+    ],
+    [
+     "CCOI",
+     "Henry Kilmer",
+     2023
+    ],
+    [
+     "CCOI",
+     "James Bubeck",
+     2023
+    ],
+    [
+     "IMCR",
+     "Tina St. Leger",
+     2025
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 24,
+   "served_after": 24,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "CWT": [
+    6875256.0
+   ],
+   "NWL": [
+    12497912.0
+   ],
+   "CHDN": [
+    19172839.0
+   ],
+   "IT": [
+    19226580.0
+   ],
+   "TFX": [
+    6732419.0
+   ],
+   "CMCO": [
+    5971066.0
+   ],
+   "HQY": [
+    13582105.0
+   ],
+   "ROG": [
+    2504583.0,
+    7415991.0
+   ],
+   "EXP": [
+    10302728.0
+   ],
+   "PCOR": [
+    20784081.0,
+    77416665.0
+   ],
+   "CLDX": [
+    5366709.0
+   ],
+   "PCVX": [
+    14458937.0
+   ],
+   "BARK": [
+    1448300.0
+   ],
+   "INVH": [
+    14096335.0
+   ],
+   "HCSG": [
+    4725723.0
+   ],
+   "MYRG": [
+    6387221.0
+   ],
+   "KRMN": null,
+   "CCOI": [],
+   "IMCR": [
+    10885268.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "neuf": {
+  "titles": 427,
+  "errors": [],
+  "no_proxy": 156,
+  "read": 271,
+  "slowest_seconds": 10.91,
+  "executives": {
+   "served_before": 112,
+   "served_after": 113,
+   "gained_rows": {
+    "APOG": 17
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 150,
+   "served_after": 150,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "APOG": [
+    2163921.0,
+    6075286.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "C0_control": {
+  "CWT": 13,
+  "NWL": 14,
+  "CHDN": 15,
+  "IT": 13
+ }
+}

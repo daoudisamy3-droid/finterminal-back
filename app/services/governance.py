@@ -267,7 +267,9 @@ def edgar_index_url(cik: Any, accession: Any) -> str | None:
 
 
 _PUBLISHED_RATIO = re.compile(
-    r"(\d[\d,]*(?:\.\d+)?)\s*(?::|to\s|-to-)\s*(?:1(?![\d.,]\d)|one\b)"
+    # D215 : aucun chiffre après le « 1 », sinon « 1:12 » (DASH) et « pages 17
+    # to 19 » (C) se lisent « N to 1 » (`docs/phase0/ratio-un.md`).
+    r"(\d[\d,]*(?:\.\d+)?)\s*(?::|to\s|-to-)\s*(?:1(?![.,]?\d)|one\b)"
 )
 # « 1:190 » (WM), « 1-to-474 » (MAR).
 _INVERTED_RATIO = re.compile(

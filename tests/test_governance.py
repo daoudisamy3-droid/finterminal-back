@@ -483,6 +483,11 @@ def test_pay_ratio_keeps_the_read_ratio_when_the_text_does_not_settle(ratio, tot
         # Deux nombres finissent par le ratio lu : on ne choisit pas.
         (5, "was 15.5 to 1, or 12.5 to 1 excluding it.", 5, None),
         (1, "is 1:178, or 1:190 on the reported total.", 1, None),
+        # D215, DASH : « 1:12 » n'est pas « 1: 1 » (`docs/phase0/ratio-un.md`).
+        (1, "This results in a ratio of approximately 1:12. Total", 12, None),
+        (1, "This results in a ratio of 1 to 17.", 17, None),
+        # Un vrai « 1 to 1 », suivi de la ponctuation, reste.
+        (1, "The ratio was 1:1. The median", 1, None),
     ],
 )
 def test_pay_ratio_repairs_a_ratio_that_edgartools_truncates(ratio, section, served, reason):

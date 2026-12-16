@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 13:30 UTC",
-      "reveil_precedent": "F137 : l'écran dit pourquoi le salaire médian manque",
-      "reveil_prochain": "D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87",
+      "mis_a_jour": "2026-12-16 14:00 UTC",
+      "reveil_precedent": "D215 : le rapport de paie de DoorDash, 12 et non 1",
+      "reveil_prochain": "D214, D210-2, D212-3, D203-2, D208-3, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 521 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 549 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -802,7 +802,7 @@
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
     { "ref": "D211", "type": "dette", "titre": "Gouvernance : quelques noms encore remplacés par un poste ou une société", "etat": "LIVRÉ", "pr": "#1169", "note": "Sept petites sociétés, et les administrateurs de SouthState et de Fannie Mae. Aucune détenue ni suivie." },
     { "ref": "D213", "type": "dette", "titre": "Gouvernance : le salaire médian manquait à côté du ratio de paie", "etat": "LIVRÉ", "pr": "#1179", "note": "TMDX affiche 127 304 $. 186 sociétés lues sur 206 le retrouvent ; IBM, Veeva et Daktronics en montraient un faux." },
-    { "ref": "D215", "type": "dette", "titre": "Gouvernance : DoorDash, un rapport de paie de 1 au lieu de 12", "etat": "PRÊT", "pr": "—", "note": "« 1:12 » est lu « 1:1 ». Ni détenu ni suivi." },
+    { "ref": "D215", "type": "dette", "titre": "Gouvernance : DoorDash, un rapport de paie de 1 au lieu de 12", "etat": "LIVRÉ", "pr": "#1181", "note": "DoorDash affiche 12 au lieu de 1, et son salaire typique revient (36 373 $). Ni détenu ni suivi." },
     { "ref": "D195", "type": "dette", "titre": "Gouvernance : des salaires manquants et des montants de retraite inventés", "etat": "LIVRÉ", "pr": "#1137", "note": "Des salaires et primes publiés reviennent, et un total n'est plus affiché comme une retraite." },
     { "ref": "D195-2", "type": "dette", "titre": "Gouvernance : trois tableaux de paie restaient vides", "etat": "LIVRÉ", "pr": "#1138", "note": "Des colonnes d'actions et d'options mal nommées sont lues ; aucune société détenue ni suivie." },
     { "ref": "D195-3", "type": "dette", "titre": "Gouvernance : quelques tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1142", "note": "Goldman Sachs, Merck, Gen Digital et sept autres sont complets ; aucune détenue ni suivie." },
@@ -815,6 +815,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-16 14:00 UTC", "etape": "Gouvernance : un rapport de paie faux chez DoorDash (D215)", "resultat": "DoorDash affichait 1 au lieu de 12 et cachait le salaire typique (36 373 $). Corrigé ; aucune autre société concernée parmi celles relues.", "suite": "D214, D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 13:30 UTC", "etape": "Gouvernance : l'écran dit pourquoi le salaire médian manque (F137)", "resultat": "Chez Western Union, l'écran dit que le salaire typique est publié mais pas encore lu. Chez TransMedics, il s'affiche : 127 304 $.", "suite": "D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 12:20 UTC", "etape": "Gouvernance : le salaire médian à côté du ratio de paie (D213)", "resultat": "Le salaire médian manquait dans une société sur deux. TMDX l'affiche (127 304 $, pour un ratio de 86), et trois sociétés, dont IBM, n'en montrent plus un faux.", "suite": "F137 (écran), D215, D214, D210-2, D212-3, D203-2, D208-3, puis R87." },
     { "date": "2026-12-16 11:40 UTC", "etape": "Gouvernance : l'avis du conseil sur la mauvaise résolution (D212-2)", "resultat": "Coca-Cola semblait s'opposer à ses propres auditeurs ; elle recommande de voter pour. Dix avis « contre » faux retirés sur 302 sociétés lues, et TMDX affiche trois avis qui manquaient.", "suite": "D213, D214, D210-2, D212-3, D203-2, D208-3, puis R87." },

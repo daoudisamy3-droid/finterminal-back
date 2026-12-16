@@ -1296,7 +1296,10 @@ class EDGARService:
     #
     # v51 (D215) : « 1:12 » n'est plus lu « 1: 1 ». Un payload v50 de DASH sert un
     # ratio de 1 et retire la médiane juste.
-    _GOVERNANCE_CACHE_VERSION = "v51"
+    #
+    # v52 (D210-2) : les administrateurs de PG, PPG, FDX ou TKO sortent. Un payload v51
+    # n'en sert aucun.
+    _GOVERNANCE_CACHE_VERSION = "v52"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

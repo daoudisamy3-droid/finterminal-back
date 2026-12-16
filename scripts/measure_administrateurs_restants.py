@@ -32,6 +32,7 @@ from scripts.measure_remuneration_dirigeant import ATTEMPTS
 
 OPEN = ("PG", "RMNI", "FRT", "KRMN", "PRKA", "GECC", "BIRD")
 RANKS = {"neuf": 2, "neuf_2": 3}
+BEFORE = "7790c32a"
 HEAD_ROWS = 14
 OUT = ROOT / "administrateurs-restants.json"
 
@@ -100,7 +101,8 @@ def fetch(panel: str) -> dict:
     # edgartools journalise en INFO le contact declare, en clair.
     logging.getLogger("edgar").setLevel(logging.ERROR)
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    extractor = base._extractor(governance)
+    base.BEFORE = BEFORE
+    extractor = base._extractor(base._governance_before())
 
     def one(symbol: str) -> dict:
         for attempt in range(ATTEMPTS):
@@ -124,7 +126,7 @@ def _cells(row: list[str]) -> list[int]:
 
 def analyse(rows: dict[str, dict], extractor) -> dict:
     """Les tableaux gagnes, et C2 / C4 contre les lignes publiees."""
-    gained, refused, off_row, summed, lost, slowest = {}, [], [], [], [], 0.0
+    gained, refused, off_row, summed, untied, lost, slowest = {}, [], [], [], [], [], 0.0
     for symbol, row in rows.items():
         if not row.get("tables"):
             continue
@@ -135,8 +137,11 @@ def analyse(rows: dict[str, dict], extractor) -> dict:
         if not entries:
             refused.append(symbol)
             continue
-        gained[symbol] = [{"name": e.name, **{c: getattr(e, c) for c in governance._DIRECTOR_COLUMNS}}
-                          for e in entries]
+        lines = [{"name": e.name, **{c: getattr(e, c) for c in governance._DIRECTOR_COLUMNS}}
+                 for e in entries]
+        gained[symbol], _ = governance.add_unsettled_awards(lines, extractor, page, True)
+        untied += [[symbol, r["name"]] for r in gained[symbol] if abs((r["total"] or 0) - sum(
+            r[c] or 0 for c in ("equity_awards", *governance._DIRECTOR_COLUMNS) if c != "total")) > 2]
         tables = [extractor._extract_table_grid(t) for t in page.iter("table")]
         grid = next(g for g in tables if all(
             any(e.name in " ".join(map(governance._flat_cell, r)) for r in g) for e in entries))
@@ -148,15 +153,16 @@ def analyse(rows: dict[str, dict], extractor) -> dict:
                 if not value or value in amounts:
                     continue
                 sums = {a + b for a, b in itertools.combinations(amounts, 2)}
-                (summed if column == "fees_earned" and value in sums else off_row).append(
+                (summed if column in ("fees_earned", "stock_awards") and value in sums else off_row).append(
                     [symbol, e.name, column, value])
-        paid = [r for r in grid if sum(a > 0 for a in _cells(r)) > 1
-                and not governance._flat_cell(next(c for c in r if c.strip())).lower().startswith("total")]
+        # Une ligne payee commence par un nom : ni total, ni « 2024 Fees | 2025 Fees » (AQB).
+        paid = [r for r in grid if sum(a > 0 for a in _cells(r)) > 1 and not re.match(
+            r"total|\d", governance._flat_cell(next(c for c in r if c.strip())), re.I)]
         if len(paid) > len(entries):
             lost.append([symbol, len(paid), len(entries)])
     return {"read": len(rows), "errors": sum("_error" in r for r in rows.values()),
             "with_fee_table": len(gained) + len(refused), "gained": len(gained), "refused": refused,
-            "C2_off_row": off_row, "C2_summed_fees": summed, "C4_rows_lost": lost,
+            "C2_off_row": off_row, "C2_summed": summed, "off_total": untied, "C4_rows_lost": lost,
             "slowest_seconds": round(slowest, 2), "rows": gained}
 
 

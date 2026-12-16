@@ -2719,7 +2719,8 @@ def _director_grid(raw: list[list[str]]) -> tuple[list[list[str]] | None, int]:
 
 # D210-2 (`docs/phase0/administrateurs-restants.md`).
 _PEOPLE_TITLE = re.compile(r"name|director|trustee", re.I)
-_FEE_WORD = re.compile(r"fees?(?![a-z])|retainer", re.I)
+_FEE_WORD = re.compile(r"fees?(?:(?![a-z])|\s*(?:earned|paid))|retainer", re.I)  # FDX « FEESEARNEDOR »
+_SHARES_AND_UNITS = re.compile(r"(?:common\s*)?(?:share|stock)s?\s*and\s*units?\s*awards?", re.I)  # KRG
 _PAID_IN_STOCK = re.compile(r"paid\s*in\s*(?:\w+\s*)?(?:stock|shares)", re.I)
 # KRMN « David Stinnett, Chairman », CGBD « Linda Pace, Director », IMAX « (Board Chair) ».
 _ROLE_AFTER_NAME = re.compile(
@@ -2805,8 +2806,9 @@ def _grouped_director_grid(
     if total is None:
         return None, 1
     amounts = {c: t for c, t in amounts.items() if c < total}  # au-delà : d'autres comptes
+    plain = {c: _TITLE_NOTES.sub("", t).strip() for c, t in amounts.items()}
     stock = [c for c, t in amounts.items() if _PAID_IN_STOCK.search(t) or classify(t) == "stock_awards"
-             or _STOCK_TITLE.fullmatch(_TITLE_NOTES.sub("", t).strip())]
+             or _STOCK_TITLE.fullmatch(plain[c]) or _SHARES_AND_UNITS.fullmatch(plain[c])]
     fees = [c for c, t in amounts.items() if c not in stock and _FEE_WORD.search(t)]
     subtotal = [c for c in fees if re.search(r"\btotal", amounts[c], re.I)]
     if not fees or len(subtotal) > 1:
@@ -2816,11 +2818,16 @@ def _grouped_director_grid(
     for c, title in amounts.items():
         grid[0][c] = "All Other Compensation" if _LONE_OTHER.fullmatch(title) else title
     grid[0][name], grid[0][total] = "Name", "Total ($)"
+    starts = sorted((name, *amounts, total))
     for line, row in zip(grid[1:], rows[first:]):
         for c, _, text in row:
             bare = _CELL_NOTES.sub("", text).strip()
-            amount = _AMOUNT.fullmatch(bare.replace("$", "").strip())
-            line[c] = (_cell_in_dollars(bare) if unit > 1 else bare) if amount or not bare else text
+            if _AMOUNT.fullmatch(bare.replace("$", "").strip()):
+                # VIRT : le montant est deux cases à droite du début de son intitulé.
+                own = max((i for i in starts if i <= c), default=c)
+                line[c if line[own] else own] = _cell_in_dollars(bare) if unit > 1 else bare
+            elif bare and bare != "$":
+                line[c] = text
     for columns, title, whole in (
             (fees, "Fees Earned or Paid in Cash ($)", subtotal[0] if subtotal else None),
             (stock, "Stock Awards ($)", None)):
@@ -2878,6 +2885,17 @@ def read_director_tables(extractor: Any) -> None:
     def extract_table_grid(table: Any) -> list[list[str]]:
         return getattr(reading, "grid", None) or extract_grid(table)
 
+    def read(tree: Any, grid: list[list[str]], grouped: bool) -> list:
+        reading.grid = grid
+        try:
+            # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
+            found = extract(tree.makeelement("html")) or []
+        finally:
+            reading.grid = None
+        names = [_NOTE_AFTER_NAME.sub("", _LEADERS.sub("", _flat_cell(e.name))).strip()
+                 for e in found]
+        return [replace(e, name=_person_name(n) if grouped else n) for e, n in zip(found, names)]
+
     def extract_director_compensation(tree: Any) -> Any:
         entries = extract(tree)
         if entries or tree is None:
@@ -2889,20 +2907,19 @@ def read_director_tables(extractor: Any) -> None:
             ) if grouped else _director_grid(raw)
             if grid is None:
                 continue
-            reading.grid = grid
-            try:
-                # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
-                found = extract(tree.makeelement("html")) or []
-            finally:
-                reading.grid = None
-            found = [replace(e, name=_NOTE_AFTER_NAME.sub(
-                         "", _LEADERS.sub("", _flat_cell(e.name))).strip()) for e in found]
-            if grouped:
-                found = [replace(e, name=_person_name(e.name)) for e in found]
-                if (len({e.name for e in found}) < len(found)
-                        or any(_NOT_A_PERSON.search(e.name) for e in found)):
-                    continue
-            if _whole_director_table(found, grid):
+            found = read(tree, grid, grouped)
+            if grouped and (len({e.name for e in found}) < len(found)
+                            or any(_NOT_A_PERSON.search(e.name) for e in found)):
+                continue
+            whole = _whole_director_table(found, grid)
+            # KSS « Equity Awards » : le tableau est entier avec elles, et D208-2 les
+            # servira à part, sans trancher entre actions et options.
+            if grouped and found and not whole and (settled := _with_unsettled_titles(
+                    grid, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)):
+                tied = read(tree, settled[0], True)
+                whole = ([(e.name, e.total) for e in found] == [(e.name, e.total) for e in tied]
+                         and _whole_director_table(tied, grid))
+            if whole:
                 # L'unité publiée est rendue telle quelle : D200 la reconnaît et convertit.
                 return found if unit == 1 else [
                     replace(e, **{c: v / unit for c in _DIRECTOR_COLUMNS

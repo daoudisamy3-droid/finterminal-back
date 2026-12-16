@@ -38,6 +38,23 @@ Elles ne jouent qu'en **dernier**, quand toutes les lectures, D210 comprise, ne 
   retombe sur son total. En plus, aucun nom n'est répété, et aucun ne porte un mot de barème
   (« committee », « retainer », « fund »…).
 
+### Complétées après le premier panel neuf
+
+Le premier panel neuf (194 circulaires, 13 tableaux de paie d'administrateurs) rend 6 tableaux,
+tous justes à la relecture, mais **6 sur 13 manque C6**. Trois refus ont une cause lisible ; les
+quatre autres (`GNLX`, `PAVM`, `SCNX`, `TAOX`) publient un total qui ne tombe pas sur ses cases.
+
+- **R7** : « FEESEARNEDOR PAIDIN CASH », mots collés (`FDX`), est une colonne d'honoraires ;
+  « Common Share and Unit Awards » (`KRG`) une colonne d'actions.
+- **R8** : un tableau entier seulement avec ses « Equity Awards » (`KSS`, `FA`, `VIRT`, `ERII`)
+  est servi ; D208-2 les rend à part (`equity_awards`), sans trancher entre actions et options.
+  La lecture servie doit porter les mêmes totaux que celle qui les compte : `VIRT` sortait
+  d'abord sans total, ses montants étant deux cases à droite de leur intitulé. Chaque montant
+  est donc rangé dans le bloc de sa colonne.
+
+Ces règles sont jugées sur un **second panel neuf** (rangs `[3::6]`), figé avec la chaîne
+d'avant le lot, par les mêmes critères, écrits ici avant de le lire.
+
 ## Critères
 
 Sur le panel de travail (`vu`), puis sur un **panel neuf** (rangs `[2::6]` des titres gelés sans

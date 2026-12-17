@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
         if not os.environ.get("EDGAR_IDENTITY"):
             sys.stdout.write("EDGAR_IDENTITY absent : rien ecrit\n")
             return 3
-        raw = fetch(target == RAWS[1])
+        raw = fetch(target != RAWS[0])
         if any(sum("_error" in r for r in rows.values()) > len(rows) // 4 for rows in raw["panels"].values()):
             sys.stdout.write("panel illisible : rien ecrit\n")
             return 3

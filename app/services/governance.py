@@ -3510,10 +3510,10 @@ def _with_grouped_columns(grid: list[list[str]], classify: Any, parse: Any) -> l
     return laid
 
 
-def _page_of(tree: Any, grid: list[list[str]]) -> Any:
+def _page_of(tree: Any, grid: list[list[str]], name: str = "Summary Compensation Table") -> Any:
     """Une page qui ne porte que ce tableau, sous son titre : toute la chaîne le lit, vite."""
     page, title, table = (tree.makeelement(tag) for tag in ("body", "p", "table"))
-    title.text = "Summary Compensation Table"
+    title.text = name
     page.extend([title, table])
     for row in grid:
         line = tree.makeelement("tr")
@@ -3702,6 +3702,7 @@ def _director_grid(raw: list[list[str]]) -> tuple[list[list[str]] | None, int]:
 _PEOPLE_TITLE = re.compile(r"name|director|trustee", re.I)
 _FEE_WORD = re.compile(r"fees?(?:(?![a-z])|\s*(?:earned|paid))|retainer", re.I)  # FDX « FEESEARNEDOR »
 _SHARES_AND_UNITS = re.compile(r"(?:common\s*)?(?:share|stock)s?\s*and\s*units?\s*awards?", re.I)  # KRG
+_COMMON_STOCK = re.compile(r"common\s*(?:stock|shares?)", re.I)  # MSEX
 _PAID_IN_STOCK = re.compile(r"paid\s*in\s*(?:\w+\s*)?(?:stock|shares)", re.I)
 # KRMN « David Stinnett, Chairman », CGBD « Linda Pace, Director », IMAX « (Board Chair) ».
 # D210-4 : `NRT` colle la fonction par un TIRET ENTOURÉ D'ESPACES — « Ahron H. Haspel -
@@ -3796,11 +3797,13 @@ def _grouped_director_grid(
     if total is None:
         return None, 1
     amounts = {c: t for c, t in amounts.items() if c < total}  # au-delà : d'autres comptes
-    plain = {c: _TITLE_NOTES.sub("", t).strip() for c, t in amounts.items()}
+    # CRH écrit l'unité dans l'intitulé : « Share Awards (i) $’000 ».
+    plain = {c: _TITLE_NOTES.sub("", _IN_THOUSANDS.sub("", t)).strip() for c, t in amounts.items()}
     counted = {list(amounts)[i] for i in _counted_columns(list(amounts.values()), classify)}
     stock = [c for c, t in amounts.items() if c not in counted and (
         _PAID_IN_STOCK.search(t) or classify(t) == "stock_awards"
-        or _STOCK_TITLE.fullmatch(plain[c]) or _SHARES_AND_UNITS.fullmatch(plain[c]))]
+        or _STOCK_TITLE.fullmatch(plain[c]) or _SHARES_AND_UNITS.fullmatch(plain[c])
+        or _COMMON_STOCK.fullmatch(plain[c]))]
     fees = [c for c, t in amounts.items() if c not in counted and c not in stock and _FEE_WORD.search(t)]
     subtotal = [c for c in fees if re.search(r"\btotal", amounts[c], re.I)]
     if not fees or len(subtotal) > 1:
@@ -4102,6 +4105,49 @@ def read_whole_fees(extractor: Any) -> None:
     extractor._split_header_data = split_header_data
     extractor.extract_director_compensation = extract_director_compensation
     extractor._reads_whole_fees = True
+
+
+def read_boards_under_total(extractor: Any) -> None:
+    """D210-6 : un tableau servi sous ses totaux est relu par groupes de colonnes.
+
+    SCHW ne servait aucun jeton : « Fees Earned or Paid in Cash » coiffe deux colonnes. La
+    lecture de D210-2 sait le lire, mais ne jouait que quand rien n'était servi. Un total que
+    l'émetteur publie faux (PODD) ne change rien : chaque ligne changée doit tomber sur le
+    sien (`docs/phase0/administrateurs-sous-total.md`). Posé après D208-5.
+    """
+    if getattr(extractor, "_reads_boards_under_total", False):
+        return
+    extract = extractor.extract_director_compensation
+
+    def under(entry: Any) -> bool:
+        parts = sum(getattr(entry, c) or 0 for c in _DIRECTOR_COLUMNS if c != "total")
+        return entry.total is not None and entry.total - parts > 2
+
+    def extract_director_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        # Les mesures rejouent des grilles gelées sans page : rien à chercher.
+        if not hasattr(tree, "iter") or not any(map(under, entries or [])):
+            return entries
+        totals = {f"{e.total:.0f}" for e in entries if e.total}
+        for table in tree.iter("table"):
+            # Les totaux servis ne changent pas : un tableau qui n'en porte aucun est ailleurs.
+            written = "".join(table.itertext()).replace(",", "")
+            if not any(t in written for t in totals):
+                continue
+            grid, unit = _grouped_director_grid(
+                table, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)
+            if grid is None:
+                continue
+            found = extract(_page_of(tree, grid, "Director Compensation")) or []
+            if unit > 1:  # rendu dans l'unité publiée : D200 la reconnaît et convertit
+                found = [replace(e, **{c: v / unit for c in _DIRECTOR_COLUMNS
+                                       if (v := getattr(e, c)) is not None}) for e in found]
+            if _corrects_directors(entries, found):
+                return found
+        return entries
+
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_boards_under_total = True
 
 
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.

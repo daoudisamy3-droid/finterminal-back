@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 21:55 UTC",
-      "reveil_precedent": "D208-5 : les jetons des administrateurs de J.B. Hunt, Citigroup et CVS",
-      "reveil_prochain": "D210-6, D212-5, D212-10, D203-10, puis D208-4",
+      "mis_a_jour": "2026-12-17 22:32 UTC",
+      "reveil_precedent": "D210-6 : la paie des administrateurs de Charles Schwab, CRH et huit autres sociétés",
+      "reveil_prochain": "D210-7, D212-5, D212-10, D203-10, puis D208-4",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -812,7 +812,8 @@
     { "ref": "D210-3", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs restent refusés", "etat": "LIVRÉ", "pr": "#1189", "note": "Cinq causes sur huit fermées : deux notes derrière un nom, « Non-qualified » avec un tiret, « Totals », et la note collée au montant en chiffre nu ou en exposant. 44 administrateurs servis, chacun sur son total publié. Mais le correctif ne généralise presque pas : 1 tableau gagné sur 11 aux deux panels neufs. Noms de famille seuls et trois autres formes laissés à D210-4." },
     { "ref": "D210-4", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs refusés, sept causes neuves", "etat": "LIVRÉ", "pr": "#1190", "note": "Trois causes fermées : un nom de famille seul est bien une personne, une fonction collée au nom par un tiret, et « Option or Warrant Awards ». Cinq tableaux gagnés, les 93 déjà servis inchangés. Mais le critère de généralisation est manqué pour la deuxième fois : aucun gain sur 181 circulaires jamais lues." },
     { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : des nombres d'actions affichés comme des dollars, des montants à la place des noms", "etat": "LIVRÉ", "pr": "#1193", "note": "C.H. Robinson, Crown Castle et douze autres sociétés : la paie des administrateurs est juste. Aucune société détenue ni suivie n'est concernée." },
-    { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "Charles Schwab, CVS et Exelon entre autres : le détail de la paie ne tombe pas sur le total publié. Aucune société détenue ni suivie." },
+    { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "LIVRÉ", "pr": "#1208", "note": "Dix sociétés corrigées, dont Charles Schwab. Chez treize autres, dont Insulet (suivie), c'est la société qui publie un total faux." },
+    { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "PRÊT", "pr": "—", "note": "Insulet (suivie) : le total publié pour un administrateur ne fait pas la somme de ses cases, et l'écran ne le dit pas." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
@@ -840,6 +841,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 22:32 UTC", "etape": "Gouvernance : des administrateurs incomplets (D210-6)", "resultat": "Charles Schwab n'affichait aucun jeton pour ses quatorze administrateurs ; ils y sont, et chaque ligne tombe sur son total. Dix sociétés corrigées. Chez treize autres, dont Insulet, le total publié par la société est lui-même faux.", "suite": "D210-7, D212-5, D212-10, D203-10, puis D208-4." },
     { "date": "2026-12-17 21:55 UTC", "etape": "Gouvernance : des jetons d'administrateurs faux ou absents (D208-5)", "resultat": "Chez J.B. Hunt, Brett Biggs a reçu 108 500 $ en argent et 201 465 $ en actions : l'écran montrait les actions comme de l'argent. Citigroup et CVS affichent enfin les jetons de tous leurs administrateurs. Treize sociétés corrigées.", "suite": "D210-6, D212-5, D212-10, D203-10, puis D208-4." },
     { "date": "2026-12-17 21:05 UTC", "etape": "Gouvernance : une colonne de paie restait vide (D208-3)", "resultat": "Enterprise Products affiche le salaire de ses dirigeants et leurs attributions, Lemonade leurs options : 5 398 705 $ pour le patron en 2025, sur 6 076 514 $. Quinze sociétés corrigées, aucun montant déjà affiché ne change.", "suite": "D208-5, D210-6, D212-5, D212-10, D203-10, puis D208-4." },
     { "date": "2026-12-17 19:15 UTC", "etape": "Gouvernance : la paie des dirigeants de Diamondback, Moelis et Rollins (D203-9)", "resultat": "47 lignes de paie affichées chez ces trois sociétés, aucune avant. Chez Worthington Steel, la prime 2026 du patron passe de 1 805 347 $ à 3 005 347 $, le montant publié.", "suite": "D208-3, D210-6, D212-5, D212-10, puis D203-10." },

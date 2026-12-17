@@ -1341,7 +1341,10 @@ class EDGARService:
     #
     # v66 (D203-7) : des actions ne sont plus servies en prime. Un payload v65 de CERT sert
     # 1 799 603 $ de prime pour une case vide ; celui de PWP, 3 636 553 $ pour 1 000 000 $.
-    _GOVERNANCE_CACHE_VERSION = "v66"
+    #
+    # v67 (D203-8) : deux colonnes d'actions sont réunies. Un payload v66 d'UEIC sert
+    # 66 085 $ d'actions pour 185 505 $ ; celui de PTRN, un total sous « actions ».
+    _GOVERNANCE_CACHE_VERSION = "v67"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2349,6 +2352,7 @@ def _fetch_governance_sync(
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_rows_under_year(html_extractor)  # D203-2, après D203
     governance.read_by_rank(html_extractor)  # D216, après D203-2
+    governance.read_whole_awards(html_extractor)  # D203-8, après D216
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_security_counts(html_extractor)  # D210-5, après D210
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne

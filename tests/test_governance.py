@@ -4547,6 +4547,104 @@ def test_a_row_right_by_chance_moves_with_the_wrong_ones(untitled_extractor):
         (2022, 100000, 30000, 2000)]
 
 
+def _amounts(extractor, page):
+    return [(e.year, e.salary, e.stock_awards, e.other_compensation, e.total)
+            for e in extractor.extract_summary_compensation(page)]
+
+
+_TWO_AWARDS = ["Name", "Year", "Salary ($)", "Stock Awards (2)($)", "Performance Stock Awards (3)($)",
+               "All Other Compensation ($)", "Total ($)"]
+_TWO_AWARDS_ROWS = (
+    ["Ann Lee", "2025", "394,125", "—", "630,851", "5,214", "1,030,190"],
+    ["Bo Ray", "2025", "830,000", "307,080", "169,920", "27,010", "1,334,010"],
+    ["Cy Orr", "2025", "416,925", "238,840", "132,155", "17,855", "805,775"],
+    ["Di Fox", "2025", "416,925", "204,720", "113,280", "15,030", "749,955"])
+
+
+def test_two_columns_of_shares_are_served_whole_despite_a_miscounted_row(untitled_extractor):
+    """D203-8, UEIC : 66 085 $ d'actions servis pour 119 420 + 66 085, l'émetteur se trompant de 740 $."""
+    page = _years_page(*_TWO_AWARDS_ROWS, ["Ed Poe", "2025", "326,925", "119,420", "66,085", "11,250", "522,940"],
+                       header=_TWO_AWARDS)
+    assert _amounts(untitled_extractor, page) == [
+        (2025, 394125, 630851, 5214, 1030190), (2025, 830000, 477000, 27010, 1334010),
+        (2025, 416925, 370995, 17855, 805775), (2025, 416925, 318000, 15030, 749955),
+        (2025, 326925, 185505, 11250, 522940)]
+
+
+def test_two_columns_of_shares_beside_a_column_nobody_reads(untitled_extractor):
+    """D203-8, RGR : « Profit Sharing » manque à la somme, la ligne publiée tombe juste."""
+    header = ["Name", "Year", "Salary", "Profit Sharing (1)", "Performance Based Stock Awards (3)",
+              "Time Based Stock Awards (4)", "All Other Compensation (5)", "Total Compensation"]
+    page = _years_page(
+        ["Ann Lee", "2024", "$825,000", "$39,379", "$1,031,300", "$1,031,300", "$38,574", "$2,965,553"],
+        ["2023", "$793,750", "$58,247", "$968,800", "$968,800", "$37,956", "$2,827,553"], header=header)
+    assert _amounts(untitled_extractor, page) == [
+        (2024, 825000, 2062600, 38574, 2965553), (2023, 793750, 1937600, 37956, 2827553)]
+
+
+def test_a_third_award_left_aside_refuses_the_sum():
+    """D203-8, FOXF : deux colonnes sur trois seraient de nouveau un morceau servi comme le tout."""
+    extractor = _fresh_extractor()
+    header = ["Name", "Year", "Salary ($)", "Elective Cash-to-PSU Conversion", "RSU Award", "PSU Award(4)", "Total ($)"]
+    rows = [["Ann Lee", "2025", "1,000", "10", "20", "30", "1,060"]]
+
+    def whole(titles):
+        return governance._with_whole_awards(
+            [titles, *rows], extractor._classify_sct_column, extractor._parse_comp_dollar)
+
+    assert whole(header) is None
+    grid = whole(["Profit Sharing" if "Elective" in c else c for c in header])
+    assert grid[1] == ["Ann Lee", "2025", "1,000", "10", "50", "", "1,060"]
+
+
+def test_share_based_awards_beside_stock_awards_are_not_shares(untitled_extractor):
+    """D203-8, UNF nomme ainsi ses droits à la plus-value : servis à part, jamais additionnés."""
+    header = ["Name", "Year", "Salary", "Bonus", "Share-BasedAwards(2)", "StockAwards(3)", "Total"]
+    page = _years_page(["Ann Lee", "2024", "$941,545", "$125,000", "$350,040", "$1,249,997", "$2,666,582"],
+                       ["Bo Ray", "2024", "$447,320", "$50,000", "$125,027", "$500,360", "$1,122,707"],
+                       header=header)
+    assert [e.stock_awards for e in untitled_extractor.extract_summary_compensation(page)] == [1249997, 500360]
+    rows, titles = _served(untitled_extractor, page)
+    assert ([row[3] for row in rows], titles) == ([350040, 125027], ["Share-BasedAwards"])
+
+
+def test_totals_with_and_without_cancelled_awards_are_not_awards(untitled_extractor):
+    """D203-8, PTRN : le total « sans » les actions annulées sortait sous « actions », le total vide."""
+    header = ["Name", "Year", "Salary($)(1)", "Stock Awards($)(2)", "All Other Compensation ($)",
+              "With All Cancelled Stock Awards($)", "Without Any Cancelled Stock Awards($)"]
+    page = _years_page(header, ["Ann Lee", "2025", "835,000", "43,517,460(4)", "488", "44,352,948(4)", "835,488"],
+                       ["Bo Ray", "2025", "731,000", "12,278,488", "2,925", "13,012,413", "13,012,413"],
+                       header=["", "", "", "", "", "Total", ""])
+    assert _amounts(untitled_extractor, page) == [
+        (2025, 835000, 43517460, 488, 44352948), (2025, 731000, 12278488, 2925, 13012413)]
+
+
+def _entry(**amounts):
+    from types import SimpleNamespace
+
+    return SimpleNamespace(**{"name": "Ann Lee", "year": 2025, "title": None}
+                           | dict.fromkeys(governance._COMPENSATION_COLUMNS) | amounts)
+
+
+@pytest.mark.parametrize("after", [
+    [],  # une ligne perdue
+    [_entry(salary=9, stock_awards=11, total=20)],  # un autre montant change
+    [_entry(salary=5, stock_awards=12, total=20)],  # rien ne prouve la somme
+    [_entry(salary=5, stock_awards=15, total=20), _entry(year=2024, salary=8, total=8)],  # la ligne juste bouge
+])
+def test_what_completing_the_awards_refuses(after):
+    before = [_entry(salary=5, stock_awards=7, total=20)]
+    if len(after) == 2:
+        before.append(_entry(year=2024, salary=6, stock_awards=2, total=8))
+    assert governance._with_completed_awards(before, after, []) is None
+
+
+def test_a_zero_between_dashes_is_an_amount():
+    """D203-8, FCNCA « -0- » : la lecture par le rang était refusée, la retraite sortait en intéressement."""
+    assert list(governance._published_amounts(["", "2024", "1,040,000", "-0-", "9,706,250"]).values()) == [
+        "1,040,000", "-0-", "9,706,250"]
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header

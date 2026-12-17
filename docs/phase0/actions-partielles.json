@@ -1,0 +1,1205 @@
+{
+ "vu": {
+  "titles": 24,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 24,
+  "slowest_seconds": 8.8,
+  "executives": {
+   "served_before": 24,
+   "served_after": 24,
+   "gained_rows": {},
+   "C1_changed_while_served": [
+    "FCNCA",
+    "LFUS",
+    "PTRN",
+    "RGR",
+    "UEIC"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "UEIC",
+     "Richard K. Carnifax",
+     2024
+    ],
+    [
+     "UEIC",
+     "Richard K. Carnifax",
+     2023
+    ],
+    [
+     "RGR",
+     "Christopher J. Killoy",
+     2024
+    ],
+    [
+     "RGR",
+     "Christopher J. Killoy",
+     2023
+    ],
+    [
+     "RGR",
+     "Christopher J. Killoy",
+     2022
+    ],
+    [
+     "RGR",
+     "Thomas A. Dineen",
+     2024
+    ],
+    [
+     "RGR",
+     "Thomas A. Dineen",
+     2023
+    ],
+    [
+     "RGR",
+     "Thomas A. Dineen",
+     2022
+    ],
+    [
+     "RGR",
+     "Kevin B. Reid",
+     2024
+    ],
+    [
+     "RGR",
+     "Kevin B. Reid",
+     2023
+    ],
+    [
+     "RGR",
+     "Kevin B. Reid",
+     2022
+    ],
+    [
+     "RGR",
+     "Timothy M. Lowney",
+     2024
+    ],
+    [
+     "RGR",
+     "Timothy M. Lowney",
+     2023
+    ],
+    [
+     "RGR",
+     "Timothy M. Lowney",
+     2022
+    ],
+    [
+     "RGR",
+     "Shawn C. Leska",
+     2024
+    ],
+    [
+     "RGR",
+     "Shawn C. Leska",
+     2023
+    ],
+    [
+     "RGR",
+     "Shawn C. Leska",
+     2022
+    ],
+    [
+     "LFUS",
+     "Deepak Nayar",
+     2025
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 23,
+   "served_after": 23,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "UEIC": [
+    818173.0,
+    1261190.0
+   ],
+   "RGR": [
+    3458903.0
+   ],
+   "LFUS": [
+    831485.0,
+    19595398.0
+   ],
+   "PTRN": [],
+   "FCNCA": [
+    10247600.0
+   ]
+  },
+  "C1_changed_amounts": [
+   [
+    "UEIC",
+    "executives",
+    "Richard K. Carnifax",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "UEIC",
+    "executives",
+    "Paul D. Arling",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "UEIC",
+    "executives",
+    "Bryan M. Hackworth",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "UEIC",
+    "executives",
+    "Ramzi S. Ammari",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "UEIC",
+    "executives",
+    "David Chong",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "RGR",
+    "executives",
+    "Christopher J. Killoy",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "RGR",
+    "executives",
+    "Thomas A. Dineen",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "RGR",
+    "executives",
+    "Kevin B. Reid",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "RGR",
+    "executives",
+    "Timothy M. Lowney",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "RGR",
+    "executives",
+    "Shawn C. Leska",
+    2024,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Gregory N. Henderson",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Abhishek Khandelwal",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Ryan K. Stafford",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Chad Marak",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Deepak Nayar",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "LFUS",
+    "executives",
+    "Peter Kim",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "PTRN",
+    "executives",
+    "David Wright",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "PTRN",
+    "executives",
+    "Jason Beesley",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "PTRN",
+    "executives",
+    "Melanie Alder",
+    2025,
+    "stock_awards"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Frank B. Holding, Jr.",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Frank B. Holding, Jr.",
+    2024,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Frank B. Holding, Jr.",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Frank B. Holding, Jr.",
+    2023,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Craig L. Nix",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Craig L. Nix",
+    2024,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Craig L. Nix",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Craig L. Nix",
+    2023,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Hope H. Bryant",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Hope H. Bryant",
+    2024,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Hope H. Bryant",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Hope H. Bryant",
+    2023,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Peter M. Bristow",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Peter M. Bristow",
+    2024,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Peter M. Bristow",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Peter M. Bristow",
+    2023,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Lorie K. Rupp",
+    2024,
+    "pension_change"
+   ],
+   [
+    "FCNCA",
+    "executives",
+    "Lorie K. Rupp",
+    2023,
+    "pension_change"
+   ]
+  ],
+  "unread": {
+   "served": 24,
+   "complete": 22,
+   "partial": {
+    "CW": [
+     5,
+     8
+    ]
+   },
+   "unknown": [
+    "FOXF"
+   ],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.17
+  }
+ },
+ "neuf_1": {
+  "titles": 60,
+  "errors": [],
+  "no_proxy": 47,
+  "read": 13,
+  "slowest_seconds": 5.06,
+  "executives": {
+   "served_before": 11,
+   "served_after": 11,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 11,
+   "served_after": 11,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 11,
+   "complete": 11,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "ETW",
+    "MYI"
+   ],
+   "slowest_count_seconds": 0.27
+  }
+ },
+ "cible_1": {
+  "titles": 60,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 60,
+  "slowest_seconds": 9.66,
+  "executives": {
+   "served_before": 32,
+   "served_after": 32,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 48,
+   "served_after": 48,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 32,
+   "complete": 32,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "VUZI": 7,
+    "FANG": 16,
+    "ALNT": 13,
+    "OFIX": 8,
+    "PED": 7
+   },
+   "empty_unknown": [
+    "ANDE",
+    "CCLD",
+    "CFFI",
+    "COFS",
+    "CRD-A",
+    "CVGI",
+    "CWD",
+    "DCOY",
+    "EBRCZ",
+    "FORM",
+    "GRNT",
+    "GURE",
+    "GWAV",
+    "MGTE",
+    "MOD",
+    "NTWK",
+    "NUWE",
+    "RBC",
+    "RENX",
+    "VAC",
+    "VWAV",
+    "WLDN",
+    "WLFC"
+   ],
+   "slowest_count_seconds": 0.22
+  }
+ },
+ "C0_control": {
+  "UEIC": [
+   true,
+   16
+  ],
+  "RGR": [
+   true,
+   15
+  ],
+  "LFUS": [
+   true,
+   17
+  ],
+  "PTRN": [
+   true,
+   9
+  ],
+  "UNF": [
+   true,
+   15
+  ],
+  "FCNCA": [
+   true,
+   15
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "C1_changed": {
+   "UEIC": [
+    [
+     "Richard K. Carnifax",
+     2024,
+     {
+      "stock_awards": [
+       66085,
+       185505
+      ]
+     }
+    ],
+    [
+     "Paul D. Arling",
+     2024,
+     {
+      "stock_awards": [
+       169920,
+       477000
+      ]
+     }
+    ],
+    [
+     "Bryan M. Hackworth",
+     2024,
+     {
+      "stock_awards": [
+       132155,
+       370995
+      ]
+     }
+    ],
+    [
+     "Ramzi S. Ammari",
+     2024,
+     {
+      "stock_awards": [
+       113280,
+       318000
+      ]
+     }
+    ],
+    [
+     "David Chong",
+     2024,
+     {
+      "stock_awards": [
+       66085,
+       185505
+      ]
+     }
+    ]
+   ],
+   "LFUS": [
+    [
+     "Gregory N. Henderson",
+     2025,
+     {
+      "stock_awards": [
+       2275057,
+       16820241
+      ]
+     }
+    ],
+    [
+     "Abhishek Khandelwal",
+     2025,
+     {
+      "stock_awards": [
+       1650020,
+       4284575
+      ]
+     }
+    ],
+    [
+     "Ryan K. Stafford",
+     2025,
+     {
+      "stock_awards": [
+       1402084,
+       2580991
+      ]
+     }
+    ],
+    [
+     "Chad Marak",
+     2025,
+     {
+      "stock_awards": [
+       1388883,
+       1995915
+      ]
+     }
+    ],
+    [
+     "Deepak Nayar",
+     2025,
+     {
+      "stock_awards": [
+       634811,
+       1556994
+      ]
+     }
+    ],
+    [
+     "Peter Kim",
+     2025,
+     {
+      "stock_awards": [
+       1347033,
+       1894121
+      ]
+     }
+    ]
+   ],
+   "PTRN": [
+    [
+     "David Wright",
+     2025,
+     {
+      "stock_awards": [
+       835488,
+       43517460
+      ],
+      "total": [
+       null,
+       44352948
+      ]
+     }
+    ],
+    [
+     "Jason Beesley",
+     2025,
+     {
+      "stock_awards": [
+       13512413,
+       12278488
+      ],
+      "total": [
+       null,
+       13512413
+      ]
+     }
+    ],
+    [
+     "Melanie Alder",
+     2025,
+     {
+      "stock_awards": [
+       312000,
+       null
+      ],
+      "total": [
+       null,
+       312000
+      ]
+     }
+    ]
+   ],
+   "RGR": [
+    [
+     "Christopher J. Killoy",
+     2024,
+     {
+      "stock_awards": [
+       1031300,
+       2062600
+      ]
+     }
+    ],
+    [
+     "Thomas A. Dineen",
+     2024,
+     {
+      "stock_awards": [
+       475000,
+       950000
+      ]
+     }
+    ],
+    [
+     "Kevin B. Reid",
+     2024,
+     {
+      "stock_awards": [
+       300000,
+       600000
+      ]
+     }
+    ],
+    [
+     "Timothy M. Lowney",
+     2024,
+     {
+      "stock_awards": [
+       233500,
+       467000
+      ]
+     }
+    ],
+    [
+     "Shawn C. Leska",
+     2024,
+     {
+      "stock_awards": [
+       233500,
+       467000
+      ]
+     }
+    ]
+   ],
+   "FCNCA": [
+    [
+     "Frank B. Holding, Jr.",
+     2024,
+     {
+      "non_equity_incentive": [
+       191869,
+       9706250
+      ],
+      "pension_change": [
+       68209,
+       191869
+      ],
+      "other_compensation": [
+       null,
+       68209
+      ]
+     }
+    ],
+    [
+     "Frank B. Holding, Jr.",
+     2023,
+     {
+      "non_equity_incentive": [
+       429578,
+       8506875
+      ],
+      "pension_change": [
+       14850,
+       429578
+      ],
+      "other_compensation": [
+       null,
+       14850
+      ]
+     }
+    ],
+    [
+     "Craig L. Nix",
+     2024,
+     {
+      "non_equity_incentive": [
+       27596,
+       4763125
+      ],
+      "pension_change": [
+       37539,
+       27596
+      ],
+      "other_compensation": [
+       null,
+       37539
+      ]
+     }
+    ],
+    [
+     "Craig L. Nix",
+     2023,
+     {
+      "non_equity_incentive": [
+       197416,
+       4214688
+      ],
+      "pension_change": [
+       14850,
+       197416
+      ],
+      "other_compensation": [
+       null,
+       14850
+      ]
+     }
+    ],
+    [
+     "Hope H. Bryant",
+     2024,
+     {
+      "non_equity_incentive": [
+       122468,
+       5690000
+      ],
+      "pension_change": [
+       15525,
+       122468
+      ],
+      "other_compensation": [
+       null,
+       15525
+      ]
+     }
+    ],
+    [
+     "Hope H. Bryant",
+     2023,
+     {
+      "non_equity_incentive": [
+       337788,
+       4990000
+      ],
+      "pension_change": [
+       14850,
+       337788
+      ],
+      "other_compensation": [
+       null,
+       14850
+      ]
+     }
+    ],
+    [
+     "Peter M. Bristow",
+     2024,
+     {
+      "non_equity_incentive": [
+       112799,
+       5690000
+      ],
+      "pension_change": [
+       42320,
+       112799
+      ],
+      "other_compensation": [
+       null,
+       42320
+      ]
+     }
+    ],
+    [
+     "Peter M. Bristow",
+     2023,
+     {
+      "non_equity_incentive": [
+       322227,
+       5190000
+      ],
+      "pension_change": [
+       14850,
+       322227
+      ],
+      "other_compensation": [
+       null,
+       14850
+      ]
+     }
+    ],
+    [
+     "Lorie K. Rupp",
+     2024,
+     {
+      "non_equity_incentive": [
+       null,
+       3197500
+      ],
+      "pension_change": [
+       31050,
+       null
+      ],
+      "other_compensation": [
+       null,
+       31050
+      ]
+     }
+    ],
+    [
+     "Lorie K. Rupp",
+     2023,
+     {
+      "non_equity_incentive": [
+       null,
+       2853750
+      ],
+      "pension_change": [
+       29700,
+       null
+      ],
+      "other_compensation": [
+       null,
+       29700
+      ]
+     }
+    ]
+   ]
+  },
+  "C1_lost": [],
+  "filled": {
+   "UEIC": [
+    [
+     "Richard K. Carnifax",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       199975
+      ]
+     }
+    ],
+    [
+     "Paul D. Arling",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       1399965
+      ]
+     }
+    ],
+    [
+     "Bryan M. Hackworth",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       399955
+      ]
+     }
+    ],
+    [
+     "Ramzi S. Ammari",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       350055
+      ]
+     }
+    ],
+    [
+     "David Chong",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       95120
+      ]
+     }
+    ]
+   ],
+   "UNF": [
+    [
+     "Steven S. Sintros",
+     2024,
+     {
+      "equity_awards": [
+       null,
+       350040
+      ]
+     }
+    ],
+    [
+     "Steven S. Sintros",
+     2023,
+     {
+      "equity_awards": [
+       null,
+       349970
+      ]
+     }
+    ],
+    [
+     "Steven S. Sintros",
+     2022,
+     {
+      "equity_awards": [
+       null,
+       350014
+      ]
+     }
+    ],
+    [
+     "David M. Katz",
+     2024,
+     {
+      "equity_awards": [
+       null,
+       112507
+      ]
+     }
+    ],
+    [
+     "David M. Katz",
+     2023,
+     {
+      "equity_awards": [
+       null,
+       112501
+      ]
+     }
+    ],
+    [
+     "David M. Katz",
+     2022,
+     {
+      "equity_awards": [
+       null,
+       100028
+      ]
+     }
+    ],
+    [
+     "David A. DiFillippo",
+     2024,
+     {
+      "equity_awards": [
+       null,
+       87524
+      ]
+     }
+    ],
+    [
+     "David A. DiFillippo",
+     2023,
+     {
+      "equity_awards": [
+       null,
+       87508
+      ]
+     }
+    ],
+    [
+     "David A. DiFillippo",
+     2022,
+     {
+      "equity_awards": [
+       null,
+       75007
+      ]
+     }
+    ],
+    [
+     "William M. Ross",
+     2024,
+     {
+      "equity_awards": [
+       null,
+       87524
+      ]
+     }
+    ],
+    [
+     "William M. Ross",
+     2023,
+     {
+      "equity_awards": [
+       null,
+       87508
+      ]
+     }
+    ],
+    [
+     "William M. Ross",
+     2022,
+     {
+      "equity_awards": [
+       null,
+       75007
+      ]
+     }
+    ]
+   ]
+  },
+  "gained": {
+   "PTRN": [
+    3,
+    9
+   ],
+   "RGR": [
+    5,
+    15
+   ]
+  },
+  "C2_to_read": {
+   "PTRN": [
+    [
+     "David Wright",
+     2024,
+     654375,
+     null,
+     4822500,
+     null,
+     null,
+     null,
+     null,
+     5476875,
+     null
+    ],
+    [
+     "David Wright",
+     2023,
+     580000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11640,
+     591640,
+     null
+    ],
+    [
+     "Jason Beesley",
+     2024,
+     634750,
+     null,
+     344078,
+     null,
+     null,
+     null,
+     null,
+     978828,
+     null
+    ]
+   ],
+   "RGR": [
+    [
+     "Christopher J. Killoy",
+     2023,
+     793750,
+     0,
+     1937600,
+     0,
+     553244,
+     0,
+     37956,
+     3380797,
+     null
+    ],
+    [
+     "Christopher J. Killoy",
+     2022,
+     750000,
+     0,
+     1750000,
+     0,
+     686250,
+     0,
+     34974,
+     3335852,
+     null
+    ],
+    [
+     "Thomas A. Dineen",
+     2023,
+     459375,
+     0,
+     900000,
+     0,
+     240138,
+     0,
+     34602,
+     1667872,
+     null
+    ]
+   ]
+  }
+ }
+}

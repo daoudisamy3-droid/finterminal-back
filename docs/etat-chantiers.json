@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 00:20 UTC",
-      "reveil_precedent": "D203-3 : la paie des dirigeants de Home Depot, IBM et Lockheed Martin",
-      "reveil_prochain": "D203-5, D208-3, D210-5, D212-5, D212-7, puis R87",
+      "mis_a_jour": "2026-12-17 01:45 UTC",
+      "reveil_precedent": "D210-5 : des nombres d'actions affichés comme des dollars",
+      "reveil_prochain": "D216, D203-5, D208-3, D210-6, D212-5, D212-7, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 522 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 550 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -804,7 +804,9 @@
     { "ref": "D210-2", "type": "dette", "titre": "Gouvernance : les administrateurs de Procter & Gamble restent vides", "etat": "LIVRÉ", "pr": "#1184", "note": "Procter & Gamble, FedEx, PPG et TKO retrouvent la paie de leurs administrateurs. Rien ne change pour les sociétés détenues ou suivies relues." },
     { "ref": "D210-3", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs restent refusés", "etat": "LIVRÉ", "pr": "#1189", "note": "Cinq causes sur huit fermées : deux notes derrière un nom, « Non-qualified » avec un tiret, « Totals », et la note collée au montant en chiffre nu ou en exposant. 44 administrateurs servis, chacun sur son total publié. Mais le correctif ne généralise presque pas : 1 tableau gagné sur 11 aux deux panels neufs. Noms de famille seuls et trois autres formes laissés à D210-4." },
     { "ref": "D210-4", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs refusés, sept causes neuves", "etat": "LIVRÉ", "pr": "#1190", "note": "Trois causes fermées : un nom de famille seul est bien une personne, une fonction collée au nom par un tiret, et « Option or Warrant Awards ». Cinq tableaux gagnés, les 93 déjà servis inchangés. Mais le critère de généralisation est manqué pour la deuxième fois : aucun gain sur 181 circulaires jamais lues." },
-    { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : une colonne en nombre de titres à côté d'une colonne en dollars", "etat": "PRÊT", "pr": "", "note": "Deux sociétés publient le nombre d'actions attribuées juste à côté de leur valeur en dollars, et les deux sont additionnées. C'est la première cause qui se répète sur des circulaires jamais lues, et la seule qui pourrait faire additionner des actions à des dollars. Aucune société détenue ni suivie." },
+    { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : des nombres d'actions affichés comme des dollars, des montants à la place des noms", "etat": "LIVRÉ", "pr": "#1193", "note": "C.H. Robinson, Crown Castle et douze autres sociétés : la paie des administrateurs est juste. Aucune société détenue ni suivie n'est concernée." },
+    { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "Charles Schwab, CVS et Exelon entre autres : le détail de la paie ne tombe pas sur le total publié. Aucune société détenue ni suivie." },
+    { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "PRÊT", "pr": "—", "note": "Cincinnati Financial affiche 40 027 $ de paie totale pour un dirigeant payé 5,9 millions. Trois sociétés touchées, ni détenues ni suivies. À prendre en premier." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
@@ -826,6 +828,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 01:45 UTC", "etape": "Gouvernance : des nombres d'actions affichés comme des dollars (D210-5)", "resultat": "C.H. Robinson affichait 4 315 $ d'actions pour un administrateur qui en a reçu 43 750. Crown Castle affichait un montant à la place des noms. Quatorze sociétés corrigées, aucun tableau déjà juste ne change.", "suite": "D216, D203-5, D208-3, D210-6, D212-5, D212-7, puis R87." },
     { "date": "2026-12-17 00:20 UTC", "etape": "Gouvernance : aucun dirigeant chez Home Depot, IBM et Lockheed Martin (D203-3)", "resultat": "Home Depot, IBM et Lockheed Martin affichent quatorze lignes de paie chacune, au lieu d'aucune. Neuf sociétés corrigées ; aucun montant déjà affiché ne change.", "suite": "D203-5, D208-3, D210-5, D212-5, D212-7, puis R87." },
     { "date": "2026-12-16 23:05 UTC", "etape": "Gouvernance : des années de paie manquaient sans que rien ne le dise (D203-4)", "resultat": "Estée Lauder affiche onze lignes de paie au lieu de cinq, S&P Global quatorze au lieu de sept. Environ 80 sociétés corrigées. Howmet et AZZ restent incomplètes.", "suite": "D203-3, D203-5, D208-3, D210-4, D212-5, D212-7, puis R87." },
     { "date": "2026-12-16 21:05 UTC", "etape": "Gouvernance : la paie de dirigeants absente ou sans salaire (D203-2)", "resultat": "Churchill Downs affiche le salaire de ses dirigeants, Gartner treize lignes au lieu de cinq, HealthEquity seize au lieu d'aucune. 44 sociétés corrigées sur 2 653 tableaux relus.", "suite": "D203-4, D203-3, D208-3, D210-3, D212-5, D212-7, puis R87." },

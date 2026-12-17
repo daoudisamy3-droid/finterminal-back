@@ -2235,7 +2235,328 @@
   ],
   "with_count_table": 1,
   "count_table_not_served": [],
+  "slowest_seconds": null,
   "changed": {},
+  "rows_above_total": []
+ },
+ "neuf_2": {
+  "circulars": 870,
+  "errors": [],
+  "read": 870,
+  "served": [
+   870,
+   870
+  ],
+  "with_count_table": 22,
+  "count_table_not_served": [],
+  "slowest_seconds": [
+   1.4,
+   8.43
+  ],
+  "changed": {
+   "CCI": {
+    "rows": [
+     12,
+     12
+    ],
+    "tying": [
+     0,
+     12
+    ],
+    "moved": [
+     [
+      "541,435",
+      "fees_earned",
+      135000,
+      null
+     ],
+     [
+      "541,435",
+      "stock_awards",
+      379990,
+      null
+     ],
+     [
+      "541,435",
+      "other_compensation",
+      26445,
+      null
+     ],
+     [
+      "142,539",
+      "fees_earned",
+      53750,
+      null
+     ],
+     [
+      "142,539",
+      "stock_awards",
+      88789,
+      null
+     ],
+     [
+      "142,539",
+      "fees_earned",
+      53750,
+      null
+     ],
+     [
+      "142,539",
+      "stock_awards",
+      88789,
+      null
+     ],
+     [
+      "342,491",
+      "fees_earned",
+      112500,
+      null
+     ],
+     [
+      "342,491",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "327,491",
+      "fees_earned",
+      97500,
+      null
+     ],
+     [
+      "327,491",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "364,991",
+      "fees_earned",
+      135000,
+      null
+     ],
+     [
+      "364,991",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "347,491",
+      "fees_earned",
+      117500,
+      null
+     ],
+     [
+      "347,491",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "379,293",
+      "fees_earned",
+      132500,
+      null
+     ],
+     [
+      "379,293",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "379,293",
+      "other_compensation",
+      16802,
+      null
+     ],
+     [
+      "373,242",
+      "fees_earned",
+      93750,
+      null
+     ],
+     [
+      "373,242",
+      "stock_awards",
+      258304,
+      null
+     ],
+     [
+      "373,242",
+      "other_compensation",
+      21188,
+      null
+     ],
+     [
+      "289,991",
+      "fees_earned",
+      60000,
+      null
+     ],
+     [
+      "289,991",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "371,793",
+      "fees_earned",
+      125000,
+      null
+     ],
+     [
+      "371,793",
+      "stock_awards",
+      229991,
+      null
+     ],
+     [
+      "371,793",
+      "other_compensation",
+      16802,
+      null
+     ],
+     [
+      "352,491",
+      "fees_earned",
+      122500,
+      null
+     ],
+     [
+      "352,491",
+      "stock_awards",
+      229991,
+      null
+     ]
+    ],
+    "after": [
+     {
+      "name": "P. Robert Bartolo",
+      "fees_earned": 135000,
+      "stock_awards": 379990,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 26445,
+      "total": 541435
+     },
+     {
+      "name": "Cindy Christy",
+      "fees_earned": 53750,
+      "stock_awards": 88789,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 142539
+     },
+     {
+      "name": "Ari Q. Fitzgerald",
+      "fees_earned": 53750,
+      "stock_awards": 88789,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 142539
+     },
+     {
+      "name": "Jason Genrich",
+      "fees_earned": 112500,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 342491
+     },
+     {
+      "name": "Andrea J. Goldsmith",
+      "fees_earned": 97500,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 327491
+     },
+     {
+      "name": "Tammy K. Jones",
+      "fees_earned": 135000,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 364991
+     },
+     {
+      "name": "Kevin T. Kabat",
+      "fees_earned": 117500,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 347491
+     },
+     {
+      "name": "Anthony J. Melone",
+      "fees_earned": 132500,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 16802,
+      "total": 379293
+     },
+     {
+      "name": "Katherine Motlagh",
+      "fees_earned": 93750,
+      "stock_awards": 258304,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 21188,
+      "total": 373242
+     },
+     {
+      "name": "Bradley E. Singer",
+      "fees_earned": 60000,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 289991
+     },
+     {
+      "name": "Kevin A. Stephens",
+      "fees_earned": 125000,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 16802,
+      "total": 371793
+     },
+     {
+      "name": "Matthew Thornton, III",
+      "fees_earned": 122500,
+      "stock_awards": 229991,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 352491
+     }
+    ]
+   }
+  },
   "rows_above_total": []
  }
 }

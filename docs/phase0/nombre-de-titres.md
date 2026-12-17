@@ -62,3 +62,40 @@ Chaque circulaire est lue entière, avec la chaîne d'avant le lot et la nouvell
   Mêmes critères C1 à C6.
 - **Refus** : un seul montant faux ajouté. Aucune règle n'est retouchée après lecture du panel
   neuf sans un panel de plus.
+
+## Résultats (`scripts/measure_nombre_de_titres.py`, 2026-12-17)
+
+| | gels | panels de D210 | premier panel neuf | second panel neuf |
+|---|---|---|---|---|
+| tableaux ou circulaires | 2 471 | 1 193 | 63 | 870 |
+| servis faux, corrigés | 8 (`CHRW`, `ATOS`, `VTVT`, `AROW`, `DXYN`, `METC`, `CCFN`, `ISBA`) | 0 | 0 | 1 (`CCI`) |
+| absents, retrouvés | 3 (`EVH`, `BCIC`, `NNDM`) | 2 (`GLPI`, `RGR`) | 0 | 0 |
+| tableaux justes qui changent | 0 | 0 | 0 | 0 |
+
+- **C0 tenu**, lu en direct : `ATOS`, `VTVT`, `GLPI`, `RGR`, et les dix autres titres du tableau.
+  Chaque administrateur des quatorze sociétés tombe sur son total. `METC` sortait vide sur sa
+  grille gelée ; sur la page, ses huit administrateurs sont servis.
+- **C1 tenu** : aucun tableau déjà juste ne change. Vérifié aussi en direct sur `EOG`, `CRWD`,
+  `TMDX`, `TTAN`, `ARDX`, `BSX`, `ADBE`, `PODD`, `NAVN`, `RS`, `MPWR`.
+- **C2 et C3 tenus** : le seul tableau changé du second panel est Crown Castle (`CCI`) : « 541,435 »
+  redevient P. Robert Bartolo, 135 000 + 379 990 + 26 445 = 541 435. Ses douze lignes tombent sur
+  leur total, et aucun total servi ne change.
+- **C4 tenu** sur les 933 circulaires : aucun montant servi comme un nom, et aucun tableau à colonne
+  de titres ne porte une ligne qui dépasse son total.
+- **C5 tenu** : 1,4 s de plus au pire (`CITR`), moins de 0,7 s ailleurs. Le relevé du panel
+  affiche 7 s (`BLK`), pris sous charge parallèle ; les temps retenus ici sont mesurés seuls.
+- **C6 MANQUÉ, deux fois** : aucun cas au premier panel, un seul au second, pour trois demandés. Et
+  ce cas prouve R2 (les noms), pas R1 (les titres) : **hors des gels, R1 n'a pas de cas neuf**. La
+  forme est rare, et ses porteurs étaient déjà gelés. R4 borne le risque : rien ne change sans
+  retomber sur le total publié.
+
+## Limites
+
+- `AROW` : « Dividends Paid on Unvested Restricted Stock Awards » (1 442 $) est compté avec les
+  actions reçues, parce que son intitulé les nomme. Le total est juste, ce partage est le nôtre.
+- `AIM` reste vide, relu en direct. `PTC` l'est sur sa grille gelée (« Janice Chaffin | Board
+  Chair ») ; non vérifié en direct.
+- 16 des 870 sociétés du second panel ont une ligne hors de son total. Ce lot ne les
+  change pas, et leur cause n'a pas été cherchée (`AMN`, `BRX`, `CRH`, `CVS`, `EXC`, `FMCB`,
+  `MSEX`, `RPRX`, `SCHW`…). Elles sont laissées à D210-6.
+- R1 et R2 ne valent que pour les administrateurs ; les tableaux de dirigeants ne sont pas touchés.

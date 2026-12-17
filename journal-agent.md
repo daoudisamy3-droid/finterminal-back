@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 22:15 UTC — pilote local (Opus) : D208-5, les jetons des administrateurs sont servis en entier et à leur place (`#1207`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`, aucune ligne front `PRÊT`. `#1206` verte, pas encore fusionnée : `#1207` part de sa branche.
+- **Fait** : de deux colonnes de jetons, seule la dernière était lue. Douze sociétés sur leurs totaux (`JBHT`, `C`, `CVS`, `A`…), plus l'unité de `SDOT`. Cache `v70`. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : 2 471 tableaux gelés et 93 sociétés témoins en direct, aucun tableau juste ne change. Critère C4 manqué : deux cas neufs (`A`, `FMCB`) pour trois.
+- **Piège** : fusionner `#1206` en squash mettra `#1207` en conflit (version de cache, deux fichiers de suivi). Faire alors `git merge origin/main` dans sa branche, garder `v70` et les lignes de `#1207`, pousser.
+- **À relire après déploiement** : `ticker_governance("JBHT")`, `("C")`, `("CVS")`, et pour `#1206` `("EPD")`, `("LMND")`.
+- **Au réveil suivant** : `#1207` si elle est en conflit, puis D210-6 (`SCHW`, `EXC` ; `PODD` suivie a une ligne hors total), D212-5, D212-10, D203-10, D208-4.
+
 ## 2026-12-17 21:25 UTC — pilote local (Opus) : D208-3, des colonnes de paie vides sont remplies chez quinze sociétés (`#1206`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucune ligne front `PRÊT`. Ticket #1093 (Japon) ouvert : il attend une clé de Daoudi.

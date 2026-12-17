@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 17:55 UTC — pilote local (Opus) : D203-8, une partie des actions n'est plus servie comme le tout (`#1204`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D208-3, D210-6, D212-5 et D212-10 : seule à servir des montants trompeurs.
+- **Fait** : `UEIC`, `RGR` (15 lignes au lieu de 5), `LFUS`, `PTRN` (9 au lieu de 3), `UNF`, et `FCNCA`, trouvée en route : la retraite y sortait en intéressement. Cache `v67`. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : 2 653 grilles gelées, seuls ces six titres changent, aucune ligne perdue ; 73 circulaires neuves, aucun changement (une seule a deux colonnes d'actions : pas de preuve de gain).
+- **Piège** : une ligne qui tombe sur son total peut être mal rangée (`FCNCA`). Et « Share-Based Awards » chez `UNF` sont des droits à la plus-value : lire la note avant d'additionner.
+- **Relu en production** : `CERT` conforme après `#1203` (13 lignes, Gallagher 2025 : prime `null`, 1 799 603 à part). `PWP` et `THRY` non relus.
+- **À relire après déploiement** : `ticker_governance("UEIC")`, `("RGR")`, `("PTRN")`, `("FCNCA")`.
+- **Au réveil suivant** : D208-3, D210-6, D212-5, D212-10, puis D203-9 (Diamondback d'abord).
+
 ## 2026-12-17 16:10 UTC — pilote local (Opus) : D203-7, des actions ne sont plus servies en prime (`#1203`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : F140 (front), donc ligne back ; prise en premier, seule à servir des montants faux.

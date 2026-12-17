@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 06:30 UTC — pilote local (Opus) : R87, coût du capital, marges du secteur et prime de risque pays (`#1196`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1195` verte laissée au pilote, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. R87 prise avant les dettes de gouvernance : réponse de Daoudi du 14/12 (`#1095`) en attente depuis trois jours, et aucune de ces dettes ne touche un titre détenu ou suivi.
+- **Conditions lues** : « About Data » ne contredit pas l'usage (« no strings attached »). Dit à Daoudi sur `#1095`. `personal_only` n'est pas un verrou, l'API n'a pas de comptes.
+- **Fait** : `#1196`, non fusionnée ; route et outil `ticker_industry_reference` (142 outils). 5 584 titres NYSE et Nasdaq sur 7 566, portefeuille et watchlist entiers.
+- **Critères** : C1 manqué d'un secteur sur 282, C3 avec une exception ; deux écarts de l'auteur, nommés.
+- **Piège** : un symbole change de société. 57 depuis janvier (`SATS` : EchoStar, puis Strive) ; confronter le nom de la SEC avant de rattacher par symbole.
+- **Ordre de fusion** : `#1195`, puis `#1196`, qui la contient. Si elle devient `dirty` : `git merge origin/main` dans la branche.
+- **Tests** : 1 319 ciblés passés ; suite complète par la CI.
+- **À faire** : après déploiement, relire `ticker_industry_reference("EOG")` (142 sociétés, 0,062476), puis `HD`, `CVX`, `DG`, `SCI`, `ASAN`, `CHRW`, `CCI`, `ATOS`, `IBM`, `LMT`, `EL`, `SPGI`, `APH` (non faits). Puis F139 (front), D203-5, D208-3, D210-6, D212-5, D212-8.
+
 ## 2026-12-17 04:45 UTC — pilote local (Opus) : D212-7, des résolutions numérotées par le bulletin (`#1195`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-5 : une liste partielle se lit comme complète.

@@ -5220,6 +5220,65 @@ def test_a_table_already_on_its_totals_is_never_reread(untitled_extractor):
     assert _board(untitled_extractor, page) == [("Marc H. Bell", 132000, 216898, 348898)]
 
 
+@pytest.mark.parametrize("titles, cells, read", [
+    # JBHT : les jetons payés en actions étaient servis comme du numéraire.
+    (["Fees Paid in Cash ($)", "Fees Paid in Stock ($)"], ["108,500", "201,465"], (108500, 201465)),
+    (["Fees Paid in Cash ($)", "Fees Paid in Stock ($)"], ["—", "314,897"], (None, 314897)),
+    # DLTH : « asStock » collé, et « Cash » dans « in Lieu of Cash ».
+    (["Fees Earned or Paidin Cash($)", "Fees Earned or Paid asStock in Lieu of Cash($)"],
+     ["72,000", "60,006"], (72000, 60006)),
+    # C : la seconde colonne est vide, aucun jeton n'était servi.
+    (["Fees Earned or Paid in Cash ($)(1)", "Other Fees Earned or Paid in Cash ($)"],
+     ["$210,833", "—"], (210833, None)),
+    (["Fees Earned or Paid in Cash by the Company", "Fees Earned or Paid in Cash by West Bank"],
+     ["$32,504", "$13,505"], (46009, None)),  # WTBA
+])
+def test_two_columns_of_fees_are_both_served(untitled_extractor, titles, cells, read):
+    """D208-5 : edgartools ne garde que la dernière des deux."""
+    total = f"{sum(int(c.strip('$').replace(',', '')) for c in cells if c != '—'):,}"
+    page = _board_page(["Board Member", *titles, "All Other Compensation ($)", "Total ($)"],
+                       ["Brett Biggs", *cells, "—", total], ["Bryan Hunt", "285,000", "—", "—", "285,000"],
+                       title="Director Compensation")
+    assert _board(untitled_extractor, page) == [
+        ("Brett Biggs", *read, int(total.replace(",", ""))), ("Bryan Hunt", 285000, None, 285000)]
+
+
+@pytest.mark.parametrize("headers, below", [
+    (["Name", "Cash Retainer", "Total Fees Earned Paid in Cash or Stock Retainer"], []),  # CUZ
+    (["Name", "Fees Earned", "Waived Fees Earned", "Total"], []),  # NESR : il y a renoncé
+    (["Name", "Fees Earned or Paid in Cash", "Equity Retainer", "Total"], []),  # actions ou options ?
+    (["Name", "Fees Earned or Paid in Cash", "Stock Awards", "Total"], []),  # une seule colonne
+])
+def test_fees_that_do_not_say_their_kind_are_left_alone(untitled_extractor, headers, below):
+    assert governance._with_whole_fees(
+        headers, [below, ["Ann Lee", "1,000", "2,000", "3,000"]],
+        untitled_extractor._classify_dir_comp_column, untitled_extractor._parse_comp_dollar) is None
+
+
+def test_an_equity_retainer_is_stock_when_the_line_below_says_so(untitled_extractor):
+    """D208-5, GTE : 138 444 $ d'actions étaient servis comme des jetons en numéraire."""
+    headers, _ = governance._with_whole_fees(
+        ["", "Fees Earned orPaid in Cash($) (1)", "Equity Retainer", "Total ($)"],
+        [["", "Stock Awards (2)"], ["Ann Lee", "1,000", "2,000", "3,000"]],
+        untitled_extractor._classify_dir_comp_column, untitled_extractor._parse_comp_dollar)
+    assert headers == ["", "Fees Earned orPaid in Cash($) (1)", "Stock Awards ($)", "Total ($)"]
+
+
+def test_a_reread_board_changes_only_when_every_line_ties(untitled_extractor):
+    """D208-5 : une colonne laissée de côté, et rien n'est réuni."""
+    page = _board_page(["Name", "Fees Paid in Cash ($)", "Fees Paid in Stock ($)", "Perks ($)", "Total ($)"],
+                       ["Ann Lee", "10,000", "20,000", "500", "30,500"],
+                       ["Bo Ray", "15,000", "20,000", "500", "35,500"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == [("Ann Lee", 20000, None, 30500), ("Bo Ray", 20000, None, 35500)]
+
+
+def test_a_dollar_sign_before_three_zeros_is_a_unit():
+    """D208-5, SDOT : « $’000 » sous chaque intitulé, et 65 $ servis pour 65 000."""
+    rows = [{"name": "Stephen A. Spanos", "total": 65}]
+    assert governance.published_in_thousands(rows, "Total $’000 $’000 Stephen A. Spanos 27 4 — 65 Jeff Carl")
+    assert not governance.published_in_thousands(rows, "Total ($) $1,000 Stephen A. Spanos 27 4 — 65 Jeff Carl")
+
+
 @pytest.mark.parametrize("before, after, kept", [
     ((4315, None), (43750, 87163), True),  # CHRW : le total manquait aussi
     ((4315, 87163), (43750, 87163), True),

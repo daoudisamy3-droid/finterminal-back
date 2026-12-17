@@ -4025,6 +4025,84 @@ def read_security_counts(extractor: Any) -> None:
     extractor._reads_security_counts = True
 
 
+_IN_SHARES = re.compile(r"stock|shares?\b|\bunits?\b|\b[rd]sus?\b", re.I)
+_WAIVED = re.compile(r"\b(?:waived|for(?:e)?gone|declined)\b", re.I)
+
+
+def _with_whole_fees(headers: list[str], rows: list[list[str]], classify: Any,
+                     parse: Any) -> tuple[list[str], list[list[str]]] | None:
+    """Les jetons réunis en une colonne, ceux payés en actions avec les actions ; ou `None`.
+
+    Un intitulé qui dit à la fois « cash » et « stock » (CUZ) ne tranche pas, et des jetons
+    auxquels l'administrateur renonce (NESR) ne sont pas une paie : rien n'est réuni.
+    """
+    if any(map(_WAIVED.search, headers)):
+        return None
+    cash, stock = [], []
+    below = " ".join(rows[0]) if rows and not _amount_cells(rows[0]) else ""
+    for i, title in enumerate(headers):
+        if classify(title) != "fees_earned":
+            continue
+        bare = re.sub(r"in\s*lieu\s*of\s*cash", "", title, flags=re.I).lower()
+        if "equity" in bare:  # GTE : « Equity Retainer », et « Stock Awards » dessous
+            bare = f"{bare} {below}"
+        shares = _IN_SHARES.search(bare)
+        if "equity" in bare and not shares or shares and "cash" in bare:
+            return None
+        (stock if shares else cash).append(i)
+    if len(cash) < 2 and not stock:
+        return None
+    if len(cash) > 1:
+        headers, *rows = _merged_awards(
+            headers, rows, cash, None, parse, "Fees Earned or Paid in Cash ($)")
+    if stock:
+        stock += [i for i, c in enumerate(headers) if classify(c) == "stock_awards"]
+        headers, *rows = _merged_awards(headers, rows, sorted(stock), None, parse)
+    return headers, rows
+
+
+def read_whole_fees(extractor: Any) -> None:
+    """D208-5 : deux colonnes de jetons, une seule servie comme si c'était le tout.
+
+    edgartools garde la dernière. Citigroup ne servait aucun jeton (la dernière colonne,
+    « Other Fees », est vide), WTBA ceux de sa filiale seule, et JBHT 201 465 $ d'actions à la
+    place de 108 500 $ en numéraire. Relu quand le tableau a cette forme, et gardé si chaque
+    ligne changée tombe sur son total (`docs/phase0/jetons-plusieurs-colonnes.md`). Posé
+    après D210-5.
+    """
+    if getattr(extractor, "_reads_whole_fees", False):
+        return
+    split_header, extract = extractor._split_header_data, extractor.extract_director_compensation
+    reading = threading.local()
+
+    def split_header_data(*args: Any, **kwargs: Any) -> Any:
+        headers, rows = split_header(*args, **kwargs)
+        if getattr(reading, "merging", None) is None or not rows:
+            return headers, rows
+        whole = _with_whole_fees(
+            headers, rows, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)
+        reading.several = reading.several or whole is not None
+        return whole if whole and reading.merging else (headers, rows)
+
+    def extract_director_compensation(tree: Any) -> Any:
+        if tree is None:
+            return extract(tree)
+        reading.merging, reading.several = False, False
+        try:
+            entries = extract(tree)
+            if not reading.several:
+                return entries
+            reading.merging = True
+            found = extract(tree)
+        finally:
+            reading.merging = None
+        return found if found and _corrects_directors(entries or [], found) else entries
+
+    extractor._split_header_data = split_header_data
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_whole_fees = True
+
+
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _HOLDERS = r"(?:share|stock)(?:holder|owner)s?"
 # D212-9 : « that THE stockholders vote », « voting », « cast your vote », « “ FOR ” ».
@@ -4551,7 +4629,7 @@ def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
 
 # D200 : l'unité telle que la circulaire l'écrit. « $2,187 thousand » n'en est pas une.
 _IN_THOUSANDS = re.compile(
-    r"\bin\s+(?:u\.?s\.?\s+)?(?:\$\s*)?(?:thousands\b|0{3}['’]?s)|\(\s*\$?\s*0{3}['’]?s?\s*\)", re.I
+    r"\bin\s+(?:u\.?s\.?\s+)?(?:\$\s*)?(?:thousands\b|0{3}['’]?s)|\(\s*\$?\s*0{3}['’]?s?\s*\)|\$\s*['’]0{3}\b", re.I
 )
 _UNIT_REACH = 1000  # caractères entre l'unité et la ligne : 480 chez INRE
 _THOUSANDS_CEILING = 100_000  # en milliers, 100 M$ : au-delà, le tableau est en dollars

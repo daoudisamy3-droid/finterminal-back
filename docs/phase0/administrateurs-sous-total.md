@@ -45,3 +45,36 @@ texte de huit intitulés, sociétés jamais gelées ni relues).
 - **C4** : le nombre de gains hors des trois est dit, même nul ; moins de trois, la règle n'est pas prouvée.
 - **C5** : moins de 3 s de plus au pire.
 - **Refus** : un seul montant faux ajouté. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-17)
+
+| Critère | Mesure | Verdict |
+|---|---|---|
+| C0 | `SCHW` 14 sur 14, `MSEX` 9 sur 9, `CRH` 12 sur 12 sur leur total ; Brown : jetons 185 000 | tenu |
+| C1 | 2 471 grilles et 1 193 circulaires gelées, 120 circulaires en direct : aucune ligne juste ne change | tenu |
+| C2 | les dix sociétés changées sont relues en direct, ligne à ligne, contre leurs colonnes publiées | tenu |
+| C3 | aucun total, aucune personne ne change | tenu |
+| C4 | **sept sociétés de plus, toutes dans les gels** ; aucune dans les panels `juste` (75) et `neuf` (9) | tenu |
+| C5 | 0,25 s au pire (`BLK`), un titre à la fois | tenu |
+
+Les sept que la dette ne nommait pas :
+
+| Titre | Cause | Avant |
+|---|---|---|
+| `EPAC` | provision, comités et présidence en trois colonnes | 70 000 $ de jetons pour 95 000 (Altavilla) |
+| `GEF`, `CTGO`, `REPX` | « Fees ($) », « Fees or paid in cash », « Board Fees » | aucun jeton |
+| `GETY` | « Total Fees earned or paid in cash » | aucun jeton |
+| `SOTK`, `MGNI` | une note collée au montant, « 50,0001 », « $75,7505 » | aucune option ; une ligne sans jetons |
+
+Le premier relevé donnait 2,9 s de plus pour `BRX`. Les tableaux qui ne portent aucun des totaux servis sont depuis
+sautés : c'est une économie, pas une règle (R2 exige les mêmes totaux), et les dix titres relus après rendent les mêmes
+lignes que le gel. Les gels ont été rejoués en entier avec le code final.
+
+## Limites
+
+- Le panel `neuf` est mince : neuf circulaires, dont quatre servies. La preuve du gain vient des gels.
+- **Un total publié faux n'est pas signalé.** `PODD`, `AMN`, `RPRX` et dix autres sont servis tels que publiés, et rien ne dit
+  au lecteur que la somme ne tombe pas. Versé à D210-7.
+- `SQFT` reste sans administrateur : le tableau est servi entier ou pas du tout, et l'émetteur additionne mal une ligne.
+- Des notes restent collées à des noms : `SCHW` « Brian M. Levitt6 », `SOTK` « Philip Strasburg6 », `CRH` « P. Decker (iii) »,
+  `MSEX` « Dennis W. Doll* ». Antérieur au lot, versé à D210-7.

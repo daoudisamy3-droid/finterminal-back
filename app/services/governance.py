@@ -4128,7 +4128,12 @@ def read_boards_under_total(extractor: Any) -> None:
         # Les mesures rejouent des grilles gelées sans page : rien à chercher.
         if not hasattr(tree, "iter") or not any(map(under, entries or [])):
             return entries
+        totals = {f"{e.total:.0f}" for e in entries if e.total}
         for table in tree.iter("table"):
+            # Les totaux servis ne changent pas : un tableau qui n'en porte aucun est ailleurs.
+            written = "".join(table.itertext()).replace(",", "")
+            if not any(t in written for t in totals):
+                continue
             grid, unit = _grouped_director_grid(
                 table, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)
             if grid is None:

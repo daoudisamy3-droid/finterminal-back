@@ -1451,7 +1451,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Administrateurs : `fees_earned` additionne toutes les colonnes de jetons
         en numéraire (WTBA, la société et sa banque) ; des jetons que l'émetteur
-        dit payés en actions sont dans `stock_awards` (JBHT).
+        dit payés en actions sont dans `stock_awards` (JBHT). `total` est celui que
+        l'émetteur publie, même quand sa somme est fausse (PODD, Huffines : 14 443
+        et 149 306 pour un total de 149 306).
 
         `equity_awards` (dirigeants, administrateurs) : une attribution dont
         l'émetteur ne dit pas si ce sont des actions ou des options (« Equity

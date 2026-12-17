@@ -3448,6 +3448,16 @@ _BOARD_SAYS = re.compile(
 )
 
 
+def _chooses_a_frequency(title: str | None) -> bool:
+    """D212-8 : un an, deux ans ou trois ans ; « pour » n'y répond pas.
+
+    L'intitulé tranche, pas la phrase : 36 « pour » faux sur 118 votes, en 36 tournures
+    (`docs/phase0/vote-de-frequence.md`). L'avis sur une proposition d'actionnaire reste.
+    """
+    return bool(title and re.search(r"\bfrequency\b|\bhow often\b", title, re.I)
+                and not re.search(rf"{_HOLDERS}\s+proposal\b", title, re.I))
+
+
 def read_board_sentence(extractor: Any) -> None:
     """D207 puis D212-2 : une phrase du conseil, attribuée au numéro qu'elle vise.
 
@@ -3469,6 +3479,8 @@ def read_board_sentence(extractor: Any) -> None:
         read = []
         for proposal in found:
             verdicts = {verdict for verdict, _ in advice.get(proposal.number, ())}
+            if _chooses_a_frequency(proposal.description):
+                verdicts = set()
             # Deux avis contraires pour un numéro : on ne tranche pas.
             read.append(replace(
                 proposal, board_recommendation=verdicts.pop() if len(verdicts) == 1 else None))

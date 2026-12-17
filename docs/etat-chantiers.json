@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 06:45 UTC",
-      "reveil_precedent": "F139 : repères du secteur et du pays affichés",
-      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-8",
+      "mis_a_jour": "2026-12-17 08:30 UTC",
+      "reveil_precedent": "D212-8 : un faux « pour » du conseil sur les votes de fréquence",
+      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-9",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -793,7 +793,8 @@
     { "ref": "D212-5", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Coca-Cola, et des résolutions en chiffres romains", "etat": "PRÊT", "pr": "—", "note": "Ni détenus ni suivis." },
     { "ref": "D212-6", "type": "dette", "titre": "Gouvernance : une seule résolution affichée quand le numéro suit le titre", "etat": "LIVRÉ", "pr": "#1187", "note": "26 résolutions retrouvées chez dix sociétés, sur 1 074 circulaires lues. Churchill Downs passe d'une à trois, Park National d'une à cinq. Aucune détenue ni suivie." },
     { "ref": "D212-7", "type": "dette", "titre": "Gouvernance : des résolutions manquantes ou sans titre chez Home Depot, Chevron et Dollar General", "etat": "LIVRÉ", "pr": "#1195", "note": "Home Depot affichait trois résolutions sur douze, Dollar General aucune, Chevron six sans titre. 40 résolutions retrouvées sur 70 documents jamais lus, aucune retirée." },
-    { "ref": "D212-8", "type": "dette", "titre": "Gouvernance : des avis du conseil vides ou faux sur la fréquence des votes", "etat": "PRÊT", "pr": "—", "note": "Aucune résolution chez Tenon Medical ; un « pour » affiché à tort chez Riley Permian. Ni détenues ni suivies." },
+    { "ref": "D212-8", "type": "dette", "titre": "Gouvernance : un faux « pour » du conseil sur la fréquence des votes", "etat": "LIVRÉ", "pr": "#1198", "note": "36 sociétés affichaient « pour » alors que le conseil choisissait une durée. L'avis est maintenant vide. Vérifié sur 115 documents jamais lus." },
+    { "ref": "D212-9", "type": "dette", "titre": "Gouvernance : des avis du conseil vides chez Park National et Home Depot", "etat": "PRÊT", "pr": "—", "note": "Aucune résolution chez Tenon Medical non plus. Ni détenues ni suivies." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
@@ -830,6 +831,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 08:30 UTC", "etape": "Gouvernance : un faux « pour » sur les votes de fréquence (D212-8)", "resultat": "NovaGold affichait « pour » alors que son conseil demandait un vote chaque année. 36 avis faux retirés sur 1 144 documents ; aucun autre avis ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-9." },
     { "date": "2026-12-17 06:45 UTC", "etape": "Valorisation : les repères du secteur et du pays à l'écran (F139)", "resultat": "La fiche d'une action montre les moyennes de son secteur et le risque de son pays, avec leur source.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 06:10 UTC", "etape": "Coût du capital, marges du secteur et prime de risque pays (R87)", "resultat": "Les chiffres de Damodaran sont disponibles pour tout ton portefeuille et ta watchlist, avec auteur, date et lien. Ses conditions ne s'y opposent pas.", "suite": "F139 (affichage), puis D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 04:35 UTC", "etape": "Gouvernance : des résolutions manquaient chez Home Depot, Chevron et Dollar General (D212-7)", "resultat": "Home Depot affiche douze résolutions au lieu de trois, Dollar General six au lieu d'aucune, et les six de Chevron ont leur titre.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8, puis R87." },

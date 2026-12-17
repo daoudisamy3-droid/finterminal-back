@@ -1,0 +1,1167 @@
+{
+ "dev": {
+  "count": {
+   "depots": 122,
+   "votes_de_frequence": 7,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf": {
+  "count": {
+   "depots": 60,
+   "votes_de_frequence": 4,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf2": {
+  "count": {
+   "depots": 60,
+   "votes_de_frequence": 3,
+   "retires": 2,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "NOVAGOLD RESOURCES INC (1173420)",
+    "depot": "0001140361-26-010977",
+    "numero": 7,
+    "intitule": "Advisory Approval of Frequency of Seeking Non-Binding Approval of Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends a vote FOR ANNUAL submission of the non-binding vote on compensation of the Company’s Named Executive Officers, See page 25 for details"
+    ]
+   },
+   {
+    "titre": "TriSalus Life Sciences, Inc. (1826667)",
+    "depot": "0001628280-26-022124",
+    "numero": 3,
+    "intitule": "APPROVAL, ON AN ADVISORY BASIS, OF THE FREQUENCY OF AN ADVISORY VOTE ON NAMED EXECUTIVE OFFICER COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a three-year interval between the say-on-pay votes"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf3": {
+  "count": {
+   "depots": 60,
+   "votes_de_frequence": 8,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf4": {
+  "count": {
+   "depots": 60,
+   "votes_de_frequence": 8,
+   "retires": 3,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "ADAMS RESOURCES & ENERGY, INC. (2178)",
+    "depot": "0000002178-24-000043",
+    "numero": 3,
+    "intitule": "FREQUENCY OF SHAREHOLDER ADVISORY RESOLUTIONS ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for an annual advisory vote on executive compensation"
+    ]
+   },
+   {
+    "titre": "POWERSCHOOL HOLDINGS, INC. (1835681)",
+    "depot": "0001140361-24-017804",
+    "numero": 3,
+    "intitule": "Say-on-Pay Frequency",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that you vote “FOR” proposals one, two, and four listed above and described in the proxy statement, and on proposal three, the Board of Directors recommends that you vote to hold the advisory vote on Named Executive Officer compensation every year"
+    ]
+   },
+   {
+    "titre": "Permian Resources Corp (1658566)",
+    "depot": "0001308179-24-000490",
+    "numero": 6,
+    "intitule": "RECOMMENDATION ON THE FREQUENCY OF FUTURE ADVISORY VOTES TO APPROVE OUR NAMED EXECUTIVE OFFICER COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for “every year” as the frequency of future advisory votes to approve our NEO compensation",
+     "BOARD UNANIMOUSLY RECOMMENDS THAT YOU VOTE FOR “EVERY YEAR” AS THE FREQUENCY OF FUTURE ADVISORY VOTES TO APPROVE OUR NAMED EXECUTIVE OFFICER COMPENSATION"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf5": {
+  "count": {
+   "depots": 60,
+   "votes_de_frequence": 2,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf6": {
+  "count": {
+   "depots": 59,
+   "votes_de_frequence": 16,
+   "retires": 4,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "MICROVISION, INC. (65770)",
+    "depot": "0001193125-23-092235",
+    "numero": 5,
+    "intitule": "ADVISORY VOTE ON FREQUENCY OF VOTE ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS THAT SHAREHOLDERS VOTE FOR THE ONE-YEAR OPTION AS THE FREQUENCY FOR THE ADVISORY VOTE ON EXECUTIVE COMPENSATION"
+    ]
+   },
+   {
+    "titre": "SLM Corp (1032033)",
+    "depot": "0001193125-23-122378",
+    "numero": 3,
+    "intitule": "Approve, on an advisory basis, the frequency of future advisory votes on Sallie Mae’s executive compensation;",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends a vote For the"
+    ]
+   },
+   {
+    "titre": "COMFORT SYSTEMS USA INC (1035983)",
+    "depot": "0001308179-23-000587",
+    "numero": 4,
+    "intitule": "To hold a non-binding advisory vote on the frequency of submission to stockholders of advisory “Say on Pay” proposals",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS THAT STOCKHOLDERS VOTE FOR A FREQUENCY OF ONE YEAR ON PROPOSAL NUMBER 4"
+    ]
+   },
+   {
+    "titre": "CONDUENT Inc (1677703)",
+    "depot": "0001677703-23-000020",
+    "numero": 4,
+    "intitule": "PROPOSAL TO SELECT, ON AN ADVISORY BASIS, THE FREQUENCY OF THE ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote for"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf7": {
+  "count": {
+   "depots": 59,
+   "votes_de_frequence": 22,
+   "retires": 9,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "GRIFFON CORP (50725)",
+    "depot": "0000930413-23-000240",
+    "numero": 3,
+    "intitule": "FREQUENCY OF ADVISORY VOTE REGARDING EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT STOCKHOLDERS VOTE FOR FUTURE ADVISORY VOTES ON THE COMPENSATION OF OUR"
+    ]
+   },
+   {
+    "titre": "Great Lakes Dredge & Dock CORP (1372020)",
+    "depot": "0000950170-23-009723",
+    "numero": 4,
+    "intitule": "Advisory Vote on the Frequency of an Advisory Vote on Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that stockholders vote for an annual advisory vote on executive compensation"
+    ]
+   },
+   {
+    "titre": "CITIZENS & NORTHERN CORP (810958)",
+    "depot": "0001104659-23-030995",
+    "numero": 3,
+    "intitule": "NON-BINDING ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY VOTES ON THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends a vote for an advisory vote on the compensation of our Named Executive Officers “EVERY YEAR.”"
+    ]
+   },
+   {
+    "titre": "Clearway Energy, Inc. (1567683)",
+    "depot": "0001104659-23-033487",
+    "numero": 3,
+    "intitule": "APPROVAL, ON A NON-BINDING ADVISORY BASIS, THE FREQUENCY",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote for a “one year” frequency for the say on pay vote"
+    ]
+   },
+   {
+    "titre": "Atlantic Union Bankshares Corp (883948)",
+    "depot": "0001104659-23-034772",
+    "numero": 4,
+    "intitule": "Voting on the Frequency of Future Say on Pay Resolutions (An Advisory, Non-Binding Say on Frequency Resolution)",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends you vote for a frequency of “EVERY YEAR” for future Say on Pay resolutions"
+    ]
+   },
+   {
+    "titre": "CHURCH & DWIGHT CO INC /DE/ (313927)",
+    "depot": "0001193125-23-073946",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE TO APPROVE THE PREFERRED FREQUENCY OF THE ADVISORY VOTE ON COMPENSATION OF NAMED EXECUTIVE OFFICERS",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends a vote for the approval of an advisory, non-binding vote on the compensation of our named executive officers every ONE year"
+    ]
+   },
+   {
+    "titre": "WEYERHAEUSER CO (106535)",
+    "depot": "0001193125-23-083496",
+    "numero": 3,
+    "intitule": "Approve Frequency of Vote on Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "board of directors recommends that shareholders vote for the option"
+    ]
+   },
+   {
+    "titre": "DHI GROUP, INC. (1393883)",
+    "depot": "0001393883-23-000068",
+    "numero": 4,
+    "intitule": "Advisory Vote on the Frequency of Future Advisory Votes to Approve the Compensation of our Named Executive Officers",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD RECOMMENDS A VOTE FOR A FREQUENCY PERIOD OF EVERY YEAR FOR FUTURE ADVISORY VOTES TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS"
+    ]
+   },
+   {
+    "titre": "OLYMPIC STEEL INC (917470)",
+    "depot": "0001437749-23-008839",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF SHAREHOLDER VOTES ON NAMED EXECUTIVE OFFICER COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote for “EVERY YEAR” in the advisory vote on the frequency of shareholder votes on named executive officer compensation"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf8": {
+  "count": {
+   "depots": 120,
+   "votes_de_frequence": 10,
+   "retires": 3,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "Jackson Financial Inc. (1822993)",
+    "depot": "0001104659-22-049228",
+    "numero": 3,
+    "intitule": "Frequency of Say-on-Pay",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that you vote FOR the Advisory Vote to approve the annual frequency of an advisory vote on executive compensation"
+    ]
+   },
+   {
+    "titre": "Pulmonx Corp (1127537)",
+    "depot": "0001193125-22-106791",
+    "numero": 4,
+    "intitule": "NON-BINDING ADVISORY VOTE ON FREQUENCY OF FUTURE EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a one-year interval for future no-binding advisory votes on executive compensation"
+    ]
+   },
+   {
+    "titre": "Robinhood Markets, Inc. (1783879)",
+    "depot": "0001783879-22-000090",
+    "numero": 2,
+    "intitule": "Say on Frequency",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote FOR each nominee → SEE PAGES 27-43 FOR MORE INFORMATION",
+     "Board recommends a vote FOR this proposal"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf9": {
+  "count": {
+   "depots": 120,
+   "votes_de_frequence": 2,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf10": {
+  "count": {
+   "depots": 294,
+   "votes_de_frequence": 31,
+   "retires": 13,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "Axogen, Inc. (805928)",
+    "depot": "0000805928-25-000059",
+    "numero": 5,
+    "intitule": "NON-BINDING ADVISORY VOTE ON FREQUENCY OF AN ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that you vote for a one-year interval for the advisory vote on executive compensation"
+    ]
+   },
+   {
+    "titre": "EAGLE FINANCIAL SERVICES INC (880641)",
+    "depot": "0000950170-25-052437",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON FREQUENCY OF FUTURE",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that you vote for a THREE-YEAR cycle of voting on future advisory votes on executive compensation"
+    ]
+   },
+   {
+    "titre": "RAPT Therapeutics, Inc. (1673772)",
+    "depot": "0000950170-25-053517",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON FREQUENCY OF SOLICITATION OF ADVISORY STOCKHOLDER APPROVAL OF EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that you vote for a “one year” frequency for the say-on-pay vote"
+    ]
+   },
+   {
+    "titre": "Apellis Pharmaceuticals, Inc. (1492422)",
+    "depot": "0000950170-25-056966",
+    "numero": 3,
+    "intitule": "Approval of one of the three frequency options under the advisory vote on the frequency of future executive",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE FOR EACH OF THE NOMINEES IN PROPOSAL 1 FOR PROPOSALS 2 AND 3; AND FOR HOLDING AN ADVSORY VOTE ON EXECUTIVE COMPENSATION EVERY 1 YEAR IN PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "Horizon Kinetics Holding Corp (88000)",
+    "depot": "0001062993-25-008249",
+    "numero": 4,
+    "intitule": "To approve, on a non-binding, advisory basis, the frequency of future non-binding, advisory votes on the compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS THAT YOU VOTE FOR \"EVERYYEAR\" WITH RESPECT TO THE FREQUENCY WITH WHICH STOCKHOLDERS SHOULD BEPROVIDED AN ADVISORY VOTE ON THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS"
+    ]
+   },
+   {
+    "titre": "Vera Therapeutics, Inc. (1831828)",
+    "depot": "0001140361-25-012034",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF SOLICITATION OF ADVISORY STOCKHOLDER APPROVAL OF EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a “One Year” frequency for the say-on-pay vote"
+    ]
+   },
+   {
+    "titre": "Cherry Hill Mortgage Investment Corp (1571776)",
+    "depot": "0001140361-25-014748",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON FREQUENCY OF ADVISORY VOTES ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote FOR a frequency of “one year” for future non-binding advisory votes on compensation of our named executive officers"
+    ]
+   },
+   {
+    "titre": "MIDDLEFIELD BANC CORP (836147)",
+    "depot": "0001174947-25-000521",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote FOR “One Year” as the preferred frequency for advisory votes on executive compensation"
+    ]
+   },
+   {
+    "titre": "OLD SECOND BANCORP INC (357173)",
+    "depot": "0001558370-25-005000",
+    "numero": 5,
+    "intitule": "NON-BINDING ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY VOTES ON COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "board of directors recommends a vote for the “every year” frequency alternative"
+    ]
+   },
+   {
+    "titre": "Ready Capital Corp (1527590)",
+    "depot": "0001628280-25-020749",
+    "numero": 4,
+    "intitule": "APPROVAL, ON AN ADVISORY BASIS, OF THE FREQUENCY OF FUTURE STOCKHOLDER",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "board of directors recommends a vote FOR future advisory votes to approve the compensation of our",
+     "board of directors recommends a vote FOR future advisory votes to approve the compensation of our"
+    ]
+   },
+   {
+    "titre": "Cactus, Inc. (1699136)",
+    "depot": "0001699136-25-000058",
+    "numero": 5,
+    "intitule": "ADVISORY (NON-BINDING) VOTE ON THE FREQUENCY OF HOLDING ADVISORY VOTES ON THE COMPENSATION OF OUR NAMED EXECUTIVE",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote for the holding of advisory votes on named executive officer compensation every three years"
+    ]
+   },
+   {
+    "titre": "Cipher Mining Inc. (1819989)",
+    "depot": "0001819989-25-000027",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY RESOLUTIONS TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a one-year interval for future advisory say-on-pay votes"
+    ]
+   },
+   {
+    "titre": "TITAN PHARMACEUTICALS INC (910267)",
+    "depot": "0001829126-25-003316",
+    "numero": 6,
+    "intitule": "Say-on--Frequency. The determination of the frequency with which future advisory votes on executive compensation will",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a two-year interval for the advisory vote on our named executive officers’ compensation"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf11": {
+  "count": {
+   "depots": 28,
+   "votes_de_frequence": 1,
+   "retires": 0,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf12": {
+  "count": {
+   "depots": 42,
+   "votes_de_frequence": 4,
+   "retires": 2,
+   "autres_changes": 0,
+   "a_relire": 0
+  },
+  "retires": [
+   {
+    "titre": "Riley Exploration Permian, Inc.  (REPX)  (CIK 0001001614)",
+    "depot": "0001140361-25-013772",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY VOTES TO APPROVE COMPENSATION OF NAMED EXECUTIVE OFFICERS",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” PROPOSALS 1 AND 2, AND“EVERY YEAR” FOR PROPOSAL 3"
+    ]
+   },
+   {
+    "titre": "PBF Energy Inc.  (PBF)  (CIK 0001534504)",
+    "depot": "0001140361-25-009108",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON FREQUENCY OF THE ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote FOR this resolution"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": []
+ },
+ "neuf13": {
+  "count": {
+   "depots": 115,
+   "votes_de_frequence": 35,
+   "retires": 10,
+   "autres_changes": 0,
+   "a_relire": 39
+  },
+  "retires": [
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 3,
+    "intitule": "Advisory Vote on the Frequency of Director Nominations Submitted by Stockholders",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote FOR"
+    ]
+   },
+   {
+    "titre": "CURIS INC (1108205)",
+    "depot": "0001108205-23-000035",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF FUTURE EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "board of directors recommends that you vote for a frequency of every one year for future executive compensation advisory votes"
+    ]
+   },
+   {
+    "titre": "RALPH LAUREN CORP (1037038)",
+    "depot": "0001140361-23-030952",
+    "numero": 4,
+    "intitule": "Advisory Vote on the Frequency of Holding Future Advisory Votes on Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends a vote for the proposal, on an advisory basis, approving the frequency of “one year” for holding future advisory votes on executive compensation"
+    ]
+   },
+   {
+    "titre": "BREAD FINANCIAL HOLDINGS, INC. (1101215)",
+    "depot": "0001193125-23-091562",
+    "numero": 3,
+    "intitule": "Advisory Vote on the Frequency of Future Advisory Votes on Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors recommends that stockholders vote FOR the ratification of the selection of Deloitte & Touche LLP as the independent registered public accounting firm of the Company for 2023"
+    ]
+   },
+   {
+    "titre": "EXXON MOBIL CORP (34088)",
+    "depot": "0001193125-23-100079",
+    "numero": 4,
+    "intitule": "Frequency of Advisory Vote on Executive Compensation",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends you vote FOR on Item 3 and FOR One-Year Frequency on Item 4",
+     "Board recommends a vote FOR One-Year Frequency on this proposal"
+    ]
+   },
+   {
+    "titre": "SIGNET JEWELERS LTD (832988)",
+    "depot": "0001193125-23-136045",
+    "numero": 4,
+    "intitule": "Approval, on a Non-Binding Advisory Basis, of the Frequency of the Say-on-Pay vote",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors Recommends a Vote for the frequency of the Say-On-Pay Vote to be every “One Year”"
+    ]
+   },
+   {
+    "titre": "FREEPORT-MCMORAN INC (831259)",
+    "depot": "0001308179-23-000730",
+    "numero": 3,
+    "intitule": "Advisory Vote on the Frequency of Page 39 ►",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "board recommends that you vote FOR the approval, on an advisory basis, of the compensation of our named executive officers as disclosed in this proxy statement"
+    ]
+   },
+   {
+    "titre": "Heritage-Crystal Clean, Inc. (1403431)",
+    "depot": "0001403431-23-000023",
+    "numero": 5,
+    "intitule": "Advisory Vote on the Frequency of the Vote on the Compensation of Named Executive Officers",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for a one-year interval for the advisory vote on named executive officer compensation"
+    ]
+   },
+   {
+    "titre": "NEXPOINT DIVERSIFIED REAL ESTATE TRUST (1356115)",
+    "depot": "0001437749-23-011147",
+    "numero": 4,
+    "intitule": "ADVISORY VOTE ON THE FREQUENCY OF FUTURE ADVISORY VOTES ON THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board recommends that you vote for an annual advisory vote on executive compensation"
+    ]
+   },
+   {
+    "titre": "STEVEN MADDEN, LTD. (913241)",
+    "depot": "0001493152-23-011667",
+    "numero": 4,
+    "intitule": "NON-BINDING ADVISORY VOTE ON FREQUENCY OF ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": null,
+    "phrases": [
+     "Board of Directors unanimously recommends a vote “FOR” a frequency of EVERY YEAR for future non-binding advisory votes on the compensation of the Company’s Named Executive Officers"
+    ]
+   }
+  ],
+  "autres": [],
+  "a_relire": [
+   {
+    "titre": "QUEST DIAGNOSTICS INC (1022079)",
+    "depot": "0000930413-23-001199",
+    "numero": 2,
+    "intitule": "Advisory Resolution to Approve Executive Officer Compensation",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR approval of our 2022 executive compensation",
+     "BOARD OF DIRECTORS RECOMMENDS THAT YOU VOTE FOR THIS PROPOSAL",
+     "Board of Directors recommends a vote FOR Proposals 2, 4 and 5 and 1 YEAR on Proposal 3"
+    ]
+   },
+   {
+    "titre": "QUEST DIAGNOSTICS INC (1022079)",
+    "depot": "0000930413-23-001199",
+    "numero": 4,
+    "intitule": "Ratification of Appointment of Independent Registered Public Accounting Firm",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR ratification of the appointment of PwC as our",
+     "Board of Directors recommends a vote FOR Proposals 2, 4 and 5 and 1 YEAR on Proposal 3"
+    ]
+   },
+   {
+    "titre": "QUEST DIAGNOSTICS INC (1022079)",
+    "depot": "0000930413-23-001199",
+    "numero": 5,
+    "intitule": "Approval of the Employee",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR this proposal",
+     "Board of Directors recommends a vote FOR Proposals 2, 4 and 5 and 1 YEAR on Proposal 3"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 1,
+    "intitule": "Election of Directors 7 Stock Ownership Guidelines",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 2,
+    "intitule": "Advisory Vote to Approve Executive Director Tenure",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” approval of the named executive officer compensation as disclosed pursuant to the executive compensation disclosure rules of the SEC, including in the Compensation Discussion and Analysis, the compensation tables and related narrative discussion as c",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 4,
+    "intitule": "Approval of the Amendment and AUDIT COMMITTEE REPORT",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” the Amended 2018 Plan, and proxies returned will be so voted unless contrary instructions are indicated thereon",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 5,
+    "intitule": "Approval of the Company’s Base Salary",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” the approval of the Simple Majority Amendment",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 6,
+    "intitule": "Approval of the Company’s Double Trigger Change of Control Agreements",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” the approval of the Exculpation Amendment",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 8,
+    "intitule": "Approval of Certain Additional Non- COMPENSATION RISK",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” the approval of the “Additional Amendments”",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 9,
+    "intitule": "Approval of the Tax Benefits Other Matters",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” ratification of the Tax Plan",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 10,
+    "intitule": "Ratification of Selection of Voting Rules",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote FOR",
+     "Board of Directors recommends that you vote “FOR” ratification and approval of the appointment of GT as our independent registered public accounting firm for the 2023 fiscal year, and proxies returned will be so voted unless contrary instructions are indicated thereon",
+     "Board of Directors recommends a vote FOR all nominess listed in Proposal 1, FOR Proposals 2, 4, 5, 6, 7, 8, 9, 10, 1 YEAR on Proposal 3, and AGAINST Proposal 11 1"
+    ]
+   },
+   {
+    "titre": "TETRA TECHNOLOGIES INC (844965)",
+    "depot": "0000950170-23-012362",
+    "numero": 11,
+    "intitule": "Adopt a Shareholder Right to Call a Special Shareholder Meeting,” if properly presented at the Annual Meeting.",
+    "avant": "AGAINST",
+    "apres": "AGAINST",
+    "phrases": [
+     "Board recommends a vote AGAINST",
+     "Board of Directors unanimously recommends a vote AGAINST this proposal for the reasons outlined below",
+     "Board of Directors unanimously recommends that stockholders vote “AGAINST” this Proposal No. 11 and instead approve the Company’s Special Meeting Amendment, which is outlined in Proposal No. 7"
+    ]
+   },
+   {
+    "titre": "COMMUNITY BANCORP /VT (718413)",
+    "depot": "0001104659-23-041863",
+    "numero": 1,
+    "intitule": "ELECTION OF DIRECTORS (whether or not contested): non-routine, therefore voting instructions are required for broker",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends that you vote FOR Proposals 1 and 2",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE FOR PROPOSAL 1 TO ELECT INCUMBENT DIRECTORS ADAMS, COUTURE, MARVIN AND WHEELER TO A THREE YEAR TERM"
+    ]
+   },
+   {
+    "titre": "Fidelity National Financial, Inc. (1331875)",
+    "depot": "0001104659-23-051332",
+    "numero": 1,
+    "intitule": "Election of Directors",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board recommends that you vote “FOR ALL” director nominees in Proposal 1, and “FOR” Proposals 2, and 4, and for a frequency of “annual” or “ONE YEAR” in Proposal 3"
+    ]
+   },
+   {
+    "titre": "Fidelity National Financial, Inc. (1331875)",
+    "depot": "0001104659-23-051332",
+    "numero": 2,
+    "intitule": "Advisory Vote on Executive Compensation",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board recommends that you vote “FOR ALL” director nominees in Proposal 1, and “FOR” Proposals 2, and 4, and for a frequency of “annual” or “ONE YEAR” in Proposal 3"
+    ]
+   },
+   {
+    "titre": "Fidelity National Financial, Inc. (1331875)",
+    "depot": "0001104659-23-051332",
+    "numero": 4,
+    "intitule": "Ratification of Independent Registered Public Accounting Firm",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board recommends that you vote “FOR ALL” director nominees in Proposal 1, and “FOR” Proposals 2, and 4, and for a frequency of “annual” or “ONE YEAR” in Proposal 3"
+    ]
+   },
+   {
+    "titre": "Metropolitan Bank Holding Corp. (1476034)",
+    "depot": "0001104659-23-053162",
+    "numero": 2,
+    "intitule": "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends a vote “FOR” the ratification of the appointment of Crowe LLP as the Company’s independent registered public accounting firm for the year ending December 31, 2023",
+     "Board of Directors recommends a vote FOR all nominees listed and FOR Proposals 2 and 3 and 1 YEAR on Proposal 4",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” EACH NOMINEE, “FOR” PROPOSALS 2 AND 3, AND 1 YEAR for PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "Metropolitan Bank Holding Corp. (1476034)",
+    "depot": "0001104659-23-053162",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE ON NAMED EXECUTIVEOFFICER COMPENSATION",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends a vote FOR all nominees listed and FOR Proposals 2 and 3 and 1 YEAR on Proposal 4",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” EACH NOMINEE, “FOR” PROPOSALS 2 AND 3, AND 1 YEAR for PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "Stagwell Inc (876883)",
+    "depot": "0001104659-23-054448",
+    "numero": 1,
+    "intitule": "ELECTION OF DIRECTORS",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR each of proposals 1, 2, 3 and 5, and ONE YEAR on Proposal 4",
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE ELECTION OF EACH OF THE NOMINEES"
+    ]
+   },
+   {
+    "titre": "Stagwell Inc (876883)",
+    "depot": "0001104659-23-054448",
+    "numero": 2,
+    "intitule": "APPROVAL OF 2023 EMPLOYEE STOCK PURCHASE PLAN",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR each of proposals 1, 2, 3 and 5, and ONE YEAR on Proposal 4",
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE APPROVAL OF THE 2023 EMPLOYEE STOCK PURCHASE PLAN",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE \"FOR\" THE ELECTION OF DIRECTORS, \"FOR\" PROPOSALS 2, 3 AND 5 AND FOR \"ONE YEAR\" ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "Stagwell Inc (876883)",
+    "depot": "0001104659-23-054448",
+    "numero": 3,
+    "intitule": "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR each of proposals 1, 2, 3 and 5, and ONE YEAR on Proposal 4",
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE ADVISORY RESOLUTION TO APPROVE EXECUTIVE COMPENSATION",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE \"FOR\" THE ELECTION OF DIRECTORS, \"FOR\" PROPOSALS 2, 3 AND 5 AND FOR \"ONE YEAR\" ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "Stagwell Inc (876883)",
+    "depot": "0001104659-23-054448",
+    "numero": 5,
+    "intitule": "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends that you vote FOR each of proposals 1, 2, 3 and 5, and ONE YEAR on Proposal 4",
+     "BOARD OF DIRECTORS UNANIMOUSLY RECOMMENDS A VOTE “FOR” THE PROPOSAL TO RATIFY THE SELECTION OF PRICEWATERHOUSECOOPERS LLP AS THE COMPANY’S INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE \"FOR\" THE ELECTION OF DIRECTORS, \"FOR\" PROPOSALS 2, 3 AND 5 AND FOR \"ONE YEAR\" ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "NU SKIN ENTERPRISES, INC. (1021561)",
+    "depot": "0001140361-23-018326",
+    "numero": 1,
+    "intitule": "Election of Directors",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” EACH OF THE NINE NOMINEES TO OUR BOARD OF DIRECTORS",
+     "Board of Directors recommends a vote “FOR” each director nominee listed in Proposal 1, “FOR” Proposals 2 and 4, and “1 YEAR” for Proposal 3"
+    ]
+   },
+   {
+    "titre": "NU SKIN ENTERPRISES, INC. (1021561)",
+    "depot": "0001140361-23-018326",
+    "numero": 2,
+    "intitule": "Advisory Vote To Approve Our Executive Compensation",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” THE APPROVAL OF THE ADVISORY RESOLUTION APPROVING OUR EXECUTIVE COMPENSATION",
+     "Board of Directors recommends a vote “FOR” each director nominee listed in Proposal 1, “FOR” Proposals 2 and 4, and “1 YEAR” for Proposal 3"
+    ]
+   },
+   {
+    "titre": "NU SKIN ENTERPRISES, INC. (1021561)",
+    "depot": "0001140361-23-018326",
+    "numero": 4,
+    "intitule": "Ratification of Selection of Independent Registered Public Accounting Firm",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS THAT STOCKHOLDERS VOTE “FOR” RATIFICATION OF THE SELECTION OF PRICEWATERHOUSECOOPERS LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR 2023",
+     "Board of Directors recommends a vote “FOR” each director nominee listed in Proposal 1, “FOR” Proposals 2 and 4, and “1 YEAR” for Proposal 3"
+    ]
+   },
+   {
+    "titre": "Kinnate Biopharma Inc. (1797768)",
+    "depot": "0001140361-23-021539",
+    "numero": 1,
+    "intitule": "ELECTION OF DIRECTORS",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” THE ELECTION OF EACH OF THE THREE NOMINEES NAMED ABOVE AS CLASS III DIRECTORS TO SERVE FOR A THREE-YEAR TERM"
+    ]
+   },
+   {
+    "titre": "Koppers Holdings Inc. (1315257)",
+    "depot": "0001193125-23-089616",
+    "numero": 2,
+    "intitule": "PROPOSAL TO APPROVE AN ADVISORY RESOLUTION ON OUR NAMED EXECUTIVE OFFICER COMPENSATION",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board of directors recommends a vote FOR the election of all nominees as directors, FOR Proposals 2 and 4 and for ONE YEAR for Proposal 3",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” ALL LISTED NOMINEES, “FOR” PROPOSALS 2 AND 4 AND “1 YEAR” FOR PROPOSAL 3",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” ALL LISTED NOMINEES, “FOR” PROPOSALS 2 AND 4 AND “1 YEAR” FOR PROPOSAL 3"
+    ]
+   },
+   {
+    "titre": "Koppers Holdings Inc. (1315257)",
+    "depot": "0001193125-23-089616",
+    "numero": 4,
+    "intitule": "PROPOSAL TO RATIFY THE APPOINTMENT OF KPMG LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM FOR FISCAL YEAR 2023",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board of directors recommends a vote FOR the election of all nominees as directors, FOR Proposals 2 and 4 and for ONE YEAR for Proposal 3",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” ALL LISTED NOMINEES, “FOR” PROPOSALS 2 AND 4 AND “1 YEAR” FOR PROPOSAL 3",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” ALL LISTED NOMINEES, “FOR” PROPOSALS 2 AND 4 AND “1 YEAR” FOR PROPOSAL 3"
+    ]
+   },
+   {
+    "titre": "GRAFTECH INTERNATIONAL LTD (931148)",
+    "depot": "0001193125-23-093097",
+    "numero": 1,
+    "intitule": "Elect three directors for a three-year term or until their successors are elected and qualified;",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "BOARD RECOMMENDS THAT YOU VOTE “FOR” THE ELECTION OF EACH NOMINEE LISTED BELOW TO SERVE A THREE-YEAR TERM OR UNTIL HIS SUCCESSOR IS DULY ELECTED AND QUALIFIED",
+     "Board of Directors recommends a vote FOR all the nominees listed in Proposal 1 and FOR Proposal 2 and Proposal 3"
+    ]
+   },
+   {
+    "titre": "EXXON MOBIL CORP (34088)",
+    "depot": "0001193125-23-100079",
+    "numero": 3,
+    "intitule": "Advisory Vote to Approve Executive Compensation",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends you vote FOR on Item 3 and FOR One-Year Frequency on Item 4"
+    ]
+   },
+   {
+    "titre": "Keurig Dr Pepper Inc. (1418135)",
+    "depot": "0001193125-23-127023",
+    "numero": 1,
+    "intitule": "ELECTION OF DIRECTORS",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board recommends that you vote “FOR” the election of each director nominee",
+     "Board unanimously recommends that you vote FOR each director nominee in Proposal 1, FOR the advisory resolution to approve KDP’s executive compensation in Proposal 2, EVERY ONE YEAR for the frequency of future advisory votes to approve KDP’s executive compensation in Proposal 3 and FOR ratification "
+    ]
+   },
+   {
+    "titre": "Keurig Dr Pepper Inc. (1418135)",
+    "depot": "0001193125-23-127023",
+    "numero": 2,
+    "intitule": "ADVISORY RESOLUTION TO APPROVE KDP’S EXECUTIVE COMPENSATION",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board unanimously recommends that you vote FOR each director nominee in Proposal 1, FOR the advisory resolution to approve KDP’s executive compensation in Proposal 2, EVERY ONE YEAR for the frequency of future advisory votes to approve KDP’s executive compensation in Proposal 3 and FOR ratification "
+    ]
+   },
+   {
+    "titre": "Keurig Dr Pepper Inc. (1418135)",
+    "depot": "0001193125-23-127023",
+    "numero": 4,
+    "intitule": "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board unanimously recommends that you vote FOR each director nominee in Proposal 1, FOR the advisory resolution to approve KDP’s executive compensation in Proposal 2, EVERY ONE YEAR for the frequency of future advisory votes to approve KDP’s executive compensation in Proposal 3 and FOR ratification "
+    ]
+   },
+   {
+    "titre": "SIGNET JEWELERS LTD (832988)",
+    "depot": "0001193125-23-136045",
+    "numero": 1,
+    "intitule": "Election of Directors",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors Recommends a Vote “FOR” Each of the Nominees Named Above",
+     "Board of Directors recommends you vote FOR each nominee listed in Proposal 1, FOR Proposals 2 and 3 below and a vote for 1 YEAR on Proposal 4",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” EACH NOMINEE LISTED IN PROPOSAL 1, A VOTE “FOR” PROPOSALS 2 AND 3 AND A VOTE FOR “1 YEAR” ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "SIGNET JEWELERS LTD (832988)",
+    "depot": "0001193125-23-136045",
+    "numero": 2,
+    "intitule": "Appointment of Independent Auditor and Authorization of the Audit Committee to Determine its Compensation",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors Recommends a Vote “FOR” this Proposal",
+     "Board of Directors recommends you vote FOR each nominee listed in Proposal 1, FOR Proposals 2 and 3 below and a vote for 1 YEAR on Proposal 4",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” EACH NOMINEE LISTED IN PROPOSAL 1, A VOTE “FOR” PROPOSALS 2 AND 3 AND A VOTE FOR “1 YEAR” ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "SIGNET JEWELERS LTD (832988)",
+    "depot": "0001193125-23-136045",
+    "numero": 3,
+    "intitule": "Approval, on a Non-Binding Advisory Basis, of the Compensation of the Company’s Named Executive Officers (Say-on-Pay”",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors Recommends a Vote “FOR” this Proposal",
+     "Board of Directors recommends you vote FOR each nominee listed in Proposal 1, FOR Proposals 2 and 3 below and a vote for 1 YEAR on Proposal 4",
+     "BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” EACH NOMINEE LISTED IN PROPOSAL 1, A VOTE “FOR” PROPOSALS 2 AND 3 AND A VOTE FOR “1 YEAR” ON PROPOSAL 4"
+    ]
+   },
+   {
+    "titre": "FREEPORT-MCMORAN INC (831259)",
+    "depot": "0001308179-23-000730",
+    "numero": 1,
+    "intitule": "Election of Directors",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "Board of Directors recommends a vote FOR each of the director nominees in Proposal 1, FOR Proposals 2 and 4, and 1 YEAR on Proposal 3"
+    ]
+   },
+   {
+    "titre": "FREEPORT-MCMORAN INC (831259)",
+    "depot": "0001308179-23-000730",
+    "numero": 2,
+    "intitule": "Advisory Vote on the Compensation of Our Named Executive Officers",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board recommends a vote FOR Proposal 2",
+     "Board of Directors recommends a vote FOR each of the director nominees in Proposal 1, FOR Proposals 2 and 4, and 1 YEAR on Proposal 3"
+    ]
+   },
+   {
+    "titre": "FREEPORT-MCMORAN INC (831259)",
+    "depot": "0001308179-23-000730",
+    "numero": 4,
+    "intitule": "Ratification of the Appointment of Page 71 ►",
+    "avant": "FOR",
+    "apres": "FOR",
+    "phrases": [
+     "board recommends a vote FOR Proposal 4",
+     "Board of Directors recommends a vote FOR each of the director nominees in Proposal 1, FOR Proposals 2 and 4, and 1 YEAR on Proposal 3"
+    ]
+   }
+  ]
+ }
+}

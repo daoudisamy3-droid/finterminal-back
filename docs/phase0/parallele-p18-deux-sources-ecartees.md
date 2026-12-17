@@ -65,6 +65,9 @@ P18 écrivait : « Quatre classeurs, mise à jour annuelle », en les marquant
 `ctryprem.xlsx` (379 527 o), `histimpl.xls` (113 152 o), `margin.xls`
 (78 336 o), tous en HTTP 200, sans clé.
 
+> **Corrigé le 2026-12-17 (R87)** : sa page « About Data » existe et dit « there are no
+> strings attached ». Elle n'avait pas été lue ici. `docs/phase0/references-damodaran.md`.
+
 **Mais aucune condition d'utilisation n'est publiée.** Mesuré sur la page des
 données (59 212 o) et sur la page d'accueil réelle du site (17 241 o, derrière
 un jeu de cadres) : **ni licence, ni mention de copyright, ni conditions**. Rien

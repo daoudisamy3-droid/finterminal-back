@@ -64,6 +64,7 @@ from app.services import (
     filing_alerts,
     filings_search,
     foreign_reports,
+    industry_reference,
     intraday_volatility,
     listing_metadata,
     news_name_search,
@@ -3481,6 +3482,32 @@ async def get_cost_of_capital(
             bundesbank=getattr(request.app.state, "bundesbank", None),
         ),
     )
+
+
+@router.get("/{symbol}/industry-reference")
+async def get_industry_reference(symbol: str) -> dict[str, Any]:
+    """Coût du capital et marges du secteur, prime de risque du pays (Damodaran).
+
+    Recopié des classeurs d'Aswath Damodaran (NYU Stern), figés dans le dépôt :
+    aucun appel réseau, rien de recalculé. Chaque bloc porte son auteur, son
+    millésime, son fichier, son lien et son âge. Le secteur et le pays sont ceux
+    que l'auteur donne à la société, et le tableau est celui de sa région
+    (`us`, `europe`, `global`).
+
+    Titre absent de sa liste, ou symbole passé à une autre société depuis → 200,
+    blocs `null` et `unavailable_reason`, jamais un secteur deviné. Banques et
+    courtiers : marges sans objet à `null`.
+
+    `personal_only` est un marqueur, pas un verrou (`personal_only_enforced`).
+    Mesures : `docs/phase0/references-damodaran.md`.
+    """
+    today = datetime.now(timezone.utc).date()
+    return {
+        "source": industry_reference.SOURCE,
+        "data": industry_reference.build(symbol, today),
+        "symbol": symbol.upper(),
+        "family": "industry_reference",
+    }
 
 
 @router.get("/{symbol}/dcf")

@@ -5274,6 +5274,43 @@ def test_a_reread_board_changes_only_when_every_line_ties(untitled_extractor):
     assert _board(untitled_extractor, page) == [("Ann Lee", 20000, None, 30500), ("Bo Ray", 20000, None, 35500)]
 
 
+@pytest.mark.parametrize("header, rows, expected", [
+    ('<tr><td>Name</td><td colspan="2">Fees Earned orPaid in Cash ($)</td></tr><tr><td></td><td>Cash1 ($)</td>'
+     "<td>DeferredintoRestrictedStockUnits orOptions2, 5($)</td><td>StockAwards3, 5($)</td>"
+     "<td>OptionAwards4, 5($)</td><td>Total ($)</td></tr>",  # SCHW
+     [["Marianne C. Brown", "35,000", "150,000", "129,065", "86,009", "400,074"],
+      ["Stephen A. Ellis", "—", "135,000", "129,065", "86,009", "350,074"]],
+     [("Marianne C. Brown", 185000, 129065, 400074), ("Stephen A. Ellis", 135000, 129065, 350074)]),
+    ("<tr><td>Name</td><td>Fees earnedor paid in cash($)</td><td>CommonStock($)</td>"
+     "<td>TotalCompensation($)</td></tr>",  # MSEX
+     [["Kim C. Hanemann", "80,000", "45,000", "125,000"], ["Amy B. Mansue", "81,667", "45,000", "126,667"]],
+     [("Kim C. Hanemann", 80000, 45000, 125000), ("Amy B. Mansue", 81667, 45000, 126667)]),
+    ("<tr><td></td><td>Fees earned or paid in cash $’000</td><td>Share Awards (i) $’000</td>"
+     "<td>All Other Compensation (ii)$’000</td><td>Total$’000</td></tr>",  # CRH, rendu dans son unité
+     [["R. Boucher", "478", "300", "28", "806"], ["S. Kelly", "168", "180", "–", "348"]],
+     [("R. Boucher", 478, 300, 806), ("S. Kelly", 168, 180, 348)]),
+])
+def test_a_board_under_its_total_is_reread_by_groups(untitled_extractor, header, rows, expected):
+    """D210-6 : une colonne tue laissait chaque administrateur sous son total."""
+    import lxml.html
+
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    page = lxml.html.fromstring(
+        f"<html><body><p>Director Compensation</p><table>{header}{body}</table></body></html>")
+    assert _board(untitled_extractor, page) == expected
+
+
+def test_a_total_the_issuer_gets_wrong_changes_nothing(untitled_extractor):
+    """D210-6, PODD : 14 443 + 149 306 publiés, et un total de 149 306."""
+    page = _board_page(["Name", "Fees Earnedor Paid inCash", "StockAwards(1)", "Total"],
+                       ["Luciana Borio", "$92,500", "$249,738", "$342,238"],
+                       ["Katharin S. Dyer", "$62,500", "$165,000", "$277,500"],  # LQDT
+                       ["Robert L. Huffines", "$14,443", "$149,306", "$149,306"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == [
+        ("Luciana Borio", 92500, 249738, 342238), ("Katharin S. Dyer", 62500, 165000, 277500),
+        ("Robert L. Huffines", 14443, 149306, 149306)]
+
+
 def test_a_dollar_sign_before_three_zeros_is_a_unit():
     """D208-5, SDOT : « $’000 » sous chaque intitulé, et 65 $ servis pour 65 000."""
     rows = [{"name": "Stephen A. Spanos", "total": 65}]

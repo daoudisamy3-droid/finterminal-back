@@ -1352,6 +1352,47 @@ def read_two_totals(extractor: Any) -> None:
     extractor._reads_two_totals = True
 
 
+# D210-5 : « Option Awards Outstanding », « Number of Shares Underlying Stock Awards ».
+_COUNTS_SECURITIES = re.compile(
+    r"\bnumber\s*of\b|\bunvested\b|(?:awards?|options?|units?|shares?)\s*(?:held|outstanding)\b"
+    r"|\boutstanding\s*(?:stock|share|option|equity)", re.I)
+
+
+# AROW « 2025 Director CompensationTotal », RGR « Total Director Compensation (3)($) ».
+_TOTAL_OF_DIRECTOR = re.compile(r"(?!.*fee)(?=.*total).*director.*", re.I | re.S)
+
+
+_DIRECTOR_WORD = re.compile(r"\bdirectors?(?:['’]s?)?", re.I)
+
+
+def _with_one_people_column(headers: list[str]) -> list[str]:
+    """« Director » après la colonne des noms n'en désigne pas une seconde.
+
+    « Total Director Compensation » (RGR) est le total, « Fees deferred under Directors
+    Plan » (ISBA) des honoraires.
+    """
+    first = next((i for i, h in enumerate(headers) if h.strip()), 0)
+    people = next((i for i, h in enumerate(headers) if _PEOPLE_TITLE.search(h)), len(headers))
+    return ["Total ($)" if i > first and _TOTAL_OF_DIRECTOR.fullmatch(h)
+            else _DIRECTOR_WORD.sub("", h) if i > people else h
+            for i, h in enumerate(headers)]
+
+
+def _counted_columns(headers: list[str], classify: Any) -> set[int]:
+    """Les colonnes d'attributions qui comptent des TITRES, jamais des dollars.
+
+    « ($) » tranche contre. « # » seul ne suffit pas (SGI l'écrit au-dessus de ses
+    dollars) : il faut qu'une autre colonne porte alors la même attribution.
+    """
+    columns = {i: column for i, h in enumerate(headers)
+               if (column := classify(h)) not in (None, "name", "total")}
+    marked = {i for i in columns if "#" in headers[i] and "$" not in headers[i]}
+    paired = {i for i in marked
+              if any(columns[j] == columns[i] for j in columns.keys() - marked)}
+    return paired | {i for i in columns
+                     if "$" not in headers[i] and _COUNTS_SECURITIES.search(headers[i])}
+
+
 def _is_bare_year(cell: str) -> bool:
     return bool(_BARE_YEAR.fullmatch(_CELL_NOTES.sub("", cell.strip()).strip()))
 
@@ -3067,6 +3108,7 @@ def _grouped_director_grid(
         return None, 1
     unit = 1000 if _IN_THOUSANDS.search(words) else 1
     titles = _column_titles(header)
+    titles = dict(zip(titles, _with_one_people_column(list(titles.values()))))
     name = next((c for c, _, text in rows[first] if re.search(r"[A-Za-z]{2}", text)), None)
     if name is None or not _PEOPLE_TITLE.search(titles.get(name, "name")):
         return None, 1
@@ -3077,9 +3119,11 @@ def _grouped_director_grid(
         return None, 1
     amounts = {c: t for c, t in amounts.items() if c < total}  # au-delà : d'autres comptes
     plain = {c: _TITLE_NOTES.sub("", t).strip() for c, t in amounts.items()}
-    stock = [c for c, t in amounts.items() if _PAID_IN_STOCK.search(t) or classify(t) == "stock_awards"
-             or _STOCK_TITLE.fullmatch(plain[c]) or _SHARES_AND_UNITS.fullmatch(plain[c])]
-    fees = [c for c, t in amounts.items() if c not in stock and _FEE_WORD.search(t)]
+    counted = {list(amounts)[i] for i in _counted_columns(list(amounts.values()), classify)}
+    stock = [c for c, t in amounts.items() if c not in counted and (
+        _PAID_IN_STOCK.search(t) or classify(t) == "stock_awards"
+        or _STOCK_TITLE.fullmatch(plain[c]) or _SHARES_AND_UNITS.fullmatch(plain[c]))]
+    fees = [c for c, t in amounts.items() if c not in counted and c not in stock and _FEE_WORD.search(t)]
     subtotal = [c for c in fees if re.search(r"\btotal", amounts[c], re.I)]
     if not fees or len(subtotal) > 1:
         return None, 1
@@ -3200,6 +3244,10 @@ def read_director_tables(extractor: Any) -> None:
 
     def extract_director_compensation(tree: Any) -> Any:
         entries = extract(tree)
+        if entries and any(not re.search("[A-Za-z]{2}", e.name) for e in entries):
+            # D210-5 : METC et CCFN n'écrivent pas « Name » au-dessus des noms, et servaient
+            # « $112,500 » pour nom d'administrateur.
+            entries = [e for e in entries if re.search("[A-Za-z]{2}", e.name)]
         if entries or tree is None:
             return entries
         tables = [(table, extract_grid(table)) for table in tree.iter("table")]
@@ -3244,6 +3292,59 @@ def read_director_tables(extractor: Any) -> None:
     extractor._DIR_COMP_COLUMN_PATTERNS.append(
         ("option_awards", re.compile(r"options?\s+or\s+\w+s?\s+awards?", re.I)))
     extractor._reads_director_tables = True
+
+
+def _corrects_directors(before: list, after: list) -> bool:
+    """La relecture est-elle meilleure ? Chaque ligne qu'elle change retombe sur son total."""
+    if before:
+        # CHRW ne servait aucun total ; un total servi, lui, ne change jamais.
+        return (after != before and [e.name for e in after] == [e.name for e in before]
+                and all(old.total in (None, new.total) and (
+                    new == old or _on_total(new, _DIRECTOR_COLUMNS))
+                        for old, new in zip(before, after)))
+    paid = [e for e in after if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
+    # AIM : « Chairman of the Board » est la seconde ligne de W. Mitchell, pas une personne.
+    return bool(paid) and len({e.name for e in paid}) == len(paid) and all(
+        _on_total(e, _DIRECTOR_COLUMNS) and _is_person_name(e.name)
+        and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name) for e in paid)
+
+
+def read_security_counts(extractor: Any) -> None:
+    """D210-5 : un nombre de titres n'est plus servi comme la paie d'un administrateur.
+
+    edgartools garde la dernière colonne d'un même intitulé : ATOS servait 41 055 options
+    détenues pour 107 563 $ d'options reçues. Il prend aussi toute colonne qui dit
+    « director » pour celle des noms : DXYN servait « 5,520 » pour nom. Ne joue que quand
+    rien n'est servi ou qu'une ligne ne tombe pas sur son total : lue partout, la règle
+    ôtait ses honoraires à ARR (`docs/phase0/nombre-de-titres.md`). Posé après D210.
+    """
+    if getattr(extractor, "_reads_security_counts", False):
+        return
+    build, extract = extractor._build_column_map, extractor.extract_director_compensation
+    reading = threading.local()
+
+    def build_column_map(headers: list[str], data_rows: list[list[str]], classifier: Any,
+                         *args: Any, **kwargs: Any) -> dict[str, int]:
+        if getattr(reading, "on", False):
+            counted = _counted_columns(headers, classifier)
+            headers = _with_one_people_column(
+                ["" if i in counted else h for i, h in enumerate(headers)])
+        return build(headers, data_rows, classifier, *args, **kwargs)
+
+    def extract_director_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if tree is None or entries and all(_on_total(e, _DIRECTOR_COLUMNS) for e in entries):
+            return entries
+        reading.on = True
+        try:
+            found = extract(tree)
+        finally:
+            reading.on = False
+        return found if found and _corrects_directors(entries or [], found) else entries
+
+    extractor._build_column_map = build_column_map
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_security_counts = True
 
 
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.

@@ -1,0 +1,59 @@
+# D210-5 : un nombre d'actions servi comme des dollars, un montant servi comme un nom
+
+Causes et règles tirées des gels le 2026-12-17 ; critères écrits le même jour, règles figées,
+**avant** de lire le panel neuf.
+Rejouer : `python -m scripts.measure_nombre_de_titres`.
+
+## Constat
+
+La dette annonçait deux tableaux **refusés** (`GLPI`, `RGR`) et un risque. Rejouées, les 2 471
+grilles d'administrateurs gelées montrent que le risque était déjà **en production** :
+
+| défaut servi | titres | exemple |
+|---|---|---|
+| des titres détenus servis comme des dollars | `CHRW`, `ATOS`, `VTVT` | Shu-Chih Chen (`ATOS`, relu au MCP le 2026-12-17) : 41 055 options détenues pour 107 563 $ reçus |
+| un montant servi comme **nom** | `AROW`, `DXYN`, `METC`, `CCFN`, `ISBA` | `AROW`, relu au MCP : « 116,465 » à la place de Tenée R. Casaccio |
+
+Deux causes, toutes deux dans la reconnaissance des colonnes par edgartools :
+
+- de deux colonnes « Stock Awards » ou « Option Awards », il garde la **dernière**. C'est
+  souvent celle des titres détenus à la clôture (« Option Awards Outstanding »), après le total ;
+- toute colonne qui dit « director » est pour lui celle des **noms**, et il garde aussi la
+  dernière : « Total Director Compensation », « Director's Restricted Stock Awards », « Fees
+  deferred under Directors Plan ».
+
+## Règles
+
+- **R1** : une colonne d'attributions qui compte des titres est écartée : « number of »,
+  « unvested », « … outstanding », « … held », sans « $ ». « # » seul ne suffit que si une autre
+  colonne porte la même attribution : `SGI` écrit « Stock Awards # » au-dessus de ses dollars, et
+  `MHK` « Total(#) » au-dessus de son total.
+- **R2** : après la colonne des noms, « director » n'en désigne pas une seconde ; avec « total »
+  et sans « fee », c'est le total.
+- **R3** : une ligne dont le « nom » n'a aucune lettre n'est jamais servie.
+- **R4** : R1 et R2 ne jouent que si rien n'est servi ou si une ligne ne tombe pas sur son total.
+  Le tableau relu n'est gardé que si chaque ligne changée retombe sur son total, avec les mêmes
+  noms et sans changer un total servi ; si rien n'était servi, entier ou pas du tout. Lues
+  partout, elles ôtaient ses honoraires à `ARR` et servaient « Chairman of the Board » comme une
+  personne chez `AIM` : mesuré sur les gels, d'où R4.
+
+## Critères
+
+Le panel neuf est cherché **par la forme** (recherche plein texte de la SEC, huit phrases, trente
+sociétés par phrase, circulaires du 2025-12-17 au 2026-12-16) parmi les sociétés jamais gelées ni
+relues par les lots de gouvernance : au hasard, la forme ne touche qu'un tableau sur deux cents.
+Chaque circulaire est lue entière, avec la chaîne d'avant le lot et la nouvelle.
+
+- **C0** : lus en direct à la SEC, `ATOS`, `VTVT`, `GLPI` et `RGR` servent chaque administrateur
+  sur son total.
+- **C1** : aucun tableau dont chaque ligne tombait sur son total ne change, gels et panel neuf.
+- **C2** : chaque tableau changé du panel neuf est relu contre sa circulaire : chaque montant est
+  sous son intitulé en dollars, chaque nom est une personne.
+- **C3** : aucun total servi ne change, et toute ligne ajoutée ou changée tombe sur son total.
+- **C4** : sur le panel neuf, plus aucun nombre de titres servi comme un montant, ni montant servi
+  comme un nom. Les lignes servies hors de leur total sont relues une par une.
+- **C5** : la relecture ajoute moins de 3 s au pire (plafond de 18 s de la route).
+- **C6** : le panel neuf porte au moins trois tableaux corrigés ou retrouvés ; sinon la règle n'est
+  pas prouvée hors des gels, et c'est dit.
+- **Refus** : un seul montant faux ajouté. Aucune règle n'est retouchée après lecture du panel
+  neuf sans un panel de plus.

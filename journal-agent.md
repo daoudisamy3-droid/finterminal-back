@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 19:20 UTC — pilote local (Opus) : D203-9, la paie des dirigeants de Diamondback, Moelis et Rollins est lue (`#1205`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Première ligne back `PRÊT` du tableau.
+- **Fait** : sept sociétés dont un intitulé commun coiffe des sous-colonnes ; `WS` servait 1 805 347 $ d'intéressement pour 3 005 347. Cache `v68`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 2 653 grilles gelées, aucune ligne juste changée ; 72 circulaires neuves, aucun changement et aucun cas : pas de preuve de gain. Critère de temps manqué de peu (`HCAT` 12,2 s pour 12).
+- **Piège** : le gel ne suffit pas, la relecture EN DIRECT a trouvé deux défauts (`FOXF` non atteint, `CW` cassé par une retouche). Relire les titres de contrôle en direct après chaque retouche.
+- **Relu en production** : `UEIC` conforme après `#1204` (actions 2024 à 185 505, 16 lignes). `RGR`, `PTRN`, `FCNCA` non relus.
+- **À relire après déploiement** : `ticker_governance("FANG")`, `("MC")`, `("ROL")`, `("WS")`.
+- **Au réveil suivant** : D208-3 (`EPD` d'abord), D210-6, D212-5, D212-10, puis D203-10 (L3Harris d'abord).
+
 ## 2026-12-17 17:55 UTC — pilote local (Opus) : D203-8, une partie des actions n'est plus servie comme le tout (`#1204`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D208-3, D210-6, D212-5 et D212-10 : seule à servir des montants trompeurs.

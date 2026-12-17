@@ -4645,6 +4645,83 @@ def test_a_zero_between_dashes_is_an_amount():
         "1,040,000", "-0-", "9,706,250"]
 
 
+def test_two_columns_under_a_common_title_are_summed(untitled_extractor):
+    """D203-9, FANG : « Performance-based » et « Time Vested » sous « Stock Awards », rien n'était servi."""
+    page = _years_page(
+        ["Name", "Year", "Salary ($)", "Performance- based(2)", "Time Vested(3)", "Compensation ($)(4)", "Total ($)"],
+        ["Ann Lee", "2025", "1,128,600", "11,242,400", "5,358,383", "44,111", "17,773,494"],
+        ["2024", "1,391,667", "12,491,394", "4,066,518", "42,500", "17,992,079"],
+        header=["", "", "", "Stock Awards ($)(1)", "", "All Other", ""])
+    assert _amounts(untitled_extractor, page) == [
+        (2025, 1128600, 16600783, 44111, 17773494), (2024, 1391667, 16557912, 42500, 17992079)]
+
+
+def test_subtitles_alone_on_their_line_fall_under_their_title(untitled_extractor):
+    """D203-9, ROL : « RSA » et « PSU » en première case, sous « Equity Awards » : ce sont des actions."""
+    page = _years_page(
+        ["RSA", "PSU"],
+        ["Ann Lee", "2025", "600,000", "603,128", "240,990", "457,500", "47,756", "1,949,374"],
+        ["", "2024", "400,000", "806,130", "242,161", "275,000", "32,707", "1,755,998"],
+        header=["Name and Principal Position", "Year", "Salary($)", "EquityAwards($)(1)", "",
+                "Non-Equity Incentive Plan Compensation($)", "All Other Compensation($)", "Total($)"])
+    assert _amounts(untitled_extractor, page) == [
+        (2025, 600000, 844118, 47756, 1949374), (2024, 400000, 1048291, 32707, 1755998)]
+
+
+def test_two_groups_over_three_lines(untitled_extractor):
+    """D203-9, CW : la deuxième ligne commence sous « Stock Awards », elle ne porte pas que des sous-titres."""
+    page = _years_page(
+        ["", "", "", "Performance", "Restricted", "Plan Compensation", ""],
+        ["Name", "Year", "Salary (a)", "Share Units (b)", "Stock Units (c)", "Annual Plan (d)", "Long-Term Plan (e)"],
+        ["Ann Lee", "2025", "1,090,385", "2,288,000", "1,716,000", "2,559,700", "2,580,000", "49,434", "10,283,519"],
+        ["2024", "1,042,308", "1,995,000", "1,496,250", "2,387,700", "2,092,500", "45,483", "9,059,241"],
+        header=["", "", "", "Stock Awards ($)", "", "Non-Equity Incentive", "", "All Other Compensation (g)", "Total (h)"])
+    assert [(e.year, e.stock_awards, e.non_equity_incentive, e.total)
+            for e in untitled_extractor.extract_summary_compensation(page)] == [
+        (2025, 4004000, 5139700, 10283519), (2024, 3491250, 4480200, 9059241)]
+
+
+def test_half_an_incentive_is_no_longer_served_as_the_whole(untitled_extractor):
+    """D203-9, WS : 1 805 347 $ d'intéressement servis pour 3 005 347 ; l'exercice d'avant n'en a qu'un."""
+    page = _years_page(
+        ["Annual IncentiveBonus($) (1)", "PerformanceAward ($) (5)"],
+        ["Ann Lee", "2026", "1,082,077", "-", "1,805,347", "1,200,000", "131,024", "4,218,448"],
+        ["", "2025", "800,000", "50,000", "776,000", "-", "97,307", "1,723,307"],
+        header=["Name", "Fiscal Year", "Salary($) (1)", "DiscretionaryBonus ($) (2)",
+                "Non-Equity Incentive Plan Compensation", "", "All Other Compensation($)", "Total ($)"])
+    assert [(e.year, e.bonus, e.non_equity_incentive, e.total)
+            for e in untitled_extractor.extract_summary_compensation(page)] == [
+        (2026, None, 3005347, 4218448), (2025, 50000, 776000, 1723307)]
+
+
+@pytest.mark.parametrize(("top", "below", "columns"), [
+    (["", "Stock Awards", "", "", "Total"], ["Name", "PSUs", "RSUs", "Option Awards", ""], [1, 2]),  # CW
+    (["", "Stock Awards", "", ""], ["Name", "Annual Awards", "One-Time Retention Award", "Total"], [1, 2]),  # MC
+    (["", "Stock Awards", "", ""], ["Name", "PSUs", "Profit Sharing", "Total"], [1]),  # rien ne borne le groupe
+    (["", "Stock Awards", "", "Total"], ["Name", "PSUs", "Options", ""], [1]),  # une option n'est pas une action
+    (["", "Equity Awards", "", "Total"], ["Name", "Annual", "One-Time", ""], []),  # actions ou options : on ne sait pas
+    (["", "", "Stock Awards", "", "Total", ""], ["RSA", "PSU", "Annual"], []),  # deux groupes sur la même ligne
+    (["", "Stock Awards", "", "Total"], ["", "(e)", "(f)", "(j)"], []),  # les lettres du règlement
+])
+def test_where_a_common_title_ends(top, below, columns):
+    extractor = _fresh_extractor()
+    assert governance._grouped_columns(
+        [top, below, []], 2, 0, top.index(next(filter(None, top))), extractor._classify_sct_column) == columns
+
+
+@pytest.mark.parametrize("after", [
+    [],  # une ligne perdue
+    [_entry(salary=6, stock_awards=14, total=20)],  # un autre montant change
+])
+def test_what_grouping_refuses(after):
+    assert not governance._completes_groups([_entry(salary=5, stock_awards=7, total=20)], after)
+
+
+def test_grouping_does_not_move_a_right_row():
+    assert not governance._completes_groups(
+        [_entry(salary=5, stock_awards=7, total=12)], [_entry(salary=5, stock_awards=8, total=12)])
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header

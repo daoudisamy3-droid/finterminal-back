@@ -1,0 +1,442 @@
+{
+ "companies": 48156,
+ "us_industries": 96,
+ "europe_industries": 95,
+ "global_industries": 96,
+ "C1_ecarts": [
+  [
+   "europe",
+   "Oil/Gas (Integrated)",
+   12,
+   11
+  ]
+ ],
+ "C2_ecarts": [],
+ "pays": 157,
+ "pays_sans_chiffre": [
+  "Frontier Markets (no sovereign ratings)",
+  "Country",
+  "Algeria",
+  "Brunei",
+  "Gambia",
+  "Guinea",
+  "Guinea-Bissau",
+  "Guyana",
+  "Haiti",
+  "Iran",
+  "Korea, D.P.R.",
+  "Liberia",
+  "Libya",
+  "Madagascar",
+  "Malawi",
+  "Myanmar",
+  "Russia",
+  "Sierra Leone",
+  "Somalia",
+  "Sudan",
+  "Syria",
+  "Yemen, Republic",
+  "Zimbabwe"
+ ],
+ "C3_ecarts": [
+  [
+   "United States",
+   0.0442,
+   0.04418635367819471
+  ]
+ ],
+ "C4_justes": 4655,
+ "C4_faux": 2,
+ "C4_exemples": [
+  [
+   "ICLR",
+   "ICON PLC",
+   "Computer Services",
+   "Heathcare Information and Technology"
+  ],
+  [
+   "GORO",
+   "Goldgroup Mining Inc.",
+   "Precious Metals",
+   "Precious Metals"
+  ]
+ ],
+ "alias_par_nom": 2732,
+ "refus_ambigus": 39,
+ "symboles_reattribues": {
+  "MOD": [
+   "MODEXUS SOLUTIONS, INC.",
+   "modine manufacturing",
+   "Building Materials"
+  ],
+  "CWT": [
+   "Watermark Utilities",
+   "california water service",
+   "Utility (Water)"
+  ],
+  "RUM": [
+   "RUM Group Inc.",
+   "rumble",
+   "Software (Entertainment)"
+  ],
+  "REAL": [
+   "TheRealReal, Inc.",
+   "realreal",
+   "Retail (Special Lines)"
+  ],
+  "PBT": [
+   "PBT Land & Minerals, Inc.",
+   "permian basin royalty trust",
+   "Oil/Gas (Production and Exploration)"
+  ],
+  "NRC": [
+   "NRC HEALTH",
+   "national research",
+   "Healthcare Support Services"
+  ],
+  "GORO": [
+   "Goldgroup Mining Inc.",
+   "gold resource",
+   "Precious Metals"
+  ],
+  "XRPN": [
+   "Evernorth Holdings Inc.",
+   "armada acquisition corp ii",
+   "Investments & Asset Management"
+  ],
+  "FTW": [
+   "PRESIDIO PRODUCTION Co",
+   "eqv ventures acquisition",
+   "Investments & Asset Management"
+  ],
+  "RNA": [
+   "Atrium Therapeutics, Inc.",
+   "avidity biosciences",
+   "Drugs (Biotechnology)"
+  ],
+  "BNC": [
+   "BNB Standard Corp",
+   "cea industries",
+   "Building Materials"
+  ],
+  "MOVE": [
+   "Corvex, Inc.",
+   "movano",
+   "Computers/Peripherals"
+  ],
+  "SKIN": [
+   "SkinHealth Systems Inc.",
+   "beauty health",
+   "Household Products"
+  ],
+  "INVE": [
+   "INVE Technologies, Inc.",
+   "identiv",
+   "Electronics (General)"
+  ],
+  "NAKA": [
+   "Nakamoto Inc.",
+   "kindly md",
+   "Healthcare Support Services"
+  ],
+  "CITR": [
+   "CitroTech Inc.",
+   "general enterprise ventures",
+   "Office Equipment & Services"
+  ],
+  "PN": [
+   "PN Smart Energy Ltd",
+   "skycorp solar",
+   "Electrical Equipment"
+  ],
+  "MLMC": [
+   "FrankSpeech Network, Inc.",
+   "mike lindell media",
+   "Entertainment"
+  ],
+  "XTPT": [
+   "American Antimony Corp.",
+   "xtra energy",
+   "Metals & Mining"
+  ],
+  "LASE": [
+   "LASE Corp.",
+   "laser photonics",
+   "Machinery"
+  ],
+  "SLMT": [
+   "Solmate Infrastructure PLC",
+   "brera",
+   "Entertainment"
+  ],
+  "SVRN": [
+   "SVRN, Inc.",
+   "oceanpal",
+   "Shipbuilding & Marine"
+  ],
+  "NGHI": [
+   "Galenfeha, Inc.",
+   "new green hemp",
+   "Drugs (Pharmaceutical)"
+  ],
+  "ZONE": [
+   "Zone Frontier Inc.",
+   "cleancore solutions",
+   "Machinery"
+  ],
+  "MBAI": [
+   "MBody AI Ltd.",
+   "check cap",
+   "Healthcare Products"
+  ],
+  "WETO": [
+   "Wetour Robotics Ltd",
+   "webus international",
+   "Transportation"
+  ],
+  "GEDC": [
+   "TerraVolt Holdings, Inc.",
+   "calethos",
+   "Software (Internet)"
+  ],
+  "BIRD": [
+   "Smartbird, Inc.",
+   "allbirds",
+   "Shoe"
+  ],
+  "SOAR": [
+   "SOAR AI, Inc.",
+   "volato",
+   "Air Transport"
+  ],
+  "EPOW": [
+   "E-Power Inc.",
+   "sunrise new energy",
+   "Business & Consumer Services"
+  ],
+  "AVAI": [
+   "AVAI BIO, INC.",
+   "avant technologies",
+   "Computer Services"
+  ],
+  "LUCY": [
+   "Innovative Eyewear Inc",
+   "lucyd",
+   "Healthcare Products"
+  ],
+  "PRFX": [
+   "PRF Technologies Ltd.",
+   "painreform",
+   "Drugs (Pharmaceutical)"
+  ],
+  "HKPD": [
+   "Cellyan Biotechnology Co., Ltd",
+   "hong kong pharma digital technology",
+   "Transportation"
+  ],
+  "SEGG": [
+   "Sports Entertainment Gaming Global Corp",
+   "lottery com",
+   "Hotel/Gaming"
+  ],
+  "SONM": [
+   "DNA X, Inc.",
+   "sonim technologies",
+   "Computers/Peripherals"
+  ],
+  "ZHDM": [
+   "Ainnova Tech",
+   "zhong hui dao ming copper",
+   "Investments & Asset Management"
+  ],
+  "RDAR": [
+   "Telvantis, Inc.",
+   "raadr",
+   "Software (System & Application)"
+  ],
+  "MAJI": [
+   "Nextel Medical Corp.",
+   "marijuana",
+   "Retail (Distributors)"
+  ],
+  "IPST": [
+   "IP STRATEGY HOLDINGS, INC.",
+   "heritage distilling",
+   "Beverage (Alcoholic)"
+  ],
+  "BKTH": [
+   "MEGOLA INC",
+   "breakthrough chemistry",
+   "Drugs (Pharmaceutical)"
+  ],
+  "KIDZ": [
+   "KIDZ AI Inc.",
+   "classover",
+   "Education"
+  ],
+  "SBIG": [
+   "SBIG Holdings, Inc.",
+   "springbig",
+   "Software (System & Application)"
+  ],
+  "BFCH": [
+   "UNLOCKD, Inc.",
+   "bitfrontier capital",
+   "Software (System & Application)"
+  ],
+  "NL": [
+   "NLI HOLDINGS, INC.",
+   "nl industries",
+   "Office Equipment & Services"
+  ],
+  "BLX": [
+   "BLADEX, INC.",
+   "banco latinoamericano de comercio exterior",
+   "Financial Svcs. (Non-bank & Insurance)"
+  ],
+  "SATS": [
+   "Strive, Inc.",
+   "echostar",
+   "Cable TV"
+  ],
+  "DFPH": [
+   "Starling Oncology, Inc.",
+   "dfp",
+   "Education"
+  ],
+  "LAB": [
+   "TREELINE BIOSCIENCES, INC.",
+   "standard biotools",
+   "Heathcare Information and Technology"
+  ],
+  "NXTC": [
+   "Avere Therapeutics, Inc.",
+   "nextcure",
+   "Drugs (Biotechnology)"
+  ],
+  "ENDI": [
+   "ENDI Corp.",
+   "crossingbridge advisors",
+   "Investments & Asset Management"
+  ],
+  "OMH": [
+   "Ohmyswift Ltd",
+   "ohmyhome",
+   "Real Estate (Operations & Services)"
+  ],
+  "APHD": [
+   "VERDE BIO HOLDINGS, INC.",
+   "apogee 21",
+   "Software (System & Application)"
+  ],
+  "TGCB": [
+   "Tego Cyber, Inc.",
+   "vigilaigent",
+   "Software (System & Application)"
+  ],
+  "LDSN": [
+   "Aphoenity International Holdings Inc.",
+   "luduson g",
+   "Advertising"
+  ],
+  "LMMY": [
+   "Exousia Bio, Inc.",
+   "lamy",
+   "Entertainment"
+  ],
+  "NASC": [
+   "Can B Corp",
+   "nascent pharma",
+   "Drugs (Pharmaceutical)"
+  ]
+ },
+ "C5_portefeuille": {
+  "RIO": [
+   "Metals & Mining",
+   "europe",
+   "United Kingdom"
+  ],
+  "AIXA": null,
+  "AIXA.DE": [
+   "Semiconductor Equip",
+   "europe",
+   "Germany"
+  ],
+  "EOG": [
+   "Oil/Gas (Production and Exploration)",
+   "us",
+   "United States"
+  ],
+  "TMDX": [
+   "Healthcare Products",
+   "us",
+   "United States"
+  ],
+  "TTAN": [
+   "Software (System & Application)",
+   "us",
+   "United States"
+  ],
+  "CRWD": [
+   "Software (System & Application)",
+   "us",
+   "United States"
+  ],
+  "NVO": [
+   "Drugs (Pharmaceutical)",
+   "europe",
+   "Denmark"
+  ],
+  "VOXR": [
+   "Precious Metals",
+   "us",
+   "United States"
+  ]
+ },
+ "C5_watchlist": {
+  "BSX": [
+   "Healthcare Products",
+   "us",
+   "United States"
+  ],
+  "ADBE": [
+   "Software (System & Application)",
+   "us",
+   "United States"
+  ],
+  "PODD": [
+   "Healthcare Products",
+   "us",
+   "United States"
+  ],
+  "NAVN": [
+   "Hotel/Gaming",
+   "us",
+   "United States"
+  ],
+  "RS": [
+   "Steel",
+   "us",
+   "United States"
+  ],
+  "MPWR": [
+   "Semiconductor",
+   "us",
+   "United States"
+  ]
+ },
+ "couverture_nyse_nasdaq": [
+  5584,
+  7566
+ ],
+ "pays_de_societe_sans_prime": [
+  "British Virgin Islands",
+  "Gibraltar",
+  "Greenland",
+  "Liberia",
+  "Marshall Islands",
+  "Martinique",
+  "Monaco"
+ ],
+ "symboles": 15959
+}

@@ -2697,6 +2697,37 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         )
 
     @server.tool()
+    async def ticker_industry_reference(symbol: str) -> dict[str, Any]:
+        """Coût du capital et marges DU SECTEUR, prime de risque DU PAYS.
+
+        Recopié des classeurs publics d'Aswath Damodaran (NYU Stern). TOUJOURS
+        citer l'auteur et `as_of` : les secteurs paraissent UNE FOIS PAR AN
+        (janvier), les pays deux ou trois fois. `stale` dit qu'une publication
+        a dû sortir depuis.
+
+        CE N'EST PAS LA SOCIÉTÉ : `industry.cost_of_capital` et `margins` sont
+        des agrégats de secteur, en dollars, sur `firms` sociétés (lire ce
+        nombre : un secteur peut n'en compter qu'une). Le coût du capital du
+        TITRE se lit dans `ticker_cost_of_capital`, calculé avec une autre
+        prime et à une autre date : un écart entre les deux n'est ni une erreur
+        ni un signal.
+
+        `industry.name` est le classement de l'auteur, pas celui de Yahoo.
+        `region` dit quel tableau est lu : `us`, `europe`, sinon `global`.
+        `country.total_equity_risk_premium` = prime d'un marché mûr + prime du
+        pays ; le pays est celui de la société, pas ceux de ses ventes.
+
+        `null` a sa raison : `symbol_not_in_author_list`,
+        `symbol_holder_changed_since_author_list` (symbole passé à une autre
+        société), `not_meaningful_for_this_industry` (marges brute et
+        opérationnelle d'une banque), `country_not_published`.
+
+        `personal_only` : données réservées à l'usage de Daoudi, ne pas les
+        republier. Tous pays ; aucun 404.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/industry-reference")
+
+    @server.tool()
     async def ticker_dcf(
         symbol: str,
         horizon_years: int | None = None,

@@ -5,12 +5,12 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Famille | Nombre |
 |---|---|
-| Routes HTTP | 161 |
-| Outils MCP (`list_tools()`) | 141 |
-| Modules de `app/services/` | 184 |
+| Routes HTTP | 162 |
+| Outils MCP (`list_tools()`) | 142 |
+| Modules de `app/services/` | 185 |
 | Travaux planifiés (`app/services/scheduled_refresh.py`) | 20 |
 | Tables (`app/db/models.py`) | 44 |
-| Modules sans fiche de décision (`docs/*.md`) | 0 |
+| Modules sans fiche de décision (`docs/*.md`) | 1 |
 
 ## Routes HTTP
 
@@ -147,6 +147,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `/api/v1/ticker/{symbol}/halal` | GET | `app.routes.halal` |
 | `/api/v1/ticker/{symbol}/holders` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/implied-volatility` | GET | `app.routes.ticker` |
+| `/api/v1/ticker/{symbol}/industry-reference` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/insiders` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/intraday-volatility` | GET | `app.routes.ticker` |
 | `/api/v1/ticker/{symbol}/islamic-funds` | GET | `app.routes.islamic_funds` |
@@ -291,6 +292,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `ticker_halal_status` | `app.mcp_tools_ticker` |
 | `ticker_holders` | `app.mcp_tools_ticker` |
 | `ticker_implied_volatility` | `app.mcp_tools_ticker` |
+| `ticker_industry_reference` | `app.mcp_tools_ticker` |
 | `ticker_insiders` | `app.mcp_tools_ticker` |
 | `ticker_intraday_volatility` | `app.mcp_tools_ticker` |
 | `ticker_islamic_funds` | `app.mcp_tools_ticker` |
@@ -414,6 +416,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 | `app.services.halal_status` |
 | `app.services.holders` |
 | `app.services.industry_recessions` |
+| `app.services.industry_reference` |
 | `app.services.info_amounts` |
 | `app.services.intraday_volatility` |
 | `app.services.isin_ticker` |
@@ -591,6 +594,7 @@ La prochaine exécution d'un travail se lit sur `/api/v1/health`.
 
 | Module | Mesures écrites (`docs/phase0/`) |
 |---|---|
+| `app.services.industry_reference` | `docs/phase0/references-damodaran.md` |
 
 ## Écritures laissées hors de la planification
 

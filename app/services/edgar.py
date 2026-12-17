@@ -1335,7 +1335,10 @@ class EDGARService:
     #
     # v64 (D203-5) : les lignes de paie non lues sont comptées. Un payload v63 de HWM en
     # sert quinze sur seize sans le dire.
-    _GOVERNANCE_CACHE_VERSION = "v64"
+    #
+    # v65 (D203-6) : une ligne est prouvée par ce que l'émetteur imprime. Un payload v64
+    # d'ABT sert six lignes de paie sur seize, sans total ; celui de PHM, aucune.
+    _GOVERNANCE_CACHE_VERSION = "v65"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

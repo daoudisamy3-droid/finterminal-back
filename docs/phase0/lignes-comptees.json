@@ -1,0 +1,1701 @@
+{
+ "vu": {
+  "titles": 39,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 39,
+  "slowest_seconds": 5.17,
+  "executives": {
+   "served_before": 31,
+   "served_after": 34,
+   "gained_rows": {
+    "PHM": 16,
+    "PEBO": 15,
+    "TGLS": 15
+   },
+   "C1_changed_while_served": [
+    "ABT",
+    "AIRT",
+    "CHCT",
+    "EFX",
+    "EMN",
+    "EPC",
+    "FEMY",
+    "FSLY",
+    "INSP",
+    "MTN",
+    "NEWT",
+    "NRXS",
+    "OIS",
+    "PJT",
+    "REI",
+    "SIEB",
+    "STKS",
+    "USNA"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "EMN",
+     "Christopher M. Killian",
+     2025
+    ],
+    [
+     "NEWT",
+     "M. Scott Price",
+     2025
+    ],
+    [
+     "USNA",
+     "Jim H. Brown",
+     2025
+    ],
+    [
+     "USNA",
+     "Jim H. Brown",
+     2024
+    ],
+    [
+     "USNA",
+     "Jim H. Brown",
+     2023
+    ],
+    [
+     "USNA",
+     "G. Douglas Hekking",
+     2025
+    ],
+    [
+     "USNA",
+     "G. Douglas Hekking",
+     2024
+    ],
+    [
+     "USNA",
+     "G. Douglas Hekking",
+     2023
+    ],
+    [
+     "USNA",
+     "Walter Noot",
+     2025
+    ],
+    [
+     "USNA",
+     "Walter Noot",
+     2024
+    ],
+    [
+     "USNA",
+     "Walter Noot",
+     2023
+    ],
+    [
+     "USNA",
+     "Joshua Foukas",
+     2025
+    ],
+    [
+     "USNA",
+     "Joshua Foukas",
+     2024
+    ],
+    [
+     "USNA",
+     "Joshua Foukas",
+     2023
+    ],
+    [
+     "USNA",
+     "Brent Neidig",
+     2025
+    ],
+    [
+     "USNA",
+     "Brent Neidig",
+     2024
+    ],
+    [
+     "USNA",
+     "Brent Neidig",
+     2023
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2025
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2024
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2023
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2025
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2024
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2023
+    ],
+    [
+     "REI",
+     "Rocky P. Kwon",
+     2025
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2025
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2024
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2023
+    ],
+    [
+     "REI",
+     "James J. Parr",
+     2025
+    ],
+    [
+     "REI",
+     "Phillip B. Feiner",
+     2025
+    ],
+    [
+     "OIS",
+     "Brian E. Taylor",
+     2025
+    ],
+    [
+     "OIS",
+     "Brian E. Taylor",
+     2024
+    ],
+    [
+     "OIS",
+     "Brian E. Taylor",
+     2023
+    ],
+    [
+     "NRXS",
+     "Brian Carrico",
+     2025
+    ],
+    [
+     "NRXS",
+     "Brian Carrico",
+     2024
+    ],
+    [
+     "NRXS",
+     "Timothy Henrichs",
+     2025
+    ],
+    [
+     "NRXS",
+     "Timothy Henrichs",
+     2024
+    ],
+    [
+     "NRXS",
+     "Dr. Thomas Carrico",
+     2025
+    ],
+    [
+     "NRXS",
+     "Dr. Thomas Carrico",
+     2024
+    ],
+    [
+     "NRXS",
+     "Dr. Adrian Miranda",
+     2025
+    ],
+    [
+     "NRXS",
+     "Dr. Adrian Miranda",
+     2024
+    ],
+    [
+     "FEMY",
+     "Kathy Lee-Sepsick",
+     2025
+    ],
+    [
+     "FEMY",
+     "Kathy Lee-Sepsick",
+     2024
+    ],
+    [
+     "FEMY",
+     "Daniel Currie",
+     2025
+    ],
+    [
+     "FEMY",
+     "Dov Elefant",
+     2025
+    ],
+    [
+     "FEMY",
+     "Dov Elefant",
+     2024
+    ],
+    [
+     "CHCT",
+     "David H. Dupuy",
+     2025
+    ],
+    [
+     "CHCT",
+     "David H. Dupuy",
+     2024
+    ],
+    [
+     "CHCT",
+     "David H. Dupuy",
+     2023
+    ],
+    [
+     "CHCT",
+     "William G. Monroe",
+     2025
+    ],
+    [
+     "CHCT",
+     "William G. Monroe",
+     2024
+    ],
+    [
+     "CHCT",
+     "William G. Monroe",
+     2023
+    ],
+    [
+     "CHCT",
+     "Leigh Ann Stach",
+     2025
+    ],
+    [
+     "CHCT",
+     "Leigh Ann Stach",
+     2024
+    ],
+    [
+     "CHCT",
+     "Leigh Ann Stach",
+     2023
+    ],
+    [
+     "CHCT",
+     "Timothy L. Meyer",
+     2025
+    ],
+    [
+     "CHCT",
+     "Timothy L. Meyer",
+     2024
+    ],
+    [
+     "CHCT",
+     "Timothy L. Meyer",
+     2023
+    ],
+    [
+     "AIRT",
+     "Nick Swenson",
+     2026
+    ],
+    [
+     "AIRT",
+     "Tracy Kennedy",
+     2026
+    ],
+    [
+     "AIRT",
+     "Tracy Kennedy",
+     2025
+    ],
+    [
+     "EPC",
+     "Rod R. Little",
+     2023
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 35,
+   "served_after": 35,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "ABT": [
+    24198660.0
+   ],
+   "EMN": [
+    19498966.0
+   ],
+   "MTN": [
+    3952230.0,
+    9496826.0
+   ],
+   "PJT": [
+    1031350.0
+   ],
+   "PHM": [
+    15393266.0
+   ],
+   "PEBO": [
+    1500327.0
+   ],
+   "EFX": [
+    23420134.0
+   ],
+   "INSP": [
+    7711784.0
+   ],
+   "STKS": [
+    2139962.0
+   ],
+   "SIEB": [
+    1515000.0
+   ],
+   "NEWT": [
+    1000000.0
+   ],
+   "USNA": [
+    4339625.0
+   ],
+   "REI": [
+    2884957.0
+   ],
+   "FSLY": [
+    6372684.0,
+    6798332.0
+   ],
+   "OIS": [
+    5079386.0
+   ],
+   "NRXS": [
+    936439.0
+   ],
+   "FEMY": null,
+   "CHCT": [
+    2448171.0
+   ],
+   "AIRT": null,
+   "EPC": [
+    9754366.0
+   ],
+   "TGLS": [
+    4445280.0
+   ]
+  },
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 34,
+   "complete": 24,
+   "partial": {
+    "CERT": [
+     1,
+     12
+    ],
+    "CSBB": [
+     5,
+     1
+    ],
+    "WS": [
+     7,
+     7
+    ],
+    "REI": [
+     12,
+     1
+    ],
+    "CW": [
+     5,
+     8
+    ],
+    "APH": [
+     13,
+     1
+    ],
+    "JEF": [
+     13,
+     2
+    ],
+    "FEMY": [
+     5,
+     1
+    ],
+    "PWP": [
+     4,
+     7
+    ]
+   },
+   "unknown": [
+    "LFCR"
+   ],
+   "empty_with_table": {
+    "ROL": 15,
+    "MC": 16,
+    "THRY": 15,
+    "BB": 14
+   },
+   "empty_unknown": [
+    "MDXG"
+   ],
+   "slowest_count_seconds": 0.13
+  }
+ },
+ "neuf": {
+  "titles": 130,
+  "errors": [],
+  "no_proxy": 92,
+  "read": 38,
+  "slowest_seconds": 1.83,
+  "executives": {
+   "served_before": 24,
+   "served_after": 24,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 25,
+   "served_after": 25,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 24,
+   "complete": 23,
+   "partial": {
+    "EPC": [
+     6,
+     6
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "BCAT",
+    "CLM",
+    "CNOB",
+    "CUB",
+    "CURR",
+    "DFNS",
+    "DUNXF",
+    "ESLA",
+    "GCBC",
+    "NRIS",
+    "PCF",
+    "TGLO",
+    "TOVX",
+    "WIA"
+   ],
+   "slowest_count_seconds": 0.13
+  }
+ },
+ "neuf_2": {
+  "titles": 109,
+  "errors": [],
+  "no_proxy": 84,
+  "read": 25,
+  "slowest_seconds": 2.53,
+  "executives": {
+   "served_before": 17,
+   "served_after": 18,
+   "gained_rows": {
+    "TGLS": 15
+   },
+   "C1_changed_while_served": [
+    "PWP"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "PWP",
+     "Peter A. Weinberg",
+     2024
+    ],
+    [
+     "PWP",
+     "Peter A. Weinberg",
+     2023
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2025
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2024
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2023
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2025
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2024
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2023
+    ],
+    [
+     "PWP",
+     "Alexandra Gottschalk",
+     2025
+    ],
+    [
+     "PWP",
+     "Alexandra Gottschalk",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 17,
+   "served_after": 17,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "TGLS": [
+    4445280.0
+   ],
+   "PWP": [
+    5147053.0
+   ]
+  },
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 18,
+   "complete": 17,
+   "partial": {},
+   "unknown": [
+    "MTRI"
+   ],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "AREC",
+    "BGR",
+    "CHAR",
+    "MLGO",
+    "OMQS",
+    "SDCH",
+    "WLDN"
+   ],
+   "slowest_count_seconds": 0.11
+  }
+ },
+ "neuf_3": {
+  "titles": 92,
+  "errors": [],
+  "no_proxy": 71,
+  "read": 21,
+  "slowest_seconds": 3.53,
+  "executives": {
+   "served_before": 14,
+   "served_after": 14,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 15,
+   "served_after": 15,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 14,
+   "complete": 14,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "SMR": 19
+   },
+   "empty_unknown": [
+    "BLCO",
+    "CFND",
+    "DTF",
+    "GAM",
+    "PML",
+    "SENEA"
+   ],
+   "slowest_count_seconds": 0.15
+  }
+ },
+ "C0_control": {
+  "ABT": [
+   16,
+   16
+  ],
+  "EMN": [
+   13,
+   13
+  ],
+  "MTN": [
+   13,
+   13
+  ],
+  "PJT": [
+   12,
+   12
+  ],
+  "PHM": [
+   16,
+   16
+  ],
+  "PEBO": [
+   15,
+   15
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "titles_gaining": 32,
+  "rows_added": 131,
+  "C1_changed": [],
+  "C3_partly_served": {
+   "before": 161,
+   "after": 61,
+   "titles": 41
+  },
+  "gained": {
+   "FEMY": [
+    3,
+    5
+   ],
+   "LIQT": [
+    0,
+    5
+   ],
+   "BTOC": [
+    6,
+    6
+   ],
+   "IBCP": [
+    15,
+    15
+   ],
+   "AHRT": [
+    3,
+    9
+   ],
+   "SIEB": [
+    2,
+    4
+   ],
+   "ISPR": [
+    14,
+    14
+   ],
+   "AIRT": [
+    3,
+    4
+   ],
+   "NRXS": [
+    4,
+    8
+   ],
+   "CHCT": [
+    4,
+    12
+   ],
+   "OIS": [
+    10,
+    12
+   ],
+   "FSLY": [
+    12,
+    13
+   ],
+   "BSM": [
+    0,
+    13
+   ],
+   "NMRK": [
+    13,
+    14
+   ],
+   "GLPI": [
+    10,
+    15
+   ],
+   "EMN": [
+    6,
+    13
+   ],
+   "ALG": [
+    13,
+    14
+   ],
+   "INSP": [
+    8,
+    14
+   ],
+   "ABT": [
+    6,
+    16
+   ],
+   "USNA": [
+    10,
+    15
+   ],
+   "UHAL": [
+    14,
+    14
+   ],
+   "STKS": [
+    4,
+    7
+   ],
+   "NEWT": [
+    12,
+    18
+   ],
+   "GALT": [
+    3,
+    6
+   ],
+   "REI": [
+    6,
+    12
+   ],
+   "MTN": [
+    6,
+    13
+   ],
+   "PJT": [
+    4,
+    12
+   ],
+   "PSTL": [
+    5,
+    7
+   ],
+   "CCL": [
+    0,
+    13
+   ],
+   "ROL": [
+    13,
+    15
+   ],
+   "TROW": [
+    12,
+    13
+   ],
+   "EFX": [
+    14,
+    15
+   ]
+  },
+  "C2_to_read": {
+   "FEMY": [
+    [
+     "Kathy Lee-Sepsick",
+     2024,
+     542000,
+     81300,
+     null,
+     null,
+     null,
+     null,
+     37917,
+     800334
+    ],
+    [
+     "Dov Elefant",
+     2024,
+     432600,
+     40067,
+     null,
+     null,
+     null,
+     null,
+     76137,
+     605836
+    ]
+   ],
+   "LIQT": [
+    [
+     "Fei Chen",
+     2025,
+     353559,
+     null,
+     398643,
+     null,
+     null,
+     null,
+     64355,
+     816557
+    ],
+    [
+     "Fei Chen",
+     2024,
+     405335,
+     123356,
+     374449,
+     null,
+     null,
+     null,
+     37747,
+     940887
+    ],
+    [
+     "David Kowalczyk",
+     2025,
+     251726,
+     null,
+     172693,
+     null,
+     null,
+     null,
+     49338,
+     473757
+    ]
+   ],
+   "BTOC": [],
+   "IBCP": [],
+   "AHRT": [
+    [
+     "Shawn J. Tibbetts",
+     2024,
+     512120,
+     null,
+     null,
+     null,
+     337500,
+     null,
+     59518,
+     1572852
+    ],
+    [
+     "Shawn J. Tibbetts",
+     2023,
+     498068,
+     null,
+     null,
+     null,
+     225000,
+     null,
+     65858,
+     1329778
+    ],
+    [
+     "Matthew T. Barnes-Smith",
+     2024,
+     392838,
+     null,
+     null,
+     null,
+     236250,
+     null,
+     42896,
+     923733
+    ]
+   ],
+   "SIEB": [
+    [
+     "John J. Gebbia",
+     2024,
+     840000,
+     350000,
+     null,
+     null,
+     null,
+     null,
+     120000,
+     1310000
+    ],
+    [
+     "Andrew H. Reich",
+     2024,
+     272000,
+     190000,
+     null,
+     null,
+     null,
+     null,
+     122000,
+     584000
+    ]
+   ],
+   "ISPR": [],
+   "AIRT": [
+    [
+     "Tracy Kennedy",
+     2025,
+     117346,
+     6375,
+     null,
+     null,
+     null,
+     null,
+     null,
+     180389
+    ]
+   ],
+   "NRXS": [
+    [
+     "Brian Carrico",
+     2024,
+     352973,
+     206730,
+     null,
+     null,
+     null,
+     null,
+     null,
+     578376
+    ],
+    [
+     "Timothy Henrichs",
+     2024,
+     274077,
+     112239,
+     227000,
+     null,
+     null,
+     null,
+     null,
+     628877
+    ],
+    [
+     "Dr. Thomas Carrico",
+     2024,
+     288307,
+     63772,
+     null,
+     null,
+     null,
+     null,
+     null,
+     368914
+    ]
+   ],
+   "CHCT": [
+    [
+     "David H. Dupuy",
+     2024,
+     null,
+     null,
+     1776096,
+     null,
+     null,
+     null,
+     13825,
+     3123257
+    ],
+    [
+     "David H. Dupuy",
+     2023,
+     null,
+     null,
+     2125913,
+     null,
+     null,
+     null,
+     13300,
+     3533747
+    ],
+    [
+     "William G. Monroe",
+     2024,
+     null,
+     null,
+     1359450,
+     null,
+     null,
+     null,
+     13171,
+     2361421
+    ]
+   ],
+   "OIS": [
+    [
+     "Brian E. Taylor",
+     2024,
+     350200,
+     null,
+     299998,
+     null,
+     88636,
+     null,
+     21935,
+     930769
+    ],
+    [
+     "Brian E. Taylor",
+     2023,
+     345492,
+     null,
+     300001,
+     null,
+     136225,
+     null,
+     28079,
+     929797
+    ]
+   ],
+   "FSLY": [
+    [
+     "Artur Bergman",
+     2023,
+     500000,
+     null,
+     5269622,
+     6619695,
+     null,
+     null,
+     26,
+     12389343
+    ]
+   ],
+   "BSM": [
+    [
+     "Thomas L. Carter, Jr.",
+     2025,
+     485034,
+     null,
+     3767249,
+     null,
+     517895,
+     null,
+     17500,
+     4787678
+    ],
+    [
+     "Thomas L. Carter, Jr.",
+     2024,
+     470907,
+     null,
+     3657528,
+     null,
+     588262,
+     null,
+     17250,
+     4733947
+    ],
+    [
+     "Thomas L. Carter, Jr.",
+     2023,
+     454983,
+     null,
+     3533852,
+     null,
+     545986,
+     null,
+     16500,
+     4551321
+    ]
+   ],
+   "NMRK": [
+    [
+     "Barry M. Gosin",
+     2023,
+     1000000,
+     6500000,
+     null,
+     null,
+     null,
+     null,
+     238735,
+     47738735
+    ]
+   ],
+   "GLPI": [
+    [
+     "Peter M. Carlino",
+     2025,
+     1808468,
+     null,
+     null,
+     null,
+     3089466,
+     null,
+     556084,
+     14054918
+    ],
+    [
+     "Brandon J. Moore",
+     2025,
+     650000,
+     null,
+     null,
+     null,
+     1110417,
+     null,
+     86750,
+     5963487
+    ],
+    [
+     "Desiree A. Burke",
+     2025,
+     600000,
+     null,
+     null,
+     null,
+     768750,
+     null,
+     74953,
+     4293463
+    ]
+   ],
+   "EMN": [
+    [
+     "Mark J. Costa",
+     2024,
+     1397355,
+     0,
+     9079982,
+     2288221,
+     2226000,
+     360523,
+     587721,
+     15939802
+    ],
+    [
+     "Mark J. Costa",
+     2023,
+     1360810,
+     0,
+     11208310,
+     2472937,
+     1597050,
+     543510,
+     415273,
+     17597890
+    ],
+    [
+     "William T. McLain, Jr.",
+     2024,
+     817164,
+     0,
+     2246716,
+     566157,
+     874500,
+     152484,
+     102873,
+     4759894
+    ]
+   ],
+   "ALG": [
+    [
+     "Agnieszka K. Kamps",
+     2024,
+     363462,
+     null,
+     884586,
+     null,
+     113566,
+     30980,
+     52238,
+     1494832
+    ]
+   ],
+   "INSP": [
+    [
+     "Randall A. Ban",
+     2024,
+     474197,
+     null,
+     1574939,
+     512342,
+     279966,
+     null,
+     10350,
+     2851794
+    ],
+    [
+     "Randall A. Ban",
+     2023,
+     370466,
+     null,
+     799743,
+     835431,
+     253980,
+     null,
+     9900,
+     2269520
+    ],
+    [
+     "Richard J. Buchholz",
+     2024,
+     457844,
+     null,
+     1574939,
+     512342,
+     270311,
+     null,
+     9189,
+     2824625
+    ]
+   ],
+   "ABT": [
+    [
+     "Robert B. Ford",
+     2024,
+     1500000,
+     null,
+     8226593,
+     8227441,
+     2861250,
+     1342793,
+     618998,
+     22777075
+    ],
+    [
+     "Robert B. Ford",
+     2023,
+     1500000,
+     null,
+     7436600,
+     7437649,
+     2945250,
+     3665280,
+     283392,
+     23268171
+    ],
+    [
+     "Philip P. Boudreau",
+     2024,
+     884039,
+     null,
+     2693071,
+     2693336,
+     1224700,
+     655852,
+     74748,
+     8225746
+    ]
+   ],
+   "USNA": [
+    [
+     "Jim H. Brown",
+     2023,
+     709923,
+     null,
+     null,
+     null,
+     157144,
+     null,
+     43663,
+     2472017
+    ],
+    [
+     "G. Douglas Hekking",
+     2023,
+     553829,
+     null,
+     null,
+     null,
+     68896,
+     null,
+     15615,
+     1469101
+    ],
+    [
+     "Walter Noot",
+     2023,
+     535589,
+     null,
+     null,
+     null,
+     66627,
+     null,
+     21550,
+     1417490
+    ]
+   ],
+   "UHAL": [],
+   "STKS": [
+    [
+     "Emanuel Hilaro",
+     2025,
+     700000,
+     0,
+     350000,
+     0,
+     52500,
+     null,
+     1037462,
+     2139962
+    ],
+    [
+     "Nicole Thaung",
+     2025,
+     434210,
+     0,
+     207500,
+     0,
+     12500,
+     null,
+     9615,
+     663826
+    ],
+    [
+     "Jonathan Segal",
+     2025,
+     350000,
+     0,
+     131250,
+     0,
+     13125,
+     null,
+     6731,
+     501106
+    ]
+   ],
+   "NEWT": [
+    [
+     "Barry Sloane",
+     2023,
+     700000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     700000
+    ],
+    [
+     "Peter Downs",
+     2023,
+     625000,
+     250000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     875000
+    ],
+    [
+     "Michael Schwartz",
+     2023,
+     450000,
+     250000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     700000
+    ]
+   ],
+   "GALT": [
+    [
+     "Joel Lewis",
+     2024,
+     620167,
+     312000,
+     null,
+     null,
+     null,
+     null,
+     54872,
+     1189674
+    ],
+    [
+     "Khurram Jamil, M.D.",
+     2024,
+     365909,
+     120625,
+     null,
+     null,
+     null,
+     null,
+     60813,
+     945847
+    ],
+    [
+     "Jack W. Callicutt",
+     2024,
+     397333,
+     120000,
+     null,
+     null,
+     null,
+     null,
+     54872,
+     716945
+    ]
+   ],
+   "REI": [
+    [
+     "Paul D. McKinney",
+     2024,
+     604167,
+     null,
+     null,
+     null,
+     821667,
+     null,
+     30500,
+     3403046
+    ],
+    [
+     "Paul D. McKinney",
+     2023,
+     569167,
+     null,
+     null,
+     null,
+     569167,
+     null,
+     19800,
+     3762729
+    ],
+    [
+     "Travis T. Thomas",
+     2024,
+     366667,
+     null,
+     null,
+     null,
+     374000,
+     null,
+     22072,
+     1355216
+    ]
+   ],
+   "MTN": [
+    [
+     "Robert A. Katz",
+     2024,
+     1086908,
+     null,
+     545766,
+     545895,
+     null,
+     null,
+     23501,
+     2202070
+    ],
+    [
+     "Robert A. Katz",
+     2023,
+     1050769,
+     null,
+     529894,
+     529965,
+     null,
+     null,
+     23051,
+     2133679
+    ],
+    [
+     "Kirsten A. Lynch",
+     2024,
+     1086908,
+     null,
+     2456356,
+     2456542,
+     259193,
+     null,
+     29587,
+     6288586
+    ]
+   ],
+   "PJT": [
+    [
+     "Paul J. Taubman",
+     2024,
+     1000000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     30510,
+     1030510
+    ],
+    [
+     "Paul J. Taubman",
+     2023,
+     1000000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     29620,
+     1029620
+    ],
+    [
+     "Ji-Yeun Lee",
+     2024,
+     1000000,
+     2223300,
+     1668634,
+     null,
+     null,
+     null,
+     30510,
+     4922444
+    ]
+   ],
+   "PSTL": [
+    [
+     "Andrew Spodek",
+     2024,
+     null,
+     null,
+     1925860,
+     null,
+     null,
+     null,
+     50208,
+     3282812
+    ],
+    [
+     "Jeremy Garber",
+     2024,
+     308942,
+     null,
+     1031208,
+     null,
+     null,
+     null,
+     50623,
+     1988955
+    ]
+   ],
+   "CCL": [
+    [
+     "Josh Weinstein",
+     2025,
+     1435577,
+     null,
+     11961027,
+     null,
+     5420100,
+     null,
+     71072,
+     18887776
+    ],
+    [
+     "Josh Weinstein",
+     2024,
+     1394808,
+     null,
+     8775817,
+     null,
+     12741600,
+     null,
+     654378,
+     23566603
+    ],
+    [
+     "Josh Weinstein",
+     2023,
+     1250000,
+     null,
+     7460811,
+     null,
+     4650000,
+     null,
+     447792,
+     13808603
+    ]
+   ],
+   "ROL": [
+    [
+     "KENNETH D. KRAUSE",
+     2023,
+     702000,
+     null,
+     null,
+     null,
+     835380,
+     null,
+     228470,
+     3337894
+    ],
+    [
+     "ELIZABETH B. CHANDLER",
+     2023,
+     538200,
+     null,
+     null,
+     null,
+     480344,
+     null,
+     36019,
+     1504290
+    ]
+   ],
+   "TROW": [
+    [
+     "Glenn R. August",
+     2023,
+     350000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     12082629,
+     12432629
+    ]
+   ],
+   "EFX": [
+    [
+     "Jamil Farshchi",
+     2024,
+     687692,
+     0,
+     2062694,
+     624980,
+     798461,
+     0,
+     166625,
+     4340453
+    ]
+   ]
+  }
+ }
+}

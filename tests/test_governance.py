@@ -4040,6 +4040,10 @@ def test_a_missing_salary_is_read_when_the_row_then_ties(untitled_extractor):
     ("Change inNon-qualifiedDeferredCompensationEarnings(6)", "pension_change"),
     ("Yearly Retainer ($)", None), ("Multi-Year Award ($)", None), ("Change in retention plan value", None),
     ("Deferred Cash Awards($)3", None),
+    ("SEC Total($)", "total"), ("Totals ($)", "total"), ("TotalsWithoutPension", None),
+    ("Other3($)", "other_compensation"), ("Other($)(5)", "other_compensation"),
+    ("Other Equity Awards ($)", None), ("Options ($)", "option_awards"), ("Options (#)", None),
+    ("Option/Share Appreciation Right Awards($)(3)", "option_awards"),
 ])
 def test_near_titles(title, column):
     assert next((c for c, t in governance._NEAR_TITLES if t.match(title)), None) == column
@@ -4307,6 +4311,114 @@ def test_no_pay_table_is_not_a_complete_one(untitled_extractor):
     page = lxml.html.fromstring("<html><body><p>Summary Compensation Table</p></body></html>")
     assert governance.unread_pay_rows([], untitled_extractor, page) is None
     assert governance.unread_pay_rows([], untitled_extractor, None) is None
+
+
+_GAPPED = [c for title in ["Name", "Year", "Salary ($)", "Bonus ($)", "Benefits ($)", "Total ($)"]
+           for c in (title, "", "")]
+
+
+def _gapped(*earlier, header=_GAPPED):
+    """NRXS : « Benefits » n'est rangé nulle part, et les exercices antérieurs glissent à gauche."""
+    def row(shift, name, *cells):
+        placed = [""] * 19
+        for i, cell in enumerate(cells):
+            placed[3 + 3 * i + shift] = cell
+        placed[0] = placed[0] or name
+        return placed
+
+    return _years_page(row(0, "Ann Lee", "2025", "100,000", "2,000", "500", "102,500"),
+                       *[row(-3, "", *cells) for cells in earlier], header=header)
+
+
+@pytest.mark.parametrize(("cells", "served"), [
+    (("2024", "90,000", "1,000", "400", "91,400"), (90000, 1000, 91400)),
+    (("2024", "90,000", "—", "400", "90,400"), (90000, None, 90400)),
+    (("2024", "90,000", "1,000", "400", "99,000"), None),  # ce qui est imprimé ne tombe pas juste
+    (("2024", "90,000", "1.000", "400", "91,400"), None),  # montant mal écrit
+])
+def test_a_row_is_proven_by_what_is_printed(untitled_extractor, cells, served):
+    """D203-6 : la première ligne sortait avec ce trou, les autres étaient tues."""
+    page = _gapped(cells)
+    found = {e.year: (e.salary, e.bonus, e.total)
+             for e in untitled_extractor.extract_summary_compensation(page)}
+    assert found == {2025: (100000, 2000, 102500)} | ({2024: served} if served else {})
+
+
+def test_two_titles_in_one_column_prove_nothing(untitled_extractor):
+    """D203-6, PWP : les actions de « Equity Bonus Awards » sont servies en prime, on ne recopie pas."""
+    header = ["Equity Bonus Awards ($)" if c == "Benefits ($)" else c for c in _GAPPED]
+    page = _gapped(("2024", "90,000", "1,000", "400", "91,400"), header=header)
+    assert [e.year for e in untitled_extractor.extract_summary_compensation(page)] == [2025]
+
+
+def test_a_table_in_thousands_does_not_break_the_reading(untitled_extractor):
+    """D203-6, CMMB : des montants sans séparateur (« 192 ») faisaient échouer toute la lecture."""
+    page = _years_page(["Dale Pfost", "2021", "192", "—", "300", "492"], ["Adi Mor", "2021", "313", "167", "8", "519"],
+                       header=["Name", "Year", "Salary", "Bonus", "Equity-Based Compensation", "Total"])
+    assert [e.year for e in untitled_extractor.extract_summary_compensation(page)] == [2021, 2021]
+
+
+def test_an_amount_in_another_cell_proves_nothing():
+    """CERT : une prime laissée vide, et l'attribution d'à côté est lue à sa place."""
+    from types import SimpleNamespace
+
+    def entry(year, **amounts):
+        return SimpleNamespace(name="Ann Lee", year=year,
+                               **dict.fromkeys(governance._COMPENSATION_COLUMNS) | amounts)
+
+    grids = [[["", "2025", "100", "20", "30", "150"], ["", "2024", "90", "", "40", "130"]]] * 2
+    served = [entry(2025, salary=100, bonus=20, total=150)]
+    assert governance._ties_as_printed(entry(2024, salary=90, total=130), served, grids)
+    assert not governance._ties_as_printed(entry(2024, salary=90, bonus=40, total=130), served, grids)
+    assert not governance._ties_as_printed(entry(2024, salary=90, option_awards=40, total=130), served, grids)
+    assert not governance._ties_as_printed(entry(2024, salary=90), served, grids)
+    assert not governance._ties_as_printed(entry(2024, salary=90, total=130), [], grids)
+
+
+def test_an_empty_twin_does_not_lose_the_other_rows(untitled_extractor):
+    """EMN : la même personne deux fois sur un exercice, la seconde sans aucun montant."""
+    twin = _named(0, "Bo Ray", "2025")
+    page = _years_page(_named(0, "Ann Lee", "2025", "100,000", "2,000", "102,000"),
+                       _slid(-3, "2024", "80,000", "—", "80,000"),
+                       _named(0, "Bo Ray", "2025", "90,000", "1,000", "91,000"), twin, header=_WIDE)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.total) for e in found] == [
+        ("Ann Lee", 2025, 102000), ("Ann Lee", 2024, 80000), ("Bo Ray", 2025, 91000)]
+
+
+def test_a_year_of_dashes_alone_is_not_a_twin():
+    from types import SimpleNamespace
+
+    blank = dict.fromkeys(governance._COMPENSATION_COLUMNS)
+    rows = [SimpleNamespace(name="Ann Lee", year=2025, **blank | {"total": 5}),
+            SimpleNamespace(name="Ann Lee", year=2024, **blank)]
+    assert governance._without_empty_twins(rows) == rows
+
+
+@pytest.mark.parametrize(("total", "served"), [("102,500", 2), ("150,000", 0)])
+def test_rows_whose_year_is_not_at_the_distance_of_the_header(untitled_extractor, total, served):
+    """D203-6, PHM : six cases de « Year » à « Salary » dans l'en-tête, deux dans les lignes."""
+    header = ["Name", "", "", "Year", "", "", "", "", "", "Salary ($)", "", "", "Bonus ($)", "", "",
+              "Total ($)", "", ""]
+    first = ["Ann Lee", "2025", "", "100,000", "", "2,500", "", total]
+    earlier = ["", "2024", "", "90,000", "", "1,000", "", "91,000"]
+    found = untitled_extractor.extract_summary_compensation(_years_page(first, earlier, header=header)) or []
+    assert [(e.year, e.salary, e.bonus, e.total) for e in found] == [
+        (2025, 100000, 2500, 102500), (2024, 90000, 1000, 91000)][:served]
+
+
+def test_a_missing_row_is_read_even_when_every_served_row_ties(untitled_extractor):
+    """D203-6, EPC : « $0 » est une case plus à gauche que les montants, 2024 était tu."""
+    def row(cells):
+        return [cells.get(i, "") for i in range(33)]
+
+    header = row({2: "Name", 6: "Year", 13: "Salary ($)", 20: "Bonus ($)", 27: "Stock Awards ($)", 31: "Total ($)"})
+    first = row({2: "Ann Lee", 8: "2025", 14: "$", 15: "100,000", 20: "$0", 28: "$", 29: "50,000",
+                 31: "$", 32: "150,000"})
+    earlier = row({3: "2024", 9: "$", 10: "90,000", 15: "$0", 23: "$", 24: "40,000", 26: "$", 27: "130,000"})
+    found = untitled_extractor.extract_summary_compensation(_years_page(first, earlier, header=header)) or []
+    assert [(e.year, e.salary, e.bonus, e.stock_awards, e.total) for e in found] == [
+        (2025, 100000, 0, 50000, 150000), (2024, 90000, 0, 40000, 130000)]
 
 
 def test_a_lone_subtotal_changes_no_header():

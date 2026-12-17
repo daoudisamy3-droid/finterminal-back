@@ -3,7 +3,7 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 08:30 UTC",
+      "mis_a_jour": "2026-12-17 07:05 UTC",
       "reveil_precedent": "D212-8 : un faux « pour » du conseil sur les votes de fréquence",
       "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-9",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -831,7 +831,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
-    { "date": "2026-12-17 08:30 UTC", "etape": "Gouvernance : un faux « pour » sur les votes de fréquence (D212-8)", "resultat": "NovaGold affichait « pour » alors que son conseil demandait un vote chaque année. 36 avis faux retirés sur 1 144 documents ; aucun autre avis ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-9." },
+    { "date": "2026-12-17 07:05 UTC", "etape": "Gouvernance : un faux « pour » sur les votes de fréquence (D212-8)", "resultat": "NovaGold affichait « pour » alors que son conseil demandait un vote chaque année. 36 avis faux retirés sur 1 144 documents ; aucun autre avis ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-9." },
     { "date": "2026-12-17 06:45 UTC", "etape": "Valorisation : les repères du secteur et du pays à l'écran (F139)", "resultat": "La fiche d'une action montre les moyennes de son secteur et le risque de son pays, avec leur source.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 06:10 UTC", "etape": "Coût du capital, marges du secteur et prime de risque pays (R87)", "resultat": "Les chiffres de Damodaran sont disponibles pour tout ton portefeuille et ta watchlist, avec auteur, date et lien. Ses conditions ne s'y opposent pas.", "suite": "F139 (affichage), puis D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 04:35 UTC", "etape": "Gouvernance : des résolutions manquaient chez Home Depot, Chevron et Dollar General (D212-7)", "resultat": "Home Depot affiche douze résolutions au lieu de trois, Dollar General six au lieu d'aucune, et les six de Chevron ont leur titre.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8, puis R87." },

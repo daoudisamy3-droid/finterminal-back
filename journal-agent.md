@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 23:10 UTC — pilote local (Opus) : D210-7, la paie dit combien de ses lignes ne font pas le total publié (`#1209`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1208` fusionnée.
+- **Fait** : `rows_off_total` dans les deux tableaux de paie (écart au total publié de plus de 2 unités publiées, sans dire qui se trompe). Sert aussi le compte que D208-4 demandait. Cache `v72`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 68 circulaires en direct, critères avant lecture. `PODD` 1 administrateur sur 9, `PRK` 9 dirigeants sur 9 ; 0 administrateur compté sur 35 sociétés justes ; 0 ligne entre 2 et 10 unités sur 1 287.
+- **Trouvé** : administrateurs sans montants chez `ARCT` (total seul), `FEMY`, `NAII` ; versés à D210-8, avec les notes collées aux noms.
+- **Ajouté** : F141, la phrase à l'écran, à prendre après la mise en production.
+- **À relire après déploiement** : `ticker_governance("PODD")` (`director_compensation.rows_off_total` 1), `("PRK")` (`executive_compensation.rows_off_total` 9) ; et pour `#1208` `("SCHW")`, `("EPAC")`, `("CRH")`.
+- **Au réveil suivant** : F141 si D210-7 est servie (alternance front), sinon D212-5, D212-10, D203-10, D208-4 (`WOR`), D210-8.
+
 ## 2026-12-17 22:40 UTC — pilote local (Opus) : D210-6, la paie des administrateurs complète chez dix sociétés de plus (`#1208`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1207` fusionnée, pas encore servie (`JBHT` sort l'ancienne lecture).

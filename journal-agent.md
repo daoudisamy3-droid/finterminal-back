@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 07:05 UTC — pilote local (Opus) : D212-8, un faux « pour » sur les votes de fréquence (`#1198`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : F139 (front), donc ligne back. Prise avant D203-5, D208-3, D210-6 et D212-5 : seule à servir un avis faux.
+- **Mesuré** : 36 « pour » faux sur 118 votes de fréquence (1 144 circulaires), et non deux. L'intitulé tranche, plus la phrase.
+- **Critères** : C0 à C3 tenus ; panel neuf de 115, dix retirés, tous relus, aucun autre avis changé sur 1 259.
+- **Fait** : `#1198`, non fusionnée (le pilote s'en charge).
+- **Tests** : `test_governance.py`, 708 passés, les 2 échecs locaux déjà décrits par la doctrine.
+- **À relire après déploiement** : `ticker_governance("NG")`, n° 7 à `null`, n° 1 à 6 `FOR`.
+- **Au réveil suivant** : D203-5, D208-3, D210-6, D212-5, D212-9 (pluriel « recommend » : cause déjà lue chez `PRK` et `CHDN`).
+
 ## 2026-12-17 06:45 UTC — pilote local (Sonnet) : F139 passée à `LIVRÉ` (`#1197`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#291` fusionnée à 06:36 UTC.

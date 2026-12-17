@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 21:25 UTC — pilote local (Opus) : D208-3, des colonnes de paie vides sont remplies chez quinze sociétés (`#1206`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucune ligne front `PRÊT`. Ticket #1093 (Japon) ouvert : il attend une clé de Daoudi.
+- **Fait** : `EPD` (salaire, attributions, administrateurs), `LMND` (options), dix autres complétées, `EPSN` servie ; administrateurs de `BC` et `AHRT`. Cache `v69`. CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : 2 653 tableaux de dirigeants gelés, 82 lignes complétées, aucun montant servi changé ; 48 circulaires neuves, aucun changement : pas de preuve de gain. Critère de temps manqué (`EPD` +1,3 à 2,1 s pour une).
+- **Trouvé** : `JBHT` sert des jetons payés en actions comme du numéraire (Biggs 201 465 pour 108 500). Antérieur au lot, versé à D208-5.
+- **Piège** : le rejeu du gel par le script de mesure dépasse 10 min : le lancer en tâche de fond avec une heure de délai.
+- **Relu en production** : `FANG` conforme après `#1205` (16 lignes, actions 2025 à 11 101 462). `MC`, `ROL`, `WS` non relus.
+- **À relire après déploiement** : `ticker_governance("EPD")`, `("LMND")`, `("BC")`.
+- **Au réveil suivant** : D208-5 (montant faux), D210-6, D212-5, D212-10, D203-10, puis D208-4.
+
 ## 2026-12-17 19:20 UTC — pilote local (Opus) : D203-9, la paie des dirigeants de Diamondback, Moelis et Rollins est lue (`#1205`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Première ligne back `PRÊT` du tableau.

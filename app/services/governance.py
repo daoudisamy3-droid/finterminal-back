@@ -43,10 +43,10 @@ import itertools
 import re
 import threading
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import replace
 from decimal import Decimal, InvalidOperation
-from typing import Any
+from typing import Any, NamedTuple
 
 from app.services import cik_resolution
 
@@ -3440,12 +3440,59 @@ def read_security_counts(extractor: Any) -> None:
 
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _HOLDERS = r"(?:share|stock)(?:holder|owner)s?"
-_BOARD_SAYS = re.compile(
-    r"(?:board(?:\s+of\s+directors)?\s+(?:(?:unanimously|strongly|also)\s+)?recommends\s+"
-    rf"(?:(?:that\s+)?(?:you|(?:our\s+)?{_HOLDERS})\s+vote\s+|a\s+vote\s+)?"
-    r"|recommendation\s*:\s*)[\"“]?(FOR|AGAINST|ABSTAIN)\b",
+# D212-9 : « that THE stockholders vote », « voting », « cast your vote », « “ FOR ” ».
+_SAYS = re.compile(
+    r"\b(?:recommends?\s+"
+    rf"(?:(?:that\s+)?(?:you|(?:[\w’'.-]+\s+){{0,4}}?{_HOLDERS}"
+    r"(?:\s+of\s+(?:[\w&’'.-]+\s+){0,5}?[\w&’'.-]+)?)\s+(?:vote|cast\s+(?:your|their)\s+votes?)"
+    r"(?:\s+(?:or|give|instructions?|to|vote|all|of|your|their|the|shares)){0,8}\s+"
+    r"|a\s+vote\s+|voting\s+)?"
+    r"|recommendation\s*:\s*)[\"“]?\s?(FOR|AGAINST|ABSTAIN)\b",
     re.I,
 )
+_BOARD = re.compile(r"\b(?:board(?:\s+of\s+(?:directors|trustees))?|directors|trustees)\b", re.I)
+_BOARD_COMMITTEE = re.compile(r"\bcommittee\s+of\s+(?:the|our|your)\s+$", re.I)
+_WE = re.compile(r"\bwe\s+(?:(?:unanimously|strongly|also|therefore)\s+)?$", re.I)
+_BOARD_ADJOINING = re.compile(
+    rf"{_BOARD.pattern}\s+(?:(?:unanimously|strongly|also)\s+)?$", re.I)
+# « Does the Board recommend voting FOR …? » ; « considered whether to recommend that […] » (SEI).
+_NOT_SAID = re.compile(r"\b(?:not|may|might|could|would|if|whether\s+to)\s+$"
+                       r"|\b(?:do|does|did)\s+(?:the|our|your|each)\b", re.I)
+_SUBJECT_REACH = 300  # « The Board has approved […], declared it advisable and recommends »
+
+
+class _Advice(NamedTuple):
+    start: int
+    end: int
+    verdict: str
+    said: str
+    by_we: bool
+
+
+def _board_sentences(text: str, start: int = 0, end: int | None = None) -> Iterator[_Advice]:
+    """Les phrases où le CONSEIL recommande un vote (`docs/phase0/avis-tournures.md`).
+
+    Le sujet est cherché dans la phrase, devant le verbe : un comité seul n'est pas le
+    conseil. « WE RECOMMEND » (HD) est rendu à part : un actionnaire peut l'écrire aussi.
+    """
+    for hit in _SAYS.finditer(text, start, len(text) if end is None else end):
+        at, by_we = hit.start(), False
+        if re.fullmatch(r"(?i:recommends?)\s+for", hit.group(0)):
+            continue  # « a person it recommends for nomination » (PTSI)
+        if not hit.group(0).lower().startswith("recommendation"):
+            reach = text[max(start, at - _SUBJECT_REACH):at]
+            before = re.split(r"[.?!:]\s|\n\s*\n", reach)[-1]
+            # Une ligne vide peut couper « The Board unanimously | recommends » (CI).
+            if not _BOARD.search(before) and (cut := _BOARD_ADJOINING.search(reach)):
+                before = re.split(r"[.?!:]\s", reach[:cut.end()])[-1]
+            subjects = [m for m in _BOARD.finditer(before)
+                        if not _BOARD_COMMITTEE.search(before[:m.start()])]
+            by_we = bool(_WE.search(before))
+            if _NOT_SAID.search(before) or not (by_we or subjects):
+                continue
+            if not by_we:
+                at -= len(before) - subjects[-1].start()
+        yield _Advice(at, hit.end(), hit.group(1).upper(), text[at:hit.end()], by_we)
 
 
 def _chooses_a_frequency(title: str | None) -> bool:
@@ -3516,11 +3563,14 @@ _VERDICT_OR_REFS = re.compile(
     r"(?P<years>\b(?:one|two|three|1|2|3)\s+years?\b[\"”]?(?:\s+for\b)?)"
     r"|(?P<said>(?-i:\bFOR\b)|[\"“]for\b|\bagainst\b|(?-i:\bABSTAIN\b))"
     rf"|{_PROPOSAL_REFS.pattern}", re.I)
+_HOLDER_PROPOSAL = re.compile(rf"{_HOLDERS}\s+proposal\b", re.I)
 _HOLDER_PROPOSALS = re.compile(rf"{_HOLDERS}\s+proposals\b", re.I)
 # « …, FOR the auditor » : un second avis. « FOR THE FISCAL YEAR », en capitales : non.
 # « FOR the option of once every year » choisit une fréquence, ni pour ni contre (TDC).
 _SECOND_VERDICT = re.compile(r"(?:[,;]|\band)\s+[\"“]?(?:FOR|AGAINST)\b|\b(?:ONE|1|THREE|3) YEARS?\b"
-                             r"|(?i:\boption\s+of\s+[\"“]?(?:once\s+)?every\b)")
+                             r"|(?i:\boption\s+of\s+[\"“]?(?:once\s+)?every\b)"
+                             # « for future advisory votes […] to occur every three years » (SILO)
+                             r"|(?i:\bevery\s+(?:other\s+)?(?:one|two|three|[123]|year)\b)")
 _CARD_HEADER = re.compile(r"\bFor\s*(?:Against|Withhold)\s*(?:Abstain)?\b", re.I)  # WHR
 _THIS_PROPOSAL = re.compile(r"\bthis\s+(?:proposal|item)\b", re.I)
 # « FOR the following: 1. To elect … » : la carte de vote, loin de tout titre (TTAN).
@@ -3543,7 +3593,7 @@ def _proposal_sections(text: str) -> list[tuple[int, set[int], str, bool]]:
     for m in _PROPOSAL_HEADING.finditer(text):
         numbers = _named_proposals(m.group(1))
         listed = (numbers != previous_numbers and m.end() - previous < _LISTED
-                  and not _BOARD_SAYS.search(text, previous, m.start()))
+                  and not any(_board_sentences(text, previous, m.start())))
         # Une ligne de sommaire finit avec sa ligne, un titre à la première ligne vide (ALGN).
         title = text[m.end():m.end() + 120].lstrip(" \t\n:.|–—-")
         title = re.split(r"\n" if listed else r"\n\s*\n", title, maxsplit=1)[0]
@@ -3560,14 +3610,17 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
     numéroté qui la précède ; loin de lui, ou s'il peut n'être que la dernière ligne
     d'un sommaire, seulement si elle en dit le sujet.
     """
-    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " "))
+    text = re.sub(r"[ \xa0]{2,}", " ", text.replace("\xa0", " ")).translate(_CP1252)
     sections = sorted(_proposal_sections(text)
                       + [s for s in _titles_before_number(text) if s[2]], key=lambda s: s[0])
     advice: dict[int, list[tuple[str, str]]] = {}
-    for hit in _BOARD_SAYS.finditer(text):
-        rest = text[hit.end():hit.end() + 400]
+    ours: dict[int, list[tuple[str, str]]] = {}
+    for hit in _board_sentences(text):
+        # « a vote “AGAINST”↵proposals 5 and 6 » (LUV) : pas un titre.
+        rest = re.sub(r"\A([\"”]?)\s+(?=proposals\s)", r"\1 ",
+                      text[hit.end:hit.end + 400], flags=re.I)
         rest = _CARD_HEADER.sub("", _SENTENCE_END.split(rest, maxsplit=1)[0])
-        verdict, named, names = hit.group(1).upper(), {}, False
+        verdict, named, names = hit.verdict, {}, False
         for token in _VERDICT_OR_REFS.finditer(rest):
             if token["years"] or token["said"]:
                 verdict = token["said"] and token["said"].strip("\"“").upper()
@@ -3581,17 +3634,20 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
             continue  # « FOR each nominee, FOR the auditor » : un résumé, sans numéro
         if not names:
             at, numbers, title, listed = next(
-                (s for s in reversed(sections) if s[0] <= hit.start()), (0, set(), "", False))
+                (s for s in reversed(sections) if s[0] <= hit.start), (0, set(), "", False))
             reach = _THIS_REACH if _THIS_PROPOSAL.search(rest) else _HEADING_REACH
-            title = title[:hit.start() - at]  # jamais la phrase elle-même
-            if (listed or hit.start() - at > reach) and not _subject(rest) & _subject(title):
+            title = title[:hit.start - at]  # jamais la phrase elle-même
+            if (listed or hit.start - at > reach) and not _subject(rest) & _subject(title):
                 continue
             if len(numbers) == 1 and _HOLDER_PROPOSALS.search(rest):
                 continue  # « contre les propositions d'actionnaires » sous le titre d'une autre
-            named = dict.fromkeys(numbers, hit.group(1).upper())
+            if hit.verdict == "FOR" and _HOLDER_PROPOSAL.search(title) and (
+                    hit.by_we or not (_THIS_PROPOSAL.search(rest) or _HOLDER_PROPOSAL.search(rest))):
+                continue  # l'actionnaire défend la sienne ; ou l'avis sur les auditeurs (ABBV)
+            named = dict.fromkeys(numbers, hit.verdict)
         for number, said in named.items():
-            advice.setdefault(number, []).append((said, hit.group(0) + rest))
-    return advice
+            (ours if hit.by_we else advice).setdefault(number, []).append((said, hit.said + rest))
+    return ours | advice  # la phrase du conseil l'emporte sur « we recommend »
 
 
 # D212-3 : un titre qui finit ainsi continue à la ligne suivante (« RATIFICATION OF »).

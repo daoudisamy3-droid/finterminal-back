@@ -1332,7 +1332,10 @@ class EDGARService:
     #
     # v63 (D212-9) : « recommends that the stockholders vote FOR » est un avis. Un payload
     # v62 de CHDN ou de HD sert `null` là où le conseil dit « pour ».
-    _GOVERNANCE_CACHE_VERSION = "v63"
+    #
+    # v64 (D203-5) : les lignes de paie non lues sont comptées. Un payload v63 de HWM en
+    # sert quinze sur seize sans le dire.
+    _GOVERNANCE_CACHE_VERSION = "v64"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2474,6 +2477,17 @@ def _fetch_governance_sync(
             "edgar governance %s : texte de la circulaire illisible : %s: %s",
             symbol, type(e).__name__, e,
         )
+    # D203-5, dans l'unité publiée elle aussi.
+    not_read = None
+    try:
+        not_read = governance.unread_pay_rows(comp_rows, html_extractor, tree)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("rows_not_read")
+        logger.warning(
+            "edgar governance %s : lignes de paie non comptées : %s: %s",
+            symbol, type(e).__name__, e,
+        )
     # D208-2, avant la conversion en dollars : l'attribution est lue dans l'unité publiée.
     unsettled: dict[bool, list[str]] = {}
     for directors, rows in ((False, comp_rows), (True, dir_rows)):
@@ -2585,4 +2599,5 @@ def _fetch_governance_sync(
         directors_in_thousands=dir_thousands,
         compensation_equity_titles=unsettled[False],
         directors_equity_titles=unsettled[True],
+        compensation_not_read=not_read,
     )

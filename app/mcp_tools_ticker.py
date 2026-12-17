@@ -1455,6 +1455,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         publié. Ne pas la compter comme des actions ; elle n'est servie que
         si la ligne tombe alors sur son total, `null` sinon.
 
+        `executive_compensation.rows_not_read` : lignes de paie (un dirigeant,
+        un exercice) que l'émetteur publie et que nous n'avons pas lues. Au-dessus
+        de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau existe (PHM :
+        16) ; `0` : tout est servi ; `null` : tableau non reconnu, on ne sait pas.
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

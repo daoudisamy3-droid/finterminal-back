@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 00:50 UTC — pilote local (Sonnet) : `#1191` fermée en doublon, escalade Opus
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Fait** : `#1191` (`dirty`) fermée : `#1192` l'a fusionnée avec elle, `main` identique à sa branche.
+- **Non pris** : D203-5, D208-3, D210-5, D212-5, D212-7 (lecture de circulaires, règles et panel neuf) : étape difficile, laissée à Opus.
+- **À faire** : relire `HD`, `IBM`, `LMT`, `EL`, `SPGI`, `APH` au MCP (non fait ici), puis la première dette `PRÊT` (D210-5 risque d'additionner des actions à des dollars : à prendre d'abord).
+
 ## 2026-12-17 00:30 UTC — pilote local (Opus) : D203-3, aucun dirigeant chez Home Depot, IBM, Lockheed Martin ni Mattel (`#1192`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT` ; `#1190` et `#1191` vertes, laissées au pilote.

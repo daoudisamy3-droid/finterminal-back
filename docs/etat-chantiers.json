@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 06:10 UTC",
-      "reveil_precedent": "R87 : coût du capital, marges du secteur et prime de risque pays de Damodaran",
-      "reveil_prochain": "F139 (affichage), puis D203-5, D208-3, D210-6, D212-5, D212-8",
+      "mis_a_jour": "2026-12-17 06:45 UTC",
+      "reveil_precedent": "F139 : repères du secteur et du pays affichés",
+      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 523 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 524 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 551 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -798,7 +798,7 @@
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
     { "ref": "F138", "type": "lot", "titre": "Front : dire quand des votes publiés n'ont pas pu être lus", "etat": "LIVRÉ", "pr": "front#290", "note": "L'écran dit que des votes sont publiés mais pas lus, au lieu de laisser croire qu'il n'y en a pas." },
-    { "ref": "F139", "type": "lot", "titre": "Valorisation : le coût du capital et les marges du secteur, la prime de risque du pays", "etat": "PRÊT", "pr": "—", "note": "Les chiffres sont prêts (R87), il reste à les afficher avec leur auteur, leur date et leur lien." },
+    { "ref": "F139", "type": "lot", "titre": "Valorisation : le coût du capital et les marges du secteur, la prime de risque du pays", "etat": "LIVRÉ", "pr": "front#291", "note": "Fiche d'une action, Valorisation, Intrinsèque, tout en bas : les chiffres du secteur et du pays, avec leur source." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
@@ -830,6 +830,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 06:45 UTC", "etape": "Valorisation : les repères du secteur et du pays à l'écran (F139)", "resultat": "La fiche d'une action montre les moyennes de son secteur et le risque de son pays, avec leur source.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 06:10 UTC", "etape": "Coût du capital, marges du secteur et prime de risque pays (R87)", "resultat": "Les chiffres de Damodaran sont disponibles pour tout ton portefeuille et ta watchlist, avec auteur, date et lien. Ses conditions ne s'y opposent pas.", "suite": "F139 (affichage), puis D203-5, D208-3, D210-6, D212-5, D212-8." },
     { "date": "2026-12-17 04:35 UTC", "etape": "Gouvernance : des résolutions manquaient chez Home Depot, Chevron et Dollar General (D212-7)", "resultat": "Home Depot affiche douze résolutions au lieu de trois, Dollar General six au lieu d'aucune, et les six de Chevron ont leur titre.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8, puis R87." },
     { "date": "2026-12-17 03:30 UTC", "etape": "Gouvernance : une paie totale plus basse que le salaire (D216)", "resultat": "Cincinnati Financial affichait 40 027 $ pour un dirigeant payé 5 943 492 $. Neuf sociétés corrigées, dont Asana, Enphase et Service Corporation ; aucune ligne déjà juste ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-7, puis R87." },

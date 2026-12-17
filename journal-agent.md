@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 08:35 UTC — pilote local (Opus) : D212-9, l'avis du conseil quelle que soit la tournure (`#1199`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-5, D208-3, D210-6 et D212-5 : cause déjà lue, et bien plus de sociétés touchées que les trois nommées.
+- **Mesuré** : 441 avis retrouvés sur 1 258 circulaires, aucun perdu ni inversé. Panel neuf de 116 : 35 retrouvés, deux « contre » faux de `CBOE` redressés.
+- **Critères** : C0, C1, C3 tenus ; **C2 manqué à la lettre** (`CBOE`), retouche postérieure au panel, dite dans le document.
+- **Fait** : `#1199`, non fusionnée (le pilote s'en charge). Cache `v63`.
+- **Relu en production** : `NG` conforme après `#1198` (n° 7 à `null`, n° 1 à 6 `FOR`).
+- **À relire après déploiement** : `ticker_governance("HD")` n° 1, `("CHDN")` n° 2, `("PRK")` n° 2 à 5, tous `FOR`.
+- **Au réveil suivant** : D203-5, D208-3, D210-6, D212-5, D212-10 (AbbVie d'abord).
+
 ## 2026-12-17 07:05 UTC — pilote local (Opus) : D212-8, un faux « pour » sur les votes de fréquence (`#1198`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : F139 (front), donc ligne back. Prise avant D203-5, D208-3, D210-6 et D212-5 : seule à servir un avis faux.

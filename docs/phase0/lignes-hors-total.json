@@ -1,0 +1,2005 @@
+{
+ "read_at": "2026-12-17T22:53:50+00:00",
+ "tolerance_published_units": 2,
+ "panels": {
+  "admin_total_faux": {
+   "PODD": {
+    "filed": "2026-04-06",
+    "executives": {
+     "rows": 17,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Robert L. Huffines",
+       "year": null,
+       "total": 149306.0,
+       "gap": 14443
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "AMN": {
+    "filed": "2026-03-18",
+    "executives": {
+     "rows": 11,
+     "off_total": 2,
+     "off": [
+      {
+       "name": "Brian M. Scott PFO",
+       "year": 2024,
+       "total": 2253554,
+       "gap": 30
+      },
+      {
+       "name": "Whitney M. Laughlin",
+       "year": 2025,
+       "total": 1704243,
+       "gap": 10500
+      }
+     ],
+     "served": null,
+     "app": 2
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 8,
+     "off": [
+      {
+       "name": "Mark G. Foletta",
+       "year": null,
+       "total": 368874.0,
+       "gap": 1000
+      },
+      {
+       "name": "R. Jeffrey Harris",
+       "year": null,
+       "total": 259997.0,
+       "gap": 1000
+      },
+      {
+       "name": "James H. Hinton",
+       "year": null,
+       "total": 259997.0,
+       "gap": 1000
+      },
+      {
+       "name": "Jorge A. Caballero",
+       "year": null,
+       "total": 274997.0,
+       "gap": 1000
+      },
+      {
+       "name": "Sylvia Trent-Adams",
+       "year": null,
+       "total": 273294.0,
+       "gap": 1000
+      },
+      {
+       "name": "Daphne E. Jones",
+       "year": null,
+       "total": 259997.0,
+       "gap": 1000
+      },
+      {
+       "name": "Teri G. Fontenot",
+       "year": null,
+       "total": 289997.0,
+       "gap": 1000
+      },
+      {
+       "name": "Celia P. Huber",
+       "year": null,
+       "total": 229832.0,
+       "gap": 1000
+      }
+     ],
+     "served": null,
+     "app": 8
+    }
+   },
+   "RPRX": {
+    "filed": "2026-04-10",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 10,
+     "off_total": 6,
+     "off": [
+      {
+       "name": "Bonnie Bassler, Ph.D.",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      },
+      {
+       "name": "Errol De Souza, Ph.D.",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      },
+      {
+       "name": "Catherine Engelbert",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      },
+      {
+       "name": "David Hodgson",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      },
+      {
+       "name": "Ted Love, M.D.",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      },
+      {
+       "name": "Gregory Norden",
+       "year": null,
+       "total": 399981.0,
+       "gap": -90
+      }
+     ],
+     "served": null,
+     "app": 6
+    }
+   },
+   "AR": {
+    "filed": "2026-04-23",
+    "executives": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Jeffrey S. Muñoz",
+       "year": null,
+       "total": 323543.0,
+       "gap": 500
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "BLK": {
+    "filed": "2026-04-10",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 17,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Adebayo Ogunlesi",
+       "year": null,
+       "total": 4038215.0,
+       "gap": -4038215
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "MRSH": {
+    "filed": "2026-03-31",
+    "executives": {
+     "rows": 14,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 12,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Jane H. Lute",
+       "year": null,
+       "total": 357500.0,
+       "gap": -106875
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "SO": {
+    "filed": "2026-04-03",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 14,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Henry A. Clark III",
+       "year": null,
+       "total": 145000.0,
+       "gap": 25000
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "WOLF": {
+    "filed": "2026-09-11",
+    "executives": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 14,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Eric S. Musser",
+       "year": null,
+       "total": 615424.0,
+       "gap": 30
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "FLZH": {
+    "filed": "2026-08-13",
+    "executives": {
+     "rows": 6,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Jason T. Archer",
+       "year": 2024,
+       "total": 453372,
+       "gap": -644
+      }
+     ],
+     "served": null,
+     "app": 1
+    },
+    "directors": {
+     "rows": 5,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "James R. Lowe",
+       "year": null,
+       "total": 86440.0,
+       "gap": -5000
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "LQDT": {
+    "filed": "2026-01-16",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Katharin S. Dyer",
+       "year": null,
+       "total": 277500.0,
+       "gap": -50000
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "MDT": {
+    "filed": "2026-08-17",
+    "executives": {
+     "rows": 10,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 12,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Randall J. Hogan, III",
+       "year": null,
+       "total": 371539.0,
+       "gap": -11
+      }
+     ],
+     "served": null,
+     "app": 1
+    }
+   },
+   "SDOT": {
+    "filed": "2026-08-14",
+    "executives": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 15,
+     "off_total": 12,
+     "off": [
+      {
+       "name": "Stephen A. Spanos",
+       "year": null,
+       "total": 65000,
+       "gap": -34000
+      },
+      {
+       "name": "Jeff Carl",
+       "year": null,
+       "total": 68000,
+       "gap": -62000
+      },
+      {
+       "name": "Benjamin Petel",
+       "year": null,
+       "total": 64000,
+       "gap": -41000
+      },
+      {
+       "name": "Na Yeon (\"Hannah\") Oh",
+       "year": null,
+       "total": 59000,
+       "gap": -33000
+      },
+      {
+       "name": "Ray Shankar",
+       "year": null,
+       "total": 71000,
+       "gap": -39000
+      },
+      {
+       "name": "Marvin Yeo",
+       "year": null,
+       "total": 59000,
+       "gap": -35000
+      },
+      {
+       "name": "Paul Sansom",
+       "year": null,
+       "total": 59000,
+       "gap": -39000
+      },
+      {
+       "name": "Mark McKinney",
+       "year": null,
+       "total": 64000,
+       "gap": -46000
+      },
+      {
+       "name": "David Errington",
+       "year": null,
+       "total": 59000,
+       "gap": -27000
+      },
+      {
+       "name": "Dr. Ahmed Khan",
+       "year": null,
+       "total": 59000,
+       "gap": -29000
+      },
+      {
+       "name": "Sean Schnapp",
+       "year": null,
+       "total": 59000,
+       "gap": -53000
+      },
+      {
+       "name": "Liat Franco",
+       "year": null,
+       "total": 59000,
+       "gap": -49000
+      }
+     ],
+     "served": null,
+     "app": 12
+    }
+   }
+  },
+  "admin_repares": {
+   "SCHW": {
+    "filed": "2026-04-06",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 14,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "MSEX": {
+    "filed": "2026-04-06",
+    "executives": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CRH": {
+    "filed": "2026-03-27",
+    "executives": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "EPAC": {
+    "filed": "2025-12-22",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "GEF": {
+    "filed": "2026-01-09",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CTGO": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 4,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "REPX": {
+    "filed": "2026-04-10",
+    "executives": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 3,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "GETY": {
+    "filed": "2026-08-28",
+    "executives": {
+     "rows": 6,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Nathaniel Gandert",
+       "year": 2025,
+       "total": 1311514,
+       "gap": 270
+      }
+     ],
+     "served": null,
+     "app": 1
+    },
+    "directors": {
+     "rows": 4,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "SOTK": {
+    "filed": "2026-07-22",
+    "executives": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "MGNI": {
+    "filed": "2026-04-21",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   }
+  },
+  "dirigeants_sous_total": {
+   "PRK": {
+    "filed": "2026-03-09",
+    "executives": {
+     "rows": 9,
+     "off_total": 9,
+     "off": [
+      {
+       "name": "David L. Trautman",
+       "year": 2025,
+       "total": 2977449,
+       "gap": -758000
+      },
+      {
+       "name": "David L. Trautman",
+       "year": 2024,
+       "total": 2661069,
+       "gap": -725000
+      },
+      {
+       "name": "David L. Trautman",
+       "year": 2023,
+       "total": 2192185,
+       "gap": -364000
+      },
+      {
+       "name": "Brady T. Burt",
+       "year": 2025,
+       "total": 1285994,
+       "gap": -347000
+      },
+      {
+       "name": "Brady T. Burt",
+       "year": 2024,
+       "total": 1183356,
+       "gap": -322000
+      },
+      {
+       "name": "Brady T. Burt",
+       "year": 2023,
+       "total": 1012912,
+       "gap": -162000
+      },
+      {
+       "name": "Matthew R. Miller",
+       "year": 2025,
+       "total": 1801401,
+       "gap": -469000
+      },
+      {
+       "name": "Matthew R. Miller",
+       "year": 2024,
+       "total": 1631713,
+       "gap": -443000
+      },
+      {
+       "name": "Matthew R. Miller",
+       "year": 2023,
+       "total": 1308052,
+       "gap": -223000
+      }
+     ],
+     "served": null,
+     "app": 9
+    },
+    "directors": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "KLC": {
+    "filed": "2026-04-20",
+    "executives": {
+     "rows": 13,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "Tom Wyatt",
+       "year": 2024,
+       "total": 58971059,
+       "gap": -1451646
+      },
+      {
+       "name": "Tony Amandi",
+       "year": 2024,
+       "total": 6924744,
+       "gap": -350165
+      },
+      {
+       "name": "Jessica Harrah",
+       "year": 2024,
+       "total": 2092373,
+       "gap": -143637
+      },
+      {
+       "name": "Paul Thompson",
+       "year": 2024,
+       "total": 21374546,
+       "gap": -749816
+      }
+     ],
+     "served": null,
+     "app": 4
+    },
+    "directors": {
+     "rows": 5,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "GRML": {
+    "filed": "2026-12-08",
+    "executives": {
+     "rows": 6,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "Joseph Sinkule",
+       "year": 2024,
+       "total": 1654900,
+       "gap": -1174900
+      },
+      {
+       "name": "Jeffrey LeBlanc",
+       "year": 2025,
+       "total": 1032646,
+       "gap": -547646
+      },
+      {
+       "name": "Jeffrey LeBlanc",
+       "year": 2024,
+       "total": 756875,
+       "gap": -555000
+      },
+      {
+       "name": "Peter Moriarty",
+       "year": 2024,
+       "total": 832652,
+       "gap": -660152
+      }
+     ],
+     "served": null,
+     "app": 4
+    },
+    "directors": {
+     "rows": 0,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "FEMY": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 5,
+     "off_total": 5,
+     "off": [
+      {
+       "name": "Kathy Lee-Sepsick",
+       "year": 2025,
+       "total": 1141104,
+       "gap": -398520
+      },
+      {
+       "name": "Kathy Lee-Sepsick",
+       "year": 2024,
+       "total": 800334,
+       "gap": -139117
+      },
+      {
+       "name": "Daniel Currie",
+       "year": 2025,
+       "total": 638770,
+       "gap": -184065
+      },
+      {
+       "name": "Dov Elefant",
+       "year": 2025,
+       "total": 743252,
+       "gap": -148888
+      },
+      {
+       "name": "Dov Elefant",
+       "year": 2024,
+       "total": 605836,
+       "gap": -57032
+      }
+     ],
+     "served": null,
+     "app": 5
+    },
+    "directors": {
+     "rows": 4,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "Charles Larsen",
+       "year": null,
+       "total": 127813.0,
+       "gap": -12813
+      },
+      {
+       "name": "Alistair Milnes",
+       "year": null,
+       "total": 79688.0,
+       "gap": -12813
+      },
+      {
+       "name": "Joshua Silverman",
+       "year": null,
+       "total": 57813.0,
+       "gap": -12813
+      },
+      {
+       "name": "Edward Uzialko",
+       "year": null,
+       "total": 69688.0,
+       "gap": -12813
+      }
+     ],
+     "served": null,
+     "app": 4
+    }
+   },
+   "ARCT": {
+    "filed": "2026-04-24",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 7,
+     "off": [
+      {
+       "name": "Dr. Moncef Slaoui",
+       "year": null,
+       "total": 234000.0,
+       "gap": -234000
+      },
+      {
+       "name": "Mr. James Barlow",
+       "year": null,
+       "total": 234000.0,
+       "gap": -234000
+      },
+      {
+       "name": "Dr. Peter Farrell",
+       "year": null,
+       "total": 221500.0,
+       "gap": -221500
+      },
+      {
+       "name": "Dr. Edward W. Holmes",
+       "year": null,
+       "total": 224000.0,
+       "gap": -224000
+      },
+      {
+       "name": "Dr. Magda Marquet",
+       "year": null,
+       "total": 224000.0,
+       "gap": -224000
+      },
+      {
+       "name": "Dr. Jing L. Marantz",
+       "year": null,
+       "total": 219000.0,
+       "gap": -219000
+      },
+      {
+       "name": "Dr. John H. Markels",
+       "year": null,
+       "total": 219000.0,
+       "gap": -219000
+      }
+     ],
+     "served": null,
+     "app": 7
+    }
+   },
+   "NAII": {
+    "filed": "2026-10-23",
+    "executives": {
+     "rows": 6,
+     "off_total": 3,
+     "off": [
+      {
+       "name": "Mark A. LeDoux",
+       "year": 2026,
+       "total": 757652,
+       "gap": -145800
+      },
+      {
+       "name": "Kenneth E. Wolf",
+       "year": 2026,
+       "total": 664356,
+       "gap": -119350
+      },
+      {
+       "name": "Michael E. Fortin",
+       "year": 2026,
+       "total": 516263,
+       "gap": -79980
+      }
+     ],
+     "served": null,
+     "app": 3
+    },
+    "directors": {
+     "rows": 3,
+     "off_total": 3,
+     "off": [
+      {
+       "name": "Alan G. Dunn",
+       "year": null,
+       "total": 121160.0,
+       "gap": -78320
+      },
+      {
+       "name": "Laura Kay Matherly",
+       "year": null,
+       "total": 121160.0,
+       "gap": -78320
+      },
+      {
+       "name": "Guru Ramanathan",
+       "year": null,
+       "total": 121160.0,
+       "gap": -78320
+      }
+     ],
+     "served": null,
+     "app": 3
+    }
+   },
+   "IMUX": {
+    "filed": "2026-05-29",
+    "executives": {
+     "rows": 10,
+     "off_total": 5,
+     "off": [
+      {
+       "name": "Dr. Daniel Vitt",
+       "year": 2025,
+       "total": 2302889,
+       "gap": -133300
+      },
+      {
+       "name": "Dr. Duane D. Nash",
+       "year": 2025,
+       "total": 979881,
+       "gap": -48825
+      },
+      {
+       "name": "Dr. Andreas Muehler",
+       "year": 2025,
+       "total": 1261671,
+       "gap": -51150
+      },
+      {
+       "name": "Glenn Whaley",
+       "year": 2025,
+       "total": 1062743,
+       "gap": -43400
+      },
+      {
+       "name": "Jason Tardio",
+       "year": 2025,
+       "total": 1203546,
+       "gap": -51150
+      }
+     ],
+     "served": null,
+     "app": 5
+    },
+    "directors": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "OIS": {
+    "filed": "2026-03-27",
+    "executives": {
+     "rows": 12,
+     "off_total": 3,
+     "off": [
+      {
+       "name": "Brian E. Taylor",
+       "year": 2025,
+       "total": 1052111,
+       "gap": -150000
+      },
+      {
+       "name": "Brian E. Taylor",
+       "year": 2024,
+       "total": 930769,
+       "gap": -170000
+      },
+      {
+       "name": "Brian E. Taylor",
+       "year": 2023,
+       "total": 929797,
+       "gap": -120000
+      }
+     ],
+     "served": null,
+     "app": 3
+    },
+    "directors": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "QURE": {
+    "filed": "2026-04-27",
+    "executives": {
+     "rows": 11,
+     "off_total": 6,
+     "off": [
+      {
+       "name": "Matthew Kapusta",
+       "year": 2025,
+       "total": 3287434,
+       "gap": -29571
+      },
+      {
+       "name": "Matthew Kapusta",
+       "year": 2024,
+       "total": 3075938,
+       "gap": -36315
+      },
+      {
+       "name": "Matthew Kapusta",
+       "year": 2023,
+       "total": 6584919,
+       "gap": -35116
+      },
+      {
+       "name": "Jeannette Potts",
+       "year": 2025,
+       "total": 1499927,
+       "gap": -29571
+      },
+      {
+       "name": "Jeannette Potts",
+       "year": 2024,
+       "total": 1292272,
+       "gap": -36315
+      },
+      {
+       "name": "Jeannette Potts",
+       "year": 2023,
+       "total": 2310848,
+       "gap": -22501
+      }
+     ],
+     "served": null,
+     "app": 6
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CPTP": {
+    "filed": "2025-03-24",
+    "executives": {
+     "rows": 4,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "Robert H. Eder",
+       "year": 2024,
+       "total": 475927,
+       "gap": -113592
+      },
+      {
+       "name": "Robert H. Eder",
+       "year": 2023,
+       "total": 407968,
+       "gap": -56185
+      },
+      {
+       "name": "Susan R. Johnson",
+       "year": 2024,
+       "total": 185707,
+       "gap": -4359
+      },
+      {
+       "name": "Susan R. Johnson",
+       "year": 2023,
+       "total": 179038,
+       "gap": -2979
+      }
+     ],
+     "served": null,
+     "app": 4
+    },
+    "directors": {
+     "rows": 2,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "RGR": {
+    "filed": "2025-04-17",
+    "executives": {
+     "rows": 15,
+     "off_total": 15,
+     "off": [
+      {
+       "name": "Christopher J. Killoy",
+       "year": 2024,
+       "total": 3458903,
+       "gap": -39379
+      },
+      {
+       "name": "Christopher J. Killoy",
+       "year": 2023,
+       "total": 3380797,
+       "gap": -58247
+      },
+      {
+       "name": "Christopher J. Killoy",
+       "year": 2022,
+       "total": 3335852,
+       "gap": -114628
+      },
+      {
+       "name": "Thomas A. Dineen",
+       "year": 2024,
+       "total": 1696663,
+       "gap": -22673
+      },
+      {
+       "name": "Thomas A. Dineen",
+       "year": 2023,
+       "total": 1667872,
+       "gap": -33757
+      },
+      {
+       "name": "Thomas A. Dineen",
+       "year": 2022,
+       "total": 1480297,
+       "gap": -67864
+      },
+      {
+       "name": "Kevin B. Reid",
+       "year": 2024,
+       "total": 1237067,
+       "gap": -19093
+      },
+      {
+       "name": "Kevin B. Reid",
+       "year": 2023,
+       "total": 1175578,
+       "gap": -27323
+      },
+      {
+       "name": "Kevin B. Reid",
+       "year": 2022,
+       "total": 1163120,
+       "gap": -53235
+      },
+      {
+       "name": "Timothy M. Lowney",
+       "year": 2024,
+       "total": 1011812,
+       "gap": -16705
+      },
+      {
+       "name": "Timothy M. Lowney",
+       "year": 2023,
+       "total": 944126,
+       "gap": -21578
+      },
+      {
+       "name": "Timothy M. Lowney",
+       "year": 2022,
+       "total": 835042,
+       "gap": -40788
+      },
+      {
+       "name": "Shawn C. Leska",
+       "year": 2024,
+       "total": 1006867,
+       "gap": -16705
+      },
+      {
+       "name": "Shawn C. Leska",
+       "year": 2023,
+       "total": 980117,
+       "gap": -24490
+      },
+      {
+       "name": "Shawn C. Leska",
+       "year": 2022,
+       "total": 990292,
+       "gap": -48524
+      }
+     ],
+     "served": null,
+     "app": 15
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "WOR": {
+    "filed": "2026-08-13",
+    "executives": {
+     "rows": 13,
+     "off_total": 13,
+     "off": [
+      {
+       "name": "Joseph B. Hayek",
+       "year": 2026,
+       "total": 5192043,
+       "gap": -1778700
+      },
+      {
+       "name": "Joseph B. Hayek",
+       "year": 2025,
+       "total": 4338066,
+       "gap": -1671500
+      },
+      {
+       "name": "Joseph B. Hayek",
+       "year": 2024,
+       "total": 5665727,
+       "gap": -2187200
+      },
+      {
+       "name": "Colin J. Souza",
+       "year": 2026,
+       "total": 1652235,
+       "gap": -507775
+      },
+      {
+       "name": "Colin J. Souza",
+       "year": 2025,
+       "total": 973610,
+       "gap": -299166
+      },
+      {
+       "name": "Patrick J. Kennedy",
+       "year": 2026,
+       "total": 2092840,
+       "gap": -688525
+      },
+      {
+       "name": "Patrick J. Kennedy",
+       "year": 2025,
+       "total": 1749867,
+       "gap": -733525
+      },
+      {
+       "name": "Patrick J. Kennedy",
+       "year": 2024,
+       "total": 2733094,
+       "gap": -987414
+      },
+      {
+       "name": "Steven M. Caravati",
+       "year": 2026,
+       "total": 1862690,
+       "gap": -620500
+      },
+      {
+       "name": "Steven M. Caravati",
+       "year": 2025,
+       "total": 1458601,
+       "gap": -687887
+      },
+      {
+       "name": "Steven M. Caravati",
+       "year": 2024,
+       "total": 1899381,
+       "gap": -510720
+      },
+      {
+       "name": "James R. Bowes",
+       "year": 2026,
+       "total": 1788692,
+       "gap": -625134
+      },
+      {
+       "name": "James R. Bowes",
+       "year": 2025,
+       "total": 1137359,
+       "gap": -442079
+      }
+     ],
+     "served": null,
+     "app": 13
+    },
+    "directors": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ALLO": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 5,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "David Chang, M.D., Ph.D.",
+       "year": 2025,
+       "total": 6136093,
+       "gap": -2409537
+      },
+      {
+       "name": "Zachary J. Roberts, M.D., Ph.D.",
+       "year": 2025,
+       "total": 1987723,
+       "gap": -421740
+      },
+      {
+       "name": "Zachary J. Roberts, M.D., Ph.D.",
+       "year": 2024,
+       "total": 2220757,
+       "gap": -448000
+      },
+      {
+       "name": "Geoffrey Parker",
+       "year": 2025,
+       "total": 1943962,
+       "gap": -421740
+      }
+     ],
+     "served": null,
+     "app": 4
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "POCI": {
+    "filed": "2026-10-27",
+    "executives": {
+     "rows": 6,
+     "off_total": 4,
+     "off": [
+      {
+       "name": "Dr. Joseph N. Forkey",
+       "year": 2026,
+       "total": 381034,
+       "gap": -30002
+      },
+      {
+       "name": "Dr. Joseph N. Forkey",
+       "year": 2025,
+       "total": 1106559,
+       "gap": -94200
+      },
+      {
+       "name": "Wayne M. Coll",
+       "year": 2026,
+       "total": 356586,
+       "gap": -30002
+      },
+      {
+       "name": "Joseph W. Traut",
+       "year": 2026,
+       "total": 499713,
+       "gap": -30002
+      }
+     ],
+     "served": null,
+     "app": 4
+    },
+    "directors": {
+     "rows": 4,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   }
+  },
+  "suivis": {
+   "EOG": {
+    "filed": "2026-03-27",
+    "executives": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CRWD": {
+    "filed": "2026-05-05",
+    "executives": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "BSX": {
+    "filed": "2026-03-18",
+    "executives": {
+     "rows": 17,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 10,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ADBE": {
+    "filed": "2026-02-27",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "NAVN": {
+    "filed": "2026-05-12",
+    "executives": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "RS": {
+    "filed": "2026-04-02",
+    "executives": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "MPWR": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   }
+  },
+  "juste": {
+   "ABEO": {
+    "filed": "2026-04-27",
+    "executives": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ALGM": {
+    "filed": "2026-06-24",
+    "executives": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ARVN": {
+    "filed": "2026-04-29",
+    "executives": {
+     "rows": 12,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "BHE": {
+    "filed": "2026-04-17",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CB": {
+    "filed": "2026-04-03",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CLW": {
+    "filed": "2026-03-27",
+    "executives": {
+     "rows": 16,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "CTAS": {
+    "filed": "2026-09-15",
+    "executives": {
+     "rows": 0,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "EBAY": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 16,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 10,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ETN": {
+    "filed": "2026-03-13",
+    "executives": {
+     "rows": 16,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 11,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "FKWL": {
+    "filed": "2026-10-15",
+    "executives": {
+     "rows": 0,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 4,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "GEHC": {
+    "filed": "2026-03-19",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "HRMY": {
+    "filed": "2026-04-03",
+    "executives": {
+     "rows": 16,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "INDP": {
+    "filed": "2026-07-16",
+    "executives": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "KMI": {
+    "filed": "2026-04-02",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 10,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "LNTH": {
+    "filed": "2026-03-20",
+    "executives": {
+     "rows": 17,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "MKSI": {
+    "filed": "2026-03-31",
+    "executives": {
+     "rows": 14,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "NLOP": {
+    "filed": "2026-04-16",
+    "executives": {
+     "rows": 0,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 4,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "ONIT": {
+    "filed": "2026-04-14",
+    "executives": {
+     "rows": 14,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 7,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "PH": {
+    "filed": "2026-09-18",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 10,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "QSR": {
+    "filed": "2026-04-23",
+    "executives": {
+     "rows": 13,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "SBDS": {
+    "filed": "2026-04-10",
+    "executives": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "SPRO": {
+    "filed": "2026-04-27",
+    "executives": {
+     "rows": 6,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "TJX": {
+    "filed": "2026-04-30",
+    "executives": {
+     "rows": 15,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "UPWK": {
+    "filed": "2026-04-23",
+    "executives": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    },
+    "directors": {
+     "rows": 9,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   },
+   "WAB": {
+    "filed": "2026-03-31",
+    "executives": {
+     "rows": 15,
+     "off_total": 1,
+     "off": [
+      {
+       "name": "Pascal Schweitzer",
+       "year": 2023,
+       "total": 3754634,
+       "gap": -33047
+      }
+     ],
+     "served": null,
+     "app": 1
+    },
+    "directors": {
+     "rows": 8,
+     "off_total": 0,
+     "off": [],
+     "served": null,
+     "app": 0
+    }
+   }
+  }
+ },
+ "rows_with_total": 1287,
+ "gaps_between_2_and_10_units": 0,
+ "tables_where_app_disagrees": 0
+}

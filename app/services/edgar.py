@@ -1353,7 +1353,10 @@ class EDGARService:
     #
     # v71 (D210-6) : un tableau sous ses totaux est relu par groupes de colonnes. Un payload
     # v70 de SCHW ne sert les jetons d'aucun de ses quatorze administrateurs.
-    _GOVERNANCE_CACHE_VERSION = "v71"
+    #
+    # v72 (D210-7) : chaque tableau de paie porte `rows_off_total`. Un payload v71 de PODD ne dit
+    # pas que les cases de Huffines (14 443 + 149 306) dépassent son total publié (149 306).
+    _GOVERNANCE_CACHE_VERSION = "v72"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

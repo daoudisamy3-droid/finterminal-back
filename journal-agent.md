@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 03:40 UTC — pilote local (Opus) : D216, une paie totale plus basse que le salaire (`#1194`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `CINF` relu au MCP : 40 027 $ encore servi.
+- **Fait** : `#1194`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v60`. Des montants étaient servis sous l'intitulé d'à côté. Neuf sociétés corrigées, lues en direct : `CINF`, `AROW`, `HY`, `SCI`, `ASAN`, `ENPH`, `PI`, `ARLP`, `SCIA` ; 65 lignes, toutes sur leur total ; aucune ligne juste ne change.
+- **Critère manqué** : C5, aucun cas neuf sur 490 tableaux servis. C4 non jugé sur les deux premiers panels (lignes inchangées non gelées).
+- **Piège** : un gel ne dit pas ce que la production sert. `COF`, `KEY` et `NDSN` étaient faux sur leur grille gelée et justes en direct : lire en direct avant d'annoncer un défaut.
+- **Piège** : une relecture de plus double le temps des pages lourdes (`KXIN` 8 → 16 s, plafond 18 s) ; la mesurer hors charge.
+- **Tests** : 697 passés, 2 échecs connus du poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `CINF` (15 lignes), `SCI`, `ASAN`, et `CHRW`, `CCI`, `ATOS`, `IBM`, `LMT`, `EL`, `SPGI`, `APH` (toujours non faits). Puis D203-5 (`PHM` : aucun dirigeant en direct), D208-3, D210-6, D212-5, D212-7, R87.
+
 ## 2026-12-17 02:00 UTC — pilote local (Opus) : D210-5, des nombres d'actions servis comme des dollars (`#1193`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

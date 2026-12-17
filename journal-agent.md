@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 04:45 UTC — pilote local (Opus) : D212-7, des résolutions numérotées par le bulletin (`#1195`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-5 : une liste partielle se lit comme complète.
+- **Relu en production** : `CINF` juste (15 lignes, Spray 2025 = 5 943 492).
+- **Fait** : `#1195`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v61`. `HD` 3 → 12 résolutions, `DG` 0 → 6, `CVX` six intitulés. 70 circulaires neuves : 40 résolutions retrouvées, aucune retirée.
+- **Critère manqué** : C1 sur les deux panels neufs (argument du conseil pris pour un titre, puis un fragment), corrigé ; pas de troisième panel.
+- **Méthode** : la recherche plein texte de la SEC donne un panel de cas rares (28 et 42 circulaires), là où un tirage au hasard en donne un ou deux sur 300.
+- **Tests** : 704 passés, 2 échecs connus du poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `HD` (12), `CVX`, `DG` (6), et `SCI`, `ASAN`, `CHRW`, `CCI`, `ATOS`, `IBM`, `LMT`, `EL`, `SPGI`, `APH` (non faits). Puis D203-5, D208-3, D210-6, D212-5, D212-8, R87.
+
 ## 2026-12-17 03:40 UTC — pilote local (Opus) : D216, une paie totale plus basse que le salaire (`#1194`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `CINF` relu au MCP : 40 027 $ encore servi.

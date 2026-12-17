@@ -2818,11 +2818,18 @@ def read_untitled_tables(extractor: Any) -> None:
     extractor._reads_untitled_tables = True
 
 
-# D203-2 : trois intitulés qu'edgartools ne connaît pas, lus seulement à la relecture.
+# D203-2 et D203-6 : les intitulés qu'edgartools ne connaît pas, lus seulement à la relecture.
+_TITLE_END_NOTES = r"\d{0,2}\W*(?:\(\$\)\W*)?(?:\(\w{1,2}\)\W*)*$"
 _NEAR_TITLES = (
     ("year", re.compile(r"\s*(?:fiscal|calendar)?\s*years?(?![a-df-z])[^$]*", re.I)),  # DLTH « Years »
     ("salary", re.compile(r"\s*(?:annual|base|paid)\s*salary\b", re.I)),  # CHDN « BaseSalary »
     ("pension_change", re.compile(r"(?:change\s*in\s*)?non-?\s*qualified\s*deferred\s*comp", re.I)),
+    ("total", re.compile(r"\s*(?:sec\s*total|totals)" + _TITLE_END_NOTES, re.I)),  # ABT, SIEB
+    ("other_compensation", re.compile(r"\s*other" + _TITLE_END_NOTES, re.I)),  # PJT « Other3($) »
+    # FSLY « Options ($) » ; MTN : le règlement met les droits à la plus-value avec les options.
+    ("option_awards", re.compile(
+        r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
+        re.I)),
 )
 
 
@@ -2928,17 +2935,86 @@ def _read_as_published(entry: Any, tying: list, grids: list[list[list[str]]]) ->
     return False
 
 
-def _with_omitted_rows(before: list, after: list, grids: list[list[list[str]]]) -> list | None:
+def _printed_rows(entry: Any, grids: list[list[list[str]]]) -> list[dict[int, int]]:
+    """Les lignes publiées de cet exercice qui portent ce total : leurs montants, par case."""
+    found = []
+    for row in (row for grid in grids for row in grid):
+        if any(_is_bare_year(c) and str(entry.year) in c for c in row):
+            amounts = {i: int(c.replace(",", "")) if c[0].isdigit() else 0
+                       for i, c in (_published_amounts(row) or {}).items()}
+            if entry.total and entry.total in amounts.values() and amounts not in found:
+                found.append(amounts)  # une relecture lit plusieurs fois la même grille
+    return found
+
+
+def _ties_as_printed(entry: Any, served: list, grids: list[list[list[str]]]) -> bool:
+    """D203-6 : ce que l'émetteur IMPRIME tombe sur le total, colonne non lue comprise.
+
+    CERT et USNA publient des « Equity Awards » qu'on ne range pas : la dernière année de
+    chacun était servie avec ce trou, les précédentes étaient tues. Une ligne est prouvée
+    quand chaque montant servi est dans la case où une ligne déjà servie porte la même
+    donnée, et qu'elle ne remplit aucune case que celles-là n'ont pas.
+    """
+    columns: dict[str, set[int]] = {}
+    cells: set[int] = set()
+    for known in served:
+        rows = _printed_rows(known, grids)
+        if len(rows) == 1:
+            cells |= rows[0].keys()
+            for c in _COMPENSATION_COLUMNS:
+                if value := getattr(known, c):
+                    places = {i for i, amount in rows[0].items() if amount == value}
+                    columns[c] = columns.get(c, places) & places
+    own = _printed_rows(entry, grids)
+    return (len(own) == 1 and own[0].keys() <= cells
+            and abs(sum(own[0].values()) - 2 * entry.total) <= 2
+            and all(len(places := columns.get(c, set())) == 1 and own[0].get(*places) == value
+                    for c in _COMPENSATION_COLUMNS if (value := getattr(entry, c))))
+
+
+def _shares_a_column(served: list, grids: list[list[list[str]]], classify: Any) -> bool:
+    """PWP : « Cash Bonus » et « Equity Bonus Awards » sont tous deux rangés en prime.
+
+    Un seul des deux est servi, pas forcément le bon : les autres lignes recopieraient l'erreur.
+    """
+    for grid in grids:
+        if not any(_printed_rows(e, [grid]) for e in served):
+            continue
+        first = next(i for i, row in enumerate(grid)
+                     if _published_amounts(row) and any(map(_is_bare_year, row)))
+        titles = {_flat_cell(c) for row in grid[:first] for c in row if _flat_cell(c)}
+        columns = [c for c in map(classify, titles) if c in _COMPENSATION_COLUMNS and c != "total"]
+        if len(set(columns)) < len(columns):
+            return True
+    return False
+
+
+def _without_empty_twins(entries: list) -> list:
+    """EMN : la même personne deux fois sur un exercice, la seconde sans aucun montant."""
+    def paid(entry: Any) -> bool:
+        return any(getattr(entry, c) is not None for c in _COMPENSATION_COLUMNS)
+
+    people = {(e.name, e.year) for e in entries if paid(e)}
+    return [e for e in entries if paid(e) or (e.name, e.year) not in people]
+
+
+def _with_omitted_rows(before: list, after: list, grids: list[list[list[str]]],
+                       classify: Any) -> list | None:
     """Le tableau déjà servi et les lignes qui lui manquaient, chacune prouvée ; ou `None`."""
+    after = _without_empty_twins(after)
     served = {(e.name, e.year) for e in before}
     if len({(e.name, e.year) for e in after}) != len(after):
         return None
     people = {e.name for e in before}
     tying = [e for e in after if _on_total(e, _COMPENSATION_COLUMNS)]
+    known = [e for e in after if (e.name, e.year) in served]
+    if _shares_a_column(known, grids, classify):
+        known = []
     kept = [e for e in after if (e.name, e.year) in served or (
         e.name in people or len(e.name.split()) > 1
         and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name)
-    ) and e.total and (e in tying or _read_as_published(e, tying, grids))]
+    ) and e.total and (
+        e in tying or _read_as_published(e, tying, grids) or _ties_as_printed(e, known, grids))]
     sure = [e for e in kept if (e.name, e.year) in served or e.name in people and e in tying]
     return kept if _only_gains(before, sure, _COMPENSATION_COLUMNS) else None
 
@@ -2996,7 +3072,8 @@ def read_rows_under_year(extractor: Any) -> None:
             reading.aligned, reading.grids = False, None
             far.rows_proven, far.tables = False, None
         if entries:
-            return _with_omitted_rows(entries, found, grids) or entries
+            entries = _without_empty_twins(entries)
+            return _with_omitted_rows(entries, found, grids, classify) or entries
         return found if found and _proven_table(found, grids) else entries
 
     extractor._extract_table_grid = extract_table_grid
@@ -3015,7 +3092,8 @@ def unread_pay_rows(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> in
     ne sait pas (`docs/phase0/exercices-non-lus.md`).
     """
     served = {(str(row["year"]), row["salary"] if row["total"] is None else row["total"]) for row in rows}
-    for raw in () if tree is None else _titled_grids(extractor, tree, False, loose=True):
+    # Les mesures rejouent leurs grilles gelées sans page : rien à compter non plus.
+    for raw in _titled_grids(extractor, tree, False, loose=True) if hasattr(tree, "iter") else ():
         paid = []
         for row in raw:
             cells = [_POINT_FOR_COMMA.sub(",", _CELL_NOTES.sub("", c.strip()).strip()) for c in row]
@@ -3081,7 +3159,9 @@ def read_by_rank(extractor: Any) -> None:
 
     Les lignes de CINF et de ASAN n'ont pas les cases de leur en-tête : « Autres
     avantages » tombait sous « Total » (40 027 $ pour 5 943 492 $), les actions sous la
-    prime. Ne joue que quand une ligne servie ne tombe pas sur son total ; gardé si
+    prime. Ne joue que quand une ligne servie ne tombe pas sur son total, ou que RIEN n'est
+    servi (D203-6 : chez PHM « Year » n'est pas à la bonne distance du salaire), ou qu'une
+    ligne payée manque (EPC : « $0 » est une case plus à gauche que les montants) ; gardé si
     chaque ligne changée y tombe et si le tableau tient tout entier. Sinon le total
     reste tel que publié (WLKP, ONMD) (`docs/phase0/total-sous-salaire.md`). Posé en
     DERNIER des lectures de dirigeants.
@@ -3102,9 +3182,10 @@ def read_by_rank(extractor: Any) -> None:
     def extract_summary_compensation(tree: Any) -> Any:
         entries = extract(tree)
         # Un exercice de tirets ne fait pas relire : KXIN passait de 8 à 16 s.
-        if tree is None or all(
-                _on_total(e, _COMPENSATION_COLUMNS) for e in entries or []
-                if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)):
+        if tree is None or entries and all(
+                _on_total(e, _COMPENSATION_COLUMNS) for e in entries
+                if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)
+        ) and not unread_pay_rows([vars(e) for e in entries], extractor, tree):
             return entries
         reading.grids = []
         try:
@@ -3112,7 +3193,7 @@ def read_by_rank(extractor: Any) -> None:
             grids = reading.grids
         finally:
             reading.grids = None
-        return found if _corrects_pay(entries, found, grids) else entries
+        return found if _corrects_pay(entries or [], found, grids) else entries
 
     extractor._extract_table_grid = extract_table_grid
     extractor.extract_summary_compensation = extract_summary_compensation

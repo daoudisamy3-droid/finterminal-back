@@ -1,0 +1,1690 @@
+{
+ "vu": {
+  "titles": 33,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 33,
+  "slowest_seconds": 10.93,
+  "executives": {
+   "served_before": 25,
+   "served_after": 29,
+   "gained_rows": {
+    "THRY": 15,
+    "KRP": 9,
+    "PARK": 8,
+    "SMXT": 4
+   },
+   "C1_changed_while_served": [
+    "BEAT",
+    "CERT",
+    "CPHI",
+    "NDSN",
+    "NUAI",
+    "PRK",
+    "PWP",
+    "REI",
+    "SXTP"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "CERT",
+     "William F. Feehery",
+     2025
+    ],
+    [
+     "CERT",
+     "William F. Feehery",
+     2024
+    ],
+    [
+     "CERT",
+     "William F. Feehery",
+     2023
+    ],
+    [
+     "CERT",
+     "John E. Gallagher III",
+     2025
+    ],
+    [
+     "CERT",
+     "John E. Gallagher III",
+     2024
+    ],
+    [
+     "CERT",
+     "John E. Gallagher III",
+     2023
+    ],
+    [
+     "CERT",
+     "Robert A. Aspbury",
+     2025
+    ],
+    [
+     "CERT",
+     "Robert A. Aspbury",
+     2024
+    ],
+    [
+     "CERT",
+     "Robert A. Aspbury",
+     2023
+    ],
+    [
+     "CERT",
+     "Leif E. Pedersen",
+     2025
+    ],
+    [
+     "CERT",
+     "Leif E. Pedersen",
+     2024
+    ],
+    [
+     "CERT",
+     "Leif E. Pedersen",
+     2023
+    ],
+    [
+     "CERT",
+     "Adrian K. McKemey",
+     2025
+    ],
+    [
+     "PWP",
+     "Peter A. Weinberg",
+     2024
+    ],
+    [
+     "PWP",
+     "Peter A. Weinberg",
+     2023
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2025
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2024
+    ],
+    [
+     "PWP",
+     "Andrew Bednar",
+     2023
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2025
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2024
+    ],
+    [
+     "PWP",
+     "Dietrich Becker",
+     2023
+    ],
+    [
+     "PWP",
+     "Alexandra Gottschalk",
+     2025
+    ],
+    [
+     "PWP",
+     "Alexandra Gottschalk",
+     2024
+    ],
+    [
+     "THRY",
+     "Joseph A. Walsh",
+     2025
+    ],
+    [
+     "THRY",
+     "Joseph A. Walsh",
+     2024
+    ],
+    [
+     "THRY",
+     "Joseph A. Walsh",
+     2023
+    ],
+    [
+     "THRY",
+     "Paul D. Rouse",
+     2025
+    ],
+    [
+     "THRY",
+     "Paul D. Rouse",
+     2024
+    ],
+    [
+     "THRY",
+     "Paul D. Rouse",
+     2023
+    ],
+    [
+     "THRY",
+     "Grant Freeman",
+     2025
+    ],
+    [
+     "THRY",
+     "Grant Freeman",
+     2024
+    ],
+    [
+     "THRY",
+     "Grant Freeman",
+     2023
+    ],
+    [
+     "THRY",
+     "John Wholey",
+     2025
+    ],
+    [
+     "THRY",
+     "John Wholey",
+     2024
+    ],
+    [
+     "THRY",
+     "John Wholey",
+     2023
+    ],
+    [
+     "THRY",
+     "Lesley Bolger",
+     2025
+    ],
+    [
+     "THRY",
+     "Lesley Bolger",
+     2024
+    ],
+    [
+     "THRY",
+     "Lesley Bolger",
+     2023
+    ],
+    [
+     "SXTP",
+     "Geoffrey Dow",
+     2024
+    ],
+    [
+     "SXTP",
+     "Tyrone Miller",
+     2024
+    ],
+    [
+     "SXTP",
+     "Kristen Landon",
+     2024
+    ],
+    [
+     "BEAT",
+     "Robert Eno",
+     2025
+    ],
+    [
+     "BEAT",
+     "Branislav Vajdic, PhD",
+     2025
+    ],
+    [
+     "BEAT",
+     "Kenneth Persen",
+     2025
+    ],
+    [
+     "BEAT",
+     "Timothy Cruickshank",
+     2025
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2025
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2024
+    ],
+    [
+     "REI",
+     "Paul D. McKinney",
+     2023
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2025
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2024
+    ],
+    [
+     "REI",
+     "Travis T. Thomas",
+     2023
+    ],
+    [
+     "REI",
+     "Rocky P. Kwon",
+     2025
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2025
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2024
+    ],
+    [
+     "REI",
+     "Alexander Dyes",
+     2023
+    ],
+    [
+     "REI",
+     "James J. Parr",
+     2025
+    ],
+    [
+     "REI",
+     "Phillip B. Feiner",
+     2025
+    ],
+    [
+     "REI",
+     "Phillip B. Feiner",
+     2024
+    ],
+    [
+     "KRP",
+     "Robert D. Ravnaas",
+     2021
+    ],
+    [
+     "KRP",
+     "Robert D. Ravnaas",
+     2020
+    ],
+    [
+     "KRP",
+     "R. Davis Ravnaas",
+     2021
+    ],
+    [
+     "KRP",
+     "R. Davis Ravnaas",
+     2020
+    ],
+    [
+     "KRP",
+     "Matthew S. Daly",
+     2021
+    ],
+    [
+     "KRP",
+     "Matthew S. Daly",
+     2020
+    ],
+    [
+     "NUAI",
+     "E. Will Gray II",
+     2025
+    ],
+    [
+     "PARK",
+     "Christopher J. Bernander",
+     2024
+    ],
+    [
+     "PARK",
+     "Dr. Alan Law",
+     2024
+    ],
+    [
+     "PARK",
+     "Dr. Christopher Steele",
+     2024
+    ],
+    [
+     "PARK",
+     "Peter G. Swenson",
+     2024
+    ],
+    [
+     "PRK",
+     "David L. Trautman",
+     2025
+    ],
+    [
+     "PRK",
+     "David L. Trautman",
+     2024
+    ],
+    [
+     "PRK",
+     "David L. Trautman",
+     2023
+    ],
+    [
+     "PRK",
+     "Brady T. Burt",
+     2025
+    ],
+    [
+     "PRK",
+     "Brady T. Burt",
+     2024
+    ],
+    [
+     "PRK",
+     "Brady T. Burt",
+     2023
+    ],
+    [
+     "PRK",
+     "Matthew R. Miller",
+     2025
+    ],
+    [
+     "PRK",
+     "Matthew R. Miller",
+     2024
+    ],
+    [
+     "PRK",
+     "Matthew R. Miller",
+     2023
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 30,
+   "served_after": 30,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "CERT": [
+    6491387.0
+   ],
+   "PWP": [
+    5147053.0
+   ],
+   "THRY": [
+    5259837.0
+   ],
+   "CPHI": null,
+   "SXTP": null,
+   "BEAT": null,
+   "NDSN": [
+    8153900.0
+   ],
+   "REI": [
+    2884957.0
+   ],
+   "KRP": null,
+   "NUAI": null,
+   "PARK": null,
+   "PRK": [
+    2977449.0
+   ],
+   "SMXT": null
+  },
+  "C1_changed_amounts": [
+   [
+    "CERT",
+    "executives",
+    "John E. Gallagher III",
+    2025,
+    "bonus"
+   ],
+   [
+    "PWP",
+    "executives",
+    "Andrew Bednar",
+    2025,
+    "bonus"
+   ],
+   [
+    "PWP",
+    "executives",
+    "Dietrich Becker",
+    2025,
+    "bonus"
+   ],
+   [
+    "PWP",
+    "executives",
+    "Alexandra Gottschalk",
+    2025,
+    "bonus"
+   ],
+   [
+    "CPHI",
+    "executives",
+    "Zhilin Li",
+    2025,
+    "bonus"
+   ],
+   [
+    "SXTP",
+    "executives",
+    "Geoffrey Dow",
+    2024,
+    "bonus"
+   ],
+   [
+    "SXTP",
+    "executives",
+    "Tyrone Miller",
+    2024,
+    "bonus"
+   ],
+   [
+    "SXTP",
+    "executives",
+    "Kristen Landon",
+    2024,
+    "bonus"
+   ],
+   [
+    "BEAT",
+    "executives",
+    "Robert Eno",
+    2025,
+    "bonus"
+   ],
+   [
+    "BEAT",
+    "executives",
+    "Branislav Vajdic, PhD",
+    2025,
+    "bonus"
+   ],
+   [
+    "BEAT",
+    "executives",
+    "Kenneth Persen",
+    2025,
+    "bonus"
+   ],
+   [
+    "BEAT",
+    "executives",
+    "Timothy Cruickshank",
+    2025,
+    "bonus"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Sundaram Nagarajan",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Sundaram Nagarajan",
+    2024,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Sundaram Nagarajan",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Sundaram Nagarajan",
+    2023,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Daniel Hopgood",
+    2024,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Joseph Kelley",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Joseph Kelley",
+    2024,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Joseph Kelley",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Joseph Kelley",
+    2023,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Jennifer McDonough",
+    2024,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Jennifer McDonough",
+    2023,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Stephen Lovass",
+    2024,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Stephen Lovass",
+    2024,
+    "pension_change"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Stephen Lovass",
+    2023,
+    "non_equity_incentive"
+   ],
+   [
+    "NDSN",
+    "executives",
+    "Stephen Lovass",
+    2023,
+    "pension_change"
+   ]
+  ],
+  "unread": {
+   "served": 29,
+   "complete": 21,
+   "partial": {
+    "WS": [
+     7,
+     7
+    ],
+    "CW": [
+     5,
+     8
+    ],
+    "CSBB": [
+     5,
+     1
+    ],
+    "APH": [
+     13,
+     1
+    ],
+    "JEF": [
+     13,
+     2
+    ],
+    "FEMY": [
+     5,
+     1
+    ],
+    "PTRN": [
+     3,
+     6
+    ],
+    "RGR": [
+     5,
+     10
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {
+    "BB": 14,
+    "ROL": 15,
+    "MC": 16,
+    "SMR": 19
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.14
+  }
+ },
+ "neuf_1": {
+  "titles": 80,
+  "errors": [],
+  "no_proxy": 62,
+  "read": 18,
+  "slowest_seconds": 2.23,
+  "executives": {
+   "served_before": 17,
+   "served_after": 17,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 15,
+   "served_after": 15,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 17,
+   "complete": 16,
+   "partial": {
+    "OLB": [
+     6,
+     2
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "RCS"
+   ],
+   "slowest_count_seconds": 0.15
+  }
+ },
+ "neuf_2": {
+  "titles": 69,
+  "errors": [],
+  "no_proxy": 49,
+  "read": 20,
+  "slowest_seconds": 6.4,
+  "executives": {
+   "served_before": 13,
+   "served_after": 13,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 16,
+   "served_after": 16,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 13,
+   "complete": 13,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "NUTX": 16
+   },
+   "empty_unknown": [
+    "ET",
+    "LHX",
+    "LKFN",
+    "PCAR",
+    "PGY",
+    "QETA"
+   ],
+   "slowest_count_seconds": 0.37
+  }
+ },
+ "C0_control": {
+  "CERT": [
+   13,
+   13
+  ],
+  "PWP": [
+   11,
+   11
+  ],
+  "THRY": [
+   15,
+   15
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "C1_changed": {
+   "NIMU": [
+    [
+     "Marvin Sackner ",
+     2009,
+     {
+      "bonus": [
+       7223,
+       null
+      ],
+      "option_awards": [
+       null,
+       7223
+      ]
+     }
+    ],
+    [
+     "Marvin Sackner ",
+     2008,
+     {
+      "bonus": [
+       20339,
+       null
+      ],
+      "option_awards": [
+       null,
+       20339
+      ]
+     }
+    ]
+   ],
+   "SXTP": [
+    [
+     "Geoffrey Dow",
+     2024,
+     {
+      "bonus": [
+       24175,
+       20000
+      ],
+      "equity_awards": [
+       null,
+       24175
+      ]
+     }
+    ],
+    [
+     "Tyrone Miller",
+     2024,
+     {
+      "bonus": [
+       19525,
+       20000
+      ],
+      "equity_awards": [
+       null,
+       19525
+      ]
+     }
+    ],
+    [
+     "Kristen Landon",
+     2024,
+     {
+      "bonus": [
+       38125,
+       113570
+      ],
+      "equity_awards": [
+       null,
+       38125
+      ]
+     }
+    ]
+   ],
+   "CERT": [
+    [
+     "John E. Gallagher III",
+     2025,
+     {
+      "bonus": [
+       1799603,
+       null
+      ],
+      "equity_awards": [
+       null,
+       1799603
+      ]
+     }
+    ]
+   ],
+   "CPHI": [
+    [
+     "Zhilin Li",
+     2025,
+     {
+      "bonus": [
+       16000,
+       null
+      ],
+      "other_compensation": [
+       null,
+       16000
+      ]
+     }
+    ]
+   ],
+   "BEAT": [
+    [
+     "Robert Eno",
+     2025,
+     {
+      "bonus": [
+       55080,
+       128520
+      ],
+      "equity_awards": [
+       null,
+       55080
+      ]
+     }
+    ],
+    [
+     "Branislav Vajdic, PhD",
+     2025,
+     {
+      "bonus": [
+       61827,
+       144264
+      ],
+      "equity_awards": [
+       null,
+       61827
+      ]
+     }
+    ],
+    [
+     "Kenneth Persen",
+     2025,
+     {
+      "bonus": [
+       25061,
+       58477
+      ],
+      "equity_awards": [
+       null,
+       25061
+      ]
+     }
+    ],
+    [
+     "Timothy Cruickshank",
+     2025,
+     {
+      "bonus": [
+       39761,
+       92775
+      ],
+      "equity_awards": [
+       null,
+       39761
+      ]
+     }
+    ]
+   ],
+   "NDSN": [
+    [
+     "Sundaram Nagarajan",
+     2024,
+     {
+      "non_equity_incentive": [
+       559095,
+       925721
+      ],
+      "pension_change": [
+       111921,
+       559095
+      ],
+      "other_compensation": [
+       null,
+       111921
+      ]
+     }
+    ],
+    [
+     "Sundaram Nagarajan",
+     2023,
+     {
+      "non_equity_incentive": [
+       443516,
+       331012
+      ],
+      "pension_change": [
+       109219,
+       443516
+      ],
+      "other_compensation": [
+       null,
+       109219
+      ]
+     }
+    ],
+    [
+     "Daniel Hopgood",
+     2024,
+     {
+      "non_equity_incentive": [
+       null,
+       131790
+      ],
+      "pension_change": [
+       25650,
+       null
+      ],
+      "other_compensation": [
+       null,
+       25650
+      ]
+     }
+    ],
+    [
+     "Joseph Kelley",
+     2024,
+     {
+      "non_equity_incentive": [
+       92314,
+       418757
+      ],
+      "pension_change": [
+       60277,
+       92314
+      ],
+      "other_compensation": [
+       null,
+       60277
+      ]
+     }
+    ],
+    [
+     "Joseph Kelley",
+     2023,
+     {
+      "non_equity_incentive": [
+       110709,
+       122921
+      ],
+      "pension_change": [
+       67940,
+       110709
+      ],
+      "other_compensation": [
+       null,
+       67940
+      ]
+     }
+    ],
+    [
+     "Jennifer McDonough",
+     2024,
+     {
+      "non_equity_incentive": [
+       null,
+       247008
+      ],
+      "pension_change": [
+       50318,
+       null
+      ],
+      "other_compensation": [
+       null,
+       50318
+      ]
+     }
+    ],
+    [
+     "Jennifer McDonough",
+     2023,
+     {
+      "non_equity_incentive": [
+       null,
+       75548
+      ],
+      "pension_change": [
+       54813,
+       null
+      ],
+      "other_compensation": [
+       null,
+       54813
+      ]
+     }
+    ],
+    [
+     "Stephen Lovass",
+     2024,
+     {
+      "non_equity_incentive": [
+       271612,
+       262554
+      ],
+      "pension_change": [
+       36986,
+       271612
+      ],
+      "other_compensation": [
+       null,
+       36986
+      ]
+     }
+    ],
+    [
+     "Stephen Lovass",
+     2023,
+     {
+      "non_equity_incentive": [
+       185924,
+       null
+      ],
+      "pension_change": [
+       42808,
+       185924
+      ],
+      "other_compensation": [
+       null,
+       42808
+      ]
+     }
+    ]
+   ]
+  },
+  "C1_lost": [],
+  "filled": {
+   "NIMU": [
+    [
+     "Steven Mrha ",
+     2009,
+     {
+      "option_awards": [
+       null,
+       22919
+      ],
+      "other_compensation": [
+       null,
+       10229
+      ]
+     }
+    ],
+    [
+     "Steven Mrha ",
+     2008,
+     {
+      "option_awards": [
+       null,
+       71148
+      ],
+      "other_compensation": [
+       null,
+       114367
+      ]
+     }
+    ]
+   ],
+   "SXTP": [
+    [
+     "Kristen Landon",
+     2025,
+     {
+      "bonus": [
+       null,
+       11791
+      ]
+     }
+    ]
+   ],
+   "PRK": [
+    [
+     "David L. Trautman",
+     2025,
+     {
+      "salary": [
+       null,
+       770833
+      ],
+      "stock_awards": [
+       null,
+       900036
+      ],
+      "pension_change": [
+       null,
+       447682
+      ],
+      "other_compensation": [
+       null,
+       100898
+      ],
+      "total": [
+       null,
+       2977449
+      ]
+     }
+    ],
+    [
+     "David L. Trautman",
+     2024,
+     {
+      "salary": [
+       null,
+       750000
+      ],
+      "stock_awards": [
+       null,
+       766792
+      ],
+      "pension_change": [
+       null,
+       317166
+      ],
+      "other_compensation": [
+       null,
+       102111
+      ],
+      "total": [
+       null,
+       2661069
+      ]
+     }
+    ],
+    [
+     "Brady T. Burt",
+     2025,
+     {
+      "salary": [
+       null,
+       420833
+      ],
+      "stock_awards": [
+       null,
+       333473
+      ],
+      "pension_change": [
+       null,
+       121998
+      ],
+      "other_compensation": [
+       null,
+       62690
+      ],
+      "total": [
+       null,
+       1285994
+      ]
+     }
+    ],
+    [
+     "Brady T. Burt",
+     2024,
+     {
+      "salary": [
+       null,
+       400000
+      ],
+      "stock_awards": [
+       null,
+       333502
+      ],
+      "pension_change": [
+       null,
+       65558
+      ],
+      "other_compensation": [
+       null,
+       62296
+      ],
+      "total": [
+       null,
+       1183356
+      ]
+     }
+    ],
+    [
+     "Matthew R. Miller",
+     2025,
+     {
+      "salary": [
+       null,
+       570833
+      ],
+      "stock_awards": [
+       null,
+       600024
+      ],
+      "pension_change": [
+       null,
+       94810
+      ],
+      "other_compensation": [
+       null,
+       66734
+      ],
+      "total": [
+       null,
+       1801401
+      ]
+     }
+    ],
+    [
+     "Matthew R. Miller",
+     2024,
+     {
+      "salary": [
+       null,
+       550000
+      ],
+      "stock_awards": [
+       null,
+       513471
+      ],
+      "pension_change": [
+       null,
+       57403
+      ],
+      "other_compensation": [
+       null,
+       67839
+      ],
+      "total": [
+       null,
+       1631713
+      ]
+     }
+    ]
+   ],
+   "CPHI": [
+    [
+     "Zhilin Li",
+     2024,
+     {
+      "other_compensation": [
+       null,
+       16000
+      ]
+     }
+    ]
+   ],
+   "BEAT": [
+    [
+     "Robert Eno",
+     2024,
+     {
+      "bonus": [
+       null,
+       111321
+      ]
+     }
+    ],
+    [
+     "Branislav Vajdic, PhD",
+     2024,
+     {
+      "bonus": [
+       null,
+       177804
+      ]
+     }
+    ],
+    [
+     "Kenneth Persen",
+     2024,
+     {
+      "bonus": [
+       null,
+       61776
+      ]
+     }
+    ],
+    [
+     "Timothy Cruickshank",
+     2024,
+     {
+      "bonus": [
+       null,
+       35616
+      ]
+     }
+    ]
+   ]
+  },
+  "gained": {
+   "NUAI": [
+    3,
+    4
+   ],
+   "SMXT": [
+    0,
+    4
+   ],
+   "PARK": [
+    0,
+    8
+   ],
+   "PRK": [
+    6,
+    9
+   ],
+   "KRP": [
+    0,
+    9
+   ],
+   "CERT": [
+    1,
+    13
+   ],
+   "THRY": [
+    0,
+    15
+   ],
+   "REI": [
+    12,
+    13
+   ]
+  },
+  "C2_to_read": {
+   "NUAI": [
+    [
+     "E. Will Gray II",
+     2025,
+     475000,
+     200000,
+     null,
+     null,
+     null,
+     null,
+     108925,
+     885925,
+     102000
+    ]
+   ],
+   "SMXT": [
+    [
+     "David Hsu",
+     2024,
+     737924,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     737924,
+     null
+    ],
+    [
+     "David Hsu",
+     2023,
+     716431,
+     null,
+     null,
+     null,
+     null,
+     null,
+     55055,
+     771486,
+     null
+    ],
+    [
+     "Stephen Brown",
+     2024,
+     350000,
+     105000,
+     null,
+     null,
+     null,
+     null,
+     13489,
+     468489,
+     null
+    ]
+   ],
+   "PARK": [
+    [
+     "Christopher J. Bernander",
+     2025,
+     425000,
+     274709,
+     null,
+     null,
+     null,
+     null,
+     16139,
+     715848,
+     null
+    ],
+    [
+     "Christopher J. Bernander",
+     2024,
+     425000,
+     177272,
+     null,
+     null,
+     null,
+     null,
+     10985,
+     979860,
+     null
+    ],
+    [
+     "Dr. Alan Law",
+     2025,
+     675281,
+     96956,
+     null,
+     null,
+     null,
+     82337,
+     23951,
+     878525,
+     null
+    ]
+   ],
+   "PRK": [
+    [
+     "David L. Trautman",
+     2023,
+     750000,
+     null,
+     552751,
+     null,
+     null,
+     422037,
+     103397,
+     2192185,
+     null
+    ],
+    [
+     "Brady T. Burt",
+     2023,
+     400000,
+     null,
+     267944,
+     null,
+     null,
+     120483,
+     62485,
+     1012912,
+     null
+    ],
+    [
+     "Matthew R. Miller",
+     2023,
+     550000,
+     null,
+     380368,
+     null,
+     null,
+     97073,
+     57611,
+     1308052,
+     null
+    ]
+   ],
+   "KRP": [
+    [
+     "Robert D. Ravnaas",
+     2021,
+     575000,
+     null,
+     null,
+     null,
+     790625,
+     null,
+     456380,
+     4008668,
+     null
+    ],
+    [
+     "Robert D. Ravnaas",
+     2020,
+     575000,
+     null,
+     null,
+     null,
+     790625,
+     null,
+     245890,
+     3983596,
+     null
+    ],
+    [
+     "Robert D. Ravnaas",
+     2019,
+     575000,
+     null,
+     null,
+     null,
+     790625,
+     null,
+     371072,
+     1736697,
+     null
+    ]
+   ],
+   "CERT": [
+    [
+     "William F. Feehery",
+     2025,
+     795675,
+     null,
+     null,
+     null,
+     747935,
+     null,
+     20275,
+     6491387,
+     4927502
+    ],
+    [
+     "William F. Feehery",
+     2024,
+     795675,
+     null,
+     null,
+     null,
+     588799,
+     null,
+     19825,
+     7219615,
+     5815316
+    ],
+    [
+     "William F. Feehery",
+     2023,
+     795675,
+     null,
+     null,
+     null,
+     509232,
+     null,
+     19825,
+     7810028,
+     6485296
+    ]
+   ],
+   "THRY": [
+    [
+     "Joseph A. Walsh",
+     2025,
+     1060900,
+     null,
+     null,
+     null,
+     1157442,
+     null,
+     41495,
+     5259837,
+     3000000
+    ],
+    [
+     "Joseph A. Walsh",
+     2024,
+     1060909,
+     null,
+     null,
+     null,
+     1352647,
+     null,
+     54058,
+     5467614,
+     3000000
+    ],
+    [
+     "Joseph A. Walsh",
+     2023,
+     1060900,
+     null,
+     null,
+     null,
+     1696910,
+     null,
+     53317,
+     5811127,
+     3000000
+    ]
+   ],
+   "REI": [
+    [
+     "Phillip B. Feiner",
+     2024,
+     141666,
+     28333,
+     null,
+     null,
+     125233,
+     null,
+     3412,
+     449546,
+     150902
+    ]
+   ]
+  }
+ }
+}

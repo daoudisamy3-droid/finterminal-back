@@ -1338,7 +1338,10 @@ class EDGARService:
     #
     # v65 (D203-6) : une ligne est prouvée par ce que l'émetteur imprime. Un payload v64
     # d'ABT sert six lignes de paie sur seize, sans total ; celui de PHM, aucune.
-    _GOVERNANCE_CACHE_VERSION = "v65"
+    #
+    # v66 (D203-7) : des actions ne sont plus servies en prime. Un payload v65 de CERT sert
+    # 1 799 603 $ de prime pour une case vide ; celui de PWP, 3 636 553 $ pour 1 000 000 $.
+    _GOVERNANCE_CACHE_VERSION = "v66"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2336,6 +2339,7 @@ def _fetch_governance_sync(
     governance.read_named_headers(html_extractor)  # D195-2
     governance.read_award_synonyms(html_extractor)  # D198
     governance.read_two_totals(html_extractor)  # D204, après D198
+    governance.read_unread_titles(html_extractor)  # D203-7, après D204
     governance.read_far_table(html_extractor)  # D188, après les autres
     governance.read_stacked_headers(html_extractor)  # D191
     governance.read_glued_year(html_extractor)  # D192

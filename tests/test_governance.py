@@ -4345,8 +4345,11 @@ def test_a_row_is_proven_by_what_is_printed(untitled_extractor, cells, served):
 
 
 def test_two_titles_in_one_column_prove_nothing(untitled_extractor):
-    """D203-6, PWP : les actions de « Equity Bonus Awards » sont servies en prime, on ne recopie pas."""
-    header = ["Equity Bonus Awards ($)" if c == "Benefits ($)" else c for c in _GAPPED]
+    """D203-6 : de deux colonnes rangées en prime une seule est servie, on ne recopie pas.
+
+    Écrit sur « Equity Bonus Awards » (PWP), qui n'est plus une prime depuis D203-7.
+    """
+    header = ["Retention Bonus ($)" if c == "Benefits ($)" else c for c in _GAPPED]
     page = _gapped(("2024", "90,000", "1,000", "400", "91,400"), header=header)
     assert [e.year for e in untitled_extractor.extract_summary_compensation(page)] == [2025]
 
@@ -4419,6 +4422,129 @@ def test_a_missing_row_is_read_even_when_every_served_row_ties(untitled_extracto
     found = untitled_extractor.extract_summary_compensation(_years_page(first, earlier, header=header)) or []
     assert [(e.year, e.salary, e.bonus, e.stock_awards, e.total) for e in found] == [
         (2025, 100000, 0, 50000, 150000), (2024, 90000, 0, 40000, 130000)]
+
+
+def _equity_table(*rows, third="Equity Awards ($)(2)(3)"):
+    """CERT : chaque montant est deux cases après son intitulé, les exercices antérieurs une avant."""
+    header = [c for title in ["Name", "Year(1)", "Salary ($)", "Bonus ($)", third,
+                              "All Other Compensation ($)", "Total ($)"] for c in (title, "", "", "", "", "")]
+
+    def row(shift, name, cells):
+        placed = [""] * 44
+        for i, cell in enumerate(cells):
+            placed[6 + 6 * i + shift] = cell
+        placed[0] = name
+        return placed
+
+    return _years_page(*[row(2 if name else -1, name, cells) for name, *cells in rows], header=header)
+
+
+def _served(extractor, page):
+    rows = [dict(vars(e)) for e in extractor.extract_summary_compensation(page) or []]
+    rows, titles = governance.add_unsettled_awards(rows, extractor, page, False)
+    return [tuple(r[c] for c in ("year", "salary", "bonus", "equity_awards", "other_compensation", "total"))
+            for r in rows], titles
+
+
+def test_an_empty_bonus_does_not_take_the_awards_next_to_it(untitled_extractor):
+    """D203-7, CERT : 1 799 603 $ d'« Equity Awards » étaient servis en prime, et la somme tombait juste."""
+    page = _equity_table(
+        ("Ann Lee", "2025", "606,315", "", "1,799,603", "16,890", "2,422,808"),
+        ("", "2024", "592,250", "—", "2,123,846", "13,372", "2,729,468"),
+        ("", "2023", "431,250", "435,750", "3,173,290", "17,854", "4,058,144"))
+    assert _served(untitled_extractor, page) == ([
+        (2025, 606315, None, 1799603, 16890, 2422808),
+        (2024, 592250, None, 2123846, 13372, 2729468),
+        (2023, 431250, 435750, 3173290, 17854, 4058144)], ["Equity Awards"])
+
+
+@pytest.mark.parametrize("title", ["Equity Bonus Awards ($)", "Stock Bonus ($)", "EquityBonus in lieu of Cash (2)"])
+def test_a_bonus_paid_in_shares_is_not_the_cash_bonus(untitled_extractor, title):
+    """D203-7, PWP, SXTP, BEAT : de deux colonnes « bonus », la dernière gagnait."""
+    page = _years_page(["Ann Lee", "2025", "500,000", "1,000,000", "3,636,553", "5,136,553"],
+                       header=["Name", "Year", "Salary ($)", "Cash Bonus ($)", title, "Total ($)"])
+    (row,), titles = _served(untitled_extractor, page)
+    assert row == (2025, 500000, 1000000, 3636553, None, 5136553)
+    assert len(titles) == 1
+
+
+@pytest.mark.parametrize(("title", "column"), [
+    ("Bonus ($)", "bonus"), ("Cash Bonus ($)", "bonus"), ("Bonus (cash and stock)", "bonus"),
+    ("Stock Bonus ($)", None), ("Equity Bonus Awards", None), ("Stock Awards", "stock_awards"),
+])
+def test_bonus_titles(untitled_extractor, title, column):
+    assert untitled_extractor._classify_sct_column(title) == column
+
+
+def test_a_second_column_of_the_same_awards_proves_nothing(untitled_extractor):
+    """RGR : deux colonnes « Stock Awards » ; la moitié servie seule ne doit pas gagner d'exercices."""
+    header = ["Name", "Year", "Salary", "Performance Based Stock Awards", "Time Based Stock Awards", "Total"]
+    page = _years_page(["Ann Lee", "2024", "$825,000", "$1,031,300", "$1,031,300", "$2,887,600"],
+                       ["2023", "$793,750", "$968,800", "$968,800", "$2,731,350"], header=header)
+    assert all(r[0] == 2024 or r[5] == 2731350 for r in _served(untitled_extractor, page)[0])
+    columns = untitled_extractor._build_column_map(header, [], untitled_extractor._classify_sct_column)
+    assert columns.unread == ()
+
+
+def test_a_column_known_by_its_synonym_is_not_unread(untitled_extractor):
+    """WING : « Stock/ UnitAwards » comptée deux fois, l'exercice d'un dirigeant disparaissait."""
+    header = ["Name", "Year", "Salary ($)", "Stock/ UnitAwards(2) ($)", "Retention Grant ($)", "Total ($)"]
+    columns = untitled_extractor._build_column_map(header, [], untitled_extractor._classify_sct_column)
+    assert (columns["stock_awards"], columns.unread) == (3, (4,))
+
+
+def test_a_table_with_equity_awards_is_proven_with_them(untitled_extractor):
+    """D203-7, THRY : sans la colonne, aucune ligne ne tombe sur son total, et rien n'était servi."""
+    header = [c for title in ["Name and Principal Position", "FiscalYear", "Salary(1)($)", "EquityAwards($)(3)",
+                              "All OtherCompensation($)(4)", "Total($)"] for c in (title, "", "", "", "", "")]
+
+    def row(*cells):
+        return [c for cell in cells for c in (cell, "", "", "", "", "")]
+
+    page = _years_page(row("Ann Lee", "2025", "1,060,900", "3,000,000", "41,495", "4,102,395"),
+                       row("2024", "1,060,909", "3,000,000", "54,058", "4,114,967"),
+                       row("Bo Ray", "2025", "521,673", "2,500,000", "8,800", "3,030,473"), header=header)
+    assert _served(untitled_extractor, page) == ([
+        (2025, 1060900, None, 3000000, 41495, 4102395),
+        (2024, 1060909, None, 3000000, 54058, 4114967),
+        (2025, 521673, None, 2500000, 8800, 3030473)], ["EquityAwards"])
+
+
+def test_a_row_lost_with_its_equity_awards_serves_nothing_new():
+    """BB : un nom collé (« JenniferArmstrong-Owen ») rangeait sa paie sous la personne d'avant."""
+    from types import SimpleNamespace
+
+    blank = dict.fromkeys(governance._COMPENSATION_COLUMNS)
+    before = [SimpleNamespace(name="Ann Lee", year=2025, **blank | {"salary": 5, "total": 9})]
+    twice = [*before, SimpleNamespace(name="Ann Lee", year=2025, **blank | {"salary": 7, "total": 7})]
+    assert governance._keeps_amounts(before, before)
+    assert not governance._keeps_amounts(before, twice)
+    assert not governance._keeps_amounts(before, [])
+    changed = [SimpleNamespace(name="Ann Lee", year=2025, **blank | {"salary": 6, "total": 9})]
+    assert not governance._keeps_amounts(before, changed)
+
+
+def test_a_row_right_by_chance_moves_with_the_wrong_ones(untitled_extractor):
+    """D203-7, NDSN : l'intéressement vide était rempli par la retraite d'à côté, somme inchangée."""
+    header = ["Name", "", "Year", "", "", "", "Salary $", "", "", "", "Non-Equity Incentive Plan Compensation $", "",
+              "Change in Pension Value $", "", "All Other Compensation $", "", "Total $", ""]
+
+    def row(name, *cells):
+        placed = [""] * 18
+        placed[0] = name
+        for i, cell in zip((2, 6, 9, 11, 13, 16), cells):
+            placed[i] = cell
+        return placed
+
+    first = ["Ann Lee", "", "", "2025", "", "", "", "1,000,000", "", "", "300,000", "", "60,000", "",
+             "5,000", "", "", "1,365,000"]
+    page = _years_page(first, row("", "2024", "900,000", "200,000", "50,000", "4,000", "1,154,000"),
+                       row("", "2023", "800,000", "—", "40,000", "3,000", "843,000"),
+                       row("", "2022", "700,000", "100,000", "30,000", "2,000", "832,000"), header=header)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.year, e.non_equity_incentive, e.pension_change, e.other_compensation) for e in found] == [
+        (2025, 300000, 60000, 5000), (2024, 200000, 50000, 4000), (2023, None, 40000, 3000),
+        (2022, 100000, 30000, 2000)]
 
 
 def test_a_lone_subtotal_changes_no_header():

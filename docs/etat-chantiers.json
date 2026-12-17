@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 14:30 UTC",
-      "reveil_precedent": "F140 notée livrée : l'écran dit quand des lignes de paie ne sont pas lues",
-      "reveil_prochain": "D203-7, puis D208-3, D210-6, D212-5, D212-10",
+      "mis_a_jour": "2026-12-17 16:10 UTC",
+      "reveil_precedent": "D203-7 : des actions ne sont plus affichées comme une prime (Certara, Perella Weinberg)",
+      "reveil_prochain": "D203-8, puis D208-3, D210-6, D212-5, D212-10",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -828,13 +828,15 @@
     { "ref": "D203-3", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Home Depot, IBM, Lockheed Martin", "etat": "LIVRÉ", "pr": "#1192", "note": "Home Depot, IBM, Lockheed Martin, Mattel et cinq autres affichent la paie de leurs dirigeants. Aucune détenue ni suivie." },
     { "ref": "D203-5", "type": "dette", "titre": "Gouvernance : des années de paie manquent encore chez Howmet, AZZ ou Certara", "etat": "LIVRÉ", "pr": "#1200", "note": "Howmet affiche 16 lignes de paie sur 16, AZZ 14 au lieu de 5. Ce qui manque ailleurs est maintenant compté. Ni détenues ni suivies." },
     { "ref": "D203-6", "type": "dette", "titre": "Gouvernance : des lignes de paie encore non lues chez Abbott, Eastman ou PulteGroup", "etat": "LIVRÉ", "pr": "#1201", "note": "Abbott affiche 16 lignes de paie au lieu de 6, PulteGroup 16 au lieu d'aucune, Eastman 13 au lieu de 6. Ni détenues ni suivies." },
-    { "ref": "D203-7", "type": "dette", "titre": "Gouvernance : des actions affichées comme une prime chez Certara et Perella Weinberg", "etat": "PRÊT", "pr": "—", "note": "Le montant est juste, sa colonne est fausse. Aussi : aucune paie affichée chez Rollins, Moelis ou BlackBerry. Ni détenues ni suivies." },
+    { "ref": "D203-7", "type": "dette", "titre": "Gouvernance : des actions affichées comme une prime chez Certara et Perella Weinberg", "etat": "LIVRÉ", "pr": "#1203", "note": "Sept sociétés corrigées. Certara affiche 13 lignes de paie au lieu d'une, Thryv 15 au lieu d'aucune. Ni détenues ni suivies." },
+    { "ref": "D203-8", "type": "dette", "titre": "Gouvernance : une partie des actions affichée comme le tout chez Universal Electronics et Ruger", "etat": "PRÊT", "pr": "—", "note": "La paie totale est juste, la colonne des actions est incomplète. Aussi : aucune paie affichée chez Rollins, Moelis ou Paccar. Ni détenues ni suivies." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 16:10 UTC", "etape": "Gouvernance : des actions étaient affichées comme une prime (D203-7)", "resultat": "Chez Perella Weinberg, la prime 2025 du patron est de 1 000 000 $ : les 3 636 553 $ affichés étaient des actions. Sept sociétés corrigées, 60 lignes de paie retrouvées.", "suite": "D203-8, puis D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 14:30 UTC", "etape": "Gouvernance : dire quand des lignes de paie ne sont pas lues (F140)", "resultat": "L'écran le dit sous le tableau des dirigeants. Chez Moelis, 16 lignes publiées, aucune lue.", "suite": "D203-7, puis D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 13:15 UTC", "etape": "Gouvernance : des lignes de paie n'étaient pas lues (D203-6)", "resultat": "Abbott affiche 16 lignes de paie au lieu de 6, PulteGroup 16 au lieu d'aucune. 131 lignes retrouvées chez 32 sociétés, aucun montant déjà affiché ne change. Certara et Perella Weinberg affichent encore des actions comme une prime.", "suite": "F140 à clore, puis D203-7, D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 10:10 UTC", "etape": "Gouvernance : des années de paie manquaient sans que rien ne le dise (D203-5)", "resultat": "Howmet affiche 16 lignes de paie au lieu de 15, AZZ 14 au lieu de 5. Les lignes publiées mais non lues sont maintenant comptées ; elles restent à afficher.", "suite": "F140, puis D208-3, D210-6, D212-5, D212-10, D203-6." },

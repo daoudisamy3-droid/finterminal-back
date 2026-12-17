@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 06:45 UTC — pilote local (Sonnet) : F139 passée à `LIVRÉ` (`#1197`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert ; `front#291` fusionnée à 06:36 UTC.
+- **Fait** : `#1197` (file et état seuls), CI verte, non fusionnée.
+- **Vérifié** : route relue au MCP sur `EOG` (142 sociétés, 6,25 %) ; écran en ligne non relu (test du pilote).
+- **Au réveil suivant** : D203-5, D208-3, D210-6, D212-5, D212-8 (aucune ligne front `PRÊT`).
+
 ## 2026-12-17 06:35 UTC — pilote local (Sonnet) : F139, repères du secteur et du pays (`front#291`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : back, donc ligne front.

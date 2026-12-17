@@ -4722,6 +4722,78 @@ def test_grouping_does_not_move_a_right_row():
         [_entry(salary=5, stock_awards=7, total=12)], [_entry(salary=5, stock_awards=8, total=12)])
 
 
+@pytest.mark.parametrize(("title", "column"), [
+    ("Options (2)", "option_awards"),  # LMND
+    ("Option / Warrant Awards ($)(1)", "option_awards"),  # TOMZ
+    ("RSUs and PSUs Awards ($)(3)", "stock_awards"),  # ORMP
+    ("Long-Term Restricted Units(1)(2)", "stock_awards"),  # KRP
+    ("STIP Incentive Cash Compensation (2)($)", "non_equity_incentive"),  # CSR
+    ("Non-Qualified Deferred Compensation Earnings ($)", "pension_change"),  # LCNB
+    ("Benefits($)(4)", "other_compensation"),  # NRXS
+    ("Bonus Payments($)(2)", "bonus"),  # ALG
+])
+def test_a_plain_title_fills_its_column(untitled_extractor, title, column):
+    """D208-3 : le tableau était servi sans cette colonne, et rien ne le disait."""
+    page = _years_page(["Ann Lee", "2025", "500,000", "84,607", "584,607"],
+                       ["", "2024", "470,000", "—", "470,000"], header=["Name", "Year", "Salary ($)", title, "Total ($)"])
+    assert [(e.year, e.salary, getattr(e, column), e.total)
+            for e in untitled_extractor.extract_summary_compensation(page)] == [
+        (2025, 500000, 84607, 584607), (2024, 470000, None, 470000)]
+
+
+def test_a_cash_salary_lets_the_equity_based_awards_be_served(untitled_extractor):
+    """D208-3, EPD : sans salaire, la ligne ne tombait pas juste et les attributions étaient tues."""
+    page = _years_page(
+        ["Ann Lee", "2025", "987,500", "3,200,000", "5,197,500", "1,031,514", "10,416,514"],
+        ["", "2024", "937,572", "3,000,000", "5,796,000", "915,797", "10,649,369"],
+        header=["Name", "Year", "CashSalary($)", "Bonus($)", "Equity-BasedAwards($) (1)",
+                "All OtherCompensation($) (2)", "Total($)"])
+    rows, _ = governance.build_compensation_rows(
+        [vars(e) for e in untitled_extractor.extract_summary_compensation(page)])
+    rows, titles = governance.add_unsettled_awards(rows, untitled_extractor, page, False)
+    assert [(r["salary"], r["equity_awards"]) for r in rows] == [(987500, 5197500), (937572, 5796000)]
+    assert titles == ["Equity-BasedAwards"]
+
+
+def test_the_value_of_equity_based_awards_of_directors(untitled_extractor):
+    """D208-3, EPD : l'en-tête ne dit ni « Name » ni « Year », et 90 000 $ manquaient sous chaque total."""
+    page = _board_page(["Independent Voting Director", "Fees Earned or Paid in Cash($)",
+                        "Value ofEquity-BasedAwards($)", "Total($)"],
+                       ["Ann Lee", "90,000", "90,000", "180,000"], ["Bo Ray", "105,000", "90,000", "195,000"],
+                       title="Director Compensation")
+    rows, _ = governance.build_director_rows(
+        [vars(e) for e in untitled_extractor.extract_director_compensation(page)])
+    rows, titles = governance.add_unsettled_awards(rows, untitled_extractor, page, True)
+    assert [(r["fees_earned"], r["equity_awards"], r["total"]) for r in rows] == [
+        (90000, 90000, 180000), (105000, 90000, 195000)]
+    assert titles == ["Value ofEquity-BasedAwards"]
+
+
+@pytest.mark.parametrize("header", [
+    ["Name", "Year", "Salary ($)", "Options (#)", "Total ($)"],  # un nombre, pas un montant
+    ["Name", "Year", "Salary ($)", "Option Awards ($)", "Options ($)", "Total ($)"],  # deux colonnes d'options
+    ["Name", "Year", "Salary ($)", "Annual Incentive Compensation ($)", "Total ($)"],  # PRK : prime ou intéressement
+    ["Name", "Year", "Salary ($)", "Awards ($)", "Total ($)"],  # GRML
+])
+def test_a_title_that_leaves_a_doubt_is_not_read(header):
+    assert governance._with_plain_titles(
+        [header, ["Ann Lee", "2025", "1,000", *["2,000"] * (len(header) - 4), "3,000"]],
+        _fresh_extractor()._classify_sct_column) is None
+
+
+@pytest.mark.parametrize("after", [
+    [_entry(salary=5, stock_awards=7, total=20)],  # la ligne reste loin de son total, rien ne la prouve
+    [_entry(salary=5, stock_awards=25, total=20)],  # elle s'en éloigne
+    [_entry(salary=5, stock_awards=15, total=20), _entry(name="Bo Ray", stock_awards=9, total=9)],  # un montant tu
+])
+def test_what_filling_a_column_refuses(after):
+    from dataclasses import make_dataclass
+
+    entry = make_dataclass("Entry", ["name", "year", "title", *governance._COMPENSATION_COLUMNS])
+    before, after = ([entry(**vars(e)) for e in rows] for rows in ([_entry(salary=5, total=20)], after))
+    assert governance._with_filled_columns(before, after, ["stock_awards"], []) is None
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header

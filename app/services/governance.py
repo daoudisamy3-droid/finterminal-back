@@ -2610,7 +2610,7 @@ def read_stock_titles(extractor: Any) -> None:
 # D208-2 : l'intitulé ENTIER qui ne dit pas si ce sont des actions ou des options.
 # « Awards » seul n'y est pas : souvent la moitié d'un intitulé coupé (SHO, NVTS).
 _UNSETTLED_TITLE = re.compile(
-    r"(?:"
+    r"(?:value\s*of\s*)?(?:"  # EPD, administrateurs (D208-3)
     r"(?:(?:performance|service|time)[\s-]*based\s*)?equity[\s-]*(?:based\s*)?(?:compensation\s*)?(?:awards?|grants?)"
     r"|equity[\s-]*(?:based\s*)?compensation"
     r"|(?:performance|service|time)[\s-]*based\s*awards?"
@@ -2627,8 +2627,9 @@ def _with_unsettled_titles(
     grid: list[list[str]], classify: Any, parse: Any
 ) -> tuple[list[list[str]], list[str]] | None:
     """La grille où la colonne d'actions n'est QUE celle qui ne tranche pas, et ses intitulés."""
+    # EPD, administrateurs : « Independent Voting Director », ni « Name » ni « Year ».
     head = next((i for i, row in enumerate(grid[:4])
-                 if sum(w in " ".join(row).lower() for w in _SCT_KEYWORDS) >= 2), None)
+                 if sum(w in " ".join(row).lower() for w in (*_SCT_KEYWORDS, "fees")) >= 2), None)
     if head is None:
         return None
     headers = grid[head]
@@ -3330,6 +3331,22 @@ def _with_whole_awards(grid: list[list[str]], classify: Any, parse: Any) -> list
     return [*grid[:head], headers, *grid[head + 1:]] if totals else None
 
 
+def _missing(entry: Any) -> int:
+    """Ce qui manque à la ligne servie pour faire son total ; négatif si elle le dépasse."""
+    return (entry.total or 0) - sum(
+        getattr(entry, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total")
+
+
+def _proven_row(entry: Any, grids: list[list[list[str]]]) -> bool:
+    """La ligne tombe sur son total, ou il ne lui manque qu'UN montant imprimé qu'on ne range pas."""
+    if _on_total(entry, _COMPENSATION_COLUMNS):
+        return True
+    # La même ligne sort de chaque relecture, glissée ou réunie : toutes doivent le dire.
+    own = _printed_rows(entry, grids)
+    return bool(own) and all(abs(sum(row.values()) - 2 * entry.total) <= 2
+                             and _missing(entry) in row.values() for row in own)
+
+
 def _with_completed_awards(before: list, after: list, grids: list[list[list[str]]]) -> list | None:
     """Les lignes relues si seules les actions y changent, prouvées ; ou `None`.
 
@@ -3344,18 +3361,6 @@ def _with_completed_awards(before: list, after: list, grids: list[list[list[str]
     if len(served) != len(before) or len(found) != len(after) or not served.keys() <= found.keys():
         return None
 
-    def missing(entry: Any) -> int:
-        return (entry.total or 0) - sum(
-            getattr(entry, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total")
-
-    def proven(entry: Any) -> bool:
-        if _on_total(entry, _COMPENSATION_COLUMNS):
-            return True
-        # La même ligne sort de chaque relecture, glissée ou réunie : toutes doivent le dire.
-        own = _printed_rows(entry, grids)
-        return bool(own) and all(abs(sum(row.values()) - 2 * entry.total) <= 2
-                                 and missing(entry) in row.values() for row in own)
-
     people = {name for name, _ in served}
     kept, sure, unsure = [], 0, 0
     for key, new in found.items():
@@ -3364,16 +3369,16 @@ def _with_completed_awards(before: list, after: list, grids: list[list[list[str]
             kept.append(old)
             continue
         if old is None:
-            if key[0] in people and proven(new):
+            if key[0] in people and _proven_row(new, grids):
                 kept.append(new)
             continue
         if _on_total(old, _COMPENSATION_COLUMNS) or any(
                 getattr(old, c) not in (None, getattr(new, c))
                 for c in _COMPENSATION_COLUMNS if c != "stock_awards"):
             return None
-        if proven(new):
+        if _proven_row(new, grids):
             sure += 1
-        elif old.total is not None and abs(missing(new)) < missing(old):
+        elif old.total is not None and abs(_missing(new)) < _missing(old):
             unsure += 1
         else:
             return None
@@ -3569,6 +3574,98 @@ def read_grouped_columns(extractor: Any) -> None:
 
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_grouped_columns = True
+
+
+# D208-3 : l'intitulé ENTIER qui ne laisse pas de doute sur la donnée, et celui du règlement.
+_PLAIN_TITLES = tuple((title, re.compile(words, re.I)) for title, words in (
+    ("Salary ($)", r"cash\s*salary"),  # EPD
+    ("Bonus ($)", r"bonuses|bonus\s*payments?"),  # ORN, ALG
+    ("Stock Awards ($)", r"(?:rs|ps)us?\s*(?:and|&|/)\s*(?:rs|ps)us?\s*awards?"  # ORMP
+                         r"|ltip\s*share\s*awards?"  # CSR
+                         r"|(?:long-?\s*term\s*)?restricted\s*(?:share\s*|stock\s*)?units?"),  # KRP
+    ("Option Awards ($)", r"(?:stock\s*)?options?(?:\s*/\s*warrants?)?(?:\s*awards?)?"),  # LMND, TOMZ
+    ("Non-Equity Incentive Plan Compensation ($)", r"stip\s*(?:incentive\s*)?cash\s*compensation"),  # CSR
+    ("Nonqualified Deferred Compensation Earnings ($)",
+     r"non-?\s*qualified\s*deferred\s*compensation(?:\s*earnings)?"),  # LCNB
+    ("All Other Compensation ($)", r"(?:employee\s*)?benefits|all\s*other"),  # NRXS
+))
+
+
+def _with_plain_titles(grid: list[list[str]], classify: Any) -> tuple[list[list[str]], list[str]] | None:
+    """La grille aux intitulés du règlement, et les données retrouvées ; `None` s'il n'y en a pas.
+
+    Une donnée qui a déjà sa colonne n'est pas touchée : IMUX publie ses droits à la
+    plus-value à côté de ses options, les réunir changerait un montant servi.
+    """
+    laid = _stacked_grid(grid, False) or grid
+    header = list(laid[0])
+    taken = {classify(c) for c in header if c.strip()}
+    found: dict[str, int] = {}
+    for title, words in _PLAIN_TITLES:
+        columns = [i for i, c in enumerate(header)
+                   if words.fullmatch(_TITLE_NOTES.sub("", _flat_cell(c)).strip())]
+        if len(columns) == 1 and classify(title) not in taken:
+            found[classify(title)] = columns[0]
+            header[columns[0]] = title
+    return ([header, *laid[1:]], list(found)) if found else None
+
+
+def _with_filled_columns(before: list, after: list, columns: list[str],
+                         grids: list[list[list[str]]]) -> list | None:
+    """Les lignes servies dont les cases VIDES de ces colonnes sont remplies, prouvées ; ou `None`."""
+    found = {(e.name, e.year): e for e in after}
+    served = {(e.name, e.year) for e in before}
+    if len(found) != len(after) or len(served) != len(before) or any(
+            key not in served and any(getattr(e, c) for c in columns) for key, e in found.items()):
+        return None  # un montant de cette colonne resterait tu
+    filled, sure, unsure = [], 0, 0
+    for old in before:
+        read = found.get((old.name, old.year))
+        gains = {c: getattr(read, c) for c in columns
+                 if read and read.total == old.total and getattr(old, c) is None and getattr(read, c)}
+        new = replace(old, **gains)
+        if gains and _proven_row(new, grids):
+            sure += 1
+        elif gains and abs(_missing(new)) < _missing(old):
+            unsure += 1
+        elif gains:
+            return None
+        filled.append(new)
+    return filled if sure and unsure * 3 <= sure else None
+
+
+def read_plain_titles(extractor: Any) -> None:
+    """D208-3 : une colonne à l'intitulé explicite n'est plus laissée vide.
+
+    EPD publie « Cash Salary », LMND « Options » : le tableau était servi sans cette
+    colonne, et rien ne le disait. Relu sur la grille seule quand une ligne servie est SOUS
+    son total ; seules des cases vides se remplissent
+    (`docs/phase0/intitules-explicites.md`). Posé en DERNIER des lectures de dirigeants.
+    """
+    if getattr(extractor, "_reads_plain_titles", False):
+        return
+    extract = extractor.extract_summary_compensation
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        # Les mesures rejouent des grilles gelées sans page : rien à chercher.
+        if not hasattr(tree, "iter") or not any(_missing(e) > 2 for e in entries or []):
+            return entries
+        totals = {f"{e.total:,}" for e in entries if e.total}
+        for raw in _titled_grids(extractor, tree, False, loose=True):
+            if not any(_amount_cells(row) & totals for row in raw):
+                continue
+            titled = _with_plain_titles(raw, extractor._classify_sct_column)
+            if titled is None:
+                continue
+            grid, columns = titled
+            filled = _with_filled_columns(entries, extract(_page_of(tree, grid)) or [], columns, [grid])
+            if filled:
+                return filled
+        return entries
+
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_plain_titles = True
 
 
 # D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.

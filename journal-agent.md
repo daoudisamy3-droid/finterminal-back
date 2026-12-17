@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 00:30 UTC — pilote local (Opus) : D203-3, aucun dirigeant chez Home Depot, IBM, Lockheed Martin ni Mattel (`#1192`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT` ; `#1190` et `#1191` vertes, laissées au pilote.
+- **Fait** : `#1192`, cache gouvernance `v58`. L'exercice écrit dans la colonne du nom est lu : `HD`, `IBM`, `LMT` 14 lignes chacun, `MAT`, `COLM`, `HVT`, `NGS`, `EVR`, et `TBI` sur un panel neuf de 147 circulaires. 121 lignes, toutes sur leur total ; aucun montant servi ne change ; tous les critères tenus.
+- **Ordre de fusion** : `#1190`, `#1191`, puis `#1192`, qui contient les deux. Si elle devient `dirty` après leur squash : `git merge origin/main` dans la branche.
+- **`#1190`** : section « Pour Daoudi » ajoutée en tête (elle manquait), reste du texte inchangé.
+- **Limite** : la forme de `LMT` / `NGS` et les colonnes « (h) » d'`IBM` n'ont pas de cas sur le panel neuf.
+- **Tests** : 2 échecs connus sur le poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `HD` (Decker 2025 : 16 191 127), `IBM`, `LMT`, plus `EL`, `SPGI`, `APH`. Puis D203-5, D208-3, D210-5, D212-5, D212-7, R87.
+
 ## 2026-12-16 23:20 UTC — pilote local (Opus) : D203-4, des années de paie manquaient sans que rien ne le dise (`#1191`)
 
 - **Entrée** : pas de `PAUSE`, verrou périmé (91 min) repris, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

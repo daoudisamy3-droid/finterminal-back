@@ -55,5 +55,10 @@ la forme.
 - **C5** : les panels portent au moins deux titres corrigés ; sinon la règle n'est pas prouvée hors
   des gels, et c'est dit.
 - **C6** : la lecture reste sous 18 s, plafond de la route.
+- **Second panel** (`neuf_2`), écrit après la lecture de `forme` et `neuf` et avant d'être lu, règles
+  **inchangées** : les deux premiers ne portaient que 53 tableaux servis et aucun cas. Celui-ci prend
+  toutes les sociétés dont un lot précédent servait déjà les dirigeants sans geler leur tableau :
+  cette règle ne les a jamais vues. Mêmes critères C1 à C6, et les lignes hors de leur total d'un
+  titre inchangé sont gelées aussi, pour juger C4.
 - **Refus** : un seul montant faux ajouté. Aucune règle n'est retouchée après lecture d'un panel neuf
   sans un panel de plus.

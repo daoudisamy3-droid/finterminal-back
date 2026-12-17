@@ -1,6 +1,7 @@
 """D216 : une paie totale servie plus basse que le salaire (CINF, AROW, HY).
 
     python -m scripts.measure_total_sous_salaire --fetch   # lit la SEC, fige les panels
+    python -m scripts.measure_total_sous_salaire --fetch-2
     python -m scripts.measure_total_sous_salaire           # analyse le gel et rejoue les grilles gelees
 
 Chaque circulaire est lue deux fois, avec la chaine d'avant le lot (`BEFORE`) et la
@@ -23,6 +24,7 @@ from scripts import measure_exercices_omis as omis
 from scripts.measure_actions_administrateurs import ROOT
 
 RAW = ROOT / "total-sous-salaire-brut.json"
+RAW_2 = ROOT / "total-sous-salaire-neuf-2-brut.json"
 OUT = ROOT / "total-sous-salaire.json"
 BEFORE = "aa87b515"
 CONTROL = ("CINF", "AROW", "HY", "ASAN", "SCI", "ENPH", "PI", "ARLP", "SCIA")
@@ -75,6 +77,51 @@ def panels() -> dict[str, list[str]]:
     return {"vu": chosen["vu"], "forme": form, "neuf": [s for s in chosen["neuf"] if s not in form]}
 
 
+def served_panel() -> list[str]:
+    """`neuf_2` : dirigeants servis par un lot passe, tableau jamais gele, regle jamais passee dessus."""
+    frozen = {s for s, t, _ in omis.base.cases._seen() if t == "executives"}
+    served: set[str] = set()
+    for path in ROOT.glob("*-brut.json"):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        panels_ = raw.get("panels") if isinstance(raw, dict) else None
+        for rows in panels_.values() if isinstance(panels_, dict) else ():
+            found = {s for s, r in rows.items() if isinstance(r, dict)
+                     and isinstance(r.get("executives"), dict) and r["executives"].get("after")}
+            if path == RAW:
+                frozen |= found
+            else:
+                served |= found
+    return sorted(served - frozen)
+
+
+def fetch_served() -> dict:
+    """Comme `omis.fetch`, en gardant aussi les lignes hors de leur total d'un titre inchange."""
+    keep: dict[str, list] = {}
+    analyse_rows, current = omis.base._rows, {}
+
+    def rows(entries) -> list[dict]:
+        found = analyse_rows(entries)
+        current["rows"] = found if found and "salary" in found[0] else current.get("rows", [])
+        return found
+
+    fetch_one = omis.base._fetch_one
+
+    def one(symbol: str, *chains) -> dict:
+        current.clear()
+        result = fetch_one(symbol, *chains)
+        keep[symbol] = [r for r in current.get("rows", []) if omis._off_total(r)]
+        return result
+
+    omis.base._rows, omis.base._fetch_one = rows, one
+    try:
+        raw = omis.fetch({"neuf_2": served_panel()})
+    finally:
+        omis.base._rows, omis.base._fetch_one = analyse_rows, fetch_one
+    for symbol, found in keep.items():
+        raw["panels"]["neuf_2"][symbol]["off_total"] = found
+    return raw
+
+
 def replay() -> dict:
     """Les grilles de paie gelees, avant et apres."""
     omis.base.BEFORE = BEFORE
@@ -95,27 +142,32 @@ def replay() -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--fetch-2", action="store_true")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     omis.BEFORE = BEFORE
-    if args.fetch:
-        if RAW.exists():  # un gel ne se relit pas
+    if args.fetch or args.fetch_2:
+        path = RAW if args.fetch else RAW_2
+        if path.exists():  # un gel ne se relit pas
             return 0
         if not os.environ.get("EDGAR_IDENTITY"):
             sys.stdout.write("EDGAR_IDENTITY absent : rien ecrit\n")
             return 3
-        raw = omis.fetch(panels())
+        raw = omis.fetch(panels()) if args.fetch else fetch_served()
         if any(sum("_error" in r for r in rows.values()) > len(rows) // 4
                for rows in raw["panels"].values()):
             sys.stdout.write("panel illisible : rien ecrit\n")
             return 3
-        RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n",
-                       encoding="utf-8")
+        path.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n",
+                        encoding="utf-8")
         return 0
     result: dict = {"gel": replay()}
-    if RAW.exists():
-        for panel, rows in json.loads(RAW.read_text(encoding="utf-8"))["panels"].items():
-            result[panel] = omis.base.analyse(rows)
+    for path in (RAW, RAW_2):
+        if path.exists():
+            for panel, rows in json.loads(path.read_text(encoding="utf-8"))["panels"].items():
+                result[panel] = omis.base.analyse(rows)
+                result[panel]["still_low"] = {
+                    s: kept for s, r in rows.items() if (kept := [x for x in r.get("off_total", []) if low(x)])}
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     return 0

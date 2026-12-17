@@ -2342,16 +2342,19 @@ def _single_award_grid(grid: list[list[str]], classify: Any, parse: Any) -> list
 
 def _merged_awards(headers: list[str], rows: list[list[str]], columns: list[int],
                    total: int | None, parse: Any,
-                   title: str = "Stock Awards ($)") -> list[list[str]]:
+                   title: str = "Stock Awards ($)", own_year: bool = False) -> list[list[str]]:
     """L'en-tête et les lignes, `columns` réunies en une : leur total publié, sinon leur somme."""
     starts = sorted({*columns, *(i for i, c in enumerate(headers) if c.strip()), len(headers)})
     blocks = {i: range(i, starts[starts.index(i) + 1]) for i in columns}
+    year = next((i for i, c in enumerate(headers) if _YEAR_TITLE.fullmatch(_flat_cell(c))), None)
 
     def merged(row: list[str]) -> list[str]:
         # Sans la case du nom, la ligne glisse à gauche (D189).
         gap = len(headers) - len(row)
         if gap < 0 or not _is_bare_year(next((c for c in row if c.strip()), "")):
             gap = 0
+        elif own_year and year is not None and _is_bare_year(row[year]):
+            gap = 0  # UEIC : la ligne est plus courte, son exercice est bien sous « Year »
         values = {}
         for i, block in blocks.items():
             cells = (_CELL_NOTES.sub("", row[j - gap].replace("$", "").strip()).strip()
@@ -2612,6 +2615,7 @@ _UNSETTLED_TITLE = re.compile(
     r"|(?:all\s*)?(?:stock|share)[\s-]*(?:based\s*)?compensation(?:\s*awards?)?"
     r"|options?\s*and\s*equity\s*awards?"
     r"|(?:equity|stock|share)[\s-]*bonus(?:es)?(?:\s*awards?)?(?:\s*in\s*lieu\s*of\s*cash)?"  # D203-7
+    r"|share[\s-]*based\s*awards?"  # UNF : des droits à la plus-value (D203-8)
     r")(?:\s*\(related to prior periods\))?",
     re.I,
 )
@@ -2978,7 +2982,7 @@ def _published_amounts(row: list[str]) -> dict[int, str] | None:
     found = {}
     for i, cell in enumerate(row[year + 1:], year + 1):
         bare = _CELL_NOTES.sub("", _flat_cell(cell).replace("$", "").strip()).strip()
-        if bare and not re.fullmatch(r"0|\d{1,3}(?:,\d{3})*|[‒-―−-]+", bare):
+        if bare and not re.fullmatch(r"-?0-?|\d{1,3}(?:,\d{3})*|[‒-―−-]+", bare):  # FCNCA « -0- »
             return None
         if bare:
             found[i] = bare
@@ -3289,6 +3293,137 @@ def read_by_rank(extractor: Any) -> None:
     extractor._extract_table_grid = extract_table_grid
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_by_rank = True
+
+
+# UNF nomme « Share-Based Awards » des droits à la plus-value ; les autres sont hors du total.
+_NOT_THE_SHARES = re.compile(
+    r"share-?\s*based|\btotal|modif|incremental|waived|cancell?ed|\bannual\b|\badjusted", re.I)
+_LEFT_AWARD = re.compile(r"awards?(?![a-z])|\b[pr]sus?\b|\b(?:stock|shares?|equity)\b", re.I)
+_CANCELLED_AWARDS = re.compile(r"\s*with(?:out)?\s*(?:all|any)\s*cancell?ed\b", re.I)
+
+
+def _with_whole_awards(grid: list[list[str]], classify: Any, parse: Any) -> list[list[str]] | None:
+    """La grille dont TOUTES les colonnes d'actions tiennent en une, ou `None` s'il n'y en a qu'une.
+
+    PTRN publie deux totaux « With All » et « Without Any Cancelled Stock Awards » : ce
+    sont des totaux, pas des actions, et D204 garde celui qui vaut la somme de la ligne.
+    """
+    head = next((i for i, row in enumerate(grid[:4])
+                 if sum(w in " ".join(row).lower() for w in _SCT_KEYWORDS) >= 2), None)
+    if head is None:
+        return None
+    above = " ".join(c for row in grid[:head] for c in row)
+    totals = {i for i, c in enumerate(grid[head]) if _CANCELLED_AWARDS.match(c)
+              and re.search(r"\btotal\b", above, re.I)}
+    headers = ["Total ($)" if i in totals else c for i, c in enumerate(grid[head])]
+    columns = [i for i, c in enumerate(headers) if not _NOT_THE_SHARES.search(c) and (
+        classify(c) == "stock_awards"
+        or _STOCK_TITLE.fullmatch(_TITLE_NOTES.sub("", _flat_cell(c)).strip()))]
+    if any(i not in columns and classify(c) is None and _LEFT_AWARD.search(_flat_cell(c))
+           for i, c in enumerate(headers)):
+        return None  # FOXF « Elective Cash-to-PSU Conversion » : le morceau serait servi comme le tout
+    if len(columns) > 1:
+        return [*grid[:head], *_merged_awards(
+            headers, grid[head + 1:], columns, None, parse, own_year=True)]
+    return [*grid[:head], headers, *grid[head + 1:]] if totals else None
+
+
+def _with_completed_awards(before: list, after: list, grids: list[list[list[str]]]) -> list | None:
+    """Les lignes relues si seules les actions y changent, prouvées ; ou `None`.
+
+    Une ligne est prouvée quand elle tombe sur son total, ou quand ce qui lui manque est
+    UN montant imprimé dans une colonne qu'on ne range pas et que la ligne publiée tombe
+    juste (RGR, « Profit Sharing »). Une ligne sur quatre au plus peut rester à côté d'un total
+    mal additionné par l'émetteur (UEIC, 740 $ et 1 000 $ ; LFUS, 9 000 $) si elle s'en rapproche.
+    """
+    after = _without_empty_twins(after)
+    served = {(e.name, e.year): e for e in before}
+    found = {(e.name, e.year): e for e in after}
+    if len(served) != len(before) or len(found) != len(after) or not served.keys() <= found.keys():
+        return None
+
+    def missing(entry: Any) -> int:
+        return (entry.total or 0) - sum(
+            getattr(entry, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total")
+
+    def proven(entry: Any) -> bool:
+        if _on_total(entry, _COMPENSATION_COLUMNS):
+            return True
+        # La même ligne sort de chaque relecture, glissée ou réunie : toutes doivent le dire.
+        own = _printed_rows(entry, grids)
+        return bool(own) and all(abs(sum(row.values()) - 2 * entry.total) <= 2
+                                 and missing(entry) in row.values() for row in own)
+
+    people = {name for name, _ in served}
+    kept, sure, unsure = [], 0, 0
+    for key, new in found.items():
+        old = served.get(key)
+        if old and all(getattr(old, c) == getattr(new, c) for c in _COMPENSATION_COLUMNS):
+            kept.append(old)
+            continue
+        if old is None:
+            if key[0] in people and proven(new):
+                kept.append(new)
+            continue
+        if _on_total(old, _COMPENSATION_COLUMNS) or any(
+                getattr(old, c) not in (None, getattr(new, c))
+                for c in _COMPENSATION_COLUMNS if c != "stock_awards"):
+            return None
+        if proven(new):
+            sure += 1
+        elif old.total is not None and abs(missing(new)) < missing(old):
+            unsure += 1
+        else:
+            return None
+        kept.append(new)
+    return kept if sure and unsure * 3 <= sure else None
+
+
+def read_whole_awards(extractor: Any) -> None:
+    """D203-8 : deux colonnes d'actions, une seule servie comme si c'était le tout.
+
+    UEIC servait 66 085 $ d'actions pour 119 420 + 66 085. D208 les réunit déjà, mais ne
+    garde que les tableaux où CHAQUE ligne tombe sur son total : une addition fausse de
+    l'émetteur, ou une colonne qu'on ne range pas, et le morceau restait. Rejoué avec toute
+    la chaîne quand une ligne servie ne tombe pas sur son total
+    (`docs/phase0/actions-partielles.md`). Posé en DERNIER des lectures de dirigeants.
+    """
+    if getattr(extractor, "_reads_whole_awards", False):
+        return
+    extract_grid = extractor._extract_table_grid
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        grid = extract_grid(table)
+        if getattr(reading, "grids", None) is None:
+            return grid
+        whole = _with_whole_awards(grid, extractor._classify_sct_column, extractor._parse_comp_dollar)
+        reading.several = reading.several or whole is not None
+        if not reading.merging:
+            return grid
+        reading.grids.append(grid)
+        return whole or grid
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        if tree is None:
+            return extract(tree)
+        reading.grids, reading.several, reading.merging = [], False, False
+        try:
+            entries = extract(tree)
+            if not entries or not reading.several or all(
+                    _on_total(e, _COMPENSATION_COLUMNS) for e in entries):
+                return entries
+            reading.merging = True
+            found = extract(tree) or []
+            grids = reading.grids
+        finally:
+            reading.grids = None
+        return _with_completed_awards(entries, found, grids) or entries
+
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_whole_awards = True
 
 
 # D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.

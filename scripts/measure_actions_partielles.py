@@ -25,6 +25,7 @@ from scripts import measure_exercices_omis as omis
 from scripts import measure_lignes_glissees as shifted
 from scripts.measure_actions_administrateurs import ROOT
 from scripts.measure_numero_du_bulletin import SEARCH
+from scripts.measure_remuneration_dirigeant import ATTEMPTS
 
 RAWS = (ROOT / "actions-partielles-brut.json", ROOT / "actions-partielles-brut-2.json")
 OUT = ROOT / "actions-partielles.json"
@@ -44,8 +45,15 @@ MAX_TARGETS = 60
 
 def _json(url: str) -> dict:
     request = urllib.request.Request(url, headers={"User-Agent": os.environ["EDGAR_IDENTITY"]})
-    with urllib.request.urlopen(request, timeout=60) as answer:
-        return json.load(answer)
+    for attempt in range(ATTEMPTS):  # la recherche plein texte rend des 500 passagers
+        try:
+            with urllib.request.urlopen(request, timeout=60) as answer:
+                return json.load(answer)
+        except OSError:
+            if attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise AssertionError("jamais atteint")
 
 
 def _targets(read: set[str], year: tuple[str, str]) -> list[str]:
@@ -80,10 +88,13 @@ def panels() -> dict[str, list[str]]:
 
 
 def _checked(rows: dict[str, dict]) -> dict:
-    """C0 : le compte des lignes, et le montant publie parmi ceux de son exercice."""
-    return {s: [r["executives"]["after"] == count and any(
-                    row["year"] == year and row[column] == amount for row in r["executives"]["rows"]),
-                r["executives"]["after"]]
+    """C0 : le compte des lignes, et le montant publie parmi ceux de son exercice.
+
+    Un titre inchange n'a pas ses lignes au gel : UNF, dont les actions ne doivent PAS bouger.
+    """
+    return {s: [r["executives"]["after"] == count and (s == "UNF" and r["executives"]["same"] or any(
+                    row["year"] == year and row[column] == amount
+                    for row in r["executives"].get("rows", ()))), r["executives"]["after"]]
             for s, (count, year, column, amount) in CONTROL.items() for r in [rows[s]]}
 
 

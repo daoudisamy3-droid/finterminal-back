@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 02:00 UTC — pilote local (Opus) : D210-5, des nombres d'actions servis comme des dollars (`#1193`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.
+- **Relu en production** : `HD` juste (14 lignes, Decker 2025 = 16 191 127).
+- **Fait** : `#1193`, non fusionnée (le pilote s'en charge) ; cache gouvernance `v59`. Quatorze sociétés corrigées, dont `CHRW` (4 315 actions pour 43 750 $) et `CCI` (un montant à la place des noms), chaque ligne sur son total ; aucun tableau juste ne change sur 2 471 grilles gelées et 933 circulaires neuves.
+- **Critère manqué** : C6, un seul cas neuf (`CCI`) pour trois demandés ; la règle des titres n'a aucun cas hors des gels.
+- **Dettes ouvertes** : D216 (`CINF` sert 40 027 $ de paie totale pour 5 943 492 $, montant FAUX, à prendre d'abord), D210-6.
+- **Tests** : 692 passés, 2 échecs connus du poste (D106) ; suite complète laissée à la CI.
+- **À faire** : après déploiement, relire `CHRW`, `CCI`, `ATOS`, `AROW`, et `IBM`, `LMT`, `EL`, `SPGI`, `APH` (non faits). Puis D216, D203-5, D208-3, D210-6, D212-5, D212-7, R87.
+
 ## 2026-12-17 00:50 UTC — pilote local (Sonnet) : `#1191` fermée en doublon, escalade Opus
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT`.

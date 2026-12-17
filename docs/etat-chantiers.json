@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 03:30 UTC",
-      "reveil_precedent": "D216 : une paie totale affichée plus basse que le salaire",
-      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-7, puis R87",
+      "mis_a_jour": "2026-12-17 04:35 UTC",
+      "reveil_precedent": "D212-7 : des résolutions manquaient chez Home Depot, Chevron et Dollar General",
+      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-8, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -792,7 +792,8 @@
     { "ref": "D212-4", "type": "dette", "titre": "Gouvernance : une phrase du mode d'emploi à la place du titre d'une résolution", "etat": "LIVRÉ", "pr": "#1186", "note": "114 titres faux trouvés sur 780 sociétés lues : 98 remplacés par le vrai, 16 laissés vides. Monolithic Power et Boston Scientific, suivies, sont corrigées." },
     { "ref": "D212-5", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Coca-Cola, et des résolutions en chiffres romains", "etat": "PRÊT", "pr": "—", "note": "Ni détenus ni suivis." },
     { "ref": "D212-6", "type": "dette", "titre": "Gouvernance : une seule résolution affichée quand le numéro suit le titre", "etat": "LIVRÉ", "pr": "#1187", "note": "26 résolutions retrouvées chez dix sociétés, sur 1 074 circulaires lues. Churchill Downs passe d'une à trois, Park National d'une à cinq. Aucune détenue ni suivie." },
-    { "ref": "D212-7", "type": "dette", "titre": "Gouvernance : aucune résolution affichée chez Dollar General", "etat": "PRÊT", "pr": "—", "note": "Ses titres sont numérotés d'après le bulletin de vote. Ni détenue ni suivie." },
+    { "ref": "D212-7", "type": "dette", "titre": "Gouvernance : des résolutions manquantes ou sans titre chez Home Depot, Chevron et Dollar General", "etat": "LIVRÉ", "pr": "#NUM", "note": "Home Depot affichait trois résolutions sur douze, Dollar General aucune, Chevron six sans titre. 40 résolutions retrouvées sur 70 documents jamais lus, aucune retirée." },
+    { "ref": "D212-8", "type": "dette", "titre": "Gouvernance : des avis du conseil vides ou faux sur la fréquence des votes", "etat": "PRÊT", "pr": "—", "note": "Aucune résolution chez Tenon Medical ; un « pour » affiché à tort chez Riley Permian. Ni détenues ni suivies." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
@@ -828,6 +829,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 04:35 UTC", "etape": "Gouvernance : des résolutions manquaient chez Home Depot, Chevron et Dollar General (D212-7)", "resultat": "Home Depot affiche douze résolutions au lieu de trois, Dollar General six au lieu d'aucune, et les six de Chevron ont leur titre.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8, puis R87." },
     { "date": "2026-12-17 03:30 UTC", "etape": "Gouvernance : une paie totale plus basse que le salaire (D216)", "resultat": "Cincinnati Financial affichait 40 027 $ pour un dirigeant payé 5 943 492 $. Neuf sociétés corrigées, dont Asana, Enphase et Service Corporation ; aucune ligne déjà juste ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-7, puis R87." },
     { "date": "2026-12-17 01:45 UTC", "etape": "Gouvernance : des nombres d'actions affichés comme des dollars (D210-5)", "resultat": "C.H. Robinson affichait 4 315 $ d'actions pour un administrateur qui en a reçu 43 750. Crown Castle affichait un montant à la place des noms. Quatorze sociétés corrigées, aucun tableau déjà juste ne change.", "suite": "D216, D203-5, D208-3, D210-6, D212-5, D212-7, puis R87." },
     { "date": "2026-12-17 00:20 UTC", "etape": "Gouvernance : aucun dirigeant chez Home Depot, IBM et Lockheed Martin (D203-3)", "resultat": "Home Depot, IBM et Lockheed Martin affichent quatorze lignes de paie chacune, au lieu d'aucune. Neuf sociétés corrigées ; aucun montant déjà affiché ne change.", "suite": "D203-5, D208-3, D210-5, D212-5, D212-7, puis R87." },

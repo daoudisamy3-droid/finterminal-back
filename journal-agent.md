@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 06:35 UTC — pilote local (Sonnet) : F139, repères du secteur et du pays (`front#291`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : back, donc ligne front.
+- **Fait** : `front#291`, CI verte, non fusionnée (le pilote s'en charge) ; bloc en bas de Valorisation › Intrinsèque. Route vue en production sur `EOG` (142 sociétés, 6,25 %).
+- **Vérifié** : build, chaque `check:*` et smoke par code de sortie ; `check:unit` rouge au premier passage (deux attentes épinglées), verte ensuite.
+- **Écart** : verrou posé après les premières écritures dans le clone du front, pas avant.
+- **Au réveil suivant** : après la fusion de `front#291`, passer F139 à `LIVRÉ` (`front#291`) dans une PR back ; puis D203-5, D208-3, D210-6, D212-5, D212-8.
+
 ## 2026-12-17 05:55 UTC — pilote local (Sonnet) : `#1195` (D212-7) remise d'aplomb
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert.

@@ -1329,7 +1329,10 @@ class EDGARService:
     #
     # v62 (D212-8) : un vote de fréquence n'a ni « pour » ni « contre ». Un payload v61 de
     # PBF sert « pour » à qui demande tous les combien d'années voter.
-    _GOVERNANCE_CACHE_VERSION = "v62"
+    #
+    # v63 (D212-9) : « recommends that the stockholders vote FOR » est un avis. Un payload
+    # v62 de CHDN ou de HD sert `null` là où le conseil dit « pour ».
+    _GOVERNANCE_CACHE_VERSION = "v63"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

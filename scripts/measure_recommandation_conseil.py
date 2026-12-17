@@ -117,7 +117,7 @@ def fetch_one(accession: str) -> dict:
         row["apres"] = keyed.get(row["number"], {}).get("recommendation")
         if row["apres"] != row["recommendation"]:
             row["extraits"] = _extract(
-                text, row["description"], row["number"], [*old, governance._BOARD_SAYS])
+                text, row["description"], row["number"], [*old, governance._SAYS])
     return {"accession": accession, "form": filing.form, "proposals": served}
 
 

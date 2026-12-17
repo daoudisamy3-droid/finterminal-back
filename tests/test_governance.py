@@ -3650,6 +3650,71 @@ def test_the_vote_on_a_frequency_gets_no_verdict(said):
     assert _board_sentence(text) == {1: "FOR", 2: None}
 
 
+@pytest.mark.parametrize("said", [
+    "The Audit Committee and the Board of Directors recommend that the shareholders of Park vote FOR",  # PRK
+    "The Board unanimously recommends that the stockholders vote “FOR”",
+    "The Board of Directors recommends voting “FOR”",
+    "Our Board of Trustees recommends a vote “ FOR ”",
+    "The Board of Directors recommends a vote \x93FOR\x94",
+    "The Board has approved the plan, declared it advisable and recommends that you vote or give "
+    "instruction to vote “FOR”",
+    "WE RECOMMEND THAT YOU VOTE “FOR”",  # HD
+])
+def test_the_board_recommends_in_many_wordings(said):
+    """D212-9 (`docs/phase0/avis-tournures.md`) : l'avis sortait vide."""
+    text = f"Proposal 1: Ratification of the appointment of KPMG LLP.\n{said} this proposal.\n"
+    assert _board_sentence(text) == {1: "FOR"}
+
+
+@pytest.mark.parametrize("said", [
+    "Our Compensation Committee recommends that the stockholders vote FOR",
+    "The Audit Committee of the Board of Directors recommends voting FOR",
+    "The Board did not meet. Glass Lewis recommends that the stockholders vote FOR",
+    "Why does the Board of Directors not recommend voting FOR",
+    "The Trustees considered whether to recommend that shareholders vote FOR",
+])
+def test_whoever_is_not_the_board_recommends_nothing(said):
+    text = f"Proposal 1: Ratification of the appointment of KPMG LLP.\n{said} this proposal.\n"
+    assert _board_sentence(text) == {1: None}
+
+
+def test_a_nomination_is_not_a_vote():
+    """PTSI : « a person it recommends for nomination as a director »."""
+    text = ("Proposal 1: Election of five directors to serve one year.\n"
+            "The Board has no minimum criteria for a person it recommends for nomination.\n")
+    assert _board_sentence(text) == {1: None}
+
+
+def test_the_advice_on_the_auditor_is_not_lent_to_a_holder_proposal():
+    """ABBV 2026 : « pour » servi sur la proposition d'un actionnaire, seul titre numéroté."""
+    text = ("Proposal 1: Stockholder Proposal on Independent Board Chair.\n"
+            "The Board therefore recommends you vote “FOR” ratification of the independent auditor.\n")
+    assert _board_sentence(text) == {1: None}
+
+
+@pytest.mark.parametrize("named, numbers", [
+    ("proposals 2 and 3: shareholder proposals", {2, 3}), ("proposal 2", {2})])
+def test_the_names_of_the_proposals_may_start_the_next_line(named, numbers):
+    """LUV : « a vote “AGAINST” », puis « proposals 5 and 6 » à la ligne ; CBOE au singulier."""
+    text = ("Proposal 1: Ratification of the selection of independent auditors.\n"
+            f"The Board recommends a vote “AGAINST”\n{named}.\n")
+    assert governance.board_advice(text).keys() == numbers
+
+
+def test_a_blank_line_may_cut_the_sentence_of_the_board():
+    text = ("Proposal 1: Ratification of the appointment of KPMG LLP.\n"
+            "The Board of Directors unanimously\n\nrecommends that shareholders vote FOR Proposal 1.\n")
+    assert _board_sentence(text) == {1: "FOR"}
+
+
+def test_the_holder_who_recommends_its_own_proposal_is_not_the_board():
+    text = ("Proposal 1: Stockholder proposal on a report on lobbying.\n"
+            "We recommend that you vote FOR this proposal.\n")
+    assert _board_sentence(text) == {1: None}
+    assert _board_sentence(text + "The Board recommends voting AGAINST this proposal.\n") == {
+        1: "AGAINST"}
+
+
 def test_a_shareholder_proposal_on_a_frequency_keeps_its_verdict():
     text = ("Proposal 1: Stockholder proposal on the frequency of lobbying reports.\n"
             "The Board recommends that you vote AGAINST this proposal.\n")

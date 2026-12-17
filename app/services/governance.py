@@ -3616,8 +3616,8 @@ def board_advice(text: str) -> dict[int, list[tuple[str, str]]]:
     advice: dict[int, list[tuple[str, str]]] = {}
     ours: dict[int, list[tuple[str, str]]] = {}
     for hit in _board_sentences(text):
-        # « a vote “AGAINST”↵proposals 5 and 6 » (LUV) : pas un titre.
-        rest = re.sub(r"\A([\"”]?)\s+(?=proposals\s)", r"\1 ",
+        # « AGAINST”↵proposals 5 and 6 » (LUV), « AGAINST↵proposal 5 » (CBOE) : pas un titre.
+        rest = re.sub(r"\A([\"”]?)\s+(?=proposals\s|(?-i:proposal)\s)", r"\1 ",
                       text[hit.end:hit.end + 400], flags=re.I)
         rest = _CARD_HEADER.sub("", _SENTENCE_END.split(rest, maxsplit=1)[0])
         verdict, named, names = hit.verdict, {}, False

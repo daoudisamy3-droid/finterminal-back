@@ -3692,11 +3692,13 @@ def test_the_advice_on_the_auditor_is_not_lent_to_a_holder_proposal():
     assert _board_sentence(text) == {1: None}
 
 
-def test_the_names_of_the_proposals_may_start_the_next_line():
-    """LUV : « a vote “AGAINST” », puis « proposals 5 and 6 » à la ligne."""
+@pytest.mark.parametrize("named, numbers", [
+    ("proposals 2 and 3: shareholder proposals", {2, 3}), ("proposal 2", {2})])
+def test_the_names_of_the_proposals_may_start_the_next_line(named, numbers):
+    """LUV : « a vote “AGAINST” », puis « proposals 5 and 6 » à la ligne ; CBOE au singulier."""
     text = ("Proposal 1: Ratification of the selection of independent auditors.\n"
-            "The Board recommends a vote “AGAINST”\nproposals 2 and 3: shareholder proposals.\n")
-    assert governance.board_advice(text).keys() == {2, 3}
+            f"The Board recommends a vote “AGAINST”\n{named}.\n")
+    assert governance.board_advice(text).keys() == numbers
 
 
 def test_a_blank_line_may_cut_the_sentence_of_the_board():

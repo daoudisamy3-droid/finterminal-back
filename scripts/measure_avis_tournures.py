@@ -30,7 +30,7 @@ from scripts import measure_recommandation_conseil as d207
 from scripts import measure_vote_de_frequence as d2128
 
 BEFORE = "e174fd67"
-NEW = {"neuf14": ("2024/QTR2", 150), "neuf15": ("2025/QTR1", 150)}
+NEW = {"neuf14": ("2024/QTR2", 150)}
 KNOWN = (*d2128.KNOWN, *d2128.NEW)
 BEFORE_FILE = d212.TEXTS.parent / "governance_avant_d2129.py"
 

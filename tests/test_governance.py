@@ -3787,7 +3787,8 @@ def test_a_year_title_under_the_name_title_is_read(untitled_extractor):
 @pytest.mark.parametrize("rows", [
     _year_in_name(["Ann Lee"], []),  # un exercice déjà servi revient : un nom manque
     _year_in_name([], ["Bo Ray"]),  # aucun nom devant le premier exercice
-    _year_in_name(["Former Officers", "Ann Lee"], ["Bo Ray"]),  # une section, puis un nom
+    # une section, puis un nom : sans la garde, la paie de Bo Ray va à Ann Lee
+    _year_in_name(["Ann Lee"], ["Former Officers", "Bo Ray"]),
 ])
 def test_a_year_without_its_person_is_refused(untitled_extractor, rows):
     assert not untitled_extractor.extract_summary_compensation(_pay_page([_IN_NAME], *rows))

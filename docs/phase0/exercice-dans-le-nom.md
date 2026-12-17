@@ -48,3 +48,31 @@ Panel neuf : la moitié (`[::2]`) des titres gelés sans tableau de dirigeants e
 
 Attendu : la forme est rare (8 grilles sur 2 653). Le panel neuf juge surtout l'absence de
 casse ; il peut ne porter aucun cas.
+
+## Résultats (`scripts/measure_exercice_dans_le_nom.py`, 2026-12-17)
+
+| | grilles gelées | 25 titres vus, en direct | panel neuf |
+|---|---|---|---|
+| lus | 2 653 | 25 | 147 (141 titres n'en déposent pas) |
+| dirigeants servis, avant → après | — | 17 → 25 | 58 → 59 (`TBI`, 15 lignes) |
+| lignes gagnées, toutes sur leur total | 106 | 106 | 15 |
+| montants déjà servis qui changent | 0 | 0 | 0 |
+
+- **C0 tenu** : `HD` 14 lignes, `IBM` 14, `LMT` 14, `MAT` 16, `COLM` 16, `EVR` 13, `HVT` 12, `NGS` 7.
+- **C1 tenu** : ni montant, ni ligne, ni administrateur ne change. `EOG`, `CRWD`, `TMDX`, `TTAN`,
+  `ARDX`, `BSX`, `ADBE`, `PODD`, `NAVN`, `RS`, `MPWR` identiques.
+- **C2 tenu** : les quinze lignes de `TBI` (« Name and Principal Position / Year ») relues une à
+  une sur la page. Aucune règle retouchée après lecture.
+- **C3 tenu** : le total balisé du dirigeant principal est retrouvé chez les neuf.
+- **C4 tenu** : au plus 0,6 s de plus sur sept circulaires lentes, dans le bruit de la mesure.
+  `CITR` prend 16 s avant comme après, près du plafond.
+- **R3 sert** : gardes ôtées, la paie d'une personne dont le nom manque, ou qui suit une section
+  « Former Officers », sort sous le nom de la précédente en tombant sur son total.
+- **Limite** : un seul cas sur le panel neuf, de la première forme. Celle de `LMT` et `NGS`, et les
+  colonnes « (h) » d'`IBM`, n'ont pour preuve que les titres qui ont servi à les écrire.
+
+## Restent
+
+Cinquante des 58 grilles gelées vides, pour d'autres causes, versées à D203-5 : `MDXG` (« Period »),
+`LAZ` (« Incentive Awards » sur deux colonnes), `THRY` et `BB` (« Equity Awards »), `GDRZF` (nombre de
+titres et dollars en colonnes jumelles), et 45 non cherchées.

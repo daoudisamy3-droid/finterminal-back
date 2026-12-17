@@ -1320,7 +1320,10 @@ class EDGARService:
     #
     # v59 (D210-5) : un nombre de titres n'est plus un montant. Un payload v58 de ATOS ou
     # VTVT sert les options détenues par ses administrateurs comme des dollars.
-    _GOVERNANCE_CACHE_VERSION = "v59"
+    #
+    # v60 (D216) : un montant n'est plus servi sous l'intitulé d'à côté. Un payload v59 de
+    # CINF sert 40 027 $ de paie totale pour 5 943 492 $.
+    _GOVERNANCE_CACHE_VERSION = "v60"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2326,6 +2329,7 @@ def _fetch_governance_sync(
     governance.read_stock_titles(html_extractor)  # D208, après D199
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_rows_under_year(html_extractor)  # D203-2, après D203
+    governance.read_by_rank(html_extractor)  # D216, après D203-2
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_security_counts(html_extractor)  # D210-5, après D210
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne

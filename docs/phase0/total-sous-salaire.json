@@ -1,0 +1,2316 @@
+{
+ "gel": {
+  "grids": 2836,
+  "changed": {
+   "AROW": {
+    "rows": [
+     6,
+     13
+    ],
+    "low": [
+     6,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "David S. DeMarco",
+      "title": "President and CEO",
+      "year": 2025,
+      "salary": 715850,
+      "bonus": null,
+      "stock_awards": 243265,
+      "option_awards": null,
+      "non_equity_incentive": 379401,
+      "pension_change": 171248,
+      "other_compensation": 62642,
+      "total": 1572406
+     },
+     {
+      "name": "David S. DeMarco",
+      "title": "President and CEO",
+      "year": 2024,
+      "salary": 695000,
+      "bonus": null,
+      "stock_awards": 103926,
+      "option_awards": null,
+      "non_equity_incentive": 312750,
+      "pension_change": 96736,
+      "other_compensation": 25274,
+      "total": 1233686
+     },
+     {
+      "name": "David S. DeMarco",
+      "title": "President and CEO",
+      "year": 2023,
+      "salary": 502308,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": 40100,
+      "non_equity_incentive": 215625,
+      "pension_change": 151195,
+      "other_compensation": 34304,
+      "total": 943532
+     },
+     {
+      "name": "Penko K. Ivanov",
+      "title": "SEVP, CFO, Treasurer and CAO",
+      "year": 2025,
+      "salary": 422300,
+      "bonus": null,
+      "stock_awards": 102526,
+      "option_awards": null,
+      "non_equity_incentive": 179055,
+      "pension_change": 29508,
+      "other_compensation": 53647,
+      "total": 787036
+     },
+     {
+      "name": "Penko K. Ivanov",
+      "title": "SEVP, CFO, Treasurer and CAO",
+      "year": 2024,
+      "salary": 410000,
+      "bonus": null,
+      "stock_awards": 43305,
+      "option_awards": null,
+      "non_equity_incentive": 151700,
+      "pension_change": 11329,
+      "other_compensation": 43487,
+      "total": 659821
+     },
+     {
+      "name": "Penko K. Ivanov",
+      "title": "SEVP, CFO, Treasurer and CAO",
+      "year": 2023,
+      "salary": 310154,
+      "bonus": 40000,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": 97500,
+      "pension_change": null,
+      "other_compensation": 21678,
+      "total": 469332
+     },
+     {
+      "name": "Andrew J. Wise",
+      "title": "SEVP, CRO and Corporate Secretary (g)",
+      "year": 2025,
+      "salary": 375950,
+      "bonus": null,
+      "stock_awards": 91273,
+      "option_awards": null,
+      "non_equity_incentive": 159403,
+      "pension_change": 46607,
+      "other_compensation": 55983,
+      "total": 729216
+     },
+     {
+      "name": "Andrew J. Wise",
+      "title": "SEVP, CRO and Corporate Secretary (g)",
+      "year": 2024,
+      "salary": 365000,
+      "bonus": null,
+      "stock_awards": 51976,
+      "option_awards": null,
+      "non_equity_incentive": 135050,
+      "pension_change": 24759,
+      "other_compensation": 48344,
+      "total": 625129
+     },
+     {
+      "name": "Andrew J. Wise",
+      "title": "SEVP, CRO and Corporate Secretary (g)",
+      "year": 2023,
+      "salary": 336538,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": 40100,
+      "non_equity_incentive": 105000,
+      "pension_change": 47382,
+      "other_compensation": 41458,
+      "total": 570478
+     },
+     {
+      "name": "Marc J. Yrsha",
+      "title": "SEVP and CBO",
+      "year": 2025,
+      "salary": 375950,
+      "bonus": null,
+      "stock_awards": 81263,
+      "option_awards": null,
+      "non_equity_incentive": 159403,
+      "pension_change": 40344,
+      "other_compensation": 51309,
+      "total": 708269
+     },
+     {
+      "name": "Marc J. Yrsha",
+      "title": "SEVP and CBO",
+      "year": 2024,
+      "salary": 325000,
+      "bonus": null,
+      "stock_awards": 36378,
+      "option_awards": null,
+      "non_equity_incentive": 120250,
+      "pension_change": 10126,
+      "other_compensation": 45437,
+      "total": 537191
+     },
+     {
+      "name": "Michael J. Jacobs",
+      "title": "EVP and CIO",
+      "year": 2025,
+      "salary": 260000,
+      "bonus": null,
+      "stock_awards": 47005,
+      "option_awards": null,
+      "non_equity_incentive": 96460,
+      "pension_change": 41468,
+      "other_compensation": 25696,
+      "total": 470629
+     },
+     {
+      "name": "Brooke M. Pancoe",
+      "title": "EVP and CHRO",
+      "year": 2025,
+      "salary": 260000,
+      "bonus": null,
+      "stock_awards": 45014,
+      "option_awards": null,
+      "non_equity_incentive": 96460,
+      "pension_change": 21276,
+      "other_compensation": 24777,
+      "total": 447527
+     }
+    ]
+   },
+   "ARLP": {
+    "rows": [
+     15,
+     15
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Joseph W. Craft III",
+      "title": "President, Chief Executive Officer and Chairman",
+      "year": 2021,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 1
+     },
+     {
+      "name": "Joseph W. Craft III",
+      "title": "President, Chief Executive Officer and Chairman",
+      "year": 2020,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 1
+     },
+     {
+      "name": "Joseph W. Craft III",
+      "title": "President, Chief Executive Officer and Chairman",
+      "year": 2019,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 12962,
+      "total": 12963
+     },
+     {
+      "name": "Brian L. Cantrell",
+      "title": "Senior Vice President and Chief Financial Officer",
+      "year": 2021,
+      "salary": 309846,
+      "bonus": null,
+      "stock_awards": 567182,
+      "option_awards": null,
+      "non_equity_incentive": 250000,
+      "pension_change": null,
+      "other_compensation": 30443,
+      "total": 1157471
+     },
+     {
+      "name": "Brian L. Cantrell",
+      "title": "Senior Vice President and Chief Financial Officer",
+      "year": 2020,
+      "salary": 309846,
+      "bonus": 289513,
+      "stock_awards": 756965,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 181843,
+      "total": 1538167
+     },
+     {
+      "name": "Brian L. Cantrell",
+      "title": "Senior Vice President and Chief Financial Officer",
+      "year": 2019,
+      "salary": 299846,
+      "bonus": null,
+      "stock_awards": 529161,
+      "option_awards": null,
+      "non_equity_incentive": 213000,
+      "pension_change": null,
+      "other_compensation": 66612,
+      "total": 1108619
+     },
+     {
+      "name": "R. Eberley Davis",
+      "title": "Senior Vice President, General Counsel and Secretary",
+      "year": 2021,
+      "salary": 351635,
+      "bonus": null,
+      "stock_awards": 722394,
+      "option_awards": null,
+      "non_equity_incentive": 365000,
+      "pension_change": null,
+      "other_compensation": 41768,
+      "total": 1480797
+     },
+     {
+      "name": "R. Eberley Davis",
+      "title": "Senior Vice President, General Counsel and Secretary",
+      "year": 2020,
+      "salary": 351635,
+      "bonus": 377249,
+      "stock_awards": 964133,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 248531,
+      "total": 1941548
+     },
+     {
+      "name": "R. Eberley Davis",
+      "title": "Senior Vice President, General Counsel and Secretary",
+      "year": 2019,
+      "salary": 341154,
+      "bonus": null,
+      "stock_awards": 673993,
+      "option_awards": null,
+      "non_equity_incentive": 274000,
+      "pension_change": null,
+      "other_compensation": 86768,
+      "total": 1375915
+     },
+     {
+      "name": "Kirk D. Tholen",
+      "title": "Senior Vice President; also President Alliance Minerals, LLC",
+      "year": 2021,
+      "salary": 509615,
+      "bonus": 500000,
+      "stock_awards": 1194061,
+      "option_awards": null,
+      "non_equity_incentive": 540000,
+      "pension_change": null,
+      "other_compensation": 152688,
+      "total": 2896364
+     },
+     {
+      "name": "Kirk D. Tholen",
+      "title": "Senior Vice President; also President Alliance Minerals, LLC",
+      "year": 2020,
+      "salary": 500000,
+      "bonus": 500000,
+      "stock_awards": 862779,
+      "option_awards": null,
+      "non_equity_incentive": 500000,
+      "pension_change": null,
+      "other_compensation": 421764,
+      "total": 2784543
+     },
+     {
+      "name": "Kirk D. Tholen",
+      "title": "Senior Vice President; also President Alliance Minerals, LLC",
+      "year": 2019,
+      "salary": null,
+      "bonus": 500000,
+      "stock_awards": 1016237,
+      "option_awards": null,
+      "non_equity_incentive": 83000,
+      "pension_change": null,
+      "other_compensation": 69978,
+      "total": 1669215
+     },
+     {
+      "name": "Thomas M. Wynne",
+      "title": "Senior Vice President and Chief Operating Officer",
+      "year": 2021,
+      "salary": 411769,
+      "bonus": null,
+      "stock_awards": 835818,
+      "option_awards": null,
+      "non_equity_incentive": 400000,
+      "pension_change": null,
+      "other_compensation": 43588,
+      "total": 1691175
+     },
+     {
+      "name": "Thomas M. Wynne",
+      "title": "Senior Vice President and Chief Operating Officer",
+      "year": 2020,
+      "salary": 411769,
+      "bonus": 391899,
+      "stock_awards": 1114122,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 267645,
+      "total": 2185435
+     },
+     {
+      "name": "Thomas M. Wynne",
+      "title": "Senior Vice President and Chief Operating Officer",
+      "year": 2019,
+      "salary": 398231,
+      "bonus": null,
+      "stock_awards": 774261,
+      "option_awards": null,
+      "non_equity_incentive": 280000,
+      "pension_change": null,
+      "other_compensation": 80287,
+      "total": 1532779
+     }
+    ]
+   },
+   "ENPH": {
+    "rows": [
+     2,
+     6
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Badrinarayanan Kothandaraman",
+      "title": "President and CEO",
+      "year": 2025,
+      "salary": 450000,
+      "bonus": null,
+      "stock_awards": 8844624,
+      "option_awards": null,
+      "non_equity_incentive": 306752,
+      "pension_change": null,
+      "other_compensation": 582,
+      "total": 9601958
+     },
+     {
+      "name": "Badrinarayanan Kothandaraman",
+      "title": "President and CEO",
+      "year": 2024,
+      "salary": 450000,
+      "bonus": null,
+      "stock_awards": 12156580,
+      "option_awards": null,
+      "non_equity_incentive": 22843,
+      "pension_change": null,
+      "other_compensation": 582,
+      "total": 12630005
+     },
+     {
+      "name": "Badrinarayanan Kothandaraman",
+      "title": "President and CEO",
+      "year": 2023,
+      "salary": 450000,
+      "bonus": null,
+      "stock_awards": 18804672,
+      "option_awards": null,
+      "non_equity_incentive": 270750,
+      "pension_change": null,
+      "other_compensation": 2112,
+      "total": 19527534
+     },
+     {
+      "name": "Mandy Yang",
+      "title": "EVP and CFO",
+      "year": 2025,
+      "salary": 367500,
+      "bonus": null,
+      "stock_awards": 4717133,
+      "option_awards": null,
+      "non_equity_incentive": 205160,
+      "pension_change": null,
+      "other_compensation": 3582,
+      "total": 5293375
+     },
+     {
+      "name": "Mandy Yang",
+      "title": "EVP and CFO",
+      "year": 2024,
+      "salary": 367500,
+      "bonus": null,
+      "stock_awards": 6321421,
+      "option_awards": null,
+      "non_equity_incentive": 16128,
+      "pension_change": null,
+      "other_compensation": 3582,
+      "total": 6708631
+     },
+     {
+      "name": "Mandy Yang",
+      "title": "EVP and CFO",
+      "year": 2023,
+      "salary": 363125,
+      "bonus": null,
+      "stock_awards": 6111519,
+      "option_awards": null,
+      "non_equity_incentive": 16128,
+      "pension_change": null,
+      "other_compensation": 4920,
+      "total": 6495692
+     }
+    ]
+   },
+   "SCI": {
+    "rows": [
+     14,
+     14
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Thomas L. Ryan",
+      "title": "Chairman of the BoardChief Executive Officer",
+      "year": 2025,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 5871996,
+      "option_awards": 2566663,
+      "non_equity_incentive": 2303280,
+      "pension_change": null,
+      "other_compensation": 1280330,
+      "total": 13222269
+     },
+     {
+      "name": "Thomas L. Ryan",
+      "title": "Chairman of the BoardChief Executive Officer",
+      "year": 2024,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 6031169,
+      "option_awards": 2436226,
+      "non_equity_incentive": 1162890,
+      "pension_change": null,
+      "other_compensation": 944604,
+      "total": 11774889
+     },
+     {
+      "name": "Thomas L. Ryan",
+      "title": "Chairman of the BoardChief Executive Officer",
+      "year": 2023,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 5155621,
+      "option_awards": 2292620,
+      "non_equity_incentive": 1489914,
+      "pension_change": null,
+      "other_compensation": 1118573,
+      "total": 11256728
+     },
+     {
+      "name": "Eric D. Tanzberger",
+      "title": "Executive Vice PresidentChief Financial Officer",
+      "year": 2025,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 1601486,
+      "option_awards": 699997,
+      "non_equity_incentive": 959700,
+      "pension_change": null,
+      "other_compensation": 526545,
+      "total": 4487728
+     },
+     {
+      "name": "Eric D. Tanzberger",
+      "title": "Executive Vice PresidentChief Financial Officer",
+      "year": 2024,
+      "salary": 670000,
+      "bonus": null,
+      "stock_awards": 1511182,
+      "option_awards": 609920,
+      "non_equity_incentive": 480948,
+      "pension_change": null,
+      "other_compensation": 446667,
+      "total": 3718717
+     },
+     {
+      "name": "Eric D. Tanzberger",
+      "title": "Executive Vice PresidentChief Financial Officer",
+      "year": 2023,
+      "salary": 650000,
+      "bonus": null,
+      "stock_awards": 1310454,
+      "option_awards": 584955,
+      "non_equity_incentive": 597805,
+      "pension_change": null,
+      "other_compensation": 486410,
+      "total": 3629624
+     },
+     {
+      "name": "Sumner J. Waring, III",
+      "title": "President",
+      "year": 2025,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 1601486,
+      "option_awards": 699997,
+      "non_equity_incentive": 959700,
+      "pension_change": null,
+      "other_compensation": 547944,
+      "total": 4509127
+     },
+     {
+      "name": "Sumner J. Waring, III",
+      "title": "President",
+      "year": 2024,
+      "salary": 670000,
+      "bonus": null,
+      "stock_awards": 1436638,
+      "option_awards": 580548,
+      "non_equity_incentive": 480948,
+      "pension_change": null,
+      "other_compensation": 400698,
+      "total": 3568832
+     },
+     {
+      "name": "Sumner J. Waring, III",
+      "title": "President",
+      "year": 2023,
+      "salary": 650000,
+      "bonus": null,
+      "stock_awards": 1232241,
+      "option_awards": 549555,
+      "non_equity_incentive": 597805,
+      "pension_change": null,
+      "other_compensation": 468236,
+      "total": 3497837
+     },
+     {
+      "name": "Elisabeth G. Nash",
+      "title": "Senior Vice President, Operations Services",
+      "year": 2025,
+      "salary": 580000,
+      "bonus": null,
+      "stock_awards": 812109,
+      "option_awards": 355009,
+      "non_equity_incentive": 636144,
+      "pension_change": null,
+      "other_compensation": 336795,
+      "total": 2720057
+     },
+     {
+      "name": "Elisabeth G. Nash",
+      "title": "Senior Vice President, Operations Services",
+      "year": 2024,
+      "salary": 570000,
+      "bonus": null,
+      "stock_awards": 830133,
+      "option_awards": 335197,
+      "non_equity_incentive": 327332,
+      "pension_change": null,
+      "other_compensation": 255171,
+      "total": 2317833
+     },
+     {
+      "name": "Elisabeth G. Nash",
+      "title": "Senior Vice President, Operations Services",
+      "year": 2023,
+      "salary": 540000,
+      "bonus": null,
+      "stock_awards": 727852,
+      "option_awards": 325350,
+      "non_equity_incentive": 397310,
+      "pension_change": null,
+      "other_compensation": 317068,
+      "total": 2307580
+     },
+     {
+      "name": "John H. Faulk",
+      "title": "Senior Vice PresidentChief Operating Officer",
+      "year": 2025,
+      "salary": 550000,
+      "bonus": null,
+      "stock_awards": 709186,
+      "option_awards": 309999,
+      "non_equity_incentive": 678645,
+      "pension_change": null,
+      "other_compensation": 367111,
+      "total": 2614941
+     },
+     {
+      "name": "John H. Faulk",
+      "title": "Senior Vice PresidentChief Operating Officer",
+      "year": 2024,
+      "salary": 490000,
+      "bonus": null,
+      "stock_awards": 620058,
+      "option_awards": 250534,
+      "non_equity_incentive": 281391,
+      "pension_change": null,
+      "other_compensation": 253707,
+      "total": 1895690
+     }
+    ]
+   },
+   "CINF": {
+    "rows": [
+     5,
+     15
+    ],
+    "low": [
+     5,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Stephen M. Spray",
+      "title": "President and Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2025,
+      "salary": 1130250,
+      "bonus": null,
+      "stock_awards": 1768274,
+      "option_awards": 1703668,
+      "non_equity_incentive": 681450,
+      "pension_change": 619823,
+      "other_compensation": 40027,
+      "total": 5943492
+     },
+     {
+      "name": "Stephen M. Spray",
+      "title": "President and Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2024,
+      "salary": 1061264,
+      "bonus": null,
+      "stock_awards": 1667532,
+      "option_awards": 1573366,
+      "non_equity_incentive": 4195608,
+      "pension_change": 234019,
+      "other_compensation": 52411,
+      "total": 8784200
+     },
+     {
+      "name": "Stephen M. Spray",
+      "title": "President and Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2023,
+      "salary": 893786,
+      "bonus": null,
+      "stock_awards": 1372772,
+      "option_awards": 855096,
+      "non_equity_incentive": 1140111,
+      "pension_change": 398237,
+      "other_compensation": 48645,
+      "total": 4708647
+     },
+     {
+      "name": "Michael J. Sewell",
+      "title": "Chief Financial Officer, Executive Vice President and Treasurer Cincinnati Financial Corporation",
+      "year": 2025,
+      "salary": 1073137,
+      "bonus": null,
+      "stock_awards": 1146159,
+      "option_awards": 1011001,
+      "non_equity_incentive": 404384,
+      "pension_change": null,
+      "other_compensation": 313801,
+      "total": 3948482
+     },
+     {
+      "name": "Michael J. Sewell",
+      "title": "Chief Financial Officer, Executive Vice President and Treasurer Cincinnati Financial Corporation",
+      "year": 2024,
+      "salary": 1038235,
+      "bonus": null,
+      "stock_awards": 1130849,
+      "option_awards": 979160,
+      "non_equity_incentive": 2611038,
+      "pension_change": null,
+      "other_compensation": 233804,
+      "total": 5993086
+     },
+     {
+      "name": "Michael J. Sewell",
+      "title": "Chief Financial Officer, Executive Vice President and Treasurer Cincinnati Financial Corporation",
+      "year": 2023,
+      "salary": 995500,
+      "bonus": null,
+      "stock_awards": 1511422,
+      "option_awards": 941511,
+      "non_equity_incentive": 1255307,
+      "pension_change": null,
+      "other_compensation": 222681,
+      "total": 4926421
+     },
+     {
+      "name": "Steven J. Johnston",
+      "title": "Executive Chairman of the Board and former Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2025,
+      "salary": 513750,
+      "bonus": null,
+      "stock_awards": 804764,
+      "option_awards": 774399,
+      "non_equity_incentive": 309750,
+      "pension_change": null,
+      "other_compensation": 373779,
+      "total": 2776442
+     },
+     {
+      "name": "Steven J. Johnston",
+      "title": "Executive Chairman of the Board and former Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2024,
+      "salary": 753716,
+      "bonus": null,
+      "stock_awards": 1994070,
+      "option_awards": 1881613,
+      "non_equity_incentive": 5017594,
+      "pension_change": null,
+      "other_compensation": 237727,
+      "total": 9884720
+     },
+     {
+      "name": "Steven J. Johnston",
+      "title": "Executive Chairman of the Board and former Chief Executive Officer Cincinnati Financial Corporation",
+      "year": 2023,
+      "salary": 1195649,
+      "bonus": null,
+      "stock_awards": 2730976,
+      "option_awards": 1809258,
+      "non_equity_incentive": 2412305,
+      "pension_change": null,
+      "other_compensation": 233323,
+      "total": 8381511
+     },
+     {
+      "name": "John S. Kellington",
+      "title": "Chief Information Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2025,
+      "salary": 748297,
+      "bonus": null,
+      "stock_awards": 799736,
+      "option_awards": 704960,
+      "non_equity_incentive": 281977,
+      "pension_change": null,
+      "other_compensation": 184490,
+      "total": 2719460
+     },
+     {
+      "name": "John S. Kellington",
+      "title": "Chief Information Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2024,
+      "salary": 723961,
+      "bonus": null,
+      "stock_awards": 789051,
+      "option_awards": 682769,
+      "non_equity_incentive": 1820674,
+      "pension_change": null,
+      "other_compensation": 123218,
+      "total": 4139673
+     },
+     {
+      "name": "John S. Kellington",
+      "title": "Chief Information Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2023,
+      "salary": 694161,
+      "bonus": null,
+      "stock_awards": 1054377,
+      "option_awards": 656505,
+      "non_equity_incentive": 875324,
+      "pension_change": null,
+      "other_compensation": 117272,
+      "total": 3397639
+     },
+     {
+      "name": "Teresa C. Cracas",
+      "title": "Chief Risk Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2025,
+      "salary": 681352,
+      "bonus": null,
+      "stock_awards": 728436,
+      "option_awards": 641910,
+      "non_equity_incentive": 256750,
+      "pension_change": null,
+      "other_compensation": 189764,
+      "total": 2498212
+     },
+     {
+      "name": "Teresa C. Cracas",
+      "title": "Chief Risk Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2024,
+      "salary": 659192,
+      "bonus": null,
+      "stock_awards": 718563,
+      "option_awards": 621696,
+      "non_equity_incentive": 1657789,
+      "pension_change": null,
+      "other_compensation": 140997,
+      "total": 3798237
+     },
+     {
+      "name": "Teresa C. Cracas",
+      "title": "Chief Risk Officer and Executive Vice President The Cincinnati Insurance Company",
+      "year": 2023,
+      "salary": 632059,
+      "bonus": null,
+      "stock_awards": 960083,
+      "option_awards": 597761,
+      "non_equity_incentive": 797014,
+      "pension_change": null,
+      "other_compensation": 125175,
+      "total": 3112092
+     }
+    ]
+   },
+   "ASAN": {
+    "rows": [
+     13,
+     13
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Dan Rogers",
+      "title": "Chief Executive Officer",
+      "year": 2026,
+      "salary": 345313,
+      "bonus": 347260,
+      "stock_awards": 38737939,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 50468,
+      "total": 39480980
+     },
+     {
+      "name": "Sonalee Parekh",
+      "title": "Chief Financial Officer",
+      "year": 2026,
+      "salary": 750000,
+      "bonus": null,
+      "stock_awards": 3911396,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 4000,
+      "total": 4665396
+     },
+     {
+      "name": "Sonalee Parekh",
+      "title": "Chief Financial Officer",
+      "year": 2025,
+      "salary": 290625,
+      "bonus": null,
+      "stock_awards": 13141902,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 13432527
+     },
+     {
+      "name": "Katie Colendich",
+      "title": "General Counsel & Corporate Secretary",
+      "year": 2026,
+      "salary": 451252,
+      "bonus": null,
+      "stock_awards": 299826,
+      "option_awards": null,
+      "non_equity_incentive": 6370,
+      "pension_change": null,
+      "other_compensation": 4000,
+      "total": 761448
+     },
+     {
+      "name": "Dustin Moskovitz",
+      "title": "Former President & Chief Executive Officer",
+      "year": 2026,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 1
+     },
+     {
+      "name": "Dustin Moskovitz",
+      "title": "Former President & Chief Executive Officer",
+      "year": 2025,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 1
+     },
+     {
+      "name": "Dustin Moskovitz",
+      "title": "Former President & Chief Executive Officer",
+      "year": 2024,
+      "salary": 1,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 1
+     },
+     {
+      "name": "Eleanor Lacey",
+      "title": "Former General Counsel & Corporate Secretary",
+      "year": 2026,
+      "salary": 632502,
+      "bonus": null,
+      "stock_awards": 4474267,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 5613,
+      "total": 5112382
+     },
+     {
+      "name": "Eleanor Lacey",
+      "title": "Former General Counsel & Corporate Secretary",
+      "year": 2025,
+      "salary": 536250,
+      "bonus": null,
+      "stock_awards": 2615023,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 3151273
+     },
+     {
+      "name": "Eleanor Lacey",
+      "title": "Former General Counsel & Corporate Secretary",
+      "year": 2024,
+      "salary": 525000,
+      "bonus": null,
+      "stock_awards": 1697565,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 2222565
+     },
+     {
+      "name": "Anne Raimondi",
+      "title": "Former Chief Operating Officer",
+      "year": 2026,
+      "salary": 718750,
+      "bonus": null,
+      "stock_awards": 3644767,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 1000,
+      "total": 4364517
+     },
+     {
+      "name": "Anne Raimondi",
+      "title": "Former Chief Operating Officer",
+      "year": 2025,
+      "salary": 750000,
+      "bonus": null,
+      "stock_awards": 4794214,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 5544214
+     },
+     {
+      "name": "Anne Raimondi",
+      "title": "Former Chief Operating Officer",
+      "year": 2024,
+      "salary": 750000,
+      "bonus": null,
+      "stock_awards": 4137810,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": 4887810
+     }
+    ]
+   },
+   "HY": {
+    "rows": [
+     15,
+     15
+    ],
+    "low": [
+     1,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Rajiv K. Prasad",
+      "title": "President and CEO - Hyster-Yale",
+      "year": 2025,
+      "salary": 1163405,
+      "bonus": null,
+      "stock_awards": 1293291,
+      "option_awards": null,
+      "non_equity_incentive": 1546019,
+      "pension_change": 44724,
+      "other_compensation": 352515,
+      "total": 4399954
+     },
+     {
+      "name": "Rajiv K. Prasad",
+      "title": "President and CEO - Hyster-Yale",
+      "year": 2024,
+      "salary": 1085377,
+      "bonus": null,
+      "stock_awards": 3810041,
+      "option_awards": null,
+      "non_equity_incentive": 2741876,
+      "pension_change": 50083,
+      "other_compensation": 409245,
+      "total": 8096622
+     },
+     {
+      "name": "Rajiv K. Prasad",
+      "title": "President and CEO - Hyster-Yale",
+      "year": 2023,
+      "salary": 940791,
+      "bonus": null,
+      "stock_awards": 5183681,
+      "option_awards": null,
+      "non_equity_incentive": 2246275,
+      "pension_change": 33762,
+      "other_compensation": 290430,
+      "total": 8694939
+     },
+     {
+      "name": "Alfred M. Rankin, Jr.",
+      "title": "Executive Chairman - Hyster-Yale",
+      "year": 2025,
+      "salary": 1049411,
+      "bonus": null,
+      "stock_awards": 935417,
+      "option_awards": null,
+      "non_equity_incentive": 1131090,
+      "pension_change": 33537,
+      "other_compensation": 334667,
+      "total": 3484122
+     },
+     {
+      "name": "Alfred M. Rankin, Jr.",
+      "title": "Executive Chairman - Hyster-Yale",
+      "year": 2024,
+      "salary": 1081926,
+      "bonus": null,
+      "stock_awards": 2949675,
+      "option_awards": null,
+      "non_equity_incentive": 2139768,
+      "pension_change": 46151,
+      "other_compensation": 456260,
+      "total": 6673780
+     },
+     {
+      "name": "Alfred M. Rankin, Jr.",
+      "title": "Executive Chairman - Hyster-Yale",
+      "year": 2023,
+      "salary": 1122702,
+      "bonus": null,
+      "stock_awards": 5854135,
+      "option_awards": null,
+      "non_equity_incentive": 2490836,
+      "pension_change": 46804,
+      "other_compensation": 464828,
+      "total": 9979305
+     },
+     {
+      "name": "Scott A. Minder",
+      "title": "Former Senior Vice President, Chief Financial Officer and Treasurer - Hyster-Yale",
+      "year": 2025,
+      "salary": 498590,
+      "bonus": null,
+      "stock_awards": 163430,
+      "option_awards": null,
+      "non_equity_incentive": 256588,
+      "pension_change": 8825,
+      "other_compensation": 93057,
+      "total": 1020490
+     },
+     {
+      "name": "Scott A. Minder",
+      "title": "Former Senior Vice President, Chief Financial Officer and Treasurer - Hyster-Yale",
+      "year": 2024,
+      "salary": 475800,
+      "bonus": null,
+      "stock_awards": 484982,
+      "option_awards": null,
+      "non_equity_incentive": 451245,
+      "pension_change": 12139,
+      "other_compensation": 111351,
+      "total": 1535517
+     },
+     {
+      "name": "Scott A. Minder",
+      "title": "Former Senior Vice President, Chief Financial Officer and Treasurer - Hyster-Yale",
+      "year": 2023,
+      "salary": 450000,
+      "bonus": 75000,
+      "stock_awards": 815751,
+      "option_awards": null,
+      "non_equity_incentive": 456564,
+      "pension_change": 5269,
+      "other_compensation": 75354,
+      "total": 1877938
+     },
+     {
+      "name": "Anthony J. Salgado",
+      "title": "President and Chief Executive Officer, HYMH - Hyster-Yale (7)",
+      "year": 2025,
+      "salary": 803439,
+      "bonus": null,
+      "stock_awards": 587147,
+      "option_awards": null,
+      "non_equity_incentive": 751113,
+      "pension_change": 22167,
+      "other_compensation": 193894,
+      "total": 2357760
+     },
+     {
+      "name": "Anthony J. Salgado",
+      "title": "President and Chief Executive Officer, HYMH - Hyster-Yale (7)",
+      "year": 2024,
+      "salary": 701713,
+      "bonus": null,
+      "stock_awards": 1488082,
+      "option_awards": null,
+      "non_equity_incentive": 1193805,
+      "pension_change": 22271,
+      "other_compensation": 202893,
+      "total": 3608764
+     },
+     {
+      "name": "Anthony J. Salgado",
+      "title": "President and Chief Executive Officer, HYMH - Hyster-Yale (7)",
+      "year": 2023,
+      "salary": 635982,
+      "bonus": null,
+      "stock_awards": 2208936,
+      "option_awards": null,
+      "non_equity_incentive": 1077349,
+      "pension_change": 17207,
+      "other_compensation": 161961,
+      "total": 4101435
+     },
+     {
+      "name": "Charles F. Pascarelli",
+      "title": "Senior Vice President, President, Americas - HYMH",
+      "year": 2025,
+      "salary": 644406,
+      "bonus": null,
+      "stock_awards": 229015,
+      "option_awards": null,
+      "non_equity_incentive": 405860,
+      "pension_change": 17418,
+      "other_compensation": 157334,
+      "total": 1454033
+     },
+     {
+      "name": "Charles F. Pascarelli",
+      "title": "Senior Vice President, President, Americas - HYMH",
+      "year": 2024,
+      "salary": 614672,
+      "bonus": null,
+      "stock_awards": 689295,
+      "option_awards": null,
+      "non_equity_incentive": 663931,
+      "pension_change": 20924,
+      "other_compensation": 196016,
+      "total": 2184838
+     },
+     {
+      "name": "Charles F. Pascarelli",
+      "title": "Senior Vice President, President, Americas - HYMH",
+      "year": 2023,
+      "salary": 586354,
+      "bonus": null,
+      "stock_awards": 1159396,
+      "option_awards": null,
+      "non_equity_incentive": 669592,
+      "pension_change": 18242,
+      "other_compensation": 176114,
+      "total": 2609698
+     }
+    ]
+   },
+   "PI": {
+    "rows": [
+     12,
+     12
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Chris Diorio, Ph.D.",
+      "title": "Chief Executive Officer",
+      "year": 2025,
+      "salary": 449770,
+      "bonus": null,
+      "stock_awards": 6643537,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 15251,
+      "total": 7108558
+     },
+     {
+      "name": "Chris Diorio, Ph.D.",
+      "title": "Chief Executive Officer",
+      "year": 2024,
+      "salary": 432923,
+      "bonus": 3250,
+      "stock_awards": 9785191,
+      "option_awards": null,
+      "non_equity_incentive": 954825,
+      "pension_change": null,
+      "other_compensation": 13447,
+      "total": 11189636
+     },
+     {
+      "name": "Chris Diorio, Ph.D.",
+      "title": "Chief Executive Officer",
+      "year": 2023,
+      "salary": 415001,
+      "bonus": 1750,
+      "stock_awards": 6364870,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 14651,
+      "total": 6796272
+     },
+     {
+      "name": "Cary Baker",
+      "title": "Chief Financial Officer",
+      "year": 2025,
+      "salary": 405530,
+      "bonus": null,
+      "stock_awards": 3078636,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 13624,
+      "total": 3497790
+     },
+     {
+      "name": "Cary Baker",
+      "title": "Chief Financial Officer",
+      "year": 2024,
+      "salary": 387403,
+      "bonus": null,
+      "stock_awards": 3212370,
+      "option_awards": null,
+      "non_equity_incentive": 513630,
+      "pension_change": null,
+      "other_compensation": 11009,
+      "total": 4124412
+     },
+     {
+      "name": "Cary Baker",
+      "title": "Chief Financial Officer",
+      "year": 2023,
+      "salary": 371251,
+      "bonus": null,
+      "stock_awards": 2491661,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 13274,
+      "total": 2876186
+     },
+     {
+      "name": "Hussein Mecklai",
+      "title": "Chief Operating Officer",
+      "year": 2025,
+      "salary": 165919,
+      "bonus": 125528,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 11213,
+      "total": 302660
+     },
+     {
+      "name": "Hussein Mecklai",
+      "title": "Chief Operating Officer",
+      "year": 2024,
+      "salary": 417520,
+      "bonus": null,
+      "stock_awards": 3563728,
+      "option_awards": null,
+      "non_equity_incentive": 553140,
+      "pension_change": null,
+      "other_compensation": 10503,
+      "total": 4544891
+     },
+     {
+      "name": "Hussein Mecklai",
+      "title": "Chief Operating Officer",
+      "year": 2023,
+      "salary": 401250,
+      "bonus": null,
+      "stock_awards": 2750092,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 3503,
+      "total": 3154845
+     },
+     {
+      "name": "Cathal Phelan",
+      "title": "Chief Innovation Officer",
+      "year": 2025,
+      "salary": 394808,
+      "bonus": null,
+      "stock_awards": 2592816,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 17062,
+      "total": 3004686
+     },
+     {
+      "name": "Cathal Phelan",
+      "title": "Chief Innovation Officer",
+      "year": 2024,
+      "salary": 378693,
+      "bonus": null,
+      "stock_awards": 2849232,
+      "option_awards": null,
+      "non_equity_incentive": 467096,
+      "pension_change": null,
+      "other_compensation": 15308,
+      "total": 3710329
+     },
+     {
+      "name": "Cathal Phelan",
+      "title": "Chief Innovation Officer",
+      "year": 2023,
+      "salary": 353077,
+      "bonus": null,
+      "stock_awards": 5008272,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 15278,
+      "total": 5376627
+     }
+    ]
+   },
+   "SCIA": {
+    "rows": [
+     5,
+     6
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Jeremiah R. Young",
+      "title": "",
+      "year": 2025,
+      "salary": 299331,
+      "bonus": 0,
+      "stock_awards": 14994,
+      "option_awards": 0,
+      "non_equity_incentive": 128145,
+      "pension_change": null,
+      "other_compensation": 42112,
+      "total": 484582
+     },
+     {
+      "name": "Jeremiah R. Young",
+      "title": "",
+      "year": 2024,
+      "salary": 284711,
+      "bonus": 0,
+      "stock_awards": 14281,
+      "option_awards": 0,
+      "non_equity_incentive": 136523,
+      "pension_change": null,
+      "other_compensation": 43198,
+      "total": 478713
+     },
+     {
+      "name": "Jeremiah R. Young",
+      "title": "",
+      "year": 2023,
+      "salary": 262019,
+      "bonus": 0,
+      "stock_awards": 13123,
+      "option_awards": 0,
+      "non_equity_incentive": 154719,
+      "pension_change": null,
+      "other_compensation": 40658,
+      "total": 470519
+     },
+     {
+      "name": "Gerald S. Blaskie",
+      "title": "",
+      "year": 2025,
+      "salary": 235817,
+      "bonus": 0,
+      "stock_awards": 11815,
+      "option_awards": 0,
+      "non_equity_incentive": 66997,
+      "pension_change": null,
+      "other_compensation": 37013,
+      "total": 351642
+     },
+     {
+      "name": "Gerald S. Blaskie",
+      "title": "",
+      "year": 2024,
+      "salary": 224423,
+      "bonus": 0,
+      "stock_awards": 11251,
+      "option_awards": 0,
+      "non_equity_incentive": 72118,
+      "pension_change": null,
+      "other_compensation": 38169,
+      "total": 345961
+     },
+     {
+      "name": "Gerald S. Blaskie",
+      "title": "",
+      "year": 2023,
+      "salary": 209616,
+      "bonus": 0,
+      "stock_awards": 10501,
+      "option_awards": 0,
+      "non_equity_incentive": 79659,
+      "pension_change": null,
+      "other_compensation": 34940,
+      "total": 334716
+     }
+    ]
+   },
+   "COF": {
+    "rows": [
+     15,
+     15
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Richard D. Fairbank",
+      "title": "Chairman and CEO(4)",
+      "year": 2025,
+      "salary": null,
+      "bonus": 6700000,
+      "stock_awards": 58127029,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": 10831,
+      "other_compensation": 133277,
+      "total": 64971137
+     },
+     {
+      "name": "Richard D. Fairbank",
+      "title": "Chairman and CEO(4)",
+      "year": 2024,
+      "salary": null,
+      "bonus": 5500000,
+      "stock_awards": 25206709,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": 12143,
+      "other_compensation": 110218,
+      "total": 30829070
+     },
+     {
+      "name": "Richard D. Fairbank",
+      "title": "Chairman and CEO(4)",
+      "year": 2023,
+      "salary": null,
+      "bonus": 5000000,
+      "stock_awards": 23458681,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": 10832,
+      "other_compensation": 120060,
+      "total": 28589573
+     },
+     {
+      "name": "Andrew M. Young",
+      "title": "Chief Financial Officer(5)",
+      "year": 2025,
+      "salary": 1091308,
+      "bonus": 2559500,
+      "stock_awards": 5860498,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 260083,
+      "total": 9771389
+     },
+     {
+      "name": "Andrew M. Young",
+      "title": "Chief Financial Officer(5)",
+      "year": 2024,
+      "salary": 1034577,
+      "bonus": 1950000,
+      "stock_awards": 2829397,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 218643,
+      "total": 6032617
+     },
+     {
+      "name": "Andrew M. Young",
+      "title": "Chief Financial Officer(5)",
+      "year": 2023,
+      "salary": 987577,
+      "bonus": 1864500,
+      "stock_awards": 2601129,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 206771,
+      "total": 5659977
+     },
+     {
+      "name": "Matthew W. Cooper",
+      "title": "General Counsel and Corporate Secretary; President, Discover Integration(5)(6)",
+      "year": 2025,
+      "salary": 1260846,
+      "bonus": 5025000,
+      "stock_awards": 9022649,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 293906,
+      "total": 15602401
+     },
+     {
+      "name": "Matthew W. Cooper",
+      "title": "General Counsel and Corporate Secretary; President, Discover Integration(5)(6)",
+      "year": 2024,
+      "salary": 1110077,
+      "bonus": 3214500,
+      "stock_awards": 3507062,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 216480,
+      "total": 8048119
+     },
+     {
+      "name": "Matthew W. Cooper",
+      "title": "General Counsel and Corporate Secretary; President, Discover Integration(5)(6)",
+      "year": 2023,
+      "salary": null,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": null
+     },
+     {
+      "name": "Mark Daniel Mouadeb",
+      "title": "President, Card(5)(7)",
+      "year": 2025,
+      "salary": 1271923,
+      "bonus": 2957000,
+      "stock_awards": 7599536,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 270991,
+      "total": 12099450
+     },
+     {
+      "name": "Mark Daniel Mouadeb",
+      "title": "President, Card(5)(7)",
+      "year": 2024,
+      "salary": null,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": null
+     },
+     {
+      "name": "Mark Daniel Mouadeb",
+      "title": "President, Card(5)(7)",
+      "year": 2023,
+      "salary": null,
+      "bonus": null,
+      "stock_awards": null,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": null,
+      "total": null
+     },
+     {
+      "name": "Frank G. LaPrade, III",
+      "title": "Chief Enterprise Services Officer and Chief of Staff to the CEO(5)",
+      "year": 2025,
+      "salary": 1448154,
+      "bonus": 2730000,
+      "stock_awards": 6317239,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 261020,
+      "total": 10756413
+     },
+     {
+      "name": "Frank G. LaPrade, III",
+      "title": "Chief Enterprise Services Officer and Chief of Staff to the CEO(5)",
+      "year": 2024,
+      "salary": 1383154,
+      "bonus": 2602500,
+      "stock_awards": 3836290,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 250460,
+      "total": 8072404
+     },
+     {
+      "name": "Frank G. LaPrade, III",
+      "title": "Chief Enterprise Services Officer and Chief of Staff to the CEO(5)",
+      "year": 2023,
+      "salary": 1341385,
+      "bonus": 2524500,
+      "stock_awards": 4345491,
+      "option_awards": null,
+      "non_equity_incentive": null,
+      "pension_change": null,
+      "other_compensation": 268922,
+      "total": 8480298
+     }
+    ]
+   },
+   "KEY": {
+    "rows": [
+     13,
+     13
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "Christopher M. Gorman",
+      "title": "Chairman and CEO",
+      "year": 2025,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 6209991,
+      "option_awards": 689998,
+      "non_equity_incentive": 3240000,
+      "pension_change": 49005,
+      "other_compensation": 133031,
+      "total": 11522025
+     },
+     {
+      "name": "Christopher M. Gorman",
+      "title": "Chairman and CEO",
+      "year": 2024,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 13870278,
+      "option_awards": 699998,
+      "non_equity_incentive": 2700000,
+      "pension_change": 40879,
+      "other_compensation": 127457,
+      "total": 18638612
+     },
+     {
+      "name": "Christopher M. Gorman",
+      "title": "Chairman and CEO",
+      "year": 2023,
+      "salary": 1200000,
+      "bonus": null,
+      "stock_awards": 6299986,
+      "option_awards": 699997,
+      "non_equity_incentive": 1890000,
+      "pension_change": 27606,
+      "other_compensation": 151129,
+      "total": 10268718
+     },
+     {
+      "name": "Clark Khayat",
+      "title": "CFO",
+      "year": 2025,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 1799997,
+      "option_awards": 199995,
+      "non_equity_incentive": 2210000,
+      "pension_change": null,
+      "other_compensation": 23500,
+      "total": 4933492
+     },
+     {
+      "name": "Clark Khayat",
+      "title": "CFO",
+      "year": 2024,
+      "salary": 600000,
+      "bonus": null,
+      "stock_awards": 4278958,
+      "option_awards": 149997,
+      "non_equity_incentive": 1800000,
+      "pension_change": null,
+      "other_compensation": 23000,
+      "total": 6851955
+     },
+     {
+      "name": "Clark Khayat",
+      "title": "CFO",
+      "year": 2023,
+      "salary": 600000,
+      "bonus": null,
+      "stock_awards": 1079965,
+      "option_awards": 119997,
+      "non_equity_incentive": 825000,
+      "pension_change": null,
+      "other_compensation": 22500,
+      "total": 2647462
+     },
+     {
+      "name": "Andrew J. “Randy” Paine III",
+      "title": "Head of Institutional Bank",
+      "year": 2025,
+      "salary": 600000,
+      "bonus": null,
+      "stock_awards": 2339997,
+      "option_awards": 259998,
+      "non_equity_incentive": 2470000,
+      "pension_change": 35836,
+      "other_compensation": 23500,
+      "total": 5729331
+     },
+     {
+      "name": "Andrew J. “Randy” Paine III",
+      "title": "Head of Institutional Bank",
+      "year": 2024,
+      "salary": 600000,
+      "bonus": null,
+      "stock_awards": 4593538,
+      "option_awards": 219997,
+      "non_equity_incentive": 2100000,
+      "pension_change": 31405,
+      "other_compensation": 23000,
+      "total": 7567940
+     },
+     {
+      "name": "Andrew J. “Randy” Paine III",
+      "title": "Head of Institutional Bank",
+      "year": 2023,
+      "salary": 600000,
+      "bonus": null,
+      "stock_awards": 2159948,
+      "option_awards": 239998,
+      "non_equity_incentive": 1425000,
+      "pension_change": 21208,
+      "other_compensation": 22500,
+      "total": 4468654
+     },
+     {
+      "name": "Amy G. Brady",
+      "title": "Chief Information Officer (7)",
+      "year": 2025,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 1349998,
+      "option_awards": 149995,
+      "non_equity_incentive": 1565000,
+      "pension_change": null,
+      "other_compensation": 28127,
+      "total": 3793120
+     },
+     {
+      "name": "Amy G. Brady",
+      "title": "Chief Information Officer (7)",
+      "year": 2024,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 2972174,
+      "option_awards": 149997,
+      "non_equity_incentive": 1200000,
+      "pension_change": null,
+      "other_compensation": 23000,
+      "total": 5045171
+     },
+     {
+      "name": "Amy G. Brady",
+      "title": "Chief Information Officer (7)",
+      "year": 2023,
+      "salary": 700000,
+      "bonus": null,
+      "stock_awards": 1349980,
+      "option_awards": 149996,
+      "non_equity_incentive": 910000,
+      "pension_change": null,
+      "other_compensation": 22500,
+      "total": 3132476
+     },
+     {
+      "name": "Mo Ramani",
+      "title": "Chief Risk Officer",
+      "year": 2025,
+      "salary": 700000,
+      "bonus": 1900000,
+      "stock_awards": 3219998,
+      "option_awards": 129999,
+      "non_equity_incentive": 1200000,
+      "pension_change": null,
+      "other_compensation": 115976,
+      "total": 7265973
+     }
+    ]
+   },
+   "PHM": {
+    "rows": [
+     14,
+     16
+    ],
+    "low": [
+     0,
+     0
+    ],
+    "off_total": 0,
+    "after": [
+     {
+      "name": "RYAN R. MARSHALL",
+      "title": "President and CEO",
+      "year": 2025,
+      "salary": 1000000,
+      "bonus": null,
+      "stock_awards": 9074953,
+      "option_awards": null,
+      "non_equity_incentive": 5278452,
+      "pension_change": null,
+      "other_compensation": 39861,
+      "total": 15393266
+     },
+     {
+      "name": "RYAN R. MARSHALL",
+      "title": "President and CEO",
+      "year": 2024,
+      "salary": 1000000,
+      "bonus": null,
+      "stock_awards": 9226706,
+      "option_awards": null,
+      "non_equity_incentive": 8131504,
+      "pension_change": null,
+      "other_compensation": 78958,
+      "total": 18437168
+     },
+     {
+      "name": "RYAN R. MARSHALL",
+      "title": "President and CEO",
+      "year": 2023,
+      "salary": 1000000,
+      "bonus": null,
+      "stock_awards": 7406576,
+      "option_awards": null,
+      "non_equity_incentive": 4089119,
+      "pension_change": null,
+      "other_compensation": 35213,
+      "total": 12530908
+     },
+     {
+      "name": "JAMES L. OSSOWSKI",
+      "title": "EVP & CFO",
+      "year": 2025,
+      "salary": 650000,
+      "bonus": null,
+      "stock_awards": 1815103,
+      "option_awards": null,
+      "non_equity_incentive": 1377019,
+      "pension_change": null,
+      "other_compensation": 26008,
+      "total": 3868130
+     },
+     {
+      "name": "MATTHEW KOART",
+      "title": "EVP & COO",
+      "year": 2025,
+      "salary": 794780,
+      "bonus": null,
+      "stock_awards": 2697347,
+      "option_awards": null,
+      "non_equity_incentive": 1990974,
+      "pension_change": 1572,
+      "other_compensation": 184205,
+      "total": 5668878
+     },
+     {
+      "name": "MATTHEW KOART",
+      "title": "EVP & COO",
+      "year": 2024,
+      "salary": 750000,
+      "bonus": null,
+      "stock_awards": 2691289,
+      "option_awards": null,
+      "non_equity_incentive": 3029294,
+      "pension_change": 415,
+      "other_compensation": 162700,
+      "total": 6633698
+     },
+     {
+      "name": "MATTHEW KOART",
+      "title": "EVP & COO",
+      "year": 2023,
+      "salary": 467308,
+      "bonus": null,
+      "stock_awards": 2049500,
+      "option_awards": null,
+      "non_equity_incentive": 1596589,
+      "pension_change": 603,
+      "other_compensation": 82257,
+      "total": 4196257
+     },
+     {
+      "name": "TODD N. SHELDON",
+      "title": "EVP GC & Corp Secretary",
+      "year": 2025,
+      "salary": 594780,
+      "bonus": null,
+      "stock_awards": 1310883,
+      "option_awards": null,
+      "non_equity_incentive": 726658,
+      "pension_change": null,
+      "other_compensation": 57362,
+      "total": 2689683
+     },
+     {
+      "name": "TODD N. SHELDON",
+      "title": "EVP GC & Corp Secretary",
+      "year": 2024,
+      "salary": 550000,
+      "bonus": null,
+      "stock_awards": 1281521,
+      "option_awards": null,
+      "non_equity_incentive": 1159765,
+      "pension_change": null,
+      "other_compensation": 25960,
+      "total": 3017246
+     },
+     {
+      "name": "TODD N. SHELDON",
+      "title": "EVP GC & Corp Secretary",
+      "year": 2023,
+      "salary": 550000,
+      "bonus": null,
+      "stock_awards": 963264,
+      "option_awards": null,
+      "non_equity_incentive": 1122280,
+      "pension_change": null,
+      "other_compensation": 29556,
+      "total": 2665100
+     },
+     {
+      "name": "KEVIN A. HENRY",
+      "title": "EVP & Chief People Officer",
+      "year": 2025,
+      "salary": 550000,
+      "bonus": null,
+      "stock_awards": 1008328,
+      "option_awards": null,
+      "non_equity_incentive": 445788,
+      "pension_change": null,
+      "other_compensation": 29060,
+      "total": 2033176
+     },
+     {
+      "name": "KEVIN A. HENRY",
+      "title": "EVP & Chief People Officer",
+      "year": 2024,
+      "salary": 550000,
+      "bonus": null,
+      "stock_awards": 922559,
+      "option_awards": null,
+      "non_equity_incentive": 782552,
+      "pension_change": null,
+      "other_compensation": 18460,
+      "total": 2273571
+     },
+     {
+      "name": "KEVIN A. HENRY",
+      "title": "EVP & Chief People Officer",
+      "year": 2023,
+      "salary": 294039,
+      "bonus": null,
+      "stock_awards": 709482,
+      "option_awards": null,
+      "non_equity_incentive": 599635,
+      "pension_change": null,
+      "other_compensation": 12705,
+      "total": 1615861
+     },
+     {
+      "name": "ROBERT T. O’SHAUGHNESSY",
+      "title": "Former EVP & CFO",
+      "year": 2025,
+      "salary": 800000,
+      "bonus": null,
+      "stock_awards": 1386578,
+      "option_awards": null,
+      "non_equity_incentive": 1933568,
+      "pension_change": null,
+      "other_compensation": 38966,
+      "total": 4159112
+     },
+     {
+      "name": "ROBERT T. O’SHAUGHNESSY",
+      "title": "Former EVP & CFO",
+      "year": 2024,
+      "salary": 800000,
+      "bonus": null,
+      "stock_awards": 2691289,
+      "option_awards": null,
+      "non_equity_incentive": 2955987,
+      "pension_change": null,
+      "other_compensation": 23453,
+      "total": 6470729
+     },
+     {
+      "name": "ROBERT T. O’SHAUGHNESSY",
+      "title": "Former EVP & CFO",
+      "year": 2023,
+      "salary": 750000,
+      "bonus": null,
+      "stock_awards": 2042003,
+      "option_awards": null,
+      "non_equity_incentive": 2055699,
+      "pension_change": null,
+      "other_compensation": 21886,
+      "total": 4869588
+     }
+    ]
+   }
+  },
+  "still_low": {
+   "WLKP": [
+    [
+     "Albert Y. Chao",
+     2023,
+     125600
+    ],
+    [
+     "M. Steven Bender",
+     2023,
+     72100
+    ]
+   ],
+   "ONMD": [
+    [
+     "Aaron Green",
+     2024,
+     258000
+    ]
+   ],
+   "UTSI": [
+    [
+     "Jack Lu",
+     2010,
+     511711
+    ]
+   ],
+   "HWM": [
+    [
+     "Neil E. Marchuk",
+     2024,
+     4459105
+    ]
+   ]
+  }
+ },
+ "vu": {
+  "titles": 29,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 29,
+  "slowest_seconds": 3.03,
+  "executives": {
+   "served_before": 29,
+   "served_after": 29,
+   "gained_rows": {},
+   "C1_changed_while_served": [
+    "ARLP",
+    "AROW",
+    "ASAN",
+    "CINF",
+    "ENPH",
+    "HY",
+    "PI",
+    "SCI",
+    "SCIA"
+   ],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 29,
+   "served_after": 29,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "CINF": [
+    5943492.0
+   ],
+   "AROW": [
+    1572406.0
+   ],
+   "HY": [
+    4399954.0
+   ],
+   "ASAN": [
+    1.0,
+    39480980.0
+   ],
+   "SCI": [
+    13222269.0
+   ],
+   "ENPH": [
+    9601958.0
+   ],
+   "PI": [
+    7108558.0
+   ],
+   "ARLP": null,
+   "SCIA": [
+    484582.0
+   ]
+  },
+  "still_low": {}
+ },
+ "forme": {
+  "titles": 15,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 15,
+  "slowest_seconds": 2.5,
+  "executives": {
+   "served_before": 14,
+   "served_after": 14,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 15,
+   "served_after": 15,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "still_low": {}
+ },
+ "neuf": {
+  "titles": 208,
+  "errors": [],
+  "no_proxy": 122,
+  "read": 86,
+  "slowest_seconds": 5.07,
+  "executives": {
+   "served_before": 39,
+   "served_after": 39,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 51,
+   "served_after": 51,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "still_low": {}
+ },
+ "neuf_2": {
+  "titles": 437,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 437,
+  "slowest_seconds": 17.93,
+  "executives": {
+   "served_before": 437,
+   "served_after": 437,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 405,
+   "served_after": 405,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "still_low": {}
+ }
+}

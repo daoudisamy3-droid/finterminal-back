@@ -83,7 +83,8 @@ def _extractor(rules: ModuleType) -> ModuleType:
     sys.modules[f"extractor_{rules.__name__}"] = module
     spec.loader.exec_module(module)
     for step in CHAIN:
-        getattr(rules, step)(module)
+        if rules is governance or hasattr(rules, step):  # l'etape mesuree manque a la chaine d'avant
+            getattr(rules, step)(module)
     return module
 
 

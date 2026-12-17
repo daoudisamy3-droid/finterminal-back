@@ -3978,6 +3978,106 @@ def test_a_row_its_issuer_miscounts_does_not_lose_the_others(untitled_extractor,
     assert found.get(2023) == ((70000, 700, 99000) if served else None)
 
 
+_CINF = [c for title in ["Name", "Year", "Salary ($)", "Stock Awards ($)", "Option Awards ($)",
+                         "All Other Compen-sation ($)", "Total Compen-sation ($)"]
+         for c in (title, "", "")]
+
+
+def _widening(name, *cells):
+    """CINF : les deux derniers montants sont un puis deux blocs trop à droite."""
+    row = [""] * 27
+    row[0] = name
+    for i, cell in enumerate(cells):
+        row[3 + 3 * i + 3 * max(0, i - len(cells) + 3)] = cell
+    return row
+
+
+_SPRAY = ("2025", "100,000", "20,000", "30,000", "4,000", "154,000")
+
+
+def test_a_total_below_the_salary_is_read_by_rank(untitled_extractor):
+    """D216, CINF : « Autres avantages » était servi comme la paie totale."""
+    earlier = ["2024", "", "", "90,000", "", "", "—", "", "", "10,000", "", "", "", "", "",
+               "5,000", "", "", "105,000"]
+    page = _years_page(_widening("Ann Lee", *_SPRAY), earlier,
+                       _widening("Bo Ray", "2025", "80,000", "—", "7,000", "1,000", "88,000"), header=_CINF)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.stock_awards, e.option_awards, e.other_compensation, e.total)
+            for e in found] == [
+        ("Ann Lee", 2025, 100000, 20000, 30000, 4000, 154000),
+        ("Ann Lee", 2024, 90000, None, 10000, 5000, 105000),
+        ("Bo Ray", 2025, 80000, None, 7000, 1000, 88000)]
+
+
+def test_a_total_whose_last_comma_is_a_point_is_read(untitled_extractor):
+    """D216, HY : « $3,484.122 » sous des cases qui font 3 484 122."""
+    page = _years_page(["Ann Lee", "2025", "$3,000,000", "$484,122", "$3,484.122"],
+                       ["", "2024", "$90,000", "$1,000", "$91,000"], header=_PLAIN)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.year, e.salary, e.bonus, e.total) for e in found] == [
+        (2025, 3000000, 484122, 3484122), (2024, 90000, 1000, 91000)]
+
+
+@pytest.mark.parametrize("row", [
+    ["Ann Lee", "2025", "100,000", "—", "10,000"],  # WLKP : une quote-part, publiée ainsi
+    ["Ann Lee", "2025", "100,000", "20,000", "20,000"],  # ONMD : l'émetteur oublie le salaire
+    ["Ann Lee", "2025", "$3,000,000", "$484,122", "$3,999.122"],  # le point ne se prouve pas
+])
+def test_a_low_total_that_nothing_proves_wrong_stays_as_published(untitled_extractor, row):
+    page = _years_page(row, ["Bo Ray", "2025", "90,000", "1,000", "91,000"], header=_PLAIN)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [e.total for e in found] == [int(row[-1].replace("$", "").replace(",", "").split(".")[0]), 91000]
+
+
+def test_a_row_with_another_count_of_amounts_is_not_ranked():
+    """Un montant sans intitulé, ou une case laissée vide : le rang ne dit plus rien."""
+    grid = [_PLAIN, ["Ann Lee", "2025", "1,000", "2,000", "3,000", "6,000"], ["", "2024", "1,000", "1,000"]]
+    assert governance._rows_by_rank(grid) == grid
+    assert governance._rows_by_rank([["Name"], ["Ann Lee", "2025"]]) == [["Name"], ["Ann Lee", "2025"]]
+
+
+def test_stock_served_as_a_bonus_is_read_by_rank(untitled_extractor):
+    """D216, ASAN : l'exercice antérieur glisse d'un bloc."""
+    header = [c for title in ["Name", "Year", "Salary ($)", "Bonus ($)", "Stock Awards ($)", "Total ($)"]
+              for c in (title, "", "")]
+    rows = [["Ann Lee", "", "", "2025", "", "", "—", "", "", "6,000", "", "", "50,000", "", "", "56,000"],
+            ["2024", "", "", "—", "", "", "5,000", "", "", "20,000", "", "", "25,000"]]
+    found = untitled_extractor.extract_summary_compensation(_years_page(*rows, header=header))
+    assert [(e.year, e.salary, e.bonus, e.stock_awards, e.total) for e in found] == [
+        (2025, None, 6000, 50000, 56000), (2024, None, 5000, 20000, 25000)]
+
+
+def test_a_reading_by_rank_never_undoes_a_tying_row(monkeypatch):
+    from types import SimpleNamespace
+
+    def entry(year, **amounts):
+        return SimpleNamespace(name="Ann Lee", year=year,
+                               **dict.fromkeys(governance._COMPENSATION_COLUMNS) | amounts)
+
+    monkeypatch.setattr(governance, "_proven_table", lambda entries, grids: True)
+    right, wrong = entry(2025, salary=5, total=5), entry(2024, salary=9, total=4)
+    fixed = entry(2024, salary=4, total=4)
+    assert governance._corrects_pay([right, wrong], [right, fixed], [])
+    assert not governance._corrects_pay([right, wrong], [entry(2025, bonus=5, total=5), fixed], [])
+    assert not governance._corrects_pay([right, wrong], [fixed, entry(2023, salary=4, total=4)], [])
+    assert not governance._corrects_pay([right, wrong], [right, wrong, entry(2023)], [])
+
+
+def test_a_year_of_dashes_does_not_read_the_table_again(monkeypatch, untitled_extractor):
+    """KXIN : chaque relecture coûte huit secondes, pour un plafond de dix-huit."""
+    monkeypatch.setattr(governance, "_rows_by_rank", lambda grid: pytest.fail("relu sans raison"))
+    page = _years_page(["Ann Lee", "2025", "100,000", "2,000", "102,000"],
+                       ["", "2024", "—", "—", "—"], header=_PLAIN)
+    assert len(untitled_extractor.extract_summary_compensation(page)) == 2
+
+
+def test_a_tying_table_is_not_read_by_rank(monkeypatch, untitled_extractor):
+    monkeypatch.setattr(governance, "_rows_by_rank", lambda grid: pytest.fail("relu sans raison"))
+    page = _years_page(["Ann Lee", "2025", "100,000", "2,000", "102,000"],
+                       ["", "2024", "90,000", "1,000", "91,000"], header=_PLAIN)
+    assert len(untitled_extractor.extract_summary_compensation(page)) == 2
+
+
 def test_a_published_amount_left_unread_refuses_the_row():
     """CERT : les actions ne sont pas lues ; servir la ligne les cacherait."""
     from types import SimpleNamespace

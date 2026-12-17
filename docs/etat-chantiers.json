@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 08:30 UTC",
-      "reveil_precedent": "D212-9 : des avis du conseil retrouvés, quelle que soit la tournure",
-      "reveil_prochain": "D203-5, D208-3, D210-6, D212-5, D212-10",
+      "mis_a_jour": "2026-12-17 10:10 UTC",
+      "reveil_precedent": "D203-5 : Howmet et AZZ complètes, les lignes de paie non lues sont comptées",
+      "reveil_prochain": "F140, puis D208-3, D210-6, D212-5, D212-10, D203-6",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 524 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 551 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 552 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -801,6 +801,7 @@
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
     { "ref": "F138", "type": "lot", "titre": "Front : dire quand des votes publiés n'ont pas pu être lus", "etat": "LIVRÉ", "pr": "front#290", "note": "L'écran dit que des votes sont publiés mais pas lus, au lieu de laisser croire qu'il n'y en a pas." },
     { "ref": "F139", "type": "lot", "titre": "Valorisation : le coût du capital et les marges du secteur, la prime de risque du pays", "etat": "LIVRÉ", "pr": "front#291", "note": "Fiche d'une action, Valorisation, Intrinsèque, tout en bas : les chiffres du secteur et du pays, avec leur source." },
+    { "ref": "F140", "type": "lot", "titre": "Front : dire quand des lignes de paie sont publiées mais pas lues", "etat": "PRÊT", "pr": "—", "note": "Une phrase sous le tableau des dirigeants, dans Détention, Gouvernance." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
@@ -825,13 +826,15 @@
     { "ref": "D203-2", "type": "dette", "titre": "Gouvernance : 22 tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1188", "note": "44 sociétés retrouvent une paie absente ou incomplète, sur 2 653 tableaux relus. Aucun montant déjà affiché ne change. Aucune détenue ni suivie." },
     { "ref": "D203-4", "type": "dette", "titre": "Gouvernance : des années de paie manquent sans que rien ne le dise", "etat": "LIVRÉ", "pr": "#1191", "note": "Environ 80 sociétés retrouvent près de 250 lignes de paie. Aucun montant déjà affiché ne change. Aucune détenue ni suivie." },
     { "ref": "D203-3", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Home Depot, IBM, Lockheed Martin", "etat": "LIVRÉ", "pr": "#1192", "note": "Home Depot, IBM, Lockheed Martin, Mattel et cinq autres affichent la paie de leurs dirigeants. Aucune détenue ni suivie." },
-    { "ref": "D203-5", "type": "dette", "titre": "Gouvernance : des années de paie manquent encore chez Howmet, AZZ ou Certara", "etat": "PRÊT", "pr": "—", "note": "Une soixantaine de sociétés au plus. Ni détenues ni suivies." },
+    { "ref": "D203-5", "type": "dette", "titre": "Gouvernance : des années de paie manquent encore chez Howmet, AZZ ou Certara", "etat": "LIVRÉ", "pr": "#1200", "note": "Howmet affiche 16 lignes de paie sur 16, AZZ 14 au lieu de 5. Ce qui manque ailleurs est maintenant compté. Ni détenues ni suivies." },
+    { "ref": "D203-6", "type": "dette", "titre": "Gouvernance : des lignes de paie encore non lues chez Abbott, Eastman ou PulteGroup", "etat": "PRÊT", "pr": "—", "note": "Le nombre de lignes manquantes est connu pour chacune. Ni détenues ni suivies." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 10:10 UTC", "etape": "Gouvernance : des années de paie manquaient sans que rien ne le dise (D203-5)", "resultat": "Howmet affiche 16 lignes de paie au lieu de 15, AZZ 14 au lieu de 5. Les lignes publiées mais non lues sont maintenant comptées ; elles restent à afficher.", "suite": "F140, puis D208-3, D210-6, D212-5, D212-10, D203-6." },
     { "date": "2026-12-17 08:30 UTC", "etape": "Gouvernance : des avis du conseil restaient vides (D212-9)", "resultat": "441 avis retrouvés sur 1 258 documents, dont Home Depot, Park National et Churchill Downs. Aucun avis déjà affiché ne s'inverse.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 07:05 UTC", "etape": "Gouvernance : un faux « pour » sur les votes de fréquence (D212-8)", "resultat": "NovaGold affichait « pour » alors que son conseil demandait un vote chaque année. 36 avis faux retirés sur 1 144 documents ; aucun autre avis ne change.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-9." },
     { "date": "2026-12-17 06:45 UTC", "etape": "Valorisation : les repères du secteur et du pays à l'écran (F139)", "resultat": "La fiche d'une action montre les moyennes de son secteur et le risque de son pays, avec leur source.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-8." },

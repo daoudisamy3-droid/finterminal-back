@@ -1998,26 +1998,39 @@ def read_far_table(extractor: Any) -> None:
     table » et ne note que les dix tableaux suivants : chez UTHR c'est une
     phrase, et le tableau est 160 tableaux plus loin. Ne joue que quand il ne
     trouve RIEN, et le tableau n'est servi que si chaque ligne retombe sur son
-    total publié (`docs/phase0/tableau-lointain.md`). Posé en DERNIER.
+    total publié (`docs/phase0/tableau-lointain.md`). Posé en DERNIER. La relecture de
+    D203-4 prouve chaque ligne seule : elle lève ce refus en bloc (`rows_proven`), qui
+    cachait à HWM et AZZ leurs lignes justes pour une seule mal additionnée (D203-5).
     """
     if getattr(extractor, "_reads_far_table", False):
         return
     find = extractor._find_section_table
     extract = extractor.extract_summary_compensation
-    reading = threading.local()
+    reading = extractor._far_reading = threading.local()
 
     def find_section_table(tree: Any, anchors: Any, rejects: Any, scorer: Any,
                            *args: Any, **kwargs: Any) -> Any:
-        table = find(tree, anchors, rejects, scorer, *args, **kwargs)
-        if table is None and tree is not None and scorer is extractor._score_sct_table:
-            table = _titled_sct_table(extractor, tree)
-            reading.far = table is not None
+        if tree is None or scorer is not extractor._score_sct_table:
+            return find(tree, anchors, rejects, scorer, *args, **kwargs)
+        # Les relectures cherchent quarante fois le même tableau (HWM) : une seule suffit.
+        tables = getattr(reading, "tables", None)
+        if tables is None or tree not in tables:
+            table = find(tree, anchors, rejects, scorer, *args, **kwargs)
+            far = None if table is not None else _titled_sct_table(extractor, tree)
+            if tables is None:
+                tables = {}
+            tables[tree] = table, far
+        table, far = tables[tree]
+        if table is None:
+            reading.far = far is not None
+            return far
         return table
 
     def extract_summary_compensation(tree: Any) -> Any:
         reading.far = False
         entries = extract(tree)
-        if reading.far and entries and not all(map(_ties_to_total, entries)):
+        if (reading.far and entries and not getattr(reading, "rows_proven", False)
+                and not all(map(_ties_to_total, entries))):
             return None
         return entries
 
@@ -2944,6 +2957,7 @@ def read_rows_under_year(extractor: Any) -> None:
     classify, get_dollar = extractor._classify_sct_column, extractor._get_dollar_from_row
     extract = extractor.extract_summary_compensation
     reading = threading.local()
+    far = getattr(extractor, "_far_reading", reading)
 
     def extract_table_grid(table: Any) -> list[list[str]]:
         grid = extract_grid(table)
@@ -2967,7 +2981,7 @@ def read_rows_under_year(extractor: Any) -> None:
         return column
 
     def extract_summary_compensation(tree: Any) -> Any:
-        reading.grids = []
+        reading.grids, far.tables = [], {}
         try:
             entries = extract(tree)
             if tree is None or entries and all(
@@ -2975,10 +2989,12 @@ def read_rows_under_year(extractor: Any) -> None:
             ) and not _omits_paid_row(entries, reading.grids):
                 return entries
             reading.aligned, reading.grids = True, []
+            far.rows_proven = bool(entries)
             found = extract(tree) or []
             grids = reading.grids
         finally:
             reading.aligned, reading.grids = False, None
+            far.rows_proven, far.tables = False, None
         if entries:
             return _with_omitted_rows(entries, found, grids) or entries
         return found if found and _proven_table(found, grids) else entries
@@ -2988,6 +3004,28 @@ def read_rows_under_year(extractor: Any) -> None:
     extractor._classify_sct_column = classify_sct_column
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_rows_under_year = True
+
+
+def unread_pay_rows(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> int | None:
+    """D203-5 : combien de lignes payées le tableau publie sans qu'elles soient servies.
+
+    Une ligne payée porte un exercice et deux montants ; elle est servie quand son
+    exercice et son total (à défaut, son salaire) le sont. Le tableau est celui qui porte une ligne servie, ou
+    le premier qui en a la forme quand rien ne l'est. `None` : aucun tableau reconnu, on
+    ne sait pas (`docs/phase0/exercices-non-lus.md`).
+    """
+    served = {(str(row["year"]), row["salary"] if row["total"] is None else row["total"]) for row in rows}
+    for raw in () if tree is None else _titled_grids(extractor, tree, False, loose=True):
+        paid = []
+        for row in raw:
+            cells = [_POINT_FOR_COMMA.sub(",", _CELL_NOTES.sub("", c.strip()).strip()) for c in row]
+            year = next(filter(_is_bare_year, cells), None)
+            if year and len(_amount_cells(cells)) > 1:
+                paid.append({(year, extractor._parse_comp_dollar(c)) for c in cells})
+        unread = sum(not cells & served for cells in paid)
+        if unread < len(paid) or paid and not rows and _stacked_grid(_with_titled_columns(raw), False):
+            return unread
+    return None
 
 
 # D216, HY : « $3,484.122 », la dernière virgule tapée en point.
@@ -4264,6 +4302,7 @@ def build_payload(
     directors_in_thousands: bool = False,
     compensation_equity_titles: list[str] | None = None,
     directors_equity_titles: list[str] | None = None,
+    compensation_not_read: int | None = None,
 ) -> dict[str, Any]:
     """Assemble la réponse. Chaque bloc porte SA profondeur et SON null.
 
@@ -4294,6 +4333,7 @@ def build_payload(
         "executive_compensation": {
             "years": sorted({row["year"] for row in compensation_rows if row.get("year")}),
             "rows": compensation_rows,
+            "rows_not_read": compensation_not_read,
             "published_in_thousands": compensation_in_thousands,
             "equity_awards_titles": compensation_equity_titles or [],
         },

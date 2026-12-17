@@ -4249,6 +4249,66 @@ def test_a_note_on_a_served_total_is_not_an_omission():
     assert governance._omits_paid_row(both[:1], grids)
 
 
+@pytest.mark.parametrize(("bonus", "served"), [("700", True), ("", False)])
+def test_a_far_table_proves_each_row_alone(untitled_extractor, bonus, served):
+    """D203-5, HWM et AZZ : une ligne mal additionnée cachait aussi toutes les justes."""
+    page = _pay_page([_WIDE], _named(0, "Ann Lee", "2025", "100,000", "2,000", "102,000"),
+                     _named(0, "Bo Ray", "2025", "90,000", "1,000", "91,000"),
+                     _slid(-3, "2024", "80,000", "—", "80,000"), _slid(-3, "2023", "70,000", bonus, "99,000"))
+    found = {e.year: e.total for e in untitled_extractor.extract_summary_compensation(page)
+             if e.name == "Bo Ray"}
+    assert found == {2025: 91000, 2024: 80000} | ({2023: 99000} if served else {})
+    assert governance.unread_pay_rows(
+        [vars(e) for e in untitled_extractor.extract_summary_compensation(page)],
+        untitled_extractor, page) == (0 if served else 1)
+
+
+def test_the_far_table_is_looked_for_once_per_reading(monkeypatch, untitled_extractor):
+    """D203-5 : quarante recherches du même tableau coûtaient cinq secondes à HWM."""
+    looked: list[Any] = []
+    search = governance._titled_sct_table
+    monkeypatch.setattr(governance, "_titled_sct_table",
+                        lambda extractor, tree: looked.append(tree) or search(extractor, tree))
+    rows = [_named(0, "Ann Lee", "2025", "100,000", "2,000", "102,000"),
+            _slid(-3, "2024", "80,000", "500", "80,500")]
+    pages = [_pay_page([_WIDE], *rows), _pay_page([_WIDE], rows[0])]
+    found = [untitled_extractor.extract_summary_compensation(page) for page in pages]
+    assert [len(entries) for entries in found] == [2, 1]  # un tableau ne sert pas pour l'autre page
+    assert looked == pages
+
+
+_UNREAD = (["Ann Lee", "2025 (1)", "100,000", "2,000", "102,000 (3)"],
+           ["", "2024", "90,000", "1,000", "91,000.00"],
+           ["", "2023", "—", "—", "—"])
+
+
+@pytest.mark.parametrize(("served", "count"), [
+    ([(2025, 102000), (2024, 91000)], 0),  # une ligne de tirets n'est pas une paie omise
+    ([(2025, 102000)], 1),
+    ([], 2),  # PHM : le tableau est là, rien n'est servi
+    ([(2019, 5)], None),  # un autre tableau a été lu
+])
+def test_the_pay_rows_left_unread_are_counted(untitled_extractor, served, count):
+    rows = [{"year": year, "salary": None, "total": total} for year, total in served]
+    page = _pay_page([_PLAIN], *_UNREAD)
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == count
+
+
+def test_a_served_row_without_its_total_is_not_unread(untitled_extractor):
+    """NIXX : le total est une case trop à gauche, la ligne est servie sans lui."""
+    rows = [{"year": 2025, "salary": 100000, "total": None}, {"year": 2024, "salary": 90000, "total": 91000}]
+    page = _pay_page([_PLAIN], *_UNREAD)
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_no_pay_table_is_not_a_complete_one(untitled_extractor):
+    import lxml.html
+
+    page = lxml.html.fromstring("<html><body><p>Summary Compensation Table</p></body></html>")
+    assert governance.unread_pay_rows([], untitled_extractor, page) is None
+    assert governance.unread_pay_rows([], untitled_extractor, None) is None
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header
@@ -4827,4 +4887,5 @@ def test_the_payload_carries_the_award_in_dollars_and_its_title(monkeypatch):
     assert directors["equity_awards_titles"] == ["Equity Awards"]
     executives = payload["executive_compensation"]
     assert executives["equity_awards_titles"] == []
+    assert executives["rows_not_read"] is None  # D203-5 : la page n'a pas de tableau de paie
     assert {r["equity_awards"] for r in executives["rows"]} == {None}

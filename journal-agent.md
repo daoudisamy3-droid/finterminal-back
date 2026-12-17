@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 22:40 UTC — pilote local (Opus) : D210-6, la paie des administrateurs complète chez dix sociétés de plus (`#1208`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1207` fusionnée, pas encore servie (`JBHT` sort l'ancienne lecture).
+- **Fait** : `SCHW` (aucun jeton pour 14 administrateurs), `CRH`, `MSEX`, et sept non nommées : `EPAC`, `GEF`, `CTGO`, `REPX`, `GETY`, `SOTK`, `MGNI`. Cache `v71`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : treize des vingt sociétés de la dette publient elles-mêmes un total faux, `PODD` (suivie) comprise. 2 471 grilles gelées et 120 circulaires en direct, aucune ligne juste ne change.
+- **Piège** : relire TOUS les tableaux d'une circulaire coûtait 2,9 s ; sauter ceux qui ne portent aucun total servi ramène à 0,25 s.
+- **À relire après déploiement** : `ticker_governance("JBHT")`, `("C")`, `("CVS")` pour `#1207` ; `("SCHW")`, `("EPAC")`, `("CRH")` pour `#1208`.
+- **Au réveil suivant** : D210-7 (dire quand un total publié est faux, `PODD`), D212-5, D212-10, D203-10, puis D208-4.
+
 ## 2026-12-17 22:15 UTC — pilote local (Opus) : D208-5, les jetons des administrateurs sont servis en entier et à leur place (`#1207`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`, aucune ligne front `PRÊT`. `#1206` verte, pas encore fusionnée : `#1207` part de sa branche.

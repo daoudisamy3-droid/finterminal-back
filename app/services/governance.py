@@ -3546,7 +3546,8 @@ def read_grouped_columns(extractor: Any) -> None:
 
     def extract_summary_compensation(tree: Any) -> Any:
         entries = extract(tree)
-        if tree is None or entries and all(
+        # Les mesures rejouent des grilles gelées sans page : rien à chercher.
+        if not hasattr(tree, "iter") or entries and all(
                 _on_total(e, _COMPENSATION_COLUMNS) for e in entries
                 if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)
         ) and not unread_pay_rows([vars(e) for e in entries], extractor, tree):

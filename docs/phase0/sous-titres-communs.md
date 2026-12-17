@@ -48,3 +48,33 @@ Incentive Bonus », « Performance Share Units » ou « Restricted Stock Units �
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi sous un mauvais intitulé. Aucune règle retouchée après lecture sans
   un panel de plus.
+
+## Résultats (2026-12-17)
+
+Règle non retouchée après la lecture des panels (`sous-titres-communs.json`) :
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : les sept titres en direct, montants publiés ; le total balisé du dirigeant est retrouvé chez `FANG`, `MC` |
+| C1 | tenu : sur 2 653 grilles, `CW`, `FOXF`, `ROL`, `VNOM`, `WS` changent ; 15 lignes ajoutées, aucune perdue, aucune ligne juste modifiée |
+| C2 | tenu : les cinq relues |
+| C3 | tenu : 72 circulaires neuves lues (12 et 60), aucun changement |
+| C4 | **aucun tableau de cette forme dans les panels** (38 servent des dirigeants) : ils ne prouvent aucun gain |
+| C5 | **manqué** : `HCAT` 12,0 à 12,2 s mesuré seul (11,5 à 11,7 avant le lot), `SMR` 11,2 (10,7 à 11,1 avant). Les 20,1 s de `SMR` au gel ont été relevées pendant le rejeu à huit processus. `FANG` passe de 9 à 10 s à environ 5 |
+
+La relecture en direct a trouvé deux défauts que le gel ne montrait pas, avant toute lecture des panels :
+
+- `FOXF` gagnait ses actions sur le gel et pas en direct : son titre n'est pas dans un passage-titre. Le
+  tableau qu'edgartools lit d'abord est donc essayé lui aussi.
+- une retouche faite pour un test cassait `CW`, dont la deuxième ligne d'en-tête ne commence pas en
+  première case. Un test porte maintenant cette forme.
+
+Après les panels, une seule ligne a changé : les mesures passent une page factice, ignorée comme ailleurs.
+
+## Limites
+
+- Seule la somme est servie, pas le détail des sous-colonnes.
+- `WS` : la ligne 2024 de John B. Blystone dépasse son total de 700 $, l'émetteur additionne mal.
+- Un groupe coupé par une ligne où deux intitulés se partagent les sous-titres est refusé ; aucun cas vu.
+- **Versé à D203-10** : `ALNT`, `OFIX`, `VUZI`, `PED`, `SMR`, `NUTX`, `BB`, `HCAT`, `FTK`, `LHX`, `ANDE`, `VAC`,
+  une cause par titre, et huit titres dont aucun tableau n'est trouvé.

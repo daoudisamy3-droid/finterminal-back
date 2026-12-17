@@ -1,0 +1,934 @@
+{
+ "vu": {
+  "titles": 28,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 28,
+  "slowest_seconds": 20.12,
+  "executives": {
+   "served_before": 18,
+   "served_after": 21,
+   "gained_rows": {
+    "FANG": 16,
+    "MC": 16,
+    "ROL": 15
+   },
+   "C1_changed_while_served": [
+    "CW",
+    "FOXF",
+    "VNOM",
+    "WS"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "WS",
+     "John B. Blystone",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 25,
+   "served_after": 25,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "FANG": [
+    14931423.0,
+    20502775.0
+   ],
+   "MC": [
+    35168297.0,
+    42846376.0
+   ],
+   "ROL": [
+    8966870.0
+   ],
+   "WS": [
+    7194997.0
+   ],
+   "CW": [
+    14135280.0
+   ],
+   "VNOM": [
+    68880.0,
+    1825600.0
+   ],
+   "FOXF": [
+    8234801.0
+   ]
+  },
+  "C1_changed_amounts": [
+   [
+    "WS",
+    "executives",
+    "Geoffrey G. Gilmore",
+    2026,
+    "non_equity_incentive"
+   ],
+   [
+    "WS",
+    "executives",
+    "Timothy A. Adams",
+    2026,
+    "non_equity_incentive"
+   ],
+   [
+    "WS",
+    "executives",
+    "John B. Blystone",
+    2026,
+    "non_equity_incentive"
+   ],
+   [
+    "WS",
+    "executives",
+    "Jeffrey R. Klingler",
+    2026,
+    "non_equity_incentive"
+   ],
+   [
+    "WS",
+    "executives",
+    "Clifford Larivey",
+    2026,
+    "non_equity_incentive"
+   ]
+  ],
+  "unread": {
+   "served": 21,
+   "complete": 20,
+   "partial": {},
+   "unknown": [
+    "FOXF"
+   ],
+   "empty_with_table": {
+    "ALNT": 13,
+    "OFIX": 8,
+    "VUZI": 7,
+    "PED": 7,
+    "SMR": 19,
+    "NUTX": 16,
+    "BB": 14
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.19
+  },
+  "C4_grouped": {
+   "FANG": [
+    0,
+    16,
+    0
+   ],
+   "MC": [
+    0,
+    16,
+    0
+   ],
+   "ROL": [
+    0,
+    15,
+    0
+   ],
+   "WS": [
+    7,
+    14,
+    0
+   ],
+   "CW": [
+    5,
+    13,
+    0
+   ],
+   "VNOM": [
+    15,
+    15,
+    0
+   ]
+  }
+ },
+ "neuf_1": {
+  "titles": 52,
+  "errors": [],
+  "no_proxy": 40,
+  "read": 12,
+  "slowest_seconds": 3.3,
+  "executives": {
+   "served_before": 10,
+   "served_after": 10,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 10,
+   "served_after": 10,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 10,
+   "complete": 10,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "NBXG",
+    "TEL"
+   ],
+   "slowest_count_seconds": 0.12
+  },
+  "C4_grouped": {}
+ },
+ "cible_1": {
+  "titles": 60,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 60,
+  "slowest_seconds": 12.05,
+  "executives": {
+   "served_before": 28,
+   "served_after": 28,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 50,
+   "served_after": 50,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 28,
+   "complete": 26,
+   "partial": {
+    "CMTL": [
+     8,
+     2
+    ]
+   },
+   "unknown": [
+    "ALX"
+   ],
+   "empty_with_table": {
+    "FTK": 6,
+    "HCAT": 13
+   },
+   "empty_unknown": [
+    "AAP",
+    "AHTR",
+    "AMP",
+    "AROC",
+    "BJ",
+    "BR",
+    "CIX",
+    "CLB",
+    "CRC",
+    "CUE",
+    "ECHO",
+    "EXOZ",
+    "HCTI",
+    "JBHT",
+    "KFY",
+    "KSS",
+    "MIR",
+    "MSTR",
+    "NLOP",
+    "ONB",
+    "PRPL",
+    "SBMW",
+    "STHO",
+    "STRZ",
+    "TRAK",
+    "UDR",
+    "VPG",
+    "VSNT",
+    "WMT",
+    "WORX"
+   ],
+   "slowest_count_seconds": 0.35
+  },
+  "C4_grouped": {}
+ },
+ "C0_control": {
+  "FANG": [
+   true,
+   16
+  ],
+  "MC": [
+   true,
+   16
+  ],
+  "ROL": [
+   true,
+   15
+  ],
+  "WS": [
+   true,
+   14
+  ],
+  "CW": [
+   true,
+   13
+  ],
+  "VNOM": [
+   true,
+   15
+  ],
+  "FOXF": [
+   true,
+   12
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "C1_changed": {
+   "WS": [
+    [
+     "Geoffrey G. Gilmore",
+     2026,
+     {
+      "non_equity_incentive": [
+       1805347,
+       3005347
+      ]
+     }
+    ],
+    [
+     "Timothy A. Adams",
+     2026,
+     {
+      "non_equity_incentive": [
+       807451,
+       947451
+      ]
+     }
+    ],
+    [
+     "John B. Blystone",
+     2026,
+     {
+      "non_equity_incentive": [
+       1194013,
+       2004013
+      ]
+     }
+    ],
+    [
+     "Jeffrey R. Klingler",
+     2026,
+     {
+      "non_equity_incentive": [
+       822376,
+       1222376
+      ]
+     }
+    ],
+    [
+     "Clifford Larivey",
+     2026,
+     {
+      "non_equity_incentive": [
+       507455,
+       627455
+      ]
+     }
+    ]
+   ]
+  },
+  "C1_lost": [],
+  "filled": {
+   "FOXF": [
+    [
+     "Michael C. Dennison",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       6687528
+      ]
+     }
+    ],
+    [
+     "Michael C. Dennison",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       6450075
+      ]
+     }
+    ],
+    [
+     "Michael C. Dennison",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       5000030
+      ]
+     }
+    ],
+    [
+     "Dennis C. Schemm",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1835550
+      ]
+     }
+    ],
+    [
+     "Dennis C. Schemm",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1790051
+      ]
+     }
+    ],
+    [
+     "Dennis C. Schemm",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       1190213
+      ]
+     }
+    ],
+    [
+     "Brendan R. Enick",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       553017
+      ]
+     }
+    ],
+    [
+     "Brendan R. Enick",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       700112
+      ]
+     }
+    ],
+    [
+     "Toby D. Merchant",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1175045
+      ]
+     }
+    ],
+    [
+     "Toby D. Merchant",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1200117
+      ]
+     }
+    ],
+    [
+     "Toby D. Merchant",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       700076
+      ]
+     }
+    ]
+   ],
+   "ROL": [
+    [
+     "GARY W. ROLLINS",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       3228516
+      ]
+     }
+    ],
+    [
+     "GARY W. ROLLINS",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       2431015
+      ]
+     }
+    ],
+    [
+     "JOHN F. WILSON",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       844118
+      ]
+     }
+    ],
+    [
+     "JOHN F. WILSON",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1048291
+      ]
+     }
+    ],
+    [
+     "JOHN F. WILSON",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       445658
+      ]
+     }
+    ],
+    [
+     "JERRY E. GAHLHOFF, JR.",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       6128643
+      ]
+     }
+    ],
+    [
+     "JERRY E. GAHLHOFF, JR.",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       5697083
+      ]
+     }
+    ],
+    [
+     "JERRY E. GAHLHOFF, JR.",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       3918025
+      ]
+     }
+    ],
+    [
+     "KENNETH D. KRAUSE",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       2636101
+      ]
+     }
+    ],
+    [
+     "KENNETH D. KRAUSE",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       2268766
+      ]
+     }
+    ],
+    [
+     "KENNETH D. KRAUSE",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       1572044
+      ]
+     }
+    ],
+    [
+     "ELIZABETH B. CHANDLER",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1193351
+      ]
+     }
+    ],
+    [
+     "ELIZABETH B. CHANDLER",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       761478
+      ]
+     }
+    ],
+    [
+     "ELIZABETH B. CHANDLER",
+     2023,
+     {
+      "stock_awards": [
+       null,
+       449727
+      ]
+     }
+    ]
+   ],
+   "VNOM": [
+    [
+     "Travis D. Stice",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1245313
+      ]
+     }
+    ],
+    [
+     "Kaes Van’t Hof",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1825600
+      ]
+     }
+    ],
+    [
+     "Kaes Van’t Hof",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1245313
+      ]
+     }
+    ],
+    [
+     "Teresa L. Dick",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       365133
+      ]
+     }
+    ],
+    [
+     "Teresa L. Dick",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       415124
+      ]
+     }
+    ],
+    [
+     "Al Barkmann",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       365133
+      ]
+     }
+    ],
+    [
+     "Al Barkmann",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       415124
+      ]
+     }
+    ],
+    [
+     "Austen Gilfillian",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1599707
+      ]
+     }
+    ],
+    [
+     "Matt Zmigrosky",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       584214
+      ]
+     }
+    ],
+    [
+     "Matt Zmigrosky",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       415124
+      ]
+     }
+    ]
+   ],
+   "CW": [
+    [
+     "Lynn M. Bamford",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       4004000
+      ],
+      "non_equity_incentive": [
+       null,
+       5139700
+      ],
+      "pension_change": [
+       null,
+       3851762
+      ],
+      "other_compensation": [
+       null,
+       49434
+      ],
+      "total": [
+       null,
+       14135280
+      ]
+     }
+    ],
+    [
+     "K. Christopher Farkas",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1031783
+      ],
+      "non_equity_incentive": [
+       null,
+       1801738
+      ],
+      "pension_change": [
+       null,
+       1046269
+      ],
+      "other_compensation": [
+       null,
+       38850
+      ],
+      "total": [
+       null,
+       4565490
+      ]
+     }
+    ],
+    [
+     "Kevin M. Rayment",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1042650
+      ],
+      "non_equity_incentive": [
+       null,
+       1891008
+      ],
+      "pension_change": [
+       null,
+       0
+      ],
+      "other_compensation": [
+       null,
+       79696
+      ],
+      "total": [
+       null,
+       3671642
+      ]
+     }
+    ],
+    [
+     "George P. McDonald",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       393750
+      ],
+      "non_equity_incentive": [
+       null,
+       813104
+      ],
+      "pension_change": [
+       null,
+       712673
+      ],
+      "other_compensation": [
+       null,
+       40313
+      ],
+      "total": [
+       null,
+       2409840
+      ]
+     }
+    ],
+    [
+     "John C. Watts",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       244129
+      ],
+      "non_equity_incentive": [
+       null,
+       620398
+      ],
+      "pension_change": [
+       null,
+       402514
+      ],
+      "other_compensation": [
+       null,
+       37590
+      ],
+      "total": [
+       null,
+       1711892
+      ]
+     }
+    ]
+   ]
+  },
+  "gained": {
+   "WS": [
+    7,
+    14
+   ],
+   "CW": [
+    5,
+    13
+   ]
+  },
+  "C2_to_read": {
+   "WS": [
+    [
+     "Geoffrey G. Gilmore",
+     2025,
+     1025000,
+     null,
+     2041632,
+     409656,
+     1733312,
+     null,
+     120328,
+     5329928,
+     null
+    ],
+    [
+     "Geoffrey G. Gilmore",
+     2024,
+     753485,
+     null,
+     4794452,
+     308497,
+     2645278,
+     null,
+     91104,
+     8592816,
+     null
+    ],
+    [
+     "Timothy A. Adams",
+     2025,
+     479519,
+     null,
+     433680,
+     87880,
+     546750,
+     null,
+     50877,
+     1598706,
+     null
+    ]
+   ],
+   "CW": [
+    [
+     "Lynn M. Bamford",
+     2024,
+     1042308,
+     0,
+     3491250,
+     0,
+     4480200,
+     2526668,
+     45483,
+     11585909,
+     null
+    ],
+    [
+     "Lynn M. Bamford",
+     2023,
+     989231,
+     0,
+     3010000,
+     0,
+     3654900,
+     864041,
+     44139,
+     8562311,
+     null
+    ],
+    [
+     "K. Christopher Farkas",
+     2024,
+     607708,
+     0,
+     899934,
+     0,
+     1597891,
+     565983,
+     38150,
+     3709665,
+     null
+    ]
+   ]
+  }
+ }
+}

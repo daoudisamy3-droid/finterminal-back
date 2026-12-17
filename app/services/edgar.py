@@ -1317,7 +1317,10 @@ class EDGARService:
     #
     # v58 (D203-3) : l'exercice écrit dans la colonne du nom est lu. Un payload v57 de
     # HD, IBM ou LMT ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v58"
+    #
+    # v59 (D210-5) : un nombre de titres n'est plus un montant. Un payload v58 de ATOS ou
+    # VTVT sert les options détenues par ses administrateurs comme des dollars.
+    _GOVERNANCE_CACHE_VERSION = "v59"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2324,6 +2327,7 @@ def _fetch_governance_sync(
     governance.read_untitled_tables(html_extractor)  # D203, après D199
     governance.read_rows_under_year(html_extractor)  # D203-2, après D203
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
+    governance.read_security_counts(html_extractor)  # D210-5, après D210
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis
     governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux

@@ -4361,6 +4361,124 @@ def test_an_option_column_with_a_word_between_is_still_option_awards(untitled_ex
         ("Dave Lavigne", 5000, 56880, 61880)]
 
 
+def test_options_held_are_not_the_options_received(untitled_extractor):
+    """D210-5, VTVT : 13 555 options détenues étaient servies pour 50 296 $ reçus."""
+    import lxml.html
+
+    cells = (["Name", "Fees Earned or Paid in Cash ($)", "Option Awards (1)($)", "Total ($)",
+              "Option Awards Outstanding"],
+             ["Fahed Al Marzooqi", "45,558", "50,296", "95,854", "13,555"],
+             ["Srinivas Akkaraju", "47,500", "50,296", "97,796", "10,983"])
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in cells)
+    page = lxml.html.fromstring(
+        f"<html><body><p>Director Compensation Table</p><table>{body}</table></body></html>")
+    found = untitled_extractor.extract_director_compensation(page)
+    assert [(e.name, e.option_awards, e.total) for e in found] == [
+        ("Fahed Al Marzooqi", 50296, 95854), ("Srinivas Akkaraju", 50296, 97796)]
+
+
+@pytest.mark.parametrize("header, rows, expected", [
+    (["Name", "Fees Earned or Paid in Cash ($)", "Stock Awards (#)(3)", "Stock Awards($)(3)",
+      "Total Compensation ($)"],  # GLPI
+     [["E. Scott Urdang", "156,250", "4,153", "200,008", "356,258"],
+      ["Joseph W. Marshall, III", "—", "8,203", "395,056", "395,056"]],
+     [("E. Scott Urdang", 156250, 200008, None, 356258),
+      ("Joseph W. Marshall, III", None, 395056, None, 395056)]),
+    (["Name", "Fees Earned or Paid in Cash ($)", "Number of Shares Underlying Stock Awards (#)",
+      "Stock Awards (2)($)", "Other Compensation ($)", "Total Director Compensation (3)($)"],  # RGR
+     [["Ronald C. Whitaker", "$125,333", "2,944", "$127,667", "—", "$253,000"]],
+     [("Ronald C. Whitaker", 125333, 127667, None, 253000)]),
+])
+def test_a_number_of_securities_is_never_served_as_dollars(untitled_extractor, header, rows, expected):
+    """D210-5 : une colonne qui COMPTE des titres n'est pas une paie."""
+    for title in ("Director Compensation", ""):
+        found = untitled_extractor.extract_director_compensation(
+            _board_page(header, *rows, title=title)) or []
+        assert [(e.name, e.fees_earned, e.stock_awards, e.option_awards, e.total)
+                for e in found] == expected
+
+
+@pytest.mark.parametrize("title", [
+    "2025 Director CompensationTotal", "Total Director Compensation ($)", "Total DirectorCompensation"])
+def test_the_total_of_a_director_is_not_a_column_of_names(untitled_extractor, title):
+    """D210-5 : AROW et ISBA servaient « 116,465 » pour nom d'administrateur."""
+    page = _board_page(["Director", "Fees Earned or Paid in Cash (a)", "Stock Awards(b)", title],
+                       ["Tenée R. Casaccio", "45,000", "45,000", "90,000"],
+                       ["Mark L. Behan", "31,250", "31,250", "62,500"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == [
+        ("Tenée R. Casaccio", 45000, 45000, 90000), ("Mark L. Behan", 31250, 31250, 62500)]
+
+
+@pytest.mark.parametrize("headers, read", [
+    (["Name", "Director's Restricted Stock Awards ($)"], ["Name", " Restricted Stock Awards ($)"]),  # DXYN
+    (["Name of Director (total of nine)", "Total ($)"], ["Name of Director (total of nine)", "Total ($)"]),
+    (["Year", "Director", "Fees Paid ($)"], ["Year", "Director", "Fees Paid ($)"]),
+])
+def test_only_the_first_column_of_directors_holds_their_names(headers, read):
+    assert governance._with_one_people_column(headers) == read
+
+
+def test_a_table_already_on_its_totals_is_never_reread(untitled_extractor):
+    """D210-5, ARR : deux « Directors Retainer », et les honoraires étaient déjà justes."""
+    page = _board_page(
+        ["Name", "Directors Retainer Earned or Paid in Cash (1)",
+         "Directors Retainer Earned or Paid inStock (2)", "Stock Awards (3)", "Total"],
+        ["Marc H. Bell", "132,000", "—", "216,898", "348,898"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == [("Marc H. Bell", 132000, 216898, 348898)]
+
+
+@pytest.mark.parametrize("before, after, kept", [
+    ((4315, None), (43750, 87163), True),  # CHRW : le total manquait aussi
+    ((4315, 87163), (43750, 87163), True),
+    ((4315, 87163), (43750, 90000), False),  # un total servi ne change jamais
+    ((4315, 87163), (40000, 87163), False),  # la ligne relue ne tombe pas sur son total
+    ((43750, 87163), (43750, 87163), False),
+])
+def test_a_reread_table_must_fall_on_the_total_already_served(untitled_extractor, before, after, kept):
+    def row(values):
+        return [untitled_extractor.DirectorCompEntry(
+            name="James J. Barber, Jr.", fees_earned=43413, stock_awards=values[0], total=values[1])]
+
+    assert governance._corrects_directors(row(before), row(after)) is kept
+
+
+def test_the_second_line_of_a_person_is_not_a_director(untitled_extractor):
+    """D210-5, AIM : la fonction est écrite sous le nom, devant l'exercice précédent."""
+    page = _board_page(
+        ["Name and Title of Director", "Fees Earned or Paid in Cash $", "Stock Award $",
+         "All Other Compensation As Director $", "Total $"],
+        ["W. Mitchell", "41,666", "26,036", "—", "67,702"],
+        ["Chairman of the Board", "109,375", "15,625", "—", "125,000"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == []
+
+
+def test_an_amount_is_never_served_as_a_name(untitled_extractor):
+    """D210-5, METC : « Name » est écrit deux cases à droite des noms."""
+    import lxml.html
+
+    cells = (["", "", "Name", "", "Fees Earned or Paid in Cash ($)", "", "Stock Awards ($)", "", "Total ($)"],
+             ["Patrick C. Graney III(3)", "", "$112,500", "", "$160,832", "", "$273,332", "", ""],
+             ["Richard M. Whiting(2)", "", "$150,000", "", "$103,594", "", "$253,594", "", ""])
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in cells)
+    page = lxml.html.fromstring(
+        f"<html><body><p>Director Compensation Table</p><table>{body}</table></body></html>")
+    assert not [e.name for e in untitled_extractor.extract_director_compensation(page) or []
+                if "$" in e.name]
+
+
+@pytest.mark.parametrize("headers, counted", [
+    (["Stock Awards (#)", "Stock Awards ($)"], {0}),
+    (["Stock Awards(2)(3) #", "Total ($)"], set()),  # SGI : la seule colonne, en dollars
+    (["Stock Awards ($)", "Total(#)"], set()),  # MHK : « # » par erreur, c'est bien le total
+    (["Stock Awards", "Total Number of Outstanding Equity Awards ($)"], set()),  # HGV : D204
+    (["Stock Awards", "Aggregate Number of Stock Awards Outstanding"], {1}),  # CTSH
+    (["Stock Awards ($) (number of shares in note 2)", "Total"], set()),
+])
+def test_only_a_title_that_counts_is_set_aside(untitled_extractor, headers, counted):
+    classify = untitled_extractor._classify_dir_comp_column
+    assert governance._counted_columns(headers, classify) == counted
+
+
 def test_directors_already_served_are_never_read_again(monkeypatch):
     served = [SimpleNamespace(name="Ann Lee")]
     # D210-3 : le lecteur ajoute aussi deux motifs de colonne ; une liste vide

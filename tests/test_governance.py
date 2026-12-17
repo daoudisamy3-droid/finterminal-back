@@ -3749,9 +3749,67 @@ def test_a_column_without_its_title_is_found_by_what_it_holds(untitled_extractor
         ("Ann Lee", 2026, 100000, 2000, 102000), ("Ann Lee", 2025, 90000, 1000, 91000)]
 
 
+_IN_NAME = ["Name,Principal Position andYear", "Salary ($)", "Bonus ($)", "Total ($)"]
+_TWO_PEOPLE = [("Ann Lee", 2025, 100000, 2000, 102000), ("Ann Lee", 2024, 90000, 1000, 91000),
+               ("Bo Ray", 2025, 80000, None, 80000)]
+
+
+def _year_in_name(*names):
+    """HD : le nom seul sur sa ligne, puis l'exercice dans la même colonne."""
+    ann, bo = names
+    return [*[[n, "", "", ""] for n in ann], ["2025", "100,000", "2,000", "102,000"],
+            ["2024", "90,000", "1,000", "91,000"],
+            *[[n, "", "", ""] for n in bo], ["2025", "80,000", "—", "80,000"]]
+
+
+@pytest.mark.parametrize("names", [
+    (["Ann LeeChair and Chief Executive Officer"], ["Bo Ray, Chief Financial Officer"]),  # HD, IBM
+    (["Ann Lee", "Founder and Senior Chairman"], ["Bo Ray", "Chief Financial Officer"]),  # EVR
+])
+def test_a_year_in_the_name_column_is_read(untitled_extractor, names):
+    page = _pay_page([_IN_NAME], *_year_in_name(*names))
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == _TWO_PEOPLE
+    assert found[-1].title == "Chief Financial Officer"
+
+
+def test_a_year_title_under_the_name_title_is_read(untitled_extractor):
+    """LMT, NGS : « Year » et les exercices antérieurs glissent en première case."""
+    header = [["Name and Principal Position", "", "", "", "Salary", "", "Bonus", "", "Total"],
+              ["Year", "", "($)", "", "($)"]]
+    rows = [["Ann Lee Chief Executive Officer", "", "2025", "", "100,000", "", "2,000", "", "102,000"],
+            ["2024", "", "90,000", "", "1,000", "", "91,000"],
+            ["Bo Ray Chief Financial Officer", "", "2025", "", "80,000", "", "—", "", "80,000"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page(header, *rows))
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == _TWO_PEOPLE
+
+
+@pytest.mark.parametrize("rows", [
+    _year_in_name(["Ann Lee"], []),  # un exercice déjà servi revient : un nom manque
+    _year_in_name([], ["Bo Ray"]),  # aucun nom devant le premier exercice
+    # une section, puis un nom : sans la garde, la paie de Bo Ray va à Ann Lee
+    _year_in_name(["Ann Lee"], ["Former Officers", "Bo Ray"]),
+])
+def test_a_year_without_its_person_is_refused(untitled_extractor, rows):
+    assert not untitled_extractor.extract_summary_compensation(_pay_page([_IN_NAME], *rows))
+
+
+def test_columns_of_one_regulation_letter_are_one(untitled_extractor):
+    """IBM : retraite, retenue et intérêts portent tous « (h) », et leur total les compte."""
+    header = ["Name and principal position(a)Year(b)", "Salary($)(c)", "Change in retention plan value($)(h)",
+              "Change in pension value($)(h)", "Nonqualified deferred compensation earnings($)(h)", "Total($)(j)"]
+    rows = [["A. Lee, Chairman and CEO", "", "", "", "", ""],
+            ["2025", "$1,500,000", "N/A", "$42,970", "$0", "$1,542,970"],
+            ["2024", "1,400,000", "3,543", "37,946", "0", "1,441,489"]]
+    found = untitled_extractor.extract_summary_compensation(_pay_page([header], *rows))
+    assert [(e.name, e.year, e.salary, e.pension_change, e.total) for e in found] == [
+        ("A. Lee", 2025, 1500000, 42970, 1542970), ("A. Lee", 2024, 1400000, 41489, 1441489)]
+
+
 _OTHER_TITLES = [
     "Summary Executive Compensation Table",  # RPAY
     "The following summary compensation table sets forth information about our NEOs",  # PATK
+    "2025 Summary compensation table and related narrative",  # IBM
 ]
 
 
@@ -3839,11 +3897,11 @@ def test_near_titles(title, column):
     assert next((c for c, t in governance._NEAR_TITLES if t.match(title)), None) == column
 
 
-def _years_page(*rows):
+def _years_page(*rows, header=("Name", "Years", "Salary ($)", "Bonus ($)", "Total ($)")):
     """Le tableau suit son titre : loin de lui, D188 exige que chaque ligne tombe juste."""
     import lxml.html
 
-    rows = (["Name", "Years", "Salary ($)", "Bonus ($)", "Total ($)"], *rows)
+    rows = (header, *rows)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
     return lxml.html.fromstring(
         f"<html><body><p>Summary Compensation Table</p><table>{body}</table></body></html>")
@@ -3881,6 +3939,66 @@ def test_a_tying_table_is_not_read_again(monkeypatch, untitled_extractor):
                         lambda grid: pytest.fail("relu alors que tout tombe juste"))
     page = _pay_page([_PLAIN], ["Ann Lee", "2026", "100,000", "2,000", "102,000"])
     assert len(untitled_extractor.extract_summary_compensation(page)) == 1
+
+
+def _named(shift, name, *cells):
+    row = _slid(shift, *cells)
+    row[0] = name
+    return row
+
+
+def _omitting(*earlier, header=_WIDE):
+    """EL : la premiere ligne de chacun est a sa place, les exercices anterieurs glissent a gauche."""
+    return _years_page(_named(0, "Ann Lee", "2025", "100,000", "2,000", "102,000"),
+                       _named(0, "Bo Ray", "2025", "90,000", "1,000", "91,000"),
+                       *[_slid(-3, *cells) for cells in earlier], header=header)
+
+
+@pytest.mark.parametrize("title", ["Year", "FiscalYear", "Year" + " \n" * 20 + "(b)"])
+def test_earlier_years_that_slide_are_served(untitled_extractor, title):
+    """D203-4, EL, CAKE, WTFC : seul le dernier exercice sortait, et il tombait juste."""
+    header = [title if c == "Year" else c for c in _WIDE]
+    page = _omitting(("2024", "80,000", "—", "80,000"), ("2023", "70,000", "500", "70,500"), header=header)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.year, e.salary, e.bonus, e.total) for e in found] == [
+        ("Ann Lee", 2025, 100000, 2000, 102000), ("Bo Ray", 2025, 90000, 1000, 91000),
+        ("Bo Ray", 2024, 80000, None, 80000), ("Bo Ray", 2023, 70000, 500, 70500)]
+
+
+@pytest.mark.parametrize(("bonus", "served"), [
+    ("700", True),  # EAF : l'emetteur additionne mal, les cases sont celles des autres lignes
+    ("", False),  # une case de moins : rien ne prouve les colonnes
+    ("1,575.000", False),  # NEE : montant mal ecrit
+])
+def test_a_row_its_issuer_miscounts_does_not_lose_the_others(untitled_extractor, bonus, served):
+    page = _omitting(("2024", "80,000", "—", "80,000"), ("2023", "70,000", bonus, "99,000"))
+    found = {e.year: (e.salary, e.bonus, e.total)
+             for e in untitled_extractor.extract_summary_compensation(page) if e.name == "Bo Ray"}
+    assert found[2024] == (80000, None, 80000)
+    assert found.get(2023) == ((70000, 700, 99000) if served else None)
+
+
+def test_a_published_amount_left_unread_refuses_the_row():
+    """CERT : les actions ne sont pas lues ; servir la ligne les cacherait."""
+    from types import SimpleNamespace
+
+    def entry(year, **amounts):
+        return SimpleNamespace(year=year, **dict.fromkeys(governance._COMPENSATION_COLUMNS) | amounts)
+
+    grids = [[["Ann Lee", "2025", "100,000", "2,000", "102,000"], ["", "2024", "90,000", "5,000", "99,000"]]]
+    tying = [entry(2025, salary=100000, bonus=2000, total=102000)]
+    assert governance._read_as_published(entry(2024, salary=90000, bonus=5000, total=99000), tying, grids)
+    assert not governance._read_as_published(entry(2024, salary=90000, total=99000), tying, grids)
+
+
+def test_a_note_on_a_served_total_is_not_an_omission():
+    """VIRT, TBN : « 102,000 (3) » est le total servi."""
+    from types import SimpleNamespace
+
+    grids = [[["Ann Lee", "2025", "100,000", "102,000 (3)"], ["", "2024", "90,000", "91,000"]]]
+    both = [SimpleNamespace(total=102000), SimpleNamespace(total=91000)]
+    assert not governance._omits_paid_row(both, grids)
+    assert governance._omits_paid_row(both[:1], grids)
 
 
 def test_a_lone_subtotal_changes_no_header():
@@ -3971,7 +4089,13 @@ def test_fee_in_the_singular_and_a_lone_other_column_are_read(untitled_extractor
 @pytest.mark.parametrize("row", [
     ["Bo Ray", "90,000", "100,000", "125,800"],  # BIRD : l'émetteur additionne mal
     ["Lead Director", "90,000", "100,000", "190,000"],  # un barème, pas une personne
-    ["Ray", "90,000", "100,000", "190,000"],
+    # D210-4 : « Ray » ÉTAIT ici, pour dire qu'un seul mot ne prouve pas une personne.
+    # La mesure a démenti la règle, pas le test : sur les cinq panels, trois tableaux
+    # publient de VRAIS noms de famille seuls (`SYF`, `SR`, `IPAR`) et quatre des débris
+    # de lecture. « Ray » est désormais servi, et
+    # `test_a_lone_surname_is_a_person_but_parse_debris_is_not` tient les deux bouts.
+    # Ce qu'il fallait vraiment refuser est ici : un agrégat, qui n'est pas une personne.
+    ["Average", "90,000", "100,000", "190,000"],
 ])
 def test_a_directors_table_is_served_whole_or_not_at_all(untitled_extractor, row):
     page = _board_page(_BOARD, ["Ann Lee", "50,000", "100,000", "150,000"], row)
@@ -4173,6 +4297,68 @@ def test_a_total_column_written_Totals_is_still_the_total(untitled_extractor):
     assert _board(untitled_extractor, page) == [
         ("Stanley N. Lapidus", 62500, 168072, 230572),
         ("Debra J. White", 80000, 168072, 248072)]
+
+
+def test_a_lone_surname_is_a_person_but_parse_debris_is_not(untitled_extractor):
+    """D210-4 : `SYF` « Aguirre », `SR` « Borer », `IPAR` « Kappauf ».
+
+    La garde exigeait deux mots parce qu'un INTITULÉ n'en porte qu'un. Mesuré sur les
+    cinq panels, sept tableaux portent un nom d'un seul mot et ils se séparent en deux
+    familles : trois vrais noms de famille, et quatre DÉBRIS de lecture (« $ », « $— »,
+    la chaîne vide chez `PG` et `RMNI`). Lever la garde en bloc ferait entrer les
+    quatre — et `PG` comme `RMNI` sont déjà servis par un AUTRE candidat, retenu APRÈS
+    le refus de celui-là. C'est ce test-ci qui dit que la garde n'a pas été ouverte.
+    """
+    assert [governance._is_person_name(n) for n in
+            ("Aguirre", "Borer", "Kappauf", "Naylor", "Jane Doe")] == [True] * 5
+    assert [governance._is_person_name(n) for n in
+            ("$", "$—", "", "—", "(1)", "2024")] == [False] * 6
+    assert [governance._is_person_name(n) for n in
+            ("Total", "Totals", "Subtotal", "Average", "Median", "Nonemployee")] == [False] * 6
+    page = _board_page(
+        ["Name of Director", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "Total"],
+        ["Aguirre", "$155,000", "$220,193", "$375,193"],
+        ["Naylor (Chair)", "$245,000", "$345,330", "$590,330"])
+    assert _board(untitled_extractor, page) == [
+        ("Aguirre", 155000, 220193, 375193),
+        ("Naylor", 245000, 345330, 590330)]
+
+
+def test_a_role_glued_by_a_dash_leaves_the_name_whole(untitled_extractor):
+    """D210-4, `NRT` : « Ahron H. Haspel - Trustee, Audit Committee Chairperson ».
+
+    La fonction restait dans le nom, donc `_FUNCTION_WORD` refusait la ligne. Les
+    ESPACES autour du tiret sont exigées : sans elles, « Gabai-Pinsky » et
+    « Bousquet-Chavanne » (`IPAR`) perdraient leur seconde moitié, et « McCollister, Jr. »
+    son suffixe.
+    """
+    assert [governance._person_name(n) for n in (
+        "Ahron H. Haspel - Trustee, Audit Committee Chairperson",
+        "Nancy J. Floyd Prue - Managing Trustee",
+        "Veronique Gabai-Pinsky", "Patrick Bousquet-Chavanne",
+        "Rolfe H. McCollister, Jr.", "James J. Buquet, III")] == [
+        "Ahron H. Haspel", "Nancy J. Floyd Prue",
+        "Veronique Gabai-Pinsky", "Patrick Bousquet-Chavanne",
+        "Rolfe H. McCollister, Jr.", "James J. Buquet, III"]
+    page = _board_page(
+        ["Name", "Trustee Fees Paid ($)", "All Other Compensation ($)", "Total Compensation ($)"],
+        ["Ahron H. Haspel - Trustee, Audit Committee Chairperson", "$32,683", "$0", "$32,683"],
+        ["Richard P. Howard - Trustee", "$11,763", "$0", "$11,763"])
+    assert [(n, f, t) for n, f, _, t in _board(untitled_extractor, page)] == [
+        ("Ahron H. Haspel", 32683, 32683), ("Richard P. Howard", 11763, 11763)]
+
+
+def test_an_option_column_with_a_word_between_is_still_option_awards(untitled_extractor):
+    """D210-4, `VENU` : « Option or Warrant Awards » — `option\\s*award` exige les deux mots
+    collés, donc la colonne n'était pas lue et aucune ligne ne tombait sur son total."""
+    page = _board_page(
+        ["Name", "Fees Earned or Paid in Cash ($)", "Option or Warrant Awards ($)", "Total ($)"],
+        ["Steve Cominsky", "$5,000", "$57,388", "$62,388"],
+        ["Dave Lavigne", "$5,000", "$56,880", "$61,880"])
+    found = untitled_extractor.extract_director_compensation(page) or []
+    assert [(e.name, e.fees_earned, e.option_awards, e.total) for e in found] == [
+        ("Steve Cominsky", 5000, 57388, 62388),
+        ("Dave Lavigne", 5000, 56880, 61880)]
 
 
 def test_directors_already_served_are_never_read_again(monkeypatch):

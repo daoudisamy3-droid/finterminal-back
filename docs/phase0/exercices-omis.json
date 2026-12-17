@@ -1,0 +1,979 @@
+{
+ "vu": {
+  "titles": 24,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 24,
+  "slowest_seconds": 2.88,
+  "executives": {
+   "served_before": 24,
+   "served_after": 24,
+   "gained_rows": {},
+   "C1_changed_while_served": [
+    "AFG",
+    "APH",
+    "CAKE",
+    "EAF",
+    "ECL",
+    "EL",
+    "KR",
+    "MAIA",
+    "NCLH",
+    "NYC",
+    "OEC",
+    "PAA",
+    "PINS",
+    "PPTA",
+    "PTC",
+    "RBBN",
+    "SPGI",
+    "STC",
+    "TSCO",
+    "WTFC",
+    "XPO",
+    "YUMC"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "STC",
+     "David C. Hisey",
+     2025
+    ],
+    [
+     "KR",
+     "Ronald L. Sargent",
+     2025
+    ],
+    [
+     "KR",
+     "Todd A. Foley",
+     2024
+    ],
+    [
+     "EAF",
+     "Jeremy S. Halford",
+     2023
+    ],
+    [
+     "MAIA",
+     "Vlad Vitoc, M.D. M.B.A.",
+     2024
+    ],
+    [
+     "MAIA",
+     "Jeffrey C. Himmelreich",
+     2024
+    ],
+    [
+     "MAIA",
+     "Sergei Gryaznov",
+     2024
+    ],
+    [
+     "PPTA",
+     "Mark Murchison",
+     2025
+    ],
+    [
+     "NYC",
+     "Joseph Marnikovic",
+     2024
+    ],
+    [
+     "TSCO",
+     "Harry A. Lawton III",
+     2024
+    ],
+    [
+     "TSCO",
+     "Robert D. Mills",
+     2024
+    ],
+    [
+     "RBBN",
+     "Bruce McClelland",
+     2023
+    ],
+    [
+     "RBBN",
+     "John Townsend",
+     2024
+    ],
+    [
+     "RBBN",
+     "Sam Bucci",
+     2025
+    ],
+    [
+     "AFG",
+     "S. Craig Lindner",
+     2024
+    ],
+    [
+     "AFG",
+     "John B. Berding",
+     2024
+    ],
+    [
+     "AFG",
+     "Brian S. Hertzman",
+     2024
+    ],
+    [
+     "AFG",
+     "David L. Thompson",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 23,
+   "served_after": 23,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "EL": [
+    20585784.0
+   ],
+   "SPGI": [
+    12831062.0
+   ],
+   "PTC": [
+    24315129.0
+   ],
+   "ECL": [
+    17404935.0
+   ],
+   "NCLH": [
+    13752560.0
+   ],
+   "PINS": [
+    39312010.0
+   ],
+   "APH": [
+    22351288.0
+   ],
+   "CAKE": [
+    8419852.0
+   ],
+   "WTFC": [
+    7037919.0
+   ],
+   "STC": [
+    7865929.0
+   ],
+   "YUMC": [
+    19591868.0
+   ],
+   "XPO": [
+    12001545.0
+   ],
+   "PAA": [
+    12295167.0
+   ],
+   "KR": [
+    843061.0,
+    14037608.0
+   ],
+   "EAF": [
+    2042500.0
+   ],
+   "MAIA": null,
+   "OEC": [
+    3488971.0
+   ],
+   "PPTA": null,
+   "NYC": [
+    906047.0
+   ],
+   "TSCO": [
+    32277194.0
+   ],
+   "RBBN": [
+    17457675.0
+   ],
+   "AFG": [
+    11042543.0,
+    11148296.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "neuf": {
+  "titles": 425,
+  "errors": [],
+  "no_proxy": 150,
+  "read": 275,
+  "slowest_seconds": 16.4,
+  "executives": {
+   "served_before": 110,
+   "served_after": 110,
+   "gained_rows": {},
+   "C1_changed_while_served": [
+    "HUN",
+    "JCI",
+    "NBR"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "JCI",
+     "Julie Brandt",
+     2023
+    ],
+    [
+     "HUN",
+     "Peter R. Huntsman",
+     2025
+    ],
+    [
+     "NBR",
+     "Anthony G. Petrello",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 132,
+   "served_after": 132,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "JCI": [
+    16220184.0,
+    19963827.0
+   ],
+   "HUN": [],
+   "NBR": [
+    29636103.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "C0_control": {
+  "EL": [
+   5,
+   11
+  ],
+  "SPGI": [
+   7,
+   14
+  ],
+  "PTC": [
+   5,
+   13
+  ],
+  "ECL": [
+   5,
+   12
+  ],
+  "NCLH": [
+   6,
+   16
+  ],
+  "PINS": [
+   5,
+   14
+  ],
+  "HWM": [
+   15,
+   15
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "titles_gaining": 82,
+  "rows_added": 258,
+  "C1_changed": [],
+  "rows_added_off_total": [
+   [
+    "RBBN",
+    "Bruce McClelland",
+    2023
+   ],
+   [
+    "RBBN",
+    "John Townsend",
+    2024
+   ],
+   [
+    "RBBN",
+    "Sam Bucci",
+    2025
+   ],
+   [
+    "EAF",
+    "Jeremy S. Halford",
+    2023
+   ],
+   [
+    "FISN",
+    "Elizabeth A. Muller",
+    2025
+   ],
+   [
+    "INBK",
+    "Nicole S. Lorch",
+    2023
+   ],
+   [
+    "GEMI",
+    "Marshall Beard",
+    2024
+   ],
+   [
+    "NPWR",
+    "Akash Patel",
+    2024
+   ],
+   [
+    "STIM",
+    "Stephen Furlong",
+    2024
+   ],
+   [
+    "STEM",
+    "Saul R. Laureles",
+    2024
+   ],
+   [
+    "CMPX",
+    "Barry Shin",
+    2024
+   ],
+   [
+    "KR",
+    "Todd A. Foley",
+    2024
+   ],
+   [
+    "VRTS",
+    "George R. Aylward",
+    2024
+   ],
+   [
+    "ACNB",
+    "Jason H. Weber",
+    2025
+   ],
+   [
+    "RPMT",
+    "Joseph P. Dwyer",
+    2012
+   ],
+   [
+    "PRTS",
+    "Kals Subramanian",
+    2024
+   ],
+   [
+    "RANI",
+    "Talat Imran",
+    2024
+   ],
+   [
+    "MAIA",
+    "Vlad Vitoc, M.D. M.B.A.",
+    2024
+   ],
+   [
+    "MAIA",
+    "Jeffrey C. Himmelreich",
+    2024
+   ],
+   [
+    "MAIA",
+    "Sergei Gryaznov",
+    2024
+   ],
+   [
+    "AIRS",
+    "Dr. Aaron Rollins",
+    2025
+   ],
+   [
+    "BSVN",
+    "William B. Haines",
+    2024
+   ],
+   [
+    "BSVN",
+    "Jason E. Estes",
+    2024
+   ],
+   [
+    "BLZE",
+    "Gleb Budman",
+    2023
+   ],
+   [
+    "FRPT",
+    "Todd Cunfer",
+    2023
+   ],
+   [
+    "TNET",
+    "Kelly Tuminelli",
+    2024
+   ],
+   [
+    "TNET",
+    "Kelly Tuminelli",
+    2023
+   ],
+   [
+    "AD",
+    "Laurent C. Therivel",
+    2023
+   ],
+   [
+    "AMC",
+    "Daniel E. Ellis",
+    2024
+   ],
+   [
+    "PFS",
+    "George Lista",
+    2023
+   ],
+   [
+    "DX",
+    "Byron L. Boston",
+    2023
+   ],
+   [
+    "WTTR",
+    "John D. Schmitz",
+    2024
+   ],
+   [
+    "ORI",
+    "Craig R. Smiddy",
+    2023
+   ],
+   [
+    "AFG",
+    "S. Craig Lindner",
+    2024
+   ],
+   [
+    "AFG",
+    "John B. Berding",
+    2024
+   ],
+   [
+    "AFG",
+    "Brian S. Hertzman",
+    2024
+   ],
+   [
+    "AFG",
+    "David L. Thompson",
+    2024
+   ],
+   [
+    "GNRC",
+    "Norman Taffe",
+    2023
+   ],
+   [
+    "AVAV",
+    "Melissa Brown",
+    2026
+   ],
+   [
+    "MSA",
+    "David J. Howells",
+    2025
+   ],
+   [
+    "SFD",
+    "Keller D. Watts",
+    2024
+   ],
+   [
+    "PPTA",
+    "Mark Murchison",
+    2025
+   ],
+   [
+    "GIC",
+    "Manoj Shetty",
+    2024
+   ],
+   [
+    "WS",
+    "John B. Blystone",
+    2024
+   ],
+   [
+    "REAL",
+    "Rati Sahi Levesque",
+    2024
+   ],
+   [
+    "REAL",
+    "Chatelle Lynch",
+    2024
+   ],
+   [
+    "STC",
+    "David C. Hisey",
+    2025
+   ],
+   [
+    "HNI",
+    "Jeffrey D. Lorenger",
+    2024
+   ],
+   [
+    "HNI",
+    "Jeffrey D. Lorenger",
+    2023
+   ],
+   [
+    "NEE",
+    "Charles E. Sieving",
+    2023
+   ],
+   [
+    "GEVO",
+    "Patrick R. Gruber",
+    2024
+   ],
+   [
+    "SLDP",
+    "John Van Scoter",
+    2024
+   ],
+   [
+    "CTM",
+    "David T. Bell",
+    2024
+   ],
+   [
+    "NYC",
+    "Joseph Marnikovic",
+    2024
+   ],
+   [
+    "PAG",
+    "Robert Kurnick, Jr.",
+    2024
+   ],
+   [
+    "APEI",
+    "Angela K. Selden",
+    2023
+   ],
+   [
+    "FLXS",
+    "Michael J. Ressler",
+    2025
+   ],
+   [
+    "RCKT",
+    "Martin Wilson",
+    2024
+   ],
+   [
+    "BRT",
+    "George Zweier",
+    2024
+   ],
+   [
+    "ACIW",
+    "Robert W. Leibrock",
+    2025
+   ],
+   [
+    "OPCH",
+    "Collin G. Smyser",
+    2024
+   ],
+   [
+    "OPCH",
+    "Christopher L. Grashoff",
+    2024
+   ],
+   [
+    "UFPI",
+    "William D. Schwartz, Jr.",
+    2024
+   ],
+   [
+    "AIR",
+    "Eric S. Pachapa",
+    2024
+   ],
+   [
+    "WING",
+    "Rajneesh Kapoor",
+    2025
+   ],
+   [
+    "AZZ",
+    "Kurt Russell",
+    2025
+   ],
+   [
+    "CCC",
+    "Mary Jo Prigge",
+    2024
+   ],
+   [
+    "HWM",
+    "Neil E. Marchuk",
+    2024
+   ],
+   [
+    "NI",
+    "Melody Birmingham",
+    2024
+   ],
+   [
+    "TSCO",
+    "Harry A. Lawton III",
+    2024
+   ],
+   [
+    "TSCO",
+    "Robert D. Mills",
+    2024
+   ]
+  ],
+  "gained": {
+   "RBBN": [
+    12,
+    15
+   ],
+   "EAF": [
+    12,
+    13
+   ],
+   "FISN": [
+    7,
+    8
+   ],
+   "INBK": [
+    7,
+    8
+   ],
+   "CLAR": [
+    4,
+    6
+   ],
+   "GEMI": [
+    8,
+    9
+   ],
+   "NPWR": [
+    6,
+    7
+   ],
+   "STIM": [
+    6,
+    7
+   ],
+   "STEM": [
+    6,
+    7
+   ],
+   "OEC": [
+    5,
+    16
+   ],
+   "CMPX": [
+    5,
+    6
+   ],
+   "JRVR": [
+    6,
+    14
+   ],
+   "KR": [
+    14,
+    15
+   ],
+   "EL": [
+    5,
+    11
+   ],
+   "VRTS": [
+    13,
+    14
+   ],
+   "ACNB": [
+    12,
+    13
+   ],
+   "RPMT": [
+    9,
+    10
+   ],
+   "PRTS": [
+    5,
+    6
+   ],
+   "RANI": [
+    5,
+    6
+   ],
+   "MAIA": [
+    3,
+    6
+   ],
+   "AIRS": [
+    4,
+    5
+   ],
+   "BSVN": [
+    4,
+    6
+   ],
+   "BLZE": [
+    7,
+    8
+   ],
+   "FRPT": [
+    14,
+    15
+   ],
+   "TNET": [
+    11,
+    13
+   ],
+   "AD": [
+    12,
+    13
+   ],
+   "AMC": [
+    11,
+    12
+   ],
+   "PFS": [
+    12,
+    13
+   ],
+   "DX": [
+    8,
+    9
+   ],
+   "PAYO": [
+    3,
+    9
+   ],
+   "WTTR": [
+    13,
+    14
+   ],
+   "ORI": [
+    13,
+    14
+   ],
+   "WTFC": [
+    5,
+    15
+   ],
+   "NCLH": [
+    6,
+    16
+   ],
+   "AFG": [
+    14,
+    18
+   ],
+   "GNRC": [
+    12,
+    13
+   ],
+   "AVAV": [
+    13,
+    14
+   ],
+   "MSA": [
+    18,
+    19
+   ],
+   "SFD": [
+    9,
+    10
+   ],
+   "PPTA": [
+    7,
+    8
+   ],
+   "GIC": [
+    14,
+    15
+   ],
+   "WS": [
+    6,
+    7
+   ],
+   "BFC": [
+    5,
+    14
+   ],
+   "OCFC": [
+    5,
+    15
+   ],
+   "REAL": [
+    11,
+    13
+   ],
+   "STC": [
+    4,
+    11
+   ],
+   "QBTS": [
+    4,
+    6
+   ],
+   "HNI": [
+    11,
+    13
+   ],
+   "APH": [
+    5,
+    13
+   ],
+   "NEE": [
+    10,
+    11
+   ],
+   "GEVO": [
+    14,
+    15
+   ],
+   "ETD": [
+    6,
+    13
+   ],
+   "SLDP": [
+    4,
+    5
+   ],
+   "SPGI": [
+    7,
+    14
+   ],
+   "CTM": [
+    5,
+    6
+   ],
+   "NYC": [
+    5,
+    6
+   ],
+   "PAG": [
+    14,
+    15
+   ],
+   "QXO": [
+    4,
+    7
+   ],
+   "PINS": [
+    5,
+    14
+   ],
+   "MMI": [
+    14,
+    15
+   ],
+   "APEI": [
+    13,
+    14
+   ],
+   "FLXS": [
+    5,
+    6
+   ],
+   "RCKT": [
+    4,
+    5
+   ],
+   "BRT": [
+    15,
+    16
+   ],
+   "CAKE": [
+    5,
+    15
+   ],
+   "ACIW": [
+    15,
+    16
+   ],
+   "PEGA": [
+    5,
+    15
+   ],
+   "OPCH": [
+    13,
+    15
+   ],
+   "UFPI": [
+    12,
+    13
+   ],
+   "AIR": [
+    16,
+    17
+   ],
+   "WING": [
+    14,
+    15
+   ],
+   "PAGP": [
+    10,
+    15
+   ],
+   "AZZ": [
+    5,
+    14
+   ],
+   "CCC": [
+    12,
+    13
+   ],
+   "ECL": [
+    5,
+    12
+   ],
+   "HWM": [
+    15,
+    16
+   ],
+   "PTC": [
+    5,
+    13
+   ],
+   "NI": [
+    14,
+    15
+   ],
+   "TSCO": [
+    13,
+    15
+   ],
+   "YUMC": [
+    2,
+    11
+   ],
+   "PAA": [
+    10,
+    15
+   ],
+   "XPO": [
+    5,
+    15
+   ]
+  }
+ }
+}

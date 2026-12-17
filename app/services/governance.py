@@ -2602,8 +2602,10 @@ def add_unsettled_awards(
 
 
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
+# D203-3, IBM : « 2025 Summary compensation table and related narrative ».
 _LOOSE_TITLE = re.compile(
     r"s?ummary executive compensation table"
+    r"|(?:20\d\d )?summary compensation table and related narrative"
     r"|the following summary compensation table sets forth\b.*"
 )
 _UNTITLED_YEAR = re.compile(r"(?:fiscal)?", re.I)
@@ -2648,11 +2650,77 @@ def _with_one_incentive(header: list[str]) -> list[str]:
     return [title if i == total else "" if i in subtotals else c for i, c in enumerate(header)]
 
 
+_YEAR_TITLE = re.compile(r"(?:(?:fiscal|calendar)\s*)?years?(?:\s*\(\w{1,2}\))*", re.I)
+
+
+def _with_year_column(grid: list[list[str]]) -> list[list[str]]:
+    """D203-3 : l'exercice écrit dans la colonne du nom retrouve la sienne.
+
+    HD intitule une seule colonne « Name, Principal Position and Year » : une ligne
+    ne porte que le nom, les suivantes commencent par l'exercice. LMT imprime
+    « Year » sous « Name and Principal Position » : les exercices antérieurs, et
+    « Year » lui-même, glissent en première case. La grille est rendue telle quelle
+    dès qu'un exercice ne dit pas à qui il est.
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 3])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), None)
+    head = next((i for i, row in enumerate(grid[:first or 0])
+                 if "salary" in " ".join(row).lower()), None)
+    if head is None or not re.search(r"name|principal", grid[head][0], re.I):
+        return grid
+    start = next(i for i, c in enumerate(grid[first]) if _is_bare_year(c))
+    if start:
+        under = any(_YEAR_TITLE.fullmatch(_flat_cell(row[0])) for row in grid[head + 1:first] if row)
+        if not under or start >= len(grid[head]) or grid[head][start].strip():
+            return grid
+        return [[*[""] * start, *row] if row and (
+            _is_bare_year(row[0]) or _YEAR_TITLE.fullmatch(_flat_cell(row[0]))) else row
+            for row in grid]
+    placed = [[*row[:1], "Year" if i == head else "", *row[1:]] for i, row in enumerate(grid[:head + 1])]
+    lines: list[str] = []
+    years: set[str] = set()
+    for row in grid[head + 1:]:
+        cells = [c for c in row if c.strip()]
+        if row and _is_bare_year(row[0]):
+            if lines:
+                years = set()
+            if row[0] in years or not (lines or years):
+                return grid  # une personne dont le nom manque
+            years.add(row[0])
+            placed.append([_one_person(lines), *row])
+            lines = []
+        elif len(cells) == 1 and row[0].strip():
+            lines.append(_flat_cell(row[0]))
+            # EVR met le poste sous le nom ; toute autre ligne pourrait être un second nom.
+            if len(lines) > 1 and not (_TITLE_LINE.match(lines[-1]) or _FUNCTION_WORD.search(lines[-1])):
+                return grid
+        else:
+            placed.append([*row[:1], "", *row[1:]])
+    return placed
+
+
+def _one_person(lines: list[str]) -> str:
+    """Le nom et son poste dans une case, séparés comme l'émetteur les sépare ailleurs."""
+    if len(lines) < 2:
+        return "".join(lines)
+    comma = "" if "," in lines[0] or _GLUED_TITLE.search(lines[0]) else ","
+    return f"{lines[0]}{comma} {' '.join(lines[1:])}"
+
+
+def _with_one_pension(grid: list[list[str]], parse: Any) -> list[list[str]]:
+    """IBM : trois colonnes marquées « (h) », la lettre du règlement, sont une seule donnée."""
+    columns = [i for i, c in enumerate(grid[0]) if re.search(r"\(h\)\s*$", c)]
+    if len(columns) < 2:
+        return grid
+    return _merged_awards(grid[0], grid[1:], columns, None, parse, "Change in Pension Value ($)")
+
+
 def read_untitled_tables(extractor: Any) -> None:
     """D203 : un tableau de paie mal intitulé n'est plus perdu.
 
     PEP publie son intéressement en sous-totaux, KEX, PBH et SRI oublient un
-    intitulé, RPAY et PATK titrent autrement. Ne joue que quand toutes les autres
+    intitulé, RPAY et PATK titrent autrement ; HD, IBM et LMT mettent l'exercice
+    dans la colonne du nom (D203-3). Ne joue que quand toutes les autres
     lectures ne rendent RIEN, et le tableau est servi entier ou pas du tout
     (`docs/phase0/tableaux-de-paie-vides.md`). Posé en DERNIER.
     """
@@ -2673,10 +2741,11 @@ def read_untitled_tables(extractor: Any) -> None:
         if entries or tree is None:
             return entries
         for raw in _titled_grids(extractor, tree, False, loose=True):
-            grid = _stacked_grid(_with_titled_columns(raw), False)
+            grid = _stacked_grid(_with_year_column(_with_titled_columns(raw)), False)
             if grid is None:
                 continue
-            grid[0] = _with_one_incentive(grid[0])
+            grid = _with_one_pension(
+                [_with_one_incentive(grid[0]), *grid[1:]], extractor._parse_comp_dollar)
             reading.grid = grid
             try:
                 # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.
@@ -2713,7 +2782,7 @@ def _rows_under_year(grid: list[list[str]]) -> list[list[str]]:
     first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
                   if _amount_cells(row) and any(map(_is_bare_year, row))), None)
     titles = [i for row in grid[:first or 0] for i, c in enumerate(row)
-              if re.search(r"\byear", c, re.I) and len(c) < 40]
+              if re.search(r"(?:\b|fiscal)year", c, re.I) and len(_flat_cell(c)) < 40]
     if not titles:
         return grid
     start, placed = titles[-1], []
@@ -2754,6 +2823,72 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
         for grid in grids if (stacked := _stacked_grid(grid, False)))
 
 
+def _published_amounts(row: list[str]) -> dict[int, str] | None:
+    """Les montants et tirets d'une ligne payée, par case, l'exercice exclu ; ou `None`.
+
+    Une case qui n'est ni un montant, ni un tiret, ni un appel de note (« 1,575.000 »
+    chez NEE, « Fiscal 2022 Equity Grant » chez JEF) rend la ligne illisible.
+    """
+    year = next((i for i, c in enumerate(row) if _is_bare_year(c)), None)
+    if year is None:
+        return None
+    found = {}
+    for i, cell in enumerate(row[year + 1:], year + 1):
+        bare = _CELL_NOTES.sub("", _flat_cell(cell).replace("$", "").strip()).strip()
+        if bare and not re.fullmatch(r"0|\d{1,3}(?:,\d{3})*|[‒-―−-]+", bare):
+            return None
+        if bare:
+            found[i] = bare
+    return found
+
+
+def _omits_paid_row(entries: list, grids: list[list[list[str]]]) -> bool:
+    """D203-4 : le tableau lu, celui qui porte un total servi, a une ligne payée non servie."""
+    totals = {f"{e.total:,}" for e in entries if e.total is not None}
+    for grid in grids:
+        paid = [_amount_cells([_CELL_NOTES.sub("", c) for c in row])
+                for row in grid if any(map(_is_bare_year, row))]
+        served = [bool(cells & totals) for cells in paid if len(cells) > 1]
+        if any(served) and not all(served):
+            return True
+    return False
+
+
+def _read_as_published(entry: Any, tying: list, grids: list[list[list[str]]]) -> bool:
+    """D203-4 : la ligne est servie telle que publiée, bien que l'émetteur l'additionne mal.
+
+    EAF imprime 1 966 150 sous des cases qui font 1 996 150. Les colonnes sont prouvées
+    quand la ligne remplit les mêmes cases qu'une ligne tombant sur son total, et que
+    chacun de ses montants est servi : une colonne non lue (CERT) fait refuser.
+    """
+    totals = {f"{e.total:,}" for e in tying}
+    values = sorted(v for c in _COMPENSATION_COLUMNS if (v := getattr(entry, c)))
+    for grid in grids:
+        rows = [(row, cells) for row in grid if (cells := _published_amounts(row))]
+        proven = {tuple(cells) for _, cells in rows if totals & set(cells.values())}
+        own = [cells for row, cells in rows if f"{entry.total:,}" in cells.values()
+               and any(_is_bare_year(c) and str(entry.year) in c for c in row)]
+        if len(own) == 1 and tuple(own[0]) in proven:
+            published = sorted(int(c.replace(",", "")) for c in own[0].values() if c[0].isdigit())
+            return [v for v in published if v] == values
+    return False
+
+
+def _with_omitted_rows(before: list, after: list, grids: list[list[list[str]]]) -> list | None:
+    """Le tableau déjà servi et les lignes qui lui manquaient, chacune prouvée ; ou `None`."""
+    served = {(e.name, e.year) for e in before}
+    if len({(e.name, e.year) for e in after}) != len(after):
+        return None
+    people = {e.name for e in before}
+    tying = [e for e in after if _on_total(e, _COMPENSATION_COLUMNS)]
+    kept = [e for e in after if (e.name, e.year) in served or (
+        e.name in people or len(e.name.split()) > 1
+        and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name)
+    ) and e.total and (e in tying or _read_as_published(e, tying, grids))]
+    sure = [e for e in kept if (e.name, e.year) in served or e.name in people and e in tying]
+    return kept if _only_gains(before, sure, _COMPENSATION_COLUMNS) else None
+
+
 def read_rows_under_year(extractor: Any) -> None:
     """D203-2 : une ligne glissée de plusieurs cases n'est plus perdue.
 
@@ -2773,6 +2908,7 @@ def read_rows_under_year(extractor: Any) -> None:
         grid = extract_grid(table)
         if getattr(reading, "aligned", False):
             grid = _rows_under_year(grid)
+        if getattr(reading, "grids", None) is not None:
             reading.grids.append(grid)
         return grid
 
@@ -2790,17 +2926,21 @@ def read_rows_under_year(extractor: Any) -> None:
         return column
 
     def extract_summary_compensation(tree: Any) -> Any:
-        entries = extract(tree)
-        if tree is None or entries and all(_on_total(e, _COMPENSATION_COLUMNS) for e in entries):
-            return entries
-        reading.aligned, reading.grids = True, []
+        reading.grids = []
         try:
+            entries = extract(tree)
+            if tree is None or entries and all(
+                    _on_total(e, _COMPENSATION_COLUMNS) for e in entries
+            ) and not _omits_paid_row(entries, reading.grids):
+                return entries
+            reading.aligned, reading.grids = True, []
             found = extract(tree) or []
+            grids = reading.grids
         finally:
-            reading.aligned = False
+            reading.aligned, reading.grids = False, None
         if entries:
-            return found if _only_gains(entries, found, _COMPENSATION_COLUMNS) else entries
-        return found if found and _proven_table(found, reading.grids) else entries
+            return _with_omitted_rows(entries, found, grids) or entries
+        return found if found and _proven_table(found, grids) else entries
 
     extractor._extract_table_grid = extract_table_grid
     extractor._get_dollar_from_row = get_dollar_from_row
@@ -2845,8 +2985,13 @@ _FEE_WORD = re.compile(r"fees?(?:(?![a-z])|\s*(?:earned|paid))|retainer", re.I) 
 _SHARES_AND_UNITS = re.compile(r"(?:common\s*)?(?:share|stock)s?\s*and\s*units?\s*awards?", re.I)  # KRG
 _PAID_IN_STOCK = re.compile(r"paid\s*in\s*(?:\w+\s*)?(?:stock|shares)", re.I)
 # KRMN « David Stinnett, Chairman », CGBD « Linda Pace, Director », IMAX « (Board Chair) ».
+# D210-4 : `NRT` colle la fonction par un TIRET ENTOURÉ D'ESPACES — « Ahron H. Haspel -
+# Trustee, Audit Committee Chairperson » — et la fonction peut continuer après une virgule.
+# Les espaces sont exigés : sans elles, « Gabai-Pinsky » et « Bousquet-Chavanne » (IPAR)
+# perdraient leur seconde moitié.
 _ROLE_AFTER_NAME = re.compile(
-    r"(?:,\s*|\s*\()(?:(?:lead|board|independent)\s+)*(?:chair(?:man|woman|person)?|director|trustee)\)?$",
+    r"(?:,\s*|\s*\(|\s+[-–—]\s+)(?:(?:lead|board|independent|managing)\s+)*"
+    r"(?:chair(?:man|woman|person)?|director|trustee)(?:[,\s][^()]*)?\)?$",
     re.I,
 )
 # NESR compte au total des honoraires auxquels l'administrateur a renoncé : pas une paie.
@@ -2981,11 +3126,31 @@ def _without_note_calls(rows: list[list[str]]) -> list[list[str]]:
              for c in row] for row in rows]
 
 
+# D210-4 : un nom de famille SEUL est une personne — `SYF` « Aguirre », `SR` « Borer »,
+# `IPAR` « Kappauf ». La garde exigeait deux mots parce qu'un INTITULÉ n'en porte qu'un.
+# Mesuré sur les cinq panels : sept tableaux portent un nom d'un seul mot, et ils se
+# séparent en deux familles — trois vrais noms de famille, et quatre DÉBRIS de lecture
+# (« $ », « $— », la chaîne vide chez `PG`, `RMNI`, `GECC`, `THO`). Lever la garde en bloc
+# ferait entrer les quatre, et `PG` comme `RMNI` sont déjà servis par un AUTRE candidat,
+# retenu APRÈS le refus de celui-là. Le critère sépare les deux familles : un mot
+# capitalisé qui porte une minuscule, et qui n'est ni un total, ni une moyenne.
+_LONE_SURNAME = re.compile(r"[A-ZÀ-Þ][\w’\'.-]*[a-zà-ÿ][\w’\'.-]*")
+_NOT_A_SURNAME = re.compile(
+    r"(?:sub|sous[- ]?)?totals?|average|median|aggregate|non-?employees?", re.I)
+
+
+def _is_person_name(name: str) -> bool:
+    """Deux mots, ou un nom de famille seul (D210-4)."""
+    if len(name.split()) > 1:
+        return True
+    return bool(_LONE_SURNAME.fullmatch(name)) and not _NOT_A_SURNAME.fullmatch(name)
+
+
 def _whole_director_table(entries: list, grid: list[list[str]]) -> bool:
     """Chaque ligne payée est servie, retombe sur son total, et porte un nom de personne."""
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
     if not paid or not all(
-        _on_total(e, _DIRECTOR_COLUMNS) and len(e.name.split()) > 1
+        _on_total(e, _DIRECTOR_COLUMNS) and _is_person_name(e.name)
         and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name) for e in paid
     ):
         return False
@@ -3074,6 +3239,10 @@ def read_director_tables(extractor: Any) -> None:
         ("pension_change", re.compile(r"non[-\s]qualified\s*deferred", re.I)))
     extractor._DIR_COMP_COLUMN_PATTERNS.append(
         ("total", re.compile(r"^\s*totals(?:\s*\(\$\)|\s*\$|\s*\(\w{1,2}\))*\s*$", re.I)))
+    # D210-4 : `VENU` intitule « Option or Warrant Awards » ; `option\s*award` exige les
+    # deux mots collés, donc la colonne n'est pas lue et aucune ligne ne tombe sur son total.
+    extractor._DIR_COMP_COLUMN_PATTERNS.append(
+        ("option_awards", re.compile(r"options?\s+or\s+\w+s?\s+awards?", re.I)))
     extractor._reads_director_tables = True
 
 

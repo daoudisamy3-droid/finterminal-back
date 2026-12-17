@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-16 21:05 UTC",
-      "reveil_precedent": "D203-2 : la paie des dirigeants manquante ou sans salaire, dont Churchill Downs",
-      "reveil_prochain": "D203-4, D203-3, D208-3, D210-3, D212-5, D212-7, puis R87",
+      "mis_a_jour": "2026-12-17 00:20 UTC",
+      "reveil_precedent": "D203-3 : la paie des dirigeants de Home Depot, IBM et Lockheed Martin",
+      "reveil_prochain": "D203-5, D208-3, D210-5, D212-5, D212-7, puis R87",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 522 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 550 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -803,7 +803,8 @@
     { "ref": "D210", "type": "dette", "titre": "Gouvernance : Western Union, aucun administrateur affiché", "etat": "LIVRÉ", "pr": "#1173", "note": "80 sociétés retrouvent la paie de leurs administrateurs, dont Coca-Cola, Dominion Energy et McCormick. Aucune détenue ni suivie." },
     { "ref": "D210-2", "type": "dette", "titre": "Gouvernance : les administrateurs de Procter & Gamble restent vides", "etat": "LIVRÉ", "pr": "#1184", "note": "Procter & Gamble, FedEx, PPG et TKO retrouvent la paie de leurs administrateurs. Rien ne change pour les sociétés détenues ou suivies relues." },
     { "ref": "D210-3", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs restent refusés", "etat": "LIVRÉ", "pr": "#1189", "note": "Cinq causes sur huit fermées : deux notes derrière un nom, « Non-qualified » avec un tiret, « Totals », et la note collée au montant en chiffre nu ou en exposant. 44 administrateurs servis, chacun sur son total publié. Mais le correctif ne généralise presque pas : 1 tableau gagné sur 11 aux deux panels neufs. Noms de famille seuls et trois autres formes laissés à D210-4." },
-    { "ref": "D210-4", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs refusés, sept causes neuves", "etat": "PRÊT", "pr": "", "note": "Des noms de famille seuls chez trois sociétés, une ligne de suite vide par personne, un appel de note dans sa propre case, une seconde colonne d'honoraires, une fonction collée au nom par un tiret, et « Option or Warrant Awards » que le classeur ne voit pas. Aucune société détenue ni suivie." },
+    { "ref": "D210-4", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs refusés, sept causes neuves", "etat": "LIVRÉ", "pr": "#1190", "note": "Trois causes fermées : un nom de famille seul est bien une personne, une fonction collée au nom par un tiret, et « Option or Warrant Awards ». Cinq tableaux gagnés, les 93 déjà servis inchangés. Mais le critère de généralisation est manqué pour la deuxième fois : aucun gain sur 181 circulaires jamais lues." },
+    { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : une colonne en nombre de titres à côté d'une colonne en dollars", "etat": "PRÊT", "pr": "", "note": "Deux sociétés publient le nombre d'actions attribuées juste à côté de leur valeur en dollars, et les deux sont additionnées. C'est la première cause qui se répète sur des circulaires jamais lues, et la seule qui pourrait faire additionner des actions à des dollars. Aucune société détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
     { "ref": "D197-2", "type": "dette", "titre": "Gouvernance : des noms de dirigeants mal coupés", "etat": "LIVRÉ", "pr": "#1167", "note": "146 noms corrigés ; Oracle et Okta retrouvent la paie de leurs dirigeants. Aucune société détenue ni suivie." },
@@ -816,14 +817,17 @@
     { "ref": "D201", "type": "dette", "titre": "Gouvernance : un tableau de cibles est lu à la place du tableau de paie", "etat": "LIVRÉ", "pr": "#1153", "note": "Cirrus Logic, HubSpot, NRG et treize autres retrouvent la paie de leurs dirigeants." },
     { "ref": "D203", "type": "dette", "titre": "Gouvernance : 27 tableaux de paie restent vides", "etat": "LIVRÉ", "pr": "#1168", "note": "PepsiCo, Kirby, Prestige Consumer et quatre autres retrouvent la paie de leurs dirigeants. Aucune détenue ni suivie." },
     { "ref": "D203-2", "type": "dette", "titre": "Gouvernance : 22 tableaux de paie restent vides ou incomplets", "etat": "LIVRÉ", "pr": "#1188", "note": "44 sociétés retrouvent une paie absente ou incomplète, sur 2 653 tableaux relus. Aucun montant déjà affiché ne change. Aucune détenue ni suivie." },
-    { "ref": "D203-4", "type": "dette", "titre": "Gouvernance : des années de paie manquent sans que rien ne le dise", "etat": "PRÊT", "pr": "—", "note": "89 sociétés, dont Estée Lauder et S&P Global. Ni détenues ni suivies." },
-    { "ref": "D203-3", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Home Depot, IBM, Lockheed Martin", "etat": "PRÊT", "pr": "—", "note": "Le nom et l'année partagent la même colonne. Ni détenues ni suivies." },
+    { "ref": "D203-4", "type": "dette", "titre": "Gouvernance : des années de paie manquent sans que rien ne le dise", "etat": "LIVRÉ", "pr": "#1191", "note": "Environ 80 sociétés retrouvent près de 250 lignes de paie. Aucun montant déjà affiché ne change. Aucune détenue ni suivie." },
+    { "ref": "D203-3", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez Home Depot, IBM, Lockheed Martin", "etat": "LIVRÉ", "pr": "#1192", "note": "Home Depot, IBM, Lockheed Martin, Mattel et cinq autres affichent la paie de leurs dirigeants. Aucune détenue ni suivie." },
+    { "ref": "D203-5", "type": "dette", "titre": "Gouvernance : des années de paie manquent encore chez Howmet, AZZ ou Certara", "etat": "PRÊT", "pr": "—", "note": "Une soixantaine de sociétés au plus. Ni détenues ni suivies." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 00:20 UTC", "etape": "Gouvernance : aucun dirigeant chez Home Depot, IBM et Lockheed Martin (D203-3)", "resultat": "Home Depot, IBM et Lockheed Martin affichent quatorze lignes de paie chacune, au lieu d'aucune. Neuf sociétés corrigées ; aucun montant déjà affiché ne change.", "suite": "D203-5, D208-3, D210-5, D212-5, D212-7, puis R87." },
+    { "date": "2026-12-16 23:05 UTC", "etape": "Gouvernance : des années de paie manquaient sans que rien ne le dise (D203-4)", "resultat": "Estée Lauder affiche onze lignes de paie au lieu de cinq, S&P Global quatorze au lieu de sept. Environ 80 sociétés corrigées. Howmet et AZZ restent incomplètes.", "suite": "D203-3, D203-5, D208-3, D210-4, D212-5, D212-7, puis R87." },
     { "date": "2026-12-16 21:05 UTC", "etape": "Gouvernance : la paie de dirigeants absente ou sans salaire (D203-2)", "resultat": "Churchill Downs affiche le salaire de ses dirigeants, Gartner treize lignes au lieu de cinq, HealthEquity seize au lieu d'aucune. 44 sociétés corrigées sur 2 653 tableaux relus.", "suite": "D203-4, D203-3, D208-3, D210-3, D212-5, D212-7, puis R87." },
     { "date": "2026-12-16 19:02 UTC", "etape": "Gouvernance : des résolutions manquaient quand le numéro suit le titre (D212-6)", "resultat": "Churchill Downs affiche trois résolutions au lieu d'une, Park National cinq. Dix sociétés corrigées sur 1 074 circulaires lues. Dollar General n'en montre toujours aucune.", "suite": "D203-2, D208-3, D210-3, D212-5, D212-7, puis R87." },
     { "date": "2026-12-16 17:58 UTC", "etape": "Gouvernance : le vrai titre des résolutions (D212-4)", "resultat": "Monolithic Power affiche « élection des administrateurs » au lieu d'une phrase du mode d'emploi. Boston Scientific est corrigée aussi. Sans vrai titre lisible, la case reste vide.", "suite": "D203-2, D208-3, D210-3, D212-5, D212-6, puis R87." },

@@ -1311,7 +1311,13 @@ class EDGARService:
     #
     # v56 (D203-2) : « BaseSalary » est un salaire, une ligne glissée est lue. Un payload
     # v55 de CHDN sert quinze paies sans salaire, NWL ou HQY aucune paie.
-    _GOVERNANCE_CACHE_VERSION = "v56"
+    #
+    # v57 (D203-4) : une ligne payée omise fait relire le tableau. Un payload v56 de EL
+    # ne sert que le dernier exercice de chaque dirigeant.
+    #
+    # v58 (D203-3) : l'exercice écrit dans la colonne du nom est lu. Un payload v57 de
+    # HD, IBM ou LMT ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v58"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

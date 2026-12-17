@@ -1,0 +1,163 @@
+{
+ "vu": {
+  "titles": 25,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 25,
+  "slowest_seconds": 1.65,
+  "executives": {
+   "served_before": 17,
+   "served_after": 25,
+   "gained_rows": {
+    "HD": 14,
+    "IBM": 14,
+    "LMT": 14,
+    "MAT": 16,
+    "COLM": 16,
+    "HVT": 12,
+    "NGS": 7,
+    "EVR": 13
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 25,
+   "served_after": 25,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "HD": [
+    16191127.0
+   ],
+   "IBM": [
+    37989685.0
+   ],
+   "LMT": [
+    23453308.0
+   ],
+   "MAT": [
+    15060621.0
+   ],
+   "COLM": [
+    3036220.0
+   ],
+   "HVT": [
+    2635789.0
+   ],
+   "NGS": [
+    2968713.0
+   ],
+   "EVR": [
+    17138539.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "neuf": {
+  "titles": 288,
+  "errors": [],
+  "no_proxy": 141,
+  "read": 147,
+  "slowest_seconds": 3.48,
+  "executives": {
+   "served_before": 58,
+   "served_after": 59,
+   "gained_rows": {
+    "TBI": 15
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 79,
+   "served_after": 79,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "TBI": [
+    4614104.0
+   ]
+  },
+  "C1_changed_amounts": []
+ },
+ "C0_control": {
+  "HD": [
+   0,
+   14
+  ],
+  "IBM": [
+   0,
+   14
+  ],
+  "LMT": [
+   0,
+   14
+  ],
+  "MAT": [
+   0,
+   16
+  ],
+  "COLM": [
+   0,
+   16
+  ],
+  "HVT": [
+   0,
+   12
+  ],
+  "NGS": [
+   0,
+   7
+  ],
+  "EVR": [
+   0,
+   13
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "titles_gaining": 8,
+  "rows_added": 106,
+  "C1_changed": [],
+  "rows_added_off_total": [],
+  "gained": {
+   "HD": [
+    0,
+    14
+   ],
+   "NGS": [
+    0,
+    7
+   ],
+   "COLM": [
+    0,
+    16
+   ],
+   "IBM": [
+    0,
+    14
+   ],
+   "HVT": [
+    0,
+    12
+   ],
+   "EVR": [
+    0,
+    13
+   ],
+   "LMT": [
+    0,
+    14
+   ],
+   "MAT": [
+    0,
+    16
+   ]
+  }
+ }
+}

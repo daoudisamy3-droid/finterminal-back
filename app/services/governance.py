@@ -3506,7 +3506,9 @@ _VERDICT_OR_REFS = re.compile(
     rf"|{_PROPOSAL_REFS.pattern}", re.I)
 _HOLDER_PROPOSALS = re.compile(rf"{_HOLDERS}\s+proposals\b", re.I)
 # « …, FOR the auditor » : un second avis. « FOR THE FISCAL YEAR », en capitales : non.
-_SECOND_VERDICT = re.compile(r"(?:[,;]|\band)\s+[\"“]?(?:FOR|AGAINST)\b|\b(?:ONE|1|THREE|3) YEARS?\b")
+# « FOR the option of once every year » choisit une fréquence, ni pour ni contre (TDC).
+_SECOND_VERDICT = re.compile(r"(?:[,;]|\band)\s+[\"“]?(?:FOR|AGAINST)\b|\b(?:ONE|1|THREE|3) YEARS?\b"
+                             r"|(?i:\boption\s+of\s+[\"“]?(?:once\s+)?every\b)")
 _CARD_HEADER = re.compile(r"\bFor\s*(?:Against|Withhold)\s*(?:Abstain)?\b", re.I)  # WHR
 _THIS_PROPOSAL = re.compile(r"\bthis\s+(?:proposal|item)\b", re.I)
 # « FOR the following: 1. To elect … » : la carte de vote, loin de tout titre (TTAN).
@@ -3618,7 +3620,7 @@ _SENTENCE = re.compile(
     r"|this|these|it|there|and|any proxy"
     r"|abstentions?|(?:a )?broker non-votes?|to vote\b.*\bpress|on the proxy card"
     r"|(?:an? )?(?:plurality|majority) of|a properly executed|as noted|that is|in the event)\b"
-    r"|^\W*the board of directors\b"
+    r"|^\W*the board of directors\b|^\W*to (?:be elected|avoid)\b"
     r"|^\W*(?:\([^)]*\)\W*)?(?:the|an) affirmative vote\b|\bas a vote\b"
     r"|^(?:(?!\b(?:if|that|which|who|whom|whose|where|whereby|when|whether|as|until|event|why|how)\b).)*?"
     r"\b(?:is|are|was|were|has|have|will|may(?!\s+\d)|requires?|occurs?|served|recommends?|believes?|defines?"
@@ -3668,6 +3670,41 @@ def _title_elsewhere(text: str, number: int, clean: Any) -> str | None:
 # D212-6 : le numéro écrit APRÈS l'intitulé, seul en fin de ligne (« (Proposal 2) 39 »).
 _NUMBER_AFTER = re.compile(
     rf"^([^\n]*?)[(\[]\s*(proposal\s+{_NUMBER})\s*[)\]][ \t]*(:|\d{{1,3}})?[ \t]*$", re.I | re.M)
+# D212-7 : ou la ligne du bulletin (« (ITEM 1 ON THE PROXY CARD) », HD).
+_ON_THE_CARD = r"\s+(?:on|of)\s+(?:(?:the|your|our)\s+)?(?:enclosed\s+)?(?:proxy|ballot|voting)(?:\s+card)?"
+_ITEM_AFTER = re.compile(
+    rf"^([^\n]*?)[(\[]\s*(item\s+{_NUMBER}){_ON_THE_CARD}\s*[)\]][^\S\n]*(:|\d{{1,3}})?[^\S\n]*$",
+    re.I | re.M)
+_OWN_NUMBER = re.compile(
+    rf"\bproposal\s+(?:no\.?\s*)?(\d+|{'|'.join(_NUMBER_WORDS)})[\s:.–—-]*", re.I)
+_OPENS_TITLE = re.compile(rf"{_ACTION.pattern}|(?:{_HOLDERS}|company|board)\s+proposal\b", re.I)
+
+
+def _opened_title(lines: list[str]) -> str:
+    """L'intitulé coupé sur quatre lignes au plus, depuis celle qui l'ouvre (DG, CVX), ou rien."""
+    title = ""
+    for line in lines[:-5:-1]:
+        if not re.search(r"[A-Za-z]{2}", line) or re.search(r"[.;:?!”\"|]$", line):
+            break
+        title = f"{line} {title}".strip()
+        if _OPENS_TITLE.match(line):
+            return title
+    return ""
+
+
+def _items_on_the_card(text: str) -> list[re.Match[str]]:
+    """Les titres numérotés par leur ligne du bulletin, s'il numérote comme la circulaire.
+
+    Chez FITB, « Company Proposal 1 » est l'« Item 2 on Proxy Card » : un seul
+    désaccord écarte la forme entière (`docs/phase0/numero-du-bulletin.md`).
+    """
+    found = list(_ITEM_AFTER.finditer(text))
+    for m in found:
+        for own in _OWN_NUMBER.finditer(m.group(1)):
+            word = own.group(1).lower()
+            if (_NUMBER_WORDS.get(word) or int(word)) not in _named_proposals(m.group(2)):
+                return []
+    return found
 
 
 def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
@@ -3677,9 +3714,19 @@ def _titles_before_number(text: str) -> list[tuple[int, set[int], str, bool]]:
     ne remonte que tant qu'il continue : ni phrase, ni filet, ni page. Illisible, il est vide.
     """
     found = []
-    for m in _NUMBER_AFTER.finditer(text):
+    on_the_card = _items_on_the_card(text)
+    for m in [*_NUMBER_AFTER.finditer(text), *on_the_card]:
         title, blank, paged = m.group(1).strip(" \t•·*-–—|"), False, bool(m.group(3))
         above = ("\n" + text[:m.start()])[-_TITLE_REACH:].split("\n")[1:]
+        if m in on_the_card:
+            title = _OWN_NUMBER.sub("", title).strip()
+            opened = _opened_title([s.strip() for s in (*above, title) if s.strip()])
+            if opened:
+                # Seul sur ses lignes, un titre peut être en minuscules (CVX).
+                shown = opened if title else opened.title()
+                fits = _is_title(shown) and not _names_no_subject(opened)
+                found.append((m.end(), _named_proposals(m.group(2)), opened if fits else "", paged))
+                continue
         for line in [] if title else map(str.strip, reversed(above)):
             if not line:
                 blank = True
@@ -3716,7 +3763,7 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
         seen.add(number)
         if not re.search(r"\bitem\s+(?!no)", text[text.rfind("\n", 0, at) + 1:at], re.I):
             headed.add(number)
-        if _PAGE_FIRST.match(text, at):
+        if _PAGE_FIRST.match(text, at) or re.compile(_ON_THE_CARD, re.I).match(text, at):
             continue
         title, paged = "", listed
         # Un sommaire finit avec sa ligne ; un titre peut laisser son premier mot seul (ACFN).
@@ -3732,10 +3779,18 @@ def _proposal_titles(text: str, clean: Any) -> tuple[dict[int, str], set[int], s
         if title and _is_title(title) and not _UNFINISHED.search(title):
             found.append((paged, number, clean(title)))
     titles: dict[int, str] = {}
+    before = sorted(_titles_before_number(text), key=lambda f: f[3])
+    # Le titre du bulletin d'abord : sous lui, « Proposal 5 Incorrectly Posits That… » est
+    # l'argument du conseil (DG).
+    on_the_card = {m.end() for m in _items_on_the_card(text)}
+    for at, numbers, title, _ in before:
+        if at in on_the_card and _OPENS_TITLE.match(title):
+            for number in numbers:
+                titles.setdefault(number, clean(title))
     # Le corps avant le sommaire : celui d'Abacus nomme encore le plan de 2024.
     for _, number, title in sorted(found, key=lambda f: f[0]):
         titles.setdefault(number, title)
-    for _, numbers, title, _ in sorted(_titles_before_number(text), key=lambda f: f[3]):
+    for _, numbers, title, _ in before:
         seen |= numbers
         if title:
             headed |= numbers

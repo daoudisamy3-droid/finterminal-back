@@ -3604,6 +3604,69 @@ def test_the_board_is_quoted_under_a_title_followed_by_its_number():
         1: {"FOR"}, 2: {"AGAINST"}}
 
 
+def test_the_line_of_the_proxy_card_numbers_the_proposal():
+    """D212-7, HD et DG (`docs/phase0/numero-du-bulletin.md`) : trois résolutions sur douze."""
+    text = _FILL.join((
+        "", "ELECTION OF DIRECTORS\n\n(ITEM 1 ON THE PROXY CARD)",
+        "RATIFICATION OF THE APPOINTMENT OF KPMG LLP\n\n(ITEM 2 ON THE PROXY CARD)\n\n"
+        "The Audit Committee is directly responsible for the appointment",
+        "Advisory Vote to Approve Named Executive Officer\n\nCompensation\u2007(ITEM 3 ON THE BALLOT)",
+        "The Home Depot 2026 Proxy Statement 33\n\n\nSHAREHOLDER PROPOSAL REGARDING "
+        "INDEPENDENT BOARD CHAIR (ITEM 4 ON THE PROXY CARD)", ""))
+    assert _every_proposal(text) == {
+        1: "ELECTION OF DIRECTORS", 2: "RATIFICATION OF THE APPOINTMENT OF KPMG LLP",
+        3: "Advisory Vote to Approve Named Executive Officer Compensation",
+        4: "SHAREHOLDER PROPOSAL REGARDING INDEPENDENT BOARD CHAIR"}
+
+
+def test_the_number_may_touch_the_title_of_a_card_item():
+    """Singularity : « PROPOSAL TWORATIFICATION OF … (ITEM 2 ON THE PROXY CARD) »."""
+    text = _FILL.join((
+        "", "PROPOSAL ONE\n\nELECTION OF ONE CLASS III DIRECTOR (ITEM 1 ON THE PROXY CARD)",
+        "PROPOSAL TWORATIFICATION OF THE APPOINTMENT OF AUDIT ALLIANCE LLP(ITEM 2 ON THE PROXY CARD)",
+        ""))
+    assert _every_proposal(text)[2] == "RATIFICATION OF THE APPOINTMENT OF AUDIT ALLIANCE LLP"
+
+
+@pytest.mark.parametrize("chosen", ["the option of once every year", "THE OPTION OF “EVERY YEAR”"])
+def test_a_chosen_frequency_is_neither_for_nor_against(chosen):
+    """TDC, TUSK : le conseil choisit une fréquence, il n'approuve pas une résolution."""
+    text = ("Advisory Vote on Frequency of Say-on-Pay Vote\n\n(Item 1 on Proxy Card)\n\nThe Board of "
+            f"Directors recommends that you vote FOR {chosen} as the preferred frequency." + _FILL)
+    assert governance.board_advice(text) == {}
+
+
+def test_the_argument_of_the_board_is_not_the_title_of_a_card_item():
+    """DG 2026 : « Proposal 1 Incorrectly Posits That… », sous la résolution."""
+    text = (_FILL + "SHAREHOLDER PROPOSAL: Report on Feasibility of Adopting\n\nComprehensive Human "
+            "Rights Policy (ITEM 1 ON THE BALLOT)" + _FILL + "Proposal 1 Incorrectly Posits That We "
+            "Do Not Already Have Comprehensive Human Rights Policies.\n" + _FILL)
+    assert governance._proposal_titles(text, str)[0] == {
+        1: "SHAREHOLDER PROPOSAL: Report on Feasibility of Adopting Comprehensive Human Rights Policy"}
+
+
+def test_a_title_in_small_letters_above_its_card_number_is_read():
+    """CVX : six résolutions servies sans intitulé."""
+    text = _FILL.join((
+        "", "election of directors\n\n(item 1 on the proxy card)",
+        "board proposal to ratify\n\nPricewaterhouseCoopers LLP as the independent registered public"
+        "\n\naccounting firm for 2026\n\n(Item 2 on the proxy card)",
+        "stockholder proposal\n\nregarding independent chair\n\n(item 3 on the proxy card)", ""))
+    assert _every_proposal(text) == {
+        1: "election of directors",
+        2: "board proposal to ratify PricewaterhouseCoopers LLP as the independent registered public "
+           "accounting firm for 2026",
+        3: "stockholder proposal regarding independent chair"}
+
+
+def test_a_card_that_numbers_otherwise_is_never_read():
+    """FITB : « Company Proposal 1 » est la deuxième ligne du bulletin."""
+    text = _FILL.join((
+        "", "Election of Directors (Item 1 on Proxy Card)",
+        "Company Proposal 1: Ratification of the Audit Firm (Item 2 on Proxy Card)", ""))
+    assert governance._titles_before_number(text) == []
+
+
 def test_the_opening_list_names_the_proposal():
     """IESC : la liste d'ouverture dit le sujet, en phrase. SLDB : tiret cp1252 non décodé."""
     for sep in (": ", "\x97"):

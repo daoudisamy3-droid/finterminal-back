@@ -1323,7 +1323,10 @@ class EDGARService:
     #
     # v60 (D216) : un montant n'est plus servi sous l'intitulé d'à côté. Un payload v59 de
     # CINF sert 40 027 $ de paie totale pour 5 943 492 $.
-    _GOVERNANCE_CACHE_VERSION = "v60"
+    #
+    # v61 (D212-7) : « ELECTION OF DIRECTORS (ITEM 1 ON THE PROXY CARD) » est un titre. Un
+    # payload v60 de HD sert trois résolutions sur douze.
+    _GOVERNANCE_CACHE_VERSION = "v61"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

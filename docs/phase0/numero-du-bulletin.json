@@ -1,0 +1,1261 @@
+{
+ "HD": {
+  "count": {
+   "depots": 1,
+   "touches": 1,
+   "ajoutees": 9,
+   "retirees": 0,
+   "renommees": 2,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "HOME DEPOT, INC. (controle)",
+    "depot": "0000354950-26-000090",
+    "avant": {
+     "1": [
+      null,
+      null
+     ],
+     "2": [
+      "ON THE PROXY CARD) The Audit Committee is directly responsible for the appointment, compensation, retention, evaluation",
+      "FOR"
+     ],
+     "9": [
+      "Independent Board Chairman",
+      "AGAINST"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF KPMG LLP FOR FISCAL 2026",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION",
+      "FOR"
+     ],
+     "4": [
+      "COMPANY PROPOSAL TO APPROVE ADOPTION OF AMENDMENT TO THE CHARTER TO ADD OFFICER EXCULPATION",
+      "FOR"
+     ],
+     "5": [
+      "COMPANY PROPOSAL TO APPROVE IMPLEMENTATION OF MISCELLANEOUS AMENDMENTS TO THE CHARTER",
+      "FOR"
+     ],
+     "6": [
+      "SHAREHOLDER PROPOSAL REGARDING EVALUATION OF RECYCLING-RELATED PLASTICS TARGETS",
+      "AGAINST"
+     ],
+     "7": [
+      "SHAREHOLDER PROPOSAL REGARDING REPORT ON PACKAGING POLICIES FOR PLASTICS",
+      "AGAINST"
+     ],
+     "8": [
+      "SHAREHOLDER PROPOSAL REGARDING REPORT ON CUSTOMER DATA PRIVACY RISKS",
+      "AGAINST"
+     ],
+     "9": [
+      "Independent Board Chairman",
+      "AGAINST"
+     ],
+     "10": [
+      "SHAREHOLDER PROPOSAL REGARDING BIODIVERSITY IMPACT AND DEPENDENCY ASSESSMENT",
+      "AGAINST"
+     ],
+     "11": [
+      "SHAREHOLDER PROPOSAL REGARDING REPORT ON SUFFICIENCY OF ASSOCIATES’ ACCESS TO HEALTHCARE",
+      "AGAINST"
+     ],
+     "12": [
+      "SHAREHOLDER PROPOSAL REGARDING REPORT ON DISCRIMINATION IN CHARITABLE SUPPORT",
+      "AGAINST"
+     ]
+    }
+   }
+  ]
+ },
+ "dev": {
+  "count": {
+   "depots": 122,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf": {
+  "count": {
+   "depots": 60,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf2": {
+  "count": {
+   "depots": 60,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf3": {
+  "count": {
+   "depots": 60,
+   "touches": 1,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 1
+  },
+  "lignes": [
+   {
+    "titre": "Bath & Body Works, Inc. (701985)",
+    "depot": "0001193125-25-096853",
+    "avant": {
+     "1": [
+      "Election of directors Majority of votes cast ☑ FOR EACH NOMINEE",
+      null
+     ],
+     "2": [
+      "Ratification of the appointment of independent registered public accounting firm Majority of votes present in person or",
+      null
+     ],
+     "3": [
+      "Advisory vote to approve named executive officer compensation Majority of votes present in person or by proxy and",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of directors Majority of votes cast ☑ FOR EACH NOMINEE",
+      "FOR"
+     ],
+     "2": [
+      "Ratification of the appointment of independent registered public accounting firm Majority of votes present in person or",
+      null
+     ],
+     "3": [
+      "Advisory vote to approve named executive officer compensation Majority of votes present in person or by proxy and",
+      null
+     ]
+    }
+   }
+  ]
+ },
+ "neuf4": {
+  "count": {
+   "depots": 60,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf5": {
+  "count": {
+   "depots": 60,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf6": {
+  "count": {
+   "depots": 59,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf7": {
+  "count": {
+   "depots": 59,
+   "touches": 1,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 1,
+   "avis_changes": 5
+  },
+  "lignes": [
+   {
+    "titre": "TERADATA CORP /DE/ (816761)",
+    "depot": "0001193125-23-076709",
+    "avant": {
+     "1": [
+      "Consider and vote upon the election of (i) Messrs.",
+      null
+     ],
+     "2": [
+      "Consider an advisory (non-binding) vote to approve executive compensation (a “say-on-pay” vote) FOR",
+      null
+     ],
+     "3": [
+      "(the frequency of the advisory say-on-pay vote on executive compensation), the voting option (e.g., 1 year, 2 years or",
+      null
+     ],
+     "4": [
+      "Consider and vote upon the approval of the Teradata 2023 Stock Incentive Plan FOR",
+      null
+     ],
+     "5": [
+      "the approval of Employee Stock Purchase Plan as Amended and Restated",
+      null
+     ],
+     "6": [
+      "Consider and vote upon the ratification of the appointment of our independent registered public accounting firm for",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Consider and vote upon the election of (i) Messrs.",
+      "FOR"
+     ],
+     "2": [
+      "Consider an advisory (non-binding) vote to approve executive compensation (a “say-on-pay” vote) FOR",
+      "FOR"
+     ],
+     "3": [
+      "(the frequency of the advisory say-on-pay vote on executive compensation), the voting option (e.g., 1 year, 2 years or",
+      null
+     ],
+     "4": [
+      "Consider and vote upon the approval of the Teradata 2023 Stock Incentive Plan FOR",
+      "FOR"
+     ],
+     "5": [
+      "VOTE ON APPROVAL OF THE TERADATA EMPLOYEE STOCK PURCHASE PLAN AS AMENDED AND RESTATED",
+      "FOR"
+     ],
+     "6": [
+      "Consider and vote upon the ratification of the appointment of our independent registered public accounting firm for",
+      "FOR"
+     ]
+    }
+   }
+  ]
+ },
+ "neuf8": {
+  "count": {
+   "depots": 120,
+   "touches": 0,
+   "ajoutees": 0,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 0
+  },
+  "lignes": []
+ },
+ "neuf9": {
+  "count": {
+   "depots": 120,
+   "touches": 1,
+   "ajoutees": 2,
+   "retirees": 0,
+   "renommees": 1,
+   "avis_changes": 0
+  },
+  "lignes": [
+   {
+    "titre": "Singularity Future Technology Ltd. (1422892)",
+    "depot": "0001213900-22-010809",
+    "avant": {
+     "1": [
+      "Election of Directors” elsewhere in this Proxy Statement.",
+      "FOR"
+     ],
+     "2": [
+      "The ratification of the appointment of Audit Alliance LLP as the Company’s independent registered public accounting",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors” elsewhere in this Proxy Statement.",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF AUDIT ALLIANCE LLP",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE TO APPROVE NAMED EXECUTIVE OFFICER COMPENSATION",
+      "FOR"
+     ],
+     "4": [
+      "ADVISORY VOTE TO APPROVE THE FREQUENCY OF ADVISORY VOTES ON EXECUTIVE COMPENSATION",
+      null
+     ]
+    }
+   }
+  ]
+ },
+ "neuf10": {
+  "count": {
+   "depots": 294,
+   "touches": 2,
+   "ajoutees": 7,
+   "retirees": 0,
+   "renommees": 0,
+   "avis_changes": 1
+  },
+  "lignes": [
+   {
+    "titre": "DOLLAR GENERAL CORP (29534)",
+    "depot": "0001104659-25-033041",
+    "avant": {},
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Advisory Vote to Approve Named Executive Officer Compensation",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of Appointment of Auditors",
+      "FOR"
+     ],
+     "4": [
+      "SHAREHOLDER PROPOSAL: Remove the One-Year Holding Period Requirement to Call a Special Shareholders’ Meeting",
+      "AGAINST"
+     ],
+     "5": [
+      "SHAREHOLDER PROPOSAL: Adopt a Comprehensive Human Rights Policy",
+      "AGAINST"
+     ],
+     "6": [
+      "SHAREHOLDER PROPOSAL: Publish a Food Waste Transparency Report",
+      "AGAINST"
+     ],
+     "7": [
+      "SHAREHOLDER PROPOSAL: Publish a Report on Employee Access to Timely, Quality Healthcare",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "BLUE RIDGE BANKSHARES, INC. (842717)",
+    "depot": "0001193125-25-071197",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF AMENDMENT TO THE COMPANY’S ARTICLES OF INCORPORATION TO DECLASSIFY THE COMPANY’S BOARD OF DIRECTORS",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY (NON-BINDING) VOTE TO APPROVE",
+      "FOR"
+     ],
+     "4": [
+      "ADVISORY VOTE ON THE FREQUENCY OF AN ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      "FOR"
+     ],
+     "5": [
+      "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF AMENDMENT TO THE COMPANY’S ARTICLES OF INCORPORATION TO DECLASSIFY THE COMPANY’S BOARD OF DIRECTORS",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY (NON-BINDING) VOTE TO APPROVE",
+      "FOR"
+     ],
+     "4": [
+      "ADVISORY VOTE ON THE FREQUENCY OF AN ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      null
+     ],
+     "5": [
+      "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ]
+    }
+   }
+  ]
+ },
+ "neuf11": {
+  "count": {
+   "depots": 28,
+   "touches": 10,
+   "ajoutees": 13,
+   "retirees": 0,
+   "renommees": 14,
+   "avis_changes": 13
+  },
+  "lignes": [
+   {
+    "titre": "DAILY JOURNAL CORP  (DJCO)  (CIK 0000783412)",
+    "depot": "0001437749-26-025084",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELIMINATE CUMULATIVE VOTING IN DIRECTOR ELECTIONS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF ADJOURNMENT OF THE SPECIAL MEETING, IF NECESSARY, TO SOLICIT ADDITIONAL PROXIES",
+      "FOR"
+     ],
+     "3": [
+      "TRANSACTION OF OTHER BUSINESS",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "Nexalin Technology, Inc.  (NXL)  (CIK 0001527352)",
+    "depot": "0001829126-26-007513",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "APPROVAL OF THE NEXALIN TECHNOLOGY, INC.",
+      null
+     ],
+     "3": [
+      "APPROVAL AND ADOPTION OF A SERIES OF ONE OR MORE AMENDMENTS OF THE COMPANY’S AMENDED AND RESTATED CERTIFICATE OF",
+      null
+     ],
+     "4": [
+      "AMENDMENT TO CERTIFICATE OF INCORPORATION",
+      null
+     ],
+     "5": [
+      "Approval and Adoption of Amendments to the Amended and Restated Certificate of Incorporation to Provide for Officer",
+      null
+     ],
+     "6": [
+      "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT AUDITORS",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF THE NEXALIN TECHNOLOGY, INC.",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL AND ADOPTION OF A SERIES OF ONE OR MORE AMENDMENTS OF THE COMPANY’S AMENDED AND RESTATED CERTIFICATE OF",
+      "FOR"
+     ],
+     "4": [
+      "AMENDMENT TO CERTIFICATE OF INCORPORATION",
+      "FOR"
+     ],
+     "5": [
+      "Approval and Adoption of Amendments to the Amended and Restated Certificate of Incorporation to Provide for Officer",
+      null
+     ],
+     "6": [
+      "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT AUDITORS",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "MAMMOTH ENERGY SERVICES, INC.  (TUSK)  (CIK 0001679268)",
+    "depot": "0001628280-26-035580",
+    "avant": {
+     "1": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors and Director Biographies",
+      "FOR"
+     ],
+     "2": [
+      "Proposal to Approve, on an Advisory Basis, the Company’s Executive Compensation",
+      "FOR"
+     ],
+     "3": [
+      "Proposal to Approve, on Advisory Basis, the Frequency of Advisory Stockholder Vote on the Company’s Executive",
+      null
+     ],
+     "4": [
+      "Proposal to Ratify the Appointment of Our Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "WASTE MANAGEMENT INC  (WM)  (CIK 0000823768)",
+    "depot": "0001104659-26-037381",
+    "avant": {
+     "1": [
+      "To be elected, a director must receive a majority of the votes cast with respect to that director’s election at the",
+      "FOR"
+     ],
+     "2": [
+      null,
+      "FOR"
+     ],
+     "3": [
+      "ON THE PROXY CARD) Pursuant to Section 14A of the Exchange Act, stockholders are entitled to an advisory (non-binding)",
+      "FOR"
+     ],
+     "4": [
+      "ON THE PROXY CARD) Our ESPP was approved by stockholders at our 1997 Annual Meeting.",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      "FOR"
+     ],
+     "4": [
+      "PROPOSAL TO AMEND AND RESTATE THE COMPANY’S EMPLOYEE STOCK PURCHASE PLAN",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "CHEVRON CORP  (CVX)  (CIK 0000093410)",
+    "depot": "0001193125-26-145617",
+    "avant": {
+     "1": [
+      null,
+      null
+     ],
+     "2": [
+      null,
+      "FOR"
+     ],
+     "3": [
+      null,
+      "FOR"
+     ],
+     "4": [
+      null,
+      "AGAINST"
+     ],
+     "5": [
+      null,
+      "AGAINST"
+     ],
+     "6": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "election of directors",
+      "FOR"
+     ],
+     "2": [
+      "board proposal to ratify PricewaterhouseCoopers LLP as the independent registered public accounting firm for 2026",
+      "FOR"
+     ],
+     "3": [
+      "board proposal to approve, on an advisory basis, named executive officer compensation",
+      "FOR"
+     ],
+     "4": [
+      "stockholder proposal regarding independent chair",
+      "AGAINST"
+     ],
+     "5": [
+      "stockholder proposal to report on indigenous peoples’ rights",
+      "AGAINST"
+     ],
+     "6": [
+      "stockholder proposal to commission a third-party report on human rights processes",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "Bath & Body Works, Inc.  (BBWI)  (CIK 0000701985)",
+    "depot": "0001140361-26-017465",
+    "avant": {
+     "1": [
+      null,
+      null
+     ],
+     "2": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "Ratification of the Appointment of Independent Registered Public Accounting Firm",
+      null
+     ],
+     "3": [
+      "Advisory Vote to Approve Named Executive Officer Compensation",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "MILESTONE SCIENTIFIC INC.  (MLSS)  (CIK 0000855683)",
+    "depot": "0001493152-26-029558",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "(vote to approve the amendment of our Restated Certificate of Incorporation, as amended, to increase the number of",
+      null
+     ],
+     "3": [
+      "(vote to approve the Amendment to our Amended and restated 2020 Equity Incentive Plan, to increase",
+      null
+     ],
+     "4": [
+      "(advisory vote to approve the compensation",
+      "FOR"
+     ],
+     "5": [
+      "RATIFICATION OF INDEPENDENT AUDITORS",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "(vote to approve the amendment of our Restated Certificate of Incorporation, as amended, to increase the number of",
+      "FOR"
+     ],
+     "3": [
+      "(vote to approve the Amendment to our Amended and restated 2020 Equity Incentive Plan, to increase",
+      null
+     ],
+     "4": [
+      "(advisory vote to approve the compensation",
+      "FOR"
+     ],
+     "5": [
+      "RATIFICATION OF INDEPENDENT AUDITORS",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "HORIZON BANCORP INC /IN/  (HBNC)  (CIK 0000706129)",
+    "depot": "0000706129-26-000033",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation” below).",
+      null
+     ],
+     "3": [
+      "To avoid a broker non-vote of your shares on all other proposals, each of which proposals relates to a non-routine",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation” below).",
+      null
+     ],
+     "3": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "CINTAS CORP  (CTAS)  (CIK 0000723254)",
+    "depot": "0000723254-26-000040",
+    "avant": {
+     "1": [
+      "Election of eight directors for a one-year term FOR",
+      null
+     ],
+     "2": [
+      "Advisory vote to approve named executive officer compensation FOR",
+      null
+     ],
+     "3": [
+      "Ratification of the selection of Ernst & Young LLP to serve FOR",
+      null
+     ],
+     "4": [
+      "To approve the reincorporation of the Company from the FOR",
+      null
+     ],
+     "5": [
+      "Shareholder proposal regarding support for governance by AGAINST",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of eight directors for a one-year term FOR",
+      "FOR"
+     ],
+     "2": [
+      "Advisory vote to approve named executive officer compensation FOR",
+      "FOR"
+     ],
+     "3": [
+      "Ratification of the selection of Ernst & Young LLP to serve FOR",
+      "FOR"
+     ],
+     "4": [
+      "To approve the reincorporation of the Company from the FOR",
+      null
+     ],
+     "5": [
+      "Shareholder proposal regarding support for governance by AGAINST",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "DOLLAR GENERAL CORP  (DG)  (CIK 0000029534)",
+    "depot": "0001104659-26-040394",
+    "avant": {},
+    "apres": {
+     "1": [
+      "Election of Directors",
+      "FOR"
+     ],
+     "2": [
+      "ADVISORY VOTE TO APPROVE NAMED EXECUTIVE OFFICER COMPENSATION",
+      "FOR"
+     ],
+     "3": [
+      "RATIFICATION OF APPOINTMENT OF AUDITORS",
+      "FOR"
+     ],
+     "4": [
+      "SHAREHOLDER PROPOSAL: Amendment to Director Resignation Policy",
+      "AGAINST"
+     ],
+     "5": [
+      "SHAREHOLDER PROPOSAL: Report on Feasibility of Adopting Comprehensive Human Rights Policy",
+      "AGAINST"
+     ],
+     "6": [
+      "SHAREHOLDER PROPOSAL: Reduce Shareholder Special Meeting Right Ownership Percentage",
+      "AGAINST"
+     ]
+    }
+   }
+  ]
+ },
+ "neuf12": {
+  "count": {
+   "depots": 42,
+   "touches": 12,
+   "ajoutees": 27,
+   "retirees": 0,
+   "renommees": 14,
+   "avis_changes": 5
+  },
+  "lignes": [
+   {
+    "titre": "DAILY JOURNAL CORP  (DJCO)  (CIK 0000783412)",
+    "depot": "0001437749-25-000726",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "RATIFICATION OF APPOINTMENT OF THE COMPANY’S INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      null
+     ],
+     "3": [
+      "APPROVAL OF STOCK SETTLEMENT OF UP TO 2,000 DIRECTOR RESTRICTED STOCK UNITS",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "MILESTONE SCIENTIFIC INC.  (MLSS)  (CIK 0000855683)",
+    "depot": "0001493152-25-021913",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "VOTE TO APPROVE AN AMENDMENT TO THE RESTATED CERTIFICATE OF INCORPORATION",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "VOTE TO APPROVE AN AMENDMENT TO THE RESTATED CERTIFICATE OF INCORPORATION",
+      "FOR"
+     ],
+     "3": [
+      "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT AUDITORS",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "WASTE MANAGEMENT INC  (WM)  (CIK 0000823768)",
+    "depot": "0001104659-25-030318",
+    "avant": {
+     "1": [
+      "To be elected, a director must receive a majority of the votes cast with respect to that director’s election at the",
+      "FOR"
+     ],
+     "2": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      null
+     ],
+     "3": [
+      "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "Janover Inc.  (JNVR)  (CIK 0001805526)",
+    "depot": "0001575872-24-001119",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "(Ratification of the appointment",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF AN AMENDMENT TO OUR CERTIFICATE",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "(Ratification of the appointment",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF AN AMENDMENT TO OUR CERTIFICATE OF INCORPORATION TO LIMIT THE LIABILITY OF CERTAIN OFFICERS AS PERMITTED BY",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "MAMMOTH ENERGY SERVICES, INC.  (TUSK)  (CIK 0001679268)",
+    "depot": "0001679268-24-000017",
+    "avant": {
+     "1": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors and Director Biographies",
+      "FOR"
+     ],
+     "2": [
+      "Proposal to Approve, on an Advisory Basis, the Company’s Executive Compensation",
+      "FOR"
+     ],
+     "3": [
+      "Proposal to Approve the Company’s 2024 Equity Incentive Plan",
+      "FOR"
+     ],
+     "4": [
+      "Proposal to Ratify the Appointment of Our Independent Auditors",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "SharpLink Gaming, Inc.  (SBET)  (CIK 0001981535)",
+    "depot": "0001641172-25-001704",
+    "avant": {},
+    "apres": {
+     "1": [
+      "RE-ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "II. APPROVAL OF INCREASING RATIO FOR REVERSE SPLIT RATIO OF THE COMPANY’S COMMON STOCK",
+      null
+     ],
+     "3": [
+      "III. RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTANTS",
+      "FOR"
+     ],
+     "4": [
+      "IV. NON-BINDING ADVISORY VOTE TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+      "FOR"
+     ],
+     "5": [
+      "V. ADJOURNMENT PROPOSAL",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "CINTAS CORP  (CTAS)  (CIK 0000723254)",
+    "depot": "0000723254-24-000047",
+    "avant": {},
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL, ON AN ADVISORY BASIS, OF NAMED EXECUTIVE OFFICER COMPENSATION",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF THE CINTAS CORPORATION 2016 AMENDED AND RESTATED EQUITY AND INCENTIVE COMPENSATION PLAN",
+      null
+     ],
+     "4": [
+      "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+      "FOR"
+     ],
+     "5": [
+      "SHAREHOLDER PROPOSAL REGARDING DISCLOSURE OF KEY DIVERSITY AND INCLUSION METRICS",
+      "AGAINST"
+     ],
+     "6": [
+      "SHAREHOLDER PROPOSAL REGARDING MANAGING CLIMATE RISK THROUGH SCIENCE-BASED TARGETS AND TRANSITION PLANNING",
+      "AGAINST"
+     ],
+     "7": [
+      "SHAREHOLDER PROPOSAL REGARDING POLITICAL DISCLOSURE",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "CHEVRON CORP  (CVX)  (CIK 0000093410)",
+    "depot": "0001193125-25-076803",
+    "avant": {
+     "1": [
+      null,
+      null
+     ],
+     "2": [
+      null,
+      "FOR"
+     ],
+     "3": [
+      null,
+      "FOR"
+     ],
+     "4": [
+      null,
+      "FOR"
+     ],
+     "5": [
+      null,
+      "AGAINST"
+     ],
+     "6": [
+      null,
+      "AGAINST"
+     ],
+     "7": [
+      null,
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "election of directors",
+      "FOR"
+     ],
+     "2": [
+      "board proposal to ratify PricewaterhouseCoopers LLP as the independent registered public accounting firm for 2025",
+      "FOR"
+     ],
+     "3": [
+      "board proposal to approve, on an advisory basis, named executive officer compensation",
+      "FOR"
+     ],
+     "4": [
+      "board proposal to amend the company’s restated certificate of incorporation to provide for officer exculpation",
+      "FOR"
+     ],
+     "5": [
+      "stockholder proposal to commission a third-party report on human rights practices",
+      "AGAINST"
+     ],
+     "6": [
+      "stockholder proposal to report on renewable energy stranded asset risks",
+      "AGAINST"
+     ],
+     "7": [
+      "stockholder proposal to allow holders of 10 percent of our common stock to call special meetings",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "Bath & Body Works, Inc.  (BBWI)  (CIK 0000701985)",
+    "depot": "0001193125-24-139412",
+    "avant": {
+     "1": [
+      "Election of directors Majority of votes cast ☑ FOR EACH NOMINEE",
+      null
+     ],
+     "2": [
+      "Ratification of the appointment of independent registered public accounting firm Majority of votes present in person or",
+      null
+     ],
+     "3": [
+      "Advisory vote to approve named executive officer compensation Majority of votes present in person or by proxy and",
+      null
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of directors Majority of votes cast ☑ FOR EACH NOMINEE",
+      "FOR"
+     ],
+     "2": [
+      "Ratification of the appointment of independent registered public accounting firm Majority of votes present in person or",
+      null
+     ],
+     "3": [
+      "Advisory vote to approve named executive officer compensation Majority of votes present in person or by proxy and",
+      null
+     ]
+    }
+   },
+   {
+    "titre": "HORIZON BANCORP INC /IN/  (HBNC)  (CIK 0000706129)",
+    "depot": "0000706129-24-000017",
+    "avant": {
+     "1": [
+      "Election of Directors",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation” below).",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote on Frequency of the Advisory Vote on Executive Compensation” below).",
+      null
+     ],
+     "4": [
+      "To avoid a broker non-vote of your shares on all other proposals, each of which proposals relates to a non-routine",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "Election of Directors",
+      null
+     ],
+     "2": [
+      "Advisory Vote to Approve Executive Compensation” below).",
+      "FOR"
+     ],
+     "3": [
+      "Advisory Vote on Frequency of the Advisory Vote on Executive Compensation” below).",
+      null
+     ],
+     "4": [
+      "Ratification of Appointment of Independent Registered Public Accounting Firm",
+      "FOR"
+     ]
+    }
+   },
+   {
+    "titre": "HOME DEPOT, INC.  (HD)  (CIK 0000354950)",
+    "depot": "0000354950-24-000108",
+    "avant": {
+     "1": [
+      null,
+      null
+     ],
+     "2": [
+      "ON THE PROXY CARD) The Audit Committee is directly responsible for the appointment, compensation, retention, evaluation",
+      "FOR"
+     ],
+     "9": [
+      "Improve Clawback Policy for Unearned Executive Pay",
+      "AGAINST"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS",
+      null
+     ],
+     "2": [
+      "RATIFICATION OF THE APPOINTMENT OF KPMG LLP",
+      "FOR"
+     ],
+     "3": [
+      "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION (“SAY-ON-PAY”)",
+      "FOR"
+     ],
+     "4": [
+      "SHAREHOLDER PROPOSAL REGARDING DISCLOSURE OF DIRECTOR DONATIONS",
+      "AGAINST"
+     ],
+     "5": [
+      "SHAREHOLDER PROPOSAL REGARDING POLITICAL CONTRIBUTIONS CONGRUENCY ANALYSIS",
+      "AGAINST"
+     ],
+     "6": [
+      "SHAREHOLDER PROPOSAL REGARDING CORPORATE GIVING REPORT",
+      "AGAINST"
+     ],
+     "7": [
+      "SHAREHOLDER PROPOSAL REGARDING REPORT ON RESPECTING WORKFORCE CIVIL LIBERTIES",
+      "AGAINST"
+     ],
+     "8": [
+      "SHAREHOLDER PROPOSAL REGARDING BIODIVERSITY IMPACT AND DEPENDENCE ASSESSMENT",
+      "AGAINST"
+     ],
+     "9": [
+      "Improve Clawback Policy for Unearned Executive Pay",
+      "AGAINST"
+     ]
+    }
+   },
+   {
+    "titre": "LQR House Inc.  (LQR)  (CIK 0001843165)",
+    "depot": "0001213900-24-102848",
+    "avant": {
+     "1": [
+      "ELECTION OF DIRECTORS (Item 1 on the Proxy Card)",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF THE NASDAQ COMPLIANCE PROPOSAL",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF THE 2021 PLAN AMENDMENT PROPOSAL",
+      "FOR"
+     ],
+     "4": [
+      "APPROVAL OF THE REVERSE STOCK SPLIT PROPOSAL",
+      "FOR"
+     ],
+     "5": [
+      "APPROVAL OF THE AUDITOR APPOINTMENT PROPOSAL",
+      "FOR"
+     ]
+    },
+    "apres": {
+     "1": [
+      "ELECTION OF DIRECTORS (Item 1 on the Proxy Card)",
+      "FOR"
+     ],
+     "2": [
+      "APPROVAL OF THE NASDAQ COMPLIANCE PROPOSAL",
+      "FOR"
+     ],
+     "3": [
+      "APPROVAL OF THE 2021 PLAN AMENDMENT PROPOSAL",
+      "FOR"
+     ],
+     "4": [
+      "APPROVAL OF THE REVERSE STOCK SPLIT PROPOSAL",
+      "FOR"
+     ],
+     "5": [
+      "APPROVAL OF THE AUDITOR APPOINTMENT PROPOSAL",
+      "FOR"
+     ],
+     "6": [
+      "APPROVAL OF THE ADJOURNMENT PROPOSAL",
+      "FOR"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -27,7 +27,7 @@ MARKET_FAMILIES = frozenset({
     "dividends-splits", "earnings-calendar", "earnings-surprises",
     "equity-valuation", "event-study", "fundamentals", "fundamentals/long",
     "fundamentals/quarters", "fundamentals/ttm", "growth-estimates", "holders",
-    "implied-volatility", "intraday-volatility", "news", "ohlcv", "peers",
+    "implied-volatility", "industry-reference", "intraday-volatility", "news", "ohlcv", "peers",
     "price-target", "profile", "quality", "quote", "ratios", "recommendations",
     "relative-valuation", "risk-metrics", "shareholder-returns", "tear-sheet",
     "technicals", "valuation-bands", "volatility", "volatility-cones",

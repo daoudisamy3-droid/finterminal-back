@@ -50,3 +50,30 @@ D210-5) ; `neuf` (recherche plein texte de neuf intitulés, sociétés jamais ge
   ne tranche pas. Règle retouchée, donc un panel de plus, mêmes critères : `juste_2` (une société sur douze de
   celles que D210-5 servait sur leur total) et `neuf_2` (quinze intitulés, circulaires de 2022 à 2025).
 - **Refus** : un seul montant faux ajouté. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-17, deux relevés)
+
+| Critère | Mesure | Verdict |
+|---|---|---|
+| C0 | en direct, les huit sociétés tombent sur leur total ; `JBHT`, Biggs : 108 500 et 201 465 | tenu |
+| C1 | 17 titres témoins et 76 de `juste_2` : aucun changement. Gels : 2 471 grilles et 1 193 circulaires, seules les huit et `HL` changent | tenu |
+| C2 | `A`, `FMCB`, puis `CVS` : relus ligne à ligne contre leurs colonnes | tenu |
+| C3 | aucun total, aucune personne ne change dans un tableau servi ; `HL` passe de 0 à 8 administrateurs | tenu |
+| C4 | hors des gels, **deux** cas que la règle n'avait jamais vus (`A`, `FMCB`) ; `CVS` a fait retoucher la règle, elle ne compte pas | **manqué** |
+| C5 | au pire +1,1 s (`FBK`, lu en parallèle de deux autres) | tenu |
+
+Les recherches par la forme n'ont rendu que 10 puis 2 sociétés jamais lues, sans aucun tableau à corriger : la
+forme est rare, et ses porteurs étaient presque tous déjà gelés. R3 borne le risque, rien ne change sans
+retomber sur le total publié.
+
+`A` (Agilent) publie quatre colonnes de jetons sous un en-tête de trois lignes : seule la première était servie
+(105 000 $ pour le président du conseil, au lieu de 260 000), et aucune action. `CVS` : aucun jeton pour huit
+administrateurs sur onze, la dernière colonne étant celle des jetons pris en actions.
+
+## Limites
+
+- `SDOT` : l'unité est lue, mais 12 lignes sur 15 restent sous leur total publié.
+- `CMMB` reste en milliers non dits (circulaire de 2022). Rien, à côté du tableau, ne le prouve.
+- `GTE` sous-titre « Stock Awards » un « Equity Retainer » que sa grille d'honoraires décrit comme DSU, RSU ou
+  options : c'est l'intitulé de l'émetteur qui est suivi.
+- `SQFT` : aucun administrateur servi, l'émetteur additionne mal une ligne. Versé à D210-6.

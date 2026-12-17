@@ -1244,9 +1244,11 @@ def _block_amounts(row: list[str], col_map: dict[str, int]) -> dict | None:
     """Le seul montant écrit dans le bloc de chaque colonne, ou `None` si ambigu.
 
     Le bloc d'une colonne va d'une cellule à gauche de son en-tête à une cellule
-    à gauche de l'en-tête suivant.
+    à gauche de l'en-tête suivant, reconnu ou non : une colonne non reconnue est
+    rendue sous son numéro (D203-7).
     """
-    columns = sorted(col_map.items(), key=lambda item: item[1])
+    columns = sorted([*col_map.items(), *((i, i) for i in getattr(col_map, "unread", ()))],
+                     key=lambda item: item[1])
     ends = [index - 1 for _, index in columns[1:]] + [len(row)]
     read: dict[str, str | None] = {}
     for (column, start), end in zip(columns, ends):
@@ -1272,8 +1274,10 @@ def _offset_reading(
     read = {column: parse(cell) if cell else None for column, cell in cells.items()}
     total = read.get("total")
     parts = sum(v or 0 for column, v in read.items() if column not in ("total", _OTHER_TOTAL))
-    # La somme CONTRÔLE, elle ne remplit rien.
-    return read if total is not None and abs(parts - total) <= tolerance else None
+    unread = sum(v or 0 for column, v in read.items() if isinstance(column, int))
+    # La somme CONTRÔLE, elle ne remplit rien. Une colonne non reconnue en est, ou pas (un sous-total).
+    return read if total is not None and min(
+        abs(parts - total), abs(parts - unread - total)) <= tolerance else None
 
 
 def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[str] | None:
@@ -1302,10 +1306,11 @@ def _unshifted_row(row: list[str], col_map: dict[str, int], parse: Any) -> list[
     if len(years) != 1 or _offset_reading(row, col_map, parse) is None:
         return None
     first = max(min(money.values()) - 1, 0)
-    placed = row[:first] + [""] * (max(len(row), max(money.values()) + 1) - first)
+    placed = row[:first] + [""] * (
+        max(len(row), max([*money.values(), *getattr(col_map, "unread", ())]) + 1) - first)
     for column, cell in _block_amounts(row, col_map).items():
         # « — » sur une colonne vide : edgartools lirait sinon la case voisine (KR).
-        placed[col_map[column]] = cell or "—"
+        placed[column if isinstance(column, int) else col_map[column]] = cell or "—"
     if moved:
         placed[left[0]] = ""
     placed[start] = years[0]
@@ -1350,6 +1355,49 @@ def read_two_totals(extractor: Any) -> None:
 
     extractor._build_column_map = build_column_map
     extractor._reads_two_totals = True
+
+
+class _Columns(dict):
+    """Les colonnes reconnues, et la place de celles qui ont un intitulé qu'on ne range pas."""
+
+    unread: tuple[int, ...] = ()
+
+
+# PWP « Equity Bonus Awards », SXTP « Stock Bonus », BEAT « Equity Bonus in lieu of Cash ».
+_BONUS_IN_SHARES = re.compile(r"\s*(?:equity|stock|share)s?[\s-]*bonus", re.I)
+
+
+def read_unread_titles(extractor: Any) -> None:
+    """D203-7 : une colonne non reconnue garde ses montants pour elle.
+
+    Chez CERT la prime de 2025 est une case vide, la colonne d'à côté est « Equity
+    Awards », que personne ne range : ses 1 799 603 $ d'actions étaient servis en
+    prime, et la ligne tombait sur son total. Une prime versée en actions n'est pas
+    non plus la prime en espèces (PWP) (`docs/phase0/actions-en-prime.md`). Posé
+    après D204, dernier à choisir les colonnes.
+    """
+    if getattr(extractor, "_reads_unread_titles", False):
+        return
+    build, classify = extractor._build_column_map, extractor._classify_sct_column
+
+    def build_column_map(headers: list[str], data_rows: list[list[str]], classifier: Any,
+                         *args: Any, **kwargs: Any) -> dict[str, int]:
+        columns = _Columns(build(headers, data_rows, classifier, *args, **kwargs))
+        if "year" in columns and "total" in columns:
+            columns.unread = tuple(
+                i for i, h in enumerate(headers)
+                # WING « Stock/ UnitAwards » : rangée par D198, pas par `classifier`.
+                if columns["year"] < i < columns["total"] and i not in columns.values()
+                and classifier(h) is None and len(re.findall(r"[A-Za-z]", h)) > 2)
+        return columns
+
+    def classify_sct_column(header: str) -> Any:
+        column = classify(header)
+        return None if column == "bonus" and _BONUS_IN_SHARES.match(header) else column
+
+    extractor._build_column_map = build_column_map
+    extractor._classify_sct_column = classify_sct_column
+    extractor._reads_unread_titles = True
 
 
 # D210-5 : « Option Awards Outstanding », « Number of Shares Underlying Stock Awards ».
@@ -1839,7 +1887,8 @@ def read_own_cells(extractor: Any) -> None:
 
     def get_dollar_from_row(row: list[str], col_map: dict[str, int], col_name: str) -> int | None:
         index = col_map.get(col_name, -1)
-        if 0 <= index < len(row) and not row[index].strip() and index + 1 in col_map.values():
+        titled = {*col_map.values(), *getattr(col_map, "unread", ())}
+        if 0 <= index < len(row) and not row[index].strip() and index + 1 in titled:
             return None
         return original(row, col_map, col_name)
 
@@ -2562,6 +2611,7 @@ _UNSETTLED_TITLE = re.compile(
     r"|(?:performance|service|time)[\s-]*based\s*awards?"
     r"|(?:all\s*)?(?:stock|share)[\s-]*(?:based\s*)?compensation(?:\s*awards?)?"
     r"|options?\s*and\s*equity\s*awards?"
+    r"|(?:equity|stock|share)[\s-]*bonus(?:es)?(?:\s*awards?)?(?:\s*in\s*lieu\s*of\s*cash)?"  # D203-7
     r")(?:\s*\(related to prior periods\))?",
     re.I,
 )
@@ -2586,6 +2636,15 @@ def _with_unsettled_titles(
     titled = ["" if i != columns[0] and classify(c) == "stock_awards" else c
               for i, c in enumerate(titled)]
     return [*grid[:head], titled, *rows], list(dict.fromkeys(bare[i] for i in columns))
+
+
+def _keeps_amounts(before: list, after: list) -> bool:
+    """Chaque ligne servie l'est encore, aucun de ses montants n'a changé."""
+    found = {(e.name, e.year): e for e in after}
+    return len(found) == len(after) and all(
+        (new := found.get((old.name, old.year))) is not None
+        and all(getattr(old, c) in (None, getattr(new, c)) for c in _COMPENSATION_COLUMNS)
+        for old in before)
 
 
 def read_unsettled_awards(extractor: Any) -> None:
@@ -2614,6 +2673,28 @@ def read_unsettled_awards(extractor: Any) -> None:
                     break
         return split_header(grid, *args, **kwargs)
 
+    extract = extractor.extract_summary_compensation
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        """D203-7 : THRY, dont aucune ligne n'était servie faute de tomber sur le total.
+
+        Le tableau est relu AVEC ses « Equity Awards » ; chaque ligne y tombe, toutes sont
+        là, et la colonne est ensuite retirée : `add_unsettled_awards` la sert à part.
+        """
+        entries = extract(tree)
+        if tree is None or getattr(reading, "mode", None) is not None or not unread_pay_rows(
+                [vars(e) for e in entries or []], extractor, tree):
+            return entries
+        found, _ = unsettled_awards(tree, False)
+        found = _without_empty_twins(found)
+        paid = [e for e in found if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)]
+        if (not paid or not all(_on_total(e, _COMPENSATION_COLUMNS) for e in paid)
+                or any(len(e.name.split()) < 2 or _TITLE_LINE.match(e.name) for e in found)
+                or unread_pay_rows([vars(e) for e in found], extractor, tree)):
+            return entries
+        found = [replace(e, stock_awards=None) for e in found]
+        return found if _keeps_amounts(entries or [], found) else entries
+
     def unsettled_awards(tree: Any, directors: bool) -> tuple[list, list[str]]:
         titles: list[str] = []
         reading.mode = directors, titles
@@ -2625,6 +2706,7 @@ def read_unsettled_awards(extractor: Any) -> None:
         return (entries or [], titles) if titles else ([], [])
 
     extractor._split_header_data = split_header_data
+    extractor.extract_summary_compensation = extract_summary_compensation
     extractor._unsettled_awards = unsettled_awards
     extractor._reads_unsettled_awards = True
 
@@ -3140,18 +3222,27 @@ def _rows_by_rank(grid: list[list[str]]) -> list[list[str]]:
 
 
 def _corrects_pay(before: list, after: list, grids: list[list[list[str]]]) -> bool:
-    """La relecture est-elle meilleure ? Plus de lignes justes, aucune perdue ni défaite."""
+    """La relecture est-elle meilleure ? Plus de lignes justes, aucune perdue ni défaite.
+
+    Une ligne juste peut changer d'intitulés, jamais de montants, si plus de lignes fausses
+    sont corrigées avec elle : NDSN, dont l'intéressement vide de 2023 était rempli par la
+    retraite d'à côté sans que la somme bouge (D203-7).
+    """
     found = {(e.name, e.year): e for e in after}
 
     def tying(entries: list) -> int:
         return sum(_on_total(e, _COMPENSATION_COLUMNS) for e in entries)
 
-    return tying(after) > tying(before) and all(
-        (new := found.get((old.name, old.year))) == old
-        or new is not None and not _on_total(old, _COMPENSATION_COLUMNS)
-        and _on_total(new, _COMPENSATION_COLUMNS)
-        for old in before
-    ) and _proven_table(after, grids)
+    def amounts(entry: Any) -> list[int]:
+        return sorted(v for c in _COMPENSATION_COLUMNS if (v := getattr(entry, c)))
+
+    changed = [(old, new) for old in before if (new := found.get((old.name, old.year))) != old]
+    if any(new is None or not _on_total(new, _COMPENSATION_COLUMNS) for _, new in changed):
+        return False
+    moved = [pair for pair in changed if _on_total(pair[0], _COMPENSATION_COLUMNS)]
+    return (tying(after) > tying(before) and (not moved or len(moved) * 2 < len(changed))
+            and all(amounts(old) == amounts(new) for old, new in moved)
+            and _proven_table(after, grids))
 
 
 def read_by_rank(extractor: Any) -> None:

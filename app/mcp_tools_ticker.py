@@ -1451,7 +1451,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `equity_awards` (dirigeants, administrateurs) : une attribution dont
         l'émetteur ne dit pas si ce sont des actions ou des options (« Equity
-        Awards » chez ORI, BRKR). `equity_awards_titles` porte l'intitulé
+        Awards » chez ORI, BRKR), ou une prime versée en actions (« Equity Bonus
+        Awards » chez PWP), que `bonus` ne compte pas. `equity_awards_titles` porte l'intitulé
         publié. Ne pas la compter comme des actions ; elle n'est servie que
         si la ligne tombe alors sur son total, `null` sinon.
 

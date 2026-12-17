@@ -1,7 +1,8 @@
 # D203-7 : des actions servies comme une prime (Certara, Perella Weinberg)
 
 Causes, règles et critères écrits le 2026-12-17, **avant** de lire le panel neuf.
-Rejouer : `python -m scripts.measure_actions_en_prime`.
+Rejouer : `python -m scripts.measure_actions_en_prime` ; le comptage du constat :
+`python -m scripts.measure_montants_mal_ranges`.
 
 ## Constat
 
@@ -37,7 +38,7 @@ Quatre causes :
   n'est pas la prime. Il sort dans `equity_awards`, avec son intitulé publié, sous la
   condition de D208-2 : la ligne tombe alors sur son total.
 - **R3** : la lecture par le rang peut déplacer les montants d'une ligne juste, jamais les
-  changer, si au moins autant de lignes fausses sont corrigées avec elle.
+  changer, si plus de lignes fausses sont corrigées avec elle.
 - **R4** : quand une ligne payée manque, le tableau est relu AVEC ses « Equity Awards ». Il est
   gardé si chaque ligne tombe sur son total, si aucune ne manque, et si aucun montant servi ne
   change. La colonne est ensuite retirée et servie à part, comme avant.
@@ -58,3 +59,36 @@ Panel neuf : même tirage que D203-6, moins les circulaires lues par D203-6.
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi sous un mauvais intitulé. Aucune règle retouchée après
   lecture sans un panel de plus.
+
+## Résultats (2026-12-17)
+
+Règle finale, rejouée sur tout le gel et sur 33 circulaires relues en direct
+(`actions-en-prime.json`) :
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `CERT` 13 lignes, prime de Gallagher 2025 à `null` ; `PWP` 1 000 000 pour Bednar ; `THRY` 15 |
+| C1 | tenu avec la règle finale : 20 lignes changent sur le gel, chez les cinq titres du constat et `NIMU` (options servies en prime), toutes relues ; aucune ligne perdue ; administrateurs identiques |
+| C2 | tenu : 53 lignes ajoutées chez huit titres du gel, 7 chez `PWP`, toutes les sociétés relues |
+| C3 | tenu : les cinq titres ne sont plus signalés ; les signalements qui restent viennent du comptage lui-même (lignes glissées d'une case, relues sur `KRMD`, `SUNS`, `SKYQ`, `TOGI`, `SMRT`, `THFF`) |
+| C4 | deux panels neufs : 18 puis 20 circulaires lues, aucun changement, aucun gain |
+| C5 | tenu : 10,9 s au plus (`SMR`, tableau absent), sous le plafond |
+
+Le premier panel n'a rien montré, mais le rejeu complet du gel a fait échouer C1 : `WING`
+perdait l'exercice 2025 d'un dirigeant, « Stock/ UnitAwards » étant à la fois rangée (D198) et
+tenue pour non reconnue. Corrigé, avec un test, d'où le second panel neuf, lu avec la règle
+finale. R3 a aussi été durcie entre les deux (« plus de », et non « au moins autant »), pour
+garder la garde posée par D216.
+
+## Limites
+
+- Les panels neufs prouvent l'absence de régression, pas un gain : ce défaut est rare.
+- `PWP` : en 2023 et pour Gottschalk, « Long-Term Incentive Awards » n'est rangé nulle part ; la
+  ligne n'est pas tombée juste avec la seule prime en actions, donc `equity_awards` y reste
+  `null`. La somme des colonnes est sous le total, qui est juste.
+- `KRP`, `PARK`, `PRK` : même chose, une colonne reste non lue (« Long-Term Restricted Units »,
+  « Restricted », « Annual Incentive Compensation »).
+- `BB` reste vide, à juste titre : un nom collé (« JenniferArmstrong-Owen ») n'est pas reconnu, et
+  sa paie sortait sous le nom de la personne d'avant. Le tableau est refusé.
+- **Non corrigé, versé à D203-8** : deux colonnes d'actions dont une seule est servie (`UEIC`,
+  `RGR`, `LFUS`), et `PTRN`, dont le total est servi sous « actions ».

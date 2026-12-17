@@ -52,3 +52,29 @@ Deux panels neufs, sans titre gelé ni relu par un lot de paie : `neuf`, le tira
 - **C5** : le lot n'ajoute pas plus d'une seconde à la lecture d'un titre.
 - **Refus** : un seul montant servi sous un mauvais intitulé. Aucune règle retouchée après lecture sans un
   panel de plus.
+
+## Résultats
+
+| Critère | Mesure | Verdict |
+|---|---|---|
+| C0 | en direct, `EPD` : 14 salaires, 14 attributions, six administrateurs à 90 000 $ | tenu |
+| C1 | 2 653 tableaux de dirigeants gelés : aucun montant servi changé, aucune ligne perdue | tenu |
+| C2 | 12 sociétés complétées (82 lignes), `EPSN` servie (0 → 9 lignes), relues | tenu |
+| C3 | 48 circulaires neuves lues, 20 servies : aucun montant changé | tenu |
+| C4 | **aucun gain** sur les panels | dit |
+| C5 | `EPD` +1,3 à 2,1 s (3,7 s au plus) ; `LMND` et `BE` dans le bruit | **manqué** |
+
+Complétées : `ALG`, `ASTC`, `CSR`, `EPD`, `KRP`, `LCNB`, `LMND`, `NRXS`, `ORMP`, `ORN`, `POCI`, `TOMZ`.
+
+Administrateurs, 2 471 tableaux gelés : deux changent, `BC` (9 attributions) et `AHRT` (8), vides avant.
+Chacune tombe sur son total, relue en direct ; aucune autre case ne bouge. Effet non prévu par R4 : le mot
+« fees », ajouté pour reconnaître l'en-tête d'`EPD`, reconnaît aussi les leurs.
+
+## Limites
+
+- Les panels prouvent l'absence de régression, **pas un gain** hors du gel : les intitulés sont rares.
+- C5 : le surcoût ne touche que les titres complétés ; le plafond de la route est à 18 s.
+- Restent à côté de leur total : `POCI` (colonne d'actions non lue), `ORMP` (Kidron 2025, 200 $) et `LCNB`
+  (Ruppert 2023, 3 $), que l'émetteur additionne mal.
+- Laissés vides : voir plus haut, plus `WOR` et `ALLO` (D208-4).
+- Vu en relisant, antérieur au lot : `JBHT` sert des jetons payés en actions comme du numéraire (D208-5).

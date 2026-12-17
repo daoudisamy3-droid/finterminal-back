@@ -62,3 +62,38 @@ la forme.
   titre inchangé sont gelées aussi, pour juger C4.
 - **Refus** : un seul montant faux ajouté. Aucune règle n'est retouchée après lecture d'un panel neuf
   sans un panel de plus.
+
+## Résultats (`scripts/measure_total_sous_salaire.py`, 2026-12-17)
+
+| | gels | en direct (contrôle et témoins) | `forme` | `neuf` | `neuf_2` |
+|---|---|---|---|---|---|
+| tableaux ou circulaires lus | 2 836 | 29 | 15 | 86 | 437 |
+| servis | | 29 | 14 | 39 | 437 |
+| titres corrigés | 12 | 9 | 0 | 0 | 0 |
+
+- **C0 tenu** : `CINF` (5 lignes puis 15), `AROW` (6 puis 13), `HY`, `ASAN`, `SCI`, `ENPH` (2 puis 6),
+  `PI`, et aussi `ARLP` et `SCIA`. 65 lignes corrigées ou ajoutées, toutes sur leur total. Le montant
+  balisé du dirigeant principal est retrouvé partout où il existe : `CINF` 5 943 492, `AROW`
+  1 572 406, `SCI` 13 222 269, `ENPH` 9 601 958, `PI` 7 108 558.
+- **C1 tenu** : aucune ligne juste ne change. Les témoins (`EOG`, `CRWD`, `TMDX`, `TTAN`, `ARDX`,
+  `BSX`, `ADBE`, `PODD`, `NAVN`, `RS`, `MPWR`…) sont identiques.
+- **C2 tenu** : `WLKP`, `ONMD`, `HWM` inchangés.
+- **C3 et C4 bis** : sans objet, aucun titre des panels neufs ne change.
+- **C4 tenu sur `neuf_2`** : 9 titres sur 437 ont une ligne hors de son total, aucune n'a un total
+  sous une composante ni un total absent. **Non jugé sur `forme` et `neuf`**, dont les lignes
+  inchangées n'ont pas été gelées.
+- **C5 MANQUÉ** : aucun cas sur 490 tableaux servis jamais vus par la règle. Le défaut est rare, et la
+  règle n'est prouvée que sur les neuf titres qui l'ont fait écrire. R3 borne le risque : rien ne
+  change sans retomber sur le total publié.
+- **C6 tenu, après correction** : la relecture se déclenchait aussi pour un exercice de tirets et
+  doublait le temps de `KXIN` (8,1 s puis 16,1 s). Limitée aux lignes qui portent un montant, elle
+  coûte 4 s de plus au pire (`JCI`), et le plus lent est à 8,7 s. Ce correctif ne peut que retirer
+  des relectures ; les gels et les neuf titres ont été relus après lui, à l'identique.
+
+## Limites
+
+- La relecture ne joue pas si une case de la ligne est vide au lieu d'un tiret : le compte ne tombe
+  plus, et rien ne change.
+- `ARLP` n'a pas déposé de circulaire depuis 2022 : ses montants sont justes mais anciens.
+- `PHM` (PulteGroup), vu en passant : aucun dirigeant servi en direct, alors que sa grille gelée en
+  porte un tableau. Cause non cherchée, laissée à D203-5.

@@ -4063,6 +4063,14 @@ def test_a_reading_by_rank_never_undoes_a_tying_row(monkeypatch):
     assert not governance._corrects_pay([right, wrong], [right, wrong, entry(2023)], [])
 
 
+def test_a_year_of_dashes_does_not_read_the_table_again(monkeypatch, untitled_extractor):
+    """KXIN : chaque relecture coûte huit secondes, pour un plafond de dix-huit."""
+    monkeypatch.setattr(governance, "_rows_by_rank", lambda grid: pytest.fail("relu sans raison"))
+    page = _years_page(["Ann Lee", "2025", "100,000", "2,000", "102,000"],
+                       ["", "2024", "—", "—", "—"], header=_PLAIN)
+    assert len(untitled_extractor.extract_summary_compensation(page)) == 2
+
+
 def test_a_tying_table_is_not_read_by_rank(monkeypatch, untitled_extractor):
     monkeypatch.setattr(governance, "_rows_by_rank", lambda grid: pytest.fail("relu sans raison"))
     page = _years_page(["Ann Lee", "2025", "100,000", "2,000", "102,000"],

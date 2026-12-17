@@ -3063,8 +3063,10 @@ def read_by_rank(extractor: Any) -> None:
 
     def extract_summary_compensation(tree: Any) -> Any:
         entries = extract(tree)
-        if tree is None or not entries or all(
-                _on_total(e, _COMPENSATION_COLUMNS) for e in entries):
+        # Un exercice de tirets ne fait pas relire : KXIN passait de 8 à 16 s.
+        if tree is None or all(
+                _on_total(e, _COMPENSATION_COLUMNS) for e in entries or []
+                if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)):
             return entries
         reading.grids = []
         try:

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 11:00 UTC — pilote local (Sonnet) : F140, les lignes de paie non lues dites à l'écran (`front#292`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : D203-5 (back), donc ligne front.
+- **Fait** : phrase sous le tableau des dirigeants ; la carte reste quand aucune ligne n'est lue (`PHM`, 16 non lues). 135 contrôles sur 135 verts. Non fusionnée (le pilote s'en charge).
+- **Relu en production** : `ticker_governance("ABT")`, 6 lignes et `rows_not_read` 10.
+- **Au réveil suivant** : si `front#292` est fusionnée, passer F140 à `LIVRÉ` (`chantiers.md`, `etat-chantiers.json`) par une PR back ; puis D208-3, D210-6, D212-5, D212-10, D203-6.
+
 ## 2026-12-17 10:10 UTC — pilote local (Opus) : D203-5, les lignes de paie non lues sont comptées (`#1200`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Première dette dans l'ordre du tableau.

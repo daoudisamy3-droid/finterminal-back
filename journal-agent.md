@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 10:10 UTC — pilote local (Opus) : D203-5, les lignes de paie non lues sont comptées (`#1200`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Première dette dans l'ordre du tableau.
+- **Fait** : `HWM` 16 lignes sur 16, `AZZ` 14 au lieu de 5 ; `executive_compensation.rows_not_read` compte ce qui manque ailleurs. Cache `v64`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : critères tenus ; 2 653 grilles gelées inchangées ; panel neuf de 52 circulaires, 31 servies toutes complètes, `MC` et `PEBO` vides et bien signalées. Panel mince pour le compte : aucune servie en partie.
+- **Piège** : la première écriture triplait la lecture de `HWM` (10,2 s, plafond 18). Le tableau lointain était cherché quarante fois ; une seule maintenant, 5,3 s.
+- **Relu en production** : `CHDN` n° 2 `FOR` après `#1199`. `HD` et `PRK` non relus.
+- **À relire après déploiement** : `ticker_governance("HWM")`, `("AZZ")`, `("PHM")` (`rows_not_read` 16).
+- **Au réveil suivant** : F140 (affichage), puis D208-3, D210-6, D212-5, D212-10, D203-6 (Abbott d'abord).
+
 ## 2026-12-17 08:35 UTC — pilote local (Opus) : D212-9, l'avis du conseil quelle que soit la tournure (`#1199`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. Prise avant D203-5, D208-3, D210-6 et D212-5 : cause déjà lue, et bien plus de sociétés touchées que les trois nommées.

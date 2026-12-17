@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 16:10 UTC — pilote local (Opus) : D203-7, des actions ne sont plus servies en prime (`#1203`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : F140 (front), donc ligne back ; prise en premier, seule à servir des montants faux.
+- **Fait** : `CERT` 13 lignes au lieu d'une, `THRY` 15 au lieu d'aucune, `PWP` prime juste ; sept titres corrigés, 60 lignes retrouvées. Cache `v66`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : montants mal rangés comptés d'abord sur 2 653 grilles gelées : cinq titres, pas deux. Deux panels neufs (18 et 20 circulaires) sans aucun changement.
+- **Piège** : une retouche faite après le premier rejeu faisait disparaître une ligne de `WING` ; seul le rejeu COMPLET du gel l'a vu, ni les tests ni le panel. Le refaire après chaque retouche, même petite (`mesures/d2037_gel.py`, 8 processus, 5 min).
+- **Trouvé** : `UEIC`, `RGR`, `LFUS` servent une partie des actions comme le tout ; `PTRN` sert son total sous « actions ». Versé à D203-8.
+- **À relire après déploiement** : `ticker_governance("CERT")`, `("PWP")`, `("THRY")`.
+- **Au réveil suivant** : D203-8, puis D208-3, D210-6, D212-5, D212-10.
+
 ## 2026-12-17 14:30 UTC — pilote local (Sonnet) : F140 passée à `LIVRÉ` (`#1202`)
 
 - **Entrée** : pas de `PAUSE`, verrou périmé (98 min, repris), aucune PR ni ticket `arbitrage` ouvert.

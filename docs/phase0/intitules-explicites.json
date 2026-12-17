@@ -1,0 +1,1450 @@
+{
+ "vu": {
+  "titles": 31,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 31,
+  "slowest_seconds": 7.51,
+  "executives": {
+   "served_before": 30,
+   "served_after": 31,
+   "gained_rows": {
+    "EPSN": 9
+   },
+   "C1_changed_while_served": [
+    "ALG",
+    "ASTC",
+    "CSR",
+    "EPD",
+    "KRP",
+    "LCNB",
+    "LMND",
+    "NRXS",
+    "ORMP",
+    "ORN",
+    "POCI",
+    "TOMZ"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "EPD",
+     "A. James Teague",
+     2021
+    ],
+    [
+     "EPD",
+     "A. James Teague",
+     2020
+    ],
+    [
+     "EPD",
+     "A. James Teague",
+     2019
+    ],
+    [
+     "EPD",
+     "W. Randall Fowler",
+     2021
+    ],
+    [
+     "EPD",
+     "W. Randall Fowler",
+     2020
+    ],
+    [
+     "EPD",
+     "W. Randall Fowler",
+     2019
+    ],
+    [
+     "EPD",
+     "Graham W. Bacon",
+     2021
+    ],
+    [
+     "EPD",
+     "Graham W. Bacon",
+     2020
+    ],
+    [
+     "EPD",
+     "Graham W. Bacon",
+     2019
+    ],
+    [
+     "EPD",
+     "Brent B. Secrest",
+     2021
+    ],
+    [
+     "EPD",
+     "Brent B. Secrest",
+     2020
+    ],
+    [
+     "EPD",
+     "Brent B. Secrest",
+     2019
+    ],
+    [
+     "EPD",
+     "Christian M. Nelly",
+     2021
+    ],
+    [
+     "EPD",
+     "Christian M. Nelly",
+     2020
+    ],
+    [
+     "ORMP",
+     "Nadav Kidron",
+     2025
+    ],
+    [
+     "LCNB",
+     "Bradley A. Ruppert",
+     2023
+    ],
+    [
+     "POCI",
+     "Dr. Joseph N. Forkey",
+     2026
+    ],
+    [
+     "POCI",
+     "Dr. Joseph N. Forkey",
+     2025
+    ],
+    [
+     "POCI",
+     "Wayne M. Coll",
+     2026
+    ],
+    [
+     "POCI",
+     "Joseph W. Traut",
+     2026
+    ],
+    [
+     "EPSN",
+     "Jason Stabell",
+     2025
+    ],
+    [
+     "EPSN",
+     "Jason Stabell",
+     2024
+    ],
+    [
+     "EPSN",
+     "Jason Stabell",
+     2023
+    ],
+    [
+     "EPSN",
+     "Henry N. Clanton",
+     2025
+    ],
+    [
+     "EPSN",
+     "Henry N. Clanton",
+     2024
+    ],
+    [
+     "EPSN",
+     "Henry N. Clanton",
+     2023
+    ],
+    [
+     "EPSN",
+     "Andrew Williamson",
+     2025
+    ],
+    [
+     "EPSN",
+     "Andrew Williamson",
+     2024
+    ],
+    [
+     "EPSN",
+     "Andrew Williamson",
+     2023
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 28,
+   "served_after": 28,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "EPD": null,
+   "LMND": [
+    6076514.0
+   ],
+   "KRP": null,
+   "ORMP": [],
+   "CSR": [
+    3105197.0
+   ],
+   "LCNB": [
+    892855.0
+   ],
+   "NRXS": [
+    936439.0
+   ],
+   "ORN": [
+    3729160.0
+   ],
+   "ALG": [
+    4526676.0,
+    5456560.0
+   ],
+   "ASTC": [
+    548262.0
+   ],
+   "TOMZ": [
+    614000.0
+   ],
+   "POCI": [
+    381034.0
+   ],
+   "EPSN": [
+    1381758.0
+   ]
+  },
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 31,
+   "complete": 30,
+   "partial": {
+    "FEMY": [
+     5,
+     1
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.12
+  }
+ },
+ "neuf_1": {
+  "titles": 44,
+  "errors": [],
+  "no_proxy": 36,
+  "read": 8,
+  "slowest_seconds": 6.0,
+  "executives": {
+   "served_before": 7,
+   "served_after": 7,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 8,
+   "served_after": 8,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 7,
+   "complete": 6,
+   "partial": {},
+   "unknown": [
+    "SHLS"
+   ],
+   "empty_with_table": {
+    "MBC": 15
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.24
+  }
+ },
+ "cible_1": {
+  "titles": 40,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 40,
+  "slowest_seconds": 11.71,
+  "executives": {
+   "served_before": 13,
+   "served_after": 13,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 28,
+   "served_after": 28,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 13,
+   "complete": 8,
+   "partial": {},
+   "unknown": [
+    "CMI",
+    "FERG",
+    "ISPC",
+    "OVTZ",
+    "PMT"
+   ],
+   "empty_with_table": {
+    "INGM": 12,
+    "BE": 13,
+    "BDL": 6
+   },
+   "empty_unknown": [
+    "ABBV",
+    "BFLR",
+    "CAPS",
+    "CTNT",
+    "DAIO",
+    "DUOT",
+    "ETST",
+    "FTFT",
+    "GCTK",
+    "GOVX",
+    "HBAN",
+    "HGIT",
+    "OTLK",
+    "PKBK",
+    "PRKA",
+    "PW",
+    "QTI",
+    "RGCO",
+    "SEB",
+    "SHAK",
+    "SMMT",
+    "TSEOQ",
+    "VBIO",
+    "WPC"
+   ],
+   "slowest_count_seconds": 0.24
+  }
+ },
+ "C0_control": {
+  "EPD": [
+   true,
+   14
+  ],
+  "LMND": [
+   true,
+   18
+  ],
+  "KRP": [
+   true,
+   9
+  ],
+  "ORMP": [
+   true,
+   6
+  ],
+  "CSR": [
+   true,
+   6
+  ],
+  "LCNB": [
+   true,
+   13
+  ],
+  "NRXS": [
+   true,
+   8
+  ],
+  "ORN": [
+   true,
+   10
+  ],
+  "ALG": [
+   true,
+   14
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {
+   "ORMP": [
+    [
+     "Nadav Kidron",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       3709269
+      ]
+     }
+    ],
+    [
+     "Nadav Kidron",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       1224760
+      ]
+     }
+    ],
+    [
+     "Dr. Miriam Kidron",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1406033
+      ]
+     }
+    ],
+    [
+     "Dr. Miriam Kidron",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       951545
+      ]
+     }
+    ],
+    [
+     "Joshua Hexter",
+     2025,
+     {
+      "stock_awards": [
+       null,
+       1299065
+      ]
+     }
+    ],
+    [
+     "Joshua Hexter",
+     2024,
+     {
+      "stock_awards": [
+       null,
+       608545
+      ]
+     }
+    ]
+   ],
+   "ASTC": [
+    [
+     "Thomas B. Pickens III",
+     2026,
+     {
+      "option_awards": [
+       null,
+       45400
+      ]
+     }
+    ],
+    [
+     "Thomas B. Pickens III",
+     2025,
+     {
+      "option_awards": [
+       null,
+       122190
+      ]
+     }
+    ],
+    [
+     "Nihanth Badugu",
+     2026,
+     {
+      "option_awards": [
+       null,
+       4393
+      ]
+     }
+    ],
+    [
+     "Jennifer Canas",
+     2025,
+     {
+      "option_awards": [
+       null,
+       36794
+      ]
+     }
+    ]
+   ],
+   "POCI": [
+    [
+     "Dr. Joseph N. Forkey",
+     2025,
+     {
+      "option_awards": [
+       null,
+       742000
+      ]
+     }
+    ],
+    [
+     "Wayne M. Coll",
+     2025,
+     {
+      "option_awards": [
+       null,
+       185500
+      ]
+     }
+    ],
+    [
+     "Joseph W. Traut",
+     2026,
+     {
+      "option_awards": [
+       null,
+       245328
+      ]
+     }
+    ]
+   ],
+   "NRXS": [
+    [
+     "Brian Carrico",
+     2025,
+     {
+      "other_compensation": [
+       null,
+       21536
+      ]
+     }
+    ],
+    [
+     "Brian Carrico",
+     2024,
+     {
+      "other_compensation": [
+       null,
+       18673
+      ]
+     }
+    ],
+    [
+     "Timothy Henrichs",
+     2025,
+     {
+      "other_compensation": [
+       null,
+       21536
+      ]
+     }
+    ],
+    [
+     "Timothy Henrichs",
+     2024,
+     {
+      "other_compensation": [
+       null,
+       15561
+      ]
+     }
+    ],
+    [
+     "Dr. Thomas Carrico",
+     2025,
+     {
+      "other_compensation": [
+       null,
+       23042
+      ]
+     }
+    ],
+    [
+     "Dr. Thomas Carrico",
+     2024,
+     {
+      "other_compensation": [
+       null,
+       16835
+      ]
+     }
+    ],
+    [
+     "Dr. Adrian Miranda",
+     2025,
+     {
+      "other_compensation": [
+       null,
+       21536
+      ]
+     }
+    ],
+    [
+     "Dr. Adrian Miranda",
+     2024,
+     {
+      "other_compensation": [
+       null,
+       18673
+      ]
+     }
+    ]
+   ],
+   "LMND": [
+    [
+     "Daniel Schreiber",
+     2025,
+     {
+      "option_awards": [
+       null,
+       5398705
+      ]
+     }
+    ],
+    [
+     "Daniel Schreiber",
+     2024,
+     {
+      "option_awards": [
+       null,
+       3175367
+      ]
+     }
+    ],
+    [
+     "Daniel Schreiber",
+     2023,
+     {
+      "option_awards": [
+       null,
+       1209932
+      ]
+     }
+    ],
+    [
+     "Shai Wininger",
+     2025,
+     {
+      "option_awards": [
+       null,
+       5398705
+      ]
+     }
+    ],
+    [
+     "Shai Wininger",
+     2024,
+     {
+      "option_awards": [
+       null,
+       3175367
+      ]
+     }
+    ],
+    [
+     "Shai Wininger",
+     2023,
+     {
+      "option_awards": [
+       null,
+       1209932
+      ]
+     }
+    ],
+    [
+     "Tim Bixby",
+     2025,
+     {
+      "option_awards": [
+       null,
+       5398705
+      ]
+     }
+    ],
+    [
+     "Tim Bixby",
+     2024,
+     {
+      "option_awards": [
+       null,
+       1930223
+      ]
+     }
+    ],
+    [
+     "Tim Bixby",
+     2023,
+     {
+      "option_awards": [
+       null,
+       1762966
+      ]
+     }
+    ],
+    [
+     "Adina Eckstein",
+     2024,
+     {
+      "option_awards": [
+       null,
+       772089
+      ]
+     }
+    ],
+    [
+     "Adina Eckstein",
+     2023,
+     {
+      "option_awards": [
+       null,
+       486244
+      ]
+     }
+    ],
+    [
+     "John Peters",
+     2025,
+     {
+      "option_awards": [
+       null,
+       1079741
+      ]
+     }
+    ],
+    [
+     "Maya Prosor",
+     2025,
+     {
+      "option_awards": [
+       null,
+       3239223
+      ]
+     }
+    ],
+    [
+     "Maya Prosor",
+     2024,
+     {
+      "option_awards": [
+       null,
+       1591502
+      ]
+     }
+    ],
+    [
+     "Maya Prosor",
+     2023,
+     {
+      "option_awards": [
+       null,
+       2061784
+      ]
+     }
+    ]
+   ],
+   "KRP": [
+    [
+     "Robert D. Ravnaas",
+     2021,
+     {
+      "stock_awards": [
+       null,
+       2186663
+      ]
+     }
+    ],
+    [
+     "Robert D. Ravnaas",
+     2020,
+     {
+      "stock_awards": [
+       null,
+       2372081
+      ]
+     }
+    ],
+    [
+     "R. Davis Ravnaas",
+     2021,
+     {
+      "stock_awards": [
+       null,
+       1692900
+      ]
+     }
+    ],
+    [
+     "R. Davis Ravnaas",
+     2020,
+     {
+      "stock_awards": [
+       null,
+       1836450
+      ]
+     }
+    ],
+    [
+     "Matthew S. Daly",
+     2021,
+     {
+      "stock_awards": [
+       null,
+       1199138
+      ]
+     }
+    ],
+    [
+     "Matthew S. Daly",
+     2020,
+     {
+      "stock_awards": [
+       null,
+       1300819
+      ]
+     }
+    ]
+   ],
+   "CSR": [
+    [
+     "Anne Olson",
+     2025,
+     {
+      "non_equity_incentive": [
+       null,
+       1096319
+      ]
+     }
+    ],
+    [
+     "Anne Olson",
+     2024,
+     {
+      "non_equity_incentive": [
+       null,
+       993490
+      ]
+     }
+    ],
+    [
+     "Anne Olson",
+     2023,
+     {
+      "non_equity_incentive": [
+       null,
+       652500
+      ]
+     }
+    ],
+    [
+     "Bhairav Patel",
+     2025,
+     {
+      "non_equity_incentive": [
+       null,
+       760114
+      ]
+     }
+    ],
+    [
+     "Bhairav Patel",
+     2024,
+     {
+      "non_equity_incentive": [
+       null,
+       691124
+      ]
+     }
+    ],
+    [
+     "Bhairav Patel",
+     2023,
+     {
+      "non_equity_incentive": [
+       null,
+       522725
+      ]
+     }
+    ]
+   ],
+   "ALG": [
+    [
+     "Robert P. Hureau",
+     2025,
+     {
+      "bonus": [
+       null,
+       200000
+      ]
+     }
+    ],
+    [
+     "Agnieszka K. Kamps",
+     2024,
+     {
+      "bonus": [
+       null,
+       50000
+      ]
+     }
+    ]
+   ],
+   "EPD": [
+    [
+     "A. James Teague",
+     2021,
+     {
+      "salary": [
+       null,
+       987500
+      ],
+      "equity_awards": [
+       null,
+       5197500
+      ]
+     }
+    ],
+    [
+     "A. James Teague",
+     2020,
+     {
+      "salary": [
+       null,
+       937572
+      ],
+      "equity_awards": [
+       null,
+       5796000
+      ]
+     }
+    ],
+    [
+     "A. James Teague",
+     2019,
+     {
+      "salary": [
+       null,
+       887500
+      ],
+      "equity_awards": [
+       null,
+       5827500
+      ]
+     }
+    ],
+    [
+     "W. Randall Fowler",
+     2021,
+     {
+      "salary": [
+       null,
+       731250
+      ],
+      "equity_awards": [
+       null,
+       3898125
+      ]
+     }
+    ],
+    [
+     "W. Randall Fowler",
+     2020,
+     {
+      "salary": [
+       null,
+       660938
+      ],
+      "equity_awards": [
+       null,
+       4399950
+      ]
+     }
+    ],
+    [
+     "W. Randall Fowler",
+     2019,
+     {
+      "salary": [
+       null,
+       609375
+      ],
+      "equity_awards": [
+       null,
+       3663000
+      ]
+     }
+    ],
+    [
+     "Graham W. Bacon",
+     2021,
+     {
+      "salary": [
+       null,
+       524000
+      ],
+      "equity_awards": [
+       null,
+       1975050
+      ]
+     }
+    ],
+    [
+     "Graham W. Bacon",
+     2020,
+     {
+      "salary": [
+       null,
+       511250
+      ],
+      "equity_awards": [
+       null,
+       2318400
+      ]
+     }
+    ],
+    [
+     "Graham W. Bacon",
+     2019,
+     {
+      "salary": [
+       null,
+       481250
+      ],
+      "equity_awards": [
+       null,
+       2358750
+      ]
+     }
+    ],
+    [
+     "Brent B. Secrest",
+     2021,
+     {
+      "salary": [
+       null,
+       484000
+      ],
+      "equity_awards": [
+       null,
+       1975050
+      ]
+     }
+    ],
+    [
+     "Brent B. Secrest",
+     2020,
+     {
+      "salary": [
+       null,
+       468750
+      ],
+      "equity_awards": [
+       null,
+       2356199
+      ]
+     }
+    ],
+    [
+     "Brent B. Secrest",
+     2019,
+     {
+      "salary": [
+       null,
+       390000
+      ],
+      "equity_awards": [
+       null,
+       1248750
+      ]
+     }
+    ],
+    [
+     "Christian M. Nelly",
+     2021,
+     {
+      "salary": [
+       null,
+       361969
+      ],
+      "equity_awards": [
+       null,
+       1662161
+      ]
+     }
+    ],
+    [
+     "Christian M. Nelly",
+     2020,
+     {
+      "salary": [
+       null,
+       336375
+      ],
+      "equity_awards": [
+       null,
+       1109471
+      ]
+     }
+    ]
+   ],
+   "TOMZ": [
+    [
+     "Halden S. Shane",
+     2024,
+     {
+      "option_awards": [
+       null,
+       64136
+      ]
+     }
+    ],
+    [
+     "Elissa J. Shane",
+     2024,
+     {
+      "option_awards": [
+       null,
+       32068
+      ]
+     }
+    ],
+    [
+     "David Vanston",
+     2025,
+     {
+      "option_awards": [
+       null,
+       99830
+      ]
+     }
+    ],
+    [
+     "Joe Rzepka",
+     2024,
+     {
+      "option_awards": [
+       null,
+       48102
+      ]
+     }
+    ]
+   ],
+   "ORN": [
+    [
+     "Alison G. Vasquez",
+     2025,
+     {
+      "bonus": [
+       null,
+       50000
+      ]
+     }
+    ],
+    [
+     "E. Chipman Earle",
+     2025,
+     {
+      "bonus": [
+       null,
+       50000
+      ]
+     }
+    ]
+   ],
+   "LCNB": [
+    [
+     "Eric J. Meilstrup",
+     2025,
+     {
+      "pension_change": [
+       null,
+       190241
+      ]
+     }
+    ],
+    [
+     "Eric J. Meilstrup",
+     2024,
+     {
+      "pension_change": [
+       null,
+       6476
+      ]
+     }
+    ],
+    [
+     "Eric J. Meilstrup",
+     2023,
+     {
+      "pension_change": [
+       null,
+       156800
+      ]
+     }
+    ],
+    [
+     "Robert C. Haines II",
+     2025,
+     {
+      "pension_change": [
+       null,
+       106671
+      ]
+     }
+    ],
+    [
+     "Robert C. Haines II",
+     2024,
+     {
+      "pension_change": [
+       null,
+       2569
+      ]
+     }
+    ],
+    [
+     "Robert C. Haines II",
+     2023,
+     {
+      "pension_change": [
+       null,
+       78167
+      ]
+     }
+    ],
+    [
+     "Michael R. Miller",
+     2025,
+     {
+      "pension_change": [
+       null,
+       4319
+      ]
+     }
+    ],
+    [
+     "Michael R. Miller",
+     2024,
+     {
+      "pension_change": [
+       null,
+       2424
+      ]
+     }
+    ],
+    [
+     "Michael R. Miller",
+     2023,
+     {
+      "pension_change": [
+       null,
+       982
+      ]
+     }
+    ],
+    [
+     "Bradley A. Ruppert",
+     2025,
+     {
+      "pension_change": [
+       null,
+       78399
+      ]
+     }
+    ],
+    [
+     "Bradley A. Ruppert",
+     2024,
+     {
+      "pension_change": [
+       null,
+       1379
+      ]
+     }
+    ],
+    [
+     "Bradley A. Ruppert",
+     2023,
+     {
+      "pension_change": [
+       null,
+       52245
+      ]
+     }
+    ]
+   ]
+  },
+  "gained": {
+   "EPSN": [
+    0,
+    9
+   ]
+  },
+  "C2_to_read": {
+   "EPSN": [
+    [
+     "Jason Stabell",
+     2025,
+     331000,
+     237000,
+     null,
+     null,
+     null,
+     null,
+     16760,
+     1381758,
+     796998
+    ],
+    [
+     "Jason Stabell",
+     2024,
+     322000,
+     164000,
+     null,
+     null,
+     null,
+     null,
+     18446,
+     1056447,
+     552001
+    ],
+    [
+     "Jason Stabell",
+     2023,
+     311000,
+     184000,
+     null,
+     null,
+     null,
+     null,
+     7350,
+     1353353,
+     851003
+    ]
+   ]
+  }
+ },
+ "gel_directors": {
+  "grids": 2471,
+  "changed": {
+   "AHRT": {
+    "rows": [
+     10,
+     10
+    ],
+    "others_kept": true,
+    "equity_awards": [
+     [
+      "George F. Allen",
+      48501,
+      113501.0
+     ],
+     [
+      "Jennifer R. Boykin",
+      48501,
+      91432.0
+     ],
+     [
+      "James A. Carroll",
+      67251,
+      123501.0
+     ],
+     [
+      "James C. Cherry",
+      48501,
+      113501.0
+     ],
+     [
+      "Dennis H. Gartman",
+      108899,
+      108899.0
+     ],
+     [
+      "Louis S. Haddad",
+      1623904,
+      2005106.0
+     ],
+     [
+      "Eva S. Hardy",
+      null,
+      35000.0
+     ],
+     [
+      "Daniel A. Hoffler",
+      48501,
+      116001.0
+     ],
+     [
+      "A. Russell Kirk",
+      null,
+      27500.0
+     ],
+     [
+      "F. Blair Wimbush",
+      103501,
+      103501.0
+     ]
+    ]
+   },
+   "BC": {
+    "rows": [
+     9,
+     9
+    ],
+    "others_kept": true,
+    "equity_awards": [
+     [
+      "Nancy E. Cooper",
+      201763,
+      346763.0
+     ],
+     [
+      "David C. Everitt",
+      217068,
+      327068.0
+     ],
+     [
+      "Reginald Fils-Aimé",
+      177975,
+      322975.0
+     ],
+     [
+      "Lauren P. Flaherty",
+      167500,
+      312500.0
+     ],
+     [
+      "Joseph W. McClanathan",
+      189500,
+      334500.0
+     ],
+     [
+      "David V. Singer",
+      204095,
+      349095.0
+     ],
+     [
+      "J. Steven Whisler",
+      197845,
+      342845.0
+     ],
+     [
+      "Roger J. Wood",
+      178250,
+      323250.0
+     ],
+     [
+      "MaryAnn Wright",
+      173750,
+      290510.0
+     ]
+    ]
+   }
+  }
+ }
+}

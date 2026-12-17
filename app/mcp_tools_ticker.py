@@ -1449,6 +1449,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         true` (dirigeants, administrateurs) : l'émetteur publie ce tableau en
         milliers, les montants ont été multipliés par mille (ENTX, EPRT).
 
+        Administrateurs : `fees_earned` additionne toutes les colonnes de jetons
+        en numéraire (WTBA, la société et sa banque) ; des jetons que l'émetteur
+        dit payés en actions sont dans `stock_awards` (JBHT).
+
         `equity_awards` (dirigeants, administrateurs) : une attribution dont
         l'émetteur ne dit pas si ce sont des actions ou des options (« Equity
         Awards » chez ORI, BRKR), ou une prime versée en actions (« Equity Bonus
@@ -1460,7 +1464,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `executive_compensation.rows_not_read` : lignes de paie (un dirigeant,
         un exercice) que l'émetteur publie et que nous n'avons pas lues. Au-dessus
         de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau existe (OFIX :
-        8) ; `0` : tout est servi ; `null` : tableau non reconnu, on ne sait pas.
+        8) ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
+        faute d'intitulé reconnu, la ligne étant alors sous son `total` (PRK,
+        « Annual Incentive Compensation ») ; `null` : tableau non reconnu, on ne sait pas.
 
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :

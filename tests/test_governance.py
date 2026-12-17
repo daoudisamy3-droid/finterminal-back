@@ -4722,6 +4722,78 @@ def test_grouping_does_not_move_a_right_row():
         [_entry(salary=5, stock_awards=7, total=12)], [_entry(salary=5, stock_awards=8, total=12)])
 
 
+@pytest.mark.parametrize(("title", "column"), [
+    ("Options (2)", "option_awards"),  # LMND
+    ("Option / Warrant Awards ($)(1)", "option_awards"),  # TOMZ
+    ("RSUs and PSUs Awards ($)(3)", "stock_awards"),  # ORMP
+    ("Long-Term Restricted Units(1)(2)", "stock_awards"),  # KRP
+    ("STIP Incentive Cash Compensation (2)($)", "non_equity_incentive"),  # CSR
+    ("Non-Qualified Deferred Compensation Earnings ($)", "pension_change"),  # LCNB
+    ("Benefits($)(4)", "other_compensation"),  # NRXS
+    ("Bonus Payments($)(2)", "bonus"),  # ALG
+])
+def test_a_plain_title_fills_its_column(untitled_extractor, title, column):
+    """D208-3 : le tableau était servi sans cette colonne, et rien ne le disait."""
+    page = _years_page(["Ann Lee", "2025", "500,000", "84,607", "584,607"],
+                       ["", "2024", "470,000", "—", "470,000"], header=["Name", "Year", "Salary ($)", title, "Total ($)"])
+    assert [(e.year, e.salary, getattr(e, column), e.total)
+            for e in untitled_extractor.extract_summary_compensation(page)] == [
+        (2025, 500000, 84607, 584607), (2024, 470000, None, 470000)]
+
+
+def test_a_cash_salary_lets_the_equity_based_awards_be_served(untitled_extractor):
+    """D208-3, EPD : sans salaire, la ligne ne tombait pas juste et les attributions étaient tues."""
+    page = _years_page(
+        ["Ann Lee", "2025", "987,500", "3,200,000", "5,197,500", "1,031,514", "10,416,514"],
+        ["", "2024", "937,572", "3,000,000", "5,796,000", "915,797", "10,649,369"],
+        header=["Name", "Year", "CashSalary($)", "Bonus($)", "Equity-BasedAwards($) (1)",
+                "All OtherCompensation($) (2)", "Total($)"])
+    rows, _ = governance.build_compensation_rows(
+        [vars(e) for e in untitled_extractor.extract_summary_compensation(page)])
+    rows, titles = governance.add_unsettled_awards(rows, untitled_extractor, page, False)
+    assert [(r["salary"], r["equity_awards"]) for r in rows] == [(987500, 5197500), (937572, 5796000)]
+    assert titles == ["Equity-BasedAwards"]
+
+
+def test_the_value_of_equity_based_awards_of_directors(untitled_extractor):
+    """D208-3, EPD : l'en-tête ne dit ni « Name » ni « Year », et 90 000 $ manquaient sous chaque total."""
+    page = _board_page(["Independent Voting Director", "Fees Earned or Paid in Cash($)",
+                        "Value ofEquity-BasedAwards($)", "Total($)"],
+                       ["Ann Lee", "90,000", "90,000", "180,000"], ["Bo Ray", "105,000", "90,000", "195,000"],
+                       title="Director Compensation")
+    rows, _ = governance.build_director_rows(
+        [vars(e) for e in untitled_extractor.extract_director_compensation(page)])
+    rows, titles = governance.add_unsettled_awards(rows, untitled_extractor, page, True)
+    assert [(r["fees_earned"], r["equity_awards"], r["total"]) for r in rows] == [
+        (90000, 90000, 180000), (105000, 90000, 195000)]
+    assert titles == ["Value ofEquity-BasedAwards"]
+
+
+@pytest.mark.parametrize("header", [
+    ["Name", "Year", "Salary ($)", "Options (#)", "Total ($)"],  # un nombre, pas un montant
+    ["Name", "Year", "Salary ($)", "Option Awards ($)", "Options ($)", "Total ($)"],  # deux colonnes d'options
+    ["Name", "Year", "Salary ($)", "Annual Incentive Compensation ($)", "Total ($)"],  # PRK : prime ou intéressement
+    ["Name", "Year", "Salary ($)", "Awards ($)", "Total ($)"],  # GRML
+])
+def test_a_title_that_leaves_a_doubt_is_not_read(header):
+    assert governance._with_plain_titles(
+        [header, ["Ann Lee", "2025", "1,000", *["2,000"] * (len(header) - 4), "3,000"]],
+        _fresh_extractor()._classify_sct_column) is None
+
+
+@pytest.mark.parametrize("after", [
+    [_entry(salary=5, stock_awards=7, total=20)],  # la ligne reste loin de son total, rien ne la prouve
+    [_entry(salary=5, stock_awards=25, total=20)],  # elle s'en éloigne
+    [_entry(salary=5, stock_awards=15, total=20), _entry(name="Bo Ray", stock_awards=9, total=9)],  # un montant tu
+])
+def test_what_filling_a_column_refuses(after):
+    from dataclasses import make_dataclass
+
+    entry = make_dataclass("Entry", ["name", "year", "title", *governance._COMPENSATION_COLUMNS])
+    before, after = ([entry(**vars(e)) for e in rows] for rows in ([_entry(salary=5, total=20)], after))
+    assert governance._with_filled_columns(before, after, ["stock_awards"], []) is None
+
+
 def test_a_lone_subtotal_changes_no_header():
     header = ["Name", "Incentive Plan Subtotal ($)", "Total for the Year ($)"]
     assert governance._with_one_incentive(header) == header
@@ -5146,6 +5218,67 @@ def test_a_table_already_on_its_totals_is_never_reread(untitled_extractor):
          "Directors Retainer Earned or Paid inStock (2)", "Stock Awards (3)", "Total"],
         ["Marc H. Bell", "132,000", "—", "216,898", "348,898"], title="Director Compensation")
     assert _board(untitled_extractor, page) == [("Marc H. Bell", 132000, 216898, 348898)]
+
+
+@pytest.mark.parametrize("titles, cells, read", [
+    # JBHT : les jetons payés en actions étaient servis comme du numéraire.
+    (["Fees Paid in Cash ($)", "Fees Paid in Stock ($)"], ["108,500", "201,465"], (108500, 201465)),
+    (["Fees Paid in Cash ($)", "Fees Paid in Stock ($)"], ["—", "314,897"], (None, 314897)),
+    # DLTH : « asStock » collé, et « Cash » dans « in Lieu of Cash ».
+    (["Fees Earned or Paidin Cash($)", "Fees Earned or Paid asStock in Lieu of Cash($)"],
+     ["72,000", "60,006"], (72000, 60006)),
+    (["Fees Earned and Paid in Cash(1) ($)", "Cash Fees Elected to be Paid in Stock(2) ($)"],
+     ["41,940", "41,875"], (41940, 41875)),  # CVS
+    # C : la seconde colonne est vide, aucun jeton n'était servi.
+    (["Fees Earned or Paid in Cash ($)(1)", "Other Fees Earned or Paid in Cash ($)"],
+     ["$210,833", "—"], (210833, None)),
+    (["Fees Earned or Paid in Cash by the Company", "Fees Earned or Paid in Cash by West Bank"],
+     ["$32,504", "$13,505"], (46009, None)),  # WTBA
+])
+def test_two_columns_of_fees_are_both_served(untitled_extractor, titles, cells, read):
+    """D208-5 : edgartools ne garde que la dernière des deux."""
+    total = f"{sum(int(c.strip('$').replace(',', '')) for c in cells if c != '—'):,}"
+    page = _board_page(["Board Member", *titles, "All Other Compensation ($)", "Total ($)"],
+                       ["Brett Biggs", *cells, "—", total], ["Bryan Hunt", "285,000", "—", "—", "285,000"],
+                       title="Director Compensation")
+    assert _board(untitled_extractor, page) == [
+        ("Brett Biggs", *read, int(total.replace(",", ""))), ("Bryan Hunt", 285000, None, 285000)]
+
+
+@pytest.mark.parametrize("headers, below", [
+    (["Name", "Cash Retainer", "Total Fees Earned Paid in Cash or Stock Retainer"], []),  # CUZ
+    (["Name", "Fees Earned", "Waived Fees Earned", "Total"], []),  # NESR : il y a renoncé
+    (["Name", "Fees Earned or Paid in Cash", "Equity Retainer", "Total"], []),  # actions ou options ?
+    (["Name", "Fees Earned or Paid in Cash", "Stock Awards", "Total"], []),  # une seule colonne
+])
+def test_fees_that_do_not_say_their_kind_are_left_alone(untitled_extractor, headers, below):
+    assert governance._with_whole_fees(
+        headers, [below, ["Ann Lee", "1,000", "2,000", "3,000"]],
+        untitled_extractor._classify_dir_comp_column, untitled_extractor._parse_comp_dollar) is None
+
+
+def test_an_equity_retainer_is_stock_when_the_line_below_says_so(untitled_extractor):
+    """D208-5, GTE : 138 444 $ d'actions étaient servis comme des jetons en numéraire."""
+    headers, _ = governance._with_whole_fees(
+        ["", "Fees Earned orPaid in Cash($) (1)", "Equity Retainer", "Total ($)"],
+        [["", "Stock Awards (2)"], ["Ann Lee", "1,000", "2,000", "3,000"]],
+        untitled_extractor._classify_dir_comp_column, untitled_extractor._parse_comp_dollar)
+    assert headers == ["", "Fees Earned orPaid in Cash($) (1)", "Stock Awards ($)", "Total ($)"]
+
+
+def test_a_reread_board_changes_only_when_every_line_ties(untitled_extractor):
+    """D208-5 : une colonne laissée de côté, et rien n'est réuni."""
+    page = _board_page(["Name", "Fees Paid in Cash ($)", "Fees Paid in Stock ($)", "Perks ($)", "Total ($)"],
+                       ["Ann Lee", "10,000", "20,000", "500", "30,500"],
+                       ["Bo Ray", "15,000", "20,000", "500", "35,500"], title="Director Compensation")
+    assert _board(untitled_extractor, page) == [("Ann Lee", 20000, None, 30500), ("Bo Ray", 20000, None, 35500)]
+
+
+def test_a_dollar_sign_before_three_zeros_is_a_unit():
+    """D208-5, SDOT : « $’000 » sous chaque intitulé, et 65 $ servis pour 65 000."""
+    rows = [{"name": "Stephen A. Spanos", "total": 65}]
+    assert governance.published_in_thousands(rows, "Total $’000 $’000 Stephen A. Spanos 27 4 — 65 Jeff Carl")
+    assert not governance.published_in_thousands(rows, "Total ($) $1,000 Stephen A. Spanos 27 4 — 65 Jeff Carl")
 
 
 @pytest.mark.parametrize("before, after, kept", [

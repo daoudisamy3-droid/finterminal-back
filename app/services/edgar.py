@@ -1347,7 +1347,10 @@ class EDGARService:
     #
     # v68 (D203-9) : les sous-colonnes d'un intitulé commun sont réunies. Un payload v67 de FANG
     # ne sert aucun dirigeant ; celui de WS, 1 805 347 $ d'intéressement pour 3 005 347 $.
-    _GOVERNANCE_CACHE_VERSION = "v68"
+    #
+    # v70 (D208-5) : deux colonnes de jetons sont réunies. Un payload v69 de JBHT sert 201 465 $
+    # d'actions comme du numéraire ; celui de Citigroup, aucun jeton.
+    _GOVERNANCE_CACHE_VERSION = "v70"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2357,8 +2360,10 @@ def _fetch_governance_sync(
     governance.read_by_rank(html_extractor)  # D216, après D203-2
     governance.read_whole_awards(html_extractor)  # D203-8, après D216
     governance.read_grouped_columns(html_extractor)  # D203-9, après D203-8
+    governance.read_plain_titles(html_extractor)  # D208-3, après D203-9
     governance.read_director_tables(html_extractor)  # D210, après toutes les autres
     governance.read_security_counts(html_extractor)  # D210-5, après D210
+    governance.read_whole_fees(html_extractor)  # D208-5, après D210-5
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis
     governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux

@@ -36,3 +36,23 @@ avis, qui est un vrai « pour » ou « contre ».
 - Panel `neuf13` : 150 circulaires `DEF 14A` réparties sur **2023/QTR2**, moins celles déjà lues,
   ouvert une fois. 2023 est l'année où la plupart des sociétés américaines tiennent ce vote, dû
   tous les six ans. Un critère manqué est écrit ici, pas contourné.
+
+## 4. Résultat
+
+Panel `neuf13`, ouvert une fois : 115 circulaires une fois retirées celles déjà lues, 35 votes de
+fréquence servis.
+
+- **C0 tenu** : les 36 « pour » des treize panels sortent à `null`, ni plus ni moins.
+- **C1 tenu, 10 sur 10** : Exxon Mobil, Ralph Lauren, Bread Financial, Curis, Signet,
+  Freeport-McMoRan, Heritage-Crystal Clean, NexPoint, Steven Madden, et Tetra Technologies, dont
+  l'intitulé est mal lu (« Frequency of Director Nominations ») mais dont la n° 3 est bien ce
+  vote, relu dans le texte.
+- **C2 tenu** : aucun autre avis ne change sur 1 259 circulaires.
+- **C3 tenu, aucun cas** : les 39 avis dont la phrase parle de durée vont à une autre résolution
+  de la même phrase (« FOR Proposals 2 and 4, and 1 YEAR on Proposal 3 ») ou à un mandat de trois
+  ans.
+
+Limites : la durée que le conseil choisit n'est pas servie, l'écran montre donc un avis absent et
+non « tous les ans » ; un vote de fréquence dont l'intitulé ne serait pas lu échapperait à la règle.
+
+Laissé à **D212-9** : les avis vides (`PRK`, `CHDN`, `HD` n° 1), Tenon Medical, `CASS` n° 3.

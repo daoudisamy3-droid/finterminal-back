@@ -2990,6 +2990,95 @@ def read_rows_under_year(extractor: Any) -> None:
     extractor._reads_rows_under_year = True
 
 
+# D216, HY : « $3,484.122 », la dernière virgule tapée en point.
+_POINT_FOR_COMMA = re.compile(r"(?<=\d,\d{3})\.(?=\d{3}(?!\d))")
+
+
+def _rows_by_rank(grid: list[list[str]]) -> list[list[str]]:
+    """Chaque ligne payée dont les montants vont un à un sous les intitulés, par leur rang.
+
+    Seulement s'il y a autant de montants et de tirets que d'intitulés après « Year » :
+    une case vide ou une colonne sans titre, et le rang ne dit plus rien.
+    """
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), 0)
+    header = next((row for row in grid[:first] if "salary" in " ".join(row).lower()), [])
+    start = next((i for i, c in enumerate(header) if re.search(r"(?:\b|fiscal)year", c, re.I)), None)
+    if start is None:
+        return grid
+    titles = [i for i, c in enumerate(header) if i > start and c.strip()]
+    placed = []
+    for row in grid:
+        row = [_POINT_FOR_COMMA.sub(",", c) for c in row]
+        amounts = _published_amounts(row) or {}
+        if len(amounts) == len(titles) and sum(map(_is_bare_year, row)) == 1:
+            year = next(i for i, c in enumerate(row) if _is_bare_year(c))
+            left, ranked = row[:year][:start], [""] * len(header)
+            ranked[:len(left)] = left
+            ranked[start] = row[year]
+            for i, cell in zip(titles, amounts.values()):
+                ranked[i] = cell
+            row = ranked
+        placed.append(row)
+    return placed
+
+
+def _corrects_pay(before: list, after: list, grids: list[list[list[str]]]) -> bool:
+    """La relecture est-elle meilleure ? Plus de lignes justes, aucune perdue ni défaite."""
+    found = {(e.name, e.year): e for e in after}
+
+    def tying(entries: list) -> int:
+        return sum(_on_total(e, _COMPENSATION_COLUMNS) for e in entries)
+
+    return tying(after) > tying(before) and all(
+        (new := found.get((old.name, old.year))) == old
+        or new is not None and not _on_total(old, _COMPENSATION_COLUMNS)
+        and _on_total(new, _COMPENSATION_COLUMNS)
+        for old in before
+    ) and _proven_table(after, grids)
+
+
+def read_by_rank(extractor: Any) -> None:
+    """D216 : des montants servis sous l'intitulé d'à côté sont rangés par leur rang.
+
+    Les lignes de CINF et de ASAN n'ont pas les cases de leur en-tête : « Autres
+    avantages » tombait sous « Total » (40 027 $ pour 5 943 492 $), les actions sous la
+    prime. Ne joue que quand une ligne servie ne tombe pas sur son total ; gardé si
+    chaque ligne changée y tombe et si le tableau tient tout entier. Sinon le total
+    reste tel que publié (WLKP, ONMD) (`docs/phase0/total-sous-salaire.md`). Posé en
+    DERNIER des lectures de dirigeants.
+    """
+    if getattr(extractor, "_reads_by_rank", False):
+        return
+    extract_grid = extractor._extract_table_grid
+    extract = extractor.extract_summary_compensation
+    reading = threading.local()
+
+    def extract_table_grid(table: Any) -> list[list[str]]:
+        grid = extract_grid(table)
+        if getattr(reading, "grids", None) is not None:
+            grid = _rows_by_rank(grid)
+            reading.grids.append(grid)
+        return grid
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if tree is None or not entries or all(
+                _on_total(e, _COMPENSATION_COLUMNS) for e in entries):
+            return entries
+        reading.grids = []
+        try:
+            found = extract(tree) or []
+            grids = reading.grids
+        finally:
+            reading.grids = None
+        return found if _corrects_pay(entries, found, grids) else entries
+
+    extractor._extract_table_grid = extract_table_grid
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_by_rank = True
+
+
 # D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.
 _FEES_TITLE = re.compile(r"fees?\s*(?:earned|paid)", re.I)
 _LONE_FEE = re.compile(r"\bfee\b", re.I)  # KRMN « Fee Earned in Cash »

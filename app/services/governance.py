@@ -2349,6 +2349,8 @@ def _merged_awards(headers: list[str], rows: list[list[str]], columns: list[int]
     year = next((i for i, c in enumerate(headers) if _YEAR_TITLE.fullmatch(_flat_cell(c))), None)
 
     def merged(row: list[str]) -> list[str]:
+        if not any(c.strip() for c in row):
+            return row  # MC : une ligne vide entre deux personnes n'est pas un exercice de tirets
         # Sans la case du nom, la ligne glisse à gauche (D189).
         gap = len(headers) - len(row)
         if gap < 0 or not _is_bare_year(next((c for c in row if c.strip()), "")):
@@ -3424,6 +3426,148 @@ def read_whole_awards(extractor: Any) -> None:
     extractor._extract_table_grid = extract_table_grid
     extractor.extract_summary_compensation = extract_summary_compensation
     extractor._reads_whole_awards = True
+
+
+# D203-9 : les deux données qu'un émetteur détaille en sous-colonnes, et l'intitulé qui les réunit.
+_GROUPED_TITLES = {"stock_awards": "Stock Awards ($)",
+                   "non_equity_incentive": "Non-Equity Incentive Plan Compensation ($)"}
+_SHARE_WORD = re.compile(
+    r"awards?(?![a-z])|\b[rpd]s[ua]s?\b|stock|shares?|units?"
+    r"|^(?:performance|time|service)[\s-]*(?:based|vested|vesting)?$", re.I)  # VNOM « Time Vested »
+
+
+def _only_subtitles(row: list[str], above: list[str], start: int, classify: Any) -> bool:
+    """ROL et WS : la ligne ne porte que les sous-titres, les cases fusionnées au-dessus manquent."""
+    cells = [i for i, c in enumerate(row) if c.strip()]
+    return (bool(cells) and cells[0] <= 1 < start and len(row) < len(above)
+            and not any(classify(c) in ("name", "year", "salary") for c in row))
+
+
+def _grouped_columns(grid: list[list[str]], first: int, top: int, start: int, classify: Any) -> list[int]:
+    """Les colonnes que coiffe la case `start` de la ligne `top` ; moins de deux, rien à réunir.
+
+    Le groupe va jusqu'à l'intitulé suivant de sa ligne, ou jusqu'à une colonne d'une autre
+    donnée (CW, « Option Awards »). Sans intitulé suivant (MC), chaque sous-titre doit parler
+    d'actions : la somme tomberait aussi juste avec une colonne étrangère au groupe.
+    """
+    end = next((i for i in range(start + 1, len(grid[top])) if grid[top][i].strip()), None)
+    group = classify(grid[top][start])
+    titles: dict[int, str] = {}
+    for row in grid[top + 1:first]:
+        cells = {i: _flat_cell(c) for i, c in enumerate(row) if _flat_cell(c)}
+        if _only_subtitles(row, grid[top], start, classify):
+            cells = {i - min(cells) + start: c for i, c in cells.items()}
+            if end is None or max(cells) >= end:
+                return []  # deux groupes sur la même ligne : on ne sait pas où passe la limite
+        for i, title in cells.items():
+            if start <= i < (end or len(row)):
+                titles[i] = f"{titles.get(i, '')} {title}".strip()
+    columns = []
+    for i, title in sorted(titles.items()):
+        bare = _TITLE_NOTES.sub("", title)
+        other = classify(bare) not in (None, group) and not (
+            group == "non_equity_incentive" and classify(bare) == "bonus")  # WS « Annual Incentive Bonus »
+        if (other or not re.search(r"[A-Za-z]{2}", bare) or re.search(r"\boptions?\b|\bsars?\b", bare, re.I)
+                or (end is None or group is None) and not _SHARE_WORD.search(bare)):
+            break
+        columns.append(i)
+    return columns if columns and columns[0] == start else []
+
+
+def _with_grouped_columns(grid: list[list[str]], classify: Any, parse: Any) -> list[list[str]] | None:
+    """La grille dont chaque groupe de sous-colonnes tient en une, ou `None` s'il n'y en a pas."""
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
+                  if _amount_cells(row) and any(map(_is_bare_year, row))), 0)
+    titled, groups = [list(row) for row in grid], []
+    for top, row in enumerate(grid[:first]):
+        for start, cell in enumerate(row):
+            group = classify(cell)
+            if group not in _GROUPED_TITLES and not _UNSETTLED_TITLE.fullmatch(
+                    _TITLE_NOTES.sub("", _flat_cell(cell)).strip()):
+                continue
+            columns = _grouped_columns(grid, first, top, start, classify)
+            if len(columns) < 2:
+                continue
+            for line in range(top, first):
+                if line > top and _only_subtitles(grid[line], row, start, classify):
+                    titled[line] = []
+                for i in columns:
+                    if i < len(titled[line]):
+                        titled[line][i] = ""
+            # ROL « Equity Awards » : RSA et PSU, les sous-titres disent que ce sont des actions.
+            titled[top][start] = _GROUPED_TITLES[group or "stock_awards"]
+            groups.append((columns, titled[top][start]))
+    laid = _stacked_grid(titled, False) if groups else None
+    if laid:  # MC « CashBonus($) », WS « DiscretionaryBonus »
+        laid[0] = [re.sub(r"(?<=[a-z])(?=Bonus)", " ", c) for c in laid[0]]
+    for columns, title in groups if laid else ():
+        laid = _merged_awards(laid[0], laid[1:], columns, None, parse, title, own_year=True)
+    return laid
+
+
+def _page_of(tree: Any, grid: list[list[str]]) -> Any:
+    """Une page qui ne porte que ce tableau, sous son titre : toute la chaîne le lit, vite."""
+    page, title, table = (tree.makeelement(tag) for tag in ("body", "p", "table"))
+    title.text = "Summary Compensation Table"
+    page.extend([title, table])
+    for row in grid:
+        line = tree.makeelement("tr")
+        table.append(line)
+        for cell in row:
+            line.append(tree.makeelement("td"))
+            line[-1].text = cell
+    return page
+
+
+def _completes_groups(before: list, after: list) -> bool:
+    """Aucune ligne perdue ; seules les données réunies changent, là où la ligne tombait à côté."""
+    found = {(e.name, e.year): e for e in after}
+    return all(
+        (new := found.get((old.name, old.year))) is not None and all(
+            getattr(old, c) in (None, getattr(new, c))
+            or c in _GROUPED_TITLES and not _on_total(old, _COMPENSATION_COLUMNS)
+            for c in _COMPENSATION_COLUMNS)
+        for old in before)
+
+
+def read_grouped_columns(extractor: Any) -> None:
+    """D203-9 : des sous-colonnes sous un intitulé commun ne vident plus le tableau.
+
+    FANG coiffe « Performance-based » et « Time Vested » d'un « Stock Awards » : les
+    sous-titres ne sont pas reconnus, aucune ligne ne tombait sur son total et rien n'était
+    servi. Leur somme est servie sous l'intitulé publié. Ne joue que quand une ligne
+    manque ou tombe à côté de son total, sur la grille seule (rejouer toute la chaîne doublerait
+    les 9 s de FANG), et le tableau est servi entier ou pas du tout
+    (`docs/phase0/sous-titres-communs.md`). Posé en DERNIER des lectures de dirigeants.
+    """
+    if getattr(extractor, "_reads_grouped_columns", False):
+        return
+    extract = extractor.extract_summary_compensation
+
+    def extract_summary_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if tree is None or entries and all(
+                _on_total(e, _COMPENSATION_COLUMNS) for e in entries
+                if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)
+        ) and not unread_pay_rows([vars(e) for e in entries], extractor, tree):
+            return entries
+        # Le tableau qu'edgartools lit d'abord : chez FOXF, son titre n'est pas dans un passage-titre.
+        read = extractor._find_section_table(
+            tree, ["summary compensation table"], [], extractor._score_sct_table)
+        tried: list = []
+        for raw in itertools.chain([] if read is None else [extractor._extract_table_grid(read)],
+                                   _titled_grids(extractor, tree, False, loose=True)):
+            grid = _with_grouped_columns(raw, extractor._classify_sct_column, extractor._parse_comp_dollar)
+            if grid is None or grid in tried:
+                continue
+            tried.append(grid)
+            found = _without_empty_twins(extract(_page_of(tree, grid)) or [])
+            if found and _proven_table(found, [grid]) and _completes_groups(entries or [], found):
+                return found
+        return entries
+
+    extractor.extract_summary_compensation = extract_summary_compensation
+    extractor._reads_grouped_columns = True
 
 
 # D210 : l'intitulé que le règlement impose (« Fees Earned or Paid in Cash »), au mot près.

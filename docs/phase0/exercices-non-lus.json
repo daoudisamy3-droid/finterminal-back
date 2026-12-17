@@ -1,0 +1,503 @@
+{
+ "vu": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 21,
+  "slowest_seconds": 5.87,
+  "executives": {
+   "served_before": 16,
+   "served_after": 16,
+   "gained_rows": {},
+   "C1_changed_while_served": [
+    "AZZ",
+    "HWM"
+   ],
+   "C0_paid_rows_off_total": [
+    [
+     "HWM",
+     "Neil E. Marchuk",
+     2024
+    ],
+    [
+     "AZZ",
+     "Kurt Russell",
+     2025
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 20,
+   "served_after": 20,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "HWM": [
+    70547718.0
+   ],
+   "AZZ": [
+    5513156.0
+   ]
+  },
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 16,
+   "complete": 7,
+   "partial": {
+    "CERT": [
+     1,
+     12
+    ],
+    "FSLY": [
+     12,
+     1
+    ],
+    "EFX": [
+     14,
+     1
+    ],
+    "ABT": [
+     6,
+     10
+    ],
+    "EMN": [
+     6,
+     8
+    ],
+    "MTN": [
+     6,
+     7
+    ],
+    "PJT": [
+     4,
+     8
+    ],
+    "APH": [
+     13,
+     1
+    ]
+   },
+   "unknown": [
+    "LFCR"
+   ],
+   "empty_with_table": {
+    "PHM": 16,
+    "THRY": 15,
+    "BB": 14,
+    "ROL": 15
+   },
+   "empty_unknown": [
+    "MDXG"
+   ],
+   "slowest_count_seconds": 0.17
+  }
+ },
+ "neuf": {
+  "titles": 160,
+  "errors": [],
+  "no_proxy": 108,
+  "read": 52,
+  "slowest_seconds": 5.41,
+  "executives": {
+   "served_before": 31,
+   "served_after": 31,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 38,
+   "served_after": 38,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C1_changed_amounts": [],
+  "unread": {
+   "served": 31,
+   "complete": 31,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "MC": 16,
+    "PEBO": 15
+   },
+   "empty_unknown": [
+    "AKTX",
+    "BGY",
+    "COCH",
+    "CYN",
+    "DOMH",
+    "ECF",
+    "EURK",
+    "EVRL",
+    "FRBP",
+    "KMT",
+    "MUC",
+    "NTWO",
+    "NVNO",
+    "NXL",
+    "PRT",
+    "PVL",
+    "SABA",
+    "TAP",
+    "YYAI"
+   ],
+   "slowest_count_seconds": 0.24
+  }
+ },
+ "C0_control": {
+  "HWM": [
+   16,
+   16
+  ],
+  "AZZ": [
+   14,
+   14
+  ]
+ },
+ "gel": {
+  "grids": 2653,
+  "changed": [],
+  "partial": {
+   "CSBB": [
+    5,
+    1
+   ],
+   "INBK": [
+    8,
+    1
+   ],
+   "FEMY": [
+    3,
+    3
+   ],
+   "AHRT": [
+    3,
+    6
+   ],
+   "NUAI": [
+    3,
+    1
+   ],
+   "LOVE": [
+    7,
+    2
+   ],
+   "SIEB": [
+    2,
+    2
+   ],
+   "AIRT": [
+    3,
+    1
+   ],
+   "NRXS": [
+    4,
+    4
+   ],
+   "CHCT": [
+    4,
+    8
+   ],
+   "OIS": [
+    10,
+    2
+   ],
+   "FSLY": [
+    12,
+    1
+   ],
+   "PRK": [
+    6,
+    3
+   ],
+   "NMRK": [
+    13,
+    1
+   ],
+   "JEF": [
+    13,
+    2
+   ],
+   "GLPI": [
+    10,
+    5
+   ],
+   "EMN": [
+    6,
+    8
+   ],
+   "ALG": [
+    13,
+    1
+   ],
+   "WS": [
+    7,
+    7
+   ],
+   "INSP": [
+    8,
+    6
+   ],
+   "CERT": [
+    1,
+    12
+   ],
+   "PTRN": [
+    3,
+    6
+   ],
+   "SGRY": [
+    15,
+    1
+   ],
+   "APH": [
+    13,
+    1
+   ],
+   "ABT": [
+    6,
+    10
+   ],
+   "NEE": [
+    11,
+    1
+   ],
+   "USNA": [
+    10,
+    5
+   ],
+   "STKS": [
+    4,
+    3
+   ],
+   "RGR": [
+    5,
+    10
+   ],
+   "SXC": [
+    12,
+    1
+   ],
+   "NEWT": [
+    12,
+    5
+   ],
+   "GALT": [
+    3,
+    3
+   ],
+   "REI": [
+    6,
+    7
+   ],
+   "MTN": [
+    6,
+    7
+   ],
+   "PJT": [
+    4,
+    8
+   ],
+   "PSTL": [
+    5,
+    2
+   ],
+   "RF": [
+    12,
+    2
+   ],
+   "ROL": [
+    13,
+    2
+   ],
+   "TROW": [
+    12,
+    1
+   ],
+   "EFX": [
+    14,
+    1
+   ],
+   "CW": [
+    5,
+    8
+   ]
+  },
+  "empty": {
+   "VRA": [
+    0,
+    15
+   ],
+   "EPSN": [
+    0,
+    9
+   ],
+   "HNVR": [
+    0,
+    9
+   ],
+   "IHT": [
+    0,
+    6
+   ],
+   "LIQT": [
+    0,
+    5
+   ],
+   "AQMS": [
+    0,
+    6
+   ],
+   "FCUV": [
+    0,
+    4
+   ],
+   "CBNK": [
+    0,
+    6
+   ],
+   "GDRZF": [
+    0,
+    18
+   ],
+   "SMXT": [
+    0,
+    3
+   ],
+   "PARK": [
+    0,
+    8
+   ],
+   "JAKK": [
+    0,
+    6
+   ],
+   "MATV": [
+    0,
+    15
+   ],
+   "BSM": [
+    0,
+    13
+   ],
+   "NFG": [
+    0,
+    17
+   ],
+   "SYBT": [
+    0,
+    15
+   ],
+   "KRP": [
+    0,
+    9
+   ],
+   "LMAT": [
+    0,
+    13
+   ],
+   "BANF": [
+    0,
+    14
+   ],
+   "VSH": [
+    0,
+    15
+   ],
+   "PK": [
+    0,
+    15
+   ],
+   "PEW": [
+    0,
+    6
+   ],
+   "ZSTK": [
+    0,
+    8
+   ],
+   "THRY": [
+    0,
+    15
+   ],
+   "FKWL": [
+    0,
+    8
+   ],
+   "BSY": [
+    0,
+    12
+   ],
+   "BLMN": [
+    0,
+    12
+   ],
+   "BB": [
+    0,
+    14
+   ],
+   "CCL": [
+    0,
+    13
+   ]
+  },
+  "unknown_served_rows": {
+   "CZWI": 0,
+   "FCCN": 2,
+   "CMMB": 10,
+   "GYRO": 4,
+   "GTEC": 6,
+   "BTBD": 4,
+   "AMBO": 0,
+   "BTCT": 4,
+   "MITT": 5,
+   "RR": 6,
+   "CDNL": 6,
+   "REBN": 4,
+   "BTOC": 6,
+   "OSRH": 6,
+   "GBR": 2,
+   "ADVB": 6,
+   "QNME": 8,
+   "CNET": 2,
+   "SDOT": 8,
+   "MG": 0,
+   "HTB": 0,
+   "ENTX": 6,
+   "NUCL": 7,
+   "CFOR": 8,
+   "NTHI": 0,
+   "ANNA": 0,
+   "VAI": 6,
+   "MDXG": 0,
+   "AOS": 0,
+   "CHWY": 0,
+   "BBT": 0,
+   "BXMT": 12,
+   "LAZ": 0,
+   "AGYS": 0,
+   "INRE": 9,
+   "RCAT": 0,
+   "THMG": 0,
+   "MWYN": 8,
+   "CKX": 4,
+   "MRAI": 8,
+   "EHSI": 4,
+   "IGC": 0,
+   "LDDD": 2,
+   "MRKR": 1,
+   "NLY": 0,
+   "UNM": 0,
+   "NWPX": 0,
+   "AMSF": 0,
+   "ULBI": 0,
+   "LFCR": 3,
+   "SIBN": 0
+  }
+ }
+}

@@ -1356,7 +1356,10 @@ class EDGARService:
     #
     # v72 (D210-7) : chaque tableau de paie porte `rows_off_total`. Un payload v71 de PODD ne dit
     # pas que les cases de Huffines (14 443 + 149 306) dépassent son total publié (149 306).
-    _GOVERNANCE_CACHE_VERSION = "v72"
+    #
+    # v73 (D203-10) : un en-tête de paie peut tenir onze lignes. Un payload v72 de LHX ne sert
+    # aucun dirigeant (Kubasik 2025 : 25 617 590 publiés).
+    _GOVERNANCE_CACHE_VERSION = "v73"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

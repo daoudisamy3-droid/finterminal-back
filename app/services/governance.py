@@ -2088,7 +2088,9 @@ def read_far_table(extractor: Any) -> None:
     extractor._reads_far_table = True
 
 
-MAX_HEADER_ROWS = 8
+# D203-10 : 8 laissait LHX vide (deux lignes vides, huit d'intitulés, une vide) ; 11 est le plus petit qui
+# le lit, et ANDE avec lui (`docs/phase0/entete-onze-lignes.md`).
+MAX_HEADER_ROWS = 11
 _LEADERS = re.compile(r"[\s.]*\.{3,}$")  # AMG « Marcy Engel ....... »
 
 

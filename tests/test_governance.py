@@ -5521,3 +5521,53 @@ def test_the_payload_carries_the_award_in_dollars_and_its_title(monkeypatch):
     assert executives["equity_awards_titles"] == []
     assert executives["rows_not_read"] is None  # D203-5 : la page n'a pas de tableau de paie
     assert {r["equity_awards"] for r in executives["rows"]} == {None}
+
+
+_TALL_HEADER = [  # LHX : « Change in / Pension / Value and / Nonqualified / Deferred / Compensation / Earnings »
+    ["", "", "", "", "", "", "", "Change in", "", ""],
+    ["", "", "", "", "", "", "", "Pension", "", ""],
+    ["", "", "", "", "", "", "", "Value and", "", ""],
+    ["", "", "", "", "", "", "Non-Equity", "Nonqualified", "", ""],
+    ["", "", "", "", "", "", "Incentive", "Deferred", "", ""],
+    ["", "", "", "", "Stock", "Option", "Plan", "Compensation", "All Other", ""],
+    ["Name and", "", "Salary", "Bonus", "Awards", "Awards", "Compensation", "Earnings", "Compensation", "Total"],
+    ["Principal Position*", "Year", "$(1)", "$(2)", "$(3)", "$(4)", "$(5)", "$", "$(6)", "$"],
+]
+
+
+def _tall_page(*rows: list[str], blanks: int, gap: bool = True) -> Any:
+    import lxml.html
+
+    empty = [[""] * 10] * blanks
+    grid = [*empty, *_TALL_HEADER, *[[""] * 10] * gap, *rows]
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in grid)
+    return lxml.html.fromstring(
+        f"<html><body><p>Summary Compensation Table</p><table>{body}</table></body></html>")
+
+
+_KUBASIK = [["Christopher Kubasik", "2025", "1,550,000", "—", "11,028,701", "3,543,778", "6,200,000", "—",
+             "3,295,111", "25,617,590"],
+            ["Chairman and Chief Executive Officer", "2024", "1,582,788", "—", "10,454,281", "3,375,010",
+             "4,185,000", "—", "1,242,144", "20,839,223"]]
+
+
+def test_a_header_eleven_lines_tall_no_longer_hides_the_pay_table(untitled_extractor):
+    """D203-10, LHX : deux lignes vides, huit d'intitulés, une vide ; la première ligne chiffrée est la douzième."""
+    entries = untitled_extractor.extract_summary_compensation(_tall_page(*_KUBASIK, blanks=2))
+    assert [(e.name, e.year, e.stock_awards, e.total) for e in entries or []] == [
+        ("Christopher Kubasik", 2025, 11028701, 25617590), ("Christopher Kubasik", 2024, 10454281, 20839223)]
+
+
+def test_a_name_alone_on_its_line_under_a_tall_header_is_read(untitled_extractor):
+    """D203-10, ANDE : une ligne vide, l'en-tête, le nom seul, le poste dessous, puis les exercices sans nom."""
+    rows = [["William E. Krueger", *[""] * 9], ["President and Chief Executive Officer", *[""] * 9],
+            ["", "2025", "1,000,000", "—", "3,063,337", "—", "1,183,800", "—", "225,402", "5,472,539"],
+            ["", "2024", "961,346", "—", "2,089,787", "—", "1,109,937", "—", "674,129", "4,835,199"]]
+    entries = untitled_extractor.extract_summary_compensation(_tall_page(*rows, blanks=1, gap=False))
+    assert [(e.name, e.year, e.total) for e in entries or []] == [
+        ("William E. Krueger", 2025, 5472539), ("William E. Krueger", 2024, 4835199)]
+
+
+def test_a_header_taller_than_the_limit_is_still_not_read(untitled_extractor):
+    """La limite reste une limite : trois lignes vides de plus, et la grille n'est plus vue."""
+    assert not untitled_extractor.extract_summary_compensation(_tall_page(*_KUBASIK, blanks=5))

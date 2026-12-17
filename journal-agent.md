@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 14:30 UTC — pilote local (Sonnet) : F140 passée à `LIVRÉ` (`#1202`)
+
+- **Entrée** : pas de `PAUSE`, verrou périmé (98 min, repris), aucune PR ni ticket `arbitrage` ouvert.
+- **Fait** : `front#292` fusionnée à 13:22 UTC, suivi mis à jour dans `#1202` (CI verte, non fusionnée : le pilote s'en charge).
+- **Relu en production** : `ticker_governance("MC")`, `rows_not_read` 16, aucune ligne.
+- **Au réveil suivant (Opus)** : D203-7 (montants faux `CERT` et `PWP`), puis D208-3, D210-6, D212-5, D212-10 ; partir d'après `#1202`.
+
 ## 2026-12-17 11:00 UTC — pilote local (Sonnet) : F140, les lignes de paie non lues dites à l'écran (`front#292`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée : D203-5 (back), donc ligne front.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-17 13:15 UTC",
-      "reveil_precedent": "D203-6 : Abbott, Eastman et PulteGroup affichent toutes leurs lignes de paie",
-      "reveil_prochain": "F140 à clore, puis D203-7, D208-3, D210-6, D212-5, D212-10",
+      "mis_a_jour": "2026-12-17 14:30 UTC",
+      "reveil_precedent": "F140 notée livrée : l'écran dit quand des lignes de paie ne sont pas lues",
+      "reveil_prochain": "D203-7, puis D208-3, D210-6, D212-5, D212-10",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 524 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 525 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 552 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -801,7 +801,7 @@
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
     { "ref": "F138", "type": "lot", "titre": "Front : dire quand des votes publiés n'ont pas pu être lus", "etat": "LIVRÉ", "pr": "front#290", "note": "L'écran dit que des votes sont publiés mais pas lus, au lieu de laisser croire qu'il n'y en a pas." },
     { "ref": "F139", "type": "lot", "titre": "Valorisation : le coût du capital et les marges du secteur, la prime de risque du pays", "etat": "LIVRÉ", "pr": "front#291", "note": "Fiche d'une action, Valorisation, Intrinsèque, tout en bas : les chiffres du secteur et du pays, avec leur source." },
-    { "ref": "F140", "type": "lot", "titre": "Front : dire quand des lignes de paie sont publiées mais pas lues", "etat": "PRÊT", "pr": "—", "note": "Une phrase sous le tableau des dirigeants, dans Détention, Gouvernance." },
+    { "ref": "F140", "type": "lot", "titre": "Front : dire quand des lignes de paie sont publiées mais pas lues", "etat": "LIVRÉ", "pr": "front#292", "note": "Une phrase sous le tableau des dirigeants, dans Détention, Gouvernance." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
@@ -835,6 +835,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-17 14:30 UTC", "etape": "Gouvernance : dire quand des lignes de paie ne sont pas lues (F140)", "resultat": "L'écran le dit sous le tableau des dirigeants. Chez Moelis, 16 lignes publiées, aucune lue.", "suite": "D203-7, puis D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 13:15 UTC", "etape": "Gouvernance : des lignes de paie n'étaient pas lues (D203-6)", "resultat": "Abbott affiche 16 lignes de paie au lieu de 6, PulteGroup 16 au lieu d'aucune. 131 lignes retrouvées chez 32 sociétés, aucun montant déjà affiché ne change. Certara et Perella Weinberg affichent encore des actions comme une prime.", "suite": "F140 à clore, puis D203-7, D208-3, D210-6, D212-5, D212-10." },
     { "date": "2026-12-17 10:10 UTC", "etape": "Gouvernance : des années de paie manquaient sans que rien ne le dise (D203-5)", "resultat": "Howmet affiche 16 lignes de paie au lieu de 15, AZZ 14 au lieu de 5. Les lignes publiées mais non lues sont maintenant comptées ; elles restent à afficher.", "suite": "F140, puis D208-3, D210-6, D212-5, D212-10, D203-6." },
     { "date": "2026-12-17 08:30 UTC", "etape": "Gouvernance : des avis du conseil restaient vides (D212-9)", "resultat": "441 avis retrouvés sur 1 258 documents, dont Home Depot, Park National et Churchill Downs. Aucun avis déjà affiché ne s'inverse.", "suite": "D203-5, D208-3, D210-6, D212-5, D212-10." },

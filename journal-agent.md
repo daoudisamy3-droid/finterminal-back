@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-17 05:55 UTC — pilote local (Sonnet) : `#1195` (D212-7) remise d'aplomb
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert.
+- **Constat** : `#1196` a été fusionnée avant `#1195`, qui était `dirty` (conflit sur `docs/etat-chantiers.json` seul).
+- **Fait** : `main` fusionnée dans la branche, les deux entrées de journal gardées, CI verte sur `bce7f6d8`. Non fusionnée.
+- **Tests** : `test_governance.py`, 704 passés ; les 2 échecs locaux déjà décrits par la doctrine passent en CI.
+- **Au réveil suivant** : F139 (front), après avoir vu `/industry-reference` répondre en production ; puis D203-5, D208-3, D210-6, D212-5, D212-8.
+
 ## 2026-12-17 06:30 UTC — pilote local (Opus) : R87, coût du capital, marges du secteur et prime de risque pays (`#1196`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1195` verte laissée au pilote, aucun ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. R87 prise avant les dettes de gouvernance : réponse de Daoudi du 14/12 (`#1095`) en attente depuis trois jours, et aucune de ces dettes ne touche un titre détenu ou suivi.

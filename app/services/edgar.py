@@ -1326,7 +1326,10 @@ class EDGARService:
     #
     # v61 (D212-7) : « ELECTION OF DIRECTORS (ITEM 1 ON THE PROXY CARD) » est un titre. Un
     # payload v60 de HD sert trois résolutions sur douze.
-    _GOVERNANCE_CACHE_VERSION = "v61"
+    #
+    # v62 (D212-8) : un vote de fréquence n'a ni « pour » ni « contre ». Un payload v61 de
+    # PBF sert « pour » à qui demande tous les combien d'années voter.
+    _GOVERNANCE_CACHE_VERSION = "v62"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

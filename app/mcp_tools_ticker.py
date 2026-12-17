@@ -1491,6 +1491,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         TSR des pairs est dans `pay_vs_performance`. Environ 2 Ko de plus au
         pire titre mesuré.
 
+        `board_recommendation` est `null` sur un vote de fréquence : le conseil
+        y choisit une durée, ni pour ni contre, et elle n'est pas servie.
+
         VOTES EN ASSEMBLÉE (`meeting_votes`), lus dans le dernier 8-K
         item 5.07 : date, lien, et chaque résultat tel que publié — `for`,
         `against` ou `withheld`, `abstain`, `broker_non_votes` (`null` si la

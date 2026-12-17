@@ -3636,6 +3636,26 @@ def test_a_chosen_frequency_is_neither_for_nor_against(chosen):
     assert governance.board_advice(text) == {}
 
 
+@pytest.mark.parametrize("said", [
+    "FOR this resolution",  # PBF
+    "for a three-year interval between the say-on-pay votes",  # TriSalus
+    "FOR ANNUAL submission of the vote on compensation",  # NovaGold
+])
+def test_the_vote_on_a_frequency_gets_no_verdict(said):
+    """D212-8 (`docs/phase0/vote-de-frequence.md`) : 36 « pour » faux sur 118 votes."""
+    text = ("Proposal 1: Advisory vote to approve executive compensation.\n"
+            "The Board recommends that you vote FOR this proposal.\n" + "x " * 200 +
+            "\nProposal 2: Advisory vote on the frequency of future votes on compensation.\n"
+            f"The Board recommends that you vote {said}.\n")
+    assert _board_sentence(text) == {1: "FOR", 2: None}
+
+
+def test_a_shareholder_proposal_on_a_frequency_keeps_its_verdict():
+    text = ("Proposal 1: Stockholder proposal on the frequency of lobbying reports.\n"
+            "The Board recommends that you vote AGAINST this proposal.\n")
+    assert _board_sentence(text) == {1: "AGAINST"}
+
+
 def test_the_argument_of_the_board_is_not_the_title_of_a_card_item():
     """DG 2026 : « Proposal 1 Incorrectly Posits That… », sous la résolution."""
     text = (_FILL + "SHAREHOLDER PROPOSAL: Report on Feasibility of Adopting\n\nComprehensive Human "

@@ -1,11 +1,12 @@
 """D210-5 : un nombre de titres servi comme des dollars, ou qui fait refuser le tableau (ATOS, GLPI).
 
-    python -m scripts.measure_nombre_de_titres --fetch   # lit la SEC, fige le panel neuf
+    python -m scripts.measure_nombre_de_titres --fetch neuf     # lit la SEC, fige un panel
+    python -m scripts.measure_nombre_de_titres --fetch neuf_2
     python -m scripts.measure_nombre_de_titres           # rejoue les gels, analyse le panel neuf
 
 Chaque tableau est lu deux fois, avec la chaine d'avant le lot (`BEFORE`) et la courante.
-Le panel neuf est cherche par la forme (recherche plein texte de la SEC) : au hasard, elle
-ne touche qu'un tableau sur deux cents. Protocole : docs/phase0/nombre-de-titres.md.
+`neuf` est cherche par la forme (recherche plein texte de la SEC) ; `neuf_2` est fait des
+tableaux servis qu'aucun gel ne porte. Protocole : docs/phase0/nombre-de-titres.md.
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ from scripts import measure_tableau_de_cibles as base
 from scripts.measure_actions_administrateurs import ROOT
 from scripts.measure_remuneration_dirigeant import ATTEMPTS
 
-RAW = ROOT / "nombre-de-titres-brut.json"
+RAW = {"neuf": ROOT / "nombre-de-titres-brut.json", "neuf_2": ROOT / "nombre-de-titres-neuf-2-brut.json"}
 OUT = ROOT / "nombre-de-titres.json"
 BEFORE = "fbb50602"
 CONTROL = ("ATOS", "VTVT", "GLPI", "RGR")
@@ -151,6 +152,27 @@ def new_panel() -> list[str]:
     return list(found)
 
 
+def served_panel() -> list[str]:
+    """Les societes dont un lot precedent servait les administrateurs sans geler leur tableau."""
+    frozen: set[str] = set()
+    for path in ROOT.glob("*.json"):
+        frozen |= {s for s, tables in base.cases._grids(path).items() if "directors" in tables}
+    served: set[str] = set()
+    for path in ROOT.glob("*-brut.json"):
+        if path in RAW.values():
+            continue
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        panels = raw.get("panels") if isinstance(raw, dict) else None
+        for rows in panels.values() if isinstance(panels, dict) else ():
+            served |= {s for s, r in rows.items() if isinstance(r, dict)
+                       and isinstance(r.get("directors"), dict) and r["directors"].get("after")}
+    for panel in ("vu", *restants.RANKS):
+        rows = json.loads(restants._raw(panel).read_text(encoding="utf-8"))["symbols"]
+        served |= {s for s, r in rows.items() if r.get("served")}
+    first = json.loads(RAW["neuf"].read_text(encoding="utf-8"))["symbols"]
+    return sorted(served - frozen - first.keys())
+
+
 def _fetch_one(symbol: str, chains: tuple) -> dict:
     from edgar import Company
 
@@ -159,7 +181,12 @@ def _fetch_one(symbol: str, chains: tuple) -> dict:
     if filing is None:
         return {"no_proxy": True}
     tree = filing.obj()._html_tree
-    old, new = (_rows(c, tree) for c in chains)
+    read, seconds = [], []
+    for chain in chains:
+        started = time.perf_counter()
+        read.append(_rows(chain, tree))
+        seconds.append(round(time.perf_counter() - started, 2))
+    old, new = read
     kept: list = []
     for table in tree.iter("table"):
         if any(a in kept for a in table.iterancestors("table")):
@@ -169,10 +196,10 @@ def _fetch_one(symbol: str, chains: tuple) -> dict:
         if restants._fee_table(grid) and _COUNT.search(head):
             kept.append(table)
     return {"filed": str(filing.filing_date), "accession": filing.accession_no,
-            "before": old, "after": new, "tables": [restants._markup(t) for t in kept]}
+            "before": old, "after": new, "seconds": seconds, "tables": [restants._markup(t) for t in kept]}
 
 
-def fetch() -> dict:
+def fetch(panel: str) -> dict:
     # edgartools journalise en INFO le contact declare, en clair.
     logging.getLogger("edgar").setLevel(logging.ERROR)
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -187,7 +214,7 @@ def fetch() -> dict:
                 time.sleep(5 * (attempt + 1))
         return row
 
-    symbols = [*CONTROL, *new_panel()]
+    symbols = [*CONTROL, *new_panel()] if panel == "neuf" else served_panel()
     with ThreadPoolExecutor(3) as pool:
         rows = dict(zip(symbols, pool.map(one, symbols)))
     return {"read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbols": rows}
@@ -201,6 +228,8 @@ def analyse(rows: dict[str, dict]) -> dict:
         "read": len(read), "served": [sum(bool(r[k]) for r in read.values()) for k in ("before", "after")],
         "with_count_table": len(counted),
         "count_table_not_served": sorted(s for s, r in counted.items() if not r["after"]),
+        "slowest_seconds": max((r["seconds"] for r in read.values() if "seconds" in r),
+                               key=lambda s: s[1] - s[0], default=None),
         "changed": {s: c for s, r in read.items() if (c := compare(r["before"], r["after"]))},
         "rows_above_total": [
             [s, r["name"], r["total"]] for s, row in counted.items() for r in row["after"]
@@ -210,29 +239,32 @@ def analyse(rows: dict[str, dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--fetch", choices=tuple(RAW))
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     if args.fetch:
-        if RAW.exists():  # un gel ne se relit pas
+        path = RAW[args.fetch]
+        if path.exists():  # un gel ne se relit pas
             return 0
         if not os.environ.get("EDGAR_IDENTITY"):
             sys.stdout.write("EDGAR_IDENTITY absent : rien ecrit\n")
             return 3
-        raw = fetch()
+        raw = fetch(args.fetch)
         rows = raw["symbols"].values()
         if sum("_error" in r for r in rows) > len(rows) // 4:
             sys.stdout.write("panel illisible : rien ecrit\n")
             return 3
-        RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n",
-                       encoding="utf-8")
+        path.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n",
+                        encoding="utf-8")
         sys.stdout.write(f"{len(rows)} circulaires\n")
         return 0
     result = replay(_chains())
-    if RAW.exists():
-        rows = json.loads(RAW.read_text(encoding="utf-8"))["symbols"]
-        result["controle"] = {s: rows[s] for s in CONTROL}
-        result["neuf"] = analyse({s: r for s, r in rows.items() if s not in CONTROL})
+    for panel, path in RAW.items():
+        if path.exists():
+            rows = json.loads(path.read_text(encoding="utf-8"))["symbols"]
+            if panel == "neuf":
+                result["controle"] = {s: rows[s] for s in CONTROL}
+            result[panel] = analyse({s: r for s, r in rows.items() if s not in CONTROL})
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     return 0

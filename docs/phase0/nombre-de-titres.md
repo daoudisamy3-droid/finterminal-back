@@ -55,5 +55,10 @@ Chaque circulaire est lue entière, avec la chaîne d'avant le lot et la nouvell
 - **C5** : la relecture ajoute moins de 3 s au pire (plafond de 18 s de la route).
 - **C6** : le panel neuf porte au moins trois tableaux corrigés ou retrouvés ; sinon la règle n'est
   pas prouvée hors des gels, et c'est dit.
+- **Second panel** (`neuf_2`), écrit après le premier et avant d'être lu, règles **inchangées** :
+  le premier ne portait que 63 circulaires et une seule colonne de titres, trop peu pour juger.
+  Celui-ci prend toutes les sociétés dont un lot précédent servait déjà les administrateurs sans
+  geler leur tableau : cette règle ne les a jamais vues, et rien ne les choisit pour leur forme.
+  Mêmes critères C1 à C6.
 - **Refus** : un seul montant faux ajouté. Aucune règle n'est retouchée après lecture du panel
   neuf sans un panel de plus.

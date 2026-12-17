@@ -1800,5 +1800,442 @@
     ]
    }
   }
+ },
+ "controle": {
+  "ATOS": {
+   "filed": "2026-03-30",
+   "accession": "0001193125-26-131807",
+   "before": [
+    {
+     "name": "Shu-Chih Chen, Ph.D.",
+     "fees_earned": 37500,
+     "stock_awards": null,
+     "option_awards": 41055,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 145063
+    },
+    {
+     "name": "Tessa Cigler, M.D., M.P.H.",
+     "fees_earned": 45000,
+     "stock_awards": null,
+     "option_awards": 18055,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 155839
+    },
+    {
+     "name": "Jonathan F. Finn, C.F.A.",
+     "fees_earned": 56250,
+     "stock_awards": null,
+     "option_awards": 20833,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 163813
+    },
+    {
+     "name": "Stephen Galli, M.D.",
+     "fees_earned": 67500,
+     "stock_awards": null,
+     "option_awards": 41088,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 175063
+    },
+    {
+     "name": "H. Lawrence Remmel, Esq.",
+     "fees_earned": 90000,
+     "stock_awards": null,
+     "option_awards": 41034,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 197405
+    },
+    {
+     "name": "Richard Steinhart",
+     "fees_earned": 60000,
+     "stock_awards": null,
+     "option_awards": 40967,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 167563
+    }
+   ],
+   "after": [
+    {
+     "name": "Shu-Chih Chen, Ph.D.",
+     "fees_earned": 37500,
+     "stock_awards": null,
+     "option_awards": 107563,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 145063
+    },
+    {
+     "name": "Tessa Cigler, M.D., M.P.H.",
+     "fees_earned": 45000,
+     "stock_awards": null,
+     "option_awards": 110839,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 155839
+    },
+    {
+     "name": "Jonathan F. Finn, C.F.A.",
+     "fees_earned": 56250,
+     "stock_awards": null,
+     "option_awards": 107563,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 163813
+    },
+    {
+     "name": "Stephen Galli, M.D.",
+     "fees_earned": 67500,
+     "stock_awards": null,
+     "option_awards": 107563,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 175063
+    },
+    {
+     "name": "H. Lawrence Remmel, Esq.",
+     "fees_earned": 90000,
+     "stock_awards": null,
+     "option_awards": 107405,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 197405
+    },
+    {
+     "name": "Richard Steinhart",
+     "fees_earned": 60000,
+     "stock_awards": null,
+     "option_awards": 107563,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 167563
+    }
+   ],
+   "tables": [
+    "<table><tr><td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> </tr><tr><td><p><span>Name</span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>Fees Earned or Paid in Cash</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>Option Awards Dollar Amount</span><span>(1)</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>Option Awards Number of Shares</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>All Other Compensation</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>Total</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td colspan=\"2\"><p><span>Outstanding<br>Option Awards</span><span>(2)</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>Shu-Chih Chen, Ph.D.</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>37,500</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>107,563</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>145,063</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>41,055</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>Tessa Cigler, M.D., M.P.H.</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>45,000</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>110,839</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>155,839</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>18,055</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>Jonathan F. Finn, C.F.A.</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>56,250</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>107,563</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>163,813</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>20,833</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>Stephen Galli, M.D.</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>67,500</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>107,563</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>175,063</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>41,088</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>H. Lawrence Remmel, Esq.</span><span>(3)</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>90,000</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>107,405</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>197,405</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>41,034</span></p></td> <td><p><span> </span></p></td> </tr><tr><td><p><span>Richard Steinhart</span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>60,000</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>107,563</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>8,333</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>—</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>$</span></p></td> <td><p><span>167,563</span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span> </span></p></td> <td><p><span>40,967</span></p></td> <td><p><span> </span></p></td> </tr></table>"
+   ]
+  },
+  "VTVT": {
+   "filed": "2026-04-28",
+   "accession": "0001641489-26-000015",
+   "before": [
+    {
+     "name": "Fahed Al Marzooqi",
+     "fees_earned": 45558,
+     "stock_awards": null,
+     "option_awards": 13555,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 95854
+    },
+    {
+     "name": "Srinivas Akkaraju",
+     "fees_earned": 47500,
+     "stock_awards": null,
+     "option_awards": 10983,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 97796
+    },
+    {
+     "name": "Raymond Cheong",
+     "fees_earned": 68558,
+     "stock_awards": null,
+     "option_awards": 10983,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 118854
+    },
+    {
+     "name": "Anne M. Phillips",
+     "fees_earned": 58615,
+     "stock_awards": null,
+     "option_awards": 10860,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 108911
+    },
+    {
+     "name": "Daniel Spiegelman",
+     "fees_earned": 64000,
+     "stock_awards": null,
+     "option_awards": 10000,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 114296
+    }
+   ],
+   "after": [
+    {
+     "name": "Fahed Al Marzooqi",
+     "fees_earned": 45558,
+     "stock_awards": null,
+     "option_awards": 50296,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 95854
+    },
+    {
+     "name": "Srinivas Akkaraju",
+     "fees_earned": 47500,
+     "stock_awards": null,
+     "option_awards": 50296,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 97796
+    },
+    {
+     "name": "Raymond Cheong",
+     "fees_earned": 68558,
+     "stock_awards": null,
+     "option_awards": 50296,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 118854
+    },
+    {
+     "name": "Anne M. Phillips",
+     "fees_earned": 58615,
+     "stock_awards": null,
+     "option_awards": 50296,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 108911
+    },
+    {
+     "name": "Daniel Spiegelman",
+     "fees_earned": 64000,
+     "stock_awards": null,
+     "option_awards": 50296,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 114296
+    }
+   ],
+   "tables": [
+    "<table><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"3\"><span>Name</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>Fees Earned or<br>Paid in Cash<br>($) </span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>Option<br>Awards (1)<br>($)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>Total<br>($)</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>Option Awards Outstanding</span></td></tr><tr><td colspan=\"3\"><span>Fahed Al Marzooqi</span></td><td colspan=\"3\"></td><td colspan=\"2\"><span>45,558 </span></td><td></td><td colspan=\"3\"></td><td colspan=\"3\"><span>50,296</span></td><td colspan=\"3\"><span>(2)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>95,854</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>13,555</span></td></tr><tr><td colspan=\"3\"><span>Srinivas Akkaraju</span></td><td colspan=\"3\"></td><td colspan=\"2\"><span>47,500 </span></td><td></td><td colspan=\"3\"></td><td colspan=\"3\"><span>50,296</span></td><td colspan=\"3\"><span>(2)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>97,796</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>10,983</span></td></tr><tr><td colspan=\"3\"><span>Raymond Cheong</span></td><td colspan=\"3\"></td><td colspan=\"2\"><span>68,558 </span></td><td></td><td colspan=\"3\"></td><td colspan=\"3\"><span>50,296</span></td><td colspan=\"3\"><span>(2)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>118,854</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>10,983</span></td></tr><tr><td colspan=\"3\"><span>Anne M. Phillips</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>58,615</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>50,296</span></td><td colspan=\"3\"><span>(2)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>108,911</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>10,860</span></td></tr><tr><td colspan=\"3\"><span>Daniel Spiegelman</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>64,000</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>50,296</span></td><td colspan=\"3\"><span>(2)</span></td><td colspan=\"3\"></td><td colspan=\"3\"></td><td colspan=\"3\"><span>114,296</span></td><td colspan=\"3\"></td><td colspan=\"3\"><span>10,000</span></td></tr></table>"
+   ]
+  },
+  "GLPI": {
+   "filed": "2026-04-24",
+   "accession": "0001193125-26-177324",
+   "before": [],
+   "after": [
+    {
+     "name": "Joseph W. Marshall, III",
+     "fees_earned": null,
+     "stock_awards": 395056,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 395056
+    },
+    {
+     "name": "E. Scott Urdang",
+     "fees_earned": 156250,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 356258
+    },
+    {
+     "name": "Earl C. Shanks",
+     "fees_earned": 150000,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 350008
+    },
+    {
+     "name": "James B. Perry",
+     "fees_earned": 175000,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 375008
+    },
+    {
+     "name": "Barry F. Schwartz",
+     "fees_earned": 64583,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 264591
+    },
+    {
+     "name": "Carol “Lili” Lynton",
+     "fees_earned": 185000,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 385008
+    },
+    {
+     "name": "Debra Martin Chase",
+     "fees_earned": 145000,
+     "stock_awards": 200008,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 345008
+    },
+    {
+     "name": "Michael Borofsky",
+     "fees_earned": 10833,
+     "stock_awards": null,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 10833
+    }
+   ],
+   "tables": [
+    "<table><tr><td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td> <td></td></tr><tr><td></td> <td colspan=\"20\"></td></tr><tr><td> </td> <td> </td> <td colspan=\"19\"><span><span>2025 Compensation<sup>(1)</sup></span></span></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p><span><span>Name</span></span></p></td> <td> </td> <td colspan=\"4\"> <p><span><span>Fees</span></span></p> <p><span><span>Earned or</span></span></p> <p><span><span>Paid in</span></span></p> <p><span><span>Cash ($)<sup>(2)</sup></span></span></p></td> <td> </td> <td colspan=\"4\"> <p><span><span>Stock</span></span></p> <p><span><span>Awards (#)<sup>(3)</sup></span></span></p></td> <td> </td> <td colspan=\"4\"> <p><span><span>Stock</span></span></p> <p><span><span>Awards<br>($)<sup>(3)</sup></span></span></p></td> <td> </td> <td colspan=\"4\"> <p><span><span>Total </span></span></p> <p><span><span>Compensation </span></span></p> <p><span><span>($) </span></span></p></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Joseph W. Marshall, III</p></td> <td> </td> <td> </td> <td> </td> <td>— </td> <td></td> <td> </td> <td> </td> <td> </td> <td>8,203</td> <td></td> <td> </td> <td> </td> <td> </td> <td>395,056</td> <td></td> <td> </td> <td> </td> <td> </td> <td>395,056 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>E. Scott Urdang</p></td> <td> </td> <td> </td> <td> </td> <td>156,250 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>356,258 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Earl C. Shanks</p></td> <td> </td> <td> </td> <td> </td> <td>150,000 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>350,008 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>James B. Perry</p></td> <td> </td> <td> </td> <td> </td> <td>175,000 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>375,008 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Barry F. Schwartz<sup>(4)</sup></p></td> <td> </td> <td> </td> <td> </td> <td>64,583 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>264,591 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Carol “Lili” Lynton</p></td> <td> </td> <td> </td> <td> </td> <td>185,000 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>385,008 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Debra Martin Chase</p></td> <td> </td> <td> </td> <td> </td> <td>145,000 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>4,153</td> <td></td> <td> </td> <td> </td> <td> </td> <td>200,008</td> <td></td> <td> </td> <td> </td> <td> </td> <td>345,008 </td> <td></td></tr><tr><td></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td> <td colspan=\"5\"></td></tr><tr><td> <p>Michael Borofsky<sup>(5)</sup></p></td> <td> </td> <td> </td> <td> </td> <td>10,833 </td> <td></td> <td> </td> <td> </td> <td> </td> <td>—</td> <td></td> <td> </td> <td> </td> <td> </td> <td>—</td> <td></td> <td> </td> <td> </td> <td> </td> <td>10,833 </td> <td></td></tr></table>"
+   ]
+  },
+  "RGR": {
+   "filed": "2025-04-17",
+   "accession": "0001174947-25-000594",
+   "before": [],
+   "after": [
+    {
+     "name": "Ronald C. Whitaker",
+     "fees_earned": 125333,
+     "stock_awards": 127667,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 253000
+    },
+    {
+     "name": "John A. Cosentino, Jr.",
+     "fees_earned": 113333,
+     "stock_awards": 121667,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 235000
+    },
+    {
+     "name": "Amir P. Rosenthal",
+     "fees_earned": 100000,
+     "stock_awards": 115000,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 215000
+    },
+    {
+     "name": "Phillip C. Widman",
+     "fees_earned": 94667,
+     "stock_awards": 112333,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 207000
+    },
+    {
+     "name": "Terrence G. O’Connor",
+     "fees_earned": 94667,
+     "stock_awards": 112333,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 207000
+    },
+    {
+     "name": "Sandra S. Froman",
+     "fees_earned": 94667,
+     "stock_awards": 112333,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 207000
+    },
+    {
+     "name": "Michael O. Fifer",
+     "fees_earned": 96667,
+     "stock_awards": 113333,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 210000
+    },
+    {
+     "name": "Rebecca S. Halstead",
+     "fees_earned": 86667,
+     "stock_awards": 108333,
+     "option_awards": null,
+     "non_equity_incentive": null,
+     "pension_change": null,
+     "other_compensation": null,
+     "total": 195000
+    }
+   ],
+   "tables": [
+    "<table><tr><td> <p><span>Name</span></p> </td> <td> <p><span>Fees Earned or <br>Paid in Cash <br>(1)<br>($)</span></p> </td> <td> <p><span>Number of <br>Shares <br>Underlying <br>Stock <br>Awards <br>(#)</span></p> </td> <td> <p><span>Stock Awards <br>(2)<br>($)</span></p> </td> <td> <p><span>Other <br>Compensation <br>($)</span></p> </td> <td> <p><span>Total Director <br>Compensation <br>(3)<br>($)</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Ronald C. Whitaker</span></ix:nonnumeric></p> </td> <td> <p>$125,333</p> </td> <td> <p><ix:nonfraction>2,944</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>127,667</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$253,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>John A. Cosentino, Jr.</span></ix:nonnumeric></p> </td> <td> <p>$113,333</p> </td> <td> <p><ix:nonfraction>2,806</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>121,667</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$235,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Amir P. Rosenthal</span></ix:nonnumeric></p> </td> <td> <p>$100,000</p> </td> <td> <p><ix:nonfraction>2,652</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>115,000</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$215,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Phillip C. Widman</span></ix:nonnumeric></p> </td> <td> <p>$94,667</p> </td> <td> <p><ix:nonfraction>2,590</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>112,333</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$207,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Terrence G. O’Connor</span></ix:nonnumeric></p> </td> <td> <p>$94,667</p> </td> <td> <p><ix:nonfraction>2,590</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>112,333</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$207,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Sandra S. Froman</span></ix:nonnumeric></p> </td> <td> <p>$94,667</p> </td> <td> <p><ix:nonfraction>2,590</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>112,333</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$207,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Michael O. Fifer</span></ix:nonnumeric></p> </td> <td> <p>$96,667</p> </td> <td> <p><ix:nonfraction>2,613</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>113,333</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$210,000</span></p> </td> </tr><tr><td> <p><ix:nonnumeric><span>Rebecca S. Halstead</span></ix:nonnumeric></p> </td> <td> <p>$86,667</p> </td> <td> <p><ix:nonfraction>2,498</ix:nonfraction></p> </td> <td> <p>$<ix:nonfraction>108,333</ix:nonfraction></p> </td> <td> <p><span>—</span></p> </td> <td> <p><span>$195,000</span></p> </td> </tr></table>"
+   ]
+  }
+ },
+ "neuf": {
+  "circulars": 63,
+  "errors": [],
+  "read": 63,
+  "served": [
+   48,
+   48
+  ],
+  "with_count_table": 1,
+  "count_table_not_served": [],
+  "changed": {},
+  "rows_above_total": []
  }
 }

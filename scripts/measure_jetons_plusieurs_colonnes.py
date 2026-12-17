@@ -22,7 +22,7 @@ from scripts import measure_nombre_de_titres as counts
 from scripts.measure_actions_administrateurs import ROOT
 from scripts.measure_remuneration_dirigeant import ATTEMPTS
 
-RAW = ROOT / "jetons-plusieurs-colonnes-brut.json"
+RAWS = (ROOT / "jetons-plusieurs-colonnes-brut.json", ROOT / "jetons-plusieurs-colonnes-brut-2.json")
 OUT = ROOT / "jetons-plusieurs-colonnes.json"
 BEFORE = "40b86723"
 # Les neuf societes des gels, SDOT (milliers), puis des tableaux deja justes, dont les titres detenus ou suivis.
@@ -32,18 +32,31 @@ UNCHANGED = ("NESR", "CMMB", "JPM", "JNJ", "ARR", "ULH", "KRMD", "VSTS", "CUZ", 
 PHRASES = ("Fees Earned or Paid in Stock", "Fees Paid in Stock", "Fees Earned in Stock", "Stock Retainer",
            "Equity Retainer", "Other Fees Earned or Paid in Cash", "Committee Fees Earned or Paid in Cash",
            "Bank Fees Earned", "Fees Earned or Paid in Shares")
-SINCE, UNTIL = "2025-06-17", "2026-12-17"
+SECOND = ("Fees Elected to be Paid in Stock", "Fees Paid in Shares", "Cash Retainer Paid in Stock",
+          "Fees Taken in Stock", "Retainer Paid in Stock", "Meeting Fees Paid in Cash", *PHRASES)
+YEARS = (("2025-06-17", "2026-12-17"), ("2022-06-17", "2025-06-16"))
 
 
-def panels() -> dict[str, list[str]]:
-    """`hors_total` : servies a cote de leur total a D210-5. `neuf` : la forme, jamais gelee ni relue."""
+def panels(second: bool) -> dict[str, list[str]]:
+    """`hors_total` : servies a cote de leur total a D210-5. `neuf` : la forme, jamais gelee ni relue.
+
+    `neuf_2` et `juste_2` (une societe sur douze de celles que D210-5 servait sur leur total)
+    jugent la regle retouchee apres lecture du premier relevé (CVS).
+    """
     read: dict[str, dict] = {}
     for path in counts.RAW.values():
         read |= json.loads(path.read_text(encoding="utf-8"))["symbols"]
     off = sorted(s for s, r in read.items()
                  if any(row["total"] and not counts._ties(row) for row in r.get("after", ())))
-    counts.PHRASES, counts.SINCE, counts.UNTIL = PHRASES, SINCE, UNTIL
+    counts.PHRASES = SECOND if second else PHRASES
+    counts.SINCE, counts.UNTIL = YEARS[second]
     known = {*read, *CONTROL, *UNCHANGED}
+    if second:
+        first = json.loads(RAWS[0].read_text(encoding="utf-8"))["panels"]
+        known |= {s for rows in first.values() for s in rows}
+        right = sorted(s for s, r in read.items() if r.get("after") and s not in off)
+        return {"controle_2": [*CONTROL, "CVS", "A", "FMCB"], "inchange_2": list(UNCHANGED),
+                "juste_2": right[::12], "neuf_2": [s for s in counts.new_panel() if s not in known]}
     return {"controle": list(CONTROL), "inchange": list(UNCHANGED), "hors_total": off,
             "neuf": [s for s in counts.new_panel() if s not in known]}
 
@@ -71,7 +84,7 @@ def _fetch_one(symbol: str, chains: tuple) -> dict:
             "before": read[0], "after": read[1], "seconds": seconds, "grids": several[:3]}
 
 
-def fetch() -> dict:
+def fetch(second: bool) -> dict:
     # edgartools journalise en INFO le contact declare, en clair.
     logging.getLogger("edgar").setLevel(logging.ERROR)
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -89,7 +102,7 @@ def fetch() -> dict:
     with ThreadPoolExecutor(3) as pool:
         return {"read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "panels": {panel: dict(zip(symbols, pool.map(one, symbols)))
-                           for panel, symbols in panels().items()}}
+                           for panel, symbols in panels(second).items()}}
 
 
 def analyse(rows: dict[str, dict]) -> dict:
@@ -112,20 +125,21 @@ def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     counts.BEFORE = BEFORE
     if args.fetch:
-        if RAW.exists():  # un gel ne se relit pas
+        target = next((p for p in RAWS if not p.exists()), None)
+        if target is None:  # un gel ne se relit pas
             return 0
         if not os.environ.get("EDGAR_IDENTITY"):
             sys.stdout.write("EDGAR_IDENTITY absent : rien ecrit\n")
             return 3
-        raw = fetch()
+        raw = fetch(target == RAWS[1])
         if any(sum("_error" in r for r in rows.values()) > len(rows) // 4 for rows in raw["panels"].values()):
             sys.stdout.write("panel illisible : rien ecrit\n")
             return 3
-        RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        target.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         return 0
     result = counts.replay(counts._chains())
-    result |= {panel: analyse(rows)
-               for panel, rows in json.loads(RAW.read_text(encoding="utf-8"))["panels"].items()}
+    result |= {panel: analyse(rows) for path in RAWS if path.exists()
+               for panel, rows in json.loads(path.read_text(encoding="utf-8"))["panels"].items()}
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     return 0

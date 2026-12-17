@@ -25,7 +25,7 @@ connaît pas (65 $ servis pour 65 000). `CMMB` ne dit l'unité que dans un autre
 - **R1** : les colonnes de jetons en numéraire sont additionnées ; celles que l'intitulé dit payées en actions
   (« stock », « shares », « units ») rejoignent les actions. « Equity Retainer » n'est des actions que si le
   sous-titre le dit.
-- **R2** : rien n'est réuni si un intitulé dit à la fois « cash » et « stock » (`CUZ`), ou si une colonne porte
+- **R2** : rien n'est réuni si un intitulé laisse le choix, « Paid in Cash or Stock » (`CUZ`), ou si une colonne porte
   ce à quoi l'administrateur a **renoncé** (`NESR`, « Waived Fees » : refus posé par D210-2).
 - **R3** : mêmes personnes, mêmes totaux, et chaque ligne changée tombe sur son total. Un tableau absent n'est
   servi qu'entier.
@@ -45,4 +45,8 @@ D210-5) ; `neuf` (recherche plein texte de neuf intitulés, sociétés jamais ge
 - **C3** : aucun total servi ne change ; aucune personne n'apparaît ni ne disparaît d'un tableau servi.
 - **C4** : le nombre de gains hors des gels est dit, même nul ; moins de trois, la règle n'est pas prouvée.
 - **C5** : moins de 3 s de plus au pire.
+- **Second relevé**, écrit après le premier et avant d'être lu : `CVS` (« Cash Fees Elected to be Paid in
+  Stock ») était écartée par R2, qui refusait le mot « cash » partout ; seul « in cash » à côté de « stock »
+  ne tranche pas. Règle retouchée, donc un panel de plus, mêmes critères : `juste_2` (une société sur douze de
+  celles que D210-5 servait sur leur total) et `neuf_2` (quinze intitulés, circulaires de 2022 à 2025).
 - **Refus** : un seul montant faux ajouté. Aucune règle retouchée après lecture sans un panel de plus.

@@ -5227,6 +5227,8 @@ def test_a_table_already_on_its_totals_is_never_reread(untitled_extractor):
     # DLTH : « asStock » collé, et « Cash » dans « in Lieu of Cash ».
     (["Fees Earned or Paidin Cash($)", "Fees Earned or Paid asStock in Lieu of Cash($)"],
      ["72,000", "60,006"], (72000, 60006)),
+    (["Fees Earned and Paid in Cash(1) ($)", "Cash Fees Elected to be Paid in Stock(2) ($)"],
+     ["41,940", "41,875"], (41940, 41875)),  # CVS
     # C : la seconde colonne est vide, aucun jeton n'était servi.
     (["Fees Earned or Paid in Cash ($)(1)", "Other Fees Earned or Paid in Cash ($)"],
      ["$210,833", "—"], (210833, None)),

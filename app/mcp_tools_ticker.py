@@ -1449,6 +1449,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         true` (dirigeants, administrateurs) : l'émetteur publie ce tableau en
         milliers, les montants ont été multipliés par mille (ENTX, EPRT).
 
+        Administrateurs : `fees_earned` additionne toutes les colonnes de jetons
+        en numéraire (WTBA, la société et sa banque) ; des jetons que l'émetteur
+        dit payés en actions sont dans `stock_awards` (JBHT).
+
         `equity_awards` (dirigeants, administrateurs) : une attribution dont
         l'émetteur ne dit pas si ce sont des actions ou des options (« Equity
         Awards » chez ORI, BRKR), ou une prime versée en actions (« Equity Bonus

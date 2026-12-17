@@ -4033,8 +4033,9 @@ def _with_whole_fees(headers: list[str], rows: list[list[str]], classify: Any,
                      parse: Any) -> tuple[list[str], list[list[str]]] | None:
     """Les jetons réunis en une colonne, ceux payés en actions avec les actions ; ou `None`.
 
-    Un intitulé qui dit à la fois « cash » et « stock » (CUZ) ne tranche pas, et des jetons
-    auxquels l'administrateur renonce (NESR) ne sont pas une paie : rien n'est réuni.
+    « Paid in Cash or Stock » (CUZ) ne tranche pas, et des jetons auxquels l'administrateur
+    renonce (NESR) ne sont pas une paie : rien n'est réuni. « Cash Fees Elected to be Paid in
+    Stock » (CVS), lui, dit des actions.
     """
     if any(map(_WAIVED.search, headers)):
         return None
@@ -4043,11 +4044,11 @@ def _with_whole_fees(headers: list[str], rows: list[list[str]], classify: Any,
     for i, title in enumerate(headers):
         if classify(title) != "fees_earned":
             continue
-        bare = re.sub(r"in\s*lieu\s*of\s*cash", "", title, flags=re.I).lower()
+        bare = _flat_cell(title).lower()
         if "equity" in bare:  # GTE : « Equity Retainer », et « Stock Awards » dessous
             bare = f"{bare} {below}"
         shares = _IN_SHARES.search(bare)
-        if "equity" in bare and not shares or shares and "cash" in bare:
+        if "equity" in bare and not shares or shares and re.search(r"in\s*cash", bare):
             return None
         (stock if shares else cash).append(i)
     if len(cash) < 2 and not stock:

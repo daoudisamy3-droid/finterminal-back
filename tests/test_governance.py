@@ -783,6 +783,80 @@ def test_peo_years_keep_an_untagged_person_whose_amounts_differ():
     assert len(year["peos"]) == 2
 
 
+# Circulaire de SOUN du 2026-04-09, exercice 2025 (D219) : un patron, cinq lignes d'ajustement.
+_SOUN_ADJUSTMENTS = {
+    "soun:GrantDateFairValueOfEquityAwardsAsReportedInSCTMember": -8780500,
+    "soun:YearEndFairValueOfEquityAwardsGrantedInTheYearMember": 8909657,
+    "soun:ChangeInFairValueOfOutstandingAndUnvestedEquityAwardsMember": -13758007,
+    "soun:FairValueAsOfVestingDateOfEquityAwardsGrantedAndVestedInTheYearMember": 1376764,
+    "soun:YearOverYearChangeInFairValueOfEquityAwardsGrantedInPriorYearsThatVestedInTheYearMember": -10624800,
+}
+_SOUN_2025 = [
+    _peo_fact(_TOTAL, "2025-12-31", 9326833), _peo_fact(_PAID, "2025-12-31", -13550053),
+    *(_peo_fact(_TOTAL, "2025-12-31", value, member) for member, value in _SOUN_ADJUSTMENTS.items()),
+]
+
+
+def test_peo_years_do_not_count_the_adjustments_as_people():
+    assert governance.build_peo_years(_SOUN_2025)["2025-12-31"] == {
+        "peo_total_comp": 9326833.0, "peo_actually_paid_comp": -13550053.0,
+        "peos": None, "peo_unavailable_reason": None,
+    }
+
+
+def test_peo_years_drop_a_proven_adjustment_from_every_year():
+    """SOUN 2023 : le tableau de l'émetteur ne s'additionne pas, 81 744 $ d'écart."""
+    amounts = zip(_SOUN_ADJUSTMENTS, (-1326000, 1178666, 301400, 138667, 145200))
+    year = governance.build_peo_years([
+        *_SOUN_2025, _peo_fact(_TOTAL, "2023-12-31", 1863978), _peo_fact(_PAID, "2023-12-31", 2220167),
+        *(_peo_fact(_TOTAL, "2023-12-31", value, member) for member, value in amounts),
+    ])["2023-12-31"]
+    assert year["peo_total_comp"] == 1863978.0 and year["peos"] is None
+
+
+def test_peo_years_keep_partial_lines_that_do_not_add_up():
+    """Sans la somme, rien ne prouve qu'une ligne est un ajustement : on ne retire personne."""
+    year = governance.build_peo_years(_SOUN_2025[:-1])["2025-12-31"]
+    assert year["peo_unavailable_reason"] == "several_peos" and len(year["peos"]) == 5
+
+
+def test_peo_years_keep_a_director_tagged_on_one_column_only():
+    """TRTX 2023 : Bouquard entier, Coleman au seul total. Deux personnes."""
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2023-12-31", 2574570, "trtx:DougBouquardMember"),
+        _peo_fact(_PAID, "2023-12-31", 2902479, "trtx:DougBouquardMember"),
+        _peo_fact(_TOTAL, "2023-12-31", 274299, "trtx:MattColemanMember"),
+    ])["2023-12-31"]
+    assert len(year["peos"]) == 2
+
+
+_OTHERS = "ecd:NonPeoNeoMember"
+
+
+def test_peo_years_do_not_count_the_standard_member_of_the_other_executives():
+    """SINT 2025 : Olson, sa répétition sans membre, et le versé moyen des autres."""
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2025-12-31", 1054010), _peo_fact(_PAID, "2025-12-31", 1048914),
+        _peo_fact(_TOTAL, "2025-12-31", 1054010, "SINT:EricOlsonMember"),
+        _peo_fact(_PAID, "2025-12-31", 1048914, "SINT:EricOlsonMember"),
+        _peo_fact(_PAID, "2025-12-31", 733060, _OTHERS),
+    ])["2025-12-31"]
+    assert year == {"peo_total_comp": 1054010.0, "peo_actually_paid_comp": 1048914.0,
+                    "peos": None, "peo_unavailable_reason": None}
+
+
+def test_peo_years_keep_the_two_directors_beside_the_other_executives():
+    """QCLS 2024 : deux patrons restent deux."""
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, "2024-12-31", 175833, "ecd:PeoMember"),
+        _peo_fact(_PAID, "2024-12-31", 175833, "ecd:PeoMember"),
+        _peo_fact(_TOTAL, "2024-12-31", 420231, "QCLS:FormerPeoMember"),
+        _peo_fact(_PAID, "2024-12-31", -1100241, "QCLS:FormerPeoMember"),
+        _peo_fact(_PAID, "2024-12-31", 188331, _OTHERS),
+    ])["2024-12-31"]
+    assert [p["executive_member"] for p in year["peos"]] == ["QCLS:FormerPeoMember", "ecd:PeoMember"]
+
+
 def test_peo_years_accept_a_rounded_double_and_refuse_a_contradiction():
     """AVGO 2025 : le tableau dit 2 268 M$, la note 2 267 505 200 $."""
     rounded = governance.build_peo_years([

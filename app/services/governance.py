@@ -592,6 +592,25 @@ _NEO_AVERAGE_CONCEPTS = {
 }
 
 
+# D219 : « dirigeants autres que le directeur général », membre standard de la SEC.
+_OTHER_EXECUTIVES = "ecd:NonPeoNeoMember"
+
+
+def _adjustment_members(people: dict[str | None, dict[str, float]]) -> set[str | None]:
+    """Les lignes qui mènent de la paie publiée à la paie versée (D219).
+
+    SOUN les balise comme des dirigeants : -10 054 500 $ de « paie » en 2022. La
+    somme le prouve, total + lignes = versé, au dollar près par ligne ; le nom du
+    membre n'est pas lu. Mesuré : `docs/phase0/ajustements-pas-patrons.md`.
+    """
+    whole = [a for a in people.values() if len(a) == len(_PEO_CONCEPTS)]
+    lines = {who: sum(a.values()) for who, a in people.items() if len(a) < len(_PEO_CONCEPTS)}
+    if len(whole) != 1 or not lines or None in lines:
+        return set()
+    gap = whole[0]["peo_total_comp"] + sum(lines.values()) - whole[0]["peo_actually_paid_comp"]
+    return set(lines) if abs(gap) <= len(lines) else set()
+
+
 def _distinct_peos(
     paid: dict[str | None, dict[str, float]], averages: dict[str, set[float]]
 ) -> dict[str | None, dict[str, float]]:
@@ -667,10 +686,21 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
         if abs(known - value) > CEO_COMP_TOLERANCE * abs(known):
             conflicts.add(key)
 
+    paid_by_year = {
+        key: {who: a for who, a in people.items() if any(a.values())}
+        for key, people in amounts.items()
+    }
+    # D219 : prouvée sur un exercice, une ligne d'ajustement l'est sur toute la
+    # circulaire. Le tableau 2023 de SOUN ne s'additionne pas (81 744 $ d'écart).
+    nobody = {_OTHER_EXECUTIVES}.union(*(
+        _adjustment_members({w: a for w, a in paid.items() if w != _OTHER_EXECUTIVES})
+        for paid in paid_by_year.values()
+    ))
     years: dict[str, dict[str, Any]] = {}
     for key, people in amounts.items():
+        paid = paid_by_year[key]
         paid = _distinct_peos(
-            {who: a for who, a in people.items() if any(a.values())},
+            {who: a for who, a in paid.items() if who not in nobody} or paid,
             averages.get(key, {}),
         )
         year: dict[str, Any] = {**dict.fromkeys(_PEO_CONCEPTS), "peos": None,

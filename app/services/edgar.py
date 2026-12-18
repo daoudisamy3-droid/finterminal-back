@@ -1392,7 +1392,10 @@ class EDGARService:
     #
     # v84 (D203-19) : un tableau titré sans le mot « Table » est lu. Un payload v83 de PCAR ou de
     # RBC ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v84"
+    #
+    # v85 (D219) : une ligne d'ajustement ou la ligne des autres dirigeants n'est plus un patron.
+    # Un payload v84 de SOUN sert -10 054 500 $ de paie pour un dirigeant qui n'existe pas.
+    _GOVERNANCE_CACHE_VERSION = "v85"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

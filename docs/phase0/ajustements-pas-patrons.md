@@ -45,3 +45,15 @@ sortent. Le nom du membre n'est jamais lu pour décider.
 - **C2** : chaque exercice modifié est relu, sur les deux moitiés.
 - **C3** : tout exercice suspect que la règle laisse est listé, avec sa cause.
 - **Refus** : une seule personne réelle retirée. Règle retouchée sur le développement seulement, jamais après le neuf.
+
+### Amendement écrit après la moitié de développement, avant d'ouvrir la moitié neuve
+
+1. La règle de la somme ne joue que s'il y a UNE ligne complète, à un dollar près par ligne retirée (arrondis).
+2. **Le membre standard `ecd:NonPeoNeoMember`** (« dirigeants autres que le directeur général », taxonomie de la SEC) n'est
+   pas un patron : il sort quand il reste quelqu'un d'autre. Seul le versé y est balisé, donc la règle des deux colonnes de
+   D206 ne le voyait pas. C'est le seul nom lu, parce qu'il est défini par la SEC et non par l'émetteur.
+3. Une ligne prouvée sur un exercice l'est sur toute la circulaire : le tableau 2023 de `SOUN` ne s'additionne pas chez
+   l'émetteur (2 301 911 calculé, 2 220 167 publié), avec les mêmes cinq lignes que 2024 et 2025. Une ligne sans membre
+   n'est jamais un ajustement.
+4. Les autres formes vues (total de deux patrons servi comme un troisième, une personne coupée en deux) ne sont pas
+   traitées ici : elles sont listées au résultat.

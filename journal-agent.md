@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 20:00 UTC — pilote local (Opus) : D219-6, l'exercice de trop au départ d'un patron (`#1235`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`. Dernière livraison côté front (F146), donc une dette du back.
+- **D219-5 relue en production** : `MQ` conforme (un patron en 2021 et 2022 ; en 2023, Gardner 600 764 et Khalaf 16 294 313). `Z` non relu.
+- **Fait** : une paie balisée au jour d'un départ revient à l'exercice de la ligne principale qui l'imprime ; sans elle, seule une copie exacte sort. Cache `v90`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 23 dates vidées chez 18 sociétés sur 2 145 ; chez huit, l'exercice ne servait qu'un patron sur deux. Panel neuf de 1 365 circulaires : aucune paie au mauvais exercice.
+- **Non prouvé** : dix dates restent servies (`SMTI`, `SMG`, `DT`…), § 6 du relevé. `EXC` (Commonwealth Edison) 2021 perd une copie qui n'était affichée nulle part ailleurs.
+- **Piège d'environnement** : `mesures/pytest_edgar.py` charge `edgar.proxy` avant pytest ; les tests de gouvernance se lancent alors par morceaux.
+- **À relire après déploiement** : `ticker_governance("CAT")` (plus de « 2025-04-30 »), `("CACC")` et `("AR")` (deux patrons en 2025).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 18:50 UTC — pilote local (Opus) : D219-5, la paie d'un patron sous le nom d'un autre (`#1233`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`. `front#298` (F146) encore en CI, donc la première dette du back. Elle est verte depuis 18:29 UTC, à fusionner par le pilote.

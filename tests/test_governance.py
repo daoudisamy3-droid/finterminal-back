@@ -685,7 +685,7 @@ def test_peo_years_drop_the_dash_of_those_who_were_not_in_office():
     year = governance.build_peo_years(PODD_PEO_FACTS)["2024-12-31"]
     assert year == {
         "peo_total_comp": 13302350.0, "peo_actually_paid_comp": 32707769.0,
-        "peos": None, "peo_unavailable_reason": None,
+        "peos": None, "peos_combined": None, "peo_unavailable_reason": None,
     }
 
 
@@ -730,7 +730,7 @@ def test_peo_years_count_neither_the_repeat_nor_the_average_of_the_others():
     """ENTX : une seule directrice générale, trois `peos` servis (D206)."""
     assert governance.build_peo_years(ENTX_PEO_FACTS)["2025-12-31"] == {
         "peo_total_comp": 1482000.0, "peo_actually_paid_comp": 1351000.0,
-        "peos": None, "peo_unavailable_reason": None,
+        "peos": None, "peos_combined": None, "peo_unavailable_reason": None,
     }
 
 
@@ -755,7 +755,7 @@ def test_peo_years_complete_a_partial_repeat(partial):
         _peo_fact(_PAID, "2026-01-31", 1500000, partial),
     ])["2026-01-31"]
     assert year == {"peo_total_comp": 1760467.0, "peo_actually_paid_comp": 1500000.0,
-                    "peos": None, "peo_unavailable_reason": None}
+                    "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
 
 
 _MA_2024 = [_peo_fact(_TOTAL, "2024-12-31", 30099482, "ma:MiebachMember"),
@@ -766,7 +766,7 @@ def test_peo_years_complete_the_only_named_person():
     """MA 2024 : le total sous Miebach, le versé sans membre."""
     year = governance.build_peo_years(_MA_2024)["2024-12-31"]
     assert year == {"peo_total_comp": 30099482.0, "peo_actually_paid_comp": 53750011.0,
-                    "peos": None, "peo_unavailable_reason": None}
+                    "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
 
 
 @pytest.mark.parametrize("extra", [
@@ -827,7 +827,7 @@ _SOUN_2025 = [
 def test_peo_years_do_not_count_the_adjustments_as_people():
     assert governance.build_peo_years(_SOUN_2025)["2025-12-31"] == {
         "peo_total_comp": 9326833.0, "peo_actually_paid_comp": -13550053.0,
-        "peos": None, "peo_unavailable_reason": None,
+        "peos": None, "peos_combined": None, "peo_unavailable_reason": None,
     }
 
 
@@ -869,7 +869,7 @@ def test_peo_years_do_not_count_the_standard_member_of_the_other_executives():
         _peo_fact(_PAID, "2025-12-31", 733060, _OTHERS),
     ])["2025-12-31"]
     assert year == {"peo_total_comp": 1054010.0, "peo_actually_paid_comp": 1048914.0,
-                    "peos": None, "peo_unavailable_reason": None}
+                    "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
 
 
 def test_peo_years_keep_the_two_directors_beside_the_other_executives():
@@ -882,6 +882,68 @@ def test_peo_years_keep_the_two_directors_beside_the_other_executives():
         _peo_fact(_PAID, "2024-12-31", 188331, _OTHERS),
     ])["2024-12-31"]
     assert [p["executive_member"] for p in year["peos"]] == ["QCLS:FormerPeoMember", "ecd:PeoMember"]
+
+
+def _phun(end, total, paid, people):
+    return [_peo_fact(_TOTAL, end, total), _peo_fact(_PAID, end, paid),
+            *(_peo_fact(_TOTAL, end, value, member) for member, value in people.items())]
+
+
+_PHUN_2025 = _phun("2025-12-31", 485369, 485369,
+                   {"phun:JeremyKrolMember": 307417, "phun:StephenChenMember": 177952})
+
+
+def test_peo_years_serve_the_sum_of_two_directors_apart():
+    """PHUN 2025 (D219-2) : la ligne sans nom vaut Krol + Chen, et porte le seul versé."""
+    year = governance.build_peo_years(_PHUN_2025)["2025-12-31"]
+    assert [p["executive_member"] for p in year["peos"]] == ["phun:JeremyKrolMember", "phun:StephenChenMember"]
+    assert year["peos_combined"] == {"peo_total_comp": 485369.0, "peo_actually_paid_comp": 485369.0}
+    assert year["peo_unavailable_reason"] == "several_peos" and year["peo_total_comp"] is None
+
+
+def test_peo_years_carry_a_proven_sum_to_the_other_years():
+    """PHUN 2023 : 691 361 publié pour 778 251 additionnés, la même ligne sans nom."""
+    people = {"phun:MichaelSnavelyMember": 282551, "phun:RussellBuyseMember": 495700}
+    facts = _phun("2023-12-31", 691361, 778251, people)
+    assert len(governance.build_peo_years(facts)["2023-12-31"]["peos"]) == 3
+    year = governance.build_peo_years(_PHUN_2025 + facts)["2023-12-31"]
+    assert len(year["peos"]) == 2
+    assert year["peos_combined"] == {"peo_total_comp": 691361.0, "peo_actually_paid_comp": 778251.0}
+
+
+def test_peo_years_keep_the_untagged_person_of_a_year_with_one_other():
+    """Une somme prouvée ailleurs ne retire personne quand une seule autre ligne reste."""
+    year = governance.build_peo_years(
+        _PHUN_2025 + _phun("2022-12-31", 900000, 800000, {"phun:RussellBuyseMember": 495700})
+    )["2022-12-31"]
+    assert len(year["peos"]) == 2 and year["peos_combined"] is None
+
+
+def test_peo_years_keep_a_named_person_whose_amount_was_a_sum_another_year():
+    """TCRT balise la somme de 2025 sous « Boyle » : ailleurs, ce nom reste une personne."""
+    def facts(end, boyle):
+        return [_peo_fact(_TOTAL, end, value, f"tcrt:{who}Member")
+                for who, value in (("Mrboyle", boyle), ("MrWeis", 152044), ("Mrhogue", 143492))]
+    years = governance.build_peo_years(facts("2025-12-31", 295536) + facts("2024-12-31", 800000))
+    assert len(years["2025-12-31"]["peos"]) == 2 and len(years["2024-12-31"]["peos"]) == 3
+
+
+def test_peo_years_join_the_two_halves_of_a_published_sum():
+    """COCP 2025 : le total commun sous un membre, le versé commun sans membre."""
+    end, both = "2025-12-31", "COCP:PrincipalExecutiveOfficersMember"
+    year = governance.build_peo_years([
+        _peo_fact(_TOTAL, end, 513672, both), _peo_fact(_PAID, end, 513677),
+        _peo_fact(_TOTAL, end, 265000, "COCP:JamesMartinMember"), _peo_fact(_PAID, end, 265005, "COCP:JamesMartinMember"),
+        _peo_fact(_TOTAL, end, 248672, "COCP:SamLeeMember"), _peo_fact(_PAID, end, 248672, "COCP:SamLeeMember"),
+    ])[end]
+    assert len(year["peos"]) == 2
+    assert year["peos_combined"] == {"peo_total_comp": 513672.0, "peo_actually_paid_comp": 513677.0}
+
+
+def test_a_published_sum_still_vouches_for_the_pay_ratio():
+    """Le règlement laisse additionner deux dirigeants pour le ratio : le témoin reste."""
+    years = governance.build_peo_years(_PHUN_2025)
+    assert sorted(governance.latest_peo_totals(years)) == [177952.0, 307417.0, 485369.0]
 
 
 def test_peo_years_accept_a_rounded_double_and_refuse_a_contradiction():

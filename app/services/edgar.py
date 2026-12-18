@@ -1395,7 +1395,10 @@ class EDGARService:
     #
     # v85 (D219) : une ligne d'ajustement ou la ligne des autres dirigeants n'est plus un patron.
     # Un payload v84 de SOUN sert -10 054 500 $ de paie pour un dirigeant qui n'existe pas.
-    _GOVERNANCE_CACHE_VERSION = "v85"
+    #
+    # v86 (D219-2) : la somme de plusieurs patrons sort de `peos` et passe dans `peos_combined`.
+    # Un payload v85 de PHUN sert trois patrons en 2025, dont le total des deux autres.
+    _GOVERNANCE_CACHE_VERSION = "v86"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

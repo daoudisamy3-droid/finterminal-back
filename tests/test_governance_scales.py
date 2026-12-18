@@ -68,6 +68,14 @@ def test_several_officers_are_withheld_together():
     assert got["scale_errors"] == ["neo_avg_total_comp", "neo_avg_actually_paid_comp", "peos"]
 
 
+def test_the_published_sum_of_the_officers_is_withheld_with_them():
+    people = [{"executive_member": m, "peo_total_comp": 307417000.0, "peo_actually_paid_comp": None} for m in "ab"]
+    both = {"peo_total_comp": 614834000.0, "peo_actually_paid_comp": 614834000.0}
+    got = one(year(peos=people, peos_combined=both), rows=sct(307417), by_thousand=True)
+    assert got["peos"] is None and got["peos_combined"] is None
+    assert got["scale_errors"] == ["peos", "peos_combined"]
+
+
 @pytest.mark.parametrize("total,paid,table,scale", [
     (8623000.0, 11094359597.0, 8623000, 0),  # PLTR 2025
     (33115.0, 253610579.0, 40001, 0),  # AXON 2021

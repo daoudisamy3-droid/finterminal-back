@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 04:50 UTC — pilote local (Opus) : D203-12, la paie des dirigeants d'Allient (`#1214`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-12, première dette `PRÊT` du tableau.
+- **Fait** : un tableau trouvé sans « year » ni « total » (les cibles de prime d'`ALNT`) est tenu pour non trouvé, la recherche par titre de D188 sert alors le vrai. Cache `v75`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `ALNT` 13 lignes (0 avant), Warzala 2025 sur le total balisé. 2 653 + 2 471 grilles gelées : aucun changement. 18 circulaires neuves sur deux panels : rien ne change. Michaud 2024 publiée 10 000 $ sous ses cases : servie telle que publiée, hors total.
+- **Trouvé** : un test dépendant de l'ordre a montré que D191 passe `True` à la place d'un tableau ; règle gardée par `hasattr`.
+- **À relire après déploiement** : `ticker_governance("ALNT")` (13 dirigeants, `rows_off_total` 1).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-13 (`NUTX`, `BB` d'abord).
+
 ## 2026-12-18 03:25 UTC — pilote local (Opus) : R88, la vue détaillée d'un secteur relue en ligne (`#1213`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`.

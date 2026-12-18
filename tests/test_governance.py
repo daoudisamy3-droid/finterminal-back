@@ -5019,7 +5019,9 @@ def _gapped(*earlier, header=_GAPPED):
     (("2024", "90,000", "1,000", "400", "91,400"), (90000, 1000, 91400)),
     (("2024", "90,000", "—", "400", "90,400"), (90000, None, 90400)),
     (("2024", "90,000", "1,000", "400", "99,000"), None),  # ce qui est imprimé ne tombe pas juste
-    (("2024", "90,000", "1.000", "400", "91,400"), None),  # montant mal écrit
+    (("2024", "90,000", "1,00", "400", "91,400"), None),  # montant mal écrit
+    # D203-23 : refusé jusque-là comme mal écrit ; le point est une virgule, et la ligne tombe juste.
+    (("2024", "90,000", "1.000", "400", "91,400"), (90000, 1000, 91400)),
 ])
 def test_a_row_is_proven_by_what_is_printed(untitled_extractor, cells, served):
     """D203-6 : la première ligne sortait avec ce trou, les autres étaient tues."""
@@ -6835,3 +6837,35 @@ def test_an_advisor_is_not_a_person(untitled_extractor):
     found = untitled_extractor.extract_summary_compensation(page) or []
     assert [(e.name, e.year, e.total) for e in found] == [
         ("James K. McCarthy", 2018, 339628), ("James K. McCarthy", 2017, 302162)]
+
+
+# ── D203-23 : un point tapé à la place de la virgule ────────────────
+
+_BOARD_HEADER = ["Name", "Fees Earned or Paid in Cash ($)", "Stock Awards ($)", "All Other Compensation ($)", "Total ($)"]
+
+
+def test_a_point_typed_for_the_comma_is_a_thousand(untitled_extractor):
+    """SYBT : « 71.400 » était servi 71 $, pour un total de 126 565."""
+    page = _pay_page([_BOARD_HEADER], ["Arvin", "71.400", "54,000", "1,165", "126,565"],
+                     ["Bickel", "73,125", "54,000", "1,165", "128,290"], title="Director Compensation Table")
+    found = untitled_extractor.extract_director_compensation(page)
+    assert [(e.name, e.fees_earned, e.total) for e in found] == [("Arvin", 71400, 126565), ("Bickel", 73125, 128290)]
+
+
+def test_a_total_typed_with_a_point_is_a_thousand_too(untitled_extractor):
+    """CSBB : c'est le total qui est mal écrit, et l'émetteur l'additionne à 10 $ près."""
+    page = _pay_page([_PLAIN], ["Ann Lee", "2025", "330,000", "47,500", "377,500"],
+                     ["", "2024", "330,000", "47,500", "377.490"], ["", "2023", "300,000", "40,000", "340,000"],
+                     ["", "2022", "300,000", "30,000", "330,000"])
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [e.total for e in found] == [377500, 377490, 340000, 330000]
+
+
+@pytest.mark.parametrize(("row", "read"), [
+    (["Arvin", "$ 71.400", "54,000"], ["Arvin", "$ 71,400", "54,000"]),
+    (["Arvin", "71.400", "54.000"], ["Arvin", "71.400", "54.000"]),  # rien ne dit la virgule
+    (["Arvin", "71.40", "54,000"], ["Arvin", "71.40", "54,000"]),  # des centimes
+    (["Arvin", "0.400", "54,000"], ["Arvin", "0.400", "54,000"]),
+])
+def test_only_a_row_that_writes_commas_is_read_so(row, read):
+    assert governance._with_typed_commas(row) == read

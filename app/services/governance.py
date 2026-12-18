@@ -2744,6 +2744,32 @@ def _amount_cells(row: list[str]) -> set[str]:
     return {c for c in cells if _GROUPED_AMOUNT.fullmatch(c)}
 
 
+_LONE_POINT = re.compile(r"(\$?\s*[1-9]\d{0,2})\.(\d{3})")
+
+
+def _with_typed_commas(cells: list[str]) -> list[str]:
+    """« 71.400 » devient « 71,400 » si un autre montant de la ligne est écrit avec une virgule.
+
+    Sans ce voisin, un tableau publié en milliers serait multiplié par mille.
+    """
+    if not _amount_cells(cells):
+        return cells
+    return [f"{m[1]},{m[2]}" if (m := _LONE_POINT.fullmatch(c)) else c for c in cells]
+
+
+def read_typed_commas(extractor: Any) -> None:
+    """D203-23 : un point tapé à la place de la virgule ne divise plus un montant par mille.
+
+    SYBT imprime « 71.400 » pour 71 400 $ de jetons, et 71 $ étaient servis. Posé en PREMIER :
+    toutes les lectures partent de cette grille (`docs/phase0/point-pour-virgule.md`).
+    """
+    if getattr(extractor, "_reads_typed_commas", False):
+        return
+    extract_grid = extractor._extract_table_grid
+    extractor._extract_table_grid = lambda table: [_with_typed_commas(row) for row in extract_grid(table)]
+    extractor._reads_typed_commas = True
+
+
 def _stacked_grid(grid: list[list[str]], directors: bool) -> list[list[str]] | None:
     """La grille dont les lignes d'en-tête sont empilées en une, ou `None`.
 
@@ -4534,7 +4560,8 @@ def _spanned_rows(table: Any) -> list[list[tuple[int, int, str]]]:
             column += width
         busy = {i: left - 1 for i, left in busy.items() if left > 1}
         if row:
-            rows.append(row)
+            texts = _with_typed_commas([text for _, _, text in row])
+            rows.append([(c, w, text) for (c, w, _), text in zip(row, texts)])
     return rows
 
 

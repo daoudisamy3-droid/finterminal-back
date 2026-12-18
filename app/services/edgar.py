@@ -1417,7 +1417,10 @@ class EDGARService:
     #
     # v92 (D203-21) : un tableau où chacun n'a que son salaire est lu, et « Other Annual
     # Compensation » aussi. Un payload v91 de CAPS, RMCO ou ZEO n'a aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v92"
+    #
+    # v93 (D203-23) : un montant imprimé avec un point pour virgule n'est plus divisé par mille.
+    # Un payload v92 de SYBT sert 71 $ de jetons à Arvin, pour 71 400 publiés.
+    _GOVERNANCE_CACHE_VERSION = "v93"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2399,6 +2402,7 @@ def _fetch_governance_sync(
     from edgar import Company, Filing  # import local : pas d'edgartools au boot.
     from edgar.proxy import html_extractor
 
+    governance.read_typed_commas(html_extractor)  # D203-23, avant toutes les autres
     governance.relax_proxy_headers(html_extractor)  # D172
     governance.read_people_names(html_extractor)  # D174
     # D195-1, après D174 (qui repart de zéro à chaque relecture) et avant D192.

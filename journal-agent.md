@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 09:50 UTC — pilote local (Opus) : D217, des paies et des rendements à la mauvaise échelle (`#1220`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D217 prise avant D203-17 : un montant faux passe avant des tableaux absents.
+- **Fait** : un montant que la circulaire contredit elle-même sort à `null`, nommé par `scale_errors` ; rien de recalculé. Cache `v80`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : les cadres `ecd` de la SEC donnent toute la population (2 146 sociétés) en 36 requêtes. 32 sociétés avec un rendement faux, et six avec une paie × 1 000 (`LMAT`, `AOUT`, `WOR`, `UHAL`, `OSW`, `STRO`). 0 témoin touché sur 60 ; `PLTR`, `TSLA`, `AXON` inchangés. 10 144 tests, aucun échec, en 14 min sur six parts.
+- **Trouvé** : la relecture avant / après a vu `OSW` servir son salaire médian comme paie du patron, avec une première version ; aucun test ne le disait. Corrigé.
+- **Non tenu** : `CBL` (pairs 2024 à 9 387) reste servi, rien ne le prouve faux. Règles écrites après lecture des cadres et de douze circulaires, avant le panel des échelles.
+- **Piège** : trois tests de `test_governance_circulaire.py` échouent quand ce fichier est lancé sans `test_governance.py` (`'edgar' is not a package`) ; ils passent dans la suite.
+- **À relire après déploiement** : `ticker_governance("SMR")`, `("LMAT")` (`ceo_compensation` 3 780 990), `("PLTR")`.
+- **Au réveil suivant** : F142 (la phrase à l'écran), puis D218 (rendements négatifs), D203-17, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 09:10 UTC — pilote local (Opus) : D203-16, la paie des dirigeants de Vuzix et d'Escalade (`#1219`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `#1218` relue en production : `SMR` 24 lignes, `HCAT` 14, justes. Aucune ligne front `PRÊT`.

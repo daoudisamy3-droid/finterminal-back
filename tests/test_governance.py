@@ -4085,6 +4085,7 @@ def test_a_missing_salary_is_read_when_the_row_then_ties(untitled_extractor):
     ("Years", "year"), ("FiscalYear", "year"), ("FISCALYEAR", "year"),
     ("Year_____(b)", "year"), ("YearEndedMarch 31", "year"), ("Years Ended March 31,", "year"),
     ("BASESALARY ($)", "salary"), ("PaidSalary($)", "salary"),
+    ("SalaryPaid ($)", "salary"), ("Salary Paid in Stock ($)", None), ("Salary Payable", None),  # VUZI
     ("Non-QualifiedDeferredCompensationEarnings($)(4)", "pension_change"),
     ("Change inNon-qualifiedDeferredCompensationEarnings(6)", "pension_change"),
     ("Yearly Retainer ($)", None), ("Multi-Year Award ($)", None), ("Change in retention plan value", None),
@@ -4374,6 +4375,39 @@ def test_a_served_row_without_its_total_is_not_unread(untitled_extractor):
     rows = [{"year": 2025, "salary": 100000, "total": None}, {"year": 2024, "salary": 90000, "total": 91000}]
     page = _pay_page([_PLAIN], *_UNREAD)
     assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_an_empty_served_row_matches_no_other_table(untitled_extractor):
+    """D203-16, CMTL : Traub 2024 n'a que des tirets, et un tableau de dilution passait pour sa paie."""
+    import lxml.html
+
+    def table(*rows):
+        return "<table>" + "".join(
+            "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows) + "</table>"
+
+    page = lxml.html.fromstring(
+        "<html><body><p>Summary Compensation Table</p>"
+        + table(["Fiscal Year", "Options Granted", "Full Value Awards", "Shares"],
+                ["2025", "—", "905,524", "29,405,000"], ["2024", "—", "1,025,996", "28,799,000"],
+                ["2023", "—", "644,598", "28,002,000"])
+        + table(_PLAIN, ["Ann Lee", "2025", "100,000", "2,000", "102,000"], ["", "2024", "—", "—", "—"])
+        + "</body></html>")
+    rows = [{"year": 2025, "salary": 100000, "total": 102000}, {"year": 2024, "salary": None, "total": None}]
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_a_row_served_by_another_amount_is_not_unread(untitled_extractor):
+    """Ni salaire ni total lus : l'attribution suffit à dire que la ligne est servie."""
+    page = _pay_page([_PLAIN], *_UNREAD)
+    rows = [{"year": 2025, "salary": None, "total": None, "bonus": 2000},
+            {"year": 2024, "salary": None, "total": 91000}]
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_a_salary_that_is_the_whole_pay_is_counted(untitled_extractor):
+    """D203-16, BB et TXMD : le salaire est aussi le total, la ligne n'était pas comptée."""
+    page = _pay_page([_PLAIN], *_UNREAD, ["Bo Ray", "2025", "50,000", "—", "50,000"])
+    assert governance.unread_pay_rows([], untitled_extractor, page) == 3
 
 
 def test_no_pay_table_is_not_a_complete_one(untitled_extractor):
@@ -5891,3 +5925,64 @@ def test_a_count_of_restricted_units_is_not_read_as_awards(untitled_extractor):
 ])
 def test_a_note_before_the_amount(untitled_extractor, cell, amount):
     assert untitled_extractor._parse_comp_dollar(cell) == amount
+
+
+# VUZI, circulaire 2026, recopiée : « SalaryPaid ». Russell 2024 est imprimé 100 $ sous ses cases.
+_VUZI_HEADER = ["Name and Principal Position", "Year", "SalaryPaid ($)", "Bonus or Commission (5) ($)",
+                "OptionAward (6)(8) ($)", "StockAward (7)(8) ($)", "All Other Compensation ($)", "Total ($)"]
+_VUZI = (["Paul Travers, President", "2025", "471,064", "28,750", "—", "919,416", "30,625", "1,449,855"],
+         ["and Chief Executive Officer", "2024", "376,761", "21,563", "618,125", "—", "19,979", "1,036,428"],
+         ["Grant Russell, Chief Financial", "2025", "435,340", "18,630", "—", "372,362", "31,912", "858,244"],
+         ["Officer and Executive Vice President", "2024", "386,872", "13,736", "306,923", "—", "25,301", "732,732"],
+         ["Peter Jameson, Chief Operating", "2025", "101,695", "21,994", "—", "—", "7,770", "131,459"],
+         ["Officer (former)", "2024", "308,076", "16,216", "357,938", "—", "11,289", "693,519"],
+         ["Chris Parkinson, President Enterprise Solutions", "2025", "103,844", "—", "—", "2,472,500", "5,525",
+          "2,581,869"])
+
+
+def test_a_salary_paid_is_the_salary(untitled_extractor):
+    """D203-16, VUZI : chaque ligne manquait de son seul salaire, et rien n'était servi."""
+    page = _pay_page([_VUZI_HEADER], *_VUZI)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.salary, e.total) for e in found] == [
+        ("Paul Travers", 2025, 471064, 1449855), ("Paul Travers", 2024, 376761, 1036428),
+        ("Grant Russell", 2025, 435340, 858244), ("Grant Russell", 2024, 386872, 732732),
+        ("Peter Jameson", 2025, 101695, 131459), ("Peter Jameson", 2024, 308076, 693519),
+        ("Chris Parkinson", 2025, 103844, 2581869)]
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 1
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+# ESCA, circulaire 2026, recopiée : Glazer a touché des jetons d'administrateur avant d'être dirigeant.
+_ESCA_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Director Fees Earned or Paid in Cash ($)(1)",
+                "Cash Bonus ($)", "Stock Awards ($)", "Non-Equity Incentive Plan Compensation ($)",
+                "All Other Compensation($)", "Total ($)"]
+_ESCA = (["Walter P. Glazer, Jr.", "2025", "140,635", "118,000", "-", "191,938", "100,000", "-", "550,573"],
+         ["Former President & Chief Executive Officer", "2024", "515,000", "-", "-", "736,509", "414,469", "-",
+          "1,665,978"],
+         ["Patrick J. Griffin", "2025", "234,044", "-", "-", "82,690", "162,185", "9,242", "488,161"],
+         ["Interim President & Chief Executive Officer", "2024", "200,318", "-", "-", "80,766", "123,814", "12,808",
+          "417,706"])
+
+
+def test_director_fees_paid_to_an_executive_do_not_empty_the_table(untitled_extractor):
+    """D203-16, ESCA : les jetons ne sont rangés nulle part, `rows_off_total` compte la ligne."""
+    page = _titled_page(_ESCA_HEADER, *_ESCA)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.salary, e.other_compensation, e.total) for e in found] == [
+        ("Walter P. Glazer, Jr.", 2025, 140635, None, 550573), ("Walter P. Glazer, Jr.", 2024, 515000, None, 1665978),
+        ("Patrick J. Griffin", 2025, 234044, 9242, 488161), ("Patrick J. Griffin", 2024, 200318, 12808, 417706)]
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 1
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize(("title", "fees"), [
+    ("Tax Gross-Ups ($)", "118,000"),  # intitulé inconnu : D203-15 refuse, et refuse encore
+    (_ESCA_HEADER[3], "117,000"),  # les jetons n'expliquent pas tout le manque
+])
+def test_money_the_director_fees_do_not_explain_still_refuses(untitled_extractor, title, fees):
+    page = _pay_page([[*_ESCA_HEADER[:3], title, *_ESCA_HEADER[4:]]],
+                     [*_ESCA[0][:3], fees, *_ESCA[0][4:]], *_ESCA[1:])
+    assert not untitled_extractor.extract_summary_compensation(page)

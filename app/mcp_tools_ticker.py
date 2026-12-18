@@ -1465,8 +1465,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `executive_compensation.rows_not_read` : lignes de paie (un dirigeant,
         un exercice) que l'émetteur publie et que nous n'avons pas lues. Au-dessus
-        de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau existe (ESCA :
-        7) ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
+        de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau
+        existe ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
         faute d'intitulé reconnu, la ligne étant alors sous son `total` (PRK,
         « Annual Incentive Compensation ») ; `null` : tableau non reconnu, on ne sait pas.
 
@@ -1474,7 +1474,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         cases, `equity_awards` comprise, s'écartent du `total` publié de plus de
         2 unités publiées (2 000 $ en milliers). Il ne dit PAS qui se trompe :
         l'émetteur qui additionne mal (PODD : 1, Huffines) ou une colonne que nous
-        ne lisons pas (PRK : 9 sur 9). Une ligne sans total n'est pas comptée.
+        ne lisons pas (PRK : 9 sur 9 ; ESCA : 1, 118 000 $ de jetons
+        d'administrateur touchés par un dirigeant, sans colonne ici). Une ligne sans total n'est pas comptée.
 
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :

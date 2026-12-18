@@ -2914,6 +2914,33 @@ def _with_one_pension(grid: list[list[str]], parse: Any) -> list[list[str]]:
     return _merged_awards(grid[0], grid[1:], columns, None, parse, "Change in Pension Value ($)")
 
 
+_DIRECTOR_FEES = re.compile(r"\s*directors?(?:['’]s?)?\s*fees?\b", re.I)
+
+
+def _without_director_fees(rows: list[dict], grid: list[list[str]]) -> tuple[list[dict], list[list[str]]]:
+    """D203-16, ESCA : sans les lignes dont tout le manque est imprimé sous « Director Fees ».
+
+    Aucune colonne servie ne porte les jetons d'un dirigeant qui fut administrateur, et
+    l'émetteur leur donne la leur : la ligne sort telle que publiée, `rows_off_total` la compte.
+    """
+    header = grid[0]
+    start = next((i for i, c in enumerate(header) if _DIRECTOR_FEES.match(c)), None)
+    if start is None:
+        return rows, grid
+    end = next((i for i in range(start + 1, len(header)) if header[i].strip()), len(header))
+    explained: dict[int, dict] = {}
+    for k, row in enumerate(grid[1:], 1):
+        for entry in rows:
+            total = entry["total"]
+            if total is None or not any(_is_bare_year(c) and str(entry["year"]) in c for c in row):
+                continue
+            missing = total - sum(entry[c] or 0 for c in _COMPENSATION_COLUMNS if c != "total")
+            if missing > 0 and f"{total:,}" in _amount_cells(row) and _amount_cells(row[start:end]) == {f"{missing:,}"}:
+                explained[k] = entry
+    return ([r for r in rows if not any(r is e for e in explained.values())],
+            [row for k, row in enumerate(grid) if k not in explained])
+
+
 def read_untitled_tables(extractor: Any) -> None:
     """D203 : un tableau de paie mal intitulé n'est plus perdu.
 
@@ -2952,7 +2979,7 @@ def read_untitled_tables(extractor: Any) -> None:
             finally:
                 reading.grid = None
             people = {e.name for e in found}
-            if (_stacked_rows_hold([vars(e) for e in found], grid, _COMPENSATION_COLUMNS)
+            if (_stacked_rows_hold(*_without_director_fees([vars(e) for e in found], grid), _COMPENSATION_COLUMNS)
                     and all(len(n.split()) > 1 and not _FUNCTION_WORD.search(n) for n in people)):
                 return found
         return entries
@@ -2967,7 +2994,8 @@ def read_untitled_tables(extractor: Any) -> None:
 _TITLE_END_NOTES = r"\d{0,2}\W*(?:\(\$\)\W*)?(?:\(\w{1,2}\)\W*)*$"
 _NEAR_TITLES = (
     ("year", re.compile(r"\s*(?:fiscal|calendar)?\s*years?(?![a-df-z])[^$]*", re.I)),  # DLTH « Years »
-    ("salary", re.compile(r"\s*(?:annual|base|paid)\s*salary\b", re.I)),  # CHDN « BaseSalary »
+    # CHDN « BaseSalary » ; VUZI « SalaryPaid ($) » (D203-16).
+    ("salary", re.compile(r"\s*(?:(?:annual|base|paid)\s*salary\b|salary\s*paid(?!\s*in)\b)", re.I)),
     ("pension_change", re.compile(r"(?:change\s*in\s*)?non-?\s*qualified\s*deferred\s*comp", re.I)),
     ("total", re.compile(r"\s*(?:sec\s*total|totals)" + _TITLE_END_NOTES, re.I)),  # ABT, SIEB
     ("other_compensation", re.compile(r"\s*other" + _TITLE_END_NOTES, re.I)),  # PJT « Other3($) »
@@ -3249,18 +3277,22 @@ def unread_pay_rows(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> in
     """D203-5 : combien de lignes payées le tableau publie sans qu'elles soient servies.
 
     Une ligne payée porte un exercice et deux montants ; elle est servie quand son
-    exercice et son total (à défaut, son salaire) le sont. Le tableau est celui qui porte une ligne servie, ou
-    le premier qui en a la forme quand rien ne l'est. `None` : aucun tableau reconnu, on
-    ne sait pas (`docs/phase0/exercices-non-lus.md`).
+    exercice et son total (à défaut, son salaire, puis un autre montant) le sont. Le tableau est
+    celui qui porte une ligne servie, ou le premier qui en a la forme quand rien ne l'est.
+    `None` : aucun tableau reconnu, on ne sait pas (`docs/phase0/exercices-non-lus.md`).
+    D203-16 : une ligne servie de tirets n'apparie rien (CMTL, un tableau de dilution), et un
+    salaire qui est aussi le total est une ligne payée (BB).
     """
-    served = {(str(row["year"]), row["salary"] if row["total"] is None else row["total"]) for row in rows}
+    served = {(str(row["year"]), next((v for c in ("total", "salary", *_COMPENSATION_COLUMNS)
+                                       if (v := row.get(c)) is not None), None)) for row in rows}
+    served = {(year, amount) for year, amount in served if amount is not None}
     # Les mesures rejouent leurs grilles gelées sans page : rien à compter non plus.
     for raw in _titled_grids(extractor, tree, False, loose=True) if hasattr(tree, "iter") else ():
         paid = []
         for row in raw:
             cells = [_POINT_FOR_COMMA.sub(",", _CELL_NOTES.sub("", c.strip()).strip()) for c in row]
             year = next(filter(_is_bare_year, cells), None)
-            if year and len(_amount_cells(cells)) > 1:
+            if year and sum(len(_amount_cells([c])) for c in cells) > 1:
                 paid.append({(year, extractor._parse_comp_dollar(c)) for c in cells})
         unread = sum(not cells & served for cells in paid)
         if unread < len(paid) or paid and not rows and _stacked_grid(_with_titled_columns(raw), False):

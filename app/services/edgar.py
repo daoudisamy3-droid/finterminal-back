@@ -1374,7 +1374,10 @@ class EDGARService:
     #
     # v78 (D203-15) : une ligne que l'émetteur totalise trop haut, « RSUs » et une note devant un
     # montant ne vident plus le tableau. Un payload v77 de HCAT ou de SMR ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v78"
+    #
+    # v79 (D203-16) : « Salary Paid » est le salaire, les jetons d'un dirigeant ne vident plus le
+    # tableau. Un payload v78 de VUZI ou d'ESCA ne sert aucun dirigeant ; CMTL y perd deux lignes inventées.
+    _GOVERNANCE_CACHE_VERSION = "v79"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

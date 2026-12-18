@@ -37,4 +37,8 @@ Circulaires lues avec la chaîne de `main` (`31bb5bcf`).
   « Salary Paid Bonus » et « Director Fees Salary Bonus » (titres jamais relus) : aucun montant juste ne change.
 - **C5** : aucune lecture ne dépasse 12 s du fait des règles.
 - **C6** : sur les pages des panels, un compte `rows_not_read` qui change est relu contre la page.
+- **Second panel, fixé le même jour avant de le lire** : `cible` est vide, les 5 959 titres des lots passés
+  couvrent toutes les réponses de la recherche. `relu` : les 24 premiers titres que rendent « Salary Paid Bonus »,
+  « Principal Position Year Salary Paid » puis « Salary Paid », **déjà relus ou non**, lus en direct avec les deux
+  chaînes. Ce n'est pas un panel neuf ; c'est celui où R1 a le plus de chances de se tromper. Mêmes C3 à C6.
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.

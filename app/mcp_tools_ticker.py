@@ -1470,6 +1470,12 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         faute d'intitulé reconnu, la ligne étant alors sous son `total` (PRK,
         « Annual Incentive Compensation ») ; `null` : tableau non reconnu, on ne sait pas.
 
+        `rows_off_total` (dirigeants, administrateurs) : lignes servies dont les
+        cases, `equity_awards` comprise, s'écartent du `total` publié de plus de
+        2 unités publiées (2 000 $ en milliers). Il ne dit PAS qui se trompe :
+        l'émetteur qui additionne mal (PODD : 1, Huffines) ou une colonne que nous
+        ne lisons pas (PRK : 9 sur 9). Une ligne sans total n'est pas comptée.
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

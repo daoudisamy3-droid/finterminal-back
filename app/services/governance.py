@@ -2088,7 +2088,9 @@ def read_far_table(extractor: Any) -> None:
     extractor._reads_far_table = True
 
 
-MAX_HEADER_ROWS = 8
+# D203-10 : 8 laissait LHX vide (deux lignes vides, huit d'intitulés, une vide) ; 11 est le plus petit qui
+# le lit, et ANDE avec lui (`docs/phase0/entete-onze-lignes.md`).
+MAX_HEADER_ROWS = 11
 _LEADERS = re.compile(r"[\s.]*\.{3,}$")  # AMG « Marcy Engel ....... »
 
 
@@ -4957,6 +4959,24 @@ def build_circular_fields(facts: list[dict[str, Any]] | None) -> dict[str, Any] 
     }
 
 
+_TOTAL_TOLERANCE = 2  # en unité publiée : celle de D210-5, D210-6 et `add_unsettled_awards`
+
+
+def rows_off_total(rows: list[dict[str, Any]], columns: tuple[str, ...], unit: int = 1) -> int:
+    """D210-7 : lignes servies dont les cases ne font pas le total publié, à 2 unités près.
+
+    PODD publie 14 443 et 149 306 pour un total de 149 306 (Huffines) ; PRK laisse une colonne
+    non lue. Les deux se ressemblent sans relire le document : le compte ne dit pas qui se
+    trompe. Une ligne sans total n'est pas comptée. Mesures : `docs/phase0/lignes-hors-total.md`.
+    """
+    parts = [c for c in (*columns, "equity_awards") if c != "total"]
+    return sum(
+        1 for row in rows
+        if row.get("total") is not None
+        and abs(sum(row.get(c) or 0 for c in parts) - row["total"]) > _TOTAL_TOLERANCE * unit
+    )
+
+
 def build_payload(
     symbol: str,
     proxy: dict[str, Any] | None,
@@ -5008,11 +5028,15 @@ def build_payload(
             "years": sorted({row["year"] for row in compensation_rows if row.get("year")}),
             "rows": compensation_rows,
             "rows_not_read": compensation_not_read,
+            "rows_off_total": rows_off_total(
+                compensation_rows, _COMPENSATION_COLUMNS, 1000 if compensation_in_thousands else 1),
             "published_in_thousands": compensation_in_thousands,
             "equity_awards_titles": compensation_equity_titles or [],
         },
         "director_compensation": {
             "rows": director_rows,
+            "rows_off_total": rows_off_total(
+                director_rows, _DIRECTOR_COLUMNS, 1000 if directors_in_thousands else 1),
             "published_in_thousands": directors_in_thousands,
             "equity_awards_titles": directors_equity_titles or [],
         },

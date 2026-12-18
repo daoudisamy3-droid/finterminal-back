@@ -1650,6 +1650,55 @@ def test_payload_without_proxy_is_empty_but_honest():
     assert payload["unavailable_reason"] == "no_proxy_filed"
 
 
+def _director(name: str, fees: float | None, stock: float | None, total: float | None,
+              equity: float | None = None) -> dict[str, Any]:
+    return {"name": name, "fees_earned": fees, "stock_awards": stock, "option_awards": None,
+            "non_equity_incentive": None, "pension_change": None, "other_compensation": None,
+            "total": total, "equity_awards": equity}
+
+
+def test_the_payload_counts_the_rows_whose_cells_miss_the_published_total():
+    """D210-7 : PODD publie 14 443 + 149 306 pour un total de 149 306 (Huffines), servi tel quel.
+
+    Le compte dit que la somme ne tombe pas, sans dire qui se trompe. Mesures :
+    `docs/phase0/lignes-hors-total.md`.
+    """
+    directors = [
+        _director("Robert L. Huffines", 14443, 149306, 149306),
+        _director("Luciana Borio", 92500, 249738, 342238),
+        _director("Above", 100, 100, 150),  # au-dessus du total : compté aussi
+        _director("No total", 100, None, None),  # sans total publié : rien à comparer
+        _director("Equity", 100, None, 400, equity=300),  # `equity_awards` est une case servie
+        _director("Rounded", 100, 101, 203),  # 2 $ d'écart : dans la tolérance
+    ]
+    executives = [{"name": "Ana Chadwick", "title": None, "year": 2024, "salary": 411923,
+                   "bonus": 125000, "stock_awards": 3499900, "option_awards": None,
+                   "non_equity_incentive": 544155, "pension_change": None,
+                   "other_compensation": None, "total": 4580979, "equity_awards": None}]
+    payload = governance.build_payload(
+        "PODD", proxy=None, compensation_rows=executives, director_rows=directors)
+    assert payload["director_compensation"]["rows_off_total"] == 2
+    assert payload["executive_compensation"]["rows_off_total"] == 0  # 1 $ d'écart
+    assert payload["director_compensation"]["rows"] == directors  # aucun montant récrit
+
+
+def test_rows_off_total_reads_the_tolerance_in_the_published_unit():
+    """Publié en milliers et servi en dollars : 2 000 $ d'écart sont un arrondi de 2 unités."""
+    rows = [_director("Rounded", 100_000, 201_000, 303_000),
+            _director("Off", 100_000, 200_000, 303_000)]
+    in_dollars = governance.build_payload("ENTX", proxy=None, director_rows=rows)
+    in_thousands = governance.build_payload(
+        "ENTX", proxy=None, director_rows=rows, directors_in_thousands=True)
+    assert in_dollars["director_compensation"]["rows_off_total"] == 2
+    assert in_thousands["director_compensation"]["rows_off_total"] == 1
+
+
+def test_no_served_row_is_zero_rows_off_total():
+    payload = governance.build_payload("XOM", proxy=None, unavailable_reason="no_proxy_filed")
+    assert payload["executive_compensation"]["rows_off_total"] == 0
+    assert payload["director_compensation"]["rows_off_total"] == 0
+
+
 def test_payload_never_exposes_the_three_excluded_fields():
     """Garde-fou contre une réintroduction : mesures dans le docstring du module."""
     payload = governance.build_payload("AAPL", proxy=None)
@@ -5472,3 +5521,53 @@ def test_the_payload_carries_the_award_in_dollars_and_its_title(monkeypatch):
     assert executives["equity_awards_titles"] == []
     assert executives["rows_not_read"] is None  # D203-5 : la page n'a pas de tableau de paie
     assert {r["equity_awards"] for r in executives["rows"]} == {None}
+
+
+_TALL_HEADER = [  # LHX : « Change in / Pension / Value and / Nonqualified / Deferred / Compensation / Earnings »
+    ["", "", "", "", "", "", "", "Change in", "", ""],
+    ["", "", "", "", "", "", "", "Pension", "", ""],
+    ["", "", "", "", "", "", "", "Value and", "", ""],
+    ["", "", "", "", "", "", "Non-Equity", "Nonqualified", "", ""],
+    ["", "", "", "", "", "", "Incentive", "Deferred", "", ""],
+    ["", "", "", "", "Stock", "Option", "Plan", "Compensation", "All Other", ""],
+    ["Name and", "", "Salary", "Bonus", "Awards", "Awards", "Compensation", "Earnings", "Compensation", "Total"],
+    ["Principal Position*", "Year", "$(1)", "$(2)", "$(3)", "$(4)", "$(5)", "$", "$(6)", "$"],
+]
+
+
+def _tall_page(*rows: list[str], blanks: int, gap: bool = True) -> Any:
+    import lxml.html
+
+    empty = [[""] * 10] * blanks
+    grid = [*empty, *_TALL_HEADER, *[[""] * 10] * gap, *rows]
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in grid)
+    return lxml.html.fromstring(
+        f"<html><body><p>Summary Compensation Table</p><table>{body}</table></body></html>")
+
+
+_KUBASIK = [["Christopher Kubasik", "2025", "1,550,000", "—", "11,028,701", "3,543,778", "6,200,000", "—",
+             "3,295,111", "25,617,590"],
+            ["Chairman and Chief Executive Officer", "2024", "1,582,788", "—", "10,454,281", "3,375,010",
+             "4,185,000", "—", "1,242,144", "20,839,223"]]
+
+
+def test_a_header_eleven_lines_tall_no_longer_hides_the_pay_table(untitled_extractor):
+    """D203-10, LHX : deux lignes vides, huit d'intitulés, une vide ; la première ligne chiffrée est la douzième."""
+    entries = untitled_extractor.extract_summary_compensation(_tall_page(*_KUBASIK, blanks=2))
+    assert [(e.name, e.year, e.stock_awards, e.total) for e in entries or []] == [
+        ("Christopher Kubasik", 2025, 11028701, 25617590), ("Christopher Kubasik", 2024, 10454281, 20839223)]
+
+
+def test_a_name_alone_on_its_line_under_a_tall_header_is_read(untitled_extractor):
+    """D203-10, ANDE : une ligne vide, l'en-tête, le nom seul, le poste dessous, puis les exercices sans nom."""
+    rows = [["William E. Krueger", *[""] * 9], ["President and Chief Executive Officer", *[""] * 9],
+            ["", "2025", "1,000,000", "—", "3,063,337", "—", "1,183,800", "—", "225,402", "5,472,539"],
+            ["", "2024", "961,346", "—", "2,089,787", "—", "1,109,937", "—", "674,129", "4,835,199"]]
+    entries = untitled_extractor.extract_summary_compensation(_tall_page(*rows, blanks=1, gap=False))
+    assert [(e.name, e.year, e.total) for e in entries or []] == [
+        ("William E. Krueger", 2025, 5472539), ("William E. Krueger", 2024, 4835199)]
+
+
+def test_a_header_taller_than_the_limit_is_still_not_read(untitled_extractor):
+    """La limite reste une limite : trois lignes vides de plus, et la grille n'est plus vue."""
+    assert not untitled_extractor.extract_summary_compensation(_tall_page(*_KUBASIK, blanks=5))

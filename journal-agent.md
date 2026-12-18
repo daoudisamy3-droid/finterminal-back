@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 10:34 UTC — pilote local (Opus) : F142, la phrase sur les montants retirés (`front#294`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte. `#1093` (Japon) attend la clé de Daoudi, rien à appliquer. `#1220` relue en production : `LMAT` (paie du patron 3 780 990 $, tout retiré du graphique) et `SMR` servent `scale_errors`.
+- **Fait** : sous « Rémunération vs performance », une phrase nomme les montants retirés et leurs années ; elle remplace le graphique quand plus aucun point ne reste. Non fusionnée (le pilote s'en charge).
+- **Trouvé** : `WOR` 2025 a plusieurs dirigeants ET des montants retirés (`peos`) ; la phrase couvre cette année, « Années sans barre » ne la répète plus. Le renvoi au tableau ne vaut que pour la paie attribuée : la versée n'y est pas (`SMR`).
+- **Mesuré** : 1 205 tests, tous les `check:*` et le smoke à 0 ; rendu relu dans Chromium à 1 440 et 390 px.
+- **Piège, à écrire dans la doctrine avec la PR de suivi** : le poste a 8 Go. Trois parts de `check:unit` lancées ensemble, sans borne, ouvrent une vingtaine de processus : dépassements de 5 s et arrêt à 10 min. Deux parts à `--maxWorkers=2 --minWorkers=1` : 6 min, toutes vertes. `mesures/f142_part.py` lance les `check:*` en quatre parts.
+- **À faire après la fusion** : PR back, F142 à `LIVRÉ` `front#294` dans `chantiers.md` et `etat-chantiers.json`.
+- **Au réveil suivant** : cette PR de suivi, puis D218 (rendements négatifs), D203-17, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 09:50 UTC — pilote local (Opus) : D217, des paies et des rendements à la mauvaise échelle (`#1220`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`. D217 prise avant D203-17 : un montant faux passe avant des tableaux absents.

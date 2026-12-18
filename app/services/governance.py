@@ -3022,6 +3022,24 @@ def _with_one_pension(grid: list[list[str]], parse: Any) -> list[list[str]]:
     return _merged_awards(grid[0], grid[1:], columns, None, parse, "Change in Pension Value ($)")
 
 
+_SEVERANCE = re.compile(
+    r"\s*severance(?:\s*(?:pay|payments?|benefits?))?(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*", re.I)
+
+
+def _with_severance(grid: list[list[str]], classify: Any, parse: Any) -> list[list[str]]:
+    """D203-17, IP : l'indemnité de départ, publiée à part, rejoint « All Other Compensation ».
+
+    Le règlement S-K l'y range (article 402(c)(2)(ix)(D)). Deux colonnes du même genre, et rien
+    ne dit laquelle comprend l'autre : la grille est rendue telle quelle.
+    """
+    severance = [i for i, c in enumerate(grid[0]) if _SEVERANCE.fullmatch(c)]
+    other = [i for i, c in enumerate(grid[0]) if classify(c) == "other_compensation"]
+    if len(severance) != 1 or len(other) != 1:
+        return grid
+    return _merged_awards(
+        grid[0], grid[1:], sorted(severance + other), None, parse, "All Other Compensation ($)")
+
+
 _DIRECTOR_FEES = re.compile(r"\s*directors?(?:['’]s?)?\s*fees?\b", re.I)
 
 
@@ -3080,6 +3098,7 @@ def read_untitled_tables(extractor: Any) -> None:
                 continue
             grid = _with_one_pension(
                 [_with_one_incentive(grid[0]), *grid[1:]], extractor._parse_comp_dollar)
+            grid = _with_severance(grid, extractor._classify_sct_column, extractor._parse_comp_dollar)
             reading.grid = grid
             try:
                 # Un arbre vide : la grille est donnée, rien d'autre n'est à chercher.

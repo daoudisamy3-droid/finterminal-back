@@ -1,0 +1,92 @@
+{
+ "vu": {
+  "titles": 4,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 4,
+  "slowest_seconds": 2.33,
+  "executives": {
+   "served_before": 3,
+   "served_after": 4,
+   "gained_rows": {
+    "IP": 12
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 4,
+   "served_after": 4,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "IP": [
+    14838324.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 4,
+   "complete": 4,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.21
+  }
+ },
+ "cible": {
+  "titles": 4,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 4,
+  "slowest_seconds": 1.03,
+  "executives": {
+   "served_before": 4,
+   "served_after": 4,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 4,
+   "served_after": 4,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 4,
+   "complete": 4,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.05
+  }
+ },
+ "C1_gel": {
+  "titles": [
+   "AA",
+   "ASTC",
+   "CHE",
+   "CPTP",
+   "CYH",
+   "IP",
+   "LQMT",
+   "QMCO",
+   "SHOE",
+   "XBIT"
+  ],
+  "grids": 6,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {},
+  "C2_to_read": {}
+ }
+}

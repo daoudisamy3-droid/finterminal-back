@@ -1383,7 +1383,10 @@ class EDGARService:
     #
     # v81 (D218) : un rendement négatif retire les deux colonnes de rendement de la circulaire.
     # Un payload v80 de WLDN sert -15,59 comme la valeur de 100 $ investis.
-    _GOVERNANCE_CACHE_VERSION = "v81"
+    #
+    # v82 (D203-17) : une colonne « Severance » rejoint « All Other Compensation ». Un payload
+    # v81 d'IP ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v82"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

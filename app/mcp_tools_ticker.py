@@ -1477,6 +1477,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         ne lisons pas (PRK : 9 sur 9 ; ESCA : 1, 118 000 $ de jetons
         d'administrateur touchés par un dirigeant, sans colonne ici). Une ligne sans total n'est pas comptée.
 
+        `other_compensation` comprend l'indemnité de départ quand l'émetteur la
+        publie dans une colonne à part (IP, Roman 2025 : 1 635 000 $ sur 1 841 167).
+
         Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
         exercices, `pay_ratio` un seul. Deux dirigeants la même année :
         `peo_total_comp` et `peo_actually_paid_comp` sont `null`

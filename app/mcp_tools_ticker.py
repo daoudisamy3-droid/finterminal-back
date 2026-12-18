@@ -1488,7 +1488,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         fois, même sous deux noms (MQ), ou la moyenne des autres dirigeants
         balisée comme celle du directeur général, n'y compte pas (ENTX, RUN,
         FIS), ni les lignes d'ajustement entre paie publiée et versée (SOUN) ;
-        `executive_member` est `null` si rien ne dit de qui il s'agit. Le total que
+        `executive_member` est `null` si rien ne dit de qui il s'agit. Une ligne
+        sans rendement au milieu d'une année (SMTI, 2024-05-31) est le départ d'un
+        patron que rien ne rattache, pas un exercice. Le total que
         l'émetteur publie pour ses dirigeants ensemble est dans
         `peos_combined`, pas dans `peos` (PHUN). `scale_errors` (par
         exercice) nomme les montants que l'émetteur a balisés à la mauvaise

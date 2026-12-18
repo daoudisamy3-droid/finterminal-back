@@ -1131,6 +1131,85 @@ def test_a_shared_total_is_not_enough():
     assert len(_served_once(people, _circular(people[:1], people[1:]))["peos"]) == 2
 
 
+def _departure(facts, rows):
+    """Une circulaire dont chaque ligne est (clôture du rendement ou None, [(membre, date, total, versé)])."""
+    contexts, body = {}, ""
+    for tsr_end, cells in rows:
+        body += "<tr>"
+        for who, end, *amounts in cells:
+            cid = contexts.setdefault((who, end), f"c{len(contexts)}")
+            body += "".join(f'<td><ix:nonFraction name="{c}" contextRef="{cid}">{v}</ix:nonFraction></td>'
+                            for c, v in zip((_TOTAL, _PAID), amounts))
+        if tsr_end:
+            cid = contexts.setdefault((None, tsr_end), f"c{len(contexts)}")
+            body += f'<td><ix:nonFraction name="ecd:TotalShareholderRtnAmt" contextRef="{cid}">1</ix:nonFraction></td>'
+        body += "</tr>"
+    heads = "".join(
+        f'<xbrli:context id="{cid}">'
+        + (f'<xbrldi:explicitMember dimension="ecd:IndividualAxis">{who}</xbrldi:explicitMember>' if who else "")
+        + f"<xbrli:endDate>{end}</xbrli:endDate></xbrli:context>" for (who, end), cid in contexts.items())
+    tree = lxml.html.fromstring(f"<html><body><div>{heads}</div><table>{body}</table></body></html>")
+    records = [_peo_fact(c, end, v, who) for who, end, *amounts in facts for c, v in zip((_TOTAL, _PAID), amounts)]
+    closes = {end for end, _ in rows if end}
+    settled, emptied = governance.settle_departures(
+        records + [_peo_fact(_AVG_TOTAL, end, 7573910) for end in closes], tree)
+    return governance.build_peo_years(settled), emptied
+
+
+def test_a_copy_at_the_departure_date_is_not_a_year():
+    """CAT 2025 (D219-6) : Umpleby au 31/12 sur la ligne principale, et au 30/04 dans le détail."""
+    close, left = "2025-12-31", "2025-04-30"
+    creed, umpleby = ("CAT:Mr.CreedMember", close, 17008077, 49423389), ("CAT:Mr.UmplebyMember", close, 22191496, 82309936)
+    copy = (umpleby[0], left, *umpleby[2:])
+    years, emptied = _departure([creed, umpleby, copy], [(close, [umpleby, creed]), (None, [copy])])
+    assert emptied == {left} and list(years) == [close]
+    assert [p["peo_total_comp"] for p in years[close]["peos"]] == [17008077.0, 22191496.0]
+    rows = governance.build_pvp_years(
+        [{"fiscal_year_end": left, "peo_actually_paid_comp": 82309936},
+         {"fiscal_year_end": close, "total_shareholder_return": 346.12}], None, years, emptied)
+    assert [r["fiscal_year_end"] for r in rows] == [close]
+
+
+def test_a_pay_dated_at_the_departure_returns_to_its_year():
+    """CACC 2025 : la ligne principale porte Booth au 12/11 ; le détail lui prête la paie de Hegde."""
+    close, left = "2025-12-31", "2025-11-12"
+    hegde, booth = "cacc:VinayakR.HegdeMember", "cacc:KennethSBoothMember"
+    main = [(hegde, close, 62567647, 62851930), (booth, left, 27416214, 26271243)]
+    wrong = (booth, close, 62567647, 62851930)
+    years, emptied = _departure([*main, wrong], [(close, main), (None, [wrong, main[1]])])
+    assert emptied == {left} and list(years) == [close]
+    assert [(p["executive_member"], p["peo_total_comp"], p["peo_actually_paid_comp"]) for p in years[close]["peos"]] == [
+        (booth, 27416214.0, 26271243.0), (hegde, 62567647.0, 62851930.0)]
+
+
+def test_an_untagged_copy_follows_the_pay_that_moved():
+    """TALK 2021 : le détail redonne sans nom la paie de Frank, au même jour."""
+    close, left = "2021-12-31", "2021-11-15"
+    main = [("talk:MrOrenFrankMember", left, 12208580, -2149844), ("talk:MrBraunsteinMember", close, 398628, 103730)]
+    copy = (None, left, 12208580, -2149844)
+    years, emptied = _departure([*main, copy], [(close, main), (None, [copy])])
+    assert emptied == {left} and len(years[close]["peos"]) == 2
+
+
+@pytest.mark.parametrize("main, stray", [
+    # SMTI 2024 : la ligne principale imprime un autre montant, rien ne prouve où va le détail.
+    (("smti:FormerPEOMember", "2024-12-31", 1693865, 1168356), ("smti:FormerPEOMember", "2024-05-31", 838107, 291731)),
+    # EXC 2021 : la paie de Butler sous le nom de Dominguez n'est pas une copie de la sienne.
+    (("exc:MrButlerMember", "2021-12-31", 4596942, 8334991), ("exc:MrDominguezMember", "2021-11-14", 4596942, 8334991)),
+])
+def test_an_unproven_departure_stays_where_it_is(main, stray):
+    years, emptied = _departure([main, stray], [(main[1], [main]), (None, [stray])])
+    assert emptied == set() and set(years) == {main[1], stray[1]}
+
+
+def test_a_year_with_a_return_is_not_a_departure():
+    """BNCWW : un exercice de transition de quatre mois a son propre rendement."""
+    who = "bncww:AnthonyK.McDonaldMember"
+    rows = [("2025-04-30", [(who, "2025-04-30", 129202, 129202)]), ("2026-04-30", [(who, "2026-04-30", 539000, 539000)])]
+    years, emptied = _departure([c for _, cells in rows for c in cells], rows)
+    assert emptied == set() and len(years) == 2
+
+
 def test_peo_years_serve_the_sum_of_two_directors_apart():
     """PHUN 2025 (D219-2) : la ligne sans nom vaut Krol + Chen, et porte le seul versé."""
     year = governance.build_peo_years(_PHUN_2025)["2025-12-31"]

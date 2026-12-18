@@ -1407,7 +1407,10 @@ class EDGARService:
     #
     # v89 (D219-5) : une paie balisée sous deux noms, un par tableau, n'a plus qu'un patron. Un
     # payload v88 de MQ donne à Milotich les 224 387 431 $ de Gardner.
-    _GOVERNANCE_CACHE_VERSION = "v89"
+    #
+    # v90 (D219-6) : une paie balisée au jour d'un départ revient à son exercice. Un payload v89
+    # de CAT sert une année « 2025-04-30 », et celui de CACC oublie Booth en 2025.
+    _GOVERNANCE_CACHE_VERSION = "v90"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2510,8 +2513,6 @@ def _fetch_governance_sync(
             "edgar governance %s : faits de la circulaire illisibles : %s: %s",
             symbol, type(e).__name__, e,
         )
-    peo_years = governance.build_peo_years(fact_records)
-
     peo_total = read("peo_total_comp")
     raw_ratio = read("ceo_pay_ratio")
     # D173 : le passage qu'edgartools a lu (texte déjà en cache, aucune lecture
@@ -2556,6 +2557,18 @@ def _fetch_governance_sync(
             "edgar governance %s : texte de la circulaire illisible : %s: %s",
             symbol, type(e).__name__, e,
         )
+    # D219-6 : une paie balisée au jour d'un départ revient d'abord à son exercice.
+    peo_facts, emptied = fact_records, set()
+    try:
+        peo_facts, emptied = governance.settle_departures(fact_records, tree)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("peos")
+        logger.warning(
+            "edgar governance %s : dates de départ illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
+    peo_years = governance.build_peo_years(peo_facts)
     # D203-5, dans l'unité publiée elle aussi.
     not_read = None
     try:
@@ -2633,6 +2646,7 @@ def _fetch_governance_sync(
         _records(read("pay_vs_performance")),
         _records(read("executive_compensation")),
         peo_years,
+        emptied,
     )
     scales: dict[str, dict[float, int]] = {}
     try:

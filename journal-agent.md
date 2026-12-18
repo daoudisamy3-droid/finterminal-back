@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 21:30 UTC — pilote local (Opus) : D203-21, des tableaux de paie qui restaient vides (`#1237`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.
+- **D203-20 relue en production** : `PANL` conforme (6 lignes, Filanowski 2025 à 1 237 359). `MDBH` et `REBN` non relus.
+- **Fait** : un tableau où chacun n'a que son salaire est lu par le rang de ses cases ; « Other Annual Compensation » est reconnu ; une ligne sur trois peut manquer son total si toutes sont prouvées telles qu'imprimées (une sur quatre avant, D203-5). Cache `v92`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 2 653 tableaux gelés et 138 circulaires neuves, aucun montant servi ne change. `SYBT` gagne 15 lignes, `CBNK` 6.
+- **Limites** : deux sociétés neuves seulement hors du gel. Critère de temps manqué : `FOCL` prend 14 s, comme avant le lot.
+- **Piège** : ouvrir `ACCS` par le seul intitulé « Option/ Warrant » donne à Steven Knerr la paie de Wesley Pollard.
+- **Environnement** : des parts de mesure d'environ 40 s, quatre à la fois, passent bien ; mettre les grilles gelées en cache évite de relire tous les gels.
+- **À relire après déploiement** : `ticker_governance("SYBT")` (15 lignes, Hillebrand 2025 à 3 380 337, `rows_off_total` 5), `("CAPS")`, `("RMCO")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-22, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 20:50 UTC — pilote local (Opus) : D203-20, les tableaux de paie sans titre (`#1236`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.

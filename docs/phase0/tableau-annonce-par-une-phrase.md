@@ -69,3 +69,29 @@ Advisor » sous McCarthy, et sa paie 2017 sortait sous ce nom. D'où R5.
 
 Les deux recherches du premier panel sur 2014 à 2018, aucune société déjà lue, sauf `REKR` en contrôle (sa circulaire de
 2019). Mêmes critères.
+
+## Résultat (2026-12-18)
+
+Troisième panel : 26 circulaires, 20 sans titre, 11 sociétés neuves gagnées, aucun défaut. Le code final a relu les 84
+circulaires des trois panels où la règle joue : seules `NNVC` et `REKR` changent, et ce sont les deux corrections.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `NTRB` 8, `MDBH` 6 (en milliers, reconnu), `PANL` 6, `BNKK` 7 ; `ITP` ne sert rien |
+| C1, C6 | tenu : 2 653 grilles gelées rejouées avec R1 à R4, une seule change, `REBN`, et c'est une correction : les 150 000 $ de Jay Kim en 2023 sortaient sous le nom de Stephan Kim. R5 rejouée sur les seules grilles où une règle peut jouer (`tableau-annonce.json`) |
+| C2 | tenu : aucun montant déjà servi ne change ; dix lignes gagnées ne tombent pas sur leur total (`NTRB`, `MDCX`, `BSFC`, `PW`, `BTLN` trois fois, `ELTP`, `ORN` deux fois), toutes servies telles qu'imprimées et comptées par `rows_off_total` |
+| C3 | tenu au troisième panel : chaque ligne servie est imprimée sous le nom servi (contrôle mécanique), phrase et en-tête relus société par société |
+| C4 | tenu : le compte passe d'inconnu à sa valeur ; il reste inconnu quand aucun tableau n'est reconnu |
+| C5 | tenu : la plus lente prend 6,8 s (`UAVS`) ; un tableau reconnu puis refusé coûte 3 à 6 s, contre 0,5 s quand rien n'était vu |
+
+Les trois panels ne sont pas un tirage de toutes les sociétés : la recherche plein texte ne rend que celles qui
+n'écrivent nulle part « Summary Compensation Table ». La part des circulaires qui citent ce titre sans l'employer
+(`BNKK` en est une) n'est pas mesurée.
+
+## Limites
+
+- Reconnus mais refusés, le compte le dit : `CAPS`, `ZEO`, `TSGB`, `NXTT`, `RMCO`, `REED`, `VGTK`, `ASNS` (« 125,00 »
+  imprimé), `FSI` (un montant négatif).
+- `ITP` reste vide : un seul montant par ligne ne prouve pas les colonnes.
+- `AREC` (2023) imprime deux fois 2022 pour Sauve : servi tel quel.
+- `BTLN` « David J Smith CCO » et `PW` « Susan P. Hollander, CAO » : le poste reste collé au nom, les montants sont justes.

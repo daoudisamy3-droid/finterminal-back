@@ -134,15 +134,26 @@ def start_chains() -> None:
     titre.start_chains()
 
 
+def _can_change(grid: list[list[str]]) -> bool:
+    """R2 a ses intitules, R5 son mot ; R3 ne joue que si un meme nom ouvre deux lignes."""
+    names = [first[:8].lower() for row in grid if (first := " ".join(next((c for c in row if c.strip()), "").split()))
+             and re.match(r"[^\W\d_]{2}", first)]
+    return (len(set(names)) < len(names) or any(re.search(r"advis[eo]r", c, re.I) for row in grid for c in row)
+            or any(_NEW_HEADERS.match(c) for row in grid[:12] for c in row))
+
+
 def replay_part(part: int) -> dict[str, Any]:
-    grids = [g for g in base.cases._seen() if g[1] == "executives"][part::4]
+    grids = [g for g in base.cases._seen() if g[1] == "executives" and _can_change(g[2])][part::4]
     omis.base.cases._seen = lambda: grids
     bonus.BEFORE = BEFORE
     return bonus.replay()
 
 
 def replay() -> dict[str, Any]:
-    """C1 et C6 : toutes les grilles de dirigeants gelees, en quatre parts."""
+    """C1 et C6 : les grilles de dirigeants gelees ou R2, R3 ou R5 peut jouer, en quatre parts.
+
+    Les 2 653 grilles ont ete rejouees en entier avec R1 a R4 : seule REBN changeait.
+    """
     total: dict[str, Any] = {}
     with ProcessPoolExecutor(4) as pool:
         for part in pool.map(replay_part, range(4)):

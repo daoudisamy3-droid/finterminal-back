@@ -1,0 +1,963 @@
+{
+ "panel_1": {
+  "read_at": "2026-12-18T19:51Z",
+  "untitled": 68,
+  "companies": 75,
+  "can_change": 41,
+  "served": [
+   2,
+   31
+  ],
+  "gained": {
+   "NTRB": [
+    0,
+    8
+   ],
+   "MDBH": [
+    0,
+    6
+   ],
+   "PANL": [
+    0,
+    6
+   ],
+   "BNKK": [
+    0,
+    7
+   ],
+   "CTNT": [
+    0,
+    4
+   ],
+   "NNVC": [
+    0,
+    4
+   ],
+   "MIRA": [
+    0,
+    6
+   ],
+   "NWTG": [
+    0,
+    5
+   ],
+   "DFDV": [
+    0,
+    8
+   ],
+   "GURE": [
+    0,
+    6
+   ],
+   "SBMW": [
+    0,
+    6
+   ],
+   "MDCX": [
+    0,
+    8
+   ],
+   "STRW": [
+    0,
+    6
+   ],
+   "SIDU": [
+    0,
+    3
+   ],
+   "WSBK": [
+    0,
+    6
+   ],
+   "UTGN": [
+    0,
+    8
+   ],
+   "AUC": [
+    0,
+    3
+   ],
+   "BSFC": [
+    0,
+    6
+   ],
+   "SXTP": [
+    0,
+    4
+   ],
+   "VASO": [
+    0,
+    10
+   ],
+   "AREC": [
+    0,
+    8
+   ],
+   "LOCL": [
+    0,
+    6
+   ],
+   "NVNO": [
+    0,
+    8
+   ],
+   "FLUX": [
+    0,
+    6
+   ],
+   "ROLR": [
+    0,
+    11
+   ],
+   "EXOZ": [
+    0,
+    9
+   ],
+   "UNTY": [
+    0,
+    15
+   ],
+   "ABX": [
+    0,
+    6
+   ],
+   "PW": [
+    0,
+    4
+   ]
+  },
+  "C2_changed_amounts": {},
+  "C2_gained_off_total": [
+   [
+    "NTRB",
+    "Gareth Sheridan",
+    2024
+   ],
+   [
+    "MDCX",
+    "Dr. Edward Brennan",
+    2024
+   ],
+   [
+    "BSFC",
+    "Silvia Alana",
+    2023
+   ],
+   [
+    "PW",
+    "David H. Lesser",
+    2022
+   ]
+  ],
+  "C4_counts": {
+   "NTRB": [
+    null,
+    0,
+    8
+   ],
+   "MDBH": [
+    null,
+    0,
+    6
+   ],
+   "PANL": [
+    null,
+    0,
+    6
+   ],
+   "BNKK": [
+    null,
+    0,
+    7
+   ],
+   "RMCO": [
+    null,
+    3,
+    0
+   ],
+   "CTNT": [
+    null,
+    0,
+    4
+   ],
+   "CAPS": [
+    null,
+    8,
+    0
+   ],
+   "NNVC": [
+    null,
+    0,
+    4
+   ],
+   "MIRA": [
+    null,
+    0,
+    6
+   ],
+   "NWTG": [
+    null,
+    0,
+    5
+   ],
+   "TSGB": [
+    null,
+    8,
+    0
+   ],
+   "DFDV": [
+    null,
+    0,
+    8
+   ],
+   "ZEO": [
+    null,
+    6,
+    0
+   ],
+   "GURE": [
+    null,
+    0,
+    6
+   ],
+   "SBMW": [
+    null,
+    0,
+    6
+   ],
+   "MDCX": [
+    null,
+    0,
+    8
+   ],
+   "STRW": [
+    null,
+    0,
+    6
+   ],
+   "NXTT": [
+    null,
+    7,
+    0
+   ],
+   "SIDU": [
+    null,
+    0,
+    3
+   ],
+   "WSBK": [
+    null,
+    0,
+    6
+   ],
+   "ISPR": [
+    null,
+    0,
+    9
+   ],
+   "UTGN": [
+    null,
+    0,
+    8
+   ],
+   "FSI": [
+    null,
+    2,
+    0
+   ],
+   "AUC": [
+    null,
+    0,
+    3
+   ],
+   "BSFC": [
+    null,
+    0,
+    6
+   ],
+   "SXTP": [
+    null,
+    0,
+    4
+   ],
+   "VASO": [
+    null,
+    0,
+    10
+   ],
+   "AREC": [
+    null,
+    0,
+    8
+   ],
+   "ASNS": [
+    null,
+    6,
+    0
+   ],
+   "REED": [
+    null,
+    5,
+    0
+   ],
+   "LOCL": [
+    null,
+    0,
+    6
+   ],
+   "NVNO": [
+    null,
+    0,
+    8
+   ],
+   "VGTK": [
+    null,
+    6,
+    0
+   ],
+   "FLUX": [
+    null,
+    0,
+    6
+   ],
+   "ROLR": [
+    null,
+    0,
+    11
+   ],
+   "EXOZ": [
+    null,
+    0,
+    9
+   ],
+   "UNTY": [
+    null,
+    0,
+    15
+   ],
+   "ABX": [
+    null,
+    0,
+    6
+   ],
+   "PW": [
+    null,
+    0,
+    4
+   ]
+  },
+  "still_empty": [
+   "ASNS",
+   "CAPS",
+   "FSI",
+   "NXTT",
+   "REED",
+   "RMCO",
+   "TPET",
+   "TSGB",
+   "VGTK",
+   "ZEO"
+  ],
+  "C5_slower": [
+   [
+    5.06,
+    "CAPS"
+   ],
+   [
+    4.12,
+    "ASNS"
+   ],
+   [
+    3.14,
+    "REED"
+   ]
+  ],
+  "C0_control": {
+   "NTRB": [
+    8,
+    8
+   ],
+   "MDBH": [
+    6,
+    6
+   ],
+   "PANL": [
+    6,
+    6
+   ],
+   "BNKK": [
+    7,
+    7
+   ],
+   "ITP": [
+    0,
+    0
+   ]
+  },
+  "C5_slowest": [
+   [
+    5.44,
+    "CAPS"
+   ],
+   [
+    4.74,
+    "TPET"
+   ],
+   [
+    4.45,
+    "ASNS"
+   ],
+   [
+    4.44,
+    "ZEO"
+   ],
+   [
+    4.36,
+    "VASO"
+   ]
+  ]
+ },
+ "panel_2": {
+  "read_at": "2026-12-18T20:00Z",
+  "untitled": 59,
+  "companies": 71,
+  "can_change": 26,
+  "served": [
+   1,
+   20
+  ],
+  "gained": {
+   "NNVC": [
+    0,
+    4
+   ],
+   "ROLR": [
+    0,
+    11
+   ],
+   "UNCY": [
+    0,
+    6
+   ],
+   "CREX": [
+    0,
+    4
+   ],
+   "BTLN": [
+    0,
+    13
+   ],
+   "CVM": [
+    0,
+    10
+   ],
+   "FGBI": [
+    0,
+    4
+   ],
+   "ACEL": [
+    0,
+    6
+   ],
+   "OBT": [
+    0,
+    6
+   ],
+   "XTIA": [
+    0,
+    6
+   ],
+   "EXR": [
+    0,
+    14
+   ],
+   "BOC": [
+    0,
+    6
+   ],
+   "LODE": [
+    0,
+    10
+   ],
+   "FKWL": [
+    0,
+    6
+   ],
+   "RC": [
+    0,
+    4
+   ],
+   "REKR": [
+    0,
+    6
+   ],
+   "ELTP": [
+    0,
+    8
+   ],
+   "BKTI": [
+    0,
+    8
+   ],
+   "RCEL": [
+    0,
+    1
+   ]
+  },
+  "C2_changed_amounts": {},
+  "C2_gained_off_total": [
+   [
+    "BTLN",
+    "Lyron Bentovim",
+    2022
+   ],
+   [
+    "BTLN",
+    "Maydan Rothblum",
+    2022
+   ],
+   [
+    "BTLN",
+    "David J Smith CCO",
+    2022
+   ],
+   [
+    "ELTP",
+    "Douglas Plassche",
+    2019
+   ]
+  ],
+  "C4_counts": {
+   "NNVC": [
+    null,
+    0,
+    4
+   ],
+   "ROLR": [
+    null,
+    0,
+    11
+   ],
+   "UNCY": [
+    null,
+    0,
+    6
+   ],
+   "CREX": [
+    null,
+    0,
+    4
+   ],
+   "BTLN": [
+    null,
+    0,
+    13
+   ],
+   "BBLG": [
+    null,
+    3,
+    0
+   ],
+   "CVM": [
+    null,
+    0,
+    10
+   ],
+   "FGBI": [
+    null,
+    0,
+    4
+   ],
+   "ACEL": [
+    null,
+    0,
+    6
+   ],
+   "BNC": [
+    null,
+    3,
+    0
+   ],
+   "OBT": [
+    null,
+    0,
+    6
+   ],
+   "RFIL": [
+    null,
+    6,
+    0
+   ],
+   "XTIA": [
+    null,
+    0,
+    6
+   ],
+   "EXR": [
+    null,
+    0,
+    14
+   ],
+   "BOC": [
+    null,
+    0,
+    6
+   ],
+   "LODE": [
+    null,
+    0,
+    10
+   ],
+   "FKWL": [
+    null,
+    0,
+    6
+   ],
+   "RC": [
+    null,
+    0,
+    4
+   ],
+   "NGNE": [
+    null,
+    4,
+    0
+   ],
+   "REKR": [
+    null,
+    0,
+    6
+   ],
+   "ELTP": [
+    null,
+    0,
+    8
+   ],
+   "BKTI": [
+    null,
+    0,
+    8
+   ],
+   "RCEL": [
+    null,
+    0,
+    1
+   ],
+   "RYES": [
+    null,
+    10,
+    0
+   ]
+  },
+  "still_empty": [
+   "BBLG",
+   "BNC",
+   "DUNXF",
+   "NGNE",
+   "RFIL",
+   "RYES"
+  ],
+  "C5_slower": [
+   [
+    5.92,
+    "RFIL"
+   ],
+   [
+    4.63,
+    "BBLG"
+   ],
+   [
+    4.43,
+    "BTLN"
+   ]
+  ],
+  "C0_control": {
+   "NNVC": [
+    4,
+    4
+   ],
+   "ROLR": [
+    11,
+    11
+   ]
+  },
+  "C5_slowest": [
+   [
+    6.48,
+    "RFIL"
+   ],
+   [
+    6.06,
+    "DUNXF"
+   ],
+   [
+    4.99,
+    "BBLG"
+   ],
+   [
+    4.96,
+    "BTLN"
+   ],
+   [
+    4.71,
+    "BNC"
+   ]
+  ]
+ },
+ "panel_3": {
+  "read_at": "2026-12-18T20:11Z",
+  "untitled": 20,
+  "companies": 26,
+  "can_change": 17,
+  "served": [
+   0,
+   12
+  ],
+  "gained": {
+   "BYRN": [
+    0,
+    6
+   ],
+   "VAI": [
+    0,
+    8
+   ],
+   "MBRX": [
+    0,
+    7
+   ],
+   "IOVA": [
+    0,
+    9
+   ],
+   "RCON": [
+    0,
+    6
+   ],
+   "BIOF": [
+    0,
+    2
+   ],
+   "LEAT": [
+    0,
+    6
+   ],
+   "CHUC": [
+    0,
+    6
+   ],
+   "AURX": [
+    0,
+    8
+   ],
+   "CTXR": [
+    0,
+    6
+   ],
+   "ORN": [
+    0,
+    9
+   ],
+   "REKR": [
+    0,
+    6
+   ]
+  },
+  "C2_changed_amounts": {},
+  "C2_gained_off_total": [
+   [
+    "ORN",
+    "Peter R. Buchler",
+    2013
+   ],
+   [
+    "ORN",
+    "Christopher J. DeAlmeida",
+    2015
+   ]
+  ],
+  "C4_counts": {
+   "BYRN": [
+    null,
+    0,
+    6
+   ],
+   "VAI": [
+    null,
+    0,
+    8
+   ],
+   "ACCS": [
+    null,
+    6,
+    0
+   ],
+   "MBRX": [
+    null,
+    0,
+    7
+   ],
+   "UAVS": [
+    null,
+    8,
+    0
+   ],
+   "IOVA": [
+    null,
+    0,
+    9
+   ],
+   "RCON": [
+    null,
+    0,
+    6
+   ],
+   "AMTX": [
+    null,
+    8,
+    0
+   ],
+   "BIOF": [
+    null,
+    0,
+    2
+   ],
+   "LEAT": [
+    null,
+    0,
+    6
+   ],
+   "XTNT": [
+    null,
+    11,
+    0
+   ],
+   "CHUC": [
+    null,
+    0,
+    6
+   ],
+   "AURX": [
+    null,
+    0,
+    8
+   ],
+   "CTXR": [
+    null,
+    0,
+    6
+   ],
+   "ORN": [
+    null,
+    0,
+    9
+   ],
+   "REKR": [
+    null,
+    0,
+    6
+   ]
+  },
+  "still_empty": [
+   "ACCS",
+   "AMTX",
+   "CPMD",
+   "UAVS",
+   "XTNT"
+  ],
+  "C5_slower": [
+   [
+    5.86,
+    "XTNT"
+   ],
+   [
+    5.1,
+    "ACCS"
+   ],
+   [
+    4.71,
+    "UAVS"
+   ]
+  ],
+  "C0_control": {
+   "REKR": [
+    6,
+    6
+   ]
+  },
+  "C5_slowest": [
+   [
+    6.78,
+    "UAVS"
+   ],
+   [
+    6.19,
+    "XTNT"
+   ],
+   [
+    5.82,
+    "ACCS"
+   ],
+   [
+    4.54,
+    "AMTX"
+   ],
+   [
+    2.62,
+    "CPMD"
+   ]
+  ]
+ },
+ "C1_C6_gel": {
+  "grids": 615,
+  "C1_changed": {
+   "REBN": [
+    [
+     "Stephan Kim",
+     2023,
+     {
+      "salary": [
+       150000,
+       144000
+      ],
+      "total": [
+       150000,
+       144000
+      ]
+     }
+    ]
+   ]
+  },
+  "C1_lost": [
+   [
+    "REBN",
+    "Stephan Kim",
+    2023
+   ]
+  ],
+  "filled": {},
+  "gained": {
+   "REBN": [
+    4,
+    4
+   ]
+  },
+  "C2_to_read": {
+   "REBN": [
+    [
+     "Jay Kim",
+     2023,
+     150000,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     150000,
+     null
+    ]
+   ]
+  }
+ }
+}

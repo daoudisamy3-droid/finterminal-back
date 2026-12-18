@@ -5738,3 +5738,61 @@ def test_a_share_count_above_name_and_year_is_not_read_as_awards(untitled_extrac
     """« Stock (#) » compte des actions : la colonne reste non lue, et le tableau n'est pas servi."""
     titles = [c.replace("Stock (8)", "Stock (#)") for c in _NUTX_TITLES]
     assert not untitled_extractor.extract_summary_compensation(_titled_page(titles, _NUTX_UNITS, *_NUTX))
+
+
+# BB, circulaire 2026, recopiée : une case par « colspan=3 », le nom absent des exercices antérieurs.
+def _bb_row(*cells):
+    return [c for cell in cells for c in (cell, "", "")]
+
+
+_BB_TITLES = _bb_row("Name andPrincipal Position", "Year2", "Salary ($)", "Bonus3, 4, 5 ($)", "Equity Awards6 ($)",
+                     "Non-equity Incentive Plan Compensation ($)", "All Other Compensation7 ($)", "Total ($)")
+_BB = (_bb_row("John GiamatteoChief Executive Officer and President, Secure Communications", "2026", "700,000", "–",
+               "6,699,999", "887,723", "10,023", "8,297,745"),
+       _bb_row("2025", "700,000", "–", "–", "706,051", "11,154", "1,417,205"),
+       _bb_row("2024", "600,328", "–", "7,499,993", "304,0868", "12,926", "8,417,333"),
+       _bb_row("Phil KurtzChief Legal Officer and Head of Government Affairs", "2026", "385,354", "–", "619,972",
+               "366,522", "11,836", "1,383,685"),
+       _bb_row("2025", "331,753", "148,876", "–", "250,966", "12,673", "744,268"),
+       _bb_row("2024", "326,951", "200,000", "395,623", "132,931", "11,444", "1,066,950"),
+       _bb_row("JenniferArmstrong-OwenChief People Officer", "2026", "397,569", "–", "499,998", "335,921", "17,071",
+               "1,250,559"),
+       _bb_row("2025", "383,467", "129,058", "1,249,995", "205,571", "7,785", "1,975,876"),
+       _bb_row("2024", "33,224", "–", "–", "–", "–", "33,224"))
+
+
+def test_a_first_name_glued_to_the_surname_is_a_person(untitled_extractor):
+    """D203-14, BB : prise pour la suite d'un poste, elle vidait le tableau entier."""
+    page = _years_page(*_BB, header=_BB_TITLES)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.non_equity_incentive, e.total) for e in found] == [
+        ("John Giamatteo", 2026, 887723, 8297745), ("John Giamatteo", 2025, 706051, 1417205),
+        ("John Giamatteo", 2024, 304086, 8417333), ("Phil Kurtz", 2026, 366522, 1383685),
+        ("Phil Kurtz", 2025, 250966, 744268), ("Phil Kurtz", 2024, 132931, 1066950),
+        ("Jennifer Armstrong-Owen", 2026, 335921, 1250559), ("Jennifer Armstrong-Owen", 2025, 205571, 1975876),
+        ("Jennifer Armstrong-Owen", 2024, None, 33224)]
+    assert found[6].title == "Chief People Officer"
+    rows, titles = governance.add_unsettled_awards([dict(vars(e)) for e in found], untitled_extractor, page, False)
+    assert titles == ["Equity Awards"]
+    assert [r["equity_awards"] for r in rows] == [6699999, None, 7499993, 619972, None, 395623, 499998, 1249995, None]
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize(("word", "above", "own", "name"), [
+    ("JenniferArmstrong-Owen", "2024", "2026", "Jennifer Armstrong-Owen"),
+    ("JenniferArmstrong-Owen", "2026", "2026", "Jennifer Armstrong-Owen"),
+    ("JenniferArmstrong-Owen", None, "2026", "Jennifer Armstrong-Owen"),
+    ("BlackRock", "2026", "2025", None),  # la suite du poste, sur un exercice plus ancien
+    ("AlloVir’s", "2024", "2026", None),  # KLRS
+    ("McDonald", "2024", "2026", None), ("Armstrong", "2024", "2026", None),
+])
+def test_glued_first_name(word, above, own, name):
+    cell = f"{word}Chief People Officer"
+    rows = [["Ann Lee", above, "1,000"]] if above else []
+    assert governance._unglued_name(word, cell, [*rows, [cell, own, "1,000"]]) == name
+
+
+def test_a_glued_word_without_its_year_is_not_a_person():
+    """Le poste sur sa propre ligne, sans exercice : rien ne dit que c'est quelqu'un d'autre."""
+    cell = "BlackRockPresident"
+    assert governance._unglued_name("BlackRock", cell, [["Ann Lee", "2026", "1,000"], [cell, "", ""]]) is None

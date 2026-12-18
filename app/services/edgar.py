@@ -1414,7 +1414,10 @@ class EDGARService:
     # v91 (D203-20) : un tableau de paie annoncé par une phrase, sans titre, est lu, et un tableau
     # rangé par exercice garde ses noms. Un payload v90 de PANL est vide, celui de REBN donne à
     # Stephan Kim la paie 2023 de Jay Kim.
-    _GOVERNANCE_CACHE_VERSION = "v91"
+    #
+    # v92 (D203-21) : un tableau où chacun n'a que son salaire est lu, et « Other Annual
+    # Compensation » aussi. Un payload v91 de CAPS, RMCO ou ZEO n'a aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v92"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

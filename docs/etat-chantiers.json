@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 20:45 UTC",
-      "reveil_precedent": "D203-20 : la paie des dirigeants est lue même quand son tableau n'a pas de titre (Pangaea, Nutriband)",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D203-21, D208-4, D212-5, D212-10, D210-8.",
+      "mis_a_jour": "2026-12-18 21:25 UTC",
+      "reveil_precedent": "D203-21 : des tableaux de paie qui restaient vides sont lus (Stock Yards, Capstone, Zeo)",
+      "reveil_prochain": "Une ligne front si une est prête, sinon D203-22, D208-4, D212-5, D212-10, D210-8.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -854,7 +854,8 @@
     { "ref": "D219-5", "type": "dette", "titre": "Gouvernance : la paie d'un patron affichée aussi sous le nom d'un autre (Marqeta, Zillow)", "etat": "LIVRÉ", "pr": "#1233", "note": "Neuf sociétés corrigées, dont Marqeta, Zillow, Trane et Under Armour. Les vrais codirecteurs payés au même dollar restent deux. Aucune n'est dans la liste suivie." },
     { "ref": "D219-6", "type": "dette", "titre": "Gouvernance : une année de trop, à la date où un patron est parti (Caterpillar)", "etat": "LIVRÉ", "pr": "#1235", "note": "18 sociétés corrigées sur 2 145. Huit d'entre elles ne montraient qu'un patron sur deux l'année du départ. Aucune n'est détenue." },
     { "ref": "D203-20", "type": "dette", "titre": "Gouvernance : des tableaux de paie annoncés par une simple phrase, non lus", "etat": "LIVRÉ", "pr": "#1236", "note": "Pangaea, MDB Capital, Nutriband, BNKK et d'autres petites sociétés affichent leurs dirigeants. Une erreur de nom corrigée chez REBN. Aucune n'est détenue." },
-    { "ref": "D203-21", "type": "dette", "titre": "Gouvernance : les tableaux de paie qui restent vides, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Ni détenues ni suivies." },
+    { "ref": "D203-21", "type": "dette", "titre": "Gouvernance : les tableaux de paie qui restent vides, et le choix du bon document", "etat": "LIVRÉ", "pr": "#1237", "note": "Huit sociétés affichent des paies qui manquaient, dont Stock Yards Bancorp et Capital Bancorp. Aucune n'est détenue." },
+    { "ref": "D203-22", "type": "dette", "titre": "Gouvernance : une fiche trop lente (Focal Universal) et les derniers tableaux de paie vides", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux connu chez les dirigeants, des tableaux absents. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -868,6 +869,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 21:25 UTC", "etape": "Gouvernance : les tableaux de paie qui restaient vides (D203-21)", "resultat": "Stock Yards Bancorp, Capital Bancorp, Capstone, Zeo Energy et quatre petites sociétés n'affichaient aucun dirigeant ou des cases vides. Deux raisons : chacun n'y touche que son salaire, ou la société additionne mal quelques totaux. Les montants sont servis tels qu'imprimés, et les totaux faux sont comptés. Aucun montant déjà affiché ne change sur 2 653 tableaux.", "suite": "Une ligne front si une est prête, sinon D203-22, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 20:45 UTC", "etape": "Gouvernance : les tableaux de paie sans titre (D203-20)", "resultat": "Pangaea, MDB Capital, Nutriband et d'autres petites sociétés n'affichaient aucun dirigeant, parce que leur tableau n'a pas de titre. Il est lu maintenant. La vérification a trouvé une vraie erreur déjà en ligne : chez REBN, la paie 2023 de Jay Kim était affichée sous le nom de Stephan Kim. Elle est corrigée.", "suite": "Une ligne front si une est prête, sinon D203-21, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 20:00 UTC", "etape": "Gouvernance : l'année de trop au départ d'un patron (D219-6)", "resultat": "Caterpillar affichait une année « 30 avril 2025 » en plus de 2025. Plus gênant : Credit Acceptance, Antero ou LifeStance ne montraient qu'un patron sur deux l'année où l'un est parti. 18 sociétés sur 2 145 sont corrigées. Dix dates que rien ne rattache à une année restent telles quelles.", "suite": "Une ligne front si une est prête, sinon D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 18:45 UTC", "etape": "Gouvernance : la paie d'un patron sous le nom d'un autre (D219-5)", "resultat": "Marqeta affichait en 2021 deux patrons payés 224 millions de dollars chacun ; un seul les a touchés, Jason Gardner. La société s'était trompée de nom dans l'un de ses deux tableaux. Neuf sociétés sont corrigées, dont Zillow, Trane et Under Armour. Les circulaires de 2023 à 2025 confirment la règle chez sept autres, dont Emerson, sans confondre de vrais codirecteurs.", "suite": "F146 à passer en LIVRÉ après sa fusion, puis D219-6, D203-20, D208-4, D212-5, D212-10, D210-8." },

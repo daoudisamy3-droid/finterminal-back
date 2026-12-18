@@ -1606,6 +1606,7 @@ _NAME_END = re.compile(
     r"|(?:(?<=,)|(?<=[a-zà-ÿ]))C[A-Z]{1,3}O\b|(?<=, )Vice$|(?<= )VP(?=/)"
     r"|(?<= )[Cc]o‑(?=Chief|President|Chair|Founder)"  # trait d'union insécable (PR)
     r"|(?<=\S )\((?=(?:PEO|PFO|Founder|Prior|retired)\b)"
+    r"|(?<=[a-zà-ÿ] )GC$"  # D203-21, ZEO « Stirling Adams GC »
 )
 _TITLE_LEAD = re.compile(r"^(?:[|;:,–—\-\s]|age \d\d)+")
 _INVISIBLE = re.compile("[\u200e\u200f\u2060\ufeff]")
@@ -3616,7 +3617,8 @@ _NEAR_TITLES = (
     ("bonus", re.compile(r"\s*discretionary\s*bonus" + _TITLE_END_NOTES, re.I)),  # D203-19, CVGI
     ("pension_change", re.compile(r"(?:change\s*in\s*)?non-?\s*qualified\s*deferred\s*comp", re.I)),
     ("total", re.compile(r"\s*(?:sec\s*total|totals)" + _TITLE_END_NOTES, re.I)),  # ABT, SIEB
-    ("other_compensation", re.compile(r"\s*other" + _TITLE_END_NOTES, re.I)),  # PJT « Other3($) »
+    # PJT « Other3($) » ; D203-21, CAPS « Other Annual Compensation ».
+    ("other_compensation", re.compile(r"\s*other(?:\s*annual\s*compensation)?" + _TITLE_END_NOTES, re.I)),
     # FSLY « Options ($) » ; MTN : le règlement met les droits à la plus-value avec les options.
     ("option_awards", re.compile(
         # D203-20, NTRB « Option/ Awards(1)$ ».
@@ -3665,7 +3667,8 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
 
     D203-11 : sous huit lignes justes, une ligne hors de son total passe quand
     `_read_as_published` la prouve (OFIX imprime 1 811 906 sous des cases qui font
-    1 811 918) ; la proportion d'une sur quatre reste exigée.
+    1 811 918) ; la proportion d'une sur quatre reste exigée. D203-21, ZEO : une sur trois quand
+    elles sont TOUTES prouvées telles qu'imprimées.
     """
     if any(len(e.name.split()) < 2 or _TITLE_LINE.match(e.name) or _FUNCTION_WORD.search(e.name)
            for e in entries):
@@ -3673,8 +3676,9 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)]
     tying = [e for e in paid if _on_total(e, _COMPENSATION_COLUMNS)]
     off = [e for e in paid if e not in tying]
-    if off and (len(off) * 3 > len(tying) or len(tying) < MIN_TYING_GAINS and not all(
-            _read_as_published(e, tying, grids) for e in off)):
+    printed = len(off) * 2 <= len(tying) and all(
+        e.total is not None and _read_as_published(e, tying, grids) for e in off)
+    if off and not printed and (len(off) * 3 > len(tying) or len(tying) < MIN_TYING_GAINS):
         return False
     if any(e.total is None or sum(
             getattr(e, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total") < e.total
@@ -3705,6 +3709,46 @@ def _published_amounts(row: list[str]) -> dict[int, str] | None:
         if bare:
             found[i] = bare
     return found
+
+
+def _lone_pay_holds(entries: list, grids: list[list[list[str]]], classify: Any) -> bool:
+    """D203-21 : un tableau où chacun n'a qu'un montant, son salaire (RMCO, NXTT).
+
+    Aucune somme ne prouve alors les colonnes : c'est le rang qui les dit, quand chaque ligne
+    payée imprime autant de montants et de tirets que l'en-tête a d'intitulés après l'exercice
+    (`docs/phase0/paie-un-seul-montant.md`).
+    """
+    paid = {(str(e.year), c, getattr(e, c), e.total) for e in entries
+            for c in _COMPENSATION_COLUMNS if c != "total" and getattr(e, c)}
+    people = [e for e in entries if e.total]
+    if not people or len(paid) > len(people) or any(
+            len(e.name.split()) < 2 or _TITLE_LINE.match(e.name) or _FUNCTION_WORD.search(e.name)
+            for e in entries):
+        return False
+    for grid in grids:
+        stacked = _stacked_grid(grid, False)
+        start = next((i for i, c in enumerate(stacked[0]) if re.search(r"(?:\b|fiscal)year", c, re.I)),
+                     None) if stacked else None
+        if start is None:
+            continue
+        titles = [classify(c) for c in stacked[0][start + 1:] if c.strip()]
+        read = []
+        for row in stacked[1:]:
+            if not _amount_cells(row):
+                continue
+            amounts = list((_published_amounts(row) or {}).values())
+            if len(amounts) != len(titles):
+                break
+            cells = {c: int(a.replace(",", "")) for c, a in zip(titles, amounts) if a[0] in "123456789"}
+            if len(cells) != 2 or "total" not in cells or None in cells:
+                break
+            year = next(c for c in row if _is_bare_year(c))
+            column = next(c for c in cells if c != "total")
+            read.append((re.search(r"20\d\d", year)[0], column, cells[column], cells["total"]))
+        else:
+            if len(read) == len(people) and set(read) == paid and all(a == t for *_, a, t in read):
+                return True
+    return False
 
 
 def _omits_paid_row(entries: list, grids: list[list[list[str]]]) -> bool:
@@ -3878,13 +3922,15 @@ def read_rows_under_year(extractor: Any) -> None:
             far.rows_proven = True
             found = extract(tree) or []
             grids = reading.grids
+            # Ici et pas plus bas : les intitulés de `_NEAR_TITLES` ne valent qu'à la relecture.
+            lone = not entries and _lone_pay_holds(found, grids, classify_sct_column)
         finally:
             reading.aligned, reading.stacked, reading.grids = False, False, None
             far.rows_proven, far.tables = False, None
         if entries:
             entries = _without_empty_twins(entries)
             return _with_omitted_rows(entries, found, grids, classify) or entries
-        return found if found and _proven_table(found, grids) else entries
+        return found if lone or found and _proven_table(found, grids) else entries
 
     extractor._extract_table_grid = extract_table_grid
     extractor._get_dollar_from_row = get_dollar_from_row

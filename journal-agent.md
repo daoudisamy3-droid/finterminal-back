@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 03:25 UTC — pilote local (Opus) : R88, la vue détaillée d'un secteur relue en ligne (`#1213`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`.
+- **Écart** : R88 prise comme première ligne `PRÊT` alors que cinq dettes de gouvernance (état en dernière colonne) passaient avant ; vu après la mesure. Relecture sans code, livrée quand même.
+- **Mesuré au MCP** : `markets_sector_detail("XLK")` 200, corps JSON, sous le plafond ; `first_session` 1998-12-22, `max_drawdown_pct` -82,0465 : les deux valeurs écrites par R79. Aucune dette.
+- **Fait** : § R88 dans `docs/phase0/detail-secteur.md`, R88 `LIVRÉ`, R89 `PRÊT`. Non fusionnée (le pilote s'en charge).
+- **Au réveil suivant** : D208-4, D212-5, D212-10, D210-8, D203-12 (dettes avant lots), puis R89. Lectures de tableaux : en Opus.
+
 ## 2026-12-18 03:00 UTC — pilote local (Opus) : D203-11, la paie des dirigeants de Marriott Vacations et d'Orthofix (`#1212`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée F141 (front) : ligne back.

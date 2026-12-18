@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 17:30 UTC — pilote local (Opus) : D219-4, un patron écrit sous deux noms (`#1232`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F145), donc la première dette du back.
+- **D219-3 relue en production** : `GPOR` sert un patron en 2025 (7 320 257 et 14 436 146). Conforme. `PHUN` non relu.
+- **Fait** : deux membres aux mêmes montants et aux noms compatibles ne font qu'une personne ; la moyenne des autres, balisée sans nom, n'est plus un patron. Cache `v88`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 40 exercices chez 19 sociétés sur 2 146, dont FIS, absente de la file ; 1 995 circulaires de 2023, 11 exercices, trois sociétés nouvelles (Medtronic, Parker Hannifin, RBB). Tous relus, aucun codirecteur perdu.
+- **Non prouvé** : la tolérance de 1 $ et la règle de la moyenne n'ont aucun cas neuf.
+- **À relire après déploiement** : `ticker_governance("FIS")` (un patron en 2023, 2024 et 2025), `("RUN")` (un en 2025, 8 336 194), `("BLNK")` (deux en 2025), `("EOG")` inchangé.
+- **Au réveil suivant** : F146 (nom des patrons de Gulfport à l'écran), puis D219-5, D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 16:40 UTC — pilote local (Opus) : D219-3, le patron coupé en deux (`#1230`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert. `front#297` (F145) en CI, donc la première dette du back.

@@ -1,0 +1,145 @@
+{
+ "vu": {
+  "titles": 16,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 16,
+  "slowest_seconds": 5.98,
+  "executives": {
+   "served_before": 14,
+   "served_after": 16,
+   "gained_rows": {
+    "VUZI": 7,
+    "ESCA": 7
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": [
+    [
+     "VUZI",
+     "Grant Russell",
+     2024
+    ],
+    [
+     "ESCA",
+     "Walter P. Glazer, Jr.",
+     2025
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 14,
+   "served_after": 14,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "VUZI": [
+    1449855.0
+   ],
+   "ESCA": [
+    488161.0,
+    550573.0,
+    2726763.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 16,
+   "complete": 16,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.19
+  },
+  "C5_slowest": [
+   5.98,
+   "HCAT",
+   "executives"
+  ],
+  "C6_counts": {
+   "CMTL": [
+    2,
+    0
+   ]
+  }
+ },
+ "cible": {
+  "titles": 0
+ },
+ "relu": {
+  "titles": 24,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 24,
+  "slowest_seconds": 13.69,
+  "executives": {
+   "served_before": 19,
+   "served_after": 19,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 22,
+   "served_after": 22,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 19,
+   "complete": 19,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "FKWL": 8,
+    "IP": 12
+   },
+   "empty_unknown": [
+    "BNKK",
+    "CVGI",
+    "DOMH"
+   ],
+   "slowest_count_seconds": 0.23
+  },
+  "C5_slowest": [
+   13.69,
+   "IP",
+   "executives"
+  ],
+  "C6_counts": {}
+ },
+ "C0_control": {
+  "VUZI": [
+   true,
+   7,
+   0
+  ],
+  "ESCA": [
+   true,
+   7,
+   0
+  ],
+  "CMTL": [
+   true,
+   8,
+   0
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {},
+  "C2_to_read": {}
+ },
+ "C2_gel_directors": {
+  "grids": 2471,
+  "changed": {}
+ }
+}

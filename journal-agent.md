@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 03:00 UTC — pilote local (Opus) : D203-11, la paie des dirigeants de Marriott Vacations et d'Orthofix (`#1212`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière livrée F141 (front) : ligne back.
+- **Fait** : R1, un tableau lointain ouvert par « Fiscal Year » sans « Name » est admis (`VAC`) ; R2-R3, rien n'étant servi, `_proven_table` juge la relecture et admet une ligne prouvée telle que publiée sous huit justes (`OFIX`). Cache `v74`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `VAC` 15 lignes, `OFIX` 8, totaux balisés retrouvés. 2 653 + 2 471 grilles gelées : aucun changement. 39 circulaires neuves sur deux panels : rien ne change. `SMR` 11,85 s.
+- **Trouvé** : chez `OFIX`, le poste coupé était déjà lu ; la vraie cause est un total faux de 12 $ chez l'émetteur.
+- **Test épinglé changé, avec sa raison** : « sept lignes justes ne suffisent pas » (D203-2), sauf preuve `_read_as_published`.
+- **À relire après déploiement** : `ticker_governance("VAC")` (15 dirigeants), `("OFIX")` (8, `rows_off_total` 1).
+- **Au réveil suivant** : une ligne front si une est prête (alternance), sinon D208-4, D212-5, D212-10, D210-8, D203-12.
+
 ## 2026-12-18 01:30 UTC — pilote local (Sonnet) : suivi de F141 (`#1211`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `front#293` fusionnée à 01:18 UTC.

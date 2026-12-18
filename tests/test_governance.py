@@ -893,6 +893,75 @@ _PHUN_2025 = _phun("2025-12-31", 485369, 485369,
                    {"phun:JeremyKrolMember": 307417, "phun:StephenChenMember": 177952})
 
 
+_PHUN_2023_PEOPLE = {"phun:MichaelSnavelyMember": 282551, "phun:RussellBuyseMember": 495700}
+
+
+def test_peo_years_move_a_paid_amount_tagged_as_total():
+    """PHUN (D219-3) : 2023 prouve la mauvaise colonne, 2025 la suit."""
+    facts = _phun("2023-12-31", 691361, 778251, _PHUN_2023_PEOPLE)
+    years = governance.build_peo_years(_PHUN_2025 + facts)
+    assert years["2023-12-31"]["peos"] == [
+        {"executive_member": "phun:MichaelSnavelyMember", "peo_total_comp": None, "peo_actually_paid_comp": 282551.0},
+        {"executive_member": "phun:RussellBuyseMember", "peo_total_comp": None, "peo_actually_paid_comp": 495700.0},
+    ]
+    assert years["2023-12-31"]["peos_combined"] == {
+        "peo_total_comp": 691361.0, "peo_actually_paid_comp": 778251.0}
+    assert [p["peo_actually_paid_comp"] for p in years["2025-12-31"]["peos"]] == [307417.0, 177952.0]
+
+
+def test_peo_years_leave_the_column_when_nothing_proves_it():
+    """PHUN 2025 seul : le total et le versé communs sont égaux, la somme ne tranche pas."""
+    year = governance.build_peo_years(_PHUN_2025)["2025-12-31"]
+    assert [p["peo_total_comp"] for p in year["peos"]] == [307417.0, 177952.0]
+
+
+def _halves(end, people):
+    return [fact for total, granted, paid, received in people
+            for fact in (_peo_fact(_TOTAL, end, granted, total), _peo_fact(_PAID, end, received, paid))]
+
+
+_CUTT = ("gpor:SummaryCompensationTableTotalForPEO1CuttMember", 385141,
+         "gpor:CompensationActuallyPaidToPEO1CuttMember", 9977442)
+_REINHART = ("gpor:SummaryCompensationTableTotalForPEO32ReinhartMember", 5522209,
+             "gpor:CompensationActuallyPaidToPEO3ReinhartMember", 10022502)
+
+
+@pytest.mark.parametrize("total, paid", [
+    _REINHART[::2],
+    ("cxai:CompensationTableforPEOMember", "cxai:CompensationActuallyPaidtoPEOMember"),
+    ("AEI:ChanTungMoeBTwoMember", "AEI:ChanTungMoeCTwoMember"),
+])
+def test_peo_years_join_a_person_tagged_under_two_names(total, paid):
+    """GPOR, CXAI, Alset (D219-3) : un membre par colonne pour une seule personne."""
+    year = governance.build_peo_years(_halves("2025-12-31", [(total, 7320257, paid, 14436146)]))["2025-12-31"]
+    assert year == {"peo_total_comp": 7320257.0, "peo_actually_paid_comp": 14436146.0,
+                    "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
+
+
+def test_peo_years_join_each_of_two_people_with_their_own_half():
+    """GPOR 2023 : Cutt et Reinhart, quatre membres."""
+    year = governance.build_peo_years(_halves("2023-12-31", [_CUTT, _REINHART]))["2023-12-31"]
+    assert [(p["peo_total_comp"], p["peo_actually_paid_comp"]) for p in year["peos"]] == [
+        (385141.0, 9977442.0), (5522209.0, 10022502.0)]
+
+
+def test_peo_years_drop_the_untagged_difference_of_a_joined_person():
+    """SOWG 2023 : 6 741 086 + 878 002 = 7 619 088, la troisième ligne est l'écart."""
+    facts = _halves("2023-12-31", [("x:CompensationTableforPEOMember", 6741086,
+                                    "x:CompensationActuallyPaidtoPEOMember", 7619088)])
+    year = governance.build_peo_years([*facts, _peo_fact(_PAID, "2023-12-31", 878002)])["2023-12-31"]
+    assert (year["peo_total_comp"], year["peo_actually_paid_comp"]) == (6741086.0, 7619088.0)
+    kept = governance.build_peo_years([*facts, _peo_fact(_PAID, "2023-12-31", 900000)])["2023-12-31"]
+    assert len(kept["peos"]) == 2
+
+
+@pytest.mark.parametrize("paid", ["x:JaneDoeMember", "x:JohnSmithsonMember"])
+def test_peo_years_never_join_two_different_names(paid):
+    year = governance.build_peo_years(
+        _halves("2025-12-31", [("x:JohnSmithMember", 500000, paid, 400000)]))["2025-12-31"]
+    assert year["peo_unavailable_reason"] == "several_peos" and len(year["peos"]) == 2
+
+
 def test_peo_years_serve_the_sum_of_two_directors_apart():
     """PHUN 2025 (D219-2) : la ligne sans nom vaut Krol + Chen, et porte le seul versé."""
     year = governance.build_peo_years(_PHUN_2025)["2025-12-31"]
@@ -902,13 +971,12 @@ def test_peo_years_serve_the_sum_of_two_directors_apart():
 
 
 def test_peo_years_carry_a_proven_sum_to_the_other_years():
-    """PHUN 2023 : 691 361 publié pour 778 251 additionnés, la même ligne sans nom."""
-    people = {"phun:MichaelSnavelyMember": 282551, "phun:RussellBuyseMember": 495700}
-    facts = _phun("2023-12-31", 691361, 778251, people)
+    """La même ligne sans nom, une année où elle ne retombe sur aucune colonne (COCP 2023)."""
+    facts = _phun("2023-12-31", 691361, 778000, _PHUN_2023_PEOPLE)
     assert len(governance.build_peo_years(facts)["2023-12-31"]["peos"]) == 3
     year = governance.build_peo_years(_PHUN_2025 + facts)["2023-12-31"]
     assert len(year["peos"]) == 2
-    assert year["peos_combined"] == {"peo_total_comp": 691361.0, "peo_actually_paid_comp": 778251.0}
+    assert year["peos_combined"] == {"peo_total_comp": 691361.0, "peo_actually_paid_comp": 778000.0}
 
 
 def test_peo_years_keep_the_untagged_person_of_a_year_with_one_other():

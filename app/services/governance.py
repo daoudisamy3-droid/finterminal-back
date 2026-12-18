@@ -659,6 +659,73 @@ def _distinct_peos(
     return others or people
 
 
+# D219-3 : les mots d'un nom de membre qui désignent la colonne, pas la personne.
+_COLUMN_WORDS = re.compile(
+    r"Summary|Compensation|Table|Total|Actually|Paid|[Ff]or(?=[A-Z])|[Tt]o(?=[A-Z])"
+    r"|\d+|(?<![A-Z])[A-Z](?=[A-Z][a-z]|$)"
+)
+
+
+def _join_halves(people: dict[str | None, dict[str, float]]) -> dict[str | None, dict[str, float]]:
+    """Réunit une personne balisée sous deux membres, un par colonne (D219-3).
+
+    GPOR 2025 : `SummaryCompensationTableTotalForPEO32Reinhart` porte le total et
+    `CompensationActuallyPaidToPEO3Reinhart` le versé. Rien d'autre que le nom ne
+    relie deux montants qui n'ont pas à se ressembler : il est donc lu, et doit
+    être identique hors des mots de la colonne. `docs/phase0/personne-coupee.md`.
+    """
+    halves: dict[str, dict[str, list[str]]] = {}
+    for who, amounts in people.items():
+        if who is not None and len(amounts) == 1:
+            name = _COLUMN_WORDS.sub("", who.split(":")[-1].removesuffix("Member"))
+            halves.setdefault(name, {}).setdefault(next(iter(amounts)), []).append(who)
+    joined = dict(people)
+    for columns in halves.values():
+        if len(columns) == len(_PEO_CONCEPTS) and all(len(w) == 1 for w in columns.values()):
+            (total,), (paid,) = (columns[c] for c in _PEO_CONCEPTS)
+            joined[total] = {**joined[total], **joined.pop(paid)}
+            # SOWG balise aussi, sans membre, la différence entre les deux.
+            gap = joined[total]["peo_actually_paid_comp"] - joined[total]["peo_total_comp"]
+            if any(abs(v - gap) <= 1 for v in joined.get(None, {}).values()):
+                del joined[None]
+    return joined
+
+
+def _paid_tagged_as_total(people: dict[str | None, dict[str, float]]) -> set[str | None]:
+    """Les personnes au seul total dont la somme est le VERSÉ publié pour toutes (D219-3)."""
+    alone = {who: a["peo_total_comp"] for who, a in people.items()
+             if who is not None and a.keys() == {"peo_total_comp"}}
+    paid = people.get(None, {}).get("peo_actually_paid_comp")
+    if len(alone) < 2 or paid is None or abs(sum(alone.values()) - paid) > len(alone):
+        return set()
+    return set(alone)
+
+
+def _repair_tagging(
+    paid_by_year: dict[str, dict[str | None, dict[str, float]]]
+) -> dict[str, dict[str | None, dict[str, float]]]:
+    """Remet chaque montant à sa personne et dans sa colonne (D219-3).
+
+    PHUN imprime la paie de chacun sous « Compensation Actually Paid » et la balise
+    en paie publiée. 2023 le prouve : 495 700 + 282 551 = 778 251, le versé, et non
+    691 361, le total. La preuve d'un exercice vaut pour toute la circulaire.
+    """
+    years = {key: _join_halves(people) for key, people in paid_by_year.items()}
+    moved = {key: _paid_tagged_as_total(people) for key, people in years.items()}
+    proven = any(
+        who and abs(sum(years[key][w]["peo_total_comp"] for w in who)
+                    - years[key][None].get("peo_total_comp", 0)) > len(who)
+        for key, who in moved.items()
+    )
+    if not proven:
+        return years
+    return {
+        key: {who: {"peo_actually_paid_comp": a["peo_total_comp"]} if who in moved[key] else a
+              for who, a in people.items()}
+        for key, people in years.items()
+    }
+
+
 def _sum_members(people: dict[str | None, dict[str, float]]) -> set[str | None]:
     """Les lignes qui sont la somme de toutes les autres, pas une personne (D219-2).
 
@@ -717,10 +784,10 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
         if abs(known - value) > CEO_COMP_TOLERANCE * abs(known):
             conflicts.add(key)
 
-    paid_by_year = {
+    paid_by_year = _repair_tagging({
         key: {who: a for who, a in people.items() if any(a.values())}
         for key, people in amounts.items()
-    }
+    })
     # D219 : prouvée sur un exercice, une ligne d'ajustement l'est sur toute la
     # circulaire. Le tableau 2023 de SOUN ne s'additionne pas (81 744 $ d'écart).
     nobody = {_OTHER_EXECUTIVES}.union(*(

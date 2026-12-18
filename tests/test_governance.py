@@ -1587,6 +1587,77 @@ def test_select_proxy_survives_a_malformed_index():
     assert governance.select_proxy({"filings": {"recent": {"form": ["DEF 14A"]}}}) is None
 
 
+def _marked_index(*rows: tuple[str, str, str, int]) -> dict[str, Any]:
+    """Index réduit : (forme, date, accession, `isInlineXBRL`), du plus récent au plus ancien."""
+    forms, dates, accessions, marks = (list(column) for column in zip(*rows))
+    return {"cik": 67347, "name": "MODINE MANUFACTURING CO", "filings": {"recent": {
+        "form": forms, "filingDate": dates, "accessionNumber": accessions, "isInlineXBRL": marks}}}
+
+
+def test_select_proxy_skips_a_special_meeting_for_the_annual_circular():
+    """D203-18, MOD : la convocation du 13/10 cachait la circulaire annuelle du 10/07."""
+    selection = governance.select_proxy(_marked_index(
+        ("DEFA14A", "2026-12-09", "0001104659-26-135808", 0),
+        ("DEF 14A", "2026-10-13", "0001104659-26-115309", 0),
+        ("DEF 14A", "2026-07-10", "0001104659-26-082630", 1),
+        ("DEF 14A", "2025-07-09", "0001104659-25-066000", 1)))
+    assert selection["accession_number"] == "0001104659-26-082630"
+    assert selection["filed_date"] == "2026-07-10"
+    # La circulaire écartée n'est pas cachée : elle est nommée.
+    assert selection["later_filing"] == {
+        "form": "DEF 14A",
+        "filed_date": "2026-10-13",
+        "accession_number": "0001104659-26-115309",
+        "edgar_url": governance.edgar_index_url(67347, "0001104659-26-115309"),
+    }
+
+
+def test_select_proxy_reads_a_marked_revision_over_a_bare_notice():
+    """D203-18, LKFN : un avis en DEF 14A, la vraie circulaire le même jour en DEFR14A."""
+    selection = governance.select_proxy(_marked_index(
+        ("DEFR14A", "2026-03-05", "0000721994-26-000036", 1),
+        ("DEF 14A", "2026-03-05", "0000721994-26-000022", 0),
+        ("DEF 14A", "2025-02-27", "0000721994-25-000096", 1)))
+    assert selection["accession_number"] == "0000721994-26-000036"
+    assert selection["form"] == "DEFR14A"
+    assert selection["later_filing"] is None
+
+
+def test_select_proxy_never_goes_back_to_last_years_circular():
+    """D203-18, FLNT : l'annuelle 2026 n'est pas balisée, celle de 2025 a 377 jours."""
+    selection = governance.select_proxy(_marked_index(
+        ("DEF 14A", "2026-05-07", "0001437749-26-015328", 0),
+        ("DEF 14A", "2025-04-25", "0001437749-25-013159", 1)))
+    assert selection["accession_number"] == "0001437749-26-015328"
+    assert selection["later_filing"] is None
+
+
+def test_select_proxy_stays_on_the_latest_once_another_year_is_closed():
+    """D203-18, ELAB : 200 jours entre deux annuelles, la nouvelle sans balise ; un 10-K les sépare."""
+    rows = (("DEF 14A", "2026-05-15", "B", 0), ("10-K", "2026-03-27", "K", 1),
+            ("DEF 14A", "2025-10-27", "A", 1))
+    assert governance.select_proxy(_marked_index(*rows))["accession_number"] == "B"
+    # Le 10-K du même jour que l'annuelle est celui qu'elle couvre.
+    same_day = (rows[0], ("10-K", "2026-04-01", "K", 1), ("DEF 14A", "2026-04-01", "A", 1))
+    assert governance.select_proxy(_marked_index(*same_day))["accession_number"] == "A"
+
+
+def test_select_proxy_leaves_funds_alone():
+    """D203-18, OCSL : un fonds balise sa convocation extraordinaire, pas son annuelle."""
+    index = _marked_index(("DEF 14A", "2026-01-16", "B", 0), ("DEF 14A", "2026-01-08", "A", 1))
+    index["filings"]["recent"]["fileNumber"] = ["814-00755", "814-00755"]
+    assert governance.select_proxy(index)["accession_number"] == "B"
+
+
+def test_select_proxy_keeps_the_latest_when_it_is_marked_or_nothing_is():
+    marked = governance.select_proxy(_marked_index(
+        ("DEF 14A", "2026-10-13", "B", 1), ("DEF 14A", "2026-07-10", "A", 1)))
+    unmarked = governance.select_proxy(_marked_index(
+        ("DEF 14A", "2026-10-13", "B", 0), ("DEF 14A", "2026-07-10", "A", 0)))
+    assert marked["accession_number"] == unmarked["accession_number"] == "B"
+    assert marked["later_filing"] is unmarked["later_filing"] is None
+
+
 def test_has_extra_pages_separates_the_two_causes_of_an_empty_selection():
     """Sans ce discriminant, on paierait le repli coûteux pour rien sur XOM."""
     assert governance.has_extra_pages(submissions_jpm_out_of_window()) is True
@@ -1830,6 +1901,15 @@ def test_fetch_governance_sync_builds_a_full_payload(monkeypatch):
     assert payload["counters"]["degraded_fields"] == []
     # Le limiteur est sollicité : construction du Filing, puis .obj().
     assert limiter.calls >= 2
+
+
+def test_fetch_governance_sync_names_the_circular_it_passed_over(monkeypatch):
+    """D203-18 : sans ce champ, une assemblée extraordinaire à venir disparaîtrait sans un mot."""
+    _patch_edgar(monkeypatch, _Statement())
+    later = {"form": "DEF 14A", "filed_date": "2026-10-13"}
+    payload = _fetch_governance_sync("MOD", {**SELECTION, "later_filing": later}, _Limiter())
+    assert payload["proxy"]["later_filing"] == later
+    assert _fetch_governance_sync("MOD", dict(SELECTION), _Limiter())["proxy"]["later_filing"] is None
 
 
 def test_fetch_governance_sync_survives_a_503_on_one_field(monkeypatch):

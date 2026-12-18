@@ -43,3 +43,27 @@ précédents (60 au plus) ; `cible`, les circulaires 2026 que la recherche plein
 - **C4** : sur les deux panels, aucun montant juste ne change ; chaque tableau gagné est dit et relu.
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règle non retouchée après la lecture des panels (`entete-onze-lignes.json`) :
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `LHX` 15 lignes, `ANDE` 16, totaux publiés ; lignes non lues 0 chez les deux (`null` avant) |
+| C1 | tenu : 2 653 grilles de dirigeants gelées, aucun changement, aucune ligne perdue |
+| C2 | tenu : 2 471 grilles d'administrateurs gelées, aucun changement |
+| C3 | sans objet : aucune société du gel ne change |
+| C4 | tenu : aucun montant servi ne change. `neuf` (44 titres, 36 sans circulaire) : rien. `cible` (52 circulaires) : **six tableaux gagnés**, `ABBV` 13 lignes, `INDB` 13, `SEB` 13, `GATX` 15, `PAHC` 14, `KO` 15. Les 99 lignes gagnées (avec `LHX` et `ANDE`) tombent sur leur total publié, à 1 $ près pour trois lignes ; chez les huit, le total le plus récent du dirigeant est celui que la société balise |
+| C5 | **manqué, comme avant le lot** : `SMR` 13,3 s au panel, lu pendant que la suite de tests tournait ; mesuré seul, 9,5 à 11,3 s avec 8 et 10,8 à 11,6 s avec 11. `HCAT` 11,4 à 11,8 s contre 11,5 à 12,5 s. Ni l'un ni l'autre ne gagne de ligne. `LHX` passe de 6,3 à 6,6 s à 0,9 s |
+
+Le gel ne gagne rien : aucune de ses grilles ne porte un en-tête de plus de huit lignes. Le gain est
+donc prouvé hors du gel, sur `cible`, et c'est `KO` (Coca-Cola) qui était resté vide à D212-5, cause
+non cherchée.
+
+## Limites
+
+- Un en-tête de plus de onze lignes reste illisible (test `..._taller_than_the_limit_...`) ; aucun vu.
+- **Versé à D203-11** : `VAC` (exercice sous le nom, pas de colonne d'année), `ALNT`, `OFIX`, `VUZI`,
+  `PED`, `SMR`, `NUTX`, `BB`, `HCAT`, `FTK`, une cause par titre ; `PCAR`, `LKFN`, `PGY`, `MOD`, `FORM`,
+  `RBC`, `COFS`, `CVGI` sans tableau trouvé ; `CMTL` (2 lignes non lues sur 10).

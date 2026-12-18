@@ -560,6 +560,33 @@ def test_pay_ratio_reads_the_median_beyond_the_ratio_passage():
     assert result["median_employee_compensation"] == 127304.0
 
 
+_SOUN_RATIO = (
+    "total compensation in 2025 per our Summary Compensation Table was $9,326,833 and our median "
+    "employee's total compensation in 2025 was $322,475. Therefore, the 2025 CEO Pay Ratio was 28:1."
+)
+
+
+def test_pay_ratio_reads_the_median_behind_a_truncated_ratio():
+    """SOUN (D219) : 9 326 833 / 322 475 = 28,92, publié 28."""
+    block = governance.build_pay_ratio(28, 9326833, None, None, [9326833.0],
+                                       ratio_section=_SOUN_RATIO, executive_totals=[9326833.0])
+    assert block["median_employee_compensation"] == 322475.0
+    assert block["median_unavailable_reason"] is None and block["consistent"] is True
+
+
+@pytest.mark.parametrize("ratio, total", [(19, 19.9 * 322475), (28.5, 9326833), (27, 9326833), (29, 9676250)])
+def test_a_truncated_ratio_is_only_read_where_it_proves_the_median(ratio, total):
+    """Trop petit, décimal, ou qui n'est pas la partie entière du quotient."""
+    section = "our median employee was paid $322,475"
+    assert governance.written_median(ratio, [total], section, truncated=True) == (
+        322475.0 if ratio == 29 and int(total / 322475) == 29 else None)
+
+
+def test_a_truncated_ratio_never_replaces_a_median_already_read():
+    block = governance.build_pay_ratio(28, 9326833, 333000, None, [9326833.0], ratio_section=_SOUN_RATIO)
+    assert block["median_employee_compensation"] == 333000.0
+
+
 def test_pay_ratio_never_reads_an_executive_total_as_the_median():
     """D202 tient aussi pour un montant relu : une paie de la grille reste dehors."""
     result = governance.build_pay_ratio(

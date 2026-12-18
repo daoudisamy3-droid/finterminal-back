@@ -410,8 +410,12 @@ MEDIAN_SECTION_CHARS = 8000
 _WRITTEN_DOLLARS = re.compile(r"\$\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)")
 
 
+# D219 : sous ce ratio, une troncature laisserait plus de 5 % de jeu.
+_TRUNCATED_RATIO_FLOOR = 20
+
+
 def written_median(
-    ratio: float, witnesses: list[float], section: str | None
+    ratio: float, witnesses: list[float], section: str | None, truncated: bool = False
 ) -> float | None:
     """D213 : la médiane que le passage publie, quand edgartools l'a manquée.
 
@@ -421,8 +425,12 @@ def written_median(
     total du dirigeant, balisé ou écrit dans le passage, divisé par lui redonne le
     ratio publié. Le ratio vérifie, il ne calcule rien ; deux montants possibles =
     aucun (`docs/phase0/mediane-publiee.md`).
+
+    `truncated` (D219) : l'émetteur a coupé les décimales, SOUN publie 28 pour 28,92.
     """
     if not section or not ratio or ratio <= 0:
+        return None
+    if truncated and (ratio < _TRUNCATED_RATIO_FLOOR or ratio != int(ratio)):
         return None
     text = " ".join(section.split())
     low = text.lower()
@@ -436,8 +444,10 @@ def written_median(
         if amount > 0
         and "median" in low[max(0, m.start() - 300): m.end() + 100]
         # Un montant ne se vérifie pas par lui-même : A / A = 1 (DASH, « 1:12 » lu 1).
-        and any(total != amount and abs(total / amount - ratio) <= tolerance
-                for total in totals)
+        and any(total != amount and (
+            int(total / amount) == ratio if truncated
+            else abs(total / amount - ratio) <= tolerance
+        ) for total in totals)
     }
     return found.pop() if len(found) == 1 else None
 
@@ -530,7 +540,10 @@ def build_pay_ratio(
             median = None
             median_reason = "ratio_mismatch"
     if ratio_value:
-        written = written_median(ratio_value, witnesses, median_section or ratio_section)
+        passage = median_section or ratio_section
+        written = written_median(ratio_value, witnesses, passage)
+        if written is None and median is None:
+            written = written_median(ratio_value, witnesses, passage, truncated=True)
         if written and all(abs(written - t) >= 1 for t in executive_totals or []):
             # edgartools coupe les centimes (41 539 pour 41 539,33) : même lecture.
             if median is None or abs(written - median) >= 1:

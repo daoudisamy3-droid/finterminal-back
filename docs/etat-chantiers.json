@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 14:20 UTC",
-      "reveil_precedent": "D203-19 : la paie des dirigeants de Paccar, RBC Bearings et de six autres sociétés est lue",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D219, D203-20, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 15:00 UTC",
+      "reveil_precedent": "D219 : SoundHound n'affiche plus que son vrai patron",
+      "reveil_prochain": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -847,7 +847,8 @@
     { "ref": "D203-17", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez International Paper", "etat": "LIVRÉ", "pr": "#1224", "note": "Les douze paies publiées sont lues, l'indemnité de départ comprise. Aucun montant déjà affiché ne change ailleurs." },
     { "ref": "D203-18", "type": "dette", "titre": "Gouvernance : le mauvais document lu chez Modine, Lakeland Financial et Jasper", "etat": "LIVRÉ", "pr": "#1225", "note": "84 sociétés retrouvent leur circulaire annuelle, cachée par une convocation plus récente ou un simple avis. La convocation reste nommée. Ni détenues ni suivies." },
     { "ref": "D203-19", "type": "dette", "titre": "Gouvernance : des tableaux de paie au titre inhabituel non lus (Paccar, RBC Bearings)", "etat": "LIVRÉ", "pr": "#1227", "note": "Huit sociétés retrouvent leur tableau de paie, titré autrement que d'habitude, dont Paccar et SoundHound. Aucun montant déjà affiché ne change. Ni détenues ni suivies." },
-    { "ref": "D219", "type": "dette", "titre": "Gouvernance : des lignes d'ajustement affichées comme des patrons chez SoundHound", "etat": "PRÊT", "pr": "—", "note": "Une paie négative de 10 millions de dollars est servie pour un dirigeant qui n'existe pas. Ni détenue ni suivie." },
+    { "ref": "D219", "type": "dette", "titre": "Gouvernance : des lignes d'ajustement affichées comme des patrons chez SoundHound", "etat": "LIVRÉ", "pr": "#1228", "note": "SoundHound affichait jusqu'à six patrons par an, dont un payé -10 millions de dollars ; il n'en a qu'un. Sur 2 146 sociétés, six autres comptaient la moyenne des autres dirigeants comme un patron. Aucun montant déjà affiché ne change." },
+    { "ref": "D219-2", "type": "dette", "titre": "Gouvernance : un patron compté deux fois, ou le total de deux patrons compté comme un troisième", "etat": "PRÊT", "pr": "—", "note": "Une quinzaine de petites sociétés, dont Gulfport et Phunware. Aucune n'est dans la liste suivie." },
     { "ref": "D203-20", "type": "dette", "titre": "Gouvernance : des tableaux de paie annoncés par une simple phrase, non lus", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
@@ -860,6 +861,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 15:00 UTC", "etape": "Gouvernance : les faux patrons de SoundHound (D219)", "resultat": "Des lignes de calcul étaient affichées comme des dirigeants, l'une avec une paie négative. Elles sortent, parce que leur somme mène exactement de la paie publiée à la paie versée. Les 2 146 circulaires américaines ont été passées en revue : six autres sociétés corrigées d'un défaut voisin.", "suite": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 14:20 UTC", "etape": "Gouvernance : les tableaux de paie au titre inhabituel (D203-19)", "resultat": "Paccar, RBC Bearings et six autres sociétés n'affichaient aucun dirigeant, parce que leur tableau ne porte pas le titre habituel. Leurs 82 paies publiées sont lues, chacune juste au dollar.", "suite": "Une ligne front si une est prête, sinon D219, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 14:15 UTC", "etape": "Gouvernance : la phrase sur la convocation plus récente (F144)", "resultat": "Chez Modine, l'écran dit maintenant qu'une convocation plus récente, déposée le 13/10/2026, existe, avec le lien vers le document ; les trois résolutions annuelles restent affichées.", "suite": "D203-19, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 13:25 UTC", "etape": "Gouvernance : le mauvais document lu chez Modine (D203-18)", "resultat": "Une convocation à une assemblée extraordinaire cachait la circulaire annuelle : la fiche était vide. 84 sociétés la retrouvent, dont Modine (12 lignes de paie) et Lakeland (13). Une première règle aurait montré des chiffres de l'an passé à quatre sociétés : elle a été refusée.", "suite": "F144 (la phrase à l'écran) une fois en ligne, sinon D203-19, D208-4, D212-5, D212-10, D210-8." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 14:00 UTC — pilote local (Opus) : F144, une convocation plus récente existe (front `#296`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée côté back (D203-18), donc F144.
+- **D203-18 relue en production** à 13:29 UTC : `MOD` 12 dirigeants et `later_filing` du 2026-10-13, `LKFN` 13 en `DEFR14A` avec `null`. Conforme. `EOG` lu avant le déploiement seulement ; inchangé sur la vraie route montée en local.
+- **Fait** : une phrase sous les résolutions, avec la date et le lien ; seule dans son bloc si aucune résolution n'est lue. Fixture de la vraie route, 4 tests.
+- **Vérifié** : build OK, 133 `check:*` à 0 (`check:unit` à part, en deux moitiés simultanées : 1 212 tests), smoke 105/105, Chromium à 1440 et 390 px.
+- **À suivre** : après la fusion de `front#296`, une PR back passe F144 en `LIVRÉ` (`docs/chantiers.md` + `etat-chantiers.json`).
+- **Au réveil d'après** : une ligne back, R89 ou D203-19.
+
 ## 2026-12-18 13:25 UTC — pilote local (Opus) : D203-18, le mauvais document lu chez Modine (`#1225`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc la dette back.

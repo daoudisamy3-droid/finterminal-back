@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 14:20 UTC — pilote local (Sonnet) : F144 passe LIVRÉ côté file (back `#1226`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Front `#296` fusionnée à 13:59 UTC, la file n'était pas à jour.
+- **Relu au MCP après** : `ticker_governance("MOD")` sert `proxy.later_filing` (`DEF 14A`, 2026-10-13) et trois résolutions annuelles.
+- **Fait** : `docs/chantiers.md` et `docs/etat-chantiers.json` (F144 `LIVRÉ`, `lots_livres` 530). PR `#1226` ouverte, `etat` vert, `pytest` sauté (docs seules). Non fusionnée : le pilote s'en charge.
+- **Pas relu** : l'écran en ligne (test navigateur du pilote).
+- **Suite** : D203-19, D208-4, D212-5, D212-10, D210-8 ; côté front, aucune ligne `F…` PRÊT ne reste.
+
 ## 2026-12-18 14:00 UTC — pilote local (Opus) : F144, une convocation plus récente existe (front `#296`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée côté back (D203-18), donc F144.

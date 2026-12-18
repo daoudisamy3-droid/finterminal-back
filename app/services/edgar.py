@@ -1377,7 +1377,10 @@ class EDGARService:
     #
     # v79 (D203-16) : « Salary Paid » est le salaire, les jetons d'un dirigeant ne vident plus le
     # tableau. Un payload v78 de VUZI ou d'ESCA ne sert aucun dirigeant ; CMTL y perd deux lignes inventées.
-    _GOVERNANCE_CACHE_VERSION = "v79"
+    #
+    # v80 (D217) : une paie ou un rendement balisé à la mauvaise échelle sort à `null`, nommé par
+    # `scale_errors`. Un payload v79 de SMR sert 33 milliards de dollars de paie.
+    _GOVERNANCE_CACHE_VERSION = "v80"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2565,17 +2568,23 @@ def _fetch_governance_sync(
     if dir_thousands:
         dir_rows = governance.in_dollars(
             dir_rows, (*governance._DIRECTOR_COLUMNS, "equity_awards"))
+    # D217 : balisée mille fois trop haut, la paie témoigne au montant imprimé. Sans
+    # témoin, OSW servirait son salaire médian comme la paie du dirigeant.
+    by_thousand = governance.pay_tagged_by_thousand(peo_years, comp_rows)
+    witnesses = governance.latest_peo_totals(peo_years)
+    if by_thousand:
+        witnesses = [total / 1000 for total in witnesses]
     pay_ratio = governance.build_pay_ratio(
         ratio=getattr(raw_ratio, "ratio", None),
         ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
         median_employee_compensation=getattr(
             raw_ratio, "median_employee_compensation", None
         ),
-        peo_total_comp=peo_total,
-        peo_totals=governance.latest_peo_totals(peo_years),
+        peo_total_comp=None if by_thousand else peo_total,
+        peo_totals=witnesses,
         ratio_section=ratio_section,
         executive_totals=[r["total"] for r in comp_rows if r.get("total")]
-        + governance.latest_peo_totals(peo_years),
+        + witnesses,
         median_section=median_section,
     )
 
@@ -2587,6 +2596,17 @@ def _fetch_governance_sync(
         _records(read("executive_compensation")),
         peo_years,
     )
+    scales: dict[str, dict[float, int]] = {}
+    try:
+        scales = governance.tagged_scales(tree)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("scale_errors")
+        logger.warning(
+            "edgar governance %s : échelles des balises illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
+    pvp_years = governance.withhold_misscaled(pvp_years, scales, comp_rows, by_thousand)
     pay_vs_performance = {
         "peo_name": governance.clean_text(read("peo_name")),
         "company_selected_measure": governance.clean_text(

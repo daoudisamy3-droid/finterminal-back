@@ -707,6 +707,104 @@ def build_pvp_years(
     return years
 
 
+# D217 : les six montants balisés dont l'échelle se vérifie.
+_SCALED_CONCEPTS = {
+    "ecd:PeoTotalCompAmt": "peo_total_comp",
+    "ecd:PeoActuallyPaidCompAmt": "peo_actually_paid_comp",
+    "ecd:NonPeoNeoAvgTotalCompAmt": "neo_avg_total_comp",
+    "ecd:NonPeoNeoAvgCompActuallyPaidAmt": "neo_avg_actually_paid_comp",
+    "ecd:TotalShareholderRtnAmt": "total_shareholder_return",
+    "ecd:PeerGroupTotalShareholderRtnAmt": "peer_group_tsr",
+}
+_TSR_COLUMNS = ("total_shareholder_return", "peer_group_tsr")
+# (total, versé) : deux cases d'une même ligne du même tableau.
+_PAY_PAIRS = (
+    ("peo_total_comp", "peo_actually_paid_comp"),
+    ("neo_avg_total_comp", "neo_avg_actually_paid_comp"),
+)
+# Rendement base 100. Le plus haut vrai mesuré est 3 839 (Monopar) : au-delà de
+# 1 000 il faut une échelle balisée pour le refuser, au-delà de 10 000 non.
+_TSR_HIGH = 1_000
+_TSR_IMPOSSIBLE = 10_000
+# Sous ce total, un tableau publié en milliers et non reconnu resterait possible.
+_DOLLARS_FLOOR = 500_000
+
+
+def tagged_scales(tree: Any) -> dict[str, dict[float, int]]:
+    """Par colonne, l'échelle balisée de chaque montant (la plus petite s'il est répété)."""
+    found: dict[str, dict[float, int]] = {}
+    for node in tree.iter() if tree is not None else ():
+        if not isinstance(node.tag, str) or not node.tag.lower().endswith("nonfraction"):
+            continue
+        column = _SCALED_CONCEPTS.get(node.get("name") or "")
+        digits = re.sub(r"[^\d.]", "", node.text_content()) if column else ""
+        if not re.fullmatch(r"\d+(?:\.\d+)?", digits):
+            continue
+        scale = int(node.get("scale") or 0)
+        value = round(float(digits) * 10**scale, 2)
+        known = found.setdefault(column, {})
+        known[value] = min(scale, known.get(value, scale))
+    return found
+
+
+def pay_tagged_by_thousand(
+    peo_years: dict[str, dict[str, Any]], compensation_rows: list[dict[str, Any]]
+) -> bool:
+    """D217 : vrai si la paie balisée vaut mille fois celle du tableau de paie.
+
+    LMAT imprime 3 780 990 $ et balise 3 780 990 000. `compensation_rows` est en
+    dollars : un tableau publié en milliers a déjà été converti.
+    """
+    tagged = tagged_peo_totals(peo_years)
+    return any(
+        abs(row["total"] * 1000 - tag) <= 1
+        for row in compensation_rows if (row.get("total") or 0) >= _DOLLARS_FLOOR
+        for tag in tagged
+    )
+
+
+def withhold_misscaled(
+    years: list[dict[str, Any]],
+    scales: dict[str, dict[float, int]],
+    compensation_rows: list[dict[str, Any]],
+    by_thousand: bool,
+) -> list[dict[str, Any]]:
+    """D217 : un montant balisé à la mauvaise échelle sort à `null`, et `scale_errors` le nomme.
+
+    L'erreur est chez l'émetteur ; rien n'est recalculé. SMR affichait 33 milliards
+    de dollars de paie. Le montant seul ne prouve rien (PLTR 2025 : 11 milliards,
+    vrais) : il faut une contradiction dans la circulaire. Mesures :
+    `docs/phase0/echelle-des-balises.md`.
+    """
+    largest = max((row["total"] for row in compensation_rows if row.get("total")), default=0)
+
+    def scale_of(year: dict[str, Any], column: str) -> int | None:
+        value = year[column]
+        return None if not value else scales.get(column, {}).get(round(abs(value), 2))
+
+    checked = []
+    for year in years:
+        errors = [
+            c for c in _TSR_COLUMNS
+            if (year[c] or 0) > _TSR_IMPOSSIBLE
+            or ((year[c] or 0) > _TSR_HIGH and (scale_of(year, c) or 0) > 0)
+        ]
+        totals = [row["peo_total_comp"] or 0 for row in (year["peos"] or [year])]
+        totals.append(year["neo_avg_total_comp"] or 0)
+        # L'exercice entier : un dépôt peut mal baliser une seule de ses lignes.
+        if by_thousand and max(totals) > 100 * largest:
+            errors += [c for pair in _PAY_PAIRS for c in pair if year[c] is not None]
+            if year["peos"]:
+                errors.append("peos")
+        else:
+            for total, paid in _PAY_PAIRS:
+                granted, received = scale_of(year, total), scale_of(year, paid)
+                if None not in (granted, received) and received > granted:
+                    errors.append(paid)
+        checked.append({**year, **dict.fromkeys(errors), "scale_errors": errors})
+    return checked
+
+
 _COMPENSATION_COLUMNS = (
     "salary",
     "bonus",

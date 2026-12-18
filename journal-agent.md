@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 13:25 UTC — pilote local (Opus) : D203-18, le mauvais document lu chez Modine (`#1225`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc la dette back.
+- **Fait** : une convocation extraordinaire ne cache plus la circulaire annuelle ; elle est nommée par `proxy.later_filing`. Cache `v83`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 84 sociétés sur 4 539, 23 sur le panel neuf de 2024 ; 31 documents écartés relus, aucun n'est une annuelle plus récente. 14 sociétés sur 15 servent des dirigeants, contre 1 avant.
+- **Refusé** : une première règle (300 jours seuls) servait l'exercice d'avant à `ATXG`, `ELAB`, `RHEP`, `VTSI`.
+- **Non tenu** : `BENF`, `FEED`, `BRTX`, `WETH`, `NSLR`, `ATCH` gardent une fiche vide ; `OPK` en 2024 aurait lu un complément à la place de l'annuelle (écrit dans les limites).
+- **À relire après déploiement** : `ticker_governance("MOD")` (12 dirigeants, `later_filing` du 2026-10-13), `("LKFN")` (13, `DEFR14A`), `("EOG")` inchangé.
+- **Au réveil suivant** : F144 (la phrase à l'écran) une fois `v83` en ligne, sinon D203-19, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 12:45 UTC — pilote local (Opus) : D203-17, la paie des dirigeants d'International Paper (`#1224`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F143), donc une ligne back ; première dette `PRÊT`.

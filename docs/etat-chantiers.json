@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 09:46 UTC",
-      "reveil_precedent": "D217 : les paies et rendements déclarés à la mauvaise échelle ne sont plus affichés",
-      "reveil_prochain": "F142 (la phrase à l'écran), puis D218 (rendements négatifs), D203-17, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 10:50 UTC",
+      "reveil_precedent": "F142 : Gouvernance dit quand un montant de paie est retiré parce que la société l'a déclaré à la mauvaise échelle",
+      "reveil_prochain": "D218 (rendements négatifs), D203-17, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 527 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 528 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 555 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -847,13 +847,14 @@
     { "ref": "D203-17", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez International Paper, et le mauvais document lu chez Modine", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Chez quatre sociétés, toute la fiche gouvernance est vide. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "PRÊT", "pr": "—", "note": "100 $ investis ne peuvent pas valoir moins que zéro : ces sociétés publient sans doute un pourcentage." },
-    { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "PRÊT", "pr": "—", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
+    { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 10:50 UTC", "etape": "Gouvernance : la phrase sur les montants retirés (F142)", "resultat": "Sous le graphique de paie, l'écran dit quels exercices ont des montants retirés parce que la société les a déclarés à la mauvaise échelle. Chez LeMaitre, les cinq exercices sont concernés : la paie reste lisible dans le tableau des dirigeants (3 780 990 $).", "suite": "D218 (rendements négatifs), D203-17, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 09:46 UTC", "etape": "Gouvernance : des paies affichées en milliards (D217)", "resultat": "Sur 2 146 sociétés, 34 déclarent une paie ou un rendement à la mauvaise échelle : NuScale affichait 33 milliards de dollars pour son patron. Ces montants sont retirés. Chez LeMaitre, la vraie paie du patron (3 780 990 $) revient à côté du salaire médian.", "suite": "F142 (la phrase à l'écran), puis D218, D203-17, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 09:08 UTC", "etape": "Gouvernance : des tableaux de paie restés vides (D203-16)", "resultat": "Vuzix et Escalade affichent maintenant leurs dirigeants. Comtech n'annonce plus deux lignes manquantes qui n'ont jamais existé. Rien d'autre ne change sur plus de 5 000 tableaux relus. Trouvé : NuScale affiche une paie de 33 milliards de dollars, une erreur de la société que nous recopions ; c'est la prochaine correction.", "suite": "Une ligne front si une est prête, sinon D217 (un montant faux), D203-17, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 08:30 UTC", "etape": "Gouvernance : des tableaux de paie restés vides (D203-15)", "resultat": "NuScale et Health Catalyst affichent maintenant leurs dirigeants, et NextEra retrouve la paie 2023 de son patron (20,6 M$). Quand une société se trompe dans un total, la ligne est montrée telle que publiée. Rien d'autre ne change sur plus de 5 000 tableaux relus.", "suite": "Une ligne front si une est prête, sinon D203-16, D208-4, D212-5, D212-10, D210-8." },

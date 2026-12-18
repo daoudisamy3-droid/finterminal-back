@@ -1,0 +1,132 @@
+{
+ "read_at": "2026-12-18T14:13Z",
+ "panel": {
+  "companies": 149,
+  "can_change": 40,
+  "served": [
+   32,
+   37
+  ],
+  "gained": {
+   "COFS": [
+    0,
+    7,
+    [
+     "Summary Compensation",
+     "Summary of Executive Compensation"
+    ]
+   ],
+   "DOMH": [
+    0,
+    5,
+    [
+     "Summary of Compensation Table"
+    ]
+   ],
+   "SOUN": [
+    0,
+    15,
+    [
+     "Summary of Compensation Table"
+    ]
+   ],
+   "NTWK": [
+    0,
+    8,
+    [
+     "Summary Compensation"
+    ]
+   ],
+   "QTI": [
+    0,
+    8,
+    [
+     "Summary of Compensation Table"
+    ]
+   ]
+  },
+  "C2_changed_amounts": {},
+  "C2_gained_off_total": [],
+  "C4_counts": {
+   "COFS": [
+    null,
+    0,
+    7
+   ],
+   "DOMH": [
+    null,
+    0,
+    5
+   ],
+   "DYNR": [
+    null,
+    5,
+    0
+   ],
+   "SOUN": [
+    null,
+    0,
+    15
+   ],
+   "NTWK": [
+    null,
+    0,
+    8
+   ],
+   "QTI": [
+    null,
+    0,
+    8
+   ]
+  },
+  "still_empty": [
+   "DYNR",
+   "PBFS",
+   "QUTX"
+  ],
+  "C5_slower": [
+   [
+    4.46,
+    "DYNR"
+   ],
+   [
+    0.42,
+    "VRTX"
+   ],
+   [
+    0.35,
+    "PTRN"
+   ]
+  ]
+ },
+ "C0_control": {
+  "COFS": [
+   7,
+   7,
+   0
+  ],
+  "DOMH": [
+   5,
+   5,
+   0
+  ]
+ },
+ "C1_gel": {
+  "titles": [
+   "ARDT",
+   "CART",
+   "HG",
+   "IHT",
+   "OTLC",
+   "SRI",
+   "WOR",
+   "WS"
+  ],
+  "grids": 6,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {},
+  "C2_to_read": {}
+ }
+}

@@ -6113,3 +6113,51 @@ def test_two_severance_columns_are_left_alone():
     def classify(title):
         return "other_compensation" if "Other" in title else None
     assert governance._with_severance(grid, classify, None) is grid
+
+
+@pytest.mark.parametrize("title", [
+    "2025 Summary Compensation",  # PCAR
+    "Summary Compensation",  # RBC
+    "Summary of Executive Compensation",  # COFS
+    "Summary of Compensation Table",  # DOMH
+    '2025 Summary Compensation Table ("SCT")',  # CVGI
+    "Summary Compensation Table (“SCT”)",
+])
+def test_a_title_without_the_word_table_is_read(untitled_extractor, title):
+    """D203-19 : le compte des lignes non lues voit le même tableau."""
+    page = _pay_page([_PLAIN], _ANN_2026, title=title)
+    found = untitled_extractor.extract_summary_compensation(page)
+    assert [(e.name, e.total) for e in found] == [("Ann Lee", 102000)]
+    assert governance.unread_pay_rows([], untitled_extractor, page) == 1
+
+
+@pytest.mark.parametrize("title", [
+    "Executive Summary of Company Performance and Compensation Practices",  # PCAR
+    "These amounts are included in the “Salary” column in the Summary Compensation table.",  # RBC
+    "Narrative Disclosure to Summary of Compensation Table",  # DOMH
+    "Summary Compensation Table Total for CEO",
+    "Summary of Director Compensation",
+])
+def test_a_sentence_that_cites_the_table_is_not_its_title(title):
+    assert not governance._LOOSE_TITLE.fullmatch(title.lower())
+
+
+# CVGI, circulaire 2026, recopiée : la prime de Cheung 2025 est sous un intitulé collé.
+_CVGI_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "StockAwards ($) (2)",
+                "Incentive PlanCompensation($) (3)", "DiscretionaryBonus($) (4)",
+                "Change in Pension Value and Nonqualified Deferred Compensation Earnings ($) (5)",
+                "All Other Compensation ($) (6)", "Total ($)"]
+_CVGI = (["Andy Cheung (1)", "2025", "468,923", "208,302", "—", "90,833", "—", "10,367", "778,425"],
+         ["Chief Financial Officer", "2024", "479,424", "368,420", "—", "—", "—", "13,800", "861,644"],
+         ["", "2023", "450,000", "388,199", "506,903", "—", "—", "13,200", "1,358,302"])
+
+
+def test_a_glued_discretionary_bonus_does_not_empty_the_table(untitled_extractor):
+    page = _pay_page([['<div>2025 Summary Compensation Table ("SCT")</div>'], _CVGI_HEADER], *_CVGI, title="")
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.bonus, e.total) for e in found] == [
+        ("Andy Cheung", 2025, 90833, 778425), ("Andy Cheung", 2024, None, 861644),
+        ("Andy Cheung", 2023, None, 1358302)]
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 0
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0

@@ -2964,8 +2964,9 @@ def add_unsettled_awards(
 
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.
 # D203-3, IBM : « 2025 Summary compensation table and related narrative ».
+# D203-19, PCAR « 2025 Summary Compensation », COFS, DOMH, CVGI « … Table ("SCT") » : l'intitulé ENTIER.
 _LOOSE_TITLE = re.compile(
-    r"s?ummary executive compensation table"
+    rf"{_YEARS}\s*s?ummary (?:of )?(?:executive )?compensation(?: table)?(?:\s*\(\W?sct\W?\))?\W*"
     r"|(?:20\d\d )?summary compensation table and related narrative"
     r"|the following summary compensation table sets forth\b.*"
 )
@@ -3177,6 +3178,7 @@ _NEAR_TITLES = (
     ("year", re.compile(r"\s*(?:fiscal|calendar)?\s*years?(?![a-df-z])[^$]*", re.I)),  # DLTH « Years »
     # CHDN « BaseSalary » ; VUZI « SalaryPaid ($) » (D203-16).
     ("salary", re.compile(r"\s*(?:(?:annual|base|paid)\s*salary\b|salary\s*paid(?!\s*in)\b)", re.I)),
+    ("bonus", re.compile(r"\s*discretionary\s*bonus" + _TITLE_END_NOTES, re.I)),  # D203-19, CVGI
     ("pension_change", re.compile(r"(?:change\s*in\s*)?non-?\s*qualified\s*deferred\s*comp", re.I)),
     ("total", re.compile(r"\s*(?:sec\s*total|totals)" + _TITLE_END_NOTES, re.I)),  # ABT, SIEB
     ("other_compensation", re.compile(r"\s*other" + _TITLE_END_NOTES, re.I)),  # PJT « Other3($) »

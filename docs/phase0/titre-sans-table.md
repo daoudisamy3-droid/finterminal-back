@@ -41,3 +41,23 @@ sa ligne tombe à côté de son total et le tableau entier est refusé.
 - **C4** : le compte des lignes non lues ne change que là où il dit vrai, relu à la main.
 - **C5** : la lecture d'aucune société du panel ne prend plus d'une seconde de plus qu'avant.
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règle non retouchée après lecture (`titre-sans-table.json`). 149 circulaires tirées, la règle peut jouer sur 40.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `PCAR` 15, `RBC` 15, `COFS` 7, `DOMH` 5, `CVGI` 12 dont Cheung 2025 à 90 833 ; 0 hors total, 0 non lue |
+| C1 | tenu : huit titres gelés portent « discretionary bonus », six de ces grilles sont des tableaux de paie ; aucun montant changé, aucune ligne perdue |
+| C2 | tenu : aucun montant déjà servi ne change ; hors des cinq sociétés de départ, trois gagnent leur tableau, `SOUN` (15 lignes), `NTWK` (8), `QTI` (8), aucune ligne hors total |
+| C3 | tenu : les 31 lignes relues une à une contre les circulaires |
+| C4 | tenu : le compte passe d'inconnu à 0 chez les sociétés gagnées, et à 5 chez `DYNR`, dont les cinq lignes payées ne sont en effet pas servies |
+| C5 | **non tenu** : `DYNR` passe de 1,2 à 5,7 s, loin du plafond de 18 s. Son tableau est enfin trouvé, donc toutes les relectures l'essaient avant de le refuser. Les autres gagnent au plus 0,4 s, et les sociétés lues vont plus vite (`SOUN` 2,0 à 0,6 s) |
+
+## Limites
+
+- `DYNR` reste vide : l'émetteur imprime la prime de Sotomayor 2024 « 20,000- », illisible comme montant, et le tableau
+  est servi entier ou pas du tout. L'écran peut désormais dire que cinq lignes manquent.
+- `PBFS` et `QUTX` restent vides, cause non cherchée.
+- Un titre suivi d'autre chose (« Summary Compensation for 2025 ») ou une simple phrase n'est pas reconnu : D203-20.

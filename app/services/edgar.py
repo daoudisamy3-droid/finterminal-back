@@ -1389,7 +1389,10 @@ class EDGARService:
     #
     # v83 (D203-18) : une convocation extraordinaire ne cache plus la circulaire annuelle ; elle
     # est nommée par `proxy.later_filing`. Un payload v82 de MOD est vide.
-    _GOVERNANCE_CACHE_VERSION = "v83"
+    #
+    # v84 (D203-19) : un tableau titré sans le mot « Table » est lu. Un payload v83 de PCAR ou de
+    # RBC ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v84"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

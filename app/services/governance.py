@@ -43,6 +43,7 @@ import itertools
 import re
 import threading
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import replace
 from datetime import date
@@ -896,6 +897,99 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
             year.update(next(iter((paid or people).values())))
         years[key] = year
     return years
+
+
+# D219-5 : présent sur la seule ligne du tableau principal, jamais dans le détail du calcul.
+_MAIN_ROW_CONCEPT = "ecd:TotalShareholderRtnAmt"
+
+
+def main_table_people(tree: Any) -> dict[tuple[str, str], set[str]]:
+    """Par (exercice, colonne), les membres balisés sur la ligne du tableau principal."""
+    columns = {concept: column for column, concept in _PEO_CONCEPTS.items()}
+    contexts: dict[str, tuple[str, str]] = {}
+    tags: list[tuple[Any, str, str]] = []
+    for node in tree.iter() if tree is not None else ():
+        tag = node.tag.lower() if isinstance(node.tag, str) else ""
+        if tag.endswith(":context"):
+            parts = {n.tag.lower().split(":")[-1]: n.text_content().strip()
+                     for n in node.iter() if isinstance(n.tag, str)}
+            contexts[node.get("id")] = (parts.get("enddate", "")[:10], parts.get("explicitmember", ""))
+        elif tag.endswith("nonfraction") and node.get("name") in (*columns, _MAIN_ROW_CONCEPT):
+            row = next(node.iterancestors("tr"), None)
+            if row is not None:
+                tags.append((row, node.get("name"), node.get("contextref")))
+    main = {row for row, concept, _ in tags if concept == _MAIN_ROW_CONCEPT}
+    found: dict[tuple[str, str], set[str]] = {}
+    for row, concept, context in tags:
+        if row in main and concept in columns:
+            end, member = contexts.get(context, ("", ""))
+            found.setdefault((end, columns[concept]), set()).add(member)
+    return found
+
+
+def _one_person_twice(
+    one: dict[str, Any], other: dict[str, Any], end: str, main: dict[tuple[str, str], set[str]]
+) -> bool:
+    """Mêmes montants, et le tableau principal n'en nomme qu'un des deux."""
+    names = {one["executive_member"], other["executive_member"]}
+    shared = [c for c in _PEO_CONCEPTS if one[c] is not None and other[c] is not None]
+    return None not in names and any(one[c] for c in shared) and all(
+        abs(one[c] - other[c]) <= 1 and len(names & main.get((end, c), set())) == 1 for c in shared
+    )
+
+
+def _pay_table_says(who: str, total: float | None, end: str, rows: list[dict[str, Any]]) -> bool | None:
+    """Le tableau de paie donne-t-il ce total à cette personne ? `None` : il ne tranche pas.
+
+    Toutes ses années comptent : CTRN clôt en janvier 2022 l'exercice que le tableau date de 2021.
+    """
+    surname = (_NAME_WORD.findall(who.split(":")[-1].removesuffix("Member")) or [""])[-1].lower()
+    totals = {r.get("year"): r["total"] for r in rows
+              if r.get("total") is not None and surname in _name_words(r.get("name") or "")}
+    if total is not None and any(abs(t - total) <= 1 for t in totals.values()):
+        return True
+    return False if total is not None and int(end[:4]) in totals else None
+
+
+def drop_borrowed_names(
+    peo_years: dict[str, dict[str, Any]], tree: Any, compensation_rows: list[dict[str, Any]]
+) -> dict[str, dict[str, Any]]:
+    """Une paie balisée sous deux noms n'a qu'un patron (D219-5).
+
+    MQ 2023 balise 600 764 $ au nom de Milotich dans le tableau principal et de
+    Gardner dans le détail du calcul : l'un des deux est une erreur de l'émetteur.
+    De vrais codirecteurs payés au même dollar sont, eux, deux sur la ligne
+    principale (IREN, Rexford). Le nom servi est celui que le tableau de paie ne
+    contredit pas, `null` s'il ne tranche pas. `docs/phase0/paie-sous-un-autre-nom.md`.
+    """
+    if not any(year["peos"] for year in peo_years.values()):
+        return peo_years
+    main = main_table_people(tree)
+    out = {}
+    for end, year in peo_years.items():
+        kept: list[dict[str, Any]] = []
+        for row in year["peos"] or []:
+            twin = next((k for k in kept if _one_person_twice(k, row, end, main)), None)
+            total = row["peo_total_comp"]
+            paid_alike = Counter(
+                r.get("year") for r in compensation_rows
+                if total and r.get("total") is not None and abs(r["total"] - total) <= 1
+            )
+            if twin is None or max(paid_alike.values(), default=0) > 1:
+                kept.append(dict(row))
+                continue
+            says = {who: _pay_table_says(who, total, end, compensation_rows)
+                    for who in (twin["executive_member"], row["executive_member"])}
+            names = [w for w, s in says.items() if s] or [w for w, s in says.items() if s is None]
+            twin.update({c: row[c] for c in _PEO_CONCEPTS if twin[c] is None})
+            twin["executive_member"] = names[0] if len(names) == 1 else None
+        if len(kept) == 1:
+            year = {**year, **{c: kept[0][c] for c in _PEO_CONCEPTS},
+                    "peos": None, "peo_unavailable_reason": None}
+        elif kept:
+            year = {**year, "peos": kept}
+        out[end] = year
+    return out
 
 
 def _peo_rows(year: dict[str, Any]) -> list[dict[str, Any]]:

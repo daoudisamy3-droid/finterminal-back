@@ -1404,7 +1404,10 @@ class EDGARService:
     #
     # v88 (D219-4) : un patron balisé sous deux écritures de son nom n'est compté qu'une fois, et
     # la moyenne des autres n'en est plus un. Un payload v87 de FIS ou de RUN en sert deux.
-    _GOVERNANCE_CACHE_VERSION = "v88"
+    #
+    # v89 (D219-5) : une paie balisée sous deux noms, un par tableau, n'a plus qu'un patron. Un
+    # payload v88 de MQ donne à Milotich les 224 387 431 $ de Gardner.
+    _GOVERNANCE_CACHE_VERSION = "v89"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2593,6 +2596,16 @@ def _fetch_governance_sync(
     if dir_thousands:
         dir_rows = governance.in_dollars(
             dir_rows, (*governance._DIRECTOR_COLUMNS, "equity_awards"))
+    # D219-5 : avant les témoins du pay ratio, après la conversion en dollars.
+    try:
+        peo_years = governance.drop_borrowed_names(peo_years, tree, comp_rows)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("peos")
+        logger.warning(
+            "edgar governance %s : place des balises illisible : %s: %s",
+            symbol, type(e).__name__, e,
+        )
     # D217 : balisée mille fois trop haut, la paie témoigne au montant imprimé. Sans
     # témoin, OSW servirait son salaire médian comme la paie du dirigeant.
     by_thousand = governance.pay_tagged_by_thousand(peo_years, comp_rows)

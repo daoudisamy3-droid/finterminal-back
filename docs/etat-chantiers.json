@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 17:30 UTC",
-      "reveil_precedent": "D219-4 : un patron écrit sous deux noms n'est plus compté deux fois (FIS, Sunrun)",
-      "reveil_prochain": "F146, puis D219-5, D203-20, D208-4, D212-5, D212-10, D210-8.",
+      "mis_a_jour": "2026-12-18 18:45 UTC",
+      "reveil_precedent": "D219-5 : la paie d'un patron n'est plus affichée aussi sous le nom d'un autre (Marqeta, Zillow)",
+      "reveil_prochain": "F146 à passer en LIVRÉ après la fusion de front#298, puis D219-6, D203-20, D208-4, D212-5, D212-10, D210-8.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -851,7 +851,8 @@
     { "ref": "D219-2", "type": "dette", "titre": "Gouvernance : le total de deux patrons compté comme un troisième", "etat": "LIVRÉ", "pr": "#1229", "note": "Dix sociétés corrigées, dont Phunware et Natural Gas Services. Le total commun reste servi, à part. Aucune n'est dans la liste suivie." },
     { "ref": "D219-3", "type": "dette", "titre": "Gouvernance : un patron coupé en deux lignes chez Gulfport, deux colonnes confondues chez Phunware", "etat": "LIVRÉ", "pr": "#1230", "note": "Six sociétés corrigées sur 2 146. Aucune n'est dans la liste suivie." },
     { "ref": "D219-4", "type": "dette", "titre": "Gouvernance : un patron compté deux fois sous deux écritures de son nom (FIS, Blink, Sunrun)", "etat": "LIVRÉ", "pr": "#1232", "note": "19 sociétés corrigées sur 2 146, dont FIS et Crown Castle. Aucune n'est dans la liste suivie." },
-    { "ref": "D219-5", "type": "dette", "titre": "Gouvernance : la paie d'un patron affichée aussi sous le nom d'un autre (Marqeta, Zillow)", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de sociétés, cause à vérifier dans le tableau de paie. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-5", "type": "dette", "titre": "Gouvernance : la paie d'un patron affichée aussi sous le nom d'un autre (Marqeta, Zillow)", "etat": "LIVRÉ", "pr": "#1233", "note": "Neuf sociétés corrigées, dont Marqeta, Zillow, Trane et Under Armour. Les vrais codirecteurs payés au même dollar restent deux. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-6", "type": "dette", "titre": "Gouvernance : une année de trop, à la date où un patron est parti (Caterpillar)", "etat": "PRÊT", "pr": "—", "note": "Montants publiés, mais Caterpillar montre une ligne « 30 avril 2025 » en plus de 2025. 22 sociétés à trier. Aucune n'est détenue." },
     { "ref": "D203-20", "type": "dette", "titre": "Gouvernance : des tableaux de paie annoncés par une simple phrase, non lus", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
@@ -866,6 +867,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 18:45 UTC", "etape": "Gouvernance : la paie d'un patron sous le nom d'un autre (D219-5)", "resultat": "Marqeta affichait en 2021 deux patrons payés 224 millions de dollars chacun ; un seul les a touchés, Jason Gardner. La société s'était trompée de nom dans l'un de ses deux tableaux. Neuf sociétés sont corrigées, dont Zillow, Trane et Under Armour. Les circulaires de 2023 à 2025 confirment la règle chez sept autres, dont Emerson, sans confondre de vrais codirecteurs.", "suite": "F146 à passer en LIVRÉ après sa fusion, puis D219-6, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 17:30 UTC", "etape": "Gouvernance : un patron compté deux fois (D219-4)", "resultat": "FIS affichait deux patrons en 2025 pour une seule personne, « Ms. Ferris » et « Stephaine L. Ferris », et sa paie (22,9 millions de dollars) était retirée du graphique. Sunrun comptait la moyenne des autres dirigeants comme un second patron. 19 sociétés sur 2 146 sont corrigées ; les vrais codirecteurs payés au même dollar restent deux. Les circulaires de 2023 confirment la règle chez Medtronic, Parker Hannifin et RBB.", "suite": "F146, puis D219-5, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 17:05 UTC", "etape": "Gouvernance : la paie de deux patrons ensemble (F145)", "resultat": "Chez Phunware, l'écran montre en 2025 Jeremy Krol (307 400 $), Stephen Chen (178 000 $) et, sur une ligne à part, « Les deux ensemble » (485 400 $), sans compter ce total comme une troisième personne.", "suite": "D219-4, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 16:40 UTC", "etape": "Gouvernance : le patron coupé en deux (D219-3)", "resultat": "Gulfport affichait deux patrons en 2025 pour un seul, sa paie publiée sur une ligne et sa paie versée sur l'autre. Six sociétés sur 2 146 sont corrigées, dont Phunware, qui montrait la paie versée dans la colonne de la paie publiée. Les circulaires de 2024 confirment la première règle sur une société nouvelle, PVH.", "suite": "F145 à passer en LIVRÉ après sa fusion, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8." },

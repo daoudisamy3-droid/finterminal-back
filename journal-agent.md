@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 09:10 UTC — pilote local (Opus) : D203-16, la paie des dirigeants de Vuzix et d'Escalade (`#1219`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `#1218` relue en production : `SMR` 24 lignes, `HCAT` 14, justes. Aucune ligne front `PRÊT`.
+- **Fait** : « Salary Paid » est le salaire (`VUZI`) ; des jetons imprimés sous « Director Fees » ne vident plus le tableau (`ESCA`) ; `rows_not_read` n'apparie plus une ligne de tirets (`CMTL`, deux lignes inventées) et compte un salaire égal au total. Cache `v79`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `VUZI` 7 lignes, `ESCA` 7 (0 avant). 2 653 + 2 471 grilles gelées et 24 sociétés relues en direct : rien ne change. 10 129 tests, aucun échec, en 16 min sur cinq parts.
+- **Non tenu** : plus aucune circulaire neuve à tirer (5 959 titres déjà lus) ; pas de preuve de gain hors de ces titres.
+- **Trouvé** : les causes de la file étaient fausses pour `VUZI` et `CMTL`. `SMR` affiche 33 milliards de dollars de paie, échelle fausse chez l'émetteur (D217). Quatre titres lisent une circulaire d'assemblée extraordinaire ou un simple avis (D203-17).
+- **À relire après déploiement** : `ticker_governance("VUZI")`, `("ESCA")` (7 lignes, `rows_off_total` 1), `("CMTL")` (`rows_not_read` 0).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D217 (un montant faux), D203-17 (`IP`), D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 08:35 UTC — pilote local (Opus) : D203-15, la paie des dirigeants de NuScale et de Health Catalyst (`#1218`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `#1216` relue en production : `BB` 15 lignes, 0 non lue. Aucune ligne front `PRÊT` ; D203-15, première dette `PRÊT`.

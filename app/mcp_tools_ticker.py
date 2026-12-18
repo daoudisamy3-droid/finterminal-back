@@ -1483,7 +1483,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (`peo_unavailable_reason: "several_peos"`) et `peos` porte les
         montants de chacun ; ne pas les additionner. Un montant balisé deux
         fois, ou la moyenne des autres dirigeants balisée comme celle du
-        directeur général, n'y compte pas (ENTX, ZBRA). Pas de proxy déposé -> 200 avec des
+        directeur général, n'y compte pas (ENTX, ZBRA). `scale_errors` (par
+        exercice) nomme les montants que l'émetteur a balisés à la mauvaise
+        échelle, servis `null` et non recalculés : SMR 2025, 33 milliards de
+        paie ; la paie est alors à lire dans `executive_compensation`. Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

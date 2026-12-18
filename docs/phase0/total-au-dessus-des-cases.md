@@ -10,7 +10,7 @@ Circulaires 2026 lues avec la chaîne de `main` (`e1a033bb`), aucune ligne servi
 - **`HCAT`** (13 lignes payées) : tout est lu, colonne par colonne. Une seule ligne fait refuser le
   tableau : Jason Alger 2023, 217 250 + 495 014 + 36 026 + 21 325 = 769 615, pour un total publié de
   823 615 (54 000 $ de plus). `_proven_table` refuse toute ligne SOUS son total, parce que d'ordinaire
-  c'est une colonne non lue (`GERN`). Ici chaque montant imprimé est servi : c'est l'émetteur qui se trompe.
+  c'est une colonne non lue. Ici chaque montant imprimé est servi : c'est l'émetteur qui se trompe.
 - **`SMR`** (19 lignes payées), deux causes : « RSUs ($) (2) » n'est reconnu que lorsqu'un tableau est
   déjà servi (D208), jamais quand rien ne l'est ; et l'appel de note est écrit DEVANT le montant
   (« (6) 38,686 »), ce qui rend la case illisible.
@@ -76,6 +76,10 @@ Règles non retouchées après lecture (`total-au-dessus.json`).
   laquelle des cases l'émetteur a mal tapée.
 - Un test de D203-11 (`OFIX`, 92 $ sous le total) encodait l'ancienne décision, tout refuser. Il est changé
   exprès : aucune colonne n'y est oubliée. La garde est reprise par le même cas avec une colonne non lue.
+- Un second test (D203-2) refusait de même 48 000 $ manquants, au nom de `GERN`, « peut-être une colonne ».
+  Relu en direct sur ses circulaires de 2024 à 2026 : `GERN` imprime toutes ses colonnes, c'est son total qui
+  est trop haut (Eid 2024, 556 250 $), et ses lignes étaient déjà servies par une autre lecture, inchangées
+  ici. Le cas est changé, et la garde reprise avec 48 000 $ imprimés sous un intitulé inconnu.
 - L'intitulé de Schick garde son appel de note (« Officer# »).
 - **Versé à D203-16** : `ESCA` (une colonne « Director Fees » chez un dirigeant), `VUZI`, `CMTL`, les huit
   titres sans tableau trouvé, sept titres des panels neufs au compte `null`, et le compte `rows_not_read`

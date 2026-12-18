@@ -3011,7 +3011,7 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
     Chaque nom est une personne, et chaque ligne payée est lue et tombe sur son
     total. Une ligne sur quatre au plus peut le DÉPASSER quand huit autres prouvent
     les colonnes, comme en D211 (BW : 60 $ d'écart chez l'émetteur) ; une somme
-    inférieure dit une colonne laissée de côté (GERN), et tout est refusé, sauf quand
+    inférieure dit une colonne laissée de côté, et tout est refusé, sauf quand
     `_read_as_published` montre que chaque montant imprimé est servi (D203-15 : HCAT
     publie 823 615 sous des cases qui font 769 615).
 

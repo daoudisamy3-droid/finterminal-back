@@ -4128,11 +4128,21 @@ _TYING = [["Ann Lee" if y == 2026 else "", str(y), "100,000", "2,000", "102,000"
     # chacun de ses montants est servi (`_read_as_published`, D203-4) ; c'est la preuve qu'un
     # tableau deja servi exigeait seule. Sans elle, sept ne suffisent toujours pas (test suivant).
     ("101,940", _TYING[:7], 8),
-    ("150,000", _TYING, 0),  # GERN : il manque de l'argent, donc peut-etre une colonne
+    # D203-15 : refusé jusque-là (« il manque de l'argent, donc peut-être une colonne », GERN). Relu :
+    # GERN imprime toutes ses colonnes, c'est son total qui est trop haut. La garde : test suivant.
+    ("150,000", _TYING, 9),
 ])
 def test_a_miscounted_total_among_proven_rows(untitled_extractor, total, before, count):
     page = _years_page(*before, ["Bo Ray", "2026", "100,000", "2,000", total])
     assert len(untitled_extractor.extract_summary_compensation(page) or []) == count
+
+
+def test_money_missing_under_an_unread_title_refuses_the_table(untitled_extractor):
+    """48 000 $ imprimés sous un intitulé inconnu : la colonne non lue, pas l'émetteur."""
+    page = _years_page(*([*row[:4], "—", row[4]] for row in _TYING),
+                       ["Bo Ray", "2026", "100,000", "2,000", "48,000", "150,000"],
+                       header=("Name", "Years", "Salary ($)", "Bonus ($)", "Tax Gross-Ups", "Total ($)"))
+    assert not untitled_extractor.extract_summary_compensation(page)
 
 
 def test_seven_proven_rows_do_not_carry_a_misadded_row_in_other_cells(untitled_extractor):

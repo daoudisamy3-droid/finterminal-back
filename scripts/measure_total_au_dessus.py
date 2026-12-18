@@ -39,7 +39,8 @@ BEFORE = "e1a033bb"
 CONTROL = {"SMR": (24, ((2025, 4084073), (2022, 1599417))), "HCAT": (14, ((2025, 3991159), (2023, 823615)))}
 OPEN = (*CONTROL, "BB", "VUZI", "PED", "ESCA", "TXMD", "CMTL", "THRY", "NUTX", "ALNT",
         "FTK", "TRON", "VAC", "OFIX", "LHX", "KO", "EOG", "CRWD", "TMDX", "PODD")
-QUERIES = (("Salary RSUs Option Awards", "RSUs Non-Equity Incentive"), ("Salary RSUs", "Bonus RSUs"))
+QUERIES = (("Salary RSUs Option Awards", "RSUs Non-Equity Incentive"), ("Bonus RSUs", "Principal Position Year Salary"))
+YEARS = (("2026-01-01", "2026-12-18"), ("2025-01-01", "2026-12-18"))
 MAX_NEW = 60
 READERS, REPLAYERS = 3, 6  # trois lecteurs : sous la limite de la SEC, chacun ayant la sienne
 
@@ -58,7 +59,7 @@ def panels() -> dict[str, list[str]]:
     partial.QUERIES = QUERIES[done]
     suffix = f"_{done + 1}" if done else ""
     return {f"vu{suffix}": list(OPEN), f"neuf{suffix}": neuf,
-            f"cible{suffix}": partial._targets(frozen | read | {*OPEN, *neuf}, partial.YEARS[done])}
+            f"cible{suffix}": partial._targets(frozen | read | {*OPEN, *neuf}, YEARS[done])}
 
 
 def _fetch_part(titles: dict[str, list[str]]) -> dict:

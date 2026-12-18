@@ -40,4 +40,7 @@ Deux panels neufs, sans titre gelé ni relu par un lot de paie : `neuf`, le tira
 - **C3** : chaque société changée est relue à la main, trois lignes au plus.
 - **C4** : sur les deux panels, aucun montant juste ne change ; chaque ligne admise sous son total est relue.
 - **C5** : aucune lecture ne devient plus lente que 12 s du fait des règles (`SMR` y était déjà).
+- **Second panel, fixé le même jour avant de le lire** : le premier n'a rendu que deux circulaires neuves,
+  aucune par la recherche ciblée. `cible_2` : « Bonus RSUs » et « Principal Position Year Salary », 2025 et
+  2026, soit une trentaine de petites sociétés, là où un total mal additionné est le plus probable.
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.

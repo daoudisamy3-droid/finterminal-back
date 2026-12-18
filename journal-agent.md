@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 06:25 UTC — pilote local (Opus) : D203-13, la paie des dirigeants de Nutex Health (`#1215`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-13, première dette `PRÊT` du tableau.
+- **Fait** : quand rien n'est servi, la relecture de D203-2 empile l'en-tête (intitulés AU-DESSUS de « Name / Year » chez `NUTX`) et lit « Stock » nu comme les actions. Cache `v76`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `NUTX` 16 lignes (0 avant). Gagnés et relus justes : `FTK`, `TRON`, et dans le gel `LMAT`, `VSH`. 2 653 + 2 471 grilles gelées : aucune ligne servie changée. 29 circulaires neuves sur deux panels : rien ne change. Deux totaux faux chez l'émetteur (`NUTX` Bates 2025, `TRON` McKinnon 2024), servis tels que publiés.
+- **Non tenu** : C5, `SMR` lu en 12 à 13,4 s, avant comme après la règle (plafond de la route 18 s) : versé à D203-14.
+- **À relire après déploiement** : `ticker_governance("NUTX")` (16 dirigeants, `rows_off_total` 1).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-14 (`BB` d'abord : notes collées aux montants).
+
 ## 2026-12-18 04:50 UTC — pilote local (Opus) : D203-12, la paie des dirigeants d'Allient (`#1214`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-12, première dette `PRÊT` du tableau.

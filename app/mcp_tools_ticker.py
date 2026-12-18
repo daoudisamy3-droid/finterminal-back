@@ -1487,7 +1487,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         montants de chacun ; ne pas les additionner. Un montant balisé deux
         fois, ou la moyenne des autres dirigeants balisée comme celle du
         directeur général, n'y compte pas (ENTX, ZBRA), ni les lignes
-        d'ajustement entre paie publiée et versée (SOUN). `scale_errors` (par
+        d'ajustement entre paie publiée et versée (SOUN). Le total que
+        l'émetteur publie pour ses dirigeants ensemble est dans
+        `peos_combined`, pas dans `peos` (PHUN). `scale_errors` (par
         exercice) nomme les montants que l'émetteur a balisés à la mauvaise
         échelle, servis `null` et non recalculés : SMR 2025, 33 milliards de
         paie ; la paie est alors à lire dans `executive_compensation`. Il nomme

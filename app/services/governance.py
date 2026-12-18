@@ -659,6 +659,22 @@ def _distinct_peos(
     return others or people
 
 
+def _sum_members(people: dict[str | None, dict[str, float]]) -> set[str | None]:
+    """Les lignes qui sont la somme de toutes les autres, pas une personne (D219-2).
+
+    PHUN 2025 : Krol 307 417, Chen 177 952, et une ligne sans nom à 485 369. Une
+    colonne suffit, au dollar près par ligne ; le nom du membre n'est pas lu.
+    Mesuré : `docs/phase0/somme-de-patrons.md`.
+    """
+    found = set()
+    for who, amounts in people.items():
+        for column, value in amounts.items():
+            others = [a[column] for other, a in people.items() if other != who and a.get(column)]
+            if value and len(others) > 1 and abs(sum(others) - value) <= len(others):
+                found.add(who)
+    return found
+
+
 def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
     """Rémunération du dirigeant par exercice, lue personne par personne.
 
@@ -672,7 +688,9 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
     Une seule personne non nulle : ses montants. Plusieurs : `null`, et
     `peos` les porte tous — ni somme, ni choix. Une personne SEULE à `0` est
     un fait et le reste. Une répétition ou la moyenne des autres dirigeants
-    n'est pas une personne (`_distinct_peos`).
+    n'est pas une personne (`_distinct_peos`). La somme publiée de plusieurs
+    dirigeants non plus : elle sort dans `peos_combined`, car elle porte parfois
+    le seul versé connu (PHUN).
     """
     amounts: dict[str, dict[str | None, dict[str, float]]] = {}
     averages: dict[str, dict[str, set[float]]] = {}
@@ -709,15 +727,32 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
         _adjustment_members({w: a for w, a in paid.items() if w != _OTHER_EXECUTIVES})
         for paid in paid_by_year.values()
     ))
-    years: dict[str, dict[str, Any]] = {}
-    for key, people in amounts.items():
-        paid = paid_by_year[key]
-        paid = _distinct_peos(
+    distinct = {
+        key: _distinct_peos(
             {who: a for who, a in paid.items() if who not in nobody} or paid,
             averages.get(key, {}),
         )
-        year: dict[str, Any] = {**dict.fromkeys(_PEO_CONCEPTS), "peos": None,
-                                "peo_unavailable_reason": None}
+        for key, paid in paid_by_year.items()
+    }
+    sums = {key: _sum_members(paid) for key, paid in distinct.items()}
+    # Une ligne sans nom prouvée somme l'est sur toute la circulaire (COCP 2023, à
+    # 360 $ près). Un nom, jamais : il peut être une vraie personne une autre année.
+    untagged = {None}.intersection(*[set().union(*sums.values())])
+    years: dict[str, dict[str, Any]] = {}
+    for key, people in amounts.items():
+        paid = distinct[key]
+        combined: dict[str, float] = {}
+        # Deux autres lignes au moins : sinon, rien n'est une somme cette année-là.
+        joint = paid.keys() & (sums[key] | untagged)
+        if len(paid) - len(joint) > 1:
+            for who in joint:
+                combined.update(paid[who])
+            paid = {who: a for who, a in paid.items() if who not in joint}
+        year: dict[str, Any] = {
+            **dict.fromkeys(_PEO_CONCEPTS), "peos": None,
+            "peos_combined": {c: combined.get(c) for c in _PEO_CONCEPTS} if combined else None,
+            "peo_unavailable_reason": None,
+        }
         if key in conflicts or (len(people) > 1 and not paid):
             year["peo_unavailable_reason"] = "ambiguous_peo"
         elif len(paid) > 1:
@@ -732,19 +767,23 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
     return years
 
 
+def _peo_rows(year: dict[str, Any]) -> list[dict[str, Any]]:
+    """Les montants de dirigeant d'un exercice, la somme publiée comprise."""
+    return (year["peos"] or [year]) + [c for c in [year.get("peos_combined")] if c]
+
+
 def latest_peo_totals(peo_years: dict[str, dict[str, Any]]) -> list[float]:
     """Totaux non nuls des dirigeants du dernier exercice, témoins du pay ratio."""
     if not peo_years:
         return []
     last = peo_years[max(peo_years)]
-    rows = last["peos"] or [last]
-    return [row["peo_total_comp"] for row in rows if row["peo_total_comp"]]
+    return [row["peo_total_comp"] for row in _peo_rows(last) if row["peo_total_comp"]]
 
 
 def tagged_peo_totals(peo_years: dict[str, dict[str, Any]]) -> list[float]:
     """Totaux non nuls des dirigeants, tous exercices balisés (D200)."""
     return [row["peo_total_comp"] for year in peo_years.values()
-            for row in (year["peos"] or [year]) if row["peo_total_comp"]]
+            for row in _peo_rows(year) if row["peo_total_comp"]]
 
 
 def build_pvp_years(
@@ -794,7 +833,7 @@ def build_pvp_years(
         # garde qu'une au hasard de l'ordre du tableau.
         year.update(
             (peo_years or {}).get((end or "")[:10])
-            or {"peos": None, "peo_unavailable_reason": None}
+            or {"peos": None, "peos_combined": None, "peo_unavailable_reason": None}
         )
         years.append(year)
     # Ordre chronologique : le tableau d'origine l'est déjà, mais rien ne le
@@ -896,13 +935,15 @@ def withhold_misscaled(
                 or (scale_of(year, c) or 0) < 0
             )
         ]
-        totals = [row["peo_total_comp"] or 0 for row in (year["peos"] or [year])]
+        totals = [row["peo_total_comp"] or 0 for row in _peo_rows(year)]
         totals.append(year["neo_avg_total_comp"] or 0)
         # L'exercice entier : un dépôt peut mal baliser une seule de ses lignes.
         if by_thousand and max(totals) > 100 * largest:
             errors += [c for pair in _PAY_PAIRS for c in pair if year[c] is not None]
             if year["peos"]:
                 errors.append("peos")
+            if year.get("peos_combined"):
+                errors.append("peos_combined")
         else:
             for total, paid in _PAY_PAIRS:
                 granted, received = scale_of(year, total), scale_of(year, paid)

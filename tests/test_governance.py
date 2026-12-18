@@ -5986,3 +5986,50 @@ def test_money_the_director_fees_do_not_explain_still_refuses(untitled_extractor
     page = _pay_page([[*_ESCA_HEADER[:3], title, *_ESCA_HEADER[4:]]],
                      [*_ESCA[0][:3], fees, *_ESCA[0][4:]], *_ESCA[1:])
     assert not untitled_extractor.extract_summary_compensation(page)
+
+
+# IP, circulaire 2026, recopiée : seule Roman a une indemnité. Sans la case du nom, la ligne glisse à gauche.
+_IP_HEADER = ["Name and Principal Position", "Year", "Salary($)", "Bonus($)(1)", "StockAwards($)(2)",
+              "Non-EquityIncentiveCompensation($)(3)",
+              "Change inPension Value andNonqualifiedDeferredCompensationEarnings($)(4)", "Severance ($)",
+              "All OtherCompensation($)(5)", "Total($)"]
+_IP = (["Andrew K. Silvernail(6)CEO and Chairman of the Board (Principal Executive Officer)", "2025", "1,000,000", "—",
+        "12,174,818", "1,318,500", "—", "—", "345,006", "14,838,324"],
+       ["2024", "666,667", "—", "17,193,607", "1,791,000", "—", "—", "1,081,296", "20,732,570"],
+       ["2023", "—", "—", "—", "—", "—", "—", "—", "—"],
+       ["Joy N. Roman(6)Former Senior Vice President, Chief People and Strategy Officer", "2025", "259,423",
+        "500,000", "3,199,295", "216,667", "—", "1,635,000", "206,167", "6,016,552"],
+       ["2024", "—", "—", "—", "—", "—", "—", "—", "—"])
+
+
+def test_a_severance_column_is_other_compensation(untitled_extractor):
+    """D203-17, IP : l'article 402(c)(2)(ix)(D) met l'indemnité de départ dans « All Other Compensation »."""
+    page = _pay_page([_IP_HEADER], *_IP)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.bonus, e.other_compensation, e.total) for e in found if e.total] == [
+        ("Andrew K. Silvernail", 2025, None, 345006, 14838324),
+        ("Andrew K. Silvernail", 2024, None, 1081296, 20732570),
+        ("Joy N. Roman", 2025, 500000, 1841167, 6016552)]
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 0
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize(("title", "amount"), [
+    ("Severance Tax Refund ($)", "1,635,000"),  # une taxe pétrolière, pas une indemnité
+    ("Bonus Under Severance Plan ($)", "1,635,000"),
+    (_IP_HEADER[7], "1,600,000"),  # l'indemnité n'explique pas tout le manque
+])
+def test_money_the_severance_does_not_explain_still_refuses(untitled_extractor, title, amount):
+    roman = [*_IP[3][:7], amount, *_IP[3][8:]]
+    page = _pay_page([[*_IP_HEADER[:7], title, *_IP_HEADER[8:]]], *_IP[:3], roman, _IP[4])
+    assert not untitled_extractor.extract_summary_compensation(page)
+
+
+def test_two_severance_columns_are_left_alone():
+    """Deux colonnes : rien ne dit laquelle est comprise dans l'autre."""
+    grid = [["Name", "Year", "Severance ($)", "Severance Payments ($)", "All Other Compensation ($)", "Total ($)"],
+            ["Ann Lee", "2025", "1,000", "2,000", "3,000", "6,000"]]
+    def classify(title):
+        return "other_compensation" if "Other" in title else None
+    assert governance._with_severance(grid, classify, None) is grid

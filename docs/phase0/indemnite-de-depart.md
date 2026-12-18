@@ -30,3 +30,23 @@ est trouvé, ses dix intitulés aussi, sauf « Severance ($) ». Une seule ligne
   2025 et 2026), déjà relus ou non : aucun montant juste ne change.
 - **C5** : la règle n'ajoute pas plus d'une seconde à la lecture d'`IP` (10 s avant, plafond de 18 s).
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règle non retouchée après lecture (`indemnite-depart.json`).
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : 12 lignes, chacune au dollar sur son total ; Roman 2025 à 1 841 167 et 6 016 552, Silvernail 2025 à 345 006 et 14 838 324 (montant balisé) ; 0 hors total, 0 non lue |
+| C1 | tenu : dix titres gelés portent le mot « severance » dans un tableau de dirigeants, six de ces grilles sont des tableaux de paie ; rejouées, aucun montant ne change, aucune ligne perdue |
+| C2 | tenu : administrateurs identiques chez les huit sociétés lues |
+| C3 | tenu : `IP` seule change, relue ligne à ligne contre sa circulaire |
+| C4 | **panel maigre** : la recherche ne rend que quatre titres (`CRWS`, `MWA`, `MRVI`, `TT`), et non vingt ; aucun ne change. Pas de régression, pas de preuve de gain hors d'`IP` |
+| C5 | tenu, et mieux : 9,98 et 9,56 s avant, 2,07 et 2,05 s après (lectures alternées). Le tableau trouvé, les relectures suivantes ne tournent plus |
+
+## Limites
+
+- L'indemnité n'est pas servie à part : elle est comprise dans `other_compensation`, comme chez les sociétés qui ne la
+  détaillent pas.
+- Un intitulé qui mêle l'indemnité à autre chose (« Bonus (1)/ Severance », « Salary Severance ») fait refuser comme avant.
+- Les autres causes nommées par D203-17 (mauvaise circulaire, titre sans « Table ») passent à D203-18.

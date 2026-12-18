@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 00:20 UTC",
-      "reveil_precedent": "D203-10 : la paie des dirigeants de L3Harris, Coca-Cola, AbbVie et cinq autres sociétés",
-      "reveil_prochain": "F141 (la phrase à l'écran, après mise en production), puis D208-4, D212-5, D212-10, D210-8, D203-11",
+      "mis_a_jour": "2026-12-18 01:25 UTC",
+      "reveil_precedent": "F141 : la fiche dit quand des lignes de paie ne font pas le total publié",
+      "reveil_prochain": "D203-11, puis D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 525 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 526 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 553 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -804,7 +804,7 @@
     { "ref": "F138", "type": "lot", "titre": "Front : dire quand des votes publiés n'ont pas pu être lus", "etat": "LIVRÉ", "pr": "front#290", "note": "L'écran dit que des votes sont publiés mais pas lus, au lieu de laisser croire qu'il n'y en a pas." },
     { "ref": "F139", "type": "lot", "titre": "Valorisation : le coût du capital et les marges du secteur, la prime de risque du pays", "etat": "LIVRÉ", "pr": "front#291", "note": "Fiche d'une action, Valorisation, Intrinsèque, tout en bas : les chiffres du secteur et du pays, avec leur source." },
     { "ref": "F140", "type": "lot", "titre": "Front : dire quand des lignes de paie sont publiées mais pas lues", "etat": "LIVRÉ", "pr": "front#292", "note": "Une phrase sous le tableau des dirigeants, dans Détention, Gouvernance." },
-    { "ref": "F141", "type": "lot", "titre": "Front : dire quand des lignes de paie ne tombent pas sur leur total publié", "etat": "PRÊT", "pr": "—", "note": "Une phrase sous chaque tableau de paie, dans Détention, Gouvernance, quand le détail ne fait pas le total publié. Après la mise en production de D210-7." },
+    { "ref": "F141", "type": "lot", "titre": "Front : dire quand des lignes de paie ne tombent pas sur leur total publié", "etat": "LIVRÉ", "pr": "front#293", "note": "Une phrase sous chaque tableau de paie, dans Détention, Gouvernance, quand le détail ne fait pas le total publié." },
     { "ref": "D200", "type": "dette", "titre": "Gouvernance : une paie publiée en milliers est servie en dollars", "etat": "LIVRÉ", "pr": "#1154", "note": "Sept sociétés corrigées, dont Essential Properties : 9 634 000 $ et non 9 634 $. Aucune détenue ni suivie." },
     { "ref": "D204", "type": "dette", "titre": "Gouvernance : un nombre d'actions est servi comme paie totale d'un administrateur", "etat": "LIVRÉ", "pr": "#1155", "note": "Dominion Energy, Eversource, Hilton Grand Vacations et quatre fonds : la paie totale est la bonne." },
     { "ref": "D205", "type": "dette", "titre": "Gouvernance : Western Union, cinq dirigeants sans aucun montant", "etat": "LIVRÉ", "pr": "#1166", "note": "Western Union, PVH et douze autres sociétés retrouvent des années de paie. Aucune société détenue ni suivie." },
@@ -814,7 +814,7 @@
     { "ref": "D210-4", "type": "dette", "titre": "Gouvernance : huit tableaux d'administrateurs refusés, sept causes neuves", "etat": "LIVRÉ", "pr": "#1190", "note": "Trois causes fermées : un nom de famille seul est bien une personne, une fonction collée au nom par un tiret, et « Option or Warrant Awards ». Cinq tableaux gagnés, les 93 déjà servis inchangés. Mais le critère de généralisation est manqué pour la deuxième fois : aucun gain sur 181 circulaires jamais lues." },
     { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : des nombres d'actions affichés comme des dollars, des montants à la place des noms", "etat": "LIVRÉ", "pr": "#1193", "note": "C.H. Robinson, Crown Castle et douze autres sociétés : la paie des administrateurs est juste. Aucune société détenue ni suivie n'est concernée." },
     { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "LIVRÉ", "pr": "#1208", "note": "Dix sociétés corrigées, dont Charles Schwab. Chez treize autres, dont Insulet (suivie), c'est la société qui publie un total faux." },
-    { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "LIVRÉ", "pr": "#1209", "note": "Chaque tableau de paie compte ses lignes dont le détail ne fait pas le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National. Rien à l'écran avant F141." },
+    { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "LIVRÉ", "pr": "#1210", "note": "Chaque tableau de paie compte ses lignes dont le détail ne fait pas le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National. Visible à l'écran depuis F141." },
     { "ref": "D210-8", "type": "dette", "titre": "Gouvernance : des administrateurs servis sans leurs montants, et des notes collées aux noms", "etat": "PRÊT", "pr": "—", "note": "Arcturus n'affiche que le total de ses sept administrateurs ; Femasys et Natural Alternatives perdent une colonne. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
@@ -844,6 +844,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 01:25 UTC", "etape": "Gouvernance : la phrase sur les totaux de paie (F141)", "resultat": "Sous chaque tableau de paie, la fiche dit maintenant combien de lignes ne font pas le total publié par la société : 9 sur 9 chez Park National.", "suite": "D203-11, puis D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 00:20 UTC", "etape": "Gouvernance : des tableaux de paie restés vides (D203-10)", "resultat": "Quand les titres de colonnes tiennent sur plus de huit lignes, le tableau n'était pas vu. L3Harris, Andersons, Coca-Cola, AbbVie et quatre autres affichent maintenant leurs dirigeants : 99 lignes, chacune sur son total publié. Aucun des 5 124 tableaux déjà lus ne change.", "suite": "F141 (la phrase à l'écran), puis D208-4, D212-5, D212-10, D210-8, D203-11." },
     { "date": "2026-12-17 23:05 UTC", "etape": "Gouvernance : dire quand le détail de la paie ne fait pas le total (D210-7)", "resultat": "Chaque tableau de paie compte maintenant ses lignes dont le détail ne tombe pas sur le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National, aucun chez EOG, CrowdStrike et les autres titres suivis. 68 sociétés lues, aucune fausse alerte.", "suite": "F141 (la phrase à l'écran), puis D212-5, D212-10, D203-10, D208-4, D210-8." },
     { "date": "2026-12-17 22:32 UTC", "etape": "Gouvernance : des administrateurs incomplets (D210-6)", "resultat": "Charles Schwab n'affichait aucun jeton pour ses quatorze administrateurs ; ils y sont, et chaque ligne tombe sur son total. Dix sociétés corrigées. Chez treize autres, dont Insulet, le total publié par la société est lui-même faux.", "suite": "D210-7, D212-5, D212-10, D203-10, puis D208-4." },

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 08:35 UTC — pilote local (Opus) : D203-15, la paie des dirigeants de NuScale et de Health Catalyst (`#1218`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `#1216` relue en production : `BB` 15 lignes, 0 non lue. Aucune ligne front `PRÊT` ; D203-15, première dette `PRÊT`.
+- **Fait** : une ligne publiée AU-DESSUS de ses cases ne vide plus le tableau quand chaque montant imprimé est servi (`HCAT`) ; « RSUs » et une note devant le montant sont lus quand rien ne l'était (`SMR`). Cache `v78`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `SMR` 19 lignes payées, `HCAT` 13, `PED` 8, `TXMD` 4 (0 avant) ; dans le gel `AQMS` 6 et `NEE` 12 (Ketchum 2023 manquait). 2 653 + 2 471 grilles gelées : aucun montant changé. 15 circulaires neuves seulement, rien n'y bouge.
+- **Trouvé** : deux tests refusaient toute ligne sous son total au nom de `GERN`, « peut-être une colonne » ; relu, `GERN` imprime tout, c'est son total qui est faux. Cas changés, garde reprise avec une colonne vraiment non lue.
+- **Piège** : PR ouverte en brouillon par erreur (`#1217`) ; `gh pr ready` demande une approbation ici. Fermée, rouverte en `#1218`.
+- **À relire après déploiement** : `ticker_governance("SMR")`, `("HCAT")` (`rows_off_total` 1), `("NEE")` (12 lignes, `rows_not_read` 0).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D203-16 (`ESCA`, `VUZI`), D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 07:50 UTC — pilote local (Opus) : D203-14, la paie des dirigeants de BlackBerry (`#1216`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-14, première dette `PRÊT` du tableau.

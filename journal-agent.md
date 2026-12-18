@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 12:15 UTC — pilote local (Opus) : D218, des rendements en pourcentage (`#1222`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F142), donc une ligne back ; D218 avant les autres, elle servait des montants faux.
+- **Fait** : un rendement négatif retire les deux colonnes de rendement de la circulaire, nommées par `scale_errors` ; une échelle balisée négative aussi (`FLNT`). Rien de converti. Cache `v81`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 29 sociétés sur 2 146. Les valeurs positives de ces colonnes sont fausses aussi (`WLDN` 2025 : 155,65 publié, 255,8 recalculé sur les cours). `SLQT` balise son bénéfice net comme son rendement. 0 témoin touché sur 60.
+- **Doute** : `OGEN` 2025 (0,66) est peut-être vrai, retiré avec sa colonne. `CBL` (9 387) reste servi, rien ne le prouve faux.
+- **Trouvé** : `JSPR` et `FLNT` n'affichent aucun exercice. Pour `JSPR`, c'est une circulaire d'assemblée extraordinaire qui est lue (D203-17) ; `FLNT`, cause non cherchée.
+- **À relire après déploiement** : `ticker_governance("WLDN")`, `("SLQT")` (rendements `null`), `("EOG")` (268 en 2025).
+- **Au réveil suivant** : F143 (la phrase à l'écran, une fois `v81` en ligne), puis D203-17, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 10:34 UTC — pilote local (Opus) : F142, la phrase sur les montants retirés (`front#294`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte. `#1093` (Japon) attend la clé de Daoudi, rien à appliquer. `#1220` relue en production : `LMAT` (paie du patron 3 780 990 $, tout retiré du graphique) et `SMR` servent `scale_errors`.

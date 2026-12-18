@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 18:50 UTC — pilote local (Opus) : D219-5, la paie d'un patron sous le nom d'un autre (`#1233`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`. `front#298` (F146) encore en CI, donc la première dette du back. Elle est verte depuis 18:29 UTC, à fusionner par le pilote.
+- **D219-4 relue en production** : `FIS` sert un patron en 2023, 2024 et 2025, deux en 2022. Conforme. `RUN` et `BLNK` non relus.
+- **Fait** : une paie balisée sous deux noms, un par tableau, ne compte qu'une fois. Cache `v89`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : la piste de la file (le tableau de paie) ne suffisait pas ; la place de la balise tranche. 11 exercices chez 9 sociétés ; 26 circulaires de 2023 à 2025 : 19 exercices, sept sociétés nouvelles, aucun codirecteur perdu.
+- **Non prouvé** : deux codirecteurs sous une seule case, sur un exercice que le tableau de paie ne couvre plus, seraient réunis à tort (aucun cas vu).
+- **Découpé** : D219-6, une année de trop à la date où un patron est parti (`CAT`, ligne « 2025-04-30 »).
+- **À relire après déploiement** : `ticker_governance("MQ")` (un patron en 2021 et 2022 ; en 2023, Gardner 600 764 et Khalaf 16 294 313), `("Z")` (un en 2025, 7 138 557), `("EOG")` inchangé.
+- **Au réveil suivant** : F146 à passer `LIVRÉ` après la fusion de `front#298`, puis D219-6, D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 18:25 UTC — pilote local (Sonnet) : F146, le nom des patrons de Gulfport (`front#298`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket `arbitrage` ouvert. Dernière ligne livrée au back (D219-4), donc la première ligne front `PRÊT` : F146.

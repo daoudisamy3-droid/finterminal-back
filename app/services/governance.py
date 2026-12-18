@@ -775,7 +775,12 @@ def withhold_misscaled(
     de dollars de paie. Le montant seul ne prouve rien (PLTR 2025 : 11 milliards,
     vrais) : il faut une contradiction dans la circulaire. Mesures :
     `docs/phase0/echelle-des-balises.md`.
+
+    D218 : 100 $ investis ne valent jamais moins que 0. Un rendement négatif prouve
+    que le tableau publie un pourcentage (WLDN : 155,65 pour 255,8 $), positifs
+    compris : les deux colonnes sortent. `docs/phase0/rendements-negatifs.md`.
     """
+    negative = any((year[c] or 0) < 0 for year in years for c in _TSR_COLUMNS)
     largest = max((row["total"] for row in compensation_rows if row.get("total")), default=0)
 
     def scale_of(year: dict[str, Any], column: str) -> int | None:
@@ -786,8 +791,13 @@ def withhold_misscaled(
     for year in years:
         errors = [
             c for c in _TSR_COLUMNS
-            if (year[c] or 0) > _TSR_IMPOSSIBLE
-            or ((year[c] or 0) > _TSR_HIGH and (scale_of(year, c) or 0) > 0)
+            if year[c] is not None and (
+                negative
+                or year[c] > _TSR_IMPOSSIBLE
+                or (year[c] > _TSR_HIGH and (scale_of(year, c) or 0) > 0)
+                # FLNT imprime 36,7 et balise 0,367.
+                or (scale_of(year, c) or 0) < 0
+            )
         ]
         totals = [row["peo_total_comp"] or 0 for row in (year["peos"] or [year])]
         totals.append(year["neo_avg_total_comp"] or 0)

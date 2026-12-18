@@ -27,6 +27,7 @@ Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie,
   colonne d'actions.
 - **R3** (après le premier panel) : un nom servi sur le dernier exercice est une personne, jamais la suite d'un poste.
 - **R4** (après le premier panel) : « in thousand », au singulier, dit aussi des milliers.
+- **R5** (après le second panel) : « Advisor » est un mot de fonction.
 - Les gardes ne bougent pas : chaque ligne sur son total publié ; une ligne que l'émetteur additionne mal ne passe que
   si la ligne imprimée le prouve (`_proven_table`). Chaque nom est une personne.
 
@@ -61,3 +62,10 @@ Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie,
 Les mêmes deux recherches sur 2019 à 2022, et « Executive Compensation Table » et « compensation of our named executive
 officers » sans « Summary Compensation Table » sur 2019 à 2026 ; aucune société du premier panel, sauf `NNVC` et `ROLR`
 en contrôle. Mêmes critères.
+Résultat : 71 circulaires, 59 sans titre, 17 sociétés gagnées. Un nom faux, donc refusé : `REKR` (2019) range « Strategic
+Advisor » sous McCarthy, et sa paie 2017 sortait sous ce nom. D'où R5.
+
+## Troisième panel (fixé avant lecture)
+
+Les deux recherches du premier panel sur 2014 à 2018, aucune société déjà lue, sauf `REKR` en contrôle (sa circulaire de
+2019). Mêmes critères.

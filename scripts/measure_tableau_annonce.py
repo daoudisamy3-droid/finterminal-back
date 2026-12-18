@@ -29,7 +29,8 @@ from scripts.measure_mauvaise_circulaire import get
 from scripts.measure_numero_du_bulletin import SEARCH
 
 RAW = ROOT / "tableau-annonce-brut.json"  # le premier panel, qui a fait ajouter R3 et R4
-RAW_2 = ROOT / "tableau-annonce-brut-2.json"
+RAW_2 = ROOT / "tableau-annonce-brut-2.json"  # le second, qui a fait ajouter R5
+RAW_3 = ROOT / "tableau-annonce-brut-3.json"
 OUT = ROOT / "tableau-annonce.json"
 BEFORE = "235f7beb"
 CONTROL = {"NTRB": 8, "MDBH": 6, "PANL": 6, "BNKK": 7, "ITP": 0}
@@ -42,6 +43,7 @@ OLDER = (("2022-01-01", "2022-12-31"), ("2021-01-01", "2021-12-31"), ("2020-01-0
 SEARCHES_2 = ([(q, p) for q in QUERIES for p in OLDER]
               + [(q + WITHOUT, p) for q in ('"Executive Compensation Table"',
                                             '"compensation of our named executive officers"') for p in PERIODS + OLDER])
+SEARCHES_3 = [(q, (f"{y}-01-01", f"{y}-12-31")) for q in QUERIES for y in range(2018, 2013, -1)]
 PER_QUERY = 60
 COLUMNS = governance._COMPENSATION_COLUMNS
 _NEW_HEADERS = re.compile(r"\s*(?:options?\s*/\s*awards?\b|shares\W*(?:\(\$\)|\$|\(\w{1,2}\)|\W)*$)", re.I)
@@ -51,10 +53,10 @@ def search(query: str, start: str, end: str) -> list[dict]:
     """Au plus cent circulaires. La recherche rend parfois sa propre panne en 200, sans « hits »."""
     url = SEARCH + urllib.parse.urlencode({
         "q": query, "forms": "DEF 14A", "dateRange": "custom", "startdt": start, "enddt": end})
-    for _ in range(4):
+    for _ in range(8):
         if "hits" in (found := json.loads(get(url))):
             return found["hits"]["hits"]
-        time.sleep(2)
+        time.sleep(5)
     raise OSError("recherche plein texte en panne")
 
 
@@ -70,9 +72,11 @@ def panel(control: tuple[str, ...], searches: list, known: set[str]) -> dict[str
         i = filed["form"].index("DEF 14A")
         chosen[symbol] = {"query": "control", "filed": filed["filingDate"][i], "cik": by_symbol[symbol],
                           "accession": filed["accessionNumber"][i], "document": filed["primaryDocument"][i]}
-    for query, (start, end) in searches:
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(lambda asked: search(asked[0], *asked[1]), searches))
+    for (query, _), hits in zip(searches, answers):
         kept = 0
-        for hit in search(query, start, end):
+        for hit in hits:
             accession, document = hit["_id"].split(":", 1)
             cik = int(hit["_source"]["ciks"][0])
             symbol = tickers.get(cik)
@@ -110,6 +114,9 @@ def read(item: tuple[str, dict, bytes]) -> tuple[str, dict]:
 
 def fetch(control: tuple[str, ...], searches: list, known: set[str]) -> dict:
     chosen = panel(control, searches, known)
+    if RAW_2.exists():  # REKR, la circulaire de 2019 du second panel
+        chosen["REKR"] = {k: v for k, v in json.loads(RAW_2.read_text(encoding="utf-8"))["companies"]["REKR"].items()
+                          if k in ("query", "filed", "cik", "accession", "document")}
 
     def page(entry: tuple[str, dict]) -> tuple[str, dict, bytes]:
         symbol, row = entry
@@ -127,13 +134,24 @@ def start_chains() -> None:
     titre.start_chains()
 
 
-def replay() -> dict[str, Any]:
-    """C1 : les seules grilles gelees que R2 peut toucher."""
-    grids = [g for g in base.cases._seen()
-             if g[1] == "executives" and any(_NEW_HEADERS.match(c) for row in g[2][:12] for c in row)]
+def replay_part(part: int) -> dict[str, Any]:
+    grids = [g for g in base.cases._seen() if g[1] == "executives"][part::4]
     omis.base.cases._seen = lambda: grids
     bonus.BEFORE = BEFORE
-    return {"titles": sorted({g[0] for g in grids})} | bonus.replay()
+    return bonus.replay()
+
+
+def replay() -> dict[str, Any]:
+    """C1 et C6 : toutes les grilles de dirigeants gelees, en quatre parts."""
+    total: dict[str, Any] = {}
+    with ProcessPoolExecutor(4) as pool:
+        for part in pool.map(replay_part, range(4)):
+            for key, value in part.items():
+                if isinstance(value, dict):
+                    total.setdefault(key, {}).update(value)
+                else:
+                    total[key] = total[key] + value if key in total else value
+    return total
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -142,32 +160,35 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     if args.fetch:
-        path = RAW_2 if RAW.exists() else RAW
-        if path.exists():  # un gel ne se relit pas
+        asked = {RAW: (tuple(CONTROL), [(q, p) for q in QUERIES for p in PERIODS]),
+                 RAW_2: (("NNVC", "ROLR"), SEARCHES_2), RAW_3: ((), SEARCHES_3)}
+        path = next((p for p in asked if not p.exists()), None)
+        if path is None:  # un gel ne se relit pas
             return 0
-        known = set(json.loads(RAW.read_text(encoding="utf-8"))["companies"]) if path == RAW_2 else set()
-        asked = ((("NNVC", "ROLR"), SEARCHES_2) if path == RAW_2
-                 else (tuple(CONTROL), [(q, p) for q in QUERIES for p in PERIODS]))
+        known = {s for p in asked if p.exists() for s in json.loads(p.read_text(encoding="utf-8"))["companies"]}
         if not os.environ.get("SEC_EDGAR_USER_AGENT"):
             sys.stdout.write("SEC_EDGAR_USER_AGENT absent : rien ecrit\n")
             return 3
         try:
-            raw = fetch(*asked, known)
+            raw = fetch(*asked[path], known)
         except OSError as e:
-            sys.stdout.write(f"SEC illisible ({type(e).__name__}) : rien ecrit\n")
+            sys.stdout.write(f"SEC illisible ({type(e).__name__}: {e}) : rien ecrit\n")
             return 3
         path.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         return 0
-    raw = json.loads(RAW.read_text(encoding="utf-8"))
-    companies = raw["companies"]
-    analysed = titre.analyse(companies)
-    analysed["gained"] = {s: counts[:2] for s, counts in analysed["gained"].items()}
-    result = {"read_at": raw["read_at"], "untitled": sum(not c["titled"] for c in companies.values()),
-              "panel": analysed,
-              "C0_control": {s: [len(companies[s].get("after", {"rows": []})["rows"]), n] for s, n in CONTROL.items()},
-              "C5_slowest": sorted(([c["after"]["seconds"], s] for s, c in companies.items() if c["why"]),
-                                   reverse=True)[:5],
-              "C1_gel": replay()}
+    result: dict[str, Any] = {}
+    for name, path, control in (("panel_1", RAW, CONTROL), ("panel_2", RAW_2, {"NNVC": 4, "ROLR": 11}),
+                                ("panel_3", RAW_3, {"REKR": 6})):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        companies = raw["companies"]
+        analysed = titre.analyse(companies)
+        analysed["gained"] = {s: counts[:2] for s, counts in analysed["gained"].items()}
+        result[name] = {
+            "read_at": raw["read_at"], "untitled": sum(not c["titled"] for c in companies.values()), **analysed,
+            "C0_control": {s: [len(companies[s].get("after", {"rows": []})["rows"]), n] for s, n in control.items()},
+            "C5_slowest": sorted(([c["after"]["seconds"], s] for s, c in companies.items() if c["why"]),
+                                 reverse=True)[:5]}
+    result["C1_C6_gel"] = replay()
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.write(json.dumps(result, ensure_ascii=False, separators=(",", ":"))[:9000] + "\n")
     return 0

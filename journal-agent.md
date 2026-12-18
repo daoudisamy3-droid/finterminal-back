@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 23:19 UTC — pilote local (Opus) : D203-24, des tableaux de paie encore vides (`#1240`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#1239` verte et laissée au pilote, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back. Branche posée sur celle de `#1239`, à fusionner après elle.
+- **Fait** : `EVFM`, `SURG`, `AMTX`, `ACCS`, `TSGB` et `BTCY` sont lues. Le piège d'`ACCS` est levé : Wesley Pollard garde sa paie. Cache `v94`.
+- **Mesuré** : 2 653 tableaux gelés, aucun ne change ; 170 circulaires neuves, un seul gain (`BTCY`), juste. Quatre règles sur cinq n'ont aucun cas neuf.
+- **Critère manqué** : `LIFD` 16,75 s avec quatre lectures en parallèle ; seule, 8,7 s contre 10,7 s avant.
+- **Trouvé en route** : `JAKK` n'a aucun dirigeant, à cause d'une parenthèse fermante dans la case suivante. Passe à D203-25.
+- **Environnement** : `awk` avec un programme entre guillemets demande une approbation ; ne pas modifier `governance.py` pendant un rejeu, chaque part le recharge.
+- **À relire après déploiement** : `ticker_governance("EVFM")` (6 lignes, Pelletier 2023 : prime 943 747, total 1 520 455), et `("AVT")` (Arnold 2025 : 302 400) pour `#1239`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-18 22:45 UTC — pilote local (Opus) : D203-23, des paies divisées par mille (`#1239`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.

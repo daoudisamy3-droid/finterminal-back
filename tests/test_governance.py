@@ -4912,6 +4912,27 @@ def test_the_far_table_is_looked_for_once_per_reading(monkeypatch, untitled_extr
     assert looked == pages
 
 
+def test_the_passages_of_a_page_are_read_once_and_freed_with_it(untitled_extractor):
+    """D203-22, FOCL : 4,6 Mo reparcourus près de cinq cents fois, quatorze secondes."""
+    import gc
+
+    import lxml.html
+
+    page = _pay_page([_WIDE], _named(0, "Ann Lee", "2025", "100,000", "2,000", "999,000"))
+    untitled_extractor.extract_summary_compensation(page)
+    passages = governance._PASSAGES[page]
+    assert governance._short_passages(untitled_extractor, page) is passages
+    assert "summary compensation table" in {text for _, text in passages}
+    gc.collect()
+    held = len(governance._PASSAGES)
+    del page, passages
+    gc.collect()
+    assert len(governance._PASSAGES) < held
+    # Une racine qui est elle-même un passage ne se garde pas en vie.
+    root = lxml.html.fromstring("<div><p>Summary Compensation Table</p></div>")
+    assert [el.tag for el, _ in governance._short_passages(untitled_extractor, root)] == ["p"]
+
+
 _UNREAD = (["Ann Lee", "2025 (1)", "100,000", "2,000", "102,000 (3)"],
            ["", "2024", "90,000", "1,000", "91,000.00"],
            ["", "2023", "—", "—", "—"])

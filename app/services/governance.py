@@ -1079,6 +1079,29 @@ def _flat_cell(cell: str) -> str:
     return " ".join(cell.replace("​", "").split())
 
 
+# D203-14 : BB « JenniferArmstrong-Owen », deux lignes de la même case. L'apostrophe dit une
+# société (KLRS « AlloVir's ») ; trois lettres au plus, un nom (« McDonald », « MacArthur »).
+_GLUED_FIRST_NAME = re.compile(r"([A-ZÀ-Þ][a-zà-ÿ]{3,})([A-ZÀ-Þ][a-zà-ÿ]+(?:-[A-ZÀ-Þ][a-zà-ÿ]+)?)")
+
+
+def _unglued_name(word: str, cell: str, rows: list) -> str | None:
+    """Le prénom et le nom collés, si leur ligne ouvre un bloc ; ou `None`.
+
+    La suite d'un poste (« BlackRock President ») est sur un exercice plus ancien que
+    la ligne payée du dessus (`docs/phase0/prenom-colle.md`).
+    """
+    glued = _GLUED_FIRST_NAME.fullmatch(word)
+    if not glued:
+        return None
+    above = ""
+    for row in rows:
+        year = next((c.strip()[:4] for c in row if _is_bare_year(c)), "")
+        if row and _flat_cell(row[0]) == cell:
+            return " ".join(glued.groups()) if year and year >= above else None
+        above = year or above
+    return None
+
+
 def _without_note_letter(name: str, rows: list) -> str:
     """D187 : MKL « Wilsonb », dont la note « b » cite « Mr. Wilson »."""
     letter, surname = name[-1:], name.split()[-1][:-1] if name else ""
@@ -1166,7 +1189,10 @@ def read_people_names(extractor: Any) -> None:
                 reading.titles.setdefault(person, []).append(lead["company"])
         cut = _GLUED_TITLE.search(text)
         if cut and len(text[: cut.start()].split()) < 2:
-            cut = None
+            whole = _unglued_name(text[: cut.start()].strip(), text, getattr(reading, "rows", []))
+            if whole:
+                cell = text = f"{whole} {text[cut.start():]}"
+            cut = _GLUED_TITLE.search(text) if whole else None
         end = next((m for m in _NAME_END.finditer(text)
                     if len(text[: m.start()].split()) > 1), None)
         if end and (not cut or end.start() < cut.start()):

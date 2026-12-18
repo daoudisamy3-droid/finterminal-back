@@ -1465,8 +1465,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         `executive_compensation.rows_not_read` : lignes de paie (un dirigeant,
         un exercice) que l'émetteur publie et que nous n'avons pas lues. Au-dessus
-        de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau existe (BB :
-        14) ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
+        de 0, la liste est INCOMPLÈTE, ou vide alors que le tableau existe (SMR :
+        19) ; `0` : toutes les lignes sont servies, mais une CASE peut rester `null`
         faute d'intitulé reconnu, la ligne étant alors sous son `total` (PRK,
         « Annual Incentive Compensation ») ; `null` : tableau non reconnu, on ne sait pas.
 

@@ -1368,7 +1368,10 @@ class EDGARService:
     #
     # v76 (D203-13) : un en-tête dont « Name / Year » est sous la ligne des intitulés, et la
     # colonne « Stock » nue, sont lus. Un payload v75 de NUTX ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v76"
+    #
+    # v77 (D203-14) : un prénom collé au nom n'est plus la suite du poste de la personne d'avant.
+    # Un payload v76 de BB ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v77"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

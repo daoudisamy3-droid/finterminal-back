@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 15:00 UTC",
-      "reveil_precedent": "D219 : SoundHound n'affiche plus que son vrai patron",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 15:50 UTC",
+      "reveil_precedent": "D219-2 : le total de deux patrons n'est plus affiché comme un troisième",
+      "reveil_prochain": "F145 une fois en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 530 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 557 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 558 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -848,19 +848,22 @@
     { "ref": "D203-18", "type": "dette", "titre": "Gouvernance : le mauvais document lu chez Modine, Lakeland Financial et Jasper", "etat": "LIVRÉ", "pr": "#1225", "note": "84 sociétés retrouvent leur circulaire annuelle, cachée par une convocation plus récente ou un simple avis. La convocation reste nommée. Ni détenues ni suivies." },
     { "ref": "D203-19", "type": "dette", "titre": "Gouvernance : des tableaux de paie au titre inhabituel non lus (Paccar, RBC Bearings)", "etat": "LIVRÉ", "pr": "#1227", "note": "Huit sociétés retrouvent leur tableau de paie, titré autrement que d'habitude, dont Paccar et SoundHound. Aucun montant déjà affiché ne change. Ni détenues ni suivies." },
     { "ref": "D219", "type": "dette", "titre": "Gouvernance : des lignes d'ajustement affichées comme des patrons chez SoundHound", "etat": "LIVRÉ", "pr": "#1228", "note": "SoundHound affichait jusqu'à six patrons par an, dont un payé -10 millions de dollars ; il n'en a qu'un. Sur 2 146 sociétés, six autres comptaient la moyenne des autres dirigeants comme un patron. Aucun montant déjà affiché ne change." },
-    { "ref": "D219-2", "type": "dette", "titre": "Gouvernance : un patron compté deux fois, ou le total de deux patrons compté comme un troisième", "etat": "PRÊT", "pr": "—", "note": "Une quinzaine de petites sociétés, dont Gulfport et Phunware. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-2", "type": "dette", "titre": "Gouvernance : le total de deux patrons compté comme un troisième", "etat": "LIVRÉ", "pr": "#1229", "note": "Dix sociétés corrigées, dont Phunware et Natural Gas Services. Le total commun reste servi, à part. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-3", "type": "dette", "titre": "Gouvernance : un patron coupé en deux lignes chez Gulfport, deux colonnes confondues chez Phunware", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de petites sociétés. Aucune n'est dans la liste suivie." },
     { "ref": "D203-20", "type": "dette", "titre": "Gouvernance : des tableaux de paie annoncés par une simple phrase, non lus", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
     { "ref": "F143", "type": "lot", "titre": "Front : dire aussi quand un rendement est retiré parce qu'il est publié en pourcentage", "etat": "LIVRÉ", "pr": "front#295", "note": "Un mot à corriger dans la phrase sous le graphique de paie." },
     { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "LIVRÉ", "pr": "front#296", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
+    { "ref": "F145", "type": "lot", "titre": "Front : montrer la paie publiée pour deux patrons ensemble", "etat": "PRÊT", "pr": "—", "note": "Une ligne à part sous les dirigeants de l'année, dans Détention, Gouvernance." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 15:50 UTC", "etape": "Gouvernance : le total de deux patrons (D219-2)", "resultat": "Phunware affichait trois patrons en 2025 ; le troisième était la somme des deux autres. Dix sociétés sur 2 146 avaient ce défaut, elles sont corrigées, et le total publié reste servi à part. Les circulaires de 2025 ne montrent aucun dégât, mais aucune société nouvelle non plus.", "suite": "F145 une fois en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 15:00 UTC", "etape": "Gouvernance : les faux patrons de SoundHound (D219)", "resultat": "Des lignes de calcul étaient affichées comme des dirigeants, l'une avec une paie négative. Elles sortent, parce que leur somme mène exactement de la paie publiée à la paie versée. Les 2 146 circulaires américaines ont été passées en revue : six autres sociétés corrigées d'un défaut voisin.", "suite": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 14:20 UTC", "etape": "Gouvernance : les tableaux de paie au titre inhabituel (D203-19)", "resultat": "Paccar, RBC Bearings et six autres sociétés n'affichaient aucun dirigeant, parce que leur tableau ne porte pas le titre habituel. Leurs 82 paies publiées sont lues, chacune juste au dollar.", "suite": "Une ligne front si une est prête, sinon D219, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 14:15 UTC", "etape": "Gouvernance : la phrase sur la convocation plus récente (F144)", "resultat": "Chez Modine, l'écran dit maintenant qu'une convocation plus récente, déposée le 13/10/2026, existe, avec le lien vers le document ; les trois résolutions annuelles restent affichées.", "suite": "D203-19, D208-4, D212-5, D212-10, D210-8." },

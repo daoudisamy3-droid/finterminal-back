@@ -6869,3 +6869,75 @@ def test_a_total_typed_with_a_point_is_a_thousand_too(untitled_extractor):
 ])
 def test_only_a_row_that_writes_commas_is_read_so(row, read):
     assert governance._with_typed_commas(row) == read
+
+
+# ── D203-24 : des tableaux reconnus mais vides ──────────────────────
+
+def test_retention_joins_the_bonus(untitled_extractor):
+    """EVFM : 493 747 de prime et 450 000 de fidélisation en 2023, deux colonnes de numéraire."""
+    page = _pay_page(
+        [["Name and Principal Position", "Year Ended December 31,", "Salary", "Retention", "Bonus(1)",
+          "All Other Compensation(2)", "Total"]],
+        ["Saundra Pelletier", "2024", "579,828", "-", "579,828", "18,182", "1,177,838"],
+        ["Chief Executive Officer", "2023", "560,338", "450,000", "493,747", "16,370", "1,520,455"])
+    assert [(r["name"], r["bonus"], r["total"]) for r in _served_pay(untitled_extractor, page)] == [
+        ("Saundra Pelletier", 579828, 1177838), ("Saundra Pelletier", 943747, 1520455)]
+
+
+@pytest.mark.parametrize("title", ["Equity Bonus Awards", "Stock Bonus", "Performance Bonus", "Retention Awards", ""])
+def test_only_cash_bonuses_are_added(title):
+    """PWP : une prime en actions n'est pas du numéraire."""
+    grid = [["Name", "Year", "Bonus ($)", title, "Total ($)"], ["Ann Lee", "2025", "10,000", "5,000", "15,000"]]
+    assert governance._with_one_bonus(grid, None) is grid
+
+
+_WARRANT_HEADER = ["Name and Principal Position", "Year", "Salary", "Bonus", "Stock Awards", "Option/ Warrant Awards", "Total"]
+_WARRANT_ROWS = (["Brian R. Balbirnie", "2016", "185,000", "93,883", "-", "-", "278,883"],
+                 ["Chief Executive Officer", "2015", "185,000", "-", "-", "-", "185,000"],
+                 ["", "2014", "180,345", "-", "-", "-", "180,345"], ["", "", "", "", "", "", ""],
+                 ["Steven Knerr", "2016", "151,000", "59,601", "-", "-", "210,601"],
+                 ["Chief Financial Officer(1)", "2015", "139,037", "-", "84,800", "57,900", "281,737"])
+_POLLARD = ["2014", "155,345", "9,939", "-", "-", "165,284"]
+
+
+def test_who_left_earlier_keeps_his_own_pay(untitled_extractor):
+    """ACCS : Pollard n'a que 2014, et sa paie sortait sous le nom de Knerr."""
+    page = _pay_page([_WARRANT_HEADER], *_WARRANT_ROWS, [""] * 7, ["Wesley Pollard", *_POLLARD],
+                     ["Chief Financial Officer(1)", *[""] * 6])
+    rows = _served_pay(untitled_extractor, page)
+    assert [(r["name"], r["year"], r["option_awards"], r["total"]) for r in rows[-2:]] == [
+        ("Steven Knerr", 2015, 57900, 281737), ("Wesley Pollard", 2014, None, 165284)]
+    assert len(rows) == 6
+
+
+def test_a_title_after_a_gap_is_not_a_person():
+    rows = [["Ann Lee", "2025"], ["", "2024"], ["", ""], ["Strategic Advisor", "2023"]]
+    assert governance._names_after_a_gap(rows) == set()
+    # Une ligne vide entre tous les exercices ne sépare pas les personnes.
+    spaced = [["Ann Lee", "2025"], ["", ""], ["", "2024"], ["", ""], ["Claims North", "2023"]]
+    assert governance._names_after_a_gap(spaced) == set()
+
+
+def test_a_group_title_over_the_year_hides_nothing(untitled_extractor):
+    """SURG : « Annual Compensation » au-dessus de « Year », et « -1 » pour l'appel de note (1)."""
+    header = [["", "Annual Compensation", "", "", "", "Long-Term Compensation", "", ""],
+              ["Name and", "", "", "", "Other Annual", "Restricted", "Securities", ""],
+              ["Principal", "", "Salary", "Bonus", "Compensation", "Stock", "Underlying", "Total"],
+              ["Position", "Year", "-1", "-2", "-3", "Awards", "Options", "Compensation"]]
+    page = _pay_page(header, ["Kevin Brian Cox", "2022", "548,139", "375,250", "160,491", "-", "-", "1,083,880"],
+                     ["CEO and Chairman", "2021", "733,862", "-", "38,231", "-", "-", "772,093"])
+    assert [(r["name"], r["year"], r["salary"], r["bonus"], r["other_compensation"], r["total"])
+            for r in _served_pay(untitled_extractor, page)] == [
+        ("Kevin Brian Cox", 2022, 548139, 375250, 160491, 1083880),
+        ("Kevin Brian Cox", 2021, 733862, None, 38231, 772093)]
+
+
+def test_a_first_person_of_dashes_is_not_a_header(untitled_extractor):
+    """TSGB : Teo n'est pas payé en 2025, son nom passait dans l'en-tête ; Chai gagne 710 $."""
+    page = _pay_page([["Name and Principal Position", "Fiscal Year Ended June 30,", "", "Salary(1) ($)", "", "Total ($)"]],
+                     ["Chong Teo(2)", "2025", "$", "—", "$", "—"],
+                     ["Former Chief Executive Officer", "2024", "$", "46,022", "$", "46,022"],
+                     ["Henry Chai(3)", "2025", "$", "—", "$", "—"],
+                     ["Former Chief Operating Officer", "2024", "$", "710", "$", "710"])
+    assert [(r["name"], r["year"], r["total"]) for r in _served_pay(untitled_extractor, page)] == [
+        ("Chong Teo", 2025, None), ("Chong Teo", 2024, 46022), ("Henry Chai", 2025, None), ("Henry Chai", 2024, 710)]

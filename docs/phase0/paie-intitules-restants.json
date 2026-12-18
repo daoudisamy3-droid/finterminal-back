@@ -1,0 +1,82 @@
+{
+ "C0_control": {
+  "EVFM": [
+   6,
+   6,
+   0
+  ],
+  "SURG": [
+   7,
+   7,
+   0
+  ],
+  "AMTX": [
+   8,
+   8,
+   0
+  ],
+  "ACCS": [
+   6,
+   6,
+   0
+  ],
+  "TSGB": [
+   9,
+   9,
+   0
+  ],
+  "BBLG": [
+   0,
+   0,
+   3
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "changed": []
+ },
+ "panel": {
+  "companies": 170,
+  "served": 163,
+  "errors": [],
+  "still_empty_unread": [
+   "DYNR",
+   "EDVA",
+   "JAKK",
+   "NCRA",
+   "VENU"
+  ],
+  "changed": {
+   "BTCY": {
+    "fired": [
+     "R2",
+     "R4"
+    ],
+    "rows": [
+     0,
+     4
+    ],
+    "unread": [
+     4,
+     0
+    ],
+    "moved": [],
+    "off_total": []
+   }
+  }
+ },
+ "C5_slowest": [
+  [
+   16.75,
+   "LIFD"
+  ],
+  [
+   6.12,
+   "LFUS"
+  ],
+  [
+   5.56,
+   "ACCS"
+  ]
+ ]
+}

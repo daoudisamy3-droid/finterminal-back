@@ -1420,7 +1420,10 @@ class EDGARService:
     #
     # v93 (D203-23) : un montant imprimé avec un point pour virgule n'est plus divisé par mille.
     # Un payload v92 de SYBT sert 71 $ de jetons à Arvin, pour 71 400 publiés.
-    _GOVERNANCE_CACHE_VERSION = "v93"
+    #
+    # v94 (D203-24) : « Retention », « Option/ Warrant Awards » et un exercice coiffé d'un titre de
+    # groupe sont lus. Un payload v93 de EVFM, SURG ou BTCY n'a aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v94"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

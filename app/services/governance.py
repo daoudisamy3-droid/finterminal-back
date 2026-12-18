@@ -1631,6 +1631,7 @@ _FUNCTION_WORD = re.compile(  # D203-20 : REKR « Strategic Advisor »
 # D193 : FELE « Gregg C. Sengstack, … Chairperson » porte un mot de fonction
 # sans être la fin de l'intitulé au-dessus : une initiale dit une personne.
 _INITIALLED_NAME = re.compile(r"[A-Z][a-zà-ÿ]+ [A-Z]\. [A-ZÀ-Þ]")
+_WHOLE_NAME = re.compile(r"[A-ZÀ-Þ][\w’'-]+(?: [A-Z]\.)?(?: [A-ZÀ-Þ][\w’'-]+){1,2}")
 # D187, D197 : un intitulé ainsi coupé continue sur la ligne suivante.
 _TITLE_GOES_ON = re.compile(r"(?:,|\b(?:and|of)|&)$")
 
@@ -1674,6 +1675,21 @@ def _without_note_letter(name: str, rows: list) -> str:
     return name
 
 
+def _names_after_a_gap(rows: list) -> set[str]:
+    """D203-24, ACCS : le nom qui suit une ligne vide, quand le bloc d'au-dessus n'en a pas.
+
+    « Wesley Pollard » n'a que l'exercice 2014 : il passait pour la fin du poste de Steven Knerr,
+    qui recevait sa paie. Les lignes vides n'y séparent que les personnes.
+    """
+    def paid(row: list) -> bool:
+        return any(map(_is_bare_year, row))
+
+    return {name for before, above, gap, row in zip(rows, rows[1:], rows[2:], rows[3:])
+            if paid(before) and paid(above) and paid(row) and not any(c.strip() for c in gap)
+            and _WHOLE_NAME.fullmatch(name := _flat_cell(next(c for c in row if c.strip())))
+            and not _FUNCTION_WORD.search(name) and not _TITLE_LINE.match(name)}
+
+
 def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     """D177 : la fin d'un intitulé n'est pas une personne nouvelle.
 
@@ -1694,11 +1710,13 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
 
     D203-20 : un nom déjà servi sur le dernier exercice est une personne. NNVC range son tableau
     par exercice, et la paie 2025 de Diwan sortait sous le nom de Vyas.
+
+    D203-24 : une ligne vide ouvre aussi une personne (`_names_after_a_gap`).
     """
     if not entries or entries[0].year != max(e.year for e in entries):
         return entries
     latest, joined, moved = entries[0].year, [], {}
-    people = {e.name for e in entries if e.year == latest}
+    people = {e.name for e in entries if e.year == latest} | _names_after_a_gap(rows)
     for entry in entries:
         above = joined[-1] if joined else None
         if (above and entry.name != above.name and entry.year < above.year
@@ -2770,22 +2788,30 @@ def read_typed_commas(extractor: Any) -> None:
     extractor._reads_typed_commas = True
 
 
+_DASHES = re.compile(r"[‒-―−-]+")
+_MINUS_NOTE = re.compile(r"-\d{1,2}")  # SURG : l'appel de note « (1) » saisi dans un tableur
+
+
 def _stacked_grid(grid: list[list[str]], directors: bool) -> list[list[str]] | None:
     """La grille dont les lignes d'en-tête sont empilées en une, ou `None`.
 
     L'en-tête finit à la dernière ligne de trois intitulés avant les données : un
-    nom seul sur sa ligne (RDN, CEG) est une personne, pas un intitulé.
+    nom seul sur sa ligne (RDN, CEG) est une personne, pas un intitulé. D203-24 : un exercice
+    tout en tirets est déjà une donnée (TSGB y perdait sa première personne), et « Year » reste
+    l'exercice sous un titre de groupe (SURG « Annual Compensation »).
     """
-    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1]) if _amount_cells(row)
-                  and (directors or any(map(_is_bare_year, row)))), 0)
+    first = next((i for i, row in enumerate(grid[:MAX_HEADER_ROWS + 1])
+                  if directors and _amount_cells(row) or not directors and any(map(_is_bare_year, row))
+                  and (_amount_cells(row) or any(_DASHES.fullmatch(c.strip()) for c in row))), 0)
     end = next((i for i in range(first, 0, -1)
                 if sum(bool(re.search(r"[A-Za-z$]", c)) for c in grid[i - 1]) >= 3), 0)
     if not end:
         return None
-    header = [
-        " ".join(filter(None, (_flat_cell(row[i]) for row in grid[:end] if i < len(row))))
-        for i in range(max(map(len, grid[:end])))
-    ]
+    lines = [[cell for row in grid[:end] if i < len(row)
+              if (cell := _flat_cell(row[i])) and (directors or not _MINUS_NOTE.fullmatch(cell))]
+             for i in range(max(map(len, grid[:end])))]
+    header = [cells[-1] if not directors and cells and _YEAR_TITLE.fullmatch(cells[-1]) else " ".join(cells)
+              for cells in lines]
     head = " ".join(header).lower()
     if directors:
         valid = ("total" in head and "salary" not in head
@@ -3556,6 +3582,21 @@ def _with_one_pension(grid: list[list[str]], parse: Any) -> list[list[str]]:
     return _merged_awards(grid[0], grid[1:], columns, None, parse, "Change in Pension Value ($)")
 
 
+_CASH_BONUS = re.compile(
+    r"(?:(?:annual|cash|paid|accrued|retention|signing|sign-?\s*on|discretionary)\s*)*bonus(?:es)?|retention", re.I)
+
+
+def _with_one_bonus(grid: list[list[str]], parse: Any) -> list[list[str]]:
+    """D203-24, EVFM : « Retention » à côté de « Bonus », deux primes en numéraire, n'en font qu'une.
+
+    Le règlement S-K les range ensemble (article 402(c)(2)(iv)). « Equity Bonus » (PWP) n'en est pas.
+    """
+    columns = [i for i, c in enumerate(grid[0]) if _CASH_BONUS.fullmatch(_TITLE_NOTES.sub("", _flat_cell(c)).strip())]
+    if len(columns) < 2:
+        return grid
+    return _merged_awards(grid[0], grid[1:], columns, None, parse, "Bonus ($)")
+
+
 _SEVERANCE = re.compile(
     r"\s*severance(?:\s*(?:pay|payments?|benefits?))?(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*", re.I)
 
@@ -3665,7 +3706,8 @@ _NEAR_TITLES = (
     # FSLY « Options ($) » ; MTN : le règlement met les droits à la plus-value avec les options.
     ("option_awards", re.compile(
         # D203-20, NTRB « Option/ Awards(1)$ ».
-        r"\s*(?:options\s*\(\$\)|options?\s*/\s*awards?\b|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
+        # D203-24, AMTX « Option/ Warrant Awards ».
+        r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:warrants?\s*)?awards?\b|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
         re.I)),
     # D203-13, NUTX « Stock (8) ($) » : la note avant « ($) », que `_TITLE_END_NOTES` n'admet pas.
     # D203-15, SMR « RSUs ($) (2) » : D208 ne les lit que dans un tableau déjà servi.
@@ -3777,9 +3819,9 @@ def _lone_pay_holds(entries: list, grids: list[list[list[str]]], classify: Any) 
         titles = [classify(c) for c in stacked[0][start + 1:] if c.strip()]
         read = []
         for row in stacked[1:]:
-            if not _amount_cells(row):
-                continue
             amounts = list((_published_amounts(row) or {}).values())
+            if not _amount_cells(row) and not any(a[0] in "123456789" for a in amounts):
+                continue  # D203-24, TSGB : un salaire de 710 $ n'a pas de virgule
             if len(amounts) != len(titles):
                 break
             cells = {c: int(a.replace(",", "")) for c, a in zip(titles, amounts) if a[0] in "123456789"}
@@ -3931,7 +3973,8 @@ def read_rows_under_year(extractor: Any) -> None:
         grid = extract_grid(table)
         if getattr(reading, "stacked", False):
             # D203-13, NUTX : « Name / Year » sous la ligne des intitulés, que seule l'empilée voit.
-            grid = _stacked_grid(grid, False) or grid
+            stacked = _stacked_grid(grid, False)
+            grid = _with_one_bonus(stacked, extractor._parse_comp_dollar) if stacked else grid
         if getattr(reading, "aligned", False):
             grid = _rows_under_year(grid)
         if getattr(reading, "grids", None) is not None:

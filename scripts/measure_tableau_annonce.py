@@ -28,7 +28,8 @@ from scripts.measure_actions_administrateurs import ROOT
 from scripts.measure_mauvaise_circulaire import get
 from scripts.measure_numero_du_bulletin import SEARCH
 
-RAW = ROOT / "tableau-annonce-brut.json"
+RAW = ROOT / "tableau-annonce-brut.json"  # le premier panel, qui a fait ajouter R3 et R4
+RAW_2 = ROOT / "tableau-annonce-brut-2.json"
 OUT = ROOT / "tableau-annonce.json"
 BEFORE = "235f7beb"
 CONTROL = {"NTRB": 8, "MDBH": 6, "PANL": 6, "BNKK": 7, "ITP": 0}
@@ -36,6 +37,11 @@ WITHOUT = ' -"Summary Compensation Table"'
 QUERIES = ('"Name and Principal Position"' + WITHOUT, '"All Other Compensation"' + WITHOUT)
 PERIODS = (("2026-05-01", "2026-12-18"), ("2026-01-01", "2026-04-30"), ("2025-07-01", "2025-12-31"),
            ("2025-01-01", "2025-06-30"), ("2024-01-01", "2024-12-31"), ("2023-01-01", "2023-12-31"))
+OLDER = (("2022-01-01", "2022-12-31"), ("2021-01-01", "2021-12-31"), ("2020-01-01", "2020-12-31"),
+         ("2019-01-01", "2019-12-31"))
+SEARCHES_2 = ([(q, p) for q in QUERIES for p in OLDER]
+              + [(q + WITHOUT, p) for q in ('"Executive Compensation Table"',
+                                            '"compensation of our named executive officers"') for p in PERIODS + OLDER])
 PER_QUERY = 60
 COLUMNS = governance._COMPENSATION_COLUMNS
 _NEW_HEADERS = re.compile(r"\s*(?:options?\s*/\s*awards?\b|shares\W*(?:\(\$\)|\$|\(\w{1,2}\)|\W)*$)", re.I)
@@ -52,30 +58,30 @@ def search(query: str, start: str, end: str) -> list[dict]:
     raise OSError("recherche plein texte en panne")
 
 
-def panel() -> dict[str, dict]:
+def panel(control: tuple[str, ...], searches: list, known: set[str]) -> dict[str, dict]:
     tickers: dict[int, str] = {}
     by_symbol: dict[str, int] = {}
     for row in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values():
         tickers.setdefault(row["cik_str"], row["ticker"])
         by_symbol[row["ticker"]] = row["cik_str"]
     chosen: dict[str, dict] = {}
-    for symbol in CONTROL:
+    for symbol in control:
         filed = json.loads(get(f"https://data.sec.gov/submissions/CIK{by_symbol[symbol]:010d}.json"))["filings"]["recent"]
         i = filed["form"].index("DEF 14A")
         chosen[symbol] = {"query": "control", "filed": filed["filingDate"][i], "cik": by_symbol[symbol],
                           "accession": filed["accessionNumber"][i], "document": filed["primaryDocument"][i]}
-    for query in QUERIES:
-        for start, end in PERIODS:
-            kept = 0
-            for hit in search(query, start, end):
-                accession, document = hit["_id"].split(":", 1)
-                cik = int(hit["_source"]["ciks"][0])
-                symbol = tickers.get(cik)
-                if kept == PER_QUERY or symbol is None or symbol in chosen or not document.endswith(("htm", "html")):
-                    continue
-                kept += 1
-                chosen[symbol] = {"query": query, "filed": hit["_source"]["file_date"], "cik": cik,
-                                  "accession": accession, "document": document}
+    for query, (start, end) in searches:
+        kept = 0
+        for hit in search(query, start, end):
+            accession, document = hit["_id"].split(":", 1)
+            cik = int(hit["_source"]["ciks"][0])
+            symbol = tickers.get(cik)
+            if (kept == PER_QUERY or symbol is None or symbol in chosen or symbol in known
+                    or not document.endswith(("htm", "html"))):
+                continue
+            kept += 1
+            chosen[symbol] = {"query": query, "filed": hit["_source"]["file_date"], "cik": cik,
+                              "accession": accession, "document": document}
     return chosen
 
 
@@ -102,9 +108,8 @@ def read(item: tuple[str, dict, bytes]) -> tuple[str, dict]:
     return symbol, result
 
 
-def fetch() -> dict:
-    titre.BEFORE = BEFORE
-    chosen = panel()
+def fetch(control: tuple[str, ...], searches: list, known: set[str]) -> dict:
+    chosen = panel(control, searches, known)
 
     def page(entry: tuple[str, dict]) -> tuple[str, dict, bytes]:
         symbol, row = entry
@@ -137,17 +142,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     if args.fetch:
-        if RAW.exists():  # un gel ne se relit pas
+        path = RAW_2 if RAW.exists() else RAW
+        if path.exists():  # un gel ne se relit pas
             return 0
+        known = set(json.loads(RAW.read_text(encoding="utf-8"))["companies"]) if path == RAW_2 else set()
+        asked = ((("NNVC", "ROLR"), SEARCHES_2) if path == RAW_2
+                 else (tuple(CONTROL), [(q, p) for q in QUERIES for p in PERIODS]))
         if not os.environ.get("SEC_EDGAR_USER_AGENT"):
             sys.stdout.write("SEC_EDGAR_USER_AGENT absent : rien ecrit\n")
             return 3
         try:
-            raw = fetch()
+            raw = fetch(*asked, known)
         except OSError as e:
             sys.stdout.write(f"SEC illisible ({type(e).__name__}) : rien ecrit\n")
             return 3
-        RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         return 0
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     companies = raw["companies"]

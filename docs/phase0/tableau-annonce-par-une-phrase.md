@@ -25,6 +25,8 @@ Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie,
   dirigeants (`ITP`), ou si elle ou l'en-tête dit une paie cible, réalisée, pro forma ou supplémentaire.
 - **R2** : à la relecture seulement (`_NEAR_TITLES`), « Option/ Awards » est une colonne d'options et « Shares » une
   colonne d'actions.
+- **R3** (après le premier panel) : un nom servi sur le dernier exercice est une personne, jamais la suite d'un poste.
+- **R4** (après le premier panel) : « in thousand », au singulier, dit aussi des milliers.
 - Les gardes ne bougent pas : chaque ligne sur son total publié ; une ligne que l'émetteur additionne mal ne passe que
   si la ligne imprimée le prouve (`_proven_table`). Chaque nom est une personne.
 
@@ -41,5 +43,21 @@ Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie,
 - **C3** : chaque société gagnée est relue contre sa circulaire : le bon tableau, des dirigeants, le bon exercice.
 - **C4** : le compte des lignes non lues ne change que là où il dit vrai.
 - **C5** : la lecture d'aucune société du panel ne dépasse 9 s (la moitié du plafond de 18 s).
+- **C6** (ajouté après le premier panel, avant le second) : toutes les grilles de dirigeants gelées sont rejouées ; R3
+  n'y change un nom que là où il dit vrai, relu à la main.
 - **Refus** : un seul montant servi faux, ou un administrateur servi comme dirigeant. Aucune règle retouchée après
   lecture sans un panel de plus.
+
+## Premier panel : refusé (2026-12-18)
+
+75 circulaires, 68 sans titre, 24 sociétés gagnées hors des quatre de départ, relues une à une. Deux défauts :
+
+- `NNVC` range son tableau par exercice : les 449 834 $ de Diwan en 2025 sortaient sous le nom de Vyas. Le défaut est
+  dans la lecture commune (`_join_title_rows`), pas dans R1. D'où R3.
+- `ROLR` écrit « compensation (in thousand) » : les montants seraient sortis mille fois trop petits. D'où R4.
+
+## Second panel (fixé avant lecture)
+
+Les mêmes deux recherches sur 2019 à 2022, et « Executive Compensation Table » et « compensation of our named executive
+officers » sans « Summary Compensation Table » sur 2019 à 2026 ; aucune société du premier panel, sauf `NNVC` et `ROLR`
+en contrôle. Mêmes critères.

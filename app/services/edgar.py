@@ -1401,7 +1401,10 @@ class EDGARService:
     #
     # v87 (D219-3) : une personne balisée sous deux noms n'en fait plus qu'une, et un versé balisé
     # en paie publiée revient dans sa colonne. Un payload v86 de GPOR sert Reinhart deux fois.
-    _GOVERNANCE_CACHE_VERSION = "v87"
+    #
+    # v88 (D219-4) : un patron balisé sous deux écritures de son nom n'est compté qu'une fois, et
+    # la moyenne des autres n'en est plus un. Un payload v87 de FIS ou de RUN en sert deux.
+    _GOVERNANCE_CACHE_VERSION = "v88"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

@@ -769,14 +769,19 @@ def test_peo_years_complete_the_only_named_person():
                     "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
 
 
-@pytest.mark.parametrize("extra", [
-    _peo_fact(_TOTAL, "2024-12-31", 5000000, "ma:OtherMember"),
-    _peo_fact(_AVG_PAID, "2024-12-31", 53750011),
-])
-def test_peo_years_do_not_guess_whom_an_untagged_amount_completes(extra):
-    """Deux nommés, ou un montant qui est la moyenne des autres : on ne tranche pas."""
+def test_peo_years_do_not_guess_whom_an_untagged_amount_completes():
+    """Deux nommés : on ne tranche pas."""
+    extra = _peo_fact(_TOTAL, "2024-12-31", 5000000, "ma:OtherMember")
     year = governance.build_peo_years([*_MA_2024, extra])["2024-12-31"]
     assert year["peo_unavailable_reason"] == "several_peos"
+
+
+def test_peo_years_never_give_the_average_of_the_others_to_the_peo():
+    """Le montant sans membre est la moyenne des autres : ni à Miebach, ni une seconde personne (D219-4)."""
+    extra = _peo_fact(_AVG_PAID, "2024-12-31", 53750011)
+    year = governance.build_peo_years([*_MA_2024, extra])["2024-12-31"]
+    assert year["peos"] is None
+    assert year["peo_total_comp"] is not None and year["peo_actually_paid_comp"] is None
 
 
 def test_peo_years_keep_the_only_person_who_is_also_the_average():
@@ -960,6 +965,80 @@ def test_peo_years_never_join_two_different_names(paid):
     year = governance.build_peo_years(
         _halves("2025-12-31", [("x:JohnSmithMember", 500000, paid, 400000)]))["2025-12-31"]
     assert year["peo_unavailable_reason"] == "several_peos" and len(year["peos"]) == 2
+
+
+def _whole(end, people):
+    return [fact for member, total, paid in people for fact in (
+        _peo_fact(_TOTAL, end, total, member), _peo_fact(_PAID, end, paid, member))]
+
+
+@pytest.mark.parametrize("kept, repeated", [
+    ("fis:StephaineL.FerrisMember", "fis:Ms.FerrisMember"),
+    ("XAIR:StevenALisiMember", "XAIR:PeoS.LisiMember"),
+    ("asrt:MarkL.ReisenauerMember", "asrt:MarkReisenauerMember"),
+    ("KOPN:MMurrayMember", "KOPN:M.MurrayMember"),
+    ("NTRP:WilliamKerbyMember", "NTRP:PeoAMember"),
+    ("ABAT:RyanMelsertMember", "ecd:PeoMember"),
+    ("ENOV:Peo2Member", "ecd:PeoMember"),
+])
+def test_peo_years_count_a_repeated_person_once(kept, repeated):
+    """FIS 2025 et les autres (D219-4) : deux écritures d'un nom, ou un rôle à côté du nom."""
+    end = "2025-12-31"
+    norcross = ("fis:GaryA.NorcrossMember", 45321374, 19650428)
+    year = governance.build_peo_years(_whole(end, [
+        norcross, (repeated, 22928412, 21626368), (kept, 22928412, 21626368)]))[end]
+    assert {p["executive_member"] for p in year["peos"]} == {kept, norcross[0]}
+
+
+@pytest.mark.parametrize("one, other", [
+    ("iren:MrDanielRobertsMember", "iren:MrWilliamRobertsMember"),
+    ("rexr:FrankelMember", "rexr:SchwimmerMember"),
+    ("CCLD:PeoOneMember", "CCLD:PeoTwoMember"),
+])
+def test_peo_years_keep_two_directors_paid_to_the_same_dollar(one, other):
+    """IREN : deux frères, le même nom de famille et les mêmes montants."""
+    end = "2025-06-30"
+    year = governance.build_peo_years(_whole(end, [(one, 72647744, 116262163), (other, 72647744, 116262163)]))[end]
+    assert len(year["peos"]) == 2
+
+
+def test_peo_years_keep_a_repeated_name_whose_amounts_differ():
+    year = governance.build_peo_years(_whole("2025-12-31", [
+        ("x:Ms.FerrisMember", 500000, 400000), ("x:StephanieFerrisMember", 500000, 300000)]))["2025-12-31"]
+    assert len(year["peos"]) == 2
+
+
+def test_peo_years_drop_a_repeated_half():
+    """BLNK 2025 : deux personnes, quatre membres. BOC : un membre commun au versé de Peterson."""
+    end = "2025-12-31"
+    blink = governance.build_peo_years([
+        *_whole(end, [("BLNK:BrendanSJonesMember", 222465, 62872), ("BLNK:MichaelBattagliaMember", 805635, 813214)]),
+        _peo_fact(_TOTAL, end, 805635, "BLNK:MrBattagliaMember"), _peo_fact(_TOTAL, end, 222465, "BLNK:MrJonesMember"),
+    ])[end]
+    assert [p["executive_member"] for p in blink["peos"]] == [
+        "BLNK:BrendanSJonesMember", "BLNK:MichaelBattagliaMember"]
+    omaha = governance.build_peo_years([
+        *_whole(end, [("boc:MrPetersonMember", 671164, 671164)]),
+        _peo_fact(_PAID, end, 671164, "boc:AdamPetersonAndAlexRozekABoardMemberAndEmployeeMember"),
+    ])[end]
+    assert omaha["peos"] is None and omaha["peo_total_comp"] == 671164.0
+
+
+def test_peo_years_join_an_untagged_line_one_dollar_away():
+    """CCI 2023 : 6 046 843 sans membre, 6 046 842 sous Brown."""
+    end = "2023-12-31"
+    year = governance.build_peo_years(
+        _whole(end, [(None, 14676171, 6046843), ("cci:JayABrownMember", 14676171, 6046842)]))[end]
+    assert year["peos"] is None and year["peo_actually_paid_comp"] == 6046842.0
+
+
+def test_peo_years_do_not_count_the_untagged_average():
+    """RUN 2025 : la moyenne des autres, balisée une seconde fois comme la paie du directeur général."""
+    end = "2025-12-31"
+    facts = _whole(end, [("run:MsPowellMember", 8336194, 25500516)]) + [_peo_fact(_TOTAL, end, 4739619)]
+    year = governance.build_peo_years([*facts, _peo_fact(_AVG_TOTAL, end, 4739619)])[end]
+    assert year["peos"] is None and year["peo_total_comp"] == 8336194.0
+    assert len(governance.build_peo_years([*facts, _peo_fact(_AVG_TOTAL, end, 4000000)])[end]["peos"]) == 2
 
 
 def test_peo_years_serve_the_sum_of_two_directors_apart():

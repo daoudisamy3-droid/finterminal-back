@@ -1,0 +1,266 @@
+{
+ "vu": {
+  "titles": 18,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 18,
+  "slowest_seconds": 11.85,
+  "executives": {
+   "served_before": 8,
+   "served_after": 10,
+   "gained_rows": {
+    "VAC": 15,
+    "OFIX": 8
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": [
+    [
+     "OFIX",
+     "Aviva McPherron",
+     2025
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 15,
+   "served_after": 15,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "VAC": [
+    3994416.0,
+    14344132.0
+   ],
+   "OFIX": [
+    7310039.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 10,
+   "complete": 9,
+   "partial": {
+    "CMTL": [
+     8,
+     2
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {
+    "ALNT": 13,
+    "VUZI": 7,
+    "PED": 7,
+    "SMR": 19,
+    "NUTX": 16,
+    "BB": 14,
+    "HCAT": 13,
+    "FTK": 6
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.14
+  },
+  "C5_slowest": [
+   11.85,
+   "SMR",
+   "executives"
+  ]
+ },
+ "neuf_1": {
+  "titles": 37,
+  "errors": [],
+  "no_proxy": 33,
+  "read": 4,
+  "slowest_seconds": 1.39,
+  "executives": {
+   "served_before": 4,
+   "served_after": 4,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 4,
+   "served_after": 4,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 4,
+   "complete": 4,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.03
+  },
+  "C5_slowest": [
+   1.39,
+   "PLAB",
+   "executives"
+  ]
+ },
+ "cible_1": {
+  "titles": 11,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 11,
+  "slowest_seconds": 1.69,
+  "executives": {
+   "served_before": 6,
+   "served_after": 6,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 8,
+   "served_after": 8,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 6,
+   "complete": 5,
+   "partial": {},
+   "unknown": [
+    "FERG"
+   ],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "CVM",
+    "GNE",
+    "HCWB",
+    "SHFS",
+    "XXII"
+   ],
+   "slowest_count_seconds": 0.09
+  },
+  "C5_slowest": [
+   1.69,
+   "FERG",
+   "executives"
+  ]
+ },
+ "neuf_2": {
+  "titles": 32,
+  "errors": [],
+  "no_proxy": 24,
+  "read": 8,
+  "slowest_seconds": 1.47,
+  "executives": {
+   "served_before": 6,
+   "served_after": 6,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 6,
+   "served_after": 6,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 6,
+   "complete": 5,
+   "partial": {},
+   "unknown": [
+    "CMI"
+   ],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "DSL",
+    "NMT"
+   ],
+   "slowest_count_seconds": 0.14
+  },
+  "C5_slowest": [
+   1.47,
+   "WMB",
+   "executives"
+  ]
+ },
+ "cible_2": {
+  "titles": 16,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 16,
+  "slowest_seconds": 5.57,
+  "executives": {
+   "served_before": 7,
+   "served_after": 7,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 11,
+   "served_after": 11,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 7,
+   "complete": 7,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {
+    "ESCA": 7,
+    "TXMD": 2,
+    "TRON": 6
+   },
+   "empty_unknown": [
+    "CYAB",
+    "LSAK",
+    "ORC",
+    "PBFS",
+    "REKR",
+    "TTD"
+   ],
+   "slowest_count_seconds": 0.1
+  },
+  "C5_slowest": [
+   5.57,
+   "ESCA",
+   "executives"
+  ]
+ },
+ "C0_control": {
+  "VAC": [
+   true,
+   15,
+   0
+  ],
+  "OFIX": [
+   true,
+   8,
+   0
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {},
+  "C2_to_read": {}
+ },
+ "C2_gel_directors": {
+  "grids": 2471,
+  "changed": {}
+ }
+}

@@ -49,3 +49,30 @@ pour « Fiscal Year Salary » (60 au plus).
   et chaque ligne gagnée hors de son total est relue contre la circulaire.
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règles non retouchées après lecture (`tableau-sans-nom.json`). Le premier panel ciblé n'a rendu que
+onze circulaires neuves : un second panel (`neuf_2`, `cible_2`, recherche « Summary Compensation
+Table ») a été lu, sans rien changer aux règles.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `VAC` 15 lignes, `OFIX` 8, totaux publiés, lignes non lues 0 chez les deux (`null` et 8 avant). Les totaux des deux directeurs généraux de `VAC` (Avril 3 994 416, Geller 14 344 132) et celui de Calafiore (`OFIX`, 7 310 039) sont ceux que les sociétés balisent |
+| C1 | tenu : 2 653 grilles de dirigeants gelées, aucun changement, aucune ligne perdue |
+| C2 | tenu : 2 471 grilles d'administrateurs gelées, aucun changement |
+| C3 | sans objet : aucune société du gel ne change |
+| C4 | tenu : 39 circulaires neuves lues (108 titres tirés, 57 sans circulaire), aucune lecture ne change ; les témoins `EOG`, `CRWD`, `TMDX`, `PODD`, `LHX`, `ANDE`, `KO` non plus |
+| C5 | tenu : `SMR` 11,85 s, la plus lente, sans changement ; aucune autre au-delà de 5,6 s |
+
+Le gel ne gagne rien : ses grilles sont relues sous un titre proche, jamais en tableau lointain, et
+aucune n'a une ligne fausse prouvée seule sous huit justes. Le gain est prouvé sur les deux titres.
+
+## Limites
+
+- **Un test épinglé change** : « sept lignes justes ne suffisent pas » (D203-2) devient « sept
+  suffisent quand `_read_as_published` prouve la ligne fausse » ; sans cette preuve, toujours non.
+- Les intitulés de `VAC` gardent leur appel de note collé (« Chief Executive Officer(6) »).
+- **Versé à D203-12** : `ALNT` (13), `VUZI` (7), `PED` (7), `SMR` (19), `NUTX` (16), `BB` (14),
+  `HCAT` (13), `FTK` (6) toujours vides ; `CMTL` (2 non lues sur 10) ; et, vus dans `cible_2`,
+  `ESCA` (7), `TRON` (6), `TXMD` (2) vides alors que le tableau existe.

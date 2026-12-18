@@ -1362,7 +1362,10 @@ class EDGARService:
     #
     # v74 (D203-11) : un tableau lointain ouvert par l'exercice, ou mal additionné sur une ligne
     # par l'émetteur, est servi. Un payload v73 de VAC ou d'OFIX ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v74"
+    #
+    # v75 (D203-12) : un tableau de cibles sans exercice ni total ne cache plus le tableau de
+    # paie. Un payload v74 d'ALNT ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v75"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

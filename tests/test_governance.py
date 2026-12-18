@@ -5642,3 +5642,47 @@ def test_misadded_rows_are_one_in_four_at_most_in_a_far_table(untitled_extractor
     found = untitled_extractor.extract_summary_compensation(
         _pay_page([_OFIX_HEADER], *_OFIX[:tying], *off)) or []
     assert len(found) == (tying + 2 if served else 0)
+
+
+def _targets_then_pay_page(targets):
+    """ALNT : la phrase qui cite le tableau, le tableau des cibles de prime, puis le vrai, loin."""
+    import lxml.html
+
+    def table(grid):
+        return "<table>" + "".join(
+            "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in grid) + "</table>"
+
+    return lxml.html.fromstring(
+        "<html><body><div>See the Summary Compensation Table below.</div>"
+        f"{table(targets)}{'<table></table>' * 10}<div>Summary Compensation Table</div>"
+        f"{table([_PLAIN, *_WARZALA])}</body></html>")
+
+
+_ALNT_TARGETS = [["Name", "Percentage of Base Salary", "Service-Based Awards (#)"],
+                 ["Richard S. Warzala", "75.0%", "23,370"], ["James A. Michaud", "22.5%", "3,649"]]
+_WARZALA = (["Richard S. Warzala President", "2025", "740,000", "2,790,820", "3,530,820"],
+            ["James A. Michaud Chief Financial Officer", "2025", "385,000", "541,819", "926,819"])
+
+
+def _table_read(extractor, page):
+    table = extractor._find_section_table(
+        page, ["summary compensation table"], [], extractor._score_sct_table)
+    return table is not None and "3,530,820" in table.text_content()
+
+
+def test_a_targets_table_without_year_nor_total_does_not_hide_the_pay_table(untitled_extractor):
+    """D203-12, ALNT : edgartools retenait les cibles de prime, qui ne rendent aucune ligne.
+
+    Chez ALNT, la relecture de D191 perd une ligne de Michaud et refuse le tableau : c'est la
+    recherche par titre de D188 qui le sert (13 lignes). Le test porte sur le tableau choisi.
+    """
+    page = _targets_then_pay_page(_ALNT_TARGETS)
+    assert _table_read(untitled_extractor, page)
+    assert [(e.name, e.total) for e in untitled_extractor.extract_summary_compensation(page)] == [
+        ("Richard S. Warzala", 3530820), ("James A. Michaud", 926819)]
+
+
+def test_a_found_table_that_names_a_total_is_still_the_one_read(untitled_extractor):
+    """La règle ne joue que sans « year » ni « total » : un tableau qui en porte un reste celui lu."""
+    targets = [[*_ALNT_TARGETS[0], "Total"], *(row + ["1"] for row in _ALNT_TARGETS[1:])]
+    assert not _table_read(untitled_extractor, _targets_then_pay_page(targets))

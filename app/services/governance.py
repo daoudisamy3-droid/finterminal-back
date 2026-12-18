@@ -2048,6 +2048,12 @@ def _titled_sct_table(extractor: Any, tree: Any) -> Any:
     return None
 
 
+# D203-12 : un tableau sans ces mots ne peut rendre aucune ligne (edgartools exige l'exercice).
+# ALNT : le tableau des cibles de prime suit la phrase qui cite le tableau de paie, et cachait le
+# vrai, plus loin (`docs/phase0/cibles-avant-paie.md`).
+_SCT_WORDS = re.compile(r"year|total", re.I)
+
+
 def _ties_to_total(entry: Any) -> bool:
     parts = sum(getattr(entry, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total")
     return entry.total is not None and abs(parts - entry.total) <= 2
@@ -2078,6 +2084,10 @@ def read_far_table(extractor: Any) -> None:
         tables = getattr(reading, "tables", None)
         if tables is None or tree not in tables:
             table = find(tree, anchors, rejects, scorer, *args, **kwargs)
+            # D203-12, ALNT : un tableau de cibles, ni exercice ni total. D191 rend `True` quand
+            # il relit une grille : ce n'est pas un tableau, il passe tel quel.
+            if hasattr(table, "text_content") and not _SCT_WORDS.search(table.text_content() or ""):
+                table = None
             far = None if table is not None else _titled_sct_table(extractor, tree)
             if tables is None:
                 tables = {}

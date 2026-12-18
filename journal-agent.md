@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 23:58 UTC — pilote local (Opus) : D208-4, des montants de paie manquants (`#1241`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du back. `#1239` fermée sans fusion, son contenu est bien dans `#1240`.
+- **Fait** : une lecture à côté, `unclassified`, sert chaque montant publié qu'on ne range pas sous l'intitulé de l'émetteur, si la ligne tombe alors sur son total. Douze sociétés nommées complétées, dont `PRK`, `WOR`, `KLC`, `RGR`. Cache `v95`.
+- **Mesuré** : 156 circulaires et 2 653 grilles gelées, aucun champ servi ne change ; quatre sociétés neuves, relues et justes.
+- **Choix** : `rows_off_total` ne baisse pas, l'écran en tire un avertissement ; F147 fera la déduction.
+- **Trouvé en route** : `NVTS`, `BKYI`, `POCI`, `ENBP` laissent vide une colonne « Stock Awards » ou « All Other Compensation » : D208-6.
+- **Relu en production** : `EVFM` (`#1240`), 6 lignes, Pelletier 2023 à 943 747 de prime et 1 520 455 au total ; `AVT` (`#1239`), Arnold 2025 à 302 400.
+- **À relire après déploiement** : `ticker_governance("PRK")` (Trautman 2025 : 758 000) et `("WOR")` (Hayek 2026 : 1 468 800 et 309 900).
+- **Au réveil suivant** : F147 si D208-4 est en ligne, sinon D208-6, D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-18 23:19 UTC — pilote local (Opus) : D203-24, des tableaux de paie encore vides (`#1240`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#1239` verte et laissée au pilote, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back. Branche posée sur celle de `#1239`, à fusionner après elle.

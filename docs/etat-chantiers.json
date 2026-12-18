@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 03:20 UTC",
-      "reveil_precedent": "R88 : la page de détail d'un secteur relue en ligne, sans écart",
-      "reveil_prochain": "une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-12",
+      "mis_a_jour": "2026-12-18 04:30 UTC",
+      "reveil_precedent": "D203-12 : la paie des dirigeants d'Allient est lue",
+      "reveil_prochain": "une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-13",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -839,7 +839,8 @@
     { "ref": "D203-9", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Diamondback, Moelis et Rollins", "etat": "LIVRÉ", "pr": "#1205", "note": "Sept sociétés corrigées, dont Worthington Steel, où une partie des primes était affichée comme le tout. Ni détenues ni suivies." },
     { "ref": "D203-10", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez L3Harris, Andersons et Orthofix", "etat": "LIVRÉ", "pr": "#1210", "note": "L3Harris et Andersons affichent la paie de leurs dirigeants, et six autres sociétés avec elles, dont Coca-Cola et AbbVie. Aucun montant déjà affiché ne change. Ni détenues ni suivies." },
     { "ref": "D203-11", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Marriott Vacations, Orthofix et NuScale", "etat": "LIVRÉ", "pr": "#1212", "note": "Marriott Vacations (15 lignes) et Orthofix (8 lignes) sont lus ; les autres passent à D203-12." },
-    { "ref": "D203-12", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Allient, NuScale et BlackBerry", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents, une cause par société. Ni détenues ni suivies." },
+    { "ref": "D203-12", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Allient, NuScale et BlackBerry", "etat": "LIVRÉ", "pr": "#1214", "note": "Allient est lu (13 lignes) : le tableau des objectifs de prime cachait le vrai. Aucun montant déjà affiché ne change ; les autres passent à D203-13." },
+    { "ref": "D203-13", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Nutex Health, BlackBerry et Vuzix", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents ou mal lus, une cause par société. Ni détenues ni suivies." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },

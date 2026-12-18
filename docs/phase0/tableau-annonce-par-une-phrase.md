@@ -34,7 +34,8 @@ Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie,
   sert pas ses administrateurs comme des dirigeants.
 - **C1** : R1 ne touche pas une circulaire qui a un titre (par construction). Les grilles gelées où paraît un intitulé de
   R2 sont rejouées avant et après : aucun montant servi ne change, aucune ligne ne disparaît.
-- **C2** : panel neuf, les circulaires de 2025 et 2026 que la recherche plein texte de la SEC rend, par semestre, pour
+- **C2** : panel neuf, les circulaires de 2023 à 2026 (élargi de 2025-2026 avant toute lecture : 145 réponses
+  seulement), la plus récente de chaque société, que la recherche plein texte de la SEC rend pour
   « Name and Principal Position » et « All Other Compensation » sans « Summary Compensation Table ». Aucun montant déjà
   servi ne change ; toute ligne gagnée tombe sur son total, ou est prouvée telle que publiée.
 - **C3** : chaque société gagnée est relue contre sa circulaire : le bon tableau, des dirigeants, le bon exercice.

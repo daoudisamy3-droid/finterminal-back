@@ -34,11 +34,22 @@ BEFORE = "235f7beb"
 CONTROL = {"NTRB": 8, "MDBH": 6, "PANL": 6, "BNKK": 7, "ITP": 0}
 WITHOUT = ' -"Summary Compensation Table"'
 QUERIES = ('"Name and Principal Position"' + WITHOUT, '"All Other Compensation"' + WITHOUT)
-PERIODS = (("2025-01-01", "2025-06-30"), ("2025-07-01", "2025-12-31"), ("2026-01-01", "2026-04-30"),
-           ("2026-05-01", "2026-12-18"))
+PERIODS = (("2026-05-01", "2026-12-18"), ("2026-01-01", "2026-04-30"), ("2025-07-01", "2025-12-31"),
+           ("2025-01-01", "2025-06-30"), ("2024-01-01", "2024-12-31"), ("2023-01-01", "2023-12-31"))
 PER_QUERY = 60
 COLUMNS = governance._COMPENSATION_COLUMNS
 _NEW_HEADERS = re.compile(r"\s*(?:options?\s*/\s*awards?\b|shares\W*(?:\(\$\)|\$|\(\w{1,2}\)|\W)*$)", re.I)
+
+
+def search(query: str, start: str, end: str) -> list[dict]:
+    """Au plus cent circulaires. La recherche rend parfois sa propre panne en 200, sans « hits »."""
+    url = SEARCH + urllib.parse.urlencode({
+        "q": query, "forms": "DEF 14A", "dateRange": "custom", "startdt": start, "enddt": end})
+    for _ in range(4):
+        if "hits" in (found := json.loads(get(url))):
+            return found["hits"]["hits"]
+        time.sleep(2)
+    raise OSError("recherche plein texte en panne")
 
 
 def panel() -> dict[str, dict]:
@@ -56,18 +67,15 @@ def panel() -> dict[str, dict]:
     for query in QUERIES:
         for start, end in PERIODS:
             kept = 0
-            for at in (0, 100):
-                url = SEARCH + urllib.parse.urlencode({
-                    "q": query, "forms": "DEF 14A", "dateRange": "custom", "startdt": start, "enddt": end, "from": at})
-                for hit in json.loads(get(url))["hits"]["hits"]:
-                    accession, document = hit["_id"].split(":", 1)
-                    cik = int(hit["_source"]["ciks"][0])
-                    symbol = tickers.get(cik)
-                    if kept == PER_QUERY or symbol is None or symbol in chosen or not document.endswith(("htm", "html")):
-                        continue
-                    kept += 1
-                    chosen[symbol] = {"query": query, "filed": hit["_source"]["file_date"], "cik": cik,
-                                      "accession": accession, "document": document}
+            for hit in search(query, start, end):
+                accession, document = hit["_id"].split(":", 1)
+                cik = int(hit["_source"]["ciks"][0])
+                symbol = tickers.get(cik)
+                if kept == PER_QUERY or symbol is None or symbol in chosen or not document.endswith(("htm", "html")):
+                    continue
+                kept += 1
+                chosen[symbol] = {"query": query, "filed": hit["_source"]["file_date"], "cik": cik,
+                                  "accession": accession, "document": document}
     return chosen
 
 

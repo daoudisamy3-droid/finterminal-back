@@ -2944,6 +2944,8 @@ _NEAR_TITLES = (
     ("option_awards", re.compile(
         r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
         re.I)),
+    # D203-13, NUTX « Stock (8) ($) » : la note avant « ($) », que `_TITLE_END_NOTES` n'admet pas.
+    ("stock_awards", re.compile(r"\s*stocks?(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$", re.I)),
 )
 
 
@@ -3144,7 +3146,8 @@ def read_rows_under_year(extractor: Any) -> None:
     Posé en DERNIER des lectures de dirigeants. Relu quand rien n'est servi, ou
     quand une ligne ne tombe pas sur son total, avec les intitulés de
     `_NEAR_TITLES` ; gardé si le tableau tient tout entier, ou s'il ne fait que
-    gagner (`docs/phase0/lignes-glissees.md`).
+    gagner (`docs/phase0/lignes-glissees.md`). D203-13 : quand rien n'est servi,
+    l'en-tête étalé est d'abord empilé (`docs/phase0/entete-au-dessus-du-nom.md`).
     """
     if getattr(extractor, "_reads_rows_under_year", False):
         return
@@ -3156,6 +3159,9 @@ def read_rows_under_year(extractor: Any) -> None:
 
     def extract_table_grid(table: Any) -> list[list[str]]:
         grid = extract_grid(table)
+        if getattr(reading, "stacked", False):
+            # D203-13, NUTX : « Name / Year » sous la ligne des intitulés, que seule l'empilée voit.
+            grid = _stacked_grid(grid, False) or grid
         if getattr(reading, "aligned", False):
             grid = _rows_under_year(grid)
         if getattr(reading, "grids", None) is not None:
@@ -3183,14 +3189,14 @@ def read_rows_under_year(extractor: Any) -> None:
                     _on_total(e, _COMPENSATION_COLUMNS) for e in entries
             ) and not _omits_paid_row(entries, reading.grids):
                 return entries
-            reading.aligned, reading.grids = True, []
+            reading.aligned, reading.stacked, reading.grids = True, not entries, []
             # D203-11, OFIX : rien n'étant servi, `_proven_table` juge la relecture ; le refus en
             # bloc du tableau lointain cachait sept lignes justes derrière une que l'émetteur additionne mal.
             far.rows_proven = True
             found = extract(tree) or []
             grids = reading.grids
         finally:
-            reading.aligned, reading.grids = False, None
+            reading.aligned, reading.stacked, reading.grids = False, False, None
             far.rows_proven, far.tables = False, None
         if entries:
             entries = _without_empty_twins(entries)

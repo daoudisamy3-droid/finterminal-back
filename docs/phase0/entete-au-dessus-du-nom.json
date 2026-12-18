@@ -1,0 +1,355 @@
+{
+ "vu": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 21,
+  "slowest_seconds": 13.42,
+  "executives": {
+   "served_before": 11,
+   "served_after": 14,
+   "gained_rows": {
+    "NUTX": 16,
+    "FTK": 6,
+    "TRON": 6
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": [
+    [
+     "NUTX",
+     "Jon Bates",
+     2025
+    ],
+    [
+     "TRON",
+     "Douglas O. McKinnon",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 17,
+   "served_after": 17,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "NUTX": [],
+   "FTK": [],
+   "TRON": [
+    537288.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 14,
+   "complete": 13,
+   "partial": {
+    "CMTL": [
+     8,
+     2
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {
+    "BB": 14,
+    "VUZI": 7,
+    "PED": 7,
+    "SMR": 19,
+    "HCAT": 13,
+    "ESCA": 7,
+    "TXMD": 2
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.15
+  },
+  "C5_slowest": [
+   13.42,
+   "SMR",
+   "executives"
+  ]
+ },
+ "neuf": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 19,
+  "read": 2,
+  "slowest_seconds": 6.68,
+  "executives": {
+   "served_before": 1,
+   "served_after": 1,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 2,
+   "served_after": 2,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 1,
+   "complete": 1,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "PSA"
+   ],
+   "slowest_count_seconds": 0.18
+  },
+  "C5_slowest": [
+   6.68,
+   "PSA",
+   "executives"
+  ]
+ },
+ "cible": {
+  "titles": 4,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 4,
+  "slowest_seconds": 2.64,
+  "executives": {
+   "served_before": 3,
+   "served_after": 3,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 3,
+   "served_after": 3,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 3,
+   "complete": 3,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "KIDZ"
+   ],
+   "slowest_count_seconds": 0.04
+  },
+  "C5_slowest": [
+   2.64,
+   "GPOR",
+   "executives"
+  ]
+ },
+ "neuf_2": {
+  "titles": 18,
+  "errors": [],
+  "no_proxy": 16,
+  "read": 2,
+  "slowest_seconds": 0.52,
+  "executives": {
+   "served_before": 2,
+   "served_after": 2,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 2,
+   "served_after": 2,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 2,
+   "complete": 2,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.04
+  },
+  "C5_slowest": [
+   0.52,
+   "CODI",
+   "executives"
+  ]
+ },
+ "cible_2": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 21,
+  "slowest_seconds": 7.46,
+  "executives": {
+   "served_before": 6,
+   "served_after": 6,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 12,
+   "served_after": 12,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 6,
+   "complete": 5,
+   "partial": {},
+   "unknown": [
+    "NL"
+   ],
+   "empty_with_table": {
+    "EVFM": 6
+   },
+   "empty_unknown": [
+    "AAWH",
+    "AREB",
+    "CHGA",
+    "CXDO",
+    "DDS",
+    "FTFT",
+    "HUT",
+    "KAPA",
+    "OMTK",
+    "UNTY",
+    "VBIO",
+    "VXRT",
+    "WST",
+    "XPON"
+   ],
+   "slowest_count_seconds": 0.21
+  },
+  "C5_slowest": [
+   7.46,
+   "HUT",
+   "executives"
+  ]
+ },
+ "C0_control": {
+  "NUTX": [
+   true,
+   16,
+   0
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {
+   "LMAT": [
+    0,
+    13
+   ],
+   "VSH": [
+    0,
+    15
+   ]
+  },
+  "C2_to_read": {
+   "LMAT": [
+    [
+     "George W. LeMaitre",
+     2025,
+     806347,
+     null,
+     1050000,
+     1050000,
+     680015,
+     null,
+     194628,
+     3780990,
+     null
+    ],
+    [
+     "George W. LeMaitre",
+     2024,
+     622292,
+     null,
+     1000000,
+     1000000,
+     527958,
+     null,
+     85308,
+     3235558,
+     null
+    ],
+    [
+     "George W. LeMaitre",
+     2023,
+     592659,
+     null,
+     550000,
+     550000,
+     455273,
+     null,
+     72865,
+     2220797,
+     null
+    ]
+   ],
+   "VSH": [
+    [
+     "Marc Zandman",
+     2025,
+     1319383,
+     500000,
+     1805615,
+     null,
+     null,
+     845517,
+     444341,
+     4914856,
+     null
+    ],
+    [
+     "Marc Zandman",
+     2024,
+     1184803,
+     null,
+     1197986,
+     null,
+     656520,
+     47402,
+     421822,
+     3508533,
+     null
+    ],
+    [
+     "Marc Zandman",
+     2023,
+     1156007,
+     null,
+     1845859,
+     null,
+     3421960,
+     null,
+     480537,
+     6904363,
+     null
+    ]
+   ]
+  }
+ },
+ "C2_gel_directors": {
+  "grids": 2471,
+  "changed": {}
+ }
+}

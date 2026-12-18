@@ -100,6 +100,36 @@ def test_shareholder_return_on_a_base_of_100(value, scale, kept):
     assert got["scale_errors"] == ([] if kept else ["total_shareholder_return"])
 
 
+# D218 : `docs/phase0/rendements-negatifs.md`. Publié, puis valeur réelle de 100 $.
+@pytest.mark.parametrize("own,peers", [
+    ((-15.59, -57.2, 155.65), (-25.15, -37.15, -35.61)),  # WLDN : 255,8 fin 2025
+    ((63.0, 343.0, -77.0), (None, None, None)),  # JSPR : 442,7 fin 2024
+    ((-34125.0, 47580000.0, 62189.0), (141.54, 122.05, 43.13)),  # SLQT : le bénéfice net, et SON rendement en « pairs »
+    ((10.0, 20.0, 30.0), (5.0, -5.2, 80.0)),  # les pairs seuls négatifs
+])
+def test_a_negative_return_withholds_both_columns_of_the_filing(own, peers):
+    years = [year(peo_total_comp=1.0, total_shareholder_return=o, peer_group_tsr=p) for o, p in zip(own, peers)]
+    for got, peer in zip(governance.withhold_misscaled(years, {}, [], False), peers):
+        assert got["total_shareholder_return"] is None and got["peer_group_tsr"] is None
+        assert got["peo_total_comp"] == 1.0
+        # Un rendement jamais publié n'est pas un montant retiré.
+        assert got["scale_errors"] == ["total_shareholder_return"] + ["peer_group_tsr"] * (peer is not None)
+
+
+def test_a_collapsed_share_is_not_a_percentage():
+    # GLUCOTRACK : 0,05 $ pour 100 $ investis, vrai ; et 0 est une mesure.
+    years = [year(total_shareholder_return=v, peo_actually_paid_comp=-500.0) for v in (18.58, 0.05, 0.0)]
+    assert governance.withhold_misscaled(years, {}, [], False) == [{**y, "scale_errors": []} for y in years]
+
+
+def test_a_percentage_tagged_as_a_fraction():
+    # FLNT imprime 36,7 et balise 0,367 : 100 $ n'en valent pas 0,37.
+    scales = governance.tagged_scales(tree(("TotalShareholderRtnAmt", -2, "36.7")))
+    got = one(year(total_shareholder_return=0.367), scales)
+    assert got["total_shareholder_return"] is None
+    assert got["scale_errors"] == ["total_shareholder_return"]
+
+
 def test_the_smallest_scale_of_a_repeated_amount_wins():
     # AVGO : le même montant en millions dans le tableau, en dollars dans la note.
     scales = governance.tagged_scales(tree(
@@ -117,7 +147,21 @@ def test_the_frozen_population_keeps_its_verdict():
     import json
 
     result = probe.analyse(json.loads(probe.FROZEN.read_text(encoding="utf-8")))
-    assert result["withheld_firms"] == 32
+    # 32 à D217 ; D218 y ajoute Contango, dont un rendement vaut -1 198.
+    assert result["withheld_firms"] == 33
     assert result["controls_withheld"] == []
     assert not {"Palantir Technologies Inc.", "TESLA, INC."} & result["withheld"].keys()
     assert max(v for rows in result["kept_above_1000"].values() for *_, v in rows) == 9387  # CBL, non prouvé
+
+
+def test_the_frozen_negative_returns():
+    probe = importlib.import_module("scripts.measure_rendements_negatifs")
+    import json
+
+    result = probe.analyse(json.loads(probe.FROZEN.read_text(encoding="utf-8")))
+    assert result["withheld"]["negative"] == result["read"]["negative"] == 29
+    # Les autres sortaient déjà à D217 (au-dessus de 1 000, échelle balisée), sauf Fluent.
+    assert {n for n, (group, *_) in result["names"].items() if group != "negative"} == {
+        "FLUENT, INC.", "AEHR TEST SYSTEMS", "IGC Pharma, Inc.",
+        "ASCENT SOLAR TECHNOLOGIES, INC.", "Q32 Bio Inc."}
+    assert result["negative_left"] == 0

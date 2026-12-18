@@ -1486,7 +1486,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         directeur général, n'y compte pas (ENTX, ZBRA). `scale_errors` (par
         exercice) nomme les montants que l'émetteur a balisés à la mauvaise
         échelle, servis `null` et non recalculés : SMR 2025, 33 milliards de
-        paie ; la paie est alors à lire dans `executive_compensation`. Pas de proxy déposé -> 200 avec des
+        paie ; la paie est alors à lire dans `executive_compensation`. Il nomme
+        aussi les rendements publiés en pourcentage au lieu de la valeur de 100 $
+        investis (WLDN, -15,59) : `null` pour toute la circulaire. Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

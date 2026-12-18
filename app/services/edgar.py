@@ -1380,7 +1380,10 @@ class EDGARService:
     #
     # v80 (D217) : une paie ou un rendement balisé à la mauvaise échelle sort à `null`, nommé par
     # `scale_errors`. Un payload v79 de SMR sert 33 milliards de dollars de paie.
-    _GOVERNANCE_CACHE_VERSION = "v80"
+    #
+    # v81 (D218) : un rendement négatif retire les deux colonnes de rendement de la circulaire.
+    # Un payload v80 de WLDN sert -15,59 comme la valeur de 100 $ investis.
+    _GOVERNANCE_CACHE_VERSION = "v81"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

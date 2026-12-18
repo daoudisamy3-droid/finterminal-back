@@ -51,3 +51,28 @@ trancher, sur les onze ETF, clôture quotidienne ajustée, `period=max` :
 Recoupement avec des faits connus, sur la réponse de la route : XLK perd 82,0 %
 du 2000-03-27 au 2002-10-09 et ne revient qu'en 2017 ; XLF 82,7 % du 2007-06-01
 au 2009-03-06.
+
+## R88 — relu sur la route DÉPLOYÉE, le 2026-12-18 vers 03:05 UTC
+
+Lecture attendue, écrite par R79 avant la mise en production :
+`markets_sector_detail("XLK")` sert `first_session` **1998-12-22** et un
+`max_drawdown_pct` proche de **-82,05**. Lu par le MCP FinTerminal, sur ce qui
+est servi :
+
+- **Statut** : `http_status` 200, réponse rangée sous `body` — le serveur MCP ne
+  range sous `body` qu'un corps que `response.json()` a lu (`app/mcp_server.py`,
+  sinon `detail` porte le texte brut). Le type servi est donc bien du JSON, pas
+  une page d'erreur rendue en 200.
+- **Octets** : la réponse n'a pas été refusée par `too_large`, qui compte les
+  octets SERVIS avant toute lecture : elle tient sous le plafond de 102 400
+  octets. Côté client, 74,3 Ko de texte — chiffre du connecteur, qui réécrit le
+  JSON (doctrine, 24-1), donc pas une taille serveur ; il recoupe les
+  **76 041 octets** mesurés sur la vraie route en Phase 0 (C5).
+- **`first_session`** : **1998-12-22** — égal à l'attendu. `as_of` 2026-12-16,
+  7 039 séances, `excluded_partial` 2026-12-17, `dropped_rows` 0.
+- **`max_drawdown_pct`** : **-82,0465** — égal à l'attendu à l'arrondi près ; pic
+  2000-03-27, creux 2002-10-09, retour le 2017-03-01 (3 622 séances), les mêmes
+  dates que le recoupement de R79.
+
+Aucun écart : pas de dette ouverte. La famille « secteurs » est vérifiée sur sa
+première instance, R89 (les sept familles restantes) peut porter le gabarit.

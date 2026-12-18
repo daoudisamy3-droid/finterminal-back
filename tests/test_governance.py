@@ -4121,12 +4121,21 @@ _TYING = [["Ann Lee" if y == 2026 else "", str(y), "100,000", "2,000", "102,000"
 
 @pytest.mark.parametrize(("total", "before", "count"), [
     ("101,940", _TYING, 9),  # BARK : l'emetteur additionne mal, huit lignes prouvent les colonnes
-    ("101,940", _TYING[:7], 0),  # sept ne suffisent pas
+    # D203-11 (OFIX) : sept suffisent quand la ligne remplit les cases d'une ligne juste et que
+    # chacun de ses montants est servi (`_read_as_published`, D203-4) ; c'est la preuve qu'un
+    # tableau deja servi exigeait seule. Sans elle, sept ne suffisent toujours pas (test suivant).
+    ("101,940", _TYING[:7], 8),
     ("150,000", _TYING, 0),  # GERN : il manque de l'argent, donc peut-etre une colonne
 ])
 def test_a_miscounted_total_among_proven_rows(untitled_extractor, total, before, count):
     page = _years_page(*before, ["Bo Ray", "2026", "100,000", "2,000", total])
     assert len(untitled_extractor.extract_summary_compensation(page) or []) == count
+
+
+def test_seven_proven_rows_do_not_carry_a_misadded_row_in_other_cells(untitled_extractor):
+    """Sans salaire publie, la ligne ne remplit pas les cases des lignes justes : refus."""
+    page = _years_page(*_TYING[:7], ["Bo Ray", "2026", "", "2,000", "1,940"])
+    assert not untitled_extractor.extract_summary_compensation(page)
 
 
 def test_a_table_where_a_paid_row_is_not_read_is_refused(untitled_extractor):
@@ -5571,3 +5580,65 @@ def test_a_name_alone_on_its_line_under_a_tall_header_is_read(untitled_extractor
 def test_a_header_taller_than_the_limit_is_still_not_read(untitled_extractor):
     """La limite reste une limite : trois lignes vides de plus, et la grille n'est plus vue."""
     assert not untitled_extractor.extract_summary_compensation(_tall_page(*_KUBASIK, blanks=5))
+
+
+_YEAR_FIRST = ["Fiscal Year", "Salary ($)", "Stock Awards ($)", "All Other Compensation ($)", "Total ($)"]
+_AVRIL = (["Matthew E. Avril Chief Executive Officer", "", "", "", ""],
+          ["2025", "115,385", "2,552,725", "1,326,306", "3,994,416"],
+          ["John E. Geller, Jr. Former President", "", "", "", ""],
+          ["2025", "888,462", "5,599,984", "7,855,686", "14,344,132"],
+          ["2024", "990,266", "4,800,012", "1,647,483", "7,437,761"])
+
+
+def test_a_far_table_headed_by_the_year_is_found_without_a_name_column(untitled_extractor):
+    """D203-11, VAC : « Fiscal Year » en première colonne, le nom seul sur sa ligne au-dessus."""
+    found = untitled_extractor.extract_summary_compensation(_pay_page([_YEAR_FIRST], *_AVRIL))
+    assert [(e.name, e.year, e.stock_awards, e.total) for e in found or []] == [
+        ("Matthew E. Avril", 2025, 2552725, 3994416), ("John E. Geller, Jr.", 2025, 5599984, 14344132),
+        ("John E. Geller, Jr.", 2024, 4800012, 7437761)]
+
+
+def test_a_far_table_without_a_name_column_nor_the_year_first_is_still_not_read(untitled_extractor):
+    """La garde de D201 reste : sans « Name », seul l'exercice en première colonne ouvre le tableau."""
+    header = [_YEAR_FIRST[1], _YEAR_FIRST[0], *_YEAR_FIRST[2:]]
+    rows = [[r[1], r[0], *r[2:]] for r in _AVRIL]
+    assert not untitled_extractor.extract_summary_compensation(_pay_page([header], *rows))
+
+
+_OFIX = [["Massimo Calafiore - President and", "2025", "848,322", "—", "6,445,576", "16,141", "7,310,039"],
+         ["Chief Executive Officer", "2024", "793,269", "—", "9,498,774", "337,911", "10,629,954"],
+         ["Julie Andrews - Chief Financial Officer", "2025", "488,428", "—", "2,513,265", "16,151", "3,017,844"],
+         ["", "2024", "447,596", "—", "2,396,964", "323,051", "3,167,611"],
+         ["J. Andrés Cedrón - Chief Legal Officer", "2025", "483,287", "—", "1,361,547", "213,130", "2,057,964"],
+         ["", "2024", "325,385", "—", "2,038,386", "879", "2,364,650"],
+         ["Patrick Fisher - President, Global", "2025", "462,721", "150,000", "1,154,659", "29,526", "1,796,906"]]
+_OFIX_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)", "Stock Awards ($)",
+                "All Other Compensation ($)", "Total ($)"]
+
+
+@pytest.mark.parametrize(("other", "served"), [
+    ("15,104", True),  # 1 811 918 imprimés sous 1 811 906 : l'émetteur additionne mal, de 12 $
+    ("15,000", False),  # 1 811 814 sous 1 811 906 : une somme inférieure dit une colonne non lue
+])
+def test_a_far_table_with_one_row_misadded_by_the_issuer_is_served_as_published(
+        untitled_extractor, other, served):
+    """D203-11, OFIX : sept lignes justes sur huit ; le tableau lointain était refusé en bloc."""
+    mcpherron = ["Aviva McPherron - President, Global", "2025", "447,297", "—", "1,349,517", other,
+                 "1,811,906"]
+    page = _pay_page([_OFIX_HEADER], *_OFIX, mcpherron)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert len(found) == (8 if served else 0)
+    if served:
+        assert (found[-1].name, found[-1].other_compensation, found[-1].total) == (
+            "Aviva McPherron", 15104, 1811906)
+        assert governance.unread_pay_rows([vars(e) for e in found], untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize(("tying", "served"), [(6, True), (5, False)])
+def test_misadded_rows_are_one_in_four_at_most_in_a_far_table(untitled_extractor, tying, served):
+    """Une ligne sur quatre au plus : six justes portent deux lignes fausses, cinq non."""
+    off = [["Aviva McPherron - President", "2025", "447,297", "—", "1,349,517", "15,104", "1,811,906"],
+           ["Max Reinhardt - Senior Officer", "2025", "400,000", "—", "100,000", "10,012", "510,000"]]
+    found = untitled_extractor.extract_summary_compensation(
+        _pay_page([_OFIX_HEADER], *_OFIX[:tying], *off)) or []
+    assert len(found) == (tying + 2 if served else 0)

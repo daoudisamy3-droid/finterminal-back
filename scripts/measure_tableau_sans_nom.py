@@ -33,7 +33,9 @@ BEFORE = "8b087459"
 CONTROL = {"VAC": (15, ((2025, 3994416),)), "OFIX": (8, ((2025, 7310039), (2025, 1811906)))}
 OPEN = (*CONTROL, "ALNT", "VUZI", "PED", "SMR", "NUTX", "BB", "HCAT", "FTK", "CMTL",
         "LHX", "ANDE", "KO", "EOG", "CRWD", "TMDX", "PODD")
-QUERIES = ("Fiscal Year Salary",)
+# Une recherche par panel : la premiere n'a rendu que onze circulaires neuves, la seconde
+# elargit sans retoucher aucune regle.
+QUERIES = (("Fiscal Year Salary",), ("Summary Compensation Table",))
 MAX_NEW = 60
 
 
@@ -47,7 +49,7 @@ def panels() -> dict[str, list[str]]:
               for s, tables in omis.base.cases._grids(path).items() if "executives" in tables}
     done = sum(p.exists() for p in RAWS)
     neuf = omis.panels(OPEN, read)["neuf"][:MAX_NEW]
-    partial.QUERIES = QUERIES
+    partial.QUERIES = QUERIES[done]
     return {"vu": list(OPEN), f"neuf_{done + 1}": neuf,
             f"cible_{done + 1}": partial._targets(frozen | read | {*OPEN, *neuf}, partial.YEARS[0])}
 

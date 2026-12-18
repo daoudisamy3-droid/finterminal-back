@@ -43,6 +43,7 @@ import itertools
 import re
 import threading
 import unicodedata
+import weakref
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import replace
@@ -2609,6 +2610,30 @@ def _first_header_cell(trs: list) -> str:
                  if (text := (cell.text_content() or "").strip())), "")
 
 
+# D203-22 : une entrée meurt avec son document.
+_PASSAGES: weakref.WeakKeyDictionary[Any, list[tuple[Any, str]]] = weakref.WeakKeyDictionary()
+
+
+def _short_passages(extractor: Any, tree: Any) -> list[tuple[Any, str]]:
+    """Les passages d'au plus 150 caractères du document et leur texte, relevés une seule fois.
+
+    Chaque relecture cherche un titre de tableau : chez FOCL (4,6 Mo), le document était
+    reparcouru près de cinq cents fois, 14 s en tout (`docs/phase0/passages-relus.md`). La
+    racine n'y est pas : aucun tableau ne la suit, et elle garderait sa propre entrée en vie.
+    """
+    passages = _PASSAGES.get(tree)
+    if passages is None:
+        passages = []
+        for el in tree.iter():
+            if el is tree or el.tag not in extractor._HEADING_TAGS:
+                continue
+            text = " ".join((el.text_content() or "").replace("\u200b", "").split()).lower()
+            if text and len(text) <= 150:
+                passages.append((el, text))
+        _PASSAGES[tree] = passages
+    return passages
+
+
 def _titled_sct_table(extractor: Any, tree: Any) -> Any:
     """Le premier tableau de rémunération qui suit un passage qui en est le titre.
 
@@ -2617,11 +2642,8 @@ def _titled_sct_table(extractor: Any, tree: Any) -> Any:
     (`docs/phase0/tableau-sans-nom.md`).
     """
     for in_table in (False, True):
-        for el in tree.iter():
-            if el.tag not in extractor._HEADING_TAGS:
-                continue
-            text = " ".join((el.text_content() or "").replace("\u200b", "").split()).lower()
-            if (len(text) > 150 or not _SCT_TITLE.fullmatch(text)
+        for el, text in _short_passages(extractor, tree):
+            if (not _SCT_TITLE.fullmatch(text)
                     or extractor._is_inside_link(el)
                     or extractor._is_inside_table(el) is not in_table):
                 continue
@@ -2767,12 +2789,7 @@ def _titled_grids(extractor: Any, tree: Any, directors: bool, loose: bool = Fals
     """
     seen: set[Any] = set()
     holders: list[Any] = []
-    for el in tree.iter():
-        if el.tag not in extractor._HEADING_TAGS:
-            continue
-        text = " ".join((el.text_content() or "").replace("\u200b", "").split()).lower()
-        if not text or len(text) > 150:
-            continue
+    for el, text in _short_passages(extractor, tree):
         if directors:
             titled = (any(a in text for a in extractor._DIR_COMP_HEADING_ANCHORS)
                       and not any(r in text for r in extractor._DIR_COMP_HEADING_REJECTS))

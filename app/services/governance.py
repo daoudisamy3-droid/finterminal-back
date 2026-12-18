@@ -624,6 +624,68 @@ def _adjustment_members(people: dict[str | None, dict[str, float]]) -> set[str |
     return set(lines) if abs(gap) <= len(lines) else set()
 
 
+# D219-4 : ce qui, dans un nom de membre, est une civilité ou un rôle et pas une personne.
+_ROLE_WORDS = {
+    "mr", "ms", "mrs", "dr", "peo", "ceo", "co", "principal", "executive", "officer", "officers",
+    "former", "current", "prior", "new", "interim", "first", "second", "third", "one", "two", "three",
+}
+_NAME_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+")
+_ANY_PEO = "ecd:PeoMember"
+
+
+def _name_words(who: str) -> set[str]:
+    """Les mots du nom : `fis:StephaineL.FerrisMember` -> stephaine, l, ferris."""
+    words = _NAME_WORD.findall(who.split(":")[-1].removesuffix("Member"))
+    return {w.lower() for w in words} - _ROLE_WORDS
+
+
+def _same_name(one: set[str], other: set[str]) -> bool:
+    """Chaque mot de l'un est dans l'autre, une initiale valant le prénom qu'elle ouvre.
+
+    « Daniel Roberts » et « William Roberts » (IREN) restent deux personnes.
+    """
+    def inside(some: set[str], rest: set[str]) -> bool:
+        return all(any(a == b or (1 in (len(a), len(b)) and a[0] == b[0]) for b in rest) for a in some)
+
+    return any(len(w) > 1 for w in one & other) and (inside(one, other) or inside(other, one))
+
+
+def _is_repeated(
+    who: str, amounts: dict[str, float], other: str, others: dict[str, float]
+) -> bool:
+    """Deux membres aux mêmes montants sont-ils la même personne ?"""
+    shared = amounts.keys() & others.keys()
+    if not shared or any(abs(amounts[c] - others[c]) > 1 for c in shared):
+        return False
+    names = [_name_words(who), _name_words(other)]
+    if _same_name(*names):
+        return True
+    # Un rôle ne dit pas de qui il s'agit : il faut les deux montants. Deux rôles
+    # peuvent être deux codirecteurs (CCLD), sauf le membre standard de la SEC.
+    persons = sum(any(len(w) > 1 for w in words) for words in names)
+    return len(shared) == len(_PEO_CONCEPTS) and (
+        persons == 1 or (persons == 0 and _ANY_PEO in (who, other))
+    )
+
+
+def _without_repeats(people: dict[str | None, dict[str, float]]) -> dict[str | None, dict[str, float]]:
+    """Une personne balisée sous plusieurs membres n'est comptée qu'une fois (D219-4).
+
+    FIS balise `Ms.FerrisMember` et `StephaineL.FerrisMember`, mêmes montants. La
+    ligne gardée est la plus complète, puis au nom le plus long. Mesuré :
+    `docs/phase0/patron-repete.md`.
+    """
+    named = sorted(
+        (who for who in people if who is not None),
+        key=lambda who: (-len(people[who]), who == _ANY_PEO, -len("".join(_name_words(who))), len(who), who),
+    )
+    kept: list[str] = []
+    for who in named:
+        if not any(_is_repeated(who, people[who], other, people[other]) for other in kept):
+            kept.append(who)
+    return {who: a for who, a in people.items() if who is None or who in kept}
+
+
 def _distinct_peos(
     paid: dict[str | None, dict[str, float]], averages: dict[str, set[float]]
 ) -> dict[str | None, dict[str, float]]:
@@ -635,7 +697,7 @@ def _distinct_peos(
     `docs/phase0/dirigeant-repete.md`. Deux membres NOMMÉS aux montants égaux
     restent deux : les codirecteurs de RILY sont payés au même dollar.
     """
-    people = dict(paid)
+    people = _without_repeats(paid)
     untagged = people.get(None)
     if untagged:
         # MA balise le total sous Miebach et le versé sans membre : sans colonne
@@ -646,15 +708,17 @@ def _distinct_peos(
         for who, amounts in people.items():
             shared = untagged.keys() & amounts.keys()
             if who is not None and (shared or completes) and all(
-                untagged[c] == amounts[c] for c in shared
+                abs(untagged[c] - amounts[c]) <= 1 for c in shared  # CCI : 1 $ d'arrondi
             ):
                 people[who] = {**untagged, **amounts}
                 del people[None]
                 break
-    # Les DEUX colonnes : une seule égale peut être une coïncidence.
+    # Les DEUX colonnes : une seule égale peut être une coïncidence. Sauf la ligne sans
+    # membre qui n'a qu'un montant : RUN y répète la moyenne, cinq exercices (D219-4).
     others = {
         who: amounts for who, amounts in people.items()
-        if not all(amounts.get(c) in averages.get(c, ()) for c in _PEO_CONCEPTS)
+        if not all(amounts.get(c) in averages.get(c, ())
+                   for c in (amounts if who is None else _PEO_CONCEPTS))
     }
     return others or people
 

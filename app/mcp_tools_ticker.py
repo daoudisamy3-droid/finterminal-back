@@ -1486,7 +1486,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (`peo_unavailable_reason: "several_peos"`) et `peos` porte les
         montants de chacun ; ne pas les additionner. Un montant balisé deux
         fois, ou la moyenne des autres dirigeants balisée comme celle du
-        directeur général, n'y compte pas (ENTX, ZBRA), ni les lignes
+        directeur général, n'y compte pas (ENTX, RUN, FIS), ni les lignes
         d'ajustement entre paie publiée et versée (SOUN). Le total que
         l'émetteur publie pour ses dirigeants ensemble est dans
         `peos_combined`, pas dans `peos` (PHUN). `scale_errors` (par

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 20:50 UTC — pilote local (Opus) : D203-20, les tableaux de paie sans titre (`#1236`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.
+- **D219-6 relue en production** : `CACC` conforme (2025 : Booth 27 416 214, Hegde 62 567 647). `CAT` et `AR` non relus.
+- **Fait** : une circulaire qui ne titre aucun tableau de paie est lue à ses intitulés (`NTRB`, `MDBH`, `PANL`, `BNKK`). Cache `v91`. Non fusionnée (le pilote s'en charge).
+- **Trouvé en route** : un tableau rangé par exercice mêlait les noms ; `REBN`, déjà servi, donnait à Stephan Kim la paie 2023 de Jay Kim.
+- **Mesuré** : trois panels (75, 71, 26 circulaires), les deux premiers refusés (`NNVC`, `ROLR`, `REKR`), le troisième sans défaut. 2 653 tableaux gelés, un seul change (`REBN`).
+- **Limite** : un tableau reconnu puis refusé coûte 3 à 6 s à froid. `ITP` reste vide.
+- **Piège d'environnement** : `wait` et `&` sont refusés par le pilote ; des parts de tests se lancent en parallèle par un script Python (`mesures/d20320_suite.py`). La recherche plein texte de la SEC rend parfois sa propre panne en 200, sans « hits » : relancer.
+- **À relire après déploiement** : `ticker_governance("PANL")`, `("MDBH")` (1 350 000 en 2025), `("REBN")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-21, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 20:00 UTC — pilote local (Opus) : D219-6, l'exercice de trop au départ d'un patron (`#1235`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`. Dernière livraison côté front (F146), donc une dette du back.

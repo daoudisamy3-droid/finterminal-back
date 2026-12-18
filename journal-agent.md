@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 12:45 UTC — pilote local (Opus) : D203-17, la paie des dirigeants d'International Paper (`#1224`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F143), donc une ligne back ; première dette `PRÊT`.
+- **Fait** : la colonne « Severance » rejoint « All Other Compensation », où le règlement S-K la range. Cache `v82`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `IP` 12 lignes, toutes sur leur total (0 avant), lues en 2 s au lieu de 10. Grilles gelées portant le mot et huit sociétés relues en direct : aucun montant changé.
+- **Non tenu** : panel maigre, la recherche de la SEC ne rend que quatre titres sur les vingt voulus.
+- **À relire après déploiement** : `ticker_governance("IP")` (12 lignes payées, Roman 2025 `other_compensation` 1 841 167).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D203-18 (mauvaise circulaire lue : `MOD`, `LKFN`, `JSPR`), D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 12:50 UTC — pilote local (Sonnet) : F143, « échelle ou unité fausse » (front `#295`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouvert. Dernière ligne livrée côté back (D218), donc F143. Condition levée : `ticker_governance("WLDN")` sert `scale_errors` en production.

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 22:30 UTC — pilote local (Opus) : D203-22, la gouvernance se lit plus vite (`#1238`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.
+- **D203-21 relue en production** : `CAPS` conforme (8 lignes, Lipman 2025 à 206 851). `SYBT` et `RMCO` non relus.
+- **Fait** : les titres d'une circulaire ne sont cherchés qu'une fois par document. `FOCL` 12 → 3 s, `EOG` 0,87 → 0,34 s (poste, hors téléchargement). Cache inchangé. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 77 circulaires, deux chaînes, aucune valeur différente ; 53 → 32,5 s. `XAGE` dépassait le critère de temps au premier passage, pas relue seule.
+- **Corrigé** : `FOCL` est EDAP TMS, la file écrivait « Focal Universal ». Son tableau reste refusé : trois lignes sur six ne font pas le total imprimé.
+- **Environnement** : la suite de gouvernance se coupe en quatre parts (`mesures/d20322_gouv.py`), mais `MKL` y échoue par l'ordre des tests, sur `main` aussi ; deux tests sur `XOM` sortent sur le réseau et prennent plusieurs minutes.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-23 (`SYBT` d'abord), D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 21:30 UTC — pilote local (Opus) : D203-21, des tableaux de paie qui restaient vides (`#1237`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.

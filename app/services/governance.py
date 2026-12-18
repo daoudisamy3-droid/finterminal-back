@@ -1623,8 +1623,8 @@ _NAME_LEAD = re.compile(
     r"(?=(?:[A-Z]\. )?[A-Z][a-z]+ [A-Z])"
 )
 _HALF_NAME = re.compile(r"[A-ZÀ-Þ][\w’'.-]+,?")
-_FUNCTION_WORD = re.compile(
-    r"\b(?:chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
+_FUNCTION_WORD = re.compile(  # D203-20 : REKR « Strategic Advisor »
+    r"\b(?:advis[eo]r|chair\w*|chief|counsel|director|officer|president|secretary|treasurer)\b", re.I
 )
 # D193 : FELE « Gregg C. Sengstack, … Chairperson » porte un mot de fonction
 # sans être la fin de l'intitulé au-dessus : une initiale dit une personne.
@@ -1689,14 +1689,18 @@ def _join_title_rows(entries: list, rows: list, titles: dict) -> list:
     D187 : il ne l'est pas non plus quand l'intitulé au-dessus finit par une
     virgule (BRKR « President, » puis « Bruker BioSpin Group »), ni par « of »
     (D197, ARVN « Former President of » puis « Research and »).
+
+    D203-20 : un nom déjà servi sur le dernier exercice est une personne. NNVC range son tableau
+    par exercice, et la paie 2025 de Diwan sortait sous le nom de Vyas.
     """
     if not entries or entries[0].year != max(e.year for e in entries):
         return entries
     latest, joined, moved = entries[0].year, [], {}
+    people = {e.name for e in entries if e.year == latest}
     for entry in entries:
         above = joined[-1] if joined else None
         if (above and entry.name != above.name and entry.year < above.year
-                and not _INITIALLED_NAME.match(entry.name)):
+                and entry.name not in people and not _INITIALLED_NAME.match(entry.name)):
             cell = next((
                 text for row in rows if any(str(entry.year) in c for c in row)
                 for text in map(_flat_cell, row) if text.startswith(entry.name)
@@ -2678,20 +2682,26 @@ def read_far_table(extractor: Any) -> None:
             if hasattr(table, "text_content") and not _SCT_WORDS.search(table.text_content() or ""):
                 table = None
             far = None if table is not None else _titled_sct_table(extractor, tree)
+            # D203-20, NTRB : aucun titre, une phrase seule au-dessus du tableau.
+            announced = table is None and far is None and not any(
+                True for _ in _titled_grids(extractor, tree, False, True, False))
+            if announced:
+                far = next(_announced_tables(extractor, tree), None)
             if tables is None:
                 tables = {}
-            tables[tree] = table, far
-        table, far = tables[tree]
+            tables[tree] = table, far, announced
+        table, far, announced = tables[tree]
         if table is None:
-            reading.far = far is not None
+            reading.far, reading.announced = far is not None, announced
             return far
         return table
 
     def extract_summary_compensation(tree: Any) -> Any:
-        reading.far = False
+        reading.far = reading.announced = False
         entries = extract(tree)
+        whole = _served_whole if reading.announced else _ties_to_total
         if (reading.far and entries and not getattr(reading, "rows_proven", False)
-                and not all(map(_ties_to_total, entries))):
+                and not all(map(whole, entries))):
             return None
         return entries
 
@@ -2746,7 +2756,8 @@ def _without_lone_note(row: list[str]) -> list[str]:
     return [*row[:first], "", *row[first + 1:]]
 
 
-def _titled_grids(extractor: Any, tree: Any, directors: bool, loose: bool = False) -> Any:
+def _titled_grids(extractor: Any, tree: Any, directors: bool, loose: bool = False,
+                  announced: bool = True) -> Any:
     """Les grilles des tableaux qui suivent un passage-titre, puis de ceux qui le portent.
 
     Chez ISTR, le titre est la première ligne du tableau lui-même (D201). Ces
@@ -2779,6 +2790,34 @@ def _titled_grids(extractor: Any, tree: Any, directors: bool, loose: bool = Fals
         if table not in seen:
             seen.add(table)
             yield extractor._extract_table_grid(table)
+    if loose and announced and not directors and not seen:
+        yield from map(extractor._extract_table_grid, _announced_tables(extractor, tree))
+
+
+# D203-20 : un tableau de cibles ou de paie « réalisée » a les mêmes intitulés que la paie publiée.
+_OTHER_PAY = re.compile(r"\b(?:reali[sz](?:ed|able)|supplemental|pro forma|targets?)\b", re.I)
+
+
+def _announced_tables(extractor: Any, tree: Any) -> Any:
+    """D203-20 : les tableaux de paie d'une circulaire qui n'en titre aucun.
+
+    NTRB, PANL et BNKK n'écrivent qu'une phrase au-dessus du leur : il se reconnaît à ses
+    intitulés. ITP donne les mêmes à ses administrateurs, et seule la phrase le dit
+    (`docs/phase0/tableau-annonce-par-une-phrase.md`).
+    """
+    for table in tree.iter("table"):
+        text = (table.text_content() or "").lower()
+        if not all(w in text for w in _SCT_HEADERS) or next(table.iterdescendants("table"), None) is not None:
+            continue
+        stacked = _stacked_grid(_with_titled_columns(extractor._extract_table_grid(table)), False)
+        if stacked is None:
+            continue
+        above = " ".join(table.xpath("preceding::text()[position()<40]")).split()[-60:]
+        said = " ".join([*above, *stacked[0]])
+        if _OTHER_PAY.search(said) or (
+                re.search(r"\bdirectors?\b", said, re.I) and not re.search(r"\bofficers?\b|\bexecutives?\b", said, re.I)):
+            continue
+        yield table
 
 
 def _stacked_rows_hold(rows: list[dict], grid: list[list[str]], columns: tuple[str, ...]) -> bool:
@@ -3580,11 +3619,13 @@ _NEAR_TITLES = (
     ("other_compensation", re.compile(r"\s*other" + _TITLE_END_NOTES, re.I)),  # PJT « Other3($) »
     # FSLY « Options ($) » ; MTN : le règlement met les droits à la plus-value avec les options.
     ("option_awards", re.compile(
-        r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
+        # D203-20, NTRB « Option/ Awards(1)$ ».
+        r"\s*(?:options\s*\(\$\)|options?\s*/\s*awards?\b|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
         re.I)),
     # D203-13, NUTX « Stock (8) ($) » : la note avant « ($) », que `_TITLE_END_NOTES` n'admet pas.
     # D203-15, SMR « RSUs ($) (2) » : D208 ne les lit que dans un tableau déjà servi.
-    ("stock_awards", re.compile(r"\s*(?:stocks?|[rp]sus?)(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$", re.I)),
+    # D203-20, MDBH « Shares ».
+    ("stock_awards", re.compile(r"\s*(?:stocks?|shares|[rp]sus?)(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$", re.I)),
 )
 
 
@@ -5359,8 +5400,9 @@ def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
 
 
 # D200 : l'unité telle que la circulaire l'écrit. « $2,187 thousand » n'en est pas une.
+# D203-20, ROLR : « compensation (in thousand) », au singulier.
 _IN_THOUSANDS = re.compile(
-    r"\bin\s+(?:u\.?s\.?\s+)?(?:\$\s*)?(?:thousands\b|0{3}['’]?s)|\(\s*\$?\s*0{3}['’]?s?\s*\)|\$\s*['’]0{3}\b", re.I
+    r"\bin\s+(?:u\.?s\.?\s+)?(?:\$\s*)?(?:thousands?\b|0{3}['’]?s)|\(\s*\$?\s*0{3}['’]?s?\s*\)|\$\s*['’]0{3}\b", re.I
 )
 _UNIT_REACH = 1000  # caractères entre l'unité et la ligne : 480 chez INRE
 _THOUSANDS_CEILING = 100_000  # en milliers, 100 M$ : au-delà, le tableau est en dollars

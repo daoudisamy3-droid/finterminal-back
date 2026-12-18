@@ -1410,7 +1410,11 @@ class EDGARService:
     #
     # v90 (D219-6) : une paie balisée au jour d'un départ revient à son exercice. Un payload v89
     # de CAT sert une année « 2025-04-30 », et celui de CACC oublie Booth en 2025.
-    _GOVERNANCE_CACHE_VERSION = "v90"
+    #
+    # v91 (D203-20) : un tableau de paie annoncé par une phrase, sans titre, est lu, et un tableau
+    # rangé par exercice garde ses noms. Un payload v90 de PANL est vide, celui de REBN donne à
+    # Stephan Kim la paie 2023 de Jay Kim.
+    _GOVERNANCE_CACHE_VERSION = "v91"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

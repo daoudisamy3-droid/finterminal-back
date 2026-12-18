@@ -6640,3 +6640,92 @@ def test_a_glued_discretionary_bonus_does_not_empty_the_table(untitled_extractor
     rows = [vars(e) for e in found]
     assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 0
     assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+# NTRB, circulaire du 19/12/2025, recopiée : aucun titre ; l'émetteur additionne mal Sheridan 2024.
+_NTRB_HEADER = ["Name and Principal Position", "Year", "Salary $", "Bonus Awards $", "Stock Awards $",
+                "Option/ Awards(1)$", "Incentive Plan Compensation $", "Nonqualified Deferred Earnings $",
+                "All Other Compensation $", "Total $"]
+_NTRB = (["Gareth Sheridan,", "2025", "150,000", "—", "—", "203,368", "—", "—", "5,000", "358,368"],
+         ["CEO(1)", "2024", "150,000", "—", "38,000", "82,110", "—", "—", "25,000", "285,110"],
+         ["Serguei Melnik", "2025", "150,000", "—", "—", "203,368", "—", "—", "5,000", "358,368"],
+         ["President", "2024", "150,000", "—", "—", "82,110", "—", "—", "25,000", "257,110"],
+         ["Alan Smith", "2025", "154,000", "—", "—", "142,004", "—", "—", "5,000", "301,004"],
+         ["Chief Operating Officer", "2024", "154,000", "—", "—", "42,720", "—", "—", "5,000", "201,720"],
+         ["Gerald Goodman", "2025", "110,000", "—", "—", "147,584", "—", "—", "5,000", "262,584"],
+         ["Chief Financial Officer", "2024", "110,000", "—", "—", "52,866", "—", "—", "30,000", "192,866"])
+_NTRB_SENTENCE = "whom we refer to collectively as our “named executive officers”;"
+
+
+def test_a_pay_table_announced_by_a_sentence_is_read(untitled_extractor):
+    """D203-20 : aucun titre dans la circulaire, le tableau se reconnaît à ses intitulés."""
+    page = _pay_page([_NTRB_HEADER], *_NTRB, title=_NTRB_SENTENCE)
+    rows = [vars(e) for e in untitled_extractor.extract_summary_compensation(page) or []]
+    assert len(rows) == 8
+    assert [(r["name"], r["option_awards"], r["total"]) for r in rows[:2]] == [
+        ("Gareth Sheridan", 203368, 358368), ("Gareth Sheridan", 82110, 285110)]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 1  # tel que publié
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize("sentence", [
+    "BOARD OF DIRECTORS COMPENSATION The following table sets forth a summary of compensation paid to our directors:",
+    "The following table shows the target compensation of our named executive officers:",
+    "The realized pay of our named executive officers was:",
+])
+def test_the_sentence_says_the_table_is_another_one(untitled_extractor, sentence):
+    """ITP donne à ses administrateurs les intitulés de ses dirigeants."""
+    page = _pay_page([_PLAIN], _ANN_2026, title=sentence)
+    assert not untitled_extractor.extract_summary_compensation(page)
+    assert governance.unread_pay_rows([], untitled_extractor, page) is None
+
+
+def test_a_titled_table_keeps_the_others_out(untitled_extractor):
+    """Une circulaire qui titre son tableau ne sert jamais un tableau sans titre à sa place."""
+    import lxml.html
+
+    page = _pay_page([_PLAIN], _ANN_2026, title="Our named executive officers:")
+    page.body.append(lxml.html.fromstring("<div>Summary Compensation Table</div>"))
+    page.body.append(lxml.html.fromstring("<table><tr><td>Reserved</td></tr></table>"))
+    assert not untitled_extractor.extract_summary_compensation(page)
+
+
+def test_shares_is_a_stock_column_when_the_table_proves_it(untitled_extractor):
+    """MDBH, en milliers : « Shares » et « Options Awards »."""
+    header = ["Name and Principal Position", "Year", "Salary", "Bonus", "Shares", "Options Awards",
+              "All Other Compensation", "Total"]
+    page = _pay_page([header], ["Mo Hayat,", "2025", "300", "-", "-", "1,000", "-", "1,300"],
+                     ["Chief Legal Officer", "2024", "300", "-", "681", "152", "-", "1,133"],
+                     title="Our named executive officers are (in thousands):")
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.stock_awards, e.option_awards, e.total) for e in found] == [
+        ("Mo Hayat", 2025, None, 1000, 1300), ("Mo Hayat", 2024, 681, 152, 1133)]
+
+
+def test_a_table_sorted_by_year_keeps_each_name(untitled_extractor):
+    """NNVC : les deux dirigeants de 2026, puis les mêmes en 2025 ; titré ou non."""
+    rows = (["Anil Diwan    President, Director, and CEO", "2026", "400,000", "40,052", "440,052"],
+            ["Meeta Vyas    Chief Finacial Officer", "2026", "129,600", "5,845", "135,445"],
+            ["Anil Diwan    President, Director, and CEO", "2025", "400,000", "49,834", "449,834"],
+            ["Meeta Vyas    Chief Financial Officer", "2025", "129,600", "6,322", "135,922"])
+    for title in ("Summary Compensation Table", "The following table reflects all forms of compensation:"):
+        found = untitled_extractor.extract_summary_compensation(_pay_page([_PLAIN], *rows, title=title)) or []
+        assert [(e.name, e.year, e.total) for e in found] == [
+            ("Anil Diwan", 2026, 440052), ("Meeta Vyas", 2026, 135445),
+            ("Anil Diwan", 2025, 449834), ("Meeta Vyas", 2025, 135922)]
+
+
+def test_in_thousand_without_an_s_is_a_unit():
+    """ROLR : « each element of compensation (in thousand) »."""
+    rows = [{"name": "Ben Clemes", "total": 1669}]
+    said = "each element of compensation (in thousand) paid to the named executive officers: Ben Clemes 2024 246 1,423 1,669"
+    assert governance.published_in_thousands(rows, said)
+    assert not governance.published_in_thousands(rows, said.replace("(in thousand)", ""))
+
+def test_an_advisor_is_not_a_person(untitled_extractor):
+    """REKR : « Strategic Advisor (3) » sous McCarthy est son poste."""
+    page = _pay_page([_PLAIN], ["James K. McCarthy", "2018", "328,628", "11,000", "339,628"],
+                     ["Strategic Advisor (3)", "2017", "293,231", "8,931", "302,162"], title="Our named executive officers:")
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.total) for e in found] == [
+        ("James K. McCarthy", 2018, 339628), ("James K. McCarthy", 2017, 302162)]

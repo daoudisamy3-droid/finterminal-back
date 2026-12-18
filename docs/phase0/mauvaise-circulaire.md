@@ -36,3 +36,28 @@ jour en `DEFR14A`, balisée. `FLNT` n'a pas balisé son annuelle de 2026 : la de
   circulaire choisie : au moins treize sur quinze servent des dirigeants, et aucune n'en sert moins qu'avant.
 - **C3** : le choix ne lit rien de plus que l'index déjà en cache.
 - **Refus** : une seule société à qui la règle ferait servir un exercice plus ancien que celui qu'elle sert aujourd'hui.
+
+## Première règle : refusée (2026-12-18)
+
+4 539 sociétés ont une circulaire dans l'index, 539 en ont une autre à 300 jours ou moins, 98 changeaient. Les 23
+documents écartés qui portent un tableau de paie ou convoquent une assemblée annuelle ont été relus : **quatre sont
+la nouvelle annuelle, non balisée** (`ATXG` 287 jours, `ELAB` 200, `RHEP` 296, `VTSI` 246). La règle leur aurait servi
+l'exercice précédent : C1 tombe, la règle est refusée. Aucune durée ne sépare : de vraies convocations vont jusqu'à
+265 jours (`KLXE`). Et `OCSL`, un fonds, balise sa convocation extraordinaire et non son annuelle.
+
+## Seconde règle (écrite après ce refus, avant de lire le second panel)
+
+- **R5** : la circulaire balisée n'est prise que si **aucun rapport annuel (`10-K`, `10-KT`) n'a été déposé après elle et
+  jusqu'à la dernière `DEF 14A`**. Un rapport entre les deux dit qu'un exercice de plus est clos : la dernière peut
+  être la nouvelle annuelle. Dans le doute rien ne change. R3 (300 jours) reste.
+- **R6** : un fonds (numéro de dossier SEC en `811-` ou `814-`) n'est pas concerné : il ne balise pas de paie.
+- R1, R2 et R4 ne changent pas.
+
+Critères, sur un **panel neuf** : la même population, telle qu'elle était au 31 décembre 2024 (index de 2023 et 2024).
+
+- **C1 bis** : aucune société changée, dans les deux panels, dont le document écarté soit la circulaire annuelle d'un
+  exercice plus récent. Même tri par le texte, même relecture à la main.
+- **C4** : parmi les sociétés changées, la circulaire choisie convoque une assemblée annuelle dans au moins 95 % des cas ;
+  les autres sont nommées.
+- **C0** et **C2** inchangés ; C2 tire ses dix sociétés dans la nouvelle liste.
+- **Refus** : le même. Une troisième règle demanderait un troisième panel.

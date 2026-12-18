@@ -410,8 +410,12 @@ MEDIAN_SECTION_CHARS = 8000
 _WRITTEN_DOLLARS = re.compile(r"\$\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)")
 
 
+# D219 : sous ce ratio, une troncature laisserait plus de 5 % de jeu.
+_TRUNCATED_RATIO_FLOOR = 20
+
+
 def written_median(
-    ratio: float, witnesses: list[float], section: str | None
+    ratio: float, witnesses: list[float], section: str | None, truncated: bool = False
 ) -> float | None:
     """D213 : la médiane que le passage publie, quand edgartools l'a manquée.
 
@@ -421,8 +425,12 @@ def written_median(
     total du dirigeant, balisé ou écrit dans le passage, divisé par lui redonne le
     ratio publié. Le ratio vérifie, il ne calcule rien ; deux montants possibles =
     aucun (`docs/phase0/mediane-publiee.md`).
+
+    `truncated` (D219) : l'émetteur a coupé les décimales, SOUN publie 28 pour 28,92.
     """
     if not section or not ratio or ratio <= 0:
+        return None
+    if truncated and (ratio < _TRUNCATED_RATIO_FLOOR or ratio != int(ratio)):
         return None
     text = " ".join(section.split())
     low = text.lower()
@@ -436,8 +444,10 @@ def written_median(
         if amount > 0
         and "median" in low[max(0, m.start() - 300): m.end() + 100]
         # Un montant ne se vérifie pas par lui-même : A / A = 1 (DASH, « 1:12 » lu 1).
-        and any(total != amount and abs(total / amount - ratio) <= tolerance
-                for total in totals)
+        and any(total != amount and (
+            int(total / amount) == ratio if truncated
+            else abs(total / amount - ratio) <= tolerance
+        ) for total in totals)
     }
     return found.pop() if len(found) == 1 else None
 
@@ -530,7 +540,10 @@ def build_pay_ratio(
             median = None
             median_reason = "ratio_mismatch"
     if ratio_value:
-        written = written_median(ratio_value, witnesses, median_section or ratio_section)
+        passage = median_section or ratio_section
+        written = written_median(ratio_value, witnesses, passage)
+        if written is None and median is None:
+            written = written_median(ratio_value, witnesses, passage, truncated=True)
         if written and all(abs(written - t) >= 1 for t in executive_totals or []):
             # edgartools coupe les centimes (41 539 pour 41 539,33) : même lecture.
             if median is None or abs(written - median) >= 1:
@@ -590,6 +603,25 @@ _NEO_AVERAGE_CONCEPTS = {
     "ecd:NonPeoNeoAvgTotalCompAmt": "peo_total_comp",
     "ecd:NonPeoNeoAvgCompActuallyPaidAmt": "peo_actually_paid_comp",
 }
+
+
+# D219 : « dirigeants autres que le directeur général », membre standard de la SEC.
+_OTHER_EXECUTIVES = "ecd:NonPeoNeoMember"
+
+
+def _adjustment_members(people: dict[str | None, dict[str, float]]) -> set[str | None]:
+    """Les lignes qui mènent de la paie publiée à la paie versée (D219).
+
+    SOUN les balise comme des dirigeants : -10 054 500 $ de « paie » en 2022. La
+    somme le prouve, total + lignes = versé, au dollar près par ligne ; le nom du
+    membre n'est pas lu. Mesuré : `docs/phase0/ajustements-pas-patrons.md`.
+    """
+    whole = [a for a in people.values() if len(a) == len(_PEO_CONCEPTS)]
+    lines = {who: sum(a.values()) for who, a in people.items() if len(a) < len(_PEO_CONCEPTS)}
+    if len(whole) != 1 or not lines or None in lines:
+        return set()
+    gap = whole[0]["peo_total_comp"] + sum(lines.values()) - whole[0]["peo_actually_paid_comp"]
+    return set(lines) if abs(gap) <= len(lines) else set()
 
 
 def _distinct_peos(
@@ -667,10 +699,21 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
         if abs(known - value) > CEO_COMP_TOLERANCE * abs(known):
             conflicts.add(key)
 
+    paid_by_year = {
+        key: {who: a for who, a in people.items() if any(a.values())}
+        for key, people in amounts.items()
+    }
+    # D219 : prouvée sur un exercice, une ligne d'ajustement l'est sur toute la
+    # circulaire. Le tableau 2023 de SOUN ne s'additionne pas (81 744 $ d'écart).
+    nobody = {_OTHER_EXECUTIVES}.union(*(
+        _adjustment_members({w: a for w, a in paid.items() if w != _OTHER_EXECUTIVES})
+        for paid in paid_by_year.values()
+    ))
     years: dict[str, dict[str, Any]] = {}
     for key, people in amounts.items():
+        paid = paid_by_year[key]
         paid = _distinct_peos(
-            {who: a for who, a in people.items() if any(a.values())},
+            {who: a for who, a in paid.items() if who not in nobody} or paid,
             averages.get(key, {}),
         )
         year: dict[str, Any] = {**dict.fromkeys(_PEO_CONCEPTS), "peos": None,

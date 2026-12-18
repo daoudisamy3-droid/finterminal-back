@@ -2,10 +2,10 @@
  "count": {
   "depots": 333,
   "ratios_servis": 283,
-  "absentes_avant": 145,
+  "absentes_avant": 144,
   "retrouvees": 133,
-  "servies_avant": 138,
-  "confirmees": 136,
+  "servies_avant": 139,
+  "confirmees": 137,
   "remplacees": 1
  },
  "remplacees": [
@@ -1257,16 +1257,6 @@
    "avant": null,
    "servie": null,
    "raison": "not_read",
-   "cause": "no_single_amount_matches_ratio"
-  },
-  {
-   "titre": "DASH",
-   "depot": "0001792789-26-000018",
-   "ratio": 1,
-   "lue": 36373,
-   "avant": null,
-   "servie": null,
-   "raison": "ratio_mismatch",
    "cause": "no_single_amount_matches_ratio"
   },
   {

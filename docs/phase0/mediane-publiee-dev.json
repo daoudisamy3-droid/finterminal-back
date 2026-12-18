@@ -3,7 +3,7 @@
   "depots": 137,
   "ratios_servis": 117,
   "absentes_avant": 61,
-  "retrouvees": 53,
+  "retrouvees": 54,
   "servies_avant": 56,
   "confirmees": 49,
   "remplacees": 2
@@ -136,6 +136,15 @@
    "avant": null,
    "servie": 137783.0,
    "passage": "dy. For 2025, the median of the annual total compensation of all Company employees (other than our Chief Executive Officer and our former Chief Executive Officer, Mr. Rady), calculated in accordance with paragraph (c)(2)(x) of Item 402 of Regulation S-K, was $137,783, and the annual total compensati"
+  },
+  {
+   "titre": "FS Bancorp, Inc. (1530249)",
+   "depot": "0001437749-26-011384",
+   "ratio": 24,
+   "lue": null,
+   "avant": null,
+   "servie": 57860.0,
+   "passage": "tal compensation of the Chief Executive Officer to the median employee’s annual total compensation. For 2025, this information is as follows: Mr. Adams, Chief Executive Officer, annual total compensation: $1,442,575 Median employee annual total compensation: $57,860 Ratio of Chief Executive Officer "
   },
   {
    "titre": "NRC HEALTH (70487)",
@@ -527,16 +536,6 @@
    "servie": null,
    "raison": "not_read",
    "cause": "no_amount_near_median"
-  },
-  {
-   "titre": "FS Bancorp, Inc. (1530249)",
-   "depot": "0001437749-26-011384",
-   "ratio": 24,
-   "lue": null,
-   "avant": null,
-   "servie": null,
-   "raison": "not_read",
-   "cause": "no_single_amount_matches_ratio"
   },
   {
    "titre": "PODD",

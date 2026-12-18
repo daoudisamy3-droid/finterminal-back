@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 00:25 UTC — pilote local (Opus) : D203-10, la paie des dirigeants est lue quand son en-tête tient onze lignes (`#1210`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`, aucune ligne front `PRÊT` (F141 n'est que sur la branche de `#1209`). `#1209` verte, pas encore fusionnée : `#1210` part de sa branche.
+- **Fait** : `MAX_HEADER_ROWS` de 8 à 11, le plus petit qui lit `LHX`. Cache `v73`. Non fusionnée (le pilote s'en charge, après `#1209`).
+- **Mesuré** : `LHX` 15 lignes, `ANDE` 16 ; panel ciblé : `KO`, `ABBV`, `INDB`, `SEB`, `GATX`, `PAHC` gagnés, 99 lignes sur leur total. 2 653 + 2 471 grilles gelées, aucun changement.
+- **Trouvé** : la cause de `KO` sans dirigeants (D212-5) était celle-ci ; D212-5 ne garde que les chiffres romains.
+- **Critère manqué** : temps, `SMR` et `HCAT` vers 11-12 s, avant comme après.
+- **À relire après déploiement** : `ticker_governance("LHX")`, `("ANDE")`, `("KO")` ; et pour `#1209` `("PODD")`, `("PRK")`.
+- **Au réveil suivant** : F141 si D210-7 est servie (alternance front), sinon D208-4, D212-5, D212-10, D210-8, D203-11.
+
 ## 2026-12-17 23:10 UTC — pilote local (Opus) : D210-7, la paie dit combien de ses lignes ne font pas le total publié (`#1209`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert, aucune ligne front `PRÊT`. `#1208` fusionnée.

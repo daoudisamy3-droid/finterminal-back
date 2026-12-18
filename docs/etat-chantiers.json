@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 02:50 UTC",
-      "reveil_precedent": "D203-11 : la paie des dirigeants de Marriott Vacations et d'Orthofix est lue",
+      "mis_a_jour": "2026-12-18 03:20 UTC",
+      "reveil_precedent": "R88 : la page de détail d'un secteur relue en ligne, sans écart",
       "reveil_prochain": "une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-12",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 526 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 553 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 527 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 554 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -752,6 +752,7 @@
     { "ref": "R85", "type": "lot", "titre": "Lire les dépôts des sociétés japonaises", "etat": "BLOQUÉ", "pr": "#1094", "note": "Tu as dit oui. Le compte demande ton e-mail et un code sur ton téléphone : il attend que tu le crées (ticket #1093)." },
     { "ref": "R86", "type": "lot", "titre": "Chercher des articles du monde entier sur tes sociétés : la mesure", "etat": "LIVRÉ", "pr": "#1098", "note": "Mesurée et écartée : 17 demandes refusées ou ratées sur 22. Rien à l'écran." },
     { "ref": "R87", "type": "lot", "titre": "Chiffres par secteur et par pays d'un professeur de New York", "etat": "LIVRÉ", "pr": "#1196", "note": "Ses conditions permettent ton usage. Secteur et pays servis pour tout ton portefeuille et ta watchlist. Reste à l'afficher (F139)." },
+    { "ref": "R88", "type": "lot", "titre": "Relire en ligne la page de détail d'un secteur", "etat": "LIVRÉ", "pr": "#1213", "note": "Relue sur la technologie : cotation depuis le 22/12/1998, pire baisse -82,05 %, comme attendu. Rien à corriger." },
     { "ref": "R90", "type": "lot", "titre": "Fonds fictif : refuser un achat exclu ou sans statut charia", "etat": "LIVRÉ", "pr": "#1130", "note": "Chaque refus est gardé avec son motif et sa date. Aucune dérogation possible. Rien à l'écran avant F134." },
     { "ref": "F134", "type": "lot", "titre": "Front : page Fonds, les achats refusés et pourquoi", "etat": "LIVRÉ", "pr": "front#286", "note": "la page Fonds montre les achats refusés, avec leur motif et leur date" },
     { "ref": "D170", "type": "dette", "titre": "EOG : le nombre d'actions en fin d'année n'est plus lu depuis 2012", "etat": "LIVRÉ", "pr": "#1102", "note": "Mesurée et écartée : le calcul retombe sur le nombre publié chez 86 % des sociétés, pour 95 % exigés. La note d'EOG reste sur 7 critères sur 9." },
@@ -845,6 +846,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 03:20 UTC", "etape": "Secteurs : la page de détail relue en ligne (R88)", "resultat": "Sur la technologie (XLK), l'écran sert bien la cotation depuis le 22/12/1998 et la pire baisse de -82 % (mars 2000 à octobre 2002), les chiffres attendus. Rien à corriger.", "suite": "D208-4, D212-5, D212-10, D210-8, D203-12, puis R89." },
     { "date": "2026-12-18 02:50 UTC", "etape": "Gouvernance : deux tableaux de paie restés vides (D203-11)", "resultat": "Marriott Vacations et Orthofix affichent maintenant leurs dirigeants : 15 et 8 lignes. Chez Orthofix, la société se trompe de 12 $ dans un total ; la ligne est montrée telle que publiée.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-12." },
     { "date": "2026-12-18 01:25 UTC", "etape": "Gouvernance : la phrase sur les totaux de paie (F141)", "resultat": "Sous chaque tableau de paie, la fiche dit maintenant combien de lignes ne font pas le total publié par la société : 9 sur 9 chez Park National.", "suite": "D203-11, puis D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 00:20 UTC", "etape": "Gouvernance : des tableaux de paie restés vides (D203-10)", "resultat": "Quand les titres de colonnes tiennent sur plus de huit lignes, le tableau n'était pas vu. L3Harris, Andersons, Coca-Cola, AbbVie et quatre autres affichent maintenant leurs dirigeants : 99 lignes, chacune sur son total publié. Aucun des 5 124 tableaux déjà lus ne change.", "suite": "F141 (la phrase à l'écran), puis D208-4, D212-5, D212-10, D210-8, D203-11." },

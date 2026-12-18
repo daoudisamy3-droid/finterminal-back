@@ -39,3 +39,33 @@ ensemble). Il n'est pas perdu : il passe dans `peos_combined`, total et versé, 
 
 La preuve d'un exercice ne s'étend aux autres que pour la ligne **sans nom**. Un membre nommé doit être prouvé chaque
 année : Alaunos balise la somme de 2025 sous « Boyle », vrai patron de 2023 selon la note 1 du même tableau.
+
+## 5. Résultat (lecture du 2026-12-18)
+
+| | développement (gel de D219) | neuf (circulaires de 2025) |
+|---|---|---|
+| dépôts lus (en erreur, sans balisage) | 2 146 (2, 0) | 2 065 (15, 124) |
+| exercices à trois lignes non nulles ou plus | 188 | 150 |
+| exercices modifiés | 16, chez 10 sociétés | 9, chez 4 sociétés |
+| dont sociétés absentes du développement | sans objet | **0** |
+| personnes réelles retirées | 0 | 0 |
+
+- **C0 tenu** : `PHUN` garde deux dirigeants par exercice, et `peos_combined` vaut 485 369 et 485 369 en 2025.
+- **C1 tenu** : la somme retirée de `peos` est servie entière dans `peos_combined` ; elle reste témoin du ratio de paie.
+- **C2 tenu** : les 25 exercices relus sur leurs montants. Lues dans la circulaire même, les cinq sociétés que D219
+  n'avait pas classées ici : `NGS` (« Combined Total »), `SLNG` (« PEO Total »), Decoy (une colonne unique pour le poste),
+  AiRWA (note 1, l'actuel et l'ancien directeur général) et Alaunos. Les cinq autres : `PHUN`, `JSDA`, `VATE`, Nomad
+  Power, `COCP`.
+- **Ce que le neuf ne prouve pas** : ses quatre sociétés (`PHUN`, `VATE`, `NGS`, `COCP`) étaient connues. Il apporte
+  deux exercices nouveaux (2022 chez `PHUN` et `COCP`) et aucun dégât, pas une confirmation sur d'autres noms.
+- **L'extension à la ligne sans nom est confirmée** : `COCP` 2023 tombait à 360 $ de la somme dans la circulaire de 2026
+  (1 185 477) ; celle de 2025 publie 1 185 837, la somme exacte.
+- **C3** : deux lignes proches et gardées, à raison. `REAL` 2022 (Wainwright, 0,8 % d'écart) et Rare Element 2024
+  (Kast, 0,3 %) sont des personnes nommées, dont le montant ne retombe pas sur la somme.
+
+## 6. Ce qui reste (D219-3)
+
+- **`PHUN` 2022 et 2023** : les montants de chaque dirigeant sont balisés en paie publiée, mais leur somme est la paie
+  versée des deux (-753 170 + 43 693 = -709 477). Ils sont servis dans la mauvaise colonne, comme avant.
+- `JSDA` 2024 : une seule personne nommée à côté de la ligne sans nom (359 254,54 et 439 255), rien à additionner.
+- Les formes 1, 3 et 4 de D219 §5, dont `GPOR` (une personne coupée en deux) ; AiRWA 2025 n'y est plus.

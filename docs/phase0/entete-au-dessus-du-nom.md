@@ -59,6 +59,41 @@ pour « Salary Stock » (une colonne d'actions à l'intitulé nu juste après le
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
 
-## Résultats
+## Résultats (2026-12-18)
 
-À écrire après lecture.
+Règle non retouchée après lecture (`entete-au-dessus-du-nom.json`). Le premier panel n'a rendu que
+six circulaires neuves (40 titres tirés, 34 sans circulaire) : un second (`neuf_2`, `cible_2`,
+circulaires de 2025, recherche « Salary Stock » et « Stock Bonus ») a été lu, sans rien changer à la
+règle. 29 circulaires neuves au total.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `NUTX` 16 lignes, lignes non lues 0 (16 avant). Vo 2025 : 2 197 420 ; Vo 2023 : 1 020 395, le total du directeur général que la société balise ; Bates 2025 servie telle que publiée, seule ligne hors total |
+| C1 | tenu : 2 653 grilles de dirigeants gelées, aucune ligne servie ne change, aucune perdue. Deux sociétés servies vides gagnent leur tableau : `LMAT` (13 lignes) et `VSH` (15) |
+| C2 | tenu : 2 471 grilles d'administrateurs gelées, aucun changement |
+| C3 | tenu : `LMAT`, `VSH` relues ci-dessous, chaque ligne sur son total publié |
+| C4 | tenu : 29 circulaires neuves sur deux panels, aucune lecture ne change. Parmi les témoins, `FTK` (6 lignes) et `TRON` (6) passent de vide à servi, relus ci-dessous ; `VAC`, `OFIX`, `LHX`, `ANDE`, `KO`, `EOG`, `CRWD`, `TMDX`, `PODD`, `ALNT` inchangés |
+| C5 | **non tenu au sens strict, et pas du fait de la règle** : `SMR` (servi vide avant comme après) lu en 12,19 s au premier panel, 13,42 s au second. Sur la même page, trois fois chacun : 10,92 / 12,76 / 12,22 s avant, 13,55 / 11,84 / 10,81 s après (le second panel tournait en même temps). D203-12 l'avait mesuré à 11,26 s. Le plafond de la route (18 s) tient ; la durée de `SMR` est un défaut antérieur, versé à D203-14 |
+
+**Relus à la main contre la circulaire** (trois lignes par société) :
+
+- `LMAT` : « Stock Awards » et « Option Awards » valent tous deux 1 050 000 en 2025 (LeMaitre) ;
+  806 347 + 1 050 000 + 1 050 000 + 680 015 + 194 628 = 3 780 990, le total publié. 2024 :
+  3 235 558, juste. Même en-tête sur deux lignes que `NUTX` (« Name and Principal » / « Position Year »).
+- `VSH` : Zandman 2025, 1 319 383 + 500 000 + 1 805 615 + 845 517 (retraite) + 444 341 =
+  4 914 856 ; 2024 et 2023 justes, la prime au résultat (656 520, 3 421 960) dans sa colonne.
+- `FTK` : Ezell 2025, 561 994 + 1 356 750 + 662 805 + 22 827 = 2 604 376 ; Clement et Blakeway justes.
+- `TRON` : Miller 2025, 537 288, le total que la société balise. **Une ligne hors total chez
+  l'émetteur** : McKinnon 2024, imprimé 181 500 + 113 930 (options) + 25 000 sous un total de
+  **206 500**, qui omet les options. Servie telle que publiée, comptée dans `rows_off_total`.
+
+Aucun montant servi n'est faux. Les écarts (`NUTX` Bates 2025, `TRON` McKinnon 2024) sont imprimés
+par l'émetteur.
+
+## Limites
+
+- **La règle ne joue que quand rien n'est servi** : un tableau déjà servi en partie avec cet en-tête
+  n'est pas relu par elle.
+- **Versé à D203-14** : `BB` (notes collées aux montants, « Equity Awards », nom collé au poste),
+  `VUZI`, `PED` (aucun tableau trouvé), `SMR`, `HCAT`, `ESCA`, `TXMD` (vides, tableau présent, cause
+  non cherchée), `CMTL` (2 lignes non lues sur 10), et la durée de lecture de `SMR`.

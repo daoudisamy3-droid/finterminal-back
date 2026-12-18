@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 15:50 UTC",
-      "reveil_precedent": "D219-2 : le total de deux patrons n'est plus affiché comme un troisième",
-      "reveil_prochain": "F145 une fois en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 16:40 UTC",
+      "reveil_precedent": "D219-3 : le patron de Gulfport n'est plus compté deux fois",
+      "reveil_prochain": "F145 à passer en LIVRÉ après sa fusion, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -849,7 +849,8 @@
     { "ref": "D203-19", "type": "dette", "titre": "Gouvernance : des tableaux de paie au titre inhabituel non lus (Paccar, RBC Bearings)", "etat": "LIVRÉ", "pr": "#1227", "note": "Huit sociétés retrouvent leur tableau de paie, titré autrement que d'habitude, dont Paccar et SoundHound. Aucun montant déjà affiché ne change. Ni détenues ni suivies." },
     { "ref": "D219", "type": "dette", "titre": "Gouvernance : des lignes d'ajustement affichées comme des patrons chez SoundHound", "etat": "LIVRÉ", "pr": "#1228", "note": "SoundHound affichait jusqu'à six patrons par an, dont un payé -10 millions de dollars ; il n'en a qu'un. Sur 2 146 sociétés, six autres comptaient la moyenne des autres dirigeants comme un patron. Aucun montant déjà affiché ne change." },
     { "ref": "D219-2", "type": "dette", "titre": "Gouvernance : le total de deux patrons compté comme un troisième", "etat": "LIVRÉ", "pr": "#1229", "note": "Dix sociétés corrigées, dont Phunware et Natural Gas Services. Le total commun reste servi, à part. Aucune n'est dans la liste suivie." },
-    { "ref": "D219-3", "type": "dette", "titre": "Gouvernance : un patron coupé en deux lignes chez Gulfport, deux colonnes confondues chez Phunware", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de petites sociétés. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-3", "type": "dette", "titre": "Gouvernance : un patron coupé en deux lignes chez Gulfport, deux colonnes confondues chez Phunware", "etat": "LIVRÉ", "pr": "#1230", "note": "Six sociétés corrigées sur 2 146. Aucune n'est dans la liste suivie." },
+    { "ref": "D219-4", "type": "dette", "titre": "Gouvernance : un patron répété sous un second nom (BOC, Blink)", "etat": "PRÊT", "pr": "—", "note": "Quatre petites sociétés, et cinq dont la cause n'est pas cherchée. Aucune n'est dans la liste suivie." },
     { "ref": "D203-20", "type": "dette", "titre": "Gouvernance : des tableaux de paie annoncés par une simple phrase, non lus", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
@@ -863,6 +864,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 16:40 UTC", "etape": "Gouvernance : le patron coupé en deux (D219-3)", "resultat": "Gulfport affichait deux patrons en 2025 pour un seul, sa paie publiée sur une ligne et sa paie versée sur l'autre. Six sociétés sur 2 146 sont corrigées, dont Phunware, qui montrait la paie versée dans la colonne de la paie publiée. Les circulaires de 2024 confirment la première règle sur une société nouvelle, PVH.", "suite": "F145 à passer en LIVRÉ après sa fusion, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 15:50 UTC", "etape": "Gouvernance : le total de deux patrons (D219-2)", "resultat": "Phunware affichait trois patrons en 2025 ; le troisième était la somme des deux autres. Dix sociétés sur 2 146 avaient ce défaut, elles sont corrigées, et le total publié reste servi à part. Les circulaires de 2025 ne montrent aucun dégât, mais aucune société nouvelle non plus.", "suite": "F145 une fois en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 15:00 UTC", "etape": "Gouvernance : les faux patrons de SoundHound (D219)", "resultat": "Des lignes de calcul étaient affichées comme des dirigeants, l'une avec une paie négative. Elles sortent, parce que leur somme mène exactement de la paie publiée à la paie versée. Les 2 146 circulaires américaines ont été passées en revue : six autres sociétés corrigées d'un défaut voisin.", "suite": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 14:20 UTC", "etape": "Gouvernance : les tableaux de paie au titre inhabituel (D203-19)", "resultat": "Paccar, RBC Bearings et six autres sociétés n'affichaient aucun dirigeant, parce que leur tableau ne porte pas le titre habituel. Leurs 82 paies publiées sont lues, chacune juste au dollar.", "suite": "Une ligne front si une est prête, sinon D219, D203-20, D208-4, D212-5, D212-10, D210-8." },

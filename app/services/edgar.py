@@ -1398,7 +1398,10 @@ class EDGARService:
     #
     # v86 (D219-2) : la somme de plusieurs patrons sort de `peos` et passe dans `peos_combined`.
     # Un payload v85 de PHUN sert trois patrons en 2025, dont le total des deux autres.
-    _GOVERNANCE_CACHE_VERSION = "v86"
+    #
+    # v87 (D219-3) : une personne balisée sous deux noms n'en fait plus qu'une, et un versé balisé
+    # en paie publiée revient dans sa colonne. Un payload v86 de GPOR sert Reinhart deux fois.
+    _GOVERNANCE_CACHE_VERSION = "v87"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

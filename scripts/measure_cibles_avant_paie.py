@@ -27,15 +27,16 @@ from scripts import measure_sous_titres_communs as subtitles
 from scripts import measure_tableau_sans_nom as unnamed
 from scripts.measure_actions_administrateurs import ROOT
 
-RAWS = (ROOT / "cibles-avant-paie-brut.json",)
+RAWS = (ROOT / "cibles-avant-paie-brut.json", ROOT / "cibles-avant-paie-brut-2.json")
 OUT = ROOT / "cibles-avant-paie.json"
 BEFORE = "85ebea9b"
 # titre : lignes servies, puis des totaux publies (exercice, total) qui doivent l'etre
 CONTROL = {"ALNT": (13, ((2025, 3530820), (2025, 926819)))}
 OPEN = (*CONTROL, "VUZI", "PED", "SMR", "NUTX", "BB", "HCAT", "FTK", "CMTL", "ESCA", "TRON",
         "TXMD", "VAC", "OFIX", "LHX", "ANDE", "KO", "EOG", "CRWD", "TMDX", "PODD")
-# Les tableaux de cibles disent la cible en part du salaire.
-QUERIES = ("Percentage of Base Salary",)
+# Les tableaux de cibles disent la cible en part du salaire. Le premier panel n'a rendu que huit
+# circulaires neuves : le second elargit aux circulaires de 2025, sans retoucher la regle.
+QUERIES = (("Percentage of Base Salary",), ("Percentage of Base Salary", "Target Bonus"))
 MAX_NEW = 60
 
 
@@ -48,9 +49,11 @@ def panels() -> dict[str, list[str]]:
     frozen = {s for path in ROOT.glob("*.json")
               for s, tables in omis.base.cases._grids(path).items() if "executives" in tables}
     neuf = omis.panels(OPEN, read)["neuf"][:MAX_NEW]
-    partial.QUERIES = QUERIES
-    return {"vu": list(OPEN), "neuf": neuf,
-            "cible": partial._targets(frozen | read | {*OPEN, *neuf}, partial.YEARS[0])}
+    done = sum(p.exists() for p in RAWS)
+    partial.QUERIES = QUERIES[done]
+    suffix = f"_{done + 1}" if done else ""
+    return {"vu": list(OPEN), f"neuf{suffix}": neuf,
+            f"cible{suffix}": partial._targets(frozen | read | {*OPEN, *neuf}, partial.YEARS[done])}
 
 
 def _checked(rows: dict[str, dict]) -> dict:

@@ -42,3 +42,34 @@ pour « Percentage of Base Salary » (le libellé des tableaux de cibles).
 - **C4** : sur les deux panels, aucun montant juste ne change ; chaque tableau gagné est dit et relu.
 - **C5** : aucune lecture au-delà de 12 s (plafond de la route : 18 s).
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règle non retouchée après lecture (`cibles-avant-paie.json`). Le premier panel n'a rendu que huit
+circulaires neuves : un second (`neuf_2`, `cible_2`, circulaires de 2025, recherche « Percentage of
+Base Salary » et « Target Bonus ») a été lu, sans rien changer à la règle.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `ALNT` 13 lignes, lignes non lues 0 (13 avant). Warzala 2025 : 3 530 820, le total du directeur général que la société balise ; Michaud 2025 : 926 819 |
+| C1 | tenu : 2 653 grilles de dirigeants gelées, aucun changement, aucune ligne perdue |
+| C2 | tenu : 2 471 grilles d'administrateurs gelées, aucun changement |
+| C3 | sans objet : aucune société du gel ne change |
+| C4 | tenu : 18 circulaires neuves lues (67 titres tirés, 49 sans circulaire), aucune lecture ne change ; les témoins `VAC`, `OFIX`, `LHX`, `ANDE`, `KO`, `EOG`, `CRWD`, `TMDX`, `PODD` non plus |
+| C5 | tenu : `SMR` 11,26 s, la plus lente, sans changement ; aucune autre au-delà de 4,1 s |
+
+**Une ligne hors de son total, relue contre la circulaire** : Michaud 2024 (`ALNT`). Allient
+imprime 218 750 + 87 137 + — + 25 304 sous un total de **321 191** ; les cases font 331 191. Les
+quatre montants et le total sont servis tels que publiés, la ligne est comptée dans
+`rows_off_total` (D210-7). Aucun montant servi n'est faux : l'écart est chez l'émetteur.
+
+Le gel ne gagne rien, comme attendu : la règle ne touche qu'un tableau qui ne rendait aucune ligne.
+Le gain est prouvé sur `ALNT` seul ; aucun titre des panels n'avait cette forme.
+
+## Limites
+
+- **Le test porte sur le tableau choisi**, pas sur les lignes : sur une page synthétique, la
+  relecture d'en-tête empilé de D191 rattrape déjà le tableau ; chez `ALNT`, elle perd la ligne
+  Michaud 2024 (hors total) et refuse le tout. C'est la recherche par titre qui sert les 13 lignes.
+- **Versé à D203-13** : `VUZI`, `PED`, `FTK` (aucun tableau trouvé), `NUTX`, `BB` (colonnes mal
+  lues), et les titres non revérifiés de D203-11.

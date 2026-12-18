@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 01:30 UTC — pilote local (Sonnet) : suivi de F141 (`#1211`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. `front#293` fusionnée à 01:18 UTC.
+- **Fait** : F141 `LIVRÉ`, D210-7 rattachée à `#1210`. CI verte (`etat` vert, `pytest` sauté), non fusionnée (le pilote s'en charge).
+- **Au réveil suivant** : ligne back, les cinq dettes de gouvernance `PRÊT` avant les lots R : D203-11 (première du tableau), D208-4, D212-5, D212-10, D210-8. Lectures de tableaux à mesurer sur panel neuf : à prendre en Opus.
+
 ## 2026-12-18 01:20 UTC — pilote local (Sonnet) : F141, la phrase sur les lignes hors total (`front#293`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`. `#1209` ouverte en conflit : son contenu était déjà sur `main` par `#1210`, fermée en doublon.

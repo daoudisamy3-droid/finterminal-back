@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 13:25 UTC",
-      "reveil_precedent": "D203-18 : la fiche gouvernance de Modine et de 83 autres sociétés n'est plus vide",
-      "reveil_prochain": "F144 (la phrase à l'écran) une fois en ligne, sinon D203-19, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 14:15 UTC",
+      "reveil_precedent": "F144 : l'écran dit qu'une convocation plus récente existe (front#296)",
+      "reveil_prochain": "D203-19, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 529 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 530 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 557 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 12 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -851,13 +851,14 @@
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
     { "ref": "F143", "type": "lot", "titre": "Front : dire aussi quand un rendement est retiré parce qu'il est publié en pourcentage", "etat": "LIVRÉ", "pr": "front#295", "note": "Un mot à corriger dans la phrase sous le graphique de paie." },
-    { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "PRÊT", "pr": "—", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
+    { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "LIVRÉ", "pr": "front#296", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 14:15 UTC", "etape": "Gouvernance : la phrase sur la convocation plus récente (F144)", "resultat": "Chez Modine, l'écran dit maintenant qu'une convocation plus récente, déposée le 13/10/2026, existe, avec le lien vers le document ; les trois résolutions annuelles restent affichées.", "suite": "D203-19, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 13:25 UTC", "etape": "Gouvernance : le mauvais document lu chez Modine (D203-18)", "resultat": "Une convocation à une assemblée extraordinaire cachait la circulaire annuelle : la fiche était vide. 84 sociétés la retrouvent, dont Modine (12 lignes de paie) et Lakeland (13). Une première règle aurait montré des chiffres de l'an passé à quatre sociétés : elle a été refusée.", "suite": "F144 (la phrase à l'écran) une fois en ligne, sinon D203-19, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 12:28 UTC", "etape": "Gouvernance : la paie des dirigeants d'International Paper (D203-17)", "resultat": "Les douze paies publiées s'affichent, chacune juste au dollar. Une colonne « indemnité de départ » que nous ne lisions pas faisait tout refuser ; la règle américaine la range dans les autres rémunérations.", "suite": "Une ligne front si une est prête, sinon D203-18, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 12:45 UTC", "etape": "Gouvernance : la phrase sur les rendements en pourcentage (F143)", "resultat": "Sous le graphique de paie, l'écran dit maintenant « à une échelle ou dans une unité fausse » : chez Willdan, les cinq rendements retirés sont nommés et la paie reste lisible.", "suite": "D203-17, D208-4, D212-5, D212-10, D210-8." },

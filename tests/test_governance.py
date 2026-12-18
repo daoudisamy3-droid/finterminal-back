@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import lxml.html
 import pytest
 
 from app.exceptions import SourceUnavailableError, TickerNotFoundError
@@ -1039,6 +1040,95 @@ def test_peo_years_do_not_count_the_untagged_average():
     year = governance.build_peo_years([*facts, _peo_fact(_AVG_TOTAL, end, 4739619)])[end]
     assert year["peos"] is None and year["peo_total_comp"] == 8336194.0
     assert len(governance.build_peo_years([*facts, _peo_fact(_AVG_TOTAL, end, 4000000)])[end]["peos"]) == 2
+
+
+def _circular(main, detail, end="2023-12-31"):
+    """Une circulaire en iXBRL : la ligne principale porte le rendement, le détail du calcul non."""
+    people = {who: f"c{i}" for i, who in enumerate(dict.fromkeys([w for w, *_ in [*main, *detail]]))}
+    contexts = "".join(
+        f'<xbrli:context id="{cid}"><xbrli:entity><xbrli:segment><xbrldi:explicitMember '
+        f'dimension="ecd:IndividualAxis">{who}</xbrldi:explicitMember></xbrli:segment></xbrli:entity>'
+        f"<xbrli:period><xbrli:startDate>x</xbrli:startDate><xbrli:endDate>{end}</xbrli:endDate>"
+        "</xbrli:period></xbrli:context>" for who, cid in people.items())
+
+    def cells(rows):
+        return "".join(
+            f'<td><ix:nonFraction name="{concept}" contextRef="{people[who]}">{value}</ix:nonFraction></td>'
+            for who, *amounts in rows for concept, value in zip((_TOTAL, _PAID), amounts) if value is not None)
+
+    tsr = '<td><ix:nonFraction name="ecd:TotalShareholderRtnAmt" contextRef="t">22.86</ix:nonFraction></td>'
+    return lxml.html.fromstring(
+        f"<html><body><div>{contexts}</div><table><tr><td>2023</td>{cells(main)}{tsr}</tr></table>"
+        f"<table><tr><td>2023</td>{cells(detail)}</tr></table></body></html>")
+
+
+_GARDNER, _MILOTICH, _KHALAF = "mq:JasonGardnerMember", "mq:MichaelMilotichMember", "mq:SimonKhalafMember"
+_MQ_PAY = [{"name": "Mike Milotich", "year": 2023, "total": 3576606.0},
+           {"name": "Simon Khalaf", "year": 2023, "total": 16294313.0}]
+
+
+def _served_once(people, tree, pay=(), end="2023-12-31"):
+    years = governance.build_peo_years(
+        [f for who, *amounts in people for f in (
+            _peo_fact(c, end, v, who) for c, v in zip((_TOTAL, _PAID), amounts) if v is not None)])
+    return governance.drop_borrowed_names(years, tree, list(pay))[end]
+
+
+def test_a_pay_tagged_under_two_names_counts_once():
+    """MQ 2023 (D219-5) : Milotich dans le tableau principal, Gardner dans le détail ; le tableau
+    de paie donne 3 576 606 $ à Milotich, donc les 600 764 $ sont à Gardner."""
+    khalaf, gardner, milotich = ((_KHALAF, 16294313, 21985328), (_GARDNER, 600764, -12590198),
+                                 (_MILOTICH, 600764, -12590198))
+    tree = _circular([khalaf, milotich], [khalaf, gardner])
+    year = _served_once([khalaf, gardner, milotich], tree, _MQ_PAY)
+    assert [(p["executive_member"], p["peo_total_comp"]) for p in year["peos"]] == [
+        (_GARDNER, 600764.0), (_KHALAF, 16294313.0)]
+    # Sans tableau de paie, une seule paie encore, mais personne n'est désigné.
+    unnamed = _served_once([khalaf, gardner, milotich], tree)
+    assert [p["executive_member"] for p in unnamed["peos"]] == [None, _KHALAF]
+
+
+def test_a_january_year_end_does_not_rename_the_peo():
+    """CTRN, clôture du 29/01/2022 : le tableau date cet exercice de 2021, et 2022 est le suivant."""
+    makuen, sachse, other = (("ctrn:Mr.MakuenMember", 2979581, 2882746), ("ctrn:Mr.SachseMember", 2979581, 2882746),
+                             ("ctrn:Mr.OtherMember", 500000, 400000))
+    end = "2022-01-29"
+    pay = [{"name": "David N. Makuen", "year": y, "total": t} for y, t in ((2022, 1730016.0), (2021, 2979581.0))]
+    year = _served_once([makuen, sachse, other], _circular([makuen, other], [sachse], end), pay, end)
+    assert [p["executive_member"] for p in year["peos"]] == ["ctrn:Mr.MakuenMember", "ctrn:Mr.OtherMember"]
+
+
+def test_a_single_pay_left_is_served_as_the_peo():
+    """UA 2025 : Linnartz ne porte que le total, Plank les deux montants."""
+    plank, linnartz = "ua:KevinPlankMember", "ua:StephanieLinnartzMember"
+    tree = _circular([(linnartz, 10964002), (plank, None, 6932085)], [(plank, 10964002, 6932085)])
+    year = _served_once([(plank, 10964002, 6932085), (linnartz, 10964002)], tree)
+    assert year == {"peo_total_comp": 10964002.0, "peo_actually_paid_comp": 6932085.0,
+                    "peos": None, "peos_combined": None, "peo_unavailable_reason": None}
+
+
+def test_two_directors_on_the_main_row_stay_two():
+    """REXR : deux cases au même montant sur la ligne principale, deux personnes."""
+    both = [("rexr:FrankelMember", 13850545, 12928929), ("rexr:SchwimmerMember", 13850545, 12928929)]
+    assert len(_served_once(both, _circular(both, both))["peos"]) == 2
+
+
+@pytest.mark.parametrize("pay, tree", [
+    # Le tableau de paie imprime ce total pour deux personnes : le second nom n'est pas une erreur.
+    ([{"name": n, "year": 2023, "total": 600764.0} for n in ("Jason Gardner", "Mike Milotich")], True),
+    # Aucune ligne principale lue : rien ne prouve l'erreur.
+    ([], False),
+])
+def test_a_shared_pay_without_proof_stays_two(pay, tree):
+    people = [(_GARDNER, 600764, -12590198), (_MILOTICH, 600764, -12590198)]
+    circular = _circular(people[1:], people[:1]) if tree else None
+    assert len(_served_once(people, circular, pay)["peos"]) == 2
+
+
+def test_a_shared_total_is_not_enough():
+    """REAL 2023 : le même total, deux versés, et chacun sa case."""
+    people = [(_GARDNER, 2045929, 1450802), (_MILOTICH, 2045929, 2427264)]
+    assert len(_served_once(people, _circular(people[:1], people[1:]))["peos"]) == 2
 
 
 def test_peo_years_serve_the_sum_of_two_directors_apart():

@@ -903,9 +903,8 @@ def build_peo_years(records: Any) -> dict[str, dict[str, Any]]:
 _MAIN_ROW_CONCEPT = "ecd:TotalShareholderRtnAmt"
 
 
-def main_table_people(tree: Any) -> dict[tuple[str, str], set[str]]:
-    """Par (exercice, colonne), les membres balisés sur la ligne du tableau principal."""
-    columns = {concept: column for column, concept in _PEO_CONCEPTS.items()}
+def _tagged_pay_rows(tree: Any) -> list[tuple[Any, str, str, str]]:
+    """(ligne du tableau, concept, fin de période, membre) des paies de patron et du rendement."""
     contexts: dict[str, tuple[str, str]] = {}
     tags: list[tuple[Any, str, str]] = []
     for node in tree.iter() if tree is not None else ():
@@ -914,17 +913,99 @@ def main_table_people(tree: Any) -> dict[tuple[str, str], set[str]]:
             parts = {n.tag.lower().split(":")[-1]: n.text_content().strip()
                      for n in node.iter() if isinstance(n.tag, str)}
             contexts[node.get("id")] = (parts.get("enddate", "")[:10], parts.get("explicitmember", ""))
-        elif tag.endswith("nonfraction") and node.get("name") in (*columns, _MAIN_ROW_CONCEPT):
+        elif tag.endswith("nonfraction") and node.get("name") in (*_PEO_CONCEPTS.values(), _MAIN_ROW_CONCEPT):
             row = next(node.iterancestors("tr"), None)
             if row is not None:
                 tags.append((row, node.get("name"), node.get("contextref")))
-    main = {row for row, concept, _ in tags if concept == _MAIN_ROW_CONCEPT}
+    return [(row, concept, *contexts.get(context, ("", ""))) for row, concept, context in tags]
+
+
+def main_table_people(tree: Any) -> dict[tuple[str, str], set[str]]:
+    """Par (exercice, colonne), les membres balisés sur la ligne du tableau principal."""
+    columns = {concept: column for column, concept in _PEO_CONCEPTS.items()}
+    tags = _tagged_pay_rows(tree)
+    main = {row for row, concept, *_ in tags if concept == _MAIN_ROW_CONCEPT}
     found: dict[tuple[str, str], set[str]] = {}
-    for row, concept, context in tags:
+    for row, concept, end, member in tags:
         if row in main and concept in columns:
-            end, member = contexts.get(context, ("", ""))
             found.setdefault((end, columns[concept]), set()).add(member)
     return found
+
+
+def main_row_years(tree: Any) -> dict[tuple[str, str, str | None], str]:
+    """Par (date, concept, membre) d'une paie, l'exercice du rendement imprimé sur sa ligne."""
+    tags = _tagged_pay_rows(tree)
+    ends: dict[Any, set[str]] = {}
+    for row, concept, end, _ in tags:
+        if concept == _MAIN_ROW_CONCEPT:
+            ends.setdefault(row, set()).add(end)
+    return {(end, concept, member or None): next(iter(ends[row]))
+            for row, concept, end, member in tags
+            if concept != _MAIN_ROW_CONCEPT and len(ends.get(row, ())) == 1}
+
+
+def settle_departures(records: Any, tree: Any) -> tuple[list[dict[str, Any]], set[str]]:
+    """Rend à son exercice la paie balisée au jour où un patron est parti (D219-6).
+
+    CAT redonne au 2025-04-30 la paie d'Umpleby, déjà comptée en 2025 ; CACC ne
+    balise celle de Booth qu'au 2025-11-12, sur la ligne 2025. Une date n'est
+    « hors exercice » que sans rendement ni moyenne des autres dirigeants. Seule la
+    ligne principale, ou un montant déjà dans l'exercice, déplace une paie. Rend
+    aussi les dates vidées. Mesuré : `docs/phase0/exercice-de-trop.md`.
+    """
+    records = [r for r in records or [] if isinstance(r, dict)]
+    pay: dict[str, list[tuple[int, str, str | None, float]]] = {}
+    full: set[str] = set()
+    for i, record in enumerate(records):
+        concept, end = record.get("concept"), _present(record.get("period_end"))
+        value = None if end is None else coerce_money(_present(record.get("numeric_value")))
+        if value is None:
+            continue
+        if concept in _PEO_CONCEPTS.values():
+            member = _present(record.get(_PEO_PERSON_COLUMN))
+            pay.setdefault(str(end)[:10], []).append(
+                (i, concept, None if member is None else str(member), value))
+        elif concept in _NEO_AVERAGE_CONCEPTS or concept == _MAIN_ROW_CONCEPT:
+            full.add(str(end)[:10])
+    stray = {end for end, rows in pay.items() if end not in full and any(v for *_, v in rows)}
+    if not full or not stray:
+        return records, set()
+
+    printed = main_row_years(tree)
+    moved: dict[int, str] = {}
+    dropped: set[int] = set()
+    settled: list[tuple[str, str, str | None, float]] = []
+    for end in stray:
+        for i, concept, who, value in pay[end]:
+            year = printed.get((end, concept, who))
+            if not value or year not in full:
+                continue
+            others = [j for j, c, w, v in pay.get(year, ()) if (c, w) == (concept, who) and abs(v - value) > 1]
+            if others and printed.get((year, concept, who)) == year:
+                continue
+            moved[i] = year
+            settled.append((year, concept, who, value))
+            dropped.update(others)
+    settled += [(year, c, w, v) for year in full for j, c, w, v in pay.get(year, ()) if j not in dropped]
+    emptied = set()
+    for end in stray:
+        year = min((f for f in full if f > end), default=None)
+        near = year is not None and (date.fromisoformat(year) - date.fromisoformat(end)).days <= 366
+        left = False
+        for i, concept, who, value in pay[end]:
+            if i in moved:
+                continue
+            if not value or (near and any(
+                y == year and c == concept and who in (None, w) and abs(v - value) <= 1
+                for y, c, w, v in settled
+            )):
+                dropped.add(i)
+            else:
+                left = True
+        if not left:
+            emptied.add(end)
+    return [{**r, "period_end": moved[i]} if i in moved else r
+            for i, r in enumerate(records) if i not in dropped], emptied
 
 
 def _one_person_twice(
@@ -1015,6 +1096,7 @@ def build_pvp_years(
     records: Any,
     compensation_records: Any = None,
     peo_years: dict[str, dict[str, Any]] | None = None,
+    emptied: set[str] | frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """Séries pay-vs-performance, un élément par exercice.
 
@@ -1031,7 +1113,8 @@ def build_pvp_years(
 
     La profondeur est celle du dépôt, jamais une profondeur imposée : 5 chez
     les émetteurs établis, 4 chez ALKT, 3 chez CAVA, 2 chez RDDT. Une colonne
-    absente sort à `null`, pas à 0.
+    absente sort à `null`, pas à 0. `emptied` : les dates que
+    `settle_departures` a vidées, sans autre mesure, ne sont pas des exercices.
     """
     totals: dict[str, dict[str, Any]] = {}
     for row in compensation_records or []:
@@ -1060,6 +1143,10 @@ def build_pvp_years(
             (peo_years or {}).get((end or "")[:10])
             or {"peos": None, "peos_combined": None, "peo_unavailable_reason": None}
         )
+        if (end or "")[:10] in emptied and all(
+            year[c] is None for c in (*_PVP_COLUMNS, *_COMPENSATION_TOTALS) if c not in _PEO_CONCEPTS
+        ):
+            continue
         years.append(year)
     # Ordre chronologique : le tableau d'origine l'est déjà, mais rien ne le
     # garantit sur un émetteur non testé, et une série de valeurs à l'envers

@@ -4093,6 +4093,9 @@ def test_a_missing_salary_is_read_when_the_row_then_ties(untitled_extractor):
     ("Other3($)", "other_compensation"), ("Other($)(5)", "other_compensation"),
     ("Other Equity Awards ($)", None), ("Options ($)", "option_awards"), ("Options (#)", None),
     ("Option/Share Appreciation Right Awards($)(3)", "option_awards"),
+    # D203-13, NUTX : « Stock » nu, la note avant « ($) » ; un nombre d'actions n'en est pas.
+    ("Stock (8) ($)", "stock_awards"), ("Stock", "stock_awards"), ("Stocks($)(2)", "stock_awards"),
+    ("Stock (#)", None), ("Stock Options ($)", None), ("Stock Price ($)", None),
 ])
 def test_near_titles(title, column):
     assert next((c for c, t in governance._NEAR_TITLES if t.match(title)), None) == column
@@ -5686,3 +5689,52 @@ def test_a_found_table_that_names_a_total_is_still_the_one_read(untitled_extract
     """La règle ne joue que sans « year » ni « total » : un tableau qui en porte un reste celui lu."""
     targets = [[*_ALNT_TARGETS[0], "Total"], *(row + ["1"] for row in _ALNT_TARGETS[1:])]
     assert not _table_read(untitled_extractor, _targets_then_pay_page(targets))
+
+
+# NUTX, circulaire 2026, recopiée : les intitulés AU-DESSUS de « Name / Year ».
+_NUTX_TITLES = ["", "", "Salary", "Stock (8)", "Bonus", "Option Awards", "All Other Compensation (7)", "Total"]
+_NUTX_UNITS = ["Name and Principal Position", "Year", "($)", "($)", "($)", "($)", "($)", "($)"]
+_NUTX = (["Thomas T. Vo", "2025", "1,000,000", "669,950", "504,880", "—", "22,590", "2,197,420"],
+         ["Chief Executive Officer(1)", "2024", "557,692", "81,000", "—", "—", "23,522", "662,214"],
+         ["", "2023", "1,000,000", "—", "—", "—", "20,395", "1,020,395"],
+         ["Warren Hosseinion", "2025", "755,100", "505,905", "382,430", "—", "61,986", "1,705,421"],
+         ["President (2)", "2024", "755,100", "61,163", "—", "—", "49,669", "865,932"],
+         ["", "2023", "711,537", "—", "—", "—", "24,489", "736,026"],
+         ["Jon Bates", "2025", "350,000", "239,669", "279,880", "", "54,656", "923,205"],
+         ["Chief Financial Officer(3)", "2024", "324,677", "29,746", "—", "—", "53,156", "407,579"],
+         ["", "2023", "300,000", "69,505", "—", "—", "49,241", "418,746"],
+         ["Michael Chang", "2025", "394,231", "167,488", "129,880", "—", "24,986", "716,585"],
+         ["Chief Medical Officer 6)", "2024", "250,000", "20,250", "—", "—", "28,626", "298,876"],
+         ["", "2023", "250,000", "—", "—", "—", "22,809", "272,809"])
+
+
+def _titled_page(*rows):
+    """Le tableau suit son titre, comme chez NUTX."""
+    import lxml.html
+
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return lxml.html.fromstring(
+        f"<html><body><div>Summary Compensation Table</div><table>{body}</table></body></html>")
+
+
+def test_titles_above_name_and_year_are_stacked_when_nothing_is_served(untitled_extractor):
+    """D203-13, NUTX : edgartools prenait la ligne des intitulés, sans l'exercice ; rien n'était servi.
+
+    Jon Bates 2025 est imprimée 923 205 sous des cases qui font 924 205 : servie telle que
+    publiée, onze lignes justes prouvant les colonnes.
+    """
+    page = _titled_page(_NUTX_TITLES, _NUTX_UNITS, *_NUTX)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.stock_awards, e.total) for e in found][:4] == [
+        ("Thomas T. Vo", 2025, 669950, 2197420), ("Thomas T. Vo", 2024, 81000, 662214),
+        ("Thomas T. Vo", 2023, None, 1020395), ("Warren Hosseinion", 2025, 505905, 1705421)]
+    assert len(found) == 12
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 1
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_a_share_count_above_name_and_year_is_not_read_as_awards(untitled_extractor):
+    """« Stock (#) » compte des actions : la colonne reste non lue, et le tableau n'est pas servi."""
+    titles = [c.replace("Stock (8)", "Stock (#)") for c in _NUTX_TITLES]
+    assert not untitled_extractor.extract_summary_compensation(_titled_page(titles, _NUTX_UNITS, *_NUTX))

@@ -1365,7 +1365,10 @@ class EDGARService:
     #
     # v75 (D203-12) : un tableau de cibles sans exercice ni total ne cache plus le tableau de
     # paie. Un payload v74 d'ALNT ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v75"
+    #
+    # v76 (D203-13) : un en-tête dont « Name / Year » est sous la ligne des intitulés, et la
+    # colonne « Stock » nue, sont lus. Un payload v75 de NUTX ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v76"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

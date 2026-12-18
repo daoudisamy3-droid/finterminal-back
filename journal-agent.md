@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 22:45 UTC — pilote local (Opus) : D203-23, des paies divisées par mille (`#1239`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.
+- **D203-21 relue en production** : `SYBT` conforme (15 lignes, Hillebrand 2025 à 3 380 337, `rows_off_total` 5).
+- **Fait** : « 71.400 », un point tapé pour la virgule, est lu 71 400 si un autre montant de la ligne porte une virgule. Cache `v93`. Non fusionnée (le pilote s'en charge).
+- **Trouvé en route** : `AVT` sert en production 302 $ d'intéressement à Ken Arnold pour 302 400 publiés ; `CSBB` perdait une ligne entière.
+- **Mesuré** : 5 307 tableaux gelés, trois sociétés changent ; 600 circulaires neuves, deux cas de plus (`NSYS`, `AZZ`), justes.
+- **Décision changée** : un test de D203-6 taisait une ligne portant « 1.000 » ; elle est servie, car elle tombe sur son total.
+- **Environnement** : une lecture SEC de 600 documents perdait tout pour un seul en échec ; en quatre parts, l'erreur figée par société, elle passe. Toute la suite tient dans `mesures/d20323_suite.py` (24 parts, quatre à la fois).
+- **À relire après déploiement** : `ticker_governance("AVT")` (Arnold 2025 : 302 400, `rows_off_total` 0), `("SYBT")` (Arvin : 71 400).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-24.
+
 ## 2026-12-18 22:30 UTC — pilote local (Opus) : D203-22, la gouvernance se lit plus vite (`#1238`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, aucun ticket `arbitrage`, aucune ligne `F…` prête : première dette du back.

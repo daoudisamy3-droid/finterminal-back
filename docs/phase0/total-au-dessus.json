@@ -1,0 +1,374 @@
+{
+ "vu": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 21,
+  "slowest_seconds": 6.97,
+  "executives": {
+   "served_before": 15,
+   "served_after": 19,
+   "gained_rows": {
+    "SMR": 24,
+    "HCAT": 14,
+    "PED": 8,
+    "TXMD": 4
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": [
+    [
+     "HCAT",
+     "Jason Alger",
+     2023
+    ],
+    [
+     "PED",
+     "J. Douglas Schick",
+     2024
+    ],
+    [
+     "TXMD",
+     "Marlan D. Walker",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 18,
+   "served_after": 18,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "SMR": [
+    4084073.0
+   ],
+   "HCAT": [
+    3991159.0
+   ],
+   "PED": [
+    2017600.0
+   ],
+   "TXMD": [
+    811137.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 19,
+   "complete": 18,
+   "partial": {
+    "CMTL": [
+     8,
+     2
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {
+    "VUZI": 7,
+    "ESCA": 7
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.17
+  },
+  "C5_slowest": [
+   6.97,
+   "CMTL",
+   "executives"
+  ]
+ },
+ "neuf": {
+  "titles": 12,
+  "errors": [],
+  "no_proxy": 10,
+  "read": 2,
+  "slowest_seconds": 0.22,
+  "executives": {
+   "served_before": 2,
+   "served_after": 2,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 2,
+   "served_after": 2,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 2,
+   "complete": 2,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.07
+  },
+  "C5_slowest": [
+   0.22,
+   "CVNA",
+   "executives"
+  ]
+ },
+ "cible": {
+  "titles": 0
+ },
+ "vu_2": {
+  "titles": 21,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 21,
+  "slowest_seconds": 9.61,
+  "executives": {
+   "served_before": 15,
+   "served_after": 19,
+   "gained_rows": {
+    "SMR": 24,
+    "HCAT": 14,
+    "PED": 8,
+    "TXMD": 4
+   },
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": [
+    [
+     "HCAT",
+     "Jason Alger",
+     2023
+    ],
+    [
+     "PED",
+     "J. Douglas Schick",
+     2024
+    ],
+    [
+     "TXMD",
+     "Marlan D. Walker",
+     2024
+    ]
+   ]
+  },
+  "directors": {
+   "served_before": 18,
+   "served_after": 18,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {
+   "SMR": [
+    4084073.0
+   ],
+   "HCAT": [
+    3991159.0
+   ],
+   "PED": [
+    2017600.0
+   ],
+   "TXMD": [
+    811137.0
+   ]
+  },
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 19,
+   "complete": 18,
+   "partial": {
+    "CMTL": [
+     8,
+     2
+    ]
+   },
+   "unknown": [],
+   "empty_with_table": {
+    "VUZI": 7,
+    "ESCA": 7
+   },
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.23
+  },
+  "C5_slowest": [
+   9.61,
+   "CMTL",
+   "executives"
+  ]
+ },
+ "neuf_2": {
+  "titles": 11,
+  "errors": [],
+  "no_proxy": 10,
+  "read": 1,
+  "slowest_seconds": 0.63,
+  "executives": {
+   "served_before": 1,
+   "served_after": 1,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 1,
+   "served_after": 1,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 1,
+   "complete": 1,
+   "partial": {},
+   "unknown": [],
+   "empty_with_table": {},
+   "empty_unknown": [],
+   "slowest_count_seconds": 0.07
+  },
+  "C5_slowest": [
+   0.63,
+   "NBHC",
+   "executives"
+  ]
+ },
+ "cible_2": {
+  "titles": 12,
+  "errors": [],
+  "no_proxy": 0,
+  "read": 12,
+  "slowest_seconds": 2.65,
+  "executives": {
+   "served_before": 5,
+   "served_after": 5,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "directors": {
+   "served_before": 8,
+   "served_after": 8,
+   "gained_rows": {},
+   "C1_changed_while_served": [],
+   "C0_paid_rows_off_total": []
+  },
+  "C3_chief_total_tagged": {},
+  "C4_changed_amounts": [],
+  "unread": {
+   "served": 5,
+   "complete": 4,
+   "partial": {},
+   "unknown": [
+    "CREG"
+   ],
+   "empty_with_table": {},
+   "empty_unknown": [
+    "ANVS",
+    "FFAI",
+    "ITP",
+    "MDBH",
+    "NTRB",
+    "PANL",
+    "WVVI"
+   ],
+   "slowest_count_seconds": 0.04
+  },
+  "C5_slowest": [
+   2.65,
+   "MXC",
+   "executives"
+  ]
+ },
+ "C0_control": {
+  "SMR": [
+   true,
+   24,
+   0
+  ],
+  "HCAT": [
+   true,
+   14,
+   0
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "C1_changed": {},
+  "C1_lost": [],
+  "filled": {},
+  "gained": {
+   "AQMS": [
+    0,
+    6
+   ],
+   "NEE": [
+    11,
+    12
+   ]
+  },
+  "C2_to_read": {
+   "AQMS": [
+    [
+     "Stephen Cotton",
+     2025,
+     511000,
+     610000,
+     729000,
+     null,
+     null,
+     null,
+     19000,
+     1869000,
+     null
+    ],
+    [
+     "Stephen Cotton",
+     2024,
+     511000,
+     358000,
+     568000,
+     null,
+     null,
+     null,
+     17000,
+     1460000,
+     null
+    ],
+    [
+     "Eric West",
+     2025,
+     173000,
+     197000,
+     286000,
+     null,
+     null,
+     null,
+     10000,
+     666000,
+     null
+    ]
+   ],
+   "NEE": [
+    [
+     "John W. Ketchum",
+     2023,
+     1575000,
+     0,
+     10568909,
+     2599993,
+     4636800,
+     811026,
+     399396,
+     20591124,
+     null
+    ]
+   ]
+  }
+ },
+ "C2_gel_directors": {
+  "grids": 2471,
+  "changed": {}
+ }
+}

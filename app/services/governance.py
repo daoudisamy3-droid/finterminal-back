@@ -1546,6 +1546,8 @@ _STACKED_VALUE = re.compile(
     _POINT_GROUPED + r"|(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d(?!\d))?|Nil|N/A|[—–-]")
 _STACKED_NOTE = re.compile(r"\(\d{1,2}\)")
 _ONE_DECIMAL = re.compile(r"\(?-?(?:\d{1,3}(?:,\d{3})+|\d+)\.\d\)?")
+# D203-15, SMR « (6) 38,686 » : l'appel de note est DEVANT le montant.
+_NOTE_BEFORE = re.compile(r"\s*\(\d{1,2}\)\s*\$?\s*(\d{1,3}(?:,\d{3})+)\s*")
 
 
 def _header_reading(
@@ -1637,7 +1639,10 @@ def read_stacked_cells(extractor: Any) -> None:
         if getattr(reading, "summary", False) and _ONE_DECIMAL.fullmatch(bare):
             amount = float(bare.strip("(-)").replace(",", ""))
             return -amount if bare[0] in "(-" else amount
-        return parse(text)
+        amount = parse(text)
+        if amount is None and (noted := _NOTE_BEFORE.fullmatch(text)):
+            return parse(noted[1])
+        return amount
 
     def split_header_data(*args: Any, **kwargs: Any) -> Any:
         headers, rows = split_header(*args, **kwargs)
@@ -2971,7 +2976,8 @@ _NEAR_TITLES = (
         r"\s*(?:options\s*\(\$\)|options?\s*/\s*(?:share|stock)\s*appreciation\s*rights?\s*awards?)",
         re.I)),
     # D203-13, NUTX « Stock (8) ($) » : la note avant « ($) », que `_TITLE_END_NOTES` n'admet pas.
-    ("stock_awards", re.compile(r"\s*stocks?(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$", re.I)),
+    # D203-15, SMR « RSUs ($) (2) » : D208 ne les lit que dans un tableau déjà servi.
+    ("stock_awards", re.compile(r"\s*(?:stocks?|[rp]sus?)(?:\s*(?:\(\$\)|\$|\(\w{1,2}\)|\d{1,2}(?!\d)|\*))*\s*$", re.I)),
 )
 
 
@@ -3005,7 +3011,9 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
     Chaque nom est une personne, et chaque ligne payée est lue et tombe sur son
     total. Une ligne sur quatre au plus peut le DÉPASSER quand huit autres prouvent
     les colonnes, comme en D211 (BW : 60 $ d'écart chez l'émetteur) ; une somme
-    inférieure dit une colonne laissée de côté (GERN), et tout est refusé.
+    inférieure dit une colonne laissée de côté, et tout est refusé, sauf quand
+    `_read_as_published` montre que chaque montant imprimé est servi (D203-15 : HCAT
+    publie 823 615 sous des cases qui font 769 615).
 
     D203-11 : sous huit lignes justes, une ligne hors de son total passe quand
     `_read_as_published` la prouve (OFIX imprime 1 811 906 sous des cases qui font
@@ -3021,7 +3029,8 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
             _read_as_published(e, tying, grids) for e in off)):
         return False
     if any(e.total is None or sum(
-            getattr(e, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total") < e.total for e in off):
+            getattr(e, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total") < e.total
+            and not _read_as_published(e, tying, grids) for e in off):
         return False
     totals = {f"{e.total:,}" for e in off}
     return any(

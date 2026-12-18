@@ -2006,10 +2006,22 @@ _SCT_TITLE = re.compile(
     rf"(?:\s*(?:for|in|[-–—:|])?\s*(?:{_YEAR_ENDED})?{_YEARS})?(?:\s*\(continued\))?(?:\s*\(\w{{1,2}}\))?[\s.*]*"
 )
 _SCT_HEADERS = ("year", "salary", "total")
+# D203-11, VAC : « Fiscal Year » ouvre l'en-tête, et le nom est seul sur sa ligne, dans cette colonne.
+_YEAR_FIRST = re.compile(r"(?:fiscal\s*)?year\W*", re.I)
+
+
+def _first_header_cell(trs: list) -> str:
+    return next((text for tr in trs[:3] for cell in tr if cell.tag in ("td", "th")
+                 if (text := (cell.text_content() or "").strip())), "")
 
 
 def _titled_sct_table(extractor: Any, tree: Any) -> Any:
-    """Le premier tableau de rémunération qui suit un passage qui en est le titre."""
+    """Le premier tableau de rémunération qui suit un passage qui en est le titre.
+
+    D203-11 : un en-tête sans « Name » ni « Principal » n'est admis que si sa première case
+    est l'exercice (VAC) ; la garde de D201 contre les tableaux de cibles reste sinon entière
+    (`docs/phase0/tableau-sans-nom.md`).
+    """
     for in_table in (False, True):
         for el in tree.iter():
             if el.tag not in extractor._HEADING_TAGS:
@@ -2028,7 +2040,8 @@ def _titled_sct_table(extractor: Any, tree: Any) -> Any:
                 ).lower()
                 score, valid = extractor._score_sct_table(head)
                 if (len(trs) >= 3 and valid and all(w in head for w in _SCT_HEADERS)
-                        and ("name" in head or "principal" in head)):
+                        and ("name" in head or "principal" in head
+                             or _YEAR_FIRST.fullmatch(_first_header_cell(trs)))):
                     found.append((score, len(trs), table))
             if found:
                 return max(found, key=lambda item: item[:2])[2]
@@ -2955,6 +2968,10 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
     total. Une ligne sur quatre au plus peut le DÉPASSER quand huit autres prouvent
     les colonnes, comme en D211 (BW : 60 $ d'écart chez l'émetteur) ; une somme
     inférieure dit une colonne laissée de côté (GERN), et tout est refusé.
+
+    D203-11 : sous huit lignes justes, une ligne hors de son total passe quand
+    `_read_as_published` la prouve (OFIX imprime 1 811 906 sous des cases qui font
+    1 811 918) ; la proportion d'une sur quatre reste exigée.
     """
     if any(len(e.name.split()) < 2 or _TITLE_LINE.match(e.name) or _FUNCTION_WORD.search(e.name)
            for e in entries):
@@ -2962,7 +2979,8 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
     paid = [e for e in entries if any(getattr(e, c) is not None for c in _COMPENSATION_COLUMNS)]
     tying = [e for e in paid if _on_total(e, _COMPENSATION_COLUMNS)]
     off = [e for e in paid if e not in tying]
-    if off and (len(tying) < MIN_TYING_GAINS or len(off) * 3 > len(tying)):
+    if off and (len(off) * 3 > len(tying) or len(tying) < MIN_TYING_GAINS and not all(
+            _read_as_published(e, tying, grids) for e in off)):
         return False
     if any(e.total is None or sum(
             getattr(e, c) or 0 for c in _COMPENSATION_COLUMNS if c != "total") < e.total for e in off):
@@ -3156,7 +3174,9 @@ def read_rows_under_year(extractor: Any) -> None:
             ) and not _omits_paid_row(entries, reading.grids):
                 return entries
             reading.aligned, reading.grids = True, []
-            far.rows_proven = bool(entries)
+            # D203-11, OFIX : rien n'étant servi, `_proven_table` juge la relecture ; le refus en
+            # bloc du tableau lointain cachait sept lignes justes derrière une que l'émetteur additionne mal.
+            far.rows_proven = True
             found = extract(tree) or []
             grids = reading.grids
         finally:

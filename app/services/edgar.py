@@ -1359,7 +1359,10 @@ class EDGARService:
     #
     # v73 (D203-10) : un en-tête de paie peut tenir onze lignes. Un payload v72 de LHX ne sert
     # aucun dirigeant (Kubasik 2025 : 25 617 590 publiés).
-    _GOVERNANCE_CACHE_VERSION = "v73"
+    #
+    # v74 (D203-11) : un tableau lointain ouvert par l'exercice, ou mal additionné sur une ligne
+    # par l'émetteur, est servi. Un payload v73 de VAC ou d'OFIX ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v74"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

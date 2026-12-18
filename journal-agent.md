@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 18:25 UTC — pilote local (Sonnet) : F146, le nom des patrons de Gulfport (`front#298`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR back ni ticket `arbitrage` ouvert. Dernière ligne livrée au back (D219-4), donc la première ligne front `PRÊT` : F146.
+- **Fait** : `personName` retire les mots de la colonne et le rôle `PEO\d*` : GPOR 2021 « Cutt » et « Wood », 2023 « Cutt » et « Reinhart ». Deux écarts à la liste du back, voulus : pas de branche « majuscule isolée » (elle mangerait l'initiale de `JohnDEvans`), pas de `\d+` seul (« Peo2 » deviendrait « Peo »).
+- **Mesuré** : fixture de la vraie route (GPOR, EOG, back après `#1232`). Contre mon énoncé de départ, EOG 2021 a bien deux patrons (`Mr.Thomas`, `Mr.Yacob`) : « inchangé » vaut pour leurs noms, pas pour « aucune vue ».
+- **Vérifié** : `check:proxy-peos` 30/30 ; build, 133 `check:*` et smoke à 0. `check:unit` a échoué deux fois sous charge (une lecture disque jsdom, puis un délai de 5 s sur un test ECharts sans rapport) ; le fichier relancé seul passe (9 tests). La CI tranche.
+- **Au réveil suivant** : après fusion de `front#298`, PR back qui passe F146 `LIVRÉ` ; puis D219-5, D203-20, D208-4.
+
 ## 2026-12-18 17:30 UTC — pilote local (Opus) : D219-4, un patron écrit sous deux noms (`#1232`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F145), donc la première dette du back.

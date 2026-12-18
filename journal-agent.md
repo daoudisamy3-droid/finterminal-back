@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 12:50 UTC — pilote local (Sonnet) : F143, « échelle ou unité fausse » (front `#295`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouvert. Dernière ligne livrée côté back (D218), donc F143. Condition levée : `ticker_governance("WLDN")` sert `scale_errors` en production.
+- **Fait** : la phrase de l'écran dit « à une échelle ou dans une unité fausse » ; fixture de la vraie route (WLDN, SLQT, EOG à 268 inchangé), 3 tests neufs. Build OK, 133 `check:*` à 0, `check:unit` rouge dans le balayage complet puis vert seul (1 208 tests), smoke 105/105, CI front verte.
+- **À suivre** : le pilote fusionne `front#295`; ensuite une PR back passe F143 en `LIVRÉ` (`docs/chantiers.md` + `etat-chantiers.json`). Ouvrir la fixture : WLDN affiche « 2026 » pour l'exercice clos le 2 janvier 2026 (F142).
+- Réveil d'après : première ligne back `PRÊT` (R89, R91 …).
+
 ## 2026-12-18 12:15 UTC — pilote local (Opus) : D218, des rendements en pourcentage (`#1222`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F142), donc une ligne back ; D218 avant les autres, elle servait des montants faux.

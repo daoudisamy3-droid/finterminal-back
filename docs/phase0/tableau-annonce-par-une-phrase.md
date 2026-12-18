@@ -1,0 +1,44 @@
+# D203-20 : un tableau de paie sans titre, annoncé par une phrase, n'est pas lu (NTRB, MDBH, PANL, BNKK)
+
+Cause, règle et critères écrits le 2026-12-18, **avant** de lire le panel.
+Rejouer : `python -m scripts.measure_tableau_annonce`.
+
+## Constat
+
+Circulaires relues avec la chaîne de `main` (`235f7beb`) : aucune ligne servie, aucun tableau reconnu.
+
+| Titre | Ce que l'émetteur écrit au-dessus du tableau |
+|---|---|
+| `NTRB` | une phrase de portée (« … collectively as our “named executive officers” ; ») |
+| `MDBH` | « Our named executive officers for the years ended … are (in thousands): » |
+| `PANL` | « The following table sets forth the total compensation for the fiscal years ended … » |
+| `BNKK` | une phrase de portée, aucun titre |
+| `ITP` | « The following compensation table summarizes … » ; et le **même** tableau pour ses administrateurs |
+
+`NTRB` a deux autres causes : « Option/ Awards(1)$ » n'est pas reconnu, et l'émetteur additionne mal une ligne
+(Sheridan 2024 : 295 110 de cases pour un total imprimé de 285 110). `MDBH` écrit « Shares » pour les actions.
+
+## Règle
+
+- **R1** : quand **aucun** passage de la circulaire n'est un titre de tableau de paie, un tableau est reconnu à ses
+  intitulés (nom, exercice, salaire, total). Écarté si la phrase du dessus parle d'administrateurs sans parler de
+  dirigeants (`ITP`), ou si elle ou l'en-tête dit une paie cible, réalisée, pro forma ou supplémentaire.
+- **R2** : à la relecture seulement (`_NEAR_TITLES`), « Option/ Awards » est une colonne d'options et « Shares » une
+  colonne d'actions.
+- Les gardes ne bougent pas : chaque ligne sur son total publié ; une ligne que l'émetteur additionne mal ne passe que
+  si la ligne imprimée le prouve (`_proven_table`). Chaque nom est une personne.
+
+## Critères (fixés avant lecture)
+
+- **C0** : `NTRB` 8 lignes dont une hors total (Sheridan 2024, telle que publiée), `MDBH` 6, `PANL` 6, `BNKK` 7 ; `ITP` ne
+  sert pas ses administrateurs comme des dirigeants.
+- **C1** : R1 ne touche pas une circulaire qui a un titre (par construction). Les grilles gelées où paraît un intitulé de
+  R2 sont rejouées avant et après : aucun montant servi ne change, aucune ligne ne disparaît.
+- **C2** : panel neuf, les circulaires de 2025 et 2026 que la recherche plein texte de la SEC rend, par semestre, pour
+  « Name and Principal Position » et « All Other Compensation » sans « Summary Compensation Table ». Aucun montant déjà
+  servi ne change ; toute ligne gagnée tombe sur son total, ou est prouvée telle que publiée.
+- **C3** : chaque société gagnée est relue contre sa circulaire : le bon tableau, des dirigeants, le bon exercice.
+- **C4** : le compte des lignes non lues ne change que là où il dit vrai.
+- **C5** : la lecture d'aucune société du panel ne dépasse 9 s (la moitié du plafond de 18 s).
+- **Refus** : un seul montant servi faux, ou un administrateur servi comme dirigeant. Aucune règle retouchée après
+  lecture sans un panel de plus.

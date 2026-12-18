@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 07:50 UTC — pilote local (Opus) : D203-14, la paie des dirigeants de BlackBerry (`#1216`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-14, première dette `PRÊT` du tableau.
+- **Fait** : « JenniferArmstrong-Owen » (deux lignes d'une même case) passait pour la suite du poste d'un autre dirigeant, ce qui vidait tout le tableau ; l'espace est remise quand la ligne ouvre un bloc. Cache `v77`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `BB` 15 lignes (0 avant), toutes sur leur total. 2 653 + 2 471 grilles gelées : `BB` seule change. Six circulaires neuves seulement sur deux panels, rien n'y bouge.
+- **Trouvé** : la cause écrite dans la file (notes collées, « Equity Awards ») était fausse ; `rows_not_read` saute une ligne au salaire égal au total.
+- **Outils** : `mesures/pytest_parts.py 4` lance la suite entière en quatre parts (10 105 tests, 24 min avec le rejeu du gel en même temps) ; `attendre_fichier.py`, brouillon d'un réveil passé, a été réécrit.
+- **À relire après déploiement** : `ticker_governance("BB")` (15 dirigeants, `rows_not_read` 0).
+- **Au réveil suivant** : une ligne front si une est prête, sinon D203-15 (`SMR`, `HCAT`), D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 06:25 UTC — pilote local (Opus) : D203-13, la paie des dirigeants de Nutex Health (`#1215`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT` ; D203-13, première dette `PRÊT` du tableau.

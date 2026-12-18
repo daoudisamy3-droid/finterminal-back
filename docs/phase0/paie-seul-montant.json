@@ -1,0 +1,178 @@
+{
+ "C0_control": {
+  "RMCO": [
+   3,
+   3,
+   0
+  ],
+  "NXTT": [
+   7,
+   7,
+   0
+  ],
+  "CAPS": [
+   8,
+   8,
+   0
+  ],
+  "ZEO": [
+   6,
+   6,
+   0
+  ],
+  "ACCS": [
+   0,
+   0,
+   6
+  ],
+  "ITP": [
+   0,
+   0,
+   null
+  ]
+ },
+ "C1_gel": {
+  "grids": 2653,
+  "changed": [
+   [
+    "SYBT",
+    {
+     "fired": [
+      "R3"
+     ],
+     "rows": [
+      0,
+      15
+     ],
+     "unread": [
+      15,
+      0
+     ],
+     "moved": [],
+     "off_total": [
+      [
+       "James A. Hillebrand",
+       2025
+      ],
+      [
+       "Philip S. Poindexter",
+       2025
+      ],
+      [
+       "T. Clay Stinnett",
+       2025
+      ],
+      [
+       "Michael V. Rehm",
+       2025
+      ],
+      [
+       "William M. Dishman III",
+       2025
+      ]
+     ]
+    }
+   ],
+   [
+    "CBNK",
+    {
+     "fired": [
+      "R3"
+     ],
+     "rows": [
+      0,
+      6
+     ],
+     "unread": [
+      6,
+      0
+     ],
+     "moved": [],
+     "off_total": [
+      [
+       "Edward F. Barry",
+       2025
+      ],
+      [
+       "Steven M. Poynot",
+       2025
+      ]
+     ]
+    }
+   ],
+   [
+    "DSNY",
+    {
+     "fired": [
+      "R2"
+     ],
+     "rows": [
+      6,
+      6
+     ],
+     "unread": [
+      0,
+      0
+     ],
+     "moved": [],
+     "off_total": []
+    }
+   ]
+  ]
+ },
+ "panel": {
+  "companies": 138,
+  "served": 132,
+  "still_empty_unread": [
+   "EVFM",
+   "FOCL",
+   "SURG"
+  ],
+  "changed": {
+   "DSNY": {
+    "fired": [
+     "R2"
+    ],
+    "rows": [
+     6,
+     6
+    ],
+    "unread": [
+     0,
+     0
+    ],
+    "moved": [],
+    "off_total": []
+   },
+   "BTOC": {
+    "fired": [
+     "R1"
+    ],
+    "rows": [
+     0,
+     8
+    ],
+    "unread": [
+     5,
+     0
+    ],
+    "moved": [],
+    "off_total": []
+   }
+  }
+ },
+ "C5_slowest": [
+  [
+   14.48,
+   "FOCL"
+  ],
+  [
+   4.42,
+   "EVFM"
+  ],
+  [
+   4.19,
+   "SURG"
+  ]
+ ]
+}

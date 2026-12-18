@@ -6247,9 +6247,14 @@ def test_a_far_table_with_one_row_misadded_by_the_issuer_is_served_as_published(
         assert governance.unread_pay_rows([vars(e) for e in found], untitled_extractor, page) == 0
 
 
-@pytest.mark.parametrize(("tying", "served"), [(6, True), (5, False)])
-def test_misadded_rows_are_one_in_four_at_most_in_a_far_table(untitled_extractor, tying, served):
-    """Une ligne sur quatre au plus : six justes portent deux lignes fausses, cinq non."""
+@pytest.mark.parametrize(("tying", "served"), [(4, True), (3, False)])
+def test_misadded_rows_are_one_in_three_at_most_in_a_far_table(untitled_extractor, tying, served):
+    """Une ligne sur trois au plus : quatre justes portent deux lignes fausses, trois non.
+
+    C'était une sur quatre avant D203-21. La limite vidait SYBT (cinq totaux de 2025 mal additionnés
+    sur quinze lignes) et CBNK, alors que chaque montant imprimé y est servi ; elle ne cède que
+    quand TOUTES les lignes hors total sont prouvées telles qu'imprimées.
+    """
     off = [["Aviva McPherron - President", "2025", "447,297", "—", "1,349,517", "15,104", "1,811,906"],
            ["Max Reinhardt - Senior Officer", "2025", "400,000", "—", "100,000", "10,012", "510,000"]]
     found = untitled_extractor.extract_summary_compensation(
@@ -6678,6 +6683,86 @@ def test_the_sentence_says_the_table_is_another_one(untitled_extractor, sentence
     page = _pay_page([_PLAIN], _ANN_2026, title=sentence)
     assert not untitled_extractor.extract_summary_compensation(page)
     assert governance.unread_pay_rows([], untitled_extractor, page) is None
+
+
+# RMCO, circulaire du 15/05/2026, recopiée : chacun n'a que son salaire.
+_RMCO_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)", "Stock Awards ($)",
+                "Option Awards ($)", "All Other Compensation ($)", "Total ($)"]
+_RMCO = (["Thomas Sauve", "2025", "100,000", "-0-", "-0-", "-0-", "-0-", "100,000"],
+         ["Chief Executive Officer", "2024", "100,000", "-0-", "-0-", "-0-", "-0-", "100,000"],
+         ["Amanda Kruse (1)", "2025", "100,000", "-0-", "-0-", "-0-", "-0-", "100,000"],
+         ["Chief Financial Officer", "2024", "-0-", "-0-", "-0-", "-0-", "-0-", "-0-"])
+
+
+def _spaced(row):
+    """Une case vide entre deux colonnes, comme l'émetteur les publie."""
+    return [c for cell in row for c in (cell, "")]
+
+
+def _served_pay(extractor, page):
+    return [vars(e) for e in extractor.extract_summary_compensation(page) or []]
+
+
+def test_a_table_of_lone_salaries_is_read_by_rank(untitled_extractor):
+    """D203-21 : aucune somme ne prouve les colonnes, le rang de chaque case les dit."""
+    page = _pay_page([_spaced(_RMCO_HEADER)], *map(_spaced, _RMCO))
+    rows = _served_pay(untitled_extractor, page)
+    assert [(r["name"], r["year"], r["salary"], r["total"]) for r in rows if r["total"]] == [
+        ("Thomas Sauve", 2025, 100000, 100000), ("Thomas Sauve", 2024, 100000, 100000),
+        ("Amanda Kruse", 2025, 100000, 100000)]
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+@pytest.mark.parametrize("header, rows", [
+    # Une case de moins que d'intitulés : le rang ne dit plus rien.
+    (_RMCO_HEADER, [[*row[:3], "", *row[4:]] for row in _RMCO]),
+    # Le seul montant est sous un intitulé qu'on ne reconnaît pas.
+    (["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)", "Stock Awards ($)", "Option Awards ($)",
+      "Perquisites of the Spouse ($)", "Total ($)"],
+     [[row[0], row[1], "-0-", "-0-", "-0-", "-0-", row[2], row[7]] for row in _RMCO]),
+    # Le montant n'est pas le total.
+    (_RMCO_HEADER, [[*row[:7], row[7].replace("100", "120")] for row in _RMCO]),
+])
+def test_lone_amounts_are_refused_when_the_rank_proves_nothing(untitled_extractor, header, rows):
+    assert not _served_pay(untitled_extractor, _pay_page([_spaced(header)], *map(_spaced, rows)))
+
+
+def test_other_annual_compensation_is_the_other_column(untitled_extractor):
+    """D203-21 : CAPS, dont le directeur général n'est payé en 2024 que par cette colonne."""
+    page = _pay_page(
+        [["Name and Principal Position", "Year", "Salary(1)", "Bonus(2)", "Other Annual Compensation",
+          "Nonqualified deferred compensation earnings", "Total Compensation"]],
+        ["Matthew Lipman", "2025", "198,077", "-", "8,774", "-", "206,851"],
+        ["CEO", "2024", "-", "-", "48,000", "-", "48,000"],
+        ["Edward Schultz(3)", "2025", "238,760", "27,808", "-", "-", "266,568"],
+        ["CFO", "2024", "216,161", "-", "-", "-", "216,161"])
+    assert [(r["name"], r["other_compensation"], r["total"]) for r in _served_pay(untitled_extractor, page)] == [
+        ("Matthew Lipman", 8774, 206851), ("Matthew Lipman", 48000, 48000),
+        ("Edward Schultz", None, 266568), ("Edward Schultz", None, 216161)]
+
+
+_ZEO = (["Timothy Bridgewater", "2025", "390,000", "—", "—", "—", "390,000"],
+        ["Chairman, CEO", "2024", "260,000", "6,806,272", "—", "215,000", "7,281,272"],
+        ["Cannon Holbrook CFO", "2025", "225,000", "578,250", "—", "25,000", "828,250"],
+        ["", "2024", "135,577", "26,250", "—", "—", "161,827"],
+        ["Stirling Adams GC", "2025", "290,000", "732,450", "—", "—", "957,450"],
+        ["", "2024", "225,308", "26,250", "—", "119,785", "371,373"])
+_ZEO_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Stock Awards ($)(1)",
+               "Non-Equity Incentive Plan Compensation ($)", "All Other Compensation ($)", "Total ($)"]
+
+
+def test_one_row_in_three_may_be_badly_added_when_all_are_printed_so(untitled_extractor):
+    """D203-21 : ZEO additionne mal les deux lignes d'Adams ; elles sont servies telles quelles et comptées."""
+    rows = _served_pay(untitled_extractor, _pay_page([_ZEO_HEADER], *_ZEO))
+    assert len(rows) == 6
+    assert (rows[4]["name"], rows[4]["salary"], rows[4]["stock_awards"], rows[4]["total"]) == (
+        "Stirling Adams", 290000, 732450, 957450)
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 2
+
+
+def test_half_the_rows_badly_added_empties_the_table(untitled_extractor):
+    wrong = [*_ZEO[:3], ["", "2024", "135,577", "26,250", "—", "—", "171,827"], *_ZEO[4:]]
+    assert not _served_pay(untitled_extractor, _pay_page([_ZEO_HEADER], *wrong))
 
 
 def test_a_titled_table_keeps_the_others_out(untitled_extractor):

@@ -27,6 +27,7 @@ le nom de Steven Knerr.
 - **R2** : « Other Annual Compensation » est la colonne des autres avantages, à la relecture seulement (`_NEAR_TITLES`).
 - **R3** : des lignes que l'émetteur additionne mal passent jusqu'à une pour deux justes (au lieu d'une pour trois) si
   **toutes** sont prouvées telles qu'imprimées (`_read_as_published`). Elles sont comptées par `rows_off_total`.
+- **R4** (ajoutée sur `ZEO`, avant lecture du panel) : « GC » à la fin d'un nom est le poste (« Stirling Adams GC »).
 
 ## Critères (fixés avant lecture)
 
@@ -41,3 +42,27 @@ le nom de Steven Knerr.
 - **C4** : le compte des lignes non lues tombe à 0 chez les sociétés gagnées.
 - **C5** : aucune lecture ne dépasse 9 s.
 - **Refus** : un seul montant servi faux ou sous un autre nom. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultat (2026-12-18)
+
+Panel : 138 circulaires neuves, 132 servies après le lot. Aucune règle n'a été retouchée après lecture.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `RMCO` 3, `NXTT` 7, `CAPS` 8, `ZEO` 6, aucune ligne non lue ; `ACCS` et `ITP` restent vides |
+| C1 | tenu : 2 653 grilles gelées rejouées, trois changent, aucun montant servi ne bouge. `SYBT` (0 → 15 lignes) et `CBNK` (0 → 6) par R3, `DSNY` par R2 (deux cases vides remplies, les deux lignes tombent alors sur leur total) |
+| C2 | tenu : aucun montant déjà servi ne change ; `BTOC` gagne 8 lignes par R1, `DSNY` ses deux cases |
+| C3 | tenu : les quatre tableaux relus case par case. `SYBT` imprime 938 882 sous des cases qui font 939 884 (Dishman 2025) ; `CBNK` imprime 30 000 $ de plus que ses cases pour Barry et Poynot en 2025. Servis tels quels |
+| C4 | tenu : 0 ligne non lue chez toutes les sociétés gagnées |
+| C5 | **manqué** : `FOCL` prend 14 s. Le défaut est antérieur (13,3 et 14,5 s avant le lot, 14,2 et 14,0 s après, mesurés seuls). Les autres sont sous 4,5 s |
+
+**Preuve mince hors du gel** : un seul cas neuf pour R1 (`BTOC`), un pour R2 (`DSNY`, aussi dans le gel), aucun pour R4 ;
+R3 n'a de cas neufs que dans le gel (`SYBT`, `CBNK`), pas dans le panel.
+
+R3 change une décision de D203-5, tenue par un test : une ligne sur trois au plus peut manquer son total, au lieu d'une
+sur quatre, et seulement si toutes sont prouvées telles qu'imprimées. L'ancienne limite vidait `SYBT` et `CBNK`.
+
+## Restent
+
+- `EVFM`, `FOCL`, `SURG` : un tableau reconnu, aucune ligne servie, cause non cherchée. `REED` : un total laissé vide.
+- `SYBT`, administrateurs : les jetons d'Arvin sont servis à 71 $ pour un total de 126 565 ; circulaire non relue.

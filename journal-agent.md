@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 15:50 UTC — pilote local (Opus) : D219-2, le total de deux patrons (`#1229`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc la première dette.
+- **D219 relue en production** : `SOUN` sert un seul patron par exercice, médiane 322 475. Conforme.
+- **Fait** : une ligne égale à la somme de toutes les autres n'est plus un patron ; elle passe dans `peos_combined`. Cache `v86`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 16 exercices chez 10 sociétés sur 2 146, dont cinq que D219 n'avait pas vues (`NGS`, `SLNG`, Decoy, AiRWA, Alaunos) ; aucune personne réelle retirée.
+- **Non prouvé** : 2 065 circulaires de 2025, aucun dégât, mais aucune société nouvelle.
+- **Trouvé** : `PHUN` 2022 et 2023 sert la paie versée de chacun comme sa paie publiée (D219-3).
+- **À relire après déploiement** : `ticker_governance("PHUN")` (deux patrons par an, `peos_combined` 485 369 en 2025), `("EOG")` inchangé.
+- **Au réveil suivant** : F145 une fois `v86` en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 15:10 UTC — pilote local (Opus) : D219, les faux patrons de SoundHound (`#1228`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc D219 (un chiffre faux affiché).

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 16:40 UTC — pilote local (Opus) : D219-3, le patron coupé en deux (`#1230`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage` ouvert. `front#297` (F145) en CI, donc la première dette du back.
+- **Fait** : une personne balisée sous un nom par colonne est réunie ; un versé balisé en paie publiée change de colonne. Cache `v87`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 18 exercices chez six sociétés sur 2 146 (`GPOR`, `CXAI`, `SOWG`, CapForce, Alset, `PHUN`) ; 2 035 circulaires de 2024, 5 exercices, dont une société nouvelle (PVH). Tous relus, aucune personne réunie à tort.
+- **Non prouvé** : la règle de la mauvaise colonne ne repose que sur Phunware (sa circulaire la confirme).
+- **F145** : CI de `front#297` verte à 16:27 UTC. Après sa fusion, la passer `LIVRÉ` dans une PR back.
+- **À relire après déploiement** : `ticker_governance("GPOR")` (un patron en 2025, 7 320 257 et 14 436 146), `("PHUN")` (2023 : 495 700 et 282 551 en versé), `("EOG")` inchangé.
+- **Au réveil suivant** : F145, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 16:20 UTC — pilote local (Opus) : F145, la paie de deux patrons ensemble (`front#297`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au back (D219-2), donc F145.

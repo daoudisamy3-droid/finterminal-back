@@ -5619,21 +5619,28 @@ _OFIX_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)"
                 "All Other Compensation ($)", "Total ($)"]
 
 
-@pytest.mark.parametrize(("other", "served"), [
-    ("15,104", True),  # 1 811 918 imprimés sous 1 811 906 : l'émetteur additionne mal, de 12 $
-    ("15,000", False),  # 1 811 814 sous 1 811 906 : une somme inférieure dit une colonne non lue
+@pytest.mark.parametrize(("other", "unread", "served"), [
+    ("15,104", None, True),  # 1 811 918 imprimés sous 1 811 906 : l'émetteur additionne mal, de 12 $
+    # D203-15 : 1 811 814 sous 1 811 906, refusé jusque-là comme une colonne non lue. Il n'y en a
+    # aucune ici, chaque montant imprimé est servi (HCAT) ; la garde tient quand il y en a une :
+    ("15,000", None, True),
+    ("15,000", "92", False),
 ])
 def test_a_far_table_with_one_row_misadded_by_the_issuer_is_served_as_published(
-        untitled_extractor, other, served):
+        untitled_extractor, other, unread, served):
     """D203-11, OFIX : sept lignes justes sur huit ; le tableau lointain était refusé en bloc."""
     mcpherron = ["Aviva McPherron - President, Global", "2025", "447,297", "—", "1,349,517", other,
                  "1,811,906"]
-    page = _pay_page([_OFIX_HEADER], *_OFIX, mcpherron)
+    header, rows = _OFIX_HEADER, [*_OFIX, mcpherron]
+    if unread:
+        header = [*header[:6], "Tax Gross-Ups", header[6]]
+        rows = [[*row[:6], unread if row is mcpherron else "—", row[6]] for row in rows]
+    page = _pay_page([header], *rows)
     found = untitled_extractor.extract_summary_compensation(page) or []
     assert len(found) == (8 if served else 0)
     if served:
         assert (found[-1].name, found[-1].other_compensation, found[-1].total) == (
-            "Aviva McPherron", 15104, 1811906)
+            "Aviva McPherron", int(other.replace(",", "")), 1811906)
         assert governance.unread_pay_rows([vars(e) for e in found], untitled_extractor, page) == 0
 
 
@@ -5796,3 +5803,81 @@ def test_a_glued_word_without_its_year_is_not_a_person():
     """Le poste sur sa propre ligne, sans exercice : rien ne dit que c'est quelqu'un d'autre."""
     cell = "BlackRockPresident"
     assert governance._unglued_name("BlackRock", cell, [["Ann Lee", "2026", "1,000"], [cell, "", ""]]) is None
+
+
+# HCAT, circulaire 2026, recopiée : Alger 2023 est imprimée 823 615 sous des cases qui font 769 615.
+_HCAT_HEADER = ["Name and Principal Position", "Year", "Salary", "Bonus(1)", "Stock Awards(2)",
+                "Nonequity Incentive Plan Compensation(3)", "All Other Compensation(4)", "Total"]
+_HCAT = (["Daniel Burton(4), Chief Executive Officer", "2025", "525,000", "—", "3,444,040", "—", "22,119",
+          "3,991,159"],
+         ["", "2024", "525,000", "—", "4,685,318", "267,388", "16,435", "5,494,141"],
+         ["Jason Alger, Chief Financial Officer", "2025", "353,125", "—", "1,623,106", "—", "12,241", "1,988,472"],
+         ["", "2024", "338,333", "—", "826,581", "108,441", "13,800", "1,287,155"],
+         ["", "2023", "217,250", "—", "495,014", "36,026", "21,325", "823,615"])
+
+
+def test_a_row_the_issuer_totals_too_high_is_served_as_published(untitled_extractor):
+    """D203-15, HCAT : chaque montant imprimé est servi, c'est l'émetteur qui additionne mal.
+
+    Le tableau est loin de son titre, comme chez l'émetteur : juste dessous, il était déjà servi.
+    """
+    page = _pay_page([_HCAT_HEADER], *_HCAT)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.stock_awards, e.total) for e in found] == [
+        ("Daniel Burton", 2025, 3444040, 3991159), ("Daniel Burton", 2024, 4685318, 5494141),
+        ("Jason Alger", 2025, 1623106, 1988472), ("Jason Alger", 2024, 826581, 1287155),
+        ("Jason Alger", 2023, 495014, 823615)]
+    rows = [vars(e) for e in found]
+    assert governance.rows_off_total(rows, governance._COMPENSATION_COLUMNS) == 1
+    assert governance.unread_pay_rows(rows, untitled_extractor, page) == 0
+
+
+def test_a_row_under_its_total_with_an_unread_column_still_refuses_the_table(untitled_extractor):
+    """GERN : 54 000 $ imprimés sous un intitulé inconnu ; la ligne n'est pas servie comme entière."""
+    rows = [[*row[:7], "54,000" if row[1] == "2023" else "—", row[7]] for row in _HCAT]
+    page = _pay_page([[*_HCAT_HEADER[:7], "Tax Gross-Ups", "Total"]], *rows)
+    assert not untitled_extractor.extract_summary_compensation(page)
+
+
+# SMR, circulaire 2026, recopiée : « RSUs », et l'appel de note devant le montant.
+_SMR_HEADER = ["Name and Principal Position", "Year", "Salary ($)", "Option Awards ($)(1)", "RSUs ($) (2)",
+               "Non-equity Incentive plan compensation ($)(3)", "One-time bonus ($)(4)",
+               "All other Compensation ($)(5)", "Total ($)"]
+_SMR = (["John L. Hopkins", "2025", "632,615", "—", "2,899,987", "512,785", "—", "(6) 38,686", "4,084,073"],
+        ["President and Chief", "2024", "613,817", "1,375,000", "1,000,000", "402,457", "—", "36,797", "3,428,071"],
+        ["Executive Officer", "2023", "600,000", "—", "1,219,789", "425,700", "—", "34,731", "2,280,220"],
+        ["", "2022", "600,000", "—", "1,576,472", "568,800", "450,000", "15,355", "3,210,627"],
+        ["Clayton Scott", "2025", "426,172", "—", "1,200,000", "138,138", "—", "(9) 61,427", "1,825,737"],
+        ["Chief Commercial", "2024", "414,390", "343,750", "250,000", "144,745", "—", "53,753", "1,206,638"],
+        ["Officer", "2023", "401,905", "—", "591,637", "153,432", "—", "38,941", "1,185,915"],
+        ["", "2022", "375,000", "—", "700,000", "192,322", "—", "37,456", "1,304,778"])
+
+
+def test_restricted_units_are_read_when_nothing_is_served(untitled_extractor):
+    """D203-15, SMR : D208 ne lisait « RSUs » que dans un tableau déjà servi."""
+    page = _pay_page([_SMR_HEADER], *_SMR)
+    found = untitled_extractor.extract_summary_compensation(page) or []
+    assert [(e.name, e.year, e.bonus, e.stock_awards, e.other_compensation, e.total) for e in found] == [
+        ("John L. Hopkins", 2025, None, 2899987, 38686, 4084073),
+        ("John L. Hopkins", 2024, None, 1000000, 36797, 3428071),
+        ("John L. Hopkins", 2023, None, 1219789, 34731, 2280220),
+        ("John L. Hopkins", 2022, 450000, 1576472, 15355, 3210627),
+        ("Clayton Scott", 2025, None, 1200000, 61427, 1825737),
+        ("Clayton Scott", 2024, None, 250000, 53753, 1206638),
+        ("Clayton Scott", 2023, None, 591637, 38941, 1185915),
+        ("Clayton Scott", 2022, None, 700000, 37456, 1304778)]
+    assert governance.unread_pay_rows([vars(e) for e in found], untitled_extractor, page) == 0
+
+
+def test_a_count_of_restricted_units_is_not_read_as_awards(untitled_extractor):
+    header = [c.replace("RSUs ($) (2)", "RSUs (#)") for c in _SMR_HEADER]
+    assert not untitled_extractor.extract_summary_compensation(_pay_page([header], *_SMR))
+
+
+@pytest.mark.parametrize(("cell", "amount"), [
+    ("(6) 38,686", 38686), ("(12) $ 30,870", 30870), ("(6) 1,200,000", 1200000),
+    ("38,686 (6)", 38686), ("(38,686)", -38686),
+    ("(6)", None), ("(8) —", None), ("(6) 38,686 12,000", None),
+])
+def test_a_note_before_the_amount(untitled_extractor, cell, amount):
+    assert untitled_extractor._parse_comp_dollar(cell) == amount

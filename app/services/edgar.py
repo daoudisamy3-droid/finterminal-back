@@ -1371,7 +1371,10 @@ class EDGARService:
     #
     # v77 (D203-14) : un prénom collé au nom n'est plus la suite du poste de la personne d'avant.
     # Un payload v76 de BB ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v77"
+    #
+    # v78 (D203-15) : une ligne que l'émetteur totalise trop haut, « RSUs » et une note devant un
+    # montant ne vident plus le tableau. Un payload v77 de HCAT ou de SMR ne sert aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v78"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

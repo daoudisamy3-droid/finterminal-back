@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 15:10 UTC — pilote local (Opus) : D219, les faux patrons de SoundHound (`#1228`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc D219 (un chiffre faux affiché).
+- **Fait** : les lignes de calcul entre paie publiée et paie versée, et la ligne des autres dirigeants, ne sont plus des patrons. Cache `v85`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : population entière, 2 146 sociétés, moitié gelée jusqu'à la règle figée. `SOUN` est la seule de son espèce ; six autres ont le défaut voisin. 13 exercices changés, relus ; aucun montant servi ne change.
+- **Trouvé par la vraie chaîne, pas par les tests** : la médiane juste de `SOUN` ne tenait que par une fausse ligne. Un ratio tronqué (28 pour 28,92) la vérifie maintenant ; `FSBW` y gagne la sienne.
+- **Non tenu** : d'autres faux patrons restent (`GPOR`, `PHUN`…), dette D219-2.
+- **À relire après déploiement** : `ticker_governance("SOUN")` (9 326 833 en 2025, `peos` à `null`, médiane 322 475), `("EOG")` inchangé.
+- **Au réveil suivant** : D219-2, D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 14:30 UTC — pilote local (Opus) : D203-19, les tableaux de paie au titre inhabituel (`#1227`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F144), donc une ligne back.

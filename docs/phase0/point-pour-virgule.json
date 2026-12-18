@@ -1,0 +1,717 @@
+{
+ "gel": {
+  "grids": 5307,
+  "changed": {
+   "CSBB executives": {
+    "printed": [
+     [
+      "2024",
+      "330,000",
+      "47,500",
+      "21,788",
+      "399.278"
+     ]
+    ],
+    "served": [
+     {
+      "before": [],
+      "after": [
+       {
+        "name": "Eddie L. Steiner",
+        "title": "President and CEO of CSB and Chairman of the Bank",
+        "year": 2024,
+        "salary": 330000,
+        "bonus": 47500,
+        "other_compensation": 21788,
+        "total": 399278,
+        "off": 10
+       }
+      ]
+     },
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "AVT executives": {
+    "printed": [
+     [
+      "Chief People Officer",
+      "2025",
+      "560,000",
+      "1,273,247",
+      "—",
+      "302.400",
+      "87,152",
+      "23,599",
+      "2,246,398"
+     ],
+     [
+      "2024",
+      "560,000",
+      "1,126,697",
+      "—",
+      "218.400",
+      "97,467",
+      "18,590",
+      "2,021,154"
+     ]
+    ],
+    "served": [
+     {
+      "before": [
+       {
+        "name": "Ken E. Arnold",
+        "title": "Chief People Officer",
+        "year": 2025,
+        "salary": 560000,
+        "stock_awards": 1273247,
+        "non_equity_incentive": 302,
+        "pension_change": 87152,
+        "other_compensation": 23599,
+        "total": 2246398,
+        "off": -302098
+       },
+       {
+        "name": "Ken E. Arnold",
+        "title": "Chief People Officer",
+        "year": 2024,
+        "salary": 560000,
+        "stock_awards": 1126697,
+        "non_equity_incentive": 218,
+        "pension_change": 97467,
+        "other_compensation": 18590,
+        "total": 2021154,
+        "off": -218182
+       }
+      ],
+      "after": [
+       {
+        "name": "Ken E. Arnold",
+        "title": "Chief People Officer",
+        "year": 2025,
+        "salary": 560000,
+        "stock_awards": 1273247,
+        "non_equity_incentive": 302400,
+        "pension_change": 87152,
+        "other_compensation": 23599,
+        "total": 2246398,
+        "off": 0
+       },
+       {
+        "name": "Ken E. Arnold",
+        "title": "Chief People Officer",
+        "year": 2024,
+        "salary": 560000,
+        "stock_awards": 1126697,
+        "non_equity_incentive": 218400,
+        "pension_change": 97467,
+        "other_compensation": 18590,
+        "total": 2021154,
+        "off": 0
+       }
+      ]
+     },
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "SYBT directors": {
+    "printed": [
+     [
+      "Arvin",
+      "71.400",
+      "54,000",
+      "-",
+      "-",
+      "-",
+      "1,165",
+      "126,565"
+     ]
+    ],
+    "served": [
+     {
+      "before": [
+       {
+        "name": "Arvin",
+        "fees_earned": 71,
+        "stock_awards": 54000,
+        "other_compensation": 1165,
+        "total": 126565,
+        "off": -71329
+       }
+      ],
+      "after": [
+       {
+        "name": "Arvin",
+        "fees_earned": 71400,
+        "stock_awards": 54000,
+        "other_compensation": 1165,
+        "total": 126565,
+        "off": 0
+       }
+      ]
+     },
+     [
+      11,
+      11
+     ]
+    ]
+   }
+  }
+ },
+ "panel": {
+  "circulars": 600,
+  "errors": [],
+  "with_such_a_cell": 20,
+  "changed": [
+   {
+    "cik": 722313,
+    "name": "NORTECH SYSTEMS INC  (NSYS)  (CIK 0000722313)",
+    "filed": "2025-04-01",
+    "accession": "0001641172-25-002010",
+    "document": "formdef14a.htm",
+    "printed": [
+     [
+      "Amy S. Fredregill",
+      "46,625",
+      "21,910",
+      "-",
+      "68.535"
+     ]
+    ],
+    "served": {
+     "executives": null,
+     "directors": [
+      {
+       "before": [
+        {
+         "name": "Amy S. Fredregill",
+         "fees_earned": 46625,
+         "stock_awards": 21910,
+         "total": 69,
+         "off": 68466
+        }
+       ],
+       "after": [
+        {
+         "name": "Amy S. Fredregill",
+         "fees_earned": 46625,
+         "stock_awards": 21910,
+         "total": 68535,
+         "off": 0
+        }
+       ]
+      },
+      [
+       7,
+       7
+      ]
+     ]
+    }
+   },
+   {
+    "cik": 8947,
+    "name": "AZZ INC  (AZZ)  (CIK 0000008947)",
+    "filed": "2025-05-27",
+    "accession": "0001104659-25-052771",
+    "document": "tm2512608-1_def14a.htm",
+    "printed": [
+     [
+      "Bryan Stovall",
+      "$",
+      "212,231",
+      "4.495",
+      "6,235",
+      "$",
+      "599,246"
+     ],
+     [
+      "2023",
+      "418,032",
+      "—",
+      "524,800",
+      "—",
+      "550.130",
+      "—",
+      "14,424",
+      "1,507,386"
+     ]
+    ],
+    "served": {
+     "executives": [
+      {
+       "before": [],
+       "after": [
+        {
+         "name": "Bryan Stovall",
+         "title": "Chief Operating Officer – Metal Coatings",
+         "year": 2023,
+         "salary": 418032,
+         "stock_awards": 524800,
+         "non_equity_incentive": 550130,
+         "other_compensation": 14424,
+         "total": 1507386,
+         "off": 0
+        }
+       ]
+      },
+      [
+       15,
+       16
+      ]
+     ],
+     "directors": null
+    }
+   }
+  ],
+  "not_served": [
+   [
+    "WESBANCO INC  (WSBC, WSBCP)  (CIK 0000203596)",
+    [
+     [
+      "Jackson",
+      "$900,057",
+      "$637,500",
+      "75%",
+      "Pre-Tax Pre-Provision EPS",
+      "15%",
+      "$2.678",
+      "$3.150",
+      "$3.623",
+      "$3.480",
+      "$111,864"
+     ],
+     [
+      "Core Earnings Per Share",
+      "15%",
+      "$1.845",
+      "$2.170",
+      "$2.496",
+      "$2.400",
+      "$111,989"
+     ],
+     [
+      "Weiss, Jr.",
+      "$450,003",
+      "$261,105",
+      "75%",
+      "Pre-Tax Pre-Provision EPS",
+      "15%",
+      "$2.678",
+      "$3.150",
+      "$3.623",
+      "$3.480",
+      "$55,929"
+     ],
+     [
+      "Core Earnings Per Share",
+      "15%",
+      "$1.845",
+      "$2.170",
+      "$2.496",
+      "$2.400",
+      "$55,991"
+     ]
+    ]
+   ],
+   [
+    "FRP HOLDINGS, INC.  (FRPH)  (CIK 0000844059)",
+    [
+     [
+      "John D. Baker III Chief Executive Officer starting May 8, 2024",
+      "3,050",
+      "29,480",
+      "$31.440",
+      "12/31/2033"
+     ],
+     [
+      "1,890",
+      "—",
+      "$22.250",
+      "12/05/2027"
+     ],
+     [
+      "5,260",
+      "—",
+      "$22.985",
+      "12/04/2028"
+     ],
+     [
+      "John D. Baker II Chief Executive Officer until May 8, 2024",
+      "9,110",
+      "—",
+      "$18.775",
+      "03/12/2027"
+     ]
+    ]
+   ],
+   [
+    "MURPHY OIL CORP  (MUR)  (CIK 0000717423)",
+    [
+     [
+      "Roger W. Jenkins",
+      "Retirement Plan of Murphy Oil Corporation",
+      "23.208",
+      "1,301,784",
+      "—"
+     ],
+     [
+      "Murphy Oil Corporation Supplemental Executive Retirement Plan",
+      "23.208",
+      "14,405,483",
+      "—"
+     ],
+     [
+      "Thomas J. Mireles",
+      "Retirement Plan of Murphy Oil Corporation",
+      "19.417",
+      "503,339",
+      "—"
+     ],
+     [
+      "Murphy Oil Corporation Supplemental Executive Retirement Plan",
+      "19.417",
+      "1,079,978",
+      "—"
+     ]
+    ]
+   ],
+   [
+    "RESIDEO TECHNOLOGIES, INC.  (REZI)  (CIK 0001740332)",
+    [
+     [
+      "Net Revenue (Constant Currency)(50%)",
+      "$5,886",
+      "$6,540",
+      "$7,194",
+      "$6.596",
+      "100.9%",
+      "109%",
+      "54%"
+     ],
+     [
+      "Anthony Trunzo",
+      "$669,900",
+      "100%",
+      "129.2%",
+      "$865.511"
+     ]
+    ]
+   ],
+   [
+    "Silence Therapeutics plc  (SLN, SLNCF)  (CIK 0001479615)",
+    [
+     [
+      "14/09/2023",
+      "48.000",
+      "—",
+      "—",
+      "—",
+      "48,000",
+      "$",
+      "5.13",
+      "—",
+      "15/09/23",
+      "12/09/33"
+     ]
+    ]
+   ],
+   [
+    "SECURITY FEDERAL CORP  (SFDL)  (CIK 0000818677)",
+    [
+     [
+      "J. Chris Verenes",
+      "2024",
+      "ARM",
+      "360,514",
+      "351,331",
+      "9,183",
+      "12,012",
+      "3.625"
+     ],
+     [
+      "2023",
+      "ARM",
+      "371,275",
+      "360,514",
+      "10,761",
+      "7,475",
+      "2.125"
+     ],
+     [
+      "Roy G. Lindburg",
+      "2024",
+      "ARM",
+      "218,003",
+      "175,809",
+      "42,194",
+      "6,660",
+      "3.625"
+     ],
+     [
+      "2023",
+      "ARM",
+      "246,274",
+      "218,003",
+      "28,271",
+      "4,776",
+      "2.125"
+     ]
+    ]
+   ],
+   [
+    "Babcock & Wilcox Enterprises, Inc.  (BW, BWNB, BWSN, BW-PA)  (CIK 0001630805)",
+    [
+     [
+      "Mr. Dziewisz",
+      "Qualified Plan",
+      "27.333",
+      "634,346",
+      "—"
+     ]
+    ]
+   ],
+   [
+    "DOUGLAS DYNAMICS, INC  (PLOW)  (CIK 0001287213)",
+    [
+     [
+      "Mark Van Genderen",
+      "$",
+      "15,525",
+      "—",
+      "$",
+      "11,544",
+      "—",
+      "__",
+      "$",
+      "27.069"
+     ]
+    ]
+   ],
+   [
+    "UNITED BANCORP INC /OH/  (UBCP)  (CIK 0000731653)",
+    [
+     [
+      "Audit Fees",
+      "$",
+      "183,181",
+      "$",
+      "173.242"
+     ]
+    ]
+   ],
+   [
+    "Murphy USA Inc.  (MUSA)  (CIK 0001573516)",
+    [
+     [
+      "Mindy K. West",
+      "Murphy USA Supplemental Executive Retirement Plan",
+      "17.247",
+      "738,935",
+      "—"
+     ]
+    ]
+   ],
+   [
+    "PENSKE AUTOMOTIVE GROUP, INC.  (PAG)  (CIK 0001019849)",
+    [
+     [
+      "2022",
+      "114.93",
+      "9,291",
+      "1,067,843",
+      "23,563",
+      "181,673",
+      "9.287",
+      "86,552",
+      "1,336,068"
+     ]
+    ]
+   ],
+   [
+    "STURM RUGER & CO INC  (RGR)  (CIK 0000095029)",
+    [
+     [
+      "2023",
+      "$3,380,797",
+      "$2,528,716",
+      "$1,274,886",
+      "$1,001,893",
+      "$127.41",
+      "$142.589",
+      "$48,215",
+      "22%"
+     ]
+    ]
+   ],
+   [
+    "HUNTINGTON BANCSHARES INC /MD/  (HBAN, HBANL, HBANM, HBANP)  (CIK 0000049196)",
+    [
+     [
+      "Net\n    income applicable to Common Shares",
+      "$",
+      "1,801",
+      "$",
+      "1.220"
+     ],
+     [
+      "Adjusted\n    Net Income applicable to Common Shares",
+      "$",
+      "1,851",
+      "$",
+      "1.254"
+     ]
+    ]
+   ],
+   [
+    "UNIVERSAL ELECTRONICS INC  (UEIC)  (CIK 0000101984)",
+    [
+     [
+      "Paul D. Arling",
+      "2/8/2018",
+      "52,595",
+      "—",
+      "44.950",
+      "2/8/2025"
+     ],
+     [
+      "2/13/2019",
+      "63,230",
+      "—",
+      "27.065",
+      "2/13/2026"
+     ],
+     [
+      "2/12/2020",
+      "59,320",
+      "—",
+      "46.170",
+      "2/12/2027"
+     ],
+     [
+      "2/11/2021",
+      "43,805",
+      "—",
+      "59.430",
+      "2/11/2028"
+     ]
+    ]
+   ],
+   [
+    "CLEARONE INC  (CLRO)  (CIK 0000840715)",
+    [
+     [
+      "Derek\n    Graham",
+      "10,000",
+      "—",
+      "2.500",
+      "12-14-2020",
+      "12-14-2026"
+     ],
+     [
+      "15,000",
+      "15,000",
+      "(1)",
+      "1.010",
+      "06-15-2023",
+      "06-15-2029"
+     ]
+    ]
+   ],
+   [
+    "Northwest Bancshares, Inc.  (NWBI)  (CIK 0001471265)",
+    [
+     [
+      "Robert M. Campana",
+      "Director",
+      "Home equity line of credit",
+      "851,601",
+      "7.240",
+      "629,570",
+      "852,946",
+      "52,409"
+     ],
+     [
+      "Robert M. Campana",
+      "Director",
+      "Mortgage loan",
+      "159,928",
+      "1.750",
+      "127,917",
+      "32,011",
+      "2,543"
+     ],
+     [
+      "Robert M. Campana",
+      "Director",
+      "Mortgage loan to family member",
+      "338,967",
+      "3.750",
+      "329,990",
+      "8,977",
+      "12,558"
+     ],
+     [
+      "Robert M. Campana",
+      "Director",
+      "Home equityline of credit",
+      "851,601",
+      "7.240",
+      "629,570",
+      "852,946",
+      "52,409"
+     ]
+    ]
+   ],
+   [
+    "HERBALIFE LTD.  (HLF)  (CIK 0001180262)",
+    [
+     [
+      "John DeSimone",
+      "05/19/2016",
+      "116,560",
+      "31.255",
+      "05/09/2026(1)"
+     ],
+     [
+      "02/27/2017",
+      "122,528",
+      "28.595",
+      "02/27/2027(1)"
+     ],
+     [
+      "Frank Lamberti",
+      "03/02/2015",
+      "14,070",
+      "15.220",
+      "03/02/2025(1)"
+     ],
+     [
+      "02/29/2016",
+      "12,540",
+      "27.375",
+      "02/28/2026(1)"
+     ]
+    ]
+   ],
+   [
+    "Innoviva, Inc.  (INVA)  (CIK 0001080014)",
+    [
+     [
+      "(9)",
+      "—",
+      "—",
+      "—",
+      "—",
+      "8.068",
+      "139,980"
+     ]
+    ]
+   ]
+  ]
+ }
+}

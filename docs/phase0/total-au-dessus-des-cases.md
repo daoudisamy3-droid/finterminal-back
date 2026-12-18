@@ -44,3 +44,39 @@ Deux panels neufs, sans titre gelé ni relu par un lot de paie : `neuf`, le tira
   aucune par la recherche ciblée. `cible_2` : « Bonus RSUs » et « Principal Position Year Salary », 2025 et
   2026, soit une trentaine de petites sociétés, là où un total mal additionné est le plus probable.
 - **Refus** : un seul montant servi faux. Aucune règle retouchée après lecture sans un panel de plus.
+
+## Résultats (2026-12-18)
+
+Règles non retouchées après lecture (`total-au-dessus.json`).
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `SMR` 19 lignes payées (et 5 exercices sans paie, servis vides), toutes sur leur total ; `HCAT` 13 (et 1 vide), Alger 2023 seule hors total ; lignes non lues 0 chez les deux |
+| C1 | tenu : 2 653 grilles de dirigeants gelées, aucun montant changé, aucune ligne perdue ; deux sociétés gagnent des lignes |
+| C2 | tenu : 2 471 grilles d'administrateurs gelées, aucun changement |
+| C3 | tenu : les six sociétés changées sont relues ci-dessous |
+| C4 | tenu, **mais faible** : 15 circulaires neuves seulement (2, puis 13), aucune lecture n'y change. Pas de régression, pas de preuve de gain hors du gel |
+| C5 | tenu : la plus lente est `CMTL` (7,0 puis 9,6 s, machine chargée), non touchée ; `SMR` passe de 9,8 à 2,2 s, les relectures suivantes n'ayant plus lieu |
+
+**Relu contre ce que l'émetteur imprime** :
+
+- `SMR` : Hopkins 2025, 632 615 + 2 899 987 + 512 785 + 38 686 = 4 084 073 (montant balisé).
+- `HCAT` : Burton 2025, 525 000 + 3 444 040 + 22 119 = 3 991 159 (montant balisé).
+- `NEE` (NextEra, 11 → 12 lignes) : la paie 2023 de John Ketchum manquait, son salaire étant tapé
+  « 1,575.000 ». 1 575 000 + 10 568 909 + 2 599 993 + 4 636 800 + 811 026 + 399 396 = 20 591 124, au
+  dollar près, et c'est le montant balisé. Elle était refusée parce que le total d'un AUTRE dirigeant
+  (Sieving 2023) dépasse ses cases de 50 001 $ chez l'émetteur.
+- `PED` (8 lignes, 0 avant) : Schick 2024 est publiée 1 000 $ au-dessus de ses cases ; les sept autres sont justes.
+- `TXMD` (4 lignes, 0 avant) : Walker 2024 est publiée 50 000 $ au-dessus de ses cases ; les trois autres sont justes.
+- `AQMS` (gel, 6 lignes, 0 avant) : Cotton 2024 est publiée 6 000 $ au-dessus ; les cinq autres sont justes.
+
+## Limites
+
+- Une ligne admise sous son total est servie telle que publiée : `rows_off_total` la compte, rien ne dit
+  laquelle des cases l'émetteur a mal tapée.
+- Un test de D203-11 (`OFIX`, 92 $ sous le total) encodait l'ancienne décision, tout refuser. Il est changé
+  exprès : aucune colonne n'y est oubliée. La garde est reprise par le même cas avec une colonne non lue.
+- L'intitulé de Schick garde son appel de note (« Officer# »).
+- **Versé à D203-16** : `ESCA` (une colonne « Director Fees » chez un dirigeant), `VUZI`, `CMTL`, les huit
+  titres sans tableau trouvé, sept titres des panels neufs au compte `null`, et le compte `rows_not_read`
+  qui saute une ligne au salaire égal au total (`TXMD` disait 2 pour 4).

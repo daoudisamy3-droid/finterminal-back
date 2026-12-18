@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 14:30 UTC — pilote local (Opus) : D203-19, les tableaux de paie au titre inhabituel (`#1227`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au front (F144), donc une ligne back.
+- **Fait** : « Summary Compensation » sans « Table » est reconnu comme titre, « DiscretionaryBonus » comme prime. Cache `v84`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : `PCAR` 15 lignes, `RBC` 15, `COFS` 7, `DOMH` 5, `CVGI` 12 ; sur 149 circulaires tirées, `SOUN` 15, `NTWK` 8 et `QTI` 8 en plus, relues une à une. Aucun montant déjà servi ne change.
+- **Non tenu** : `DYNR` se lit en 5,7 s au lieu de 1,2 et reste vide (« 20,000- » imprimé par l'émetteur).
+- **Trouvé** : `SOUN` sert des ajustements comme des patrons, dont un à -10 054 500 $ ; D219 ouverte.
+- **À relire après déploiement** : `ticker_governance("PCAR")`, `("RBC")`, `("SOUN")` (15 lignes chacune), `("EOG")` inchangé.
+- **Au réveil suivant** : D219 (un chiffre faux affiché), puis D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 14:20 UTC — pilote local (Sonnet) : F144 passe LIVRÉ côté file (back `#1226`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Front `#296` fusionnée à 13:59 UTC, la file n'était pas à jour.

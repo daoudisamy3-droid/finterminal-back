@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 16:40 UTC",
-      "reveil_precedent": "D219-3 : le patron de Gulfport n'est plus compté deux fois",
-      "reveil_prochain": "F145 à passer en LIVRÉ après sa fusion, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8",
+      "mis_a_jour": "2026-12-18 17:05 UTC",
+      "reveil_precedent": "F145 : l'écran montre la paie publiée pour deux patrons ensemble (front#297)",
+      "reveil_prochain": "D219-4, D203-20, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 530 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 531 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 558 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 13 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -857,13 +857,14 @@
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
     { "ref": "F143", "type": "lot", "titre": "Front : dire aussi quand un rendement est retiré parce qu'il est publié en pourcentage", "etat": "LIVRÉ", "pr": "front#295", "note": "Un mot à corriger dans la phrase sous le graphique de paie." },
     { "ref": "F144", "type": "lot", "titre": "Front : dire qu'une convocation plus récente existe", "etat": "LIVRÉ", "pr": "front#296", "note": "Une phrase et un lien près des résolutions, dans Détention, Gouvernance." },
-    { "ref": "F145", "type": "lot", "titre": "Front : montrer la paie publiée pour deux patrons ensemble", "etat": "PRÊT", "pr": "—", "note": "Une ligne à part sous les dirigeants de l'année, dans Détention, Gouvernance." },
+    { "ref": "F145", "type": "lot", "titre": "Front : montrer la paie publiée pour deux patrons ensemble", "etat": "LIVRÉ", "pr": "front#297", "note": "Une ligne à part sous les dirigeants de l'année, dans Détention, Gouvernance." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 17:05 UTC", "etape": "Gouvernance : la paie de deux patrons ensemble (F145)", "resultat": "Chez Phunware, l'écran montre en 2025 Jeremy Krol (307 400 $), Stephen Chen (178 000 $) et, sur une ligne à part, « Les deux ensemble » (485 400 $), sans compter ce total comme une troisième personne.", "suite": "D219-4, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 16:40 UTC", "etape": "Gouvernance : le patron coupé en deux (D219-3)", "resultat": "Gulfport affichait deux patrons en 2025 pour un seul, sa paie publiée sur une ligne et sa paie versée sur l'autre. Six sociétés sur 2 146 sont corrigées, dont Phunware, qui montrait la paie versée dans la colonne de la paie publiée. Les circulaires de 2024 confirment la première règle sur une société nouvelle, PVH.", "suite": "F145 à passer en LIVRÉ après sa fusion, puis D219-4, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 15:50 UTC", "etape": "Gouvernance : le total de deux patrons (D219-2)", "resultat": "Phunware affichait trois patrons en 2025 ; le troisième était la somme des deux autres. Dix sociétés sur 2 146 avaient ce défaut, elles sont corrigées, et le total publié reste servi à part. Les circulaires de 2025 ne montrent aucun dégât, mais aucune société nouvelle non plus.", "suite": "F145 une fois en ligne, sinon D219-3, D203-20, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 15:00 UTC", "etape": "Gouvernance : les faux patrons de SoundHound (D219)", "resultat": "Des lignes de calcul étaient affichées comme des dirigeants, l'une avec une paie négative. Elles sortent, parce que leur somme mène exactement de la paie publiée à la paie versée. Les 2 146 circulaires américaines ont été passées en revue : six autres sociétés corrigées d'un défaut voisin.", "suite": "Une ligne front si une est prête, sinon D219-2, D203-20, D208-4, D212-5, D212-10, D210-8." },

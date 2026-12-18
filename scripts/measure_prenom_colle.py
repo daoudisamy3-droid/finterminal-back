@@ -35,7 +35,7 @@ RAWS = (ROOT / "prenom-colle-brut.json", ROOT / "prenom-colle-brut-2.json")
 OUT = ROOT / "prenom-colle.json"
 BEFORE = "6078a49f"
 # titre : lignes servies, puis des totaux publies (exercice, total) qui doivent l'etre
-CONTROL = {"BB": (14, ((2024, 8417333), (2025, 1975876)))}
+CONTROL = {"BB": (15, ((2024, 8417333), (2025, 1975876)))}
 OPEN = (*CONTROL, "VUZI", "PED", "SMR", "HCAT", "ESCA", "TXMD", "CMTL", "THRY", "NUTX", "ALNT",
         "FTK", "TRON", "VAC", "OFIX", "LHX", "KO", "EOG", "CRWD", "TMDX", "PODD")
 QUERIES = (("Bonus Equity Awards", "Salary Equity Awards"), ("Equity Awards Non-Equity Incentive",))
@@ -56,7 +56,7 @@ def panels() -> dict[str, list[str]]:
     done = sum(p.exists() for p in RAWS)
     partial.QUERIES = QUERIES[done]
     suffix = f"_{done + 1}" if done else ""
-    return {"vu": list(OPEN), f"neuf{suffix}": neuf,
+    return {f"vu{suffix}": list(OPEN), f"neuf{suffix}": neuf,
             f"cible{suffix}": partial._targets(frozen | read | {*OPEN, *neuf}, partial.YEARS[done])}
 
 
@@ -130,7 +130,8 @@ def main(argv: list[str] | None = None) -> int:
         target.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "\n",
                           encoding="utf-8")
         return 0
-    panels_ = {panel: rows for path in RAWS if path.exists()
+    # Le second gel nomme aussi `vu` ses temoins : `vu_2` ici, il n'ecrase pas le premier.
+    panels_ = {"vu_2" if path == RAWS[1] and panel == "vu" else panel: rows for path in RAWS if path.exists()
                for panel, rows in json.loads(path.read_text(encoding="utf-8"))["panels"].items()}
     result: dict = {
         panel: omis.base.analyse(rows) | {
@@ -139,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
             "C5_slowest": max(([r[t]["seconds"], s, t] for s, r in rows.items() if "_error" not in r
                                and "no_proxy" not in r for t in ("executives", "directors")),
                               default=None)}
+        if rows else {"titles": 0}
         for panel, rows in panels_.items()}
     if panels_:
         result["C0_control"] = _checked(panels_["vu"])

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 06:20 UTC",
-      "reveil_precedent": "D203-13 : la paie des dirigeants de Nutex Health est lue",
-      "reveil_prochain": "une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-14",
+      "mis_a_jour": "2026-12-18 07:30 UTC",
+      "reveil_precedent": "D203-14 : la paie des dirigeants de BlackBerry est lue",
+      "reveil_prochain": "une ligne front si une est prête, sinon D203-15, D208-4, D212-5, D212-10, D210-8",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -841,13 +841,15 @@
     { "ref": "D203-11", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Marriott Vacations, Orthofix et NuScale", "etat": "LIVRÉ", "pr": "#1212", "note": "Marriott Vacations (15 lignes) et Orthofix (8 lignes) sont lus ; les autres passent à D203-12." },
     { "ref": "D203-12", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Allient, NuScale et BlackBerry", "etat": "LIVRÉ", "pr": "#1214", "note": "Allient est lu (13 lignes) : le tableau des objectifs de prime cachait le vrai. Aucun montant déjà affiché ne change ; les autres passent à D203-13." },
     { "ref": "D203-13", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Nutex Health, BlackBerry et Vuzix", "etat": "LIVRÉ", "pr": "#1215", "note": "Nutex Health est lu (16 lignes) : les titres des colonnes étaient imprimés au-dessus des noms. Gagnés aussi : FTK, TRON, LeMaitre (LMAT), Vishay (VSH). Aucun montant déjà affiché ne change ; BlackBerry passe à D203-14." },
-    { "ref": "D203-14", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez BlackBerry, Vuzix et NuScale", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents ou mal lus, une cause par société. Ni détenues ni suivies." },
+    { "ref": "D203-14", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez BlackBerry, Vuzix et NuScale", "etat": "LIVRÉ", "pr": "#1216", "note": "BlackBerry est lu (15 lignes, cinq dirigeants sur trois ans) : un prénom collé au nom faisait refuser tout le tableau. Aucun montant déjà affiché ne change ; les autres sociétés passent à D203-15." },
+    { "ref": "D203-15", "type": "dette", "titre": "Gouvernance : aucune paie de dirigeant affichée chez Vuzix, NuScale et Health Catalyst", "etat": "PRÊT", "pr": "—", "note": "Aucun montant faux, des tableaux absents ou mal lus, une cause par société. Ni détenues ni suivies." },
     { "ref": "D202", "type": "dette", "titre": "Gouvernance : la paie d'un dirigeant est servie comme le salaire médian des employés", "etat": "LIVRÉ", "pr": "#1143", "note": "Tiptree n'affiche plus la paie de son président comme salaire médian ; aucune détenue ni suivie." },
     { "ref": "D196", "type": "dette", "titre": "Gouvernance : des salaires fabriqués quand plusieurs années sont dans la même case", "etat": "LIVRÉ", "pr": "#1134", "note": "Des montants impossibles ne sont plus affichés ; les années sont séparées quand le total le confirme. Aucune société détenue ni suivie." },
     { "ref": "F133", "type": "lot", "titre": "Gouvernance : l'écran dit pourquoi le salaire médian est retiré", "etat": "LIVRÉ", "note": "Fiche d'une action, Détention, Gouvernance : sous le tiret, une phrase dit pourquoi le salaire médian est retiré.", "pr": "front#285" },
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 07:30 UTC", "etape": "Gouvernance : un tableau de paie resté vide (D203-14)", "resultat": "BlackBerry affiche maintenant ses cinq dirigeants sur trois ans : 15 lignes, toutes égales à leur total publié. Rien d'autre ne change sur plus de 5 000 tableaux relus.", "suite": "Une ligne front si une est prête, sinon D203-15, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 06:20 UTC", "etape": "Gouvernance : un tableau de paie resté vide (D203-13)", "resultat": "Nutex Health affiche maintenant ses dirigeants : 16 lignes. Quatre autres sociétés aussi (FTK, TRON, LeMaitre, Vishay). Deux sociétés se trompent dans un total ; les lignes sont montrées telles que publiées.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-14." },
     { "date": "2026-12-18 03:20 UTC", "etape": "Secteurs : la page de détail relue en ligne (R88)", "resultat": "Sur la technologie (XLK), l'écran sert bien la cotation depuis le 22/12/1998 et la pire baisse de -82 % (mars 2000 à octobre 2002), les chiffres attendus. Rien à corriger.", "suite": "D208-4, D212-5, D212-10, D210-8, D203-12, puis R89." },
     { "date": "2026-12-18 02:50 UTC", "etape": "Gouvernance : deux tableaux de paie restés vides (D203-11)", "resultat": "Marriott Vacations et Orthofix affichent maintenant leurs dirigeants : 15 et 8 lignes. Chez Orthofix, la société se trompe de 12 $ dans un total ; la ligne est montrée telle que publiée.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-12." },

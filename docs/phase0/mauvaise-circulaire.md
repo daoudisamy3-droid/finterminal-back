@@ -61,3 +61,31 @@ Critères, sur un **panel neuf** : la même population, telle qu'elle était au 
   les autres sont nommées.
 - **C0** et **C2** inchangés ; C2 tire ses dix sociétés dans la nouvelle liste.
 - **Refus** : le même. Une troisième règle demanderait un troisième panel.
+
+## Résultats de la seconde règle (2026-12-18)
+
+Règle non retouchée après lecture (`mauvaise-circulaire.json`, gel `mauvaise-circulaire-panels.json`).
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `MOD`, `FFAI`, `ANVS`, `JSPR`, `LKFN` passent à leur annuelle de 2026 ; `FLNT`, `PGY`, `FORM`, `EOG`, `CRWD` ne changent pas |
+| C1 bis | tenu : 84 sociétés changent sur 4 539 en 2026, 23 sur 4 174 en 2024. 31 documents écartés relus : convocations extraordinaires, avis et lettres, ou la même annuelle que sa révision balisée. Aucun n'est l'annuelle d'un exercice plus récent |
+| C4 | tenu : 81 sur 84 (96,4 %) et 22 sur 23 (95,7 %). `GTBIF` convoque les deux assemblées à la fois ; `JAGX` et `CCAQ` balisent leurs convocations ; `OPK`, voir plus bas |
+| C2 | tenu : 14 sur 15 servent des dirigeants, contre 1 avant ; aucune n'en perd. `MIR` reste à 0 (tableau non lu, administrateurs et paie contre performance gagnés) |
+| C3 | tenu : l'index déjà en cache suffit |
+
+`LKFN`, la plus lourde, se lit en 7,7 s seule et 18,4 s avec trois lectures en parallèle (plafond 18 s) : un premier
+appel chargé peut sortir en 503, la relance répond.
+
+## Limites
+
+- **`OPK` en 2024** : un complément de 12 000 caractères, balisé et déposé en `DEFR14A` six mois après l'annuelle non
+  balisée, aurait été pris à sa place, et la paie perdue. 1 cas sur 107, absent du panel de 2026. Non corrigé : une
+  troisième règle demande un troisième panel.
+- 14 sociétés gagnées par la première règle ne le sont plus. Quatre étaient fausses. Quatre sont des fonds (`ARCC`, `BTA`,
+  `OCSL`, `PSEC`). Six (`ATCH`, `BENF`, `BRTX`, `FEED`, `NSLR`, `WETH`) gardent une fiche vide : un rapport annuel s'est
+  glissé entre les deux circulaires, et l'index seul ne dit pas si la dernière est la nouvelle annuelle.
+- Une annuelle jamais balisée, cachée par une convocation, reste cachée. 140 sociétés ont une dernière circulaire non
+  balisée et une autre à 300 jours ou moins ; combien sont dans ce cas n'est pas mesuré.
+- Les résolutions de la convocation écartée ne sont plus servies : son lien l'est (`proxy.later_filing`).
+- `mauvaise-circulaire-brut.json` est le gel de la première règle, gardé comme preuve du refus ; le script ne le relit pas.

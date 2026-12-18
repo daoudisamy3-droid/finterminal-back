@@ -1386,7 +1386,10 @@ class EDGARService:
     #
     # v82 (D203-17) : une colonne « Severance » rejoint « All Other Compensation ». Un payload
     # v81 d'IP ne sert aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v82"
+    #
+    # v83 (D203-18) : une convocation extraordinaire ne cache plus la circulaire annuelle ; elle
+    # est nommée par `proxy.later_filing`. Un payload v82 de MOD est vide.
+    _GOVERNANCE_CACHE_VERSION = "v83"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2445,6 +2448,7 @@ def _fetch_governance_sync(
         "edgar_url": governance.edgar_index_url(
             selection["cik"], selection["accession_number"]
         ),
+        "later_filing": selection.get("later_filing"),  # D203-18
     }
 
     limiter.acquire_sync()

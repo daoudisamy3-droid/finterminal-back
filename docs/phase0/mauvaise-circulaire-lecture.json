@@ -1,0 +1,474 @@
+{
+ "MOD": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 1,
+   "proposals_with_recommendation": 1,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 4.3,
+   "filed": "2026-10-13",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 5,
+   "executive_compensation_rows": 12,
+   "director_compensation_rows": 10,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 3.0,
+   "filed": "2026-07-10",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "degraded": []
+  }
+ },
+ "FFAI": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 4.4,
+   "filed": "2026-11-16",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 10,
+   "director_compensation_rows": 3,
+   "voting_proposals": 9,
+   "proposals_with_recommendation": 8,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 3.6,
+   "filed": "2026-04-28",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "ANVS": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 5.0,
+   "filed": "2026-09-11",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 3,
+   "director_compensation_rows": 0,
+   "voting_proposals": 5,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.4,
+   "filed": "2026-04-30",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "JSPR": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 4,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 2.8,
+   "filed": "2026-10-19",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 8,
+   "director_compensation_rows": 7,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 1.6,
+   "filed": "2026-06-15",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "LKFN": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 0,
+   "proposals_with_recommendation": 0,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 0.0,
+   "filed": "2026-03-05",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": true,
+   "pay_vs_performance_years": 5,
+   "executive_compensation_rows": 13,
+   "director_compensation_rows": 11,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 3.6,
+   "filed": "2026-03-05",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "ACCH": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.1,
+   "filed": "2026-10-29",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": true,
+   "pay_vs_performance_years": 5,
+   "executive_compensation_rows": 13,
+   "director_compensation_rows": 8,
+   "voting_proposals": 4,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 4.4,
+   "filed": "2026-04-02",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "BOXL": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 8,
+   "proposals_with_recommendation": 8,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 2.0,
+   "filed": "2026-10-15",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 10,
+   "director_compensation_rows": 5,
+   "voting_proposals": 5,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 5.8,
+   "filed": "2026-05-05",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "CUE": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.5,
+   "filed": "2026-05-21",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 7,
+   "director_compensation_rows": 7,
+   "voting_proposals": 4,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 3.2,
+   "filed": "2026-03-16",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "DRK": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 2.5,
+   "filed": "2026-07-13",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 4,
+   "executive_compensation_rows": 5,
+   "director_compensation_rows": 3,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 1.6,
+   "filed": "2026-04-02",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "GTBP": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 4,
+   "proposals_with_recommendation": 4,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.1,
+   "filed": "2026-10-13",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 4,
+   "director_compensation_rows": 6,
+   "voting_proposals": 6,
+   "proposals_with_recommendation": 6,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 2.2,
+   "filed": "2026-07-02",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "MIR": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 0,
+   "proposals_with_recommendation": 0,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 0.1,
+   "filed": "2026-04-01",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 6,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 7,
+   "voting_proposals": 3,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 15.7,
+   "filed": "2026-04-01",
+   "years": [],
+   "degraded": []
+  }
+ },
+ "NXH": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 3.4,
+   "filed": "2026-08-19",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": true,
+   "pay_vs_performance_years": 5,
+   "executive_compensation_rows": 11,
+   "director_compensation_rows": 6,
+   "voting_proposals": 6,
+   "proposals_with_recommendation": 6,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 12.0,
+   "filed": "2026-03-27",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "QNRX": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 2,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.3,
+   "filed": "2026-10-02",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 5,
+   "director_compensation_rows": 5,
+   "voting_proposals": 5,
+   "proposals_with_recommendation": 5,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 3.4,
+   "filed": "2026-07-16",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "SUIG": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 4,
+   "director_compensation_rows": 5,
+   "voting_proposals": 5,
+   "proposals_with_recommendation": 5,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 1.8,
+   "filed": "2026-08-04",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 3,
+   "executive_compensation_rows": 4,
+   "director_compensation_rows": 5,
+   "voting_proposals": 5,
+   "proposals_with_recommendation": 5,
+   "awards_close_to_mnpi_rows": 6,
+   "seconds": 3.3,
+   "filed": "2026-08-13",
+   "years": [
+    2024,
+    2025
+   ],
+   "degraded": []
+  }
+ },
+ "TTSH": {
+  "before": {
+   "pay_ratio": false,
+   "pay_vs_performance_years": 0,
+   "executive_compensation_rows": 0,
+   "director_compensation_rows": 0,
+   "voting_proposals": 2,
+   "proposals_with_recommendation": 1,
+   "awards_close_to_mnpi_rows": null,
+   "seconds": 4.3,
+   "filed": "2025-11-05",
+   "years": [],
+   "degraded": []
+  },
+  "after": {
+   "pay_ratio": true,
+   "pay_vs_performance_years": 5,
+   "executive_compensation_rows": 12,
+   "director_compensation_rows": 5,
+   "voting_proposals": 4,
+   "proposals_with_recommendation": 3,
+   "awards_close_to_mnpi_rows": 0,
+   "seconds": 1.4,
+   "filed": "2025-04-11",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "degraded": [
+    "ceo_compensation"
+   ]
+  }
+ }
+}

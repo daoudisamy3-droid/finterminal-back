@@ -275,6 +275,10 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   2026-12-12 à D156 : une copie de travail laissée dans `mesures/` casse la
   collecte (`ImportPathMismatchError`) et rien ne tourne ; derrière `| tail`, la
   commande sort quand même en 0.
+- **Sur le pilote, `mv` demande une approbation** (mesuré le 2026-12-18 à D203-18) :
+  un gel à remplacer reste en place, le nouveau prend un autre nom. Et
+  `tests/test_governance_circulaire.py` lancé sans `tests/test_governance.py`
+  avant lui sort trois échecs (`edgar.proxy` introuvable) : les garder ensemble.
 - **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se

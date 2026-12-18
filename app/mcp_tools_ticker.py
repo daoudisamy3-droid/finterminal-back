@@ -1495,6 +1495,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 
+        `proxy.later_filing` nomme une circulaire plus récente que celle qui
+        est lue : une convocation extraordinaire, sans paie ni ratio (MOD). Ses
+        résolutions ne sont PAS dans `voting_proposals` ; son lien, si.
+
         `no_proxy_filed` ÉTAIT FAUX sur les tickers dont `company_tickers.json`
         pointe une holding qui ne dépose aucun rapport annuel. Le proxy est
         désormais cherché dans l'union des dépôts des deux CIK, et `cik_source`

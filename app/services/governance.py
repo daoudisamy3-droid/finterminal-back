@@ -45,6 +45,7 @@ import threading
 import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, NamedTuple
 
@@ -200,6 +201,9 @@ def select_proxy(submissions: Any) -> dict[str, Any] | None:
         accession = str(accessions[index]).strip()
         if not accession:
             continue
+        latest = index
+        index = _annual_circular(recent, latest)
+        accession = str(accessions[index]).strip()
         # Le CIK est celui de la LIGNE quand l'index est fusionné, et ce n'est
         # pas un raffinement : mesuré, la même accession lue avec le CIK de
         # l'en-tête fait échouer CHAQUE champ en `FilingNotFoundError` et rend un
@@ -215,16 +219,66 @@ def select_proxy(submissions: Any) -> dict[str, Any] | None:
             names = submissions.get(cik_resolution.MERGED_ENTITY_NAMES)
             if isinstance(names, dict):
                 entity = names.get(line_cik)
+        later = None
+        if latest < index:  # D203-18 : écartée, mais nommée
+            passed_over = str(accessions[latest]).strip()
+            later = {
+                "form": PROXY_FORM,
+                "filed_date": str(dates[latest]),
+                "accession_number": passed_over,
+                "edgar_url": edgar_index_url(
+                    cik_resolution.row_cik(recent, passed_over) or submissions.get("cik"),
+                    passed_over,
+                ),
+            }
         return {
-            "form": PROXY_FORM,
+            "form": str(forms[index]).strip().upper(),
             "filed_date": str(dates[index]),
             "accession_number": accession,
             "cik": coerce_int(line_cik if line_cik is not None else submissions.get("cik")),
             "entity_name": clean_text(
                 entity if entity is not None else submissions.get("name")
             ),
+            "later_filing": later,
         }
     return None
+
+
+# D203-18 : une annuelle suit la précédente d'environ un an. Au-delà de 300 jours, la dernière
+# circulaire non balisée peut être la nouvelle annuelle (FLNT, 377 jours).
+_SAME_CYCLE_DAYS = 300
+
+
+def _annual_circular(recent: dict[str, Any], latest: int) -> int:
+    """La ligne de la circulaire annuelle, quand la dernière DEF 14A n'en est pas une (D203-18).
+
+    Une convocation extraordinaire se dépose sous la même forme que l'annuelle et la cachait :
+    la fiche de MOD sortait vide. L'annuelle balise la paie contre la performance, la
+    convocation ne balise rien, et l'index le dit (`isInlineXBRL`). Sans la colonne, ou sans
+    circulaire balisée dans le même cycle, `latest` reste choisie.
+
+    Un rapport annuel déposé entre les deux clôt un exercice de plus : `latest` peut être la
+    nouvelle annuelle, non balisée (ATXG, ELAB, RHEP, VTSI), et l'on servirait l'exercice
+    d'avant. Un fonds (dossier 811- ou 814-) ne balise pas de paie mais parfois une
+    convocation (OCSL). `docs/phase0/mauvaise-circulaire.md`.
+    """
+    marks = recent.get("isInlineXBRL") or []
+    files = recent.get("fileNumber") or []
+    forms, dates = recent["form"], [str(d) for d in recent["filingDate"]]
+    if len(marks) != len(forms) or marks[latest]:
+        return latest
+    if len(files) == len(forms) and str(files[latest]).startswith(("811-", "814-")):
+        return latest
+    for index, form in enumerate(forms):
+        if str(form).strip().upper() not in (PROXY_FORM, "DEFR14A") or not marks[index]:
+            continue
+        gap = date.fromisoformat(dates[latest]) - date.fromisoformat(dates[index])
+        new_year = any(
+            str(f).strip().upper() in ("10-K", "10-KT") and dates[index] < d <= dates[latest]
+            for f, d in zip(forms, dates)
+        )
+        return latest if new_year or gap.days > _SAME_CYCLE_DAYS else index
+    return latest
 
 
 def has_extra_pages(submissions: Any) -> bool:

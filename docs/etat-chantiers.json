@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-18 22:37 UTC",
-      "reveil_precedent": "D203-23 : des paies ne sont plus divisées par mille (Avnet, Stock Yards)",
-      "reveil_prochain": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-24.",
+      "mis_a_jour": "2026-12-18 23:19 UTC",
+      "reveil_precedent": "D203-24 : des tableaux de paie vides sont lus (Evofem, SurgePays, Biotricity)",
+      "reveil_prochain": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-25.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -857,7 +857,8 @@
     { "ref": "D203-21", "type": "dette", "titre": "Gouvernance : les tableaux de paie qui restent vides, et le choix du bon document", "etat": "LIVRÉ", "pr": "#1237", "note": "Huit sociétés affichent des paies qui manquaient, dont Stock Yards Bancorp et Capital Bancorp. Aucune n'est détenue." },
     { "ref": "D203-22", "type": "dette", "titre": "Gouvernance : une fiche trop lente (EDAP TMS) et les derniers tableaux de paie vides", "etat": "LIVRÉ", "pr": "#1238", "note": "La fiche se lit quatre fois plus vite, rien d'autre ne change. Les tableaux vides passent à D203-23." },
     { "ref": "D203-23", "type": "dette", "titre": "Gouvernance : des paies divisées par mille (Avnet, Stock Yards)", "etat": "LIVRÉ", "pr": "#1239", "note": "Un point tapé pour une virgule : 302 $ affichés chez Avnet pour 302 400 publiés. Les tableaux vides passent à D203-24." },
-    { "ref": "D203-24", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Des tableaux absents, aucun montant faux connu. Ni détenues ni suivies." },
+    { "ref": "D203-24", "type": "dette", "titre": "Gouvernance : des tableaux de paie encore vides (Evofem, SurgePays, Biotricity)", "etat": "LIVRÉ", "pr": "#1240", "note": "Six petites sociétés montrent enfin leurs dirigeants, aucun montant déjà affiché ne change. Le reste passe à D203-25." },
+    { "ref": "D203-25", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez JAKKS Pacific, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Des tableaux absents, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -871,6 +872,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-18 23:19 UTC", "etape": "Gouvernance : des tableaux de paie encore vides (D203-24)", "resultat": "Evofem, SurgePays, Biotricity et trois autres petites sociétés n'affichaient aucun dirigeant. Leurs tableaux sont lus : la prime de fidélisation compte avec la prime, et un directeur parti plus tôt garde sa propre paie. Aucun changement sur 2 653 tableaux déjà connus ; un seul cas neuf sur 170 documents.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-25." },
     { "date": "2026-12-18 22:37 UTC", "etape": "Gouvernance : des paies divisées par mille (D203-23)", "resultat": "Quand une société tape un point au lieu d'une virgule, le bon montant est lu. Chez Avnet, une prime de 302 400 $ s'affichait 302 $. Cinq sociétés trouvées sur 5 307 tableaux et 600 documents neufs, aucune détenue.", "suite": "Une ligne front si une est prête, sinon D208-4, D212-5, D212-10, D210-8, D203-24." },
     { "date": "2026-12-18 21:57 UTC", "etape": "Gouvernance : des fiches lues plus vite (D203-22)", "resultat": "La lecture de la circulaire d'EDAP TMS passe de 12 à 3 secondes, celle d'EOG de 0,9 à 0,3 seconde, mesuré sur le poste. Sur 77 sociétés relues, aucune valeur affichée ne change. EDAP TMS reste sans tableau de paie : la moitié de ses totaux publiés ne tombent pas juste.", "suite": "Une ligne front si une est prête, sinon D203-23, D208-4, D212-5, D212-10, D210-8." },
     { "date": "2026-12-18 21:25 UTC", "etape": "Gouvernance : les tableaux de paie qui restaient vides (D203-21)", "resultat": "Stock Yards Bancorp, Capital Bancorp, Capstone, Zeo Energy et quatre petites sociétés n'affichaient aucun dirigeant ou des cases vides. Deux raisons : chacun n'y touche que son salaire, ou la société additionne mal quelques totaux. Les montants sont servis tels qu'imprimés, et les totaux faux sont comptés. Aucun montant déjà affiché ne change sur 2 653 tableaux.", "suite": "Une ligne front si une est prête, sinon D203-22, D208-4, D212-5, D212-10, D210-8." },

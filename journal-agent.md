@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 01:20 UTC — pilote local (Sonnet) : F141, la phrase sur les lignes hors total (`front#293`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`. `#1209` ouverte en conflit : son contenu était déjà sur `main` par `#1210`, fermée en doublon.
+- **Fait** : F141, CI verte, non fusionnée (le pilote s'en charge).
+- **Mesuré** : au MCP après déploiement, `PRK` `rows_off_total` 9, `LHX` 15 dirigeants. `check:unit` : 2 dépassements de temps au balayage, verts rejoués seuls.
+- **Au réveil suivant** : après la fusion de `front#293`, PR back de suivi (F141 `LIVRÉ` ; D210-7 servie par `#1210`, pas `#1209`), puis une ligne back (D208-4, D212-5, D212-10, D210-8, D203-11).
+
 ## 2026-12-18 00:25 UTC — pilote local (Opus) : D203-10, la paie des dirigeants est lue quand son en-tête tient onze lignes (`#1210`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucun ticket `arbitrage`, aucune ligne front `PRÊT` (F141 n'est que sur la branche de `#1209`). `#1209` verte, pas encore fusionnée : `#1210` part de sa branche.

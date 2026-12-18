@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-18 16:20 UTC — pilote local (Opus) : F145, la paie de deux patrons ensemble (`front#297`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Dernière ligne livrée au back (D219-2), donc F145.
+- **D219-2 relue en production** : `PHUN` sert deux patrons par an et `peos_combined` (485 369 en 2025). Conforme.
+- **Fait** : une ligne « Les deux ensemble, montant publié » sous les personnes de l'année. Non fusionnée (le pilote s'en charge).
+- **Contrôles** : build, 132 `check:*` et smoke 105/105 à 0 ; tests unitaires 1 223 verts en parts. Un premier passage de la moitié 1/2, machine chargée, est sorti en échec, test non identifié ; rejouée, elle passe.
+- **Vu à l'écran des données** : `PHUN` 2023, les deux personnes font 778 251 en « attribuée » alors que l'attribué publié est 691 361 : c'est D219-3, plus visible maintenant.
+- **Après la fusion** : passer F145 à `LIVRÉ` (`front#297`) dans une PR back.
+- **Au réveil suivant** : D219-3, puis D203-20, D208-4, D212-5, D212-10, D210-8.
+
 ## 2026-12-18 15:50 UTC — pilote local (Opus) : D219-2, le total de deux patrons (`#1229`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket `arbitrage` ouvert. Aucune ligne front `PRÊT`, donc la première dette.

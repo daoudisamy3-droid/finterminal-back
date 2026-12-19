@@ -1272,8 +1272,8 @@ NET_INCOME_CONCEPTS = ("NetIncomeLoss", "ProfitLoss")
 _ANNUAL_REPORTS = ("10-K", "10-KT", "20-F", "40-F")
 
 
-def reported_net_income(facts: Iterable[dict[str, Any]]) -> dict[str, list[float]]:
-    """Par fin d'exercice, chaque bénéfice net ANNUEL des rapports annuels."""
+def reported_by_year(facts: Iterable[dict[str, Any]]) -> dict[str, list[float]]:
+    """Par fin d'exercice, chaque montant ANNUEL des rapports annuels, pour un concept."""
     found: dict[str, list[float]] = {}
     for fact in facts:
         if str(fact.get("form")).removesuffix("/A") not in _ANNUAL_REPORTS or not fact.get("start"):

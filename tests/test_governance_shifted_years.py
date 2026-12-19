@@ -48,7 +48,7 @@ def test_the_annual_reports_prove_the_shift(years, reports, moved):
 def test_the_whole_row_moves_and_the_scale_is_then_checked():
     rows = [{"fiscal_year_end": e, "fiscal_year_end_tagged": None, "net_income": v,
              "peo_total_comp": 7529025.0, "scale_errors": []} for e, v in AMSC.items()]
-    got = governance.withhold_net_income(rows, AMSC_REPORTS)
+    got = governance.withhold_against_reports(rows, {"NetIncomeLoss": AMSC_REPORTS})
     assert got[-1] == {"fiscal_year_end": "2026-03-31", "fiscal_year_end_tagged": "2025-03-31",
                        "net_income": None, "peo_total_comp": 7529025.0, "scale_errors": ["net_income"]}
 
@@ -56,7 +56,7 @@ def test_the_whole_row_moves_and_the_scale_is_then_checked():
 def test_a_circular_on_its_own_dates_is_untouched():
     rows = [{"fiscal_year_end": "2025-12-31", "fiscal_year_end_tagged": None,
              "net_income": 4980000000.0, "scale_errors": []}]
-    assert governance.withhold_net_income(rows, {"2025-12-31": [4980000000]}) == rows
+    assert governance.withhold_against_reports(rows, {"NetIncomeLoss": {"2025-12-31": [4980000000]}}) == rows
 
 
 def test_every_year_carries_the_tagged_date_field():

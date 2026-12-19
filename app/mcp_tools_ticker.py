@@ -1505,8 +1505,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         investis (WLDN, -15,59) : `null` pour toute la circulaire ; et
         `net_income`, quand le rapport annuel publie le même à une puissance de
         dix près (JAKK, 38 milliards pour 38 millions ; ANET, 3 511 $) : le lire
-        alors dans `ticker_fundamentals`. `net_income` dans `degraded_fields` :
-        non vérifié, la SEC n'a pas répondu. `fiscal_year_end_tagged` : `null`, ou
+        alors dans `ticker_fundamentals`. `company_selected_measure_value` aussi,
+        quand les rapports annuels prouvent son échelle fausse (AMSC, 299 milliards
+        de chiffre d'affaires pour 299 millions ; FDX, 6 611 $) ; ailleurs son unité
+        est libre, celle du nom dans `company_selected_measure`, et non vérifiée.
+        L'un ou l'autre dans `degraded_fields` : non vérifié, la SEC n'a pas répondu. `fiscal_year_end_tagged` : `null`, ou
         la date FAUSSE que l'émetteur a balisée, un an à côté sur tout son tableau
         (ESTC, AMSC, HHS) ; `fiscal_year_end` est alors la vraie, prouvée par les
         bénéfices des rapports annuels. Pas de proxy déposé -> 200 avec des

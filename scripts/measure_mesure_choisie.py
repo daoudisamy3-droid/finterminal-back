@@ -49,7 +49,7 @@ def _read(path: str, names: list[str]) -> dict[str, dict]:
             gaap = {c: body["facts"].get("us-gaap", {}).get(c, {}).get("units", {}).get("USD", [])
                     for c in CONCEPTS}
             years = {r["end"]: r["val"] for r in mine}
-            reports = {c: governance.reported_net_income(facts) for c, facts in gaap.items()}
+            reports = {c: governance.reported_by_year(facts) for c, facts in gaap.items()}
             # D220-2 : les exercices voisins aussi, une circulaire peut etre decalee d'un an.
             ends = set(years) | {governance.neighbour_end(e, r, sign)
                                  for e in years for r in reports.values() for sign in (1, -1)}

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 05:10 UTC",
-      "reveil_precedent": "F148 : l'écran dit quand la date de fin d'un exercice de paie a été corrigée",
-      "reveil_prochain": "D220-3, D212-5, D212-10, D210-8, D203-26, sinon la file Arborescence.",
+      "mis_a_jour": "2026-12-19 05:20 UTC",
+      "reveil_precedent": "D220-3 : la mesure choisie par 26 sociétés, à une échelle fausse, n'est plus servie",
+      "reveil_prochain": "D212-5, D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -864,7 +864,8 @@
     { "ref": "D203-26", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D220", "type": "dette", "titre": "Gouvernance : un bénéfice net de 38 milliards chez JAKKS, de 3 511 $ chez Arista", "etat": "LIVRÉ", "pr": "#1246", "note": "Le bénéfice est comparé à celui du rapport annuel ; 114 sociétés sur 1 851 le publiaient à une échelle fausse, il est retiré." },
     { "ref": "D220-2", "type": "dette", "titre": "Gouvernance : des paies et des bénéfices datés un an trop tôt", "etat": "LIVRÉ", "pr": "#1247", "note": "Elastic, American Superconductor et Harte Hanks retrouvent les vraies dates, prouvées par leurs rapports annuels. Ni détenues ni suivies." },
-    { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "PRÊT", "pr": "—", "note": "La mesure choisie par la société n'est pas encore vérifiée. Ni détenue ni suivie." },
+    { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "LIVRÉ", "pr": "#1249", "note": "La mesure que chaque société choisit est comparée à ses rapports annuels : 26 sociétés sur 1 201 la publiaient mille ou un million de fois trop grande ou trop petite, elle n'est plus servie. Aucune détenue ni suivie." },
+    { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "PRÊT", "pr": "—", "note": "Quelques mesures fausses que rien ne prouve encore. Pas affichées à l'écran. Ni détenues ni suivies." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
@@ -880,6 +881,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 05:20 UTC", "etape": "Gouvernance : un chiffre d'affaires de 299 milliards (D220-3)", "resultat": "Chaque société publie, à côté de la paie de ses patrons, une mesure de son choix. Chez 26 sociétés sur 1 201, elle était mille ou un million de fois trop grande ou trop petite : 299 milliards chez American Superconductor, 6 611 $ chez FedEx. Elle est comparée aux rapports annuels et retirée quand c'est prouvé.", "suite": "D212-5, D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:10 UTC", "etape": "Front : les dates de paie corrigées à l'écran (F148)", "resultat": "Une phrase sous le graphique de paie dit quand une société avait écrit la mauvaise date de fin d'exercice, et donne la vraie. Harte Hanks, Elastic et American Superconductor sont concernées, aucune détenue ni suivie.", "suite": "D220-3, D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 03:52 UTC", "etape": "Gouvernance : des paies datées un an trop tôt (D220-2)", "resultat": "Elastic, American Superconductor et Harte Hanks dataient tout leur tableau un an trop tôt : paie, rendements et bénéfice. Les rapports annuels le prouvent, les vraies dates sont servies. Trois sociétés sur 1 851, aucune détenue.", "suite": "F148 une fois D220-2 en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26." },
     { "date": "2026-12-19 03:30 UTC", "etape": "Gouvernance : des bénéfices à une échelle fausse (D220)", "resultat": "Dans la circulaire de 114 sociétés sur 1 851, le bénéfice est publié mille ou un million de fois trop grand ou trop petit : 38 milliards chez JAKKS, 3 511 $ chez Arista. Il est comparé au rapport annuel et retiré quand il est faux. Aucun bénéfice juste retiré.", "suite": "Une ligne front si une est prête, sinon D212-5, D212-10, D210-8, D220-2, D203-26." },

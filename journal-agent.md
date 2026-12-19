@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 15:00 UTC — pilote local (Opus) : D222, les feuilles comptées à la main (`#1264`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : `docs/feuilles.json` relie chaque feuille à ses lignes de la file ; les deux compteurs en dérivent, et `pr_ouvertes` porte l'heure de son relevé. Rien dans `app/`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 173 sur 174, pas 172 sur 176. Damodaran livrée (`#1196`), GDELT et Global Factor Data écartées. Même règle : 13 écartées sur 182, le relevé du 08/12.
+- **Limite** : une feuille neuve de l'artefact ne se voit pas d'ici, elle s'ajoute au registre.
+- **Relu en production** : D210-10 conforme chez `OPTX` (4 administrateurs) ; `AIM` non relu.
+- **Seule feuille ouverte** : F19, le logo, attend Daoudi.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-13, D203-28, D210-11, puis R89 et le Parallèle.
+
 ## 2026-12-19 15:50 UTC — pilote local (Sonnet) : réparation de la PR `#1262` (D221)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, une PR ouverte, `dirty` et sans CI.

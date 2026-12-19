@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 00:40 UTC — pilote local (Opus) : D208-4b, D208-4 ne servait aucun montant (`#1242`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. F147 choisie (alternance), arrêtée dès sa fixture : la vraie route rendait `unclassified` à `null` partout.
+- **Cause** : la route passe des décimaux, et le total était cherché dans la page sous la forme « 2,977,449.0 ». Tests et mesure de D208-4 passaient des entiers. Confirmé en production sur `PRK` après déploiement.
+- **Fait** : le total est cherché tel qu'imprimé, un test part des lignes de la route. Cache `v96`.
+- **Mesuré** : `scripts/measure_montants_sans_case_route.py` relit la vraie route, seize sociétés identiques au gel, 82 lignes servies.
+- **Leçon** : une lecture ajoutée à une route se mesure dans la réponse de la route, pas en appelant sa fonction.
+- **Environnement** : CI verte, mais trois `test_sync_*` de `test_governance_circulaire.py` échouent en local, même seuls : leur faux module `edgar` n'a pas `edgar.proxy`, importé par la route (`#1108`). Sans lien avec `#1242`, non corrigés ; sans doute une affaire d'ordre des tests.
+- **À relire après déploiement** : `ticker_governance("PRK")` (Trautman 2025 : 758 000).
+- **Au réveil suivant** : F147 si D208-4b est en ligne, sinon D208-6, D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-18 23:58 UTC — pilote local (Opus) : D208-4, des montants de paie manquants (`#1241`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette du back. `#1239` fermée sans fusion, son contenu est bien dans `#1240`.

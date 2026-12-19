@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 01:38 UTC — pilote local (Opus) : F147 passe à `LIVRÉ` (`#1243`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. `front#299` fusionnée par le pilote à 01:31 UTC.
+- **Fait** : la ligne F147 passe à `LIVRÉ` dans la file et l'état (`#1243`, aucun code). Non fusionnée (le pilote s'en charge).
+- **Relu en production** : `ticker_governance("PRK")`, neuf lignes sur neuf avec `unclassified`, Trautman 2025 à 758 000. `WOR` et l'écran en ligne non relus.
+- **Au réveil suivant** : aucune ligne `F…` prête, donc première dette du back : D208-6, puis D212-5, D212-10, D210-8, D203-25.
+
 ## 2026-12-19 01:20 UTC — pilote local (Opus) : F147, les montants de paie publiés sous un nom propre à la société (`front#299`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts. F147 par alternance.

@@ -73,3 +73,12 @@ la lecture des panels.
 - Refusés bien que la ligne tombe juste : `AIRT` (en-tête sur deux étages mal aligné), `FF` (la colonne des noms dit
   « Person »), `FIZZ` (deux totaux).
 - Dirigeants seulement ; les administrateurs sont à D210-8.
+
+## Correction D208-4b (2026-12-19)
+
+Les résultats ci-dessus étaient ceux de la fonction, pas de la route : celle-ci passe des décimaux, et « 2,977,449.0 »
+n'est imprimé nulle part. `unclassified` était donc `null` pour tous les titres. Le total est maintenant cherché tel
+qu'imprimé. Rejouer sur la vraie route : `python -m scripts.measure_montants_sans_case_route PRK WOR ALLO`.
+
+Les quatorze témoins, `ESCA` et `LIFD` relus ainsi donnent les mêmes lignes, intitulés et montants que le gel : 82
+lignes servies, aucune chez `OPK` ni `FOCL`. South Dakota Soybean Processors et iPower n'ont pas été relus par la route.

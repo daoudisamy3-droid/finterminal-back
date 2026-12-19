@@ -61,7 +61,8 @@ def wanted() -> list[dict[str, Any]]:
 
 def complete(tree: Any, chain: Any) -> dict[str, Any]:
     """Les lignes de la chaine de l'application, puis la lecture neuve et ce qu'elle ajoute."""
-    rows = base._rows(chain.extract_summary_compensation(tree))
+    # D208-4b : les lignes de la route, en decimaux. Les entiers d'edgartools cachaient un champ toujours vide.
+    rows, _ = governance.build_compensation_rows(base._rows(chain.extract_summary_compensation(tree)))
     rows, _ = governance.add_unsettled_awards(rows, chain, tree, False)
     started = time.perf_counter()
     after = governance.add_unclassified(rows, chain, tree)

@@ -6469,6 +6469,38 @@ def _continued(title: str, body: str | None) -> str | None:
     return " ".join(whole) if goes_on else None
 
 
+# D212-13 : le blanc entre deux colonnes, qu'edgartools réduit à une espace (TTI : 72).
+_COLUMN_GAP = 4
+
+
+def _first_column(text: str, title: str, body: str | None) -> str | None:
+    """L'intitulé sans la colonne d'à côté (`docs/phase0/intitules-deux-colonnes.md`), ou rien.
+
+    Écrit une fois d'un trait, il est juste. Coupé par sa colonne, ou prolongé par le titre
+    numéroté du corps, c'est ce dernier qui est servi, s'il ne traverse pas lui-même le blanc.
+    """
+    words = title.rstrip(" .").split()
+    ends = []
+    for m in re.finditer(r"([ \xa0]+)".join(map(re.escape, words)), text):
+        end = next((i for i, gap in enumerate(m.groups(), start=1) if len(gap) >= _COLUMN_GAP), None)
+        if end is None:
+            return None
+        ends.append(end)
+    if not ends:
+        return None
+    kept = " ".join(words[:ends[0]])
+    cut = kept.endswith("-") or _UNFINISHED.search(kept) or _LEFT_OPEN.search(kept)
+    kept = kept.rstrip(" :,;–—-")
+    crossing = " ".join(words[:ends[0] + 1]).casefold()
+    body = _without_overflow(body, None) if body else ""
+    if body and not body.casefold().startswith(crossing) and not _names_no_subject(body) and (
+            cut or body.casefold().startswith(f"{kept} ".casefold())):
+        return body
+    # Quinze caractères, la borne d'edgartools : « Election | Page » ne donne aucun intitulé.
+    whole = len(kept) >= 15 and _SUBJECT_WORD.search(kept) and not _names_no_subject(kept)
+    return kept if whole and not cut else None
+
+
 def read_every_proposal(extractor: Any) -> None:
     """D212-3 : la liste des résolutions suit la numérotation de la circulaire.
 
@@ -6526,6 +6558,10 @@ def read_every_proposal(extractor: Any) -> None:
         for n in (read.keys() & titles.keys()) if text != written else ():
             if _prefers(titles[n], read[n].description or ""):
                 read[n] = titled(n)
+        for n, p in read.items():
+            if p.description and (column := _first_column(text, p.description, titles.get(n))):
+                read[n] = replace(p, description=column,
+                                  proposal_type=extractor._classify_proposal(column))
         for n, p in read.items():
             if p.description and (whole := _continued(p.description, titles.get(n))):
                 read[n] = replace(titled(n), description=whole)

@@ -4433,6 +4433,47 @@ def test_a_title_that_does_not_overflow_stays(title):
     assert governance._without_overflow(title, "Election of") == title
 
 
+def test_tetra_never_continues_a_title_with_the_next_column():
+    """D212-13 : « Advisory Vote to Approve Executive AUDIT COMMITTEE REPORT »."""
+    gap = " " * 40
+    text = (f"\n  Proposal No. 1: Election of Directors{gap}10{gap}Communications with Directors    35\n"
+            f"  Proposal No. 2: Advisory Vote to Approve Executive{gap}AUDIT COMMITTEE REPORT{gap}39\n"
+            f"  Compensation{gap}18{gap}Fees Paid    40\n"
+            f"  Proposal No. 3: Ratification of Amendment No. 1 to{gap}II.{gap}Compensation Philosophy    46\n"
+            "  our Tax Benefits Preservation Plan\n" + _FILL
+            + "\nPROPOSAL NO. 1 - ELECTION OF DIRECTORS\n\n" + _FILL
+            + "\nPROPOSAL NO. 2 - ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION\n\n" + _FILL
+            + "\nPROPOSAL NO. 3 - APPROVE AMENDMENT NO. 1 TO TAX BENEFITS PRESERVATION PLAN\n\n" + _FILL)
+    assert {n: title for n, (title, _) in _in_digits(text).items()} == {
+        1: "Election of Directors", 2: "ADVISORY VOTE TO APPROVE EXECUTIVE COMPENSATION",
+        3: "APPROVE AMENDMENT NO. 1 TO TAX BENEFITS PRESERVATION PLAN"}
+
+
+@pytest.mark.parametrize(("line", "body", "served"), [
+    ("Extension Amendment Proposal      FOR AGAINST ABSTAIN", None, "Extension Amendment Proposal"),
+    # Le titre du corps est la même ligne du bulletin.
+    ("Extension Amendment Proposal      FOR AGAINST ABSTAIN",
+     "Extension Amendment Proposal FOR AGAINST ABSTAIN", "Extension Amendment Proposal"),
+    ("Approval of the Tax Benefits      Other Matters", "Approval of the Tax Benefits Preservation Plan",
+     "Approval of the Tax Benefits Preservation Plan"),
+    # Coupé sans titre du corps : rien d'inventé.
+    ("Advisory Vote on the Frequency of      Page 39", None, None),
+    ("Advisory Vote to Approve      28 Voting Information", None, None),
+    ("Approval of Certain Additional Non-      COMPENSATION RISK",
+     "Approval of Certain Additional, Non-Substantive Amendments", "Approval of Certain Additional, Non-Substantive Amendments"),
+    ("(All Funds)      Election of Board Members", None, None),
+    ("Election      Page", "Election Page FOR EACH NOMINEE", None),
+    ("Election of Directors and Trustees", None, None),
+])
+def test_the_first_column_is_the_title(line, body, served):
+    assert governance._first_column(f"\n{line}\n", " ".join(line.split()), body) == served
+
+
+def test_a_title_written_once_in_one_go_is_whole():
+    text = "\nElection of Directors      and Trustees\n\nElection of Directors and Trustees\n"
+    assert governance._first_column(text, "Election of Directors and Trustees", None) is None
+
+
 def test_a_title_cut_after_its_first_word_is_read_in_a_list():
     """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
     text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"

@@ -1479,7 +1479,10 @@ class EDGARService:
     #
     # v112 (D210-10) : une fonction n'est plus servie pour un administrateur. Un payload v111 de
     # GRUSF sert « Independent Director », 157 234 $ : la paie 2024 de Stephen Gledhill.
-    _GOVERNANCE_CACHE_VERSION = "v112"
+    #
+    # v113 (D212-13) : un intitulé ne déborde plus sur la colonne d'à côté. Un payload v112 de TTI
+    # sert « Advisory Vote to Approve Executive AUDIT COMMITTEE REPORT ».
+    _GOVERNANCE_CACHE_VERSION = "v113"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

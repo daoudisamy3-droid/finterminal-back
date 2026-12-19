@@ -4696,6 +4696,14 @@ def test_an_annual_vote_is_chosen_not_approved():
     assert _board_sentence(text) == {1: "FOR", 2: "FOR", 3: None}
 
 
+def test_the_advice_on_a_lettered_proposal_is_not_lent_to_the_one_above():
+    """CRH 2025 : l'avis de la résolution 11(a) allait à la n° 10, qui amende les mêmes statuts."""
+    text = ("Proposal 1: Approval of Amendments to the Articles on Advance Notice.\n" + "x " * 200
+            + "\nProposal 2(a) - Approval of Amendments to the Articles on Plurality Voting\n\n"
+            "The Board recommends that shareholders approve the amendment to the Articles.\n")
+    assert _board_sentence(text)[1] is None
+
+
 def test_a_nomination_is_not_a_vote():
     """PTSI : « a person it recommends for nomination as a director »."""
     text = ("Proposal 1: Election of five directors to serve one year.\n"

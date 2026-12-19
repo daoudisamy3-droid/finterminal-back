@@ -5506,6 +5506,8 @@ _SAYS_APPROVE = re.compile(
 _NOT_YET_SAID = re.compile(r"\b(?:will|shall|must)\s+$|\beffect\s+that\b", re.I)
 # « in favor of annual voting for proposal four » (APLS) choisit une fréquence.
 _YEARLY = re.compile(r"\bannually\b|\bannual\s+(?:basis|(?:advisory\s+)?vot\w+)|\bfrequency\b", re.I)
+# « Proposal 11(a) – … » (CRH) n'est pas lu comme un titre : ce qui suit n'est plus à la n° 10.
+_LETTERED = re.compile(r"^[^\w\n]*(?:proposal|item)\s+(?:no\.?\s*)?\d+\s*\(?[a-z]\b", re.I | re.M)
 _BOARD = re.compile(r"\b(?:board(?:\s+of\s+(?:directors|trustees))?|directors|trustees)\b", re.I)
 _BOARD_COMMITTEE = re.compile(r"\bcommittee\s+of\s+(?:the|our|your)\s+$", re.I)
 _WE = re.compile(r"\bwe\s+(?:(?:unanimously|strongly|also|therefore)\s+)?$", re.I)
@@ -5711,6 +5713,8 @@ def board_advice(text: str, says: re.Pattern[str] = _SAYS) -> dict[int, list[tup
                 (s for s in reversed(sections) if s[0] <= hit.start), (0, set(), "", False))
             reach = _THIS_REACH if _THIS_PROPOSAL.search(rest) else _HEADING_REACH
             title = title[:hit.start - at]  # jamais la phrase elle-même
+            if says is _SAYS_APPROVE and _LETTERED.search(text, at, hit.start):
+                continue
             far = listed or hit.start - at > reach or (
                 says is _SAYS_APPROVE and not _THIS_PROPOSAL.search(rest))
             if far and not _subject(rest) & _subject(title):

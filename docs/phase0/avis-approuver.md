@@ -27,6 +27,8 @@ seul, une question, l'actionnaire qui défend sa proposition). En plus :
    une obligation de contrat ou une circulaire à venir, pas un avis ;
 3. « in favor of **annual voting** for proposal four », « … annually » : une fréquence choisie.
    Garde ajoutée en relisant les 90 premiers gains : deux étaient faux pour cette raison.
+4. sous « Proposal 11(a) », titre à lettre que nous ne lisons pas, la phrase ne va pas à la n° 10
+   (ajoutée après `neuf21`, section 4).
 
 ## 3. Critères
 
@@ -40,3 +42,14 @@ seul, une question, l'actionnaire qui défend sa proposition). En plus :
   SEC rend pour les quatre phrases de `QUERIES`, moins celles déjà lues, tirées par numéro de dépôt,
   ouvert une fois. Un critère manqué est écrit ici, pas contourné. Si la règle est corrigée en le
   regardant, elle se juge sur `neuf22` (mêmes phrases, 2023 et 2024), mêmes critères.
+
+## 4. Panel `neuf21`, ouvert une fois : C1 manqué, C2 tenu
+
+120 circulaires de 2025 et 2026, 406 résolutions, dont 71 sans avis.
+
+- **C1 manqué** : onze avis gagnés, dont **un mal attribué**. Chez CRH, la phrase du conseil vise la
+  résolution 11(a) ; elle était donnée à la n° 10, qui modifie les mêmes statuts. Les dix autres sont
+  justes.
+- **C2 tenu** : aucun avis perdu ni inversé, aucune résolution ajoutée, retirée ou renommée.
+- La règle est donc corrigée (garde 4), et se juge sur `neuf22`, défini en section 3 et pas encore
+  ouvert quand ceci est écrit.

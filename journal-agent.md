@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 12:50 UTC — pilote local (Opus) : D203-27, le document annuel caché par une lettre (`#1260`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : une lettre (`FLNT`) ou une convocation balisée (`GOSS`) ne prend plus la place de l'annuelle. Cache `v110`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 30 sociétés changent de document en 2026, toutes justes ; 13 n'avaient aucune paie, les autres la servaient déjà pour la plupart.
+- **Manqué, écrit** : sur le panel neuf de 2024, une faute sur onze (`LEXX`, « annual & special »). Corrigée, rejugée sur 2021-2022 : 19 sur 19.
+- **Incident** : `#1259` ouverte en brouillon par erreur, fermée, remplacée par `#1260` ; `gh pr ready` est refusé ici.
+- **Relu en production** : D210-9 conforme chez `TTI` (Bates, 240 426) et `DAR` ; `MRVL` non relu. Défaut neuf : trois intitulés de vote faux chez `TTI`, ligne D212-13.
+- **À relire après déploiement** : `ticker_governance("FLNT")` (circulaire du 2026-05-06, 8 lignes), `("GOSS")`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D220-5, D210-10, D212-13, D203-28.
+
 ## 2026-12-19 12:20 UTC — pilote local (Opus) : D210-9, les administrateurs encore vides (`#1258`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

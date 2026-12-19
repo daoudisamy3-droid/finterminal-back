@@ -65,8 +65,13 @@ def test_it_is_withheld_and_named():
         (474000000.0, []), (None, ["company_selected_measure_value"]), (None, [])]
 
 
-def test_the_frozen_circulars():
+@pytest.mark.parametrize("panel,circulars,withheld,named", [
+    ("lu", 528, 8, {"VISTEON CORP", "CREDIT ACCEPTANCE CORP", "IBEX LIMITED"}),
+    ("neuf", 344, 22, {"MONGODB, INC.", "ULTA BEAUTY, INC.", "N-able, Inc."}),
+])
+def test_the_frozen_circulars(panel, circulars, withheld, named):
     probe = importlib.import_module("scripts.measure_unite_en_tete")
-    got = probe.analyse("lu")
-    assert got["circulars"] == 528 and got["equal_but_withheld"] == 0
-    assert {"VISTEON CORP", "CREDIT ACCEPTANCE CORP", "IBEX LIMITED"} <= set(got["withheld"])
+    got = probe.analyse(panel)
+    assert (got["circulars"], len(got["withheld"])) == (circulars, withheld)
+    assert got["equal_but_withheld"] == 0 and got["kept"] == {}
+    assert named <= set(got["withheld"])

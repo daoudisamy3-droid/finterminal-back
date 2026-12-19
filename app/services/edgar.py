@@ -1473,7 +1473,10 @@ class EDGARService:
     #
     # v110 (D203-27) : une lettre (FLNT) ou une convocation balisée (GOSS) ne cache plus l'annuelle.
     # Un payload v109 de FLNT n'a ni paie ni résolution.
-    _GOVERNANCE_CACHE_VERSION = "v110"
+    #
+    # v111 (D220-5) : une mesure que l'en-tête de sa colonne dément sort à `null`. Un payload v110
+    # de VC sert 492 $ d'EBITDA, imprimés en millions.
+    _GOVERNANCE_CACHE_VERSION = "v111"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2826,8 +2829,10 @@ def _fetch_governance_sync(
         emptied,
     )
     scales: dict[str, dict[float, int]] = {}
+    off_unit: set[float] = set()
     try:
         scales = governance.tagged_scales(tree)
+        off_unit = governance.measures_off_printed_unit(tree)  # D220-5
     except Exception as e:  # noqa: BLE001
         parse_failed += 1
         degraded.append("scale_errors")
@@ -2835,7 +2840,7 @@ def _fetch_governance_sync(
             "edgar governance %s : échelles des balises illisibles : %s: %s",
             symbol, type(e).__name__, e,
         )
-    pvp_years = governance.withhold_misscaled(pvp_years, scales, comp_rows, by_thousand)
+    pvp_years = governance.withhold_misscaled(pvp_years, scales, comp_rows, by_thousand, off_unit)
     pay_vs_performance = {
         "peo_name": governance.clean_text(read("peo_name")),
         "company_selected_measure": governance.clean_text(

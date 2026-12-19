@@ -1509,7 +1509,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         alors dans `ticker_fundamentals`. `company_selected_measure_value` aussi,
         quand les rapports annuels prouvent son échelle fausse (AMSC, 299 milliards
         de chiffre d'affaires pour 299 millions ; FDX, 6 611 $) ou quand des exercices
-        sont mille fois à côté des autres (HAE, 2025 et 2026) ; ailleurs son unité
+        sont mille fois à côté des autres (HAE, 2025 et 2026), ou quand l'en-tête de la
+        colonne annonce une autre unité (VC, 492 sous « $ Millions ») ; ailleurs son unité
         est libre, celle du nom dans `company_selected_measure`, et non vérifiée.
         L'un ou l'autre dans `degraded_fields` : non vérifié, la SEC n'a pas répondu. `fiscal_year_end_tagged` : `null`, ou
         la date FAUSSE que l'émetteur a balisée, un an à côté sur tout son tableau

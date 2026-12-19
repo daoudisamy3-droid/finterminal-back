@@ -803,41 +803,38 @@ def test_the_filer_form_falls_back_on_the_diluted_average_concept():
 
 
 # ---------------------------------------------------------------------------
-# Le piège des splits, quatrième instance : dans les DIVIDENDES
+# D223 : les coupons de Yahoo sont DÉJÀ dans la base d'aujourd'hui
 # ---------------------------------------------------------------------------
 
 
-def test_each_coupon_is_brought_into_todays_share_basis():
-    """GMEX sortait à 13 340 % de rendement. Mesuré, pas imaginé.
-
-    50,40 $ de coupons sur douze mois pour un cours de 0,38 $, après un
-    regroupement de 1 pour 8 064 dans la fenêtre. Les coupons versés avant
-    valent, par action d'aujourd'hui, 8 064 fois moins.
+def test_a_coupon_before_a_split_is_summed_as_served():
+    """BKNG servi à 7,68 % au lieu de 1,10 % : la division 25 pour 1 du 2026-04-06
+    multipliait des coupons que Yahoo avait déjà divisés par 25 (0,42 $ le
+    trimestre, et non 10,50 $). Mesuré le 2026-12-19 puis rejoué
+    (`scripts/measure_dividende_ajuste.py`) : rapport après/avant la division 1,0.
     """
+    dividends = [("2025-12-05", 0.384), ("2026-03-06", 0.42), ("2026-06-05", 0.42), ("2026-09-11", 0.42)]
+    total = dm.dividends_ttm(dividends)
+    assert total == Decimal("1.644")
+    assert dm.dividend_yield(float(total), 150.0) == pytest.approx(1.096, abs=0.001)
+
+
+def test_a_reverse_split_does_not_scale_coupons_either():
+    """Un regroupement ne change pas la somme : Yahoo a déjà reporté les coupons."""
     dividends = [("2026-01-15", 40.0), ("2026-07-15", 0.5)]
-    splits = [("2026-03-01", Decimal("0.0001240079365079365"))]
-    total = dm.dividends_in_current_basis(dividends, splits)
-    assert total == Decimal("40.0") * Decimal("0.0001240079365079365") + Decimal("0.5")
-    # Sans le recalage, la somme brute serait 80 fois plus grande.
-    assert total < Decimal("40.5") / 80
-
-
-def test_a_coupon_after_the_split_is_not_touched():
-    dividends = [("2026-07-15", 1.0)]
-    splits = [("2026-03-01", Decimal("0.1"))]
-    assert dm.dividends_in_current_basis(dividends, splits) == Decimal("1.0")
+    assert dm.dividends_ttm(dividends) == Decimal("40.5")
 
 
 def test_without_a_split_the_sum_is_the_plain_sum():
     dividends = [("2026-01-15", 0.25), ("2026-04-15", 0.25), ("2026-07-15", 0.30)]
-    assert dm.dividends_in_current_basis(dividends, None) == Decimal("0.80")
+    assert dm.dividends_ttm(dividends) == Decimal("0.80")
 
 
 def test_no_coupon_returns_none_and_never_zero():
-    assert dm.dividends_in_current_basis([], None) is None
-    assert dm.dividends_in_current_basis(None, None) is None
-    assert dm.dividends_in_current_basis([("2026-01-01", 0)], None) is None
-    assert dm.dividends_in_current_basis([("pas une date", 1)], None) is None
+    assert dm.dividends_ttm([]) is None
+    assert dm.dividends_ttm(None) is None
+    assert dm.dividends_ttm([("2026-01-01", 0)]) is None
+    assert dm.dividends_ttm([("pas une date", 1)]) is None
 
 
 def test_a_real_liquidating_distribution_is_not_clipped():
@@ -849,7 +846,7 @@ def test_a_real_liquidating_distribution_is_not_clipped():
     même arbitrage que le ROE de 649 % de HALO. `max_dividend_yield` est le
     levier de l'appelant.
     """
-    total = dm.dividends_in_current_basis([("2026-02-01", 14.67)], None)
+    total = dm.dividends_ttm([("2026-02-01", 14.67)])
     assert dm.dividend_yield(float(total), 1.64) == pytest.approx(894.5, abs=0.5)
 
 

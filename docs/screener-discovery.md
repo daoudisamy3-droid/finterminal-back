@@ -167,15 +167,20 @@ aberrante**. Le classement par capitalisation décroissante commence désormais
 par NVDA, AAPL, GOOG, MSFT, AMZN, META, AVGO, TSLA. Et **900 émetteurs** sont
 dans la bande 2-10 Md$ que le propriétaire du produit a nommée.
 
-### Le rendement du dividende est arrivé avec, et il portait le même piège
+### Le rendement du dividende : le piège supposé n'existait pas, D223
 
 La réponse yfinance porte déjà les dividendes : le rendement n'a coûté aucun
-appel. Mais **56 émetteurs** ont un split ET des dividendes dans la fenêtre, et
-sommer leurs coupons sans les ramener dans la base d'aujourd'hui donnait à
-GMEX un rendement de **13 340 %** — 50,40 $ de coupons pour un cours de 0,38 $,
-après un regroupement de 1 pour 8 064. Chaque coupon est donc multiplié par le
-produit des splits **postérieurs** à son détachement. Maximum après
-correction : 903 % (ELME), et **c'est un vrai chiffre** (cf. §5).
+appel. Le 2026-09-18, on avait cru que les coupons d'avant une division
+étaient à ramener dans la base d'aujourd'hui, et chaque coupon était multiplié
+par les divisions postérieures. **L'audit du 2026-12-19 a mesuré le contraire**
+(`docs/phase0/audit-donnees-2026-12-19.md`, C2) : Yahoo sert des coupons DÉJÀ
+ajustés (BKNG, division 25 pour 1 du 2026-04-06 : 0,384 $ en décembre 2025 et
+0,42 $ ensuite ; rapport 1,0, `scripts/measure_dividende_ajuste.py`). Le
+multiplicateur comptait la division deux fois : BKNG 7,68 % contre 1,10 %,
+PIPR 11,45 % contre 3,68 %, 18 payeurs sur 1 001. Il est retiré ;
+`dividends_ttm` somme les coupons tels que servis. L'explication « GMEX
+à 13 340 % » ne tient pas : l'audit y lit 8 618,4 = 50,4 × 171, deux
+regroupements déjà appliqués par Yahoo.
 
 ### Ce qui n'a PAS été fait, et pourquoi
 
@@ -345,11 +350,8 @@ Sets**, dont seule cette entrée est décompressée — 2,3 Mo sur une archive d
   dividende au-dessus de 50 % mesurés sont **réels** : ELME 894 %, AIV 226 %,
   NLOP 183 % — des distributions de liquidation de foncières, sans aucun
   split. Même arbitrage que le ROE de 649 % de HALO : `max_dividend_yield` est
-  le levier offert à l'appelant, pas un écrêtage imposé. Le treizième, GMEX à
-  **13 340 %**, était un vrai défaut — les coupons versés avant un
-  regroupement de 1 pour 8 064 étaient sommés dans l'ancienne base — et il est
-  corrigé en ramenant chaque coupon dans la base d'aujourd'hui, pas en le
-  plafonnant.
+  le levier offert à l'appelant, pas un écrêtage imposé. Le treizième, GMEX, ne s'explique pas par les divisions (voir D223
+  plus haut) : il se relit au MCP après le prochain passage de `discovery_market`.
 - **Pas de filtre Beneish** (5,6 % de couverture), pas de filtre sur le Z
   d'origine (0 % sans bloc de marché).
 - **Pas de `q` dans l'outil MCP `screener`** : la recherche par nom sert un

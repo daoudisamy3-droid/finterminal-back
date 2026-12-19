@@ -1,0 +1,2365 @@
+{
+ "count": {
+  "circulaires": 1693,
+  "resolutions": 5727,
+  "sans_avis_avant": 806,
+  "sans_avis_apres": 716,
+  "ajoutees": 0,
+  "retirees": 0,
+  "renommees": 96,
+  "avis_gagnes": 90,
+  "avis_perdus": 0,
+  "avis_inverses": 0
+ },
+ "lignes": [
+  {
+   "depot": "0000005513-25-000048",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote to Approve Executive Compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote to Approve Executive Compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000005513-25-000048",
+   "numero": 3,
+   "avant": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000005513-25-000048",
+   "numero": 4,
+   "avant": [
+    "Approval of the Unum European Holding Company Limited SAYE Share Option Scheme 2025 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of the Unum European Holding Company Limited SAYE Share Option Scheme 2025",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000005513-26-000026",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote to Approve Executive Compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote to Approve Executive Compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000005513-26-000026",
+   "numero": 3,
+   "avant": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000025232-26-000031",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the nine Director nominees;"
+   ]
+  },
+  {
+   "depot": "0000045919-25-000012",
+   "numero": 2,
+   "avant": [
+    "Say-on-Pay 30 FOR",
+    null
+   ],
+   "apres": [
+    "Say-on-Pay",
+    null
+   ]
+  },
+  {
+   "depot": "0000075488-25-000015",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "Election of Directors Elect each of the nominees listed in this Joint Proxy Statement to serve on the Boards of Directors until the 2026 Annual Meetings of Shareholders. Our Boards are: Each Board’s Recommendation: • Led by an Independent Chair. FOR"
+   ]
+  },
+  {
+   "depot": "0000104169-25-000055",
+   "numero": 4,
+   "avant": [
+    "Approval of the Walmart Inc.",
+    null
+   ],
+   "apres": [
+    "Approval of the Walmart Inc. Stock Incentive Plan of 2025",
+    null
+   ]
+  },
+  {
+   "depot": "0000723254-26-000040",
+   "numero": 1,
+   "avant": [
+    "Election of eight directors for a one-year term FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of eight directors for a one-year term",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000723254-26-000040",
+   "numero": 2,
+   "avant": [
+    "Advisory vote to approve named executive officer compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory vote to approve named executive officer compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000723254-26-000040",
+   "numero": 3,
+   "avant": [
+    "Ratification of the selection of Ernst & Young LLP to serve FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of the selection of Ernst & Young LLP to serve",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000723254-26-000040",
+   "numero": 4,
+   "avant": [
+    "To approve the reincorporation of the Company from the FOR",
+    null
+   ],
+   "apres": [
+    "TO APPROVE THE REINCORPORATION OF THE COMPANY FROM THE STATE OF WASHINGTON TO THE STATE OF DELAWARE",
+    null
+   ]
+  },
+  {
+   "depot": "0000723254-26-000040",
+   "numero": 5,
+   "avant": [
+    "Shareholder proposal regarding support for governance by AGAINST",
+    "AGAINST"
+   ],
+   "apres": [
+    "SHAREHOLDER PROPOSAL REGARDING SUPPORT FOR GOVERNANCE BY MAJORITY VOTING",
+    "AGAINST"
+   ]
+  },
+  {
+   "depot": "0000805928-25-000059",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE AXOGEN, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE AXOGEN, INC. FOURTH AMENDED AND RESTATED 2019 LONG-TERM INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-23-011985",
+   "numero": 3,
+   "avant": [
+    "Approval, on a non-binding advisory basis, of the compensation of our named executive officers Page 45 ✓ FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval, on a non-binding advisory basis, of the compensation of our named executive officers",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-23-019596",
+   "numero": 4,
+   "avant": [
+    "Approval of the Shoe Carnival, Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of the Shoe Carnival, Inc. Amended and Restated 2017 Equity Incentive Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-24-035187",
+   "numero": 1,
+   "avant": [
+    "Election of Directors FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-24-035187",
+   "numero": 2,
+   "avant": [
+    "Ratification of Deloitte & Touche LLP as the Company’s Independent Registered Public Accounting Firm for 2024 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Deloitte & Touche LLP as the Company’s Independent Registered Public Accounting Firm for 2024",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-24-035187",
+   "numero": 3,
+   "avant": [
+    "Advisory (Non-Binding) Vote to Approve Named Executive Officer Compensation (Say-on-Pay) FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory (Non-Binding) Vote to Approve Named Executive Officer Compensation (Say-on-Pay)",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-24-043692",
+   "numero": 3,
+   "avant": [
+    "To ratify the appointment of KPMG LLP as our independent registered public accounting firm for 2024 ü FOR",
+    "FOR"
+   ],
+   "apres": [
+    "To ratify the appointment of KPMG LLP as our independent registered public accounting firm for 2024",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-25-052063",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the ratification of the appointment of Ernst & Young LLP as our independent registered public accounting firm for our fiscal year ending December 31, 2025."
+   ]
+  },
+  {
+   "depot": "0000950170-25-053260",
+   "numero": 5,
+   "avant": [
+    "To ratify the appointment of KPMG LLP as our independent registered public accounting firm for 2025 ü FOR",
+    "FOR"
+   ],
+   "apres": [
+    "To ratify the appointment of KPMG LLP as our independent registered public accounting firm for 2025",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0000950170-25-058325",
+   "numero": 3,
+   "avant": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval, on an advisory basis, of the compensation of our named executive officers."
+   ]
+  },
+  {
+   "depot": "0000950170-25-058781",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the nominee for election as director listed in Proposal One;"
+   ]
+  },
+  {
+   "depot": "0001000753-23-000016",
+   "numero": 2,
+   "avant": [
+    "APPROVAL OF THE INSPERITY, INC.",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF THE INSPERITY, INC. INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "Vote to approve the Insperity, Inc. Incentive Plan •For FOR"
+   ]
+  },
+  {
+   "depot": "0001004980-25-000073",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "Election of Directors Elect each of the nominees listed in this Joint Proxy Statement to serve on the Boards of Directors until the 2026 Annual Meetings of Shareholders. Our Boards are: Each Board’s Recommendation: • Led by an Independent Chair. FOR"
+   ]
+  },
+  {
+   "depot": "0001006837-22-000041",
+   "numero": 2,
+   "avant": [
+    "Advisory vote on compensation of our named executive officers FOR",
+    null
+   ],
+   "apres": [
+    "Advisory vote on compensation of our named executive officers",
+    null
+   ]
+  },
+  {
+   "depot": "0001006837-22-000041",
+   "numero": 4,
+   "avant": [
+    "Ratification of appointment of independent registered public accounting firm FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of appointment of independent registered public accounting firm",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001020569-25-000094",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the election of each of the Board’s nominees for director listed in this Proxy Statement;"
+   ]
+  },
+  {
+   "depot": "0001020569-25-000094",
+   "numero": 2,
+   "avant": [
+    "APPROVAL OF AN AMENDMENT TO THE IRON MOUNTAIN INCORPORATED 2014 STOCK AND CASH INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF AN AMENDMENT TO THE IRON MOUNTAIN INCORPORATED 2014 STOCK AND CASH INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of an amendment to the Iron Mountain Incorporated 2014 Stock and Cash Incentive Plan;"
+   ]
+  },
+  {
+   "depot": "0001020569-25-000094",
+   "numero": 3,
+   "avant": [
+    "APPROVAL, BY A NON-BINDING ADVISORY VOTE, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    null
+   ],
+   "apres": [
+    "APPROVAL, BY A NON-BINDING ADVISORY VOTE, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of a non-binding, advisory resolution approving the compensation of the Named Executive Officers as described in this Proxy Statement; and"
+   ]
+  },
+  {
+   "depot": "0001020569-25-000094",
+   "numero": 4,
+   "avant": [
+    "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF THE APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the ratification of the appointment by the Audit Committee of Deloitte & Touche LLP as the Company’s independent registered public accounting firm for the year ending December 31, 2025."
+   ]
+  },
+  {
+   "depot": "0001097149-26-000023",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote to Approve the Compensation of our Named Executive Officers",
+    null
+   ],
+   "apres": [
+    "Advisory Vote to Approve the Compensation of our Named Executive Officers",
+    "FOR"
+   ],
+   "phrases": [
+    "Advisory Vote to Approve the Compensation of our Named Executive Officers FOR"
+   ]
+  },
+  {
+   "depot": "0001097149-26-000023",
+   "numero": 3,
+   "avant": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm",
+    null
+   ],
+   "apres": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm",
+    "FOR"
+   ],
+   "phrases": [
+    "Ratification of Appointment of Independent Registered Public Accounting Firm FOR"
+   ]
+  },
+  {
+   "depot": "0001097149-26-000023",
+   "numero": 4,
+   "avant": [
+    "Ratification of Special Meeting Provision in our Bylaws",
+    null
+   ],
+   "apres": [
+    "Ratification of Special Meeting Provision in our Bylaws",
+    "FOR"
+   ],
+   "phrases": [
+    "Ratification of Special Meeting Provision in our Bylaws FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-22-044325",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the three nominees for elections as Class II directors (Proposal One);"
+   ]
+  },
+  {
+   "depot": "0001104659-24-047245",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the election of the two (2) nominees for director;"
+   ]
+  },
+  {
+   "depot": "0001104659-24-084685",
+   "numero": 2,
+   "avant": [
+    "PKFOD Re-Appointment Proposal FOR",
+    "FOR"
+   ],
+   "apres": [
+    "PKFOD Re-Appointment Proposal",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-24-084685",
+   "numero": 3,
+   "avant": [
+    "Say-On-Pay Proposal FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Say-On-Pay Proposal",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-25-005078",
+   "numero": 2,
+   "avant": [
+    "APPROVAL OF THE MERCER BANCORP, INC",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE MERCER BANCORP, INC. 2025 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-25-036020",
+   "numero": 2,
+   "avant": [
+    "Ratification of Appointment of KPMG LLP as our Independent Registered Public Accounting Firm for 2025 Page 40 ✓ FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Appointment of KPMG LLP as our Independent Registered Public Accounting Firm for 2025",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-25-036020",
+   "numero": 3,
+   "avant": [
+    "Approval, on a non-binding advisory basis, of the compensation of our named executive officers Page 41 ✓ FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval, on a non-binding advisory basis, of the compensation of our named executive officers",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-25-038027",
+   "numero": 2,
+   "avant": [
+    "Non-Binding, Advisory Vote on Executive Compensation",
+    null
+   ],
+   "apres": [
+    "Non-Binding, Advisory Vote on Executive Compensation",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows on the matters to be presented at the Annual Meeting: FOR the vote to approve the compensation of the Company’s named executive officers, disclosed pursuant to Item 402 of Regulation S-K, on a non-binding, advisory basis.",
+    "recommends that you vote as follows on the matters to be presented at the Annual Meeting: FOR the vote to approve the compensation of the Company’s named executive officers, disclosed pursuant to Item 402 of Regulation S-K, on a non-binding, advisory basis."
+   ]
+  },
+  {
+   "depot": "0001104659-25-100850",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE DOGWOOD THERAPEUTICS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE DOGWOOD THERAPEUTICS, INC. SECOND AMENDED AND RESTATED 2020 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-26-033387",
+   "numero": 1,
+   "avant": [
+    "Election of Directors FOR",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "Election of Directors FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-26-033387",
+   "numero": 2,
+   "avant": [
+    "Ratification of Independent Auditor FOR",
+    null
+   ],
+   "apres": [
+    "Ratification of Independent Auditor",
+    "FOR"
+   ],
+   "phrases": [
+    "Ratification of Independent Auditor FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-26-033387",
+   "numero": 3,
+   "avant": [
+    "Say on Pay – Advisory Vote on Executive Compensation FOR",
+    null
+   ],
+   "apres": [
+    "Say on Pay – Advisory Vote on Executive Compensation",
+    "FOR"
+   ],
+   "phrases": [
+    "Say on Pay – Advisory Vote on Executive Compensation FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-26-033387",
+   "numero": 4,
+   "avant": [
+    "Management Proposal to Eliminate Supermajority Voting FOR",
+    null
+   ],
+   "apres": [
+    "Management Proposal to Eliminate Supermajority Voting",
+    "FOR"
+   ],
+   "phrases": [
+    "Management Proposal to Eliminate Supermajority Voting FOR"
+   ]
+  },
+  {
+   "depot": "0001104659-26-033387",
+   "numero": 5,
+   "avant": [
+    "Stockholder Proposal on Independent Board Chair AGAINST",
+    null
+   ],
+   "apres": [
+    "Stockholder Proposal on Independent Board Chair",
+    "AGAINST"
+   ],
+   "phrases": [
+    "Stockholder Proposal on Independent Board Chair AGAINST"
+   ]
+  },
+  {
+   "depot": "0001104659-26-046897",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF THE FIRST AMENDMENT TO THE ELUTIA INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE FIRST AMENDMENT TO THE ELUTIA INC. AMENDED AND RESTATED 2020 INCENTIVE AWARD PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001108205-23-000035",
+   "numero": 2,
+   "avant": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of an advisory vote on executive compensation;"
+   ]
+  },
+  {
+   "depot": "0001118417-23-000005",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the re-election of Tim Adams, Manisha Shetty Gulati and Scott Reese, our nominees for Class I directors;"
+   ]
+  },
+  {
+   "depot": "0001118417-23-000005",
+   "numero": 2,
+   "avant": [
+    "AMENDMENT AND RESTATEMENT OF 2021 EQUITY INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "AMENDMENT AND RESTATEMENT OF 2021 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the amendment and restatement of our 2021 Equity Incentive Plan;"
+   ]
+  },
+  {
+   "depot": "0001140361-22-005865",
+   "numero": 2,
+   "avant": [
+    "ADVISORY VOTE REGARDING RETENTION OF THE CLASSIFIED STRUCTURE OF OUR BOARD",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE REGARDING RETENTION OF THE CLASSIFIED STRUCTURE OF OUR BOARD",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends you vote: FOR the approval, by an advisory vote, of the retention of our classified Board structure;"
+   ]
+  },
+  {
+   "depot": "0001140361-22-005865",
+   "numero": 3,
+   "avant": [
+    "ADVISORY VOTE REGARDING RETENTION OF THE SUPERMAJORITY VOTING STANDARDS IN OUR CHARTER AND BYLAWS",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE REGARDING RETENTION OF THE SUPERMAJORITY VOTING STANDARDS IN OUR CHARTER AND BYLAWS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends you vote: FOR the approval, by an advisory vote, of the retention of the supermajority voting standards in our Charter and Bylaws; and"
+   ]
+  },
+  {
+   "depot": "0001140361-22-010160",
+   "numero": 3,
+   "avant": [
+    "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company’s independent registered",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-22-010641",
+   "numero": 2,
+   "avant": [
+    "Approval, on an advisory basis, of the compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval, on an advisory basis, of the compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-22-010641",
+   "numero": 3,
+   "avant": [
+    "Ratification of the appointment of KPMG LLP for the FOR",
+    "FOR"
+   ],
+   "apres": [
+    "RATIFICATION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-22-018026",
+   "numero": 3,
+   "avant": [
+    "PROPOSAL TO RATIFY THE APPOINTMENT OF ERNST & YOUNG LLP AS INDEPENDENT CERTIFIED PUBLIC ACCOUNTANTS",
+    null
+   ],
+   "apres": [
+    "PROPOSAL TO RATIFY THE APPOINTMENT OF ERNST & YOUNG LLP AS INDEPENDENT CERTIFIED PUBLIC ACCOUNTANTS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR ratification of the appointment of Ernst & Young LLP as the Company’s independent certified public accountants for the fiscal year ending January 28, 2023 (fiscal 2022) (see page 65). ─────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001140361-24-021339",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the election of the nominees for director;"
+   ]
+  },
+  {
+   "depot": "0001140361-24-021339",
+   "numero": 2,
+   "avant": [
+    "APPROVAL OF AN AMENDMENT TO THE VICARIOUS SURGICAL INC. 2021 EQUITY INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF AN AMENDMENT TO THE VICARIOUS SURGICAL INC. 2021 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the amendment to the Vicarious Surgical Inc. 2021 Equity Incentive Plan;"
+   ]
+  },
+  {
+   "depot": "0001140361-24-021339",
+   "numero": 3,
+   "avant": [
+    "The Reverse Split Proposal The affirmative vote of at least a majority of the votes cast affirmatively or negatively",
+    null
+   ],
+   "apres": [
+    "The Reverse Split Proposal The affirmative vote of at least a majority of the votes cast affirmatively or negatively",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the approval of an amendment to the Company’s Certificate of Incorporation, as amended, to effect a reverse stock split of our issued and outstanding common stock at a ratio of not less than 1-for-5 and not greater than"
+   ]
+  },
+  {
+   "depot": "0001140361-24-021339",
+   "numero": 4,
+   "avant": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the ratification of the appointment of Deloitte & Touche LLP as our independent registered public accounting firm for our fiscal year ending December 31, 2024. ───────────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001140361-24-042191",
+   "numero": 3,
+   "avant": [
+    "AUTHORIZED SHARES PROPOSAL",
+    null
+   ],
+   "apres": [
+    "AUTHORIZED SHARES PROPOSAL",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of the Authorized Shares Proposal:"
+   ]
+  },
+  {
+   "depot": "0001140361-24-042191",
+   "numero": 4,
+   "avant": [
+    "GOVERNANCE PROPOSAL",
+    null
+   ],
+   "apres": [
+    "GOVERNANCE PROPOSAL",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of the Governance Proposal."
+   ]
+  },
+  {
+   "depot": "0001140361-25-014577",
+   "numero": 4,
+   "avant": [
+    "Approval of the MFA Financial, Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of the MFA Financial, Inc. Equity Compensation Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-26-009850",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the election of each of the Director nominees as set forth in this Proxy Statement;",
+    "Election of Nine Director Nominees FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-26-009850",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF AMENDMENT TO THE HILTON GRAND VACATIONS INC. 2023 OMNIBUS INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF AMENDMENT TO THE HILTON GRAND VACATIONS INC. 2023 OMNIBUS INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the approval of the Amendment to the 2023 Omnibus Plan; and",
+    "Approval of Amendment to the Hilton Grand Vacations Inc. 2023 Omnibus Incentive Plan FOR"
+   ]
+  },
+  {
+   "depot": "0001140361-26-014778",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTOR",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTOR",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the nominee for election as a Class II director named in Proposal One (Jocelyn Carter-Miller); and,"
+   ]
+  },
+  {
+   "depot": "0001140361-26-014980",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommended that shareholders vote: FOR election of each of the director nominees named in Proposal 1 to serve as directors until the 2027 Annual Meeting of Shareholders or until their successors have been duly elected and qualified;"
+   ]
+  },
+  {
+   "depot": "0001140361-26-037859",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of all of the nominees for directors, and."
+   ]
+  },
+  {
+   "depot": "0001140361-26-046100",
+   "numero": 1,
+   "avant": [
+    "To elect Ted McDonagh and Stefan C.",
+    null
+   ],
+   "apres": [
+    "To elect Ted McDonagh and Stefan C.",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR each of the nominees in Proposal 1: the Director Election Proposal;"
+   ]
+  },
+  {
+   "depot": "0001171843-26-000541",
+   "numero": 1,
+   "avant": [
+    "REVERSE STOCK SPLIT",
+    null
+   ],
+   "apres": [
+    "REVERSE STOCK SPLIT",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the proposed amendment to the Harvard Bioscience, Inc. Second Amended and Restated Certificate of Incorporation to effect a reverse stock split of our issued and outstanding shares of common stock, at a ratio of between 1-for-5 an"
+   ]
+  },
+  {
+   "depot": "0001193125-22-086811",
+   "numero": 1,
+   "avant": [
+    "Election of Directors FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-22-086811",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote on Compensation of our Named Executive Officers FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote on Compensation of our Named Executive Officers",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-22-086811",
+   "numero": 3,
+   "avant": [
+    "Ratification of Appointment of Independent Registered Public FOR",
+    "FOR"
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-22-099501",
+   "numero": 3,
+   "avant": [
+    " APPROVAL OF THE SOUTHWEST AIRLINES CO.",
+    null
+   ],
+   "apres": [
+    " APPROVAL OF THE SOUTHWEST AIRLINES CO. AMENDED AND RESTATED 1991 EMPLOYEE STOCK PURCHASE PLAN",
+    null
+   ]
+  },
+  {
+   "depot": "0001193125-22-117558",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the election of the nominees for director; and"
+   ]
+  },
+  {
+   "depot": "0001193125-22-117558",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the ratification of the appointment of Deloitte & Touche LLP as our independent registered public accounting firm for our fiscal year ending December 31, 2022. ───────────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001193125-23-073946",
+   "numero": 5,
+   "avant": [
+    "APPROVAL OF THE CHURCH & DWIGHT CO., INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE CHURCH & DWIGHT CO., INC. EMPLOYEE STOCK PURCHASE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-23-076709",
+   "numero": 2,
+   "avant": [
+    "Consider an advisory (non-binding) vote to approve executive compensation (a “say-on-pay” vote) FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Consider an advisory (non-binding) vote to approve executive compensation (a “say-on-pay” vote)",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-23-076709",
+   "numero": 4,
+   "avant": [
+    "Consider and vote upon the approval of the Teradata 2023 Stock Incentive Plan FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Consider and vote upon the approval of the Teradata 2023 Stock Incentive Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-096366",
+   "numero": 2,
+   "avant": [
+    "To ratify the appointment of PricewaterhouseCoopers LLP as independent auditors for 2024 39 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "To ratify the appointment of PricewaterhouseCoopers LLP as independent auditors for 2024",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-096366",
+   "numero": 3,
+   "avant": [
+    "To vote on an advisory resolution to approve the compensation of our named executive officers 89 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "To vote on an advisory resolution to approve the compensation of our named executive officers",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-114048",
+   "numero": 1,
+   "avant": [
+    "Election of the Four Class III Directors Named Herein 30 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of the Four Class III Directors Named Herein",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-114048",
+   "numero": 2,
+   "avant": [
+    "Approval, on a Non-Binding Advisory Basis, of the Compensation of Organon’s Named Executive Officers 45 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval, on a Non-Binding Advisory Basis, of the Compensation of Organon’s Named Executive Officers",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-122698",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE CAESARS ENTERTAINMENT, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE CAESARS ENTERTAINMENT, INC. SECOND AMENDED AND RESTATED 2015 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-24-128252",
+   "numero": 5,
+   "avant": [
+    "APPROVAL OF AMENDMENTS TO GUESS?, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF AMENDMENTS TO GUESS?, INC. RESTATED CERTIFICATE OF INCORPORATION",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-25-076808",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF THE J.JILL, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE J.JILL, INC. AMENDED & RESTATED 2017 OMNIBUS EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-25-077848",
+   "numero": 2,
+   "avant": [
+    "Ratification of the appointment of KPMG LLP as the Companys independent registered public accounting firm for FOR",
+    null
+   ],
+   "apres": [
+    "Ratification of the appointment of KPMG LLP as the Companys independent registered public accounting firm for",
+    null
+   ]
+  },
+  {
+   "depot": "0001193125-25-077848",
+   "numero": 3,
+   "avant": [
+    "Shareholder non-binding proposal recommending sale or merger of the AGAINST",
+    "AGAINST"
+   ],
+   "apres": [
+    "Shareholder non-binding proposal recommending sale or merger of the",
+    "AGAINST"
+   ]
+  },
+  {
+   "depot": "0001193125-25-096697",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the ratification of the selection of PricewaterhouseCoopers LLP as our independent registered public accounting firm for the fiscal year ending December 31, 2025. ───────────────────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001193125-25-148924",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF THE QORVO, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE QORVO, INC. AMENDED AND RESTATED 2022 STOCK INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-25-148924",
+   "numero": 4,
+   "avant": [
+    "Approval of the Qorvo, Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of the Qorvo, Inc. Amended and Restated 2007 Employee Stock Purchase Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-024403",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote to Approve Executive Compensation 35 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote to Approve Executive Compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-024403",
+   "numero": 3,
+   "avant": [
+    "Ratification of Independent Registered Public Accounting Firm 85 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Independent Registered Public Accounting Firm",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-100387",
+   "numero": 1,
+   "avant": [
+    "Election of Directors (page: 1) FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-100387",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote to Approve Whirlpool Corporation’s Executive Compensation (page: 63) FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote to Approve Whirlpool Corporation’s Executive Compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-116733",
+   "numero": 1,
+   "avant": [
+    "Election of Directors FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-116733",
+   "numero": 2,
+   "avant": [
+    "Ratification of Deloitte & Touche LLP as the Company's Independent Registered Public Accounting Firm for 2026 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Deloitte & Touche LLP as the Company's Independent Registered Public Accounting Firm for 2026",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-116733",
+   "numero": 3,
+   "avant": [
+    "Advisory (Non-Binding) Vote to Approve Named Executive Officer Compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory (Non-Binding) Vote to Approve Named Executive Officer Compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-116733",
+   "numero": 4,
+   "avant": [
+    "Ratification of the Company’s Shareholder Rights Plan Adopted by the Board of Directors on November 25, 2025 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of the Company’s Shareholder Rights Plan Adopted by the Board of Directors on November 25, 2025",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-127642",
+   "numero": 2,
+   "avant": [
+    "Non-binding advisory vote on 2025 executive compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Non-binding advisory vote on 2025 executive compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-127642",
+   "numero": 3,
+   "avant": [
+    "Ratification of Grant Thornton, LLC as our independent registered public accounting firm FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of Grant Thornton, LLC as our independent registered public accounting firm",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-147623",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the election of the nominees for director; and"
+   ]
+  },
+  {
+   "depot": "0001193125-26-147623",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the ratification of the appointment of Grant Thornton LLP as our independent registered public accounting firm for our fiscal year ending December 31, 2026. ──────────────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001193125-26-150357",
+   "numero": 3,
+   "avant": [
+    "Amendment to the TransMedics Group, Inc.",
+    null
+   ],
+   "apres": [
+    "Amendment to the TransMedics Group, Inc. Amended and Restated 2019 Stock Incentive Plan",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of the amendment to the 2019 Plan (Proposal 3); and"
+   ]
+  },
+  {
+   "depot": "0001193125-26-191911",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE FOURTH AMENDED AND RESTATED 2016 EVERCORE INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE FOURTH AMENDED AND RESTATED 2016 EVERCORE INC. STOCK INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-197339",
+   "numero": 3,
+   "avant": [
+    "Approve, on an advisory basis, the compensation of our named executive officers, which we refer to as “Say on Pay” FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approve, on an advisory basis, the compensation of our named executive officers, which we refer to as “Say on Pay”",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001193125-26-361066",
+   "numero": 5,
+   "avant": [
+    "APPROVAL OF AMENDMENT AND RESTATEMENT OF VIVOSIM LABS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF AMENDMENT AND RESTATEMENT OF VIVOSIM LABS, INC. AMENDED AND RESTATED 2022 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001213900-22-023092",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of the nominees to our Board of Directors;"
+   ]
+  },
+  {
+   "depot": "0001213900-24-053502",
+   "numero": 3,
+   "avant": [
+    "AMENDMENT TO THE HOTH THERAPEUTICS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "AMENDMENT TO THE HOTH THERAPEUTICS, INC. AMENDED AND RESTATED 2022 OMNIBUS EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001213900-24-066802",
+   "numero": 4,
+   "avant": [
+    "TO APPROVE THE SIGNING DAY SPORTS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "TO APPROVE THE SIGNING DAY SPORTS, INC. AMENDED AND RESTATED 2022 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001213900-25-054788",
+   "numero": 3,
+   "avant": [
+    "AMENDMENT TO THE DATCHAT, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "AMENDMENT TO THE DATCHAT, INC. AMENDED AND RESTATED 2021 OMNIBUS EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001213900-25-097387",
+   "numero": 3,
+   "avant": [
+    "TO APPROVE AMENDMENT NO. 1 TO THE SIGNING DAY SPORTS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "TO APPROVE AMENDMENT NO. 1 TO THE SIGNING DAY SPORTS, INC. AMENDED AND RESTATED 2022 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001308179-23-000851",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR each of the nominees for election as Class II directors;"
+   ]
+  },
+  {
+   "depot": "0001308179-23-000851",
+   "numero": 4,
+   "avant": [
+    "Approval of Splunk Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of Splunk Inc. Amended and Restated 2022 Equity Incentive Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001308179-24-000182",
+   "numero": 2,
+   "avant": [
+    "Ratification of the appointment of Ernst & Young LLP as auditors of Abbott for 2024 FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Ratification of the appointment of Ernst & Young LLP as auditors of Abbott for 2024",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001308179-24-000182",
+   "numero": 3,
+   "avant": [
+    "Approval, on an advisory basis, of executive compensation FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Approval, on an advisory basis, of executive compensation",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001308179-26-000001",
+   "numero": 2,
+   "avant": [
+    "Advisory Vote on the compensation of our named executive officers Majority of the Votes Cast FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Advisory Vote on the compensation of our named executive officers Majority of the Votes Cast",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001366744-22-000016",
+   "numero": 1,
+   "avant": [
+    null,
+    null
+   ],
+   "apres": [
+    null,
+    "FOR"
+   ],
+   "phrases": [
+    "recommend that our members vote as follows: FOR Approval of \"Proposal ONE (1) - Approve the Second Amended and Restated Operating Agreement (the \"Proposed Operating Agreement)\""
+   ]
+  },
+  {
+   "depot": "0001437749-22-007818",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of the nominated slate of directors."
+   ]
+  },
+  {
+   "depot": "0001437749-24-013518",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of each director nominee named in this Proxy Statement (see Proposal No. 1);"
+   ]
+  },
+  {
+   "depot": "0001437749-25-013840",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of each director nominee named in this Proxy Statement (see Proposal No. 1);"
+   ]
+  },
+  {
+   "depot": "0001437749-25-021558",
+   "numero": 3,
+   "avant": [
+    "Approve, on an advisory basis, the compensation of our named executive officers ☒ FOR",
+    null
+   ],
+   "apres": [
+    "Approve, on an advisory basis, the compensation of our named executive officers",
+    null
+   ]
+  },
+  {
+   "depot": "0001437749-25-022559",
+   "numero": 4,
+   "avant": [
+    "Approval of an Amendment to the 2021 Mesa Laboratories Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of an Amendment to the 2021 Mesa Laboratories Inc. Equity Incentive Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001493152-24-014522",
+   "numero": 1,
+   "avant": [
+    "To elect the eight director nominees listed in the accompanying Proxy Statement to serve until the next Annual Meeting",
+    null
+   ],
+   "apres": [
+    "To elect the eight director nominees listed in the accompanying Proxy Statement to serve until the next Annual Meeting",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the eight director nominees for election to the Board (Proposal No. 1);"
+   ]
+  },
+  {
+   "depot": "0001493152-24-020254",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE SKYX PLATFORMS CORP.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE SKYX PLATFORMS CORP. AMENDED AND RESTATED 2021 STOCK INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001493152-26-006697",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF GIVING THE BOARD OF DIRECTORS THE FULL AUTHORITY AND SOLE DISCRETION TO CAUSE THE CERTIFICATE OF FORMATION",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF GIVING THE BOARD OF DIRECTORS THE FULL AUTHORITY AND SOLE DISCRETION TO CAUSE THE CERTIFICATE OF FORMATION",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the Reverse Split Proposal (Proposal 4),"
+   ]
+  },
+  {
+   "depot": "0001493152-26-006697",
+   "numero": 5,
+   "avant": [
+    "APPROVAL OF THE 2026 OMNIBUS INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF THE 2026 OMNIBUS INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the 2026 Plan Proposal (Proposal 5), and"
+   ]
+  },
+  {
+   "depot": "0001558370-22-006374",
+   "numero": 3,
+   "avant": [
+    "AMENDMENT TO AMENDED AND RESTATED 2014 INCENTIVE COMPENSATION PLAN",
+    null
+   ],
+   "apres": [
+    "AMENDMENT TO AMENDED AND RESTATED 2014 INCENTIVE COMPENSATION PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the approval of the amendment to Agile Therapeutics, Inc.'s Amended and Restated 2014 Incentive Compensation Plan in Proposal Three; and ─────────────────────────────────────────────────────────────────────────────────"
+   ]
+  },
+  {
+   "depot": "0001558370-23-007259",
+   "numero": 1,
+   "avant": [
+    "Elect the directors named in the attached Proxy Statement to serve until the 2026 Annual Meeting of Stockholders FOR",
+    "FOR"
+   ],
+   "apres": [
+    "Elect the directors named in the attached Proxy Statement to serve until the 2026 Annual Meeting of Stockholders",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 1,
+   "avant": [
+    "Election of Directors FOR",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "Election of Directors FOR"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 2,
+   "avant": [
+    "Ratification of Independent Auditor FOR",
+    null
+   ],
+   "apres": [
+    "Ratification of Independent Auditor",
+    "FOR"
+   ],
+   "phrases": [
+    "Ratification of Independent Auditor FOR"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 3,
+   "avant": [
+    "Say on Pay – Advisory Vote on Executive Compensation FOR",
+    null
+   ],
+   "apres": [
+    "Say on Pay – Advisory Vote on Executive Compensation",
+    "FOR"
+   ],
+   "phrases": [
+    "Say on Pay – Advisory Vote on Executive Compensation FOR"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 5,
+   "avant": [
+    "Management Proposal to Eliminate Supermajority Voting FOR",
+    null
+   ],
+   "apres": [
+    "Management Proposal to Eliminate Supermajority Voting",
+    "FOR"
+   ],
+   "phrases": [
+    "Management Proposal to Eliminate Supermajority Voting FOR"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 6,
+   "avant": [
+    "Stockholder Proposal on Simple Majority Vote AGAINST",
+    "AGAINST"
+   ],
+   "apres": [
+    "Stockholder Proposal on Simple Majority Vote",
+    "AGAINST"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 7,
+   "avant": [
+    "Stockholder Proposal on Lobbying AGAINST",
+    null
+   ],
+   "apres": [
+    "Stockholder Proposal on Lobbying",
+    "AGAINST"
+   ],
+   "phrases": [
+    "Stockholder Proposal on Lobbying AGAINST"
+   ]
+  },
+  {
+   "depot": "0001558370-24-003496",
+   "numero": 8,
+   "avant": [
+    "Stockholder Proposal on Patent Process AGAINST",
+    null
+   ],
+   "apres": [
+    "Stockholder Proposal on Patent Process",
+    "AGAINST"
+   ],
+   "phrases": [
+    "Stockholder Proposal on Patent Process AGAINST"
+   ]
+  },
+  {
+   "depot": "0001573516-26-000110",
+   "numero": 1,
+   "avant": [
+    "Election of Four Class I Directors Whose Current Terms Expire on the Date of the 2026 Annual Meeting",
+    null
+   ],
+   "apres": [
+    "Election of Four Class I Directors Whose Current Terms Expire on the Date of the 2026 Annual Meeting",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR all the director nominees (Proposal 1),"
+   ]
+  },
+  {
+   "depot": "0001606909-22-000059",
+   "numero": 3,
+   "avant": [
+    "TO APPROVE THE PANGAEA LOGISTICS SOLUTIONS LTD.",
+    "FOR"
+   ],
+   "apres": [
+    "TO APPROVE THE PANGAEA LOGISTICS SOLUTIONS LTD. AMENDED AND RESTATED 2014 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001618835-23-000026",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote as follows: FOR the election of the nominee for director; and,"
+   ]
+  },
+  {
+   "depot": "0001625278-24-000083",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF AN AMENDMENT TO THE NERDWALLET, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF AN AMENDMENT TO THE NERDWALLET, INC. AMENDED AND RESTATED CERTIFICATE OF INCORPORATION",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001628280-25-029810",
+   "numero": 5,
+   "avant": [
+    "APPROVAL OF AN AMENDMENT TO THE LUMINAR TECHNOLOGIES, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF AN AMENDMENT TO THE LUMINAR TECHNOLOGIES, INC. AMENDED AND RESTATED 2020 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001628280-26-024166",
+   "numero": 4,
+   "avant": [
+    "APPROVAL OF THE COMPANY’S NON-EMPLOYEE DIRECTOR COMPENSATION POLICY",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF THE COMPANY’S NON-EMPLOYEE DIRECTOR COMPENSATION POLICY",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of the Company’s non-employee director compensation policy (Proposal 4)."
+   ]
+  },
+  {
+   "depot": "0001628280-26-026261",
+   "numero": 3,
+   "avant": [
+    "TO ADOPT THE 2026 LONG-TERM EQUITY INCENTIVE PLAN",
+    null
+   ],
+   "apres": [
+    "TO ADOPT THE 2026 LONG-TERM EQUITY INCENTIVE PLAN",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of the 2026 LTIP as described in Proposal Three;"
+   ]
+  },
+  {
+   "depot": "0001628369-25-000012",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR each of the director nominees in Proposal 1;"
+   ]
+  },
+  {
+   "depot": "0001641172-25-002090",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the nominees listed in Proposal 1;"
+   ]
+  },
+  {
+   "depot": "0001641172-25-002090",
+   "numero": 3,
+   "avant": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the approval, on an advisory basis, of the compensation of our named executive officers as disclosed in this Proxy Statement (Proposal 3);"
+   ]
+  },
+  {
+   "depot": "0001641172-25-002090",
+   "numero": 6,
+   "avant": [
+    "INCENTIVE PLAN INCREASE PROPOSAL",
+    null
+   ],
+   "apres": [
+    "INCENTIVE PLAN INCREASE PROPOSAL",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the approval of the Incentive Plan Increase Proposal (Proposal 6);"
+   ]
+  },
+  {
+   "depot": "0001641172-25-002090",
+   "numero": 7,
+   "avant": [
+    "RATIFICATION OF THE SELECTION OF CHERRY BEKAERT LLP AS THE COMPANY’S INDEPENDENT AUDITORS",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF THE SELECTION OF CHERRY BEKAERT LLP AS THE COMPANY’S INDEPENDENT AUDITORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the ratification the selection of Cherry Bekaert LLP as the Company’s independent auditors for the year ending December 31, 2025 (Proposal 7)."
+   ]
+  },
+  {
+   "depot": "0001641172-25-005982",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF CLASS DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF CLASS DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you, as a holder of Common Stock, vote as follows: FOR the re-election of each of Datuk Dr. Doris Wong (to Class 3), Kiu Cu Seng (to Class 2), Kwang Fock Chong (to Class 2), Dr. Satis Waran Nair Krishnan (to Class 1), and Inigo Angel Laurduraj "
+   ]
+  },
+  {
+   "depot": "0001641172-25-005982",
+   "numero": 2,
+   "avant": [
+    "Approval of a Proposed Amendment to our 2018 Equity Incentive Plan to increase the number of shares of Common Stock",
+    null
+   ],
+   "apres": [
+    "Approval of a Proposed Amendment to our 2018 Equity Incentive Plan to increase the number of shares of Common Stock",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you, as a holder of Common Stock, vote as follows: FOR the approval of the amendment to our 2018 Equity Incentive Plan to increase the number of shares of Common Stock available for the grant of awards by 4,281,987 shares; and"
+   ]
+  },
+  {
+   "depot": "0001641172-25-005982",
+   "numero": 3,
+   "avant": [
+    "ADVISORY VOTE ON APPROVAL OF EXECUTIVE COMPENSATION AS DISCLOSED IN THIS PROXY STATEMENT",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE ON APPROVAL OF EXECUTIVE COMPENSATION AS DISCLOSED IN THIS PROXY STATEMENT",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you, as a holder of Common Stock, vote as follows: FOR the compensation of our named executive officers and directors, as disclosed in this proxy statement."
+   ]
+  },
+  {
+   "depot": "0001641172-25-007890",
+   "numero": 2,
+   "avant": [
+    "ADVISORY VOTE ON COMPENSATION OF NAMED EXECUTIVE OFFICERS (“SAY-ON-PAY”)",
+    null
+   ],
+   "apres": [
+    "ADVISORY VOTE ON COMPENSATION OF NAMED EXECUTIVE OFFICERS (“SAY-ON-PAY”)",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the non-binding advisory vote to approve the ‘Say-on-Pay’ Proposal;"
+   ]
+  },
+  {
+   "depot": "0001683168-25-002344",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the election of all of director nominees to serve as Class I directors, each for a three-year term expiring at the 2028 annual meeting of stockholders and until their respective successors have been duly elected and qualified; and"
+   ]
+  },
+  {
+   "depot": "0001718227-22-000026",
+   "numero": 3,
+   "avant": [
+    "Approval of Construction Partners, Inc.",
+    "FOR"
+   ],
+   "apres": [
+    "Approval of Construction Partners, Inc. Employee Stock Purchase Plan",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001770450-26-000020",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the election of each of the nine directors named in this Proxy Statement."
+   ]
+  },
+  {
+   "depot": "0001770450-26-000020",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF APPOINTMENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the ratification of the appointment of PwC as our independent registered public accounting firm for the fiscal year ending December 31, 2026."
+   ]
+  },
+  {
+   "depot": "0001770450-26-000020",
+   "numero": 3,
+   "avant": [
+    "PROPOSAL TO APPROVE, ON AN ADVISORY BASIS, THE 2025 COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    null
+   ],
+   "apres": [
+    "PROPOSAL TO APPROVE, ON AN ADVISORY BASIS, THE 2025 COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval, on an advisory basis, of the 2025 compensation of our named executive officers."
+   ]
+  },
+  {
+   "depot": "0001770450-26-000020",
+   "numero": 4,
+   "avant": [
+    "PROPOSAL TO APPROVE AN AMENDMENT TO THE XEROX HOLDINGS CORPORATION 2024 EQUITY AND PERFORMANCE INCENTIVE PLAN TO",
+    null
+   ],
+   "apres": [
+    "PROPOSAL TO APPROVE AN AMENDMENT TO THE XEROX HOLDINGS CORPORATION 2024 EQUITY AND PERFORMANCE INCENTIVE PLAN TO",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the approval of an amendment to the Xerox Holdings Corporation 2024 Equity and Performance Incentive Plan to increase the share reserve."
+   ]
+  },
+  {
+   "depot": "0001773751-25-000136",
+   "numero": 1,
+   "avant": [
+    "Election of Directors",
+    null
+   ],
+   "apres": [
+    "Election of Directors",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote: FOR the election of each of the ten director nominees to the Board;"
+   ]
+  },
+  {
+   "depot": "0001783879-22-000090",
+   "numero": 1,
+   "avant": [
+    "Election of Directors 27 Equity Compensation Plan Information",
+    null
+   ],
+   "apres": [
+    "Election of Directors 27 Equity Compensation Plan Information",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR election to the Board of each of the Board’s three director nominees named in this proxy statement (Proposal 1);"
+   ]
+  },
+  {
+   "depot": "0001783879-22-000090",
+   "numero": 3,
+   "avant": [
+    "Ratification of Auditor",
+    null
+   ],
+   "apres": [
+    "Ratification of Auditor",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR ratification of the appointment of Ernst & Young LLP as the Company’s independent registered public accounting firm (Proposal 3)."
+   ]
+  },
+  {
+   "depot": "0001819493-25-000062",
+   "numero": 3,
+   "avant": [
+    "2025 AMENDMENT TO XOS, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "2025 AMENDMENT TO XOS, INC. AMENDED AND RESTATED 2021 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001829126-26-007513",
+   "numero": 2,
+   "avant": [
+    "APPROVAL OF THE NEXALIN TECHNOLOGY, INC.",
+    "FOR"
+   ],
+   "apres": [
+    "APPROVAL OF THE NEXALIN TECHNOLOGY, INC. 2026 EQUITY INCENTIVE PLAN",
+    "FOR"
+   ]
+  },
+  {
+   "depot": "0001842356-25-000048",
+   "numero": 3,
+   "avant": [
+    "APPROVAL OF AMENDMENT TO EFFECT A REVERSE STOCK SPLIT OF OUR COMMON STOCK AT A RATIO IN THE RANGE OF 1-FOR-10 TO",
+    null
+   ],
+   "apres": [
+    "APPROVAL OF AMENDMENT TO EFFECT A REVERSE STOCK SPLIT OF OUR COMMON STOCK AT A RATIO IN THE RANGE OF 1-FOR-10 TO",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends that you vote your shares: FOR the Reverse Stock Split Proposal."
+   ]
+  },
+  {
+   "depot": "0001962918-24-000045",
+   "numero": 1,
+   "avant": [
+    "ELECTION OF DIRECTORS",
+    null
+   ],
+   "apres": [
+    "ELECTION OF DIRECTORS",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the election of each of Alan Colowick, Patrick Machado and Beth Seidenberg as Class I directors; and"
+   ]
+  },
+  {
+   "depot": "0001962918-24-000045",
+   "numero": 2,
+   "avant": [
+    "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "RATIFICATION OF SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR the ratification of the appointment of PricewaterhouseCoopers LLP as our independent registered public accounting firm for our fiscal year ending December 31, 2024."
+   ]
+  },
+  {
+   "depot": "0001999371-26-026298",
+   "numero": 1,
+   "avant": [
+    "TO ELECT THE CHAIR",
+    null
+   ],
+   "apres": [
+    "TO ELECT THE CHAIR",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR election of a Chair of the Board of Trustees (see page 4);"
+   ]
+  },
+  {
+   "depot": "0001999371-26-026298",
+   "numero": 2,
+   "avant": [
+    "TO ELECT FIVE (5) CLASS I UNION TRUSTEES AND TWO (2) CLASS I MANAGEMENT TRUSTEES",
+    null
+   ],
+   "apres": [
+    "TO ELECT FIVE (5) CLASS I UNION TRUSTEES AND TWO (2) CLASS I MANAGEMENT TRUSTEES",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR election of five Class I Union Trustees and two Class I Management Trustees (see page 4); and"
+   ]
+  },
+  {
+   "depot": "0001999371-26-026298",
+   "numero": 3,
+   "avant": [
+    "TO RATIFY THE SELECTION OF ERNST & YOUNG LLP AS THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    null
+   ],
+   "apres": [
+    "TO RATIFY THE SELECTION OF ERNST & YOUNG LLP AS THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+    "FOR"
+   ],
+   "phrases": [
+    "recommends a vote: FOR ratification of the selection of Ernst & Young LLP as the Trust’s independent registered public accounting firm for the fiscal year ending December 31, 2026 (see page 19). ─────────────────────────────────────────────────────────────────"
+   ]
+  }
+ ]
+}

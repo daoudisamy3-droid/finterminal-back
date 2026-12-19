@@ -4169,6 +4169,101 @@ def test_the_item_of_the_annual_report_is_not_a_title():
     assert governance._names_no_subject("C of our Annual Report")
 
 
+def _four(*titles):
+    return "".join(f"\nProposal {n} {t}\n{_FILL}" for n, t in enumerate(titles, start=1))
+
+
+def test_tmdx_serves_the_name_of_the_plan_and_the_advice_of_the_list():
+    """D212-10 (`docs/phase0/avis-en-liste.md`) : « … TransMedics Group, Inc. », sans avis."""
+    plan = "Amendment to the TransMedics Group, Inc. Amended and Restated 2019 Stock Incentive Plan"
+    text = ("Our Board recommends that you vote:\n\n  FOR the election of each of the nominees (Proposal 1);\n\n"
+            "  FOR the approval of the compensation of our named executive officers (Proposal 2); and\n\n"
+            "  FOR the approval of the amendment to the 2019 Plan (Proposal 3).\n\n"
+            + _four("Election of Directors", "Advisory Vote on Executive Compensation", plan))
+    assert _in_digits(text) == {
+        1: ("Election of Directors", "FOR"), 2: ("Advisory Vote on Executive Compensation", "FOR"),
+        3: (plan, "FOR")}
+
+
+_TITLES = ("ELECTION OF DIRECTORS", "RATIFICATION OF THE INDEPENDENT AUDITORS")
+
+
+@pytest.mark.parametrize(("items", "advice"), [
+    (("“FOR” the election of the nominees for director; and", "“FOR” the ratification of our independent auditors."),
+     ["FOR", "FOR"]),
+    # Une ligne de trop, ou dans un autre ordre : on ne sait plus laquelle vaut pour qui.
+    (("FOR the election of the director;", "FOR the ratification of the auditors;", "FOR the adjournment."),
+     [None, None]),
+    (("FOR the ratification of the auditors;", "FOR the election of the director."), [None, None]),
+    # HBIO : le numéro d'une condition.
+    (("FOR the adjournment, if there are not sufficient votes in favor of Proposal 1.",), [None, None]),
+    # Une fréquence n'est ni pour ni contre.
+    (("FOR the election of each director;", "FOR the auditors every ONE YEAR."), ["FOR", None]),
+    # Les cases du bulletin.
+    (("FOR AGAINST ABSTAIN 1. the election of the director", "FOR AGAINST ABSTAIN 2. the auditors"), [None, None]),
+])
+def test_a_list_without_numbers_holds_only_line_for_line(items, advice):
+    text = ("The Board recommends that you vote as follows:\n\n" + "\n\n".join(items) + "\n\n" + _four(*_TITLES))
+    assert [said for _, said in _in_digits(text).values()] == advice
+
+
+@pytest.mark.parametrize("opening", [
+    "The Audit Committee of the Board recommends that you vote:", "Our founder recommends that you vote:",
+    "How does the Board recommend that I vote:"])
+def test_the_list_of_anyone_else_is_not_the_advice_of_the_board(opening):
+    text = f"{opening}\n\nFOR the election (Proposal 1);\n\nFOR the auditors (Proposal 2).\n\n" + _four(*_TITLES)
+    assert [said for _, said in _in_digits(text).values()] == [None, None]
+
+
+def test_the_sentence_of_the_board_wins_over_the_list():
+    text = ("The Board recommends that you vote:\n\nFOR the proposal on lobbying (Proposal 1).\n\n"
+            "Proposal 1: Stockholder proposal on a report on lobbying.\n"
+            "The Board recommends that you vote AGAINST Proposal 1.\n")
+    assert _in_digits(text)[1][1] == "AGAINST"
+
+
+def test_the_advice_at_the_end_of_a_summary_line_leaves_the_title():
+    """ABBV : huit résolutions, un seul avis, et « FOR » au bout des intitulés."""
+    text = ("\nProposal 1: Election of Directors  FOR\nThe nominees are named below.\n"
+            "\nProposal 2: Say on Pay – Advisory Vote on Executive Compensation  12  FOR\nSee page 12.\n"
+            "\nProposal 3: Stockholder Proposal on Lobbying  AGAINST\nSee page 80.\n")
+    assert _in_digits(text) == {
+        1: ("Election of Directors", "FOR"),
+        2: ("Say on Pay – Advisory Vote on Executive Compensation", "FOR"),
+        3: ("Stockholder Proposal on Lobbying", "AGAINST")}
+
+
+@pytest.mark.parametrize(("title", "served"), [
+    ("Election of Directors (page: 1) FOR", "Election of Directors"),
+    ("Ratification of KPMG LLP for 2024 ü FOR", "Ratification of KPMG LLP for 2024"),
+    ("AMENDMENT TO INCREASE THE SHARES AUTHORIZED FOR", "AMENDMENT TO INCREASE THE SHARES AUTHORIZED FOR"),
+    ("Number of shares reserved for", "Number of shares reserved for"),
+])
+def test_only_an_advice_is_taken_off_a_title(title, served):
+    assert governance._without_verdict(title) == served
+
+
+def test_two_plans_that_start_alike_keep_their_own_name():
+    """QRVO n° 3 et 4 : la n° 4 prenait le nom du premier plan."""
+    three = "Approval of the Qorvo, Inc. 2022 Stock Incentive Plan"
+    four = "Approval of the Qorvo, Inc. Amended and Restated 2007 Employee Stock Purchase Plan"
+    text = f"\nPROPOSAL 3 – {three}  56\nPROPOSAL 4 – {four}  65\n"
+    assert governance._after_the_company(text, 3, "Approval of the Qorvo, Inc.") == three
+    assert governance._after_the_company(text, 4, "Approval of the Qorvo, Inc.") == four
+    # Sans numéro devant, deux noms possibles : on garde l'intitulé coupé.
+    assert governance._after_the_company(f"{three}.\n{four}.\n", 4, "Approval of the Qorvo, Inc.") is None
+
+
+def test_a_page_number_never_enters_the_name_of_the_plan():
+    text = "\nApproval of Splunk Inc. Amended 81\nand Restated 2022 Equity Incentive Plan\n"
+    assert governance._after_the_company(text, 4, "Approval of Splunk Inc.") == (
+        "Approval of Splunk Inc. Amended and Restated 2022 Equity Incentive Plan")
+
+
+def test_the_name_of_the_auditor_is_not_a_cut_title():
+    assert not governance._CUT_AT_COMPANY.search("RATIFICATION OF THE APPOINTMENT OF BRIGHTMAN ZOHAR & CO.")
+
+
 def test_a_title_cut_after_its_first_word_is_read_in_a_list():
     """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
     text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"

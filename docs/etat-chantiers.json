@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 05:58 UTC",
-      "reveil_precedent": "D212-5 : les votes numérotés en chiffres romains sont lus",
-      "reveil_prochain": "D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence.",
+      "mis_a_jour": "2026-12-19 06:47 UTC",
+      "reveil_precedent": "D212-10 : les avis du conseil donnés en liste sont lus",
+      "reveil_prochain": "D212-11, D210-8, D203-26, D220-4, sinon la file Arborescence.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -800,7 +800,8 @@
     { "ref": "D212-7", "type": "dette", "titre": "Gouvernance : des résolutions manquantes ou sans titre chez Home Depot, Chevron et Dollar General", "etat": "LIVRÉ", "pr": "#1195", "note": "Home Depot affichait trois résolutions sur douze, Dollar General aucune, Chevron six sans titre. 40 résolutions retrouvées sur 70 documents jamais lus, aucune retirée." },
     { "ref": "D212-8", "type": "dette", "titre": "Gouvernance : un faux « pour » du conseil sur la fréquence des votes", "etat": "LIVRÉ", "pr": "#1198", "note": "36 sociétés affichaient « pour » alors que le conseil choisissait une durée. L'avis est maintenant vide. Vérifié sur 115 documents jamais lus." },
     { "ref": "D212-9", "type": "dette", "titre": "Gouvernance : des avis du conseil vides chez Park National et Home Depot", "etat": "LIVRÉ", "pr": "#1199", "note": "441 avis retrouvés sur 1 258 documents, aucun perdu. Vérifié sur 116 documents jamais lus : 35 retrouvés, tous justes." },
-    { "ref": "D212-10", "type": "dette", "titre": "Gouvernance : des avis absents chez AbbVie, aucune résolution chez Tenon Medical", "etat": "PRÊT", "pr": "—", "note": "AbbVie ne montre qu’un avis sur huit, Tenon Medical aucune résolution. Chez TransMedics, que tu suis, l'intitulé du vote n° 3 est coupé." },
+    { "ref": "D212-10", "type": "dette", "titre": "Gouvernance : des avis du conseil absents chez TransMedics et AbbVie", "etat": "LIVRÉ", "pr": "#1251", "note": "90 avis retrouvés sur 1 693 documents, aucun perdu. Chez TransMedics, le vote n° 3 nomme enfin le plan d'actions et porte l'avis du conseil, pour." },
+    { "ref": "D212-11", "type": "dette", "titre": "Gouvernance : aucune résolution chez Tenon Medical, des intitulés qui débordent", "etat": "PRÊT", "pr": "—", "note": "Tenon Medical n'affiche aucun vote. Chez Reliance, que tu suis, l'intitulé du vote n° 4 est coupé." },
     { "ref": "D214", "type": "dette", "titre": "Gouvernance : des résolutions votées manquent encore", "etat": "LIVRÉ", "pr": "#1182", "note": "120 sociétés sur 1 475 lues retrouvent des votes, dont Chevron, Citigroup et Shopify. Rien ne change pour les sociétés détenues ou suivies." },
     { "ref": "F136", "type": "lot", "titre": "Front : afficher les attributions ni actions ni options", "etat": "LIVRÉ", "pr": "front#288", "note": "Une colonne de plus dans les tableaux de paie, seulement quand la société en publie une." },
     { "ref": "F137", "type": "lot", "titre": "Front : dire pourquoi le salaire médian manque", "etat": "LIVRÉ", "pr": "front#289", "note": "Sous le ratio de paie, l'écran dit que le montant est publié mais pas lu, ou qu'il a été retiré parce que c'était la paie d'un dirigeant." },
@@ -881,6 +882,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 06:47 UTC", "etape": "Gouvernance : des avis du conseil absents chez TransMedics et AbbVie (D212-10)", "resultat": "Le conseil donne souvent ses avis en une seule liste, que nous ne lisions pas : 90 avis retrouvés sur 1 693 documents, aucun perdu. Des noms de plans coupés sont complétés, dont celui de TransMedics.", "suite": "D212-11, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:58 UTC", "etape": "Gouvernance : des votes numérotés en chiffres romains (D212-5)", "resultat": "Kennametal, Landstar ou Hanover Insurance n'affichaient aucun vote d'assemblée : 324 votes retrouvés sur 1 535 circulaires, aucun perdu. Quelques intitulés restent coupés.", "suite": "D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:20 UTC", "etape": "Gouvernance : un chiffre d'affaires de 299 milliards (D220-3)", "resultat": "Chaque société publie, à côté de la paie de ses patrons, une mesure de son choix. Chez 26 sociétés sur 1 201, elle était mille ou un million de fois trop grande ou trop petite : 299 milliards chez American Superconductor, 6 611 $ chez FedEx. Elle est comparée aux rapports annuels et retirée quand c'est prouvé.", "suite": "D212-5, D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:10 UTC", "etape": "Front : les dates de paie corrigées à l'écran (F148)", "resultat": "Une phrase sous le graphique de paie dit quand une société avait écrit la mauvaise date de fin d'exercice, et donne la vraie. Harte Hanks, Elastic et American Superconductor sont concernées, aucune détenue ni suivie.", "suite": "D220-3, D212-5, D212-10, D210-8, D203-26." },

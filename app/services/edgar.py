@@ -1428,7 +1428,10 @@ class EDGARService:
     # `unclassified`. Un payload v94 de WOR ou PRK n'a pas le champ.
     #
     # v96 (D208-4b) : il l'est vraiment. Un payload v95 de WOR ou PRK porte le champ à `null`.
-    _GOVERNANCE_CACHE_VERSION = "v96"
+    #
+    # v97 (D208-6) : sous un intitulé du règlement, il va dans sa case. Un payload v96 de NVTS
+    # sert `stock_awards` à `null` et le montant dans `unclassified`.
+    _GOVERNANCE_CACHE_VERSION = "v97"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

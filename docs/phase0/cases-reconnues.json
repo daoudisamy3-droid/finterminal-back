@@ -1,0 +1,166 @@
+{
+ "control": {
+  "read": 8,
+  "errors": [],
+  "with_rows": 8,
+  "filled_rows": 19,
+  "changed_amounts": 0,
+  "still_off": 0,
+  "filled": {
+   "NVTS": [
+    6,
+    7,
+    1
+   ],
+   "BKYI": [
+    5,
+    6,
+    1
+   ],
+   "POCI": [
+    2,
+    4,
+    2
+   ],
+   "ENBP": [
+    6,
+    7,
+    1
+   ]
+  },
+  "kept": {
+   "WOR": [
+    "Discretionary Bonus",
+    "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+    "Performance Award"
+   ],
+   "KLC": [
+    "Bonus Awards"
+   ],
+   "CHCT": [
+    "Bonus Compensation Paid in Cash",
+    "Compensation Paid in Stock",
+    "Salary Compensation Paid in Cash"
+   ],
+   "PRK": [
+    "Annual Incentive Compensation"
+   ]
+  }
+ },
+ "neuf": {
+  "read": 480,
+  "errors": [],
+  "with_rows": 462,
+  "filled_rows": 0,
+  "changed_amounts": 0,
+  "still_off": 0,
+  "filled": {},
+  "kept": {
+   "STURM RUGER & CO INC": [
+    "Profit Sharing"
+   ],
+   "Merchants Bancorp": [
+    "Equity Incentive Awards"
+   ],
+   "SPAR Group, Inc.": [
+    "Option and RSU Compensation"
+   ],
+   "Flora Growth Corp.": [
+    "Common Shares Awards",
+    "Stock Appreciation Rights Awards"
+   ]
+  }
+ },
+ "gel": {
+  "read": 2653,
+  "errors": [],
+  "with_rows": 22,
+  "filled_rows": 19,
+  "changed_amounts": 0,
+  "still_off": 0,
+  "filled": {
+   "ENBP": [
+    6,
+    7,
+    1
+   ],
+   "BKYI": [
+    5,
+    6,
+    1
+   ],
+   "POCI": [
+    2,
+    4,
+    2
+   ],
+   "NVTS": [
+    6,
+    7,
+    1
+   ]
+  },
+  "kept": {
+   "IMUX": [
+    "Stock Appreciation Rights"
+   ],
+   "NAII": [
+    "Deferred Cash Awards"
+   ],
+   "PRK": [
+    "Annual Incentive Compensation"
+   ],
+   "QURE": [
+    "Medicare benefits"
+   ],
+   "AEON": [
+    "Director"
+   ],
+   "XBIT": [
+    "Severance"
+   ],
+   "ALLO": [
+    "PSU awards",
+    "RSU awards"
+   ],
+   "KLC": [
+    "Bonus Awards"
+   ],
+   "CPTP": [
+    "Medical Reimbursement Plan"
+   ],
+   "PARK": [
+    "Restricted",
+    "Unrestricted"
+   ],
+   "OIS": [
+    "LONG-TERM INCENTIVE CASH AWARDS"
+   ],
+   "IP": [
+    "Severance"
+   ],
+   "CMMB": [
+    "Equity-Based Compensation(3)(4) (USD in thousands)"
+   ],
+   "FEMY": [
+    "Awards"
+   ],
+   "GRML": [
+    "Awards"
+   ],
+   "CHCT": [
+    "Bonus Compensation Paid in Cash",
+    "Compensation Paid in Stock",
+    "Salary Compensation Paid in Cash"
+   ],
+   "WOR": [
+    "Discretionary Bonus",
+    "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+    "Performance Award"
+   ],
+   "RGR": [
+    "Profit Sharing"
+   ]
+  }
+ }
+}

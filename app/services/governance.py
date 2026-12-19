@@ -3513,6 +3513,22 @@ def _published_title(title: str) -> str:
     return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[RP]SU)(?=award)", " ", _TITLE_NOTES.sub("", _flat_cell(title))).strip()
 
 
+# D208-6 : les intitulés de l'Item 402(c), ENTIERS, en lettres seules et sans « s » final. Le classement
+# d'edgartools est trop large ici : il range « Bonus Awards » (KLC) et la moitié d'un intéressement (WOR).
+_RULE_TITLES = {
+    "salary": "salary", "bonu": "bonus", "stockaward": "stock_awards", "optionaward": "option_awards",
+    "nonequityincentiveplancompensation": "non_equity_incentive", "allothercompensation": "other_compensation",
+}
+
+
+def _rule_columns(row: dict[str, Any], amounts: list[dict[str, Any]]) -> dict[str, float] | None:
+    """D208-6, NVTS : les cases vides que ces montants remplissent TOUS, chacun la sienne, ou `None`."""
+    columns = [_RULE_TITLES.get(re.sub(r"[^a-z]", "", a["title"].lower()).removesuffix("s")) for a in amounts]
+    if None in columns or len(set(columns)) != len(columns) or any(row[c] is not None for c in columns):
+        return None
+    return {c: float(a["amount"]) for c, a in zip(columns, amounts)}
+
+
 def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> list[dict[str, Any]]:
     """D208-4 : les lignes de dirigeants avec `unclassified`, les montants publiés qu'on ne range pas.
 
@@ -3520,6 +3536,8 @@ def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> l
     sous l'intitulé de l'émetteur, jamais rangé à sa place. Une lecture À CÔTÉ, et seulement si
     chaque montant servi se retrouve sous son intitulé et que le reste fait l'écart au total
     (`docs/phase0/montants-sans-case.md`). Sinon `None` : PODD additionne mal, on ne sait pas.
+
+    D208-6 : sous un intitulé du règlement, le montant va dans sa case (`docs/phase0/cases-reconnues.md`).
     """
     parts = [c for c in (*_COMPENSATION_COLUMNS, "equity_awards") if c != "total"]
     short = {i: row["total"] - sum(row.get(c) or 0 for c in parts) for i, row in enumerate(rows)
@@ -3536,7 +3554,9 @@ def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> l
         for i in wanted:
             if amounts := _unclassified_in(rows[i], short[i], grid, extractor._classify_sct_column):
                 found[i] = amounts
-    return [{**row, "unclassified": found.get(i)} for i, row in enumerate(rows)]
+    filled = {i: columns for i, amounts in found.items() if (columns := _rule_columns(rows[i], amounts))}
+    return [{**row, **filled.get(i, {}), "unclassified": None if i in filled else found.get(i)}
+            for i, row in enumerate(rows)]
 
 
 # D203 : RPAY intitule son tableau « Summary Executive Compensation Table », PATK d'une phrase.

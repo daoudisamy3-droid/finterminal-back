@@ -5483,6 +5483,151 @@ def read_boards_under_total(extractor: Any) -> None:
     extractor._reads_boards_under_total = True
 
 
+# D210-9 (`docs/phase0/administrateurs-derniers-vides.md`) : des écritures de l'en-tête, ramenées
+# à celle du règlement. MRVL, PARR, IVDA, et SLRC, à côté du total de tout le groupe de fonds.
+_BOARD_TITLES = (
+    (re.compile(r"(?:board|names?\s*of)\s*(?:members?|directors?|trustees?)\W*(?:\(\w{1,2}\))?", re.I), "Name"),
+    (re.compile(r"restricted\s*stock\s*or\s*restricted\s*stock\s*units?\s*awards?", re.I), "Stock Awards"),
+    (re.compile(r"20\d\d\s*options?\s*awards?", re.I), "Option Awards"),
+    (re.compile(r"total\s*compensation\s*from\s*(?:the\s*)?(?:company|corporation|us)\b", re.I), "Total"),
+)
+_SUPERSCRIPT_NOTE = re.compile(r"(?<=[\d\w])\s*⁽[¹²³⁰⁴-⁹]{1,2}⁾")  # AII « 56,863⁽¹⁾ »
+_ROLE_AFTER_BAR = re.compile(r"(?<=[A-Za-z])\s*\|.*$", re.S)  # PTC « Janice Chaffin | Board Chair »
+_SURNAME_CASH = re.compile(r"(?!Annual|Board|Total)[A-Z][a-z]+(?: [A-Z]\.)? Cash")  # PETV « Greg Cash »
+
+
+def _with_rule_titles(row: list[str]) -> list[str]:
+    for pattern, title in _BOARD_TITLES:
+        row = [pattern.sub(title, _flat_cell(c), count=1) for c in row]
+    return row
+
+
+def _mended_board_grid(raw: list[list[str]], classify: Any, parse: Any) -> tuple[list[list[str]] | None, int]:
+    """La grille d'un tableau d'administrateurs, ces écritures rendues lisibles, ou `None`."""
+    raw = [[_SUPERSCRIPT_NOTE.sub("", c) for c in row] for row in raw]
+    first = next((i for i, row in enumerate(raw) if _amount_cells(row)), 0)
+    raw = [*map(_with_rule_titles, raw[:first]), *raw[first:]]
+    grid, unit = _director_grid(raw)
+    if grid is None or any(map(_WAIVED.search, grid[0])):
+        return None, 1
+    header, rows = _with_rule_titles(grid[0]), grid[1:]  # PARR : l'intitulé tient sur deux lignes
+    name = next((i for i, c in enumerate(header) if c.strip()), 0)
+    total = next((i for i, c in enumerate(header) if i > name and classify(c) == "total"), None)
+    if total is None or not _PEOPLE_TITLE.search(header[name]):
+        return None, 1
+    # Après le total, celui d'un groupe de fonds ou des titres détenus : ce n'est pas la paie.
+    end = next((i for i, c in enumerate(header) if i > total and c.strip()), None)
+    header, rows = header[:end], [row[:end] for row in rows]
+    counted = _counted_columns(header, classify)
+    if counted:
+        nexts = [next((j for j in range(i + 1, len(header)) if header[j].strip()), len(header)) for i in counted]
+        dropped = {j for i, stop in zip(counted, nexts) for j in range(i, stop)}
+        header, *rows = ([c for i, c in enumerate(row) if i not in dropped] for row in (header, *rows))
+    header, rows = _with_whole_fees(header, rows, classify, parse) or (header, rows)
+    for i, row in enumerate(rows):
+        own = next((j for j, c in enumerate(row) if c.strip()), None)
+        if own is not None and re.search(r"[A-Za-z]{2}", row[own]):
+            rows[i] = [*row[:own], _person_name(_ROLE_AFTER_BAR.sub("", _flat_cell(row[own]))), *row[own + 1:]]
+    return [header, *rows], unit
+
+
+def _board_by_rank(grid: list[list[str]]) -> list[list[str]]:
+    """TTI : les montants sont une case à gauche de leur intitulé. Rangés par leur rang, s'ils sont autant."""
+    start = next((i for i, c in enumerate(grid[0]) if c.strip()), 0)
+    titles = [i for i, c in enumerate(grid[0]) if i > start and c.strip()]
+    placed = [grid[0]]
+    for row in grid[1:]:
+        own = next((i for i, c in enumerate(row) if c.strip()), None)
+        amounts = (_published_amounts(row, own) or {}) if own is not None else {}
+        if len(amounts) == len(titles):
+            ranked = [""] * len(grid[0])
+            ranked[start] = row[own]
+            for i, cell in zip(titles, amounts.values()):
+                ranked[i] = cell
+            row = ranked
+        placed.append(row)
+    return placed
+
+
+def _misadded_by_issuer(entry: Any, grid: list[list[str]]) -> bool:
+    """Tous les montants imprimés de la ligne sont servis : c'est la somme de l'émetteur qui est fausse."""
+    for row in grid[1:]:
+        own = next((i for i, c in enumerate(row) if c.strip()), None)
+        if own is None or _flat_cell(row[own]) != _flat_cell(entry.name):
+            continue
+        paid = [int(c.replace(",", "")) for c in (_published_amounts(row, own) or {}).values() if c[0] in "123456789"]
+        served = sum(getattr(entry, c) or 0 for c in _DIRECTOR_COLUMNS)
+        return bool(paid) and paid[-1] == entry.total and sum(paid) == served
+    return False
+
+
+def _proven_board(before: list, after: list, grid: list[list[str]]) -> bool:
+    """Le tableau relu est-il entier et juste ?
+
+    Trois lignes justes au moins pour une que l'émetteur additionne mal (DAR, PETV). Une ligne déjà
+    servie sur son total ne change pas ; WTRG, dont rien ne retombe mieux, reste tel que publié.
+    """
+    paid = [e for e in after if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
+    tying = [e for e in paid if _on_total(e, _DIRECTOR_COLUMNS)]
+    off = [e for e in paid if e not in tying]
+    if (not tying or len(off) * 3 > len(tying) or not all(_misadded_by_issuer(e, grid) for e in off)
+            or len({e.name for e in paid}) < len(paid)):
+        return False
+    if not all(_is_person_name(e.name) and not _TITLE_LINE.match(e.name) and not _FUNCTION_WORD.search(e.name)
+               and (_SURNAME_CASH.fullmatch(e.name) or not _NOT_A_PERSON.search(e.name)) for e in paid):
+        return False
+    published = [row for row in grid[1:] if sum(bool(_amount_cells([c])) for c in row) > 1
+                 and re.search(r"[A-Za-z]{2}", first := next(c for c in row if c.strip()))
+                 and not first.strip().lower().startswith("total")]
+    if len(published) > len(paid):
+        return False
+
+    def amounts(entry: Any) -> list:
+        return [getattr(entry, c) for c in _DIRECTOR_COLUMNS]
+
+    found = {_person_name(e.name): amounts(e) for e in paid}
+    served = [e for e in before if any(v is not None for v in amounts(e))]
+    just = [e for e in served if _on_total(e, _DIRECTOR_COLUMNS)]
+    return (len(tying) > len(just) and all(_person_name(e.name) in found for e in served)
+            and all(found[_person_name(e.name)] == amounts(e) for e in just))
+
+
+def read_last_directors(extractor: Any) -> None:
+    """D210-9 : le tableau qu'aucune lecture ne sert, ou qui est servi hors de ses totaux.
+
+    MRVL, DAR et PTC ne servaient aucun administrateur ; TTI servait leurs actions (135 426 $)
+    pour leur total (240 426 $). Posé en DERNIER des lectures d'administrateurs.
+    """
+    if getattr(extractor, "_reads_last_directors", False):
+        return
+    extract = extractor.extract_director_compensation
+
+    def extract_director_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if not hasattr(tree, "iter") or entries and all(
+                _on_total(e, _DIRECTOR_COLUMNS) for e in entries
+                if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)):
+            return entries
+        for table in tree.iter("table"):
+            words = table.text_content().lower()
+            if ("total" not in words or not ("fees" in words or "retainer" in words)
+                    or table.find(".//table") is not None):
+                continue
+            grid, unit = _mended_board_grid(extractor._extract_table_grid(table),
+                                            extractor._classify_dir_comp_column, extractor._parse_comp_dollar)
+            ranked = grid and _board_by_rank(grid)
+            for placed in [g for g in (grid, ranked if ranked != grid else None) if g]:
+                found = extract(_page_of(tree, placed, "Director Compensation")) or []
+                if _proven_board(entries or [], found, placed):
+                    return found if unit == 1 else [
+                        replace(e, **{c: v / unit for c in _DIRECTOR_COLUMNS
+                                      if (v := getattr(e, c)) is not None}) for e in found]
+        return entries
+
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_last_directors = True
+
+
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _HOLDERS = r"(?:share|stock)(?:holder|owner)s?"
 # D212-9 : « that THE stockholders vote », « voting », « cast your vote », « “ FOR ” ».

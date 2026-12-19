@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 17:30 UTC — pilote local (Opus) : D210-11, une fonction à la place d'un nom (`#1267`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : D210-11, la seule dette prête qui sert un nom faux.
+- **Fait** : le nom écrit seul au-dessus de la fonction est repris chez `QTI`, iSpecimen et `INNID`. Cache `v115`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : seuls les noms changent, aucun montant (2 471 grilles, 2 361 circulaires). Preuve mince : un seul tableau inédit sur 790 circulaires neuves.
+- **Piège évité** : « CompX Director Services » (NL Industries) est la paie d'une filiale, pas une fonction.
+- **Tests** : suite entière en quatre tranches parallèles, 16 min (`mesures/suite_tranches.py`) ; les deux échecs connus de la doctrine, et dix dus à une fonction d'aide mal nommée, corrigés.
+- **Relu en production** : D203-28 conforme chez `CHWY` (9 lignes, Singh 2025 : 25 721 751).
+- **À relire après déploiement** : `ticker_governance("QTI")` (Ross Taylor, 129 188).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-14, D203-29, puis R89.
+
 ## 2026-12-19 16:45 UTC — pilote local (Opus) : D203-28, l'exercice écrit en lettres (`#1266`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

@@ -1449,7 +1449,10 @@ class EDGARService:
     #
     # v103 (D212-10) : les avis donnés en liste, et le nom du plan après « Inc. ». Un payload v102
     # de TMDX sert « Amendment to the TransMedics Group, Inc. », sans avis.
-    _GOVERNANCE_CACHE_VERSION = "v103"
+    #
+    # v104 (D212-11) : les intitulés coupés ou qui débordent. Un payload v103 de RS sert
+    # « Stockholder Proposal Requiring ».
+    _GOVERNANCE_CACHE_VERSION = "v104"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

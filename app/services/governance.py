@@ -5892,7 +5892,7 @@ _BARE_HOLDER = re.compile(rf"\W*{_HOLDERS}\s+proposal\W*$", re.I)
 # Ce qui n'est pas l'intitulé : la colonne voisine du résumé, la page, la fin d'une citation.
 _RUNS_OVER = re.compile(
     r"(?:(?<!\ba)\W+(?:Page\s+)?(?:\d{1,3}\s+)?(?:The\s+affirmative\s+votes?|The\s+plurality"
-    r"|Majority|Plurality|Affirmative\s+votes?)\s+of\s+(?:the\s+|a\s+|all\s+)*(?:holders|votes?|shares|majority|plurality)\b.*"
+    r"|Majority|Plurality|Affirmative\s+votes?)\s+of\s+(?:(?:the|a|all|at\s+least)\s+)*(?:holders|votes?|shares|majority|plurality)\b.*"
     r"|\s*\((?i:item|proposal|page)\s[^)]*\)"
     r"|\s+(?:see\s+)?pages?:?(?:\s+\d{1,3}(?:\s*[-–]\s*\d{1,3})?)?)$", re.S)
 _EACH_NOMINEE = re.compile(

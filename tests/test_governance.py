@@ -4264,6 +4264,64 @@ def test_the_name_of_the_auditor_is_not_a_cut_title():
     assert not governance._CUT_AT_COMPANY.search("RATIFICATION OF THE APPOINTMENT OF BRIGHTMAN ZOHAR & CO.")
 
 
+def test_reliance_serves_the_whole_proposal_of_the_stockholder():
+    """D212-11 (`docs/phase0/intitules-coupes.md`) : le sommaire coupait la ligne à « Requiring »."""
+    whole = ("STOCKHOLDER PROPOSAL REQUIRING DIRECTORS TO DEPART THE BOARD WITHIN NINE MONTHS OF FAILING"
+             " TO RECEIVE A MAJORITY VOTE")
+    text = ("\n  Proposal No. 1 – Election of Directors      11\n"
+            "  Proposal No. 2 – Stockholder Proposal Requiring      15\n\n\n  Directors to Depart the Board\n"
+            + _FILL + "\nPROPOSAL NO. 1\u2009 - \u2009ELECTION OF DIRECTORS\n\n" + _FILL
+            + f"\nPROPOSAL NO. 2\u2009 - \u2009{whole}\n\n"
+            "  THE BOARD UNANIMOUSLY RECOMMENDS THAT STOCKHOLDERS VOTE “AGAINST” PROPOSAL NO. 2.\n")
+    assert _in_digits(text)[2] == (whole, "AGAINST")
+
+
+@pytest.mark.parametrize(("title", "body", "whole"), [
+    ("Approve the 2026", "Approve the 2026 Omnibus Equity Plan", "Approve the 2026 Omnibus Equity Plan"),
+    ("Shareholder Proposal", "SHAREHOLDER PROPOSAL: POLICY ON LOBBYING", None),
+    ("Shareholder Proposal", "SHAREHOLDER PROPOSAL - POLICY ON LOBBYING", "SHAREHOLDER PROPOSAL - POLICY ON LOBBYING"),
+    ("Advisory Vote on Say-on-Pay", "Advisory Vote on Say-on-Pay Frequency", "Advisory Vote on Say-on-Pay Frequency"),
+    # Le titre du corps déborde lui-même.
+    ("Election of Directors", "Election of Directors See page", None),
+    ("Election of Directors", "Election of Directors FOR Each Nominee", None),
+    ("Election of Directors", "Election of Directors (page 18)", None),
+    ("Election of Directors", "Election of Directors The Board of Directors", None),
+    ("Election of Directors", "Ratification of the Auditors", None),
+    ("Election of Directors", None, None),
+])
+def test_the_title_of_the_body_goes_on_only_where_the_served_one_is_cut(title, body, whole):
+    assert governance._continued(title, body) == whole
+
+
+@pytest.mark.parametrize(("title", "body", "served"), [
+    ("Election of Directors” beginning on page 24 of this Proxy Statement.", None, "Election of Directors"),
+    ("Election of Directors 7 Stock Ownership Guidelines", "ELECTION OF DIRECTORS", "Election of Directors"),
+    ("Election of Directors 7 Stock Ownership Guidelines", None, "Election of Directors 7 Stock Ownership Guidelines"),
+    ("The Reverse Split Proposal The affirmative vote of at least a majority of the votes", None,
+     "The Reverse Split Proposal"),
+    ("Election of Nine Director Nominees See pages 17 to 26 ✓ FOR Each Director Nominee", None,
+     "Election of Nine Director Nominees"),
+    ("ELECTION OF DIRECTORS (ITEM NO. 1 ON THE PROXY CARD)", None, "ELECTION OF DIRECTORS"),
+    ("- ADVISORY VOTE ON EXECUTIVE COMPENSATION", None, "ADVISORY VOTE ON EXECUTIVE COMPENSATION"),
+])
+def test_what_follows_a_title_in_the_page_leaves_it(title, body, served):
+    assert governance._without_overflow(title, body) == served
+
+
+@pytest.mark.parametrize("title", [
+    "Approval of 2022 Omnibus Stock and Performance Incentive Plan of Phillips 66",
+    "Establish a Scope 3 Target and Reduce Hydrocarbon Sales", "Election of 13 Directors",
+    "Approval of the Amendment of the Articles to Adopt a Majority of Votes Cast Standard",
+    "Extension of the Commitment Period for Each Stockholder until December 31, 2028",
+    "APPROVAL OF A MODIFIED “MANAGER-OF-MANAGERS” STRUCTURE FOR THE PORTFOLIOS",
+    "Approval of the Compensation of the Named Executive Officers (“Say-on-Pay”)",
+    "Stockholder Proposal to Elect by Majority Vote For All Director Nominees",
+    "RATIFICATION OF THE AUDITORS FOR THE FISCAL YEAR ENDING DECEMBER 31,",
+])
+def test_a_title_that_does_not_overflow_stays(title):
+    assert governance._without_overflow(title, "Election of") == title
+
+
 def test_a_title_cut_after_its_first_word_is_read_in_a_list():
     """AFL-CIO : la n° 2 manquait entre la 1 et la 3, sans que rien ne le dise."""
     text = ("\nPROPOSAL I: TO ELECT THE CHAIR\n(Discussed under Proposal II)\n\nPROPOSAL II: TO\n"
@@ -4590,9 +4648,12 @@ def test_a_line_without_any_subject_is_not_a_title(line):
 
 
 def test_an_item_of_the_card_does_not_name_the_proposal_of_the_same_number():
-    """FITB : « Proposal 1 » est l'« Item 2 » du bulletin, et son sujet suffit."""
-    title = "Independent External Audit Firm (Item 2 on Proxy Card)"
-    text = f"\nProposal 1: {title}\n" + _FILL + "Election of Directors (Item 1)" + _FILL
+    """FITB : « Proposal 1 » est l'« Item 2 » du bulletin, et son sujet suffit.
+
+    D212-11 : le renvoi au bulletin n'est pas de l'intitulé ; le sujet, gardé ici, ne bouge pas.
+    """
+    title = "Independent External Audit Firm"
+    text = f"\nProposal 1: {title} (Item 2 on Proxy Card)\n" + _FILL + "Election of Directors (Item 1)" + _FILL
     assert _every_proposal(text) == {1: title}
     assert governance._title_elsewhere(text, 1, str) is None
 

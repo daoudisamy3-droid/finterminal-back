@@ -43,3 +43,24 @@ pas après l'avoir ouvert.
   aucune n'en sert moins qu'avant.
 - **C3** : trois documents lus au plus en dehors de la dernière ; le temps ajouté est mesuré.
 - **Refus** : une seule société à qui la règle ferait servir un exercice plus ancien que celui qu'elle sert aujourd'hui.
+
+## Résultats (2026-12-19)
+
+Règle non retouchée après l'ouverture de 2024 (`circulaire-lue.json`, textes dans `circulaire-lue-2026.json` et
+`circulaire-lue-2024.json`, chaîne dans `circulaire-lue-lecture.json`).
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `ATCH`, `BENF`, `BRTX`, `FEED`, `WETH` et `JAGX` passent à leur annuelle, `OPK` aussi en 2024. `NSLR` ne change pas (fonds, dossier `814-`), `CCAQ` non plus (ses deux circulaires sont des convocations). Les cinq témoins de D203-18 et les quatre nouvelles annuelles ne bougent pas |
+| C1 | tenu : 26 sociétés changent sur 192 lues en 2026, 73 sur 351 en 2024. Les 99 documents écartés sont 98 convocations et le complément d'`OPK`. Chacun a été contrôlé par un extrait et par le compte de ses mentions d'élection et d'auditeurs, huit relus plus avant ; aucun n'est une annuelle |
+| C2 | tenu : 14 sociétés sur 15 servent des dirigeants, contre 0 avant ; aucune n'en perd. `ABVC` reste à 0 (tableau non lu, cause non cherchée) |
+| C3 | tenu : trois autres documents au plus, 0,86 s en médiane, 1,7 s au 95e centile, 4,4 s au pire, attente du débit comprise (456 lectures, panel 2026) |
+
+## Limites
+
+- Une dernière circulaire balisée n'est pas relue, même si elle convoque une assemblée extraordinaire : non mesuré.
+- Au-delà de 300 jours entre l'annuelle et la convocation, rien n'est lu.
+- `HCTI`, `HOST`, `MDCX`, `TSGB`, `AGXI`, `BNBX` et deux coquilles d'acquisition : la dernière est une convocation, l'autre
+  circulaire ne porte pas le titre « summary compensation table ». Rien ne change.
+- `FLNT` en 2026 : la dernière ne tranche pas (ni paie, ni convocation extraordinaire), son annuelle de la veille reste cachée.
+- L'API s'arrête à 6 s de lecture et garde alors le choix de l'index, sans cacher la réponse sept jours.

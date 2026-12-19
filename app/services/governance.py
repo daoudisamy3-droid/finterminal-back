@@ -1318,6 +1318,77 @@ def tagged_scales(tree: Any) -> dict[str, dict[float, int]]:
     return found
 
 
+# D220-5 : l'unité qu'un en-tête de colonne annonce. « (m) » seul est un appel de note.
+_PRINTED_UNITS = {
+    3: re.compile(r"thousands?\b|\$ ?k\b|(?<![\d,.])000(?![\d,])", re.I),
+    6: re.compile(r"millions?\b|\$ ?mm?\b|\(mm\)", re.I),
+    9: re.compile(r"billions?\b|\$ ?bn?\b", re.I),
+}
+_NOT_AN_AMOUNT = re.compile(r"per\s*(?:\w+\s+)?(?:share|unit)|\beps\b|%|percent|ratio\b|margin|return", re.I)
+
+
+def contradicts_printed_unit(printed: str, scale: int, headers: list[str]) -> bool:
+    """D220-5 : vrai si l'en-tête annonce des milliers ou des millions et que la balise dit autre chose.
+
+    Visteon imprime 492 sous « ($ Millions) » et balise 492 $. Un nombre rond au millier est
+    peut-être déjà en dollars (D220-4) : pas de preuve.
+    Mesures : `docs/phase0/unite-en-tete.md`.
+    """
+    # Les montants des exercices du dessus ne sont pas des intitulés ; « (000) » en est un.
+    title = " ".join(
+        h for h in headers
+        if re.search(r"[^\W\d_]", h) or _PRINTED_UNITS[3].search(h)
+    )
+    said = [power for power, unit in _PRINTED_UNITS.items() if unit.search(title)]
+    digits = re.sub(r"[^\d.]", "", printed)
+    if len(said) != 1 or _NOT_AN_AMOUNT.search(title) or not re.fullmatch(r"\d+(?:\.\d+)?", digits):
+        return False
+    return scale != said[0] and float(digits) % 1000 != 0
+
+
+def column_headers(node: Any) -> list[str]:
+    """Les cases au-dessus de `node`, dans sa colonne, de haut en bas ; vide hors d'un tableau."""
+    table = next(node.iterancestors("table"), None)
+    own = next(node.iterancestors("td", "th"), None)
+    above: list[tuple[int, int, str]] = []
+    taken: dict[int, int] = {}  # colonne -> lignes encore couvertes par une case haute
+    for row in table.iter("tr") if table is not None and own is not None else ():
+        covered, taken = taken, {c: n - 1 for c, n in taken.items() if n > 1}
+        at = 0
+        for cell in row.iterchildren("td", "th"):
+            while at in covered:
+                at += 1
+            end = at + _span(cell, "colspan")
+            if cell is own:
+                return [text for left, right, text in above if left < end and at < right and text]
+            above.append((at, end, " ".join(cell.text_content().split())))
+            if (height := _span(cell, "rowspan")) > 1:
+                taken.update(dict.fromkeys(range(at, end), height - 1))
+            at = end
+    return []
+
+
+def _span(cell: Any, name: str) -> int:
+    value = (cell.get(name) or "").strip()
+    return max(1, min(int(value), 1000)) if value.isdecimal() else 1
+
+
+def measures_off_printed_unit(tree: Any) -> set[float]:
+    """D220-5 : les valeurs balisées de la mesure choisie que l'en-tête de leur colonne dément."""
+    found = set()
+    for node in tree.iter() if tree is not None else ():
+        if (
+            not isinstance(node.tag, str)
+            or not node.tag.lower().endswith("nonfraction")
+            or node.get("name") != "ecd:CoSelectedMeasureAmt"
+        ):
+            continue
+        printed, scale = node.text_content(), int(node.get("scale") or 0)
+        if contradicts_printed_unit(printed, scale, column_headers(node)):
+            found.add(round(float(re.sub(r"[^\d.]", "", printed)) * 10**scale, 2))
+    return found
+
+
 def pay_tagged_by_thousand(
     peo_years: dict[str, dict[str, Any]], compensation_rows: list[dict[str, Any]]
 ) -> bool:
@@ -1339,6 +1410,7 @@ def withhold_misscaled(
     scales: dict[str, dict[float, int]],
     compensation_rows: list[dict[str, Any]],
     by_thousand: bool,
+    off_unit: Iterable[float] = (),
 ) -> list[dict[str, Any]]:
     """D217 : un montant balisé à la mauvaise échelle sort à `null`, et `scale_errors` le nomme.
 
@@ -1350,6 +1422,8 @@ def withhold_misscaled(
     D218 : 100 $ investis ne valent jamais moins que 0. Un rendement négatif prouve
     que le tableau publie un pourcentage (WLDN : 155,65 pour 255,8 $), positifs
     compris : les deux colonnes sortent. `docs/phase0/rendements-negatifs.md`.
+
+    D220-5 : `off_unit`, les valeurs de la mesure choisie que leur en-tête dément.
     """
     negative = any((year[c] or 0) < 0 for year in years for c in _TSR_COLUMNS)
     largest = max((row["total"] for row in compensation_rows if row.get("total")), default=0)
@@ -1384,6 +1458,8 @@ def withhold_misscaled(
                 granted, received = scale_of(year, total), scale_of(year, paid)
                 if None not in (granted, received) and received > granted:
                     errors.append(paid)
+        if round(abs(year.get("company_selected_measure_value") or 0), 2) in off_unit:
+            errors.append("company_selected_measure_value")
         checked.append({**year, **dict.fromkeys(errors), "scale_errors": errors})
     return checked
 

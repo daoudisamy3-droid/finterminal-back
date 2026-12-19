@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 12:41 UTC",
-      "reveil_precedent": "D203-27 : le document annuel de Fluent ou Gossamer Bio n'est plus caché par une lettre ou une convocation",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D220-5, D210-10, D212-13, D203-28.",
+      "mis_a_jour": "2026-12-19 13:28 UTC",
+      "reveil_precedent": "D220-5 : une valeur que sa propre unité contredit n'est plus servie (RadNet, Visteon)",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D210-10, D212-13, D203-28.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 535 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 562 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -873,7 +873,7 @@
     { "ref": "D220-2", "type": "dette", "titre": "Gouvernance : des paies et des bénéfices datés un an trop tôt", "etat": "LIVRÉ", "pr": "#1247", "note": "Elastic, American Superconductor et Harte Hanks retrouvent les vraies dates, prouvées par leurs rapports annuels. Ni détenues ni suivies." },
     { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "LIVRÉ", "pr": "#1249", "note": "La mesure que chaque société choisit est comparée à ses rapports annuels : 26 sociétés sur 1 201 la publiaient mille ou un million de fois trop grande ou trop petite, elle n'est plus servie. Aucune détenue ni suivie." },
     { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "LIVRÉ", "pr": "#1256", "note": "Les exercices d'une même circulaire sont comparés entre eux : Haemonetics, CarMax, Mosaic et Alto Ingredients ne servent plus de montant mille ou un million de fois trop petit. Pas affiché à l'écran. Ni détenues ni suivies." },
-    { "ref": "D220-5", "type": "dette", "titre": "Gouvernance : des mesures en millions que rien ne prouve (Visteon, DNOW, Hertz)", "etat": "PRÊT", "pr": "—", "note": "Quelques cas isolés. Pas affichés à l'écran. Ni détenus ni suivis." },
+    { "ref": "D220-5", "type": "dette", "titre": "Gouvernance : des mesures en millions que rien ne prouve (Visteon, DNOW, Hertz)", "etat": "LIVRÉ", "pr": "#1261", "note": "Quand la circulaire dit son unité au-dessus du nombre et que la valeur publiée la contredit, la valeur est retirée : Visteon, Credit Acceptance, RadNet et quatre autres. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
     { "ref": "F149", "type": "lot", "titre": "Front : montrer les montants d'administrateurs publiés sous un nom propre à la société", "etat": "LIVRÉ", "pr": "front#301", "note": "Comme pour les dirigeants : chaque montant sous la ligne de l'administrateur. Cas : Femasys, Natural Alternatives." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
@@ -890,6 +890,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 13:28 UTC", "etape": "Gouvernance : une valeur que sa propre unité contredit (D220-5)", "resultat": "Quand le document écrit « en millions » au-dessus d'un nombre publié en dollars, le nombre est retiré : RadNet, Visteon, Credit Acceptance et quatre autres. Sur un échantillon neuf de 344 documents, 22 sociétés touchées, aucune erreur.", "suite": "D210-10, D212-13, D203-28." },
     { "date": "2026-12-19 12:41 UTC", "etape": "Gouvernance : le document annuel caché par une lettre (D203-27)", "resultat": "Une simple lettre ou une convocation prenait encore la place du document annuel : 13 sociétés, dont Fluent, retrouvent la paie de leurs dirigeants, 17 autres leur vrai document. Un échantillon neuf a montré une erreur sur onze, corrigée ; sur le suivant, 19 cas sur 19 justes.", "suite": "D220-5, D210-10, D212-13, D203-28." },
     { "date": "2026-12-19 11:50 UTC", "etape": "Gouvernance : les administrateurs encore vides (D210-9)", "resultat": "Neuf sociétés, dont Marvell, n'affichaient aucun administrateur : ils y sont. TETRA et une autre ont le bon total. Aucun montant juste ne change. Sur 480 documents neufs, deux tableaux seulement bougent, tous deux justes : preuve mince.", "suite": "D203-27, D220-5, D210-10." },
     { "date": "2026-12-19 10:35 UTC", "etape": "Gouvernance : des exercices mille fois trop petits (D220-4)", "resultat": "Haemonetics, CarMax, Mosaic et Alto Ingredients servaient certains exercices mille ou un million de fois trop petits : ils sont retirés, les autres restent. Un échantillon neuf a montré une erreur, corrigée avant livraison ; sur le suivant, aucune erreur mais aucun cas non plus : preuve mince.", "suite": "D212-12, D210-9, D203-27, D220-5, sinon la file Arborescence." },

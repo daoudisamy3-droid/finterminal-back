@@ -169,8 +169,13 @@ def coerce_int(value: Any) -> int | None:
         return None
 
 
-def select_proxy(submissions: Any) -> dict[str, Any] | None:
+def select_proxy(
+    submissions: Any, kinds: dict[str, str | None] | None = None
+) -> dict[str, Any] | None:
     """Choisit le dernier DEF 14A dans l'index `submissions`, sans réseau.
+
+    `kinds` : ce que disent les documents lus quand l'index ne suffit pas (D203-26), par
+    numéro d'accession. Cf. `circulars_to_read`.
 
     C'est le cœur de la performance de l'endpoint. `Company.get_filings(
     form="DEF 14A")` mesuré à froid coûte 10,8 s sur JPM et jusqu'à 39,6 s —
@@ -206,6 +211,8 @@ def select_proxy(submissions: Any) -> dict[str, Any] | None:
             continue
         latest = index
         index = _annual_circular(recent, latest)
+        if kinds:
+            index = _circular_by_kind(recent, latest, index, kinds)
         accession = str(accessions[index]).strip()
         # Le CIK est celui de la LIGNE quand l'index est fusionné, et ce n'est
         # pas un raffinement : mesuré, la même accession lue avec le CIK de
@@ -282,6 +289,101 @@ def _annual_circular(recent: dict[str, Any], latest: int) -> int:
         )
         return latest if new_year or gap.days > _SAME_CYCLE_DAYS else index
     return latest
+
+
+# D203-26 : en dehors de la dernière, trois circulaires lues au plus.
+_OTHER_CIRCULARS = 3
+_ANNUAL_MEETING = re.compile(
+    r"annual\s+(?:general\s+)?(?:and\s+(?:special|extraordinary)\s+(?:general\s+)?)?meeting", re.I
+)
+_SPECIAL_MEETING = re.compile(r"(?:special|extraordinary)\s+(?:general\s+)?meeting", re.I)
+_PAY_TABLE_TITLE = re.compile(r"summary\s+compensation\s+table", re.I)
+
+
+def document_text(raw: str) -> str:
+    """Le texte nu d'un dépôt, sans balise ni espace en trop."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
+
+
+def circular_kind(text: str) -> str | None:
+    """`annual`, `special`, ou None quand le texte ne tranche pas (D203-26)."""
+    start = text[:20_000]
+    annual, special = len(_ANNUAL_MEETING.findall(start)), len(_SPECIAL_MEETING.findall(start))
+    if _PAY_TABLE_TITLE.search(text):
+        return "annual" if annual and annual >= special else None
+    return "special" if special > annual else None
+
+
+def _doubtful_circulars(recent: dict[str, Any], latest: int) -> list[int]:
+    """Les circulaires à lire, la dernière en tête ; vide quand l'index suffit (D203-26)."""
+    forms, dates = recent["form"], [str(d) for d in recent["filingDate"]]
+    marks, files = recent.get("isInlineXBRL") or [], recent.get("fileNumber") or []
+    if len(marks) != len(forms) or marks[latest]:
+        return []
+    if len(files) == len(forms) and str(files[latest]).startswith(("811-", "814-")):
+        return []
+    others = [
+        i for i, form in enumerate(forms)
+        if i != latest
+        and str(form).strip().upper() in (PROXY_FORM, "DEFR14A")
+        and (date.fromisoformat(dates[latest]) - date.fromisoformat(dates[i])).days
+        <= _SAME_CYCLE_DAYS
+    ]
+    if not others:
+        return []
+    chosen = _annual_circular(recent, latest)
+    others.sort(key=lambda i: i != chosen)  # tri stable : celle de l'index, puis les plus récentes
+    return [latest, *others[:_OTHER_CIRCULARS]]
+
+
+def _circular_by_kind(
+    recent: dict[str, Any], latest: int, chosen: int, kinds: dict[str, str | None]
+) -> int:
+    """Le choix de l'index, corrigé par ce que disent les documents lus (D203-26).
+
+    Un rapport annuel glissé entre l'annuelle et la convocation (BENF), une annuelle jamais
+    balisée ou une convocation balisée (JAGX) trompaient l'index. On ne quitte la dernière que
+    si son texte convoque une assemblée extraordinaire et ne porte aucun tableau de paie.
+    `docs/phase0/circulaire-lue.md`.
+    """
+    def kind(index: int) -> str | None:
+        return kinds.get(str(recent["accessionNumber"][index]).strip())
+
+    if kind(latest) == "annual":
+        return latest
+    if kind(latest) == "special":
+        for index in _doubtful_circulars(recent, latest)[1:]:
+            if kind(index) == "annual":
+                return index
+    return chosen
+
+
+def circulars_to_read(submissions: Any) -> list[dict[str, Any]]:
+    """Les documents à lire avant de choisir, la dernière circulaire en tête (D203-26)."""
+    if select_proxy(submissions) is None:
+        return []
+    recent = submissions["filings"]["recent"]
+    latest = next(
+        i for i, form in enumerate(recent["form"])
+        if str(form).strip().upper() == PROXY_FORM and str(recent["accessionNumber"][i]).strip()
+    )
+    documents = recent.get("primaryDocument") or []
+    if len(documents) != len(recent["form"]):
+        return []
+    rows = []
+    for index in _doubtful_circulars(recent, latest):
+        accession = str(recent["accessionNumber"][index]).strip()
+        cik = coerce_int(cik_resolution.row_cik(recent, accession) or submissions.get("cik"))
+        if not documents[index] or cik is None:
+            continue
+        rows.append({
+            "accession_number": accession,
+            "form": str(recent["form"][index]).strip().upper(),
+            "filed_date": str(recent["filingDate"][index]),
+            "document_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/"
+                            f"{accession.replace('-', '')}/{documents[index]}",
+        })
+    return rows
 
 
 def has_extra_pages(submissions: Any) -> bool:

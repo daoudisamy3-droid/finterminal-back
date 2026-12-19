@@ -22,7 +22,8 @@ Compté sur les 1 538 circulaires déjà lues (5 152 résolutions) :
 ## 2. Règle
 
 1. « The Board recommends that you vote: », puis des lignes « FOR … » ou « AGAINST … ». Une ligne qui
-   nomme **une** résolution vaut pour elle. Sans aucun numéro, la liste ne vaut que si elle compte
+   nomme **une** résolution vaut pour elle, sauf dans une condition (« if there are not sufficient
+   votes in favor of Proposal 1 », Harvard Bioscience). Sans aucun numéro, la liste ne vaut que si elle compte
    autant de lignes que la circulaire de résolutions, chacune partageant un mot de sujet avec le
    titre de même rang ; un ajournement ne répond qu'à un ajournement. Une fréquence choisie ne compte
    pas, les cases du bulletin non plus.

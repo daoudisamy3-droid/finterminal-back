@@ -5578,7 +5578,8 @@ def listed_advice(text: str, titles: dict[int, str]) -> dict[int, list[tuple[str
             verdict = not _SECOND_VERDICT.search(item["body"]) and re.search("FOR|AGAINST", item["said"])
             items.append((verdict and verdict.group(0), item["body"]))
             at = item.end()
-        numbered = [(v, _named_proposals(body)) for v, body in items]
+        # « if there are not sufficient votes in favor of Proposal 1 » : une condition (HBIO).
+        numbered = [(v, _named_proposals(re.split(r"\b(?:if|event|favor)\b", body)[0])) for v, body in items]
         if any(numbers for _, numbers in numbered):
             rows = [(v, *numbers, body) for (v, numbers), (_, body) in zip(numbered, items, strict=True)
                     if len(numbers) == 1]

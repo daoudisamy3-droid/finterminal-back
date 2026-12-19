@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 07:32 UTC",
-      "reveil_precedent": "D212-11 : les intitulés de votes coupés ou qui débordent sont corrigés",
-      "reveil_prochain": "D210-8, D203-26, D220-4, D212-12, sinon la file Arborescence.",
+      "mis_a_jour": "2026-12-19 08:04 UTC",
+      "reveil_precedent": "D210-8 : la paie des administrateurs retrouve ses montants, et des noms propres",
+      "reveil_prochain": "F149 si elle est déployée, sinon D203-26, D220-4, D212-12, D210-9.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 561 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 562 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -820,7 +820,8 @@
     { "ref": "D210-5", "type": "dette", "titre": "Gouvernance : des nombres d'actions affichés comme des dollars, des montants à la place des noms", "etat": "LIVRÉ", "pr": "#1193", "note": "C.H. Robinson, Crown Castle et douze autres sociétés : la paie des administrateurs est juste. Aucune société détenue ni suivie n'est concernée." },
     { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "LIVRÉ", "pr": "#1208", "note": "Dix sociétés corrigées, dont Charles Schwab. Chez treize autres, dont Insulet (suivie), c'est la société qui publie un total faux." },
     { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "LIVRÉ", "pr": "#1210", "note": "Chaque tableau de paie compte ses lignes dont le détail ne fait pas le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National. Visible à l'écran depuis F141." },
-    { "ref": "D210-8", "type": "dette", "titre": "Gouvernance : des administrateurs servis sans leurs montants, et des notes collées aux noms", "etat": "PRÊT", "pr": "—", "note": "Arcturus n'affiche que le total de ses sept administrateurs ; Femasys et Natural Alternatives perdent une colonne. Ni détenues ni suivies." },
+    { "ref": "D210-8", "type": "dette", "titre": "Gouvernance : des administrateurs servis sans leurs montants, et des notes collées aux noms", "etat": "LIVRÉ", "pr": "#1253", "note": "90 lignes complétées chez 17 sociétés, dont Arcturus, et 209 noms nettoyés, dont dix chez Microsoft. Aucun montant déjà affiché ne change." },
+    { "ref": "D210-9", "type": "dette", "titre": "Gouvernance : les administrateurs encore vides ou hors de leur total", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de sociétés où le détail ne fait pas le total, et treize sans aucun administrateur affiché. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
@@ -869,6 +870,7 @@
     { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "LIVRÉ", "pr": "#1249", "note": "La mesure que chaque société choisit est comparée à ses rapports annuels : 26 sociétés sur 1 201 la publiaient mille ou un million de fois trop grande ou trop petite, elle n'est plus servie. Aucune détenue ni suivie." },
     { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "PRÊT", "pr": "—", "note": "Quelques mesures fausses que rien ne prouve encore. Pas affichées à l'écran. Ni détenues ni suivies." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
+    { "ref": "F149", "type": "lot", "titre": "Front : montrer les montants d'administrateurs publiés sous un nom propre à la société", "etat": "PRÊT", "pr": "—", "note": "Comme pour les dirigeants : chaque montant sous la ligne de l'administrateur. Cas : Femasys, Natural Alternatives." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
     { "ref": "D218", "type": "dette", "titre": "Gouvernance : des rendements négatifs affichés comme la valeur de 100 $ investis", "etat": "LIVRÉ", "pr": "#1222", "note": "29 sociétés publiaient un pourcentage à la place de la valeur de 100 $ investis. Leurs rendements sont retirés, jamais convertis. EOG et CrowdStrike ne changent pas." },
     { "ref": "F142", "type": "lot", "titre": "Front : dire quand un montant est retiré parce que la société l'a déclaré à la mauvaise échelle", "etat": "LIVRÉ", "pr": "front#294", "note": "Une phrase sous le graphique de paie, dans Détention, Gouvernance." },
@@ -883,6 +885,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 08:04 UTC", "etape": "Gouvernance : des administrateurs servis sans leurs montants (D210-8)", "resultat": "Chez Arcturus et seize autres sociétés, des montants manquaient à côté du total de chaque administrateur : 90 lignes complétées, aucun montant déjà affiché ne change. 209 noms perdent un chiffre ou une étoile collés. Un panel de 240 documents neufs ne portait aucun cas : rien d'inventé, mais pas de seconde preuve.", "suite": "F149 si elle est déployée, sinon D203-26, D220-4, D212-12, D210-9." },
     { "date": "2026-12-19 07:32 UTC", "etape": "Gouvernance : des intitulés de votes coupés ou qui débordent (D212-11)", "resultat": "Le nom d'un vote s'arrêtait parfois au milieu, ou avalait la colonne d'à côté : 185 corrigés sur 1 814 documents, aucun vote perdu. Le vote n° 4 de Reliance se lit en entier.", "suite": "D210-8, D203-26, D220-4, D212-12, sinon la file Arborescence." },
     { "date": "2026-12-19 06:47 UTC", "etape": "Gouvernance : des avis du conseil absents chez TransMedics et AbbVie (D212-10)", "resultat": "Le conseil donne souvent ses avis en une seule liste, que nous ne lisions pas : 90 avis retrouvés sur 1 693 documents, aucun perdu. Des noms de plans coupés sont complétés, dont celui de TransMedics.", "suite": "D212-11, D210-8, D203-26, D220-4, sinon la file Arborescence." },
     { "date": "2026-12-19 05:58 UTC", "etape": "Gouvernance : des votes numérotés en chiffres romains (D212-5)", "resultat": "Kennametal, Landstar ou Hanover Insurance n'affichaient aucun vote d'assemblée : 324 votes retrouvés sur 1 535 circulaires, aucun perdu. Quelques intitulés restent coupés.", "suite": "D212-10, D210-8, D203-26, D220-4, sinon la file Arborescence." },

@@ -7354,5 +7354,95 @@ def test_unclassified_amounts_follow_the_unit_and_stay_out_of_the_count():
     assert governance.rows_off_total([row], governance._COMPENSATION_COLUMNS, 1000) == 1
 
 
+# ── D210-8 : les administrateurs aussi, et les appels de note sur leurs noms ──
+
+def _directors(*amounts):
+    return [{"name": name, "stock_awards": None, "option_awards": None, "non_equity_incentive": None,
+             "pension_change": None, "other_compensation": None, "fees_earned": fees, "total": total, "equity_awards": None}
+            for name, fees, total in amounts]
+
+
+def test_a_director_keeps_the_amount_under_its_published_title(untitled_extractor):
+    """FEMY : « Awards », actions ou options, l'émetteur ne le dit pas."""
+    page = _board_page(["Name", "Fees Earned or Paid in Cash ($)", "Awards(1) ($)", "All Other Compensation ($)", "Total ($)"],
+                       ["Ann Lee (2)", "45,000", "12,813", "—", "57,813"], ["Bo Ray", "66,875", "12,813", "—", "79,688"])
+    rows = _directors(("Ann Lee", 45000.0, 57813.0), ("Bo Ray", 66875.0, 79688.0))
+    served = governance.add_unclassified(rows, untitled_extractor, page, directors=True)
+    awards = [{"title": "Awards", "amount": 12813}]
+    assert served == [r | {"unclassified": awards} for r in rows]
+
+
+def _arct_page(*rows):
+    return _board_page(["", "Fees Earned", "", "", ""], ["", "or Paid in", "Option", "All Other", ""],
+                       ["Name", "Cash ($)", "Awards ($) (1)", "Compensation ($)", "Total ($)"], *rows)
+
+
+def test_a_row_the_issuer_misadds_is_served_once_its_table_is_proven(untitled_extractor):
+    """ARCT : 80 500 + 154 000 sous un total de 234 000 ; les deux autres lignes prouvent les colonnes."""
+    page = _arct_page(["Ann Lee", "80,500", "154,000", "—", "234,000"], ["Bo Ray", "80,000", "154,000", "—", "234,000"],
+                      ["Cy Poe", "67,500", "154,000", "—", "221,500"])
+    rows = _directors(("Ann Lee", None, 234000.0), ("Bo Ray", None, 234000.0), ("Cy Poe", None, 221500.0))
+    served = governance.add_unclassified(rows, untitled_extractor, page, directors=True)
+    assert [(r["fees_earned"], r["option_awards"], r["total"]) for r in served] == [
+        (80500, 154000, 234000), (80000, 154000, 234000), (67500, 154000, 221500)]
+    assert governance.rows_off_total(served, governance._DIRECTOR_COLUMNS) == 1
+
+
+def test_a_misadded_row_alone_proves_nothing(untitled_extractor):
+    """Autant de lignes fausses que de justes : les colonnes ne sont pas prouvées pour elles."""
+    page = _arct_page(["Ann Lee", "80,500", "154,000", "—", "234,000"], ["Bo Ray", "80,000", "154,000", "—", "234,000"])
+    rows = _directors(("Ann Lee", None, 234000.0), ("Bo Ray", None, 234000.0))
+    served = governance.add_unclassified(rows, untitled_extractor, page, directors=True)
+    assert [r["fees_earned"] for r in served] == [None, 80000]
+
+
+def test_one_director_never_takes_the_amount_of_another(untitled_extractor):
+    page = _board_page(["Name", "Fees Earned or Paid in Cash ($)", "Awards ($)", "Total ($)"],
+                       ["Bo Ray", "45,000", "12,813", "57,813"])
+    served, = governance.add_unclassified(
+        _directors(("Ann Lee", 45000.0, 57813.0)), untitled_extractor, page, directors=True)
+    assert served["unclassified"] is None
+
+
+@pytest.mark.parametrize(("printed", "served"), [
+    ("Brian M. Levitt6", "Brian M. Levitt"), ("Penny S. Pritzker10", "Penny S. Pritzker"),
+    ("Dennis W. Doll*", "Dennis W. Doll"), ("Mark H. Rachesky, M.D.**", "Mark H. Rachesky, M.D."),
+    ("P. Decker (iii)", "P. Decker"), ("Alex M. Azar II (a)", "Alex M. Azar II"), ("Carol Webb (3)", "Carol Webb"),
+    ("Cynthia (CJ) Warner6", "Cynthia (CJ) Warner"),
+    # Rien à retirer : un rang, un surnom, un grade.
+    ("Andrew F. Hetzel, Jr.", None), ("James Smith III", None), ("Robert (Bob) Ray", None), ("General (Retired)", None),
+])
+def test_a_note_call_is_not_part_of_a_name(printed, served):
+    row, = governance.without_name_notes([{"name": printed, "total": 1}])
+    assert row == {"name": served or printed, "total": 1}
+
+
+def test_the_payload_serves_the_directors_amounts_in_dollars_and_bare_names(monkeypatch):
+    """De la page au payload, dans un tableau publié en milliers."""
+    import sys
+
+    import pandas as pd
+
+    extractor = _fresh_extractor()
+    statement = _Statement()
+    statement._html_tree = _board_page(
+        ["Name", "Fees Earned or Paid in Cash ($)", "Awards ($)", "Total ($)"],
+        ["Ann Lee6", "1,105", "200", "1,305"], ["Bo Ray", "130", "—", "130"], title="Director Compensation (in thousands)")
+    statement.director_compensation_table = pd.DataFrame([
+        {"name": "Ann Lee6", "fees_earned": 1105, "total": 1305}, {"name": "Bo Ray", "fees_earned": 130, "total": 130}])
+    _patch_edgar(monkeypatch, statement)
+    monkeypatch.setitem(sys.modules, "edgar.proxy", SimpleNamespace(html_extractor=extractor))
+    monkeypatch.setitem(sys.modules, "edgar.proxy.html_extractor", extractor)
+    try:
+        payload = _fetch_governance_sync("FEMY", dict(SELECTION), _Limiter())
+    finally:
+        monkeypatch.undo()  # `reload` veut le vrai paquet
+        _fresh_extractor()
+    directors = payload["director_compensation"]
+    assert [(r["name"], r["fees_earned"], r["total"], r["unclassified"]) for r in directors["rows"]] == [
+        ("Ann Lee", 1105000, 1305000, [{"title": "Awards", "amount": 200000}]), ("Bo Ray", 130000, 130000, None)]
+    assert directors["rows_off_total"] == 1  # l'écran en tire son avertissement
+
+
 def test_without_a_page_nothing_is_added():
     assert governance.add_unclassified([_UNCLASSIFIED_ROW], None, None) == [_UNCLASSIFIED_ROW | {"unclassified": None}]

@@ -3687,19 +3687,26 @@ def add_unsettled_awards(
 
 
 def _unclassified_in(
-    row: dict[str, Any], missing: float, grid: list[list[str]], classify: Any
+    row: dict[str, Any], missing: float | None, grid: list[list[str]], classify: Any, directors: bool = False
 ) -> list[dict[str, Any]] | None:
-    """Les montants de cette ligne qu'on ne range pas, sous leur intitulé, ou `None` sans preuve."""
-    stacked = _stacked_grid(grid, False)
-    start = next((i for i, c in enumerate(stacked[0]) if re.search(r"(?:\b|fiscal)year", c, re.I)),
+    """Les montants de cette ligne qu'on ne range pas, sous leur intitulé, ou `None` sans preuve.
+
+    `missing` à `None` : la somme n'est pas exigée, l'appelant a une autre preuve (ARCT).
+    """
+    stacked = _stacked_grid(grid, directors)
+    # Un administrateur n'a pas d'exercice : sa ligne commence à son nom.
+    key = r"name|director|trustee" if directors else r"(?:\b|fiscal)year"
+    start = next((i for i, c in enumerate(stacked[0]) if re.search(key, c, re.I)),
                  None) if stacked else None
     if start is None:
         return None
     titles = {i: c for i, c in enumerate(stacked[0]) if i > start and c.strip()}
     for line in stacked[1:]:
-        if not any(_is_bare_year(c) and str(row["year"]) in c for c in line):
+        named = next((i for i, c in enumerate(line) if c.strip()), None) if directors else None
+        if (named is None or clean_text(row["name"]) not in (clean_text(line[named]) or "") if directors
+                else not any(_is_bare_year(c) and str(row["year"]) in c for c in line)):
             continue
-        cells = _published_amounts(line) or {}
+        cells = _published_amounts(line, named) or {}
         # Par la case, « $ » à part compris ; sinon par le rang (PRK : l'exercice suivant est décalé).
         by_place = [max((t for t in titles if t <= i), default=None) for i in cells]
         by_rank = list(titles) if len(titles) == len(cells) else []
@@ -3708,7 +3715,7 @@ def _unclassified_in(
                 continue
             paid = [(titles[i], int(c.replace(",", "")))
                     for i, c in zip(places, cells.values()) if c[0] in "123456789"]
-            awaited = {c: row[c] for c in _COMPENSATION_COLUMNS if row[c]}
+            awaited = {c: row[c] for c in (_DIRECTOR_COLUMNS if directors else _COMPENSATION_COLUMNS) if row[c]}
             # RGR : deux colonnes d'actions, servies ensemble.
             summed = {c for c, value in awaited.items()
                       if sum(amount for title, amount in paid if classify(title) == c) == value}
@@ -3722,7 +3729,7 @@ def _unclassified_in(
                 else:
                     left.append({"title": _published_title(title), "amount": amount})
             if (left and not awaited and all(re.search(r"[A-Za-z]{3}", a["title"]) for a in left)
-                    and abs(sum(a["amount"] for a in left) - missing) <= _TOTAL_TOLERANCE):
+                    and (missing is None or abs(sum(a["amount"] for a in left) - missing) <= _TOTAL_TOLERANCE)):
                 return left
     return None
 
@@ -3735,6 +3742,7 @@ def _published_title(title: str) -> str:
 # D208-6 : les intitulés de l'Item 402(c), ENTIERS, en lettres seules et sans « s » final. Le classement
 # d'edgartools est trop large ici : il range « Bonus Awards » (KLC) et la moitié d'un intéressement (WOR).
 _RULE_TITLES = {
+    "feesearnedorpaidincash": "fees_earned",  # D210-8 : l'Item 402(k), administrateurs
     "salary": "salary", "bonu": "bonus", "stockaward": "stock_awards", "optionaward": "option_awards",
     "nonequityincentiveplancompensation": "non_equity_incentive", "allothercompensation": "other_compensation",
 }
@@ -3743,13 +3751,16 @@ _RULE_TITLES = {
 def _rule_columns(row: dict[str, Any], amounts: list[dict[str, Any]]) -> dict[str, float] | None:
     """D208-6, NVTS : les cases vides que ces montants remplissent TOUS, chacun la sienne, ou `None`."""
     columns = [_RULE_TITLES.get(re.sub(r"[^a-z]", "", a["title"].lower()).removesuffix("s")) for a in amounts]
-    if None in columns or len(set(columns)) != len(columns) or any(row[c] is not None for c in columns):
+    if None in columns or len(set(columns)) != len(columns) or any(
+            c not in row or row[c] is not None for c in columns):
         return None
     return {c: float(a["amount"]) for c, a in zip(columns, amounts)}
 
 
-def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> list[dict[str, Any]]:
-    """D208-4 : les lignes de dirigeants avec `unclassified`, les montants publiés qu'on ne range pas.
+def add_unclassified(
+    rows: list[dict[str, Any]], extractor: Any, tree: Any, directors: bool = False
+) -> list[dict[str, Any]]:
+    """D208-4 : les lignes de paie avec `unclassified`, les montants publiés qu'on ne range pas.
 
     PRK publie « Annual Incentive Compensation », prime ou intéressement : le montant est servi
     sous l'intitulé de l'émetteur, jamais rangé à sa place. Une lecture À CÔTÉ, et seulement si
@@ -3757,12 +3768,19 @@ def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> l
     (`docs/phase0/montants-sans-case.md`). Sinon `None` : PODD additionne mal, on ne sait pas.
 
     D208-6 : sous un intitulé du règlement, le montant va dans sa case (`docs/phase0/cases-reconnues.md`).
+
+    D210-8 : les administrateurs aussi. Quand un tableau est ainsi prouvé par la plupart de ses lignes,
+    celle que l'émetteur additionne mal est servie telle que publiée, comme PODD : ARCT imprime
+    80 500 et 154 000 pour un total de 234 000 (`docs/phase0/administrateurs-sans-case.md`).
     """
-    parts = [c for c in (*_COMPENSATION_COLUMNS, "equity_awards") if c != "total"]
+    columns = _DIRECTOR_COLUMNS if directors else _COMPENSATION_COLUMNS
+    classify = directors and tree is not None and extractor._classify_dir_comp_column
+    parts = [c for c in (*columns, "equity_awards") if c != "total"]
     short = {i: row["total"] - sum(row.get(c) or 0 for c in parts) for i, row in enumerate(rows)
-             if row["total"] and row["year"] and not row.get("equity_awards")}
+             if row["total"] and (directors or row["year"]) and not row.get("equity_awards")}
     short = {i: gap for i, gap in short.items() if gap > _TOTAL_TOLERANCE}
     found: dict[int, list[dict[str, Any]]] = {}
+    misadded: dict[int, dict[str, float]] = {}
     for table in tree.iter("table") if short and tree is not None else ():
         text = table.text_content()
         # D208-4b : la route sert des décimaux, et « 2,977,449.0 » n'est écrit nulle part.
@@ -3771,9 +3789,15 @@ def add_unclassified(rows: list[dict[str, Any]], extractor: Any, tree: Any) -> l
             continue
         grid = extractor._extract_table_grid(table)
         for i in wanted:
-            if amounts := _unclassified_in(rows[i], short[i], grid, extractor._classify_sct_column):
+            if amounts := _unclassified_in(
+                    rows[i], short[i], grid, classify or extractor._classify_sct_column, directors):
                 found[i] = amounts
-    filled = {i: columns for i, amounts in found.items() if (columns := _rule_columns(rows[i], amounts))}
+        proven = [i for i in wanted if i in found and _rule_columns(rows[i], found[i])]
+        rest = [i for i in wanted if i not in found]
+        if directors and len(proven) > len(rest):
+            misadded |= {i: cells for i in rest if (amounts := _unclassified_in(
+                rows[i], None, grid, classify, True)) and (cells := _rule_columns(rows[i], amounts))}
+    filled = misadded | {i: cells for i, amounts in found.items() if (cells := _rule_columns(rows[i], amounts))}
     return [{**row, **filled.get(i, {}), "unclassified": None if i in filled else found.get(i)}
             for i, row in enumerate(rows)]
 
@@ -4091,13 +4115,16 @@ def _proven_table(entries: list, grids: list[list[list[str]]]) -> bool:
         for grid in grids if (stacked := _stacked_grid(grid, False)))
 
 
-def _published_amounts(row: list[str]) -> dict[int, str] | None:
+def _published_amounts(row: list[str], year: int | None = None) -> dict[int, str] | None:
     """Les montants et tirets d'une ligne payée, par case, l'exercice exclu ; ou `None`.
+
+    `year` : la case après laquelle lire, celle du nom pour un administrateur.
 
     Une case qui n'est ni un montant, ni un tiret, ni un appel de note (« 1,575.000 »
     chez NEE, « Fiscal 2022 Equity Grant » chez JEF) rend la ligne illisible.
     """
-    year = next((i for i, c in enumerate(row) if _is_bare_year(c)), None)
+    if year is None:
+        year = next((i for i, c in enumerate(row) if _is_bare_year(c)), None)
     if year is None:
         return None
     found = {}
@@ -6093,6 +6120,15 @@ def build_director_rows(records: Any) -> tuple[list[dict[str, Any]], int]:
     return _build_people_rows(
         records, _DIRECTOR_COLUMNS, MAX_DIRECTOR_ROWS, with_title=False
     )
+
+
+# SCHW « Brian M. Levitt6 », MSEX « Dennis W. Doll* », CRH « P. Decker (iii) ».
+_NOTE_ON_NAME = re.compile(r"(?:(?<=[a-z])\d{1,2}|\s*[*†‡]+|\s*\((?:\d{1,2}|[a-z]|[ivx]{2,4})\))+$")
+
+
+def without_name_notes(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """D210-8 : les lignes, l'appel de note retiré du nom. En DERNIER : les relectures cherchent le nom imprimé."""
+    return [{**row, "name": _NOTE_ON_NAME.sub("", row["name"]) or row["name"]} for row in rows]
 
 
 # D200 : l'unité telle que la circulaire l'écrit. « $2,187 thousand » n'en est pas une.

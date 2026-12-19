@@ -1452,7 +1452,10 @@ class EDGARService:
     #
     # v104 (D212-11) : les intitulés coupés ou qui débordent. Un payload v103 de RS sert
     # « Stockholder Proposal Requiring ».
-    _GOVERNANCE_CACHE_VERSION = "v104"
+    #
+    # v105 (D210-8) : les administrateurs portent `unclassified`, et leur nom n'a plus d'appel de
+    # note. Un payload v104 d'ARCT ne sert que les totaux, et SCHW « Brian M. Levitt6 ».
+    _GOVERNANCE_CACHE_VERSION = "v105"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2700,6 +2703,16 @@ def _fetch_governance_sync(
             "edgar governance %s : montants sans case illisibles : %s: %s",
             symbol, type(e).__name__, e,
         )
+    try:  # D210-8 : les administrateurs aussi
+        dir_rows = governance.add_unclassified(dir_rows, html_extractor, tree, directors=True)
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("unclassified")
+        dir_rows = governance.add_unclassified(dir_rows, html_extractor, None, directors=True)
+        logger.warning(
+            "edgar governance %s : montants d'administrateurs sans case illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
     comp_thousands = governance.published_in_thousands(
         comp_rows, text, governance.tagged_peo_totals(peo_years)
     )
@@ -2713,6 +2726,7 @@ def _fetch_governance_sync(
     if dir_thousands:
         dir_rows = governance.in_dollars(
             dir_rows, (*governance._DIRECTOR_COLUMNS, "equity_awards"))
+    dir_rows = governance.without_name_notes(dir_rows)
     # D219-5 : avant les témoins du pay ratio, après la conversion en dollars.
     try:
         peo_years = governance.drop_borrowed_names(peo_years, tree, comp_rows)

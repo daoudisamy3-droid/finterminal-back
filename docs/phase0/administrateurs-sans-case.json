@@ -1,0 +1,1403 @@
+{
+ "control": {
+  "read": 12,
+  "errors": [],
+  "served": 12,
+  "rows": 106,
+  "changed_rows": 14,
+  "changed_amounts": 0,
+  "still_off": [
+   [
+    "ARCT",
+    "Dr. Moncef Slaoui",
+    -500.0
+   ]
+  ],
+  "changed": {
+   "ARCT": [
+    7,
+    7,
+    1,
+    [
+     "fees_earned",
+     "option_awards"
+    ]
+   ],
+   "FEMY": [
+    4,
+    4,
+    4,
+    [
+     "Awards"
+    ]
+   ],
+   "NAII": [
+    3,
+    3,
+    3,
+    [
+     "Deferred Cash Awards"
+    ]
+   ]
+  },
+  "names": {
+   "SCHW": [
+    [
+     "Brian M. Levitt6",
+     "Brian M. Levitt"
+    ],
+    [
+     "Bharat B. Masrani6",
+     "Bharat B. Masrani"
+    ],
+    [
+     "Todd M. Ricketts7",
+     "Todd M. Ricketts"
+    ]
+   ],
+   "SOTK": [
+    [
+     "Philip Strasburg6",
+     "Philip Strasburg"
+    ]
+   ],
+   "CRH": [
+    [
+     "P. Decker (iii)",
+     "P. Decker"
+    ]
+   ],
+   "MSEX": [
+    [
+     "Dennis W. Doll*",
+     "Dennis W. Doll"
+    ]
+   ]
+  },
+  "left": {
+   "ARCT": 1,
+   "AMN": 8,
+   "RPRX": 6,
+   "SDOT": 12,
+   "LQDT": 1,
+   "PODD": 1
+  },
+  "slowest": [
+   0.01,
+   "SDOT"
+  ]
+ },
+ "neuf": {
+  "read": 240,
+  "errors": [],
+  "served": 231,
+  "rows": 1624,
+  "changed_rows": 0,
+  "changed_amounts": 0,
+  "still_off": [],
+  "changed": {},
+  "names": {
+   "GLEN BURNIE BANCORP": [
+    [
+     "John E. Demyan1",
+     "John E. Demyan"
+    ]
+   ],
+   "CARMAX INC": [
+    [
+     "Pietro Satriano(e)",
+     "Pietro Satriano"
+    ]
+   ],
+   "BARNWELL INDUSTRIES INC": [
+    [
+     "Francis J. Kelly10",
+     "Francis J. Kelly"
+    ],
+    [
+     "Philip J. McPherson11",
+     "Philip J. McPherson"
+    ],
+    [
+     "Peter J. O'Malley12",
+     "Peter J. O'Malley"
+    ],
+    [
+     "Bradley M. Tirpak13",
+     "Bradley M. Tirpak"
+    ]
+   ],
+   "Consolidated Water Co. Ltd.": [
+    [
+     "Linda Beidler-D'Aguilar*",
+     "Linda Beidler-D'Aguilar"
+    ],
+    [
+     "Brian E. Butler*",
+     "Brian E. Butler"
+    ],
+    [
+     "Carson K. Ebanks*",
+     "Carson K. Ebanks"
+    ],
+    [
+     "Richard Finlay*",
+     "Richard Finlay"
+    ],
+    [
+     "Clarence B. Flowers, Jr.*",
+     "Clarence B. Flowers, Jr."
+    ],
+    [
+     "Wilmer F. Pergande*",
+     "Wilmer F. Pergande"
+    ],
+    [
+     "Leonard J. Sokolow*",
+     "Leonard J. Sokolow"
+    ],
+    [
+     "Raymond Whittaker*",
+     "Raymond Whittaker"
+    ]
+   ],
+   "LITHIA MOTORS INC": [
+    [
+     "Sidney B. DeBoer4",
+     "Sidney B. DeBoer"
+    ]
+   ],
+   "PVH CORP. /DE/": [
+    [
+     "Joseph B. Fuller3",
+     "Joseph B. Fuller"
+    ],
+    [
+     "V. James Marino3",
+     "V. James Marino"
+    ],
+    [
+     "Edward R. Rosenfeld4",
+     "Edward R. Rosenfeld"
+    ]
+   ]
+  },
+  "left": {
+   "Eaton Corp plc": 1,
+   "Longeveron Inc.": 8,
+   "Inmune Bio, Inc.": 4,
+   "Innovative Eyewear Inc": 1,
+   "Zivo Bioscience, Inc.": 2,
+   "Data Storage Corp": 1
+  },
+  "slowest": [
+   0.01,
+   "Eaton Corp plc"
+  ]
+ },
+ "gel": {
+  "read": 2471,
+  "errors": [],
+  "served": 2299,
+  "rows": 16775,
+  "changed_rows": 90,
+  "changed_amounts": 0,
+  "still_off": [
+   [
+    "ARCT",
+    "Dr. Moncef Slaoui",
+    -500.0
+   ]
+  ],
+  "changed": {
+   "FEMY": [
+    4,
+    4,
+    4,
+    [
+     "Awards"
+    ]
+   ],
+   "NAII": [
+    3,
+    3,
+    3,
+    [
+     "Deferred Cash Awards"
+    ]
+   ],
+   "CIZN": [
+    5,
+    5,
+    5,
+    [
+     "Change in Deferred Compensation"
+    ]
+   ],
+   "ARCT": [
+    7,
+    7,
+    1,
+    [
+     "fees_earned",
+     "option_awards"
+    ]
+   ],
+   "ZOMDF": [
+    6,
+    7,
+    7,
+    [
+     "Stock Appreciation Rights (SAR)"
+    ]
+   ],
+   "MCFT": [
+    5,
+    5,
+    5,
+    [
+     "OTHER"
+    ]
+   ],
+   "XHR": [
+    7,
+    7,
+    7,
+    [
+     "LTIP Unit Awards/Shares of Common Stock"
+    ]
+   ],
+   "WGS": [
+    7,
+    7,
+    7,
+    [
+     "Restricted Stock and Other Securities"
+    ]
+   ],
+   "UNF": [
+    1,
+    1,
+    1,
+    [
+     "All Other Compensation",
+     "Share-Based Awards"
+    ]
+   ],
+   "SHO": [
+    8,
+    8,
+    2,
+    [
+     "Matching Charitable Contributions",
+     "Stock Awards",
+     "stock_awards"
+    ]
+   ],
+   "SOLS": [
+    8,
+    8,
+    0,
+    [
+     "fees_earned",
+     "stock_awards"
+    ]
+   ],
+   "NNI": [
+    4,
+    4,
+    4,
+    [
+     "Matching gift program"
+    ]
+   ],
+   "GLOO": [
+    6,
+    6,
+    6,
+    [
+     "Profits Units Awards"
+    ]
+   ],
+   "BNC": [
+    2,
+    2,
+    2,
+    [
+     "Consulting Agreement",
+     "Other Cash Payments"
+    ]
+   ],
+   "OSTX": [
+    5,
+    5,
+    5,
+    [
+     "Fair value of options granted"
+    ]
+   ],
+   "PRDO": [
+    7,
+    7,
+    7,
+    [
+     "Dividend Equivalent Payments"
+    ]
+   ],
+   "RNGR": [
+    5,
+    5,
+    5,
+    [
+     "Chairman of the Board",
+     "Committee Chair",
+     "Committee Member"
+    ]
+   ]
+  },
+  "names": {
+   "GE": [
+    [
+     "Stephen Angel*",
+     "Stephen Angel"
+    ],
+    [
+     "Wesley Bush*",
+     "Wesley Bush"
+    ]
+   ],
+   "PM": [
+    [
+     "Juan José Daboub(e)",
+     "Juan José Daboub"
+    ]
+   ],
+   "GLBZ": [
+    [
+     "John E. Demyan1",
+     "John E. Demyan"
+    ]
+   ],
+   "LCU": [
+    [
+     "Charles Travis Naugle*",
+     "Charles Travis Naugle"
+    ]
+   ],
+   "TRC": [
+    [
+     "Denise Gammon1",
+     "Denise Gammon"
+    ],
+    [
+     "Jeffrey J. McCall1",
+     "Jeffrey J. McCall"
+    ],
+    [
+     "Eric H. Speron1",
+     "Eric H. Speron"
+    ],
+    [
+     "Michael Winer2",
+     "Michael Winer"
+    ],
+    [
+     "Kenneth G. Yee1",
+     "Kenneth G. Yee"
+    ]
+   ],
+   "STRZ": [
+    [
+     "Michael Burns**",
+     "Michael Burns"
+    ],
+    [
+     "Mignon Clyburn**",
+     "Mignon Clyburn"
+    ],
+    [
+     "Gordon Crawford*",
+     "Gordon Crawford"
+    ],
+    [
+     "Emily Fine**",
+     "Emily Fine"
+    ],
+    [
+     "Michael T. Fries*",
+     "Michael T. Fries"
+    ],
+    [
+     "John D. Harkey, Jr.*",
+     "John D. Harkey, Jr."
+    ],
+    [
+     "Susan McCaw*",
+     "Susan McCaw"
+    ],
+    [
+     "Yvette Ostolaza*",
+     "Yvette Ostolaza"
+    ],
+    [
+     "Mark H. Rachesky, M.D.**",
+     "Mark H. Rachesky, M.D."
+    ],
+    [
+     "Daryl Simm*",
+     "Daryl Simm"
+    ],
+    [
+     "Hardwick Simmons**",
+     "Hardwick Simmons"
+    ],
+    [
+     "Harry Sloan**",
+     "Harry Sloan"
+    ]
+   ],
+   "FSTR": [
+    [
+     "Alexander B. Jones*",
+     "Alexander B. Jones"
+    ],
+    [
+     "Janet Lee*",
+     "Janet Lee"
+    ]
+   ],
+   "FFBC": [
+    [
+     "Cynthia O. Booth4",
+     "Cynthia O. Booth"
+    ]
+   ],
+   "HTH": [
+    [
+     "Tracy A. Bolt (c)",
+     "Tracy A. Bolt"
+    ],
+    [
+     "J. Taylor Crandall (d)",
+     "J. Taylor Crandall"
+    ],
+    [
+     "Gerald J. Ford (e)",
+     "Gerald J. Ford"
+    ],
+    [
+     "J. Markham Green (g)",
+     "J. Markham Green"
+    ],
+    [
+     "Charlotte Jones (h)",
+     "Charlotte Jones"
+    ],
+    [
+     "A. Haag Sherman (c)",
+     "A. Haag Sherman"
+    ]
+   ],
+   "SPB": [
+    [
+     "Joan Chow6",
+     "Joan Chow"
+    ]
+   ],
+   "FSUN": [
+    [
+     "Paul A. Larkins4",
+     "Paul A. Larkins"
+    ],
+    [
+     "John S. Fleshood5",
+     "John S. Fleshood"
+    ]
+   ],
+   "GOGO": [
+    [
+     "Michael Abad-Santos2",
+     "Michael Abad-Santos"
+    ],
+    [
+     "Robert L. Crandall2",
+     "Robert L. Crandall"
+    ],
+    [
+     "General (Retired) Michael Minihan2",
+     "General (Retired) Michael Minihan"
+    ],
+    [
+     "Christopher D. Payne2",
+     "Christopher D. Payne"
+    ]
+   ],
+   "RMTI": [
+    [
+     "Mark H. Ravich(b)",
+     "Mark H. Ravich"
+    ],
+    [
+     "Andrea Heslin Smiley(c)",
+     "Andrea Heslin Smiley"
+    ]
+   ],
+   "EG": [
+    [
+     "Joseph V. Taranto*",
+     "Joseph V. Taranto"
+    ]
+   ],
+   "ECG": [
+    [
+     "Dale S. Rosenthal1",
+     "Dale S. Rosenthal"
+    ]
+   ],
+   "PJT": [
+    [
+     "K. Don Cornwell2",
+     "K. Don Cornwell"
+    ],
+    [
+     "James Costos2",
+     "James Costos"
+    ],
+    [
+     "Peter L.S. Currie3",
+     "Peter L.S. Currie"
+    ],
+    [
+     "Emily K. Rafferty2",
+     "Emily K. Rafferty"
+    ],
+    [
+     "Thomas M. Ryan2",
+     "Thomas M. Ryan"
+    ],
+    [
+     "Grace R. Skaugen2",
+     "Grace R. Skaugen"
+    ],
+    [
+     "Kenneth C. Whitney2",
+     "Kenneth C. Whitney"
+    ]
+   ],
+   "BRCC": [
+    [
+     "Stephen Kadenacy4",
+     "Stephen Kadenacy"
+    ]
+   ],
+   "BIVI": [
+    [
+     "Amy Chappell *",
+     "Amy Chappell"
+    ],
+    [
+     "Kameel Farag*",
+     "Kameel Farag"
+    ]
+   ],
+   "KYNB": [
+    [
+     "Aoife Brennan, M.B., B.Ch.*",
+     "Aoife Brennan, M.B., B.Ch."
+    ],
+    [
+     "Michael Kauffman M.D., PhD**",
+     "Michael Kauffman M.D., PhD"
+    ]
+   ],
+   "ABUS": [
+    [
+     "Robert Alan Beardsley*",
+     "Robert Alan Beardsley"
+    ],
+    [
+     "Roger Sawhney, MD*",
+     "Roger Sawhney, MD"
+    ]
+   ],
+   "CNNE": [
+    [
+     "Mona Aboelnaga Kanaan4",
+     "Mona Aboelnaga Kanaan"
+    ],
+    [
+     "Erika Meinhardt5",
+     "Erika Meinhardt"
+    ],
+    [
+     "William Royan6",
+     "William Royan"
+    ],
+    [
+     "Chérie L. Schaible4",
+     "Chérie L. Schaible"
+    ],
+    [
+     "Woodrow Tyler6",
+     "Woodrow Tyler"
+    ],
+    [
+     "Frank P. Willey5",
+     "Frank P. Willey"
+    ]
+   ],
+   "RPMT": [
+    [
+     "Darr Aley(c)",
+     "Darr Aley"
+    ],
+    [
+     "Kirk Bradley(d)",
+     "Kirk Bradley"
+    ],
+    [
+     "Ernest Cimadamore(e)",
+     "Ernest Cimadamore"
+    ],
+    [
+     "Harold Copperman(f)",
+     "Harold Copperman"
+    ],
+    [
+     "William P. Lyons(g)",
+     "William P. Lyons"
+    ],
+    [
+     "Martha McGeary Snider(h)",
+     "Martha McGeary Snider"
+    ],
+    [
+     "William J. Tobia(i)",
+     "William J. Tobia"
+    ]
+   ],
+   "RGS": [
+    [
+     "Andrew Alfano3",
+     "Andrew Alfano"
+    ],
+    [
+     "Nancy Benacci4",
+     "Nancy Benacci"
+    ],
+    [
+     "William Charters5",
+     "William Charters"
+    ],
+    [
+     "Mark S. Light6",
+     "Mark S. Light"
+    ],
+    [
+     "Susan Lintonsmith7",
+     "Susan Lintonsmith"
+    ],
+    [
+     "M. Ann Rhoades6",
+     "M. Ann Rhoades"
+    ]
+   ],
+   "JYNT": [
+    [
+     "Suzanne M. Decker3",
+     "Suzanne M. Decker"
+    ],
+    [
+     "Abraham Hong4",
+     "Abraham Hong"
+    ],
+    [
+     "Glenn J. Krevlin5",
+     "Glenn J. Krevlin"
+    ]
+   ],
+   "SD": [
+    [
+     "John \"Jack\" Lipinski(c)",
+     "John \"Jack\" Lipinski"
+    ]
+   ],
+   "NHI": [
+    [
+     "Robert T. Webb(2)",
+     "Robert T. Webb"
+    ]
+   ],
+   "BTU": [
+    [
+     "Andrea E. Bertone*",
+     "Andrea E. Bertone"
+    ],
+    [
+     "Nicholas J. Chirekos*",
+     "Nicholas J. Chirekos"
+    ],
+    [
+     "Stephen E. Gorman*",
+     "Stephen E. Gorman"
+    ],
+    [
+     "Joe W. Laymon*",
+     "Joe W. Laymon"
+    ]
+   ],
+   "PRG": [
+    [
+     "Douglas C. Curling3",
+     "Douglas C. Curling"
+    ],
+    [
+     "Robert K. Julian3",
+     "Robert K. Julian"
+    ],
+    [
+     "Ray Martinez3",
+     "Ray Martinez"
+    ],
+    [
+     "Daniela Mielke3",
+     "Daniela Mielke"
+    ],
+    [
+     "Ray M. Robinson3",
+     "Ray M. Robinson"
+    ],
+    [
+     "James P. Smith3",
+     "James P. Smith"
+    ],
+    [
+     "Kathy T. Betty5",
+     "Kathy T. Betty"
+    ]
+   ],
+   "DORM": [
+    [
+     "Steven L. Berman(a)",
+     "Steven L. Berman"
+    ]
+   ],
+   "NIC": [
+    [
+     "Marcia M. Anderson *",
+     "Marcia M. Anderson"
+    ],
+    [
+     "Robert B. Atwell *",
+     "Robert B. Atwell"
+    ],
+    [
+     "Héctor Colón *",
+     "Héctor Colón"
+    ],
+    [
+     "John N. Dykema *",
+     "John N. Dykema"
+    ],
+    [
+     "Christopher J. Ghidorzi *",
+     "Christopher J. Ghidorzi"
+    ],
+    [
+     "Andrew F. Hetzel, Jr. *",
+     "Andrew F. Hetzel, Jr."
+    ],
+    [
+     "Brenda L. Johnson*",
+     "Brenda L. Johnson"
+    ],
+    [
+     "Donald J. Long, Jr. *",
+     "Donald J. Long, Jr."
+    ],
+    [
+     "Dustin J. McClone *",
+     "Dustin J. McClone"
+    ],
+    [
+     "Robert J. Weyers *",
+     "Robert J. Weyers"
+    ]
+   ],
+   "HSIC": [
+    [
+     "Max Lin6",
+     "Max Lin"
+    ]
+   ],
+   "JETMF": [
+    [
+     "Alan Bird3",
+     "Alan Bird"
+    ],
+    [
+     "Deborah Robinson5",
+     "Deborah Robinson"
+    ],
+    [
+     "Cordia Harrington6",
+     "Cordia Harrington"
+    ],
+    [
+     "Andrew Axelrod7",
+     "Andrew Axelrod"
+    ]
+   ],
+   "PRHI": [
+    [
+     "Gerald Hakala*",
+     "Gerald Hakala"
+    ],
+    [
+     "John Melstrom*",
+     "John Melstrom"
+    ],
+    [
+     "R. Jamison Williams, Jr.*",
+     "R. Jamison Williams, Jr."
+    ]
+   ],
+   "NVR": [
+    [
+     "Thomas Eckert (d)",
+     "Thomas Eckert"
+    ]
+   ],
+   "DOW": [
+    [
+     "Rebecca B. Liebert(c)",
+     "Rebecca B. Liebert"
+    ]
+   ],
+   "OSUR": [
+    [
+     "Mara G. Aspinall3",
+     "Mara G. Aspinall"
+    ],
+    [
+     "Steven K. Boyd4",
+     "Steven K. Boyd"
+    ],
+    [
+     "John P. Kenny5",
+     "John P. Kenny"
+    ]
+   ],
+   "CCOI": [
+    [
+     "Blake Bath(b)",
+     "Blake Bath"
+    ]
+   ],
+   "HAIN": [
+    [
+     "Richard A. Beck5",
+     "Richard A. Beck"
+    ],
+    [
+     "Alison E. Lewis6",
+     "Alison E. Lewis"
+    ]
+   ],
+   "VGAS": [
+    [
+     "Johnny Dossey (c)",
+     "Johnny Dossey"
+    ]
+   ],
+   "SOTK": [
+    [
+     "Philip Strasburg6",
+     "Philip Strasburg"
+    ]
+   ],
+   "PKE": [
+    [
+     "Dale Blanchfield(b)",
+     "Dale Blanchfield"
+    ],
+    [
+     "Shane Connor(c)",
+     "Shane Connor"
+    ]
+   ],
+   "ZVRA": [
+    [
+     "John B. Bode*",
+     "John B. Bode"
+    ],
+    [
+     "Wendy Dixon, Ph.D.**",
+     "Wendy Dixon, Ph.D."
+    ],
+    [
+     "Alicia Secor**",
+     "Alicia Secor"
+    ]
+   ],
+   "NMIH": [
+    [
+     "Renu Agrawal3",
+     "Renu Agrawal"
+    ],
+    [
+     "Michael Embler4",
+     "Michael Embler"
+    ],
+    [
+     "Lynn S. McCreary5",
+     "Lynn S. McCreary"
+    ],
+    [
+     "Regina Muehlhauser6",
+     "Regina Muehlhauser"
+    ],
+    [
+     "Steven L. Scheid7",
+     "Steven L. Scheid"
+    ]
+   ],
+   "AOS": [
+    [
+     "Ajita G. Rajendra6",
+     "Ajita G. Rajendra"
+    ]
+   ],
+   "IDA": [
+    [
+     "Ronald W. Jibson4",
+     "Ronald W. Jibson"
+    ],
+    [
+     "Judith A. Johansen4",
+     "Judith A. Johansen"
+    ],
+    [
+     "Michael J. Kennedy4",
+     "Michael J. Kennedy"
+    ],
+    [
+     "Scott W. Madison4",
+     "Scott W. Madison"
+    ],
+    [
+     "Richard J. Navarro4",
+     "Richard J. Navarro"
+    ]
+   ],
+   "LION": [
+    [
+     "Steven Mnuchin*",
+     "Steven Mnuchin"
+    ]
+   ],
+   "MS": [
+    [
+     "Lynn J. Good*",
+     "Lynn J. Good"
+    ],
+    [
+     "Douglas L. Peterson*",
+     "Douglas L. Peterson"
+    ]
+   ],
+   "C": [
+    [
+     "Jonathan P. Moulds*",
+     "Jonathan P. Moulds"
+    ],
+    [
+     "Casper W. von Koskull*",
+     "Casper W. von Koskull"
+    ]
+   ],
+   "MTG": [
+    [
+     "Analisa M. Allen2",
+     "Analisa M. Allen"
+    ],
+    [
+     "Daniel A. Arrigoni4",
+     "Daniel A. Arrigoni"
+    ],
+    [
+     "Timothy A. Holt4",
+     "Timothy A. Holt"
+    ],
+    [
+     "Jodeen A. Kozlak3",
+     "Jodeen A. Kozlak"
+    ],
+    [
+     "Michael E. Lehman4",
+     "Michael E. Lehman"
+    ]
+   ],
+   "NNI": [
+    [
+     "Matthew W. Dunlap (d)",
+     "Matthew W. Dunlap"
+    ]
+   ],
+   "GH": [
+    [
+     "Alex M. Azar II (a)",
+     "Alex M. Azar II"
+    ]
+   ],
+   "ACGL": [
+    [
+     "John M. Pasquesi *",
+     "John M. Pasquesi"
+    ]
+   ],
+   "RMD": [
+    [
+     "Richard Sulpizio(e)",
+     "Richard Sulpizio"
+    ]
+   ],
+   "MSFT": [
+    [
+     "Carmine Di Sibio4",
+     "Carmine Di Sibio"
+    ],
+    [
+     "Reid G. Hoffman5",
+     "Reid G. Hoffman"
+    ],
+    [
+     "Hugh F. Johnston6",
+     "Hugh F. Johnston"
+    ],
+    [
+     "Catherine MacGregor7",
+     "Catherine MacGregor"
+    ],
+    [
+     "Mark A. L. Mason8",
+     "Mark A. L. Mason"
+    ],
+    [
+     "Sandra E. Peterson9",
+     "Sandra E. Peterson"
+    ],
+    [
+     "Penny S. Pritzker10",
+     "Penny S. Pritzker"
+    ],
+    [
+     "John David Rainey11",
+     "John David Rainey"
+    ],
+    [
+     "Carlos A. Rodriguez12",
+     "Carlos A. Rodriguez"
+    ],
+    [
+     "Emma N. Walmsley13",
+     "Emma N. Walmsley"
+    ]
+   ],
+   "XOM": [
+    [
+     "G.C. Garland(a)",
+     "G.C. Garland"
+    ]
+   ],
+   "ORMP": [
+    [
+     "Leonard Sank*",
+     "Leonard Sank"
+    ]
+   ],
+   "CWCO": [
+    [
+     "Kimberly Adamson*",
+     "Kimberly Adamson"
+    ],
+    [
+     "Linda Beidler-D'Aguilar*",
+     "Linda Beidler-D'Aguilar"
+    ],
+    [
+     "Brian E. Butler*",
+     "Brian E. Butler"
+    ],
+    [
+     "Carson K. Ebanks*",
+     "Carson K. Ebanks"
+    ],
+    [
+     "Clarence B. Flowers, Jr.*",
+     "Clarence B. Flowers, Jr."
+    ],
+    [
+     "Maria Elena Giner*",
+     "Maria Elena Giner"
+    ],
+    [
+     "Gerónimo Gutiérrez Fernández*",
+     "Gerónimo Gutiérrez Fernández"
+    ],
+    [
+     "Wilmer F. Pergande*",
+     "Wilmer F. Pergande"
+    ],
+    [
+     "Leonard J. Sokolow*",
+     "Leonard J. Sokolow"
+    ],
+    [
+     "Raymond Whittaker*",
+     "Raymond Whittaker"
+    ]
+   ],
+   "PZZA": [
+    [
+     "Anthony M. Sanfilippo2",
+     "Anthony M. Sanfilippo"
+    ]
+   ],
+   "CENX": [
+    [
+     "Wilhelm van Jaarsveld(b)",
+     "Wilhelm van Jaarsveld"
+    ]
+   ],
+   "DGII": [
+    [
+     "Sally J. Smith(c)",
+     "Sally J. Smith"
+    ]
+   ],
+   "FIZZ": [
+    [
+     "Cecil D. Conlee3",
+     "Cecil D. Conlee"
+    ]
+   ],
+   "VZ": [
+    [
+     "Shellye Archambeau*",
+     "Shellye Archambeau"
+    ],
+    [
+     "Roxanne Austin*",
+     "Roxanne Austin"
+    ],
+    [
+     "Vittorio Colao*",
+     "Vittorio Colao"
+    ],
+    [
+     "Laxman Narasimhan*",
+     "Laxman Narasimhan"
+    ]
+   ],
+   "CTXR": [
+    [
+     "Suren Dutia (3)",
+     "Suren Dutia"
+    ],
+    [
+     "Carol Webb (3)",
+     "Carol Webb"
+    ],
+    [
+     "Robert Smith (3)",
+     "Robert Smith"
+    ],
+    [
+     "Dr. Eugene Holuka (3)",
+     "Dr. Eugene Holuka"
+    ],
+    [
+     "Dennis McGrath (3)",
+     "Dennis McGrath"
+    ]
+   ],
+   "THFF": [
+    [
+     "Norman L. Lowery*",
+     "Norman L. Lowery"
+    ]
+   ],
+   "WH": [
+    [
+     "Alexandra A. Jung (e)",
+     "Alexandra A. Jung"
+    ]
+   ],
+   "BE": [
+    [
+     "John T. Chambers2",
+     "John T. Chambers"
+    ],
+    [
+     "Jeffrey Immelt3",
+     "Jeffrey Immelt"
+    ],
+    [
+     "Gary Pinkus4",
+     "Gary Pinkus"
+    ],
+    [
+     "Jim Snabe5",
+     "Jim Snabe"
+    ],
+    [
+     "Cynthia (CJ) Warner6",
+     "Cynthia (CJ) Warner"
+    ],
+    [
+     "Eddy Zervigon7",
+     "Eddy Zervigon"
+    ]
+   ],
+   "DD": [
+    [
+     "Terrence R. Curtin(d)",
+     "Terrence R. Curtin"
+    ],
+    [
+     "Kristina M. Johnson(d)",
+     "Kristina M. Johnson"
+    ],
+    [
+     "Deanna M. Mulligan(e)",
+     "Deanna M. Mulligan"
+    ],
+    [
+     "Steven M. Sterin(d)",
+     "Steven M. Sterin"
+    ]
+   ],
+   "ALLE": [
+    [
+     "Kirk S. Hachigian(c)",
+     "Kirk S. Hachigian"
+    ]
+   ],
+   "ATO": [
+    [
+     "Richard K. Gordon(b)",
+     "Richard K. Gordon"
+    ],
+    [
+     "Diana J. Walters(b)",
+     "Diana J. Walters"
+    ]
+   ],
+   "FTI": [
+    [
+     "Claire S. Farley2",
+     "Claire S. Farley"
+    ],
+    [
+     "Robert Gwin2",
+     "Robert Gwin"
+    ]
+   ],
+   "VTRS": [
+    [
+     "Frank D'Amelio1",
+     "Frank D'Amelio"
+    ],
+    [
+     "JoEllen Lyons Dillon1",
+     "JoEllen Lyons Dillon"
+    ],
+    [
+     "Leo Groothuis2",
+     "Leo Groothuis"
+    ],
+    [
+     "Melina Higgins1",
+     "Melina Higgins"
+    ],
+    [
+     "James M. Kilts1",
+     "James M. Kilts"
+    ],
+    [
+     "Harry Korman3",
+     "Harry Korman"
+    ],
+    [
+     "Mark Parrish1",
+     "Mark Parrish"
+    ]
+   ]
+  },
+  "left": {
+   "TCRT": 1,
+   "PURE": 1,
+   "SSTK": 1,
+   "WSC": 1,
+   "ONCY": 6,
+   "MDAI": 1,
+   "BTMD": 1,
+   "TTI": 7,
+   "ARCT": 1,
+   "PPL": 9,
+   "PODD": 1,
+   "NEGG": 1,
+   "HNVR": 1,
+   "ASBP": 1,
+   "SDOT": 12,
+   "CTNT": 1,
+   "BKKT": 1,
+   "NRXP": 1,
+   "JYNT": 1,
+   "ZOMDF": 1,
+   "SSB": 3,
+   "SFBS": 2,
+   "IPSC": 1,
+   "VRM": 1,
+   "ZIVO": 1,
+   "LINC": 8,
+   "FRD": 1,
+   "ACI": 1,
+   "ATI": 2,
+   "SUNE": 1,
+   "AIFC": 1,
+   "SXTP": 2,
+   "GDRZF": 5,
+   "TECX": 1,
+   "AII": 3,
+   "SNDA": 1,
+   "TRCK": 3,
+   "ATLO": 1,
+   "LEA": 1,
+   "NOV": 1,
+   "BLDR": 1,
+   "RUSHA": 1,
+   "IMMX": 1,
+   "EXOD": 1,
+   "CTMX": 1,
+   "DIN": 1,
+   "SKWD": 2,
+   "SAH": 1,
+   "LEU": 1,
+   "PKBK": 1,
+   "BMEA": 1,
+   "XOS": 3,
+   "CTXR": 2,
+   "WTRG": 6,
+   "TREX": 1,
+   "TSN": 1,
+   "DD": 1,
+   "EVRG": 1
+  },
+  "slowest": [
+   0.01,
+   "WGS"
+  ]
+ }
+}

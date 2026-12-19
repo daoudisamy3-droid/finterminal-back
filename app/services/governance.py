@@ -5813,6 +5813,42 @@ def _latest_year_rows(raw: list[list[str]]) -> list[list[str]] | None:
     return kept
 
 
+# D210-11 (`docs/phase0/fonction-sous-le-nom.md`) : une fonction et RIEN d'autre. « CompX Director
+# Services » (NL Industries) est la paie d'une filiale, une partie du total.
+_LONE_FUNCTION = re.compile(
+    r"(?:(?:former|current|lead|independent|interim|executive|vice|co|non-?\s*(?:employee|executive))[\s-]+)*"
+    r"(?:chair(?:man|woman|person)?|director|trustee)(?:\s+of\s+the\s+board(?:\s+of\s+directors)?)?"
+    r"\s*(?:\([^()]*\)\s*)*", re.I)
+
+
+def _names_above_functions(raw: list[list[str]]) -> list[list[str]] | None:
+    """Le nom écrit seul sur sa ligne, rendu à la ligne payée du dessous ; `None` si une seule n'en a pas.
+
+    QTI : « Ross Taylor(4) », puis « Director (Class II) », 62 250, 66 938, 129 188.
+    """
+    kept, above, found = [], None, False
+    for row in raw:
+        written = [j for j, c in enumerate(row) if _flat_cell(c)]
+        first = _flat_cell(row[written[0]]) if written else ""
+        if len(written) > 2 and _LONE_FUNCTION.fullmatch(first):
+            name = _person_name(_flat_cell(above[0])) if above else ""
+            if not _is_person_name(name) or _is_function(name) or _NOT_A_PERSON.search(name) or name.endswith(":"):
+                return None
+            kept[above[1]] = row = [*row[:written[0]], above[0], *row[written[0] + 1:]]
+            found = True
+        elif written:
+            kept.append(row)
+        above = (row[written[0]], len(kept) - 1) if len(written) == 1 else above if not written else None
+    return kept if found else None
+
+
+def _only_names_change(before: list, after: list) -> bool:
+    """INNID ne publie aucun total : les mêmes lignes, montant pour montant, une personne à la place d'une fonction."""
+    return bool(before) and len(before) == len(after) and all(
+        _is_function(_flat_cell(old.name)) and not _is_function(_flat_cell(new.name))
+        and all(getattr(old, c) == getattr(new, c) for c in _DIRECTOR_COLUMNS) for old, new in zip(before, after))
+
+
 def _corrects_functions(before: list, after: list) -> bool:
     """Rien n'était servi, ou une fonction l'était pour une personne. Aucune personne ne change."""
     def amounts(entry: Any) -> list:
@@ -5846,7 +5882,13 @@ def read_latest_year_directors(extractor: Any) -> None:
             if ("total" not in words or not ("fees" in words or "retainer" in words)
                     or table.find(".//table") is not None):
                 continue
-            raw = _latest_year_rows(extractor._extract_table_grid(table))
+            printed = extractor._extract_table_grid(table)
+            raw, named = _latest_year_rows(printed), _names_above_functions(printed)
+            if named and raw is None:  # D210-11 : QTI
+                found = extract(_page_of(tree, named, "Director Compensation")) or []
+                if _only_names_change(entries or [], found):
+                    return found
+                raw = named
             if raw is None:
                 continue
             grid, unit = _mended_board_grid(raw, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)

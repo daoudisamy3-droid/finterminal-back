@@ -1,0 +1,3817 @@
+{
+ "2022": {
+  "read": 240,
+  "served": 224,
+  "rows": 1648,
+  "gained": [
+   "ROCKY BRANDS, INC."
+  ],
+  "corrected": [],
+  "C1_just_rows_changed": {},
+  "off": {
+   "ROCKY BRANDS, INC.": [
+    0,
+    1
+   ]
+  },
+  "slowest": 0.43,
+  "changed": [
+   {
+    "symbol": "ROCKY BRANDS, INC.",
+    "seconds": 0.16,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Mike Brooks",
+      "fees_earned": 77500.0,
+      "stock_awards": 16000.0,
+      "option_awards": 29544.0,
+      "total": 123004.0
+     },
+     {
+      "name": "Glenn E. Corlett",
+      "fees_earned": 60000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 121544.0
+     },
+     {
+      "name": "Michael L. Finn",
+      "fees_earned": 58500.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 120044.0
+     },
+     {
+      "name": "Robyn R. Hahn",
+      "fees_earned": 36000.0,
+      "stock_awards": 24000.0,
+      "total": 60000.0
+     },
+     {
+      "name": "G. Courtney Haning",
+      "fees_earned": 58500.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 120044.0
+     },
+     {
+      "name": "William L. Jordan",
+      "fees_earned": 48000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 109544.0
+     },
+     {
+      "name": "Curtis A. Loveland",
+      "fees_earned": 48000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 109544.0
+     },
+     {
+      "name": "Robert B. Moore, Jr.",
+      "fees_earned": 48000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 109544.0
+     },
+     {
+      "name": "James L. Stewart",
+      "fees_earned": 48000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 109544.0
+     },
+     {
+      "name": "Tracie A. Winbigler",
+      "fees_earned": 48000.0,
+      "stock_awards": 32000.0,
+      "option_awards": 29544.0,
+      "total": 109544.0
+     }
+    ],
+    "printed": [
+     [
+      "(1)",
+      "Represents salary earned in each fiscal year. In April 2021, Messrs. J. Brooks, Robertson, Simms and Dixon’s annualized base salaries were increased from $377,000, $284,000, $250,000, and $227,000 to $427,000, $314,000, $260,000 and $235,000, respectively, and again in September 2021 to $477,000, $344,000, $270,000 and $243,000, respectively. Mr. Wortham’s salary remained fixed throughout fiscal year 2021."
+     ],
+     [
+      "Mike Brooks",
+      "77,500",
+      "16,000",
+      "29,544",
+      "123,004"
+     ],
+     [
+      "Glenn E. Corlett",
+      "60,000",
+      "32,000",
+      "29,544",
+      "121,544"
+     ],
+     [
+      "Michael L. Finn",
+      "58,500",
+      "32,000",
+      "29,544",
+      "120,044"
+     ],
+     [
+      "Robyn R. Hahn",
+      "36,000",
+      "24,000",
+      "-",
+      "60,000"
+     ],
+     [
+      "G. Courtney Haning",
+      "58,500",
+      "32,000",
+      "29,544",
+      "120,044"
+     ],
+     [
+      "William L. Jordan",
+      "48,000",
+      "32,000",
+      "29,544",
+      "109,544"
+     ],
+     [
+      "Curtis A. Loveland",
+      "48,000",
+      "32,000",
+      "29,544",
+      "109,544"
+     ],
+     [
+      "Robert B. Moore, Jr.",
+      "48,000",
+      "32,000",
+      "29,544",
+      "109,544"
+     ],
+     [
+      "James L. Stewart",
+      "48,000",
+      "32,000",
+      "29,544",
+      "109,544"
+     ],
+     [
+      "Tracie A. Winbigler",
+      "48,000",
+      "32,000",
+      "29,544",
+      "109,544"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "2023": {
+  "read": 240,
+  "served": 227,
+  "rows": 1647,
+  "gained": [],
+  "corrected": [
+   "WESBANCO INC"
+  ],
+  "C1_just_rows_changed": {},
+  "off": {
+   "WESBANCO INC": [
+    17,
+    1
+   ]
+  },
+  "slowest": 0.52,
+  "changed": [
+   {
+    "symbol": "WESBANCO INC",
+    "seconds": 0.18,
+    "rows": 17,
+    "before": [
+     {
+      "name": "Stephen J. Callen",
+      "total": 18583.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 18583
+       }
+      ]
+     },
+     {
+      "name": "James W. Cornelsen",
+      "fees_earned": 55000.0,
+      "stock_awards": 30000.0,
+      "total": 139000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 54000
+       }
+      ]
+     },
+     {
+      "name": "Michael J. Crawford",
+      "fees_earned": 8000.0,
+      "stock_awards": 30000.0,
+      "total": 108500.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 70500
+       }
+      ]
+     },
+     {
+      "name": "Christopher V. Criss",
+      "fees_earned": 8000.0,
+      "stock_awards": 30000.0,
+      "total": 160250.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 122250
+       }
+      ]
+     },
+     {
+      "name": "Abigail M. Feinknopf",
+      "fees_earned": 4000.0,
+      "stock_awards": 30000.0,
+      "total": 92000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 58000
+       }
+      ]
+     },
+     {
+      "name": "Robert J. Fitzsimmons",
+      "stock_awards": 30000.0,
+      "total": 85000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 55000
+       }
+      ]
+     },
+     {
+      "name": "Rose Allen-Herring",
+      "fees_earned": 40000.0,
+      "stock_awards": 30000.0,
+      "total": 109167.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 39167
+       }
+      ]
+     },
+     {
+      "name": "D. Bruce Knox",
+      "stock_awards": 30000.0,
+      "total": 101500.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 71500
+       }
+      ]
+     },
+     {
+      "name": "Lisa A. Knutson",
+      "stock_awards": 30000.0,
+      "total": 96750.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 66750
+       }
+      ]
+     },
+     {
+      "name": "Gary L. Libs",
+      "fees_earned": 8000.0,
+      "stock_awards": 30000.0,
+      "total": 103250.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 65250
+       }
+      ]
+     },
+     {
+      "name": "Jay T. McCamic",
+      "fees_earned": 16000.0,
+      "stock_awards": 30000.0,
+      "total": 104000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 58000
+       }
+      ]
+     },
+     {
+      "name": "F. Eric Nelson, Jr.",
+      "fees_earned": 4000.0,
+      "stock_awards": 30000.0,
+      "total": 92000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 58000
+       }
+      ]
+     },
+     {
+      "name": "Gregory S. Proctor, Jr",
+      "fees_earned": 42300.0,
+      "stock_awards": 30000.0,
+      "total": 133800.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 61500
+       }
+      ]
+     },
+     {
+      "name": "Joseph R. Robinson",
+      "stock_awards": 30000.0,
+      "total": 91000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 61000
+       }
+      ]
+     },
+     {
+      "name": "Denise K. Snyder",
+      "fees_earned": 29600.0,
+      "stock_awards": 30000.0,
+      "total": 129850.0
+     },
+     {
+      "name": "Kerry M. Stemler",
+      "fees_earned": 12000.0,
+      "stock_awards": 30000.0,
+      "total": 99000.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 57000
+       }
+      ]
+     },
+     {
+      "name": "Reed J. Tanner",
+      "stock_awards": 30000.0,
+      "total": 130250.0,
+      "unclassified": [
+       {
+        "title": "Fees Earned or Paid in Cash Wesbanco, Inc.",
+        "amount": 100250
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "name": "Stephen J. Callen",
+      "fees_earned": 18583.0,
+      "total": 18583.0
+     },
+     {
+      "name": "James W. Cornelsen",
+      "fees_earned": 109000.0,
+      "stock_awards": 30000.0,
+      "total": 139000.0
+     },
+     {
+      "name": "Michael J. Crawford",
+      "fees_earned": 78500.0,
+      "stock_awards": 30000.0,
+      "total": 108500.0
+     },
+     {
+      "name": "Christopher V. Criss",
+      "fees_earned": 130250.0,
+      "stock_awards": 30000.0,
+      "total": 160250.0
+     },
+     {
+      "name": "Abigail M. Feinknopf",
+      "fees_earned": 62000.0,
+      "stock_awards": 30000.0,
+      "total": 92000.0
+     },
+     {
+      "name": "Robert J. Fitzsimmons",
+      "fees_earned": 55000.0,
+      "stock_awards": 30000.0,
+      "total": 85000.0
+     },
+     {
+      "name": "Rose Allen-Herring",
+      "fees_earned": 79167.0,
+      "stock_awards": 30000.0,
+      "total": 109167.0
+     },
+     {
+      "name": "D. Bruce Knox",
+      "fees_earned": 71500.0,
+      "stock_awards": 30000.0,
+      "total": 101500.0
+     },
+     {
+      "name": "Lisa A. Knutson",
+      "fees_earned": 66750.0,
+      "stock_awards": 30000.0,
+      "total": 96750.0
+     },
+     {
+      "name": "Gary L. Libs",
+      "fees_earned": 73250.0,
+      "stock_awards": 30000.0,
+      "total": 103250.0
+     },
+     {
+      "name": "Jay T. McCamic",
+      "fees_earned": 74000.0,
+      "stock_awards": 30000.0,
+      "total": 104000.0
+     },
+     {
+      "name": "F. Eric Nelson, Jr.",
+      "fees_earned": 62000.0,
+      "stock_awards": 30000.0,
+      "total": 92000.0
+     },
+     {
+      "name": "Gregory S. Proctor, Jr",
+      "fees_earned": 103800.0,
+      "stock_awards": 30000.0,
+      "total": 133800.0
+     },
+     {
+      "name": "Joseph R. Robinson",
+      "fees_earned": 61000.0,
+      "stock_awards": 30000.0,
+      "total": 91000.0
+     },
+     {
+      "name": "Denise K. Snyder",
+      "fees_earned": 102850.0,
+      "stock_awards": 30000.0,
+      "total": 129850.0
+     },
+     {
+      "name": "Kerry M. Stemler",
+      "fees_earned": 69000.0,
+      "stock_awards": 30000.0,
+      "total": 99000.0
+     },
+     {
+      "name": "Reed J. Tanner",
+      "fees_earned": 100250.0,
+      "stock_awards": 30000.0,
+      "total": 130250.0
+     }
+    ],
+    "printed": [
+     [
+      "Stephen J. Callen",
+      "18,583",
+      "18,583"
+     ],
+     [
+      "James W. Cornelsen",
+      "54,000",
+      "55,000",
+      "30,000",
+      "139,000"
+     ],
+     [
+      "Michael J. Crawford",
+      "70,500",
+      "8,000",
+      "30,000",
+      "108,500"
+     ],
+     [
+      "Christopher V. Criss",
+      "122,250",
+      "8,000",
+      "30,000",
+      "160,250"
+     ],
+     [
+      "Abigail M. Feinknopf",
+      "58,000",
+      "4,000",
+      "30,000",
+      "92,000"
+     ],
+     [
+      "Robert J. Fitzsimmons",
+      "55,000",
+      "30,000",
+      "85,000"
+     ],
+     [
+      "Rose Allen-Herring",
+      "39,167",
+      "40,000",
+      "30,000",
+      "109,167"
+     ],
+     [
+      "D. Bruce Knox",
+      "71,500",
+      "30,000",
+      "101,500"
+     ],
+     [
+      "Lisa A. Knutson",
+      "66,750",
+      "30,000",
+      "96,750"
+     ],
+     [
+      "Gary L. Libs",
+      "65,250",
+      "8,000",
+      "30,000",
+      "103,250"
+     ],
+     [
+      "Jay T. McCamic",
+      "58,000",
+      "16,000",
+      "30,000",
+      "104,000"
+     ],
+     [
+      "F. Eric Nelson, Jr.",
+      "58,000",
+      "4,000",
+      "30,000",
+      "92,000"
+     ],
+     [
+      "Gregory S. Proctor, Jr",
+      "61,500",
+      "42,300",
+      "30,000",
+      "133,800"
+     ],
+     [
+      "Joseph R. Robinson",
+      "61,000",
+      "30,000",
+      "91,000"
+     ],
+     [
+      "Denise K. Snyder",
+      "73,250",
+      "29,600",
+      "30,000",
+      "129,850"
+     ],
+     [
+      "Kerry M. Stemler",
+      "57,000",
+      "12,000",
+      "30,000",
+      "99,000"
+     ],
+     [
+      "Reed J. Tanner",
+      "100,250",
+      "30,000",
+      "130,250"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     17,
+     1
+    ]
+   }
+  ]
+ },
+ "control": {
+  "read": 24,
+  "served": 20,
+  "rows": 146,
+  "gained": [
+   "ATRO",
+   "DAR",
+   "IVDA",
+   "MRVL",
+   "PARR",
+   "PETV",
+   "PTC",
+   "SLRC",
+   "SQFT"
+  ],
+  "corrected": [
+   "AII",
+   "TTI"
+  ],
+  "C1_just_rows_changed": {},
+  "off": {
+   "TTI": [
+    7,
+    0
+   ],
+   "AII": [
+    3,
+    0
+   ],
+   "ATRO": [
+    0,
+    0
+   ],
+   "DAR": [
+    0,
+    1
+   ],
+   "PETV": [
+    0,
+    1
+   ],
+   "SQFT": [
+    0,
+    1
+   ],
+   "MRVL": [
+    0,
+    0
+   ],
+   "PTC": [
+    0,
+    0
+   ],
+   "PARR": [
+    0,
+    0
+   ],
+   "SLRC": [
+    0,
+    0
+   ],
+   "IVDA": [
+    0,
+    0
+   ]
+  },
+  "slowest": 0.56,
+  "changed": [
+   {
+    "symbol": "TTI",
+    "seconds": 0.15,
+    "rows": 8,
+    "before": [
+     {
+      "name": "Thomas R. Bates, Jr.",
+      "total": 135426.0
+     },
+     {
+      "name": "Christian A. Garcia",
+      "total": 135426.0
+     },
+     {
+      "name": "Jay F. Glick",
+      "total": 184673.0
+     },
+     {
+      "name": "Angela D. John",
+      "total": 135426.0
+     },
+     {
+      "name": "Sharon B. McGee",
+      "total": 135426.0
+     },
+     {
+      "name": "Julie A. Sloat",
+      "total": 135426.0
+     },
+     {
+      "name": "Shawn D. Williams",
+      "total": 135426.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Thomas R. Bates, Jr.",
+      "fees_earned": 105000.0,
+      "stock_awards": 135426.0,
+      "total": 240426.0
+     },
+     {
+      "name": "Christian A. Garcia",
+      "fees_earned": 100989.0,
+      "stock_awards": 135426.0,
+      "total": 236415.0
+     },
+     {
+      "name": "Jay F. Glick",
+      "fees_earned": 150000.0,
+      "stock_awards": 184673.0,
+      "total": 334673.0
+     },
+     {
+      "name": "Angela D. John",
+      "fees_earned": 90000.0,
+      "stock_awards": 135426.0,
+      "total": 225426.0
+     },
+     {
+      "name": "Sharon B. McGee",
+      "fees_earned": 105000.0,
+      "stock_awards": 135426.0,
+      "total": 240426.0
+     },
+     {
+      "name": "Julie A. Sloat",
+      "fees_earned": 49500.0,
+      "stock_awards": 135426.0,
+      "total": 184926.0
+     },
+     {
+      "name": "Shawn D. Williams",
+      "fees_earned": 90000.0,
+      "stock_awards": 135426.0,
+      "total": 225426.0
+     },
+     {
+      "name": "Mark E. Baldwin",
+      "fees_earned": 56141.0,
+      "total": 56141.0
+     }
+    ],
+    "printed": [
+     [
+      "Thomas R. Bates, Jr.",
+      "$",
+      "105,000",
+      "$",
+      "135,426",
+      "$",
+      "240,426"
+     ],
+     [
+      "Christian A. Garcia",
+      "100,989",
+      "135,426",
+      "236,415"
+     ],
+     [
+      "Jay F. Glick",
+      "150,000",
+      "184,673",
+      "334,673"
+     ],
+     [
+      "Angela D. John",
+      "90,000",
+      "135,426",
+      "225,426"
+     ],
+     [
+      "Sharon B. McGee",
+      "105,000",
+      "135,426",
+      "240,426"
+     ],
+     [
+      "Julie A. Sloat",
+      "49,500",
+      "135,426",
+      "184,926"
+     ],
+     [
+      "Shawn D. Williams",
+      "90,000",
+      "135,426",
+      "225,426"
+     ],
+     [
+      "Mark E. Baldwin",
+      "56,141",
+      "—",
+      "56,141"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     7,
+     0
+    ]
+   },
+   {
+    "symbol": "AII",
+    "seconds": 0.0,
+    "rows": 3,
+    "before": [
+     {
+      "name": "Ernest N. Csiszar",
+      "stock_awards": 48842.0,
+      "total": 105705.0
+     },
+     {
+      "name": "Steven B. Mathis",
+      "stock_awards": 48842.0,
+      "total": 106167.0
+     },
+     {
+      "name": "Steven Smathers",
+      "stock_awards": 48842.0,
+      "total": 106520.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Ernest N. Csiszar",
+      "fees_earned": 56863.0,
+      "stock_awards": 48842.0,
+      "total": 105705.0
+     },
+     {
+      "name": "Steven B. Mathis",
+      "fees_earned": 57325.0,
+      "stock_awards": 48842.0,
+      "total": 106167.0
+     },
+     {
+      "name": "Steven Smathers",
+      "fees_earned": 57678.0,
+      "stock_awards": 48842.0,
+      "total": 106520.0
+     }
+    ],
+    "printed": [
+     [
+      "Ernest N. Csiszar",
+      "56,863⁽¹⁾",
+      "48,842",
+      "—",
+      "105,705"
+     ],
+     [
+      "Steven B. Mathis",
+      "57,325⁽²⁾",
+      "48,842",
+      "—",
+      "106,167"
+     ],
+     [
+      "Steven Smathers",
+      "57,678⁽³⁾",
+      "48,842",
+      "—",
+      "106,520"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     3,
+     0
+    ]
+   },
+   {
+    "symbol": "ATRO",
+    "seconds": 0.01,
+    "rows": 8,
+    "before": [],
+    "after": [
+     {
+      "name": "Robert T. Brady",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Jeffry D. Frisby",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Warren C. Johnson",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Robert S. Keane",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Neil Kim",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Mark Moran",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Linda O'Brien",
+      "fees_earned": 100000.0,
+      "stock_awards": 120010.0,
+      "total": 220010.0
+     },
+     {
+      "name": "Fay West",
+      "fees_earned": 89000.0,
+      "stock_awards": 120010.0,
+      "total": 209010.0
+     }
+    ],
+    "printed": [
+     [
+      "Robert T. Brady",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Jeffry D. Frisby",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Warren C. Johnson",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Robert S. Keane",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Neil Kim",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Mark Moran",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Linda O’Brien",
+      "(1)",
+      "$100,000",
+      "$120,010",
+      "$220,010"
+     ],
+     [
+      "Fay West",
+      "(1),(3)",
+      "$89,000",
+      "$120,010",
+      "$209,010"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "DAR",
+    "seconds": 0.08,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Charles Adair",
+      "fees_earned": 125000.0,
+      "stock_awards": 150000.0,
+      "total": 275000.0
+     },
+     {
+      "name": "Beth Albright",
+      "fees_earned": 17583.0,
+      "stock_awards": 167189.0,
+      "total": 184772.0
+     },
+     {
+      "name": "Larry A. Barden",
+      "stock_awards": 250000.0,
+      "total": 250000.0
+     },
+     {
+      "name": "Celeste A. Clark",
+      "fees_earned": 120000.0,
+      "stock_awards": 150000.0,
+      "total": 270000.0
+     },
+     {
+      "name": "Linda Goodspeed",
+      "fees_earned": 125000.0,
+      "stock_awards": 150000.0,
+      "total": 275000.0
+     },
+     {
+      "name": "Enderson Guimaraes",
+      "fees_earned": 100000.0,
+      "stock_awards": 150000.0,
+      "total": 250000.0
+     },
+     {
+      "name": "Randy L. Hill",
+      "stock_awards": 250000.0,
+      "total": 250000.0
+     },
+     {
+      "name": "Gary W. Mize",
+      "fees_earned": 210000.0,
+      "stock_awards": 150000.0,
+      "total": 360000.0
+     },
+     {
+      "name": "Soren Schroder",
+      "stock_awards": 267471.0,
+      "total": 267454.0
+     },
+     {
+      "name": "Kurt Stoffel",
+      "fees_earned": 100000.0,
+      "stock_awards": 150000.0,
+      "total": 250000.0
+     }
+    ],
+    "printed": [
+     [
+      "1/3/25",
+      "10/9/24",
+      "7,207",
+      "$  250,000"
+     ],
+     [
+      "7.",
+      "Reflects the lump sum present value of all future payments that the named executive would be entitled to receive upon disability under a long-term disability policy maintained by our Company at its sole expense. The noted executive would be entitled to receive up to 60% of his base salary annually, with the monthly benefit limited to no greater than $10,000, until the age of 65, by which, using the assumed termination date, Messrs. Day, Paz and Sterling would be entitled to 104 months or $1,040,000, 129 months or $1,290,000 and 36 months or $360,000, respectively, which values have been reduced to lump sum present value using a discount rate of 5.25%."
+     ],
+     [
+      "Charles Adair",
+      "$125,000",
+      "—",
+      "$150,000",
+      "—",
+      "$275,000"
+     ],
+     [
+      "Beth Albright",
+      "(3)",
+      "17,583",
+      "$17,189",
+      "150,000",
+      "—",
+      "184,772"
+     ],
+     [
+      "Larry A. Barden",
+      "—",
+      "100,000",
+      "150,000",
+      "—",
+      "250,000"
+     ],
+     [
+      "Celeste A. Clark",
+      "120,000",
+      "—",
+      "150,000",
+      "—",
+      "270,000"
+     ],
+     [
+      "Linda Goodspeed",
+      "125,000",
+      "—",
+      "150,000",
+      "—",
+      "275,000"
+     ],
+     [
+      "Enderson Guimaraes",
+      "100,000",
+      "150,000",
+      "—",
+      "250,000"
+     ],
+     [
+      "Randy L. Hill",
+      "—",
+      "100,000",
+      "150,000",
+      "—",
+      "250,000"
+     ],
+     [
+      "Gary W. Mize",
+      "210,000",
+      "—",
+      "150,000",
+      "—",
+      "360,000"
+     ],
+     [
+      "Soren Schroder",
+      "(4)",
+      "—",
+      "86,241",
+      "181,230",
+      "—",
+      "267,454"
+     ],
+     [
+      "Kurt Stoffel",
+      "100,000",
+      "—",
+      "150,000",
+      "—",
+      "250,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     1
+    ]
+   },
+   {
+    "symbol": "PETV",
+    "seconds": 0.06,
+    "rows": 8,
+    "before": [],
+    "after": [
+     {
+      "name": "Leslie Coolidge",
+      "fees_earned": 23334.0,
+      "option_awards": 85297.0,
+      "total": 108631.0
+     },
+     {
+      "name": "Robert Costantino",
+      "fees_earned": 22334.0,
+      "option_awards": 82837.0,
+      "total": 105171.0
+     },
+     {
+      "name": "Joseph Jasper",
+      "fees_earned": 32500.0,
+      "option_awards": 68920.0,
+      "total": 101420.0
+     },
+     {
+      "name": "Scott M. Johnson",
+      "fees_earned": 30000.0,
+      "option_awards": 64007.0,
+      "total": 94007.0
+     },
+     {
+      "name": "James Martin",
+      "fees_earned": 33750.0,
+      "option_awards": 72641.0,
+      "total": 106391.0
+     },
+     {
+      "name": "Robert Rudelius",
+      "fees_earned": 32500.0,
+      "option_awards": 68920.0,
+      "total": 101420.0
+     },
+     {
+      "name": "Greg Cash",
+      "fees_earned": 15000.0,
+      "option_awards": 14299.0,
+      "other_compensation": 15000.0,
+      "total": 44299.0
+     },
+     {
+      "name": "Dave Deming",
+      "fees_earned": 13000.0,
+      "option_awards": 12394.0,
+      "other_compensation": 13000.0,
+      "total": 33394.0
+     }
+    ],
+    "printed": [
+     [
+      "Leslie Coolidge",
+      "$",
+      "23,334",
+      "$",
+      "85,297",
+      "$",
+      "—",
+      "$",
+      "108,631"
+     ],
+     [
+      "Robert Costantino",
+      "$",
+      "22,334",
+      "$",
+      "82,837",
+      "$",
+      "—",
+      "$",
+      "105,171"
+     ],
+     [
+      "Joseph Jasper",
+      "$",
+      "32,500",
+      "$",
+      "68,920",
+      "$",
+      "—",
+      "$",
+      "101,420"
+     ],
+     [
+      "Scott M. Johnson",
+      "$",
+      "30,000",
+      "$",
+      "64,007",
+      "$",
+      "—",
+      "$",
+      "94,007"
+     ],
+     [
+      "James Martin",
+      "$",
+      "33,750",
+      "$",
+      "72,641",
+      "$",
+      "—",
+      "$",
+      "106,391"
+     ],
+     [
+      "Robert Rudelius",
+      "$",
+      "32,500",
+      "$",
+      "68,920",
+      "$",
+      "—",
+      "$",
+      "101,420"
+     ],
+     [
+      "Greg Cash",
+      "(3)",
+      "$",
+      "15,000",
+      "$",
+      "14,299",
+      "$",
+      "15,000",
+      "(2)",
+      "$",
+      "44,299"
+     ],
+     [
+      "Dave Deming",
+      "(3)",
+      "$",
+      "13,000",
+      "$",
+      "12,394",
+      "$",
+      "13,000",
+      "(2)",
+      "$",
+      "33,394"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     1
+    ]
+   },
+   {
+    "symbol": "SQFT",
+    "seconds": 0.1,
+    "rows": 4,
+    "before": [],
+    "after": [
+     {
+      "name": "Jennifer A. Barnes",
+      "fees_earned": 40000.0,
+      "stock_awards": 25000.0,
+      "total": 65000.0
+     },
+     {
+      "name": "James R. Durfey",
+      "fees_earned": 40000.0,
+      "stock_awards": 25000.0,
+      "total": 65000.0
+     },
+     {
+      "name": "Tracie Hager",
+      "fees_earned": 40000.0,
+      "stock_awards": 25000.0,
+      "total": 65000.0
+     },
+     {
+      "name": "Elena Piliptchak",
+      "fees_earned": 30000.0,
+      "stock_awards": 37352.0,
+      "total": 77352.0
+     }
+    ],
+    "printed": [
+     [
+      "Jennifer A. Barnes",
+      "$",
+      "40,000",
+      "$",
+      "-",
+      "$",
+      "25,000",
+      "$",
+      "-",
+      "$",
+      "65,000"
+     ],
+     [
+      "James R. Durfey",
+      "$",
+      "40,000",
+      "$",
+      "-",
+      "$",
+      "25,000",
+      "$",
+      "-",
+      "$",
+      "65,000"
+     ],
+     [
+      "Tracie Hager",
+      "$",
+      "40,000",
+      "$",
+      "-",
+      "$",
+      "25,000",
+      "$",
+      "-",
+      "$",
+      "65,000"
+     ],
+     [
+      "Elena Piliptchak",
+      "$",
+      "30,000",
+      "$",
+      "-",
+      "$",
+      "37,352",
+      "$",
+      "-",
+      "$",
+      "77,352"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     1
+    ]
+   },
+   {
+    "symbol": "MRVL",
+    "seconds": 0.01,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Sara Andrews",
+      "fees_earned": 115000.0,
+      "stock_awards": 263807.0,
+      "total": 378807.0
+     },
+     {
+      "name": "Tudor Brown",
+      "fees_earned": 110000.0,
+      "stock_awards": 263807.0,
+      "total": 373807.0
+     },
+     {
+      "name": "Brad Buss",
+      "fees_earned": 171806.0,
+      "stock_awards": 263807.0,
+      "total": 435613.0
+     },
+     {
+      "name": "Daniel Durn",
+      "fees_earned": 127802.0,
+      "stock_awards": 263807.0,
+      "total": 391609.0
+     },
+     {
+      "name": "Rebecca House",
+      "fees_earned": 109000.0,
+      "stock_awards": 263807.0,
+      "total": 372807.0
+     },
+     {
+      "name": "Marachel Knight",
+      "fees_earned": 116041.0,
+      "stock_awards": 263807.0,
+      "total": 379848.0
+     },
+     {
+      "name": "Rajiv Ramaswami",
+      "fees_earned": 54582.0,
+      "stock_awards": 221152.0,
+      "total": 275734.0
+     },
+     {
+      "name": "Michael Strachan",
+      "fees_earned": 66580.0,
+      "total": 66580.0
+     },
+     {
+      "name": "Robert E. Switz",
+      "fees_earned": 49125.0,
+      "total": 49125.0
+     },
+     {
+      "name": "Richard Wallace",
+      "fees_earned": 110000.0,
+      "stock_awards": 263807.0,
+      "total": 373807.0
+     }
+    ],
+    "printed": [
+     [
+      "​",
+      "Sara Andrews",
+      "​",
+      "​",
+      "​",
+      "​",
+      "115,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "378,807",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Tudor Brown",
+      "​",
+      "​",
+      "​",
+      "​",
+      "110,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "373,807",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Brad Buss",
+      "​",
+      "​",
+      "​",
+      "​",
+      "171,806",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "435,613",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Daniel Durn",
+      "​",
+      "​",
+      "​",
+      "​",
+      "127,802",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "391,609",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Rebecca House",
+      "​",
+      "​",
+      "​",
+      "​",
+      "109,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "372,807",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Marachel Knight",
+      "​",
+      "​",
+      "​",
+      "​",
+      "116,041",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "379,848",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Rajiv Ramaswami",
+      "(2)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "54,582",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "221,152",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "275,734",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Michael Strachan",
+      "(3)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "66,580",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "66,580",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Robert E. Switz",
+      "(3)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "49,125",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "49,125",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Richard Wallace",
+      "​",
+      "​",
+      "​",
+      "​",
+      "110,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "263,807",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "373,807",
+      "​",
+      "​"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "PTC",
+    "seconds": 0.02,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Janice Chaffin",
+      "fees_earned": 153750.0,
+      "stock_awards": 299993.0,
+      "total": 453743.0
+     },
+     {
+      "name": "Mark Benjamin",
+      "fees_earned": 92500.0,
+      "stock_awards": 249855.0,
+      "total": 342355.0
+     },
+     {
+      "name": "Robert Bernshteyn",
+      "fees_earned": 67378.0,
+      "stock_awards": 249855.0,
+      "total": 317233.0
+     },
+     {
+      "name": "Amar Hanspal",
+      "fees_earned": 85000.0,
+      "stock_awards": 249855.0,
+      "total": 334855.0
+     },
+     {
+      "name": "Michal Katz",
+      "fees_earned": 75000.0,
+      "stock_awards": 249855.0,
+      "total": 324855.0
+     },
+     {
+      "name": "Paul Lacy",
+      "fees_earned": 111250.0,
+      "stock_awards": 249855.0,
+      "total": 361105.0
+     },
+     {
+      "name": "Corinna Lathan",
+      "fees_earned": 98750.0,
+      "stock_awards": 249855.0,
+      "total": 348605.0
+     },
+     {
+      "name": "Trac Pham",
+      "fees_earned": 30701.0,
+      "stock_awards": 602132.0,
+      "total": 632833.0
+     },
+     {
+      "name": "Janesh Moorjani",
+      "fees_earned": 22083.0,
+      "total": 22083.0
+     },
+     {
+      "name": "Robert Schechter",
+      "fees_earned": 47500.0,
+      "total": 47500.0
+     }
+    ],
+    "printed": [
+     [
+      "​",
+      "Janice Chaffin | Board Chair",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "153,750",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,801",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "299,993",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "453,743",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Mark Benjamin",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "92,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "342,355",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Robert Bernshteyn",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "67,378",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "317,233",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Amar Hanspal",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "85,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "334,855",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Michal Katz",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "75,000",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "324,855",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Paul Lacy",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "111,250",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "361,105",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Corinna Lathan",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "98,750",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "1,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "249,855",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "348,605",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Trac Pham",
+      "(3)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "30,701",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "3,792",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "602,132",
+      "​",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "632,833",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Janesh Moorjani",
+      "(4)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "22,083",
+      "​",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "22,083",
+      "​",
+      "​"
+     ],
+     [
+      "​",
+      "Robert Schechter",
+      "(5)",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "47,500",
+      "​",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "—",
+      "​",
+      "​",
+      "​",
+      "​",
+      "$",
+      "47,500",
+      "​",
+      "​"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "PARR",
+    "seconds": 0.02,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Robert Silberman",
+      "fees_earned": 208750.0,
+      "stock_awards": 160000.0,
+      "total": 368750.0
+     },
+     {
+      "name": "Melvyn Klein",
+      "fees_earned": 38750.0,
+      "stock_awards": 91074.0,
+      "total": 129824.0
+     },
+     {
+      "name": "Curtis Anastasio",
+      "fees_earned": 110000.0,
+      "stock_awards": 100000.0,
+      "total": 210000.0
+     },
+     {
+      "name": "Timothy Clossey",
+      "fees_earned": 105000.0,
+      "stock_awards": 100000.0,
+      "total": 205000.0
+     },
+     {
+      "name": "Philip Davidson",
+      "fees_earned": 97500.0,
+      "stock_awards": 100000.0,
+      "total": 197500.0
+     },
+     {
+      "name": "Katherine Hatcher",
+      "fees_earned": 105000.0,
+      "stock_awards": 100000.0,
+      "total": 205000.0
+     },
+     {
+      "name": "Patricia Martinez",
+      "fees_earned": 97500.0,
+      "stock_awards": 100000.0,
+      "total": 197500.0
+     },
+     {
+      "name": "William Pate",
+      "fees_earned": 2228737.0,
+      "stock_awards": 100000.0,
+      "total": 2328737.0
+     },
+     {
+      "name": "Eric Yeaman",
+      "fees_earned": 97500.0,
+      "stock_awards": 100000.0,
+      "total": 197500.0
+     },
+     {
+      "name": "Aaron Zell",
+      "fees_earned": 97500.0,
+      "stock_awards": 100000.0,
+      "total": 197500.0
+     }
+    ],
+    "printed": [
+     [
+      "Robert Silberman",
+      "(3)",
+      "$",
+      "208,750",
+      "$",
+      "160,000",
+      "$",
+      "368,750"
+     ],
+     [
+      "Melvyn Klein",
+      "(4)",
+      "$",
+      "38,750",
+      "$",
+      "91,074",
+      "$",
+      "129,824"
+     ],
+     [
+      "Curtis Anastasio",
+      "$",
+      "110,000",
+      "$",
+      "100,000",
+      "$",
+      "210,000"
+     ],
+     [
+      "Timothy Clossey",
+      "$",
+      "105,000",
+      "$",
+      "100,000",
+      "$",
+      "205,000"
+     ],
+     [
+      "Philip Davidson",
+      "$",
+      "97,500",
+      "$",
+      "100,000",
+      "$",
+      "197,500"
+     ],
+     [
+      "Katherine Hatcher",
+      "$",
+      "105,000",
+      "$",
+      "100,000",
+      "$",
+      "205,000"
+     ],
+     [
+      "Patricia Martinez",
+      "$",
+      "97,500",
+      "$",
+      "100,000",
+      "$",
+      "197,500"
+     ],
+     [
+      "William Pate",
+      "(3) (5)",
+      "$",
+      "2,228,737",
+      "$",
+      "100,000",
+      "$",
+      "2,328,737"
+     ],
+     [
+      "Eric Yeaman",
+      "$",
+      "97,500",
+      "$",
+      "100,000",
+      "$",
+      "197,500"
+     ],
+     [
+      "Aaron Zell",
+      "$",
+      "97,500",
+      "$",
+      "100,000",
+      "$",
+      "197,500"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "SLRC",
+    "seconds": 0.01,
+    "rows": 4,
+    "before": [],
+    "after": [
+     {
+      "name": "Steven Hochberg",
+      "fees_earned": 127000.0,
+      "total": 127000.0
+     },
+     {
+      "name": "David S. Wachter",
+      "fees_earned": 118500.0,
+      "total": 118500.0
+     },
+     {
+      "name": "Leonard A. Potter",
+      "fees_earned": 122000.0,
+      "total": 122000.0
+     },
+     {
+      "name": "Andrea C. Roberts",
+      "fees_earned": 119500.0,
+      "total": 119500.0
+     }
+    ],
+    "printed": [
+     [
+      "Steven Hochberg",
+      "$",
+      "127,000",
+      "—",
+      "—",
+      "$",
+      "127,000",
+      "$",
+      "202,000"
+     ],
+     [
+      "David S. Wachter",
+      "$",
+      "118,500",
+      "—",
+      "—",
+      "$",
+      "118,500",
+      "$",
+      "193,500"
+     ],
+     [
+      "Leonard A. Potter",
+      "$",
+      "122,000",
+      "—",
+      "—",
+      "$",
+      "122,000",
+      "$",
+      "197,000"
+     ],
+     [
+      "Andrea C. Roberts",
+      "$",
+      "119,500",
+      "—",
+      "—",
+      "$",
+      "119,500",
+      "$",
+      "119,500"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "IVDA",
+    "seconds": 0.01,
+    "rows": 3,
+    "before": [],
+    "after": [
+     {
+      "name": "Joseph Farnsworth",
+      "option_awards": 71000.0,
+      "total": 71000.0
+     },
+     {
+      "name": "Alejandro Franco",
+      "option_awards": 17750.0,
+      "total": 17750.0
+     },
+     {
+      "name": "Robert Gillen",
+      "option_awards": 71000.0,
+      "total": 71000.0
+     }
+    ],
+    "printed": [
+     [
+      "Joseph Farnsworth",
+      "-",
+      "-",
+      "$",
+      "71,000",
+      "(1)",
+      "-",
+      "-",
+      "-",
+      "$",
+      "71,000"
+     ],
+     [
+      "Alejandro Franco",
+      "-",
+      "-",
+      "$",
+      "17,750",
+      "(2)",
+      "-",
+      "-",
+      "-",
+      "$",
+      "17,750"
+     ],
+     [
+      "Robert Gillen",
+      "-",
+      "-",
+      "$",
+      "71,000",
+      "(3)",
+      "-",
+      "-",
+      "-",
+      "$",
+      "71,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "gel": {
+  "read": 2471,
+  "served": 2304,
+  "rows": 16810,
+  "gained": [
+   "GTLB",
+   "METC",
+   "OCSL",
+   "PTC",
+   "SES"
+  ],
+  "corrected": [
+   "AII",
+   "ARCT",
+   "PPLI",
+   "SOLS",
+   "TTI"
+  ],
+  "C1_just_rows_changed": {},
+  "off": {
+   "SES": [
+    0,
+    1
+   ],
+   "AII": [
+    3,
+    0
+   ],
+   "PPLI": [
+    0,
+    0
+   ],
+   "GTLB": [
+    0,
+    0
+   ],
+   "METC": [
+    0,
+    0
+   ],
+   "SOLS": [
+    0,
+    0
+   ],
+   "TTI": [
+    7,
+    0
+   ],
+   "ARCT": [
+    1,
+    1
+   ],
+   "OCSL": [
+    0,
+    0
+   ],
+   "PTC": [
+    0,
+    0
+   ]
+  },
+  "slowest": 0.71,
+  "changed": [
+   {
+    "symbol": "SES",
+    "seconds": 0.14,
+    "rows": 5,
+    "before": [],
+    "after": [
+     {
+      "name": "Dr. Jiong Ma",
+      "fees_earned": 100000.0,
+      "stock_awards": 86880.0,
+      "total": 186880.0
+     },
+     {
+      "name": "Eric Luo",
+      "fees_earned": 85000.0,
+      "stock_awards": 86880.0,
+      "total": 186880.0
+     },
+     {
+      "name": "Andrew Boyd",
+      "fees_earned": 22313.0,
+      "stock_awards": 346666.0,
+      "total": 368979.0
+     },
+     {
+      "name": "Michael Noonen",
+      "fees_earned": 45375.0,
+      "total": 45375.0
+     },
+     {
+      "name": "Dr. Jang Wook Choi",
+      "fees_earned": 42917.0,
+      "total": 42917.0
+     }
+    ],
+    "printed": [
+     [
+      "Dr. Jiong Ma",
+      "$",
+      "100,000",
+      "$",
+      "86,880",
+      "$",
+      "186,880"
+     ],
+     [
+      "Eric Luo",
+      "$",
+      "85,000",
+      "$",
+      "86,880",
+      "$",
+      "186,880"
+     ],
+     [
+      "Andrew Boyd(3)",
+      "$",
+      "22,313",
+      "$",
+      "346,666",
+      "$",
+      "368,979"
+     ],
+     [
+      "Michael Noonen(4)",
+      "$",
+      "45,375",
+      "$",
+      "—",
+      "$",
+      "45,375"
+     ],
+     [
+      "Dr. Jang Wook Choi(5)",
+      "$",
+      "42,917",
+      "$",
+      "—",
+      "$",
+      "42,917"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     1
+    ]
+   },
+   {
+    "symbol": "AII",
+    "seconds": 0.0,
+    "rows": 3,
+    "before": [
+     {
+      "name": "Ernest N. Csiszar",
+      "stock_awards": 48842.0,
+      "total": 105705.0
+     },
+     {
+      "name": "Steven B. Mathis",
+      "stock_awards": 48842.0,
+      "total": 106167.0
+     },
+     {
+      "name": "Steven Smathers",
+      "stock_awards": 48842.0,
+      "total": 106520.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Ernest N. Csiszar",
+      "fees_earned": 56863.0,
+      "stock_awards": 48842.0,
+      "total": 105705.0
+     },
+     {
+      "name": "Steven B. Mathis",
+      "fees_earned": 57325.0,
+      "stock_awards": 48842.0,
+      "total": 106167.0
+     },
+     {
+      "name": "Steven Smathers",
+      "fees_earned": 57678.0,
+      "stock_awards": 48842.0,
+      "total": 106520.0
+     }
+    ],
+    "printed": [
+     [
+      "Ernest N. Csiszar",
+      "56,863⁽¹⁾",
+      "48,842",
+      "—",
+      "105,705"
+     ],
+     [
+      "Steven B. Mathis",
+      "57,325⁽²⁾",
+      "48,842",
+      "—",
+      "106,167"
+     ],
+     [
+      "Steven Smathers",
+      "57,678⁽³⁾",
+      "48,842",
+      "—",
+      "106,520"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     3,
+     0
+    ]
+   },
+   {
+    "symbol": "PPLI",
+    "seconds": 0.15,
+    "rows": 10,
+    "before": [
+     {
+      "name": "Tor Braham",
+      "fees_earned": 31146.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Chelsea Clinton",
+      "fees_earned": 25000.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Michael D. Eisner",
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Bonnie S. Hammer",
+      "fees_earned": 62188.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Bryan Lourd",
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "David Rosenblatt",
+      "fees_earned": 81771.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Maria Seferian",
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Alan G. Spoon",
+      "fees_earned": 90833.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Alexander von Furstenberg",
+      "fees_earned": 50000.0,
+      "stock_awards": 249977.0
+     },
+     {
+      "name": "Richard F. Zannino",
+      "fees_earned": 71771.0,
+      "stock_awards": 249977.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Tor Braham",
+      "fees_earned": 31146.0,
+      "stock_awards": 249977.0,
+      "total": 281123.0
+     },
+     {
+      "name": "Chelsea Clinton",
+      "fees_earned": 50000.0,
+      "stock_awards": 249977.0,
+      "total": 299977.0
+     },
+     {
+      "name": "Michael D. Eisner",
+      "fees_earned": 54063.0,
+      "stock_awards": 249977.0,
+      "total": 304039.0
+     },
+     {
+      "name": "Bonnie S. Hammer",
+      "fees_earned": 62188.0,
+      "stock_awards": 249977.0,
+      "total": 312164.0
+     },
+     {
+      "name": "Bryan Lourd",
+      "fees_earned": 62708.0,
+      "stock_awards": 249977.0,
+      "total": 312685.0
+     },
+     {
+      "name": "David Rosenblatt",
+      "fees_earned": 81771.0,
+      "stock_awards": 249977.0,
+      "total": 331748.0
+     },
+     {
+      "name": "Maria Seferian",
+      "fees_earned": 50000.0,
+      "stock_awards": 249977.0,
+      "total": 299977.0
+     },
+     {
+      "name": "Alan G. Spoon",
+      "fees_earned": 90833.0,
+      "stock_awards": 249977.0,
+      "total": 340810.0
+     },
+     {
+      "name": "Alexander von Furstenberg",
+      "fees_earned": 50000.0,
+      "stock_awards": 249977.0,
+      "total": 299977.0
+     },
+     {
+      "name": "Richard F. Zannino",
+      "fees_earned": 71771.0,
+      "stock_awards": 249977.0,
+      "total": 321748.0
+     }
+    ],
+    "printed": [
+     [
+      "Tor Braham",
+      "$",
+      "31,146",
+      "$",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "281,123"
+     ],
+     [
+      "Chelsea Clinton",
+      "$",
+      "25,000",
+      "$",
+      "25,000",
+      "$",
+      "249,977",
+      "$",
+      "299,977"
+     ],
+     [
+      "Michael D. Eisner",
+      "—",
+      "$",
+      "54,063",
+      "$",
+      "249,977",
+      "$",
+      "304,039"
+     ],
+     [
+      "Bonnie S. Hammer",
+      "$",
+      "62,188",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "312,164"
+     ],
+     [
+      "Bryan Lourd",
+      "—",
+      "$",
+      "62,708",
+      "$",
+      "249,977",
+      "$",
+      "312,685"
+     ],
+     [
+      "David Rosenblatt",
+      "$",
+      "81,771",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "331,748"
+     ],
+     [
+      "Maria Seferian",
+      "—",
+      "$",
+      "50,000",
+      "$",
+      "249,977",
+      "$",
+      "299,977"
+     ],
+     [
+      "Alan G. Spoon",
+      "$",
+      "90,833",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "340,810"
+     ],
+     [
+      "Alexander von Furstenberg",
+      "$",
+      "50,000",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "299,977"
+     ],
+     [
+      "Richard F. Zannino",
+      "$",
+      "71,771",
+      "—",
+      "$",
+      "249,977",
+      "$",
+      "321,748"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "GTLB",
+    "seconds": 0.1,
+    "rows": 7,
+    "before": [],
+    "after": [
+     {
+      "name": "Sundeep Bedi",
+      "fees_earned": 45000.0,
+      "stock_awards": 199969.0,
+      "total": 244969.0
+     },
+     {
+      "name": "Karen Blasing",
+      "fees_earned": 51522.0,
+      "stock_awards": 199969.0,
+      "total": 251491.0
+     },
+     {
+      "name": "Sue Bostrom",
+      "fees_earned": 59000.0,
+      "stock_awards": 199969.0,
+      "total": 258969.0
+     },
+     {
+      "name": "David Henshall",
+      "fees_earned": 44686.0,
+      "stock_awards": 504731.0,
+      "total": 549418.0
+     },
+     {
+      "name": "Merline Saintil",
+      "fees_earned": 42500.0,
+      "stock_awards": 199969.0,
+      "total": 242469.0
+     },
+     {
+      "name": "Sytse Sijbrandij",
+      "fees_earned": 0.0,
+      "stock_awards": 0.0,
+      "total": 0.0
+     },
+     {
+      "name": "Godfrey Sullivan",
+      "fees_earned": 59843.0,
+      "stock_awards": 199969.0,
+      "total": 259812.0
+     }
+    ],
+    "printed": [
+     [
+      "Sundeep Bedi",
+      "$45,000",
+      "$199,969",
+      "$244,969"
+     ],
+     [
+      "Karen Blasing",
+      "$51,522",
+      "$199,969",
+      "$251,491"
+     ],
+     [
+      "Sue Bostrom",
+      "$59,000",
+      "$199,969",
+      "$258,969"
+     ],
+     [
+      "David Henshall",
+      "$44,686",
+      "$504,731",
+      "$549,418"
+     ],
+     [
+      "Merline Saintil (5)",
+      "$42,500",
+      "$199,969",
+      "$242,469"
+     ],
+     [
+      "Godfrey Sullivan",
+      "$59,843",
+      "$199,969",
+      "$259,812"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "METC",
+    "seconds": 0.1,
+    "rows": 8,
+    "before": [],
+    "after": [
+     {
+      "name": "Richard M. Whiting",
+      "fees_earned": 150000.0,
+      "stock_awards": 103594.0,
+      "total": 253594.0
+     },
+     {
+      "name": "Patrick C. Graney III",
+      "fees_earned": 112500.0,
+      "stock_awards": 160832.0,
+      "total": 273332.0
+     },
+     {
+      "name": "C. Lynch Christian III",
+      "fees_earned": 150000.0,
+      "stock_awards": 103594.0,
+      "total": 253594.0
+     },
+     {
+      "name": "David E. K. Frischkorn, Jr.",
+      "fees_earned": 150000.0,
+      "stock_awards": 103594.0,
+      "total": 253594.0
+     },
+     {
+      "name": "E. Forrest Jones, Jr.",
+      "fees_earned": 50000.0,
+      "stock_awards": 103594.0,
+      "total": 153594.0
+     },
+     {
+      "name": "Aurelia Skipwith Giacometto",
+      "fees_earned": 150000.0,
+      "stock_awards": 103594.0,
+      "total": 253594.0
+     },
+     {
+      "name": "Joseph Manchin III",
+      "fees_earned": 112500.0,
+      "stock_awards": 100109.0,
+      "total": 212609.0
+     },
+     {
+      "name": "Michael R. Graney",
+      "fees_earned": 50000.0,
+      "total": 50000.0
+     }
+    ],
+    "printed": [
+     [
+      "Richard M. Whiting(2)",
+      "$150,000",
+      "$103,594",
+      "$253,594"
+     ],
+     [
+      "Patrick C. Graney III(3)",
+      "$112,500",
+      "$160,832",
+      "$273,332"
+     ],
+     [
+      "C. Lynch Christian III(4)",
+      "$150,000",
+      "$103,594",
+      "$253,594"
+     ],
+     [
+      "David E. K. Frischkorn, Jr.(5)",
+      "$150,000",
+      "$103,594",
+      "$253,594"
+     ],
+     [
+      "E. Forrest Jones, Jr.(6)",
+      "$50,000",
+      "$103,594",
+      "$153,594"
+     ],
+     [
+      "Aurelia Skipwith Giacometto(7)",
+      "$150,000",
+      "$103,594",
+      "$253,594"
+     ],
+     [
+      "Joseph Manchin III(10)",
+      "$112,500",
+      "$100,109",
+      "$212,609"
+     ],
+     [
+      "Michael R. Graney(11)",
+      "$50,000",
+      "—",
+      "$50,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "SOLS",
+    "seconds": 0.21,
+    "rows": 9,
+    "before": [
+     {
+      "name": "Dr. Rajeev Gautam",
+      "fees_earned": 38519.0,
+      "stock_awards": 90449.0,
+      "total": 128968.0
+     },
+     {
+      "name": "Peter Gibbons",
+      "fees_earned": 19174.0,
+      "stock_awards": 90449.0,
+      "total": 109623.0
+     },
+     {
+      "name": "Fiona C. Laird",
+      "fees_earned": 20543.0,
+      "stock_awards": 90449.0,
+      "total": 110992.0
+     },
+     {
+      "name": "Rose Lee",
+      "fees_earned": 20543.0,
+      "stock_awards": 220540.0,
+      "total": 241083.0
+     },
+     {
+      "name": "William Oplinger",
+      "fees_earned": 18832.0,
+      "stock_awards": 90449.0,
+      "total": 109280.0
+     },
+     {
+      "name": "Sivasankaran Somasundaram",
+      "fees_earned": 19688.0,
+      "stock_awards": 90449.0,
+      "total": 110136.0
+     },
+     {
+      "name": "Matthew Trerotola",
+      "fees_earned": 18832.0,
+      "stock_awards": 90449.0,
+      "total": 109280.0
+     },
+     {
+      "name": "Patrick Ward",
+      "fees_earned": 19174.0,
+      "stock_awards": 90449.0,
+      "total": 109623.0
+     },
+     {
+      "name": "Brian Worrell",
+      "fees_earned": 21399.0,
+      "stock_awards": 90449.0,
+      "total": 111848.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Dr. Rajeev Gautam",
+      "fees_earned": 38519.0,
+      "stock_awards": 90449.0,
+      "total": 128968.0
+     },
+     {
+      "name": "Peter Gibbons",
+      "fees_earned": 19174.0,
+      "stock_awards": 90449.0,
+      "total": 109623.0
+     },
+     {
+      "name": "Fiona C. Laird",
+      "fees_earned": 20543.0,
+      "stock_awards": 90449.0,
+      "total": 110992.0
+     },
+     {
+      "name": "Rose Lee",
+      "fees_earned": 20543.0,
+      "stock_awards": 220540.0,
+      "total": 241083.0
+     },
+     {
+      "name": "William Oplinger",
+      "fees_earned": 18832.0,
+      "stock_awards": 90449.0,
+      "total": 109280.0
+     },
+     {
+      "name": "Sivasankaran Somasundaram",
+      "fees_earned": 19688.0,
+      "stock_awards": 90449.0,
+      "total": 110136.0
+     },
+     {
+      "name": "Matthew Trerotola",
+      "fees_earned": 18832.0,
+      "stock_awards": 90449.0,
+      "total": 109280.0
+     },
+     {
+      "name": "Patrick Ward",
+      "fees_earned": 19174.0,
+      "stock_awards": 90449.0,
+      "total": 109623.0
+     },
+     {
+      "name": "Brian Worrell",
+      "fees_earned": 21399.0,
+      "stock_awards": 90449.0,
+      "total": 111848.0
+     }
+    ],
+    "printed": [
+     [
+      "Dr. Rajeev Gautam",
+      "38,519",
+      "90,449",
+      "—",
+      "128,968"
+     ],
+     [
+      "Peter Gibbons",
+      "19,174",
+      "90,449",
+      "—",
+      "109,623"
+     ],
+     [
+      "Fiona C. Laird",
+      "20,543",
+      "90,449",
+      "—",
+      "110,992"
+     ],
+     [
+      "Rose Lee",
+      "20,543",
+      "220,540",
+      "—",
+      "241,083"
+     ],
+     [
+      "William Oplinger",
+      "18,832",
+      "90,449",
+      "—",
+      "109,280"
+     ],
+     [
+      "Sivasankaran Somasundaram",
+      "19,688",
+      "90,449",
+      "—",
+      "110,136"
+     ],
+     [
+      "Matthew Trerotola",
+      "18,832",
+      "90,449",
+      "—",
+      "109,280"
+     ],
+     [
+      "Patrick Ward",
+      "19,174",
+      "90,449",
+      "—",
+      "109,623"
+     ],
+     [
+      "Brian Worrell",
+      "21,399",
+      "90,449",
+      "—",
+      "111,848"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "TTI",
+    "seconds": 0.18,
+    "rows": 8,
+    "before": [
+     {
+      "name": "Thomas R. Bates, Jr.",
+      "total": 135426.0
+     },
+     {
+      "name": "Christian A. Garcia",
+      "total": 135426.0
+     },
+     {
+      "name": "Jay F. Glick",
+      "total": 184673.0
+     },
+     {
+      "name": "Angela D. John",
+      "total": 135426.0
+     },
+     {
+      "name": "Sharon B. McGee",
+      "total": 135426.0
+     },
+     {
+      "name": "Julie A. Sloat",
+      "total": 135426.0
+     },
+     {
+      "name": "Shawn D. Williams",
+      "total": 135426.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Thomas R. Bates, Jr.",
+      "fees_earned": 105000.0,
+      "stock_awards": 135426.0,
+      "total": 240426.0
+     },
+     {
+      "name": "Christian A. Garcia",
+      "fees_earned": 100989.0,
+      "stock_awards": 135426.0,
+      "total": 236415.0
+     },
+     {
+      "name": "Jay F. Glick",
+      "fees_earned": 150000.0,
+      "stock_awards": 184673.0,
+      "total": 334673.0
+     },
+     {
+      "name": "Angela D. John",
+      "fees_earned": 90000.0,
+      "stock_awards": 135426.0,
+      "total": 225426.0
+     },
+     {
+      "name": "Sharon B. McGee",
+      "fees_earned": 105000.0,
+      "stock_awards": 135426.0,
+      "total": 240426.0
+     },
+     {
+      "name": "Julie A. Sloat",
+      "fees_earned": 49500.0,
+      "stock_awards": 135426.0,
+      "total": 184926.0
+     },
+     {
+      "name": "Shawn D. Williams",
+      "fees_earned": 90000.0,
+      "stock_awards": 135426.0,
+      "total": 225426.0
+     },
+     {
+      "name": "Mark E. Baldwin",
+      "fees_earned": 56141.0,
+      "total": 56141.0
+     }
+    ],
+    "printed": [
+     [
+      "Thomas R. Bates, Jr.",
+      "$",
+      "105,000",
+      "$",
+      "135,426",
+      "$",
+      "240,426"
+     ],
+     [
+      "Christian A. Garcia",
+      "100,989",
+      "135,426",
+      "236,415"
+     ],
+     [
+      "Jay F. Glick",
+      "150,000",
+      "184,673",
+      "334,673"
+     ],
+     [
+      "Angela D. John",
+      "90,000",
+      "135,426",
+      "225,426"
+     ],
+     [
+      "Sharon B. McGee",
+      "105,000",
+      "135,426",
+      "240,426"
+     ],
+     [
+      "Julie A. Sloat",
+      "49,500",
+      "135,426",
+      "184,926"
+     ],
+     [
+      "Shawn D. Williams",
+      "90,000",
+      "135,426",
+      "225,426"
+     ],
+     [
+      "Mark E. Baldwin",
+      "56,141",
+      "—",
+      "56,141"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     7,
+     0
+    ]
+   },
+   {
+    "symbol": "ARCT",
+    "seconds": 0.09,
+    "rows": 7,
+    "before": [
+     {
+      "name": "Dr. Moncef Slaoui",
+      "fees_earned": 80500.0,
+      "option_awards": 154000.0,
+      "total": 234000.0
+     },
+     {
+      "name": "Mr. James Barlow",
+      "fees_earned": 80000.0,
+      "option_awards": 154000.0,
+      "total": 234000.0
+     },
+     {
+      "name": "Dr. Peter Farrell",
+      "fees_earned": 67500.0,
+      "option_awards": 154000.0,
+      "total": 221500.0
+     },
+     {
+      "name": "Dr. Edward W. Holmes",
+      "fees_earned": 70000.0,
+      "option_awards": 154000.0,
+      "total": 224000.0
+     },
+     {
+      "name": "Dr. Magda Marquet",
+      "fees_earned": 70000.0,
+      "option_awards": 154000.0,
+      "total": 224000.0
+     },
+     {
+      "name": "Dr. Jing L. Marantz",
+      "fees_earned": 65000.0,
+      "option_awards": 154000.0,
+      "total": 219000.0
+     },
+     {
+      "name": "Dr. John H. Markels",
+      "fees_earned": 65000.0,
+      "option_awards": 154000.0,
+      "total": 219000.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Dr. Moncef Slaoui",
+      "fees_earned": 80500.0,
+      "option_awards": 154000.0,
+      "total": 234000.0
+     },
+     {
+      "name": "Mr. James Barlow",
+      "fees_earned": 80000.0,
+      "option_awards": 154000.0,
+      "total": 234000.0
+     },
+     {
+      "name": "Dr. Peter Farrell",
+      "fees_earned": 67500.0,
+      "option_awards": 154000.0,
+      "total": 221500.0
+     },
+     {
+      "name": "Dr. Edward W. Holmes",
+      "fees_earned": 70000.0,
+      "option_awards": 154000.0,
+      "total": 224000.0
+     },
+     {
+      "name": "Dr. Magda Marquet",
+      "fees_earned": 70000.0,
+      "option_awards": 154000.0,
+      "total": 224000.0
+     },
+     {
+      "name": "Dr. Jing L. Marantz",
+      "fees_earned": 65000.0,
+      "option_awards": 154000.0,
+      "total": 219000.0
+     },
+     {
+      "name": "Dr. John H. Markels",
+      "fees_earned": 65000.0,
+      "option_awards": 154000.0,
+      "total": 219000.0
+     }
+    ],
+    "printed": [
+     [
+      "Dr. Moncef Slaoui",
+      "80,500",
+      "154,000",
+      "—",
+      "234,000"
+     ],
+     [
+      "Mr. James Barlow",
+      "80,000",
+      "154,000",
+      "—",
+      "234,000"
+     ],
+     [
+      "Dr. Peter Farrell",
+      "67,500",
+      "154,000",
+      "—",
+      "221,500"
+     ],
+     [
+      "Dr. Edward W. Holmes",
+      "70,000",
+      "154,000",
+      "—",
+      "224,000"
+     ],
+     [
+      "Dr. Magda Marquet",
+      "70,000",
+      "154,000",
+      "—",
+      "224,000"
+     ],
+     [
+      "Dr. Jing L. Marantz",
+      "65,000",
+      "154,000",
+      "—",
+      "219,000"
+     ],
+     [
+      "Dr. John H. Markels",
+      "65,000",
+      "154,000",
+      "—",
+      "219,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     1,
+     1
+    ]
+   },
+   {
+    "symbol": "OCSL",
+    "seconds": 0.01,
+    "rows": 4,
+    "before": [],
+    "after": [
+     {
+      "name": "Phyllis Caldwell",
+      "fees_earned": 150000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Deborah Gero",
+      "fees_earned": 175000.0,
+      "total": 175000.0
+     },
+     {
+      "name": "Craig Jacobson",
+      "fees_earned": 150000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Bruce Zimmerman",
+      "fees_earned": 165000.0,
+      "total": 165000.0
+     }
+    ],
+    "printed": [
+     [
+      "Phyllis Caldwell",
+      "$",
+      "150,000",
+      "$",
+      "150,000",
+      "$",
+      "150,000"
+     ],
+     [
+      "Deborah Gero",
+      "$",
+      "175,000",
+      "$",
+      "175,000",
+      "$",
+      "296,250"
+     ],
+     [
+      "Craig Jacobson",
+      "$",
+      "150,000",
+      "$",
+      "150,000",
+      "$",
+      "150,000"
+     ],
+     [
+      "Bruce Zimmerman",
+      "$",
+      "165,000",
+      "$",
+      "165,000",
+      "$",
+      "165,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "PTC",
+    "seconds": 0.03,
+    "rows": 10,
+    "before": [],
+    "after": [
+     {
+      "name": "Janice Chaffin",
+      "fees_earned": 153750.0,
+      "stock_awards": 299993.0,
+      "total": 453743.0
+     },
+     {
+      "name": "Mark Benjamin",
+      "fees_earned": 92500.0,
+      "stock_awards": 249855.0,
+      "total": 342355.0
+     },
+     {
+      "name": "Robert Bernshteyn",
+      "fees_earned": 67378.0,
+      "stock_awards": 249855.0,
+      "total": 317233.0
+     },
+     {
+      "name": "Amar Hanspal",
+      "fees_earned": 85000.0,
+      "stock_awards": 249855.0,
+      "total": 334855.0
+     },
+     {
+      "name": "Michal Katz",
+      "fees_earned": 75000.0,
+      "stock_awards": 249855.0,
+      "total": 324855.0
+     },
+     {
+      "name": "Paul Lacy",
+      "fees_earned": 111250.0,
+      "stock_awards": 249855.0,
+      "total": 361105.0
+     },
+     {
+      "name": "Corinna Lathan",
+      "fees_earned": 98750.0,
+      "stock_awards": 249855.0,
+      "total": 348605.0
+     },
+     {
+      "name": "Trac Pham",
+      "fees_earned": 30701.0,
+      "stock_awards": 602132.0,
+      "total": 632833.0
+     },
+     {
+      "name": "Janesh Moorjani",
+      "fees_earned": 22083.0,
+      "total": 22083.0
+     },
+     {
+      "name": "Robert Schechter",
+      "fees_earned": 47500.0,
+      "total": 47500.0
+     }
+    ],
+    "printed": [
+     [
+      "Janice Chaffin | Board Chair",
+      "$",
+      "153,750",
+      "1,801",
+      "$",
+      "299,993",
+      "$",
+      "453,743"
+     ],
+     [
+      "Mark Benjamin",
+      "$",
+      "92,500",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "342,355"
+     ],
+     [
+      "Robert Bernshteyn",
+      "$",
+      "67,378",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "317,233"
+     ],
+     [
+      "Amar Hanspal",
+      "$",
+      "85,000",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "334,855"
+     ],
+     [
+      "Michal Katz",
+      "$",
+      "75,000",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "324,855"
+     ],
+     [
+      "Paul Lacy",
+      "$",
+      "111,250",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "361,105"
+     ],
+     [
+      "Corinna Lathan",
+      "$",
+      "98,750",
+      "1,500",
+      "$",
+      "249,855",
+      "$",
+      "348,605"
+     ],
+     [
+      "Trac Pham(3)",
+      "$",
+      "30,701",
+      "3,792",
+      "$",
+      "602,132",
+      "$",
+      "632,833"
+     ],
+     [
+      "Janesh Moorjani(4)",
+      "$",
+      "22,083",
+      "—",
+      "—",
+      "$",
+      "22,083"
+     ],
+     [
+      "Robert Schechter(5)",
+      "$",
+      "47,500",
+      "—",
+      "—",
+      "$",
+      "47,500"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

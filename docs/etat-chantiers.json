@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 11:20 UTC",
-      "reveil_precedent": "D212-12 : l'avis du conseil écrit « pour approuver » est lu",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D210-9, D203-27, D220-5.",
+      "mis_a_jour": "2026-12-19 11:50 UTC",
+      "reveil_precedent": "D210-9 : les administrateurs de Marvell, Darling et PTC s'affichent",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D203-27, D220-5, D210-10.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -821,7 +821,8 @@
     { "ref": "D210-6", "type": "dette", "titre": "Gouvernance : des administrateurs encore vides ou incomplets", "etat": "LIVRÉ", "pr": "#1208", "note": "Dix sociétés corrigées, dont Charles Schwab. Chez treize autres, dont Insulet (suivie), c'est la société qui publie un total faux." },
     { "ref": "D210-7", "type": "dette", "titre": "Gouvernance : dire quand une société publie un total faux, et les administrateurs encore vides", "etat": "LIVRÉ", "pr": "#1210", "note": "Chaque tableau de paie compte ses lignes dont le détail ne fait pas le total publié : 1 administrateur sur 9 chez Insulet (suivie), 9 dirigeants sur 9 chez Park National. Visible à l'écran depuis F141." },
     { "ref": "D210-8", "type": "dette", "titre": "Gouvernance : des administrateurs servis sans leurs montants, et des notes collées aux noms", "etat": "LIVRÉ", "pr": "#1253", "note": "90 lignes complétées chez 17 sociétés, dont Arcturus, et 209 noms nettoyés, dont dix chez Microsoft. Aucun montant déjà affiché ne change." },
-    { "ref": "D210-9", "type": "dette", "titre": "Gouvernance : les administrateurs encore vides ou hors de leur total", "etat": "PRÊT", "pr": "—", "note": "Une dizaine de sociétés où le détail ne fait pas le total, et treize sans aucun administrateur affiché. Ni détenues ni suivies." },
+    { "ref": "D210-9", "type": "dette", "titre": "Gouvernance : les administrateurs encore vides ou hors de leur total", "etat": "LIVRÉ", "pr": "#1258", "note": "Marvell, Darling, PTC et six autres sociétés affichent enfin leurs administrateurs ; TETRA et une autre ont le bon total. Ni détenues ni suivies." },
+    { "ref": "D210-10", "type": "dette", "titre": "Gouvernance : des administrateurs vides quand le tableau porte deux années", "etat": "PRÊT", "pr": "—", "note": "AIM ImmunoTech et AgEagle : aucun administrateur affiché. Ni détenues ni suivies." },
     { "ref": "D216", "type": "dette", "titre": "Gouvernance : une paie totale plus basse que le salaire", "etat": "LIVRÉ", "pr": "#1194", "note": "Cincinnati Financial affiche 5,9 millions et non 40 027 $. Huit autres sociétés corrigées, dont Asana et Enphase. Aucune détenue ni suivie." },
     { "ref": "D206", "type": "dette", "titre": "Gouvernance : la moyenne des autres dirigeants comptée comme un second directeur général", "etat": "LIVRÉ", "pr": "#1156", "note": "Nike, Mastercard, GameStop, Zebra et onze autres : la paie du directeur général s'affiche de nouveau." },
     { "ref": "D207", "type": "dette", "titre": "Gouvernance : une recommandation de vote « contre » servie à tort", "etat": "LIVRÉ", "pr": "#1157", "note": "GameStop : le conseil recommande de voter pour, et l'écran ne dit plus « contre »." },
@@ -887,6 +888,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 11:50 UTC", "etape": "Gouvernance : les administrateurs encore vides (D210-9)", "resultat": "Neuf sociétés, dont Marvell, n'affichaient aucun administrateur : ils y sont. TETRA et une autre ont le bon total. Aucun montant juste ne change. Sur 480 documents neufs, deux tableaux seulement bougent, tous deux justes : preuve mince.", "suite": "D203-27, D220-5, D210-10." },
     { "date": "2026-12-19 10:35 UTC", "etape": "Gouvernance : des exercices mille fois trop petits (D220-4)", "resultat": "Haemonetics, CarMax, Mosaic et Alto Ingredients servaient certains exercices mille ou un million de fois trop petits : ils sont retirés, les autres restent. Un échantillon neuf a montré une erreur, corrigée avant livraison ; sur le suivant, aucune erreur mais aucun cas non plus : preuve mince.", "suite": "D212-12, D210-9, D203-27, D220-5, sinon la file Arborescence." },
     { "date": "2026-12-19 09:55 UTC", "etape": "Gouvernance : le document annuel caché par une convocation (D203-26)", "resultat": "Une assemblée exceptionnelle vidait la fiche gouvernance : 26 sociétés retrouvent leur document annuel, dont Pyxis Oncology et Beneficient. Sur un second échantillon jamais lu, 73 de plus, aucune erreur trouvée.", "suite": "D220-4, D212-12, D210-9, D203-27, sinon la file Arborescence." },
     { "date": "2026-12-19 09:40 UTC", "etape": "Front : les montants des administrateurs à nom propre à l'écran (F149)", "resultat": "Dans Gouvernance, chaque administrateur montre maintenant les montants publiés sous le nom de la société, et l'avertissement de total disparaît quand ils l'expliquent. Femasys : 4 sur 4, 12 813 $ chacun.", "suite": "D203-26, D220-4, D212-12, D210-9." },

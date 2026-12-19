@@ -7594,3 +7594,109 @@ def test_the_payload_serves_the_directors_amounts_in_dollars_and_bare_names(monk
 
 def test_without_a_page_nothing_is_added():
     assert governance.add_unclassified([_UNCLASSIFIED_ROW], None, None) == [_UNCLASSIFIED_ROW | {"unclassified": None}]
+
+
+# D210-9 (`docs/phase0/administrateurs-derniers-vides.md`).
+_BOARD_PAID = (["Ann Lee", "50,000", "100,000", "150,000"], ["Bo Ray", "60,000", "100,000", "160,000"],
+               ["Cy Fox", "70,000", "100,000", "170,000"])
+_BOARD_PAID_ROWS = [("Ann Lee", 50000, 100000, 150000), ("Bo Ray", 60000, 100000, 160000),
+                    ("Cy Fox", 70000, 100000, 170000)]
+
+
+def test_a_total_taken_from_the_stock_column_is_corrected(untitled_extractor):
+    """TTI : 135 426 $ d'actions servis pour un total de 240 426 $."""
+    def wide(cells):
+        return [cells.get(i, "") for i in range(30)]
+
+    page = _board_page(
+        wide({0: "Name", 9: "Fees Earned or Paid in Cash", 12: "Stock Awards (1) (2)", 18: "Total (3)"}),
+        wide({9: "$", 12: "$", 18: "$"}), wide({0: "Current Directors"}),
+        wide({0: "Thomas R. Bates, Jr.", 15: "$", 16: "105,000", 18: "$", 19: "135,426", 27: "$", 28: "240,426"}),
+        wide({0: "Christian A. Garcia", 15: "100,989", 18: "135,426", 27: "236,415"}),
+        title="Director Compensation Table")
+    assert _board(untitled_extractor, page) == [
+        ("Thomas R. Bates, Jr.", 105000, 135426, 240426), ("Christian A. Garcia", 100989, 135426, 236415)]
+
+
+@pytest.mark.parametrize("header", [
+    ["Board Members", "Fees Paid(1)", "Stock Awards ($)(1)", "Total"],  # MRVL
+    ["Name", "Fees Earned or Paid in Cash ($)",  # PARR
+     "Restricted Stock or Restricted Stock Unit Awards ($) (1)", "Total ($) (2)"],
+    ["Name", "Fees Earned or Paid in Cash(1)", "Stock Awards(2)",  # SLRC
+     "Total Compensation from the Company"],
+])
+def test_titles_close_to_those_of_the_rule_are_read(untitled_extractor, header):
+    assert _board(untitled_extractor, _board_page(header, *_BOARD_PAID)) == _BOARD_PAID_ROWS
+
+
+def test_the_total_of_the_whole_fund_complex_is_not_the_pay(untitled_extractor):
+    """SLRC : 202 000 $ reçus de tous les fonds du groupe, 127 000 $ de la société."""
+    page = _board_page(
+        ["Name", "Fees Earned or Paid in Cash(1)", "Stock Awards(2)", "Total Compensation from the Company",
+         "Total Compensation from the Fund Complex"],
+        ["Independent Directors", "", "", "", ""],
+        ["Steven Hochberg", "127,000", "—", "127,000", "202,000"],
+        ["David S. Wachter", "118,500", "—", "118,500", "193,500"])
+    assert _board(untitled_extractor, page) == [
+        ("Steven Hochberg", 127000, None, 127000), ("David S. Wachter", 118500, None, 118500)]
+
+
+@pytest.mark.parametrize("printed, served", [
+    ("Fay West(1),(3)", "Fay West"),  # ATRO : la ligne se perdait, donc le tableau
+    ("Janice Chaffin | Board Chair", "Janice Chaffin"),  # PTC
+    ("Greg Cash(3)", "Greg Cash"),  # PETV : un nom de famille
+])
+def test_a_name_never_empties_the_table(untitled_extractor, printed, served):
+    page = _board_page(_BOARD, *_BOARD_PAID, [printed, "40,000", "100,000", "140,000"])
+    assert _board(untitled_extractor, page) == [*_BOARD_PAID_ROWS, (served, 40000, 100000, 140000)]
+
+
+def test_a_note_in_superscript_does_not_hide_the_fees(untitled_extractor):
+    page = _board_page(_BOARD, ["Ernest N. Csiszar", "56,863⁽¹⁾", "48,842", "105,705"],  # AII
+                       ["Steven Smathers", "57,678⁽³⁾", "48,842", "106,520"], title="Director Compensation Table")
+    assert _board(untitled_extractor, page) == [
+        ("Ernest N. Csiszar", 56863, 48842, 105705), ("Steven Smathers", 57678, 48842, 106520)]
+
+
+def test_one_line_the_issuer_misadds_is_served_as_published(untitled_extractor):
+    """DAR : 86 241 + 181 230 imprimés pour 267 454 ; tout le tableau était refusé."""
+    page = _board_page(_BOARD, *_BOARD_PAID, ["Soren Schroder", "86,241", "181,230", "267,454"])
+    assert _board(untitled_extractor, page) == [*_BOARD_PAID_ROWS, ("Soren Schroder", 86241, 181230, 267454)]
+
+
+@pytest.mark.parametrize("header, rows", [
+    # Deux lignes justes pour une fausse : les colonnes ne sont pas prouvées.
+    (_BOARD, [*_BOARD_PAID[:2], ["Soren Schroder", "86,241", "181,230", "267,454"]]),
+    # Un montant imprimé n'est pas servi : c'est notre lecture qui manque une colonne.
+    ([*_BOARD[:3], "Matching Gifts Program", "Total ($)"],
+     [*[[*r[:3], "—", r[3]] for r in _BOARD_PAID], ["Di Poe", "50,000", "100,000", "9,000", "159,000"]]),
+])
+def test_a_line_off_its_total_needs_proof(untitled_extractor, header, rows):
+    assert _board(untitled_extractor, _board_page(header, *rows)) == []
+
+
+def test_a_table_the_issuer_misadds_everywhere_stays_as_published(untitled_extractor):
+    """WTRG : 125 000 + 135 011 imprimés pour 260 111 chez chacun."""
+    page = _board_page(_BOARD, ["Ann Lee", "125,000", "135,011", "260,111"],
+                       ["Bo Ray", "130,000", "135,011", "265,111"], title="Director Compensation Table")
+    assert _board(untitled_extractor, page) == [
+        ("Ann Lee", 125000, 135011, 260111), ("Bo Ray", 130000, 135011, 265111)]
+
+
+def test_a_number_of_shares_beside_the_dollars_is_dropped(untitled_extractor):
+    """PTC : « Stock Awards (#) » puis « Stock Awards ($) »."""
+    page = _board_page(
+        ["Name(1)", "Fees Earned or Paid in Cash ($)", "Stock Awards (#)", "Stock Awards(2)(6) ($)", "Total ($)"],
+        ["Janice Chaffin | Board Chair", "153,750", "1,801", "299,993", "453,743"],
+        ["Mark Benjamin", "92,500", "1,500", "249,855", "342,355"])
+    assert _board(untitled_extractor, page) == [
+        ("Janice Chaffin", 153750, 299993, 453743), ("Mark Benjamin", 92500, 249855, 342355)]
+
+
+def test_a_just_table_is_not_read_again(monkeypatch):
+    just = [SimpleNamespace(**dict.fromkeys(governance._DIRECTOR_COLUMNS) | {
+        "name": "Ann Lee", "fees_earned": 5, "total": 5})]
+    extractor = SimpleNamespace(extract_director_compensation=lambda tree: just)
+    monkeypatch.setattr(governance, "_mended_board_grid", lambda *a: pytest.fail("relu alors qu'il est juste"))
+    governance.read_last_directors(extractor)
+    assert extractor.extract_director_compensation(_board_page(_BOARD, *_BOARD_PAID)) is just

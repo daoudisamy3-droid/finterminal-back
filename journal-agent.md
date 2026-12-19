@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 11:30 UTC — pilote local (Opus) : D212-12, l'avis du conseil écrit « pour approuver » (`#1257`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : « a vote in favor », « a vote to approve », « that stockholders ratify » sont lus comme un avis, seulement là où il manquait. Cache `v108`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 105 avis retrouvés sur 2 054 circulaires, aucun perdu ni inversé. Premier panel neuf : une erreur sur onze (CRH, résolution 11(a)), règle corrigée. Second : sept sur sept.
+- **Preuve mince** : 17 avis justes sur 240 circulaires neuves.
+- **Nos lignes** : les neuf sociétés américaines détenues ou suivies, relues, ne changent pas.
+- **Clos sans suite** : Tenon Medical et `CASS` n° 3, un cas chacun.
+- **Relu en production** : D220-4 conforme (`HAE` 2025 et 2026 à `null`).
+- **À relire après déploiement** : `ticker_governance("PEN")`, n° 2 et 3 à `FOR`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D210-9, D203-27, D220-5.
+
 ## 2026-12-19 10:35 UTC — pilote local (Opus) : D220-4, des exercices mille fois trop petits (`#1256`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

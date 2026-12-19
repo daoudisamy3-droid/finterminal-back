@@ -1,0 +1,1146 @@
+{
+ "gel": {
+  "read": 2471,
+  "served": 2305,
+  "rows": 16805,
+  "gained": [
+   "AIM"
+  ],
+  "corrected": [
+   "AERG",
+   "GRUSF",
+   "OPTX"
+  ],
+  "C1_just_rows_changed": {
+   "AERG": [
+    "Bradford T. Adamczyk,"
+   ]
+  },
+  "off": {
+   "AERG": [
+    0,
+    0
+   ],
+   "AIM": [
+    0,
+    0
+   ],
+   "GRUSF": [
+    0,
+    0
+   ],
+   "OPTX": [
+    0,
+    0
+   ]
+  },
+  "slowest": 0.12,
+  "changed": [
+   {
+    "symbol": "AERG",
+    "seconds": 0.02,
+    "rows": 3,
+    "before": [
+     {
+      "name": "Bradford T. Adamczyk,",
+      "fees_earned": 250000.0,
+      "total": 250000.0
+     },
+     {
+      "name": "Executive Chairman",
+      "fees_earned": 215000.0,
+      "total": 215000.0
+     },
+     {
+      "name": "John E. Schultz Jr.",
+      "fees_earned": 101667.0,
+      "total": 101667.0
+     },
+     {
+      "name": "A. Scott Andrews",
+      "option_awards": 629236.0,
+      "total": 629236.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Bradford T. Adamczyk",
+      "fees_earned": 250000.0,
+      "total": 250000.0
+     },
+     {
+      "name": "John E. Schultz Jr.",
+      "fees_earned": 101667.0,
+      "total": 101667.0
+     },
+     {
+      "name": "A. Scott Andrews",
+      "option_awards": 629236.0,
+      "total": 629236.0
+     }
+    ],
+    "printed": [
+     [
+      "Bradford T. Adamczyk,",
+      "2025",
+      "$",
+      "250,000",
+      "(1)",
+      "$",
+      "-",
+      "$",
+      "-",
+      "$",
+      "-",
+      "$",
+      "250,000"
+     ],
+     [
+      "John E. Schultz Jr.",
+      "2025",
+      "$",
+      "101,667",
+      "(2)",
+      "$",
+      "-",
+      "$",
+      "-",
+      "$",
+      "-",
+      "$",
+      "101,667"
+     ],
+     [
+      "A. Scott Andrews",
+      "2025",
+      "$",
+      "-",
+      "$",
+      "$",
+      "629,236",
+      "$",
+      "-",
+      "$",
+      "629,236"
+     ]
+    ],
+    "just_rows_changed": [
+     "Bradford T. Adamczyk,",
+     "Executive Chairman"
+    ],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "AIM",
+    "seconds": 0.02,
+    "rows": 3,
+    "before": [],
+    "after": [
+     {
+      "name": "W. Mitchell",
+      "fees_earned": 41666.0,
+      "stock_awards": 26036.0,
+      "total": 67702.0
+     },
+     {
+      "name": "N. Bryan",
+      "fees_earned": 37500.0,
+      "stock_awards": 26041.0,
+      "total": 63541.0
+     },
+     {
+      "name": "D. Chemerow",
+      "fees_earned": 37500.0,
+      "stock_awards": 7800.0,
+      "total": 45300.0
+     }
+    ],
+    "printed": [
+     [
+      "W. Mitchell",
+      "2025",
+      "41,666",
+      "(2)",
+      "26,036",
+      "—",
+      "—",
+      "—",
+      "—",
+      "67,702"
+     ],
+     [
+      "N. Bryan",
+      "2025",
+      "37,500",
+      "(3)",
+      "26,041",
+      "—",
+      "—",
+      "—",
+      "—",
+      "63,541"
+     ],
+     [
+      "D. Chemerow",
+      "2025",
+      "37,500",
+      "(4)",
+      "7,800",
+      "—",
+      "—",
+      "—",
+      "—",
+      "45,300"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "GRUSF",
+    "seconds": 0.01,
+    "rows": 4,
+    "before": [
+     {
+      "name": "Ryan Kee",
+      "fees_earned": 15289.0,
+      "stock_awards": 85313.0,
+      "total": 100602.0
+     },
+     {
+      "name": "Abhilash Patel",
+      "stock_awards": 85313.0,
+      "total": 85313.0
+     },
+     {
+      "name": "Former Director",
+      "fees_earned": 47500.0,
+      "stock_awards": 33283.0,
+      "option_awards": 45951.0,
+      "total": 126734.0
+     },
+     {
+      "name": "Stephen Gledhill",
+      "fees_earned": 46000.0,
+      "stock_awards": 85313.0,
+      "total": 131313.0
+     },
+     {
+      "name": "Independent Director",
+      "fees_earned": 78000.0,
+      "stock_awards": 33283.0,
+      "option_awards": 45951.0,
+      "total": 157234.0
+     },
+     {
+      "name": "Sean Conacher",
+      "fees_earned": 75000.0,
+      "stock_awards": 85313.0,
+      "total": 160313.0
+     },
+     {
+      "name": "Independent Director",
+      "fees_earned": 47500.0,
+      "stock_awards": 33283.0,
+      "option_awards": 45951.0,
+      "total": 126734.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Ryan Kee",
+      "fees_earned": 15289.0,
+      "stock_awards": 85313.0,
+      "total": 100602.0
+     },
+     {
+      "name": "Abhilash Patel",
+      "stock_awards": 85313.0,
+      "total": 85313.0
+     },
+     {
+      "name": "Stephen Gledhill",
+      "fees_earned": 46000.0,
+      "stock_awards": 85313.0,
+      "total": 131313.0
+     },
+     {
+      "name": "Sean Conacher",
+      "fees_earned": 75000.0,
+      "stock_awards": 85313.0,
+      "total": 160313.0
+     }
+    ],
+    "printed": [
+     [
+      "Ryan Kee",
+      "2025",
+      "$",
+      "15,289",
+      "$",
+      "85,313",
+      "-",
+      "1",
+      "$",
+      "100,602"
+     ],
+     [
+      "Abhilash Patel",
+      "2025",
+      "-",
+      "$",
+      "85,313",
+      "-",
+      "$",
+      "85,313"
+     ],
+     [
+      "Stephen Gledhill",
+      "2025",
+      "$",
+      "46,000",
+      "$",
+      "85,313",
+      "-",
+      "$",
+      "131,313"
+     ],
+     [
+      "Sean Conacher",
+      "2025",
+      "$",
+      "75,000",
+      "$",
+      "85,313",
+      "-",
+      "$",
+      "160,313"
+     ]
+    ],
+    "just_rows_changed": [
+     "Former Director",
+     "Independent Director",
+     "Independent Director"
+    ],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "OPTX",
+    "seconds": 0.02,
+    "rows": 4,
+    "before": [
+     {
+      "name": "Al Kapoor",
+      "fees_earned": 0.0,
+      "total": 0.0
+     },
+     {
+      "name": "Chairman",
+      "fees_earned": 0.0,
+      "total": 0.0
+     },
+     {
+      "name": "Albert A. Manzone",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Director",
+      "stock_awards": 150000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Wally Bishop",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Director",
+      "stock_awards": 150000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Brent Rosenthal",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Director",
+      "stock_awards": 150000.0,
+      "total": 150000.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Al Kapoor",
+      "fees_earned": 0.0,
+      "total": 0.0
+     },
+     {
+      "name": "Albert A. Manzone",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Wally Bishop",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     },
+     {
+      "name": "Brent Rosenthal",
+      "fees_earned": 50000.0,
+      "stock_awards": 100000.0,
+      "total": 150000.0
+     }
+    ],
+    "printed": [
+     [
+      "Albert A. Manzone",
+      "2025",
+      "50,000",
+      "100,000",
+      "150,000"
+     ],
+     [
+      "Director",
+      "2024",
+      "150,000",
+      "150,000"
+     ],
+     [
+      "Wally Bishop",
+      "2025",
+      "50,000",
+      "100,000",
+      "150,000"
+     ],
+     [
+      "Director",
+      "2024",
+      "150,000",
+      "150,000"
+     ],
+     [
+      "Brent Rosenthal",
+      "2025",
+      "50,000",
+      "100,000",
+      "150,000"
+     ],
+     [
+      "Director",
+      "2024",
+      "150,000",
+      "150,000"
+     ]
+    ],
+    "just_rows_changed": [
+     "Chairman",
+     "Director",
+     "Director",
+     "Director"
+    ],
+    "off": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "vu": {
+  "read": 504,
+  "served": 473,
+  "rows": 3449,
+  "gained": [
+   "0001493152-26-045102",
+   "0001654954-23-005520"
+  ],
+  "corrected": [],
+  "C1_just_rows_changed": {},
+  "off": {
+   "0001493152-26-045102": [
+    0,
+    0
+   ],
+   "0001654954-23-005520": [
+    0,
+    0
+   ]
+  },
+  "slowest": 0.04,
+  "changed": [
+   {
+    "symbol": "0001493152-26-045102",
+    "seconds": 0.04,
+    "rows": 3,
+    "before": [],
+    "after": [
+     {
+      "name": "W. Mitchell",
+      "fees_earned": 41666.0,
+      "stock_awards": 26036.0,
+      "total": 67702.0
+     },
+     {
+      "name": "N. Bryan",
+      "fees_earned": 37500.0,
+      "stock_awards": 26041.0,
+      "total": 63541.0
+     },
+     {
+      "name": "D. Chemerow",
+      "fees_earned": 37500.0,
+      "stock_awards": 7800.0,
+      "total": 45300.0
+     }
+    ],
+    "printed": [
+     [
+      "W. Mitchell",
+      "2025",
+      "41,666",
+      "(2)",
+      "26,036",
+      "—",
+      "—",
+      "—",
+      "—",
+      "67,702"
+     ],
+     [
+      "N. Bryan",
+      "2025",
+      "37,500",
+      "(3)",
+      "26,041",
+      "—",
+      "—",
+      "—",
+      "—",
+      "63,541"
+     ],
+     [
+      "D. Chemerow",
+      "2025",
+      "37,500",
+      "(4)",
+      "7,800",
+      "—",
+      "—",
+      "—",
+      "—",
+      "45,300"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "0001654954-23-005520",
+    "seconds": 0.02,
+    "rows": 5,
+    "before": [],
+    "after": [
+     {
+      "name": "Barrett Mooney",
+      "fees_earned": 15000.0,
+      "total": 15000.0
+     },
+     {
+      "name": "Thomas Gardner",
+      "fees_earned": 60000.0,
+      "stock_awards": 31725.0,
+      "total": 91725.0
+     },
+     {
+      "name": "Grant Begley",
+      "fees_earned": 60000.0,
+      "stock_awards": 31725.0,
+      "total": 91725.0
+     },
+     {
+      "name": "Kelly Anderson",
+      "stock_awards": 1194.0,
+      "total": 1194.0
+     },
+     {
+      "name": "Luisa Ingargiola",
+      "fees_earned": 60000.0,
+      "stock_awards": 27500.0,
+      "total": 87500.0
+     }
+    ],
+    "printed": [
+     [
+      "Barrett Mooney",
+      "(1)",
+      "2022",
+      "$",
+      "15,000",
+      "$",
+      "-",
+      "$",
+      "15,000"
+     ],
+     [
+      "Thomas Gardner",
+      "2022",
+      "$",
+      "60,000",
+      "$",
+      "31,725",
+      "$",
+      "91,725"
+     ],
+     [
+      "Grant Begley",
+      "2022",
+      "$",
+      "60,000",
+      "$",
+      "31,725",
+      "$",
+      "91,725"
+     ],
+     [
+      "Kelly Anderson",
+      "(2)",
+      "2022",
+      "$",
+      "-",
+      "$",
+      "1,194",
+      "$",
+      "1,194"
+     ],
+     [
+      "Luisa Ingargiola",
+      "(3)",
+      "2022",
+      "$",
+      "60,000",
+      "$",
+      "27,500",
+      "$",
+      "87,500"
+     ],
+     [
+      "2020",
+      "15,000",
+      "—",
+      "$",
+      "1.19",
+      "6/29/2025",
+      "—",
+      "$",
+      "—"
+     ],
+     [
+      "2020",
+      "15,000",
+      "—",
+      "$",
+      "0.41",
+      "3/30/2025",
+      "—",
+      "$",
+      "—"
+     ],
+     [
+      "2019",
+      "15,000",
+      "—",
+      "$",
+      "0.45",
+      "12/29/2024",
+      "—",
+      "$",
+      "—"
+     ],
+     [
+      "2020",
+      "15,000",
+      "—",
+      "$",
+      "6.00",
+      "12/30/2025",
+      "—",
+      "$",
+      "—"
+     ],
+     [
+      "2020",
+      "15,000",
+      "—",
+      "$",
+      "2.28",
+      "9/29/2025",
+      "—",
+      "$",
+      "—"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "neuf": {
+  "read": 867,
+  "served": 839,
+  "rows": 6758,
+  "gained": [],
+  "corrected": [],
+  "C1_just_rows_changed": {},
+  "off": {},
+  "slowest": 0.04,
+  "changed": []
+ },
+ "cible": {
+  "read": 200,
+  "served": 159,
+  "rows": 998,
+  "gained": [
+   "AIM ImmunoTech Inc.",
+   "AgEagle Aerial Systems Inc.",
+   "SCWorx Corp."
+  ],
+  "corrected": [
+   "Nano Nuclear Energy Inc.",
+   "SYNTEC OPTICS HOLDINGS, INC."
+  ],
+  "C1_just_rows_changed": {},
+  "off": {
+   "SCWorx Corp.": [
+    0,
+    0
+   ],
+   "AgEagle Aerial Systems Inc.": [
+    0,
+    0
+   ],
+   "SYNTEC OPTICS HOLDINGS, INC.": [
+    0,
+    0
+   ],
+   "Nano Nuclear Energy Inc.": [
+    0,
+    0
+   ],
+   "AIM ImmunoTech Inc.": [
+    0,
+    0
+   ]
+  },
+  "slowest": 0.04,
+  "changed": [
+   {
+    "symbol": "SCWorx Corp.",
+    "seconds": 0.01,
+    "rows": 4,
+    "before": [],
+    "after": [
+     {
+      "name": "Alton Irby",
+      "stock_awards": 157000.0,
+      "total": 157000.0
+     },
+     {
+      "name": "John Ferrara",
+      "stock_awards": 124584.0,
+      "total": 124584.0
+     },
+     {
+      "name": "Steven Horowitz",
+      "stock_awards": 124584.0,
+      "total": 124584.0
+     },
+     {
+      "name": "Steven Wallitt",
+      "stock_awards": 157000.0,
+      "total": 157000.0
+     }
+    ],
+    "printed": [
+     [
+      "Alton Irby",
+      "(3)",
+      "2021",
+      "—",
+      "—",
+      "157,000",
+      "—",
+      "—",
+      "—",
+      "157,000"
+     ],
+     [
+      "John Ferrara",
+      "(5)",
+      "2021",
+      "—",
+      "—",
+      "124,584",
+      "—",
+      "—",
+      "—",
+      "124,584"
+     ],
+     [
+      "Steven Horowitz",
+      "(6)",
+      "2021",
+      "—",
+      "—",
+      "124,584",
+      "—",
+      "—",
+      "—",
+      "124,584"
+     ],
+     [
+      "Steven Wallitt",
+      "(2)",
+      "2021",
+      "—",
+      "—",
+      "157,000",
+      "—",
+      "—",
+      "—",
+      "157,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "AgEagle Aerial Systems Inc.",
+    "seconds": 0.01,
+    "rows": 4,
+    "before": [],
+    "after": [
+     {
+      "name": "Barrett Mooney",
+      "fees_earned": 60000.0,
+      "stock_awards": 402750.0,
+      "total": 462750.0
+     },
+     {
+      "name": "Thomas Gardner",
+      "fees_earned": 60000.0,
+      "stock_awards": 402750.0,
+      "total": 462750.0
+     },
+     {
+      "name": "Grant Begley",
+      "fees_earned": 60000.0,
+      "stock_awards": 402750.0,
+      "total": 462750.0
+     },
+     {
+      "name": "Luisa Ingargiola",
+      "fees_earned": 60000.0,
+      "stock_awards": 402750.0,
+      "total": 462750.0
+     }
+    ],
+    "printed": [
+     [
+      "Barrett Mooney",
+      "2021",
+      "$",
+      "60,000",
+      "$",
+      "402,750",
+      "$",
+      "462,750"
+     ],
+     [
+      "Thomas Gardner",
+      "2021",
+      "$",
+      "60,000",
+      "$",
+      "402,750",
+      "$",
+      "462,750"
+     ],
+     [
+      "Grant Begley",
+      "2021",
+      "$",
+      "60,000",
+      "$",
+      "402,750",
+      "$",
+      "462,750"
+     ],
+     [
+      "Luisa Ingargiola",
+      "2021",
+      "$",
+      "60,000",
+      "$",
+      "402,750",
+      "$",
+      "462,750"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "SYNTEC OPTICS HOLDINGS, INC.",
+    "seconds": 0.02,
+    "rows": 1,
+    "before": [
+     {
+      "name": "Al Kapoor",
+      "fees_earned": 318334.0,
+      "total": 318334.0
+     },
+     {
+      "name": "Chairman",
+      "fees_earned": 500032.0,
+      "total": 500032.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Al Kapoor",
+      "fees_earned": 318334.0,
+      "total": 318334.0
+     }
+    ],
+    "printed": [
+     [
+      "Al Kapoor",
+      "2023",
+      "318,334",
+      "318,334"
+     ]
+    ],
+    "just_rows_changed": [
+     "Chairman"
+    ],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "Nano Nuclear Energy Inc.",
+    "seconds": 0.01,
+    "rows": 3,
+    "before": [
+     {
+      "name": "Dr. Tsun Yee Law",
+      "fees_earned": 25000.0,
+      "total": 25000.0
+     },
+     {
+      "name": "Independent Director",
+      "fees_earned": 15000.0,
+      "option_awards": 8553.0,
+      "total": 23553.0
+     },
+     {
+      "name": "Diane Hare",
+      "fees_earned": 35000.0,
+      "total": 35000.0
+     },
+     {
+      "name": "Independent Director",
+      "fees_earned": 5000.0,
+      "option_awards": 35019.0,
+      "total": 40019.0
+     },
+     {
+      "name": "Dr. Kenny Yu",
+      "fees_earned": 35000.0,
+      "total": 35000.0
+     },
+     {
+      "name": "Independent Director",
+      "fees_earned": 5000.0,
+      "option_awards": 35019.0,
+      "total": 40019.0
+     }
+    ],
+    "after": [
+     {
+      "name": "Dr. Tsun Yee Law",
+      "fees_earned": 25000.0,
+      "total": 25000.0
+     },
+     {
+      "name": "Diane Hare",
+      "fees_earned": 35000.0,
+      "total": 35000.0
+     },
+     {
+      "name": "Dr. Kenny Yu",
+      "fees_earned": 35000.0,
+      "total": 35000.0
+     }
+    ],
+    "printed": [
+     [
+      "President,\n    Secretary, Treasurer, and Chairman of the Board of Directors",
+      "2023",
+      "-",
+      "-",
+      "$",
+      "317,652",
+      "-",
+      "-",
+      "$",
+      "225,000",
+      "$",
+      "542,652"
+     ],
+     [
+      "Dr.\n    Tsun Yee Law",
+      "2024",
+      "25,000",
+      "-",
+      "-",
+      "-",
+      "-",
+      "$",
+      "-",
+      "$",
+      "25,000"
+     ],
+     [
+      "Diane\n    Hare",
+      "2024",
+      "35,000",
+      "-",
+      "-",
+      "-",
+      "-",
+      "$",
+      "-",
+      "$",
+      "35,000"
+     ],
+     [
+      "Dr.\n    Kenny Yu",
+      "2024",
+      "35,000",
+      "-",
+      "-",
+      "-",
+      "-",
+      "$",
+      "-",
+      "$",
+      "35,000"
+     ]
+    ],
+    "just_rows_changed": [
+     "Independent Director",
+     "Independent Director",
+     "Independent Director"
+    ],
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "symbol": "AIM ImmunoTech Inc.",
+    "seconds": 0.04,
+    "rows": 3,
+    "before": [],
+    "after": [
+     {
+      "name": "W. Mitchell",
+      "fees_earned": 109375.0,
+      "stock_awards": 15625.0,
+      "total": 125000.0
+     },
+     {
+      "name": "S. Appelrouth",
+      "fees_earned": 109375.0,
+      "stock_awards": 12153.0,
+      "total": 121528.0
+     },
+     {
+      "name": "N. Bryan",
+      "fees_earned": 109375.0,
+      "stock_awards": 15625.0,
+      "total": 125000.0
+     }
+    ],
+    "printed": [
+     [
+      "W.\n    Mitchell",
+      "2024",
+      "109,375",
+      "15,625",
+      "—",
+      "—",
+      "—",
+      "—",
+      "125,000"
+     ],
+     [
+      "S.\n    Appelrouth",
+      "2024",
+      "109,375",
+      "12,153",
+      "—",
+      "—",
+      "—",
+      "121,528"
+     ],
+     [
+      "N.\n    Bryan",
+      "2024",
+      "109,375",
+      "15,625",
+      "—",
+      "—",
+      "—",
+      "—",
+      "125,000"
+     ]
+    ],
+    "just_rows_changed": [],
+    "off": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

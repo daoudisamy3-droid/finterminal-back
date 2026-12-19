@@ -47,3 +47,33 @@ Après toutes les lectures d'administrateurs, pour un tableau qui porte au moins
 
 Panel neuf : les circulaires gardées sur le disque par D220-5 (2023 à 2026), dont seuls les tableaux de paie contre
 performance ont été lus. Celles que les panels de D210-9 contiennent déjà sont retirées.
+
+**Panel ajouté** : le premier (867 circulaires) ne contient aucun cas et ne prouve donc que l'absence de dégât. Un panel
+**cible** est fixé par une règle de recherche, avant lecture et sans toucher à la règle : les circulaires de 2022 à 2025
+où la SEC trouve « Director » suivi de l'exercice d'avant, 50 par an au plus, une par société
+(`administrateurs-deux-exercices-panel.json`). C1, C2 et C4 s'y jugent de la même façon.
+
+## Résultats
+
+| Lecture | Circulaires | Tableaux gagnés | Corrigés | Personnes changées | Le plus lent |
+|---|---|---|---|---|---|
+| grilles gelées | 2 471 | 1 (`AIM`) | 3 (`AERG`, `GRUSF`, `OPTX`) | 0 | 0,12 s |
+| panels de D210-9 (2022, 2023) | 504 | 2 (`AIM`, AgEagle) | 0 | 0 | 0,04 s |
+| panel neuf (D220-5) | 867 | 0 | 0 | 0 | 0,04 s |
+| panel cible (2022 à 2025) | 200 | 3 (`AIM`, AgEagle, SCWorx) | 2 (`OPTX`, Nano Nuclear) | 0 | 0,04 s |
+
+- **C0, C1, C3 et C4 tenus.** Chez `AERG`, le nom perd seulement la virgule qui le finissait.
+- **C2 tenu** : cinq tableaux au panel cible, tous relus contre l'imprimé, aucune erreur. Mais deux sociétés seulement y
+  sont nouvelles, SCWorx et Nano Nuclear ; les trois autres y sont pour une autre année que celle qui a fait la règle.
+- La règle n'a pas été retouchée après l'ouverture du panel neuf. Avant, elle l'a été une fois : « Thomas M. Sauve,
+  Director » (`RMCO`) était pris pour une fonction.
+- `AMN`, rien à corriger : la somme de l'émetteur est fausse de 10 500 $ (Laughlin 2025, 1 704 243 publiés pour
+  1 714 743) et de 30 $ (Scott 2024).
+- Production, avant déploiement : `OPTX` sert bien « Chairman » et trois « Director » (circulaire du 2026-11-30).
+
+## Limites
+
+- Une autre forme sert encore des fonctions : le nom seul sur sa ligne, la fonction et les montants dessous, un seul
+  exercice. `QTI` (6 lignes sur 6), iSpecimen (8 sur 8), `INNID` (3 sur 3, sans total). Les montants sont les bons, les noms
+  manquent. Part en D210-11.
+- `AURX` (« Option Equity Awards ») et `QUTX` (aucune paie) restent vides.

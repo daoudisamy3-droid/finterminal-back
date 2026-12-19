@@ -1473,7 +1473,13 @@ class EDGARService:
     #
     # v110 (D203-27) : une lettre (FLNT) ou une convocation balisée (GOSS) ne cache plus l'annuelle.
     # Un payload v109 de FLNT n'a ni paie ni résolution.
-    _GOVERNANCE_CACHE_VERSION = "v110"
+    #
+    # v111 (D220-5) : une mesure que l'en-tête de sa colonne dément sort à `null`. Un payload v110
+    # de VC sert 492 $ d'EBITDA, imprimés en millions.
+    #
+    # v112 (D210-10) : une fonction n'est plus servie pour un administrateur. Un payload v111 de
+    # GRUSF sert « Independent Director », 157 234 $ : la paie 2024 de Stephen Gledhill.
+    _GOVERNANCE_CACHE_VERSION = "v112"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2580,6 +2586,7 @@ def _fetch_governance_sync(
     governance.read_whole_fees(html_extractor)  # D208-5, après D210-5
     governance.read_boards_under_total(html_extractor)  # D210-6, après D208-5
     governance.read_last_directors(html_extractor)  # D210-9, après D210-6
+    governance.read_latest_year_directors(html_extractor)  # D210-10, après D210-9
     governance.read_unsettled_awards(html_extractor)  # D208-2, relit avec toute la chaîne
     governance.read_every_proposal(html_extractor)  # D212-3, avant les avis
     governance.read_board_sentence(html_extractor)  # D207, D212-2, indépendant des tableaux
@@ -2826,8 +2833,10 @@ def _fetch_governance_sync(
         emptied,
     )
     scales: dict[str, dict[float, int]] = {}
+    off_unit: set[float] = set()
     try:
         scales = governance.tagged_scales(tree)
+        off_unit = governance.measures_off_printed_unit(tree)  # D220-5
     except Exception as e:  # noqa: BLE001
         parse_failed += 1
         degraded.append("scale_errors")
@@ -2835,7 +2844,7 @@ def _fetch_governance_sync(
             "edgar governance %s : échelles des balises illisibles : %s: %s",
             symbol, type(e).__name__, e,
         )
-    pvp_years = governance.withhold_misscaled(pvp_years, scales, comp_rows, by_thousand)
+    pvp_years = governance.withhold_misscaled(pvp_years, scales, comp_rows, by_thousand, off_unit)
     pay_vs_performance = {
         "peo_name": governance.clean_text(read("peo_name")),
         "company_selected_measure": governance.clean_text(

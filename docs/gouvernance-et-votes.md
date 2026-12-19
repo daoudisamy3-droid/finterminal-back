@@ -15,6 +15,10 @@ multiplié par mille et porte `published_in_thousands: true`, seulement si
 l'émetteur le dit (montant balisé, ou unité écrite juste avant le tableau). Un
 petit montant seul ne prouve rien : `docs/phase0/paies-en-milliers.md`.
 
+**Bénéfice net** : comparé à celui du rapport annuel, lu à la SEC sous le même
+concept. Une puissance de dix d'écart prouve une échelle fausse (6 % des sociétés) :
+`null`, nommé par `scale_errors` : `docs/phase0/benefice-circulaire.md`.
+
 **Votes (dernier 8-K, item 5.07)** : les tableaux sont lus chiffre par chiffre ;
 une résolution écrite en phrases n'est pas servie et `tables_only` le dit. Aucun
 « adopté » ni « rejeté », aucun seuil. Un libellé n'est repris du texte que s'il

@@ -1502,7 +1502,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         échelle, servis `null` et non recalculés : SMR 2025, 33 milliards de
         paie ; la paie est alors à lire dans `executive_compensation`. Il nomme
         aussi les rendements publiés en pourcentage au lieu de la valeur de 100 $
-        investis (WLDN, -15,59) : `null` pour toute la circulaire. Pas de proxy déposé -> 200 avec des
+        investis (WLDN, -15,59) : `null` pour toute la circulaire ; et
+        `net_income`, quand le rapport annuel publie le même à une puissance de
+        dix près (JAKK, 38 milliards pour 38 millions ; ANET, 3 511 $) : le lire
+        alors dans `ticker_fundamentals`. `net_income` dans `degraded_fields` :
+        non vérifié, la SEC n'a pas répondu. Pas de proxy déposé -> 200 avec des
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 

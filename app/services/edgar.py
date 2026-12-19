@@ -7,6 +7,7 @@ Mapping ticker → CIK chargé en lazy depuis company_tickers.json et caché.
 from __future__ import annotations
 
 import asyncio
+import itertools
 import logging
 import os
 import time
@@ -1434,7 +1435,10 @@ class EDGARService:
     #
     # v98 (D203-25) : un montant négatif coupé en deux cases, « Option and Warrant Awards » et
     # « Options » seul sont lus. Un payload v97 de JAKK, VENU ou EDVA n'a aucun dirigeant.
-    _GOVERNANCE_CACHE_VERSION = "v98"
+    #
+    # v99 (D220) : un bénéfice net que le rapport annuel contredit d'une puissance de dix sort
+    # à `null`. Un payload v98 de JAKK en sert 38 milliards, celui d'ANET 3 511 $.
+    _GOVERNANCE_CACHE_VERSION = "v99"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -1543,8 +1547,51 @@ class EDGARService:
             )
 
         result["cik_source"] = cik_source
-        await self.cache.set(cache_key, result, CACHE_TTL["governance"])
+        if await self._check_net_income(
+            symbol, result, (selection or {}).get("cik") or (cik_source or {}).get("cik")
+        ):
+            await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
+
+    async def _check_net_income(self, symbol: str, result: dict[str, Any], cik: Any) -> bool:
+        """D220 : le bénéfice net de la circulaire, contre celui des rapports annuels.
+
+        Deux petites lectures (`companyconcept`) plutôt que l'archive entière du titre,
+        jusqu'à 7,5 Mo. SEC muette : 6 % des sociétés publient une échelle fausse, donc
+        le montant non vérifié sort à `null`, `degraded_fields` le nomme, et False dit
+        de ne pas cacher cette réponse sept jours.
+        """
+        block = result.get("pay_vs_performance") or {}
+        years = block.get("years") or []
+        if not any(year.get("net_income") for year in years):
+            return True
+
+        async def read(concept: str) -> list[dict[str, Any]]:
+            url = (
+                f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyconcept/"
+                f"CIK{str(cik).zfill(10)}/us-gaap/{concept}.json"
+            )
+            try:
+                body = await self._get(
+                    url, "companyconcept", f"{cik}:{concept}", "governance", skip_cache=True
+                )
+            except TickerNotFoundError:
+                return []  # concept jamais balisé par cette société
+            return (body.get("units") or {}).get("USD") or []
+
+        try:
+            found = await asyncio.gather(*map(read, governance.NET_INCOME_CONCEPTS))
+        except (SourceUnavailableError, RateLimitError, DataIncompleteError) as e:
+            logger.warning(
+                "edgar governance %s : bénéfice net non vérifié : %s: %s",
+                symbol, type(e).__name__, e,
+            )
+            block["years"] = [{**year, "net_income": None} for year in years]
+            result["counters"]["degraded_fields"].append("net_income")
+            return False
+        reports = governance.reported_net_income(itertools.chain(*found))
+        block["years"] = governance.withhold_net_income(years, reports)
+        return True
 
     # Version de FORME du bloc de votes caché. v1 = R43-1.
     # v2 (D212) : un bloc v1 peut porter un pourcentage comme nombre de voix (KO).

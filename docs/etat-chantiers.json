@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 09:40 UTC",
-      "reveil_precedent": "F149 : la paie des administrateurs montre les montants à nom propre",
-      "reveil_prochain": "D203-26, D220-4, D212-12, D210-9.",
+      "mis_a_jour": "2026-12-19 09:55 UTC",
+      "reveil_precedent": "D203-26 : le document annuel caché par une convocation est retrouvé",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D220-4, D212-12, D210-9, D203-27.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -864,7 +864,8 @@
     { "ref": "D203-23", "type": "dette", "titre": "Gouvernance : des paies divisées par mille (Avnet, Stock Yards)", "etat": "LIVRÉ", "pr": "#1239", "note": "Un point tapé pour une virgule : 302 $ affichés chez Avnet pour 302 400 publiés. Les tableaux vides passent à D203-24." },
     { "ref": "D203-24", "type": "dette", "titre": "Gouvernance : des tableaux de paie encore vides (Evofem, SurgePays, Biotricity)", "etat": "LIVRÉ", "pr": "#1240", "note": "Six petites sociétés montrent enfin leurs dirigeants, aucun montant déjà affiché ne change. Le reste passe à D203-25." },
     { "ref": "D203-25", "type": "dette", "titre": "Gouvernance : aucun dirigeant chez JAKKS Pacific, Venu et Splash Beverage", "etat": "LIVRÉ", "pr": "#1245", "note": "Six lignes de paie chacune, là où le tableau restait vide. Aucun montant déjà affiché ne change. Le reste passe à D203-26." },
-    { "ref": "D203-26", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides, et le choix du bon document", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
+    { "ref": "D203-26", "type": "dette", "titre": "Gouvernance : une convocation exceptionnelle cachait le document annuel", "etat": "LIVRÉ", "pr": "#1255", "note": "Pyxis Oncology, Beneficient, Upexi et 23 autres retrouvent la paie de leurs dirigeants. Aucune détenue ni suivie. Le reste passe à D203-27." },
+    { "ref": "D203-27", "type": "dette", "titre": "Gouvernance : les derniers tableaux de paie vides ou incomplets", "etat": "PRÊT", "pr": "—", "note": "Des cas isolés, aucun montant faux connu. Ni détenues ni suivies." },
     { "ref": "D220", "type": "dette", "titre": "Gouvernance : un bénéfice net de 38 milliards chez JAKKS, de 3 511 $ chez Arista", "etat": "LIVRÉ", "pr": "#1246", "note": "Le bénéfice est comparé à celui du rapport annuel ; 114 sociétés sur 1 851 le publiaient à une échelle fausse, il est retiré." },
     { "ref": "D220-2", "type": "dette", "titre": "Gouvernance : des paies et des bénéfices datés un an trop tôt", "etat": "LIVRÉ", "pr": "#1247", "note": "Elastic, American Superconductor et Harte Hanks retrouvent les vraies dates, prouvées par leurs rapports annuels. Ni détenues ni suivies." },
     { "ref": "D220-3", "type": "dette", "titre": "Gouvernance : un chiffre d'affaires de 299 milliards chez American Superconductor", "etat": "LIVRÉ", "pr": "#1249", "note": "La mesure que chaque société choisit est comparée à ses rapports annuels : 26 sociétés sur 1 201 la publiaient mille ou un million de fois trop grande ou trop petite, elle n'est plus servie. Aucune détenue ni suivie." },
@@ -885,6 +886,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 09:55 UTC", "etape": "Gouvernance : le document annuel caché par une convocation (D203-26)", "resultat": "Une assemblée exceptionnelle vidait la fiche gouvernance : 26 sociétés retrouvent leur document annuel, dont Pyxis Oncology et Beneficient. Sur un second échantillon jamais lu, 73 de plus, aucune erreur trouvée.", "suite": "D220-4, D212-12, D210-9, D203-27, sinon la file Arborescence." },
     { "date": "2026-12-19 09:40 UTC", "etape": "Front : les montants des administrateurs à nom propre à l'écran (F149)", "resultat": "Dans Gouvernance, chaque administrateur montre maintenant les montants publiés sous le nom de la société, et l'avertissement de total disparaît quand ils l'expliquent. Femasys : 4 sur 4, 12 813 $ chacun.", "suite": "D203-26, D220-4, D212-12, D210-9." },
     { "date": "2026-12-19 08:04 UTC", "etape": "Gouvernance : des administrateurs servis sans leurs montants (D210-8)", "resultat": "Chez Arcturus et seize autres sociétés, des montants manquaient à côté du total de chaque administrateur : 90 lignes complétées, aucun montant déjà affiché ne change. 209 noms perdent un chiffre ou une étoile collés. Un panel de 240 documents neufs ne portait aucun cas : rien d'inventé, mais pas de seconde preuve.", "suite": "F149 si elle est déployée, sinon D203-26, D220-4, D212-12, D210-9." },
     { "date": "2026-12-19 07:32 UTC", "etape": "Gouvernance : des intitulés de votes coupés ou qui débordent (D212-11)", "resultat": "Le nom d'un vote s'arrêtait parfois au milieu, ou avalait la colonne d'à côté : 185 corrigés sur 1 814 documents, aucun vote perdu. Le vote n° 4 de Reliance se lit en entier.", "suite": "D210-8, D203-26, D220-4, D212-12, sinon la file Arborescence." },

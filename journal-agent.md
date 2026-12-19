@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 12:20 UTC — pilote local (Opus) : D210-9, les administrateurs encore vides (`#1258`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : relecture en bout de chaîne, seulement si rien n'est servi ou si une ligne est hors total. Neuf sociétés gagnent leurs administrateurs (`MRVL`, `DAR`, `PTC`…), `TTI` et `AII` ont le bon total. Cache `v109`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : aucune ligne juste changée sur 2 471 grilles gelées et 480 circulaires neuves.
+- **Preuve mince** : deux tableaux neufs seulement (WesBanco, Rocky Brands), justes.
+- **Incident** : une constante de mes tests en écrasait une autre, 48 échecs ; vu par la suite complète et non par ma sélection, corrigé dans la PR.
+- **Relu en production** : D212-12 conforme (`PEN` n° 2 et 3 à `FOR`).
+- **À relire après déploiement** : `TTI` (Thomas Bates, 240 426), `MRVL` (10 administrateurs), `DAR` (`rows_off_total` 1).
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D203-27, D220-5, D210-10.
+
 ## 2026-12-19 11:30 UTC — pilote local (Opus) : D212-12, l'avis du conseil écrit « pour approuver » (`#1257`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

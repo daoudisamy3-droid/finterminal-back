@@ -1519,7 +1519,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         déposé est un fait, pas une panne.
 
         `proxy.later_filing` nomme une circulaire plus récente que celle qui
-        est lue : une convocation extraordinaire, sans paie ni ratio (MOD). Ses
+        est lue : une convocation extraordinaire (MOD) ou une lettre (FLNT). Ses
         résolutions ne sont PAS dans `voting_proposals` ; son lien, si. Le
         premier appel lit alors jusqu'à quatre documents : quelques secondes de plus.
 

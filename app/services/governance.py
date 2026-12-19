@@ -294,37 +294,55 @@ def _annual_circular(recent: dict[str, Any], latest: int) -> int:
 # D203-26 : en dehors de la dernière, trois circulaires lues au plus.
 _OTHER_CIRCULARS = 3
 _ANNUAL_MEETING = re.compile(
-    r"annual\s+(?:general\s+)?(?:and\s+(?:special|extraordinary)\s+(?:general\s+)?)?meeting", re.I
+    r"annual\s+(?:general\s+)?(?:(?:and|&)\s+(?:special|extraordinary)\s+(?:general\s+)?)?meeting", re.I
 )
 _SPECIAL_MEETING = re.compile(r"(?:special|extraordinary)\s+(?:general\s+)?meeting", re.I)
+_XBRL_HEADER = re.compile(r"<ix:header\b.*?</ix:header>", re.I | re.S)
 _PAY_TABLE_TITLE = re.compile(r"summary\s+compensation\s+table", re.I)
+# D203-27 : en dessous, et sans tableau de paie, c'est une lettre ou un bulletin (FLNT, 926 signes).
+_PARTIAL_CHARS = 20_000
+NOT_ANNUAL = ("special", "partial")
 
 
 def document_text(raw: str) -> str:
-    """Le texte nu d'un dépôt, sans balise ni espace en trop."""
+    """Le texte nu d'un dépôt, sans balise ni espace en trop.
+
+    L'en-tête masqué d'un document balisé (COHU) précède sa couverture et la cachait (D203-27).
+    """
+    raw = _XBRL_HEADER.sub(" ", raw)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
 
 
 def circular_kind(text: str) -> str | None:
-    """`annual`, `special`, ou None quand le texte ne tranche pas (D203-26)."""
+    """`annual`, `special`, `partial`, ou None quand le texte ne tranche pas (D203-26, D203-27).
+
+    Une convocation cite souvent le tableau de paie sans le porter (ATYR, TTSH) : ce sont les
+    mentions de l'assemblée qui la désignent.
+    """
     start = text[:20_000]
     annual, special = len(_ANNUAL_MEETING.findall(start)), len(_SPECIAL_MEETING.findall(start))
+    if special > annual:
+        return "special"
     if _PAY_TABLE_TITLE.search(text):
-        return "annual" if annual and annual >= special else None
-    return "special" if special > annual else None
+        return "annual" if annual else None
+    return "partial" if 0 < len(text) < _PARTIAL_CHARS else None
 
 
 def _doubtful_circulars(recent: dict[str, Any], latest: int) -> list[int]:
-    """Les circulaires à lire, la dernière en tête ; vide quand l'index suffit (D203-26)."""
+    """Les circulaires à lire, la dernière en tête ; vide quand l'index suffit (D203-26).
+
+    Une dernière circulaire balisée n'est relue que si une autre la précède (D203-27) : ce qui
+    la suit n'est que sa révision.
+    """
     forms, dates = recent["form"], [str(d) for d in recent["filingDate"]]
     marks, files = recent.get("isInlineXBRL") or [], recent.get("fileNumber") or []
-    if len(marks) != len(forms) or marks[latest]:
+    if len(marks) != len(forms):
         return []
     if len(files) == len(forms) and str(files[latest]).startswith(("811-", "814-")):
         return []
     others = [
         i for i, form in enumerate(forms)
-        if i != latest
+        if (i > latest if marks[latest] else i != latest)
         and str(form).strip().upper() in (PROXY_FORM, "DEFR14A")
         and (date.fromisoformat(dates[latest]) - date.fromisoformat(dates[i])).days
         <= _SAME_CYCLE_DAYS
@@ -343,8 +361,8 @@ def _circular_by_kind(
 
     Un rapport annuel glissé entre l'annuelle et la convocation (BENF), une annuelle jamais
     balisée ou une convocation balisée (JAGX) trompaient l'index. On ne quitte la dernière que
-    si son texte convoque une assemblée extraordinaire et ne porte aucun tableau de paie.
-    `docs/phase0/circulaire-lue.md`.
+    si son texte convoque une assemblée extraordinaire, ou n'est qu'une pièce sans paie (FLNT).
+    `docs/phase0/circulaire-lue.md`, `docs/phase0/circulaire-balisee.md`.
     """
     def kind(index: int) -> str | None:
         return kinds.get(str(recent["accessionNumber"][index]).strip())
@@ -352,7 +370,7 @@ def _circular_by_kind(
     if kind(latest) == "annual":
         # INTC, GT : l'index a choisi la révision balisée de la même annuelle, plus complète.
         return chosen if kind(chosen) == "annual" else latest
-    if kind(latest) == "special":
+    if kind(latest) in NOT_ANNUAL:
         for index in _doubtful_circulars(recent, latest)[1:]:
             if kind(index) == "annual":
                 return index

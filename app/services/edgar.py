@@ -1470,7 +1470,10 @@ class EDGARService:
     #
     # v109 (D210-9) : des administrateurs retrouvés (MRVL, DAR, PTC) et un total faux corrigé. Un
     # payload v108 de TTI sert 135 426 $ pour la paie de Thomas Bates, qui est de 240 426 $.
-    _GOVERNANCE_CACHE_VERSION = "v109"
+    #
+    # v110 (D203-27) : une lettre (FLNT) ou une convocation balisée (GOSS) ne cache plus l'annuelle.
+    # Un payload v109 de FLNT n'a ni paie ni résolution.
+    _GOVERNANCE_CACHE_VERSION = "v110"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -1593,7 +1596,7 @@ class EDGARService:
         """D203-26 : ce que sont les circulaires, quand l'index seul ne le dit pas.
 
         Rien n'est lu chez la plupart des titres. Sinon la dernière, puis les autres seulement
-        si elle convoque une assemblée extraordinaire, jusqu'à la première annuelle. SEC muette :
+        si elle n'est pas une annuelle, jusqu'à la première annuelle. SEC muette :
         le choix de l'index reste, et False dit de ne pas cacher cette réponse sept jours.
         """
         rows = governance.circulars_to_read(submissions)
@@ -1614,7 +1617,7 @@ class EDGARService:
                     kind = kinds[row["accession_number"]] = governance.circular_kind(text)
                     if position and kind == "annual":
                         break
-                    if not position and kind != "special" and (
+                    if not position and kind not in governance.NOT_ANNUAL and (
                         kind is None or row["accession_number"] == chosen
                     ):
                         break

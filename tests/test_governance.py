@@ -2143,11 +2143,17 @@ _PAY = " Summary Compensation Table "
 def test_circular_kind_reads_the_meeting_and_the_pay_table():
     assert governance.circular_kind("Notice of Annual Meeting of Stockholders" + _PAY) == "annual"
     assert governance.circular_kind("Notice of Special Meeting of Stockholders") == "special"
-    # Un avis sans paie, une fusion qui joint la paie, un texte muet : rien n'est tranché.
-    assert governance.circular_kind("Notice of Annual Meeting") is None
-    assert governance.circular_kind("Special Meeting" + _PAY) is None
+    # LEXX : l'assemblée annuelle est aussi extraordinaire.
+    assert governance.circular_kind("2025 ANNUAL & SPECIAL MEETING" + _PAY) == "annual"
+    # D203-27 : une convocation qui cite la paie (ATYR), une lettre (FLNT).
+    assert governance.circular_kind("Special Meeting" + _PAY) == "special"
+    assert governance.circular_kind("Notice of Annual Meeting") == "partial"
+    # Un long avis sans paie, un texte vide : rien n'est tranché.
+    assert governance.circular_kind("Notice of Annual Meeting" + " vote" * 5_000) is None
     assert governance.circular_kind("") is None
     assert governance.document_text("<p>Special&nbsp;<b>Meeting</b></p>") == "Special Meeting"
+    hidden = "<ix:header><ix:hidden>ecd:PeoMember</ix:hidden></ix:header><p>Meeting</p>"
+    assert governance.document_text(hidden) == "Meeting"
 
 
 # BENF : un rapport annuel sépare l'annuelle de la convocation, l'index garde la convocation.
@@ -2176,6 +2182,20 @@ def test_select_proxy_follows_the_documents_when_the_index_is_not_enough():
     assert governance.select_proxy(index, {"C": "special", "A": None})["accession_number"] == "C"
 
 
+def test_select_proxy_passes_over_a_letter_or_a_marked_notice():
+    """D203-27 : FLNT, une lettre le lendemain de l'annuelle ; YEXT, une convocation balisée."""
+    letter = _readable(("DEF 14A", "2026-05-07", "L", 0), ("DEF 14A", "2026-05-06", "A", 0))
+    notice = _readable(("DEF 14A", "2026-11-13", "L", 1), ("DEF 14A", "2026-04-27", "A", 1))
+    for index, kind in ((letter, "partial"), (notice, "special")):
+        assert [r["accession_number"] for r in governance.circulars_to_read(index)] == ["L", "A"]
+        assert governance.select_proxy(index)["accession_number"] == "L"
+        found = governance.select_proxy(index, {"L": kind, "A": "annual"})
+        assert found["accession_number"] == "A"
+        assert found["later_filing"]["accession_number"] == "L"
+        # Aucune annuelle trouvée : la dernière reste.
+        assert governance.select_proxy(index, {"L": kind, "A": None})["accession_number"] == "L"
+
+
 def test_select_proxy_keeps_the_marked_revision_of_the_same_annual():
     """D203-26, INTC : l'annuelle, puis le lendemain sa révision balisée."""
     index = _readable(("DEFR14A", "2026-03-24", "R", 1), ("DEF 14A", "2026-03-23", "D", 0))
@@ -2185,7 +2205,8 @@ def test_select_proxy_keeps_the_marked_revision_of_the_same_annual():
 
 
 def test_circulars_to_read_is_empty_when_the_index_is_enough():
-    marked = _readable(("DEF 14A", "2026-10-19", "C", 1), ("DEF 14A", "2026-03-13", "A", 1))
+    # Balisée, elle n'est relue que si une autre la précède : ici, sa seule révision la suit.
+    marked = _readable(("DEFR14A", "2026-03-20", "R", 1), ("DEF 14A", "2026-03-13", "A", 1))
     alone = _readable(("DEF 14A", "2026-05-07", "C", 0), ("DEF 14A", "2025-04-25", "A", 1))
     fund = _readable(*_BENF)
     fund["filings"]["recent"]["fileNumber"] = ["814-00755"] * 3

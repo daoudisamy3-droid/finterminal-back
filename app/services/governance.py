@@ -1317,6 +1317,41 @@ def misscaled_net_income(
     return wrong
 
 
+def neighbour_end(end: str, reports: Iterable[str], sign: int) -> str | None:
+    """La fin d'exercice qu'un rapport annuel publie un an après (`sign` 1) ou avant (-1)."""
+    if not end:
+        return None
+    start = date.fromisoformat(end)
+    return next(
+        (e for e in reports if 350 <= (date.fromisoformat(e) - start).days * sign <= 380), None
+    )
+
+
+def matching_powers(value: float | None, reported: Iterable[float] | None) -> set[int]:
+    """Les puissances de dix qui font passer d'un bénéfice publié à `value`, à 1 % près."""
+    ratios = [abs(value / r) for r in reported or () if r and value]
+    return {k for r in ratios if abs(r / 10 ** (k := round(math.log10(r))) - 1) <= 0.01}
+
+
+def shifted_year_ends(
+    years: dict[str, float | None], reports: dict[str, list[float]]
+) -> dict[str, str]:
+    """D220-2 : date balisée -> vraie fin d'exercice, si TOUTE la circulaire est décalée d'un an.
+
+    Elastic date d'avril 2025 son exercice clos en avril 2026. Au moins deux bénéfices
+    doivent être ceux de l'exercice voisin, tous dans le même sens et à la même
+    échelle, et aucun celui de sa propre date. Mesures : `docs/phase0/exercice-voisin.md`.
+    """
+    if any(matching_powers(value, reports.get(end)) for end, value in years.items()):
+        return {}
+    for sign in (1, -1):
+        neighbours = {end: neighbour_end(end, reports, sign) for end, value in years.items() if value}
+        powers = [matching_powers(years[e], reports[n]) for e, n in neighbours.items() if n]
+        if len(powers) >= 2 and set.intersection(*powers):
+            return {e: n for e, n in neighbours.items() if n}
+    return {}
+
+
 def withhold_net_income(
     years: list[dict[str, Any]], reports: dict[str, list[float]]
 ) -> list[dict[str, Any]]:

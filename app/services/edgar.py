@@ -69,6 +69,9 @@ OWNERSHIP_HARD_TIMEOUT_SECONDS = 18.0
 # tient en 0,9 à 12,6 s (médiane 4,7 s) — 18 s laisse la marge sans jamais
 # dépasser le budget de 20 s du front.
 GOVERNANCE_HARD_TIMEOUT_SECONDS = 18.0
+# D203-26 : en plus du plafond ci-dessus. Un document se lit en 0,9 s (médiane), 4,4 s au pire,
+# quatre au plus ; au-delà on garde le choix de l'index.
+CIRCULAR_KINDS_TIMEOUT_SECONDS = 6.0
 
 # Même plafond pour un document de résultats (13-2b). Mesuré en 13-1 : 122
 # documents lus en 13 minutes depuis le poste, soit 6,4 s en moyenne par
@@ -1455,7 +1458,10 @@ class EDGARService:
     #
     # v105 (D210-8) : les administrateurs portent `unclassified`, et leur nom n'a plus d'appel de
     # note. Un payload v104 d'ARCT ne sert que les totaux, et SCHW « Brian M. Levitt6 ».
-    _GOVERNANCE_CACHE_VERSION = "v105"
+    #
+    # v106 (D203-26) : l'annuelle cachée par une convocation se trouve en lisant le document quand
+    # l'index ne suffit pas. Un payload v105 de BENF, PYXS ou UPXI n'a aucune paie.
+    _GOVERNANCE_CACHE_VERSION = "v106"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -1519,7 +1525,8 @@ class EDGARService:
         cache_key: str,
     ) -> dict[str, Any]:
         """La circulaire, de l'index résolu au payload caché 7 jours."""
-        selection = governance.select_proxy(submissions)
+        kinds, all_read = await self._circular_kinds(symbol, submissions)
+        selection = governance.select_proxy(submissions, kinds)
 
         if selection is None and not governance.has_extra_pages(submissions):
             # Aucun proxy, et rien au-delà de `recent` : l'émetteur n'en a pas
@@ -1564,11 +1571,50 @@ class EDGARService:
             )
 
         result["cik_source"] = cik_source
-        if await self._check_against_reports(
+        checked = await self._check_against_reports(
             symbol, result, (selection or {}).get("cik") or (cik_source or {}).get("cik")
-        ):
+        )
+        if checked and all_read:
             await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
+
+    async def _circular_kinds(
+        self, symbol: str, submissions: Any
+    ) -> tuple[dict[str, str | None], bool]:
+        """D203-26 : ce que sont les circulaires, quand l'index seul ne le dit pas.
+
+        Rien n'est lu chez la plupart des titres. Sinon la dernière, puis les autres seulement
+        si elle convoque une assemblée extraordinaire, jusqu'à la première annuelle. SEC muette :
+        le choix de l'index reste, et False dit de ne pas cacher cette réponse sept jours.
+        """
+        rows = governance.circulars_to_read(submissions)
+        if not rows:
+            return {}, True
+        chosen = governance.select_proxy(submissions)["accession_number"]
+        kinds: dict[str, str | None] = {}
+        try:
+            self._ensure_enabled()
+            assert self.client is not None
+            async with asyncio.timeout(CIRCULAR_KINDS_TIMEOUT_SECONDS):
+                for position, row in enumerate(rows):
+                    await self.limiter.acquire()
+                    resp = await self.client.get(row["document_url"])
+                    if resp.status_code != 200:
+                        raise SourceUnavailableError("edgar", f"HTTP {resp.status_code}")
+                    text = await asyncio.to_thread(governance.document_text, resp.text)
+                    kind = kinds[row["accession_number"]] = governance.circular_kind(text)
+                    if position and kind == "annual":
+                        break
+                    if not position and kind != "special" and (
+                        kind is None or row["accession_number"] == chosen
+                    ):
+                        break
+        except (SourceUnavailableError, httpx.HTTPError, OSError) as e:  # TimeoutError compris
+            logger.warning(
+                "edgar governance %s : circulaires non lues : %s: %s", symbol, type(e).__name__, e,
+            )
+            return {}, False
+        return kinds, True
 
     async def _check_against_reports(self, symbol: str, result: dict[str, Any], cik: Any) -> bool:
         """D220, D220-3 : bénéfice net et mesure choisie, contre les rapports annuels.

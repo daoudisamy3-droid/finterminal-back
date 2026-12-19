@@ -2137,6 +2137,62 @@ def test_select_proxy_keeps_the_latest_when_it_is_marked_or_nothing_is():
     assert marked["later_filing"] is unmarked["later_filing"] is None
 
 
+_PAY = " Summary Compensation Table "
+
+
+def test_circular_kind_reads_the_meeting_and_the_pay_table():
+    assert governance.circular_kind("Notice of Annual Meeting of Stockholders" + _PAY) == "annual"
+    assert governance.circular_kind("Notice of Special Meeting of Stockholders") == "special"
+    # Un avis sans paie, une fusion qui joint la paie, un texte muet : rien n'est tranché.
+    assert governance.circular_kind("Notice of Annual Meeting") is None
+    assert governance.circular_kind("Special Meeting" + _PAY) is None
+    assert governance.circular_kind("") is None
+    assert governance.document_text("<p>Special&nbsp;<b>Meeting</b></p>") == "Special Meeting"
+
+
+# BENF : un rapport annuel sépare l'annuelle de la convocation, l'index garde la convocation.
+_BENF = (("DEF 14A", "2026-10-19", "C", 0), ("10-K", "2026-06-30", "K", 1),
+         ("DEF 14A", "2026-03-13", "A", 1))
+
+
+def _readable(*rows: tuple[str, str, str, int]) -> dict[str, Any]:
+    index = _marked_index(*rows)
+    index["filings"]["recent"]["primaryDocument"] = [f"{row[2]}.htm" for row in rows]
+    return index
+
+
+def test_select_proxy_follows_the_documents_when_the_index_is_not_enough():
+    """D203-26, BENF."""
+    index = _readable(*_BENF)
+    assert governance.select_proxy(index)["accession_number"] == "C"
+    assert [r["accession_number"] for r in governance.circulars_to_read(index)] == ["C", "A"]
+    assert governance.circulars_to_read(index)[1]["document_url"].endswith("/data/67347/A/A.htm")
+    found = governance.select_proxy(index, {"C": "special", "A": "annual"})
+    assert found["accession_number"] == "A"
+    assert found["later_filing"]["accession_number"] == "C"
+    # La dernière est la nouvelle annuelle, ou son texte ne tranche pas : rien ne change.
+    for kind in ("annual", None):
+        assert governance.select_proxy(index, {"C": kind, "A": "annual"})["accession_number"] == "C"
+    assert governance.select_proxy(index, {"C": "special", "A": None})["accession_number"] == "C"
+
+
+def test_select_proxy_keeps_the_marked_revision_of_the_same_annual():
+    """D203-26, INTC : l'annuelle, puis le lendemain sa révision balisée."""
+    index = _readable(("DEFR14A", "2026-03-24", "R", 1), ("DEF 14A", "2026-03-23", "D", 0))
+    assert governance.select_proxy(index, {"D": "annual", "R": "annual"})["accession_number"] == "R"
+    # OPK en 2024 : ce qui suit l'annuelle n'est qu'un complément balisé.
+    assert governance.select_proxy(index, {"D": "annual", "R": None})["accession_number"] == "D"
+
+
+def test_circulars_to_read_is_empty_when_the_index_is_enough():
+    marked = _readable(("DEF 14A", "2026-10-19", "C", 1), ("DEF 14A", "2026-03-13", "A", 1))
+    alone = _readable(("DEF 14A", "2026-05-07", "C", 0), ("DEF 14A", "2025-04-25", "A", 1))
+    fund = _readable(*_BENF)
+    fund["filings"]["recent"]["fileNumber"] = ["814-00755"] * 3
+    for index in (marked, alone, fund, _marked_index(*_BENF), submissions_xom(), None):
+        assert governance.circulars_to_read(index) == []
+
+
 def test_has_extra_pages_separates_the_two_causes_of_an_empty_selection():
     """Sans ce discriminant, on paierait le repli coûteux pour rien sur XOM."""
     assert governance.has_extra_pages(submissions_jpm_out_of_window()) is True
@@ -2522,6 +2578,40 @@ def test_governance_falls_back_to_listing_only_for_large_filers(monkeypatch):
     run(service.get_governance("JPM"))
     # `selection` à None = « débrouille-toi, liste-les ».
     assert captured and captured[0][1] is None
+
+
+@pytest.mark.parametrize(("status", "chosen", "cached"), [(200, "A", 1), (503, "C", 0)])
+def test_governance_reads_the_circulars_the_index_cannot_tell_apart(
+    monkeypatch, status, chosen, cached
+):
+    """D203-26, BENF. SEC muette : le choix de l'index, et rien n'est gardé sept jours."""
+    import httpx
+
+    service = _service(monkeypatch)
+    monkeypatch.setattr(service, "get_submissions", lambda s: _async(_readable(*_BENF)))
+    texts = {"C.htm": "<p>Special Meeting</p>", "A.htm": "<p>Annual Meeting</p>" + _PAY}
+
+    class _Client:
+        async def get(self, url: str) -> httpx.Response:
+            return httpx.Response(status, text=texts[url.rsplit("/", 1)[1]])
+
+    seen: list[Any] = []
+
+    async def fake_metered(fn: Any, symbol: str, selection: Any) -> Any:
+        seen.append(selection)
+        return governance.build_payload(symbol, proxy=None)
+
+    async def fake_set(key: str, value: Any, ttl: int) -> None:
+        if ":GOVERNANCE:" in key.upper():
+            stored.append(key)
+
+    stored: list[str] = []
+    service.client = _Client()
+    monkeypatch.setattr(service, "_run_metered", fake_metered)
+    monkeypatch.setattr(service.cache, "set", fake_set)
+    run(service.get_governance("BENF"))
+    assert seen[0]["accession_number"] == chosen
+    assert len(stored) == cached
 
 
 def test_governance_timeout_becomes_a_clean_503(monkeypatch):

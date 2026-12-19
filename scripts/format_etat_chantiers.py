@@ -28,12 +28,14 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 ETAT = ROOT / "docs" / "etat-chantiers.json"
+FILE = ROOT / "docs" / "chantiers.md"
 
 LIVRE = "LIVRÉ"
 # `pr_ouvertes` décrit l'état de GitHub, pas celui de ce fichier : il n'est pas
@@ -66,6 +68,43 @@ def misplaced(data: dict[str, Any]) -> list[str]:
                     f"manquantes {missing or '—'}"
                 )
     return out
+# **4. La ligne qui n'arrive JAMAIS dans la vue.** Trouvé le 2026-12-19 : la file
+# portait 587 lots quand la vue n'en comptait que 562, et les **25 lignes
+# manquantes étaient les lots PRÊTS du Parallèle** — le travail classé
+# prioritaire, invisible sur le téléphone. Trois références périmées traînaient
+# en sens inverse. Les compteurs de la barre étaient JUSTES : ils dérivent du
+# tableau, et c'est le tableau qui avait un trou. Une dérivation ne vaut que ce
+# que vaut ce dont elle dérive, donc la vue est désormais confrontée à la file.
+_A_UN_CHIFFRE = re.compile(r"\d")
+
+
+def queue_refs() -> list[str]:
+    """Les références de `docs/chantiers.md`, dans l'ordre du document.
+
+    Le découpage des cellules doit rendre son `|` à un `\\|` échappé, sinon une
+    note qui en porte un décale toute la ligne.
+    """
+    out: list[str] = []
+    for line in FILE.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.replace("\x00", "|").strip() for c in line.replace("\\|", "\x00").split("|")]
+        if any(c.replace("*", "").strip().lower() == "état" for c in cells):
+            continue
+        ref = cells[1].replace("*", "").strip() if len(cells) > 1 else ""
+        if ref and _A_UN_CHIFFRE.search(ref) and not set(ref) <= set("-: "):
+            out.append(ref)
+    return out
+
+
+def ref_drift(data: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Ce que la file porte et que la vue ignore, et l'inverse."""
+    if not FILE.exists():
+        return [], []
+    queue = queue_refs()
+    seen = [entry["ref"] for entry in data.get("chantiers", [])]
+    return ([r for r in queue if r not in set(seen)],
+            [r for r in seen if r not in set(queue)])
 
 
 def derive(data: dict[str, Any]) -> dict[str, int]:
@@ -134,6 +173,15 @@ def main(argv: list[str] | None = None) -> int:
         # reformatage la rendrait plus difficile à retrouver, pas moins.
         return 1
     wanted = derive(data)
+    absents, perimes = ref_drift(data)
+    if absents or perimes:
+        for ref in absents:
+            sys.stderr.write(f"la file porte {ref}, la vue ne le connait pas\n")
+        for ref in perimes:
+            sys.stderr.write(f"la vue porte {ref}, la file ne le connait plus\n")
+        # Les compteurs dériveraient juste d'un tableau incomplet : on refuse
+        # de rendre un chiffre exact sur une matière qui ne l'est pas.
+        return 1
     drift = []
     for bar in data["barre"]:
         if bar["cle"] in DERIVED and bar["valeur"] != wanted[bar["cle"]]:

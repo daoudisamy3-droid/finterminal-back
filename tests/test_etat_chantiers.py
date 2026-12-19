@@ -187,3 +187,39 @@ def test_every_queue_row_sits_in_the_table_of_its_prefix():
                     f"en-tête ligne {table['entete']}"
                 )
     assert fautives == [], "\n".join(fautives)
+def test_the_view_carries_every_line_of_the_queue_and_no_other():
+    """La vue et la file portent les MÊMES références.
+
+    Mesuré le 2026-12-19 : la file portait 587 lots quand la vue n'en comptait
+    que 562, et les **25 lignes manquantes étaient les lots PRÊTS du Parallèle**
+    — le travail classé prioritaire, invisible sur le téléphone. Trois
+    références (`R75-10`, `R75-11`, `R75-15`) traînaient en sens inverse.
+
+    Le point à retenir : **les compteurs de la barre étaient JUSTES.** Ils
+    dérivent du tableau, exactement comme ce fichier l'exige depuis le
+    2026-11-09 — et c'est le tableau qui avait un trou. Une dérivation ne vaut
+    que ce dont elle dérive, donc la vue est maintenant confrontée à sa source.
+    """
+    absents, perimes = f.ref_drift(_data())
+    assert absents == [], f"la file les porte, la vue les ignore : {absents}"
+    assert perimes == [], f"la vue les porte, la file ne les connaît plus : {perimes}"
+
+
+def test_a_missing_or_invented_line_makes_the_check_fail(tmp_path, monkeypatch, capsys):
+    """Le contrôle doit REFUSER, pas corriger en silence.
+
+    Sans ce test, le garde-fou pourrait ne rien détecter sans que rien ne le
+    dise : c'est le défaut qu'il est censé fermer, un cran au-dessus.
+    """
+    data = _data()
+    retire = data["chantiers"][-1]["ref"]
+    data["chantiers"] = data["chantiers"][:-1] + [
+        {"ref": "ZZ999", "type": "lot", "titre": "inventée", "etat": "PRÊT", "pr": "", "note": ""}
+    ]
+    faux = tmp_path / "etat-chantiers.json"
+    faux.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    monkeypatch.setattr(f, "ETAT", faux)
+
+    assert f.main(["--check"]) == 1
+    erreurs = capsys.readouterr().err
+    assert retire in erreurs and "ZZ999" in erreurs

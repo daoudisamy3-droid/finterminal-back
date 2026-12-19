@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 10:35 UTC — pilote local (Opus) : D220-4, des exercices mille fois trop petits (`#1256`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : les exercices d'une même circulaire sont comparés entre eux ; `HAE`, `KMX`, `MOS`, `ALTO` ne servent plus de mesure mille ou un million de fois trop petite. Cache `v107`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 4 sociétés sur 1 201, relues dans leur texte. Panel 2024 : une erreur sur deux (BioCryst, 133 000 $ réels), règle changée. Panel 2023 (964 circulaires) : aucune erreur, aucun cas.
+- **Preuve mince** : un seul cas neuf juste (`NWPX`) sur 1 988 circulaires ; le critère des cinq cas est manqué, écrit.
+- **Relu en production** : D203-26 (`PYXS`) et D210-8 (`ARCT`) conformes.
+- **Outil** : `companyfacts.zip` ne garde que la dernière circulaire de chaque société ; les anciennes se lisent une à une par leur `_htm.xml` (l'archive `-xbrl.zip` porte les images, jusqu'à 19 Mo).
+- **À relire après déploiement** : `ticker_governance("HAE")`, 2025 et 2026 à `null`.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D212-12, D210-9, D203-27, D220-5.
+
 ## 2026-12-19 09:30 UTC — pilote local (Opus) : D203-26, l'annuelle cachée par une convocation (`#1255`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts ; F149 dernière livrée, donc tour du back, première dette.

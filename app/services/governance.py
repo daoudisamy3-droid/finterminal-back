@@ -5722,6 +5722,105 @@ def read_last_directors(extractor: Any) -> None:
     extractor._reads_last_directors = True
 
 
+# D210-10 (`docs/phase0/administrateurs-deux-exercices.md`) : plusieurs exercices par administrateur.
+_DATED_CELL = re.compile(r"(?:fy|fiscal(?:\s*year)?)?\s*(20\d\d)\s*(?:\(\w{1,2}\))?", re.I)
+# Le détail d'« All Other Compensation » des dirigeants (IBOC, Mercury General) compte aussi des jetons.
+_PERKS = re.compile(r"perquisite|contribution|premium|allowance|\bdues\b|total\s*all\s*other", re.I)
+
+
+def _is_function(name: str) -> bool:
+    """« Independent Director », pas « Thomas M. Sauve, Director » (RMCO)."""
+    name = _person_name(name)
+    return bool(_TITLE_LINE.match(name) or not _INITIALLED_NAME.match(name) and _FUNCTION_WORD.search(name))
+
+
+def _latest_year_rows(raw: list[list[str]]) -> list[list[str]] | None:
+    """Le tableau réduit à son dernier exercice, colonne de l'exercice vidée ; ou `None` s'il n'en a qu'un.
+
+    La fonction est souvent sous le nom, sur la ligne de l'exercice d'avant : GRUSF servait
+    « Independent Director » à 157 234 $, la paie 2024 de Stephen Gledhill.
+    """
+    dated: dict[int, tuple[int, int]] = {}
+    for i, row in enumerate(raw):
+        written = [(j, _flat_cell(c)) for j, c in enumerate(row) if _flat_cell(c)]
+        year = next(((j, m) for j, c in written[:2] if (m := _DATED_CELL.fullmatch(c))), None)
+        if year and len(written) > 2:
+            dated[i] = (year[0], int(year[1].group(1)))
+    if len({year for _, year in dated.values()}) < 2:
+        return None
+    first, latest = min(dated), max(year for _, year in dated.values())
+    if _PERKS.search(" ".join(c for row in raw[:first] for c in row)):
+        return None
+    kept, above = list(raw[:first]), None
+    for i, row in enumerate(raw[first:], first):
+        if i not in dated:
+            kept.append(row)  # un nom seul sur sa ligne, une somme : les lectures savent les juger
+            continue
+        column, year = dated[i]
+        own = next((j for j, c in enumerate(row[:column]) if _flat_cell(c)), None)
+        name = None if own is None or _is_function(_flat_cell(row[own])) else _flat_cell(row[own]).rstrip(" ,")
+        if year < latest:
+            above = name or above
+            continue
+        line = [*row[:column], "", *row[column + 1:]]
+        if name or above:
+            line[own if own is not None else 0] = name or above
+        kept.append(line)
+        above = None
+    return kept
+
+
+def _corrects_functions(before: list, after: list) -> bool:
+    """Rien n'était servi, ou une fonction l'était pour une personne. Aucune personne ne change."""
+    def amounts(entry: Any) -> list:
+        return [getattr(entry, c) for c in _DIRECTOR_COLUMNS]
+
+    def bare(entry: Any) -> str:
+        return _person_name(_flat_cell(entry.name)).rstrip(" ,")
+
+    people = [e for e in before if not _is_function(_flat_cell(e.name))]
+    found = {bare(e): amounts(e) for e in after}
+    return (len(found) == len(after) and (not before or len(people) < len(before))
+            and all(found.get(bare(e)) == amounts(e) for e in people if any(v is not None for v in amounts(e))))
+
+
+def read_latest_year_directors(extractor: Any) -> None:
+    """D210-10 : plusieurs exercices par administrateur, seul le dernier est servi.
+
+    GRUSF, OPTX et AERG servaient une fonction pour une personne, avec la paie de l'année
+    d'avant ; AIM ne servait rien. Posé après D210-9.
+    """
+    if getattr(extractor, "_reads_latest_year_directors", False):
+        return
+    extract = extractor.extract_director_compensation
+
+    def extract_director_compensation(tree: Any) -> Any:
+        entries = extract(tree)
+        if not hasattr(tree, "iter") or entries and not any(_is_function(_flat_cell(e.name)) for e in entries):
+            return entries
+        for table in tree.iter("table"):
+            words = table.text_content().lower()
+            if ("total" not in words or not ("fees" in words or "retainer" in words)
+                    or table.find(".//table") is not None):
+                continue
+            raw = _latest_year_rows(extractor._extract_table_grid(table))
+            if raw is None:
+                continue
+            grid, unit = _mended_board_grid(raw, extractor._classify_dir_comp_column, extractor._parse_comp_dollar)
+            if grid is None:
+                continue
+            found = [e for e in extract(_page_of(tree, grid, "Director Compensation")) or []
+                     if any(getattr(e, c) is not None for c in _DIRECTOR_COLUMNS)]
+            if _whole_director_table(found, grid) and _corrects_functions(entries or [], found):
+                return found if unit == 1 else [
+                    replace(e, **{c: v / unit for c in _DIRECTOR_COLUMNS
+                                  if (v := getattr(e, c)) is not None}) for e in found]
+        return entries
+
+    extractor.extract_director_compensation = extract_director_compensation
+    extractor._reads_latest_year_directors = True
+
+
 # D207 : la recommandation du conseil n'est qu'une PHRASE du conseil.
 _HOLDERS = r"(?:share|stock)(?:holder|owner)s?"
 # D212-9 : « that THE stockholders vote », « voting », « cast your vote », « “ FOR ” ».

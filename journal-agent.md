@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 07:32 UTC — pilote local (Opus) : D212-11, les intitulés de votes coupés (`#1252`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : le titre du corps remplace l'intitulé coupé au sommaire, et ce qui déborde est retiré. Cache `v104`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 185 intitulés corrigés sur 1 814 circulaires, aucune résolution ajoutée ou retirée. Panel neuf de 120 : 20 changés, tous justes, règle non retouchée.
+- **Relu en production** : D212-10 (`TMDX` n° 3 entier, `FOR`) et D212-5 (`KMT`, trois résolutions) conformes.
+- **À relire après déploiement** : `ticker_governance("RS")`, n° 2 et n° 4.
+- **Au réveil suivant** : une ligne `F…` si une est prête, sinon D210-8, D203-26, D220-4, D212-12.
+
 ## 2026-12-19 07:00 UTC — pilote local (Opus) : D212-10, les avis du conseil donnés en liste (`#1251`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

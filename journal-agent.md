@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 03:55 UTC — pilote local (Opus) : D220-2, des paies datées un an trop tôt (`#1247`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête. D220-2, première dette du tableau, servait des dates fausses.
+- **Fait** : `ESTC`, `AMSC` et `HHS` (3 sur 1 851) dataient **toute** leur ligne un an trop tôt, paie comprise. Les rapports annuels le prouvent, `fiscal_year_end` est corrigée, `fiscal_year_end_tagged` garde l'autre. Cache `v100`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : critères poussés avant lecture ; par la vraie route, la paie retombe sur le tableau de paie du même exercice. `EOG` et `TMDX` inchangés. Preuve mince : deux des trois cas étaient connus.
+- **Trouvé en route** : le gel de D220 ne venait pas du code livré (un concept de trop). Refait, mêmes sociétés retirées, comptes annexes corrigés.
+- **Relu en production** : `JAKK`, six lignes de paie (D203-25) et bénéfice à `null` (D220). `ANET` non relu.
+- **Environnement** : la suite complète a pris plus de dix minutes cette fois (`mesures/suite_parallele.py`, à lancer en arrière-plan).
+- **À relire après déploiement** : `ticker_governance("ESTC")` (dernier exercice 2026-04-30), `("HHS")` (2025-12-31, paie 1 031 938), `("EOG")`.
+- **Au réveil suivant** : F148 si D220-2 est en ligne, sinon D220-3, D212-5, D212-10, D210-8, D203-26.
+
 ## 2026-12-19 03:35 UTC — pilote local (Opus) : D220, des bénéfices à une échelle fausse (`#1246`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête. D212-5 était la première dette ; D220, relevée en relisant `JAKK`, est passée devant parce qu'elle servait un montant faux.

@@ -2,6 +2,7 @@
 
     python -m scripts.format_etat_chantiers            # écrit le fichier
     python -m scripts.format_etat_chantiers --check     # échoue si ce n'est pas la forme
+    python -m scripts.format_etat_chantiers --pr-ouvertes 2   # relevé sur GitHub, daté
 
 Deux pièges se sont produits plusieurs fois le 2026-11-09, et ce script existe
 pour les fermer tous les deux.
@@ -9,9 +10,9 @@ pour les fermer tous les deux.
 **1. Les compteurs écrits à la main.** `lots_total` a été écrit 24 puis 26 puis
 27 pour un contenu qui disait autre chose, `dettes_ouvertes` 7 pour 6, et une
 expression régulière a un jour mangé une ligne du tableau en laissant le fichier
-valide. Les quatre compteurs de la barre se DÉDUISENT du tableau : un chiffre
-écrit à la main est un chiffre qui se périme. Seul `pr_ouvertes` reste une
-saisie — il décrit GitHub, pas ce fichier.
+valide. Les compteurs de la barre se DÉDUISENT : un chiffre écrit à la main est
+un chiffre qui se périme. Seul `pr_ouvertes` reste une saisie — il décrit GitHub,
+pas ce fichier — et son libellé porte donc l'heure du relevé.
 
 **2. Le reformatage involontaire.** Un `json.dumps(indent=2)` nu éclate chaque
 entrée sur sept lignes : le diff passe de trois lignes à cinq cents, et le
@@ -26,6 +27,7 @@ des lignes.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import io
 import json
 import re
@@ -36,11 +38,15 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 ETAT = ROOT / "docs" / "etat-chantiers.json"
 FILE = ROOT / "docs" / "chantiers.md"
+FEUILLES = ROOT / "docs" / "feuilles.json"
 
 LIVRE = "LIVRÉ"
 # `pr_ouvertes` décrit l'état de GitHub, pas celui de ce fichier : il n'est pas
-# dérivable d'ici, donc il est laissé tel quel.
-DERIVED = ("lots_livres", "lots_total", "dettes_ouvertes")
+# dérivable d'ici, donc il est laissé tel quel, et DATÉ dans son libellé.
+DERIVED = (
+    "feuilles_livrees", "feuilles_total", "lots_livres", "lots_total", "dettes_ouvertes"
+)
+DATED_LABEL = re.compile(r"\d{2}/\d{2}/\d{4} \d{2}:\d{2} UTC")
 
 # **3. La ligne rangée dans le mauvais tableau.** Trouvé le 2026-11-09 : la
 # dette D7 avait été insérée dans `journal` au lieu de `chantiers`. Le fichier
@@ -107,10 +113,38 @@ def ref_drift(data: dict[str, Any]) -> tuple[list[str], list[str]]:
             [r for r in seen if r not in set(queue)])
 
 
+# **5. Les feuilles comptées à la main.** Mesuré le 2026-12-19 (D222) : la barre
+# disait 172 sur 176 depuis le 2026-12-11, alors qu'une feuille avait été livrée
+# et deux écartées. `docs/feuilles.json` relie chaque feuille à ses lignes de la
+# file ; seule l'ENTRÉE d'une feuille neuve dans l'arbre reste une saisie.
+def leaf_state(leaf: dict[str, Any], states: dict[str, str]) -> str:
+    """`livree`, `ecartee` (hors du total) ou `ouverte`.
+
+    Une feuille écartée dont toutes les lignes finissent livrées est livrée :
+    c'est ainsi que Fama-French rentrera dans le compte si sa mesure passe.
+    """
+    refs = leaf["refs"]
+    if leaf["livree"] or (refs and all(states.get(r) == LIVRE for r in refs)):
+        return "livree"
+    return "ecartee" if leaf["ecartee"] else "ouverte"
+
+
+def derive_leaves(data: dict[str, Any]) -> dict[str, int]:
+    register = json.loads(FEUILLES.read_text(encoding="utf-8"))
+    states = {r["ref"]: r["etat"] for r in data["chantiers"]}
+    found = [leaf_state(leaf, states) for leaf in register["feuilles"]]
+    delivered = register["livrees_dans_la_copie"] + found.count("livree")
+    return {
+        "feuilles_livrees": delivered,
+        "feuilles_total": delivered + found.count("ouverte"),
+    }
+
+
 def derive(data: dict[str, Any]) -> dict[str, int]:
-    """Les trois compteurs que le tableau porte déjà."""
+    """Les compteurs que le tableau et le registre des feuilles portent déjà."""
     rows = data["chantiers"]
     return {
+        **derive_leaves(data),
         "lots_livres": sum(
             1 for r in rows if r["type"] == "lot" and r["etat"] == LIVRE
         ),
@@ -159,7 +193,9 @@ def render(data: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--pr-ouvertes", type=int, metavar="N")
     args = parser.parse_args(argv)
 
     data = json.loads(ETAT.read_text(encoding="utf-8"))
@@ -181,6 +217,14 @@ def main(argv: list[str] | None = None) -> int:
             sys.stderr.write(f"la vue porte {ref}, la file ne le connait plus\n")
         # Les compteurs dériveraient juste d'un tableau incomplet : on refuse
         # de rendre un chiffre exact sur une matière qui ne l'est pas.
+        return 1
+    pulls = next(b for b in data["barre"] if b["cle"] == "pr_ouvertes")
+    if args.pr_ouvertes is not None:
+        now = dt.datetime.now(dt.timezone.utc)
+        pulls["valeur"] = args.pr_ouvertes
+        pulls["libelle"] = f"PR ouvertes au {now:%d/%m/%Y %H:%M} UTC"
+    elif not DATED_LABEL.search(pulls["libelle"]):
+        sys.stderr.write("pr_ouvertes sans date : relancer avec --pr-ouvertes N\n")
         return 1
     drift = []
     for bar in data["barre"]:
@@ -212,8 +256,7 @@ def main(argv: list[str] | None = None) -> int:
         # comme un échec. Mesuré sur ce script même, le 2026-11-09.
         sys.stdout.write(f"compteur {cle} corrige : {was} -> {now}\n")
     sys.stdout.write(
-        "lots %d/%d, dettes ouvertes %d\n"
-        % (wanted["lots_livres"], wanted["lots_total"], wanted["dettes_ouvertes"])
+        "feuilles %d/%d, lots %d/%d, dettes ouvertes %d\n" % tuple(wanted[c] for c in DERIVED)
     )
     return 0
 

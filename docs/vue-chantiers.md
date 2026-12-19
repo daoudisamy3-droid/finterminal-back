@@ -21,6 +21,10 @@ source distincte du même fichier :
 | `chantiers` | une ligne par lot et par dette : `ref`, `type`, `titre`, `etat`, `pr`, `note` |
 | `journal` | la plus récente en tête : `date`, `etape`, `resultat`, `suite` |
 
+Les compteurs de `barre` dérivent de `chantiers` et de `docs/feuilles.json` (une
+feuille de l'arbre, ses lignes de la file). Seul `pr_ouvertes` est un relevé :
+`python -m scripts.format_etat_chantiers --pr-ouvertes N` l'écrit avec son heure.
+
 `statut` vaut `EN COURS` ou `AU REPOS`, en capitales — la page ne fait battre son
 point que sur `EN COURS`, comparé à cette valeur exacte.
 

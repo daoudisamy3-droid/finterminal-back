@@ -1470,9 +1470,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         faute d'intitulé reconnu, la ligne étant alors sous son `total` ; `null` :
         tableau non reconnu, on ne sait pas.
 
-        `unclassified` (dirigeants) : les montants publiés que nous ne rangeons dans
-        aucune case, chacun sous l'intitulé de l'émetteur (PRK, « Annual Incentive
-        Compensation » : prime ou intéressement, il ne le dit pas). Servis seulement
+        `unclassified` (dirigeants, administrateurs) : les montants publiés que nous
+        ne rangeons dans aucune case, chacun sous l'intitulé de l'émetteur (PRK,
+        « Annual Incentive Compensation » : prime ou intéressement, il ne le dit pas ;
+        FEMY, administrateurs, « Awards »). Servis seulement
         si la ligne fait alors son total ; `null` : rien à ajouter, ou on ne sait pas.
 
         `rows_off_total` (dirigeants, administrateurs) : lignes servies dont les

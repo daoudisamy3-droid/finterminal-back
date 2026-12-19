@@ -1452,7 +1452,10 @@ class EDGARService:
     #
     # v104 (D212-11) : les intitulés coupés ou qui débordent. Un payload v103 de RS sert
     # « Stockholder Proposal Requiring ».
-    _GOVERNANCE_CACHE_VERSION = "v104"
+    #
+    # v105 (D210-8) : les administrateurs portent `unclassified`, et leur nom n'a plus d'appel de
+    # note. Un payload v104 d'ARCT ne sert que les totaux, et SCHW « Brian M. Levitt6 ».
+    _GOVERNANCE_CACHE_VERSION = "v105"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

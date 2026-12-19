@@ -52,3 +52,33 @@ jamais la même circulaire.
 `SOLS` et `ARCT` retrouvent leurs jetons et leurs attributions, `SHO` ses actions ; `OSTX` (« Fair value of options
 granted »), `GLOO`, `ZOMDF`, `WGS`, `XHR`, `PRDO`, `NNI`, `CIZN`, `MCFT`, `RNGR`, `BNC`, `UNF` sous l'intitulé de l'émetteur.
 Noms : 209 nettoyés dans 71 grilles (`MSFT`, `VZ`, `C`, `MS`…), aucun nom abîmé.
+
+## Résultats (2026-12-19)
+
+252 circulaires lues à la SEC (12 témoins, 240 neuves), aucune en erreur. Règle non retouchée, ni après les gels ni
+après le panel.
+
+| Critère | Résultat |
+|---|---|
+| C0 | tenu : `ARCT` sept lignes rangées, une seule hors total (Slaoui, 500 $) ; `FEMY` et `NAII` sous leur intitulé ; quatre noms nets |
+| C1 | tenu : aucun montant servi ne change, sur 1 730 lignes en direct et 16 775 gelées |
+| C2 | **sans objet : aucune ligne complétée sur les 240 circulaires neuves.** Ce panel prouve que la règle n'invente rien, pas qu'elle range bien |
+| C3 | tenu : `PODD`, `AMN`, `RPRX`, `SDOT`, `LQDT` inchangés |
+| C4 | tenu : 18 noms changés chez six sociétés, seul l'appel de note est parti |
+| C5 | tenu : 0,01 s |
+
+Ce qui montre que la règle range bien, ce sont les grilles gelées : 76 lignes chez 14 sociétés que personne ne
+connaissait quand elle a été écrite, toutes justes. Mais elles ont été lues avant que les critères soient posés : c'est
+une preuve moins forte qu'un panel neuf.
+
+Relu par la vraie route : `ARCT`, `FEMY`, `SOLS` (8 lignes retrouvent jetons et actions), `SCHW` ; `TMDX` inchangé.
+
+## Limites
+
+- Tout ou rien par ligne : chez `SHO`, deux administrateurs ont en plus un don égalé, donc leurs actions sont dans
+  `unclassified` quand celles des six autres sont dans leur case.
+- Un tableau en milliers dont aucun montant n'atteint mille (« 105 ») n'est pas relu : `null`.
+- Un intitulé est servi tel quel, même s'il dit peu seul : « OTHER » (`MCFT`).
+- L'écran ne montre pas encore `unclassified` pour les administrateurs : F149. Les montants rangés dans leur case, si.
+- Non faits, à D210-9 : les tableaux vides, les dirigeants de `WAB`, `GETY`, `AMN`, et les sociétés dont plusieurs
+  administrateurs restent hors de leur total.

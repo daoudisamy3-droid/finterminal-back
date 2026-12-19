@@ -69,3 +69,31 @@ règle. Les quatre sociétés du §1 et NWPX restent touchées.
 La circulaire déposée en **2023** par les mêmes sociétés (`--panel neuf2`), exercices 2020 à
 2022. Mêmes critères, C2 durci : **aucune** erreur. Une erreur, et rien n'est livré. C5 se
 compte sur les deux panels neufs ensemble.
+
+## 6. Résultat (lecture du 2026-12-19)
+
+| | dernières (servies, lues avant la règle) | 2024 | 2023 |
+|---|---|---|---|
+| circulaires lues | 1 201 | 1 024 | 964 |
+| **touchées par la règle finale** | **4** | **1** | **0** |
+| erreurs | 0 | 0 (une avant la garde du §4) | 0 |
+| gardées malgré un facteur 50 | 28 | 18 | 10 |
+
+En 2023 : 1 128 demandées, 132 sans fichier de données, 32 sans mesure.
+
+- **C1**, **C4**, **C6** tiennent.
+- **C2** tient : aucune erreur en 2023. Les quatre circulaires servies ont été relues dans leur
+  texte : Haemonetics « Adjusted Revenue ($ in thousands) », CarMax « ($ Millions) », Alto
+  « (in thousands) », Mosaic 2 202 à côté de 2 345 millions. La colonne entière y est dans la
+  même unité : seul le balisage change d'un exercice à l'autre.
+- **C3** : gardées à tort, Hertz 2023 (561, en millions ; ramené, il tombe sous la moitié des
+  autres), Covenant 2023 (2 080 pour un bénéfice par action de 2,08), Chimera 2023 (192 759, une
+  autre mesure en milliers, parmi des pourcentages), Capital Southwest (15,7 puis 0,135).
+- **C5 ne tient pas : la preuve est mince.** Un seul cas juste hors des quatre sociétés qui ont
+  fait la règle (NWPX), sur 1 988 circulaires neuves. Ce que les panels montrent bien, c'est
+  qu'elle ne retire pas de vrai montant : 28 séries à fort écart y restent servies.
+
+## 7. Ce qui est servi
+
+Les exercices en cause sortent à `null`, nommés par `scale_errors`, sans recalcul ; les autres
+restent. Le champ n'est affiché nulle part à l'écran. Le reste : D220-5.

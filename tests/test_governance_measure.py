@@ -123,3 +123,17 @@ def test_the_frozen_population():
     assert (dev["withheld_firms"], new["withheld_firms"]) == (16, 14)  # D220-3 : 14 et 12
     assert dev["equal_but_withheld"] == new["equal_but_withheld"] == 0
     assert {"Elastic N.V.", "AMERICAN SUPERCONDUCTOR CORP /DE/"} <= set(new["withheld"])
+
+
+@pytest.mark.parametrize("panel,circulars,withheld", [
+    ("neuf", 1024, {"NWPX Infrastructure, Inc.": ["2020-12-31", "2021-12-31"]}),
+    ("neuf2", 964, {}),
+])
+def test_the_older_circulars(panel, circulars, withheld):
+    """D220-4 : BioCryst et ses 133 000 $ de ventes restent servis dans les deux."""
+    probe = importlib.import_module("scripts.measure_mesure_qui_change")
+    got = probe.analyse(panel)
+    assert got["circulars"] == circulars
+    assert {name: row["withheld"] for name, row in got["newly_withheld"].items()} == withheld
+    assert got["no_longer_withheld"] == {} and got["equal_but_withheld"] == 0
+    assert "BIOCRYST PHARMACEUTICALS, INC." in got["gap_kept"]

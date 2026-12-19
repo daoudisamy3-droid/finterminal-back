@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 15:50 UTC — pilote local (Sonnet) : réparation de la PR `#1262` (D221)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, une PR ouverte, `dirty` et sans CI.
+- **Fait** : `main` fusionné dans la branche ; conflits sur la file et l'état levés (D220-5 et D210-10 livrés, D221 et D222 gardées), compteurs rendus par le formateur (534/587, 11 dettes). Section « Pour Daoudi » ajoutée à la PR.
+- **CI** : verte sur d470cdbe (pytest, etat). Non fusionnée : le pilote s'en charge.
+- **Ensuite** : D222 ou une ligne F, puis D212-13, D203-28, D210-11.
+
 ## 2026-12-19 14:15 UTC — pilote local (Opus) : D210-10, une fonction prise pour un administrateur (`#1263`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

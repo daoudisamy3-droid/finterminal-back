@@ -50,10 +50,10 @@ toutes celles de `QTI` et d'iSpecimen que les panels n'ont pas lues (`fonction-s
 
 | Lecture | Circulaires | Tableaux de cette forme | Corrigés | Montants changés | Le plus lent |
 |---|---|---|---|---|---|
-| grilles gelées | 2 471 | 2 | 2 (`INNID`, `QTI`) | 0 | 0,35 s |
-| panels de D210-9 et D210-10 | 1 571 | 15 | 1 (iSpecimen) | 0 | 0,31 s |
-| panel neuf (a), disque | 751 | 5 | 0 | 0 | 0,89 s |
-| panel neuf (b), cible | 39 | 2 | 2 (`QTI` de 2025 et de 2026) | 0 | 0,43 s |
+| grilles gelées | 2 471 | 2 | 2 (`INNID`, `QTI`) | 0 | 0,22 s |
+| panels de D210-9 et D210-10 | 1 571 | 15 | 1 (iSpecimen) | 0 | 0,49 s |
+| panel neuf (a), disque | 751 | 5 | 0 | 0 | 0,90 s |
+| panel neuf (b), cible | 39 | 2 | 2 (`QTI` de 2025 et de 2026) | 0 | 0,06 s |
 
 - **C0, C1, C3 et C4 tenus.** Les 23 lignes corrigées distinctes (`QTI` de 2026 paraît deux fois) ont été relues contre
   l'imprimé : bon nom, bons montants. Aucun barème, ni NL Industries, ni Valhi ne change.

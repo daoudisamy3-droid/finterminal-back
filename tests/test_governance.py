@@ -7837,18 +7837,18 @@ def test_the_name_above_the_function_is_served(untitled_extractor):
     ) == [("Dr. Avi S. Katz", 65000, 129442, 194442), ("Ross Taylor", 62250, 66938, 129188), ("Ann Lee", 30000, None, 30000)]
 
 
-def _entry(name, **amounts):
+def _paid_director(name, **amounts):
     return SimpleNamespace(name=name, **{**dict.fromkeys(governance._DIRECTOR_COLUMNS), **amounts})
 
 
 def test_without_a_total_only_the_names_may_change():
     """INNID : trois « Director », et aucun total publié."""
-    before = [_entry("Director", stock_awards=3350), _entry("Director", stock_awards=3350)]
+    before = [_paid_director("Director", stock_awards=3350), _paid_director("Director", stock_awards=3350)]
     assert governance._only_names_change(
-        before, [_entry("Mark Berset", stock_awards=3350), _entry("John Micek III", stock_awards=3350)])
+        before, [_paid_director("Mark Berset", stock_awards=3350), _paid_director("John Micek III", stock_awards=3350)])
     assert not governance._only_names_change(
-        before, [_entry("Mark Berset", stock_awards=3350), _entry("John Micek III", stock_awards=41927)])
-    assert not governance._only_names_change(before, [_entry("Mark Berset", stock_awards=3350)])
+        before, [_paid_director("Mark Berset", stock_awards=3350), _paid_director("John Micek III", stock_awards=41927)])
+    assert not governance._only_names_change(before, [_paid_director("Mark Berset", stock_awards=3350)])
     assert not governance._only_names_change([], [])
 
 

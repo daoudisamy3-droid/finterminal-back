@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-12-19 08:15 UTC — pilote local (Opus) : D210-8, les administrateurs sans leurs montants (`#1253`)
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.
+- **Fait** : les montants d'administrateurs que nous ne rangions pas sont lus (`ARCT`, `FEMY`, `NAII`), et les appels de note quittent les noms. Cache `v105`. Non fusionnée (le pilote s'en charge).
+- **Mesuré** : 90 lignes complétées chez 17 sociétés sur 2 471 grilles gelées, toutes relues, aucun montant servi changé ; 209 noms nettoyés.
+- **Preuve mince** : le panel neuf (240 circulaires de 2024) ne portait aucune ligne à compléter.
+- **Relu en production** : D212-11 conforme (`RS` n° 4 entier, « contre » ; n° 2 sans tiret).
+- **À relire après déploiement** : `ticker_governance("ARCT")`, `("FEMY")`, `("SCHW")`.
+- **Au réveil suivant** : F149 si `FEMY` sert `unclassified`, sinon D203-26, D220-4, D212-12, D210-9.
+
 ## 2026-12-19 07:32 UTC — pilote local (Opus) : D212-11, les intitulés de votes coupés (`#1252`)
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ni ticket ouverts, aucune ligne `F…` prête : première dette.

@@ -6943,6 +6943,51 @@ def test_a_first_person_of_dashes_is_not_a_header(untitled_extractor):
         ("Chong Teo", 2025, None), ("Chong Teo", 2024, 46022), ("Henry Chai", 2025, None), ("Henry Chai", 2024, 710)]
 
 
+# ── D203-25 : des montants coupés en deux cases, et « Options » seul ────────
+
+def test_a_negative_cut_in_two_cells_is_read(untitled_extractor):
+    """JAKK : « (15,949 » puis « ) », une baisse de retraite que l'émetteur compte dans son total."""
+    page = _pay_page(
+        [["Name and Principal Position", "Year", "Salary ($)", "Bonus ($)", "Stock Awards ($)",
+          "Change in Pension Value ($)", "", "All Other Compensation ($)", "Total ($)"]],
+        ["John L. Kimble", "2025", "608,326", "870,841", "1,518,941", "(15,949", ")", "67,535", "3,049,694"],
+        ["Chief Financial Officer", "2024", "584,929", "757,018", "877,410", "124,289", "", "54,505", "2,398,151"])
+    assert [(r["name"], r["year"], r["pension_change"], r["total"])
+            for r in _served_pay(untitled_extractor, page)] == [
+        ("John L. Kimble", 2025, -15949, 3049694), ("John L. Kimble", 2024, 124289, 2398151)]
+
+
+@pytest.mark.parametrize(("row", "read"), [
+    # DYNR : un tiret collé au montant, les appels de note ne comptent pas.
+    (["2024", "64,875", "20,000-", "-", "317,250(8)", "7,208", "409,333"],
+     ["2024", "64,875", "20,000", "-", "317,250(8)", "7,208", "409,333"]),
+    (["2025", "$", "400,000", "$ (1,500", "", ")", "398,500"], ["2025", "$", "400,000", "(1,500)", "", "", "398,500"]),
+    # La baisse de retraite est hors du total, comme le veut le règlement : la ligne ne change pas.
+    (["2025", "400,000", "50,000", "(1,500", ")", "450,000"], None),
+    # GTHP : deux exercices empilés dans la case, pas un tiret final.
+    (["2020\n2019", "12,000\n-", "193,200\n-", "205,200\n-"], None),
+    # Le tiret final peut dire « moins ».
+    (["2025", "400,000", "20,000-", "380,000"], None),
+    # Un appel de note coupé en deux n'est pas un montant, même à 2 $ près du total.
+    (["2025", "400,000", "50,000", "(1", ")", "450,000"], None),
+    # Rien ne ferme la parenthèse.
+    (["2025", "400,000", "50,000", "(1,500", "448,500"], None),
+])
+def test_an_amount_is_mended_only_when_the_row_then_adds_up(row, read):
+    assert governance._with_mended_amounts(row) == (read or row)
+
+
+@pytest.mark.parametrize(("title", "served"), [
+    ("Option and Warrant Awards (1)", 260000), ("Options", 260000), ("Options (2)", 260000), ("Options (#)", None)])
+def test_options_alone_and_warrants_are_the_option_column(untitled_extractor, title, served):
+    """VENU, EDVA ; « Options (#) » compte des titres."""
+    page = _pay_page([["Name and Principal Position", "Year", "Salary ($)", title, "Total ($)"]],
+                     ["Ann Lee", "2025", "325,000", "260,000", "585,000"],
+                     ["Bob Ray", "2025", "300,000", "100,000", "400,000"])
+    rows = _served_pay(untitled_extractor, page)
+    assert (rows[0]["option_awards"] if rows else None) == served
+
+
 # ── D208-4 : un montant qu'on ne range pas, sous l'intitulé de l'émetteur ──
 
 _UNCLASSIFIED_HEADER = ["Name", "Year", "Salary ($)", "Stock Awards ($)", "Profit Sharing (1)", "BonusAwards($)", "Total ($)"]

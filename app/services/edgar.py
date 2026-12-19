@@ -1431,7 +1431,10 @@ class EDGARService:
     #
     # v97 (D208-6) : sous un intitulé du règlement, il va dans sa case. Un payload v96 de NVTS
     # sert `stock_awards` à `null` et le montant dans `unclassified`.
-    _GOVERNANCE_CACHE_VERSION = "v97"
+    #
+    # v98 (D203-25) : un montant négatif coupé en deux cases, « Option and Warrant Awards » et
+    # « Options » seul sont lus. Un payload v97 de JAKK, VENU ou EDVA n'a aucun dirigeant.
+    _GOVERNANCE_CACHE_VERSION = "v98"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.

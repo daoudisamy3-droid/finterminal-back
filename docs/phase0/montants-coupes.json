@@ -1,0 +1,370 @@
+{
+ "C0_control": {
+  "JAKK": [
+   6,
+   6,
+   0
+  ],
+  "VENU": [
+   6,
+   6,
+   0
+  ],
+  "EDVA": [
+   6,
+   6,
+   0
+  ],
+  "NCRA": [
+   0,
+   0,
+   8
+  ],
+  "DYNR": [
+   0,
+   null,
+   5
+  ]
+ },
+ "C1_gel": {
+  "grids": 5307,
+  "replayed": 12,
+  "changed": [
+   [
+    "FNMA",
+    "directors",
+    [
+     [
+      "Kenneth M.\n    Duberstein(5)",
+      "17,100",
+      "(26,090",
+      ")",
+      "24,762",
+      "413,327",
+      "429,099"
+     ]
+    ],
+    {
+     "directors": [
+      {
+       "before": [
+        {
+         "name": "Kenneth M.\n    Duberstein",
+         "fees_earned": 17100,
+         "option_awards": 24762,
+         "other_compensation": 413327,
+         "total": 429099,
+         "off": 26090
+        }
+       ],
+       "after": [
+        {
+         "name": "Kenneth M.\n    Duberstein",
+         "fees_earned": 17100,
+         "stock_awards": -26090,
+         "option_awards": 24762,
+         "other_compensation": 413327,
+         "total": 429099,
+         "off": 0
+        }
+       ]
+      },
+      [
+       13,
+       13
+      ]
+     ]
+    }
+   ],
+   [
+    "ISPR",
+    "executives",
+    [
+     [
+      "Michael Wang,",
+      "2025",
+      "597,159",
+      "400,000",
+      "1,356,936",
+      "(5,537,903",
+      ")",
+      "—",
+      "—",
+      "—",
+      "(3,183,808",
+      ")"
+     ]
+    ],
+    {
+     "executives": [
+      {
+       "before": [
+        {
+         "name": "Michael Wang",
+         "title": "co-CEO(2)",
+         "year": 2025,
+         "salary": 597159,
+         "bonus": 400000,
+         "stock_awards": 1356936,
+         "off": null
+        }
+       ],
+       "after": [
+        {
+         "name": "Michael Wang",
+         "title": "co-CEO(2)",
+         "year": 2025,
+         "salary": 597159,
+         "bonus": 400000,
+         "stock_awards": 1356936,
+         "option_awards": -5537903,
+         "total": -3183808,
+         "off": 0
+        }
+       ]
+      },
+      [
+       14,
+       14
+      ]
+     ]
+    }
+   ],
+   [
+    "JAKK",
+    "executives",
+    [
+     [
+      "John L. Kimble",
+      "2025",
+      "608,326",
+      "870,841",
+      "1,518,941",
+      "—",
+      "—",
+      "(15,949",
+      ")",
+      "67,535",
+      "3,049,694"
+     ]
+    ],
+    {
+     "executives": [
+      {
+       "before": [],
+       "after": [
+        {
+         "name": "Stephen G. Berman",
+         "title": "Chief Executive Officer, President and Secretary",
+         "year": 2025,
+         "salary": 1850000,
+         "bonus": 2845619,
+         "stock_awards": 5233075,
+         "other_compensation": 29318,
+         "total": 9958012,
+         "off": 0
+        },
+        {
+         "name": "Stephen G. Berman",
+         "title": "Chief Executive Officer, President and Secretary",
+         "year": 2024,
+         "salary": 1826042,
+         "bonus": 2943219,
+         "stock_awards": 3500004,
+         "other_compensation": 30806,
+         "total": 8300071,
+         "off": 0
+        },
+        {
+         "name": "Stephen G. Berman",
+         "title": "Chief Executive Officer, President and Secretary",
+         "year": 2023,
+         "salary": 1800000,
+         "bonus": 5171940,
+         "stock_awards": 3499994,
+         "other_compensation": 50441,
+         "total": 10522375,
+         "off": 0
+        },
+        {
+         "name": "John L. Kimble",
+         "title": "Executive Vice President and Chief Financial Officer",
+         "year": 2025,
+         "salary": 608326,
+         "bonus": 870841,
+         "stock_awards": 1518941,
+         "pension_change": -15949,
+         "other_compensation": 67535,
+         "total": 3049694,
+         "off": 0
+        },
+        {
+         "name": "John L. Kimble",
+         "title": "Executive Vice President and Chief Financial Officer",
+         "year": 2024,
+         "salary": 584929,
+         "bonus": 757018,
+         "stock_awards": 877410,
+         "pension_change": 124289,
+         "other_compensation": 54505,
+         "total": 2398151,
+         "off": 0
+        },
+        {
+         "name": "John L. Kimble",
+         "title": "Executive Vice President and Chief Financial Officer",
+         "year": 2023,
+         "salary": 562432,
+         "bonus": 1001805,
+         "stock_awards": 843648,
+         "other_compensation": 52550,
+         "total": 2460435,
+         "off": 0
+        }
+       ]
+      },
+      [
+       0,
+       6
+      ]
+     ]
+    }
+   ],
+   [
+    "ATI",
+    "executives",
+    [
+     [
+      "Robert S. Wetherbee",
+      "2025",
+      "511,538",
+      "500,000",
+      "999,992",
+      "—",
+      "(3,753",
+      ")",
+      "220,872",
+      "2,228,649"
+     ]
+    ],
+    {
+     "executives": [
+      {
+       "before": [
+        {
+         "name": "Robert S. Wetherbee",
+         "title": "Executive Chairman",
+         "year": 2025,
+         "salary": 511538,
+         "bonus": 500000,
+         "stock_awards": 999992,
+         "other_compensation": 220872,
+         "total": 2228649,
+         "off": 3753
+        }
+       ],
+       "after": [
+        {
+         "name": "Robert S. Wetherbee",
+         "title": "Executive Chairman",
+         "year": 2025,
+         "salary": 511538,
+         "bonus": 500000,
+         "stock_awards": 999992,
+         "pension_change": -3753,
+         "other_compensation": 220872,
+         "total": 2228649,
+         "off": 0
+        }
+       ]
+      },
+      [
+       14,
+       14
+      ]
+     ]
+    }
+   ]
+  ],
+  "wrong": []
+ },
+ "C2_panels": [
+  {
+   "read": 300,
+   "errors": [],
+   "replayed": 186,
+   "changed": [
+    [
+     "Ispire Technology Inc.  (ISPR)  (CIK 0001948455)",
+     [
+      [
+       "Michael Wang,",
+       "2025",
+       "597,159",
+       "400,000",
+       "1,356,936",
+       "(5,537,903",
+       ")",
+       "—",
+       "—",
+       "—",
+       "(3,183,808",
+       ")"
+      ]
+     ],
+     {
+      "executives": [
+       {
+        "before": [
+         {
+          "name": "Michael Wang",
+          "title": "co-CEO(2)",
+          "year": 2025,
+          "salary": 597159,
+          "bonus": 400000,
+          "stock_awards": 1356936,
+          "off": null
+         }
+        ],
+        "after": [
+         {
+          "name": "Michael Wang",
+          "title": "co-CEO(2)",
+          "year": 2025,
+          "salary": 597159,
+          "bonus": 400000,
+          "stock_awards": 1356936,
+          "option_awards": -5537903,
+          "total": -3183808,
+          "off": 0
+         }
+        ]
+       },
+       [
+        14,
+        14
+       ]
+      ]
+     }
+    ]
+   ],
+   "repaired_not_served": 24,
+   "wrong": []
+  },
+  {
+   "read": 202,
+   "errors": [],
+   "replayed": 129,
+   "changed": [],
+   "repaired_not_served": 11,
+   "wrong": []
+  }
+ ],
+ "C4_seconds": {
+  "JAKK": 0.03,
+  "DYNR": 2.6,
+  "VENU": 0.41,
+  "EDVA": 1.78,
+  "NCRA": 2.97
+ }
+}

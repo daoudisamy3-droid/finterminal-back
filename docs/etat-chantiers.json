@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-12-19 14:40 UTC",
-      "reveil_precedent": "D210-10 : une fonction n'est plus prise pour un administrateur (Syntec Optics)",
-      "reveil_prochain": "Une ligne F si une est prête, sinon D212-13, D203-28, D210-11.",
+      "mis_a_jour": "2026-12-19 14:50 UTC",
+      "reveil_precedent": "D222 : les compteurs de feuilles se calculent depuis la file (173 sur 174)",
+      "reveil_prochain": "Une ligne F si une est prête, sinon D212-13, D203-28, D210-11, puis R89.",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
-    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 172 },
-    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 176 },
+    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 173 },
+    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 174 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 534 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 587 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 11 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 10 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes au 19/12/2026 14:49 UTC", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -901,7 +901,7 @@
     { "ref": "D220-4", "type": "dette", "titre": "Gouvernance : deux exercices d'Haemonetics mille fois trop petits", "etat": "LIVRÉ", "pr": "#1256", "note": "Les exercices d'une même circulaire sont comparés entre eux : Haemonetics, CarMax, Mosaic et Alto Ingredients ne servent plus de montant mille ou un million de fois trop petit. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "D220-5", "type": "dette", "titre": "Gouvernance : des mesures en millions que rien ne prouve (Visteon, DNOW, Hertz)", "etat": "LIVRÉ", "pr": "#1261", "note": "Quand la circulaire dit son unité au-dessus du nombre et que la valeur publiée la contredit, la valeur est retirée : Visteon, Credit Acceptance, RadNet et quatre autres. Pas affiché à l'écran. Ni détenues ni suivies." },
     { "ref": "D221", "type": "dette", "titre": "La vue des chantiers ignorait 25 lignes de la file", "etat": "LIVRÉ", "pr": "#1262", "note": "La file portait 587 lots, cette vue n'en comptait que 562 : les 25 manquantes étaient les lots prêts du Parallèle, le travail prioritaire, invisible sur le téléphone. Les compteurs étaient justes — c'est le tableau qui avait un trou. La vue est désormais confrontée à la file, et le contrôle refuse au lieu de corriger en silence." },
-    { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "PRÊT", "pr": "", "note": "Les compteurs de lots et de dettes dérivent du tableau ; ceux des feuilles et des PR sont saisis à la main et rien ne les contrôle. Ils n'ont pas bougé depuis le 11 décembre, pendant que 249 commits entraient, et le compteur de PR disait 0 pour 2 ouvertes." },
+    { "ref": "D222", "type": "dette", "titre": "Les deux compteurs de feuilles de la barre ne sont vérifiés par rien", "etat": "LIVRÉ", "pr": "#1264", "note": "Le compte juste est 173 feuilles sur 174, pas 172 sur 176 : une livrée et deux écartées n'avaient pas été comptées. Il se calcule maintenant depuis la file, feuille par feuille. Ne manque que le logo." },
     { "ref": "F148", "type": "lot", "titre": "Front : dire quand les dates d'un tableau de paie ont été corrigées", "etat": "LIVRÉ", "pr": "front#300", "note": "Fiche d'une action, Détention, Gouvernance : une phrase sous le graphique de paie donne la vraie date de fin d'exercice à côté de celle que la société avait écrite. Harte Hanks, Elastic, American Superconductor." },
     { "ref": "F149", "type": "lot", "titre": "Front : montrer les montants d'administrateurs publiés sous un nom propre à la société", "etat": "LIVRÉ", "pr": "front#301", "note": "Comme pour les dirigeants : chaque montant sous la ligne de l'administrateur. Cas : Femasys, Natural Alternatives." },
     { "ref": "D217", "type": "dette", "titre": "Gouvernance : une paie de 33 milliards de dollars affichée chez NuScale", "etat": "LIVRÉ", "pr": "#1220", "note": "NuScale n'était pas seule : 34 sociétés déclarent une paie ou un rendement à la mauvaise échelle. Ces montants sont retirés, jamais recalculés. Les paies énormes mais vraies (Palantir, Tesla) restent." },
@@ -918,6 +918,7 @@
     { "ref": "F132", "type": "lot", "titre": "Front : dire les années où deux dirigeants ont été payés", "etat": "LIVRÉ", "pr": "front#284", "note": "Fiche d'une action, Détention, Gouvernance : quand deux patrons ont été payés la même année, chacun est nommé avec ses deux montants." }
   ],
   "journal": [
+    { "date": "2026-12-19 14:50 UTC", "etape": "Vue des chantiers : les feuilles comptées à la main (D222)", "resultat": "La barre disait 172 feuilles sur 176 depuis le 11 décembre. Relues une par une : 173 livrées sur 174, seul manque le logo. Le compte suit maintenant la file tout seul, et le nombre de PR ouvertes porte l'heure de son relevé.", "suite": "D212-13, D203-28, D210-11." },
     { "date": "2026-12-19 14:40 UTC", "etape": "Gouvernance : une fonction prise pour un administrateur (D210-10)", "resultat": "Chez Syntec Optics, « Chairman » et trois « Director » étaient affichés comme des personnes, avec la paie de l'année d'avant : ils sont retirés. Sept sociétés corrigées ou retrouvées, aucun montant juste ne change. Preuve encore courte : deux sociétés nouvelles seulement.", "suite": "D212-13, D203-28, D210-11." },
     { "date": "2026-12-19 13:28 UTC", "etape": "Gouvernance : une valeur que sa propre unité contredit (D220-5)", "resultat": "Quand le document écrit « en millions » au-dessus d'un nombre publié en dollars, le nombre est retiré : RadNet, Visteon, Credit Acceptance et quatre autres. Sur un échantillon neuf de 344 documents, 22 sociétés touchées, aucune erreur.", "suite": "D210-10, D212-13, D203-28." },
     { "date": "2026-12-19 12:41 UTC", "etape": "Gouvernance : le document annuel caché par une lettre (D203-27)", "resultat": "Une simple lettre ou une convocation prenait encore la place du document annuel : 13 sociétés, dont Fluent, retrouvent la paie de leurs dirigeants, 17 autres leur vrai document. Un échantillon neuf a montré une erreur sur onze, corrigée ; sur le suivant, 19 cas sur 19 justes.", "suite": "D220-5, D210-10, D212-13, D203-28." },

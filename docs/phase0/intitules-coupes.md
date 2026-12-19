@@ -46,3 +46,26 @@ numéroté du corps :
   « Election of Directors beginning on page », moins celles déjà lues, tirées par numéro de dépôt,
   ouvert une fois. Un critère manqué est écrit ici, pas contourné. Si la règle est corrigée en le
   regardant, elle se juge sur `neuf20` (mêmes phrases, 2023 et 2024), mêmes critères.
+
+## 4. Panel `neuf19`, ouvert une fois : C1 et C2 tenus
+
+120 circulaires de 2025 et 2026, 329 résolutions.
+
+- **C1 tenu** : vingt intitulés changent (onze complétés, neuf nettoyés), tous relus, tous la même
+  résolution. PPL « Second Amended » retrouve son plan, une proposition d'actionnaire nue son sujet.
+  Trois restent imparfaits sans être faux : « … Plurality of Votes Cast », « … AUTHORIZED SHARES OF »
+  et « … ACCOUNTING FIRM FOR ».
+- **C2 tenu** : aucune résolution ajoutée ou retirée, aucun avis changé.
+- La règle n'est pas retouchée après l'ouverture ; `neuf20` n'est donc pas ouvert. Elle l'a été une
+  fois avant (« at least a majority »), par un test, sans avoir lu le panel.
+
+## 5. Décision et limites
+
+Livré. **C0 tenu** : `RS` n° 4 sort en entier, « contre ». Sur les 1 814 circulaires lues,
+185 intitulés changent (59 complétés, 114 raccourcis, 12 sans leur tiret ou autrement),
+aucune résolution ajoutée ou retirée. Aucun avis du conseil ne change.
+
+- Un intitulé de plus de 120 caractères reste coupé à cette borne.
+- La fin ne se lit que si le corps titre la résolution avec son numéro.
+- Non lus : Tenon Medical (aucune résolution), `CASS` n° 3, « recommends a vote to approve ». Suite :
+  **D212-12**.

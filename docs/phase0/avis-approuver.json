@@ -1,13 +1,13 @@
 {
  "count": {
-  "circulaires": 1814,
-  "avec_la_tournure": 485,
-  "resolutions": 1868,
-  "sans_avis_avant": 310,
-  "sans_avis_apres": 222,
+  "circulaires": 2054,
+  "avec_la_tournure": 723,
+  "resolutions": 2629,
+  "sans_avis_avant": 457,
+  "sans_avis_apres": 352,
   "ajoutees_ou_retirees": 0,
   "renommees": 0,
-  "avis_gagnes": 88,
+  "avis_gagnes": 105,
   "avis_perdus_ou_inverses": 0
  },
  "lignes": [
@@ -19,6 +19,46 @@
    "apres": "FOR",
    "phrases": [
     "Board recommends that the Trust’s shareholders elect the nominees as Trustees of the Trust"
+   ]
+  },
+  {
+   "depot": "0000894189-26-011982",
+   "numero": 1,
+   "intitule": "To approve the election of Trustees to serve until their successors are elected and qualified.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that the Trust’s shareholders elect the nominees as Trustees of the Trust"
+   ]
+  },
+  {
+   "depot": "0000899923-24-000022",
+   "numero": 2,
+   "intitule": "SELECTION OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board Recommends a Vote to Ratify the Selection of Ernst & Young LLP as Our Independent Registered Public Accounting Firm, and Proxies Solicited by the Board Will be Voted in Favor of Such Ratification Unless a Stockholder has Indicated Otherwise on the Proxy"
+   ]
+  },
+  {
+   "depot": "0000899923-24-000022",
+   "numero": 3,
+   "intitule": "APPROVAL, ON AN ADVISORY BASIS, OF THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS, AS DISCLOSED IN THIS PROXY",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board Recommends a Vote to Approve, on an Advisory Basis, the Compensation of Our Named Executive Officers, and Proxies Solicited by the Board Will be Voted in Favor of Such Approval Unless a Stockholder Has Indicated Otherwise on the Proxy"
+   ]
+  },
+  {
+   "depot": "0000912938-26-000586",
+   "numero": 1,
+   "intitule": "APPROVAL OF NEW MANAGEMENT AGREEMENT",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Trustees’ conclusion to approve, and to recommend that shareholders approve, the New Management Agreement was based on a comprehensive consideration of all information provided to the Board and not the result of any single factor"
    ]
   },
   {
@@ -159,6 +199,26 @@
    "apres": "FOR",
    "phrases": [
     "board of directors unanimously recommends that you vote to approve the overall compensation of our named executive officers by voting “FOR” this proposal"
+   ]
+  },
+  {
+   "depot": "0001104659-25-073623",
+   "numero": 1,
+   "intitule": "ISSUANCE PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO APPROVE THE ISSUANCE PROPOSAL, AND PROXIES SOLICITED BY THE BOARD WILL BE VOTED IN FAVOR OF THE PROPOSAL UNLESS A STOCKHOLDER INDICATES OTHERWISE ON THE PROXY"
+   ]
+  },
+  {
+   "depot": "0001104659-25-073623",
+   "numero": 3,
+   "intitule": "ADJOURNMENT PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS RECOMMENDS A VOTE TO APPROVE THE ADJOURNMENT OF THE SPECIAL MEETING TO A LATER DATE OR DATES,"
    ]
   },
   {
@@ -443,6 +503,16 @@
    ]
   },
   {
+   "depot": "0001193125-24-086002",
+   "numero": 2,
+   "intitule": "Approval To Authorize the LVIP Blackrock Global Allocation Fund To Rely On The Manager Of Managers Order.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that you vote in favor of this Proposal to allow the Manager the flexibility to provide its investment management services to the Fund"
+   ]
+  },
+  {
    "depot": "0001193125-25-073526",
    "numero": 2,
    "intitule": "REDUCED ASSET COVERAGE RATIO",
@@ -465,6 +535,26 @@
   {
    "depot": "0001213900-25-039740",
    "numero": 2,
+   "intitule": "To approve the adjournment of the Special Meeting from time to time, to a later date or dates, if necessary or",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS RECOMMENDS A VOTE TO APPROVE THE ADJOURNMENT PROPOSAL"
+   ]
+  },
+  {
+   "depot": "0001213900-26-007332",
+   "numero": 2,
+   "intitule": "To approve an amendment to the Company’s 2024 Equity Incentive Plan to increase the number of shares of the Company’s",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO APPROVE THE 2024 PLAN AMENDMENT PROPOSAL"
+   ]
+  },
+  {
+   "depot": "0001213900-26-007332",
+   "numero": 3,
    "intitule": "To approve the adjournment of the Special Meeting from time to time, to a later date or dates, if necessary or",
    "avant": null,
    "apres": "FOR",
@@ -570,6 +660,16 @@
    "apres": "FOR",
    "phrases": [
     "Board of Trustees of LMETFIT, on behalf of SQLV, unanimously recommends that the shareholders of SQLV approve a change to the SQLV’S current fundamental investment policy regarding industry concentration"
+   ]
+  },
+  {
+   "depot": "0001398344-24-023622",
+   "numero": 1,
+   "intitule": "To approve of the election of twelve Trustees, each to serve until his or her successor is elected and qualified.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that the Trust’s shareholders elect the nominees as Trustees of the Trust"
    ]
   },
   {
@@ -724,6 +824,26 @@
    ]
   },
   {
+   "depot": "0001600132-23-000032",
+   "numero": 2,
+   "intitule": "Ratify Selection of Independent Registered Public Accounting Firm",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO RATIFY THE APPOINTMENT OF KPMG LLP AS OUR INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM, AND PROXIES SOLICITED BY THE BOARD WILL BE VOTED IN FAVOR OF SUCH RATIFICATION UNLESS A STOCKHOLDER INDICATES OTHERWISE ON THE PROXY"
+   ]
+  },
+  {
+   "depot": "0001600132-23-000032",
+   "numero": 4,
+   "intitule": "Approve an Advisory Vote on the Compensation of our Named Executive Officers",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD OF DIRECTORS RECOMMENDS A VOTE TO APPROVE THE COMPENSATION OF OUR NAMED EXECUTIVE OFFICERS, AND PROXIES SOLICITED BY OUR BOARD OF DIRECTORS WILL BE VOTED IN FAVOR OF SUCH APPROVAL UNLESS A STOCKHOLDER INDICATES OTHERWISE ON THE PROXY"
+   ]
+  },
+  {
    "depot": "0001628280-25-017481",
    "numero": 2,
    "intitule": "ELECTION OF DIRECTORS",
@@ -794,6 +914,48 @@
    ]
   },
   {
+   "depot": "0001683168-25-007435",
+   "numero": 1,
+   "intitule": "ISSUANCE PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO APPROVE THE ISSUANCE PROPOSAL, AND PROXIES SOLICITED BY THE BOARD WILL BE VOTED IN FAVOR OF THE PROPOSAL UNLESS A STOCKHOLDER INDICATES OTHERWISE ON THE PROXY"
+   ]
+  },
+  {
+   "depot": "0001683168-25-007435",
+   "numero": 2,
+   "intitule": "PLAN AMENDMENT PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO APPROVE THE PLAN AMENDMENT PROPOSAL, AND PROXIES SOLICITED BY THE BOARD WILL BE VOTED IN FAVOR OF THE PROPOSAL UNLESS A STOCKHOLDER INDICATES OTHERWISE ON THE PROXY"
+   ]
+  },
+  {
+   "depot": "0001683168-25-007435",
+   "numero": 3,
+   "intitule": "ADJOURNMENT PROPOSAL",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "BOARD RECOMMENDS A VOTE TO APPROVE THE ADJOURNMENT OF THE SPECIAL MEETING TO A LATER DATE OR DATES,"
+   ]
+  },
+  {
+   "depot": "0001741773-24-003912",
+   "numero": 1,
+   "intitule": "To elect, effective as of January 1, 2025, Steven E.",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "TRUSTEES THAT OVERSEE YOUR FUND RECOMMEND THAT YOU VOTE IN FAVOR OF ITEM 1",
+    "Board recommends that you vote in favor of the election of the nominees",
+    "TRUSTEES, UNANIMOUSLY RECOMMENDS THAT THE SHAREHOLDERS OF THE FUNDS VOTE TO ELECT EACH OF THE NOMINEES AS TRUSTEES OF EACH TRUST"
+   ]
+  },
+  {
    "depot": "0001741773-24-003913",
    "numero": 1,
    "intitule": "To elect, effective as of January 1, 2025, Steven E.",
@@ -803,6 +965,16 @@
     "TRUSTEES THAT OVERSEE YOUR FUND RECOMMEND THAT YOU VOTE IN FAVOR OF ITEM 1",
     "Board recommends that you vote in favor of the election of the nominees",
     "TRUSTEES, UNANIMOUSLY RECOMMENDS THAT THE SHAREHOLDERS OF THE FUNDS VOTE TO ELECT EACH OF THE NOMINEES AS TRUSTEES OF EACH TRUST"
+   ]
+  },
+  {
+   "depot": "0001747079-25-000071",
+   "numero": 4,
+   "intitule": "APPROVAL OF THE BALLY’S CORPORATION AMENDED AND RESTATED 2021 EQUITY INCENTIVE PLAN",
+   "avant": null,
+   "apres": "FOR",
+   "phrases": [
+    "Board recommends that shareholders approve the Amended and Restated Plan"
    ]
   },
   {

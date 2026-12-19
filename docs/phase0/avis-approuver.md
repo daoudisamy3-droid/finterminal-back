@@ -52,4 +52,27 @@ seul, une question, l'actionnaire qui défend sa proposition). En plus :
   justes.
 - **C2 tenu** : aucun avis perdu ni inversé, aucune résolution ajoutée, retirée ou renommée.
 - La règle est donc corrigée (garde 4), et se juge sur `neuf22`, défini en section 3 et pas encore
-  ouvert quand ceci est écrit.
+  ouvert quand ceci a été écrit.
+
+## 5. Panel `neuf22`, ouvert une fois : C1 et C2 tenus, preuve mince
+
+120 circulaires de 2023 et 2024, 355 résolutions, dont 76 sans avis.
+
+- **C1 tenu** : sept avis gagnés, relus avec leur phrase, tous justes ; aucun sous une proposition
+  d'actionnaire. **Moins de vingt gains : la preuve est mince.**
+- **C2 tenu** : aucun avis perdu ni inversé, aucune résolution ajoutée, retirée ou renommée.
+- La règle n'est pas retouchée après l'ouverture.
+
+## 6. Décision et limites
+
+Livré. **C0 tenu** : `PTOS` n° 6 sort « pour ». Sur les 2 054 circulaires lues, 105 avis retrouvés,
+aucun perdu ni inversé. `PEN` (2026) retrouve ceux de ses résolutions 2 et 3.
+
+- Le gain est rare hors des textes d'avant : 17 avis justes sur 240 circulaires choisies pour porter
+  la tournure. Presque toutes écrivent aussi « FOR ».
+- « recommends approval of », « recommends the election of » ne sont pas lus : souvent un comité, ou
+  un candidat hypothétique.
+- Les titres à lettre (« Proposal 11(a) ») ne sont toujours pas des résolutions.
+- **Laissés tels quels, sans suite ouverte** : Tenon Medical (ses numéros ne sont que dans les
+  phrases et au sommaire) et l'intitulé de `CASS` n° 3. Un seul cas chacun, ni détenu ni suivi :
+  à rouvrir si l'un le devient, ou si la forme se répète.
